@@ -20,6 +20,10 @@ jobs:
           node-version: '22'
       - name: Şəkil zavodu testləri üçün Pillow (update.yml ilə eyni versiya)
         run: pip install --no-cache-dir pillow==11.3.0
+      - name: Kadr bərpası (OpenCV)
+        run: |
+          python3 -m pip install -q --only-binary=:all: "opencv-python-headless>=4.10,<5" numpy
+          python3 -c 'import cv2, numpy as np; m=np.zeros((9,9),np.uint8); m[4,4]=255; cv2.inpaint(m,m,2,cv2.INPAINT_TELEA)'
       - name: Python testləri (uğursuzluqlar annotasiya kimi, girişsiz görünür)
         run: |
           set -o pipefail

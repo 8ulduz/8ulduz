@@ -52,44 +52,79 @@ test("Sağ və alt sərhədi paylaşan yazı kəsişmir, 1/1000 örtüşmə isə
   }
 });
 
-function filtr(en,loqo,yazilar) {
-  const args=MD.renderArgs({file:"in",out:"out",width:en,height:en,ortuk:[loqo],yazilar});
-  return args[args.indexOf("-filter_complex")+1].split(",")[0].replace(/^\[0:v\]/,"");
-}
-
 test("Tam və kəsr pikselə düşən dörd sərhəddə yalnız yazıdan kənardakı piksellər örtülür",()=>{
   for (const en of [1000,1024]) {
     const son = en===1000 ? 300 : 307, ilk = en===1000 ? 300 : 308;
-    const saga = filtr(en,[.1,.1,.2,.2],[[.3,.1,.1,.2],[.1,.3,.2,.1]]);
-    const sola = filtr(en,[.3,.3,.2,.2],[[.1,.3,.2,.2],[.3,.1,.2,.2]]);
-    const yer = s => s.match(/x=(\d+):y=(\d+):w=(\d+):h=(\d+)/).slice(1).map(Number);
-    const [x,y,w,h] = yer(saga);
-    assert.equal(x+w,son);
-    assert.equal(y+h,son);
-    assert.deepEqual(yer(sola).slice(0,2),[ilk,ilk]);
+    const saga = MD.menbePikseli([.1,.1,.2,.2],en,en,[[.3,.1,.1,.2],[.1,.3,.2,.1]]);
+    const sola = MD.menbePikseli([.3,.3,.2,.2],en,en,[[.1,.3,.2,.2],[.3,.1,.2,.2]]);
+    assert.deepEqual([saga.r,saga.b],[son,son]);
+    assert.deepEqual([sola.l,sola.t],[ilk,ilk]);
   }
 });
 
-test("FFmpeg sərhəddəki yazı pikselini saxlayır, bitişik nişanı gizlədir",
-  {skip:spawnSync("ffmpeg",["-version"]).status!==0},()=>{
-  for (const en of [100,128]) {
-    const sil=filtr(en,[0,0,.3,.3],[[.3,0,.2,.3],[0,.3,.3,.2]]);
-    const r=spawnSync("ffmpeg",["-nostdin","-v","error","-f","lavfi","-i","color=white:s="+en+"x"+en,
-      "-vf",sil,"-frames:v","1","-pix_fmt","gray","-f","rawvideo","pipe:1"],{timeout:8000});
-    assert.equal(r.status,0,String(r.stderr));
-    const k=Math.floor(.3*en);
-    for (let i=0;i<k;i++) {
-      assert.ok(r.stdout[i*en+k]>200 && r.stdout[k*en+i]>200);
-      assert.ok(r.stdout[i*en+k-1]<100 && r.stdout[(k-1)*en+i]<100);
-    }
-  }
+test("Bərpa maskası sərhəddəki yazı pikselini saxlayır, bitişik nişanı silir",
+  {skip:spawnSync("python3",["-c","import numpy, cv2"],{stdio:"ignore"}).status!==0},()=>{
+  const src=path.join(__dirname,"../.github/scripts/video-berpa.py");
+  const code = [
+    "import runpy, sys, numpy as np",
+    "restore=runpy.run_path(sys.argv[1])['Restore']",
+    "for en in (100,128):",
+    "    opts=dict(ortuk=[[0,0,.3,.3]],danisiq=[],yazilar=[[.3,0,.2,.3],[0,.3,.3,.2]])",
+    "    _, mask=restore(en,en,opts).entry(np.zeros((en,en,3),np.uint8),0)",
+    "    k=int(.3*en)",
+    "    assert not mask[:k,k].any() and not mask[k,:k].any()",
+    "    assert mask[:k,k-1].all() and mask[k-1,:k].all()"
+  ].join("\n");
+  const r=spawnSync("python3",["-c",code,src],{stdio:["ignore","pipe","pipe"],timeout:8000});
+  assert.equal(r.status,0,String(r.stderr));
 });
 
 test("Qorunan iki yazı arasında bütöv piksel yoxdursa, sıfır enli örtük yaradılmır",t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"serhed-"));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
-  const r=MD.render({out:path.join(dir,"out.mp4"),width:100,height:100,title:"Sərhəd",duration:5,
-    ortuk:[[.301,.2,.001,.1]],yazilar:[[.1,.2,.201,.1],[.302,.2,.1,.1]]},()=>assert.fail("FFmpeg çağırılmamalıdır"));
+  const file=path.join(dir,"in.mp4");
+  fs.writeFileSync(file,"sınaq");
+  const r=MD.render({file,out:path.join(dir,"out.mp4"),title:"Sərhəd",
+    ortuk:[[.301,.2,.001,.1]],yazilar:[[.1,.2,.201,.1],[.302,.2,.1,.1]]},cmd=>{
+      assert.equal(cmd,"ffprobe");
+      return {status:0,stdout:JSON.stringify({format:{duration:5},streams:[{codec_type:"video",width:100,height:100}]})};
+    });
   assert.equal(r.ok,false);
   assert.match(r.sebeb,/piksel yoxdur/);
+});
+
+test("Fayl yoxdur, dəyişib, ölçü oxunmur və ya bərpa xətası var — köhnə montaj yolu açılmır", t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"berpa-giris-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,"in.mp4"),out=path.join(dir,"out.mp4");
+  const opts={file,out,title:"Sərhəd",width:1080,height:1920,duration:5,ortuk:[[0,0,.2,.05]]};
+  assert.equal(MD.render(opts,()=>assert.fail("fayl yoxdur")).ok,false);
+  for(const hal of ["xəta","ölçüsüz","müddətsiz","əvəzlə","sil","bərpa"]) {
+    fs.writeFileSync(file,"test");
+    const calls=[];
+    const r=MD.render(opts,cmd=>{
+      calls.push(cmd);
+      if (cmd==="python3" || hal==="xəta") return {status:1};
+      assert.equal(cmd,"ffprobe");
+      if (hal==="sil") fs.unlinkSync(file);
+      if (hal==="əvəzlə") fs.writeFileSync(file,"başqa test");
+      return {status:0,stdout:JSON.stringify({format:{duration:hal==="müddətsiz"?0:5},
+        streams:[{codec_type:"video",width:hal==="ölçüsüz"?0:1080,height:1920}]})};
+    });
+    assert.equal(r.ok,false,hal);
+    assert.deepEqual(calls,hal==="bərpa"?["ffprobe","python3"]:["ffprobe"]);
+    assert.equal(fs.existsSync(out),false);
+  }
+  // Örtüksüz faylı FFmpeg birbaşa oxuyur. Bu arada əvəz edilsə,
+  // uğurlu FFmpeg statusu belə yoxlanmış mənbəni sübut etmir.
+  const r=MD.render({...opts,ortuk:[]},cmd=>{
+    if (cmd==="ffprobe") return {status:0,stdout:JSON.stringify({format:{duration:5},
+      streams:[{codec_type:"video",width:1080,height:1920}]})};
+    assert.equal(cmd,"ffmpeg");
+    fs.writeFileSync(file,"dəyişib");
+    fs.writeFileSync(out,"nəticə");
+    return {status:0};
+  });
+  assert.equal(r.ok,false);
+  assert.match(r.sebeb,/orijinal video/);
 });

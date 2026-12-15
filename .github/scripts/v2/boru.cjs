@@ -14,6 +14,7 @@ const T = require("./tesdiq.cjs");
 const R = require("./ritm.cjs");
 const Son = require("./son-kadr.cjs");
 const Sahib = require("./sahib.cjs");
+const Hava = require("./hava.cjs");
 const { setir } = require("./log.cjs");
 
 function yerliKanal(x) { return M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab"); }
@@ -68,11 +69,11 @@ function sahibMontaji(o, sec, cues, render, dir) {
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
     const saved = JSON.parse(fs.readFileSync(qeyd,"utf8"));
-    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme};
+    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme,subAlt:saved.subAlt};
   } catch { /* ilk montaj və ya yarımçıq fayl */ }
   const r = render(o);
   if (r.ok) {
-    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme}),{mode:0o600}); }
+    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme,subAlt:r.subAlt}),{mode:0o600}); }
     catch { /* keş qeydi olmasa da son yoxlama məcburidir */ }
   }
   return r;
@@ -133,6 +134,15 @@ async function boru(opts = {}) {
     if (canli && (state.baxildi?.[x.id] > now || T.gozleyen(state,now,x))) continue;
     const ilk = H.gor(state, x.id, now);
     x._derc = Q.ilkVaxt(x, now, ilk, rss);
+    if (Hava.proqnoz(x)) {
+      if (env.HAVA_VIDEO === "0") continue;
+      if (!Number.isFinite(Date.parse(x.publishedAt)) || !Q.tezePenceresinde(now-x._derc)) continue;
+      const gun = Hava.sabah(x);
+      if (Hava.tutulub(state,gun,now)) continue;
+      // Yalnız seçimdə üstünlükdür. Kadr yoxlaması və son mənbə
+      // yoxlaması bitməyincə bu işarə avtomatik dərc icazəsi vermir.
+      x._havaNamized = true;
+    }
     if (!x.sahib && /(?:tamaşasından|filmindən|teletamaşa|kinofilmdən)/iu.test(x.text || x.title)) x.m = "kino";
     let s = "", nov = "";
     if (x.sahib && Q.yeniden(x,state,env)) x._yeniden = Date.parse(env.VIDEO_SAHIB_BASLA);
@@ -169,6 +179,7 @@ async function boru(opts = {}) {
   hesabat.tezeAz = hovuzSir.tezeAz || 0;
   hesabat.kvotaAz = hovuzSir.kvotaAz || 0;
   const sira = MV.sira(Q.siraQur(hovuzSir.list,state,now),state,now,Q.azSayilir);
+  Hava.sirala(sira,state,env,now);
   hovuz.qalan = sira.length;
   hesabat.hovuz = hovuz;
   hesabat.secimMs = Date.now() - basSec;
@@ -213,7 +224,11 @@ async function boru(opts = {}) {
   if (canli && env.VIDEO_V2_MONTAJ === "1") {
     const VB = require("../video-blok.cjs");
     const kinoBlok = ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
-    const namizedler = sahibGozleyir ? sira.filter(x=>x.sahib) : MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
+    // Şəxsi video daima birinci çatdırılır. Onun montajı gedərkən
+    // ayrıca xəbər işçisinin 4 dəqiqəlik pəncərəsi boş keçməsin.
+    const namizedler = sahibGozleyir ? [...sira.filter(x=>x.sahib), ...kecen.filter(Q.azSayilir)] :
+      MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
+    Hava.sirala(namizedler,state,env,now);
     const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok });
     if (!hazir) return hesabat;
     const x = hazir.sec;
@@ -232,7 +247,7 @@ async function boru(opts = {}) {
       (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !R.plan(state,now,env).tesdiqYer)) ||
       VB.blokSebebi(x,blok,now);
     if (red || !fs.existsSync(hazir.out) || require("./qaralama.cjs").iz(hazir.out) !== hazir.iz) {
-      if (x._kataloq) require("./sahne.cjs").yeniden(state,now);
+      if (x._kataloq) require("./sahne.cjs").yeniden(state,now,x.id);
       (state.baxildi ||= {})[x.id] = now + (red ? 300000 : 30000);
       setir(log,"skip",x.id + " — " + (red || "montaj dəyişib"),env);
       return hesabat;
@@ -347,8 +362,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (!sec.sahib && !sec._kataloq) {
     sec.coxMuhum = hokm.coxMuhum;
     sec.yeniFakt = hokm.yeniFakt;
-    if (hokm.hava && Q.azHadise(sec) !== false) sec.m = "hava";
-    sec._az = Q.havadir(sec) || (hokm.azXeber && Q.azHadise(sec) !== false);
+    const yerli = Q.azHadise(sec) !== false;
+    if (hokm.hava && yerli) sec.m = "hava";
+    sec._az = yerli && (hokm.azXeber || hokm.hava);
+    if (Q.havadir(sec) && env.HAVA_VIDEO === "0") return {ok:false,sebeb:"hava videosu bağlıdır"};
+    if (sec._az && Hava.sabah(sec)) sec.proqnoz = Hava.sabah(sec);
   }
   if (!sec.sahib && sec.m === "kino" && (!sec._kataloq || sec._tgSahne) &&
       (!hokm.kino || (sec._tgSahne && require("../video-kino.cjs").normal(hokm.film) !== require("../video-kino.cjs").normal(sec.film))))
@@ -366,7 +384,12 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // tərcüməsini qəbul et. Hər sətir həmin faylın vaxtına sığmalıdır.
   const hazirMetn=info.audio && emr?.tercume;
   const setirler=hazirMetn?.setirler;
-  if (hazirMetn && Array.isArray(setirler) && setirler.length && setirler.length<=100 &&
+  if (sec.kino && !sec.sahib) {
+    opts.merhele?.("nitq");
+    const r = require("./kino-dil.cjs").yoxla(is,{audio:info.audio,env,log,yaz:opts.yaz || A.yaz});
+    if (!r.ok) return r;
+    danisiq = r.danisiq;
+  } else if (hazirMetn && Array.isArray(setirler) && setirler.length && setirler.length<=100 &&
       /^[a-z]{2}$/.test(hazirMetn.dil) && A.lazim({audio:true,dil:hazirMetn.dil,soz:4}) &&
       setirler.every((c,i)=>Number.isFinite(c?.b) && Number.isFinite(c?.s) &&
         c.b>=(i?setirler[i-1].s:0) && c.s>c.b && c.s<=info.duration &&
@@ -378,8 +401,6 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     catch (e) { if (!sec.sahib) return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
     if (danisiq == null && !sec.sahib) return { ok: false, sebeb: "danışıq yazılmadı, xarici nitq ola bilər" };
   }
-  if (sec.kino && !sec.sahib && require("../video-kino.cjs").dilHokmu(danisiq).dil !== "az")
-    return { ok:false, qati:true, sebeb:"səhnədə Azərbaycan dilində danışıq təsdiqlənmədi" };
   if (sec.kino && !sec.sahib) {
     sec.dil = "az";
     if (!R.plan(state,now,env).tesdiqYer) return { ok:false, sebeb:"kino üçün yer yoxdur" };
@@ -419,6 +440,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (sec.tur === "tgfile") sec.text = "";
   if (!title || (!sec.kino && !Q.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
   if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
+  if (!sec.sahib && !sec.kino && sec._az && Q.azHadise({title}) === false)
+    return {ok:false,sebeb:"başlıqdakı ölkə yerli xəbərlə uyğun gəlmir"};
   const tercume = saat() - tTr;
   setir(log, "basliq", `${sec.id} — ${secilmis ? "sahib" : title === hokm.basliq || sec.kino ? "uyğun" : "düzəliş"}: ${title}`, env);
   if (!sec.sahib && require("../video-tekrar.cjs").texnologiya({ ...sec,title })) return {ok:false,sebeb:"texnologiya seçimi bağlıdır"};
@@ -444,6 +467,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     opts.merhele?.("son-kadr");
     let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
+      redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
       menbe:emr && !subs && !trim && !montajOpts.ortuk.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
     if (!sebeb) { Son.qeyd(sec,out); break; }
@@ -453,7 +477,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (kes) fs.rmSync(path.join(dir,"montaj-izi.json"),{force:true});
     if (cehd >= 2 || !Son.duzelt(montajOpts,rend.cevirme,qaliq,cehd)) return {ok:false,sebeb};
     delete montajOpts.ortukSon;
-    setir(log,"render",sec.id+" — mənbə yazısı orijinalda təkrar təmizlənir ("+(cehd+1)+")",env);
+    setir(log,"render",sec.id+" — mənbə nişanı orijinalda təkrar təmizlənir ("+(cehd+1)+")",env);
     opts.merhele?.("ffmpeg");
   }
   const montaj = saat() - tMo;

@@ -99,7 +99,7 @@ test("montaj səsi saxlayır, ikinci səs və diktor yoxdur", () => {
   const args = MD.renderArgs({ file: "in.mp4", out: "out.mp4", font: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", ortuk: [[0.02, 0.02, 0.2, 0.08]] });
   assert.equal(args.filter(a => a === "-i").length, 1);
   assert.ok(args.includes("0:a:0?"));
-  assert.match(args.join(" "), /boxblur/);
+  assert.doesNotMatch(args.join(" "), /boxblur|delogo=/);
   assert.match(args.join("\n"), /comment=8ulduz\.az/);
   assert.doesNotMatch(args.join(" "), /apad|anullsrc|sine=/);
 });
@@ -490,9 +490,9 @@ test("eyni hadisənin erkən mənbəsi qalır, 4 dəqiqəlik video köhnədən �
   assert.ok(s.some(x => x.id === "erk"));
 });
 
-test("42 telegram kanalı, 15 instagram və Reportaj paralel soruşulur", async () => {
-  assert.equal(M.telegramKanallar(root).length, 42);
-  assert.equal(M.instagramKanallar(root).length, 15);
+test("42 aktiv Telegram kanalı, 15 aktiv Instagram hesabı və Reportaj paralel soruşulur", async () => {
+  assert.equal(M.telegramKanallar(root).filter(m=>m.aktiv!==false).length, 42);
+  assert.equal(M.instagramKanallar(root).filter(m=>m.aktiv!==false).length, 15);
   assert.ok(M.xIstiler(root).some(h => h.a === "Reportaj_biz"));
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {
@@ -505,8 +505,9 @@ test("42 telegram kanalı, 15 instagram və Reportaj paralel soruşulur", async 
   assert.ok(Date.now() - t0 < 2000, Date.now() - t0);
   const tg = urls.filter(u => u.startsWith("https://t.me/s/"));
   assert.equal(new Set(tg).size, 42);
+  assert.ok(tg.includes("https://t.me/s/TrendNewsAgency"));
   assert.ok(urls.some(u => u.includes("/Reportaj_biz")));
-  assert.equal(urls.filter(u => u.includes("graph.facebook.com")).length >= 15, true);
+  assert.equal(urls.filter(u => u.includes("graph.facebook.com")).length, 15);
 });
 
 test("istifadəçi adı eyni olanda Telegram videosu qalır", async () => {
@@ -706,7 +707,8 @@ test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
   assert.equal(Q.azHadise({ title: "Paşinyan Mayamidə velosiped sürür", text: "ABŞ" }), false);
   assert.equal(Q.azHadise({ title: "Alman siyasətçi İsrailin hökumətinə çağırıb", text: "" }), false);
   assert.equal(Q.avtomatik({ title: "Praqada qəza", text: "", sahib: true }), true);
-  assert.equal(Q.avtomatik({ title: "İstanbulda yağış", text: "", m: "hava" }), true);
+  assert.equal(Q.avtomatik({ title: "İstanbulda yağış", text: "", m: "hava" }), false);
+  assert.equal(Q.avtomatik({ title: "Bakıda yağış", text: "", m: "hava" }), true);
   assert.equal(Q.avtomatik({ title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "" }), false);
   assert.equal(Q.havaKohne({ m: "hava", publishedAt: "2026-12-13T10:00:00Z" }, Date.parse("2026-12-14T08:00:00Z")), "hava köhnə gündür");
   assert.equal(Q.havaKohne({ m: "hava", publishedAt: "2026-12-14T06:00:00Z" }, Date.parse("2026-12-14T08:00:00Z")), "");

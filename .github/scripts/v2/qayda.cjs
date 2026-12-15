@@ -107,6 +107,25 @@ function ferqliHadise(a,b) {
   const x = basliqMetni(a), y = basliqMetni(b);
   const n = nomreler(x), m = nomreler(y);
   if (n && m && reqemler(n) !== reqemler(m)) return true;
+  // Eyni şəhərdə iki ayrı ünvan ola bilər. «Həmin küçə», kəsişmə və
+  // bir neçə yoldan bəhs edən başlıqdan tək ünvan çıxarma.
+  const unvan = t => {
+    if (/kəsişmə|qovşağ|qovşaq/u.test(t)) return "";
+    const yollar = t.match(/(?:^| )(?:küçə|prospekt|şosse)\p{L}*/gu);
+    if (yollar?.length !== 1) return "";
+    return t.match(/(?:^| )(azadlıq|xətai|nizami|füzuli|nəsimi|təbriz|neftçilər|inşaatçılar|babək|xocalı|moskva|tbilisi|zığ|28 may|20 yanvar|vurğun|cavid|qarayev|zərdabi|əliyev) (?:küçəsi|prospekti|şossesi)\p{L}*(?: |$)/u)?.[1] || "";
+  };
+  const u = unvan(x), v = unvan(y);
+  if (u && v && u !== v) return true;
+  // Eyni şəxslərin qatıldığı ayrı mərasimlər. Təkcə «görüş» və ya
+  // «səfər» kimi ümumi sözlər, yaxud birgə icmal fərq sübutu deyil.
+  const merasim = t => {
+    const yemek = /(?:^| )rəsmi (?:şam|nahar) yeməyi\p{L}*(?: |$)/u.test(t);
+    const ziyaret = /(?:^| )(?:məzar|qəbr|şəhidlər xiyaban)\p{L}* ziyarət(?: |$)/u.test(t);
+    return yemek === ziyaret ? "" : yemek ? "yemək" : "ziyarət";
+  };
+  const ilk = merasim(x), son = merasim(y);
+  if (ilk && son && ilk !== son) return true;
   const A = yerler(x), B = yerler(y);
   return A.length > 0 && B.length > 0 && !A.some(w => B.includes(w));
 }
@@ -303,13 +322,25 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
   } else if (x?.ikinci || x?.evvelkiBasliq) return "eyni hadisə üçün əvvəlki xəbər təsdiqlənmədi";
   return x ? MV.limit(x,state,now) : "";
 }
-function kinoYeri(state, now) {
+// Eyni filmin adı kataloqda və televiziya arxivində iki cür yazılır.
+function kinoAcar(ad) {
+  const acar = basliqMetni(String(ad || "").toLocaleLowerCase("az").replace(/\((?:film|kinofilm)[^)]*\)/gu," "));
+  return acar === "qaynana" ? "qayınana" : acar;
+}
+function kinoYeri(state, now, film, gun = 3) {
   if (state.posted?.some(p => p.kino && p.pay !== "sahib" && p.proses && now/1000 - p.t < 900)) return "kino göndərilir";
   const day = baku(now).day;
   const bu = (state.kino || []).filter(k => baku(k.t * 1000).day === day).sort((a, b) => b.t - a.t);
   if (bu.length >= KINO_GUN) return `kino: bu gün ${bu.length} klip var (hədd ${KINO_GUN})`;
   const son = Math.max(0,...(state.kino || []).map(k=>k.t));
   if (son && now / 1000 - son < KINO_ARA_S) return `kino: sonuncu ${Math.round((now / 1000 - son) / 60)} dəq əvvəl (ara 6 saat)`;
+  // Montajdan sonra uzaq qəbzlər dəyişə bilər. Başqa mənbənin
+  // eyni əsərini son rezerv zamanı da yoxla.
+  if (film) {
+    const ad = kinoAcar(film);
+    if (ad && state.kino?.some(k => kinoAcar(k.film) === ad && now/1000 - k.t < gun*86400))
+      return `kino: eyni əsər son ${gun} gündə verilib`;
+  }
   return "";
 }
 function kinoBasliq(film) {
@@ -368,7 +399,7 @@ function avtomatik(x) {
 }
 function azSayilir(x) {
   if (!x || x.sahib || x.kino || x._az === false || x.m === "kino" || x.m === "tamaşa" || x.m === "maraqli") return false;
-  if (havadir(x)) return true;
+  if (havadir(x)) return azHadise(x) !== false;
   if (!xeberdir(x) && x.nov !== "ig") return false;
   return azHadise(x) !== false && (x._az === true || azHadise(x) === true);
 }
@@ -434,6 +465,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
+  kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,

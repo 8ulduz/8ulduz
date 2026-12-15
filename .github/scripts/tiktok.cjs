@@ -306,7 +306,7 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const secrets = new Set([env.TIKTOK_CLIENT_SECRET, env.TIKTOK_CLIENT_KEY, env.TIKTOK_REFRESH_TOKEN].filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
@@ -341,7 +341,13 @@ async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.
       || (env.GUNLUK_PLAN !== "1" && ["dunya", "x", "hesab"].includes(m.kind) && !m.qaynar && !m.sahib && !m.sinaq && !opt.el && env.TIKTOK_DUSTUR !== "0" ? "düstur: TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir (TIKTOK_DUSTUR=0 söndürür)" : "");
     if (why) { res.skipped.push([id, why]); ctx.log(`tiktok: ötürülür (${why}) — ${name}`); continue; }
     const h = "h:" + sha(buf), t = titleKey(m.title);
-    if (!prev && (posted[h] || (!m.sinaq && posted[t] && !(v2Icaze && m.sahib && m.sahibBot && m.title === "Sahibin göndərdiyi video")))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
+    // İstisna yalnız yerli başlıq və fayl izinə aiddir. Əmrin öz ID-si
+    // yuxarıda, həqiqi hesabın siyahısı dərcdən əvvəl ayrıca yoxlanır.
+    const emr = v2Icaze && id.startsWith("berpa-");
+    const berpa = emr && /^berpa-[a-f0-9]{32}$/.test(id) && opt.mode === "inbox" &&
+      m.sahib && m.sahibBot && !m.sinaq && v2Berpa?.(v) === true;
+    if (emr && !berpa) { ctx.log("tiktok: yenidən paylaşma əmri təsdiqlənmədi"); continue; }
+    if (!prev && !berpa && (posted[h] || (!m.sinaq && posted[t] && !(v2Icaze && m.sahib && m.sahibBot && m.title === "Sahibin göndərdiyi video")))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
     const secim = !v2Icaze && env.VIDEO_TESDIQ ? { ...m, sahibBot: 1 } : m;
     list.push({ id, m: secim, buf, at, h, t, name });
   }
@@ -530,6 +536,14 @@ async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.
   if (init.code !== "ok" || !init.data.publish_id || !init.data.upload_url) { stop(init.code === "ok" ? { ...init, code: "cavab_natamam" } : init); return res; }
   ctx.mask(init.data.upload_url);   // yükləmə ünvanı açar kimidir (youtube.cjs sessiya ünvanı kimi)
   const entry = posted[v.id] = { t: sec, ...(gunPlan ? (v.m.sinaq ? { sinaq: true } : { pay: gunPlan.nov(v.m) }) : {}), s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
+  // Uğursuz ikinci yükləmə əvvəlki uğurlu videonun izlərini silməsin.
+  const evvelkiIzler = [[v.h,posted[v.h]], [v.t,posted[v.t]]];
+  const izleriQaytar = () => {
+    for (const [k,iz] of evvelkiIzler) {
+      if (iz) posted[k] = iz;
+      else delete posted[k];
+    }
+  };
   posted[v.h] = posted[v.t] = { t: sec };
   state.last = sec;
   entry.run = VSN.isOf(env);
@@ -555,7 +569,7 @@ async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.
     }
     entry.s = "upload_failed";
     // Fayl TikTok-a tam çatmadı: post yaranmayıb, eyni video növbəti dəfə (bir dəfə) yenə göndərilə bilər.
-    delete posted[v.h]; delete posted[v.t];
+    izleriQaytar();
     ctx.log(`tiktok: fayl yüklənmədi (${hide(e)}) — ${v.name}`);
     res.failed.push([v.id, "upload"]);
     return res;
@@ -566,7 +580,7 @@ async function run({ videos = [], v2Icaze = null, env = process.env, now = Date.
   if (String(st).startsWith("FAILED")) {
     const reason = String(st).slice(7);
     if (/^spam_risk_too_many_posts$/.test(reason)) state.pause = sec + PAUSE_H * 3600;
-    if (RETRY.has(reason) && entry.a < 2) { delete posted[v.h]; delete posted[v.t]; }
+    if (RETRY.has(reason) && entry.a < 2) izleriQaytar();
     res.failed.push([v.id, reason]);
   } else if (st !== "PUBLISH_COMPLETE" && st !== INBOX_WAIT) {
     ctx.log("::warning::tiktok: göndəriş hələ təsdiqlənməyib — " + entry.p);

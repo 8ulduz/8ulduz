@@ -20,18 +20,16 @@ const ortuk = [
   {tip:"kanal_adi", qutu:[0,.955,1,.015]}
 ];
 
-test("Mərkəzi su nişanı, mənbə başlığı, loqo və xırda ünvan lentinin hamısı silinir", () => {
+test("Yalnız loqo, su nişanı və kanal adı silinir, köhnə başlıq və xəbər zolağı qalır", () => {
   const yazilar = [[.1,.41,.8,.07]];
   const r = Y.tehlukesizlikOxu({ortuk, yazilar});
   assert.equal(r.ortukXeta,"");
-  assert.deepEqual(r.ortuk, ortuk.map(o => o.qutu));
-  assert.deepEqual(r.yazilar, yazilar);
+  assert.deepEqual(r.ortuk, [ortuk[0].qutu,ortuk[1].qutu,ortuk[4].qutu]);
+  assert.deepEqual(r.yazilar, [...yazilar,ortuk[2].qutu,ortuk[3].qutu]);
   const args = MD.renderArgs({file:"in",out:"out",width:1920,height:1080,ortuk:r.ortuk,yazilar});
   const fc = args[args.indexOf("-filter_complex")+1];
-  const evvel = fc.split("split[fg][bg]")[0];
-  assert.match(evvel,/delogo=/);
-  assert.equal(evvel.match(/drawbox=[^,]+@1:t=fill/g).length,4);
-  assert.match(evvel,/drawbox=x=0:y=1022:w=1920:h=\d+/);
+  assert.doesNotMatch(fc,/delogo=|drawbox=|boxblur=\d+:cr=/);
+  assert.match(fc,/^\[0:v\]split/);
   assert.ok(fc.includes("split[fg][bg]"));
 });
 
@@ -67,16 +65,16 @@ test("Telefonun döndürülmüş kadrı düzgün ölçülür, ilk və son anlar 
 });
 
 const ffmpegVar = ["ffmpeg","ffprobe"].every(cmd => spawnSync(cmd,["-version"]).status === 0);
-test("FFmpeg mənbənin beş yazısını gizlədir, qorunan danışıq yazısını və səsi saxlayır", {skip:!ffmpegVar}, t => {
+test("FFmpeg yalnız loqonu, su nişanını və kanalı təmizləyir, başlıq, altyazı və səs qalır", {skip:!ffmpegVar}, t => {
   const dir = qovluq(t), file = path.join(dir,"in.mp4"), out = path.join(dir,"out.mp4");
   const ffmpeg = args => {
     const r = spawnSync("ffmpeg",["-nostdin","-v","error",...args],{timeout:30000});
     assert.equal(r.status,0,String(r.stderr || r.error));
     return r.stdout;
   };
-  // Ağ sınaq nişanları: beş örtük sahəsi və onların arasındakı qorunan altyazı.
-  const yazilar = [[.1,.41,.8,.07]];
-  const saheler = [...ortuk.map(o => o.qutu), ...yazilar];
+  const nisan = [[0,0,.2,.08],[.26,.5,.52,.065],[0,.955,1,.015]];
+  const yazilar = [[.12,.22,.76,.07],[.1,.34,.8,.05]], danisiq = [[.1,.41,.8,.07]];
+  const saheler = [...nisan,...yazilar,...danisiq];
   const merkez = ([x,y,w,h]) => [Math.round((x+w/2)*270), Math.round((y+h/2)*480)];
   const nisanlar = saheler.map(q => {
     const [x,y] = merkez(q);
@@ -84,7 +82,7 @@ test("FFmpeg mənbənin beş yazısını gizlədir, qorunan danışıq yazısın
   });
   ffmpeg(["-f","lavfi","-i","color=c=0x556677:size=270x480:r=15:d=0.6,"+nisanlar.join(","),
     "-f","lavfi","-i","sine=d=0.6","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",file]);
-  const r = MD.render({file,out,ortuk:ortuk.map(o => o.qutu),yazilar,title:"Bakıda yeni körpünün açılışı keçirildi"});
+  const r = MD.render({file,out,ortuk:nisan,yazilar,danisiq,title:"Bakıda yeni körpünün açılışı keçirildi"});
   assert.equal(r.ok,true,r.sebeb);
   const probe = MD.probe(out);
   assert.equal(probe.audio,true);
@@ -95,7 +93,7 @@ test("FFmpeg mənbənin beş yazısını gizlədir, qorunan danışıq yazısın
   for (const [i,q] of saheler.entries()) {
     const [x,y] = merkez(q), idx = y*270+x;
     assert.ok(once[idx] > 200);
-    if (i === ortuk.length) assert.ok(sonra[idx] > 200);
+    if (i >= nisan.length) assert.ok(sonra[idx] > 200);
     else assert.ok(sonra[idx] < 130, "sahə "+i+" parlaqlıq "+sonra[idx]);
   }
 });
@@ -136,8 +134,8 @@ test("Gemini box_2d yuxarı, sol, aşağı, sağ sərhədlərini hər iki siyah�
     yazilar:[{box_2d:[710,125,799,887]}]
   });
   assert.equal(r.ortukXeta,"");
-  assert.deepEqual(r.ortuk,[[.8,.02,.18,.09],[0,.91,1,.09]]);
-  assert.deepEqual(r.yazilar,[[.125,.71,.762,.089]]);
+  assert.deepEqual(r.ortuk,[[.8,.02,.18,.09]]);
+  assert.deepEqual(r.yazilar,[[.125,.71,.762,.089],[0,.91,1,.09]]);
 });
 
 test("box_2d və köhnə qutu kəsişəndə altyazı qorunur, naməlum nişan silinmir", () => {
@@ -162,5 +160,5 @@ test("səhv, qarışıq və adsız koordinatlar box_2d kimi təxmin edilmir", ()
   const qutu=[20,800,110,980];
   for (const e of [qutu,{tip:"loqo",qutu},{tip:"loqo",qutu:[0,0,.2,.1],box_2d:qutu}])
     assert.match(Y.tehlukesizlikOxu({ortuk:[e]}).ortukXeta,/yararsız/);
-  assert.match(Y.tehlukesizlikOxu({ortuk:[{tip:"basliq",box_2d:[0,0,800,950]}]}).ortukXeta,/çoxunu/);
+  assert.match(Y.tehlukesizlikOxu({ortuk:[{tip:"loqo",box_2d:[0,0,800,950]}]}).ortukXeta,/çoxunu/);
 });

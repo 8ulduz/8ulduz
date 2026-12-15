@@ -53,6 +53,7 @@ function qeydPost(state, x, now, nets) {
   const varOlan = (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
+  if (x.proqnoz && Q.azSayilir(x)) xususiyyet.proqnoz = x.proqnoz;
   if (R.fbSehife(x)) xususiyyet.fbSehife = true;
   if (x._berpa) {
     xususiyyet.berpaAsli=x._ilkinId;
@@ -70,14 +71,17 @@ function qeydPost(state, x, now, nets) {
     state.posted.push({ id, t, ...xususiyyet, kino: Boolean(x.kino), proses: !nets?.length && Boolean(x._rezerv), ...(x._rezerv ? {hedefler:x._rezerv} : {}), pay: R.payOf(x), title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
   }
   if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
-  if (nets?.length) kinoQebzi(state,x,now);
+  if (nets?.length) kinoQebzi(state,x,now,nets);
   burax(state, x.id);
   temize(state, now);
 }
-function kinoQebzi(state,x,now) {
+function kinoQebzi(state,x,now,nets) {
   const id = String(x.id);
   if (!x.kino || x.sahib || state.kino.some(p => p.id === id)) return;
-  state.kino.push({id,t:Math.floor(now/1000),film:String(x.film || x.title || "").slice(0,120)});
+  // TikTok qaralaması ictimai dərc sayılmır. Fasilə ilk dərc qəbzindən başlayır.
+  if (!nets.some(n => ["facebook","instagram","youtube"].includes(n))) return;
+  state.kino.push({id,t:Math.floor(now/1000),film:String(x.film || x.title || "").slice(0,120),
+    ...(typeof x.tamasa === "boolean" ? {tamasa:x.tamasa} : {})});
 }
 function qeydOnceden(state, x, now) {
   qeydPost(state, x, now, []);
@@ -95,6 +99,7 @@ function birlesdir(local, remote) {
       for (const [net, t] of Object.entries(p.cehdVaxt || {})) cehdVaxt[net] = Math.max(cehdVaxt[net] || 0,t);
       const cehd = Math.max(old.sahibCehd || 0, p.sahibCehd || 0);
       if (p.bitdi > (old.bitdi || 0)) Object.assign(old, p);
+      if (p.proqnoz) old.proqnoz ||= p.proqnoz;
       if (cehd) old.sahibCehd = cehd;
       if (Object.keys(vaxt).length) old.vaxt = vaxt;
       if (Object.keys(cehdVaxt).length) old.cehdVaxt = cehdVaxt;
@@ -105,7 +110,11 @@ function birlesdir(local, remote) {
     local.posted.push(p);
     if (p.hash && !(local.hash || []).includes(String(p.hash))) local.hash.push(String(p.hash));
   }
-  for (const k of remote.kino || []) if (!local.kino.some(p => p.id === k.id)) local.kino.push(k);
+  for (const k of remote.kino || []) {
+    const varOlan = local.kino.find(p => p.id === k.id);
+    if (!varOlan) local.kino.push(k);
+    else if (varOlan.tamasa == null && typeof k.tamasa === "boolean") varOlan.tamasa = k.tamasa;
+  }
   // Köhnə uzaq qeydlər sonda əlavə olunsa da, 80-lik pəncərədən təzə yerli qəbz düşməsin.
   local.posted.sort((a, b) => a.t - b.t);
   local.kino.sort((a, b) => a.t - b.t);
@@ -146,8 +155,8 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
-    ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
+    ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,sahibCehd,proses,hedefler:proses ? hedefler : undefined}));
   return { v: 1, evvel, montaj:state.montaj, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
@@ -250,7 +259,7 @@ function qebz(state, x, env, f) {
     p.nets.push(net);
     p.bitdi = Date.now();
     (p.vaxt ||= {})[net] = p.bitdi;
-    kinoQebzi(state,x,p.bitdi);
+    kinoQebzi(state,x,p.bitdi,[net]);
     if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
 }
@@ -310,8 +319,10 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   if (!yalniz.length) return { ok:false, sebeb:"paylaşım həddi və ya 60/40 bölgüsündə uyğun yer yoxdur" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
+  if (x.proqnoz && !x.sahib && require("./hava.cjs").tutulub(namized,x.proqnoz,now))
+    return {ok:false,sebeb:"sabahın hava proqnozu artıq göndərilib və ya göndərilir"};
   if (x.kino && !x.sahib) {
-    const sebeb = Q.kinoYeri(namized,now);
+    const sebeb = Q.kinoYeri(namized,now,x.film || x.title,require("../video-kino.cjs").options(env).filmGun);
     if (sebeb || !R.kinoYeri(pay,now)) return {ok:false,sebeb:sebeb || "kino üçün Meta növbəsi gözlənilir"};
   }
   const te = Q.tekrar(x, namized, now, {env});

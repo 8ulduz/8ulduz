@@ -153,7 +153,7 @@ test("Cavabsız son xidmət yalnız yoxlanmış təmiz orijinalı, eyni başlı�
   assert.ok(await yoxla());
 });
 
-test("Son yoxlamada aşkarlanan altyazı orijinaldan silinir, təmiz montaj yenidən yoxlanır",async t=>{
+test("Son yoxlamada aşkarlanan kanal nişanı orijinaldan silinir, təmiz montaj yenidən yoxlanır",async t=>{
   const {dir,env,state}=hazir(t), Y=v2("yoxla"), Son=v2("son-kadr");
   const marks=[],files=[];
   let son=0;
@@ -162,11 +162,11 @@ test("Son yoxlamada aşkarlanan altyazı orijinaldan silinir, təmiz montaj yeni
     sorgu:async p=>{
       if (p!==Y.ORTUK_YOXLA) return {red:"ai",ortuk:[],yazilar:[]};
       // Hətta yad=false cavabı ilə yanaşı dolu qalıq siyahısı alınırsa düzəlt.
-      return ++son===1?{yad:false,blok:true,qaliq:[{tip:"danisiq",box_2d:[500,100,515,900]}]}:{yad:false,blok:true,qaliq:[]};
+      return ++son===1?{yad:false,blok:true,qaliq:[{tip:"kanal_adi",box_2d:[500,100,515,900]}]}:{yad:false,blok:true,qaliq:[]};
     },
-    render:({out,file,danisiq})=>{
-      files.push(file);marks.push(danisiq);
-      fs.writeFileSync(out,danisiq.length?"təmiz":"qalıq");
+    render:({out,file,ortuk})=>{
+      files.push(file);marks.push(ortuk);
+      fs.writeFileSync(out,ortuk.length?"təmiz":"qalıq");
       return {ok:true,cevirme:{sx:1080,sy:600,dx:0,dy:720}};
     }};
   const run=()=>B.emal({...owner},{dir,env,state,now,canli:true,log(){},opts,hesabat:{red:[]},VE:require("../.github/scripts/video-eman.cjs")});

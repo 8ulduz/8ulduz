@@ -33,13 +33,13 @@ const canli = (env = process.env) => env.VIDEO_NOVBE !== "0" && env.VIDEO_PAYLAS
 
 // --- GitHub API (ETag: dəyişməyən cavab — 304, kvotadan yemir) -----------------------------------------------------------------
 const etag = new Map();
-async function api(env, f, yol, { method = "GET", body } = {}) {
+async function api(env, f, yol, { method = "GET", body, timeoutMs = 20000 } = {}) {
   const base = `${env.GITHUB_API_URL || "https://api.github.com"}/repos/${env.GITHUB_REPOSITORY || "8ulduz/8ulduz"}`;
   const url = /^https?:/.test(yol) ? yol : `${base}${yol}`, token = env.GH_TOKEN || env.GITHUB_TOKEN || "";
   const h = { accept: "application/vnd.github+json", "user-agent": "8ulduz-video", ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body ? { "content-type": "application/json" } : {}) };
   const e = method === "GET" ? etag.get(url) : null;
   if (e) h["if-none-match"] = e.etag;
-  const r = await f(url, { method, headers: h, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(20000) });
+  const r = await f(url, { method, headers: h, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(timeoutMs) });
   if (r.status === 304 && e) return e.json;
   if (!r.ok) throw new Error(`GitHub API ${r.status} — ${yol.replace(/\?.*/, "")}`);
   if (r.status === 204) return null;
@@ -184,7 +184,7 @@ async function gozle({ env = process.env, fetch: f = globalThis.fetch, log = con
 // seçimin uğurundan asılıdır (sosial-video.yml), «Seçimi saxla» isə yaddaşdakı vəziyyəti yox, əvvəlki faylı saxlayır.
 async function secenDusdu({ env = process.env, fetch: f = globalThis.fetch, secen } = {}) {
   try {
-    const sc = (videoIsi((await api(env, f, `/actions/runs/${secen}/jobs?per_page=30`))?.jobs)?.steps || []).find(s => s.name === ADDIM.sec);
+    const sc = (videoIsi((await api(env, f, `/actions/runs/${secen}/jobs?per_page=30`, { timeoutMs: 2000 }))?.jobs)?.steps || []).find(s => s.name === ADDIM.sec);
     return sc?.status === "completed" && (sc.conclusion === "cancelled" || sc.conclusion === "failure") ? sc.conclusion : "";
   } catch { return ""; }
 }

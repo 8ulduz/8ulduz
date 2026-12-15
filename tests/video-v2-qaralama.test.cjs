@@ -66,10 +66,10 @@ test("şəxsi videoya imzalı təsdiq, növbədə fasilə, sonra yalnız TikTok 
   assert.equal(drafts, 1);
   assert.deepEqual(state.gozle, []);
 });
-test("şifrəli bağlantı, yalnız inbox, yükləmədən əvvəl qeyd, eyni fayl ikinci dəfə getmir", async t => {
-  const { file } = temp(t), now = Date.now(), key = env.TIKTOK_CLIENT_SECRET;
-  let state = { auth: TT.seal({ access: "secret-access", scope: "video.upload", accessUntil: now/1000+12000 }, key), posted: {} };
-  let uploads = 0, opens = 0;
+function inbox(t,scope="video.upload") {
+  const { file,dir } = temp(t), now = Date.now(), key = env.TIKTOK_CLIENT_SECRET;
+  let state = { auth: TT.seal({ access: "secret-access", scope, accessUntil: now/1000+12000 }, key), posted: {} };
+  const say = { uploads:0, opens:0 }, logs=[];
   const json = j => new Response(JSON.stringify(j), {status:200});
   const f = async (url, opt) => {
     if (url.endsWith("?ref=tiktok-veziyyet")) return json({sha:"test", content:Buffer.from(JSON.stringify(V.paket(state,key,"tiktok"))).toString("base64")});
@@ -78,17 +78,87 @@ test("şifrəli bağlantı, yalnız inbox, yükləmədən əvvəl qeyd, eyni fay
       state = V.ac(JSON.parse(Buffer.from(data.content,"base64")),key,"tiktok").state;
       return json({content:{sha:"next"}});
     }
-    if (url.endsWith("/inbox/video/init/")) { opens++; return json({data:{publish_id:"pid",upload_url:"https://upload.example/"}}); }
-    if (url === "https://upload.example/") { assert.equal(state.posted[x.id].p,"pid"); uploads++; return json({}); }
+    if (url.endsWith("/inbox/video/init/")) { say.opens++; return json({data:{publish_id:"pid"+say.opens,upload_url:"https://upload.example/"}}); }
+    if (url === "https://upload.example/") {
+      assert.ok(Object.values(state.posted).some(v=>v.p==="pid"+say.opens && v.s==="init"));
+      say.uploads++;
+      return new Response("{}",{status:say.xeta ? 500 : 200});
+    }
+    if (url.includes("/video/list/")) return json({data:{videos:say.list || []}});
     if (url.endsWith("/status/fetch/")) return json({data:{status:"SEND_TO_USER_INBOX"}});
     throw Error("gözlənilməyən sorğu");
   };
-  const logs = [], deps = { env, fetch:f, now, log: s => logs.push(s) };
+  return {file,dir,now,logs,say,hal:()=>state,deps:{env:{...env},fetch:f,now,log:s=>logs.push(s)}};
+}
+test("şifrəli bağlantı, yalnız inbox, yükləmədən əvvəl qeyd, eyni fayl ikinci dəfə getmir", async t => {
+  const {file,deps,logs,say,hal}=inbox(t);
   assert.equal(await TK.tiktok(file,x,deps),null);
   deps.tesdiq = TK.iz(file);
   assert.equal((await TK.tiktok(file,x,deps))?.net,"tiktok",logs.join("\n"));
   await TK.tiktok(file,x,deps);
-  assert.equal(uploads,1); assert.equal(opens,1);
-  assert.equal(state.posted[x.id].s,"SEND_TO_USER_INBOX");
+  assert.equal(say.uploads,1); assert.equal(say.opens,1);
+  assert.equal(hal().posted[x.id].s,"SEND_TO_USER_INBOX");
   assert.doesNotMatch(logs.join("\n"),/secret-access/);
+});
+
+function emr(file,now,nets=["tiktok"]) {
+  const Y=script("sahib-yeniden");
+  const it={id:"123456789",gelib:new Date(now-1000).toISOString()};
+  it.berpa=Y.hazirla(it,42,nets,env);
+  const y={...x,sahib:true,sahibBot:1,nov:"sahib",id:Y.acar(it,env),_ilkinId:it.id,
+    _berpa:it.berpa,gelib:it.gelib,_sahibImzali:true,_budaq:true};
+  script("v2/son-kadr").qeyd(y,file);
+  return y;
+}
+test("yeni imzalı sahib əmri eyni başlıqlı yeni montajı yalnız bir dəfə qaralamaya verir",async t=>{
+  const {file,deps,now,say,hal}=inbox(t);
+  await TK.tiktok(file,{...x,sahib:true},deps);
+  fs.appendFileSync(file,"ikinci montaj");
+  const y=emr(file,now);
+  for (const z of [{...x,id:"adi",sahib:true},emr(file,now,["instagram"]),
+    {...y,_sahibImzali:false},{...y,id:"berpa-"+"0".repeat(32)},
+    {...y,_berpa:{...y._berpa,imza:"0".repeat(64)}},{...y,temizIz:"köhnə"}])
+    assert.equal(await TK.tiktok(file,z,deps),null);
+  assert.equal(say.opens,1);
+  assert.equal((await TK.tiktok(file,y,deps))?.id,"pid2");
+  assert.equal((await TK.tiktok(file,y,deps))?.id,"pid2");
+  assert.equal(await TK.tiktok(file,{...y,_sahibImzali:false},deps),null);
+  assert.equal(say.uploads,2); assert.equal(say.opens,2);
+  assert.equal(hal().posted[y.id].v,"inbox");
+});
+test("dəqiq SHA-256 ilə verilmiş operator əmri əvvəlki bayt izi üzərindən yalnız həmin faylı keçirir",async t=>{
+  const {file,dir,deps,now,say}=inbox(t);
+  await TK.tiktok(file,{...x,sahib:true},deps);
+  const id="987654321", link="https://x.com/Numune/status/"+id, gelib=new Date(now-1000).toISOString(), hash="a".repeat(64);
+  deps.env.VIDEO_TEHLUKESIZLIK=path.join(dir,"tehlukesizlik.json");
+  fs.writeFileSync(deps.env.VIDEO_TEHLUKESIZLIK,JSON.stringify({sahib:[{id,link,sha256:hash,
+    berpa:{vaxt:gelib,url:x.url,nets:["tiktok"]}}]}));
+  const y={...x,id,link,gelib,hash,nov:"sahib",sahib:true,sahibBot:1,title:"İtaliyada qədim bina söküldü"};
+  const r=script("sahib-yeniden").operator(y,deps.env,false,now);
+  Object.assign(y,{id:r.id,_ilkinId:id,_berpa:r.berpa});
+  script("v2/son-kadr").qeyd(y,file);
+  assert.equal(await TK.tiktok(file,{...y,hash:"b".repeat(64)},deps),null);
+  assert.equal(await TK.tiktok(file,{...y,temizIz:"səhv"},deps),null);
+  assert.equal((await TK.tiktok(file,y,deps))?.id,"pid2");
+  await TK.tiktok(file,y,deps);
+  assert.equal(say.opens,2); assert.equal(say.uploads,2);
+});
+test("imzalı təkrar TikTok-da hazırda görünən eyni postu keçmir",async t=>{
+  const {file,deps,now,say}=inbox(t,"video.upload,video.list");
+  await TK.tiktok(file,{...x,sahib:true},deps);
+  say.list=[{title:x.title,create_time:Math.floor(now/1000)-60}];
+  assert.equal(await TK.tiktok(file,emr(file,now),deps),null);
+  assert.equal(say.opens,1);
+});
+test("ikinci yükləmənin uğursuzluğu əvvəlki başlıq və bayt izlərini silmir",async t=>{
+  const {file,deps,now,say,hal}=inbox(t);
+  await TK.tiktok(file,{...x,sahib:true},deps);
+  const izler=Object.keys(hal().posted).filter(k=>/^[th]:/.test(k));
+  assert.equal(izler.length,2);
+  say.xeta=true;
+  assert.equal(await TK.tiktok(file,emr(file,now),deps),null);
+  for (const iz of izler) assert.ok(hal().posted[iz]);
+  say.xeta=false;
+  await TK.tiktok(file,{...x,id:"adi",sahib:true},deps);
+  assert.equal(say.opens,2);
 });

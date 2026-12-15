@@ -2085,23 +2085,19 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
               log("video: OCR mənbənin yazısını tapdı, kadr bütöv saxlanır");
             }
             if (!r.saxla?.length || gx?.ok || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return gx;
-            const qalan = gx.yad.filter(y => !saxlaKenar(y));
+            const qalan = gx.yad.filter(y => VO.loqodur(y) || !saxlaKenar(y));
             if (qalan.length === gx.yad.length) return gx;
             log(`video: yad örtük — ${gx.yad.length - qalan.length} yazı saxlanan quruluşlu örtüyün içindədir (videonun öz yazısı) — yad sayılmır`);
             return qalan.length ? { ...gx, yad: qalan } : { ok: true, saxla: true };
           };
-          // Sahibin linki: qalan yad yazının qutuları (OCR qutusu → mənbə kadrı) bulanıq yamaq/panel kimi silinənlərə əlavə olunur — klip rədd edilmir
-          // (sahib, 2026-12-08: bpthaber «yetiştirmemi istedi» — «örtmək rədd etməkdən yaxşıdır»; son qapı bunu xeber.json ortuk.ortuldu ilə görür).
-          // Bütün kliplər (sahib, 2026-12-08: əlil arabası 2129566527934370005 — «When a kid at the hardware store…», 65 yad yazı, #764 yalnız
-          // sahibin linkinə baxırdı və qutusuz bir yazı bütün örtməni ləğv edirdi): qalan yad yazılardan qutusu bilinənlər örtülür; qutusuzlar
-          // üçün örtülmür — onlar qalırsa son qapı qərar verir.
+          // Qalıq nişanın yerini orijinal kadrda bərpa üçün yadda saxla.
           const ortYad = gx => {
             if (env.SAHIB_ORT === "0" || !/^yad örtük qalıb/.test(gx?.gecmir || "") || !gx.yad?.length) return null;
             const ham = gx.yad.map(y => { try { return y.qutu || VO.menbeQutu(y.box, planOf(y.t)); } catch { return null; } });
             const qs = ham.filter(Boolean), yadQ = gx.yad.filter((y, i) => ham[i]);
             if (!qs.length) return { redd: "yazıların yeri bilinmir (qutu yoxdur)" };
             gx = { ...gx, yad: yadQ };
-            const ek = qs.map((q, i) => ({ ...q, tip: VO.loqodur(yadQ[i]) ? "loqo" : "yazi", yazi: String(yadQ[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler ?? [], { uzOrt });
+            const ek = qs.map((q, i) => ({ ...q, tip: yadQ[i].tip || "yazi", yazi: String(yadQ[i].metn || "").slice(0, 60) })), sl = VO.qerar([...r.sil, ...ek], r.uzler ?? [], { uzOrt });
             if (sl.redd) return { redd: sl.redd };
             r.sil = sl.sil; j.ortuk = { ...j.ortuk, sil: sl.sil, ortuldu: ek.map(q => q.yazi) }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
             return { ek };
@@ -2110,7 +2106,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           // Örtmək və ya kəsmək (koordinator, 2026-12-01; sahib: yad yazı «ört və ya sil»): statik yazı silinəcəklərə əlavə olunur, keçici
           // kart klipdən kəsilib çıxarılır (video-ortuk.cjs duzelt), sonra yoxlama bir də. Alınmasa klip əvvəlki kimi götürülmür.
           // Tapmanın keçici örtükləri (video-ortuk.cjs tap kecici — yalnız 1–2 kadrda) də buradan kəsilir.
-          const kecYad = (r.kecici || []).filter(b => !VO.danisiqdir(b) && !VO.saxlaIcinde(b, j.ortuk.danisiq)).map(b => ({ metn: b.yazi || b.tip, t: b.t, qutu: { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 } }));
+          const kecYad = (r.kecici || []).filter(VO.loqodur).map(b => ({ tip:b.tip, metn: b.yazi || b.tip, t: b.t, qutu: { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 } }));
           const yadlar = [...(!g.ok && /^yad örtük qalıb/.test(g.gecmir || "") && g.yad?.length ? g.yad : []), ...kecYad];
           let duzeldi = false;
           if (yadlar.length && env.VIDEO_DUZELT !== "0") {
@@ -2174,7 +2170,7 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
           }
           // Keçici örtük kəsilmədisə əvvəlki qayda: qutusu klip boyu təmizlənir və yoxlama bir də (kart qalmasın).
           if (kecYad.length && !duzeldi) {
-            const k = VO.qerar([...r.qutular, ...r.kecici.filter(b => !VO.saxlaIcinde(b, j.ortuk.danisiq))], r.uzler || [], { uzOrt });
+            const k = VO.qerar([...r.qutular, ...r.kecici.filter(VO.loqodur)], r.uzler || [], { uzOrt });
             if (k.redd) g = { gecmir: `yad örtük qalıb: keçici örtük kəsilmədi, klip boyu təmizlənə də bilmir — ${k.redd}` };
             else {
               r.sil = k.sil; j.ortuk = { ...j.ortuk, sil: k.sil }; fs.writeFileSync(xf, JSON.stringify(j, null, 1));
@@ -3371,7 +3367,10 @@ async function main() {
     // Facebook açarı (video-qoruyucu.cjs fbAcar): ölübsə seçim yoxdur — Gemini sərf olunmur, namizəd «getdi» sayılıb itmir. novbe=pozuldu:
     // «Seçimi saxla» bu işin dəyişməmiş vəziyyətini yazmır. Limit və şəbəkə xətası açarın ölümü deyil — seçim davam edir.
     if (canli) {
-      const fb = await VQR.fbAcar(process.env);
+      // Seçimin 10 saniyəsi içində əvvəlki işin vəziyyətini də yoxlamaq lazımdır.
+      const fb = await VQR.fbAcar(process.env, (url, init = {}) => globalThis.fetch(url, {
+        ...init, signal: AbortSignal.any([init.signal, AbortSignal.timeout(2000)].filter(Boolean))
+      }));
       if (fb.hal === "olu") { clearTimeout(secDivar); console.log(`::error::video: ${fb.sebeb} — seçim dayandırıldı (Gemini sərf olunmur, namizəd itmir); açar yenilənəndə özü davam edir`); output("fb", "olu"); output("novbe", "pozuldu"); return; }
       if (fb.hal === "limit" || fb.hal === "bilinmir") console.log(`video: ${fb.sebeb} — seçim davam edir`);
     }

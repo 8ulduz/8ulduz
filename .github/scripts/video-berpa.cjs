@@ -1,0 +1,27 @@
+"use strict";
+// Mənbənin öz ölçüsündə işləyir. Aralıq fayl montaj qovluğundan çıxmır.
+const fs=require("node:fs"), path=require("node:path"), os=require("node:os");
+const {spawnSync}=require("node:child_process");
+function berpa({file,ortuk=[],danisiq=[],yazilar=[],ortukSon,dir,trim},run=spawnSync) {
+  if (Array.isArray(ortuk) && !ortuk.length) return {ok:true,file,temizle(){}};
+  const qutu=b=>Array.isArray(b) && b.length===4 && b.every(v=>Number.isFinite(v)&&v>=0) &&
+    b[2]>0 && b[3]>0 && b[0]+b[2]<=1.000001 && b[1]+b[3]<=1.000001;
+  const xeta={ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};
+  if (![ortuk,danisiq,yazilar].every(a=>Array.isArray(a)&&a.every(qutu)) ||
+      ortuk.some(b=>b[2]*b[3]>.5) ||
+      !file || !fs.existsSync(file)) return xeta;
+  const tmp=fs.mkdtempSync(path.join(dir||os.tmpdir(),"berpa-"));
+  const temizle=()=>fs.rmSync(tmp,{recursive:true,force:true});
+  const out=path.join(tmp,"video.mkv");
+  try {
+    const r=run("python3",[path.join(__dirname,"video-berpa.py"),path.resolve(file),path.resolve(out)],
+      {input:JSON.stringify({ortuk,yazilar:[...yazilar,...danisiq],ortukSon,trim}),encoding:"utf8",timeout:135000,killSignal:"SIGKILL"});
+    if (r.status===0 && fs.statSync(out).size>0 && /^OK [1-9]\d*/.test(r.stdout||""))
+      return {ok:true,file:out,temizle};
+    if (/cv2|numpy/.test(r.stderr||"")) xeta.sebeb="kadr bərpa modulu qurulmadı";
+    if (r.error?.code==="ETIMEDOUT") xeta.sebeb="kadr bərpası vaxtında bitmədi";
+  } catch { /* yarımçıq nüsxə istifadəyə getməz */ }
+  temizle();
+  return xeta;
+}
+module.exports={berpa};

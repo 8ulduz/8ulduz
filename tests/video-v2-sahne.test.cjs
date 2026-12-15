@@ -344,6 +344,33 @@ test("kataloq klipi montajda və ya son fayl yoxlamasında rədd ediləndə növ
   });
   assert.equal(h.secildi,"tg-kulis_az/17629");
   assert.deepEqual(h.post,[]);
-  assert.equal(state.kinoSonra,vaxt+6*60e3);
+  assert.equal(state.kinoSonra,vaxt+3*60e3,"başqa əsər əvvəlkinin fasiləsini daşımır");
   assert.equal(state.kino.length,0);
+});
+
+test("23:00-dan sonra dolu onluq arxiv axtarışını saxlamır, paylaşım isə öz yerini gözləyir",t=>{
+  const S = require("../.github/scripts/v2/sahne.cjs"), dir=qovluq(t), state=H.bos();
+  const vaxt=now+14.25*3600e3;
+  const nets=["facebook","instagram","youtube","tiktok"];
+  state.posted=Array.from({length:4},(_,i)=>({id:"d"+i,nets,t:vaxt/1000-6000+i,pay:"diger"}));
+  state.kino=[{id:"k1",film:"Ulduz",t:vaxt/1000-7*3600}];
+  const job=new EventEmitter();
+  job.send=()=>{};
+  let say=0;
+  t.mock.method(require("node:child_process"),"fork",(_f,args)=>{
+    say++; assert.equal(args[1],"sec"); return job;
+  });
+  const axtar=()=>S.namized(state,vaxt,dir,env,()=>{});
+  assert.equal(axtar(),null);
+  assert.equal(say,1);
+  const x={id:"k2",film:"Metronpaj",_kataloq:"iz"};
+  fs.mkdirSync(path.join(dir,"sahne"),{recursive:true});
+  fs.writeFileSync(path.join(dir,"sahne",require("../.github/scripts/video-menbe.cjs").FAYL),"clip");
+  job.emit("message",x);job.emit("exit",0);
+  t.after(()=>S.goturuldu(x));
+  assert.equal(axtar(),null);
+  for(let i=0;i<6;i++) state.posted.push({id:"az"+i,nets,t:vaxt/1000-5500+i,pay:"az"});
+  assert.deepEqual(axtar(),x);
+  assert.equal(say,1);
+  assert.equal(state.kino.length,1);
 });

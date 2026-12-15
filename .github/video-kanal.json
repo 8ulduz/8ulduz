@@ -4,6 +4,7 @@
   "muxalifet": ["azadliq", "radioazadliq", "rferl", "svoboda", "meydan", "abzas", "toplum", "mikroskop", "turan", "musavat", "occrp", "eurasianet", "jamnews"],
   "muxalifet_adlar": ["meydan tv", "meydan.tv", "azadlıq radiosu", "radio azadlıq", "azadliq radiosu", "radio azadliq", "radio free europe", "rfe/rl", "abzas media", "abzas.org", "toplum tv", "toplum.tv", "mikroskop media", "turan informasiya agentliyi", "turan.az", "musavat.com", "azadliq.info", "occrp", "eurasianet", "jam-news", "jamnews"],
   "telegram": [
+    {"ad":"Trend","kanal":"TrendNewsAgency","yoxlama":"2026-12-15 trend.az → t.me/TrendNewsAgency, başlıq Trend News Agency, təsvir Trend, 4 video faylı oxundu"},
     {"ad":"Oxu.az","kanal":"oxuaze","yoxlama":"oxu.az → t.me/oxuaze; başlıq «Oxu.Az» (təsdiqli), təsvir: «Oxu.Az xəbər saytı»"},
     {"ad":"Report","kanal":"reportnewsaz","yoxlama":"report.az → t.me/reportnewsaz; təsvir: «website: https://report.az»"},
     {"ad":"APA","kanal":"apa_az","yoxlama":"apa.az → t.me/apa_az; başlıq «APA» (təsdiqli), təsvir: «Website: https://apa.az»"},
@@ -61,6 +62,10 @@
     {"ad":"Patrul.az","hesab":"patrul.az","fayl":true,"yoxlama":"sahib 2026-11-27 («Yenə əlavə et»); patrulaz.az → instagram.com/patrul.az; Business Discovery 2026-11-27: 15 Reels-in 13-də fayl"},
     {"ad":"Maraqli.tv","hesab":"maraqli.tv","fayl":true,"yoxlama":"sahib 2026-11-27 («Yenə əlavə et»); saytı yoxdur; Business Discovery 2026-11-27: 5 Reels-in 5-də fayl"},
     {"ad":"Baku.es","hesab":"baku.es","fayl":true,"yoxlama":"sahib 2026-11-27 («Yenə əlavə et»); saytı yoxdur; Business Discovery 2026-11-27: 1 Reels-in 1-də fayl"},
+    {"ad":"AZƏRTAC","hesab":"azertac","fayl":null,"yoxlama":"2026-12-15 azertag.az → instagram.com/azertac, fayl yoxlanmayıb"},
+    {"ad":"Xezerxeber","hesab":"xezerxeberofficial","fayl":null,"yoxlama":"2026-12-15 xezerxeber.az → instagram.com/xezerxeberofficial, fayl yoxlanmayıb"},
+    {"ad":"Naxçıvan TV","hesab":"naxcivantv.az","fayl":null,"yoxlama":"2026-12-15 ntv.az → instagram.com/naxcivantv.az, fayl yoxlanmayıb"},
+    {"ad":"Konkret.az","hesab":"konkret.az","fayl":null,"yoxlama":"2026-12-15 konkret.az → instagram.com/konkret.az, fayl yoxlanmayıb"},
     {"ad":"Report","hesab":"report.az","fayl":false,"aktiv":false,"yoxlama":"report.az → instagram.com/report.az; Business Discovery: 3 Reels-in heç birində fayl yoxdur (yükləmə bağlıdır)"},
     {"ad":"Baku TV","hesab":"baku.tv","fayl":false,"aktiv":false,"yoxlama":"baku.tv → instagram.com/baku.tv; Business Discovery: 9 Reels-in heç birində fayl yoxdur (yükləmə bağlıdır)"}
   ]

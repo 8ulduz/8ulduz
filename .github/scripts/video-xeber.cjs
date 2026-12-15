@@ -1338,29 +1338,58 @@ async function bloklaMontaj(p, yig, oxu) {
   await yig();
   if (!oxu) return;
   let r = await oxu();
-  const { menbeYazisi, loqodur } = require("./video-axin.cjs");
-  const yad = (r?.yad || []).filter(b => (menbeYazisi(b) || loqodur(b)) &&
+  const { loqodur } = require("./video-axin.cjs");
+  const yad = (r?.yad || []).filter(b => loqodur(b) &&
     Array.isArray(b.box) && b.box.length === 4 && b.box.every(v => Number.isFinite(v) && v >= 0 && v <= 1000) &&
     b.box[0] < b.box[2] && b.box[1] < b.box[3]);
-  if (yad.length && await yig({yad,saxla:r.danisiq || []}) !== false) r = await oxu();
+  if (yad.length && await yig({yad,saxla:[...(r.danisiq || []), ...r.yad.filter(b => !loqodur(b))]}) !== false) r = await oxu();
   if (r?.toqqusma) throw qapiXeta("mənbə yazısı ilə 8ulduz.az başlığı üst-üstə düşür");
   // Təmizləmə xətası texniki təkrar tələb edir, redaksiya rəddi deyil.
-  if (r?.gecmir || r?.yad?.some(b => menbeYazisi(b) || loqodur(b)))
+  if (r?.gecmir || r?.yad?.some(loqodur))
     throw new Error("mənbə örtüyü tam təmizlənmədi və ya yoxlanmadı");
 }
 const saheQutusu = q => [q.x0, q.y0, q.x1 - q.x0, q.y1 - q.y0];
 // OCR 1080×1920 çıxışda işləyir. Qutuları məhz oxunan anın kəsimi
 // ilə mənbəyə qaytarırıq. İç zolaq artıq həmin xəritəyə daxil deyil.
-function ortukTemiri(plan, temir) {
+function temirSaheleri(plan, temir) {
   const VO = require("./video-ortuk.cjs");
   const yer = b => {
     let t = b.t ?? 0;
     const c = plan.find(q => (t -= q.d) < 0);
     if (!c || c.sekil) return null;
     const q = VO.menbeQutu(b.box, c);
-    return q && { file:c.file, qutu:saheQutusu(q) };
+    return q && { file:c.file, ic:c.ic, qutu:saheQutusu(q) };
   };
-  const yad = temir.yad.map(yer).filter(Boolean), saxla = temir.saxla.map(yer).filter(Boolean);
+  return { yad:temir.yad.filter(VO.loqodur).map(yer).filter(Boolean), saxla:temir.saxla.map(yer).filter(Boolean) };
+}
+// Bərpa montajdan əvvəl orijinal ölçüdə aparılır. OCR qutusuna iç
+// zolağın kəsimini də geri əlavə et. İkinci cəhd ilk fayldan başlayır.
+function berpaPlani(plan, ortuk, uz, temir, berpa) {
+  const { loqodur } = require("./video-axin.cjs");
+  const { file } = ortuk;
+  const sahə = { file, ortuk:[], danisiq:[], yazilar:[], ortukSon:ortuk.ortukSon };
+  for (const b of [...(ortuk.sil || []), ...(ortuk.danisiq || [])]) {
+    const nov = loqodur(b) ? "ortuk" : "yazilar";
+    sahə[nov].push(saheQutusu(b));
+  }
+  for (const b of [...(ortuk.saxla || []), ...(uz?.uzler || [])]) sahə.yazilar.push(saheQutusu(b));
+  if (temir) {
+    const {yad,saxla} = temirSaheleri(plan,temir);
+    if (!yad.length || yad.some(b => b.file !== file)) return false;
+    const ilk = ({ic,qutu:[x,y,w,h]}) => ic
+      ? [(ic.x+x*ic.w)/ic.W0,(ic.y+y*ic.h)/ic.H0,w*ic.w/ic.W0,h*ic.h/ic.H0] : [x,y,w,h];
+    for (const b of yad) sahə.ortuk.push(ilk(b));
+    for (const b of saxla) if (b.file === file) sahə.yazilar.push(ilk(b));
+    // Qalıq daha gec də görünə bilər.
+    delete sahə.ortukSon;
+  }
+  const yeni = berpa(sahə);
+  if (!yeni) throw new Error("mənbə kadrı bərpa edilmədi");
+  for (const c of plan) if (c.file === file) c.file = yeni;
+  return true;
+}
+function ortukTemiri(plan, temir) {
+  const {yad,saxla} = temirSaheleri(plan,temir);
   let deyisdi = false;
   for (const c of plan) {
     const oz = list => list.filter(b => b.file === c.file).map(b => b.qutu);
@@ -1371,20 +1400,18 @@ function ortukTemiri(plan, temir) {
   }
   return deyisdi;
 }
-function ortukKlip(c, ortuk, p) {
+function ortukKlip(c, ortuk, p, berpa = false) {
   ortuk = require("./video-ortuk.cjs").yalnizLoqo(ortuk);
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
   const telefon = !c.sekil && Tel.telefon(c.w, c.h);
-  const { menbeYazisi } = require("./video-axin.cjs");
   const danisiq = icQutular(ortuk.danisiq || [], c.ic);
   if (danisiq.length) {
     // Danışıq siyahısı köhnə paketlərdə səhnə yazılarını da daşıyır.
     // Qutular iç zolaq kəsiləndən sonrakı, miqyaslanmamış kadra aiddir.
-    const saxla = danisiq.filter(q => !menbeYazisi(q));
-    const qorunan = saxla.map(saheQutusu);
-    const temiz = Tel.altyaziSil(danisiq.filter(menbeYazisi).map(saheQutusu), c.w, c.h, [...qorunan, ...(c.uzler || []).map(saheQutusu)]);
-    c = { ...c, tamEn: true, danisiq: true, nitqPanel: Boolean(p?.tamNitq?.panel), blokUst:p?.tercumeVaxt ? TERCUME_UST : blokUst, uzSebeb: "mənbə örtükləri və səhnə yazıları ayrılır", menbeTemiz: temiz, qorunan };
+    const saxla = danisiq, qorunan = saxla.map(saheQutusu);
+    c = { ...c, tamEn: true, danisiq: true, nitqPanel: Boolean(p?.tamNitq?.panel), blokUst:p?.tercumeVaxt ? TERCUME_UST : blokUst, uzSebeb: "mənbənin yazıları qorunur", qorunan };
     if (telefon) c.nitqQutulari = danisiq.map(saheQutusu);
+    if (berpa) return c;
     const m = tamEnXerite(c), e = 8 + VO.YUMSAQ;
     // Loqo üçün yamağın yumşaq kənarı da səhnə mətninə dəyməməlidir.
     const sil = (ortuk.sil || []).filter(q => !VO.danisiqdir(q) && !saxla.some(b =>
@@ -1507,13 +1534,13 @@ function goruntuYoxla(file, s, { x, y, w, h }) {
   if (aydin < 6) throw qapiXeta(`əsas görüntü qaranlıq və ya qeyri-aydındır (${aydin}/8 aydın kadr)`);
 }
 
-function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null, tecili = false, temir = null }) {
+function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null, tecili = false, temir = null, berpa = null }) {
   const D = tl.duration.toFixed(2);
   if (p && !p.tamNitq && ortuk?.danisiq?.length)
     p = { ...p, tamNitq:tamNitqPlan(clips.find(c => c.file === ortuk.file), ortuk, p) };
   // Köhnə paketdə qalan yazı qutularını da loqo kimi işlətmə.
   ortuk = require("./video-ortuk.cjs").yalnizLoqo(ortuk);
-  const temiz = ortuk?.sil?.length;
+  const temiz = !berpa && ortuk?.sil?.length;
   // uz: { file, uzler } — mənbə klipinin üz qutuları. Çərçivə (cerceve): üz pəncərəyə tam sığırsa 9:16 kəsim, yoxsa tam en (standart).
   // İç zolaq kəsilibsə (c.ic, icZolaqOf) qutular mənbə kadrının kəsridir — kəsilmiş kadrın kəsrinə çevrilir, zolaqdakı qutu düşür.
   const uzOf = c => (uz && c.file === uz.file && Array.isArray(uz.uzler) ? icQutular(uz.uzler, c.ic) : null);
@@ -1521,8 +1548,10 @@ function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], fo
   const silOf = c => (temiz && c.file === ortuk.file ? icQutular(ortuk.sil, c.ic) : []);
   let plan = shotPlan(clips, tl).map(c => (focus && uzSigir(c, uzOf(c), planOf(c)) ? { ...c, cx: focus(c) } : c)).map(c => cerceve(c, uzOf(c), planOf(c)))
     .map(c => (c.tamEn && p ? { ...c, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop } : c))
-    .map(c => (c.file !== ortuk?.file || (!silOf(c).length && !ortuk?.danisiq?.length) || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p)));
-  if (temir && !ortukTemiri(plan, temir)) return null;
+    .map(c => (c.file !== ortuk?.file || (!silOf(c).length && !ortuk?.danisiq?.length) || !(c.w > 0 && c.h > 0) ? c : ortukKlip(c, { ...ortuk, sil: silOf(c) }, p, !!berpa)));
+  if (berpa) {
+    if (!berpaPlani(plan,ortuk,uz,temir,berpa)) return null;
+  } else if (temir && !ortukTemiri(plan, temir)) return null;
   if (saheYaz) {
     const alt = blok(p).lineTop;
     const saheler = plan.map(c => goruntuSahe(c, alt, p.tamNitq));
@@ -2023,7 +2052,7 @@ async function render(a, out, opt = {}) {
     const uzBilgi = mv && Array.isArray(a.ortuk?.uzler) ? { file: mv.file, uzler: a.ortuk.uzler, plan: planN } : null;
     p.tamNitq = tamNitqPlan(mv, a.ortuk, p);
     let uzQerar = mv ? cerceve(mv, uzBilgi ? uzBilgi.uzler : null, { plan: planN }) : null;
-    if (mv && a.ortuk?.danisiq?.length) uzQerar = ortukKlip(uzQerar, { sil: [], danisiq: a.ortuk.danisiq }, p);
+    if (mv && a.ortuk?.danisiq?.length) uzQerar = ortukKlip(uzQerar, { sil: [], danisiq: a.ortuk.danisiq }, p, true);
     const uzFaiz = uzQerar?.tamEn ? kesimFaizi({ ...uzQerar, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop }) : 0;
     if (uzQerar) log(`video: çərçivə — ${uzQerar.tamEn ? (uzFaiz ? `tam en, artıq hündürlüyün ${uzFaiz}%-i kəsilir` : "kadr kəsilmir, tam en (bulanıq fon)") : "9:16 pəncərə üzü tam içinə alır"}: ${uzQerar.uzSebeb}`);
     if (sekiller.length) clips = (opt.sekilKlipleri || sekilKlipleri)(sekiller, tl.duration, dir);
@@ -2058,11 +2087,19 @@ async function render(a, out, opt = {}) {
     } : null;
     await bloklaMontaj(p,async temir => {
       fs.writeFileSync(path.join(dir, "video.ass"), ass(p, tl));
-      const args = ffmpegArgs({ temir, saheYaz: mv ? q => { sahe = q; } : null, tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out: hazir, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
-      ortuk: mv && (a.ortuk?.sil?.length || a.ortuk?.danisiq?.length) ? { file: mv.file, sil: a.ortuk.sil || [], danisiq: a.ortuk.danisiq } : null, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) });
-      if (!args) return false;
-      if (temir) log("video: OCR qalan mənbə örtüyünü tapdı, orijinal kadrdan təmizlənir");
-      await montajEt(args, { cwd: dir, log, son: a.xeberSon, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
+      let r;
+      const berpa = mv && (sahe => {
+        r = require("./video-berpa.cjs").berpa({ ...sahe, dir });
+        if (!r.ok) throw new Error(r.sebeb || "mənbə kadrı bərpa edilmədi");
+        return r.file;
+      });
+      try {
+        const args = ffmpegArgs({ temir, berpa, saheYaz: mv ? q => { sahe = q; } : null, tl, assFile: "video.ass", logo: path.join(ROOT, LOGO.file), voiceFile: v?.file, out: hazir, clips, p, focus: c => focusOf(c, { cwd: dir }), origAudio, klipSes,
+          ortuk: mv && { ...a.ortuk, file:mv.file }, uz: uzBilgi, dublaj, tecili: Boolean(a.tecili || a.xeberSon) });
+        if (!args) return false;
+        if (temir) log("video: OCR qalan mənbə örtüyünü tapdı, orijinal kadrdan təmizlənir");
+        await montajEt(args, { cwd: dir, log, son: a.xeberSon, timeout: a.tecili ? TECILI_MONTAJ_MS : MONTAJ_TIMEOUT_MS });
+      } finally { r?.temizle?.(); }
     },oxu);
     if (mv) {
       goruntuYoxla(hazir, faydali, sahe);

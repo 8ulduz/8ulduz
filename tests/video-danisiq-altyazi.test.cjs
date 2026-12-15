@@ -23,7 +23,7 @@ test("Ev sxemindəki 87 mətn qutusu videonu bağlamır, yalnız loqo təmizlən
   const yoxla = yazilar => VO.onYoxla("test",c,60.4,{env:{GEMINI_API_KEY:"test"},deps:{
     kadrlar:()=>[Buffer.from("test")],kadrSor:async()=>({j:{kadrlar:[{kadr:1,yazilar}]}})
   }});
-  const soz = sil.map(b=>({metn:b.yazi,tip:b.tip,box:[200,200,300,800]}));
+  const soz = sil.map(b=>({metn:b.yazi,tip:b.tip,sehne:b.sehne,box:[200,200,300,800]}));
   assert.equal((await yoxla(soz)).ok,true);
   const qarisiq=await yoxla([...soz,{metn:"Başqa TV",tip:"loqo",box:[20,20,80,120]}]);
   assert.deepEqual(qarisiq.yad.map(b=>b.tip),["loqo"]);
@@ -74,7 +74,7 @@ test("Volvo: mənbədən tanınan dəyişən danışıq son kadrda qalıbsa vide
   }
   assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4]).yad.length, 3);
   assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4], nitq).yad.length, 3);
-  assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4], nitq, "", true).yad.length, 3);
+  assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4], nitq, "", true).danisiq.length, 3);
   kadrlar[1].yazilar.push({ metn: nitq[0], tip: "reklam", box: [10, 10, 50, 150] });
   assert.equal(VO.tutusdur({ kadrlar }, bizim, [0, 2, 4], nitq).yad.length, 4);
 });
@@ -143,7 +143,7 @@ test("Planariya kimi ardıcıl danışıq sətirləri klipdən kəsilmir, eyni k
   kadrlar[0].yazilar.push({ metn: "@KanalTV", tip: "kanal_adi", box: [25,20,60,180] });
   assert.deepEqual(VO.tutusdur({ kadrlar }, [], []).yad.map(y => y.metn), ["@KanalTV"]);
 });
-test("OCR danışığı bütün əlifbalarda təmizləmə üçün tapır, reklam və su nişanı yoxlanır", () => {
+test("OCR danışığı bütün əlifbalarda qorumaq üçün tapır, reklam və su nişanı yoxlanır", () => {
   for (const metn of ["ÖLÜMSÜZ MÜ?", "Söz", "Как дела?", "كيف حالك", "你好", "안녕하세요", "नमस्ते"]) {
     const box = [50, 180, 140, 820];
     const k = { kadr: 1, yazilar: [{ metn, tip: "danisiq", box }] };
@@ -174,10 +174,10 @@ test("Başqa örtük olmadan da montaj danışıq üçün tam kadrı seçir", ()
   assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:1}]},prep).panel,false);
   assert.equal(VX.tamNitqPlan({w:1080,h:1920},{}),null);
   assert.match(graph,/scale=1080:1920:flags=bicubic,setsar=1\[c0\]/);
-  assert.match(graph,/delogo=[^,]+,scale=1080:1920/);
+  assert.doesNotMatch(graph,/delogo|drawbox/);
   assert.doesNotMatch(graph, /,pad=|\[nitq/);
 });
-test("Telefon videosu ekranı doldurur, mənbə altyazısı başlığın yerindən asılı olmayaraq silinir", () => {
+test("Telefon videosu ekranı doldurur, mənbə altyazısı başlığın yerindən asılı olmayaraq saxlanılır", () => {
   const p = VX.prepare(require("./fixtures/video-xeber.json"), {cats:[],footage:true});
   p.label="ÇOX BAXILAN";
   const clip={w:1080,h:1920,file:"v.mp4"}, base=VX.blok(p), tl=VX.timeline(p,null);
@@ -200,11 +200,10 @@ test("Telefon videosu ekranı doldurur, mənbə altyazısı başlığın yerind�
     assert.deepEqual(VX.tamEnXerite(c),{sx:1080,sy:1920,ox:0,oy:0});
     const filter=VX.clipFilter(c,3);
     assert.doesNotMatch(filter, /,pad=|split=|crop=|overlay=|boxblur=|drawbox=/);
-    assert.match(filter, /,delogo=[^,]+,scale=1080:1920/);
-    assert.equal(filter.replace(/,delogo=[^,]+/,""),VX.clipFilter({...clip,d:1},3));
+    assert.equal(filter,VX.clipFilter({...clip,d:1},3));
   }
 });
-test("Telefon kadrında 9:16, 9:19, 9:20 və sərhəd ölçüsü boş zolaqsızdır, kənardakı altyazı mənbədə silinir", () => {
+test("Telefon kadrında 9:16, 9:19, 9:20 və sərhəd ölçüsü boş zolaqsızdır, kənardakı altyazı saxlanılır", () => {
   for(const [w,h] of [[480,852],[720,1280],[1080,2280],[1080,2400],[720,1200]]) {
     const clip={w,h,d:1}, ortuk={danisiq:[{...nitq,y0:.92,y1:.99}],sil:[]};
     const c=VX.ortukKlip(clip,ortuk,{...p,tamNitq:VX.tamNitqPlan(clip,ortuk,p)});
@@ -213,7 +212,7 @@ test("Telefon kadrında 9:16, 9:19, 9:20 və sərhəd ölçüsü boş zolaqsızd
       assert.ok(m.sx>=1080 && m.sy>=1920 && !m.kh);
       if(m.sx>1080 || m.sy>1920) assert.match(filter,/,crop=1080:1920:/);
       assert.doesNotMatch(filter,/,pad=|boxblur=|split=|overlay=|drawbox=/);
-      assert.equal(filter.includes("delogo="),plan===c);
+      assert.doesNotMatch(filter,/delogo=/);
       if(plan===c) assert.ok(.99*m.sy-m.oy <= 1920);
     }
   }
@@ -225,7 +224,7 @@ test("Telefon kadrında 9:16, 9:19, 9:20 və sərhəd ölçüsü boş zolaqsızd
     assert.match(VX.clipFilter(c,0),/,pad=1080:1920/);
   }
 });
-test("FFmpeg loqonu və mənbə altyazısını təmizləyir, ön plandakı obyektin üstünə kadr yapışdırmır", {skip:spawnSync("ffmpeg",["-version"]).status!==0},()=>{
+test("FFmpeg loqonu təmizləyir və mənbə altyazısını saxlayır, ön plandakı obyektin üstünə kadr yapışdırmır", {skip:spawnSync("ffmpeg",["-version"]).status!==0},()=>{
   const prep={...p,tercumeVaxt:[[0,1]]}, clip={w:270,h:480,d:1};
   const ortuk={sil:[loqo],danisiq:[{...nitq,y0:.65,y1:.69}]};
   prep.tamNitq=VX.tamNitqPlan(clip,ortuk,prep);
@@ -233,8 +232,7 @@ test("FFmpeg loqonu və mənbə altyazısını təmizləyir, ön plandakı obyek
   assert.match(filter,/\[y0_1\]setsar=1\[c0\]$/);
   assert.ok(c.blokUst < 1920*.65 && .69*1920 < VX.blok(prep).fadeTop);
   const logoOnly=VX.ortukKlip(VX.cerceve(clip,[]),{sil:[loqo],danisiq:[]},prep);
-  assert.match(filter, /,delogo=[^,]+,scale=1080:1920/);
-  assert.equal(filter.replace(/,delogo=[^,]+/,""),VX.clipFilter(logoOnly,0));
+  assert.equal(filter,VX.clipFilter(logoOnly,0));
   assert.equal(c.yamaq.length,1);
   assert.ok(c.yamaq[0].y+c.yamaq[0].h < 1920*.65);
   const src="color=c=blue:s=270x480:r=30:d=1,drawbox=x=90:y=250:w=90:h=50:c=red:t=fill,drawbox=x=100:y=316:w=70:h=10:c=white:t=fill";
@@ -245,8 +243,8 @@ test("FFmpeg loqonu və mənbə altyazısını təmizləyir, ön plandakı obyek
   for(let y=1004;y<1196;y++) {
     assert.ok(pixel(540,y,0)>230 && pixel(540,y,1)<25 && pixel(540,y,2)<25);
   }
-  for(let y=1268;y<1300;y++) assert.ok(pixel(540,y,2)>230 && pixel(540,y,0)<25);
-  for(let y=0;y<1920;y++) assert.ok(pixel(540,y,1)<25);
+  for(let y=1268;y<1300;y++) assert.ok([0,1,2].every(k=>pixel(540,y,k)>230));
+  for(let y=0;y<1920;y++) if(y<1250 || y>1318) assert.ok(pixel(540,y,1)<25);
 });
 test("9:16 danışıq videosunda şəklin ölçüsü 1080×1920-dir, kəsim və bulanıq kənar yoxdur", () => {
   const c = VX.ortukKlip({ w:720, h:1280, d:1 }, { danisiq:[nitq], sil:[] }, p);
@@ -254,12 +252,13 @@ test("9:16 danışıq videosunda şəklin ölçüsü 1080×1920-dir, kəsim və 
   assert.match(filter, /scale=1080:1920/);
   assert.doesNotMatch(filter, /crop=|boxblur=|overlay=/);
 });
-test("Bütün formatlarda mənbə nişanı və altyazısı miqyaslanmadan əvvəl silinir, səhnə və öz nişanımız qorunur", () => {
+test("Bütün formatlarda yalnız mənbə nişanı silinir, mətnlər, səhnə və öz nişanımız qorunur", () => {
   for(const [w,h] of [[1280,720],[720,720],[1080,1920]]) {
     const filtr=boxes=>VX.clipFilter(VX.ortukKlip({w,h,d:1},{sil:boxes},p),0);
     for(const tip of ["danisiq","altyazi","kanal_adi","su_nisani","zolaq","basliq","reklam"]) {
       const q={...nitq,tip};
-      assert.match(filtr([q]),/delogo=[^,]+,scale=/);
+      if (["kanal_adi","su_nisani"].includes(tip)) assert.deepEqual(VO.yalnizLoqo({danisiq:[q]}).sil,[q]);
+      else assert.doesNotMatch(filtr([q]),/delogo|drawbox|boxblur/);
       assert.doesNotMatch(filtr([q,{...q,tip:"sehne",yazi:"10 AA 777"}]),/delogo|overlay|boxblur/);
       assert.doesNotMatch(filtr([{...q,sehne:true}]),/delogo|overlay|boxblur/);
     }
@@ -268,7 +267,7 @@ test("Bütün formatlarda mənbə nişanı və altyazısı miqyaslanmadan əvvə
   }
   const clip={w:800,h:600,d:1,ic:{W0:1000,H0:800,w:800,h:600,x:100,y:100}};
   const c=VX.ortukKlip(clip,{sil:[],danisiq:[{tip:"danisiq",x0:.3,x1:.7,y0:.5,y1:.625}]},p);
-  assert.match(VX.clipFilter(c,0),/crop=800:600:100:100,delogo=x=196:y=297:w=408:h=106,scale=/);
+  assert.match(VX.clipFilter(c,0),/crop=800:600:100:100,scale=/);
 });
 test("Gemini və OCR səhnə lövhəsini mənbə altyazısından ayırır, qutunun növü paketdə qalır", async()=>{
   assert.equal(VO.qutularOf({ortukler:[{...nitq,sehne:true}]})[0].tip,"sehne");
@@ -280,10 +279,10 @@ test("Gemini və OCR səhnə lövhəsini mənbə altyazısından ayırır, qutun
     kadrlar:()=>[Buffer.from("test")],kadrSor:async()=>({j:{kadrlar:[{kadr:1,yazilar}]}})}});
   assert.deepEqual(r.danisiq.map(b=>b.qutu.tip),["danisiq","sehne"]);
   const plan=VX.ortukKlip(clip,{sil:[],danisiq:r.danisiq.map(b=>b.qutu)},p);
-  assert.equal((VX.clipFilter(plan,0).match(/delogo=/g)||[]).length,1);
+  assert.equal((VX.clipFilter(plan,0).match(/delogo=/g)||[]).length,0);
   const bizim=[{metn:"Bizim tərcümə",y0:.5,y1:.7,t0:0,t1:3}];
   const yoxla=rows=>VO.tutusdur({kadrlar:[{kadr:1,yazilar:[...rows,{metn:bizim[0].metn,tip:"danisiq",box:[500,60,600,810]}]}]},bizim,[1],[],"",true);
-  assert.equal(yoxla(yazilar).yad[0].tip,"danisiq");
+  assert.ok(yoxla(yazilar).ok);
   assert.ok(yoxla([yazilar[1]]).ok);
 });
 test("Son OCR qalıq tapanda ilkin videodan bir düzəliş edilir, başlıqsız nüsxə yoxdur",async()=>{
@@ -301,7 +300,7 @@ test("Son OCR qalıq tapanda ilkin videodan bir düzəliş edilir, başlıqsız 
   assert.equal(checks,2);
   assert.equal(graphs.length,2);
   assert.doesNotMatch(graphs[0],/delogo=/);
-  assert.match(graphs[1],/delogo=[^,]+,delogo=[^,]+,scale=1080:1920/);
+  assert.match(graphs[1],/delogo=[^,]+,scale=1080:1920/);
   assert.equal(graphs[1].replace(/,delogo=[^,]+/g,""),graphs[0]);
   assert.ok(graphs.every(g=>g.includes("ass=v.ass")));
   assert.equal(VX.ffmpegArgs({...input,temir:{yad,saxla:yad.map(b=>({...b,tip:"sehne"}))}}),null);
