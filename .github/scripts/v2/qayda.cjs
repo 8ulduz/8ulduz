@@ -348,6 +348,8 @@ function pilleOf(x) {
   if (xeberdir(x) || ["x", "tg", "ig"].includes(x?.nov)) return "dunya";
   return "genis";
 }
+// Montaj və bütün yoxlamalar bitəndən sonra dərcə 70 saniyə qalmalıdır.
+const montajQal = yasMs => TEZE_MAX_SAN * 1000 - 70000 - yasMs;
 function tezePenceresinde(yasMs) { const s = Number(yasMs) / 1000; return s >= 0 && s <= TEZE_MAX_SAN; }
 function ilkVaxt(x, now, goren, articles = []) {
   let pub = Date.parse(x?.publishedAt || "");
@@ -385,6 +387,6 @@ function siraQur(list, state, now) {
 }
 module.exports = {
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

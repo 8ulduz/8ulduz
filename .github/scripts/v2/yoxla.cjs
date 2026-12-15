@@ -126,11 +126,28 @@ async function sorgu(prompt, yollar, { env = process.env, fetch: f = globalThis.
   const parts = [...kadrHissesi(yollar), { text: prompt }];
   const fn = gemini || defaultGemini;
   const raw = await fn(parts, env, f, log);
+  if (raw != null && natamam(prompt,raw)) throw Error("Kadr cavabı natamamdır");
   return jsonOxu(raw);
 }
 // Demon GEMINI_TEZ=1 qoyur (25 s). Kadr sorğusu şəkillidir və bu həddə cavab gəlmir («cavab oxunmadı»), video paylaşılmır.
 function yoxlaMuhit(env) {
   return { ...env, GEMINI_TEZ: "0" };
+}
+// Yalnız hökm gəlməyibsə başqa modeli sına. Mənfi hökmün özü,
+// hətta sonu kəsilmiş cavabda belə, təkrar və ya istisna səbəbi deyil.
+function natamam(prompt, raw) {
+  const j = jsonOxu(raw);
+  if (!j) {
+    if (/"red"\s*:\s*"[^"\s]|"yad"\s*:\s*true|"blok"\s*:\s*false|"uygun"\s*:\s*false|"eded"\s*:\s*true/i.test(raw))
+      throw Error("Kadr cavabında rədd var");
+    return true;
+  }
+  if (prompt === ORTUK_YOXLA) return !Object.hasOwn(j,"yad") && !Object.hasOwn(j,"blok");
+  if (prompt.startsWith(PROMPT)) {
+    if (Object.hasOwn(j,"red") && typeof j.red !== "string") throw Error("Rədd kodu yararsızdır");
+    return !Object.hasOwn(j,"red");
+  }
+  return prompt.startsWith(YOXLA) && !Object.hasOwn(j,"uygun") && j.eded !== true;
 }
 // Eyni montajda yararsız koordinatlar, tərcümə və son kadr yoxlaması
 // altı saat ərzində təkrarlanmasın. Təhlükəsizlik rəddi etibarlı hökmdür.
@@ -153,6 +170,8 @@ async function defaultGemini(parts, env, f, log) {
   if (!key) return null;
   const VS = require("../video-ssenari.cjs");
   const prompt = parts.at(-1)?.text || "";
-  return VS.gemini(parts, key, f, log, yoxlaMuhit(env), { canliKadr:true, kes:true, kesQebul: raw => kesQebul(prompt, raw) });
+  return VS.gemini(parts, key, f, log, yoxlaMuhit(env), {
+    canliKadr:true, kes:true, natamam:raw => natamam(prompt,raw), kesQebul:raw => kesQebul(prompt,raw)
+  });
 }
 module.exports = { PROMPT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };

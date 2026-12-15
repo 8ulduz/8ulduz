@@ -135,6 +135,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   // öldürə bilər. Vaxt bütün modellərə və açarlara birlikdə ayrılır.
   const kadr = info?.canliKadr === true;
   const son = kadr ? Date.now() + 55000 : Infinity;
+  let natamam = false;
   const ms = await modelSiyahisi(key, f), listed = ms.flash;
   const TEZ = tezMi(env), tezMs = Number(env.GEMINI_TEZ_MS) || 25000, tezSon = Date.now() + (Number(env.GEMINI_TEZ_BUTCE_MS) || 60000);
   let order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
@@ -211,20 +212,36 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
         break;
       }
       const j = await r.json().catch(() => ({}));
-      const parts = j?.candidates?.[0]?.content?.parts || [];
+      const namized = j?.candidates?.[0];
+      const parts = Array.isArray(namized?.content?.parts) ? namized.content.parts : [];
       // Ehtiyat model: əvvəlki «lite» model cavab vermədi (video xətti lite payına söykənir; flash modellərinin 20/günlük payını X yazıçısı
       // bitirir, onların keçilməsi adi haldır və sayılmır) — jurnalda və addımın xülasəsində görünür. Gemma: Gemini modellərinin hamısı.
       const eh = (gemma ? tried : tried.filter(t => /lite/.test(t))).join(", ");
       log(`video: ssenari modeli ${model}${gemma ? " — EHTİYAT GEMMA (Gemini modelləri cavab vermədi)" : ""}${nAcar === 2 ? (pisAcar.has(1) ? " — AÇAR 2 (birinci açar işləmir)" : " — AÇAR 2 (birinci açarın bu model üçün günlük limiti bitib)") : ""}${eh ? ` (ehtiyat: ${eh})` : ""}`);
       info.model = model; info.acar = nAcar; if (gemma) info.gemma = true;
       if (say) info.meqsed = GS.qeyd(ad, { env, kim, ehtiyat: eh });
-      const cavab = parts.filter(p => !p.thought).map(p => p.text || "").join("");
+      const cavab = parts.filter(p => p && !p.thought && typeof p.text === "string").map(p => p.text).join("");
+      if (kadr && info.natamam) {
+        // Xidmətin öz rəddi mətnsiz 200 ola bilər. Başqa modelə ötürmə.
+        if (j?.promptFeedback?.blockReason || namized?.safetyRatings?.some(r => r?.blocked) ||
+            (namized?.finishReason && !["STOP","MAX_TOKENS"].includes(namized.finishReason)))
+          throw Error("Gemini kadr sorğusunu rədd etdi");
+        if (info.natamam(cavab)) {
+          // Eyni vaxt həddində yalnız bir əlavə cavab al. Boş 200-dən
+          // sonra digər model də işləməsə, bunu xidmət kəsintisi sayma.
+          if (natamam) throw Error("Gemini kadr cavabı natamamdır");
+          natamam = true;
+          tried.push(`${ad}: natamam cavab`);
+          break;
+        }
+      }
       sonCavab = { model, raw: cavab };
       if (acar && kesQebul(cavab)) kesYaz(kf, acar, cavab, model);
       return cavab;
     }
   }
   if (say) GS.alinmadi({ env });
+  if (natamam) throw Error("Gemini kadr cavabı natamamdır");
   log(`video: Gemini cavab vermədi (${tried.join(", ") || "model yoxdur"})`);
   return null;
 }
