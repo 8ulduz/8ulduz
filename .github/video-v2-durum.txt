@@ -1,4 +1,3 @@
-v2 fetch: 73 namizəd (sahib 1, x 49, tg 31, ig 0, rss 782)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
@@ -38,3 +37,4 @@ v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: G
 v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
