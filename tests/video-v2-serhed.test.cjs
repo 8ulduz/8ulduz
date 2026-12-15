@@ -20,7 +20,7 @@ test("İlk kadr sorğusu sərhədləri tam ədədlərlə tələb edir, model sə
       {name:"gemini-3-flash-lite",supportedGenerationMethods:["generateContent"]}]});
     say++;
     const schema = JSON.parse(o.body).generationConfig.responseSchema;
-    for(const ad of ["red","azXeber","goruntu","ortuk","yazilar"]) assert.ok(schema.required.includes(ad));
+    for(const ad of ["red","azXeber","goruntu","ortuk","yazilar","obyektler"]) assert.ok(schema.required.includes(ad));
     for (const ad of ["ortuk","yazilar"]) {
       const forma=schema.properties[ad].items;
       assert.ok(forma.required.includes("box_2d"));

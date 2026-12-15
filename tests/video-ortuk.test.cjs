@@ -282,7 +282,8 @@ test("ortuk: the OCR gate — an empty or broken answer is asked once more and t
   // Montajdan əvvəl: bizim yazı hələ yoxdur — səhnədən başqa oxunan hər yazı yaddır, boş kadr keçir.
   const plan = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 1, ortuk: "", yamaq: [] }, sor = j => ({ kadrlar: () => [Buffer.from("a")], kadrSor: async () => ({ j }) });
   assert.ok((await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "Tanınmış azərbaycanlı aktyor", box: [700, 100, 760, 900] }])] }) })).ok);
-  assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box: [300, 300, 340, 400], sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 }, danisiq:[{metn:"STOP",box:[300,300,340,400],kadr:1,t:0.3}] });
+  const box = [300, 300, 340, 400];
+  assert.deepEqual(await VO.onYoxla("k.mp4", plan, 17.8, { env, deps: sor({ kadrlar: [kadr(1, [{ metn: "STOP", box, sehne: true }])] }) }), { ok: true, say: { bizim: 0, sehne: 1 }, danisiq:[{metn:"STOP",box,kadr:1,t:0.3,tip:"sehne",sehne:true,qutu:{...VO.menbeQutu(box,plan),tip:"sehne",sehne:true,yazi:"STOP"}}] });
 });
 
 test("ortuk: early refusal in the pick — a clip shorter than the shortest video, or one whose cleaned frames still show an overlay, goes to the next candidate before the montage; an unchecked pre-check goes on (the final gate stays)", async () => {

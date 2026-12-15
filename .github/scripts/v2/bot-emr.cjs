@@ -5,6 +5,7 @@ const fs = require("node:fs"), path = require("node:path"), crypto = require("no
 const D = require("./duyme.cjs"), T = require("./tesdiq.cjs"), Q = require("./qayda.cjs");
 const H = require("./hal.cjs"), R = require("./ritm.cjs"), P = require("./paylas.cjs");
 const V = require("../veziyyet.cjs"), C = require("./catdir.cjs");
+const Son = require("./son-kadr.cjs");
 const iz = require("./qaralama.cjs").iz;
 const GUN = 86400e3;
 function yer(env,dir) { return env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir; }
@@ -65,6 +66,7 @@ async function isle(ctx, list) {
     if (evvel) { e.bitdi=true; temizle(state,g,env,dir); continue; }
     if (ctx.fasilə || ctx.sahibGozleyir || !R.plan(state,now,env).sahib.length) return;
     const file=path.join(dir,id+".mp4");
+    const temizFile=path.join(dir,id+"-temiz.mp4");
     const dayan = async (sebeb,qati=false) => {
       e.sonra=now+60000;
       if (qati) { e.bitdi=true; temizle(state,g,env,dir); }
@@ -94,14 +96,26 @@ async function isle(ctx, list) {
           (!VE.istisnaVar(x,env) && siyaset(x))) {
         await dayan("Video başlıq, silinmə və ya təhlükəsizlik yoxlamasından keçmədi.",true); continue;
       }
-      if (!x.ortukYoxlanib || !x.blokYoxlanib) {
-        const sebeb=await (opts.sonYoxla || require("./son-kadr.cjs").yoxla)(file,{env,log,f,opts});
-        if (sebeb) { await dayan("Son kadr yoxlaması tamamlanmadı."); continue; }
+      let hazir=file;
+      if (!Son.temiz(x,file)) {
+        let izler;
+        const sebeb=await (opts.sonYoxla || Son.yoxla)(file,{env,log,f,opts,qaliq:q=>{ izler=q; }});
+        if (iz(file)!==b.iz) throw Error();
+        if (izler) {
+          // Yalnız yeni, imzalı şəxsi əmr. Köhnə qərar özü işə düşmür.
+          if (!await Son.onbaxis(file,temizFile,b.iz,izler,{env,log,f,opts})) {
+            await dayan("Mənbənin loqosu və ya yazısı hələ təmizlənir."); continue;
+          }
+          x.onbaxisIz=b.iz;
+          hazir=temizFile;
+        } else if (sebeb) { await dayan("Son kadr yoxlaması tamamlanmadı."); continue; }
+        Son.qeyd(x,hazir);
+        if (iz(file)!==b.iz) throw Error();
       }
       // Hazır videoya ikinci dəfə başlıq vurulmur. Eyni rezerv və hesab
       // qəbzləri birbaşa Telegram faylında olduğu kimi işləyir.
       Object.assign(x,{sahib:true,sahibBot:1,nov:"sahib",tesdiqli:true,botTesdiq:true,
-        gelib:new Date(q.t).toISOString(),ortukYoxlanib:true,blokYoxlanib:true});
+        gelib:new Date(q.t).toISOString()});
       if (Q.tekrar(x,state,now)) { await dayan("Bu video artıq göndərilib və ya göndərilir.",true); continue; }
       const saat=()=>env.GITHUB_ACTIONS==="true"?Date.now():now;
       const t=saat();
@@ -110,7 +124,7 @@ async function isle(ctx, list) {
       e.bitdi=true;
       temizle(state,g,env,dir);
       const gonder=async out=>{
-        const nets=await (opts.paylas || P.paylas)(out,x,{env,fetch:f,log,state,tesdiq:b.iz,
+        const nets=await (opts.paylas || P.paylas)(out,x,{env,fetch:f,log,state,tesdiq:hazir===file?b.iz:"",
           yalniz:rez.yalniz,qebz:H.qebz(state,x,env,f)});
         const post=nets.map(n=>n.net);
         await H.bitir(state,x,t,post,env,f,nets.qeyriMueyyen);
@@ -119,12 +133,12 @@ async function isle(ctx, list) {
         log("v2 post: düymə əmri — " + post.join(", "));
         return {secildi:x.id,post,links:nets};
       };
-      if (env.VIDEO_V2_MONTAJ!=="1") return await gonder(file);
-      C.basla(file,gonder,log);
+      if (env.VIDEO_V2_MONTAJ!=="1") return await gonder(hazir);
+      C.basla(hazir,gonder,log);
       return {secildi:x.id};
     } catch {
       await dayan(e.bitdi?"Dərc cavabı təsdiqlənmədi. Təkrarlamadım.":"Təsdiqlənmiş videonu yoxlamaq alınmadı.",!!e.bitdi);
-    } finally { fs.rmSync(file,{force:true}); }
+    } finally { fs.rmSync(file,{force:true}); fs.rmSync(temizFile,{force:true}); }
   }
 }
 module.exports={isle,yaddaSaxla};

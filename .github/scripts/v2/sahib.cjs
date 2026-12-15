@@ -2,7 +2,12 @@
 // Botun göndərdiyi keçidi yalnız təsdiqli kanal və dəqiq post üzrə açırıq.
 const fs = require("node:fs"), path = require("node:path");
 const M = require("./menbe.cjs");
+const Q = require("./qayda.cjs");
+const Y = require("../sahib-yeniden.cjs");
+const {operator}=Y;
 async function kanal(x, { env, f, VK = require("../video-kanal.cjs") }) {
+  if (x._berpa && !Q.berpa(x,env,true)) return null;
+  x = Q.menbe(x);
   const y = VK.elIle(x.link), list = VK.menbeler();
   if (!y?.platforma) return null;
   const end = AbortSignal.timeout(25000);
@@ -39,9 +44,10 @@ async function kanal(x, { env, f, VK = require("../video-kanal.cjs") }) {
   return null;
 }
 async function hazirla(x, opts) {
+  if (x._berpa && !Q.berpa(x,opts.env,true)) return {ok:false,sebeb:"yenidən paylaşma əmri təsdiqlənmədi",qati:true};
   if (x.tur === "tgfile") {
     const file = path.join(opts.dir, "telegram.mp4");
-    const q = await (opts.al || require("../sahib-bot.cjs").telegramVideoAl)(x, {env:opts.env,fetch:opts.f,file});
+    const q = await (opts.al || require("../sahib-bot.cjs").telegramVideoAl)(Q.menbe(x), {env:opts.env,fetch:opts.f,file});
     if (!q.ok) return q;
     // İzah yalnız montaj zamanı kadrların mənasını müəyyənləşdirmək üçündür.
     const text = String(q.caption || "").replace(/(?:https?:\/\/|www\.|t\.me\/)\S+|\S*@\S+/giu," ")
@@ -62,17 +68,18 @@ function gotur(x,dir,dest) {
   return {ok:true};
 }
 function fayldir(x) {
-  return x?.sahib && x.tur === "tgfile" && /^tgfile-[a-f0-9]{32}$/.test(x.id) &&
+  return x?.sahib && x.tur === "tgfile" && /^tgfile-[a-f0-9]{32}$/.test(Q.menbe(x).id) &&
     /^[a-f0-9]{64}$/.test(x._tgHash) && x.hash === x._tgHash;
 }
 // Birbaşa göstəriş redaksiya seçimindən üstündür. Sahib kimi etiketlənmə
 // təkbaşına kifayət etmir. Keçiddən əvvəlki icazə yalnız konkret fayla aiddir.
 function faylEmri(x, env, ilkin = false) {
   if (!x?.sahib || !x.sahibBot || x.nov !== "sahib") return false;
+  if (x._berpa) return x._berpa.operator && Q.berpa(x,env,ilkin) ? operator(x,env,ilkin)?.emr : false;
   try {
     const fayl = env?.VIDEO_TEHLUKESIZLIK || require("../video-eman.cjs").FAYL;
     const list = JSON.parse(fs.readFileSync(fayl,"utf8")).sahib;
-    return Array.isArray(list) && list.find(y => y.id === x.id && y.link === x.link &&
+    return Array.isArray(list) && list.find(y => !y.berpa && y.id === x.id && y.link === x.link &&
       /^[a-f0-9]{64}$/.test(y.sha256) && (ilkin && !x.hash || x.hash === y.sha256));
   } catch { return false; }
 }
@@ -91,4 +98,4 @@ function yoxlama(x, state, env, ilkin = false) {
   delete emn[x.id];
   return {icaze, emn};
 }
-module.exports = { faylEmri, birbasa, redaksiya, yoxlama, kanal, hazirla, gotur, fayldir };
+module.exports = { operator, faylEmri, birbasa, redaksiya, yoxlama, kanal, hazirla, gotur, fayldir };

@@ -111,6 +111,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/youtube.cjs
             .github/scripts/v2/qayda.cjs
+            .github/scripts/sahib-yeniden.cjs
             .github/scripts/v2/movzu.cjs
             .github/scripts/v2/goruntu-izi.cjs
             .github/scripts/video-blok.cjs
@@ -227,6 +228,7 @@ jobs:
             .github/scripts/video-ai.cjs
             .github/scripts/youtube.cjs
             .github/scripts/v2/qayda.cjs
+            .github/scripts/sahib-yeniden.cjs
             .github/scripts/v2/movzu.cjs
             .github/scripts/v2/goruntu-izi.cjs
             .github/scripts/video-kanal.cjs
@@ -502,6 +504,7 @@ jobs:
             .github/video-turkiye.json
             .github/video-sahib.json
             .github/scripts/sahib-bot.cjs
+            .github/scripts/sahib-yeniden.cjs
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-futbol.cjs
             .github/scripts/dil-yoxla.cjs

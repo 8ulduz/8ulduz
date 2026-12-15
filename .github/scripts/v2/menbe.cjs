@@ -3,13 +3,18 @@
 const fs = require("fs"), path = require("path");
 const { gizle } = require("./log.cjs");
 const Q = require("./qayda.cjs");
+const Y = require("../sahib-yeniden.cjs");
 const HOST_RE = /^(?:video\.twimg\.com|(?:[a-z0-9-]+\.)*(?:telesco\.pe|cdn-telegram\.org|telegram-cdn\.org|cdninstagram\.com|fbcdn\.net))$/i;
 const urlOlur = u => { try { const h = new URL(u); return h.protocol === "https:" && HOST_RE.test(h.hostname); } catch { return false; } };
 function reelsOxu(file) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return Array.isArray(j?.items) ? j.items : []; } catch { return []; }
 }
 function sahibFayl(file) {
-  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return Array.isArray(j?.items) ? j.items : []; } catch { return []; }
+  try {
+    const j=JSON.parse(fs.readFileSync(file,"utf8"));
+    return [...(Array.isArray(j?.items) ? j.items : []),
+      ...(Array.isArray(j?.berpa) ? j.berpa.filter(x=>x?.berpa===true) : [])];
+  } catch { return []; }
 }
 function rssOxu(file) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return Array.isArray(j?.articles) ? j.articles : []; } catch { return []; }
@@ -332,9 +337,12 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     // İmza yalnız botun yazdığı budaqda yoxlanır. İmzalı əmrin mənbə
     // ünvanı da daxil olmaqla yalnız yoxlanmış sahələr namizədə keçir.
     const imzali = budaq && Object.hasOwn(it,"imza");
+    const berpa = Object.hasOwn(it,"berpa");
+    if (berpa && (budaq ? !imzali : it.berpa!==true || !it.v2u || !it.link || it.u || it.url || it.t || it.tekrar)) return;
     if (imzali) {
       it = require("../sahib-bot.cjs").imzaliElement(it,env);
-      if (!it) { log("v2 sahib: tapşırığın imzası təsdiqlənmədi"); return; }
+      if (!it || (berpa && !Y.yoxla(it,env))) { log("v2 sahib: tapşırığın imzası təsdiqlənmədi"); return; }
+      if (berpa && !Q.berpaVaxti(it,now)) return;
     }
     const old = repoId.get(String(it.id));
     const yeniden = it?.tekrar && String(it.tekrar) !== String(old?.tekrar || "");
@@ -344,13 +352,18 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     const cutoff = Date.parse(env.VIDEO_SAHIB_BASLA || "");
     const gonderis = Math.max(Date.parse(it?.gelib) || 0, Number(it?.oncelik) || 0, Date.parse(it?.tekrar) || 0);
     if (old?.dayan || (cutoff && (budaq || gonderis) && gonderis < cutoff)) return;
-    if (!budaq && !(yeniden || tezePost)) return;
+    if (!budaq && !(berpa || yeniden || tezePost)) return;
     if (!budaq && cutoff && !gonderis && !(t >= cutoff)) return;
     const a = sahibAday(it, now);
     if (!a) { log("v2 sahib: tapşırıqda video ünvanı yoxdur"); return; }
     if (budaq) a._budaq = true;
     if (imzali) a._sahibImzali = true;
-    if (budaq && gonderis && gonderis > (Date.parse(a.gelib)||0)) a.gelib = new Date(gonderis).toISOString();
+    if (berpa) {
+      const r = budaq ? {id:Y.acar(it,env),berpa:Y.yoxla(it,env)}
+        : Y.operator(a,env,true,now);
+      if (!r?.id || !r.berpa) return;
+      Object.assign(a,{_ilkinId:a.id,id:r.id,_berpa:r.berpa});
+    } else if (budaq && gonderis && gonderis > (Date.parse(a.gelib)||0)) a.gelib = new Date(gonderis).toISOString();
     const idx = out.findIndex(x => x.id === a.id);
     if (idx >= 0) {
       if (!out[idx].sahib) say.sahib++;
@@ -487,14 +500,16 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   }
   // Eyni Telegram keçidinin lentdə tg-Kanal/123, botda tg-kanal-123
   // nömrəsi var. Instagram da lentdə rəqəm, keçiddə isə kod verir.
-  const sahib = out.filter(x => x.sahib);
+  const berpaId = new Set(out.filter(x=>x._berpa).map(x=>x._ilkinId));
+  const sahib = out.filter(x => x.sahib && !berpaId.has(x.id));
+  say.sahib = sahib.length;
   const kanalId = x => {
     const y = require("../video-kanal.cjs").elIle(x.link);
     return y?.platforma === "telegram" ? "tg-" + y.kanal.toLowerCase() + "-" + y.post : y?.kod && "ig-" + y.kod;
   };
-  const kanallar = new Map(sahib.filter(x => x.tur === "kanal" && kanalId(x) === x.id).map(x => [x.id,x]));
+  const kanallar = new Map(sahib.filter(x => x.tur === "kanal" && kanalId(x) === Q.menbe(x).id).map(x => [Q.menbe(x).id,x]));
   const avtomatik = out.filter(x => {
-    if (x.sahib) return false;
+    if (x.sahib || berpaId.has(x.id)) return false;
     if (!kanallar.size || !["tg","ig"].includes(x.nov)) return true;
     const emir = kanallar.get(kanalId(x));
     if (!emir || (emir.hesab && String(emir.hesab).toLowerCase() !== String(x.hesab).toLowerCase())) return true;
@@ -566,7 +581,7 @@ function videoBasliqlar(root) {
   } catch { return []; }
 }
 async function evvelPaylasilib(x, { env = process.env, fetch: f = globalThis.fetch, root = path.resolve(__dirname, "../../..") } = {}) {
-  const Q = require("./qayda.cjs");
+  if (Q.berpa(x,env)) return null;
   const ad = x.title || x.text;
   const yerli = videoBasliqlar(root).find(v => v.link && Q.deqiqBasliq(ad, v.title));
   if (yerli) return { link: yerli.link, haradan: "video.json" };
@@ -602,7 +617,15 @@ async function novbeBitir(env, f, ids) {
     try { j = JSON.parse(Buffer.from(String(evvel?.content || "").replace(/\n/g, ""), "base64").toString("utf8")); } catch { return false; }
     const set = new Set(lazım);
     let deyis = 0;
-    for (const it of j.items || []) if (set.has(String(it.id)) && !it.edildi) { it.edildi = 1; deyis++; }
+    for (const it of j.items || []) {
+      if (it.edildi) continue;
+      let id = String(it.id);
+      if (Object.hasOwn(it,"berpa")) {
+        const e = require("../sahib-bot.cjs").imzaliElement(it,env);
+        id = e && Y.acar(e,env);
+      }
+      if (id && set.has(id)) { it.edildi = 1; deyis++; }
+    }
     if (!deyis) return true;
     const put = await f(url, { method: "PUT", headers, body: JSON.stringify({ message: "Sahibin paylaşılmış növbəsi bağlandı", content: Buffer.from(JSON.stringify(j)).toString("base64"), sha: evvel.sha, branch: "sahib-novbe" }), signal: AbortSignal.timeout(8000) }).catch(() => null);
     if (put?.status === 200 || put?.status === 201 || put?.ok) return true;

@@ -2,6 +2,7 @@
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const SB = require("../.github/scripts/sahib-bot.cjs");
+const Y = require("../.github/scripts/sahib-yeniden.cjs");
 const start = "2026-12-14T18:18:21Z", basla = Date.parse(start);
 const env = { SAHIB_TELEGRAM:"123456", TELEGRAM_BOT_TOKEN:"mock", GITHUB_REF:"refs/heads/main",
   GITHUB_REPOSITORY:"8ulduz/8ulduz", GH_TOKEN:"mock", VIDEO_SAHIB_BASLA:start };
@@ -18,6 +19,10 @@ function bot(t) {
     fetch:async url=>{
       if (url.endsWith("/contents/.github/video-v2-hal.json?ref=video-v2-durum"))
         return Response.json({content:Buffer.from(JSON.stringify(b.hal)).toString("base64")});
+      if (url==="https://api.fxtwitter.com/i/status/2132752262627721636") {
+        return Response.json({tweet:{id:"2132752262627721636",author:{screen_name:"Source"},
+          text:"Çay süfrəsi",media:{videos:[{url:"https://video.twimg.com/source.mp4",duration:20}]}}});
+      }
       if (url==="https://api.fxtwitter.com/Source/status/123456") {
         b.fx++;
         return Response.json({tweet:{id:"123456",text:"",created_timestamp:b.now/1000-3600,
@@ -67,6 +72,79 @@ test("Video qeydinin təkrarında yeni fayl və izah bir imzalı tapşırıqda q
     assert.match(await b.send({video:file,caption:"Təcili"}),status);
   }
   assert.equal(b.sent.length,2);
+});
+
+test("/yeniden konkret sahib əmrinə aiddir, ilk qəbzi və köhnə növbəni dəyişmir",async t=>{
+  const b=bot(t), url="https://x.com/i/status/2132752262627721636";
+  await b.send({text:url});
+  const [first]=b.items();
+  assert.equal(first.id,"2132752262627721636");
+  b.now+=15*86400e3;
+  b.hal.posted=[{id:first.id,nets:["instagram","facebook"]}];
+  assert.match(await b.send({text:url}),/Instagram/);
+  assert.equal(b.sent.length,1);
+  const text="/yeniden@sample_bot instagram "+url;
+  assert.match(await b.send({text,message_id:101}),/Yeni montaj.*Instagram/);
+  assert.deepEqual(b.items()[0],first);
+  const x=b.items()[1], s=SB.imzaliElement(x,env), op=Y.acar(s,env);
+  assert.equal(x.id,first.id);
+  assert.deepEqual(s.berpa,Y.yoxla(x,env));
+  assert.deepEqual(s.berpa.nets,["instagram"]);
+  assert.equal(s.berpa.msg,101);
+  assert.match(op,/^berpa-[a-f0-9]{32}$/);
+  assert.equal(SB.novbeYaz(b.nv,x,b.now,basla),"var");
+  assert.equal(await b.send({text,message_id:101}),undefined);
+  assert.match(await b.send({text}),/artıq var/);
+  assert.match(await b.send({text:"/yeniden facebook "+url}),/Yeni montaj.*Facebook/);
+  assert.equal(b.items().length,3);
+  assert.equal(b.sent.length,3);
+  b.now+=61000;
+  await SB.tesdiq(b.ctx);
+  assert.equal(b.ctx.gozle.length,0);
+  b.hal.posted.push({id:op,nets:["instagram"]});
+  b.nv.yaz({items:[first]});
+  b.ctx.state.sahib.mid=[];
+  assert.match(await b.send({text,message_id:101}),/Instagram/);
+  assert.equal(b.sent.length,3);
+  assert.deepEqual(b.items(),[first]);
+});
+test("/yeniden faylın şifrəsini, izahını, ayrıca hesab seçimini və sahib imzasını qoruyur",async t=>{
+  const b=bot(t);
+  await b.send({video:file,caption:"/yeniden instagram,facebook Yeni başlıq"});
+  const [x]=b.items();
+  assert.ok(SB.imzaliElement(x,env));
+  assert.deepEqual(x.berpa.nets,["facebook","instagram"]);
+  assert.doesNotMatch(JSON.stringify(b.sent),/old-file|Yeni başlıq|one-video|123456"/);
+  const copy=await SB.telegramVideoAl(x,{env,file:path.join(b.root,"one.mp4"),fetch:async url=>url.endsWith("/getFile")
+    ? Response.json({ok:true,result:{...file,file_path:"videos/one.mp4"}}) : new Response("mock")});
+  assert.equal(copy.caption,"Yeni başlıq");
+  for (const patch of [{id:"12345678"},{gelib:start},{berpa:{...x.berpa,msg:9}},
+    {berpa:{...x.berpa,nets:["youtube"]}},{berpa:{...x.berpa,operator:1}},{berpa:{...x.berpa,imza:"0".repeat(64)}}]) {
+    const tampered={...x,...patch};
+    assert.equal(Y.yoxla(tampered,env),null);
+    assert.equal(Y.acar(tampered,env),"");
+    assert.equal(SB.imzaliElement(tampered,env),null);
+  }
+  assert.equal(Y.acar(x,{...env,SAHIB_TELEGRAM:"999999"}),"");
+  assert.equal(Y.acar(x,{...env,TELEGRAM_BOT_TOKEN:"other"}),"");
+  const {imza,...unsigned}=x;
+  assert.throws(()=>SB.novbeYaz(b.nv,unsigned,b.now),/imzasız/);
+  assert.throws(()=>SB.novbeYaz(b.nv,{...x,berpa:{...x.berpa,nets:[]}},b.now),/siyahı/);
+  assert.match(await b.send({video:file,caption:"/yeniden facebook"}),/artıq var/);
+  assert.match(await b.send({text:"/yeniden hamisi https://t.me/The_News/321"}),/Yeni montaj/);
+  assert.deepEqual(b.items()[1].berpa.nets,Y.hesablar);
+  assert.match(await b.send({text:"/novbe"}),/Növbədə 2 video/);
+});
+test("/yeniden səhv platformaya, gizli linkə, yönləndirməyə və özgə mesaja görə işləmir",async t=>{
+  const b=bot(t), link="https://t.me/The_News/12", text="/yeniden instagram "+link;
+  for (const msg of [{text,from:{id:999,is_bot:false}},{text,from:{id:123456,is_bot:true}},
+    {text,chat:{type:"group",id:123456}},{text,forward_origin:{}},{text,via_bot:{}},
+    {text:"/yeniden "+link},{text:"/yeniden namelum "+link},{text:"/yeniden hamisi,instagram "+link},
+    {text:"/yeniden instagram",entities:[{type:"text_link",url:link}]},{text:text+" "+link},
+    {text:"/yeniden instagram https://other.invalid/x"},{text:"/yeniden instagram,instagram "+link},
+    {video:file,caption:"/yeniden"},{video:file,caption:"/yeniden tikotok"},{video:file,caption:"/yeniden instagram",forward_date:1}])
+    await b.send(msg);
+  assert.deepEqual(b.sent,[]);
 });
 
 test("Növbə yazısı geciksə də göndəriş rezervi ikinci dispatch-i saxlayır",async t=>{

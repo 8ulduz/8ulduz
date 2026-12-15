@@ -27,11 +27,32 @@ async function numune(t) {
       tesdiqFayl:async (data,o)=>{al.push(data.file_id);fs.copyFileSync(file,o.file);return {ok:true,hash:v("qaralama").iz(o.file)};},
       paylas:async (f,y,d)=>{
         a.equal(y.sahib,true); a.equal(y.title,x.title); a.equal(fs.readFileSync(f,"utf8"),"ilkin video");
+        a.ok(v("son-kadr").temiz(y,f));
         isler.push(d.yalniz);return d.yalniz.map(net=>({net}));
       }
     }};
   return {dir,file,now,state,isler,bildiris,al,bas,qerar,ctx};
 }
+test("köhnə bayraqlı önbaxış təkrar yoxlanır, mənbə yazısı və ya dəyişmiş fayl təsdiqdən keçmir",async t=>{
+  for (const hal of ["yazı","fayl"]) {
+    const {ctx,dir,file,state,now,isler,bildiris}=await numune(t);
+    N.paket(state,env,dir,file,x,44,now-60000);
+    let say=0;
+    ctx.opts.sonYoxla=async (f,{qaliq})=>{
+      say++;
+      if (hal==="yazı") { qaliq([]); return "mənbənin loqosu və ya yazısı montajda qalıb"; }
+      fs.writeFileSync(f,"fərqli video");
+      return "";
+    };
+    await N.isle(ctx);
+    a.equal(say,1); a.deepEqual(isler,[]); a.equal(state.posted.length,0);
+    if (hal==="yazı") {
+      a.match(bildiris[0],/Mənbənin loqosu/);
+      a.equal(state.gozle.length,1); // tapşırıq itmir
+      a.ok(Object.values(state.botEmr)[0].sonra>now);
+    }
+  }
+});
 test("köhnə önbaxışda yeni imzalı qərar beş hesaba bir dəfə çatır, montaj təkrarlanmır",async t=>{
   const {dir,file,now,state,isler,bildiris,al,bas,ctx}=await numune(t);
   N.paket(state,env,dir,file,x,44,now-30*3600e3);
@@ -115,4 +136,38 @@ test("şəxsi montaj gedərkən əvvəlki hazır redaksiya işi onun yerini tutm
   jobs.men();
   a.equal(m.hazirla([],ayar).sec.id,s.id);
   a.equal(m.hazirla([],ayar).sec.id,x.id);
+});
+
+const cp=require("node:child_process");
+test("Köhnə önbaxışda yeni şəxsi əmr qalan mənbə yazısını silir və səsi saxlayır",
+  {skip:cp.spawnSync("ffmpeg",["-version"]).status!==0},async t=>{
+  const {ctx,dir,file,state,now}=await numune(t);
+  const ff=args=>cp.execFileSync("ffmpeg",["-nostdin","-v","error","-y",...args]);
+  ff(["-f","lavfi","-i","color=gray:s=1080x1920:d=0.5,drawbox=x=240:y=400:w=550:h=48:c=white:t=fill",
+    "-f","lavfi","-i","sine=duration=0.5","-threads:v","2","-c:v","libx264","-c:a","aac",file]);
+  const iz=v("media").hash(file);
+  N.paket(state,env,dir,file,x,44,now-60000);
+  let checks=0,posts=0;
+  ctx.opts.sonYoxla=async (f,{qaliq})=>{
+    if (++checks===1) {
+      qaliq([{tip:"danisiq",box_2d:[204,210,235,750]}]);
+      return "mənbənin loqosu və ya yazısı montajda qalıb";
+    }
+    const pixel=ff(["-i",f,"-vf","crop=4:4:480:420","-frames:v","1","-pix_fmt","gray","-f","rawvideo","-"]);
+    a.ok(pixel[0]<160);
+    return "";
+  };
+  ctx.opts.paylas=async (f,y,d)=>{
+    a.equal(v("media").probe(f).audio,true);
+    a.equal(y.onbaxisIz,iz);
+    a.notEqual(y.temizIz,iz);
+    a.equal(v("son-kadr").temiz(y,f),true);
+    a.equal(d.tesdiq,""); // girişin imzası yeni baytlar üçün işlənmir
+    posts++;
+    return d.yalniz.map(net=>({net}));
+  };
+  await N.isle(ctx);
+  a.equal(checks,2);
+  a.equal(posts,1);
+  a.equal(v("media").hash(file),iz);
 });

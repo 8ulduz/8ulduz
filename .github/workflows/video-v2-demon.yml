@@ -22,7 +22,7 @@ concurrency:
 jobs:
   demon:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -34,24 +34,69 @@ jobs:
           path: .video-v2
           key: video-v2-demon-${{ github.run_id }}
           restore-keys: video-v2-demon-
+      - name: Ubuntu video paketləri
+        id: deb
+        continue-on-error: true
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/video-deb/*.deb
+          key: video-ffmpeg-noble-${{ runner.arch }}-v1
       - name: ffmpeg və şrift
+        id: media
+        shell: bash
         run: |
-          # GitHub təsvirində hazır paketlər varsa bütün depoları gözləmə.
-          if command -v ffmpeg && command -v ffprobe && test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; then
-            ffmpeg -hide_banner -filters | grep -w ass
-            exit 0
-          fi
-          opts=(-o Acquire::Retries=1 -o Acquire::http::Timeout=12 -o Acquire::https::Timeout=12)
-          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
-            opts+=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
-          fi
-          for n in 1 2 3; do
-            sudo timeout 45s apt-get update -qq "${opts[@]}" || echo "::warning::yerli paket siyahısı sınanır"
-            sudo DEBIAN_FRONTEND=noninteractive timeout 90s apt-get install -y -qq --no-install-recommends "${opts[@]}" ffmpeg fonts-dejavu-core && break
-            [ "$n" = 3 ] && { echo "::error::ffmpeg qurulmadı"; exit 1; }
-            sleep $((n * 10))
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          media_ok() {
+            local font=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+            [[ -x /usr/bin/ffmpeg && -x /usr/bin/ffprobe && -f $font ]] || return 1
+            printf '[Script Info]\nScriptType: v4.00+\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,8ulduz\n' > "$tmp/test.ass"
+            /usr/bin/ffmpeg -nostdin -v error -y -f lavfi -i color=s=128x128 \
+              -vf "delogo=x=8:y=8:w=24:h=16,ass=$tmp/test.ass,subtitles=$tmp/test.ass,drawtext=fontfile=$font:text=Ə" \
+              -frames:v 1 -c:v libx264 "$tmp/test.mp4" || return 1
+            [[ $(/usr/bin/ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$tmp/test.mp4") == h264 ]]
+          }
+          if media_ok; then exit 0; fi
+          cache="$RUNNER_TEMP/video-deb"
+          mkdir -p "$cache" "$tmp/archives/partial"
+          chmod 755 "$tmp" "$tmp/archives"
+          for suite in noble noble-updates noble-security; do
+            echo "deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu $suite main universe"
+          done > "$tmp/ubuntu.list"
+          for source in /etc/apt/sources.list.d/ubuntu.sources "$tmp/ubuntu.list"; do
+            [[ -f $source ]] || continue
+            echo "Ubuntu paket mənbəyi $source"
+            opts=(-o Dir::Etc::sourcelist="$source" -o Dir::Etc::sourceparts=- -o Dir::Cache::archives="$tmp/archives"
+                  -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Languages=none)
+            sudo timeout 75s /usr/bin/apt-get "${opts[@]}" update -q || echo "::warning::Yerli imzalı indekslər sınanır"
+            install=(-y --no-install-recommends install ffmpeg fonts-dejavu-core)
+            # Keşə etibar etmirik. Yalnız APT-nin göstərdiyi ad və SHA-256 uyğun gələndə götür.
+            if /usr/bin/apt-get "${opts[@]}" -o Acquire::ForceHash=SHA256 --print-uris "${install[@]}" > "$tmp/plan"; then
+              while read -r uri name size hash; do
+                [[ $hash == SHA256:* && $name != */* && $name == *.deb && -f $cache/$name && ! -L $cache/$name ]] || continue
+                if printf '%s  %s\n' "${hash#SHA256:}" "$cache/$name" | sha256sum --check --status; then
+                  cp "$cache/$name" "$tmp/archives/"
+                fi
+              done < "$tmp/plan"
+            fi
+            # Vaxt həddi yalnız yükləməyə aiddir. dpkg paket açarkən kəsilmir.
+            if sudo timeout 240s /usr/bin/apt-get "${opts[@]}" --download-only "${install[@]}"; then
+              sudo DEBIAN_FRONTEND=noninteractive /usr/bin/apt-get "${opts[@]}" --no-download "${install[@]}"
+              media_ok
+              if cp "$tmp/archives/"*.deb "$cache/"; then echo "loaded=1" >> "$GITHUB_OUTPUT"; fi
+              exit 0
+            fi
+            echo "::warning::Paket yüklənmədi, növbəti Ubuntu mənbəyi sınanır"
           done
-          ffmpeg -hide_banner -filters | grep -w ass
+          echo "::error::Ubuntu mənbələrindən ffmpeg alınmadı"
+          exit 1
+      - name: Ubuntu video paketlərini saxla
+        if: steps.media.outputs.loaded == '1' && steps.deb.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/video-deb/*.deb
+          key: video-ffmpeg-noble-${{ runner.arch }}-v1
       - name: Danışıq modeli
         id: whisper
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5

@@ -1,4 +1,4 @@
-// Danışıq altyazısı və tərcüməsi bütün dillərdə saxlanır. Loqo, reklam və xəbər zolağı ayrıca yoxlanır.
+// Mənbənin sonradan əlavə etdiyi altyazı və nişanlar təmizlənir. Səhnənin öz yazıları qorunur.
 //
 //   tap()     montajdan əvvəl, seçimin sonunda (sosial-video.cjs main → sec): iki yol birlikdə, biri alınmasa o biri —
 //             (a) statik(): pulsuz, deterministik — kadrlar arasında yerini dəyişməyən kəskin kənarlar (loqo, zolaq, su nişanı);
@@ -14,9 +14,8 @@
 const fs = require("fs"), path = require("path"), { spawnSync } = require("child_process");
 
 // Mənbə yazıları, sxemlər, lentlər və naməlum qutular örtülmür.
-// Yalnız açıq şəkildə loqo kimi tanınan qrafik nişana müdaxilə edilir.
-const {loqodur,yalnizLoqo} = require("./video-axin.cjs");
-const TIPLER = ["danisiq", "loqo", "su_nisani", "altyazi", "zolaq", "kanal_adi"];
+const {loqodur,yalnizLoqo,menbeYazisi,sehne,ozNisan} = require("./video-axin.cjs");
+const TIPLER = ["danisiq", "loqo", "su_nisani", "altyazi", "zolaq", "kanal_adi", "basliq", "reklam", "sehne"];
 const H = { fw: 160, say: 12, kenar: 24, davam: 0.9, std: 10, hereket: 5, kenarPay: 0.22, kicik: 0.04, boyuk: 0.12, merkezBoyuk: 0.03, zolaqH: 0.14, zolaqMax: 0.3, zolaqSahe: 0.25, statikMax: 4, sehneKadr: 2, sehneVar: 0.5 };
 
 // --- (a) Statik örtük: kadrlar (boz, fw×fh, n ədəd) → normallaşmış qutular [{ x0, y0, x1, y1, tip: "statik" }] -----------------
@@ -103,7 +102,7 @@ function statik(file, { probe, tam = false } = {}) {
 }
 
 // --- (b) Gemini: kadrlarda yad örtüyün qutuları ---------------------------------------------------------------------------------
-const DANISIQ = "Yalnız ayrıca qrafik loqoya loqo tipi ver. Adi mətn, sxem, rəqəm, izah, başlıq, kanal adı və su nişanı loqo deyil. Dili, əlifbası, yeri və rəngi nə olursa olsun danışığı, dialoqu, diktor nitqini göstərən altyazını və onun tərcüməsini qoru. Cümlə-cümlə və ya söz-söz dəyişən, tək sözlü, böyük hərfli və hərəkətli danışıq yazıları da buna daxildir. Loqo, su nişanı, @hesab, reklam, başlıq və xəbər lenti danışıq deyil. Onları ayrı qutularda göstər, altyazıya qatma.";
+const DANISIQ = "Yalnız ayrıca qrafik loqoya loqo tipi ver. Dili, əlifbası, yeri və rəngi nə olursa olsun danışığı, dialoqu, diktor nitqini göstərən mənbə altyazısını və onun tərcüməsini tap. Tək sözlü və hərəkətli danışıq yazıları da buna daxildir. Loqo, su nişanı, @hesab, reklam, başlıq və xəbər lentini ayrı qutularda göstər. Kadrın öz yazısını, sxemi, yol lövhəsini, maşının nömrəsini, bayrağı, gerbi və çəkilən əşyanın üzərindəki real nişanı ayrıca tip: sehne, sehne: true kimi göstər, sonradan əlavə edilmiş yazı ilə birləşdirmə.";
 const ORTUK_TAPSIRIQ = `Videoya SONRADAN əlavə olunmuş
 örtükləri tap: kanal və ya saytın loqosu, su nişanı (yarımşəffaf yazı və ya nişan — kadrın ortasında, böyük, bütün kadrı tutan yarımşəffaf
 gerb, emblem, rəqəm və ya kanal nişanı da su_nisani-dir; qutusu onun tutduğu bütün sahədir), başlıq və ya xəbər zolağı (ticker), @hesab, kanal
@@ -114,8 +113,8 @@ Yeri kadrdan kadra dəyişirsə hereketli: true. "yazi" — örtükdəki yazın�
 (eyni yerdəki yazıları bir qutuya birləşdir). "kadrlar" — örtüyün göründüyü kadrların nömrələri (1-dən); hamısındadırsa hamısını yaz.
 Ayrıca "uzler": kadrlarda görünən insan üzlərinin (danışanın, hadisənin iştirakçısının) qutuları, eyni 0–1 kəsrlə, bütün kadrlarda tutduğu
 sahə; ən çox 4. Üz yoxdursa "uzler": [].
-Örtük yoxdursa "ortukler": [].`;
-const ORTUK_JSON = `"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi|danisiq", "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "...", "kadrlar": [1, 2, 3]}], "uzler": [{"x0": 0.3, "y0": 0.1, "x1": 0.7, "y1": 0.5}]`;
+Qorunacaq səhnə yazılarını da "ortukler" siyahısına ayrıca daxil et. Heç biri yoxdursa "ortukler": [].`;
+const ORTUK_JSON = `"ortukler": [{"tip": "loqo|su_nisani|altyazi|zolaq|kanal_adi|danisiq|basliq|reklam|sehne", "sehne": false, "x0": 0.05, "y0": 0.03, "x1": 0.2, "y1": 0.11, "hereketli": false, "yazi": "...", "kadrlar": [1, 2, 3]}], "uzler": [{"x0": 0.3, "y0": 0.1, "x1": 0.7, "y1": 0.5}]`;
 const PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar başqa müəllifin videosundandır. ${ORTUK_TAPSIRIQ}
 Yalnız JSON qaytar: {${ORTUK_JSON}}
 Örtük yoxdursa: {"ortukler": [], "uzler": [...]}.`;
@@ -222,7 +221,8 @@ function danisiqSetri(list) {
 function qutularOf(j) {
   const out = [];
   for (const o of Array.isArray(j?.ortukler) ? j.ortukler : []) {
-    const b = { x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1), tip: (danisiqdir(o) || o?.danisiq === true || o?.sehne === true) ? "danisiq" : TIPLER.includes(o?.tip) ? o.tip : "diger", hereketli: o?.hereketli === true, yazi: String(o?.yazi || "").slice(0, 80) };
+    const tip = sehne(o) ? "sehne" : danisiqdir(o) || o?.danisiq === true ? "danisiq" : TIPLER.includes(o?.tip) ? o.tip : "diger";
+    const b = { x0: kesr(o?.x0), y0: kesr(o?.y0), x1: kesr(o?.x1), y1: kesr(o?.y1), tip, ...(tip === "sehne" ? {sehne:true} : {}), hereketli: o?.hereketli === true, yazi: String(o?.yazi || "").slice(0, 80) };
     const kd = Array.isArray(o?.kadrlar) ? [...new Set(o.kadrlar.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 40))].sort((a, b) => a - b) : [];
     if (kd.length) b.kadrlar = kd;
     if ([b.x0, b.y0, b.x1, b.y1].some(Number.isNaN) || b.x1 <= b.x0 || b.y1 <= b.y0) continue;
@@ -236,7 +236,7 @@ function qutularXam(raw) {
   for (const m of String(raw || "").matchAll(/\{[^{}]*"tip"[^{}]*\}/g)) {
     const v = k => { const r = m[0].match(new RegExp(`"${k}"\\s*:\\s*(-?[\\d.]+)`)); return r ? Number(r[1]) : NaN; };
     const tip = (m[0].match(/"tip"\s*:\s*"(\w+)"/) || [])[1];
-    out.push({ tip, x0: v("x0"), y0: v("y0"), x1: v("x1"), y1: v("y1"), hereketli: /"hereketli"\s*:\s*true/.test(m[0]) });
+    out.push({ tip, x0: v("x0"), y0: v("y0"), x1: v("x1"), y1: v("y1"), sehne: /"sehne"\s*:\s*true/.test(m[0]), yazi: (m[0].match(/"yazi"\s*:\s*"([^"]*)"/) || [])[1], hereketli: /"hereketli"\s*:\s*true/.test(m[0]) });
   }
   return qutularOf({ ortukler: out });
 }
@@ -293,7 +293,7 @@ const SAXLA_HUND = 0.5, SAXLA_MAX = 0.5;
 function qerar(qutular, uzler = [], o = {}) {
   const sil = [], atilan = [], saxla = [], danisiq = [];
   for (const b of qutular || []) {
-    if (danisiqdir(b)) { danisiq.push(b); continue; }
+    if (danisiqdir(b) || sehne(b) || ozNisan(b)) { danisiq.push(b); continue; }
     if (uzler === null && !(b.tip === "altyazi" || b.tip === "zolaq" || b.x1 - b.x0 >= 0.6) && sahe(b) >= ORTA_SAHE) {
       const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
       if (cx > ORTA.x0 && cx < ORTA.x1 && cy > ORTA.y0 && cy < ORTA.y1) return { redd: `${b.tip} kadrın orta hissəsindədir, üzlər bilinmir (Gemini cavab vermədi) — təmizləmə əsas obyekti korlaya bilər` };
@@ -478,10 +478,10 @@ function filtr(sil, m, W, Hh, blokUst, rengHex) {
 const YOXLA_PROMPT = `Sən 8ulduz.az xəbər saytının video redaktorusan. Kadrlar bizim hazır videomuzdandır. BİZİM olanlar: «8ulduz.az» loqosu (ağ «8», sarı «ulduz», ağ «.az»),
 aşağıdakı blokda ağ/narıncı başlıq və altyazı, «Mənbə: …» və «Görüntü: …» sətri, sonluqdakı abunə yazısı. Bunlardan BAŞQA görünən örtük
 varmı: başqa kanalın və ya saytın loqosu, su nişanı, başlıq və ya xəbər zolağı, @hesab, kanal adı, reklam?
-${DANISIQ} Danışıq altyazısını heç vaxt yad sayma. Aşağıdakı rəng və şrift qaydası yalnız başqa yazılar üçündür.
+${DANISIQ} Mənbədən qalan danışıq altyazısı da yad örtükdür. Öz tərcüməmiz və başlığımız bizə aiddir.
 Hadisənin öz yazıları (lövhə, nömrə, köynək) sayılmır. Silinmiş loqonun yerindəki bulanıq və ya yaxılmış sahə də örtük sayılmır, əgər
 orada oxunan yazı və ya tanınan nişan qalmayıbsa. Bizim yazılarımızın rəngli fon qutusu YOXDUR (ağ və narıncı hərflər, tünd göy keçid
-üstündə): danışıqdan başqa rəngli (qırmızı, çəhrayı, sarı və s.) fonlu və ya bizimkindən fərqli şriftli yazı — blokun içində, bizim altyazının arxasında
+üstündə): rəngli (qırmızı, çəhrayı, sarı və s.) fonlu və ya bizimkindən fərqli şriftli yazı — blokun içində, bizim altyazının arxasında
 və ya üst-üstə olsa da — YAD örtükdür (2026-11-29: «Tanınmış azərbaycanlı aktyor…» altyazısı bizimki sayılıb paylaşılmışdı). Əmin
 olmayanda yad: true.
 yad: true olanda MÜTLƏQ yaz: sebeb — nə qalıb (yazının özü, loqonun adı), yer — kadrın harasında (sol yuxarı, ortada, aşağıda və s.),
@@ -551,7 +551,7 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
   const oxunan = j.kadrlar.map((k, i) => Array.isArray(k?.yazilar) ? k.yazilar.map(x => ({ ...x, kadr: Number(k.kadr) || i + 1 })) : []);
   // Hazır videoda bizim dəyişən ASS sətirləri də eyni yerdədir. Onlar mənbə üçün sübut ola bilməz.
   const qorunan = bizim.length ? new Set(oxunan.flat().filter(danisiqdir)) : danisiqSetri(oxunan.flat());
-  // Hazır kadrda yalnız mənbədə təsdiqlənmiş nitqin eyni sətrini tanı. Reklam, loqo və kanal adı ayrıca yoxlanır.
+  // Hazır kadrda mənbədən qalan altyazını əvvəlki sətirlə də tanı.
   const setir = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
   const evvel = new Set(nitq.map(setir).filter(s => s.length >= 4));
   // Mənbə səsində eyni ifadə varsa, OCR-in «digər» saydığı nitq sətrini qoru.
@@ -575,9 +575,9 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
       const y = qutuY(box), uy = ehtiyat.filter(e => s.some(w => yaxin(w, e.w)));
       return y && uy.length ? Math.min(...uy.map(e => Math.abs(e.y - (y[0] + y[1]) / 2))) : 0;
     };
-    const yazilar = oxunan[i].map(x => ({ x, s: sozler(x?.metn) })).filter(o => o.s.length || qorunan.has(o.x));
-    for (const o of yazilar.filter(o => o.x.sehne === true)) say.sehne++;
-    const ust = yazilar.filter(o => loqoRejimi || o.x.sehne !== true).map(o => ({ ...o, d: mesafe(o.x.box, o.s) })).sort((a, b) => a.d - b.d);
+    const yazilar = oxunan[i].map(x => ({ x, s: sozler(x?.metn) })).filter(o => o.s.length || qorunan.has(o.x) || (loqoRejimi && (sehne(o.x) || menbeYazisi(o.x) || loqodur(o.x))));
+    for (const o of yazilar.filter(o => sehne(o.x))) say.sehne++;
+    const ust = yazilar.filter(o => loqoRejimi || !sehne(o.x)).map(o => ({ ...o, d: mesafe(o.x.box, o.s) })).sort((a, b) => a.d - b.d);
     const ozQutu = [], menbeQutu = [];
     for (const { x, s } of ust) {
       const al = [];
@@ -585,14 +585,17 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
         const e = ehtiyat.filter(e => !e.alindi && !al.includes(e) && yaxin(w, e.w)).sort((a, b) => Math.abs(a.y - (qutuY(x.box)?.[0] ?? a.y)) - Math.abs(b.y - (qutuY(x.box)?.[0] ?? b.y)))[0];
         if (e) al.push(e);
       }
-      if (x.sehne && loqoRejimi) { menbeQutu.push(x); danisiq.push({box:x.box,metn:x.metn,t,kadr:n}); continue; }
+      if (sehne(x) && loqoRejimi) { menbeQutu.push(x); danisiq.push({box:x.box,metn:x.metn,t,kadr:n,tip:"sehne",sehne:true}); continue; }
       if (al.length / s.length >= ORTUK_UST) { al.forEach(e => { e.alindi = true; }); say.bizim++; ozQutu.push(x); continue; }
-      if ((loqoRejimi && !loqodur(x)) || qorunan.has(x) || (x.danisiq !== false && (!x.tip || ["diger", "altyazi"].includes(x.tip)) && evvel.has(setir(x.metn)))) {
+      const nitqdir = qorunan.has(x) || (x.danisiq !== false && (!x.tip || ["diger", "altyazi"].includes(x.tip)) && evvel.has(setir(x.metn)));
+      const tip = nitqdir ? "danisiq" : x.tip || "diger";
+      const yadYazi = menbeYazisi({...x,tip});
+      if ((!bizim.length && nitqdir) || (loqoRejimi && !loqodur(x) && (!bizim.length || !yadYazi))) {
         menbeQutu.push(x);
-        danisiq.push({ box: x.box, metn: String(x.metn || "").slice(0, 180), t, kadr: n });
+        danisiq.push({ box: x.box, metn: String(x.metn || "").slice(0, 180), t, kadr: n, tip });
         continue;
       }
-      yad.push({ ...(loqoRejimi ? {tip:"loqo"} : {}), metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s), ...(Array.isArray(x.box) ? { box: x.box } : {}) });
+      yad.push({ ...(loqoRejimi ? {tip} : {}), metn: String(x.metn).replace(/\s+/g, " ").trim(), yer: yerAdi(x.box), kadr: n, t, oxsar: tutar(s), ...(Array.isArray(x.box) ? { box: x.box } : {}) });
     }
     // Sonluq kadrı: ekran bizim tünd fonumuzdur, ortada bizim böyük loqo və kompas — yazısız nişan bizimdir (iş 46288789629: «logo_nisan»,
     // qutusuz). Yazılar yenə yoxlanır.
@@ -608,11 +611,11 @@ function tutusdur(j, bizim, vaxtlar, nitq = [], transkript = "", loqoRejimi = fa
     for (const q of Array.isArray(k?.nisanlar) && !sonluqda ? k.nisanlar : []) {
       if (BIZIM_NISAN.test(qatla(q?.ad))) continue;
       if (qutuY(q?.box) && yaninda(q.box, 0.03).some(b => b.stil === "Brand" || b.stil === "Outro")) continue;   // loqo sətri, sonluğun kompası
-      if (loqoRejimi && !loqodur(q)) continue;
+      if (loqoRejimi && (sehne(q) || (!loqodur(q) && !menbeYazisi(q)))) continue;
       yad.push({ ...(loqoRejimi ? {tip:"loqo",box:q.box} : {}), metn: `nişan: ${String(q?.ad || "adsız").trim()}`, yer: yerAdi(q?.box), kadr: n, t });
     }
   });
-  if (toqqusma) return { toqqusma, danisiq, gecmir: "mənbə yazısı ilə bizim yazı üst-üstə düşür, kadr " + toqqusma };
+  if (toqqusma) return { toqqusma, danisiq, ...(yad.length ? {yad} : {}), gecmir: "mənbə yazısı ilə bizim yazı üst-üstə düşür, kadr " + toqqusma };
   if (yad.length) {
     const y = yad[0], vaxt = y.t != null ? ` ${y.t} s` : "";
     const izah = [`bizim olmayan yazı «${y.metn.slice(0, 80)}»${y.oxsar ? " (bizim sətrin ikinci nüsxəsi — mənbənin öz yazısı)" : ""}`, y.yer && `yer: ${y.yer}`,
@@ -634,9 +637,9 @@ salınan görüntüdə görünən menyu (səhnə yazısı kadrla birlikdə persp
 qoyulan yazı (düz, kadrın kənarına bərkidilmiş) səhnə deyil. Bulanıq sahədə oxunmayan izi yazma, oxunursa yaz. Videonun üstünə qoyulmuş
 ayrıca qrafik loqo varsa "nisanlar"-a tip loqo ilə yaz (çəkilən əşyanın üzərindəki loqo nişan deyil){nisan}. Kadrın ortasındakı
 böyük yarımşəffaf gerb, emblem və ya rəqəm də nişandır.{kesik}
-${DANISIQ} Hər yazını "tip" ilə işarələ. Danışıq altyazısı üçün "danisiq", digərləri üçün "loqo", "su_nisani", "kanal_adi", "reklam", "zolaq", "basliq" və ya "diger" yaz. 8ulduz.az-ın öz başlıq və mətn blokunu "diger" kimi qaytar.
+${DANISIQ} Hər yazını "tip" ilə işarələ. Danışıq altyazısı üçün "danisiq", digərləri üçün "loqo", "su_nisani", "kanal_adi", "reklam", "zolaq", "basliq", "altyazi", "sehne" və ya "diger" yaz. 8ulduz.az-ın öz başlıq və tərcümə blokunu "diger" kimi qaytar.
 box: [ymin, xmin, ymax, xmax], 0–1000.
-Yalnız JSON qaytar: {"kadrlar": [{"kadr": 1, "yazilar": [{"metn": "...", "tip": "danisiq|loqo|su_nisani|kanal_adi|reklam|zolaq|basliq|diger", "box": [820, 60, 880, 940], "sehne": false}], "nisanlar": [{"tip":"loqo","ad": "...", "box": [40, 820, 90, 960]}]}]}`;
+Yalnız JSON qaytar: {"kadrlar": [{"kadr": 1, "yazilar": [{"metn": "...", "tip": "danisiq|altyazi|loqo|su_nisani|kanal_adi|reklam|zolaq|basliq|sehne|diger", "box": [820, 60, 880, 940], "sehne": false}], "nisanlar": [{"tip":"loqo","ad": "...", "box": [40, 820, 90, 960]}]}]}`;
 // Kəsik obyekt (koordinator, 2026-12-02; sahib: «kadrda hər şey yarım düşür»): hazır videonun kadrında insanın üzü/başı və ya əsas obyekt
 // videonun sol və ya sağ kənarı ilə yarıya bölünürsə — eyni OCR sorğusunda "kesik" (əlavə sorğu yoxdur). Hökm yalnız kəsilmiş (9:16
 // pəncərə) kadrlı videoda (yoxla kesim: true): tam en kadrında kənar mənbənin öz kənarıdır, montaj heç nəyi kəsməyib.
@@ -729,7 +732,14 @@ async function onYoxla(file, plan, dur, { env = process.env, fetch: f = globalTh
   const cek = deps.cek || ((t, pl) => onKadr(file, t, pl));
   const kadrlar = deps.kadrlar || (() => vaxtlar.map(t => cek(t, planAt(t))).filter(b => b?.length));
   // «return await» — kvota dəftəri (gemini-say.cjs) məqsədi asinxron çağırış zəncirindən tapır; təkrar cəhd də «montajdan əvvəl» sayılsın.
-  return await yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, bizim: [], transkript, deps: { ...deps, kadrlar } });
+  const r = await yoxla(file, { env, fetch: f, log, vaxtlar, prompt: ON_PROMPT, bizim: [], transkript, deps: { ...deps, kadrlar } });
+  // Paketə yalnız mənbə koordinatları yazılır. OCR təsnifatı da qutuda
+  // qalmalıdır ki, sonradan lövhə və nömrə altyazı kimi silinməsin.
+  for (const b of r.danisiq || []) {
+    const q = menbeQutu(b.box, planAt(b.t));
+    if (q) b.qutu = { ...q, tip:b.tip, ...(b.sehne ? {sehne:true} : {}), yazi:b.metn };
+  }
+  return r;
 }
 // Montajın planı ilə t anının kadrı (540 px; jpg buferi).
 function onKadr(file, t, pl) {
@@ -1128,7 +1138,7 @@ async function main() {
   // Sahibin linki, quruluşlu örtük saxlanıb və ya qalan yazı örtülüb (xeber.json ortuk.saxla / ortuk.ortuldu; sahib, 2026-12-08: «örtmək rədd
   // etməkdən yaxşıdır»): son qapının «yad yazı qalıb» hökmü videonu dayandırmır — xəbərdarlıq. Alət xətası (yoxlanmadı), üz, qan və
   // sərt qapı bu istisnaya aid deyil.
-  if (!r.yad?.some(loqodur) && /^yad örtük qalıb/.test(r.gecmir || "") && process.env.SAHIB_ORT !== "0") {
+  if (!r.yad?.some(b => loqodur(b) || menbeYazisi(b)) && /^yad örtük qalıb/.test(r.gecmir || "") && process.env.SAHIB_ORT !== "0") {
     let xj = {};
     try { xj = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(a2)), "xeber.json"), "utf8")); } catch {}
     if (!xj.ortuk?.danisiq?.length && (xj.ortuk?.saxla?.length || xj.ortuk?.ortuldu?.length)) {

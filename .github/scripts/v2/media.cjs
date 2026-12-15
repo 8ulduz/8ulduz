@@ -32,13 +32,15 @@ async function endir(url, dest, f = globalThis.fetch) {
   fs.writeFileSync(dest, buf);
   return { ok: true, bayt: buf.length };
 }
-function kadrlar(file, dir, run = spawnSync) {
+function kadrlar(file, dir, run = spawnSync, montaj = false) {
   fs.mkdirSync(dir, { recursive: true });
   const p = probe(file, run);
   const dur = p?.duration || 1;
   // Qısa giriş loqosu və sondakı kanal lövhəsi ortadakı kadrlarda görünməyə bilər.
   const son = Math.max(0, dur - Math.min(0.3, Math.max(0.08, 0.1 * dur)));
-  const anlar = [0, 0.15 * dur, 0.4 * dur, 0.65 * dur, 0.85 * dur, son].map(t => Math.min(t, son).toFixed(2));
+  // İlk və son kadrlar hər iki dəfə, aralıq kadrlar fərqli anlarda yoxlanır.
+  const ara = montaj ? [.08,.27,.52,.76] : [.15,.4,.65,.85];
+  const anlar = [0,...ara.map(v=>v*dur),son].map(t => Math.min(t, son).toFixed(2));
   const out = [];
   for (const [i, t] of anlar.entries()) {
     const dest = path.join(dir, `k${i}.jpg`);
@@ -117,12 +119,16 @@ function kadrFon(w, h, band, panel, tel) {
   return `split[fg][bg];[bg]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=8:2,scale=1080:1920,eq=brightness=-0.2[bg];[fg]scale=1080:${yer.sy}:flags=lanczos,setsar=1[fg];[bg][fg]overlay=0:${yer.y}[vfit]`;
 }
 // Mətn və loqo eyni çevirmədən keçsin. Kadr ya ortadan kəsilir, ya da boş sahəyə yerləşir.
-function ekranda([x, y, en, hund], w, h, band, panel, tel) {
+function cevirme(w, h, band, panel, tel) {
   const yer = kadrYer(w, h, band, panel);
   const k = w > 0 && h > 0 ? Math.max(1080 / w, 1920 / h) : 0;
   const sx = tel ? tel.sx : yer || !k ? (yer?.sx || 1080) : w * k;
   const sy = tel ? tel.sy : yer ? yer.sy : k ? h * k : 1920;
   const dx = tel ? -tel.ox : (1080 - sx) / 2, dy = tel ? -tel.oy : yer ? yer.y : (1920 - sy) / 2;
+  return {sx,sy,dx,dy};
+}
+function ekranda([x, y, en, hund], w, h, band, panel, tel) {
+  const {sx,sy,dx,dy}=cevirme(w,h,band,panel,tel);
   const x0 = Math.max(0, x * sx + dx), y0 = Math.max(0, y * sy + dy);
   const x1 = Math.min(1080, (x + en) * sx + dx), y1 = Math.min(1920, (y + hund) * sy + dy);
   return x1 > x0 && y1 > y0 ? [x0, y0, x1, y1] : null;
@@ -159,17 +165,20 @@ function menbeFiltri([x,y,en,hund], w, h, yazilar) {
     return `drawbox=${yer}:color=0x0b1426@1:t=fill`;
   return `delogo=${yer}`;
 }
-function loqoFiltri(ortuk, w, h, band, panel, yazilar = [], tel) {
+function loqoFiltri(ortuk, w, h, band, panel, yazilar = [], tel, altyazi = "", ortukSon) {
   const gorunen = b => ekranda(b, w, h, band, panel, tel);
   const list = qutular(ortuk).filter(gorunen);
-  if (!list.length) return null;
-  const sil = list.map(b => menbeFiltri(b, w || 1080, h || 1920, yazilar));
+  if (!list.length && !altyazi) return null;
+  const vaxt=Number.isFinite(ortukSon) && ortukSon>0 && ortukSon<181 ?
+    ":enable='lt(t,"+ortukSon.toFixed(3)+")'" : "";
+  const sil = list.map(b => menbeFiltri(b, w || 1080, h || 1920, yazilar)+vaxt);
+  if (altyazi) sil.unshift(altyazi);
   const fon = kadrFon(w, h, band, panel, tel);
   let z = `[0:v]${sil.join(",")},${fon}`;
   z = fon.includes("[vfit]") ? z.replace("[vfit]", "[v0]") : z + "[v0]";
   // Yalnız kiçik yamaqlarda kənar izlərini yumşalt. Tam zolaqlar
   // və bir neçə piksel hündürlüyündəki ünvanlar yuxarıda artıq silinib.
-  const q = list.filter(b => b[2]*b[3] < 0.1).map(gorunen)
+  const q = list.filter(b => !vaxt && b[2]*b[3] < 0.1).map(gorunen)
     .map(([l, t, r, b]) => [2*Math.ceil(l/2), 2*Math.ceil(t/2), 2*Math.floor(r/2), 2*Math.floor(b/2)])
     .filter(([l, t, r, b]) => r - l >= 4 && b - t >= 4);
   q.forEach(([x, y, r, b], i) => {
@@ -190,13 +199,12 @@ function gedisVf(dur) {
   const dol = `drawbox=x=${x}:y=${y}:w='max(1\\,${w}*t/${d})':h=${h}:color=0xF5A30A@1:t=fill`;
   return { iz, dol, x, y, w, h, d };
 }
-function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], danisiq = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin = 160, nitqUst = 1384 }) {
+function renderArgs({ file, out, subs = "", ortuk = [], ortukSon, yazilar = [], danisiq = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin = 160 }) {
   const nitq = qutular(danisiq);
   const tel = Tel.telefon(width,height) && Tel.xerite(width,height,nitq);
   if (tel) panel = 0;
-  const filtr = loqoFiltri(ortuk, width, height, band, panel, yazilar, tel);
-  const kocur = tel && nitq.length ? Tel.nitqFiltri(
-    nitq.map(b=>ekranda(b,width,height,band,0,tel)), nitqUst, 1620, "nitq") : "";
+  const altyazi = Tel.altyaziSil(nitq,width,height,yazilar);
+  const filtr = loqoFiltri(ortuk, width, height, band, panel, yazilar, tel, altyazi, ortukSon);
   const extra = [];
   const gedis = drawBar && duration > 0 ? gedisVf(duration) : null;
   if (gedis) extra.push(gedis.iz, gedis.dol);
@@ -207,12 +215,8 @@ function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], danisiq = 
   }
   const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_complex_threads", "1", "-threads:v", "2", "-i", file];
   if (trim > 0) args.push("-t", String(Math.min(180, trim)));
-  if (filtr || kocur) {
-    let { z, son } = filtr || { z:"[0:v]"+kadrFon(width,height,band,panel,tel)+"[v0]", son:"v0" };
-    if (kocur) {
-      z += `;[${son}]null${kocur}[nitqHazir]`;
-      son = "nitqHazir";
-    }
+  if (filtr) {
+    let { z, son } = filtr;
     if (extra.length) z += `;[${son}]${extra.join(",")}[vout]`;
     args.push("-filter_complex", z, "-map", extra.length ? "[vout]" : `[${son}]`);
   } else if (!panel && kadrSigir(width, height)) {
@@ -234,7 +238,19 @@ function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], danisiq = 
   args.push("-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-metadata", "comment=8ulduz.az", out);
   return args;
 }
-function altBlok(title, duration, dest, { width, height, yazilar = [], subs }) {
+// Telefon kadrında danışıq tərcüməsi üçün əvvəlcə aşağıdakı adi yeri
+// sına. Əsas obyekt və ya səhnə yazısı ora düşürsə, yuxarıda ona
+// ən yaxın boş yeri seç. Yalnız şəffaf mətnin mövqeyi dəyişir.
+function tercumeYeri(son, hund, saheler, sabit) {
+  const ara=24, yuxari=192;
+  let alt=son;
+  for (const [x,y,r,b] of saheler.filter(Boolean).sort((a,b)=>b[1]-a[1])) {
+    if (r <= sabit.textX || x >= sabit.right || y >= alt+ara || b <= alt-hund-ara) continue;
+    alt=Math.floor(y)-ara;
+  }
+  return alt-hund >= yuxari ? alt : son;
+}
+function altBlok(title, duration, dest, { width, height, yazilar = [], danisiq = [], obyektler = [], subs }) {
   const V = require("../video-xeber.cjs");
   const { SABIT } = V;
   const head = V.sabitBasliq(title);
@@ -242,7 +258,7 @@ function altBlok(title, duration, dest, { width, height, yazilar = [], subs }) {
   const p = { footage:true, head, sabitBlok:SABIT, tur:"xeber", tercumeVaxt:Boolean(subs) };
   const fade = V.blok(p).fadeTop;
   // Tərcüməni brenddən yuxarı saxla. Mövcud altyazı ilə yer bölüşmür.
-  const subBottom = V.TERCUME_ALT;
+  let subBottom = V.TERCUME_ALT;
   let subHeight = 0;
   if (subs && fs.existsSync(subs)) {
     const setirler = fs.readFileSync(subs, "utf8").split(/\r?\n/).filter(s => s.startsWith("Dialogue:"));
@@ -251,6 +267,11 @@ function altBlok(title, duration, dest, { width, height, yazilar = [], subs }) {
   }
   // Tərcümənin arxasında əsas kadr görünür. Yalnız mənbənin öz
   // yazısı ilə toqquşma olduqda onun üçün ayrıca sahə ayır.
+  if (subHeight && Tel.telefon(width,height)) {
+    const nitq = qutular(danisiq), tel = Tel.xerite(width,height,nitq);
+    const sahə = [...qutular(obyektler),...qutular(yazilar)].map(b=>ekranda(b,width,height,0,0,tel));
+    subBottom = tercumeYeri(subBottom,subHeight,sahə,SABIT);
+  }
   const normal = fade - 8;
   const ust = subHeight ? subBottom - subHeight - 24 : normal;
   // Telefon kadrı həmişə ekranı doldurur. Yazıya görə panel
@@ -268,7 +289,7 @@ function altBlok(title, duration, dest, { width, height, yazilar = [], subs }) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, V.ass(p, tl));
   const b = V.blok(p);
-  return { ass: dest, logoY: b.logoY, band, panel, nitqUst:subHeight ? ust : b.lineTop, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fontDir) ? fontDir : "" };
+  return { ass: dest, logoY: b.logoY, band, panel, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fontDir) ? fontDir : "" };
 }
 function render(o, run = spawnSync) {
   if (!String(o.title || "").trim()) return { ok:false, sebeb:"8ulduz.az başlığı yoxdur" };
@@ -278,11 +299,11 @@ function render(o, run = spawnSync) {
   if (o.trim > 0) duration = Math.min(duration || Number(o.trim), Number(o.trim));
   const alt = o.title && duration > 0 ? altBlok(o.title, duration, path.join(path.dirname(o.out || "."), "alt.ass"), { ...o, width, height }) : null;
   if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
-  if (o.ortuk?.length && (!width || !height || qutular(o.ortuk).length !== o.ortuk.length))
+  if ([o.ortuk,o.danisiq].some(a=>a?.length && (!width || !height || qutular(a).length !== a.length)))
     return { ok:false, sebeb:"mənbə örtüyünün ölçüsü məlum deyil" };
   let args;
   try {
-    args = renderArgs({ ...o, font:"", duration, drawBar:false, width, height, band:alt.band, panel:alt.panel, subMargin:alt.subMargin, nitqUst:alt.nitqUst });
+    args = renderArgs({ ...o, font:"", duration, drawBar:false, width, height, band:alt.band, panel:alt.panel, subMargin:alt.subMargin });
   } catch (e) {
     if (e instanceof RangeError) return {ok:false,sebeb:e.message};
     throw e;
@@ -308,7 +329,8 @@ function render(o, run = spawnSync) {
     const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);
     return { ok: false, sebeb: `aşağı blok alınmadı (${r.status ?? r.signal ?? "?"}${xeta ? `: ${xeta}` : ""})` };
   }
-  return { ok: true, args };
+  const tel = Tel.telefon(width,height) && Tel.xerite(width,height,qutular(o.danisiq));
+  return { ok: true, args, cevirme:cevirme(width,height,alt.band,alt.panel,tel) };
 }
 function hereketYoxdur(yollar) {
   if (!Array.isArray(yollar) || yollar.length < 2) return false;

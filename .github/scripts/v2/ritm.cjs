@@ -10,6 +10,10 @@ function hedefler(env, x) {
   adlar.push("youtube");
   if (env.TIKTOK !== "0") adlar.push("tiktok");
   if (x.sahib) adlar.push("telegram");
+  if (x._berpa) {
+    if (!Q.berpa(x,env,!x.hash)) return [];
+    return adlar.filter(n=>x._berpa.nets.includes(n));
+  }
   return adlar;
 }
 const payOf = x => x.sahib ? "sahib" : Q.azSayilir(x) && !x.tesdiqli ? "az" : "diger";
@@ -69,7 +73,7 @@ function qaralamaYeri(state, now, env, x) {
     hesab(state, "tiktok", now).yer;
 }
 function plan(state, now, env, x = {}) {
-  const adlar = hedefler(env, {sahib:true, duration:x?.duration});
+  const adlar = hedefler(env, x._berpa ? x : {sahib:true, duration:x?.duration});
   const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now)]));
   const aciq = adlar.filter(n => n !== "telegram" && hesablar[n].redaksiya);
   const meta = n => n === "facebook" || n === "instagram";

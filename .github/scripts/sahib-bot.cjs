@@ -23,6 +23,7 @@ const fs = require("node:fs"), path = require("node:path"), crypto = require("no
 const ROOT = path.join(__dirname, "..", "..");
 const BUDAQ = "sahib-novbe", FAYL_AD = "video-sahib.json";
 const Axin = require("./video-axin.cjs");
+const Yeniden = require("./sahib-yeniden.cjs");
 const {SAHIB_MAX_S:MAX_S,SAHIB_CEHD,novbeHal}=Axin;
 const SAXLA_GUN = 14;
 const GEMINI_MESAJ = 2;         // bir ekran şəklinə ən çox 2 sorğu (birinci model cavab verməsə ikincisi)
@@ -54,6 +55,8 @@ const emr = text => (/^\/([A-Za-z]+)(?:@\w+)?(?:\s|$)/.exec(String(text || "").t
 // Sahibin «/start», «/izlediklerim», «/dayandir» kimi əmrləri və düymələri (callback) oxucu axınında qalır.
 const TECILI_RX = /^\/?t[əe]c[iı]l[iı](?:@\w+)?(?=[\s:!,.–—-]|$)/u;
 const teciliEmr = s => TECILI_RX.test(String(s || "").trim().toLocaleLowerCase("az"));
+const berpaEmri = msg => /^\/yeniden/i.test(String(msg?.text || msg?.caption || "").trim());
+const novbeId = (it,env) => it.berpa ? Yeniden.acar(it,env) : String(it.id);
 const oncelik = (it, now) => it.oncelik <= now && now - it.oncelik < 3600000 ? it.oncelik : 0;
 function ayir(u, env = process.env) {
   const msg = u?.message;
@@ -62,7 +65,7 @@ function ayir(u, env = process.env) {
   if (!sahibdir(msg, env)) return null;
   if (Array.isArray(msg.photo) && msg.photo.length || sekilDoc(msg) || videoFayl(msg)) return "sahib";
   if (typeof msg.text !== "string" || !clean(msg.text)) return null;
-  if (msg.text.trim().startsWith("/")) return ["novbe","tesdiq","bax"].includes(emr(msg.text)) || teciliEmr(msg.text) ? "sahib" : null;
+  if (msg.text.trim().startsWith("/")) return ["novbe","tesdiq","bax"].includes(emr(msg.text)) || teciliEmr(msg.text) || berpaEmri(msg) ? "sahib" : null;
   return "sahib";
 }
 
@@ -185,6 +188,12 @@ async function telegramVideoAl(it, { env = process.env, fetch: f = globalThis.fe
 // Bot elementinin sahələri (ağ siyahı). sahibIcaze, dayan, tekrar, danisiq, kadrCumle, tr kimi qapı sahələri bot yolu ilə yazılmır.
 const SAHELER = ["id", "a", "n", "u", "t", "v", "m", "c", "src", "fx", "dur", "link", "tur", "gelib", "qeyd"];
 function elementTemiz(it) {
+  const e = adiElement(it);
+  if (!e || !Object.hasOwn(it,"berpa")) return e;
+  const berpa = Yeniden.forma(it);
+  return berpa ? {...e,berpa} : null;
+}
+function adiElement(it) {
   if (!it || typeof it !== "object") return null;
   if (it.tur === "tgfile") {
     if (typeof it.id !== "string" || typeof it.tgenc !== "string" || !TG_ID.test(it.id) || !TG_ENC.test(it.tgenc) || !Number.isFinite(Date.parse(it.gelib))) return null;
@@ -224,6 +233,7 @@ function imzaliElement(it, env) {
   if (!it?.imza || !sahibChat(env) || !env.TELEGRAM_BOT_TOKEN) return null;
   const e = budaqElement(it);
   if (!e?.imza || !crypto.timingSafeEqual(Buffer.from(e.imza),Buffer.from(sahibImza(e,env)))) return null;
+  if (e.berpa && !Yeniden.yoxla(e,env)) return null;
   return elementTemiz(e);
 }
 function budaqMetni(data, basla, v2Id) {
@@ -295,7 +305,7 @@ async function v2Oxu(ctx) {
 function botId(id) {
   const tg = /^tg-([a-z][a-z0-9_]{3,31})[/-](\d{1,10})$/i.exec(id);
   if (tg) return "tg-" + tg[1].toLowerCase() + "-" + tg[2];
-  return /^(?:\d{5,25}|(?:tg|ig|tgfile)-[\w.-]{2,80})$/.test(id) ? String(id) : "";
+  return /^(?:\d{5,25}|berpa-[a-f0-9]{32}|(?:tg|ig|tgfile)-[\w.-]{2,80})$/.test(id) ? String(id) : "";
 }
 function jurnalQeydleri(p) {
   const id = botId(p?.id), alias = botId(p?._avtoId);
@@ -383,12 +393,14 @@ async function gonder(ctx, inputs) {
 const emrVaxti = it => Math.max(Date.parse(it?.gelib) || 0, Number(it?.oncelik) || 0);
 // → { n: növbədəki yeri, var: artıq var idimi } və ya { xeta }.
 async function elaveEt(ctx, item, chat, snapshot) {
+  if (item.berpa) return {xeta:"Yenidən paylaşım üçün ayrıca /yeniden əmri lazımdır."};
   let r;
   try { r = snapshot || ctx.novbe.oxu(); } catch (e) { return { xeta: `növbə budağı oxunmadı (${qisa(e?.message || e, 80)}) — bir az sonra yenidən göndərin` }; }
   // Bu işdə göndərilib, budaqda hələ görünməyən elementlər də sayılır (ikinci dəfə göndərilmir).
-  const data = { ...r.data, items: [...r.data.items, ...ctx.gonderilen.filter(x => !r.data.items.some(y => String(y.id) === String(x.id)))] };
+  const adi = r.data.items.filter(x=>!x.berpa);
+  const data = { ...r.data, items: [...adi, ...ctx.gonderilen.filter(x => !x.berpa && !adi.some(y => String(y.id) === String(x.id)))] };
   const yer = d => { const g = gozleyenler(ctx, d), k = g.findIndex(x => String(x.id) === String(item.id)); return k >= 0 ? k + 1 : 0; };
-  const eyni = x => String(x.id) === String(item.id);
+  const eyni = x => !x.berpa && String(x.id) === String(item.id);
   const repo = repoSiyahi(ctx).find(eyni);
   const kohne = data.items.find(eyni) || (!ctx.v2 && repo);
   const hal = sqOf(ctx)[String(item.id)];
@@ -461,7 +473,7 @@ async function tesdiq(ctx) {
     // İlk dispatch gecikəndə arada çatmış qəbz və ya rezerv təkrarı bağlayır.
     const hal = ctx.v2 && sqOf(ctx)[g.id];
     if (hal?.v2 || hal?.s && hal.nets) continue;
-    if (items?.some(x => String(x.id) === g.id && (!g.yenile || Date.parse(x.gelib) >= Date.parse(g.yenile)) &&
+    if (items?.some(x => novbeId(x,ctx.env) === g.id && (!g.yenile || Date.parse(x.gelib) >= Date.parse(g.yenile)) &&
         (!g.oncelik || x.oncelik >= g.oncelik) && (!g.item?.imza || imzaliElement(x,ctx.env)))) continue;
     const yas = ctx.now() - g.t;
     if (yas >= TESDIQ_DEQ * 60000) {
@@ -471,7 +483,7 @@ async function tesdiq(ctx) {
     qalan.push(g);
     if (items && g.cehd < 3 && yas >= [60,180,360][g.cehd] * 1000) berpa.push(g);
   }
-  if (items && ctx.gozle.some(g => items.some(x => String(x.id) === g.id))) await videoBaslat(ctx);
+  if (items && ctx.gozle.some(g => items.some(x => novbeId(x,ctx.env) === g.id))) await videoBaslat(ctx);
   ctx.gozle.splice(0, ctx.gozle.length, ...qalan);
   ctx.gonderilen = qalan.map(g => g.item);
   // Ardıcıl videoların yazılması alınmayıbsa eyni dəqiqədə bir neçəsini bərpa et.
@@ -488,9 +500,15 @@ function novbeYaz(nv, element, now = Date.now(), basla = Date.parse(process.env.
     if (typeof element.imza !== "string" || !/^[a-f0-9]{64}$/.test(element.imza)) throw new Error("tapşırıq imzası düzgün deyil");
     it.imza = element.imza;
   }
+  if (it.berpa && !it.imza) throw new Error("yenidən paylaşım imzasızdır");
   for (let i = 0; i < 3; i++) {
     const r = nv.oxu();
-    const kohne = r.data.items.find(x => String(x.id) === String(it.id));
+    if (it.berpa) {
+      if (r.data.items.some(x=>eyniBerpa(x,it))) return "var";
+      if (nv.yaz({...r.data,items:[...r.data.items,it]},r.tip)) return "yazıldı";
+      continue;
+    }
+    const kohne = r.data.items.find(x => !x.berpa && String(x.id) === String(it.id));
     if (it.oncelik && !it.imza) it.oncelik = Math.min(now, it.oncelik);
     if (kohne && !kohne.edildi && !kohne.dayan && (
       it.imza && Date.parse(it.gelib) > emrVaxti(kohne) ||
@@ -935,7 +953,7 @@ async function xMetnAxtar(ctx, ek, sinaq) {
 function novbedeTap(ctx, ek) {
   let b = [];
   try { b = ctx.novbe.oxu().data.items; } catch {}
-  const hamisi = [...b, ...(ctx.gonderilen || []), ...repoSiyahi(ctx)];
+  const hamisi = [...b, ...(ctx.gonderilen || []), ...repoSiyahi(ctx)].filter(x=>!x.berpa);
   const metn = clean(ek.metn || ek.izah), izahAz = clean(ek.izah_az);
   const hes = [ek.hesab, ek.istifadeci].map(katla).filter(Boolean);
   const out = [];
@@ -1062,9 +1080,70 @@ function novbeyeDusdu(r, it) {
     (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram videosu yalnız siyahıdakı hesablarda tapılsa hazırlanacaq." : "");
 }
 
+function eyniBerpa(x,it) {
+  return x.berpa && (x.berpa.msg === it.berpa.msg ||
+    x.id === it.id && it.berpa.nets.some(n=>x.berpa.nets.includes(n)));
+}
+// Yalnız sahibin öz mesajında yazdığı əmr. Linkin açıqlaması, ekran şəkli,
+// yönləndirmə və ya cavab verilən başqa mesaj təkrar paylaşım icazəsi vermir.
+function berpaOxu(msg,env) {
+  if (!sahibdir(msg,env) || msg.from?.is_bot !== false || String(msg.from.id) !== sahibChat(env) ||
+      !Number.isSafeInteger(msg.message_id) || msg.message_id <= 0 || msg.forward_origin || msg.forward_date ||
+      msg.forward_from || msg.forward_from_chat || msg.forward_sender_name || msg.is_automatic_forward || msg.via_bot ||
+      msg.photo || [...(msg.entities || []),...(msg.caption_entities || [])].some(x=>x.type==="text_link")) return null;
+  const video = videoFayl(msg);
+  const m = /^\/yeniden(?:@\w{1,32})?\s+([a-zı]+(?:\s*,\s*[a-zı]+)*)(?:\s+(.+))?$/i.exec(clean(video ? msg.caption : msg.text));
+  if (!m) return null;
+  const list = m[1].toLowerCase().replace(/ı/g,"i");
+  const nets = list === "hamisi" ? [...Yeniden.hesablar] : list.split(/\s*,\s*/).sort();
+  if (nets.some(n=>!Yeniden.hesablar.includes(n)) || new Set(nets).size !== nets.length) return null;
+  const text = m[2] || "";
+  if (video) return /^(?:,|\/)|https?:\/\//i.test(text) ? null : {nets,caption:text};
+  if (!/^https:\/\/[a-z0-9.]+\/\S+$/i.test(text) || text.slice(8).includes("://")) return null;
+  const links = linkler(text);
+  if (links.length !== 1 || links[0].tur === "yox" ||
+      !/^https:\/\/(?:(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/(?:\w+\/status(?:es)?\/|i\/web\/status\/)|t\.me\/|(?:www\.)?(?:instagram\.com|8ulduz\.az)\/)/i.test(text)) return null;
+  return {nets,link:links[0]};
+}
+async function berpaIsle(ctx,msg) {
+  const cmd = berpaOxu(msg,ctx.env);
+  if (!cmd || !ctx.v2) return "⚠️ Özünüz sildiyiniz video üçün /yeniden instagram və bir mənbə linki yazın və ya əmri videonun izahında verin. Bir neçə hesab üçün instagram,facebook, bütün hesablar üçün hamisi yazın.";
+  let data;
+  try { data = ctx.novbe.oxu().data; } catch { return "⚠️ Növbə yoxlanmadı. Bir az sonra yenidən cəhd edin."; }
+  let e, l = cmd.link;
+  if (!l) e = videoElement(ctx,{...msg,caption:cmd.caption});
+  else {
+    if (l.tur === "xeber") l = await xeberLink(ctx,l.kod);
+    if (!l) return "⚠️ Orijinal video linkini göndərin.";
+    if (l.tur === "x") {
+      const evvel = [...data.items,...(data.arxiv || [])].find(x=>x.id===l.id && !x.berpa && imzaliElement(x,ctx.env));
+      const r = evvel || repoSiyahi(ctx).find(x=>x.id===l.id) || lentYaddasi(ctx).find(x=>x.id===l.id);
+      e = await xElement(ctx,{...l,r});
+    } else e = kanalElement(ctx,l);
+  }
+  if (!e?.item) return "⚠️ " + (e?.xeta || e?.yox || "Video tapılmadı.");
+  const it = elementTemiz({...e.item,gelib:new Date(ctx.now()).toISOString()});
+  const berpa = it && Yeniden.hazirla(it,msg.message_id,cmd.nets,ctx.env);
+  if (!berpa) return "⚠️ Tapşırığı təsdiqləmək olmadı.";
+  it.berpa = berpa;
+  it.imza = sahibImza(it,ctx.env);
+  const id = Yeniden.acar(it,ctx.env), sq = sqOf(ctx);
+  if (sq[id]) return statusMetn(sq[id],ctx);
+  const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && imzaliElement(x,ctx.env));
+  if (old) {
+    const hal = sq[novbeId(old,ctx.env)];
+    return "ℹ️ Bu video üçün təkrar tapşırıq artıq var. " + netAd(old.berpa.nets.join("+")) +
+      (hal ? "\n" + statusMetn(hal,ctx) : "");
+  }
+  const g = {id,chat:sahibChat(ctx.env),t:ctx.now(),link:linkOf(it),item:it,cehd:0};
+  ctx.gozle.push(g);
+  ctx.gonderilen.push(it);
+  if (!(await novbeGonder(ctx,g))) return "⚠️ Növbə ilə əlaqə alınmadı. Sorğu saxlanıldı, yenidən sınanacaq.";
+  return "✅ Yeni montaj üçün tapşırıq qəbul edildi. Seçilmiş hesablar — " + netAd(cmd.nets.join("+")) + ".";
+}
 async function xLinkElement(ctx, l) {
   const snapshot = ctx.novbe.oxu();
-  const tapId = items => items.find(x => String(x?.id) === l.id);
+  const tapId = items => items.find(x => !x?.berpa && String(x?.id) === l.id);
   // Qəbz və rezerv varsa mənbəyə yenidən sorğu göndərmə.
   const item = tapId(snapshot.data.items) || tapId(ctx.gonderilen) || (!ctx.v2 && tapId(repoSiyahi(ctx)));
   const hal = sqOf(ctx)[l.id];
@@ -1185,9 +1264,15 @@ async function issueYarat(env, basliq, metn, f = globalThis.fetch) {
 function novbeMetn(ctx) {
   let data;
   try { data = ctx.novbe.oxu().data; } catch (e) { return `⚠️ Növbə budağı oxunmadı (${qisa(e?.message || e, 80)})`; }
-  data = { ...data, items: [...data.items, ...ctx.gonderilen.filter(x => !data.items.some(y => String(y.id) === String(x.id)))] };
+  const items = new Map();
+  for (const x of [...data.items,...ctx.gonderilen]) {
+    const id = novbeId(x,ctx.env);
+    if (id && !items.has(id) && (!x.berpa || imzaliElement(x,ctx.env))) items.set(id,x.berpa ? {...x,id} : x);
+  }
+  data = { ...data, items:[...items.values()] };
   const g = gozleyenler(ctx, data), sq = sqOf(ctx);
-  const ad = it => it.tur === "tgfile" ? linkOf(it) : it.tur === "kanal" ? qisa(it.link,75) : `@${it.a} — ${qisa(it.c || it.src || it.id, 70)}`;
+  const ad = it => it.berpa ? "Yenidən " + netAd(it.berpa.nets.join("+")) + " — " + linkOf(it)
+    : it.tur === "tgfile" ? linkOf(it) : it.tur === "kanal" ? qisa(it.link,75) : `@${it.a} — ${qisa(it.c || it.src || it.id, 70)}`;
   const aktiv = g.slice(0, 15).map((it, i) => {
     const e = sq[it.id] || {}, now = ctx.now();
     let info = "";
@@ -1294,6 +1379,7 @@ async function isle(u, ctx) {
     }
   }
   if (siyahi) return [cavab(id, novbeMetn(ctx))];
+  if (berpaEmri(msg)) return [cavab(id,await berpaIsle(ctx,msg))];
   if (teciliEmr(msg.text || msg.caption)) {
     const sekil = m => m.photo?.length || sekilDoc(m);
     const evvel = msg.reply_to_message;
@@ -1332,7 +1418,8 @@ function kontekst({ env = process.env, state, app, root = ROOT, token = env.TELE
   }
   const st = state.sahib ||= {};
   ctx.gozle = st.gozle = (Array.isArray(st.gozle) ? st.gozle : []).filter(g =>
-    g && g.chat === String(sahibChat(env)) && elementTemiz(g.item) && String(g.item.id) === g.id && Number.isFinite(g.t));
+    g && g.chat === String(sahibChat(env)) && elementTemiz(g.item) && novbeId(g.item,env) === g.id &&
+    (!g.item.berpa || imzaliElement(g.item,env)) && Number.isFinite(g.t));
   ctx.gonderilen = ctx.gozle.map(g => g.item);
   ctx.gonder = g || (inputs => gonder(ctx, inputs));
   return ctx;

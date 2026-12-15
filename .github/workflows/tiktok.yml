@@ -96,6 +96,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/tiktok.cjs
             .github/scripts/v2/qayda.cjs
+            .github/scripts/sahib-yeniden.cjs
             .github/scripts/v2/movzu.cjs
             .github/scripts/v2/goruntu-izi.cjs
             .github/scripts/veziyyet.cjs

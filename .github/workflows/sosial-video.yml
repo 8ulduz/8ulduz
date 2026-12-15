@@ -76,6 +76,7 @@ on:
       - .github/video-turkiye.json
       - .github/video-sahib.json
       - .github/scripts/sahib-bot.cjs
+      - .github/scripts/sahib-yeniden.cjs
       - .github/scripts/video-axin.cjs
       - .github/scripts/video-novbe-oxu.cjs
       - .github/scripts/video_yazi.py
@@ -255,6 +256,7 @@ jobs:
             .github/video-turkiye.json
             .github/video-sahib.json
             .github/scripts/sahib-bot.cjs
+            .github/scripts/sahib-yeniden.cjs
             .github/scripts/veb-video.cjs
             .github/scripts/ig-url.cjs
             .github/scripts/video_ses.py
@@ -397,9 +399,14 @@ jobs:
           command -v ffmpeg >/dev/null && fc-list | grep -q Roboto-Black || {
             # Ubuntu güzgüsü bəzən cavab vermir (iş 46424433903, 2026-11-30: «Failed to fetch … fonts-roboto-unhinted … Could not wait for
             # server fd», exit 100 — 15 dəqiqəlik pəncərə itdi): apt-ın öz təkrarı (Acquire::Retries) + 3 cəhd, aralarında 20 və 40 s gözləmə.
+            opts=(-o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15)
+            if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+              opts+=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+            fi
             for n in 1 2 3; do
-              sudo apt-get update -qq -o Acquire::Retries=3 \
-                && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg fonts-roboto-unhinted >/dev/null \
+              sudo timeout 75s apt-get update -qq -o Acquire::Retries=3 "${opts[@]}" || echo "::warning::yerli Ubuntu indeksi sınanır"
+              sudo timeout 180s apt-get --download-only install -y -qq --no-install-recommends -o Acquire::Retries=3 "${opts[@]}" ffmpeg fonts-roboto-unhinted \
+                && sudo DEBIAN_FRONTEND=noninteractive apt-get --no-download install -y -qq --no-install-recommends "${opts[@]}" ffmpeg fonts-roboto-unhinted >/dev/null \
                 && break
               [ "$n" = 3 ] && { echo "::error::ffmpeg və şrift 3 cəhddə quraşdırılmadı"; exit 100; }
               echo "::warning::ffmpeg və şrift quraşdırılmadı (cəhd $n), $((n * 20)) s sonra təkrar"; sleep $((n * 20))

@@ -5,6 +5,7 @@ const C = require("./catdir.cjs");
 const R = require("./ritm.cjs");
 const Sahib = require("./sahib.cjs");
 const Emr = require("./bot-emr.cjs");
+const Son = require("./son-kadr.cjs");
 const { createHmac } = require("node:crypto");
 const fs = require("node:fs"), path = require("node:path");
 const H = require("./hal.cjs"), Q = require("./qayda.cjs"), T = require("./tesdiq.cjs");
@@ -22,6 +23,7 @@ function paket(state, env, dir, file, x, mesaj, now, yalnizTikTok = false, sahib
   fs.mkdirSync(yer, { recursive: true });
   const g = { token, mesaj, t: now, until: now + (yalnizTikTok ? 6 * 3600 : Q.tesdiqSan(x)) * 1000,
     id: String(x.id), ...T.izler(x), iz: iz(file), yalnizTikTok };
+  if (x.temizIz && x.temizIz !== g.iz) throw Error("Yoxlanmış montaj dəyişib");
   const data = V.seal({ x, video: fs.readFileSync(file).toString("base64"),
     ...(!yalnizTikTok && {tesdiq:{mesaj,t:now}}), ...(sahib && {sahib:true}) }, env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
   fs.writeFileSync(path.join(yer, g.iz + ".enc"), data);
@@ -169,6 +171,8 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         (g.sahib && (!x.sahib || !g.yalnizTikTok || g.q)) || (data.sahib && !g.sahib) ||
         (data.tesdiq && (!g.q || data.tesdiq.t !== g.t || data.tesdiq.mesaj !== g.mesaj)) ||
         (g.q && (g.q.qerar !== "tesdiq" || !yoxla(g, g.q, env, now) || g.q.t >= g.t + Q.tesdiqSan(x)*1000)) ||
+        (x._berpa && (!Q.berpa(x,env,false,now) || VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
+          VE.blokSebebi(Q.menbe(x),{env,state:{emn}}))) ||
         VTK.silinibTekrar(x, silinib, now) ||
         VE.blokSebebi(x, { env, state: { emn } }) || (!icaze && !VE.istisnaVar(x, env) && siyaset(x))) { await yekun(); continue; }
       if (g.yalnizTikTok && !g.sahib && g.q) {
@@ -189,13 +193,17 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       }
       fs.writeFileSync(file, Buffer.from(data.video, "base64"));
       if (iz(file) !== g.iz) { await yekun(); continue; }
-      if (!x.ortukYoxlanib || !x.blokYoxlanib) {
-        const sebeb = await (opts.sonYoxla || require("./son-kadr.cjs").yoxla)(file,{env,log,f,opts});
-        if (sebeb) {
+      if (!Son.temiz(x,file)) {
+        let yad = false;
+        const sebeb = await (opts.sonYoxla || Son.yoxla)(file,{env,log,f,opts,qaliq:()=>{ yad=true; }});
+        if (yad || sebeb) {
           log("v2 tesdiq: " + g.id + " — " + sebeb);
-          g.sonra = now + 300000;
+          if (yad) await yekun(x,[],[]);
+          else g.sonra = now + 300000;
           continue;
         }
+        Son.qeyd(x,file);
+        if (x.temizIz !== g.iz) { await yekun(); continue; }
       }
       const deps = { env, fetch: f, log, state, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
       const tekrar = g.yalnizTikTok;
