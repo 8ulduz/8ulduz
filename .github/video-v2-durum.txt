@@ -1,40 +1,40 @@
-v2 skip: 2132844889104953814 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 2/6, digər 1/4
-v2 az: 4 namizəd (eyni 1, başqa 2, təhlükəsizlik 1): tg-azertacnews/57153 1dəq eyni video 1 dəq əvvəl | tg-reportnewsaz/197971 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-telegrafmedia/42255 4dəq yükləməyə vaxt qalmayıb | 2132844889104953814 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3716 ms — gələn 75, blok 3, köhnə 2, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/Dg-RCt8ScUX/
+v2 secim: 5105 ms — gələn 75, blok 3, köhnə 4, təkrar 0, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 post: tg-azertacnews/57153 — Azərbaycan, Özbəkistan, Qazaxıstan prezidentləri və Ermənistanın baş naziri Mayamidə ayaqüstü söhbət ediblər — facebook, instagram, youtube
-v2 merhele: tg-azertacnews/57153 — aşkar 6 s, endirmə 1 s, tərcümə 22 s, montaj 3 s, yükləmə 47 s, cəmi 91 s
-v2 gecikme: tg-azertacnews/57153 — Azərbaycan, Özbəkistan, Qazaxıstan prezidentləri və Ermənistanın baş naziri Mayamidə ayaqüstü söhbət ediblər — aşkar 6 s, endirmə 1 s, tərcümə 22 s, montaj 3 s, yükləmə 47 s, cəmi 91 s, təzə facebook=https://www.facebook.com/reel/1161929960075427 instagram=https://www.instagram.com/reel/Dg-RCt8ScUX/ youtube=https://youtu.be/ycE06XHxUGQ
-v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 3, rss 720
-v2 fetch: 75 namizəd (sahib 1, x 51, tg 38, ig 0, rss 720)
+v2 fetch: tg 42/42 kanal, video 39, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 4, rss 713
+v2 fetch: 74 namizəd (sahib 1, x 49, tg 39, ig 0, rss 713)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-azertacnews/57153 — eyni video 1 dəq əvvəl
-v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-telegrafmedia/42255 — yükləməyə vaxt qalmayıb
+v2 skip: tg-azertacnews/57153 — yükləməyə vaxt qalmayıb
+v2 skip: tg-reportnewsaz/197971 — yükləməyə vaxt qalmayıb
+v2 skip: tg-Axaraz/143684 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132844889104953814 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 2/6, digər 1/4
-v2 az: 4 namizəd (eyni 1, başqa 2, təhlükəsizlik 1): tg-azertacnews/57153 1dəq eyni video 1 dəq əvvəl | tg-reportnewsaz/197971 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-telegrafmedia/42255 4dəq yükləməyə vaxt qalmayıb | 2132844889104953814 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 4 namizəd (başqa 3, təhlükəsizlik 1): tg-azertacnews/57153 3dəq yükləməyə vaxt qalmayıb | tg-reportnewsaz/197971 4dəq yükləməyə vaxt qalmayıb | tg-Axaraz/143684 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132844889104953814 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4009 ms — gələn 75, blok 3, köhnə 2, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 5198 ms — gələn 74, blok 3, köhnə 4, təkrar 0, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 37, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 3, rss 720
-v2 fetch: 75 namizəd (sahib 1, x 51, tg 37, ig 0, rss 720)
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 4, rss 713
+v2 fetch: 74 namizəd (sahib 1, x 49, tg 38, ig 0, rss 713)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-azertacnews/57153 — eyni video 1 dəq əvvəl
-v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-Axaraz/143684 — eyni hadisə 21 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana»)
+v2 skip: tg-olkeaz/17352 — eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana»)
+v2 skip: tg-azertacnews/57153 — yükləməyə vaxt qalmayıb
+v2 skip: tg-reportnewsaz/197971 — yükləməyə vaxt qalmayıb
 v2 skip: 2132844889104953814 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 2/6, digər 1/4
-v2 az: 4 namizəd (eyni 2, başqa 1, təhlükəsizlik 1): tg-azertacnews/57153 2dəq eyni video 1 dəq əvvəl | tg-reportnewsaz/197971 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-Axaraz/143684 3dəq eyni hadisə 21 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | 2132844889104953814 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 4 namizəd (eyni 1, başqa 2, təhlükəsizlik 1): tg-olkeaz/17352 0dəq eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | tg-azertacnews/57153 3dəq yükləməyə vaxt qalmayıb | tg-reportnewsaz/197971 4dəq yükləməyə vaxt qalmayıb | 2132844889104953814 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3809 ms — gələn 75, blok 3, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132844177381548396 — Andoni Virgil van Dijk və Ryan Gravenberch-in zədəsi barədə danışır — mesaj 2626
+v2 secim: 3562 ms — gələn 74, blok 3, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 37, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 3, rss 712
+v2 fetch: 73 namizəd (sahib 1, x 49, tg 37, ig 0, rss 712)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-olkeaz/17352 — eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana»)
+v2 skip: tg-azertacnews/57153 — yükləməyə vaxt qalmayıb
+v2 skip: 2132844889104953814 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 2/6, digər 1/4
+v2 az: 3 namizəd (eyni 1, başqa 1, təhlükəsizlik 1): tg-olkeaz/17352 1dəq eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | tg-azertacnews/57153 3dəq yükləməyə vaxt qalmayıb | 2132844889104953814 17dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
