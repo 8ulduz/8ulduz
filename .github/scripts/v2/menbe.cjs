@@ -14,6 +14,25 @@ function sahibFayl(file) {
 function rssOxu(file) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return Array.isArray(j?.articles) ? j.articles : []; } catch { return []; }
 }
+// main-dəki news.json on dəqiqədən bir dəyişir. Dörd dəqiqəlik pəncərə üçün
+// saytın dəqiqəlik lentini də oxu. 45-ci saniyədən əvvəl həmin yol hələ 404 verə bilər.
+const sonLent = new WeakMap();
+async function canliRss(f, now, signal) {
+  const deq = Math.floor((now - 45000) / 60000);
+  const kes = sonLent.get(f);
+  if (kes?.deq === deq) return kes.articles;
+  const url = `https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/${deq}/latest.az.json`;
+  try {
+    const r = await f(url, { signal });
+    const j = r?.ok && await r.json();
+    if (Array.isArray(j?.articles) && j.articles.length && !signal.aborted) {
+      const articles = j.articles.filter(a => a?.id && a.lang === "az" && a.title && a.sourceUrl);
+      sonLent.set(f, { deq, articles });
+      return articles;
+    }
+  } catch { /* Vaxtında cavab gəlməyəndə əsas lent və son sağlam nüsxə qalır. */ }
+  return kes?.deq === deq - 1 ? kes.articles : [];
+}
 function xAday(x) {
   if (!x?.id || !urlOlur(x.u)) return null;
   return { id: String(x.id), nov: "x", m: x.m || "xeber", sahib: false, title: String(x.c || "").slice(0, 300), text: String(x.src || x.c || "").slice(0, 600),
@@ -133,42 +152,46 @@ function igAday(x, m, nov) {
     sourceUrl: x.permalink || "", publishedAt: x.timestamp || "", hesab: m.hesab, source: m.ad || m.hesab, sayt: m.sayt || "" };
 }
 // Instagram: rəsmi Business Discovery. Hesab nömrəsi IG_USER_ID, yoxsa /me/accounts → instagram_business_account,
-// yoxsa səhifənin nömrəsi. Nömrə prosesdə saxlanır. Hər hesab bir dövrədə bir sorğu; cavab IG_ARA ms keşlənir ki,
-// 12 saniyəlik dövrə paylaşım tokenini yeməsin. Hədd (#4 və s.) olanda IG_SUS ms oxunmur. Köhnə səhifə oxuması yalnız
-// həmin hesabın rəsmi cavabı alınmayanda ehtiyatdır.
-const IG_ARA = 90e3, IG_SUS = 20 * 60e3, IG_SAHE = "id,media_type,media_product_type,media_url,permalink,caption,timestamp";
+// yoxsa səhifənin nömrəsi. Axtarış və dərc eyni Meta həddini bölüşür.
+// İlk siyahıdan sonra 36 saniyədə bir hesab yenilənir (saatda 100 sorğu).
+// Fayl verməyən və xətalı hesablar hər 12 saniyədə yenidən soruşulmur.
+const IG_ARA = 36e3, IG_SUS = 20 * 60e3, IG_SAHE = "id,media_type,media_product_type,media_url,permalink,caption,timestamp";
 const igKec = new Map();
-let igNomreYaddas = "", igSusUntil = 0, igNomreBir = false;
+let igNomreYaddas = "", igSusUntil = 0, igNomreSonra = 0, igNovbeti = 0;
 const igLimit = (status, j) => {
   const c = Number(j?.error?.code);
-  if ([4, 17, 32, 613].includes(c)) return true;
+  if (status === 429 || [4, 17, 32, 613].includes(c)) return true;
   return /request limit|rate limit|too many/i.test(String(j?.error?.message || ""));
 };
-function igSifirla() { igKec.clear(); igNomreYaddas = ""; igSusUntil = 0; igNomreBir = false; }
-async function igJson(url, f, signal) {
+function igSifirla() { igKec.clear(); igNomreYaddas = ""; igSusUntil = igNomreSonra = igNovbeti = 0; }
+async function igJson(url, f, signal, now) {
   const r = await f(url, { signal }).catch(() => null);
   const j = r?.json ? await r.json().catch(() => null) : null;
+  const VK = require("../video-kanal.cjs");
+  if (VK.yukOf(r?.headers?.get?.("x-app-usage")) >= VK.YUK_HEDD || igLimit(r?.status, j))
+    igSusUntil = now + IG_SUS;
   return { r, j, status: r?.status || 0 };
 }
-async function igNomre(env, f, signal, now) {
+async function igNomre(env, f, signal, now = Date.now()) {
   const hazir = String(env.IG_USER_ID || "");
   if (/^\d{5,25}$/.test(hazir)) return { id: hazir };
   if (/^\d{5,25}$/.test(igNomreYaddas)) return { id: igNomreYaddas };
   if (now < igSusUntil) return { sus: true };
-  if (!env.FB_PAGE_TOKEN || signal?.aborted) return { id: "" };
+  if (!env.FB_PAGE_TOKEN || signal?.aborted || now < igNomreSonra) return { id: "" };
+  igNomreSonra = now + 5 * 60e3;
   const ver = env.FB_GRAPH_VERSION || "v27.0";
   const q = fields => new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN });
-  const me = await igJson(`https://graph.facebook.com/${ver}/me/accounts?${q("id,instagram_business_account")}`, f, signal);
-  if (igLimit(me.status, me.j)) { igSusUntil = now + IG_SUS; return { sus: true }; }
+  const me = await igJson(`https://graph.facebook.com/${ver}/me/accounts?${q("id,instagram_business_account")}`, f, signal, now);
+  if (now < igSusUntil) return { sus: true };
   const tap = (me.j?.data || []).map(p => String(p?.instagram_business_account?.id || "")).find(id => /^\d{5,25}$/.test(id));
   if (tap) { igNomreYaddas = tap; return { id: tap, menbe: "me" }; }
   if (env.FB_PAGE_ID) {
-    const pg = await igJson(`https://graph.facebook.com/${ver}/${encodeURIComponent(env.FB_PAGE_ID)}?${q("instagram_business_account")}`, f, signal);
-    if (igLimit(pg.status, pg.j)) { igSusUntil = now + IG_SUS; return { sus: true }; }
+    const pg = await igJson(`https://graph.facebook.com/${ver}/${encodeURIComponent(env.FB_PAGE_ID)}?${q("instagram_business_account")}`, f, signal, now);
+    if (now < igSusUntil) return { sus: true };
     const id = String(pg.j?.instagram_business_account?.id || "");
     if (/^\d{5,25}$/.test(id)) { igNomreYaddas = id; return { id, menbe: "sehife" }; }
   }
-  return { id: "" };
+  return { id: "", tapilmadi:true };
 }
 function igHtml(html, hesab) {
   const raw = String(html || "").slice(0, 400000);
@@ -202,17 +225,17 @@ function eyniHadise(a, b) {
   const A = sozAcar(a?.title), B = sozAcar(b?.title);
   if (A.length < 3 || B.length < 3) return false;
   const x = A.join(" "), y = B.join(" ");
-  if (x === y || x.startsWith(y.slice(0, 48)) || y.startsWith(x.slice(0, 48))) return true;
+  if (x === y || x.startsWith(y.slice(0, 48)) || y.startsWith(x.slice(0, 48))) return !Q.ferqliHadise(a.title, b.title);
   const S = new Set(B);
   let k = 0;
   for (const w of A) if (S.has(w)) k++;
-  return k / Math.min(A.length, B.length) >= 0.6;
+  return k / Math.min(A.length, B.length) >= 0.6 && !Q.ferqliHadise(a.title, b.title);
 }
-// Eyni hadisə bir neçə kanalda: ən erkən mənbə qalır.
+// Eyni xəbərin ən erkən mənbəsi qalır. Yeni məlumat ayrıca yoxlamaya keçir.
 function tekrarSil(list) {
   const qal = [];
   for (const a of [...(list || [])].sort((p, q) => Date.parse(p.publishedAt || 0) - Date.parse(q.publishedAt || 0))) {
-    if (qal.some(b => eyniHadise(a, b))) continue;
+    if (qal.some(b => eyniHadise(a, b) && !Q.yeniInkisaf(a.title, b.title))) continue;
     qal.push(a);
   }
   return qal;
@@ -319,16 +342,16 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   };
   for (const it of repoSahib) sahibElave(it, false);
   const rss = rssOxu(path.join(root, "data/news.json"));
-  const gorulen = new Set();
+  const gorulen = new Set(), reportajlar = [];
   const xElave = x => {
     const t = Date.parse(x?.t || "");
     if (!Number.isFinite(t) || now - t > pencerDeq * 60e3 || t - now > 10 * 60e3) return;
-    let a = xAday(x);
+    const a = xAday(x);
     if (!a || gorulen.has(a.id) || out.some(v=>v.id===a.id)) return;
     if (String(a.hesab).toLowerCase() === REPORTAJ.toLowerCase()) {
       if ((x.link && x.link !== a.link) || (x.sourceUrl && x.sourceUrl !== a.sourceUrl)) return;
-      a = reportajAday(a,rss,now);
-      if (!a) return;
+      reportajlar.push(a);
+      return;
     }
     gorulen.add(a.id);
     out.push(a); say.x++;
@@ -336,7 +359,6 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   for (const file of ["data/reels.json", "data/x-isti.json"]) {
     for (const x of reelsOxu(path.join(root, file))) xElave(x);
   }
-  say.rss = rss.filter(a => now - Date.parse(a?.publishedAt || "") < pencerDeq * 60e3 && now >= Date.parse(a?.publishedAt || "")).length;
   const ac = new AbortController();
   signal = signal ? AbortSignal.any([signal, ac.signal]) : ac.signal;
   const timer = setTimeout(() => ac.abort(), Math.max(0, budceMs - (Date.now() - bas)));
@@ -349,6 +371,14 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   const xHesablar = xIstiler(root);
   say.tgKanal = tgKanallar.length; say.igHesab = igKanallar.length; say.xHesab = xHesablar.length;
   if (qaldi() > 200 && !signal.aborted) {
+    if (env.GITHUB_ACTIONS === "true" && env.QAYNAR_CANLI !== "0") {
+      isler.push(canliRss(f, now, qisa()).then(articles => {
+        if (signal.aborted) return;
+        // Əvvəlki dərc vaxtını yeni nüsxə ilə əvəz etmə.
+        const kohne = new Map(rss.map(a => [a?.id, a?.publishedAt]));
+        for (const a of articles) if (kohne.get(a.id) !== a.publishedAt) rss.push(a);
+      }));
+    }
     isler.push((async () => {
       const budaq = await sahibBudaq(env, f, qisa());
       if (signal.aborted) return;
@@ -372,8 +402,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       if (info?.kanal && String(info.kanal).toLowerCase() !== String(m.kanal).toLowerCase()) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
       for (const p of info?.postlar || []) {
         if (String(p.kanal || "").toLowerCase() !== String(m.kanal).toLowerCase()) continue;
-        const azVideo = Q.azHadise({ title: String(p.text || "").split("\n")[0], text: String(p.text || "").slice(0, 500) }) === true;
-        if (!p.at || now - p.at > (azVideo ? Q.AZ_KVOTA_DEQ : pencerDeq) * 60e3 || p.at - now > 10 * 60e3) continue;
+        if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
         const a = tgAday(p, m);
         if (a && !out.some(x => x.id === a.id)) { out.push({ ...a, az: true }); say.tg++; }
       }
@@ -385,29 +414,37 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       const ig = nom.id || "";
       if (nom.sus) say.igXeta = "sorğu həddi, paylaşım qorunur";
       if (!ig || !env.FB_PAGE_TOKEN) {
-        if (!igNomreBir && !nom.sus) { igNomreBir = true; log("v2 fetch: instagram hesab nömrəsi yoxdur — /me/accounts və səhifə boşdur"); }
+        if (nom.tapilmadi) log("v2 fetch: instagram hesab nömrəsi yoxdur — /me/accounts və səhifə boşdur");
         return;
       }
       let scrape = 0;
+      const novbe = igKanallar.filter(m => m.aktiv !== false && igKec.get(m.hesab)?.sonra <= now)
+        .sort((a,b) => igKec.get(a.hesab).sonra - igKec.get(b.hesab).sonra);
+      const yenile = now >= igNovbeti && novbe[0];
       await Promise.all(igKanallar.map(async m => {
         const kec = igKec.get(m.hesab);
-        let media = null;
-        if (kec && now - kec.t < IG_ARA) { media = kec.media; say.igCavab = (say.igCavab || 0) + 1; }
-        else if (now < igSusUntil) return;
-        else {
-          const fields = `business_discovery.username(${m.hesab}){media.limit(10){${IG_SAHE}}}`;
+        let media = kec?.media;
+        if (!signal.aborted && now >= igSusUntil && (!kec || m === yenile)) {
+          igNovbeti = now + IG_ARA;
+          igKec.set(m.hesab, { sonra: now + 90e3, media });
+          say.igSorgu = (say.igSorgu || 0) + 1;
+          const fields = `business_discovery.username(${m.hesab}){media.limit(${VK.IG_MEDIA}){${IG_SAHE}}}`;
           const url = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/${encodeURIComponent(ig)}?${new URLSearchParams({ fields, access_token: env.FB_PAGE_TOKEN })}`;
-          const { r, j, status } = await igJson(url, f, igSig());
-          if (igLimit(status, j)) { igSusUntil = now + IG_SUS; if (!say.igXeta) say.igXeta = "sorğu həddi, paylaşım qorunur"; return; }
-          if (!r?.ok || j?.error || !j?.business_discovery) {
+          const { r, j, status } = await igJson(url, f, igSig(), now);
+          if (now < igSusUntil) say.igXeta = "sorğu həddi, paylaşım qorunur";
+          let ara = IG_SUS;
+          if (signal.aborted) return;
+          if (r?.ok && !j?.error && Array.isArray(j?.business_discovery?.media?.data)) {
+            media = j.business_discovery.media.data;
+            if (m.fayl || media.some(x => igAday(x, m, "ig"))) ara = 90e3;
+          } else if (m.aktiv !== false && now >= igSusUntil) {
             if (!say.igXeta) say.igXeta = gizle(`${m.hesab} ${status || "?"} ${j?.error?.code || ""} ${j?.error?.message || j?.error?.type || ""}`, env).replace(/\s+/g, " ").trim().slice(0, 140);
-            if (scrape < 2 && now >= igSusUntil) { scrape++; media = await igScrape(m.hesab, f, igSig()); }
-          } else {
-            media = j.business_discovery.media?.data || [];
-            igKec.set(m.hesab, { t: now, media });
-            say.igCavab = (say.igCavab || 0) + 1;
+            if (!media && scrape < 2) { scrape++; media = await igScrape(m.hesab, f, igSig()); }
           }
+          igKec.set(m.hesab, { sonra: now + ara, media });
         }
+        if (m.aktiv === false || !media) return;
+        say.igCavab = (say.igCavab || 0) + 1;
         for (const x of media || []) {
           const at = Date.parse(x.timestamp || "");
           if (!Number.isFinite(at) || now - at > pencerDeq * 60e3) continue;
@@ -422,9 +459,18 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
   clearTimeout(timer);
   clearTimeout(sahibTimer);
-  const sirali = [...out.filter(x => x.sahib), ...secSira(out.filter(x => !x.sahib), now, 4)];
+  say.rss = rss.filter(a => now - Date.parse(a?.publishedAt || "") < pencerDeq * 60e3 && now >= Date.parse(a?.publishedAt || "")).length;
+  for (const x of reportajlar) {
+    if (out.some(v => v.id === x.id)) continue;
+    const a = reportajAday(x, rss, now);
+    if (a) { out.push(a); say.x++; }
+  }
+  // Köhnə yerli post yalnız təkrarlar tutuşdurulandan sonra çıxır. Yoxsa
+  // başqa kanalın eyni videonu yeni vaxtla verməsi onu təzə xəbər kimi göstərir.
+  const sirali = [...out.filter(x => x.sahib), ...secSira(out.filter(x => !x.sahib), now, Q.AZ_KVOTA_DEQ)
+    .filter(x => x.nov !== "tg" || now - Date.parse(x.publishedAt) <= Q.AZ_KVOTA_DEQ * 60e3 || Q.azHadise(x) !== true)];
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
-  log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
+  log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}, sorğu ${say.igSorgu || 0}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
   if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
   return { namized: sirali, rss, say };
 }

@@ -3033,7 +3033,7 @@ test('phone fixes are in place: slider does not stop for good, panels close on o
   assert.ok(src.includes('r.slug === S.clubSlug') && src.includes('r.name === "team" ? "idman"'), 'liqadan geri qayıdanda Futbol sırası qalır, nav İdmanı göstərir');
   assert.ok(src.includes('function jumpToLatest()') && src.includes('S.latestCount = 8; render(); jumpToLatest();'), '«yeni xəbər» düyməsi Son xəbərlərə');
   assert.ok(src.includes('navigator.permissions?.query?.({ name: "geolocation" })') && src.includes('data-act="geo"') && !src.includes('getCurrentPosition(applyGeo, undefined'), 'konum yalnız düymə ilə və ya əvvəl verilmiş icazə ilə');
-  assert.ok(src.includes('yandexSrc(area)') && src.includes('wazeApp(area)') && src.includes('data-act="tix-yandex"'), 'telefonda Waze xəritəsi, ehtiyat Yandex, «Waze tətbiqində aç»');
+  assert.doesNotMatch(src, /waze\.com|yandex\.com\/map-widget|tix-(?:yandex|area)|tixArea|TRAFFIC_AREAS|Tıxac xəritəsi|xəritəyə baxın/i, 'xəritə ünvanları, seçimləri və çağırışları qayıtmır');
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8');
   // Sahib, 2026-11-06: üç kart + › sınandı, əvvəlki dörd kartlı format qaytarıldı.
   assert.ok(css.includes('.mk:nth-child(-n+4){flex:0 0 calc((100% - 18px)/4)') && css.includes('.mk:nth-child(-n+4) .c span:last-child{display:none}'), 'dörd valyuta bir ekranda');
@@ -3047,19 +3047,17 @@ test('phone fixes are in place: slider does not stop for good, panels close on o
   assert.ok(!/\.pcard \[data-act=dinle\]\{[^}]*left:6px/.test(css) && css.includes('.pcard [data-act=dinle]{right:calc(10px + 4.2em)}'), 'Zuğulba kartında «Dinlə» enə uzanmır, «Paylaş»ın solundadır (sahib, 2026-11-08 telefon şəkli)');
   assert.ok(src.includes('</time><span class="acts">${shareBtn(a)}${story && storyOk()') && css.includes('.acts{display:inline-flex;flex:none;margin-left:auto}') && css.includes('.hero-main .meta,.pcard .meta{flex-wrap:wrap}') && css.includes('.pcard.has-img:not(.noimg) .pcard-hit{align-self:stretch}'), 'dar yerdə «Dinlə» + «Paylaş» birlikdə növbəti sətrə keçir, mənbə adı sıxılmır; Zuğulba şəkli yuxarıda');
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.ok(/frame-src [^"]*https:\/\/yandex\.com/.test(index), 'CSP Yandex xəritəsinə icazə verir');
+  const frames = index.match(/frame-src\s+([^";]+)/)?.[1] || '';
+  assert.match(frames, /https:\/\/www\.youtube-nocookie\.com/, 'video icazəsi qalır');
+  assert.doesNotMatch(frames, /waze|yandex/i, 'CSP xarici tıxac xəritələrinə icazə vermir');
 });
-test('location: nearest city within Azerbaijan, none abroad; traffic centres on it until the reader picks an area', () => {
+test('location: nearest city within Azerbaijan for weather and prayer, none abroad', () => {
   const ctx = app(), { S } = ctx.api;
-  const nearestCity = vm.runInContext('nearestCity', ctx), tixArea = vm.runInContext('tixArea', ctx), savedPrayCity = vm.runInContext('savedPrayCity', ctx), geoCity = vm.runInContext('geoCity', ctx);
+  const nearestCity = vm.runInContext('nearestCity', ctx), savedPrayCity = vm.runInContext('savedPrayCity', ctx), geoCity = vm.runInContext('geoCity', ctx);
   assert.equal(nearestCity(40.59, 49.67)[0], 'Sumqayıt');
   assert.equal(nearestCity(40.68, 46.36)[0], 'Gəncə');
   assert.equal(nearestCity(41.01, 28.97), null, 'İstanbul: şəhər seçilmir');
-  assert.equal(tixArea().id, 'merkez');
   S.geo = { lat: 40.59, lon: 49.67, city: 'Sumqayıt', at: Date.now() };
-  assert.equal(tixArea().id, 'konum', 'konum tapılıbsa xəritə ona mərkəzlənir');
-  S.tixArea = 'hava'; S.tixUser = true;
-  assert.equal(tixArea().id, 'hava', 'oxucunun seçimi üstündür');
   assert.equal(savedPrayCity(), 'Sumqayıt', 'şəhər seçilməyibsə namaz konumun şəhərinə görədir');
   assert.equal(geoCity()[0], 'Sumqayıt');
   S.geo = { lat: 41.01, lon: 28.97, city: null, at: Date.now() };
@@ -3472,26 +3470,27 @@ test('owner 2026-11-07: «N yeni xəbər» counts only the news of the page you 
   ctx.location.hash = '#/xeber/1'; sync();
   assert.equal(pill.hidden, true, 'xəbəri oxuyanda düymə yoxdur');
 });
-test('owner 2026-11-14: «Tıxac» stays our page and shows the Waze map at once — on a phone too, with Yandex only as a fallback', async () => {
+test('Tıxac stays on site and opens directly to road data on phones and desktops without an external map', async () => {
   const { view: tixView } = await import(require('url').pathToFileURL(path.join(root, 'assets/tixac-sehife.js')).href); // tənbəl modul (2026-11-19)
   for (const touch of [true, false]) {
     const tab = { href: '#/tixac', classList: { toggle() {} }, setAttribute() {}, closest: () => ({}) };
     const ctx = app({ matchMedia: q => ({ matches: touch && q === '(hover:none)' }), document: { documentElement: { dataset: {} }, addEventListener() {}, querySelector() { return null; }, querySelectorAll: s => (s === '.tix-btn' ? [tab] : []), createElement() { return {}; } } });
     vm.runInContext('syncTixDot', ctx)();
     assert.equal(tab.href, '#/tixac', 'alt düymə saytın tıxac səhifəsidir (oxucu saytdan çıxmır)');
-    const view = () => tixView(vm.runInContext('tixHelpers', ctx)()), S = ctx.api.S;
-    assert.ok(vm.runInContext('trafficView', ctx)().length > 0, 'modul yüklənənə qədər skelet');
-    let html = view();
-    assert.ok(html.includes('src="https://embed.waze.com/iframe?zoom=12&amp;lat=40.4093&amp;lon=49.8671"') || html.includes('src="https://embed.waze.com/iframe?zoom=12&lat=40.4093&lon=49.8671"'), 'Waze xəritəsi düyməsiz, dərhal');
-    assert.ok(!html.includes('data-act="tix-open"') && !html.includes('yandex.com'), 'əvvəlki «Xəritəni aç» addımı və Yandex yoxdur');
-    if (touch) {
-      assert.ok(html.includes('data-act="tix-yandex"') && html.includes('Waze tətbiqində aç'), 'telefonda ehtiyat Yandex və tətbiq düyməsi');
-      S.tixYandex = true; html = view();
-      assert.ok(html.includes('yandex.com/map-widget') && !html.includes('embed.waze.com') && html.includes('Waze xəritəsinə qayıt'), 'oxucu istəsə Yandex, geri qayıtmaq olur');
-    } else assert.ok(!html.includes('data-act="tix-yandex"'), 'kompüterdə Yandex düyməsi yoxdur');
+    const { S } = ctx.api;
+    ctx.location.hash = tab.href;
+    S.tixView = tixView;
+    S.geo = { lat: 40.59, lon: 49.67, city: 'Sumqayıt' };
+    S.tix = { updatedAt: new Date().toISOString(), events: [], counted: 1, jammed: 1,
+      streets: [{ name: 'Tbilisi prospekti', dir: 'şəhərə doğru', level: 'sixtixac', text: 'sıx tıxac', jamKm: '2,4', extra: 6 }] };
+    const html = vm.runInContext('trafficView()', ctx);
+    assert.match(html, /<h1>Tıxac-İndi<\/h1>/);
+    assert.match(html, /\btix-data\b[^]*Tbilisi prospekti/);
+    assert.match(html, /2,4 km/);
+    assert.doesNotMatch(html, /<iframe\b|Waze|Yandex|xəritə|tix-(?:map|jumps|open|area)|data-act="geo"|40\.59|49\.67/i, 'xəritə, konum düyməsi və koordinatlar yoxdur');
   }
   const css = fs.readFileSync(path.join(root, 'assets/app.css'), 'utf8');
-  assert.ok(css.includes('.tix-map iframe{height:max(120px,calc(100svh - 545px))}'), 'telefonda xəritə ilk ekrana sığır, altdakı yol məlumatı görünür (sahib 2026-11-16: hündürlüyü bütün telefonlarda azalt, hər ölçüdə eyni), ən azı 120 px');
+  assert.doesNotMatch(css, /\.tix-(?:map|jumps|bar|alt)\b/, 'xəritə və düymələri üçün boş yer qalmır');
   assert.ok(css.includes('.r-tix :is(#ticker,#markets,#tix-ani){display:none}') && fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8').includes('classList.toggle("r-tix", r.name === "traffic")'), 'sahib 2026-11-16: Tıxac-İndi-də son dəqiqə zolağı və valyuta sətri görünmür');
 });
 test('owner 2026-11-10: the bottom bar has four buttons — Bölmələr and Axtar removed (☰ and 🔍 stay above)', () => {
@@ -3968,6 +3967,10 @@ test('owner 2026-11-14: an unexpected-jam alert shows as a strip under the ticke
   ctx.location.hash = '#/';
   S.tix = { updatedAt: new Date().toISOString(), events: [], streets: [{ name: 'Babək prospekti', level: 'sixtixac' }] }; sync();
   assert.ok(!box.hidden, 'tıxac davam edirsə zolaq qalır');
+  S.tix.streets[0].jamM = 2317; sync();
+  assert.ok(box.innerHTML.includes('2,317 km') && !box.innerHTML.includes('3,2 km'), 'xəbərdən sonrakı ölçüdə uzunluq metrlə yenilənir');
+  S.tix.streets[0].at = Date.parse(S.tix.updatedAt) - 60000; sync();
+  assert.ok(box.hidden, 'xətaya görə köhnə qalmış hissə yeni ölçü kimi görünmür');
   S.tix = { updatedAt: new Date().toISOString(), events: [], streets: [{ name: 'Babək prospekti', level: 'leng' }] }; sync();
   assert.ok(box.hidden, 'daha təzə ölçüdə tıxac açılıbsa zolaq tez itir');
   S.tix = null;

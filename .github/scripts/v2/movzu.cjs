@@ -35,6 +35,9 @@ function menbe(x) {
 function qeyd(x) {
   const m = { bolme: qrup(x), menbe: menbe(x) };
   if (lider(x)) m.lider=true;
+  if (x.coxMuhum === true) m.coxMuhum=true;
+  if (x.hadiseId) m.hadiseId=String(x.hadiseId);
+  if (x.ikinci === true) m.ikinci=true;
   if (x.goruntuIzi) m.goruntuIzi=x.goruntuIzi;
   if (x.nitqIzi) m.nitqIzi=x.nitqIzi;
   return m;

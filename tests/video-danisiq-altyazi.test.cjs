@@ -179,7 +179,11 @@ test("Şaquli kadrda nitq üstədirsə blok qalır, toqquşursa loqo, başlıq, 
     const ortuk={file:clip.file,danisiq:[{...nitq,y0,y1}],sil:[]};
     p.tamNitq=VX.tamNitqPlan(clip,ortuk,p);
     const b=VX.blok(p), ass=VX.ass(p,tl);
-    assert.match(ass,/son xəbərlər üçün sayta baxın!/);
+    const chip = ass.split("\n").filter(s => /^Dialogue: .*?,Chip,/.test(s));
+    assert.equal(chip.length, 1);
+    assert.match(chip[0], /\}saytına baxın$/);
+    assert.ok(chip[0].includes("," + (b.logoY + VX.LF.logoH / 2) + ")"));
+    assert.doesNotMatch(ass, /ÇOX BAXILAN|son xəbərlər üçün sayta baxın!/);
     assert.match(ass,/^Dialogue: .*?,Head,/m);
     assert.ok(ass.includes(VX.kuncXett(VX.LF.lineX,b.lineTop,b.lineY,VX.LF.right)));
     assert.equal(b.logoY,p.tamNitq.y);

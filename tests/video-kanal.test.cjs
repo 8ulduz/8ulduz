@@ -453,11 +453,15 @@ test("kanal: the montage takes the entry under the site's own address; YouTube a
     assert.equal(U.foreignReason({ ...meta, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), "");
     assert.match(U.foreignReason({ ...meta, kind: undefined, sourceUrl: "https://www.instagram.com/reel/R1801/", source: "Baku.ws" }, nisanli), /sosial şəbəkədəndir/, "növsüz xəbər — köhnə kimi");
   }
-  // Post mətnində mənbə sətri yoxdur (sahib, 2026-11-29: «heç harda saxlama»); VIDEO_MENBE=1 olanda «Görüntü: …» montajın krediti ilə.
+  // Yoxlama üçün kanalın ünvanı metadata daxilində qalır. Mətn reklam və keçidsizdir.
   const kx = { ...x, link: "https://8ulduz.az/", goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Baku.ws (Instagram), @foto_by_gunew" };
-  assert.doesNotMatch(SV.fbText(kx), /Görüntü|foto_by_gunew/);
+  const posts = [SV.fbText(kx), SV.igText(kx)];
+  for (const text of posts) {
+    assert.equal(text.split("\n")[0], kx.title);
+    assert.doesNotMatch(text, /Görüntü|Baku\.ws|Modern\.az|foto_by_gunew|https?:\/\//);
+  }
   const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
-  assert.match(menbeIle(() => SV.fbText(kx)), /Görüntü: Baku\.ws \(Instagram\), @foto_by_gunew/);
+  assert.deepEqual(menbeIle(() => [SV.fbText(kx), SV.igText(kx)]), posts);
 });
 
 // Əl ilə seçim (koordinator, 2026-11-30): silinmiş Qaraheybət videosu (iş 46401015253, t.me/qafqazinfo/51673) düzgün başlıqla yenidən

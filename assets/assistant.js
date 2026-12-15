@@ -64,7 +64,7 @@ export async function answerCommand(text,snapshot,context={},providers={}) {
   }
   if(intent.type==='traffic') {
     const list=(snapshot.road||[]).filter(a=>within(a.publishedAt,2)).slice(0,5);
-    return reply('Küçələr üzrə canlı tıxac ölçülərinə çıxışım yoxdur. '+(list.length?'Son 2 saatda dərc edilmiş yol xəbərləri:':'Son 2 saatda uyğun yol xəbəri tapılmadı. Bu, yollarda tıxac olmadığı demək deyil.'),list,{links:[{title:'Canlı tıxac xəritəsi',url:'#/tixac'}],readNews:!!list.length});
+    return reply('Küçələr üzrə canlı tıxac ölçülərinə çıxışım yoxdur. '+(list.length?'Son 2 saatda dərc edilmiş yol xəbərləri:':'Son 2 saatda uyğun yol xəbəri tapılmadı. Bu, yollarda tıxac olmadığı demək deyil.'),list,{links:[{title:'Tıxac-İndi',url:'#/tixac'}],readNews:!!list.length});
   }
   if(intent.type==='sport') {
     if(!intent.name)return reply('Hansı komandanı nəzərdə tutursunuz? Məsələn: Fənərbaxçanın neçə xalı var?');

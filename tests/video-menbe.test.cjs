@@ -138,26 +138,29 @@ test("mənbə videosu: selection keeps bank clips as a fallback, goes ahead on t
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
 
-test("mənbə videosu: the post text credits the footage the montage really used (video.json), bank credit otherwise", async () => {
+test("mənbə videosu: the montage records the source, public captions omit both source and stock credits", async () => {
   const dir = tmp();
   const x = { id: "a1".padEnd(16, "0"), title: "Bakıda yeni park açılıb", text: "Park sakinlərin istifadəsinə verilib.", link: "https://www.8ulduz.az/a100000000000000?h=26112610", category: "gundem",
     publishedAt: new Date(NOW).toISOString(), klipler: ["klip-1.mp4"], goruntu: [{ p: "Pixabay", id: 1 }], goruntuMenbe: "Pixabay", menbeVideo: { file: "klip-menbe.mp4", kredit: "Bizim.Media" } };
   // Paylaşma: mətnə gedən giriş montajın nəticəsi (video.json menbeVideo, goruntu) ilə birləşdirilir.
   const sv = read(".github/scripts/sosial-video.cjs");
   assert.ok(/const gorunen = meta\.menbeVideo \|\| meta\.sekil \? \{ goruntu: \[\{ p: "Mənbə" \}\], goruntuMenbe: meta\.goruntu \} : \{\};/.test(sv) && /net\.post\(\{ \.\.\.x, \.\.\.gorunen,/.test(sv));
-  // Sahib, 2026-11-29 («heç harda saxlama»): standartda mətndə mənbə yoxdur; VIDEO_MENBE=1 olanda montajın krediti qayıdır.
+  // VIDEO_MENBE montaja aiddir, paylaşımın mətni hər iki halda eynidir.
   const mx = { ...x, goruntu: [{ p: "Mənbə" }], goruntuMenbe: "Bizim.Media" };
-  for (const t of [SV.fbText(mx), SV.igText(mx), SV.igText(x)]) assert.doesNotMatch(t, /Görüntü|Bizim\.Media|Pixabay/);
+  const posts = () => [SV.fbText(mx), SV.igText(mx), SV.fbText(x), SV.igText(x)];
+  const expected = posts();
+  for (const t of expected) {
+    assert.equal(t.split("\n")[0], x.title);
+    assert.doesNotMatch(t, /Görüntü|Bizim\.Media|Pixabay|https?:\/\//);
+  }
   const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
-  menbeIle(() => {
-    assert.match(SV.fbText(mx), /Görüntü: Bizim\.Media/);
-    assert.match(SV.igText(mx), /Görüntü: Bizim\.Media/);
-    assert.match(SV.igText(x), /Görüntü: Pixabay/, "mənbə videosu montajda işlənməyibsə bank krediti");
-  });
+  assert.deepEqual(menbeIle(posts), expected);
+  assert.equal(SV.realQapi(x, { klip:1, goruntu:"Pixabay" }).ok, false);
+  assert.equal(SV.realQapi(mx, { menbeVideo:true, klip:1, goruntu:"Bizim.Media" }).ok, true);
   // Montaj: mənbə videosu oxunursa yeganə klipdir və video.json-da nişanlanır (koda baxış — ffmpeg burada işləmir).
   const vx = read(".github/scripts/video-xeber.cjs");
   assert.ok(/if \(mv\) \{ clips = \[mv\];/.test(vx) && /menbeVideo: true/.test(vx) && typeof V.menbeKlip === "function");
-  assert.equal(V.menbeKlip(path.join(dir, "yoxdur.mp4")), null, "oxunmayan fayl: bank klipləri ilə davam");
+  assert.equal(V.menbeKlip(path.join(dir, "yoxdur.mp4")), null, "oxunmayan fayl mənbə videosu sayılmır");
   assert.equal(V.storyFields({ id: "d1", title: "T", kind: "dunya", url: "https://8ulduz.az/bolme/dunya/" }).url, "https://8ulduz.az/bolme/dunya/");
 });
 

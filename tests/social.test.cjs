@@ -369,7 +369,7 @@ test("social: Instagram posts a picture story to the Instagram account linked to
   assert.ok(media, "şəkilli xəbər göndərildi");
   assert.equal(media[1].image_url, "https://apa.az/i.jpg");
   assert.equal(media[1].access_token, "PAGEtok12345", "istifadəçi açarından alınmış səhifə açarı");
-  assert.ok(media[1].caption.startsWith("Bakıda yeni park açıldı\n\nPark 5 hektardır.") && media[1].caption.includes("8ulduz.az"));
+  assert.equal(media[1].caption, "Bakıda yeni park açıldı\n\nPark 5 hektardır.\n\n#8ulduz #xəbərlər #Azərbaycan");
   assert.ok(!calls.some(c => c[1]?.image_url === undefined && c[0].endsWith("/media")), "şəkilsiz xəbər Instagram-a getmir");
   assert.equal(calls.filter(c => c[0].endsWith("/media_publish")).length, 2, "hazır deyilsə (9007) gözləyib yenidən dərc edir");
   assert.ok(res.posted.some(x => x[0] === "instagram" && x[1] === pic.id));
@@ -675,6 +675,26 @@ test("social: the Instagram caption keeps only whole sentences of the summary, n
   assert.ok(!/…/.test(ig.caption(art("c2", { title: "Başlıq", summary: cases[4][0] }))), "yarımçıq xülasə yazılmır");
 });
 
+test("Instagram şəkilli postunda mənbənin keçidi yazılmır və təkcə keçid izah sayılmır", async () => {
+  const ig = S.networks({ FB_PAGE_ID:"1", FB_PAGE_TOKEN:"fake", IG_USER_ID:"1784", IG_WAIT_MS:"0" }).find(n => n.name === "instagram");
+  const title = "Bakıda yeni körpü açılıb", a = art("b1", { title: title + " https://apa.az/x", summary:"Körpü 200 metrdir. Ətraflı: www.apa.az/x" });
+  const calls = [], caption = title + "\n\nKörpü 200 metrdir.\n\n#8ulduz #xəbərlər #Azərbaycan";
+  const fetch = async (url, init) => {
+    calls.push([url, init.body]);
+    if (url.includes("content_publishing_limit")) return Response.json({ data:[] });
+    if (url.endsWith("/media")) return Response.json({ id:"C7" });
+    if (url.endsWith("/media_publish")) return Response.json({ error:{ code:2207051 } }, { status:400 });
+    if (url.includes("fields=status_code")) return Response.json({ status_code:"ERROR" });
+    if (url.includes("/media?fields=timestamp,caption")) return Response.json({ data:[{ timestamp:new Date().toISOString(), caption }] });
+    throw Error("Gözlənilməz sorğu");
+  };
+  const r = await ig.post(a, fetch);
+  assert.equal(r.ok, true, "xəta cavabından sonra təmizlənmiş başlıqla hesabda tapılır");
+  assert.equal(new URLSearchParams(calls.find(([url]) => url.endsWith("/media"))[1]).get("caption"), caption);
+  assert.equal(ig.caption(a, "Ətraflı: https://apa.az/x"), "");
+  assert.equal(ig.caption({title:"https://apa.az/x"}, "Körpü 200 metrdir."), "");
+});
+
 // Sahib, 2026-11-18: «başlığın altında mütləq xəbərin açıqlaması olsun — anlaşılan şərh», «izah uzun olsa yaxşıdır».
 test("social: every Instagram post has an explanation under the title — the longest whole-sentence text from the summary or the source page, else it is not posted", async () => {
   const title = "Mərdəkanda yataqxana yandı";
@@ -705,7 +725,7 @@ test("social: every Instagram post has an explanation under the title — the lo
   const res = await S.run({ articles: [none, bare], env: { ...env, FB_PAGE_ID: "1", FB_SCRAPE_WAIT_MS: "0", SOCIAL_PER_RUN: "2" }, now: NOW, fetch, state, log: s => logs.push(s) });
   assert.ok(res.posted.some(x => x[0] === "instagram" && x[1] === bare.id));
   assert.equal(caps.length, 1);
-  assert.ok(caps[0].startsWith(`${title}\n\nMərdəkan qəsəbəsində yataqxanada yanğın baş verib. Yanğın söndürülüb, xəsarət alan yoxdur.\n\nƏtraflı`), caps[0]);
+  assert.equal(caps[0], `${title}\n\nMərdəkan qəsəbəsində yataqxanada yanğın baş verib. Yanğın söndürülüb, xəsarət alan yoxdur.\n\n#8ulduz #xəbərlər #Azərbaycan`);
   assert.ok(state.instagram[none.id], "izahsız xəbər qeyd olunur, hər dövrədə yenə oxunmur");
   assert.ok(logs.includes(`instagram: ötürülür (izah tapılmadı) — ${none.title}`));
   await S.run({ articles: [none], env: { ...env, FB_SCRAPE_WAIT_MS: "0" }, now: NOW + 3600e3, fetch, state, log: () => {} });

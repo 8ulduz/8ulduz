@@ -13,9 +13,14 @@ function temp(t) {
   fs.writeFileSync(file, Buffer.from("0000ftypvideo-8ulduz.az"));
   return { dir, file };
 }
-test("ilk beş rezerv, altıncı üçün son mövcud 60 dəqiqə və yenidən başlama", async () => {
+test("hər hesabda son 60 dəqiqə, dolu yerlər və yenidən başlama", async () => {
   const state = H.bos(), now = Date.now();
-  for (let i=0; i<5; i++) H.qeydPost(state, { id: i+1 }, now - 20000, ["facebook"]);
+  for (let i=0; i<30; i++) {
+    const nets = ["facebook"];
+    if (i<5) nets.push("youtube","tiktok");
+    if (i<4) nets.push("instagram");
+    H.qeydPost(state, { id: i+1, sahib:true }, now - 20000, nets);
+  }
   state.posted[0].bitdi = now;
   const next = H.birlesdir(H.bos(), state);
   assert.equal((await H.rezerv(next, x, { env: {}, now })).ok, false);
@@ -46,7 +51,7 @@ test("şəxsi videoya imzalı təsdiq, növbədə fasilə, sonra yalnız TikTok 
   const g = state.gozle[0];
   assert.equal(N.yoxla(g, { ...q, mesaj: 45 }, env, now), false);
   assert.equal(N.yoxla(g, { ...q, qerar: "redd" }, env, now), false);
-  const opts = { qerarAl: async () => [q], paylas: async (file, _x, dep) => {
+  const opts = { sonYoxla:async()=>"", qerarAl: async () => [q], paylas: async (file, _x, dep) => {
     sends++; assert.equal(dep.tesdiq, TK.iz(file)); return [{net:"facebook"}];
   }, tiktok: async () => { drafts++; return {net:"tiktok"}; } };
   const ctx = { state, dir, env, now, opts, VE: { blokSebebi: () => "", istisnaVar: () => false }, VTK: { silinibTekrar: () => "" }, siyaset: () => "", log: () => {} };

@@ -28,7 +28,7 @@ Statik xəbər aqreqatoru: GitHub Actions hər 60 saniyədən bir RSS lentlərin
 ## Struktur
 
 - `index.html`, `assets/app.js`, `assets/app.css` — saytın **mənbə kodu** (birbaşa redaktə olunur). Oxucuya `app.js`-in kiçildilmiş nüsxəsi `assets/app.min.js` gedir: `app.js` dəyişəndən sonra `node .github/kicilt/kicilt.cjs` (bir dəfə əvvəl `npm ci --prefix .github/kicilt --ignore-scripts`). Köhnə qalmış nüsxəni test tutur.
-  Marşrutlar: `#/` (baş səhifə), `#/bolme/<slug>` (bölmə), `#/axtar?q=...` (axtarış), `#/tixac` (tıxac xəritəsi).
+  Marşrutlar: `#/` (baş səhifə), `#/bolme/<slug>` (bölmə), `#/axtar?q=...` (axtarış), `#/tixac` (yollarda vəziyyət).
 - `data/news.json` — xəbər lenti (avtomatik yenilənir, yığcam JSON): azərbaycanca sətirlər və xarici idman; ingilis/rus/türk sətirləri `data/news.en.json`, `news.ru.json`, `news.tr.json`-dadır (sayt dil faylını `status.json`-dakı `newsLangs` ilə tanıyır, «Hamısı» hamısını birləşdirir).
 - `data/markets.json` — valyuta (AMB, ehtiyat: ExchangeRate-API), Brent/WTI neft və bitcoin (Yahoo Finance, ehtiyat: CNBC/CoinGecko), qızıl/gümüş (gold-api.com).
 - `data/social.json` — Prezidentin və birinci xanımın rəsmi YouTube videoları və X/Instagram/Facebook paylaşımları (X-in açıq lenti bağlı olduğundan paylaşımlar onları xəbər verən rəsmi/agentlik xəbərlərindən götürülür, `via` sahəsi mənbəni göstərir). Yalnız vaxta görə sıralanır.
@@ -66,7 +66,7 @@ Hava məlumatı brauzerdə birbaşa Open-Meteo-dan alınır (açar tələb etmir
 - `data/football.json` — Premyer Liqa, I Liqa, II Liqa, Azərbaycan Kuboku və Əvəzedicilər Liqası (`leagues`, `PFL_PROJECTS`; üst səviyyə Premyer Liqadır): turnir cədvəli, son turun nəticələri, növbəti turun təqvimi və bombardirlər. 10 dəqiqədən bir yenilənir. Mənbə pfl.az saytının öz tətbiqinin istifadə etdiyi açıq JSON API-dir (`https://pfl.az/api/v1`, açar tələb etmir; `parse_pfl`). Alınmayanda köhnə fayl `stale` nişanı ilə qalır; cədvəl heç olmayanda blok göstərilmir. Baş səhifədə komanda kartları (karusel) və sağda Nəticələr / Təqvim / Cədvəl / Bombardirlər paneli var.
 - Namaz vaxtı və hicri tarix brauzerdə [aladhan.com](https://api.aladhan.com) açarsız API-sindən alınır (`method=13`, şəhərin eni və uzunluğu). Şəhər siyahısı hava bölgələri ilə eynidir. Seçim bu cihazda qalır (`8ulduz-pray-city`).
 - Yol/hava zolağı xəbər başlıqlarındakı açar sözlərdən və Open-Meteo-nun günlüq hava kodundan yığılır. Open-Meteo Azərbaycan üçün rəsmi xəbərdarlıq lenti vermir.
-- `#/tixac` Bakının canlı tıxac xəritəsini Waze-in açarsız iframe ünvanından göstərir (`https://embed.waze.com/iframe?zoom=&lat=&lon=`). Xəritə yalnız «Xəritəni aç» düyməsindən sonra yüklənir. Tam ekran keçidi `waze.com/live-map`. Yol xəbərləri yeni lent əlavə etmədən mövcud xəbərlərdən süzülür: `bna.az` / `bna.gov.az` açılmır (səhifə tikinti vəziyyətindədir), DYP-nin (`dyp.gov.az`) və AYNA-nın (`ayna.gov.az/az/news`) işlək RSS-i yoxdur. İş günü Bakı vaxtı ilə 08:00–10:00 və 17:00–20:00 «Pik saat» nişanı çıxır.
+- `#/tixac` səhifəsi Bakı və Abşeronda ölçülən yolları, gecikmələri və rəsmi elanları göstərir. Səhifə açılarkən Tıxac modulu ilə son Mapbox ölçüsü paralel alınır. Rayonlarda məsafələr yalnız ölçülən marşrutlara aiddir. Üç saatdan köhnə göstəricilər cari vəziyyət kimi göstərilmir.
 
 ## Oxucu
 

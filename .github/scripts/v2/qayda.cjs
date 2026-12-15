@@ -1,7 +1,11 @@
 "use strict";
+const { HADISE_H, INKISAF } = require("../video-tekrar.cjs");
+const { AZ_YER: yerAdi } = require("../az-movzu.cjs");
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
-const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 4, SAHIB_TEZE_DEQ = 120, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, GUNDE = 10, SECIM_MS = 10000, POLL_MS = 12000;
+const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 4, SAHIB_TEZE_DEQ = 120, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, SECIM_MS = 10000, POLL_MS = 12000;
 // İlk görünmədən paylaşım: 1–4 dəqiqə. 4 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
+// Bir montajın göndərildiyi hər hesab öz son 60 dəqiqəsini sayır.
+const HEDD = Object.freeze({ facebook:30, instagram:4, youtube:5, tiktok:5, telegram:5 });
 const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
 // Redaksiya onluğunda 6 təzə yerli xəbər və 4 təsdiq. Sahibin birbaşa göndərişi ayrıdır.
 const AZ_ONLUQ = 10, AZ_SAY = 6, TESDIQ_XEBER_SAN = 30 * 60, TESDIQ_UZUN_SAN = 6 * 3600;
@@ -47,12 +51,20 @@ function linksiz(s) {
 function eyniMovzu(a, b) {
   if (eyniBasliq(a, b)) return true;
   const stem = w => w.slice(0, 5);
-  const A = sozler(a).map(stem), B = new Set(sozler(b).map(stem));
-  return A.some(w => w.length >= 5 && B.has(w));
+  const A = sozler(a), text = sozler(b), B = new Set(text.map(stem));
+  if (A.some(w => w.length >= 5 && B.has(stem(w)))) return true;
+  // «Park» və «parkda» eyni sözdür. İlk dörd hərfi eyni olan «parkinq»
+  // və ya təkcə ümumi söz, şəhər adı və rəqəm kifayət etmir.
+  const yerlik = new Set(text.filter(w => /^\p{L}{4}d[aə]$/u.test(w)).map(w => w.slice(0, 4)));
+  return A.some(w => w.length === 4 && yerlik.has(w) && !UMUMI.has(w) && !yerAdi.test(w)) && !ferqliHadise(a, b);
 }
 // Paylaşım yazısı: yalnız videoya uyğun azərbaycanca. Mənbənin başqa hekayəsi və keçid düşür.
 function yazi(x) {
   const title = linksiz(x?.title);
+  // «Ulduz», «Sevil» kimi qısa adlarda xəbər başlığının hərf meyarı işləmir.
+  // Yalnız danışığı təsdiqlənmiş klipdə filmin öz adını, əlavə izahsız götür.
+  if (x?.kino && x.dil === "az" && typeof x.film === "string" && title === kinoBasliq(x.film) &&
+      /\p{L}/u.test(title) && !/[^\p{Script=Latin}\p{N}\p{P}\p{Zs}]/u.test(title)) return title;
   if (!azBasliq(title)) return "";
   const govde = [x?.tesvir, x?.summary, x?.text].map(linksiz).find(t => t && t !== title && azBasliq(t) && eyniMovzu(title, t)) || "";
   const metn = [title, govde].filter(Boolean).join("\n\n");
@@ -62,30 +74,50 @@ function hadisə(x) {
   if (x?.sahib && !x.text && x.title === "Sahibin göndərdiyi video") return "";
   return sozler(`${x?.text || ""} ${x?.title || ""}`).slice(0, 14).sort().join(" ");
 }
+const basliqMetni = t => linksiz(t).normalize("NFC").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const ferqlendirici = t => t.length >= 22 && new Set(t.split(" ")).size >= 4 && t !== "sahibin göndərdiyi video";
 // Mövzunun oxşarlığı dərcin sübutu deyil. Tam, fərqləndirici başlığı ayrıca sətirlə tutuşdur.
 function deqiqBasliq(a,b) {
-  const norm = t => linksiz(t).normalize("NFC").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
-  const ad = norm(a);
-  if (ad.length < 22 || new Set(ad.split(" ")).size < 4 || ad === "sahibin göndərdiyi video") return false;
-  return String(b || "").split(/\r?\n/).some(line => norm(line) === ad);
+  const ad = basliqMetni(a);
+  return ferqlendirici(ad) && String(b || "").split(/\r?\n/).some(line => basliqMetni(line) === ad);
+}
+// Ümumi sözlər üst-üstə düşsə də başqa şəhər və ya marşrut nömrəsi ayrı xəbərdir.
+// Yer adını şəkilçisiz müqayisə edirik. Tərəflərin birində yer yoxdursa fərq sübut olunmur.
+const seher = new RegExp("(" + yerAdi.source + ")(?:da|də|dan|dən|dakı|dəki|ya|yə|a|ə|n?[ıiuü]n)?(?!\\p{L})", "gu");
+const yerler = t => Array.from(t.matchAll(seher), m => m[1] === "baku" ? "bakı" : m[1])
+  .filter(w => w !== "azərbaycan" && w !== "azerbaycan");
+const reqemler = t => (t.match(/\d+/g) || []).join(" ");
+// Xəsarət alanların sayı dəyişə bilər. Marşrut, reys və məktəb nömrələri isə fərqləndiricidir.
+const nomreler = t => (t.match(/(?:\d+ (?:saylı|nömrəli)|(?:reys|marşrut|xətt|avtobus) \d+)/gu) || []).join(" ");
+function ferqliHadise(a,b) {
+  const x = basliqMetni(a), y = basliqMetni(b);
+  const n = nomreler(x), m = nomreler(y);
+  if (n && m && reqemler(n) !== reqemler(m)) return true;
+  const A = yerler(x), B = yerler(y);
+  return A.length > 0 && B.length > 0 && !A.some(w => B.includes(w));
+}
+// Yeni nəticənin öz ilk dərc vaxtı var. Bu siqnal yalnız ilkin seçimi açır.
+function yeniInkisaf(a,b) {
+  const yeni = basliqMetni(a), evvel = basliqMetni(b);
+  return INKISAF.some(([,re]) => re.test(yeni) && !re.test(evvel));
+}
+// 45 dəqiqədən sonra qismən oxşarlıq kifayət etmir. Bütöv başlığa yalnız qısa
+// əlavə gələndə də (məsələn, adın önünə vəzifə yazılanda) hadisə dəyişmir.
+function tamHadise(a,b) {
+  const [qisa, uzun] = a.length <= b.length ? [a,b] : [b,a];
+  return (" " + uzun + " ").includes(" " + qisa + " ") && ferqlendirici(qisa) &&
+    uzun.split(" ").length - qisa.split(" ").length <= 3 && reqemler(qisa) === reqemler(uzun);
 }
 function eyniBasliq(a, b) {
   const A = sozler(a), B = new Set(sozler(b));
-  if (A.length < 3 || B.size < 3) return sozler(a).join(" ") !== "" && sozler(a).join(" ") === sozler(b).join(" ") && sozler(a).length >= 2;
+  if (A.length < 3 || B.size < 3) return A.length >= 2 && A.join(" ") === sozler(b).join(" ") && !ferqliHadise(a,b);
   const o = A.filter(w => B.has(w)).length;
-  return o / Math.min(A.length, B.size) >= 0.6;
+  return o / Math.min(A.length, B.size) >= 0.6 && !ferqliHadise(a,b);
 }
 // Xəbər 180 dəqiqədən köhnədirsə getmir. Dərc vaxtı bilinmirsə ilk göründüyü vaxt sayılır və atılmır.
 function teze(x, now, goren, articles = []) {
   if (!x || !xeberdir(x)) return "";
-  let pub = Date.parse(x.publishedAt || "");
-  if (!Number.isFinite(pub)) pub = Number(goren);
-  if (!Number.isFinite(pub)) return "";
-  for (const a of articles) {
-    const at = Date.parse(a?.publishedAt || "");
-    if (!Number.isFinite(at) || at >= pub) continue;
-    if (eyniBasliq(x.title || x.text, a.title)) pub = at;
-  }
+  const pub = x._derc || ilkVaxt(x,now,goren,articles);
   const yas = (now - pub) / 60000;
   if (yas > TEZE_DEQ) return `köhnə xəbər: ilk dərc ${Math.round(yas)} dəq əvvəl (hədd ${TEZE_DEQ} dəq)`;
   return "";
@@ -108,8 +140,80 @@ function yeniden(x,state,env) {
   const rows = state.posted.filter(p => p.id === x.id);
   return rows.length > 0 && rows.every(p => kohneRezerv(p,x,basla));
 }
-// Eyni hadisə/başlıq 45 dəq, eyni media hash isə həmişə təkrardır.
-function tekrar(x, state, now) {
+// Montaj başlığı dəyişə bilər. Mənbə mətnindən artıq saxlanmış hadisə izini də
+// müqayisə et. Ümumi redaksiya sözləri və tək bir adamın adı kifayət etmir.
+const UMUMI = new Set("olan olub edib üçün kimi bild yeni həmi xəbə şəbə vide görü kadr yayı veri edil olun isti başq məlu prez regi rayo əraz göst şərh açıq".split(" "));
+function kokler(t) {
+  return new Set(sozler(t).map(w=>w.slice(0,4)).filter(w=>!UMUMI.has(w)));
+}
+function izlerOxsar(a,b) {
+  const min = Math.min(a.size,b.size);
+  if (min < 3) return false;
+  let n = 0;
+  for (const soz of a) if (b.has(soz)) n++;
+  return n >= 3 && n / min >= 0.75;
+}
+const izler = new WeakMap();
+function hadiseIzi(p) {
+  const ad = String(p.title || p.text || ""), iz = izler.get(p);
+  if (iz && iz.ad === ad && iz.hadise === p.hadise) return iz;
+  const metn = basliqMetni(ad);
+  const yeni = {ad,metn,hadise:p.hadise,basliq:kokler(metn),menbe:kokler(p.hadise)};
+  izler.set(p,yeni);
+  return yeni;
+}
+function eyniXeber(a,b) {
+  if (tamHadise(a.metn,b.metn)) return true;
+  if (!izlerOxsar(a.basliq,b.basliq) && !izlerOxsar(a.basliq,b.menbe) && !izlerOxsar(b.basliq,a.menbe)) return false;
+  if (ferqliHadise(a.metn,b.metn)) return false;
+  // Ayrı tərəflərlə imzalanmış eyni tipli müqavilələri birləşdirmə.
+  const yadAd = (x,y) => (x.ad.match(/\p{Lu}\p{Ll}{3,}/gu) || []).some(w => {
+    const kok = w.toLocaleLowerCase("az").slice(0,4);
+    return !UMUMI.has(kok) && !y.basliq.has(kok) && !y.menbe.has(kok);
+  });
+  return !(yadAd(a,b) && yadAd(b,a));
+}
+const redaksiyaXeberi = x => !x?.sahib && !x?.kino && !["kino","maraqli","hesab"].includes(x?.m) &&
+  (xeberdir(x) || x?.nov === "ig");
+function bagliXeberler(x,state,now) {
+  if (!x) return [];
+  const ad = x.title || x.text, hadise = hadisə(x), sec = Math.floor(now/1000);
+  const iz = redaksiyaXeberi(x) && hadiseIzi({title:ad,hadise});
+  const guclu = iz && ferqlendirici(iz.metn);
+  const eyni = [];
+  for (const p of state.posted || []) {
+    if (!p || (x.sahib && x._yeniden && kohneRezerv(p,x,x._yeniden))) continue;
+    const yas = sec - Number(p.t);
+    const yaxin = yas <= TEKRAR_DEQ * 60;
+    // Əvvəlki müqayisə montaj və rezerv arasında da qüvvədədir.
+    const bagli = iz && ((x.hadiseId && x.hadiseId === (p.hadiseId || p.id)) ||
+      (x.evvelkiBasliq && x.evvelkiBasliq === p.title));
+    // Keşdə ilk məlumat və onun əlavəsi qaldıqca eyni konkret başlıq
+    // başqa gün və başqa kanalda da yeni hadisəyə çevrilmir.
+    const tam = guclu && p.nets?.length && !p.kino && yas >= HADISE_H * 3600 &&
+      p.title && tamHadise(iz.metn,hadiseIzi(p).metn);
+    if (bagli || tam || (yaxin && ((hadise && p.hadise === hadise && !ferqliHadise(ad,p.title)) ||
+        (x.sahib ? deqiqBasliq : eyniBasliq)(ad,p.title))) ||
+        (iz && yas < HADISE_H * 3600 && (p.nets?.length || (yaxin && p.proses)) &&
+          !p.kino && eyniXeber(iz,hadiseIzi(p)))) eyni.push(p);
+  }
+  // Üçüncü xəbər yalnız ilk başlığa oxşasa belə artıq verilmiş əlavəni say.
+  if (eyni.length === 1 && !eyni[0].ikinci) {
+    const id = eyni[0].hadiseId || eyni[0].id;
+    const ikinci = (state.posted || []).find(p => p?.ikinci && p.hadiseId === id && (p.nets?.length || p.proses));
+    if (ikinci) eyni.push(ikinci);
+  }
+  return eyni;
+}
+function evvelkiBasliq(x,state,now) {
+  if (!redaksiyaXeberi(x)) return "";
+  const eyni = bagliXeberler(x,state,now);
+  return eyni.length === 1 && !eyni[0].ikinci && eyni[0].nets?.length ? eyni[0].title || "" : "";
+}
+// Oxşar başlıq 45 dəq, eyni xəbər 24 saat, eyni media hash isə həmişə təkrardır.
+// İlkin seçim yalnız müqayisə üçün kadr yoxlamasına buraxır. Rezervdə istisna
+// sırf konkret ilk xəbərlə müqayisə olunmuş yeni, çox mühüm fakta verilir.
+function tekrar(x, state, now, { ilkin = false } = {}) {
   const sec = Math.floor(now / 1000);
   const kec = p => x?.sahib && x._yeniden && kohneRezerv(p,x,x._yeniden);
   if (x?.hash && (state.hash || []).includes(String(x.hash)) &&
@@ -119,32 +223,24 @@ function tekrar(x, state, now) {
     if (x?.hash && p.hash && p.hash === x.hash) return "eyni media hash";
     if (x?.nitqIzi && p.nitqIzi && MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
     if (x?.goruntuIzi && p.goruntuIzi && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)) return "eyni video kadrları";
-    if (sec - Number(p.t) > TEKRAR_DEQ * 60) continue;
-    if (x?.id && String(p.id) === String(x.id)) return `eyni video ${Math.round((sec - p.t) / 60)} dəq əvvəl`;
-    if (p.hadise && hadisə(x) && p.hadise === hadisə(x)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində`;
-    if ((x?.sahib ? deqiqBasliq : eyniBasliq)(x?.title || x?.text, p.title)) return `eyni hadisə ${Math.round((sec - p.t) / 60)} dəq ərzində («${String(p.title).slice(0, 60)}»)`;
+    if (x?.id && String(p.id) === String(x.id) && sec - Number(p.t) <= TEKRAR_DEQ * 60) return "eyni video";
   }
+  const eyni = bagliXeberler(x,state,now);
+  const p = eyni[0];
+  if (eyni.length > 1 || p?.ikinci) return "eyni hadisə barədə artıq iki xəbər var";
+  if (p) {
+    const ad = x.title || x.text;
+    const qadağa = "eyni hadisə " + Math.round((sec-p.t)/60) + " dəq əvvəl";
+    if (!redaksiyaXeberi(x) || !p.nets?.length || !p.hash || !p.title || !p.id || p.id === x.id ||
+        basliqMetni(ad) === basliqMetni(p.title)) return qadağa;
+    if (!yeniInkisaf(ad,p.title) && tamHadise(basliqMetni(ad),basliqMetni(p.title))) return qadağa;
+    if (!ilkin) {
+      if (x.coxMuhum !== true || x.yeniFakt !== true || !x.hash || x.evvelkiBasliq !== p.title) return qadağa;
+      x.hadiseId = p.hadiseId || p.id;
+      x.ikinci = true;
+    }
+  } else if (x?.ikinci || x?.evvelkiBasliq) return "eyni hadisə üçün əvvəlki xəbər təsdiqlənmədi";
   return x ? MV.limit(x,state,now) : "";
-}
-function gunSay(state, now) {
-  const day = baku(now).day;
-  return (state.posted || []).filter(p => p && p.nov !== "kino" && baku(p.t * 1000).day === day).length;
-}
-// Gündə təxminən 10, günə yayılmış. Təcili xəbər pəncərəni gözləmir, amma 4 dəqiqədən sıx getmir.
-function hecm(state, now, { tecili = false, kino = false, sahib = false } = {}) {
-  if (kino) return "";
-  const b = baku(now), n = gunSay(state, now);
-  if (n >= GUNDE) return `gündəlik hədd (${GUNDE}) dolub`;
-  const bu = (state.posted || []).filter(p => p && p.nov !== "kino" && baku(p.t * 1000).day === b.day);
-  const son = bu.reduce((m, p) => Math.max(m, Number(p.t) || 0), 0);
-  const ara = son ? (now / 1000 - son) / 60 : Infinity;
-  const onde = tecili || sahib;
-  if (b.min < 8 * 60 || b.min >= 23 * 60) return onde && ara >= 4 ? "" : "gecə — yalnız təzə xəbər və sahibin videosu";
-  if (onde && ara >= 4) return "";
-  const gozlenen = (Math.min(15 * 60, Math.max(0, b.min - 8 * 60)) / (15 * 60)) * GUNDE;
-  if (n + 0.5 < gozlenen && ara >= 8) return "";
-  if (ara >= 90) return "";
-  return `pay yayılır: sonuncu ${Math.round(ara)} dəq əvvəl, bu gün ${n}/${GUNDE}`;
 }
 function kinoYeri(state, now) {
   if (state.posted?.some(p => p.kino && p.proses && now/1000 - p.t < 900)) return "kino göndərilir";
@@ -244,7 +340,7 @@ function ilkVaxt(x, now, goren, articles = []) {
   for (const a of articles) {
     const at = Date.parse(a?.publishedAt || "");
     if (!Number.isFinite(at) || at >= pub) continue;
-    if (eyniBasliq(x?.title || x?.text, a.title)) pub = at;
+    if (eyniBasliq(x?.title || x?.text, a.title) && !yeniInkisaf(x?.title || x?.text, a.title)) pub = at;
   }
   return pub;
 }
@@ -254,25 +350,25 @@ function pencereKenar(x, now, goren, articles) {
   if (tezePenceresinde(yas)) return "";
   return `təzə pəncərədən kənar: ${Math.round(yas / 1000)} s (hədd ${TEZE_MAX_SAN} s)`;
 }
-function secimHovuzu(list, now, rss = [], state = null) {
-  const yas = x => now - ilkVaxt(x, now, x._ilk, rss);
+function secimHovuzu(list, now, rss = [], state = null, pay = bolgu(state || {}, now)) {
+  const yas = x => now - (x._derc || ilkVaxt(x, now, x._ilk, rss));
   const sahib = list.filter(x => x.sahib).sort((a,b) => Number(!!b.tecili) - Number(!!a.tecili) ||
     (Date.parse(a.gelib) || now) - (Date.parse(b.gelib) || now));
   const tezeAz = list.filter(x => azSayilir(x) && Number.isFinite(Date.parse(x.publishedAt)) && tezePenceresinde(yas(x))).sort((a,b) => yas(a) - yas(b));
   const sec = (list, ehtiyat = false) => ({ list, ehtiyat, tezeAz: tezeAz.length, kvotaAz: 0 });
   if (sahib.length) return sec(sahib);
-  if (tezeAz.length && bolgu(state || {}, now).xeberYer) return sec(tezeAz);
+  if (tezeAz.length && pay.xeberYer) return sec(tezeAz);
   return sec(list.filter(x => !avtomatik(x)), true);
 }
 function siraQur(list, state, now) {
   if (list.some(x => x.sahib)) return list.filter(x => x.sahib);
   const hovuz = list;
-  const ceza = x => (hecm(state, now, { tecili: x._tecili, sahib: Boolean(x.sahib), kino: Boolean(x.kino) }) ? 1 : 0) + (x.kino && kinoYeri(state, now) ? 1 : 0);
+  const ceza = x => x.kino && kinoYeri(state, now) ? 1 : 0;
   const vaxt = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? t : Number(x._ilk) || 0; };
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
-  TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, GUNDE, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  yeniden, xeberdir, baku, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, gunSay, hecm, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  bolgu, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
+  HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
+  yeniden, xeberdir, baku, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

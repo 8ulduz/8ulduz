@@ -111,9 +111,7 @@ function chromePath() {
 }
 // Chrome yavaş runner-də (GitHub qəzasından sonra, 2026-11-09) 10 s-də açılmadı: xəta atıldı, amma açıq qalan proses işi 40 dəqiqə
 // asılı saxladı. İndi 30 s gözləyir, alınmasa prosesi öldürüb bir dəfə yenidən cəhd edir; main xətası prosesi dərhal bitirir.
-// flags: əlavə Chrome bayraqları. Tıxac → geri ssenarisi Android-in proses modeli ilə gedir (--disable-site-isolation-trials): Android
-// Chrome-da sayt izolyasiyası yalnız giriş edilən saytlara şamildir, Waze iframe-i 8ulduz.az ilə EYNİ prosesdə və əsas axında işləyir.
-// Kompüterin başsız Chrome-u onu ayrı prosesə çıxarır və telefonun gördüyü uzun işləri görmür.
+// Tıxac → geri ölçüsündə yeni və əvvəlki versiyalar eyni Android proses modeli ilə yoxlanır.
 const ANDROID_FLAGS = ["--disable-site-isolation-trials", "--disable-features=IsolateOrigins,site-per-process"];
 async function launch(attempt = 1, flags = []) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "speed-"));
@@ -639,7 +637,7 @@ async function browser(o = {}) {
         { name: "paylaş pəncərəsi", sel: '#view .article-detail [data-act="share"]', want: ".sharepop", prep: async () => { await evaluate(`Object.defineProperty(navigator, "share", { value: undefined, configurable: true }); location.hash.startsWith("#/xeber/") || document.querySelector('#view a[href*="/xeber/"]')?.click()`); await sleep(600); }, undo: escKey },
         { name: "geri: xəbər → ana səhifə", do: () => evaluate("history.back()"), want: "#view .hero-main", prep: async () => { await home(); await evaluate(`document.querySelector('#view a[href*="/xeber/"]')?.click()`); await sleep(700); } },
         { name: "Videolent (alt panel)", sel: '.tabbar [data-act="reels"]', want: 'iframe[title="Videolent"]', net: true, prep: home, undo: async () => { await evaluate("history.back()"); await sleep(300); } },
-        { name: "Tıxac (alt panel)", sel: '.tabbar [data-tab="traffic"]', want: "#view .tix-bar, #view .tix-list", net: true, prep: home },
+        { name: "Tıxac (alt panel)", sel: '.tabbar [data-tab="traffic"]', want: "#view .tix-data", net: true, prep: home },
         { name: "idman alt düyməsi", sel: "#view .sub-rows [data-club]", prep: async () => { await evaluate(`location.hash = "#/bolme/idman"`); await sleep(700); }, undo: tapSel("#view .sub-rows [data-club].on, #view .sub-rows [data-club][aria-pressed=true]") },
       ];
       const only = String(process.env.SPEED_KLIK || "").split(",").filter(Boolean), pick = n => !only.length || only.some(x => n.includes(x)); // SPEED_KLIK=menyu,tema: yalnız bu basışlar
@@ -659,11 +657,10 @@ async function browser(o = {}) {
       await evaluate(`(() => { const q = document.querySelector("#q"); q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true })); q.blur(); })()`);
     };
     // 9) Tıxac → geri (sahib 2026-12-06, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox çətin qayıdır»;
-    // ekranda Tıxac əvəzinə ana səhifənin boz skeleti). Ayrıca Chrome-da, Android proses modeli ilə (ANDROID_FLAGS): xarici xəritənin
-    // iframe-i əsas axındadır. Oxucunun yolu: soyuq açılış → aşağı paneldə «Tıxac» (həqiqi toxunuş) → səhifədə 3 s → geri (brauzerin geri
+    // ekranda Tıxac əvəzinə ana səhifənin boz skeleti). Ayrıca Chrome-da, Android proses modeli ilə (ANDROID_FLAGS). Oxucunun yolu: soyuq açılış → aşağı paneldə «Tıxac» (həqiqi toxunuş) → səhifədə 3 s → geri (brauzerin geri
     // düyməsi: Page.navigateToHistoryEntry, ana səhifəyə çatana qədər, ən çox 4 dəfə). Iki hal: «erkən» — ilk ekran görünən kimi (lent hələ
     // qismən, first.json; sahibin halı), «tam lent» — tam lent gələndən sonra, ana səhifə 1600 px aşağı sürüşdürülüb.
-    // Ölçülər: keçid (toxunuş → Tıxac səhifəsinin xəritə yeri + kadr), skelet görünürmü, səhifədə 3 s-in uzun işləri, geri (ilk geri →
+    // Ölçülər: keçid (toxunuş → Tıxac səhifəsinin yol məlumatları + kadr), skelet görünürmü, səhifədə 3 s-in uzun işləri, geri (ilk geri →
     // ana səhifənin kartları skeletsiz + kadr), geri basış sayı, qayıdandan sonrakı 3 s-in uzun işləri, sürüşmə yeri.
     const TIXG = `(() => {
       const g = window.__tg = { lt: [], ev: [] };
@@ -684,7 +681,7 @@ async function browser(o = {}) {
           inp: ev.length ? Math.round(Math.max(...ev.map(e => e[1]))) : 0, y: Math.round(scrollY), hash: location.hash, frames: document.querySelectorAll("#view iframe").length };
       };
     })()`;
-    const TIX_WANT = "#view .page-h h1", TIX_FULL = "#view .tix-map", HOME_WANT = "#view .hero-main, #view article.card", SKEL = "#view .skel";
+    const TIX_WANT = "#view .page-h h1", TIX_FULL = "#view .tix-data", HOME_WANT = "#view .hero-main, #view article.card", SKEL = "#view .skel";
     const tixOnce = async early => {
       await park(BASE);
       await send("Network.clearBrowserCache"); await send("Storage.clearDataForOrigin", { origin: new URL(BASE).origin, storageTypes: "all" }).catch(() => {});
@@ -701,7 +698,7 @@ async function browser(o = {}) {
       for (let i = 0; i < 160 && !(await evaluate("__tg.w.full").catch(() => false)); i++) await sleep(50);
       await sleep(Math.max(0, t0 + 3000 - Date.now()));
       const go = await evaluate("__tg.read(3000)");
-      // Geri: brauzerin geri düyməsi, ana səhifəyə çatana qədər (xəritənin iframe-i öz tarixçəsini yazırsa bir basış kifayət etmir).
+      // Geri: brauzerin geri düyməsi, ana səhifəyə çatana qədər.
       await evaluate(`__tg.watch(${JSON.stringify(HOME_WANT)}, ${JSON.stringify(SKEL)})`);
       const t1 = Date.now(); let backs = 0;
       for (; backs < 4; ) {
@@ -728,9 +725,10 @@ async function browser(o = {}) {
         const over = [], soft = [], lim = (k, v, label) => { if (num(v) && num(LIMITS[k]) && v > LIMITS[k]) (WARN_ONLY.has(k) ? soft : over).push(`${label} ${v} > ${LIMITS[k]}`); };
         const must = (k, ok, label) => { if (!ok) (WARN_ONLY.has(k) ? soft : over).push(label); };
         must("tixac.kecid", r.kecid != null && r.tam != null, "Tıxac səhifəsi 8 s-də görünmədi");
+        must("tixac.kecid", runs.every(x => x.iframe === 0), "Tıxac bölməsində əlavə xəritə çərçivəsi açıldı");
         must("tixac.kecid", !r.kecidSkel, "Tıxac basılanda skelet göründü");
         lim("tixac.kecid", r.kecid, "keçid (səhifə dəyişdi)");
-        if (num(r.tam) && num(LIMITS["klik.sebeke"]) && r.tam > LIMITS["klik.sebeke"]) (WARN_ONLY.has("tixac.kecid") ? soft : over).push(`keçid (modul və xəritə yeri) ${r.tam} > ${LIMITS["klik.sebeke"]}`);
+        if (num(r.tam) && num(LIMITS["klik.sebeke"]) && r.tam > LIMITS["klik.sebeke"]) (WARN_ONLY.has("tixac.kecid") ? soft : over).push(`keçid (modul və yol məlumatları) ${r.tam} > ${LIMITS["klik.sebeke"]}`);
         lim("tixac.uzun", r.tixLt, "Tıxac səhifəsində uzun işlər (3 s)");
         must("tixac.geri", r.home && r.backs <= 1, `ana səhifəyə ${r.backs} geri basışı ilə${r.home ? "" : " çatmadı"}`);
         must("tixac.geri", r.geri != null && !r.geriSkel, r.geri == null ? "geri qayıdanda kartlar görünmədi" : "geri qayıdanda skelet göründü");

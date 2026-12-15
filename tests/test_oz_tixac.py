@@ -4,6 +4,7 @@ import json
 import pathlib
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -66,7 +67,7 @@ class BulletinTest(unittest.TestCase):
         self.assertEqual(b["key"], "tixac-seher-2026-11-16"); self.assertTrue(b["worth"], b.get("why"))
         self.assertEqual(b["title"], "Səhər pik saatı: Bakıda Moskva prospekti tıxacdadır")
         self.assertLessEqual(len(b["title"]), ot.TITLE_MAX)
-        self.assertIn("Moskva prospekti üzərində olub: 2,4 km, təxminən", b["lead"])
+        self.assertIn("Moskva prospekti üzərində olub: təxminən 2,4 km, təxminən", b["lead"])
         self.assertIn("saat 07:00–08:45 arası şəhərə doğru", b["lead"])
         body = "\n".join(b["body"])
         for name in WATCH:
@@ -116,11 +117,13 @@ class BulletinTest(unittest.TestCase):
         b = ot.items(None, at(self.MON, 8, 50), fetch=Fetch(snaps))[0]
         self.assertTrue(b["worth"], b.get("why"))
         self.assertEqual(b["title"], "Səhər pik saatı: Bakıda 2 küçədə tıxac olub, ən uzunu Təbriz küçəsi")
-        self.assertIn("ölçülən 173 küçədən 2 küçədə tıxac olub. Ən uzun tıxac Təbriz küçəsi üzərindədir: 3,2 km, təxminən", b["lead"])
+        self.assertIn("ölçülən 173 küçədən 2 küçədə tıxac olub. Ən uzun tıxac Təbriz küçəsi üzərindədir: təxminən 3,2 km, təxminən", b["lead"])
         body = "\n".join(b["body"])
-        self.assertIn("Rayonlar üzrə tıxac balı (pik ərzində orta, 0–10): Nərimanov 7, Xəzər 1.", body)
-        self.assertIn("Ən uzun tıxaclar:\nTəbriz küçəsi: 3,2 km, təxminən 114 dəq.", body, "iki istiqamət bir dəfə sayılır: 19 ölçü × 6 dəq")
-        self.assertIn("Mətbuat prospekti: 1,4 km, təxminən 30 dəq.", body)
+        self.assertIn("Pik saatlarda rayonlar üzrə orta vəziyyət\nNərimanov rayonunda ölçülən yollarda sıx tıxac olub.\n"
+                      "Xəzər rayonunda ölçülən yollarda hərəkət ləng olub.", body)
+        self.assertNotRegex(body, r"balı|0[–-]10|/10")
+        self.assertIn("Ən uzun tıxaclar:\nTəbriz küçəsi: təxminən 3,2 km, təxminən 114 dəq.", body, "iki istiqamət bir dəfə sayılır: 19 ölçü × 6 dəq")
+        self.assertIn("Mətbuat prospekti: təxminən 1,4 km, təxminən 30 dəq.", body)
         self.assertNotIn("Füzuli küçəsi", body, "ləng küçə tıxac sayılmır")
         self.assertIn("Səkkiz əsas yolun vəziyyəti", body, "səkkiz yol da qalır")
         sat = datetime.date(2026, 11, 21)
@@ -175,11 +178,13 @@ class WeeklyTest(unittest.TestCase):
         b = got[0]
         self.assertTrue(b["worth"], b.get("why")); self.assertEqual(b["key"], "tixac-hefte-2026-11-21"); self.assertEqual(b["slot"], "10:00")
         self.assertEqual(b["title"], "Həftənin ən tıxaclı küçəsi: Təbriz küçəsi, təxminən 11 saat 40 dəq tıxac")   # 120+130+…+160 = 700 dəq
-        self.assertIn("16–20 noyabr iş günlərində Bakıda ən uzun tıxac Təbriz küçəsi üzərində olub: 5 gündə ümumilikdə təxminən 11 saat 40 dəq, ən uzun tıxac 3,2 km.", b["lead"])
+        self.assertIn("16–20 noyabr iş günlərində Bakıda ən uzun tıxac Təbriz küçəsi üzərində olub: 5 gündə ümumilikdə təxminən 11 saat 40 dəq, ən uzun tıxac təxminən 3,2 km.", b["lead"])
         body = "\n".join(b["body"])
-        self.assertIn("1. Təbriz küçəsi — təxminən 11 saat 40 dəq, ən uzunu 3,2 km.\n2. Moskva prospekti — təxminən 11 saat, ən uzunu 2,4 km.", body)
+        self.assertIn("1. Təbriz küçəsi — təxminən 11 saat 40 dəq, ən uzunu təxminən 3,2 km.\n2. Moskva prospekti — təxminən 11 saat, ən uzunu təxminən 2,4 km.", body)
         self.assertNotIn("Dalan", body, "30 dəqiqədən az tıxac siyahıya düşmür"); self.assertNotIn("Bazar küçəsi", body, "bazar günü həftəyə daxil deyil")
-        self.assertIn("Rayonlar üzrə orta tıxac balı (0–10): Nərimanov 3,0, Xəzər 0,5.", body)
+        self.assertIn("İş günlərində rayonlar üzrə orta vəziyyət\nNərimanov rayonunda ölçülən yollarda hərəkət ləng olub.\n"
+                      "Xəzər rayonunda ölçülən yollarda hərəkət ləng olub.", body)
+        self.assertNotRegex(body, r"balı|0[–-]10|/10")
         self.assertIn("Ən ağır gün bazar ertəsi olub (16 noyabr), ən yüngülü", body)
         self.assertEqual(oz_derc.BOLME_NOV[b["kind"]], "cemiyyet")
         self.assertEqual(sum(u.startswith(ot.HAFTA_URL) for u in calls), 1)
@@ -228,11 +233,11 @@ class AlertTest(unittest.TestCase):
         self.assertEqual(len(a), 1)
         a = a[0]
         self.assertEqual(a["title"], "Bakıda gözlənilməz tıxac: Babək prospekti, 2,6 km")
-        self.assertIn("saat 12:30 ölçüsündə Babək prospekti üzərində (şəhərdən çıxış) 2,6 km hissədə sıx tıxac var. Dünən bu saatlarda burada tıxac olmayıb.", a["lead"])
+        self.assertIn("saat 12:30 ölçüsündə Babək prospekti üzərində (şəhərdən çıxış) təxminən 2,6 km hissədə sıx tıxac var. Dünən bu saatlarda burada tıxac olmayıb.", a["lead"])
         body = "\n".join(a["body"])
         self.assertIn("Tıxac ən azı 30 dəqiqədir davam edir (saat 12:00 ölçüsündən bəri).", body)
         self.assertIn("Bu yolda qeydə alınan hadisə: Qəza: Babək prospekti.", body)
-        self.assertIn("Hazırda tıxac olan digər küçələr: Təbriz küçəsi (1,1 km).", body)
+        self.assertIn("Hazırda tıxac olan digər küçələr: Təbriz küçəsi (təxminən 1,1 km).", body)
         self.assertTrue(a["key"].startswith("tixac-ani-2026-11-17-x")); self.assertEqual(oz_derc.BOLME_NOV[a["kind"]], "cemiyyet")
 
     def test_no_alert_when_expected_small_new_or_peak(self):
@@ -263,18 +268,52 @@ class StaticPageTest(unittest.TestCase):
                "events": [{"t": int((now - 600) * 1000), "text": "Moskva prospekti (şəhərə doğru): tıxac, <b>2,4</b> km."}]}
         html = updater.tixac_status(doc, now)
         self.assertIn("<h2>Səkkiz əsas yolun vəziyyəti (08:54)</h2>", html)
-        self.assertIn("<td>Moskva prospekti</td><td>tıxac</td><td>2,4 km</td>", html)
-        self.assertIn("<td>Babək prospekti</td><td>hərəkət sərbəstdir</td><td></td>", html)
+        self.assertIn("<td>Moskva prospekti</td><td>tıxac</td><td>təxminən 2,4 km</td>", html)
+        self.assertIn("<td>Babək prospekti</td><td>hərəkət sərbəstdir</td><td>Dəqiq uzunluq məlum deyil</td>", html)
         self.assertIn("08:50 — Moskva prospekti (şəhərə doğru): tıxac, &lt;b&gt;2,4&lt;/b&gt; km.", html, "mətn qaçırılır")
         self.assertEqual(updater.tixac_status(doc, now + 4 * 3600), "", "3 saatdan köhnə ölçü yazılmır")
         self.assertEqual(updater.tixac_status({}, now), "")
         self.assertIn(("tixac", "Tıxac-İndi"), [(s, l) for s, l, _ in updater.SERVICE_PAGES])
         self.assertNotIn("vtomatik", html, "sahib 2026-11-14: məlumatla bağlı «avtomatik» sözü yazılmır")
-        self.assertNotIn("Rayonlar", html, "rayon balı yoxdursa cədvəl də yoxdur")
-        city = updater.tixac_status({**doc, "rayons": [["Nərimanov", 7, "3,1"], ["Xəzər", 0, "0,0"]], "counted": 173, "jammed": 17}, now)
-        self.assertIn("<h2>Rayonlar üzrə tıxac balı (08:54)</h2><p>Bakıda tıxaclı küçə: 17 (ölçülən 173 küçədən). ", city)
-        self.assertIn("<td>Nərimanov</td><td>7/10</td><td>3,1 km</td>", city); self.assertIn("<td>Xəzər</td><td>0/10</td><td></td>", city)
+        self.assertNotIn("Rayonlar", html, "rayon ölçüsü yoxdursa cədvəl də yoxdur")
+        rows = [["Nərimanov", 7, "3,1"], ["Xətai", 4, "1,1"], ["Yasamal", 3, "0,0"], ["Sabunçu", 0, "0,2"], ["Xəzər", 0, "0,0"]]
+        city = updater.tixac_status({**doc, "rayons": rows, "counted": 173, "jammed": 17}, now)
+        self.assertIn("<h2>Rayonlarda yol vəziyyəti (08:54)</h2><p>Bakıda 173 küçədə hərəkət ölçülüb. 17 küçədə tıxac var.</p>", city)
+        self.assertIn("<td>Nərimanov</td><td>Ölçülən yollarda sıx tıxac var. Tıxaclı hissələrin ümumi uzunluğu təxminən 3,1 km-dir.</td>", city)
+        self.assertIn("<td>Xətai</td><td>Ölçülən yollarda tıxac var.", city)
+        self.assertIn("<td>Yasamal</td><td>Ölçülən yollarda hərəkət ləngdir.", city)
+        self.assertIn("<td>Sabunçu</td><td>Ölçülən yollarda hərəkət ləngdir.", city, "bal yuvarlaqlaşsa da tıxac var")
+        self.assertIn("Tıxaclı hissələrin ümumi uzunluğu təxminən 0,2 km-dir.", city)
+        self.assertIn("<td>Xəzər</td><td>Ciddi tıxac qeydə alınmayıb.</td>", city)
+        self.assertNotRegex(city, r"[Bb]al|0[–-]10|/10")
         self.assertLess(city.index("Rayonlar"), city.index("Səkkiz"))
+        with patch.object(updater, "tixac_status", return_value=city):
+            page = updater.service_body("tixac", [])
+        self.assertIn('href="../../#/tixac">Yolların son vəziyyətinə baxın</a>', page)
+        self.assertNotRegex(page, r"xəritə|Waze|Yandex")
+
+    def test_watch_metres_and_staleness(self):
+        import updater
+        now = datetime.datetime(2026, 11, 16, 5, 0, tzinfo=datetime.timezone.utc)
+        doc = {"updatedAt": now.isoformat(), "watch": [["A", "leng", "0,0"], ["B", "serbest", "0,0"], ["C", "?", "0,0"]],
+               "watchMetres": {"A": 32, "B": 0, "C": None}, "rayons": [["Xətai", 5, "0,0"]],
+               "districts": {"Xətai": {"jam": 0, "mod": 800, "known": 2000}}}
+        html = updater.tixac_status(doc, now.timestamp() + 960)
+        self.assertIn("Yeni ölçü yoxdur.", html)
+        self.assertIn("Ölçülən yollarda tıxac yoxdur. 800 m boyunca hərəkət ləngdir.", html)
+        self.assertIn("<td>hərəkət ləngdir</td><td>32 m</td>", html)
+        self.assertIn("<td>hərəkət sərbəstdir</td><td>Tıxac yoxdur</td>", html)
+        self.assertIn("<td>ölçülməyib</td><td>Ölçülməyib</td>", html)
+
+    def test_district_metres(self):
+        import updater
+        now = datetime.datetime(2026, 11, 16, 5, 0, tzinfo=datetime.timezone.utc)
+        doc = {"updatedAt": now.isoformat(), "rayons": [["Nəsimi", 7, "1,2"], ["Qaradağ", 0, "0,0"]],
+               "districts": {"Nəsimi": {"known": 5000, "jam": 1200, "mod": 350}, "Qaradağ": {"known": 1999, "jam": 0, "mod": 0}}}
+        html = updater.tixac_status(doc, now.timestamp())
+        self.assertIn("tıxaclı hissələrin ümumi uzunluğu 1,2 km-dir.", html)
+        self.assertIn("350 m boyunca hərəkət ləngdir.", html)
+        self.assertNotIn("Qaradağ", html, "iki kilometrdən az məlumatla rayon üzrə nəticə çıxarılmır")
 
 
 if __name__ == "__main__":

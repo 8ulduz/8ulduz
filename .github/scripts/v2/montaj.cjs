@@ -7,12 +7,19 @@ const sira = ["sahib", "xeber", "kino", "baxis"];
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
 function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
-  const pay = Q.bolgu(state, now);
+  const pay = require("./ritm.cjs").plan(state,now,env);
+  const teklif = require("./tesdiq.cjs").yerVar(state,now);
+  // Başlıqda şəhər yoxdursa, yerli kanalın təzə görüntüsünü kadrdan
+  // yoxlaya bilərik. Nəticə yalnız emaldan sonra Azərbaycan xəbəri sayılır.
+  const namelum = x => nov(x) === "baxis" && ["tg","ig"].includes(x.nov) && x.m === "xeber" &&
+    Q.azHadise(x) === null && Number.isFinite(Date.parse(x.publishedAt)) &&
+    Q.tezePenceresinde(now - (x._derc || Date.parse(x.publishedAt)));
+  const yoxlanacaq = pay.xeberYer && !list.some(Q.azSayilir) && list.find(namelum);
   for (const x of list) {
-    const k = nov(x);
+    const k = x === yoxlanacaq ? "xeber" : nov(x);
     if (sec.has(k) || isler.has(k) || (k === "xeber" && !pay.xeberYer)) continue;
     if (k === "kino" && (!pay.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
-    if (k === "baxis" && (!pay.tesdiqYer || state.gozle?.some(g => !g.q && !g.yalnizTikTok))) continue;
+    if (k === "baxis" && (!pay.tesdiqYer || !teklif)) continue;
     if ([...isler.values(), ...sec.values()].some(v => v.id === x.id)) continue;
     sec.set(k, x);
   }

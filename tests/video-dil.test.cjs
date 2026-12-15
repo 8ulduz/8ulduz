@@ -91,9 +91,12 @@ test("video-dil: test language — the video, the spoken text, the script prompt
       res[`${name}.${footage}`] = { p, ass: V.ass(p, V.timeline(p, null)) };
     }
     res.story = V.storyFields(a);
-    const x = { ...a, link: "https://www.8ulduz.az/0123456789abcdef?h=26112517", hashtags: ["lorem"], goruntu: [{}], goruntuMenbe: "Pixabay" };
+    // Şablonun dil profili dəyişsə də paylaşım mətni azərbaycanca və keçidsiz olmalıdır.
+    res.foreign = [SV.fbText(a), SV.igText(a)];
+    const x = { ...a, title:"Bakıda yeni körpü açıldı", text:"Körpü nəqliyyatın hərəkəti üçün açıldı.",
+      link: "https://www.8ulduz.az/0123456789abcdef?h=26112517", hashtags: ["lorem"], goruntu: [{}], goruntuMenbe: "Pixabay" };
     res.posts = [undefined, "maraqli"].flatMap(tur => [SV.fbText({ ...x, tur, sourceUrl: "https://en.wikipedia.org/wiki/Cheetah" }), SV.igText({ ...x, tur, sourceUrl: "https://en.wikipedia.org/wiki/Cheetah" })]);
-    const m = { ...res.story, hashtags: ["lorem"] };
+    const m = V.storyFields(x);
     res.yt = [Y.descriptionOf(m), Y.tagsOf(m).join(","), Y.descriptionOf({ ...m, kind: "maraqli", id: "maraqli-x-2026-11-25", url: "https://8ulduz.az/" })];
     res.tt = [T.caption(m), T.caption({ ...m, kind: "maraqli" })];
     res.prompts = [VS.promptOf(), VM.promptOf()];
@@ -117,9 +120,15 @@ test("video-dil: test language — the video, the spoken text, the script prompt
   assert.deepEqual(p.say.slice(-1), ["XX subscribe. XX news promise."], "səsə gedən çağırış profildən");
   assert.equal(out["maraqli.true"].p.label, "XX-DIDYOUKNOW");
   assert.equal(out.story.lang, "xx", "video.json lang — videonun dili (yükləyicilər profili buradan tapır)");
-  assert.ok(out.posts.every(t => t.includes("XX-")) && out.posts[0].includes("XX-More: https://www.8ulduz.az/") && out.posts[0].includes("#xxnews"));
-  assert.ok(out.yt[0].includes("XX-news-promise — XX-subscribe: https://www.youtube.com/@8ULDUZ-XX") && out.yt[0].includes("XX-tagline") && out.yt[1].includes("xx society"));
-  assert.ok(out.tt[0].includes("XX-More: 8ulduz.az (XX-link-in-profile)") && out.tt[1].includes("XX-facts-promise"));
+  assert.deepEqual(out.foreign, ["", ""]);
+  for (const text of [...out.posts, out.yt[0], out.yt[2], ...out.tt]) {
+    assert.ok(text.startsWith("Bakıda yeni körpü açıldı") && text.includes("#lorem"));
+    assert.doesNotMatch(text, /https?:\/\/|XX-More|XX-link-in-profile|XX-Footage|Pixabay/);
+  }
+  assert.ok(out.posts.slice(0, 2).every(t => t.includes("#xxnews")));
+  assert.ok(out.posts.slice(2).every(t => t.includes("#xxfacts")));
+  assert.ok(out.yt[0].includes("#xxnews") && out.yt[1].includes("xx society") && out.yt[2].includes("#xxnews"));
+  assert.ok(out.tt.every(t => t.includes("#xxnews")) && out.tt[1].includes("XX-facts-promise"));
   assert.ok(out.prompts.every(s => s.includes("XX-language") && s.includes("«xxtoday»")) && !out.prompts[0].includes("kiril"));
   assert.deepEqual(out.check, ["", "XX-not-in-language", "nisbi gün sözü"], "mətnin yoxlaması: profilin hərfi və nisbi gün sözləri; kiril yasağı yoxdur");
   assert.deepEqual(out.tags, ["Lorem", "привет"], "ümumi etiket profildən, kiril əlifbası bu dildə yad deyil");

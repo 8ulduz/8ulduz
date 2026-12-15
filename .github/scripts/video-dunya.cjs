@@ -1215,8 +1215,11 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = Axin.SAHIB_MAX_S, t
     .sort((a,b) => oncelik(b, now) - oncelik(a, now) || Number(Boolean(b.bot)) - Number(Boolean(a.bot))
       || Number(trSira && a.tr === true) - Number(trSira && b.tr === true));
   if (!acik.length) return { item: null, qalan: 0, sebeb: "" };
-  const son = Object.keys(sq).map(id => [id, sahibGiris(state, id, items)]).filter(([, e]) => e?.s || e?.p).sort((a, b) => Math.max(b[1].t, b[1].p || 0) - Math.max(a[1].t, a[1].p || 0))[0];
-  const sonMovzu = son ? String(son[1].movzu || "") : "";
+  const vaxt = e => Math.max(Number(e.t) || 0, Number(e.p) || 0);
+  const son = Object.keys(sq).map(id => sahibGiris(state, id, items)).filter(e => e.s || e.p).sort((a, b) => vaxt(b) - vaxt(a))[0];
+  // İki növbə elementi arasında adi video da gedə bilər. Uğursuz cəhd aranı açmır.
+  const arada = son?.s && Object.entries(state.pn || {}).some(([t, p]) => Number(t) > vaxt(son) && p?.n?.length);
+  const sonMovzu = !arada && son ? String(son.movzu || "") : "";
   const sebebler = [];
   for (const it of acik) {
     const e = giris(it);
@@ -1226,12 +1229,11 @@ function sahibNovbe(state, now, { items = sahibOxu(), maxS = Axin.SAHIB_MAX_S, t
     if (it.dayan) { sebebler.push(`${it.id}: dayandırılıb — ${it.dayan}`); continue; }
     // Köhnə qeyddə səbəb saxlanmırdı. Dilə görə saxlanmış ola bilən mövzulu klip
     // ölkə və mənbə yoxlamasına bir dəfə yenidən daxil olur.
-    if (e.tr === gun && (e.trSebeb || it.tr === true || !it.bot || it.tur === "kanal" || !require("./video-turkiye.cjs").movzuluX(it.m))
-      && acik.some(z => z !== it && giris(z).tr !== gun)) {
-      sebebler.push(String(it.id) + ": Türkiyə payı bu gün dolub — sona keçir"); continue;
+    if (e.tr === gun && (e.trSebeb || it.tr === true || !it.bot || it.tur === "kanal" || !require("./video-turkiye.cjs").movzuluX(it.m))) {
+      sebebler.push(String(it.id) + ": Türkiyə payı bu gün dolub — sabah yenidən"); continue;
     }
     if (now < Axin.tekrarVaxt(e)) { sebebler.push(`${it.id}: ${e.gec && !e.n ? "müvəqqəti xəta" : `${e.n}-ci cəhd`} ${Math.round((sec - e.t) / 60)} dəq əvvəl alınmadı`); continue; }
-    if (!it.bot && sonMovzu && String(it.movzu || "") === sonMovzu && acik.some(z => z !== it && String(z.movzu || "") !== sonMovzu && !giris(z).s)) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir, sona keçir`); continue; }
+    if (!it.bot && sonMovzu && String(it.movzu || "") === sonMovzu) { sebebler.push(`${it.id}: mövzu «${sonMovzu}» — dalbadal getmir`); continue; }
     return { item: it, qalan: acik.length, sebeb: "" };
   }
   return { item: null, qalan: acik.length, sebeb: `${acik.length} video gözləyir — ${sebebler.slice(0, 4).join("; ")}` };

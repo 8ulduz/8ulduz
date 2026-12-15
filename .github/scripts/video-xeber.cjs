@@ -744,8 +744,10 @@ function blok(p) {
   const lineY = LF.lineY - (p.tamNitq?.shift || 0) - (p.menbe ? LF.srcGap + 46 + (p.film ? (p.film.lines.length - 1) * FILM_LH : 0) : 0);   // kino: istinadın ikinci sətri də   // mənbə sətri qayıdanda xətt qalxır: sətir təhlükəsiz zonada (≤ PLATFORMA.zona.alt) qalsın
   // Altyazı yoxdur (sahib, 2026-12-06): başlığın altı xəttin LF.headGap üstündədir.
   const headBottom = lineY - LF.headGap;
-  const headTop = headBottom - ((p.head.lines.length - 1) * headStep(p) + Math.round(p.head.size * LH));
-  const logoY = headTop - LF.logoGap - LF.logoH;
+  const y = headBottom - ((p.head.lines.length - 1) * headStep(p) + Math.round(p.head.size * LH));
+  const logoY = p.sabitBlok?.logoY ?? (y - LF.logoGap - LF.logoH);
+  // V2: bir və iki sətirli başlıq eyni loqo ilə gediş xəttinin arasında mərkəzləşir.
+  const headTop = p.sabitBlok ? Math.round((logoY + LF.logoH + LF.logoGap + y) / 2) : y;
   return { lineY, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: p.tamNitq?.top ?? (logoY - LF.fade) };
 }
 // Sonluğun loqosu: «8ulduz.az» şəkli (ffmpeg) ekranın ortasında.
@@ -796,7 +798,8 @@ function filmSetirleri(a) {
 // Görüntülü videonun yazıları (ass): keçid, xətt, blok, altyazı, sonluq.
 function assFootage(p, tl, dlg) {
   const D = tl.duration, out = tl.outro[0], b = blok(p), white = assColor(COLOR.white), lit = assColor(COLOR.orange);
-  const ms = x => Math.max(0, Math.round(x * 1000)), fade = `\\fad(250,300)`, x = LF.textX;
+  const { lineX, textX:x, right } = p.sabitBlok || LF;
+  const ms = x => Math.max(0, Math.round(x * 1000)), fade = p.sabitBlok ? "" : `\\fad(250,300)`;
   // Keçid: tünd göyün bir-birinin üstünə düşən yumşaq qatları (hər biri ~17%) yalnız blokun arxasında. Qatlar loqodan LF.fade
   // yuxarıda başlayır və başlığa qədər bir-bir qoşulur (loqoda ~67%, başlıq və altyazıda ~81%), mənbə sətrindən sonra bir-bir bitir
   // (LF.fadeEnd-də heç biri qalmır): ondan aşağı video açıqdır. Açıq görüntüdə də blok oxunur.
@@ -822,12 +825,12 @@ function assFootage(p, tl, dlg) {
   // Künc xətti: oynanmamış hissə ağın 30%-i (iz), oynanmış hissə sarı dolur. Şaquli hissə və künc başdan sarıdır
   // (kəsim x=106-dan başlayır), üfüqi hissə video boyu sağa dolur. Nöqtə dolmanın ucundadır.
   const y2 = LF.lineY - (p.tamNitq?.shift || 0);
-  const L2 = kuncXett(LF.lineX, b.lineTop, y2, LF.right), full = LF.lineX + LF.corner + LF.thick;
+  const L2 = kuncXett(lineX, b.lineTop, y2, right), full = lineX + LF.corner + LF.thick;
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${white}\\1a&HB2&${fade}}${L2}`);
-  dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\clip(0,0,${full},${H})\\t(0,${ms(out)},\\clip(0,0,${LF.right},${H}))${fade}}${L2}`);
+  dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\clip(0,0,${full},${H})\\t(0,${ms(out)},\\clip(0,0,${right},${H}))${fade}}${L2}`);
   // Sarı nöqtə xəttin dolan ucunda gedir (qalınlıq 6, nöqtənin mərkəzi xəttin ortasındadır, başlığa dəymir).
   const knobY = Math.round((y2 - LF.thick / 2) * 10) / 10;
-  dlg(2, 0, out + 0.3, "Shape", `{\\an5\\move(${full},${knobY},${LF.right},${knobY},0,${ms(out)})\\p1\\bord0\\shad0\\1c${lit}${fade}}${circle(8)}`);
+  dlg(2, 0, out + 0.3, "Shape", `{\\an5\\move(${full},${knobY},${right},${knobY},0,${ms(out)})\\p1\\bord0\\shad0\\1c${lit}${fade}}${circle(8)}`);
   // Loqo şəkli («8ulduz.az») ffmpeg-də (logoAt) b.logoY-dədir; sonra bölmə nişanı (44 px loqo — nişan 28; qutusu loqodan LOGO_ARA aralı,
   // qutunun kənarı \bord8 — yazıdan 8 px).
   const lw = Math.round(LOGO.w * LF.logoH / LOGO.h);
@@ -835,9 +838,11 @@ function assFootage(p, tl, dlg) {
   if (p.label) dlg(3, 0, out + 0.3, "Chip", `{\\an4\\pos(${x + lw + LOGO_ARA + 8},${b.logoY + LF.logoH / 2})\\fs28\\bord8${fade}}${assText(p.label)}`);
   // Başlıq: blokun içində, vurğulu; kölgə ilə (açıq görüntüdə də oxunsun).
   // Sətirlər ayrıca (HEAD_LH): libass-ın sətir arası iri ölçüdə boşluq qoyurdu.
-  vurgu(p.head.lines).forEach((ln, i) => {
+  const setirler = p.sabitBlok ? p.head.lines.map(assText) : vurgu(p.head.lines);
+  setirler.forEach((ln, i) => {
     const y = b.headTop + i * headStep(p);
-    dlg(3, 0, out + 0.3, "Head", `{\\an7\\move(${x},${y + 20},${x},${y},0,300)\\fad(120,300)\\shad2\\4c${assColor(COLOR.bar)}\\4a&H60&}${ln}`);
+    const yer = p.sabitBlok ? `\\pos(${x},${y})\\q2` : `\\move(${x},${y + 20},${x},${y},0,300)\\fad(120,300)`;
+    dlg(3, 0, out + 0.3, "Head", `{\\an7${yer}\\shad2\\4c${assColor(COLOR.bar)}\\4a&H60&}${ln}`);
   });
   // Tarix və mənbə: yalnız VIDEO_MENBE=1 olanda (sahib, 2026-11-29: «heç harda saxlama»), xəttin altında, kiçik.
   const sig = (p.menbeSetir || []).find(t => textWidth(t, 30, "medium") <= FOOT_W) || (p.menbeSetir || []).at(-1) || "";

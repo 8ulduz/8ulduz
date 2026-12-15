@@ -4,8 +4,7 @@
 //  • Tıxac modulu gələnə qədər (bir RTT) də yenə həmin skelet çıxırdı (hər dəfə);
 //  • qismən lentdə ana səhifə saxlanmırdı: geri qayıdanda yenidən qurulurdu (0,7–1,0 s, sürüşmə yeri itirdi);
 //  • Tıxac səhifəsi hər çəkilişdə bütün lenti roadKind-dan keçirirdi (~80 ms), Videolent zolağı qayıdış anında siyahını yoxlayırdı (~150 ms);
-//  • Waze iframe-i səhifə ilə birlikdə yüklənirdi (Android-də əsas axında): indi səhifə boyandıqdan sonra boş anda (2026-11-14 qərarı
-//    «düyməsiz, dərhal» qüvvədədir — tests/browser-logic.test.cjs dəyişmir; koordinator 2026-12-06: «B olsun»).
+//  • xarici xəritə Android-də əsas axını yükləyirdi. İndi səhifə birbaşa yol ölçülərini göstərir.
 // Bu test həmin geriləmələri tutur. Ana səhifənin saxlanması tests/kecid.test.cjs-dədir.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -41,6 +40,19 @@ test("tıxac → geri: Tıxac does not wait for the full feed and never shows th
   assert.ok(APP.includes("const onlyFirst = S.partial && !partialOk();"), "renderView qismən lenti partialOk ilə yoxlayır");
 });
 
+test("Tıxac: the direct route renders traffic even when the news feed is missing or failed", async () => {
+  const ctx = app();
+  ctx.traffic = (await import(url.pathToFileURL(path.join(root, "assets/tixac-sehife.js")).href)).view;
+  run(ctx, `location.hash = "#/tixac"; S.tixView = traffic; S.data = null;
+    S.tix = {updatedAt: new Date().toISOString(), events: [], streets: [], watch: [["Moskva prospekti", "serbest", "0,0"]]};
+    const box = { innerHTML: "" }; document.querySelector = s => s === "#view" ? box : null;
+    document.documentElement.classList = {toggle() {}};
+    syncQuery = pageMeta = countVisit = highlightSearch = () => {};
+    patchView = (v, html) => { v.innerHTML = html }; renderView();`);
+  assert.match(run(ctx, "box.innerHTML"), /tix-data[^]*Moskva prospekti/);
+  assert.match(run(ctx, 'S.error = "offline"; renderView(); box.innerHTML'), /tix-data[^]*Moskva prospekti/);
+});
+
 test("tıxac → geri: the home page is kept on the first screen too, so going back is not a rebuild", () => {
   assert.ok(APP.includes("  if (!S.data || !S.viewPage || !v.firstChild) return;"), "keepHome qismən lentdə də saxlayır");
   assert.ok(APP.includes("const d = S.data && Date.now() - k.at < NEWS_FULL_MS ? keyDiff(homeKey(), k.key) : 2;"), "restoreHome qismən lentdə də qaytarır");
@@ -73,36 +85,146 @@ test("tıxac → geri: the Tıxac page filters the feed for road news once per f
   assert.equal(fresh, 1, "yeni lent bir dəfə süzülür");
 });
 
-test("tıxac → geri: the Waze map has no button but loads after the page is painted, in idle time, into a same-size frame", async () => {
-  const mod = await import(url.pathToFileURL(path.join(root, "assets/tixac-sehife.js")).href);
+test("Yol xəbəri eyni başlıq üçün bir dəfə yoxlanır, dil, tarix və başlıq dəyişəndə nəticə yenilənir", () => {
+  const ctx = app();
+  run(ctx, `S.lang="az"; let calls=0; const kind=roadKind;
+    roadKind = t => { calls++; return kind(t); };
+    const a = {title:"Bakıda tıxac", publishedAt:"2026-12-15T08:00:00Z"};
+    const b = {title:"Yeni kitab", publishedAt:"2026-12-15T07:00:00Z"};
+    roadItems([a,b]); roadItems([b,a])`);
+  assert.equal(run(ctx, "calls"), 2);
+  assert.equal(run(ctx, 'S.lang="ru"; roadItems([a,b]).length'), 0);
+  assert.equal(run(ctx, 'S.lang="az"; b.title="Bakıda metro"; roadItems([b,a])[0].kind'), "tixac");
+  assert.equal(run(ctx, 'b.publishedAt="2026-12-15T09:00:00Z"; roadItems([a,b])[0].kind'), "metro");
+  assert.equal(run(ctx, "calls"), 3);
+  assert.equal(run(ctx, 'a.title="Yeni kitab"; roadItems([a]).length'), 0);
+  assert.equal(run(ctx, "calls"), 4);
+});
+
+const visible = html => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+async function traffic() {
   const ctx = app(), h = run(ctx, "tixHelpers")();
-  h.S.lang = "az"; h.S.data = { articles: [] };
-  const calls = [];
-  globalThis.requestAnimationFrame = f => { calls.push("raf"); f(); return 1; };
-  const realST = globalThis.setTimeout;
-  globalThis.setTimeout = f => { calls.push("timeout"); f(); return 1; };
-  let idle = null;
-  globalThis.requestIdleCallback = (f, o) => { calls.push("idle " + o.timeout); idle = f; return 1; };
-  const tpl = { swapped: null, previousElementSibling: { removed: false, matches: s => s === ".tix-ph", remove() { this.removed = true; } }, content: "IFRAME", replaceWith(x) { this.swapped = x; } };
-  let asked = null;
-  globalThis.document = { querySelector: s => { asked = s; return tpl; } };
-  try {
-    const html = mod.view(h);
-    const at = html.indexOf('<div class="tix-map" id="tix-map">');
-    const box = html.slice(at, html.indexOf('<div class="tix-bar">', at));
-    assert.ok(box.startsWith('<div class="tix-map" id="tix-map"><iframe class="tix-ph" title="Xəritə yüklənir" tabindex="-1" aria-hidden="true"></iframe><template class="tix-tpl"><iframe title="Waze canlı xəritə" src="https://embed.waze.com/iframe?'), "əvvəl src-siz eyni ölçülü yer, Waze xəritəsi şablonda (düymə yoxdur)");
-    assert.ok(!/<button[^>]*tix-(map|open)/.test(html), "xəritə üçün düymə yoxdur");
-    assert.deepEqual(calls, ["raf", "timeout", "idle 1500"], "kadrdan sonra, boş anda (ən gec 1,5 s)");
-    assert.equal(tpl.swapped, null, "view() özü heç nə yükləmir");
-    mod.view(h);
-    assert.equal(calls.length, 3, "gözləyən yükləmə varsa ikinci dəfə planlanmır");
-    idle();
-    assert.equal(asked, "#tix-map template.tix-tpl");
-    assert.ok(tpl.previousElementSibling.removed && tpl.swapped === "IFRAME", "boş yer gedir, xəritə yerinə qoyulur");
-    globalThis.document = { querySelector: () => null };
-    mod.view(h); idle();
-    assert.equal(calls.length, 6, "növbəti çəkiliş yenidən planlayır; oxucu çıxıbsa (şablon yoxdur) heç nə yüklənmir");
-  } finally { delete globalThis.requestAnimationFrame; delete globalThis.requestIdleCallback; delete globalThis.document; globalThis.setTimeout = realST; }
+  const { view } = await import(url.pathToFileURL(path.join(root, "assets/tixac-sehife.js")).href);
+  const article = (id, title, age) => ({id, title, lang: "az", source: "APA", sourceUrl: "https://apa.az/" + id,
+    publishedAt: new Date(Date.now() - age * 60e3).toISOString(), category: "cemiyyet"});
+  h.S.lang = "az";
+  h.S.data = { articles: [
+    article("1", "Bakıda Babək prospektində tıxac yaranıb", 20),
+    article("2", "DYP: Bakıda bəzi küçələr bağlanacaq", 5 * 60),
+    article("3", "DYP: Bakıda köhnə yol bağlanacaq", 13 * 60),
+    article("4", "Bakıda Tbilisi prospektində qəza", 3 * 60),
+  ] };
+  return { S: h.S, draw: () => view(h) };
+}
+
+test("Tıxac: streets, actual route delays, districts, watched roads and official news appear in the first render", async () => {
+  const { S, draw } = await traffic();
+  const t = Date.now() - 3 * 60e3, watch = require("../.github/scripts/tixac.cjs").WATCH;
+  S.tix = { updatedAt: new Date(t).toISOString(), counted: 120, jammed: 1, errors: 0,
+    streets: [{name: "Təbriz <b>küçəsi</b>", dir: "şəhərə doğru", level: "sixtixac", text: "sıx tıxac", jamKm: "0,9", jamM: 912, extra: 5, at: t}],
+    routes: [{name: "Mərkəz — 28 May — Xətai", dir: "şəhərə doğru", rayon: "Nəsimi", min: 27, typ: 16, km: "9,4", jamM: 1234, knownM: 5170},
+      {name: "Mərdəkan — Qala", dir: "şəhərə doğru", rayon: "Xəzər", min: 18, typ: 18, jamM: 0},
+      {name: "Badamdar — Bayıl", dir: "şəhərə doğru", rayon: "Səbail", min: 13, typ: 13, jamM: null}],
+    rayons: [["Nəsimi", 7, "1,2"], ["Xəzər", 2, "0,0"], ["Yasamal <b>", 0, "0,0"]],
+    districts: { "Nəsimi": {jam: 1234, mod: 0, known: 4300}, "Xəzər": {jam: 0, mod: 823, known: 5000}, "Yasamal <b>": {jam: 0, mod: 0, known: 3000} },
+    watch: watch.map((name, i) => [name, ["?", "leng", "tixac", "sixtixac"][i] || "serbest", i === 2 || i === 3 ? "1,7" : "0,0"]),
+    watchMetres: Object.fromEntries(watch.map((name, i) => [name, [null, 0, 1712, 1734, 0, 28, 0, 0][i]])),
+    events: [{t, kind: "pis", text: "Yolda <b>təmir</b> gedir"}] };
+  const html = draw(), text = visible(html);
+  assert.match(html, /\btix-data\b[^]*\btix-districts\b/);
+  assert.doesNotMatch(html, /<iframe\b|Waze|Yandex|xəritə|vtomatik|undefined|NaN/iu);
+  assert.doesNotMatch(text, /\d+\s*\/\s*10|0[–-]10|\bbal(?:ı)?\b/iu);
+  for (const s of ["Yolların vəziyyəti", "Rayonlar üzrə vəziyyət", "Səkkiz əsas yol", "Marşrutlar üzrə vaxt", "Son dəyişikliklər", "Rəsmi elanlar", "Yol xəbərləri", "Mapbox", ...watch])
+    assert.ok(text.includes(s), s);
+  assert.ok(text.indexOf("Yolların vəziyyəti") < text.indexOf("Yol xəbərləri"), "ölçülər xəbər lentindən əvvəl görünür");
+  assert.match(text, /Təbriz &lt;b&gt;küçəsi&lt;\/b&gt;/);
+  assert.match(text, /Yolda &lt;b&gt;təmir&lt;\/b&gt; gedir/);
+  assert.match(text, /Yasamal &lt;b&gt;/);
+  assert.match(text, /şəhərə doğru/);
+  assert.match(text, /912 m/);
+  assert.match(text, /5 dəq/);
+  assert.match(text, /Mərkəz — 28 May — Xətai/);
+  assert.match(text, /27 dəq/);
+  assert.match(text, /11 dəq/, "27 dəqiqəlik yol adi vaxtdan 11 dəqiqə çox çəkir");
+  assert.match(text, /Nəsimi rayonu 1,234 km boyunca tıxac var/);
+  assert.match(text, /Xəzər rayonu Tıxac yoxdur. 823 m boyunca hərəkət ləngdir/);
+  const rows = [...html.matchAll(/<li\b[^>]*>([^]*?)<\/li>/g)].map(m => visible(m[1]));
+  const row = name => rows.find(s => s.startsWith(name + " ")) || "";
+  assert.match(row("Mərkəz — 28 May — Xətai"), /1,234 km/, "marşrutun tıxac uzunluğu ümumi yol məsafəsindən ayrıdır");
+  assert.match(row("Mərkəz — 28 May — Xətai"), /Ölçülən hissə · 5,17 km/, "bütün 9,4 km ölçülmüş kimi görünmür");
+  assert.match(row("Mərdəkan — Qala"), /Tıxac yoxdur/);
+  assert.match(row("Badamdar — Bayıl"), /ölçülməyib/iu);
+  assert.doesNotMatch(row("Badamdar — Bayıl"), /Tıxac yoxdur/);
+  assert.match(row(watch[0]), /Ölçülməyib/, "ölçülməyən əsas yol sərbəst sayılmır");
+  assert.doesNotMatch(row(watch[0]), /Tıxac yoxdur/);
+  assert.match(row(watch[2]), /1,712 km/);
+  assert.match(row(watch[3]), /1,734 km/);
+  assert.match(row(watch[4]), /Tıxac yoxdur/);
+  assert.match(row(watch[5]), /28 m/);
+  assert.doesNotMatch(text, /təxminən|1,7 km|900 m/iu, "təzə ölçülər yuvarlaq kilometrdən bərpa edilmir");
+  assert.match(text, /Rəsmi elanlar.*DYP: Bakıda bəzi küçələr bağlanacaq/);
+  assert.match(text, /Yol xəbərləri.*Babək prospektində tıxac/);
+  assert.match(html, /href="https:\/\/apa\.az\/2"/);
+  assert.doesNotMatch(text, /köhnə yol|Tbilisi prospektində qəza/, "rəsmi elan 12 saat, yerli xəbər 2 saat qalır");
+});
+
+test("Tıxac: partial or late measurements are labelled, and older street rows are not shown as current", async () => {
+  const { S, draw } = await traffic();
+  const t = Date.now() - 60 * 60e3;
+  S.tix = { updatedAt: new Date(t).toISOString(), counted: 4, jammed: 1, errors: 1,
+    streets: [{name: "Təzə küçə", level: "tixac", at: t}, {name: "Əvvəlki küçə", level: "sixtixac", at: t - 60e3}],
+    events: [{t: t - 13 * 3600e3, text: "Köhnə hadisə"}],
+    rayons: [["Nəsimi", 0, "0,2"], ["Xəzər", 2, "0,0"]] };
+  const text = visible(draw());
+  assert.match(text, /Yeni ölçü yoxdur.*vəziyyət dəyişmiş ola bilər/);
+  assert.match(text, /Bəzi marşrutlar üzrə məlumat alınmayıb/);
+  assert.match(text, /Təzə küçə/);
+  assert.match(text, /Nəsimi rayonu .*təxminən 200 m/iu);
+  assert.match(text, /Xəzər rayonu Bəzi hissələrdə hərəkət ləngdir/);
+  assert.doesNotMatch(text, /Əvvəlki küçə|Köhnə hadisə|sərbəst|\/10/iu);
+});
+
+test("Tıxac: stale or unavailable measurements never imply clear roads, and news still works", async () => {
+  const { S, draw } = await traffic();
+  for (const state of ["loading", "error", "stale", "invalid"]) {
+    S.tixLoading = state === "loading"; S.tixError = state === "error";
+    S.tix = S.tixLoading || S.tixError ? null : { updatedAt: state === "invalid" ? "?" : new Date(Date.now() - 3 * 3600e3).toISOString(),
+      streets: [{name: "Köhnə küçə", level: "tixac", jamKm: "3,1"}], events: [{t: Date.now(), text: "Köhnə hadisə"}] };
+    const html = draw(), text = visible(html);
+    assert.match(html, /\btix-data\b/, state);
+    assert.doesNotMatch(text, /Köhnə küçə|Köhnə hadisə|sərbəst|ciddi tıxac yoxdur|xəritə/iu, state);
+    assert.match(text, /DYP: Bakıda bəzi küçələr bağlanacaq/, state);
+    assert.match(text, /Babək prospektində tıxac/, state);
+    assert.match(text, state === "loading" ? /Yenilənir/ : state === "error" ? /Məlumat alınmadı/ : /Yeni ölçü yoxdur/, state);
+  }
+});
+
+test("Tıxac: parallel loads share one request, success refreshes after five minutes, failure retries after one minute", async () => {
+  const ctx = app();
+  ctx.now = Date.now();
+  const calls = [], data = () => ({ updatedAt: new Date(ctx.now).toISOString(), events: [], streets: [] });
+  ctx.fetch = async u => { calls.push(u); return {ok: calls.length !== 2, json: async () => data()}; };
+  const S = run(ctx, 'Date.now = () => now; location.hash = "#/tixac"; S.tixView = () => ""; let renders = 0; renderView = () => { renders++ }; S');
+  const load = run(ctx, "loadTixac");
+  await Promise.all([load(), load()]);
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /^https:\/\/raw\.githubusercontent\.com\/8ulduz\/8ulduz\/tixac\/tixac\.json\?/);
+  const first = S.tix;
+  assert.equal(first.updatedAt, data().updatedAt);
+  ctx.now += 5 * 60e3 - 1; await load();
+  assert.equal(calls.length, 1);
+  ctx.now++; await load();
+  assert.equal(calls.length, 2);
+  assert.ok(S.tixError && !S.tixLoading);
+  assert.equal(S.tix, first, "son sağlam ölçü saxlanır");
+  assert.equal(run(ctx, "renders"), 2, "xəta dərhal görünür");
+  ctx.now += 60e3 - 1; await load();
+  assert.equal(calls.length, 2);
+  ctx.now++; await load();
+  assert.equal(calls.length, 3);
+  assert.ok(!S.tixError && !S.tixLoading);
+  assert.equal(S.tix.updatedAt, data().updatedAt);
+  assert.equal(run(ctx, "renders"), 3);
 });
 
 test("tıxac → geri: the video strip checks its list in idle time, not in the frame the home page comes back", () => {
@@ -113,7 +235,8 @@ test("tıxac → geri: the video strip checks its list in idle time, not in the 
 
 test("tıxac → geri: the speed tool measures the owner's path on a phone (4× CPU, Android process model)", () => {
   const s = read(".github/scripts/speed.cjs"), B = JSON.parse(read("tests/budce.json")).speed;
-  assert.ok(s.includes('const ANDROID_FLAGS = ["--disable-site-isolation-trials"') && s.includes("await browser({ android: true, tixac: true })"), "ayrıca Chrome, iframe əsas axında (Android kimi)");
+  assert.ok(s.includes('const ANDROID_FLAGS = ["--disable-site-isolation-trials"') && s.includes("await browser({ android: true, tixac: true })"), "ayrıca Chrome, Android proses modeli");
+  assert.ok(s.includes('TIX_FULL = "#view .tix-data"'), "başlıqdan sonra ölçü bölməsinin də çəkilməsi gözlənir");
   assert.ok(s.includes(`'.tabbar [data-tab="traffic"]'`) && s.includes('send("Page.navigateToHistoryEntry"'), "aşağı paneldə həqiqi toxunuş, brauzerin geri düyməsi");
   for (const k of ["tixac.kecid", "tixac.geri", "tixac.uzun"]) { assert.ok(typeof B[k] === "number" && B[k] > 0, `budce.json speed.${k}`); assert.ok(s.includes(`"${k}"`), `speed.cjs ${k}-i yoxlayır`); }
   assert.ok(s.includes('must("tixac.kecid", !r.kecidSkel, "Tıxac basılanda skelet göründü")') && s.includes('"geri qayıdanda skelet göründü"') && s.includes("sürüşmə yeri itdi"), "skelet və sürüşmə yeri də yoxlanır");

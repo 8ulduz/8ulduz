@@ -272,8 +272,10 @@ test("düstur: any 60 minutes hold at most 4 — 3 at the end of an hour and 3 a
   for (const t of ts) assert.ok(ts.filter(u => u > t - 3600 && u <= t).length <= 4, new Date(t * 1000).toISOString());
   // SAAT_SURUSEN=0 — əvvəlki say: 11:05-də saatın özündə 1 video, yer açıqdır (3 + 3 halı).
   assert.equal(SV.dustur({ pn }, at(5), { SAAT_SURUSEN: "0" }).b.cem, 1);
-  // Nəzarətçinin həddi dəyişmir: 60 dəqiqədə 5-dən çox — təhlükəsizlik toru.
-  assert.match(read(".github/scripts/paylasim-nezaret.cjs"), /saatda: 5,/);
+  // Instagram üçün nəzarətçi əvvəlki həddi saxlayır. Facebook ayrıca sayılır.
+  const { HEDD } = require("../.github/scripts/paylasim-nezaret.cjs");
+  assert.equal(HEDD.saatda.instagram,5);
+  assert.equal(HEDD.saatda.facebook,30);
 });
 
 // Eyni klip (sahib, 2026-12-11 — nəzarətçi: «eyni video 191 dəqiqə arayla (3/3 kadr eyni)», Kiyevdə partlayış): paylaşmadan əvvəl hazır

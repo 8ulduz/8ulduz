@@ -283,6 +283,8 @@ const TLD_ANY_CASE = SITE_TLD.split("|").flatMap(t => [t, t[0].toUpperCase() + t
 const NAME_AFTER_DOT = new RegExp(`(\\p{Ll})\\.(?=\\p{Lu}[\\p{L}\\d-]*\\.(?:${TLD_ANY_CASE})(?![\\p{L}\\d]))`, "gu");
 const SITE_NAME = new RegExp(`(?<![\\p{L}\\d@/.-])((?:[\\p{L}\\d-]+\\.)+)(${SITE_TLD})(?![\\p{L}\\d])`, "giu");
 const noLinks = s => String(s).replace(NAME_AFTER_DOT, "$1. ").replace(SITE_NAME, "$1\u200B$2");
+// Mənbə keçidi başlığa və ya izaha yapışdıra bilər. Boş qalan «Ətraflı» sətrini də götür.
+const igMetn = s => require("./v2/qayda.cjs").linksiz(clean(s)).replace(/(?:^|\s)ətraflı\s*:?\s*(?:8ulduz\.az\S*)?$/iu, "").trim();
 // Sahib, 2026-11-18: Instagram izahında cümlə yarımçıq qalmasın. Lentin xülasəsi mənbədə ~220 simvolda kəsilir («…bildirilib.İmtahan…»):
 // kəsilibsə (sonda «…») yalnız tam cümlələr saxlanılır — sonu . ! ? (dırnaq/mötərizə ola bilər), ardınca boşluq, son və ya böyük hərf.
 // Nöqtədən əvvəl tək böyük hərf (A.Əliyev), rəqəm arası (3.5) və sayt adı (Bizim.Media) cümlə sonu deyil. Tam cümlə yoxdursa (və ya
@@ -422,7 +424,7 @@ function networks(env = process.env) {
       content: { article: { source: shareUrl(a), title: cut(a.title, 200) } }, lifecycleState: "PUBLISHED", isReshareDisabledByAuthor: false }) }] });
   // Instagram (sahib 2026-11-06): Facebook səhifəsinə bağlı Instagram peşəkar hesabına şəkilli post. Ayrı açar yoxdur: səhifə açarı
   // instagram_basic + instagram_content_publish icazəsi ilə alınmalıdır. Hesab bağlı deyilsə və ya icazə yoxdursa sakitcə ötürülür.
-  // Instagram yalnız şəkilli post qəbul edir (JPEG, ictimai URL), keçid postda basılmır: mətnin sonunda «8ulduz.az» yazılır.
+  // Şəkilli postun mətni başlıq, izah və heşteqlərdən ibarətdir, keçid yazılmır.
   if (env.FB_PAGE_ID && env.FB_PAGE_TOKEN && env.INSTAGRAM !== "0") {
     const root = `https://graph.facebook.com/${env.FB_GRAPH_VERSION || "v27.0"}/`;
     list.push({ name: "instagram", root, token: env.FB_PAGE_TOKEN, ig: env.IG_USER_ID || "", // Rəsmi hədd 24 saatda 100 API postudur
@@ -442,7 +444,8 @@ function networks(env = process.env) {
         return true;
       },
       caption(a, desc = describe(a, "")) {
-        return `${cut(a.title, 300)}${desc ? `\n\n${desc}` : ""}\n\n#8ulduz #xəbərlər #Azərbaycan`;
+        const title = cut(igMetn(a.title), 300), text = igMetn(desc);
+        return title && text ? [title, text, "#8ulduz #xəbərlər #Azərbaycan"].join("\n\n") : "";
       },
       // Konteyner → (hazır olanda) dərc. Cavab fetch Response kimidir: run eyni yoxlamanı edir.
       async post(a, f, policy) {
@@ -455,12 +458,12 @@ function networks(env = process.env) {
         if (lim?.quota_usage != null && Number.isFinite(used) && used >= total) return { skip: `24 saatlıq hədd dolub: ${used}/${total}` };
         const page = /^https?:\/\//.test(String(a.sourceUrl || "")) ? await f(a.sourceUrl, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(10000) })
           .then(r => (r?.ok && r.text ? r.text() : ""), () => "").catch(() => "") : "";
-        const desc = describe(a, page, policy);
-        if (!desc) return { skip: "izah tapılmadı", drop: true };
+        const caption = this.caption(a, describe(a, page, policy));
+        if (!caption) return { skip: "izah tapılmadı", drop: true };
         const call = (p, body) => f(`${root}${p}`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({ ...body, access_token: this.token }).toString(), signal: AbortSignal.timeout(30000) });
         const t0 = Date.now();
-        const c = await call(`${this.ig}/media`, { image_url: a.imageUrl, caption: this.caption(a, desc) });
+        const c = await call(`${this.ig}/media`, { image_url: a.imageUrl, caption });
         if (!c.ok) return c;
         const { id } = await c.json();
         for (let i = 0; ; i++) {
@@ -490,7 +493,7 @@ function networks(env = process.env) {
               seen.push(st || sr?.error?.code || "?");
               if (st === "PUBLISHED") return { ok: true, status: 200, text: async () => "" };
               const m = (await get(`${root}${encodeURIComponent(this.ig)}/media?fields=timestamp,caption&limit=1&${q}`))?.data?.[0];
-              if (m && Date.parse(m.timestamp) >= t0 - 60e3 && head(m.caption) === head(cut(a.title, 300))) return { ok: true, status: 200, text: async () => "" };
+              if (m && Date.parse(m.timestamp) >= t0 - 60e3 && head(m.caption) === head(caption)) return { ok: true, status: 200, text: async () => "" };
               if (st === "ERROR" || st === "EXPIRED") { known = true; break; }
             }
             // Status əvvəldə: jurnal xətanı 300 simvolda kəsir, status ondan sonra görünmürdü.

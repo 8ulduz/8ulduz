@@ -193,7 +193,7 @@ function turkiyeSira(state, now) {
   if (son >= 0) return "son Türkiyə videosundan sonra hələ Azərbaycan videosu getməyib";
   return list.length ? "bu gün hələ Azərbaycan videosu getməyib — Türkiyə ondan sonra" : "Bakı gününün ilk videosu Türkiyə ola bilməz";
 }
-// → { tr, sebeb, redd, sira } — redd: pay dolub və ya sıra deyil (sira: true — gözləmə, Azərbaycan videosundan sonra olar), namizəd atılır.
+// Gündəlik pay dolanda rədd edilir. Sıra isə seçim üstünlüyüdür, jurnalda ayrıca qeyd olunur.
 function turkiyeRedd(x, state, now, env = process.env) {
   const o = turkiyeOptions(env);
   if (!o.on || !x || x.tur === "hava") return { tr: false, sebeb: "", redd: "" };
@@ -204,11 +204,12 @@ function turkiyeRedd(x, state, now, env = process.env) {
   const guclu = Boolean(x.qaynar) || Boolean(x.sahib) || Number(x.menbeSay) >= o.gucluMenbe || Number(x.baxis) >= o.gucluBaxis;   // sahibin seçimi — gündə VIDEO_TURKIYE_GUNDE-yə qədər
   const n = turkiyeSay(state, now), hedd = guclu ? o.gunde : Math.min(o.adi, o.gunde);
   if (el) return { tr: true, sebeb: t.sebeb, redd: "" };
-  // Pay və sıra hovuzu boşaltmır: Azərbaycan pilləsi onsuz da öndədir, Türkiyə namizədi sonda qalır.
-  const payQeyd = n >= hedd ? `Türkiyə payı: bu gün ${n} Türkiyə videosu (hədd ${hedd}${guclu ? "" : `; ikincisi yalnız qaynar və ya çox güclü hadisə`}; ${t.sebeb})` : "";
+  if (n >= hedd) {
+    const redd = `Türkiyə payı: bu gün ${n} Türkiyə videosu (hədd ${hedd}${guclu ? "" : `; ikincisi yalnız qaynar və ya çox güclü hadisə`}; ${t.sebeb})`;
+    return { tr: true, sebeb: t.sebeb, redd, qeyd: redd };
+  }
   const sira = turkiyeSira(state, now);
-  const qeyd = payQeyd || (sira ? `Türkiyə sırası: ${sira} (${t.sebeb})` : "");
-  return { tr: true, sebeb: t.sebeb, redd: "", ...(qeyd ? { qeyd, sira: true } : {}) };
+  return { tr: true, sebeb: t.sebeb, redd: "", ...(sira ? { qeyd: `Türkiyə sırası: ${sira} (${t.sebeb})`, sira: true } : {}) };
 }
 // Gemini-dən əvvəl ucuz yoxlama (koordinator, 2026-12-02 — kvota tədbiri 3): dünya və X seçimi namizədi Gemini-yə verməzdən əvvəl
 // Türkiyə payını yoxlayır (eyni turkiyeRedd — mənbənin başlığı və ünvanı ilə). Rədd olunacaq namizədə mətn yazılmır; ortukluSec-in qapısı qalır.
@@ -1821,7 +1822,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
 // Yad örtük (sahib, 2026-11-29: «Su işarə və logoları altyazıları ya ört ya sil»; video-ortuk.cjs): seçilən videonun mənbə klipində loqo,
 // su nişanı, altyazı, başlıq zolağı axtarılır (statik + Gemini). Təmizlənə bilirsə qutular xeber.json-a (ortuk) yazılır, montaj təmizləyir;
 // təmizlənə bilmirsə (mərkəzdə böyük loqo, ortada hündür zolaq) bu klip götürülmür: seçimin dəyişiklikləri geri qaytarılır, klip
-// ötürülənlərə yazılır və eyni dövrədə növbəti namizəd seçilir (ən çox ORTUK_CEHD, 2). Söndürmək: VIDEO_ORTUK=0.
+// ötürülənlərə yazılır və eyni dövrədə növbəti namizəd seçilir (kanalda VK.EVEZ_MAX). Söndürmək: VIDEO_ORTUK=0.
 // Rədd erkən (koordinator, 2026-11-29: «klip təmizlənə bilməyəcəksə bu, montajdan ƏVVƏL bilinsin»): (1) klip videonun ən qısa
 // müddətindən (VX.MIN_S) qısadırsa — klip təkrarlanmır (sahib, 2026-11-29), video «Videonu yoxla»-da düşürdü (Rizespor, iş 46272031068,
 // 6,1 s); (2) təmizləmə planı ilə çəkilmiş 3 kadrda yad örtük qalıbsa (VO.onYoxla) — son qapı videonu sonra saxlayırdı (yük maşını, iş
@@ -1956,8 +1957,8 @@ async function ortukluSec(args, { log = console.log, tapFn = VO.tap, olcuFn = VX
   const dy = blokCanli(env) ? await (args.blokOxu || VB.oxuTez)(env, { log }) : null;
   if (dy) { const u = VB.umumiBlok(dy, args.now); if (u) { log(`video: ${u} — heç nə seçilmir`); return null; } args.dayan = dy; }
   // Əvəz namizəd sayğacı (koordinator, 2026-12-06, C2 «b2»): örtüyə görə atılan kanal klipi (hazirla-da erkən və ya burada) — bir dövrədə
-  // ən çox ORTUK_CEHD (2) əvəz; atılandan sonra sec yalnız Azərbaycan namizədini sınayır (evez.n > 0).
-  args.evez ||= { n: 0, max: ORTUK_CEHD };
+  // ən çox VK.EVEZ_MAX əvəz; atılandan sonra sec yalnız Azərbaycan namizədini sınayır (evez.n > 0).
+  args.evez ||= { n: 0, max: VK.EVEZ_MAX };
   const oxunmus = new Map();
   for (let i = 0; i <= ORTUK_CEHD; i++) {
     if (args.evez.n > args.evez.max) break;
@@ -3340,6 +3341,13 @@ async function main() {
     return;
   }
   if (cmd === "sec-ehtiyat") {
+    // Proses ayrıdır. Əsas seçimdəki növbə qərarı bu vaxt dəyişə bilər.
+    const tq = await VDR.tesdiq();
+    if (!tq.ok) {
+      console.log(`::warning::video: növbə — ${tq.sebeb}; ehtiyat seçim yoxdur`);
+      output("novbe", "pozuldu");
+      return;
+    }
     const raw = JSON.parse(fs.readFileSync(a1, "utf8"));
     const articles = Array.isArray(raw) ? raw : (raw.articles || raw.items || []);
     const app = require("./topics.cjs").loadApp(path.resolve("."));
@@ -3381,13 +3389,22 @@ async function main() {
       clearTimeout(secDivar);
       return;
     }
+    // Birbaşa yolda da əvvəlcə növbəni yoxla. Əks halda klip tapılanda
+    // erkən qayıdış aşağıdakı təsdiqi ötürür və iki iş eyni videonu seçir.
+    const ilkin = canli ? await VDR.tesdiq() : { ok: true };
+    if (!ilkin.ok) {
+      clearTimeout(secDivar);
+      console.log(`::warning::video: növbə — ${ilkin.sebeb}; bu iş heç nə seçmir`);
+      output("novbe", "pozuldu");
+      return;
+    }
     if (canli) state.sv = { run: String(process.env.GITHUB_RUN_ID), t: Math.floor(Date.now() / 1000) };
     {
       const app0 = require("./topics.cjs").loadApp(path.resolve("."));
       const bir = await secEhtiyat({ articles: [], now, state, dir: a2, budceMs: 7000, policy: a => a.nov !== "x" && app0.policyViolation(a), xarici: a => a.nov === "x" && app0.xariciPozur(a), env: process.env, log: console.log });
       if (bir) { clearTimeout(secDivar); writeState(stateFile, state); return; }
     }
-    let x = null, n = 0, t = now, tezelendi = now, reelsT = 0, tq = { ok: true };
+    let x = null, n = 0, t = now, tezelendi = now, reelsT = 0;
     let bilinenId = new Set();
     isti = false;
     process.env.VIDEO_LIST_SON = String(Date.now() + 10000);
@@ -3420,12 +3437,11 @@ async function main() {
       // Seçənin təsdiqi (video-durum.cjs tesdiq; 2026-12-02 — 8 paralel seçən eyni hava videosunu paylaşdı): hər yoxlamadan əvvəl bu iş
       // növbədə görünməli, məndən əvvəl başlayıb seçən başqa iş olmamalıdır. Yoxlanmadısa bu yoxlamada seçim yoxdur; ziddiyyət qalırsa iş
       // heç nə seçmədən çıxır və keşə yazmır (novbe=pozuldu). Növbəti iş də yalnız təsdiqdən sonra başladılır (fırtına olmasın).
-      tq = canli ? await VDR.tesdiq() : { ok: true };
-      if (!tq.ok && tq.dayan) { for (const l of buf) console.log(l); console.log(`::warning::video: növbə — ${tq.sebeb}; iki seçən olmasın deyə bu iş heç nə seçmir`); output("novbe", "pozuldu"); clearTimeout(secDivar); return; }
+      const tq = canli ? await VDR.tesdiq() : { ok: true };
+      if (!tq.ok) { for (const l of buf) console.log(l); console.log(`::warning::video: növbə — ${tq.sebeb}; iki seçən olmasın deyə bu iş heç nə seçmir`); clearTimeout(secDivar); output("novbe", "pozuldu"); return; }
       if (n === 1 && io.on && canli && tq.ok) await VDR.novbeYarat({ log: yaz });
       // xarici: dünya və X videolarının mənbəsi lentin siyahısında deyil — xarici mənbə qaydası (topics.cjs xariciPozur).
       const args = { articles, state, now: t, policy: a => app.policyViolation(a), xarici: a => app.xariciPozur(a), cats: app.CATS, dir: a2, app, arxiv, log: yaz };
-      if (!tq.ok) yaz(`video: növbə — ${tq.sebeb}; bu yoxlamada seçim yoxdur`);
       const snap0 = tq.ok && (VDG.acik(process.env) || process.env.VIDEO_XEBER_CANLI === "1") ? JSON.parse(JSON.stringify(state)) : null;
       const tsec = Date.now();
       x = tq.ok ? await ortukluSec(args, { log: yaz }) : null;
@@ -3451,7 +3467,7 @@ async function main() {
       else console.log(`video: isti iş — yoxlama ${n}: ${String(son.at(-1) || "namizəd yoxdur").replace(/^video: /, "").slice(0, 160)}`);
       break;
     }
-    console.log(`video: seçim bir keçid, ${Math.round((Date.now() - bas) / 1000)} s — ${x ? "namizəd tapıldı, hazırlığa verildi" : (tq.ok ? "lent axtarıldı, qapılardan keçən namizəd çıxmadı" : "seçim açılmadı: növbə")}`);
+    console.log(`video: seçim bir keçid, ${Math.round((Date.now() - bas) / 1000)} s — ${x ? "namizəd tapıldı, hazırlığa verildi" : "lent axtarıldı, qapılardan keçən namizəd çıxmadı"}`);
     if (x && yasSetri(x, t)) console.log(yasSetri(x, t));
     if (x) {
       try {

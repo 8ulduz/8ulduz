@@ -8,7 +8,7 @@
 //   iz      — eyni hadisə izi (sosial-video hadiseIzi) 3 saatda  → yalnız o iz 24 saat bağlanır
 //   basliq  — eyni və ya çox oxşar başlıq 24 saatda             → o başlığın izi 24 saat bağlanır
 //   turkiye — Bakı günündə ikidən çox Türkiyə videosu           → həmin gün yalnız Türkiyə bağlanır
-//   tezlik  — bir şəbəkədə 60 dəqiqədə beşdən çox video         → 60 dəqiqəlik avtomatik fasilə
+//   tezlik  — 60 dəqiqəyə həmin şəbəkənin həddindən çox video   → 60 dəqiqəlik avtomatik fasilə
 //   video   — eyni videonun təkrarı (mənbə sahəsinin 3 kadrının dHash-ı, 25/50/75%) → tam dayanma, yalnız əl ilə açılır (ac=true)
 // Bloklar video-dayan budağındakı dayan.json-a yazılır (video-blok.cjs), sosial-video seçimdə və paylaşmadan əvvəl oxuyur. Post silinmir —
 // silmək sahibin qərarıdır. Xəbərdarlıq: GitHub issue («[nəzarətçi] …»), hesabat yalnız daxili jurnala və issue-ya gedir.
@@ -20,12 +20,15 @@ const VB = require("./video-blok.cjs");
 const VTK = require("./video-tekrar.cjs");
 const SQ = require("./saglamliq.cjs");
 const { oxuJSON } = require("./social.cjs");
+const { HEDD: RITM, TEZE_PAY } = require("./v2/qayda.cjs");
 
 const HEDD = {
   pencereS: 24 * 3600,   // oxunan və yoxlanan dövr
   havaGunde: 1,          // Bakı günündə hava videosu
   turkiyeGunde: 2,       // Bakı günündə Türkiyə videosu
-  saatda: 5,             // bir şəbəkədə 60 dəqiqədə video
+  // Instagram-da dərc vaxtı emaldan asılıdır. Göndərici 4-də saxlayır, nəzarətçi
+  // əvvəlki kimi yalnız 6-cı videoda bütün şəbəkələri bir saatlıq dayandırır.
+  saatda: { ...RITM, instagram: RITM.instagram + 1 },
   // Eyni video: 3 kadrın hamısı o biri videonun hansısa kadrından ≤ 8 bit fərqlidir. Ölçü (8 gün, 210 Instagram videosu, 21 945 fərqli cüt):
   // fərqli videoların ən yaxın cütü 12/12/16 bitdir — 3 kadrın ən uzağı heç vaxt 16-dan az deyil (iki qat ehtiyat). «3-dən 2-si ≤ 10» isə
   // Lənkəran və Bakı qəzalarını (1/9/17) eyni sayırdı. Hava videoları gündən-günə 2/7/7 qədər oxşardır — onlar kadrla müqayisə olunmur.
@@ -287,14 +290,15 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
           blok: bitir > sec ? { tip: "iz", bitir, soz: b.soz } : null });
       }
     }
-    // Tezlik: 60 dəqiqəlik pəncərədə saatda-dan çox. Pəncərə ilk postu ilə tanınır (eyni partlayış bir dəfə).
+    // Tezlik: (t − 3600, t] pəncərəsi. Eyni partlayışın ilk postuna yalnız bir xəbərdarlıq.
+    const saatda = typeof hedd.saatda === "number" ? hedd.saatda : hedd.saatda[net] ?? 5;
     const gorulen = new Set();
     for (let j = 0; j < videolar.length; j++) {
       const w = videolar.filter(p => p.t > videolar[j].t - 3600 && p.t <= videolar[j].t);
-      if (w.length <= hedd.saatda || gorulen.has(w[0].id)) continue;
+      if (w.length <= saatda || gorulen.has(w[0].id)) continue;
       gorulen.add(w[0].id);
       const son = w[w.length - 1].t;
-      out.push({ qayda: "tezlik", acar: `tezlik:${net}:${w[0].id}`, net, postlar: w.map(qisa), sebeb: `60 dəqiqədə ${w.length} video (hədd ${hedd.saatda})`,
+      out.push({ qayda: "tezlik", acar: `tezlik:${net}:${w[0].id}`, net, postlar: w.map(qisa), sebeb: `60 dəqiqədə ${w.length} video (hədd ${saatda})`,
         blok: son + 3600 > sec ? { tip: "fasile", bitir: sec + 3600 } : null });
     }
   }
@@ -326,7 +330,7 @@ function bloklaraYaz(d, yeni, now = Date.now()) {
 const SAAT = t => new Date(t * 1000 + 4 * 3600e3).toISOString().slice(11, 16);
 const BLOK_AD = { hava: "hava videosu bu Bakı günü getmir", turkiye: "Türkiyə videosu bu Bakı günü getmir", iz: "bu hadisənin/başlığın videosu 24 saat getmir",
   fasile: "bütün paylaşım 60 dəqiqə dayanır", kino: "kino videosu bu şəbəkədə dayanır — yalnız sahibin qərarı ilə açılır (ac=true)", tam: "bütün paylaşım dayanır — yalnız əl ilə açılır (Actions → Paylaşım nəzarətçisi → ac=true)" };
-const QAYDA_AD = { hava: "hava gündə birdən çox", turkiye: "Türkiyə gündə ikidən çox", iz: "eyni hadisə 3 saatda", basliq: "eyni başlıq", video: "eyni video", tezlik: "saatda beşdən çox", kino: "kino: platformanın hüquq siqnalı" };
+const QAYDA_AD = { hava: "hava gündə birdən çox", turkiye: "Türkiyə gündə ikidən çox", iz: "eyni hadisə 3 saatda", basliq: "eyni başlıq", video: "eyni video", tezlik: "şəbəkənin saatlıq video həddi aşılıb", kino: "kino: platformanın hüquq siqnalı" };
 function xeberdarliq(yeni) {
   const basliq = `[nəzarətçi] ${yeni.length} pozuntu: ${[...new Set(yeni.map(p => QAYDA_AD[p.qayda] || p.qayda))].join(", ")}`;
   const setir = yeni.map((p, i) => [`${i + 1}) ${QAYDA_AD[p.qayda] || p.qayda} — ${p.net}: ${p.sebeb}`,
@@ -486,8 +490,14 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
   }
   if (quru) log(`nəzarətçi: quru rejim — dayan.json yazılmadı${deyisdi ? " (yazılacaqdı)" : ""}`);
   for (const b of VB.aktiv(d, now)) log(`nəzarətçi: aktiv blok — ${b.tip}${b.gun ? ` ${b.gun}` : ""}${b.bitir ? ` (bitir ${SAAT(b.bitir)} Bakı)` : " (əl ilə açılır)"}: ${String(b.sebeb).slice(0, 160)}`);
-  const saatH = saatHesabati(postlar, now, { tam: Boolean(saylar.instagram) }), bosluq = bosluqHesabati(postlar, now, { oxundu: saylar });
-  log(`nəzarətçi: hesabat (blok yox) — Instagram, son 24 saat ${saatH.list.length} saat: 3-dən az video ${saatH.azSaat}, 4-dən çox ${saatH.coxSaat}; dünya/X 1-dən çox ${saatH.dunyaCox}, Azərbaycan 2-dən az ${saatH.azAz}; başqa şəbəkədə olmayan video ${bosluq.length}`);
+  const saatH = saatHesabati(postlar, now, { tam: Boolean(saylar.instagram) });
+  const facebookH = saatHesabati(postlar, now, { net:"facebook", tam:Boolean(saylar.facebook) });
+  const bosluq = bosluqHesabati(postlar, now, { oxundu: saylar });
+  for (const [net,h] of [["instagram",saatH],["facebook",facebookH]]) {
+    if (!saylar[net]) continue;
+    const son = h.list.at(-1);
+    log(`nəzarətçi: ${net} — ${h.list.length} tam saatdan ${h.azSaat} saat hədəfdən az, ${h.coxSaat} saat çox. Son tam saat ${son?.saat || "—"}, video ${son?.cem || 0}, başlığa görə Azərbaycan ${son?.az || 0}.`);
+  }
   for (const b of bosluq.slice(0, 10)) log(`nəzarətçi: boşluq — ${SAAT(b.t)} «${String(b.basliq).slice(0, 80)}» ${b.yox.join(", ")}-da yoxdur ${b.link}`);
   const deq = num(env.VIDEO_FASILE_DEQ, FASILE.deq), vf = videoFasile(postlar, xetalar, now, { deq });
   // Bir şəbəkədə yeni video digərinin dayanmasını gizlətməsin.
@@ -507,19 +517,20 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
   }
   const say = postSayi(postlar);
   log(`nəzarətçi: ${say.video} video, ${say.diger} digər post oxundu; pozuntu ${poz.length}, yeni ${yeni.length}${ac ? " — əl ilə açıldı" : ""}${link ? `; ${link}` : ""}`);
-  return { postlar, xetalar, saylar, poz, yeni, d, link, saatH, bosluq, vf, saglam };
+  return { postlar, xetalar, saylar, poz, yeni, d, link, saatH, facebookH, bosluq, vf, saglam };
 }
 const normalKopya = d => VB.normal(JSON.parse(JSON.stringify(d)));
 
 // --- Hesabatlar (blok və issue yoxdur; docs/sahib-video-qaydalari.md №17, №18, №20) -------------------------------------------------
-// Bu qaydaları seçim sırası kimi tətbiq edir, tavan kimi yox (Azərbaycan namizədi yoxdursa boş yeri dünya/X tutur; platformanın öz həddləri
-// videonun hər şəbəkəyə getməsinə mane ola bilər). Nəzarətçi onları ölçür və işin xülasəsinə yazır — pozuntu sayılmır.
+// Hesablarda görünən videoların ümumi sayı və mətnə görə təxmini bölgü.
+// Dəqiq 6/4 bölgüsü və sahibin tapşırıqları v2/ritm.cjs-də qəbzlərdən hesablanır.
 // Azərbaycan videosu — düsturla eyni funksiya (az-movzu.cjs azMovzu; koordinator, 2026-12-06, «D»): mətndə Azərbaycan, onun şəhər, rayon
 // və Bakı qəsəbəsi adı və ya rəhbərliyin adı (platformada yalnız mətn var: başlıq və gövdə).
 const { AZ_YER, azMovzu } = require("./az-movzu.cjs");
 const azMi = p => azMovzu({ basliq: p.basliq, govde: p.govde });
-// Instagram videoları Bakı saatı üzrə: Azərbaycan / dünya. Hədəf: saatda 3–4 (sahib, 2026-11-29), Azərbaycandan 2, dünya/X ≤ 1.
-function saatHesabati(postlar, now = Date.now(), { saatda = [3, 4], az = 2, dunya = 1, tam = false } = {}) {
+// Bakı saatı ilə hər platformanı ayrıca ölç. Hava da yerli xəbərdir.
+function saatHesabati(postlar, now = Date.now(), { net="instagram", saatda = [net==="instagram" ? 3 : RITM[net], RITM[net]],
+  az = Math.round(saatda[0]*TEZE_PAY), dunya = saatda[0]-az, tam = false } = {}) {
   const sec = Math.floor(now / 1000), saat = {};
   // 24 saatlıq sorğunun iki natamam kənarını və gecəni hədəfə qatma.
   const son = Math.floor(sec / 3600) * 3600;
@@ -530,11 +541,11 @@ function saatHesabati(postlar, now = Date.now(), { saatda = [3, 4], az = 2, duny
     saat[k] = { saat: k, cem: 0, az: 0, dunya: 0 };
   }
   for (const p of postlar) {
-    if (p.net !== "instagram" || p.sekil || p.hava || sec - p.t > 86400) continue;
+    if (p.net !== net || p.sekil || p.tip === "sekil" || sec - p.t > 86400) continue;
     const k = new Date(p.t * 1000 + 4 * 3600e3).toISOString().slice(0, 13).replace("T", " ") + ":00";
     if (tam && !saat[k]) continue;
     const s = saat[k] ||= { saat: k, cem: 0, az: 0, dunya: 0 };
-    s.cem++; if (azMi(p)) s.az++; else s.dunya++;
+    s.cem++; if (p.hava || azMi(p)) s.az++; else s.dunya++;
   }
   const list = Object.values(saat).sort((a, b) => a.saat.localeCompare(b.saat));
   return { list, azSaat: list.filter(s => s.cem < saatda[0]).length, coxSaat: list.filter(s => s.cem > saatda[1]).length,
@@ -579,7 +590,7 @@ if (require.main === module) {
     const saxla = Object.fromEntries(r.postlar.filter(p => kes[p.id]).map(p => [p.id, kes[p.id]]));
     fs.mkdirSync(path.dirname(kf), { recursive: true });
     fs.writeFileSync(kf, JSON.stringify(saxla));
-    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Paylaşım nəzarətçisi\n\n${Object.entries(r.saylar).map(([net, s]) => net + " — " + s.video + " video, " + s.diger + " digər post").join("\n\n")}\n\nPozuntu ${r.poz.length}, yeni ${r.yeni.length}${r.link ? ` — ${r.link}` : ""}\n\n${r.poz.map(p => `- ${p.net}: ${p.sebeb}`).join("\n")}\n\n#### Hesabat (blok yox)\n\n| Bakı saatı | Instagram video | Azərbaycan | dünya/X |\n|---|---:|---:|---:|\n${r.saatH.list.map(s => `| ${s.saat} | ${s.cem} | ${s.az} | ${s.dunya} |`).join("\n")}\n\nBaşqa şəbəkədə olmayan video (≥ 3 saat): ${r.bosluq.length}\n${r.bosluq.map(b => `- ${SAAT(b.t)} «${b.basliq}» — ${b.yox.join(", ")} yoxdur ${b.link}`).join("\n")}\n`);
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Paylaşım nəzarətçisi\n\n${Object.entries(r.saylar).map(([net, s]) => net + " — " + s.video + " video, " + s.diger + " digər post").join("\n\n")}\n\nPozuntu ${r.poz.length}, yeni ${r.yeni.length}${r.link ? ` — ${r.link}` : ""}\n\n${r.poz.map(p => `- ${p.net}: ${p.sebeb}`).join("\n")}\n\n#### Hesabat (blok yox)\n\n| Şəbəkə | Bakı saatı | Video | Azərbaycan (təxmini) | Digər |\n|---|---|---:|---:|---:|\n${[["Instagram",r.saatH],["Facebook",r.facebookH]].flatMap(([ad,h]) => h.list.map(s => `| ${ad} | ${s.saat} | ${s.cem} | ${s.az} | ${s.dunya} |`)).join("\n")}\n\nBaşqa şəbəkədə olmayan video (≥ 3 saat): ${r.bosluq.length}\n${r.bosluq.map(b => `- ${SAAT(b.t)} «${b.basliq}» — ${b.yox.join(", ")} yoxdur ${b.link}`).join("\n")}\n`);
     // Heç bir şəbəkə oxunmadısa iş qırmızıdır (nəzarətçi kor qalmasın).
     if (!r.postlar.length && r.xetalar.length) process.exitCode = 1;
   })().catch(e => { console.error(`::error::nəzarətçi: ${String(e?.stack || e).slice(0, 600)}`); process.exitCode = 1; });

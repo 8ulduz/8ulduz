@@ -543,7 +543,12 @@ test("sosial-video: a story with fewer than 2 fitting clips is skipped for the n
 test("hashtags: Gemini's topic tags are cleaned (no «#», spaces, Cyrillic, duplicates of the house tags) and reach every post text and video.json", () => {
   assert.deepEqual(VS.hashtags(["#futbol", "Premyer Liqa", "#Qarabağ", "8ulduz", "Футбол", "#Futbol", "x"]), ["futbol", "PremyerLiqa", "Qarabağ"]);
   assert.deepEqual(VS.hashtags("futbol"), [], "siyahı deyilsə boş");
-  const x = { title: "Başlıq", text: "Mətn.", link: "https://www.8ulduz.az/a?h=1", hashtags: ["futbol", "Qarabağ"] };
+  const x = { title: "Qarabağ ev oyununda qalib gəldi", text: "Qarabağ oyunda iki qol vurdu.", link: "https://www.8ulduz.az/a?h=1", hashtags: ["futbol", "Qarabağ"] };
+  for (const post of [SV.fbText, SV.igText]) {
+    assert.equal(post({ ...x, title:"Başlıq" }), "", "tək etiketlər yararsız başlığı əvəz etmir");
+    assert.deepEqual(post(x).split("\n\n").slice(0, 2), [x.title, x.text]);
+    assert.doesNotMatch(post(x), /https?:\/\//);
+  }
   assert.match(SV.fbText(x), /#futbol #Qarabağ #8ulduz #xəbərlər #Azərbaycan$/);
   assert.match(SV.igText(x), /#futbol #Qarabağ #8ulduz #xəbərlər #Azərbaycan #video$/);
   assert.match(SV.fbText({ ...x, hashtags: undefined }), /\n\n#8ulduz #xəbərlər #Azərbaycan$/, "etiket yoxdursa əvvəlki kimi");
@@ -583,7 +588,7 @@ test("video: the spoken word lights up orange in the caption, then turns white a
   assert.ok(t.chunks.length > 0, "səs hissələri qalır");
 });
 
-test("sosial-video: the chosen story gets the Gemini script and Pexels clips in xeber.json; post texts credit Pexels", async () => {
+test("sosial-video: a Pexels preview keeps the script and footage metadata but cannot be published as real footage", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "video-sec-"));
   const NOW = Date.parse("2026-11-22T10:00:00Z");
   const a = { id: "a".repeat(16), title: "Bakıda 12 yeni məktəb açılıb", summary: SOURCE, category: "cemiyyet", lang: "az", source: "APA",
@@ -604,14 +609,17 @@ test("sosial-video: the chosen story gets the Gemini script and Pexels clips in 
   assert.deepEqual(x.klipler, ["klip-1.mp4"]);
   assert.ok(fs.existsSync(path.join(dir, "klip-1.mp4")));
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8")).klipler, ["klip-1.mp4"]);
-  // Sahib, 2026-11-29 («heç harda saxlama»): standartda kredit yoxdur; VIDEO_MENBE=1 olanda Pexels krediti qayıdır.
-  assert.doesNotMatch(SV.fbText(x), /Görüntü|Pexels/);
-  assert.doesNotMatch(SV.igText(x), /Görüntü|Pexels/);
+  assert.equal(SV.realQapi(x, { klip:x.klipler.length, goruntu:"Pexels" }).ok, false);
+  for (const text of [SV.fbText(x), SV.igText(x)]) {
+    assert.deepEqual(text.split("\n\n").slice(0, 2), [x.title, SOURCE]);
+    assert.doesNotMatch(text, /Görüntü|Pexels|https?:\/\//);
+  }
   const menbeIle = fn => { const o = process.env.VIDEO_MENBE; process.env.VIDEO_MENBE = "1"; try { return fn(); } finally { if (o === undefined) delete process.env.VIDEO_MENBE; else process.env.VIDEO_MENBE = o; } };
   menbeIle(() => {
-    assert.match(SV.fbText(x), /Görüntü: Pexels/);
-    assert.match(SV.igText(x), /Görüntü: Pexels/);
-    assert.doesNotMatch(SV.fbText({ ...x, goruntu: [] }), /Pexels/);
+    for (const post of [SV.fbText, SV.igText]) {
+      assert.equal(post(x), post({ ...x, goruntu: [] }));
+      assert.doesNotMatch(post(x), /Görüntü|Pexels/);
+    }
   });
   fs.rmSync(dir, { recursive: true, force: true });
 });

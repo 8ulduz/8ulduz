@@ -23,6 +23,8 @@ test("Elmi videoda danışığın dili ölkəni müəyyən etmir, yer və mənb�
   assert.equal(VD.sahibNovbe(state, now, { items: [it] }).item, it);
   VD.sahibRedd(state, it.id, "Türkiyə mənbəsi", now, { tr: true });
   assert.equal(VD.sahibNovbe(state, now, { items: [it] }).item, null);
+  assert.equal(VD.sahibNovbe(state, Date.parse("2026-12-12T19:59:59Z"), { items: [it] }).item, null);
+  assert.equal(VD.sahibNovbe(state, Date.parse("2026-12-12T20:00:00Z"), { items: [it] }).item, it);
 });
 
 test("Türkiyə haqqında: place, official and club names in the text; Turkish outlets and accounts when no other country is named; Turkish speech only on foreign paths", () => {
@@ -62,6 +64,9 @@ test("Türkiyə payı: one a Baku day, the second only for a hot or very strong 
   assert.equal(SV.turkiyeRedd(x, { pn: az(s - 900) }, now, {}).redd, "");
   const bir = { pn: { [s - 600]: { n: ["instagram"], tr: 1 }, ...az(s - 300), [gb - 60]: { n: ["instagram"], tr: 1 } } };   // dünənki sayılmır
   assert.equal(SV.turkiyeSay(bir, now), 1);
+  const dolu = SV.turkiyeRedd(x, bir, now, {});
+  assert.equal(dolu.qeyd, dolu.redd, "Yalnız qeydə düşməməli, Gemini-dən əvvəl də saxlanmalıdır");
+  assert.ok(!dolu.sira, "Gündəlik hədd müvəqqəti sıra gözləməsi deyil");
   assert.match(SV.turkiyeRedd(x, bir, now, {}).redd, /^Türkiyə payı: bu gün 1 Türkiyə videosu \(hədd 1; ikincisi yalnız qaynar və ya çox güclü hadisə; mətndə «istanbul»\)$/);
   assert.equal(SV.turkiyeRedd({ ...x, qaynar: { say: 6 } }, bir, now, {}).redd, "", "qaynar hadisə — ikinci yer");
   assert.equal(SV.turkiyeRedd({ ...x, tur: "xeber", menbeSay: 9 }, bir, now, {}).redd, "", "çox güclü: 8+ mənbə");

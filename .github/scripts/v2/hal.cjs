@@ -1,6 +1,7 @@
 "use strict";
 // V2-nin öz vəziyyəti. Köhnə .sosial-video/state.json-a toxunmur.
 const fs = require("fs"), path = require("path");
+const R = require("./ritm.cjs");
 const SAXLA_SAN = 14 * 86400;
 function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null, kilid: null, seri: 0, rejim: "quru", sahibBitdi: [] }; }
 function oxu(file) {
@@ -49,13 +50,13 @@ function qeydPost(state, x, now, nets) {
   const xususiyyet = require("./movzu.cjs").qeyd(x);
   if (varOlan) {
     Object.assign(varOlan,xususiyyet);
-    if (nets?.length) varOlan.pay = x.sahib ? 'sahib' : Q.azSayilir(x) && !x.tesdiqli ? 'az' : 'diger';
+    if (nets?.length) varOlan.pay = R.payOf(x);
     varOlan.nets = [...new Set([...(varOlan.nets || []), ...(nets || [])])];
     if (!varOlan.hash && x.hash) varOlan.hash = String(x.hash);
     if (!varOlan.title && x.title) varOlan.title = String(x.title).slice(0, 180);
     if (!varOlan.hadise) varOlan.hadise = Q.hadisə(x);
   } else {
-    state.posted.push({ id, t, ...xususiyyet, kino: Boolean(x.kino), proses: !nets?.length && Boolean(x._rezerv), pay: x.sahib ? 'sahib' : Q.azSayilir(x) && !x.tesdiqli ? 'az' : 'diger', title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
+    state.posted.push({ id, t, ...xususiyyet, kino: Boolean(x.kino), proses: !nets?.length && Boolean(x._rezerv), ...(x._rezerv ? {hedefler:x._rezerv} : {}), pay: R.payOf(x), title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
   }
   if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
   if (x.kino && nets?.length && !state.kino.some(p => p.id === id)) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });
@@ -67,20 +68,24 @@ function qeydOnceden(state, x, now) {
 }
 function birlesdir(local, remote) {
   if (!remote || typeof remote !== "object") return local;
-  const goren = new Set((local.posted || []).map(p => `${p && p.id}|${p && p.t}`));
-  for (const p of remote.posted || []) {
+  const goren = new Map(local.posted.map(p => [p.id + "|" + p.t, p]));
+  for (const p of [...(remote.evvel || []), ...(remote.posted || [])]) {
     if (!p?.id) continue;
-    if (goren.has(`${p.id}|${p.t}`)) {
-      const old = local.posted.find(q => q.id === p.id && q.t === p.t);
-      if (old) {
-        const nets = [...new Set([...(old.nets || []), ...(p.nets || [])])];
-        const cehd = Math.max(old.sahibCehd || 0, p.sahibCehd || 0);
-        if (p.bitdi > (old.bitdi || 0)) Object.assign(old, p);
-        if (cehd) old.sahibCehd = cehd;
-        old.nets = nets;
-      }
+    const old = goren.get(p.id + "|" + p.t);
+    if (old) {
+      const nets = [...new Set([...(old.nets || []), ...(p.nets || [])])];
+      const vaxt = { ...p.vaxt, ...old.vaxt };
+      const cehdVaxt = { ...old.cehdVaxt };
+      for (const [net, t] of Object.entries(p.cehdVaxt || {})) cehdVaxt[net] = Math.max(cehdVaxt[net] || 0,t);
+      const cehd = Math.max(old.sahibCehd || 0, p.sahibCehd || 0);
+      if (p.bitdi > (old.bitdi || 0)) Object.assign(old, p);
+      if (cehd) old.sahibCehd = cehd;
+      if (Object.keys(vaxt).length) old.vaxt = vaxt;
+      if (Object.keys(cehdVaxt).length) old.cehdVaxt = cehdVaxt;
+      old.nets = nets;
       continue;
     }
+    goren.set(p.id + "|" + p.t, p);
     local.posted.push(p);
     if (p.hash && !(local.hash || []).includes(String(p.hash))) local.hash.push(String(p.hash));
   }
@@ -115,7 +120,12 @@ function kilidTut(state, run, now) {
   state.kilid = { run: String(run || "yerli"), t: now };
 }
 function slim(state) {
-  return { v: 1, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
+  // 30/saat sürətində 80 tam qeyd bütün Bakı gününü əhatə etmir. Köhnə
+  // qəbzlərdən yalnız bölgü və eyni hadisənin 24 saatlıq yoxlaması üçün lazım olanı saxla.
+  const son = state.posted.at(-1)?.t || 0;
+  const evvel = state.posted.slice(0,-80).filter(p => son - p.t < 86400 && p.nets?.length)
+    .map(({id,t,title,hash,nov,pay,nets,az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise}) => ({id,t,title,hash,nov,pay,nets,az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180)}));
+  return { v: 1, evvel, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
 async function uzaqOxu(env, f = globalThis.fetch) {
@@ -132,6 +142,7 @@ async function uzaqOxu(env, f = globalThis.fetch) {
   try {
     const hal = JSON.parse(Buffer.from(String(j?.content || "").replace(/\n/g, ""), "base64").toString("utf8"));
     if (!Array.isArray(hal?.posted) || !hal.posted.every(p => p?.id && Number.isFinite(Number(p.t)))) return null;
+    if (hal.evvel != null && (!Array.isArray(hal.evvel) || !hal.evvel.every(p => p?.id && Number.isFinite(p.t) && Array.isArray(p.nets)))) return null;
     if (hal.kilid && (!hal.kilid.run || !Number.isFinite(Number(hal.kilid.t)))) return null;
     if (["kino","sahibBitdi"].some(k => hal[k] != null && !Array.isArray(hal[k]))) return null;
     return { hal, sha: j.sha };
@@ -206,10 +217,6 @@ async function kilidHazir(state, env, f, now) {
   tesdiqliKilid.set(state, state.kilid);
   return { ok: true };
 }
-// Bütün şəbəkələr bir montajdan qidalanır. Yarımçıq rezerv də sayılır.
-function dolub(state, now) {
-  return state.posted.filter(p => p && now - (p.bitdi || p.t * 1000) <= 3600000).length >= 5;
-}
 function qebz(state, x, env, f) {
   return async net => {
     if (!["instagram","facebook","youtube","tiktok"].includes(net) && !(x.sahib && net === "telegram")) return;
@@ -217,6 +224,7 @@ function qebz(state, x, env, f) {
     if (!p || p.nets.includes(net)) return;
     p.nets.push(net);
     p.bitdi = Date.now();
+    (p.vaxt ||= {})[net] = p.bitdi;
     if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
 }
@@ -234,23 +242,33 @@ function sahibCehd(state, g, x, { env, f, now }) {
       birlesdir(state, yer);
       return { dayan:true };
     }
-    const yalniz = g.tekrar.filter(n => !p.nets.includes(n));
-    if (!yalniz.length) { birlesdir(state,yer); return { yalniz }; }
+    const qalan = g.tekrar.filter(n => !p.nets.includes(n));
+    if (!qalan.length) { birlesdir(state,yer); return { yalniz:[] }; }
+    // Təkrar yalnız dərc sorğusu getməyən hesablar üçündür. Eyni yerin
+    // əvvəlki rezervini iki dəfə sayma, digər qəbzləri isə olduğu kimi saxla.
+    const plan = R.plan({posted:yer.posted.map(q => q === p ? {...q,cehdVaxt:{}} : q)},now,env);
+    const yalniz = qalan.filter(n => plan.sahib.includes(n));
+    if (!yalniz.length) return null;
     if (await kilidCanli(yer, env, f, now, run)) return null;
-    if (now - (p.bitdi || p.t * 1000) > 3600e3 && dolub(yer, now)) return null;
+    for (const n of yalniz) (p.cehdVaxt ||= {})[n] = now;
     kilidTut(yer, run, now);
     p.sahibCehd = g.cehd + 1;
     if (env.GITHUB_ACTIONS === "true") {
       if (!v.sha || !(await uzaqYaz(env, f, yer, v).catch(() => null))?.ok) return null;
     }
     birlesdir(state, yer);
-    return { yalniz };
+    return { yalniz, saxla:qalan.filter(n => !yalniz.includes(n)) };
   });
 }
-async function bitir(state, x, now, nets, env, f) {
+async function bitir(state, x, now, nets, env, f, qeyriMueyyen = []) {
   qeydPost(state, x, now, nets);
   const p = state.posted.findLast(p => p.id === String(x.id) && now/1000 - p.t < 2700);
-  if (p) { p.proses = false; p.bitdi = env.GITHUB_ACTIONS === "true" ? Date.now() : now; }
+  if (p) {
+    p.proses = false;
+    p.bitdi = env.GITHUB_ACTIONS === "true" ? Date.now() : now;
+    for (const n of nets) (p.vaxt ||= {})[n] ??= p.bitdi;
+    for (const n of qeyriMueyyen) (p.cehdVaxt ||= {})[n] = p.bitdi;
+  }
   if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
 }
 function rezerv(state, x, opts) {
@@ -259,7 +277,10 @@ function rezerv(state, x, opts) {
 async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
   const namized = structuredClone(state), versiya = {};
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
-  if (dolub(namized, now)) return { ok: false, sebeb: "son 60 dəqiqədə 5 video" };
+  // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
+  // birləşdirdikdən sonra, eyni kilid altında hədəfləri yenidən hesabla.
+  const yalniz = R.plan(namized, now, env)[R.payOf(x)];
+  if (!yalniz.length) return { ok:false, sebeb:"saatlıq hədd və ya 60/40 bölgüsündə uyğun yer yoxdur" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
   const te = Q.tekrar(x, namized, now);
@@ -267,7 +288,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
   kilidTut(namized, is, now);
-  qeydOnceden(namized, { ...x, _rezerv:true }, now);
+  qeydOnceden(namized, { ...x, _rezerv:yalniz }, now);
   if (env.GITHUB_ACTIONS === "true") {
     const w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
     if (!w?.ok) return { ok: false, sebeb: `vəziyyət yazılmadı (${w?.status || "?"}), paylaşılmır` };
@@ -278,7 +299,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   burax(state, x.id);
   temize(state, now);
   if (env.VIDEO_V2_HAL) { try { yaz(env.VIDEO_V2_HAL, state); } catch { /* yerli fayl ikinci nüsxədir */ } }
-  return { ok: true };
+  return { ok:true, yalniz };
 }
 function azadSiyasi(state) {
   const Q = require("./qayda.cjs");
@@ -297,4 +318,4 @@ function qeydEmn(state, id, sebeb, red, now) {
   if (!k || state.emn[k]) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { qebz, sahibCehd, dolub, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
+module.exports = { qebz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };

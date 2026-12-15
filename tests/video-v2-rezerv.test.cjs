@@ -78,10 +78,15 @@ for (const status of [200,503]) test("rezerv zamanı digər videonun qəbzləri 
 
 test("eyni anda iki rezervdən yalnız biri sonuncu yeri götürür", async () => {
   const j = jurnal(() => 200), state = H.bos(), now = Date.now();
-  for (let i=0;i<4;i++) H.qeydOnceden(state,{id:"evvel-"+i},now);
+  for (let i=0;i<29;i++) {
+    const nets = ["facebook"];
+    if (i<5) nets.push("youtube","tiktok","telegram");
+    if (i<4) nets.push("instagram");
+    H.qeydPost(state,{id:"evvel-"+i,sahib:true},now,nets);
+  }
   const netice = await Promise.all([x,diger].map(video=>H.rezerv(state,video,{env,fetch:j.f,now})));
   assert.equal(netice.filter(r=>r.ok).length,1);
   assert.equal(j.say(),1);
-  assert.equal(j.oxu().posted.length,5);
-  assert.equal(state.posted.length,5);
+  assert.equal(j.oxu().posted.length,30);
+  assert.equal(state.posted.length,30);
 });

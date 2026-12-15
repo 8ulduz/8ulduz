@@ -10,19 +10,13 @@ function metaOf(x) {
     id: String(x.id).slice(0, 80), title: x.title, text: x.text || x.title, summary: x.tesvir || x.text || "",
     xeberSon: x.xeberSon, duration: x.duration, link: x.link || "https://8ulduz.az/", sourceUrl: x.sayt || x.link || "", source: x.source || "8ulduz",
     tur: x.kino ? "kino" : "xeber", kind: x.nov === "x" ? "x" : x.nov === "hesab" ? "hesab" : x.kino ? "kino" : "kanal",
+    // lang paylaşımın dilidir. dil isə boru.cjs-də yoxlanmış orijinal danışıqdır.
+    ...(x.kino && x.dil === "az" && x.film ? { kino:true, dil:x.dil, film:x.film } : {}),
     sayt: x.sayt || "", lang: "az", own: true, createdAt: new Date().toISOString(), cover_s: 1.5, aigc: false,
     sahib: x.sahib ? 1 : 0, sahibBot: x.sahib ? 1 : 0,
   };
 }
-function hedefler(env, x) {
-  const adlar = [];
-  if (env.VIDEO_FACEBOOK !== "0") adlar.push("facebook");
-  if (env.INSTAGRAM !== "0" && env.VIDEO_INSTAGRAM !== "0") adlar.push("instagram");
-  adlar.push("youtube");
-  if (env.TIKTOK !== "0") adlar.push("tiktok");
-  if (x.sahib) adlar.push("telegram");
-  return adlar;
-}
+const { hedefler } = require("./ritm.cjs");
 const vaxtBitdi = x => Boolean(x.xeberSon && Date.now() >= x.xeberSon);
 async function fbIg(file, x, { env, fetch: f, log, qebz, yalniz, derc }) {
   const buf = fs.readFileSync(file), meta = metaOf(x), posted = [];

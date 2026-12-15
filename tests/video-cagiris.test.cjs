@@ -93,13 +93,13 @@ test("A/B nəticəsi: qol üzrə profil baxışı / 1000 əhatə və öz sayğac
   assert.match(A.setir(o), /A\/B profil baxışı \/ 1000 əhatə: çağırışlı/);
 });
 
-test("Instagram mətni: çağırış qolunda ilk sətir qısa çağırışdır (heşteqlərdən və başlıqdan əvvəl), qolsuzda yoxdur", () => {
+test("Instagram mətni hər iki qolda başlıqdan başlayır və keçidsizdir", () => {
   const x = { tur: "xeber", title: "Bakıda yeni metro stansiyası açıldı", text: "Stansiya sabah açılır.", link: "https://8ulduz.az/xeber/1/" };
   const a = SV.igText({ ...x, cagiris: true }), b = SV.igText(x);
-  assert.equal(a.split("\n")[0], AZ.paylasim.ig_cagiris);
-  assert.equal(a.split("\n")[1], x.title);
-  assert.ok(!b.includes(AZ.paylasim.ig_cagiris) && b.startsWith(x.title));
-  assert.ok(AZ.paylasim.ig_cagiris.length <= 60, "lentdə görünən hissəyə sığır");
+  assert.equal(a, b);
+  assert.deepEqual(a.split("\n\n"), [x.title, x.text, [...AZ.paylasim.etiketler, "#video"].join(" ")]);
+  assert.ok(!a.includes(AZ.paylasim.ig_cagiris));
+  assert.doesNotMatch(a, /https?:\/\/|www\.|@8ulduz/);
 });
 
 test("iş axını: PR nümunəsində çağırış həmişə var, canlıda A/B (VIDEO_CAGIRIS dəyişəni)", () => {
