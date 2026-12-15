@@ -1,5 +1,3 @@
-v2 skip: ig-18121310921591508 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18067438070555542 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17893297170476239 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +36,5 @@ v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 2/6 digər 3/4, instagram son 60 dəq 1/4 AZ 0/6 digər 2/4, youtube son 60 dəq 1/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
 v2 az: 12 namizəd (başqa 11, təhlükəsizlik 1): ig-18121310921591508 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18067438070555542 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132863889796899153 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18020201432985444 102dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 134dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 5557 ms — gələn 70, blok 4, köhnə 11, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2132884787731824641 — Eren Derdiyok Süper Liqada gözəl qol vurdu — mesaj 2635
