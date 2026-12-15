@@ -1,6 +1,12 @@
 "use strict";
 // Bir kadr sorğusu: təhlükəsizlik + süni görüntü + təsvir + başlıq. İkinci sorğu başlığı kadrla yoxlayır və xarici danışığı tərcümə edir.
-const { redmi, menaliBasliq } = require("./qayda.cjs");
+const { redmi, menaliBasliq: ilkinBasliq } = require("./qayda.cjs");
+// Ortaq hərflər türkcə mətni azərbaycanca etmir. Dil yoxlaması
+// başlığı hazırlayanda aparılır. Orijinal danışığı dəyişmirik.
+function menaliBasliq(s) {
+  if (!ilkinBasliq(s)) return false;
+  return !require("../dil-yoxla.cjs").yaziYoxla(s,{say:false}).subheli.some(x => x.nov === "turk");
+}
 const PROMPT = `Sən 8ulduz.az-ın video redaktorusan. Kadrlara bax və yalnız JSON qaytar.
 "red" yalnız bu hallarda dolu olsun, əks halda "":
 - "cilpaq" çılpaqlıq və ya cinsi səhnə
@@ -275,4 +281,4 @@ async function defaultGemini(parts, env, f, log) {
     canliKadr:true, kes:true, natamam:raw => natamam(prompt,raw), kesQebul:raw => kesQebul(prompt,raw)
   });
 }
-module.exports = { nisan:tip=>MENBE.has(tip), temizSon, sahe, kesisir, kadrXetasi, PROMPT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };
+module.exports = { menaliBasliq, nisan:tip=>MENBE.has(tip), temizSon, sahe, kesisir, kadrXetasi, PROMPT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };
