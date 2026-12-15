@@ -41,6 +41,9 @@ function xetaKodu(s = "") {
   if (/loqosu və ya yazısı/.test(s)) return "menbe";
   if (/aşağı blok|sayt nişanı/.test(s)) return "blok";
   if (/təkrar|eyni |artıq göndərilib/.test(s)) return "tekrar";
+  if (/başlıqdakı ölkə/.test(s)) return "olke";
+  if (/altyazı alınmadı/.test(s)) return "tercume";
+  if (/əsas fakt təsdiqlənmədi/.test(s)) return "fakt";
   if (/başlıq|altyazı/.test(s)) return "metn";
   if (/4 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";

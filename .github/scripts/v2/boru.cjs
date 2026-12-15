@@ -113,7 +113,7 @@ async function boru(opts = {}) {
   const hovuz = { gelen: list.length, blok: 0, kohne: 0, tekrar: 0, sahib: 0, tecili: 0, az: 0, hava: 0, dunya: 0, genis: 0, qalan: 0 };
   const kecen = [];
   const azJurnal = [];
-  const azDeq = x => { const t = Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? Math.round((now - t) / 60000) : null; };
+  const azDeq = x => { const t = x._derc ?? Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? Math.round((now - t) / 60000) : null; };
   const azYaz = (x, sebeb) => { if (Q.azHadise(x) === true) azJurnal.push(`${x.id} ${azDeq(x) == null ? "?" : azDeq(x) + "dəq"} ${sebeb}`.slice(0, 160)); };
   for (const [id, until] of Object.entries(state.baxildi || {})) if (until <= now) delete state.baxildi[id];
   for (const x of list) {
@@ -436,12 +436,30 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   } catch (e) {
     return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code === "KADR_REDD"};
   }
-  const title = sec.kino ? sec.film : secilmis || (Q.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq);
-  const cues = xarici ? yox?.altyazi || [] : [];
+  let title = sec.kino ? sec.film : secilmis || (Q.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq);
+  let cues = xarici ? yox?.altyazi || [] : [];
+  const uyusmur = () => !sec.sahib && !sec.kino && sec._az && Q.azHadise({title}) === false;
+  const basliqLazim = !sec.kino && !secilmis && (!Q.menaliBasliq(title) || uyusmur());
+  const tercumeLazim = xarici && !cues.length;
+  // Eyni montajı yenidən başlatmaq əvəzinə yalnız alınmayan mətni bir
+  // dəfə düzəlt. Rədd edilmiş başlığı ikinci dəfə təsdiqlətmə.
+  if (canli && (basliqLazim || tercumeLazim) &&
+      (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec()) > 20000))) {
+    const sor = { ...melumat, basliq:basliqLazim ? "" : title,
+      tercume:tercumeLazim, vaxtlar:tercumeLazim ? melumat.vaxtlar : "", duzelt:true };
+    try {
+      const j = await sorgu(Y.YOXLA + JSON.stringify(sor), yollar, { env, fetch:f, log, gemini:opts.gemini });
+      const netice = Y.basliqOxu(j);
+      if (netice && basliqLazim) title = Y.basliqSec("",netice,menbe,nitq);
+      if (netice && tercumeLazim) cues = netice.altyazi;
+    } catch (e) {
+      return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code === "KADR_REDD"};
+    }
+  }
   if (sec.tur === "tgfile") sec.text = "";
   if (!title || (!sec.kino && !Q.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
   if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
-  if (!sec.sahib && !sec.kino && sec._az && Q.azHadise({title}) === false)
+  if (uyusmur())
     return {ok:false,sebeb:"başlıqdakı ölkə yerli xəbərlə uyğun gəlmir"};
   const tercume = saat() - tTr;
   setir(log, "basliq", `${sec.id} — ${secilmis ? "sahib" : title === hokm.basliq || sec.kino ? "uyğun" : "düzəliş"}: ${title}`, env);
