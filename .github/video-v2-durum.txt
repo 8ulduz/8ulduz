@@ -1,10 +1,3 @@
-v2 az: 2 namizəd (başqa 2): tg-sia_az/14389 0dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-metbuat/35944 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1961 ms — gələn 48, blok 1, köhnə 4, təkrar 0, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 34 (isti 13), 4 dəq 3, rss 337
-v2 fetch: 48 namizəd (sahib 0, x 34, tg 16, ig 0, rss 337)
-v2 skip: tg-sia_az/14389 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-metbuat/35944 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 454 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 634 dəq əvvəl (hədd 180 dəq)
@@ -38,3 +31,10 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1331 ms — gələn 47, blok 1, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
 v2 fetch: tg 42/42 kanal, video 15, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 33 (isti 13), 4 dəq 1, rss 336
+v2 fetch: 46 namizəd (sahib 0, x 33, tg 15, ig 0, rss 336)
+v2 skip: tg-sia_az/14389 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 455 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 635 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 2/6, digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-sia_az/14389 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
