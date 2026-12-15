@@ -1,4 +1,3 @@
-v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
 v2 az: 7 namizəd (başqa 7): ig-18020687696972988 51dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 98dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 123dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 152dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
