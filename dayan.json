@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1797282442,
+ "yenilendi": 1797309218,
  "qv": 2,
  "bloklar": [
   {
@@ -255,21 +255,6 @@
    "postlar": [
     "https://www.facebook.com/reel/1147194344827842/",
     "https://www.facebook.com/reel/1870302200767336/"
-   ],
-   "t": 1797281569
-  },
-  {
-   "acar": "tezlik:facebook:1801140907846946",
-   "tip": "fasile",
-   "bitir": 1797285460,
-   "sebeb": "facebook: 60 dəqiqədə 6 video (hədd 5)",
-   "postlar": [
-    "https://www.facebook.com/reel/1801140907846946/",
-    "https://www.facebook.com/reel/29507945518854947/",
-    "https://www.facebook.com/reel/1214392814442447/",
-    "https://www.facebook.com/reel/1582550200365245/",
-    "https://www.facebook.com/reel/1691518409228735/",
-    "https://www.facebook.com/reel/2075952303119547/"
    ],
    "t": 1797281569
   },
@@ -806,10 +791,152 @@
     "https://www.youtube.com/shorts/9TzL2SYz4Kg"
    ],
    "t": 1797282442
+  },
+  {
+   "acar": "iz:facebook:1798592455601024:2703054023478667",
+   "tip": "iz",
+   "bitir": 1797395394,
+   "iz": {
+    "ad": [
+     "tramp",
+     "donal"
+    ],
+    "b": [
+     "tramp"
+    ],
+    "z": [
+     [
+      "donal",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 594 dəqiqə arayla (ortaq adlar: tramp); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1798592455601024/",
+    "https://www.facebook.com/reel/2703054023478667/"
+   ],
+   "t": 1797309218
+  },
+  {
+   "acar": "iz:facebook:1691518409228735:2703054023478667",
+   "tip": "iz",
+   "bitir": 1797395394,
+   "iz": {
+    "ad": [
+     "tramp",
+     "donal",
+     "vyetn"
+    ],
+    "b": [
+     "tramp"
+    ],
+    "z": [
+     [
+      "donal",
+      "tramp"
+     ],
+     [
+      "donal",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 463 dəqiqə arayla (ortaq adlar: tramp, donal); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1691518409228735/",
+    "https://www.facebook.com/reel/2703054023478667/"
+   ],
+   "t": 1797309218
+  },
+  {
+   "acar": "iz:facebook:1113000635128593:2703054023478667",
+   "tip": "iz",
+   "bitir": 1797395394,
+   "iz": {
+    "ad": [
+     "tramp",
+     "donal"
+    ],
+    "b": [
+     "tramp"
+    ],
+    "z": [
+     [
+      "donal",
+      "tramp"
+     ],
+     [
+      "donal",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 451 dəqiqə arayla (ortaq adlar: tramp, donal); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1113000635128593/",
+    "https://www.facebook.com/reel/2703054023478667/"
+   ],
+   "t": 1797309218
+  },
+  {
+   "acar": "iz:facebook:1551465403708538:2703054023478667",
+   "tip": "iz",
+   "bitir": 1797395394,
+   "iz": {
+    "ad": [
+     "tramp",
+     "donal"
+    ],
+    "b": [
+     "tramp"
+    ],
+    "z": [
+     [
+      "donal",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 449 dəqiqə arayla (ortaq adlar: tramp); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1551465403708538/",
+    "https://www.facebook.com/reel/2703054023478667/"
+   ],
+   "t": 1797309218
+  },
+  {
+   "acar": "iz:facebook:2593869404357494:2703054023478667",
+   "tip": "iz",
+   "bitir": 1797395394,
+   "iz": {
+    "ad": [
+     "tramp",
+     "donal"
+    ],
+    "b": [
+     "tramp"
+    ],
+    "z": [
+     [
+      "donal",
+      "tramp"
+     ],
+     [
+      "donal",
+      "tramp"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 446 dəqiqə arayla (ortaq adlar: tramp, donal); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/2593869404357494/",
+    "https://www.facebook.com/reel/2703054023478667/"
+   ],
+   "t": 1797309218
   }
  ],
  "gorulen": {
-  "iz:facebook:1470250006171917_122118332349542134:1470250006171917_122118545925542134": 1797026325,
   "iz:facebook:1174939324976423:2378132242590697": 1797063562,
   "tezlik:facebook:1474922990813283": 1797073514,
   "tezlik:instagram:18114596432626572": 1797073514,
@@ -851,6 +978,11 @@
   "iz:youtube:fJlBnV_LT9I:9TzL2SYz4Kg": 1797282442,
   "iz:youtube:faSwwB13p9I:9TzL2SYz4Kg": 1797282442,
   "iz:youtube:4-DuFljjJFY:9TzL2SYz4Kg": 1797282442,
-  "iz:youtube:81_ffFosaNQ:9TzL2SYz4Kg": 1797282442
+  "iz:youtube:81_ffFosaNQ:9TzL2SYz4Kg": 1797282442,
+  "iz:facebook:1798592455601024:2703054023478667": 1797309218,
+  "iz:facebook:1691518409228735:2703054023478667": 1797309218,
+  "iz:facebook:1113000635128593:2703054023478667": 1797309218,
+  "iz:facebook:1551465403708538:2703054023478667": 1797309218,
+  "iz:facebook:2593869404357494:2703054023478667": 1797309218
  }
 }
