@@ -1,24 +1,3 @@
-v2 skip: ig-18136274635828033 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18661228918051315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18138182521832025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 1/6, digər 1/4
-v2 az: 13 namizəd (eyni 1, başqa 12): tg-apa_az/132169 1dəq eyni hadisə 13 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | ig-18127054858948103 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084676595729328 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119560895152762 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18136274635828033 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661228918051315 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 45dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 106dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5014 ms — gələn 92, blok 3, köhnə 13, təkrar 1, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 36, ig 13/15 hesab, video 26 (publika.az_ 400 110 Invalid user id), ig ünvansız 15, x 50 (isti 13), 4 dəq 1, rss 746
-v2 fetch: 92 namizəd (sahib 1, x 50, tg 36, ig 26, rss 746)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-apa_az/132169 — eyni hadisə 13 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana»)
-v2 skip: ig-18136978123793572 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18084676595729328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18119560895152762 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +17,24 @@ v2 az: 13 namizəd (eyni 1, başqa 12): tg-apa_az/132169 1dəq eyni hadisə 13 d
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 3329 ms — gələn 92, blok 3, köhnə 13, təkrar 1, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 36, ig 13/15 hesab, video 26 (publika.az_ 400 110 Invalid user id), ig ünvansız 15, x 50 (isti 13), 4 dəq 1, rss 746
+v2 fetch: 92 namizəd (sahib 1, x 50, tg 36, ig 26, rss 746)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-apa_az/132169 — eyni hadisə 13 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana»)
+v2 skip: ig-18136978123793572 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18084676595729328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18119560895152762 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18136274635828033 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18661228918051315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18138182521832025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 13 namizəd (eyni 1, başqa 12): tg-apa_az/132169 1dəq eyni hadisə 13 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | ig-18127054858948103 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084676595729328 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119560895152762 13dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18136274635828033 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661228918051315 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 106dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
