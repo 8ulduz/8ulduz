@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 77, ig 11/15 hesab, video 32, sorğu 0, ig ünvansız 12, x 18 (isti 13), 4 dəq 1, rss 579
 v2 fetch: 61 namizəd (sahib 0, x 18, tg 77, ig 32, rss 579)
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin 
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 2/6 digər 3/4, instagram son 60 dəq 2/4 AZ 0/6 digər 2/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
 v2 az: 11 namizəd (başqa 11): ig-17921722779263797 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18067438070555542 8dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17959931799295334 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 102dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 159dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
