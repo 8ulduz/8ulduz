@@ -1,23 +1,4 @@
-v2 skip: 2132862509187031398 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-18020201432985444 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
-v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132837467271332083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 35 AZ 2/6 digər 2/4, instagram son 60 dəq 1/4 AZ 0/6 digər 1/4, youtube son 60 dəq 1/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
-v2 az: 14 namizəd (başqa 11, təhlükəsizlik 3): ig-17949568707090515 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 35dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17959931799295334 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 53dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2132864615008669891 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18145588330715695 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132863889796899153 61dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2132862509187031398 66dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18020201432985444 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3813 ms — gələn 99, blok 7, köhnə 11, təkrar 0, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber cəhd 2
-v2 tesdiq: 2132875900748218488 — Donald Trump: Heç kim İranın nüvə silahına sahib olmasını istəyə bilməz — mesaj 2633
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 79, ig 11/15 hesab, video 30, sorğu 15, ig ünvansız 12, x 9 (isti 13), 4 dəq 2, rss 564
-v2 fetch: 49 namizəd (sahib 0, x 9, tg 79, ig 30, rss 564)
+v2 fetch: 49 namizəd (sahib 0, x 9, tg 74, ig 30, rss 562)
 v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17893297170476239 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -31,10 +12,29 @@ v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132837467271332083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 35 AZ 2/6 digər 2/4, instagram son 60 dəq 1/4 AZ 0/6 digər 1/4, youtube son 60 dəq 1/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
-v2 az: 10 namizəd (başqa 10): ig-17949568707090515 33dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 39dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17959931799295334 44dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 75dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 87dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 100dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 106dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 145dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 3/4, instagram son 60 dəq 2/4 AZ 0/6 digər 2/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
+v2 az: 10 namizəd (başqa 10): ig-17949568707090515 36dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17959931799295334 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 78dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 147dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5171 ms — gələn 49, blok 3, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber cəhd 1
+v2 secim: 4973 ms — gələn 49, blok 3, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 post: youtube — 37l55KXoNlQ
+v2 fetch: tg 42/42 kanal, video 74, ig 11/15 hesab, video 30, sorğu 0, ig ünvansız 12, x 9 (isti 13), 4 dəq 0, rss 557
+v2 fetch: 49 namizəd (sahib 0, x 9, tg 74, ig 30, rss 557)
+v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17893297170476239 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-17959931799295334 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18114094487243158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18020201432985444 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132837467271332083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 3/4, instagram son 60 dəq 2/4 AZ 0/6 digər 2/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
+v2 az: 10 namizəd (başqa 10): ig-17949568707090515 36dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 42dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17959931799295334 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 78dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4901 ms — gələn 49, blok 3, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 74, ig 11/15 hesab, video 30, sorğu 0, ig ünvansız 12, x 9 (isti 13), 4 dəq 0, rss 557
