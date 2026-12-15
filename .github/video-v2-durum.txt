@@ -1,4 +1,3 @@
-v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18084676595729328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18119560895152762 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18136274635828033 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 1/6, digər 1/4
 v2 az: 13 namizəd (başqa 13): tg-apa_az/132169 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084676595729328 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119560895152762 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18136274635828033 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661228918051315 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 119dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
