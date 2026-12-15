@@ -1,18 +1,3 @@
-v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 14, sorğu 0, ig ünvansız 3, x 46 (isti 13), 4 dəq 2, rss 248
-v2 fetch: 67 namizəd (sahib 4, x 46, tg 10, ig 14, rss 248)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203652 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 218 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): tg-oxuaze/203652 472dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132968614273704098 53dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 595 ms — gələn 67, blok 3, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 42/42, müddət 484 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 14, sorğu 0, ig ünvansız 3, x 46 (isti 13), 4 dəq 2, rss 249
 v2 fetch: 67 namizəd (sahib 4, x 46, tg 10, ig 14, rss 249)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-oxuaze/203652 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +23,18 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): tg-oxuaze/203652 472dəq 4 də
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 544 ms — gələn 67, blok 3, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: 2132964890382049328 — İvana Sert Haluk Bilginer'in açıqlamasına "Türk Sineması" deyərək reaksiya verdi — mesaj 2685
+v2 fetch: TG axtarışı 30003 ms, cavab 42/42, müddət 454 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 14, sorğu 1, ig ünvansız 3, x 46 (isti 13), 4 dəq 2, rss 247
+v2 fetch: 67 namizəd (sahib 4, x 46, tg 10, ig 14, rss 247)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-oxuaze/203652 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
+v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 218 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): tg-oxuaze/203652 472dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132968614273704098 54dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 932 ms — gələn 67, blok 3, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
