@@ -1,40 +1,40 @@
-v2 secim: 1993 ms — gələn 84, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 55 (isti 13), 4 dəq 0, rss 860
-v2 fetch: 84 namizəd (sahib 1, x 55, tg 35, ig 0, rss 860)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 199 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 400 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 402 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
+v2 az: 5 namizəd (başqa 5): ig-18084577106394259 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 89dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 97dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1977 ms — gələn 84, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 5681 ms — gələn 94, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 83, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 55 (isti 13), 4 dəq 0, rss 860
-v2 fetch: 84 namizəd (sahib 1, x 55, tg 35, ig 0, rss 860)
+v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 14 (publika.az_ 400 110 Invalid user id), ig ünvansız 9, x 54 (isti 13), 4 dəq 1, rss 859
+v2 fetch: 94 namizəd (sahib 1, x 54, tg 34, ig 14, rss 859)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 199 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 400 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 402 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
+v2 az: 5 namizəd (başqa 5): ig-18084577106394259 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 97dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2289 ms — gələn 84, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2968 ms — gələn 94, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 83, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 54 (isti 13), 4 dəq 0, rss 860
-v2 fetch: 83 namizəd (sahib 1, x 54, tg 35, ig 0, rss 860)
+v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 14 (publika.az_ 400 110 Invalid user id), ig ünvansız 9, x 54 (isti 13), 4 dəq 1, rss 859
+v2 fetch: 94 namizəd (sahib 1, x 54, tg 34, ig 14, rss 859)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 199 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 401 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 402 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
+v2 az: 5 namizəd (başqa 5): ig-18084577106394259 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 97dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2413 ms — gələn 83, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 54 (isti 13), 4 dəq 0, rss 860
-v2 fetch: 83 namizəd (sahib 1, x 54, tg 35, ig 0, rss 860)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 199 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 401 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3257 ms — gələn 94, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 83, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-xqazeti/42366 — Aİ-nin xarici siyasət rəhbəri İsrailin yeni hökumətinin niyyətini alqışlayıb — mesaj 2613
