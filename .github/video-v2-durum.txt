@@ -1,32 +1,6 @@
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 3 (publika.az_ 400 110 Invalid user id), ig ünvansız 6, x 24 (isti 13), 4 dəq 0, rss 95
-v2 fetch: 30 namizəd (sahib 0, x 24, tg 4, ig 3, rss 95)
-v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
-v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 486 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 2 namizəd (başqa 2): ig-18122048188806934 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 135dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1171 ms — gələn 30, blok 3, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 3 (publika.az_ 400 110 Invalid user id), ig ünvansız 6, x 24 (isti 13), 4 dəq 0, rss 95
-v2 fetch: 30 namizəd (sahib 0, x 24, tg 4, ig 3, rss 95)
-v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
-v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 487 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 2 namizəd (başqa 2): ig-18122048188806934 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 135dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2150 ms — gələn 30, blok 3, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 3 (publika.az_ 400 110 Invalid user id), ig ünvansız 6, x 24 (isti 13), 4 dəq 0, rss 94
-v2 fetch: 30 namizəd (sahib 0, x 24, tg 4, ig 3, rss 94)
+v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 3 (sorğu həddi, paylaşım qorunur), ig ünvansız 6, x 24 (isti 13), 4 dəq 0, rss 92
+v2 fetch: 30 namizəd (sahib 0, x 24, tg 4, ig 3, rss 92)
 v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
@@ -36,5 +10,31 @@ v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 2 namizəd (başqa 2): ig-18122048188806934 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 136dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1032 ms — gələn 30, blok 3, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132661793415905783 — Polislər qanunsuz miqrantı saxladıqdan sonra onunla birgə mahnı oxuyublar — sahibə getmədi
+v2 secim: 1242 ms — gələn 30, blok 3, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 3 (sorğu həddi, paylaşım qorunur), ig ünvansız 6, x 24 (isti 13), 4 dəq 0, rss 92
+v2 fetch: 30 namizəd (sahib 0, x 24, tg 4, ig 3, rss 92)
+v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
+v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 487 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 2 namizəd (başqa 2): ig-18122048188806934 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 136dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1258 ms — gələn 30, blok 3, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 3 (sorğu həddi, paylaşım qorunur), ig ünvansız 6, x 24 (isti 13), 4 dəq 0, rss 92
+v2 fetch: 30 namizəd (sahib 0, x 24, tg 4, ig 3, rss 92)
+v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
+v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 488 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 2 namizəd (başqa 2): ig-18122048188806934 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 136dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1023 ms — gələn 30, blok 3, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2132655632180183289 — Dirək üzərində rəqs etmək istəyən şəxsin yıxılması gülməli anlara səbəb olur — mesaj 2603
