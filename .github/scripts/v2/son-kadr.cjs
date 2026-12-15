@@ -90,7 +90,8 @@ async function yoxla(file, { env, log, f, opts, menbe }) {
       if (emr?.saheler?.temiz === true && Array.isArray(emr.saheler.ortuk) && !emr.saheler.ortuk.length &&
           emr.basliq && menbe.sec.title === emr.basliq && MD.hash(menbe.file) === emr.sha256) return "";
     }
-  } catch { /* cavab təsdiqlənmədi */ }
+    if (cavab != null) return "Kadr cavabı natamamdır";
+  } catch (e) { return Y.kadrXetasi(e); }
   return "mənbə örtüyü yoxlanmadı";
 }
 module.exports = { yoxla, blokVar, bloklarVar };

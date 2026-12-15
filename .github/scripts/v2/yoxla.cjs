@@ -126,7 +126,7 @@ async function sorgu(prompt, yollar, { env = process.env, fetch: f = globalThis.
   const parts = [...kadrHissesi(yollar), { text: prompt }];
   const fn = gemini || defaultGemini;
   const raw = await fn(parts, env, f, log);
-  if (raw != null && natamam(prompt,raw)) throw Error("Kadr cavabı natamamdır");
+  if (raw != null && natamam(prompt,raw)) throw Object.assign(Error("Kadr cavabı natamamdır"),{code:"KADR_NATAMAM"});
   return jsonOxu(raw);
 }
 // Demon GEMINI_TEZ=1 qoyur (25 s). Kadr sorğusu şəkillidir və bu həddə cavab gəlmir («cavab oxunmadı»), video paylaşılmır.
@@ -139,12 +139,12 @@ function natamam(prompt, raw) {
   const j = jsonOxu(raw);
   if (!j) {
     if (/"red"\s*:\s*"[^"\s]|"yad"\s*:\s*true|"blok"\s*:\s*false|"uygun"\s*:\s*false|"eded"\s*:\s*true/i.test(raw))
-      throw Error("Kadr cavabında rədd var");
+      throw Object.assign(Error("Kadr cavabında rədd var"),{code:"KADR_REDD"});
     return true;
   }
   if (prompt === ORTUK_YOXLA) return !Object.hasOwn(j,"yad") && !Object.hasOwn(j,"blok");
   if (prompt.startsWith(PROMPT)) {
-    if (Object.hasOwn(j,"red") && typeof j.red !== "string") throw Error("Rədd kodu yararsızdır");
+    if (Object.hasOwn(j,"red") && typeof j.red !== "string") throw Object.assign(Error("Rədd kodu yararsızdır"),{code:"KADR_NATAMAM"});
     return !Object.hasOwn(j,"red");
   }
   return prompt.startsWith(YOXLA) && !Object.hasOwn(j,"uygun") && j.eded !== true;
@@ -165,13 +165,26 @@ function kesQebul(prompt, raw) {
   }
   return true;
 }
+// HTTP 200 təkbaşına cavabın hökmünü bildirmir. Yalnız sabit
+// səbəb saxla, modelin mətnini və ya açarı jurnala ötürmə.
+function kadrXetasi(e) {
+  if (e?.code === "KADR_REDD") return "Kadr rəddi";
+  if (e?.code === "KADR_NATAMAM") return "Kadr cavabı natamamdır";
+  if (e?.name === "TimeoutError" || e?.name === "AbortError" || e?.code === "ETIMEDOUT")
+    return "Kadr xidməti cavab vermədi";
+  return "Kadr emalı alınmadı";
+}
+const SON_SXEM = { type:"OBJECT", required:["yad","blok"], properties:{
+  yad:{type:"BOOLEAN"}, blok:{type:"BOOLEAN"}, sebeb:{type:"STRING"}
+}};
 async function defaultGemini(parts, env, f, log) {
   const key = env.GEMINI_API_KEY;
   if (!key) return null;
   const VS = require("../video-ssenari.cjs");
   const prompt = parts.at(-1)?.text || "";
   return VS.gemini(parts, key, f, log, yoxlaMuhit(env), {
+    kadrSchema:prompt === ORTUK_YOXLA ? SON_SXEM : undefined,
     canliKadr:true, kes:true, natamam:raw => natamam(prompt,raw), kesQebul:raw => kesQebul(prompt,raw)
   });
 }
-module.exports = { PROMPT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };
+module.exports = { kadrXetasi, PROMPT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };

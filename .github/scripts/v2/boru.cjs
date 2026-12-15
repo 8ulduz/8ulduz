@@ -291,7 +291,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const muqayise = sec.evvelkiBasliq ? "\nƏvvəlki xəbərin başlığı (yalnız müqayisə üçün): " + JSON.stringify(sec.evvelkiBasliq) : "";
   const yoxlaBir = async () => {
     try { return Y.tehlukesizlikOxu(await sorgu(`${Y.PROMPT}${sec.text || sec.title || ""}${muqayise}`, yollar, { env, fetch: f, log, gemini: opts.gemini })); }
-    catch (e) { return { ok: false, sebeb: e.message }; }
+    catch (e) { return { ok: false, sebeb: Y.kadrXetasi(e) }; }
   };
   opts.merhele?.("yoxlama");
   let hokm = await yoxlaBir();
@@ -299,7 +299,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     setir(log, "yoxla", `${sec.id} — xidmət cavab vermədi, bir də`, env);
     hokm = await yoxlaBir();
   }
-  if (!hokm?.ok) return { ok: false, sebeb: `yoxlama xidməti cavab vermədi (${hokm?.sebeb || "?"})` };
+  if (!hokm?.ok) {
+    const sebeb = hokm?.sebeb || "";
+    if (sebeb.startsWith("Kadr ")) return {ok:false,sebeb,qati:sebeb === "Kadr rəddi"};
+    return {ok:false,sebeb:sebeb === "cavab oxunmadı" ? "yoxlama xidməti cavab vermədi" : "Kadr cavabı natamamdır"};
+  }
   if (!sec.sahib && hokm.goruntu === "kart") return { ok: false, sebeb: "real görüntü deyil: kart, şəkil, slayd və ya stok" };
   if (!sec.sahib && (opts.hereket || MD.hereketYoxdur)(yollar)) return { ok: false, sebeb: "hərəkət yoxdur, şəkil və ya kart" };
   const istisna = VE.istisnaVar(sec, env) || (icaze && Sahib.redaksiya(hokm.red));
@@ -365,17 +369,22 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const melumat = { basliq:hokm.basliq, menbe, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
   let yox = null;
   const secilmis = emr?.basliq;
-  // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
-  // Xarici nitq varsa tərcüməni yenə al.
-  if (xarici || (!secilmis && !sec.kino)) try {
-    opts.merhele?.("basliq");
-    yox = Y.basliqOxu(await sorgu(Y.YOXLA + JSON.stringify(melumat), yollar, { env, fetch: f, log, gemini: opts.gemini }));
-  } catch { yox = null; }
   const eser = sec.sahib && hokm.kino && Q.kinoBasliq(hokm.film);
   // Qısa əsər adında Azərbaycan hərfi olmaya bilər. Sahibin öz
   // təsdiqli səhnəsi redaksiyanın iki yerindən istifadə etmir.
   if (eser && !secilmis && require("../video-kino.cjs").dilHokmu(danisiq).dil === "az") {
     sec.kino = true; sec.film = eser; sec.dil = "az";
+  }
+  // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
+  // Xarici nitq varsa tərcüməni yenə al.
+  if (xarici || (!secilmis && !sec.kino)) try {
+    opts.merhele?.("basliq");
+    const j = await sorgu(Y.YOXLA + JSON.stringify(melumat), yollar, { env, fetch: f, log, gemini: opts.gemini });
+    if (j == null) return {ok:false,sebeb:"başlıq xidməti cavab vermədi"};
+    yox = Y.basliqOxu(j);
+    if (!yox) return {ok:false,sebeb:"Kadr cavabı natamamdır"};
+  } catch (e) {
+    return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code === "KADR_REDD"};
   }
   const title = sec.kino ? sec.film : secilmis || (Q.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq);
   const cues = xarici ? yox?.altyazi || [] : [];
@@ -406,7 +415,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     opts.merhele?.("son-kadr");
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
       menbe:emr && !subs && !trim && !hokm.ortuk.length ? {sec,file:is} : null});
-    if (sebeb) return {ok:false,sebeb};
+    if (sebeb) return {ok:false,sebeb,qati:sebeb === "Kadr rəddi"};
     sec.ortukYoxlanib = true;
     sec.blokYoxlanib = true;
   }
