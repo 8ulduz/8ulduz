@@ -1,22 +1,4 @@
 v2 fetch: sahib növbəsi 44
-v2 fetch: tg 42/42 kanal, video 61, ig 11/15 hesab, video 29, sorğu 0, ig ünvansız 11, x 61 (isti 13), 4 dəq 1, rss 544
-v2 fetch: 94 namizəd (sahib 0, x 61, tg 61, ig 29, rss 544)
-v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
-v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132865794241425807 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
-v2 az: 8 namizəd (başqa 7, təhlükəsizlik 1): ig-18020687696972988 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 64dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 129dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 130dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 159dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 178dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5795 ms — gələn 94, blok 4, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 44
 v2 fetch: tg 42/42 kanal, video 61, ig 11/15 hesab, video 30, sorğu 1, ig ünvansız 11, x 61 (isti 13), 4 dəq 2, rss 541
 v2 fetch: 95 namizəd (sahib 0, x 61, tg 61, ig 30, rss 541)
 v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
@@ -38,3 +20,21 @@ v2 montaj: xeber cəhd 1
 v2 post: instagram — https://www.instagram.com/reel/Dg-nsTzNfyR/
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 fetch: sahib növbəsi 45
+v2 fetch: tg 33/42 kanal, video 49, ig 11/15 hesab, video 29, sorğu 15, ig ünvansız 11, x 14 (isti 13), 4 dəq 1, rss 539
+v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
+v2 fetch: 44 namizəd (sahib 1, x 14, tg 49, ig 29, rss 539)
+v2 skip: ig-18118229053871833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18610979218069524 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18506965357096613 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106158530400895 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
+v2 skip: ig-18203881549382290 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
+v2 az: 11 namizəd (keçdi 1, başqa 10): ig-17984047344138286 1dəq keçdi | ig-18118229053871833 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 65dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 75dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 170dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
