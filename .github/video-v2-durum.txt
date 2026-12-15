@@ -1,9 +1,3 @@
-v2 skip: ig-18082571774772057 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18350544106254315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18119163119017795 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18047959454651100 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18363472519173786 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132723062470553862 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-18137034376684513 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
 v2 az: 11 namizəd (başqa 10, təhlükəsizlik 1): ig-18005658402041166 32dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 35dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 40dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18118491640864589 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18082571774772057 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 113dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18047959454651100 118dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18363472519173786 131dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132723062470553862 149dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18137034376684513 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +32,9 @@ v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 150dəq təhlükəsi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1388 ms — gələn 78, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 76, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 44, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 44 (isti 13), 4 dəq 0, rss 886
+v2 fetch: 78 namizəd (sahib 1, x 44, tg 44, ig 0, rss 886)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: 2132723062470553862 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 150dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
