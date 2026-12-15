@@ -1,40 +1,40 @@
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 2, rss 335
-v2 fetch: 46 namizəd (sahib 0, x 32, tg 16, ig 0, rss 335)
-v2 skip: tg-sia_az/14392 — eyni video 1 dəq əvvəl
-v2 skip: tg-sia_az/14391 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 458 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 638 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 640 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 3/6, digər 0/4
-v2 az: 2 namizəd (eyni 1, başqa 1): tg-sia_az/14392 2dəq eyni video 1 dəq əvvəl | tg-sia_az/14391 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-bakupost/28500 0dəq keçdi | tg-sia_az/14392 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1852 ms — gələn 46, blok 1, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1877 ms — gələn 47, blok 1, köhnə 3, təkrar 0, sahib 0, təcili 1, az 0, dünya 42, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 2, rss 335
-v2 fetch: 46 namizəd (sahib 0, x 32, tg 16, ig 0, rss 335)
-v2 skip: tg-sia_az/14392 — eyni video 1 dəq əvvəl
-v2 skip: tg-sia_az/14391 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 458 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 638 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 3, rss 335
+v2 fetch: 47 namizəd (sahib 0, x 32, tg 17, ig 0, rss 335)
+v2 skip: tg-sia_az/14392 — yükləməyə vaxt qalmayıb
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 459 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 640 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 3/6, digər 0/4
-v2 az: 2 namizəd (eyni 1, başqa 1): tg-sia_az/14392 2dəq eyni video 1 dəq əvvəl | tg-sia_az/14391 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-bakupost/28500 0dəq keçdi | tg-sia_az/14392 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1235 ms — gələn 46, blok 1, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1483 ms — gələn 47, blok 1, köhnə 3, təkrar 0, sahib 0, təcili 1, az 0, dünya 42, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 16, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 2, rss 335
-v2 fetch: 46 namizəd (sahib 0, x 32, tg 16, ig 0, rss 335)
-v2 skip: tg-sia_az/14392 — eyni video 2 dəq əvvəl
-v2 skip: tg-sia_az/14391 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 458 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 638 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 3, rss 334
+v2 fetch: 47 namizəd (sahib 0, x 32, tg 18, ig 0, rss 334)
+v2 skip: tg-sia_az/14392 — yükləməyə vaxt qalmayıb
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 460 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 640 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 3/6, digər 0/4
-v2 az: 2 namizəd (eyni 1, başqa 1): tg-sia_az/14392 2dəq eyni video 2 dəq əvvəl | tg-sia_az/14391 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-bakupost/28500 0dəq keçdi | tg-sia_az/14392 4dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2649 ms — gələn 46, blok 1, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/Dg9UJGLvSm5/
-v2 post: tg-sia_az/14392 — ABŞ Prezidenti Donald Tramp Azərbaycandan xoşu gəldiyini bildirib — facebook, instagram, youtube
-v2 merhele: tg-sia_az/14392 — aşkar 5 s, endirmə 1 s, tərcümə 8 s, montaj 3 s, yükləmə 103 s, cəmi 134 s
-v2 gecikme: tg-sia_az/14392 — ABŞ Prezidenti Donald Tramp Azərbaycandan xoşu gəldiyini bildirib — aşkar 5 s, endirmə 1 s, tərcümə 8 s, montaj 3 s, yükləmə 103 s, cəmi 134 s, təzə facebook=https://www.facebook.com/reel/2166084910690858 instagram=https://www.instagram.com/reel/Dg9UJGLvSm5/ youtube=https://youtu.be/lVocJQlY6Vw
+v2 secim: 1633 ms — gələn 47, blok 1, köhnə 3, təkrar 0, sahib 0, təcili 1, az 0, dünya 42, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 3, rss 334
+v2 fetch: 47 namizəd (sahib 0, x 32, tg 18, ig 0, rss 334)
+v2 skip: tg-sia_az/14392 — yükləməyə vaxt qalmayıb
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 460 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 640 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 3/6, digər 0/4
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-bakupost/28500 1dəq keçdi | tg-sia_az/14392 4dəq yükləməyə vaxt qalmayıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1445 ms — gələn 47, blok 1, köhnə 3, təkrar 0, sahib 0, təcili 1, az 0, dünya 42, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: youtube — cLfBuHRLQAk
