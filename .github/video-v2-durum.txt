@@ -1,4 +1,3 @@
-v2 az: 5 namizəd (başqa 5): ig-18084577106394259 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 124dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2779 ms — gələn 96, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
@@ -38,3 +37,4 @@ v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 2/4
 v2 az: 5 namizəd (başqa 5): ig-18084577106394259 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 124dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
