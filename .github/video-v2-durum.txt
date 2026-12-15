@@ -1,40 +1,40 @@
-v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5173 ms — gələn 75, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1874 ms — gələn 72, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 32, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 1, rss 794
-v2 fetch: 74 namizəd (sahib 1, x 49, tg 32, ig 0, rss 794)
+v2 fetch: tg 42/42 kanal, video 31, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 0, rss 786
+v2 fetch: 73 namizəd (sahib 1, x 49, tg 31, ig 0, rss 786)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2485 ms — gələn 74, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2358 ms — gələn 73, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 32, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 1, rss 793
-v2 fetch: 74 namizəd (sahib 1, x 49, tg 32, ig 0, rss 793)
+v2 fetch: tg 42/42 kanal, video 31, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 0, rss 782
+v2 fetch: 73 namizəd (sahib 1, x 49, tg 31, ig 0, rss 782)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2093 ms — gələn 74, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2931 ms — gələn 73, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 31, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 48 (isti 13), 4 dəq 1, rss 792
-v2 fetch: 72 namizəd (sahib 1, x 48, tg 31, ig 0, rss 792)
+v2 fetch: tg 42/42 kanal, video 31, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 0, rss 782
+v2 fetch: 73 namizəd (sahib 1, x 49, tg 31, ig 0, rss 782)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2541 ms — gələn 72, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2349 ms — gələn 73, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 31, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 48 (isti 13), 4 dəq 0, rss 790
-v2 fetch: 72 namizəd (sahib 1, x 48, tg 31, ig 0, rss 790)
+v2 fetch: tg 42/42 kanal, video 31, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 0, rss 782
+v2 fetch: 73 namizəd (sahib 1, x 49, tg 31, ig 0, rss 782)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28530 — köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2765 ms — gələn 73, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-fanat_az/32137 — Neymar iki keçiyə Messi və Ronaldunun adını verdi — mesaj 2619
