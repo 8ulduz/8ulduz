@@ -656,17 +656,22 @@ function roadKind(title) {
   if (ROAD_FALLBACK.test(t)) return { icon: "🚦", kind: "yol" };
   return null;
 }
+// Ana səhifə, tıxac nişanı və xəritə eyni başlığı yoxlayır. Keşdə yalnız
+// təsnifat qalır. Başlıq dəyişəndə yenilənir, xəbər silinəndə özü boşalır.
+const ROAD_KIND = new WeakMap();
 function roadItems(list) {
   return (list || []).filter(a => (a.lang ?? "az") === (S.lang || "az")).flatMap(a => {
-    const k = roadKind(a.title);
+    let hit = ROAD_KIND.get(a);
+    if (!hit || hit[0] !== a.title) ROAD_KIND.set(a, hit = [a.title, roadKind(a.title)]);
+    const k = hit[1];
     return k ? [{ ...a, icon: k.icon, kind: k.kind }] : [];
-  }).sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+  }).sort((a, b) => atOf(b) - atOf(a));
 }
 function localRoadItems(list) {
   const local = /bakı|bakinin|bakının|abşeron|abseron|sumqayıt|sumqayit|hey[dər]+ əliyev prospekt|hava limanı yolu/iu;
   const unrelated = /qatar|dəmir yolu|helikopter|təyyarə|başsağlığı|təbrik/iu;
   return roadItems(list).filter(a => {
-    const age = Date.now() - new Date(a.publishedAt).getTime();
+    const age = Date.now() - atOf(a);
     const t = lc(a.title);
     return age >= 0 && age < 2 * HOUR && local.test(t) && !unrelated.test(t);
   });
@@ -687,12 +692,12 @@ function bakuRush(date = new Date()) {
 }
 function roadFresh(a) {
   if (a.kind !== "qeza" && a.kind !== "bagli") return false;
-  const t = new Date(a.publishedAt).getTime();
+  const t = atOf(a);
   if (Number.isNaN(t)) return false;
   const age = Date.now() - t;
   return age >= -5 * 60e3 && age < HOUR;
 }
-function roadHot(list) { return bakuRush() || roadItems(list.filter(a => Date.now() - new Date(a.publishedAt) < HOUR)).some(roadFresh); }
+function roadHot(list) { return bakuRush() || roadItems(list.filter(a => Date.now() - atOf(a) < HOUR)).some(roadFresh); }
 // Tam lent gələnədək (açılış, yeniləmə: ilk ekranın faylında yol xəbərləri yoxdur) nöqtə sönüb ~1,5 s sonra yenidən yanırdı (sahib 2026-11-13, video):
 // son vəziyyət yaddaşdan, ən çoxu bir saat (yol xəbərinin öz ömrü).
 const TIX_KEY = "8ulduz-tix";
@@ -1665,6 +1670,7 @@ function fitNav() {
 }
 
 function renderTicker() {
+  if (route().name === "traffic") return; // .r-tix zolağı gizlədir, səhifədən çıxanda render() yeniləyir
   const latest = byDate((S.data?.articles ?? []).filter(a => (a.lang ?? "az") === (S.lang || "az")));
   const breaking = latest.filter(isFresh), lang = S.lang || "az";
   let list = (breaking.length ? breaking : latest).slice(0, 12), fresh = breaking.length;

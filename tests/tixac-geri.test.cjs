@@ -73,6 +73,22 @@ test("tıxac → geri: the Tıxac page filters the feed for road news once per f
   assert.equal(fresh, 1, "yeni lent bir dəfə süzülür");
 });
 
+test("Yol xəbəri eyni başlıq üçün bir dəfə yoxlanır, dil, tarix və başlıq dəyişəndə nəticə yenilənir", () => {
+  const ctx = app();
+  run(ctx, `S.lang="az"; let calls=0; const kind=roadKind;
+    roadKind = t => { calls++; return kind(t); };
+    const a = {title:"Bakıda tıxac", publishedAt:"2026-12-15T08:00:00Z"};
+    const b = {title:"Yeni kitab", publishedAt:"2026-12-15T07:00:00Z"};
+    roadItems([a,b]); roadItems([b,a])`);
+  assert.equal(run(ctx, "calls"), 2);
+  assert.equal(run(ctx, 'S.lang="ru"; roadItems([a,b]).length'), 0);
+  assert.equal(run(ctx, 'S.lang="az"; b.title="Bakıda metro"; roadItems([b,a])[0].kind'), "tixac");
+  assert.equal(run(ctx, 'b.publishedAt="2026-12-15T09:00:00Z"; roadItems([a,b])[0].kind'), "metro");
+  assert.equal(run(ctx, "calls"), 3);
+  assert.equal(run(ctx, 'a.title="Yeni kitab"; roadItems([a]).length'), 0);
+  assert.equal(run(ctx, "calls"), 4);
+});
+
 test("tıxac → geri: the Waze map has no button but loads after the page is painted, in idle time, into a same-size frame", async () => {
   const mod = await import(url.pathToFileURL(path.join(root, "assets/tixac-sehife.js")).href);
   const ctx = app(), h = run(ctx, "tixHelpers")();
