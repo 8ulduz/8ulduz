@@ -1,4 +1,3 @@
-v2 fetch: 73 namizəd (sahib 1, x 34, tg 48, ig 0, rss 863)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 290 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 0/4
@@ -38,3 +37,4 @@ v2 fetch: 86 namizəd (sahib 1, x 47, tg 48, ig 0, rss 863)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 291 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 0/4
+v2 az: 0 namizəd
