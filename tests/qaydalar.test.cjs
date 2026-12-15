@@ -13,6 +13,8 @@ test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.TEZE_MAX_SAN, 4 * 60);
   assert.equal(Q.AZ_KVOTA_DEQ, 4);
   assert.equal(Q.SAHIB_TEZE_DEQ, 120);
+  assert.equal(Q.HEDD.facebook, 30);
+  assert.equal(Q.HEDD.instagram, 4);
   assert.equal(Q.TEZE_PAY, 0.6);
   assert.equal(Q.AZ_ONLUQ, 10);
   assert.equal(Q.AZ_SAY, 6);
@@ -35,6 +37,7 @@ test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
     const t = oxu(f);
     assert.match(t, /1–4 dəqiqə/);
     assert.match(t, /60%/);
+    assert.match(t, /Instagram-da saatda 3–4, Facebook-da gündə 30 video/);
     assert.match(t, /10 saniyə/);
     assert.match(t, /45 dəqiqə/);
     assert.match(t, /gündə 2/);

@@ -13,7 +13,7 @@ function temp(t) {
   fs.writeFileSync(file, Buffer.from("0000ftypvideo-8ulduz.az"));
   return { dir, file };
 }
-test("hər hesabda son 60 dəqiqə, dolu yerlər və yenidən başlama", async () => {
+test("Facebook-da son 24 saat, digər hesablarda son 60 dəqiqə və yenidən başlama", async () => {
   const state = H.bos(), now = Date.now();
   for (let i=0; i<30; i++) {
     const nets = ["facebook"];
@@ -24,7 +24,9 @@ test("hər hesabda son 60 dəqiqə, dolu yerlər və yenidən başlama", async (
   state.posted[0].bitdi = now;
   const next = H.birlesdir(H.bos(), state);
   assert.equal((await H.rezerv(next, x, { env: {}, now })).ok, false);
-  assert.equal((await H.rezerv(next, x, { env: {}, now: now+3601000 })).ok, true);
+  const r=await H.rezerv(next, x, { env: {}, now: now+3601000 });
+  assert.ok(r.ok);
+  assert.ok(!r.yalniz.includes("facebook"));
 });
 test("göndəriş jurnalı oxunmursa yeni paylaşım başlamır", async () => {
   const state = H.bos();

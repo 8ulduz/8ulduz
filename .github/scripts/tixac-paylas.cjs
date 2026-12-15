@@ -366,7 +366,9 @@ function sebekeler(env = process.env, f = globalThis.fetch) {
       if (!(await this.prepare()) || !fb.ig) return null;
       const j = await get(`${encodeURIComponent(fb.ig)}/content_publishing_limit?fields=quota_usage,config`);
       const x = j?.data?.[0];
-      return x && Number.isFinite(Number(x.quota_usage)) ? { used: Number(x.quota_usage), total: Number(x.config?.quota_total) || 100 } : null;
+      if (x?.quota_usage == null || !Number.isFinite(Number(x.quota_usage))) return null;
+      const total = Number(x.config?.quota_total), meta = Number.isSafeInteger(total) && total > 0;
+      return { used: Number(x.quota_usage), total: meta ? total : 100, meta };
     },
     // Konteyner → hazır olanda dərc. type: STORIES və ya şəkil (lent).
     async instagram(imageUrl, story, caption) {
@@ -398,7 +400,7 @@ function sebekeler(env = process.env, f = globalThis.fetch) {
         const pg = await get(`${page}?fields=name`);
         log(`facebook: səhifə ${pg?.name || errOf(pg)}; instagram hesabı: ${fb.ig || "yoxdur"}`);
         const lim = await this.igLimit();
-        log(`instagram: 24 saatlıq API həddi ${lim ? `${lim.used}/${lim.total}` : "oxunmadı"}`);
+        log(`instagram: 24 saatlıq API həddi ${lim ? `${lim.used}/${lim.total} (${lim.meta ? "Meta config.quota_total" : "ehtiyat hədd"})` : "oxunmadı"}`);
       } else log("facebook: FB_PAGE_TOKEN/FB_PAGE_ID yoxdur");
     },
   };

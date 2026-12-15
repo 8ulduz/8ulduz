@@ -84,16 +84,22 @@ test("nəzarətçi: rules on synthetic posts — weather twice a day, the same e
   assert.equal(kohne.find(p => p.qayda === "tezlik").blok, null);
 });
 
-test("nəzarətçi Facebook-un 30 videosuna görə paylaşımı dayandırmır, 31-ci videonu tutur", () => {
+test("Facebook-da Bakı günü üzrə 31-ci video xəbərdarlıq yaradır, başqa şəbəkəni dayandırmır", () => {
   const video = (net, age, tip = "video") => post(`${net}-${age}`, new Date(NOW - age * 1000).toISOString(), `Xəbər ${age}`, { net, tip });
-  const facebook = Array.from({ length: 30 }, (_, i) => video("facebook", i * 120));
+  const facebook = Array.from({ length: 30 }, (_, i) => video("facebook", i * 1800));
   const diger = Array.from({ length: 5 }, (_, i) => video("youtube", i * 600));
   for (let i = 0; i < 4; i++) diger.push(video("instagram", i * 900));
-  const yoxlaSay = (...elave) => yoxla([...facebook, ...diger, ...elave]).filter(p => p.qayda === "tezlik");
-  assert.deepEqual(yoxlaSay(video("facebook", 3600), video("facebook", 1, "sekil")), []);
-  const poz = yoxlaSay(video("facebook", 3599), video("youtube", 3599));
-  assert.deepEqual(poz.map(p => [p.net, p.postlar.length, p.blok.tip]), [["facebook", 31, "fasile"], ["youtube", 6, "fasile"]]);
-  assert.match(N.xeberdarliq(poz).metn, /facebook: 60 dəqiqədə 31 video \(hədd 30\)/);
+  const yoxlaSay = (...elave) => yoxla([...facebook, ...diger, ...elave]).filter(p => ["tezlik", "gunluk"].includes(p.qayda));
+  assert.deepEqual(yoxlaSay(video("facebook", 20 * 3600 + 1), video("facebook", 1, "sekil"), video("facebook", -1)), []);
+  const poz = yoxlaSay(video("facebook", 20 * 3600), video("youtube", 3599));
+  assert.deepEqual(poz.map(p => [p.net, p.qayda, p.postlar.length, p.blok?.tip]),
+    [["facebook", "gunluk", 31, undefined], ["youtube", "tezlik", 6, "fasile"]]);
+  assert.match(N.xeberdarliq(poz).metn, /facebook: 2026-12-02 Bakı günündə 31 video \(hədd 30\)/);
+  assert.equal(poz[0].acar, "gunluk:facebook:2026-12-02");
+  assert.equal(yoxlaSay(video("facebook", 1), video("facebook", 2))[0].acar, poz[0].acar, "günə bir xəbərdarlıq");
+  const midnight = Date.parse("2026-12-02T20:00:00Z");
+  const cross = Array.from({ length: 31 }, (_, i) => post("f"+i, new Date(midnight - i * 60e3).toISOString(), "Video "+i, {net:"facebook"}));
+  assert.deepEqual(yoxla(cross, midnight), [], "gecə yarısının iki tərəfi bir saatda 31 olsa da ayrı günlərdir");
 });
 
 test("nəzarətçi: the same video (frame hashes) is a full stop; a weather video is never compared by frames (it looks alike every day)", () => {
@@ -308,7 +314,7 @@ test("nəzarətçi: the switch NEZARET is read as (vars.NEZARET || '1') — an u
 });
 
 // Hesabatlar (blok yox; docs/sahib-video-qaydalari.md №17, №18, №20): saat üzrə Azərbaycan/dünya və şəbəkələr arası boşluq.
-test("nəzarətçi: reports, no blocks — Instagram videos per Baku hour (Azerbaijan / world) and Instagram videos missing on Facebook or YouTube after 3 hours", () => {
+test("nəzarətçi: Instagram videos per Baku hour and missing YouTube copies, no Facebook parity requirement", () => {
   const now = Date.parse("2026-12-03T10:00:00Z");   // Bakı 14:00
   const v = (net, id, t, basliq, o = {}) => ({ net, id, t: Math.floor(Date.parse(t) / 1000), metn: `${basliq}\n\nMətn.`, basliq, link: `https://x/${net}/${id}`, ...o });
   const ps = N.novler([
@@ -320,16 +326,35 @@ test("nəzarətçi: reports, no blocks — Instagram videos per Baku hour (Azerb
   assert.deepEqual(h.list.map(x => [x.saat, x.cem, x.az, x.dunya]), [["2026-12-03 09:00", 3, 1, 2], ["2026-12-03 10:00", 1, 1, 0], ["2026-12-03 13:00", 1, 1, 0]], "şəkilli post sayılmır");
   assert.deepEqual([h.azSaat, h.coxSaat, h.dunyaCox, h.azAz], [2, 0, 1, 3]);
   const b = N.bosluqHesabati(ps, now);
-  assert.deepEqual(b.map(x => [x.id, x.yox]), [["1", ["youtube"]], ["2", ["facebook"]], ["3", ["facebook", "youtube"]], ["4", ["facebook", "youtube"]]], "3 saatdan təzə video (5) hələ gözlənilir");
+  assert.deepEqual(b.map(x => [x.id, x.yox]), [["1", ["youtube"]], ["3", ["youtube"]], ["4", ["youtube"]]], "3 saatdan təzə video (5) hələ gözlənilir");
+  assert.deepEqual(N.bosluqHesabati(ps, now, { oxundu: { facebook: {} } }), []);
   assert.ok(N.azMi({ basliq: "Şəkinin kəndini su basdı", govde: "" }) && !N.azMi({ basliq: "Paşinyan Rusiyaya səfər edib", govde: "" }));
 });
 
 test("Facebook hesabatında 30 videodan 18-i yerli, hava daxildir, şəkil və Instagram daxil deyil", () => {
   const now = Date.parse("2026-12-15T06:00:00Z");
-  const list = Array.from({length:30},(_,i)=>({net:"facebook", t:now/1000-60-i*120,
+  const list = Array.from({length:30},(_,i)=>({net:"facebook", t:now/1000-(i+1)*1200,
     basliq:i<17?"Gəncədə sərgi açıldı":"Roma",hava:i===17}));
-  list.push({...list[0],tip:"sekil"},{...list[1],net:"instagram"});
-  const h=N.saatHesabati(list,now,{net:"facebook"});
-  assert.deepEqual(h.list,[{saat:"2026-12-15 09:00",cem:30,az:18,dunya:12}]);
-  assert.deepEqual([h.azSaat,h.coxSaat,h.azAz,h.dunyaCox],[0,0,0,0]);
+  list.push({...list[0],tip:"sekil"},{...list[1],net:"instagram"},{...list[29],t:list[29].t-1},{...list[0],t:now/1000+1});
+  list.push({...list[0],t:now/1000-86400});
+  assert.deepEqual(N.facebookHesabati(list,now), {gun:"2026-12-15",son24:31,cem:30,az:18,diger:12,hedd:30,azHedef:18,digerHedef:12});
+  assert.equal(N.facebookHesabati(list,Date.parse("2026-12-15T20:00:00Z")).cem,0);
+});
+
+test("Facebook-un gündəlik həddi dolanda saatlıq gerilik və boşluq siqnalı yoxdur, Instagram izlənir", async () => {
+  const fb = Array.from({length:30}, (_,i) => ({id:"f"+i, title:"Video "+i, created_time:new Date(NOW - (150+i*25)*60e3).toISOString()}));
+  const ig = [IG("i", new Date(NOW - 5*60e3).toISOString(), "Bakıda yeni park açılıb")];
+  const g = saxtaGithub({ig, fb}), logs = [];
+  const r = await N.isle({env:{...ENV, NEZARET_QURU:"1"}, f:g.f, now:NOW, log:s=>logs.push(s), iz:()=>null});
+  assert.equal(r.facebookH.cem,30);
+  assert.match(logs.join("\n"), /Facebook — Bakı günü 2026-12-02, video 30\/30.*18 yerli, 12 digər.*Son 24 saatda 30 video/);
+  assert.doesNotMatch(logs.join("\n"), /facebook — .*tam saat|::warning::nəzarətçi: facebook —/i);
+  assert.equal(r.vf.problem,false);
+  const vf = N.videoFasile(r.postlar.filter(p=>p.net==="facebook"),[],NOW);
+  assert.equal(vf.problem,true);
+  assert.match(N.videoFasileMetn(vf), /^Instagram-a /);
+  assert.equal(N.videoFasile(r.postlar,["instagram: xəta"],NOW).facebookDolu,true);
+  const midnight = Date.parse("2026-12-02T20:00:00Z");
+  assert.equal(N.facebookHesabati(r.postlar,midnight).cem,0);
+  assert.equal(N.videoFasile(r.postlar,[],midnight).facebookDolu,true,"Bakı günü dəyişsə də API-nin 24 saatlıq həddi qalır");
 });

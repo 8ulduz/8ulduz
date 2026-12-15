@@ -154,7 +154,7 @@ async function boru(opts = {}) {
     if (fasilə || !(sira.some(x => x.sahib) ? pay.sahib.length : pay.xeberYer || pay.tesdiqYer)) {
       if (!fasilə && env.VIDEO_V2_MONTAJ === "1") require("./montaj.cjs").hazirla(
         sira.filter(x=>x.sahib), { state,dir,env,now,log,f,saxla:true });
-      setir(log, "sec", fasilə || "saatlıq yerlər dolub, növbə saxlanır", env);
+      setir(log, "sec", fasilə || "hesablarda uyğun yer yoxdur, növbə saxlanır", env);
       return hesabat;
     }
   }

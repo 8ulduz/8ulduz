@@ -275,7 +275,8 @@ test("düstur: any 60 minutes hold at most 4 — 3 at the end of an hour and 3 a
   // Instagram üçün nəzarətçi əvvəlki həddi saxlayır. Facebook ayrıca sayılır.
   const { HEDD } = require("../.github/scripts/paylasim-nezaret.cjs");
   assert.equal(HEDD.saatda.instagram,5);
-  assert.equal(HEDD.saatda.facebook,30);
+  assert.equal(HEDD.saatda.facebook, undefined);
+  assert.equal(HEDD.gunde.facebook, 30);
 });
 
 // Eyni klip (sahib, 2026-12-11 — nəzarətçi: «eyni video 191 dəqiqə arayla (3/3 kadr eyni)», Kiyevdə partlayış): paylaşmadan əvvəl hazır
