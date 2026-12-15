@@ -44,6 +44,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/video-xeber.cjs
+      - .github/scripts/video-telefon.cjs
       - .github/scripts/dil-qrammatika.cjs
       - .github/scripts/video-serhed.cjs
       - .github/scripts/video-hava.cjs
@@ -223,6 +224,7 @@ jobs:
             .github/scripts/video-axin.cjs
             .github/scripts/video-novbe-oxu.cjs
             .github/scripts/video-xeber.cjs
+            .github/scripts/video-telefon.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-hava.cjs

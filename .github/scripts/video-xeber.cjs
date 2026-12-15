@@ -33,6 +33,7 @@
 // aylar, bağlayıcılar) .github/video-dil/<VIDEO_DIL>.json-dandır (video-dil.cjs); boş — az. Burada dilə bağlı mətn yoxdur.
 "use strict";
 const fs = require("fs"), path = require("path"), os = require("os"), { spawn, spawnSync } = require("child_process");
+const Tel = require("./video-telefon.cjs");
 // Qəsdən rədd (montaj qapısı; koordinator, 2026-12-06): sərt qapı, saytın qaydası, real video işlənmir, tərcümə, səs sərhədi — skript 3
 // kodu ilə çıxır, səbəb çıxış qovluğundakı redd.txt-ə yazılır; «Video hazırla» uğurla bitir və «Montaj qapısı (bağlı qapı)» düşür. Qalan hər
 // xəta (ffmpeg, çöküş, məlumat) — kod 1: «Video hazırla»nın düşməsi həmişə həqiqi xətadır. Ölçü (29.11–06.12): 15 düşmənin 15-i qəsdən rədd idi.
@@ -1206,10 +1207,9 @@ function planDeyisir(file, { run = spawnSync } = {}) {
   PLAN_KES.set(k, n);
   return n;
 }
-// 9:16 və daha hündür klip (koordinator, 2026-12-06; sahibin «üst-üstə minmək olmaz» qaydası; Marksofon, mənbə 720×1280, iş 47668535145 —
-// kadr bütün ekranı doldururdu, alt üçdə biri blokun altında qalırdı): o da tam endədir (#716) — görünən hissə kadrAlt-a qədər, artıq
-// hündürlük kəsilir, üz varsa saxlanır (tamEnKesimYeri). Şəkil klipləri (c.sekil — öz hərəkəti ilə ekranı doldurur) dəyişmir.
-const SAQULI_SEBEB = "9:16 və ya daha hündür kadr — tam en, blokun altına düşən hündürlük kəsilir";
+// Telefon videosu bütün ekranı tutur. Blokla toqquşan danışıq yazısını
+// video-telefon ayrıca köçürür. Şəkil kliplərinin öz hərəkəti qalır.
+const SAQULI_SEBEB = "Telefon videosu 1080×1920 ekranı tam doldurur";
 function cerceve(c, uzler, o = {}) {
   if (!fitsWide(c)) return c.sekil || !(c.w > 0 && c.h > 0) ? c : { ...c, ...(Array.isArray(uzler) ? { uzler } : {}), tamEn: true, uzSebeb: SAQULI_SEBEB };
   if (o.plan > 0) return { ...c, ...(Array.isArray(uzler) ? { uzler } : {}), tamEn: true, uzSebeb: `klipdə plan dəyişir (${o.plan} kəsim) — üzün yeri hər planda bilinmir` };
@@ -1222,6 +1222,7 @@ function cerceve(c, uzler, o = {}) {
 const uzSigir = (c, uzler, o = {}) => { if (o.plan > 0 || !fitsWide(c) || !Array.isArray(uzler) || !uzler.length) return false; const u = uzKesim(c, uzler); return Boolean(u && !u.tamEn); };
 // Kadrı başlıq xəttində kəsmə. Şaquli videonu üzü, altyazını itirmədən böyüt.
 function tamEnXerite(c) {
+  if (!c.sekil && Tel.telefon(c.w, c.h)) return Tel.xerite(c.w, c.h, c.nitqQutulari);
   if (c.tamEn && c.h > c.w && !c.danisiq) {
     const k = Math.max(W / c.w, H / c.h);
     const sx = 2 * Math.round(c.w * k / 2), sy = 2 * Math.round(c.h * k / 2);
@@ -1289,7 +1290,7 @@ function clipFilter(c, i) {
   let body;
   // Yad örtük üçün böyüdüb kəsmə (video-ortuk.cjs cixar, zum): hazır xəritə ilə.
   if (c.kesim) body = `${head},scale=${c.kesim.sx}:${c.kesim.sy}:flags=bicubic,crop=${W}:${H}:${c.kesim.ox}:${c.kesim.oy}${ort}`;
-  else if (c.tamEn) {
+  else if (c.tamEn || (!c.sekil && Tel.telefon(c.w, c.h))) {
     // Tam en: kadr enində; fonda onun böyüdülmüş, bulanıq, bir az tünd nüsxəsi (kadrın altından blokun zonasına qədər). Hündür kadrın
     // artıq hündürlüyü kəsilir (m.kh): görünən hissə kadrAlt-a qədərdir, kadr yazının altına düşmür.
     const m = tamEnXerite(c);
@@ -1306,7 +1307,8 @@ function clipFilter(c, i) {
     const x = Math.max(0, Math.min(sw - W, Math.round(cx * sw - W / 2)));
     body = `${head},scale=${sw}:${H}:flags=bicubic,crop=${W}:${H}:${x}:0${ort}`;
   }
-  if (!c.yamaq?.length) return `${body},setsar=1[c${i}]`;
+  const nitq = c.nitq ? Tel.nitqFiltri(c.nitq.boxes, c.nitq.top, c.nitq.bottom, "nitq" + i) : "";
+  if (!c.yamaq?.length) return `${body},setsar=1${nitq}[c${i}]`;
   // Bulanıq yamaq (koordinator, 2026-11-29: delogo zolaqlı iz qoyurdu): delogo-nun yerini kəsib bulandırır və üstünə qoyur.
   let out = `${body}[y${i}_0]`;
   c.yamaq.forEach((q, k) => {
@@ -1316,7 +1318,7 @@ function clipFilter(c, i) {
     const F = require("./video-ortuk.cjs").YUMSAQ, alfa = `255*clip(min(min(X\\,W-1-X)\\,min(Y\\,H-1-Y))/${F}\\,0\\,1)`;
     out += `;[${a}]split=2[${a}a][${a}b];[${a}b]crop=${q.w}:${q.h}:${q.x}:${q.y},boxblur=lr=${q.r}:lp=2:cr=${q.rc}:cp=2,format=yuva420p,geq=lum='lum(X\\,Y)':cb='cb(X\\,Y)':cr='cr(X\\,Y)':a='${alfa}'[${a}p];[${a}a][${a}p]overlay=${q.x}:${q.y}[y${i}_${k + 1}]`;
   });
-  return `${out};[y${i}_${c.yamaq.length}]setsar=1[c${i}]`;
+  return `${out};[y${i}_${c.yamaq.length}]setsar=1${nitq}[c${i}]`;
 }
 
 // Yad örtük planı bir klip üçün (video-ortuk.cjs): kəsmə yeri, kadrdan çıxarma (cixar — bütün/kənar örtüklər; zum — yalnız blokun
@@ -1329,7 +1331,7 @@ function tamNitqPlan(c, ortuk, p) {
   const m = tamEnXerite({ ...c, danisiq: true, blokUst: H });
   const b = blok({ ...p, tamNitq:null });
   const alt = p.tercumeVaxt ? TERCUME_UST : b.fadeTop - 8;
-  const panel = boxes.some(q => Math.ceil(q.y1*m.sy-m.oy) > alt);
+  const panel = !Tel.telefon(c.w, c.h) && boxes.some(q => Math.ceil(q.y1*m.sy-m.oy) > alt);
   return { y:b.logoY, top:b.fadeTop, bottom:LF.fadeEnd, panel };
 }
 // Mənbə yazısını qorumaq üçün kadrın ölçüsü əvvəlcədən seçilir. Son
@@ -1341,10 +1343,16 @@ async function bloklaMontaj(p, yig, oxu) {
 function ortukKlip(c, ortuk, p) {
   ortuk = require("./video-ortuk.cjs").yalnizLoqo(ortuk);
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
-  const danisiq = [...(ortuk.danisiq || []), ...(ortuk.sil || []).filter(VO.danisiqdir)];
+  const telefon = !c.sekil && Tel.telefon(c.w, c.h);
+  const danisiq = [...icQutular(ortuk.danisiq || [], telefon ? c.ic : null), ...(ortuk.sil || []).filter(VO.danisiqdir)];
   if (danisiq.length) {
     c = { ...c, tamEn: true, danisiq: true, nitqPanel: Boolean(p?.tamNitq?.panel), blokUst:p?.tercumeVaxt ? TERCUME_UST : blokUst, uzSebeb: "danışıq altyazısı qorunur" };
+    if (telefon) c.nitqQutulari = danisiq.map(q => [q.x0, q.y0, q.x1 - q.x0, q.y1 - q.y0]);
     const m = tamEnXerite(c), e = 8 + VO.YUMSAQ;
+    if (telefon && p?.tamNitq) {
+      const boxes = danisiq.map(q => VO.cixisQutu(q, m, W, H)).filter(Boolean).map(q => [q.x0, q.y0, q.x1, q.y1]);
+      c.nitq = { boxes, top: c.blokUst, bottom: p.tamNitq.bottom };
+    }
     // Loqo üçün yamağın yumşaq kənarı da danışıq mətninə dəyməməlidir.
     const sil = (ortuk.sil || []).filter(q => !VO.danisiqdir(q) && !danisiq.some(b =>
       (q.x1 - b.x0) * m.sx > -e && (b.x1 - q.x0) * m.sx > -e &&

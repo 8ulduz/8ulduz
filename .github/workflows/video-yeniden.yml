@@ -140,6 +140,7 @@ jobs:
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-xeber.cjs
+            .github/scripts/video-telefon.cjs
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
@@ -245,6 +246,7 @@ jobs:
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-xeber.cjs
+            .github/scripts/video-telefon.cjs
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
@@ -461,6 +463,7 @@ jobs:
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-xeber.cjs
+            .github/scripts/video-telefon.cjs
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
@@ -472,6 +475,7 @@ jobs:
             .github/scripts/video-dil.cjs
             .github/video-dil/
             .github/scripts/video-xeber.cjs
+            .github/scripts/video-telefon.cjs
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-hava.cjs

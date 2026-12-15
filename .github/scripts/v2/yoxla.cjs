@@ -20,7 +20,7 @@ const PROMPT = `Sən 8ulduz.az-ın video redaktorusan. Kadrlara bax və yalnız 
 "film" filmin və ya tamaşanın adı, yoxdursa "".
 "ortuk" mənbələrin videoya əlavə etdiyi BÜTÜN qrafikalardır. Hər element {"tip":"loqo|su_nisani|kanal_adi|zolaq|basliq","box_2d":[y_min,x_min,y_max,x_max]}.
 Hər kadrı yoxla: kiçik ağ hərflə yazılmış künc adı (nömrə ilə də ola bilər), künc loqosu, ortadakı iri yarımşəffaf sayt adı (məsələn Patrul.az), @hesab, aşağıda təkrarlanan ünvanlar, kanal adı, xəbər başlığı, qaçan yazı və rəngli xəbər zolağı. Bir videoda bir neçə mənbə ola bilər. Aşağı xəbər panelini (məsələn BAKUPOST) fonu, loqosu və alt sətri ilə bütöv bir qutuya al. Hərəkət edən nişanın keçdiyi sahəni əhatə et. Ayrı yerlərdə görünürsə ayrı qutular ver.
-"yazilar" yalnız qorunacaq mətnlərdir: danışığın istənilən dildə altyazısı və tərcüməsi, səhnənin özündəki lövhə, forma və digər yazılar. Mənbənin xəbər başlığı danışıq altyazısı deyil. "ortuk" sahələrini "yazilar"a təkrar salma. Hər element {"box_2d":[y_min,x_min,y_max,x_max]}. Eyni yerdə dəyişən danışıq sətirlərini bir sahə kimi göstər.
+"yazilar" yalnız qorunacaq mətnlərdir: danışığın istənilən dildə altyazısı və tərcüməsi, səhnənin özündəki lövhə, forma və digər yazılar. Mənbənin xəbər başlığı danışıq altyazısı deyil. "ortuk" sahələrini "yazilar"a təkrar salma. Hər element {"tip":"danisiq|sehne","box_2d":[y_min,x_min,y_max,x_max]}. Yalnız danışıq altyazısına "danisiq" yaz. Geyim, əşya və lövhədəki yazıya "sehne" yaz. Eyni yerdə dəyişən danışıq sətirlərini bir sahə kimi göstər.
 Hər iki siyahıda "box_2d" orijinal kadrın yuxarı, sol, aşağı, sağ sərhədlərini bu ardıcıllıqla göstərir. 0–1000 aralığında tam ədədlər işlət. Sol üst künc (0,0), sağ alt künc (1000,1000). y_min < y_max və x_min < x_max olmalıdır. Məsələn, sağ yuxarı küncdəki loqo üçün {"tip":"loqo","box_2d":[20,800,110,980]}. Sahə yoxdursa [].
 "goruntu" "video" real çəkilmiş hərəkətli görüntüdədir: oyun, qol, ustalıq, küçə, müsahibə. Kart, şəkil, slayd, kolaj, mətn lövhəsi, stok şəkil və ya hərəkətsiz kadr "kart" olsun.
 Mənbə mətni (fakt üçündür, başlıq ona zidd olmasın):
@@ -78,13 +78,14 @@ function tehlukesizlikOxu(j) {
   if (!j || typeof j !== "object") return { ok: false, sebeb: "cavab oxunmadı" };
   const red = String(j.red || "");
   if (red && !redmi(red)) return { ok: false, sebeb: "cavabın rədd kodu tanınmır" };
-  const yazilar = [];
+  const yazilar = [], danisiq = [];
   const menbe = [];
   let ortukXeta = "";
   for (const e of Array.isArray(j.yazilar) ? j.yazilar : []) {
     const b = sahe(e);
     if (!b) { ortukXeta = "qorunan yazının koordinatları yararsızdır"; continue; }
     yazilar.push(b);
+    if (e.tip === "danisiq") danisiq.push(b);
   }
   for (const e of Array.isArray(j.ortuk) ? j.ortuk : []) {
     const b = sahe(e);
@@ -101,7 +102,7 @@ function tehlukesizlikOxu(j) {
   if (ortuk.length > 12) ortukXeta = "mənbə örtüklərinin sayı çoxdur";
   const goruntu = /^(kart|sekil|şəkil|slayd|stok|foto)$/i.test(String(j.goruntu || "")) ? "kart" : "video";
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
-    basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, ortukXeta, goruntu };
+    basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, ortukXeta, goruntu };
 }
 function basliqOxu(j) {
   if (!j || typeof j !== "object" || typeof j.uygun !== "boolean") return null;
@@ -194,7 +195,7 @@ const KADR_SXEM = {type:"OBJECT",required:["red","basliq","azXeber","coxMuhum","
   ortuk:{type:"ARRAY",items:{type:"OBJECT",required:["tip","box_2d"],properties:{
     tip:{type:"STRING",enum:[...MENBE]},box_2d:serhed
   }}},
-  yazilar:{type:"ARRAY",items:{type:"OBJECT",required:["box_2d"],properties:{box_2d:serhed}}}
+  yazilar:{type:"ARRAY",items:{type:"OBJECT",required:["tip","box_2d"],properties:{tip:{type:"STRING",enum:["danisiq","sehne"]},box_2d:serhed}}}
 }};
 async function defaultGemini(parts, env, f, log) {
   const key = env.GEMINI_API_KEY;

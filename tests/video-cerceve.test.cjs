@@ -74,8 +74,8 @@ test("çərçivə: the crop is allowed only when ≤15% of the source is lost an
   // Üz kənardadır, iki üz pəncərəyə sığmır — tam en.
   assert.equal(V.cerceve(BAHAR, [{ x0: 0.86, y0: 0.2, x1: 0.99, y1: 0.5 }]).tamEn, true, "üz kadrın kənarındadır");
   assert.equal(V.cerceve(BAHAR, [{ x0: 0.1, y0: 0.2, x1: 0.2, y1: 0.4 }, { x0: 0.8, y0: 0.2, x1: 0.9, y1: 0.4 }]).tamEn, true, "iki üz sığmır");
-  // 9:16 klip (koordinator, 2026-12-06; Marksofon 720×1280): ekranı doldurmur, tam endədir (blokun altına girmir). Şəkil klipi dəyişmir.
-  assert.deepEqual(V.cerceve({ file: "v.mp4", w: 720, h: 1280 }, []), { file: "v.mp4", w: 720, h: 1280, uzler: [], tamEn: true, uzSebeb: "9:16 və ya daha hündür kadr — tam en, blokun altına düşən hündürlük kəsilir" });
+  // Telefon videosu alt blokla birlikdə ekranı doldurur. Şəkil klipi dəyişmir.
+  assert.deepEqual(V.cerceve({ file: "v.mp4", w: 720, h: 1280 }, []), { file: "v.mp4", w: 720, h: 1280, uzler: [], tamEn: true, uzSebeb: "Telefon videosu 1080×1920 ekranı tam doldurur" });
   assert.deepEqual(V.cerceve({ file: "s.mp4", w: 1080, h: 1920, sekil: "zoom" }, []), { file: "s.mp4", w: 1080, h: 1920, sekil: "zoom" });
 });
 

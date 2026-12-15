@@ -94,6 +94,7 @@ jobs:
             .github/scripts/video-tekrar.cjs
             .github/scripts/video-turkiye.cjs
             .github/scripts/video-xeber.cjs
+            .github/scripts/video-telefon.cjs
             .github/scripts/video-yazi.cjs
             .github/scripts/youtube.cjs
             .github/scripts/v2/qayda.cjs

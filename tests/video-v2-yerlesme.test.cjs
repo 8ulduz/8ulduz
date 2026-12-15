@@ -61,15 +61,22 @@ function montaj(t, yazilar, opts = {}) {
   return { fc, ass, logo, args:r.args };
 }
 
-test("V2 mənbənin altyazısı ilə 8ulduz bloku toqquşanda yalnız kadrın yeri dəyişir", t => {
+test("V2 telefon kadrında mənbə altyazısı köçürülür, səhnə yazısı və kadr ölçüsü dəyişmir", t => {
   const ilk = montaj(t, []);
   const ust = montaj(t, [[.1,.21,.75,.05]]);
   assert.doesNotMatch(ust.fc,/pad=/);
   assert.equal(ust.ass, ilk.ass);
-  const r = montaj(t, [[.1,.75,.8,.1]]);
+  const h = Y.tehlukesizlikOxu({yazilar:[
+    {tip:"danisiq",box_2d:[750,100,850,900]}, {tip:"sehne",box_2d:[700,0,980,1000]}]});
+  assert.deepEqual(h.danisiq,[[.1,.75,.8,.1]]);
+  const r = montaj(t, h.yazilar, {danisiq:h.danisiq});
   assert.equal(r.ass, ilk.ass);
-  assert.match(r.fc, /scale=\d+:1264:.*pad=1080:1920/);
-  assert.doesNotMatch(r.fc, /crop=|boxblur/);
+  assert.match(r.fc, /scale=1080:1920:flags=lanczos/);
+  assert.match(r.fc, /crop=872:200:104:1436/);
+  assert.match(r.fc, /overlay=104:1172/);
+  assert.doesNotMatch(r.fc, /pad=|boxblur/);
+  const sahne = montaj(t,h.yazilar);
+  assert.equal(sahne.fc.replace(/ass=[^:]+/,"ass="),ilk.fc.replace(/ass=[^:]+/,"ass="));
 });
 
 test("V2 tərcümə sətirləri sabit blokdan yuxarı, kadrın öz altyazısından aşağıdır", t => {
@@ -77,9 +84,11 @@ test("V2 tərcümə sətirləri sabit blokdan yuxarı, kadrın öz altyazısınd
   assert.match(r.fc, /subtitles=/);
   assert.match(r.fc, /force_style=MarginV=572/);
   assert.match(r.ass, /pos\(0,1372\)/);
-  const birlikde = montaj(t, [[.1,.85,.8,.1]], { cues:[{ b:0, s:2, m:"Tərcümə" }] });
+  const danisiq = [[.1,.75,.8,.1]];
+  const birlikde = montaj(t, danisiq, { danisiq, cues:[{ b:0, s:2, m:"Tərcümə" }] });
   assert.match(birlikde.fc, /force_style=MarginV=572/);
-  assert.match(birlikde.fc, /scale=\d+:1260:.*pad=1080:1920/);
+  assert.match(birlikde.fc, /scale=1080:1920:.*overlay=104:1048.*subtitles=/);
+  assert.doesNotMatch(birlikde.fc,/pad=/);
   assert.equal(birlikde.ass, r.ass);
 });
 
@@ -95,11 +104,13 @@ test("V2 qısa və uzun başlıqlarda, şaquli, kvadrat və üfüqi videolarda e
   }
 });
 
-test("V2 boş yer qalmadıqda başlıq mənbəni örtmür və əlavə vaxt almır", t => {
+test("V2 bütün kadr yazı işarələnsə də telefon videosu kiçilmir, başqa nisbətdə qorunan sahə saxlanır", t => {
   const r = montaj(t, [[0,0,1,1]]);
-  assert.match(r.fc, /pad=1080:1920/);
-  assert.doesNotMatch(r.fc, /boxblur|tpad=|concat=|crop=/);
-  assert.ok(Number(r.fc.match(/scale=\d+:(\d+)/)[1]) < r.logo);
+  assert.match(r.fc, /scale=1080:1920:/);
+  assert.doesNotMatch(r.fc, /boxblur|pad=|concat=|crop=/);
+  const genis = montaj(t, [[0,0,1,1]], {width:720,height:960});
+  assert.match(genis.fc,/pad=1080:1920/);
+  assert.ok(Number(genis.fc.match(/scale=\d+:(\d+)/)[1]) < genis.logo);
 });
 
 test("Telegram ölçüsü üçün VBV real müddəti, səsi və buferi bir kodlaşmada nəzərə alır", t => {
@@ -138,4 +149,52 @@ test("V2 eyni başlıq və tərcüməni bir montajda göstərir, yazısız çıx
   assert.ok(lines.length>1 && lines.every(row=>row.length<=2));
   assert.equal(lines.flat().join(" "),cues[0].m);
   assert.equal(MD.assVaxt(59.999),"0:01:00.00");
+});
+
+test("Telefon formatı panel istəyi, loqo, kənar yazı və tərcümə olduqda da tam ekrandır", t=>{
+  const Tel = require("../.github/scripts/video-telefon.cjs");
+  for(const [width,height] of [[480,852],[540,960],[1080,1920],[1284,2778],[720,1200],[900,2000]]){
+    const {fc} = montaj(t,[[0,.69,1,.21]],{width,height,panel:1260,ortuk:[[.08,.4,.08,.04]],
+      cues:[{b:0,s:2,m:"İlk nəticələr açıqlandı."}]});
+    const {sx,sy,ox,oy} = Tel.xerite(width,height);
+    assert.ok(sx>=1080 && sy>=1920 && ox>=0 && oy>=0);
+    assert.ok(Math.abs(sx/sy-width/height)<.002);
+    assert.ok(fc.includes("scale="+sx+":"+sy+":flags=lanczos"));
+    assert.doesNotMatch(fc,/pad=|\[bg\]/);
+    assert.match(fc,/delogo=/);
+    assert.match(fc,/subtitles=.*overlay=60:1392/);
+    if (sy>1920 || sx>1080) assert.ok(fc.includes("crop=1080:1920:"+ox+":"+oy));
+    const direct = MD.renderArgs({width,height,panel:1200,band:1200}).join(" ");
+    assert.doesNotMatch(direct,/pad=/);
+  }
+  const tel = Tel.xerite(900,2000,[[.1,.92,.8,.07]]);
+  assert.ok(tel.sy*.99-tel.oy <= 1920);
+  assert.equal(Tel.telefon(1080,1080),false);
+  assert.equal(Tel.telefon(1920,1080),false);
+});
+
+const {spawnSync,execFileSync} = require("node:child_process");
+test("FFmpeg telefon videosunda yanları və aşağı kənarı görüntü ilə doldurur, nitq və səs qalır",
+  {skip:spawnSync("ffmpeg",["-version"]).status!==0},t=>{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),"telefon-test-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file = path.join(dir,"giris.mp4"), out = path.join(dir,"son.mp4");
+  const ff = args=>execFileSync("ffmpeg",["-nostdin","-loglevel","error",...args],{timeout:30000,maxBuffer:12<<20});
+  ff(["-f","lavfi","-i","color=c=0xbcbcbc:s=360x640:r=15:d=0.6,drawbox=x=48:y=490:w=264:h=20:color=black:t=fill",
+    "-f","lavfi","-i","sine=frequency=360:duration=0.6","-c:v","libx264","-c:a","aac",file]);
+  const danisiq = [[.1,.75,.8,.06]], yazilar = [...danisiq,[0,.7,1,.2]];
+  const subs = MD.assYaz([{b:0,s:.6,m:"Bu gün rekord yeniləndi."}],path.join(dir,"sub.ass"));
+  const r=MD.render({file,out,subs,danisiq,yazilar,ortuk:[[.05,.15,.1,.05]],title:"Yarışın qalibi məlum oldu"});
+  assert.equal(r.ok,true,r.sebeb);
+  const info=MD.probe(out);
+  assert.deepEqual([info.width,info.height,info.audio],[1080,1920,true]);
+  const frames=ff(["-i",out,"-vf","scale=540:960","-pix_fmt","gray","-f","rawvideo","-"]);
+  const size=540*960, n=frames.length/size;
+  assert.ok(n>=15);
+  for(let i=0;i<n;i++){
+    const pix=(x,y)=>frames[i*size+y*540+x];
+    for(const [x,y] of [[4,4],[535,4],[4,430],[536,430],[4,947],[270,947],[535,947]]) assert.ok(pix(x,y)>150,[i,x,y]);
+    assert.ok(pix(270,586)<45,"danışıq sətri tərcümədən yuxarıda qalır");
+    assert.ok(pix(530,580)>150);
+  }
 });
