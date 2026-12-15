@@ -1,40 +1,40 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5198 ms — gələn 74, blok 3, köhnə 4, təkrar 0, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 1715 ms — gələn 59, blok 1, köhnə 3, təkrar 0, sahib 1, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 4, rss 713
-v2 fetch: 74 namizəd (sahib 1, x 49, tg 38, ig 0, rss 713)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-olkeaz/17352 — eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana»)
-v2 skip: tg-azertacnews/57153 — yükləməyə vaxt qalmayıb
-v2 skip: tg-reportnewsaz/197971 — yükləməyə vaxt qalmayıb
-v2 skip: 2132844889104953814 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 2/6, digər 1/4
-v2 az: 4 namizəd (eyni 1, başqa 2, təhlükəsizlik 1): tg-olkeaz/17352 0dəq eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | tg-azertacnews/57153 3dəq yükləməyə vaxt qalmayıb | tg-reportnewsaz/197971 4dəq yükləməyə vaxt qalmayıb | 2132844889104953814 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3562 ms — gələn 74, blok 3, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 37, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 3, rss 712
-v2 fetch: 73 namizəd (sahib 1, x 49, tg 37, ig 0, rss 712)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-olkeaz/17352 — eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana»)
-v2 skip: tg-azertacnews/57153 — yükləməyə vaxt qalmayıb
-v2 skip: 2132844889104953814 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 2/6, digər 1/4
-v2 az: 3 namizəd (eyni 1, başqa 1, təhlükəsizlik 1): tg-olkeaz/17352 1dəq eyni hadisə 22 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | tg-azertacnews/57153 3dəq yükləməyə vaxt qalmayıb | 2132844889104953814 17dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 30/42 kanal, video 52, ig 6/15 hesab, video 11, sorğu 15 (sorğu həddi, paylaşım qorunur), ig ünvansız 3, x 30 (isti 13), 4 dəq 5, rss 754
-v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
-v2 fetch: 52 namizəd (sahib 1, x 30, tg 52, ig 11, rss 754)
+v2 fetch: tg 42/42 kanal, video 68, ig 6/15 hesab, video 11, sorğu 0 (sorğu həddi, paylaşım qorunur), ig ünvansız 3, x 27 (isti 13), 4 dəq 2, rss 757
+v2 fetch: 59 namizəd (sahib 1, x 27, tg 68, ig 11, rss 757)
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 47 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 4/5 AZ 2/6 digər 1/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
-v2 az: 2 namizəd (başqa 2): ig-18127054858948103 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (başqa 2): ig-18127054858948103 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 169dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
+v2 secim: 5000 ms — gələn 59, blok 1, köhnə 3, təkrar 0, sahib 1, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 68, ig 6/15 hesab, video 11, sorğu 0 (sorğu həddi, paylaşım qorunur), ig ünvansız 3, x 27 (isti 13), 4 dəq 2, rss 757
+v2 fetch: 59 namizəd (sahib 1, x 27, tg 68, ig 11, rss 757)
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 47 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 4/5 AZ 2/6 digər 1/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
+v2 az: 2 namizəd (başqa 2): ig-18127054858948103 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 169dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 4353 ms — gələn 59, blok 1, köhnə 3, təkrar 0, sahib 1, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 68, ig 6/15 hesab, video 11, sorğu 0 (sorğu həddi, paylaşım qorunur), ig ünvansız 3, x 27 (isti 13), 4 dəq 2, rss 757
+v2 fetch: 59 namizəd (sahib 1, x 27, tg 68, ig 11, rss 757)
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 47 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 4/5 AZ 2/6 digər 1/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
+v2 az: 2 namizəd (başqa 2): ig-18127054858948103 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 169dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 1854 ms — gələn 59, blok 1, köhnə 3, təkrar 0, sahib 1, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 68, ig 6/15 hesab, video 11, sorğu 0 (sorğu həddi, paylaşım qorunur), ig ünvansız 3, x 27 (isti 13), 4 dəq 2, rss 762
+v2 fetch: 59 namizəd (sahib 1, x 27, tg 68, ig 11, rss 762)
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
