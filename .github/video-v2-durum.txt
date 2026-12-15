@@ -1,8 +1,3 @@
-v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 44 AZ 2/6 digər 2/4, instagram son 60 dəq 1/4 AZ 0/6 digər 1/4, youtube son 60 dəq 2/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
-v2 az: 12 namizəd (başqa 12): tg-mediaaznews/218115 3dəq yükləməyə vaxt qalmayıb | ig-18145588330715695 5dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084733799398303 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125741357071485 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17897338935447368 26dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 87dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 135dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2496 ms — gələn 64, blok 1, köhnə 12, təkrar 0, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
 v2 montaj: baxis son-kadr xidmet cəhd 7
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 93, ig 11/15 hesab, video 32, sorğu 1, ig ünvansız 12, x 12 (isti 13), 4 dəq 1, rss 717
@@ -38,3 +33,8 @@ v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 44 AZ 2/6 digər 2/4, instagram son 60 dəq 1/4 AZ 0/6 digər 1/4, youtube son 60 dəq 2/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
+v2 az: 12 namizəd (başqa 12): tg-mediaaznews/218115 4dəq yükləməyə vaxt qalmayıb | ig-18145588330715695 5dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084733799398303 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125741357071485 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17897338935447368 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 88dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 135dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
