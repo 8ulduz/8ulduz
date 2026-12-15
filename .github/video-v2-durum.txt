@@ -1,4 +1,3 @@
-v2 skip: ig-18124342492957527 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18082571774772057 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18350544106254315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18119163119017795 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-18350544106254315 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18119163119017795 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
 v2 az: 8 namizəd (başqa 8): ig-18159671287606979 5dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18036676769914773 39dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18005658402041166 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 101dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18082571774772057 144dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 175dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
