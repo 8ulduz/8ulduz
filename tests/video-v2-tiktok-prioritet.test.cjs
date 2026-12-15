@@ -6,13 +6,14 @@ const N = v2("novbe"), H = v2("hal"), D = v2("duyme");
 const saat = 3600e3, now = Date.parse("2026-12-15T09:10:00Z");
 const env = {TELEGRAM_BOT_TOKEN:"33:test"};
 const x = {id:"video-1",nov:"hesab",m:"xeber",title:"İtaliyada qədim bina sökülüb",hash:"orijinal",
-  _az:false,url:"https://video.twimg.com/numune.mp4",ortukYoxlanib:true,blokYoxlanib:true};
+  _az:false,url:"https://video.twimg.com/numune.mp4"};
 
 function hazir(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),"v2-qaralama-"));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const file = path.join(dir,"video.mp4"), state = H.bos(), isler = [];
   fs.writeFileSync(file,"test");
+  v2("son-kadr").qeyd(x,file);
   const ctx = {dir,state,env,now,opts:{},log:()=>{},f:async()=>{throw Error("oflayn");},
     VE:{blokSebebi:()=>"",istisnaVar:()=>false},VTK:{silinibTekrar:()=>""},siyaset:()=>""};
   return {file,dir,state,ctx,isler};

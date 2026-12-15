@@ -63,16 +63,16 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "telefon-1",sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.yazilar,o.danisiq,cues
+    Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.yazilar,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
     const saved = JSON.parse(fs.readFileSync(qeyd,"utf8"));
-    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true};
+    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme};
   } catch { /* ilk montaj və ya yarımçıq fayl */ }
   const r = render(o);
   if (r.ok) {
-    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out)}),{mode:0o600}); }
+    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme}),{mode:0o600}); }
     catch { /* keş qeydi olmasa da son yoxlama məcburidir */ }
   }
   return r;
@@ -330,9 +330,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // Mənbəyə əl ilə baxış yalnız imzaya uyğun orijinal faylın sahələrini
   // müəyyən edir. Modelin təhlükəsizlik hökmü və son yoxlama qüvvədədir.
   if (emr?.saheler && Array.isArray(emr.saheler.ortuk) && Array.isArray(emr.saheler.yazilar)) {
-    const {ortuk,yazilar,danisiq,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar});
+    const {ortuk,yazilar,danisiq,sehne,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar});
     if (ortukXeta) return {ok:false,sebeb:ortukXeta};
-    hokm = {...hokm,ortuk,yazilar,danisiq,ortukXeta};
+    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,ortukXeta};
   }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
   setir(log, "yoxla", `${sec.id} — ${hokm.red && istisna ? `istisna, ${hokm.red} tətbiq olunmur` : "keçdi"}`, env);
@@ -416,17 +416,25 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.yazilar, danisiq:hokm.danisiq, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
-  const rend = canli && opts.hazirla && sec.sahib && sec.hash ?
-    sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
-  if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
-  if (canli) {
+  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  const kes = canli && opts.hazirla && sec.sahib && sec.hash;
+  for (let cehd=0; ; cehd++) {
+    const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
+    if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
+    if (!canli) break;
     opts.merhele?.("son-kadr");
+    let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
-      menbe:emr && !subs && !trim && !hokm.ortuk.length ? {sec,file:is} : null});
-    if (sebeb) return {ok:false,sebeb,qati:sebeb === "Kadr rəddi"};
-    sec.ortukYoxlanib = true;
-    sec.blokYoxlanib = true;
+      qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
+      menbe:emr && !subs && !trim && !montajOpts.ortuk.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
+    if (!sebeb) { Son.qeyd(sec,out); break; }
+    if (!qaliq) return {ok:false,sebeb,qati:sebeb === "Kadr rəddi"};
+    // Təsdiqə və paylaşım növbəsinə yalnız son təmiz fayl gedir.
+    // Xidmət cavabsız olanda keş qalır, aşkar iz olduqda isə yenilənir.
+    if (kes) fs.rmSync(path.join(dir,"montaj-izi.json"),{force:true});
+    if (cehd >= 2 || !Son.duzelt(montajOpts,rend.cevirme,qaliq,cehd)) return {ok:false,sebeb};
+    setir(log,"render",sec.id+" — mənbə yazısı orijinalda təkrar təmizlənir ("+(cehd+1)+")",env);
+    opts.merhele?.("ffmpeg");
   }
   const montaj = saat() - tMo;
   const son = (opts.probe || MD.probe)(out);
@@ -440,6 +448,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
 async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,state,dir,opts,canli,hesabat}) {
   const title = sec.title, saat = saatOf(opts, now), gec = () => Math.max(0, saat() - ilk);
   if (canli) {
+    if (env.GITHUB_ACTIONS === "true" && !Son.temiz(sec,out)) return {ok:false,sebeb:"yoxlamadan sonra montaj dəyişib"};
     if (sec.sahib) N.sahibUstun(state,sec,env,dir);
     const gozleyen = T.gozleyen(state,saat(),sec);
     if (gozleyen) {

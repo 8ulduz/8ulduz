@@ -8,12 +8,13 @@ const K = script("v2/kanal"), TK = script("v2/qaralama");
 const now = Date.now();
 const env = { TELEGRAM_BOT_TOKEN:"test", TELEGRAM_CHAT:"@sekkizulduz_az",
   YOUTUBE_CLIENT_ID:"test", YOUTUBE_CLIENT_SECRET:"test", YOUTUBE_REFRESH_TOKEN:"test" };
-const x = { ortukYoxlanib:true, blokYoxlanib:true, id:"sahib-1", sahib:true, title:"Bakıda metronun yeni stansiyası istifadəyə verildi", url:"https://video.twimg.com/video.mp4", hash:"bir", duration:8 };
+const x = { id:"sahib-1", sahib:true, title:"Bakıda metronun yeni stansiyası istifadəyə verildi", url:"https://video.twimg.com/video.mp4", hash:"bir", duration:8 };
 function is(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),"v2-sahib-"));
   t.after(() => fs.rmSync(dir,{recursive:true,force:true}));
   const file = path.join(dir,"test.mp4");
   fs.writeFileSync(file,"video");
+  script("v2/son-kadr").qeyd(x,file);
   const state = H.bos(), netice = [];
   const ctx = { dir, state, now, env, opts:{}, log:()=>{}, f:async () => { throw Error("oflayn"); },
     VE:{blokSebebi:() => "",istisnaVar:() => false}, VTK:{silinibTekrar:() => ""}, siyaset:() => "",
@@ -22,6 +23,34 @@ function is(t) {
 }
 const hesablar = ["facebook","instagram","youtube","tiktok","telegram"];
 const qebz = net => ({net,id:net+"-1"});
+test("canlı dərc yalnız son yoxlamadan keçmiş faylın özünə açılır, növbədə dəyişən qaralama getmir",async t=>{
+  const {ctx,file}=is(t), isler=[];
+  const d={env:{...env,GITHUB_ACTIONS:"true"},fetch:ctx.f,log:ctx.log,yalniz:["tiktok"]};
+  t.mock.method(TK,"tiktok",async ()=>{ isler.push("tiktok"); return qebz("tiktok"); });
+  t.mock.method(K,"gonder",async ()=>{ isler.push("telegram"); return qebz("telegram"); });
+  t.mock.method(V,"networks",()=>{ isler.push("meta"); return []; });
+  t.mock.method(Y,"token",async ()=>{ isler.push("youtube"); throw Error(); });
+  assert.deepEqual(await P.paylas(file,x,d),[qebz("tiktok")]);
+  assert.equal(await P.tiktok(file,x,{...d,tesdiq:"başqa"}),null);
+  const gozleyen=P.tiktok(file,x,d);
+  fs.writeFileSync(file,"başqa video");
+  assert.equal(await gozleyen,null);
+  for(const e of [{GITHUB_ACTIONS:"true"},{VIDEO_V2_CANLI:"1"}]) {
+    assert.deepEqual(await P.paylas(file,x,{...d,env:{...env,...e},yalniz:hesablar}),[]);
+  }
+  assert.deepEqual(isler,["tiktok"]);
+});
+test("köhnə montajın iki bayrağı mənbə yazısı olan sahib paketini buraxmır",async t=>{
+  const {ctx,file,dir,state}=is(t);
+  const y={...x,temizIz:undefined,yoxlamaVersiyasi:undefined};
+  H.qeydPost(state,y,now,hesablar.filter(n=>n!=="tiktok"));
+  N.sahibPaket(state,env,dir,file,y,now,[]);
+  let say=0,derc=0;
+  ctx.opts.sonYoxla=async (_,o)=>{ say++; o.qaliq([]); return "mənbənin loqosu və ya yazısı montajda qalıb"; };
+  ctx.opts.paylas=async ()=>{ derc++; return []; };
+  await N.isle({...ctx,now:now+61000});
+  assert.equal(say,1); assert.equal(derc,0); assert.deepEqual(state.gozle,[]);
+});
 function qalan(t, ad, mesaj=[]) {
   const d = is(t), nets = hesablar.filter(n => !ad.includes(n) && !mesaj.includes(n)).map(qebz);
   H.qeydPost(d.state,x,now,nets.map(n => n.net));

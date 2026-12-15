@@ -152,3 +152,33 @@ test("Cavabsız son xidmət yalnız yoxlanmış təmiz orijinalı, eyni başlı�
   fs.writeFileSync(file,"changed");
   assert.ok(await yoxla());
 });
+
+test("Son yoxlamada aşkarlanan altyazı orijinaldan silinir, təmiz montaj yenidən yoxlanır",async t=>{
+  const {dir,env,state}=hazir(t), Y=v2("yoxla"), Son=v2("son-kadr");
+  const marks=[],files=[];
+  let son=0;
+  const opts={hazirla:true,endir:async()=>({ok:true}),probe:()=>({duration:30,audio:false}),hash:()=>sha,
+    kadrlar:()=>Array(6).fill("kadr"),bloklarVar:()=>true,
+    sorgu:async p=>{
+      if (p!==Y.ORTUK_YOXLA) return {red:"ai",ortuk:[],yazilar:[]};
+      // Hətta yad=false cavabı ilə yanaşı dolu qalıq siyahısı alınırsa düzəlt.
+      return ++son===1?{yad:false,blok:true,qaliq:[{tip:"danisiq",box_2d:[500,100,515,900]}]}:{yad:false,blok:true,qaliq:[]};
+    },
+    render:({out,file,danisiq})=>{
+      files.push(file);marks.push(danisiq);
+      fs.writeFileSync(out,danisiq.length?"təmiz":"qalıq");
+      return {ok:true,cevirme:{sx:1080,sy:600,dx:0,dy:720}};
+    }};
+  const run=()=>B.emal({...owner},{dir,env,state,now,canli:true,log(){},opts,hesabat:{red:[]},VE:require("../.github/scripts/video-eman.cjs")});
+  const r=await run();
+  assert.equal(r.ok,true,r.sebeb);
+  assert.equal(files.length,2);assert.equal(files[0],files[1]);assert.notEqual(files[0],r.hazir.out);
+  assert.deepEqual(marks[0],[]);assert.equal(marks[1].length,1);
+  const [x,y,w,h]=marks[1][0];
+  assert.ok(y<.4 && y>.38 && y+h>.448 && x<.1 && x+w>.9);
+  assert.equal(son,2);
+  assert.equal(Son.temiz(r.hazir.sec,r.hazir.out),true);
+  fs.appendFileSync(r.hazir.out,"dəyişdi");
+  assert.equal(Son.temiz(r.hazir.sec,r.hazir.out),false);
+  assert.equal(state.posted.length,0);
+});

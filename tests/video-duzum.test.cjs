@@ -105,7 +105,8 @@ test("yad örtük: a burned-in band low in the clip is pushed out of the frame �
   assert.doesNotMatch(fc,/drawbox/);
   const orta = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "l.png", voiceFile: null, out: "o.mp4", clips, p, ortuk: { file: "m.mp4", sil: [{ ...sil[0], y0: 0.5, y1: 0.62 }] } });
   const of = orta[orta.indexOf("-filter_complex") + 1];
-  assert.doesNotMatch(of,/delogo|boxblur=lr|drawbox/);
+  assert.match(of,/delogo=x=2:y=634:w=716:h=166,scale=1080:1920:flags=bicubic/);
+  assert.doesNotMatch(of,/boxblur=lr|drawbox|,pad=/);
 });
 
 // Sahibin 2026-12-06 qaydası bir yerdə («başlığa 2 sətir (şrift ona uyğunlaşsın) altyazı ümumiyyətlə olmasın. onda yazılar aşağı düşər.

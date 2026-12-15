@@ -3,7 +3,16 @@
 // TikTok yalnız qaralama (inbox). Kölgə rejimində bu modul çağırılmır.
 const fs = require("fs");
 const C = require("./catdir.cjs");
+const Son = require("./son-kadr.cjs");
 const { gizle } = require("./log.cjs");
+
+// Hesab növbəsində gözləmiş faylı da məhz göndəriş üçün oxunanda tutuşdur.
+function temizMontaj(file,x,{env,log,tesdiq}) {
+  if (env.GITHUB_ACTIONS !== "true" && env.VIDEO_V2_CANLI !== "1") return true;
+  if (Son.temiz(x,file) && (!tesdiq || tesdiq === x.temizIz)) return true;
+  log("v2 post: son kadr yoxlaması bu fayla aid deyil");
+  return false;
+}
 
 function metaOf(x) {
   return {
@@ -47,7 +56,9 @@ function fbSorqu(f, state, log) {
     } };
   };
 }
-async function fbIg(file, x, { env, fetch: f, log, qebz, yalniz, derc, state }) {
+async function fbIg(file, x, deps) {
+  if (!temizMontaj(file,x,deps)) return [];
+  const { env, fetch: f, log, qebz, yalniz, derc, state } = deps;
   const buf = fs.readFileSync(file), meta = metaOf(x), posted = [];
   const envIg = { ...env, VIDEO_XEBER_CANLI:"1", VIDEO_IG_WAIT_S: String(env.VIDEO_IG_WAIT_S || 60) };
   const nets = require("../sosial-video.cjs").networks(envIg).filter(n => !yalniz || yalniz.includes(n.name));
@@ -72,7 +83,9 @@ async function fbIg(file, x, { env, fetch: f, log, qebz, yalniz, derc, state }) 
   })));
   return posted;
 }
-async function youtube(file, x, { env, fetch: f, log, derc }) {
+async function youtube(file, x, deps) {
+  if (!temizMontaj(file,x,deps)) return null;
+  const { env, fetch: f, log, derc } = deps;
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) { log("v2 post: youtube — açar yoxdur"); return null; }
   const YT = require("../youtube.cjs"), buf = fs.readFileSync(file);
   const opt = { ...YT.options(env), xeberSon: x.xeberSon || null, retryMs: 1000, notify: false };
@@ -94,6 +107,7 @@ async function youtube(file, x, { env, fetch: f, log, derc }) {
   return { net: "youtube", id, link: `https://youtu.be/${id}` };
 }
 const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => {
+  if (!temizMontaj(file,x,deps)) return null;
   // Əvvəlki yükləmə gözləyərkən son yer dolmuş ola bilər. Yalnız
   // ayrıca gələn təsdiqli qaralamanın öz rezervi yoxdur.
   if (deps.qaralamaSon) {
@@ -127,6 +141,7 @@ async function paylas(file, x, deps) {
   if (yalniz.includes("tiktok")) isler.push(["tiktok", tiktok(file,x,d).then(catdi)]);
   if (x.sahib && yalniz.includes("telegram")) isler.push(["telegram", C.hesab("telegram",x,async () => {
     if (!d.env.TELEGRAM_BOT_TOKEN || !d.env.TELEGRAM_CHAT) return null;
+    if (!temizMontaj(file,x,d)) return null;
     d.derc("telegram");
     const r = await require("./kanal.cjs").gonder(file,x,d);
     if (!r) sorusuldu.delete("telegram"); // API açıq şəkildə qəbul etmədi

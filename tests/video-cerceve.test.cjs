@@ -133,11 +133,13 @@ for (const h of HALLAR) {
       const kadrlar = kadrlarOf(f);
       assert.ok(kadrlar.length >= 3, `${w}×${hh}: montajın kadrları oxunmadı`);
       for (const k of kadrlar) {
-        const kes = k.filtr.match(/^scale=(\d+):(\d+):flags=bicubic,crop=1080:1920:(\d+):(\d+)/);
+        // Mənbə örtüyü varsa delogo ölçü dəyişmədən əvvəl işləyir.
+        const geometry = k.filtr.replace(/^(?:delogo=x=\d+:y=\d+:w=\d+:h=\d+,)+/, "");
+        const kes = geometry.match(/^scale=(\d+):(\d+):flags=bicubic,crop=1080:1920:(\d+):(\d+)/);
         if (h.gozle === "tam_en") {
           assert.equal(kes, null, `${w}×${hh} kadr ${k.i}: 9:16 kəsim — ${k.filtr.slice(0, 80)}`);
           assert.doesNotMatch(k.filtr, /boxblur=8:2|split=2\[f/);
-          const m = k.filtr.match(/^scale=(\d+):(\d+):flags=bicubic,pad=1080:1920:0:(\d+)/);
+          const m = geometry.match(/^scale=(\d+):(\d+):flags=bicubic,pad=1080:1920:0:(\d+)/);
           assert.ok(m,k.filtr);
           const [kw, kh, ky] = m.slice(1).map(Number);
           assert.equal(kw,1080);

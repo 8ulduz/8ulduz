@@ -24,28 +24,32 @@ function xerite(w,h,nitq = []) {
   return {sx,sy,ox:yer(0,sx,W),oy:yer(1,sy,H)};
 }
 
-// Danışığın videoya yazılmış sətirlərini yalnız toqquşanda öz pikselləri
-// ilə köçür. Filtr mənbə loqosu silinəndən sonra, yeni yazılardan əvvəl gəlir.
-function nitqFiltri(boxes,top,bottom,prefix) {
-  const rows = boxes.filter(b=>b && b[0]<W && b[2]>0 && b[1]<bottom && b[3]>top);
-  if (!rows.length) return "";
-  const x = Math.max(0, cut(Math.min(...rows.map(b=>b[0]))-4));
-  const y = Math.max(0, cut(Math.min(...rows.map(b=>b[1]))-4));
-  const r = Math.min(W, yukari(Math.max(...rows.map(b=>b[2]))+4));
-  const b = Math.min(H, yukari(Math.max(...rows.map(b=>b[3]))+4));
-  const w = r-x, h = b-y;
-  // Tam səhnəni əhatə edən səhv qutunu ikinci kadr kimi çəkmə.
-  if (!(w >= 8 && h >= 8 && h <= H/4)) return "";
-  let dest = cut(Math.min(y,top)-h-12);
-  for (const s of boxes.filter(Boolean).sort((a,b)=>b[1]-a[1])) {
-    if (s[0]<r && s[2]>x && s[1]<dest+h && s[3]>dest) dest = cut(s[1]-h-12);
+// Yazını kəsmə və ayrı yerə yapışdırma. Mənbənin öz ölçüsündə
+// yalnız təsdiqlənmiş sətirləri kənar piksellərlə doldur.
+// Sahələr [sol, üst, en, hündürlük] şəklində 0–1 aralığındadır.
+function altyaziSil(boxes, w, h, qorunan = []) {
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w<16 || h<16) return "";
+  const duz = b => Array.isArray(b) && b.length===4 && b.every(v=>Number.isFinite(v)&&v>=0) &&
+    b[2]>0 && b[3]>0 && b[0]+b[2]<=1.000001 && b[1]+b[3]<=1.000001;
+  const saxla = qorunan.filter(duz).map(([x,y,en,hund])=>
+    [Math.floor(x*w),Math.floor(y*h),Math.ceil((x+en)*w),Math.ceil((y+hund)*h)]);
+  const dx = Math.ceil(w*.005), dy = Math.ceil(h*.004), filters = new Set();
+  for (const [x,y,en,hund] of boxes.filter(duz)) {
+    // Böyük və yaxud yanlış sahə bütün görüntünü korlamamalıdır.
+    if (hund>.22 || en*hund>.16) continue;
+    let l=Math.max(2,Math.floor(x*w)-dx), t=Math.max(2,Math.floor(y*h)-dy);
+    let r=Math.min(w-2,Math.ceil((x+en)*w)+dx), b=Math.min(h-2,Math.ceil((y+hund)*h)+dy);
+    for (const [u,v,a,c] of saxla) {
+      if (u>=r || a<=l || v>=b || c<=t) continue;
+      if (a<=x*w) l=a;
+      else if (u>=(x+en)*w) r=u;
+      else if (c<=y*h) t=c;
+      else if (v>=(y+hund)*h) b=v;
+      else { r=l; break; }
+    }
+    if (r-l<4 || b-t<4) continue;
+    filters.add(`delogo=x=${l}:y=${t}:w=${r-l}:h=${b-t}`);
   }
-  if (dest<0) return "";
-  const a = prefix+"bg", c = prefix+"crop", n = prefix+"yazi", d = prefix+"fon";
-  const left = Math.max(2,x), up = Math.max(2,y);
-  const sw = Math.min(r,W-2)-left, sh = Math.min(b,H-2)-up;
-  return `,split=2[${a}][${c}];[${c}]crop=${w}:${h}:${x}:${y}[${n}];` +
-    `[${a}]delogo=x=${left}:y=${up}:w=${sw}:h=${sh}[${d}];[${d}][${n}]overlay=${x}:${dest}`;
+  return [...filters].join(",");
 }
-
-module.exports = { telefon, xerite, nitqFiltri };
+module.exports = { telefon, xerite, altyaziSil };
