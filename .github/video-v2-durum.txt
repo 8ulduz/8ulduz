@@ -1,4 +1,3 @@
-v2 gecikme: tg-gununsesii/461 — İlham Əliyev və Ərdoğanın söhbəti zamanı maraqlı anlar yaşanıb — aşkar 31 s, endirmə 1 s, tərcümə 8 s, montaj 5 s, yükləmə 102 s, cəmi 160 s, təzə facebook=https://www.facebook.com/reel/940644389038621 instagram=https://www.instagram.com/reel/Dg9W8D3vViI/ youtube=https://youtu.be/rvP4gZ6JeVc
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 39 (isti 13), 4 dəq 1, rss 418
 v2 fetch: 56 namizəd (sahib 1, x 39, tg 18, ig 0, rss 418)
@@ -38,3 +37,4 @@ v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2132675687735824735 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 5/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-gununsesii/461 3dəq yükləməyə vaxt qalmayıb
+v2 sahib: 0 növbədə, təzə 0
