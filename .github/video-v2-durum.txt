@@ -1,33 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4248 ms — gələn 74, blok 2, köhnə 2, təkrar 2, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 40, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 4, rss 730
-v2 fetch: 74 namizəd (sahib 1, x 50, tg 40, ig 0, rss 730)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-mediaaznews/218104 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-Banker_az/32209 — yükləməyə vaxt qalmayıb
-v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 1/6, digər 1/4
-v2 az: 3 namizəd (başqa 3): tg-reportnewsaz/197971 0dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-Banker_az/32209 3dəq yükləməyə vaxt qalmayıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3144 ms — gələn 74, blok 2, köhnə 2, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 41, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 5, rss 728
-v2 fetch: 75 namizəd (sahib 1, x 50, tg 41, ig 0, rss 728)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-mediaaznews/218104 — yükləməyə vaxt qalmayıb
-v2 skip: tg-Banker_az/32209 — yükləməyə vaxt qalmayıb
-v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 1/6, digər 1/4
-v2 az: 4 namizəd (keçdi 1, başqa 3): tg-azertacnews/57153 0dəq keçdi | tg-reportnewsaz/197971 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq yükləməyə vaxt qalmayıb | tg-Banker_az/32209 3dəq yükləməyə vaxt qalmayıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3314 ms — gələn 75, blok 2, köhnə 3, təkrar 1, sahib 0, təcili 1, az 0, dünya 56, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 41, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 5, rss 728
 v2 fetch: 75 namizəd (sahib 1, x 50, tg 41, ig 0, rss 728)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
@@ -38,3 +8,33 @@ v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd
 v2 mix: xəbər 1/6, digər 1/4
 v2 az: 4 namizəd (keçdi 1, başqa 3): tg-azertacnews/57153 0dəq keçdi | tg-reportnewsaz/197971 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq yükləməyə vaxt qalmayıb | tg-Banker_az/32209 4dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3412 ms — gələn 75, blok 2, köhnə 3, təkrar 1, sahib 0, təcili 1, az 0, dünya 56, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 41, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 52 (isti 13), 4 dəq 5, rss 728
+v2 fetch: 77 namizəd (sahib 1, x 52, tg 41, ig 0, rss 728)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-mediaaznews/218104 — yükləməyə vaxt qalmayıb
+v2 skip: tg-Banker_az/32209 — yükləməyə vaxt qalmayıb
+v2 skip: 2132844889104953814 — xarici mənbədən Azərbaycan və ya rəhbərlik
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 5 namizəd (keçdi 1, başqa 4): tg-azertacnews/57153 0dəq keçdi | tg-reportnewsaz/197971 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq yükləməyə vaxt qalmayıb | tg-Banker_az/32209 4dəq yükləməyə vaxt qalmayıb | 2132844889104953814 14dəq xarici mənbədən Azərbaycan və ya rəhbərlik
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4034 ms — gələn 77, blok 3, köhnə 3, təkrar 1, sahib 0, təcili 1, az 0, dünya 57, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 41, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 52 (isti 13), 4 dəq 5, rss 727
+v2 fetch: 77 namizəd (sahib 1, x 52, tg 41, ig 0, rss 727)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-mediaaznews/218104 — yükləməyə vaxt qalmayıb
+v2 skip: tg-Banker_az/32209 — yükləməyə vaxt qalmayıb
+v2 skip: 2132844889104953814 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 5 namizəd (keçdi 1, başqa 3, təhlükəsizlik 1): tg-azertacnews/57153 1dəq keçdi | tg-reportnewsaz/197971 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq yükləməyə vaxt qalmayıb | tg-Banker_az/32209 4dəq yükləməyə vaxt qalmayıb | 2132844889104953814 14dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3483 ms — gələn 77, blok 3, köhnə 3, təkrar 1, sahib 0, təcili 1, az 0, dünya 57, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: youtube — ycE06XHxUGQ
