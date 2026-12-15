@@ -1,40 +1,40 @@
-v2 skip: ig-18084676595729328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18119560895152762 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18136274635828033 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18661228918051315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18138182521832025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 1/6, digər 1/4
-v2 az: 13 namizəd (başqa 13): tg-apa_az/132169 4dəq yükləməyə vaxt qalmayıb | ig-18127054858948103 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084676595729328 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119560895152762 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18136274635828033 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661228918051315 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 119dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-milli_az/54111 4dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3088 ms — gələn 90, blok 3, köhnə 14, təkrar 0, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 4482 ms — gələn 71, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 43, ig 13/15 hesab, video 27 (sorğu həddi, paylaşım qorunur), ig ünvansız 16, x 49 (isti 13), 4 dəq 1, rss 736
-v2 fetch: 90 namizəd (sahib 1, x 49, tg 43, ig 27, rss 736)
+v2 fetch: tg 42/42 kanal, video 43, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 3, rss 734
+v2 fetch: 72 namizəd (sahib 1, x 49, tg 43, ig 0, rss 734)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-apa_az/132169 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18136978123793572 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18084676595729328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18119560895152762 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18136274635828033 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18661228918051315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18138182521832025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-mediaaznews/218104 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-milli_az/54111 — yükləməyə vaxt qalmayıb
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 13 namizəd (başqa 13): tg-apa_az/132169 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084676595729328 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119560895152762 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18136274635828033 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661228918051315 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 119dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (başqa 2): tg-mediaaznews/218104 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-milli_az/54111 4dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 5098 ms — gələn 72, blok 2, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 42, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 3, rss 733
+v2 fetch: 73 namizəd (sahib 1, x 50, tg 42, ig 0, rss 733)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-mediaaznews/218104 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-modern_azz/96540 — yükləməyə vaxt qalmayıb
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 2 namizəd (başqa 2): tg-mediaaznews/218104 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-modern_azz/96540 4dəq yükləməyə vaxt qalmayıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3665 ms — gələn 73, blok 2, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 40, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 3, rss 733
+v2 fetch: 73 namizəd (sahib 1, x 50, tg 40, ig 0, rss 733)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-mediaaznews/218104 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-oxuaze/203607 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 2 namizəd (başqa 2): tg-mediaaznews/218104 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-oxuaze/203607 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 5012 ms — gələn 73, blok 2, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-xqazeti/42395 — Donald Tramp bəzi dünya liderlərinə hörmət etmədiyini bildirib — sahibə getmədi
