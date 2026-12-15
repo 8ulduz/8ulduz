@@ -1,4 +1,3 @@
-v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +37,4 @@ v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Ka
 v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 6 namizəd (başqa 6): ig-18063197951803507 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 100dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 178dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
