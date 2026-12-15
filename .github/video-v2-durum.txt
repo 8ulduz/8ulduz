@@ -1,4 +1,3 @@
-v2 az: 4 namizəd (başqa 3, təhlükəsizlik 1): tg-azertacnews/57153 3dəq yükləməyə vaxt qalmayıb | tg-reportnewsaz/197971 4dəq yükləməyə vaxt qalmayıb | tg-Axaraz/143684 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132844889104953814 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 5198 ms — gələn 74, blok 3, köhnə 4, təkrar 0, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
@@ -38,3 +37,4 @@ v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 47 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 4/5 AZ 2/6 digər 1/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
 v2 az: 2 namizəd (başqa 2): ig-18127054858948103 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
