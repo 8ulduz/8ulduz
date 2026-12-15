@@ -1,9 +1,12 @@
+v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
+v2 az: 8 namizəd (başqa 7, təhlükəsizlik 1): ig-18020687696972988 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 128dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 158dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 177dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3321 ms — gələn 93, blok 4, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 74, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber yoxlama sahe_kesisme cəhd 1
+v2 secim: 4917 ms — gələn 93, blok 4, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 44
-v2 fetch: tg 42/42 kanal, video 61, ig 11/15 hesab, video 29, sorğu 0, ig ünvansız 11, x 60 (isti 13), 4 dəq 2, rss 567
-v2 fetch: 93 namizəd (sahib 0, x 60, tg 61, ig 29, rss 567)
+v2 fetch: tg 42/42 kanal, video 61, ig 11/15 hesab, video 29, sorğu 1, ig ünvansız 11, x 61 (isti 13), 4 dəq 1, rss 541
+v2 fetch: 94 namizəd (sahib 0, x 61, tg 61, ig 29, rss 541)
 v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
 v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -16,12 +19,12 @@ v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
-v2 az: 8 namizəd (başqa 7, təhlükəsizlik 1): ig-18020687696972988 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 127dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 170dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 177dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 7, təhlükəsizlik 1): ig-18020687696972988 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 128dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 158dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 178dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4383 ms — gələn 93, blok 4, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 4186 ms — gələn 94, blok 4, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 44
-v2 fetch: tg 42/42 kanal, video 61, ig 11/15 hesab, video 29, sorğu 1, ig ünvansız 11, x 60 (isti 13), 4 dəq 2, rss 567
-v2 fetch: 93 namizəd (sahib 0, x 60, tg 61, ig 29, rss 567)
+v2 fetch: tg 42/42 kanal, video 61, ig 11/15 hesab, video 29, sorğu 0, ig ünvansız 11, x 61 (isti 13), 4 dəq 1, rss 541
+v2 fetch: 94 namizəd (sahib 0, x 61, tg 61, ig 29, rss 541)
 v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
 v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -34,7 +37,4 @@ v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
-v2 az: 8 namizəd (başqa 7, təhlükəsizlik 1): ig-18020687696972988 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 128dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 177dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5718 ms — gələn 93, blok 4, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132894390121029767 — Şener Üşümezsoy tədbirdə üstünü çıxarıb əzələlərini nümayiş etdirdi — mesaj 2643
+v2 az: 8 namizəd (başqa 7, təhlükəsizlik 1): ig-18020687696972988 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 128dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 158dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 178dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
