@@ -1,4 +1,3 @@
-v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 secim: 3813 ms — gələn 99, blok 7, köhnə 11, təkrar 0, sahib 0, təcil
 v2 montaj: xeber cəhd 2
 v2 tesdiq: 2132875900748218488 — Donald Trump: Heç kim İranın nüvə silahına sahib olmasını istəyə bilməz — mesaj 2633
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
