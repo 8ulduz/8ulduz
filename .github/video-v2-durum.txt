@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 43
 v2 fetch: tg 40/42 kanal, video 73, ig 6/15 hesab, video 11, sorğu 0 (sorğu həddi, paylaşım qorunur), ig ünvansız 3, x 27 (isti 13), 4 dəq 4, rss 741
 v2 fetch: 63 namizəd (sahib 1, x 27, tg 73, ig 11, rss 741)
 v2 skip: tg-bizimmedia/132968 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
@@ -38,3 +37,4 @@ v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 207 dəq əvvəl (hədd
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 46 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 5/5 AZ 2/6 digər 2/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
 v2 az: 3 namizəd (başqa 3): tg-bizimmedia/132968 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | ig-18127054858948103 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 179dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
