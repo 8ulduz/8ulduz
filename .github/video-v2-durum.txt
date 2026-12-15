@@ -1,4 +1,3 @@
-v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 510 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): ig-17887479537651981 159dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 511 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): ig-17887479537651981 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
