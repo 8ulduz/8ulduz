@@ -4,11 +4,15 @@ Sahibin göstərişi (2026-11-22): «Facebook-da video xəbərlər verilsin. Bun
 
 ![Nümunə video: başlıq, iki altyazı, sonluq](sosial-video-numune.jpg)
 
-## Qısa
+## Aktiv V2 qrafiki (15 dekabr 2026)
+
+Instagram və Facebook üçün hədəf hər hesabda saatda 3–4 videodur. Hər hesabın son 60 dəqiqədə ən çox 4 yeri var. Hər onluqda 6 Azərbaycan xəbəri olur, hava da buraya daxildir. Facebook-un bildirdiyi məhdudiyyət yalnız Facebook-a tətbiq edilir. Aşağıdakı köhnə qrafik V2 üçün keçərli deyil.
+
+## İlkin qrafik
 
 - Ən vacib xəbərdən (social.cjs-in seçimi: son 3 saatda 4+ mənbə və ya Prezident bölməsi) **öz hazırladığımız** şaquli video düzəlir: brend fonu, yuxarıda başdan sona loqo və «8ulduz.az», böyük başlıq, izah altyazı kimi, istəyə görə Azərbaycan səsi (SARA), görüntü bütün kadrda, yazı aşağıdakı blokda (Baku WS formatı, öz rənglərimizlə), sonda abunə çağırışı (vəd və şəbəkənin öz düyməsini göstərən ipucu) və «Ətraflı: 8ulduz.az».
 - Video Facebook səhifəsinə Reels, Instagram-a Reels kimi gedir. Facebook mətnində saytdakı həmin xəbərin keçidi var, Instagram-da «Ətraflı: 8ulduz.az (sayt keçidi profildədir)». Hər mətndə keçid sətrindən sonra abunə çağırışı var ([«Abunə çağırışı»](#abunə-çağırışı)).
-- 30 dəqiqədən bir (hər yoxlama pəncərəsi), Bakı vaxtı ilə 08:00–23:59 arası, gündə ən çox 30 video (sahib, 2026-11-24: «öz video sayımızı 10 dəfə artırmaq lazımdır»; 10 qat — 80 — Facebook-un API həddini, 24 saatda 30 Reels, keçir, ona görə hər platforma öz həddinə qədər; əvvəl 2 saatdan bir, gündə 8). Hamısı GitHub Actions-da işləyir, kompüterdən asılı deyil.
+- 30 dəqiqədən bir (hər yoxlama pəncərəsi), Bakı vaxtı ilə 08:00–23:59 arası, gündə ən çox 30 video (sahib, 2026-11-24: «öz video sayımızı 10 dəfə artırmaq lazımdır»; 10 qat — 80 — əvvəlki hesablamada götürülmüş 24 saatda 30 Reels həddini keçir, ona görə hər platforma öz həddinə qədər; əvvəl 2 saatdan bir, gündə 8). Hamısı GitHub Actions-da işləyir, kompüterdən asılı deyil.
 - Görüntü (sahibin qərarı, 2026-11-26; tövsiyəsi, 2026-11-29): xəbərin mənbə saytındakı öz videosu, mənbə göstərilməklə; yoxdursa xəbərin real şəkilləri yavaş yaxınlaşma/sürüşmə ilə; onlar da yoxdursa böyük, vurğulu başlıqlı xəbər kartı. Pixabay/Pexels bank klipləri standartda söndürülüb. Dünya saytlarının videoları Azərbaycan dilində tərcümə ilə verilir. X-in ən çox baxılan videoları «Çox baxılan» rubrikası ilə gedir. Musiqi videoya düşmür (aşağıda «Görüntünün mənbəyi»).
 - Mövzu (sahibin qərarı, 2026-11-26): heyvan, təbiət, kosmos yoxdur — «Maraqlı» rubrikası söndürülüb. Xəbər, X və dünya videosunun seçimi böyük Azərbaycan Instagram hesablarının 15 istiqaməti ilə gedir (aşağıda «Video mövzuları»).
 
@@ -30,7 +34,7 @@ Yoxlanmayanlar (vaxt çatmadı və ya giriş tələb etdi): Axar, Modern, Publik
 
 Meta və tədqiqatlardan:
 
-- Facebook Reels API: 9:16, 1080×1920 tövsiyə (ən az 540×960), 24–60 kadr/s, 3–90 s, H.264, AAC 48 kHz; səhifəyə 24 saatda ən çox 30 API Reels ([Meta](https://developers.facebook.com/docs/video-api/guides/reels-publishing)).
+- Facebook Reels API: 9:16, 1080×1920 tövsiyə (ən az 540×960), 24–60 kadr/s, 3–90 s, H.264, AAC 48 kHz ([Meta](https://developers.facebook.com/docs/video-api/guides/reels-publishing)).
 - Instagram API: Reels 3 s – 15 dəq, 24 saatda 100 API postu (şəkilli postlarla birlikdə) ([Meta](https://developers.facebook.com/docs/instagram-platform/content-publishing/)).
 - Instagram: «ilk 3 saniyə maraqlı olsun»; başqasının su nişanı yayılmanı azaldır; ayda 10+ Reels paylaşan hesablar tez böyüyür ([Instagram Creators](https://creators.instagram.com/faq)).
 - Meta-nın «orijinal olmayan məzmun» qaydası (14 iyul 2025): başqasının məzmununu təkrar-təkrar yükləyən səhifələrin bütün postlarının yayılması azalır, pul qazanma bağlanır; öz montajı, səs, şərh «əhəmiyyətli əlavə» sayılır; ən yaxşı mətn keçidsiz, ən çox 5 heşteqlidir ([Meta](https://creators.facebook.com/blog/combating-unoriginal-content)). Instagram 2026-cı ilin aprelində eyni qaydanı bütün post növlərinə yayıb ([PetaPixel](https://petapixel.com/2026/04/30/new-instagram-policies-target-reposted-content/)).

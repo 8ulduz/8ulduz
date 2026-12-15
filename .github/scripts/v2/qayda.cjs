@@ -4,8 +4,7 @@ const { AZ_YER: yerAdi } = require("../az-movzu.cjs");
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
 const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 4, SAHIB_TEZE_DEQ = 120, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, SECIM_MS = 10000, POLL_MS = 12000;
 // İlk görünmədən paylaşım: 1–4 dəqiqə. 4 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
-// Hesablar saatlıq hədəfi bölüşür. 24 saatlıq Reels həddi yalnız Facebook-a aiddir.
-const FB_REELS_24 = 30;
+// Saatlıq hədd hər hesaba ayrılıqda tətbiq edilir.
 const HEDD = Object.freeze({ facebook:4, instagram:4, youtube:5, tiktok:5, telegram:5 });
 const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
 // Redaksiya onluğunda 6 təzə yerli xəbər və 4 təsdiq. Sahibin birbaşa göndərişi ayrıdır.
@@ -371,7 +370,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
-  HEDD, FB_REELS_24, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
+  HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

@@ -19,8 +19,11 @@ function metaOf(x) {
 const { hedefler, fbSehife } = require("./ritm.cjs");
 const vaxtBitdi = x => Boolean(x.xeberSon && Date.now() >= x.xeberSon);
 function fbLimit(e) {
+  const msg = e?.message || "";
   return [4,17,32,613].includes(Number(e?.code)) ||
-    /\b(?:too many requests|rate[ -]limit(?:ed|ing)?|(?:request|publishing|reels?) limit (?:reached|exceeded)|limit how often you can (?:post|publish))\b/i.test(e?.message || "");
+    /\b(?:too many requests|rate[ -]limit(?:ed|ing)?|limit how often you can (?:post|publish))\b/i.test(msg) ||
+    /\b(?:request|publishing|publication|reels?) limit (?:reached|exceeded)\b/i.test(msg) ||
+    /\b(?:reached|exceeded) (?:(?:the|your|its|a|daily|hourly|page|content) ){0,4}(?:request|publishing|publication|reels?) limit\b/i.test(msg);
 }
 function fbFasile(state, r, log) {
   const now = Date.now(), s = String(r.headers?.get?.("retry-after") || "").trim();

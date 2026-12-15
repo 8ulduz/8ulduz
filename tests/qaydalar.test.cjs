@@ -14,8 +14,8 @@ test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.AZ_KVOTA_DEQ, 4);
   assert.equal(Q.SAHIB_TEZE_DEQ, 120);
   assert.equal(Q.HEDD.facebook, 4);
-  assert.equal(Q.FB_REELS_24, 30);
   assert.equal(Q.HEDD.instagram, 4);
+  assert.equal(Q.FB_REELS_24, undefined, "Facebook üçün sabit gündəlik Reels həddi qoyulmur");
   assert.equal(Q.TEZE_PAY, 0.6);
   assert.equal(Q.AZ_ONLUQ, 10);
   assert.equal(Q.AZ_SAY, 6);

@@ -69,7 +69,9 @@ test("uzun videonun birbaşa dərcində 429 cavabı da yalnız Facebook-u saxlay
 
 test("Graph sorğu həddi açıq göstəriləndə etibarlı Retry-After yoxdursa bir saat gözlənilir", async t => {
   t.mock.method(Date,"now",() => indi);
-  for (const error of [{code:4},{code:"17"},{code:32},{message:"Application request limit reached"},{message:"Too many requests"}]) {
+  for (const error of [{code:4},{code:"17"},{code:32},{message:"Application request limit reached"},{message:"Too many requests"},
+    {message:"Daily publication limit reached"},{message:"You have reached your daily Reels limit"},
+    {message:"Page exceeded its content publishing limit"}]) {
     const state = {};
     const r = await gonder(state,graph(m => m === "start" &&
       Response.json({error},{status:400,headers:{"Retry-After":"-1"}})));
@@ -80,7 +82,7 @@ test("Graph sorğu həddi açıq göstəriləndə etibarlı Retry-After yoxdursa
 });
 
 test("məzmun, giriş icazəsi və şəbəkə xətası Facebook sorğu həddi sayılmır", async () => {
-  for (const error of [{code:368,message:"spam"},{code:190,message:"Token expired"},{message:"Too many tags"},null]) {
+  for (const error of [{code:368,message:"spam"},{code:190,message:"Token expired"},{message:"Too many tags"},{message:"Video exceeded the file size limit"},null]) {
     const state = {};
     const r = await gonder(state,graph(m => {
       if (m !== "upload") return;
