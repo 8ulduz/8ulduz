@@ -1,11 +1,9 @@
-v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 3/4
-v2 az: 8 namizəd (başqa 8): ig-18108052073034145 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 82dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 150dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 8): ig-18108052073034145 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 88dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3353 ms — gələn 93, blok 1, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3616 ms — gələn 92, blok 1, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 27, ig 13/15 hesab, video 18 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 57 (isti 13), 4 dəq 2, rss 772
-v2 fetch: 93 namizəd (sahib 1, x 57, tg 27, ig 18, rss 772)
+v2 fetch: tg 42/42 kanal, video 27, ig 13/15 hesab, video 18 (sorğu həddi, paylaşım qorunur), ig ünvansız 11, x 57 (isti 13), 4 dəq 0, rss 761
+v2 fetch: 92 namizəd (sahib 1, x 57, tg 27, ig 18, rss 761)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -13,17 +11,17 @@ v2 skip: ig-18086497094347675 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18106786559186801 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
-v2 az: 8 namizəd (başqa 8): ig-18108052073034145 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 82dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 150dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 8): ig-18108052073034145 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 88dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3637 ms — gələn 93, blok 1, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 5706 ms — gələn 92, blok 1, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 27, ig 13/15 hesab, video 18 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 11, x 57 (isti 13), 4 dəq 2, rss 771
-v2 fetch: 93 namizəd (sahib 1, x 57, tg 27, ig 18, rss 771)
+v2 fetch: tg 42/42 kanal, video 27, ig 13/15 hesab, video 18 (sorğu həddi, paylaşım qorunur), ig ünvansız 11, x 57 (isti 13), 4 dəq 0, rss 760
+v2 fetch: 92 namizəd (sahib 1, x 57, tg 27, ig 18, rss 760)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -31,10 +29,12 @@ v2 skip: ig-18086497094347675 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18106786559186801 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
-v2 az: 8 namizəd (başqa 8): ig-18108052073034145 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 150dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 8): ig-18108052073034145 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 51dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 89dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3618 ms — gələn 92, blok 1, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
