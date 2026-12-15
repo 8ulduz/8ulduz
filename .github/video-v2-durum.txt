@@ -1,4 +1,3 @@
-v2 fetch: 75 namizəd (sahib 1, x 28, tg 35, ig 27, rss 622)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: ig-18112814363525838 — yükləməyə vaxt qalmayıb
 v2 skip: ig-18121614635047765 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
 v2 az: 12 namizəd (başqa 12): ig-18112814363525838 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121614635047765 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18047959454651100 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17916348363562872 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18615287878067415 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18363472519173786 31dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18148939777594857 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18021744767976525 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115403939280101 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18029201708928025 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 159dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
