@@ -1,0 +1,39 @@
+name: Qəbzi olan videonun Meta vəziyyəti
+on:
+  push:
+    branches: [codex/meta-baxis-1512]
+permissions:
+  contents: read
+jobs:
+  bax:
+    if: github.repository == '8ulduz/8ulduz' && github.actor == '8ulduz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Səhifə və Instagram üzrə mövcud qəbzlər
+        env:
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          NEZARET_SEKIL: "0"
+        run: |
+          node - <<'NODE'
+          (async()=>{
+          const env=process.env, M=require("./.github/scripts/paylasim-nezaret.cjs");
+          const ig=require("./.github/scripts/sosial-video.cjs").networks({...env,VIDEO_FACEBOOK:"0"}).find(n=>n.name==="instagram");
+          const f=(url,init)=>{if(new URL(url).hostname!=="graph.facebook.com"||init?.method&&init.method!=="GET")throw Error();return fetch(url,{...init,redirect:"error"});};
+          if(!await ig.prepare(f,()=>{}))throw Error();
+          const a={token:ig.token,ig:ig.ig}, since=1797347950;
+          const fb=(await M.facebook(env,f,since,a)).filter(v=>v.tip==="video" && v.t<1797348120 && v.metn.includes("qlobal layihələrdə"));
+          const insta=await M.instagram(env,f,since-3600,a);
+          console.log("CHECK Facebook",fb.map(v=>v.id),"Instagram",insta.filter(v=>v.metn.includes("qlobal layihələrdə")).map(v=>v.id),"son saat",insta.filter(v=>v.tip==="video"&&v.t>Date.now()/1000-3600).length);
+          if(fb.length!==1||!/^\d+$/.test(fb[0].id))return;
+          const r=await f("https://graph.facebook.com/"+(env.FB_GRAPH_VERSION||"v27.0")+"/"+fb[0].id+"?fields=id,source,length&access_token="+encodeURIComponent(a.token));
+          const j=await r.json();
+          console.log("CHECK status",r.status, j.error?.code||"", "source",!!j.source,"fbcdn",!!j.source && new URL(j.source).hostname.endsWith(".fbcdn.net"),"length",j.length);
+          })().catch(()=>{console.log("CHECK oxunmadı");process.exitCode=1});
+          NODE
