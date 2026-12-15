@@ -1,40 +1,40 @@
-v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): ig-18129211213721489 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 149dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 170dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2413 ms — gələn 46, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1213 ms — gələn 38, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 12, ig 13/15 hesab, video 17 (sorğu həddi, paylaşım qorunur), ig ünvansız 10, x 27 (isti 13), 4 dəq 2, rss 146
-v2 fetch: 46 namizəd (sahib 0, x 27, tg 12, ig 17, rss 146)
-v2 skip: ig-18129211213721489 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 27 (isti 13), 4 dəq 0, rss 141
+v2 fetch: 38 namizəd (sahib 0, x 27, tg 12, ig 0, rss 141)
+v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 349 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): ig-18129211213721489 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 149dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 170dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1209 ms — gələn 46, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1133 ms — gələn 38, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 12, ig 13/15 hesab, video 17 (sorğu həddi, paylaşım qorunur), ig ünvansız 10, x 27 (isti 13), 4 dəq 2, rss 146
-v2 fetch: 46 namizəd (sahib 0, x 27, tg 12, ig 17, rss 146)
-v2 skip: ig-18129211213721489 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 27 (isti 13), 4 dəq 0, rss 141
+v2 fetch: 38 namizəd (sahib 0, x 27, tg 12, ig 0, rss 141)
+v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 349 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): ig-18129211213721489 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 26dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 149dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 170dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1215 ms — gələn 38, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 27 (isti 13), 4 dəq 0, rss 140
+v2 fetch: 38 namizəd (sahib 0, x 27, tg 12, ig 0, rss 140)
+v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 350 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1162 ms — gələn 38, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 11, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 27 (isti 13), 4 dəq 0, rss 140
+v2 fetch: 37 namizəd (sahib 0, x 27, tg 11, ig 0, rss 140)
+v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 350 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1103 ms — gələn 37, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 11, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 27 (isti 13), 4 dəq 0, rss 140
