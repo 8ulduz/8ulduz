@@ -171,6 +171,8 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         (g.sahib && (!x.sahib || !g.yalnizTikTok || g.q)) || (data.sahib && !g.sahib) ||
         (data.tesdiq && (!g.q || data.tesdiq.t !== g.t || data.tesdiq.mesaj !== g.mesaj)) ||
         (g.q && (g.q.qerar !== "tesdiq" || !yoxla(g, g.q, env, now) || g.q.t >= g.t + Q.tesdiqSan(x)*1000)) ||
+        (x._berpa && (!Q.berpa(x,env,false,now) || VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
+          VE.blokSebebi(Q.menbe(x),{env,state:{emn}}))) ||
         VTK.silinibTekrar(x, silinib, now) ||
         VE.blokSebebi(x, { env, state: { emn } }) || (!icaze && !VE.istisnaVar(x, env) && siyaset(x))) { await yekun(); continue; }
       if (g.yalnizTikTok && !g.sahib && g.q) {

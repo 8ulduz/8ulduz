@@ -113,7 +113,7 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
       // dəyişmirik. Təkcə xəbər axını dəyişəndə yeni iş açılmır.
       if (yeniKod && env.GITHUB_REF === "refs/heads/main" && env.GITHUB_REPOSITORY === "8ulduz/8ulduz") {
         const diff = await repo("diff","--name-only","HEAD","refs/remotes/origin/main","--",
-          ".github/scripts/v2/",".github/scripts/sahib-bot.cjs",".github/scripts/tiktok.cjs",
+          ".github/scripts/v2/",".github/scripts/sahib-bot.cjs",".github/scripts/sahib-yeniden.cjs",".github/scripts/tiktok.cjs",
           ".github/scripts/video-ssenari.cjs",".github/workflows/video-v2-demon.yml",
           ".github/video-tehlukesizlik.json",".github/video-v2-rejim");
         if (diff?.stdout?.trim()) yeniKod();

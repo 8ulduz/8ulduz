@@ -154,6 +154,28 @@ function yeniden(x,state,env) {
   const rows = state.posted.filter(p => p.id === x.id);
   return rows.length > 0 && rows.every(p => kohneRezerv(p,x,basla));
 }
+function berpaVaxti(x,now) {
+  const yas = now - Date.parse(x.gelib);
+  return yas >= 0 && yas < 86400e3;
+}
+// Əsas proses imzanı həm girişdə, həm rezervdən əvvəl yoxlayır. Açar
+// verilməyən montajçı yalnız həmin prosesdən aldığı namizədi müqayisə edir.
+function berpa(x,env,ilkin=false,now=Date.now()) {
+  const b = x?._berpa;
+  if (!b || !x.sahib || !x.sahibBot || x.nov!=="sahib" || !/^berpa-[a-f0-9]{32}$/.test(x.id) ||
+      !x._ilkinId || x._ilkinId===x.id || !Array.isArray(b.nets) || !b.nets.length) return false;
+  if (b.operator===1) {
+    const r = require("../sahib-yeniden.cjs").operator(x,env || process.env,ilkin,now);
+    return r?.id===x.id && r.berpa.sha256===b.sha256 && b.v===1 &&
+      JSON.stringify(r.berpa.nets)===JSON.stringify(b.nets);
+  }
+  const Y = require("../sahib-yeniden.cjs"), it = {id:x._ilkinId,gelib:x.gelib,berpa:b};
+  const acar = env || (process.env.TELEGRAM_BOT_TOKEN && process.env);
+  return x._sahibImzali===true && x._budaq===true && (acar ? Y.acar(it,acar)===x.id : !!Y.forma(it));
+}
+function menbe(x) {
+  return x?._berpa && x._ilkinId ? {...x,id:x._ilkinId} : x;
+}
 // Montaj başlığı dəyişə bilər. Mənbə mətnindən artıq saxlanmış hadisə izini də
 // müqayisə et. Ümumi redaksiya sözləri və tək bir adamın adı kifayət etmir.
 const UMUMI = new Set("olan olub edib üçün kimi bild yeni həmi xəbə şəbə vide görü kadr yayı veri edil olun isti başq məlu prez regi rayo əraz göst şərh açıq".split(" "));
@@ -227,8 +249,32 @@ function evvelkiBasliq(x,state,now) {
 // Oxşar başlıq 45 dəq, eyni xəbər 24 saat, eyni media hash isə həmişə təkrardır.
 // İlkin seçim yalnız müqayisə üçün kadr yoxlamasına buraxır. Rezervdə istisna
 // sırf konkret ilk xəbərlə müqayisə olunmuş yeni, çox mühüm fakta verilir.
-function tekrar(x, state, now, { ilkin = false } = {}) {
+function tekrar(x, state, now, { ilkin = false, env } = {}) {
   const sec = Math.floor(now / 1000);
+  if (x?._berpa) {
+    // Yeni rezerv üçün 24 saat. Əvvəldən rezerv olunmuş hesabın qəbzi
+    // və eyni şifrəli montajın növbəsi öz ayrıca müddəti ilə işləyir.
+    if (!berpaVaxti(x,now) || !berpa(x,env,ilkin,now)) return "yenidən paylaşma əmri təsdiqlənmədi";
+    if (state.sahibBitdi?.includes(x.id)) return "eyni video əmri artıq tamamlanıb";
+    // Yalnız əvvəlki uğurlu dərcin qəbzi istisna edilir. Başlanmış,
+    // cavabı itmiş və ya eyni hesaba artıq təkrarlanmış işi yenidən açma.
+    const kec = new Set();
+    for (const p of state.posted || []) {
+      if (!p) continue;
+      if (p.id===x.id) return "eyni video əmri artıq işlənib";
+      if (!(p.id===x._ilkinId || p.berpaAsli===x._ilkinId || p._avtoId===x._ilkinId ||
+          (x._avtoId && p.id===x._avtoId) || (x.hash && x.hash===p.hash) ||
+          (x.goruntuIzi && p.goruntuIzi && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)))) continue;
+      if (p.proses || !Array.isArray(p.nets) || !p.nets.length ||
+          Object.keys(p.cehdVaxt || {}).some(n=>!p.nets.includes(n)) ||
+          state.gozle?.some(g=>g.id===p.id && g.until>now)) return "eyni video göndərilir və ya cavabı təsdiqlənməyib";
+      if ((p.berpaAsli || /^berpa-/.test(p.id)) &&
+          x._berpa.nets.some(n=>p.nets.includes(n) || p.berpaNets?.includes(n))) return "eyni video həmin hesaba yenidən verilib";
+      kec.add(p);
+    }
+    if (kec.size) state = {...state,posted:state.posted.filter(p=>!kec.has(p)),
+      hash:[...kec].some(p=>p.hash===x.hash) ? (state.hash || []).filter(h=>h!==x.hash) : state.hash};
+  }
   const kec = p => x?.sahib && x._yeniden && kohneRezerv(p,x,x._yeniden);
   if (x?.hash && (state.hash || []).includes(String(x.hash)) &&
       !state.posted?.some(p => kec(p) && p.hash === x.hash)) return "eyni media hash";
@@ -388,6 +434,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
+  berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,

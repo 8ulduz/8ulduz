@@ -153,7 +153,7 @@ async function onbaxis(file, out, iz, izler, ctx) {
 async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume }) {
   try {
     const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true);
-    if (kadrlar.length < 3 || (!opts.kadrlar && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
+    if (kadrlar.length < 3 || ((!opts.kadrlar || env?.GITHUB_ACTIONS === "true") && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
     let sebeb = "";
     const gorunur = opts.bloklarVar ? opts.bloklarVar(kadrlar) : bloklarVar(kadrlar, spawnSync, s => { sebeb = s; });
     if (!gorunur) return sebeb || "8ulduz.az loqosu, sayt nişanı və ya ağ başlıq bütün kadrlarda görünmür";
@@ -167,7 +167,7 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume }) {
     // Xidmət cavabsız qalanda yalnız əvvəlcədən baxılmış, yad qrafikası
     // olmayan konkret orijinal və altı yoxlanmış son kadr sübut ola bilər.
     // Modelin mənfi və ya natamam hökmü bu yolla keçmir.
-    if (cavab == null && kadrlar.length === 6 && menbe && env.GITHUB_ACTIONS !== "true") {
+    if (cavab == null && kadrlar.length === 6 && menbe && env?.GITHUB_ACTIONS !== "true") {
       const emr = require("./sahib.cjs").faylEmri(menbe.sec,env);
       if (emr?.saheler?.temiz === true && Array.isArray(emr.saheler.ortuk) && !emr.saheler.ortuk.length &&
           emr.basliq && menbe.sec.title === emr.basliq && MD.hash(menbe.file) === emr.sha256) return "";

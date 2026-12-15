@@ -63,7 +63,7 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.yazilar,o.danisiq,o.obyektler,cues
+    Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -127,7 +127,7 @@ async function boru(opts = {}) {
         state.sahibEmr[x.id] = tarix;
       }
     }
-    if (canli && x.sahib && state.gozle?.length) {
+    if (canli && x.sahib && !x._berpa && state.gozle?.length) {
       N.sahibUstun(state, x, env, dir);
     }
     if (canli && (state.baxildi?.[x.id] > now || T.gozleyen(state,now,x))) continue;
@@ -137,6 +137,9 @@ async function boru(opts = {}) {
     let s = "", nov = "";
     if (x.sahib && Q.yeniden(x,state,env)) x._yeniden = Date.parse(env.VIDEO_SAHIB_BASLA);
     if (x.sahib && !x._yeniden && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = state.posted.some(p=>p.id===x.id && p.nets?.length) ? "sahibin videosu artıq paylaşılıb" : "əvvəlki göndəriş bağlanıb və ya cavab gözlənilir"; nov = "tekrar"; }
+    else if (x._berpa && !Q.berpa(x,env,true,now)) { s="təkrar əmri təsdiqlənmədi"; nov="blok"; }
+    else if (x._berpa && (s=VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
+        VE.blokSebebi(Q.menbe(x),{env,state:{emn}}))) nov="blok";
     else if (!x.sahib && (s = VTK.texnologiya?.(x))) nov = "blok";
     else if (emn[x.id] && !VE.istisnaVar(x, env)) { const e = emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
@@ -147,7 +150,7 @@ async function boru(opts = {}) {
       s = "4 dəqiqə həddi və ya dərc vaxtı məlum deyil"; nov = "kohne";
     } else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) nov = "kohne";
     if (!s && canli && env.VIDEO_V2_MONTAJ === "1" && Q.azSayilir(x) && Q.montajQal(saatOf(opts,now)() - x._derc) <= 0) { s = "yükləməyə vaxt qalmayıb"; nov="kohne"; }
-    if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now, {ilkin:true}))) nov = "tekrar";
+    if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now, {ilkin:true,env}))) nov = "tekrar";
     if (s && canli && x.sahib && nov === "blok" && emn[x.id]?.red) {
       const melumat = Q.sahibMesaji(emn[x.id].red);
       const acar = [x.gelib,x.id,emn[x.id].red].join("|");
@@ -218,11 +221,13 @@ async function boru(opts = {}) {
     const {icaze,emn} = Sahib.yoxlama(x,state,env);
     // Montaj gedərkən növbədən geri götürülmüş və ya yenilənmiş
     // tapşırığın əvvəlki versiyasını göndərmə.
-    if (x.sahib && x._budaq && !list.some(a=>a._budaq && a.id===x.id && a.gelib===x.gelib)) {
+    if (x.sahib && (x._budaq || x._berpa) && !list.some(a=>a._budaq===x._budaq && a.id===x.id && a.gelib===x.gelib)) {
       setir(log,"sahib","montajın tapşırığı artıq növbədə yoxdur və ya dəyişib",env);
       return hesabat;
     }
-    const red = Q.tekrar(x, state, now) || VTK.silinibTekrar(x, silinib, now) ||
+    const red = Q.tekrar(x, state, now,{env}) || VTK.silinibTekrar(x, silinib, now) ||
+      (x._berpa && (VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
+       VE.blokSebebi(Q.menbe(x),{env,state:{emn},fayl:hazir.out}) || VB.blokSebebi(Q.menbe(x),blok,now))) ||
       VE.blokSebebi(x,{env,state:{emn},fayl:hazir.out}) || (!icaze && !VE.istisnaVar(x,env) && siyaset(x)) ||
       (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !R.plan(state,now,env).tesdiqYer)) ||
       VB.blokSebebi(x,blok,now);
@@ -284,11 +289,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
   sec.duration = info.duration; sec.audio = info.audio; sec.hash = (opts.hash || MD.hash)(is);
   if (!opts.probe || opts.goruntuIzi) sec.goruntuIzi = (opts.goruntuIzi || require("./goruntu-izi.cjs").iz)(is);
-  const hs = Q.tekrar(sec, state, now, {ilkin:true});
+  const icra = sec._berpa?.operator ? env : undefined;
+  const hs = Q.tekrar(sec, state, now, {ilkin:true,env:icra});
   if (hs) return { ok: false, sebeb: hs };
   const {icaze,emn} = Sahib.yoxlama(sec,state,env);
   if (!icaze && Sahib.birbasa({...sec,hash:""},env,true)) return {ok:false,sebeb:"tapşırıqdakı fayl dəyişib"};
-  const blokFayl = VE.blokSebebi(sec, { env, state: { emn }, fayl: is });
+  const blokFayl = VE.blokSebebi(sec, { env, state: { emn }, fayl: is }) ||
+    (sec._berpa && VE.blokSebebi(Q.menbe(sec), {env,state:{emn},fayl:is}));
   if (blokFayl) return { ok: false, sebeb: blokFayl };
 
   const tTr = saat();
@@ -332,7 +339,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (emr?.saheler && Array.isArray(emr.saheler.ortuk) && Array.isArray(emr.saheler.yazilar)) {
     const {ortuk,yazilar,danisiq,sehne,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar});
     if (ortukXeta) return {ok:false,sebeb:ortukXeta};
-    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,ortukXeta};
+    const {obyektler}=Y.tehlukesizlikOxu({obyektler:emr.saheler.obyektler});
+    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
   }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
   setir(log, "yoxla", `${sec.id} — ${hokm.red && istisna ? `istisna, ${hokm.red} tətbiq olunmur` : "keçdi"}`, env);
@@ -354,7 +362,17 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   let danisiq = null;
   if (canli && Q.azSayilir(sec) && Q.montajQal(gec()) <= 0) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, yükləməyə vaxt qalmayıb` };
-  if (info.audio && env.VIDEO_YAZI !== "0") {
+  // Yalnız SHA-256 ilə tutuşdurulmuş orijinalın redaktə edilmiş
+  // tərcüməsini qəbul et. Hər sətir həmin faylın vaxtına sığmalıdır.
+  const hazirMetn=info.audio && emr?.tercume;
+  const setirler=hazirMetn?.setirler;
+  if (hazirMetn && Array.isArray(setirler) && setirler.length && setirler.length<=100 &&
+      /^[a-z]{2}$/.test(hazirMetn.dil) && A.lazim({audio:true,dil:hazirMetn.dil,soz:4}) &&
+      setirler.every((c,i)=>Number.isFinite(c?.b) && Number.isFinite(c?.s) &&
+        c.b>=(i?setirler[i-1].s:0) && c.s>c.b && c.s<=info.duration &&
+        typeof c.m==="string" && c.m.trim() && c.m.length<=240)) {
+    danisiq={audio:true,dil:hazirMetn.dil,soz:4, hisseler:setirler};
+  } else if (info.audio && env.VIDEO_YAZI !== "0") {
     opts.merhele?.("nitq");
     try { danisiq = (opts.yaz || A.yaz)(is, { env, log }); }
     catch (e) { if (!sec.sahib) return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
@@ -386,7 +404,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
   // Xarici nitq varsa tərcüməni yenə al.
-  if (xarici || (!secilmis && !sec.kino)) try {
+  if (xarici && setirler && danisiq.hisseler===setirler && secilmis) yox={altyazi:setirler};
+  else if (xarici || (!secilmis && !sec.kino)) try {
     opts.merhele?.("basliq");
     const j = await sorgu(Y.YOXLA + JSON.stringify(melumat), yollar, { env, fetch: f, log, gemini: opts.gemini });
     if (j == null) return {ok:false,sebeb:"başlıq xidməti cavab vermədi"};
@@ -405,7 +424,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (!sec.sahib && require("../video-tekrar.cjs").texnologiya({ ...sec,title })) return {ok:false,sebeb:"texnologiya seçimi bağlıdır"};
   if (!sec.sahib) sec.text ||= sec.title;
   sec.title = title; sec.tesvir = hokm.tesvir || "";
-  const tt = Q.tekrar(sec, state, now);
+  const tt = Q.tekrar(sec, state, now,{env:icra});
   if (tt) return { ok: false, sebeb: tt };
   if (!sec.sahib && T.gozleyen(state,saat(),sec)) return {ok:false,sebeb:"eyni video təsdiq növbəsindədir"};
   let trim = 0;
@@ -416,7 +435,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
   for (let cehd=0; ; cehd++) {
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
@@ -433,6 +452,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     // Xidmət cavabsız olanda keş qalır, aşkar iz olduqda isə yenilənir.
     if (kes) fs.rmSync(path.join(dir,"montaj-izi.json"),{force:true});
     if (cehd >= 2 || !Son.duzelt(montajOpts,rend.cevirme,qaliq,cehd)) return {ok:false,sebeb};
+    delete montajOpts.ortukSon;
     setir(log,"render",sec.id+" — mənbə yazısı orijinalda təkrar təmizlənir ("+(cehd+1)+")",env);
     opts.merhele?.("ffmpeg");
   }
@@ -448,8 +468,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
 async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,state,dir,opts,canli,hesabat}) {
   const title = sec.title, saat = saatOf(opts, now), gec = () => Math.max(0, saat() - ilk);
   if (canli) {
+    if (sec._berpa && !Q.berpa(sec,env,false,now)) return {ok:false,sebeb:"təkrar əmri təsdiqlənmədi"};
     if (env.GITHUB_ACTIONS === "true" && !Son.temiz(sec,out)) return {ok:false,sebeb:"yoxlamadan sonra montaj dəyişib"};
-    if (sec.sahib) N.sahibUstun(state,sec,env,dir);
+    if (sec.sahib && !sec._berpa) N.sahibUstun(state,sec,env,dir);
     const gozleyen = T.gozleyen(state,saat(),sec);
     if (gozleyen) {
       if (!sec.sahib) (state.baxildi ||= {})[sec.id] = gozleyen.until;

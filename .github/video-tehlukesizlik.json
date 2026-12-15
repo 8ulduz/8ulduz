@@ -11,6 +11,113 @@
  ],
  "sahib": [
   {
+   "id": "2132752262627721636",
+   "link": "https://x.com/Nappyblaze/status/2132752262627721636",
+   "sha256": "917cd9df73eee3e938352d2c487779f16f81e87217713a95696503a4f0a3046f",
+   "basliq": "Exeed Sterra ET yerində 360 dərəcə döndü",
+   "saheler": {
+    "ortuk": [
+     {
+      "tip": "loqo",
+      "box_2d": [
+       111,
+       358,
+       153,
+       644
+      ]
+     }
+    ],
+    "ortukSon": 6.55,
+    "yazilar": [
+     {
+      "tip": "danisiq",
+      "box_2d": [
+       795,
+       167,
+       877,
+       833
+      ]
+     }
+    ],
+    "obyektler": [
+     {
+      "box_2d": [
+       355,
+       0,
+       810,
+       1000
+      ]
+     }
+    ]
+   },
+   "tercume": {
+    "dil": "pt",
+    "setirler": [
+     {
+      "b": 0,
+      "s": 2.15,
+      "m": "Süni intellektə oxşayır, amma elə deyil."
+     },
+     {
+      "b": 2.19,
+      "s": 5.6,
+      "m": "Çində Omoda və Jaecoo-nun “User Summit” tədbirində"
+     },
+     {
+      "b": 5.61,
+      "s": 7.52,
+      "m": "iCarros bu anları lentə aldı."
+     },
+     {
+      "b": 7.57,
+      "s": 9.6,
+      "m": "Bu, Exeed Sterra ET modelidir."
+     },
+     {
+      "b": 9.67,
+      "s": 12.4,
+      "m": "Avtomobilin dartı və idarəetmə sistemi"
+     },
+     {
+      "b": 12.41,
+      "s": 15.38,
+      "m": "hər təkəri müstəqil idarə edir."
+     },
+     {
+      "b": 15.45,
+      "s": 18.02,
+      "m": "Bu, avtomobilə yerindən tərpənmədən"
+     },
+     {
+      "b": 18.03,
+      "s": 21.18,
+      "m": "360 dərəcə dönməyə imkan verir."
+     },
+     {
+      "b": 21.92,
+      "s": 23.55,
+      "m": "Bir sual qalır."
+     },
+     {
+      "b": 23.56,
+      "s": 27.5,
+      "m": "Tam ötürücülü avtomobillərin gələcəyi belə olacaq?"
+     }
+    ]
+   },
+   "berpa": {
+    "vaxt": "2026-12-15T18:13:00.000Z",
+    "url": "https://video.twimg.com/amplify_video/2132752202644983808/vid/avc1/480x852/Km16r7vXL_EsfWGz.mp4?tag=29",
+    "nets": [
+     "facebook",
+     "instagram",
+     "telegram",
+     "tiktok",
+     "youtube"
+    ]
+   }
+  },
+  {
    "id": "2131353501213282766",
    "link": "https://x.com/thshaber/status/2131353501213282766",
    "sha256": "5f55c7a05aa9929d1f7009d4a03a2623deeb5edd13ebba17b52ed2ce1d6e79f9",

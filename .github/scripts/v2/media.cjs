@@ -165,18 +165,20 @@ function menbeFiltri([x,y,en,hund], w, h, yazilar) {
     return `drawbox=${yer}:color=0x0b1426@1:t=fill`;
   return `delogo=${yer}`;
 }
-function loqoFiltri(ortuk, w, h, band, panel, yazilar = [], tel, altyazi = "") {
+function loqoFiltri(ortuk, w, h, band, panel, yazilar = [], tel, altyazi = "", ortukSon) {
   const gorunen = b => ekranda(b, w, h, band, panel, tel);
   const list = qutular(ortuk).filter(gorunen);
   if (!list.length && !altyazi) return null;
-  const sil = list.map(b => menbeFiltri(b, w || 1080, h || 1920, yazilar));
+  const vaxt=Number.isFinite(ortukSon) && ortukSon>0 && ortukSon<181 ?
+    ":enable='lt(t,"+ortukSon.toFixed(3)+")'" : "";
+  const sil = list.map(b => menbeFiltri(b, w || 1080, h || 1920, yazilar)+vaxt);
   if (altyazi) sil.unshift(altyazi);
   const fon = kadrFon(w, h, band, panel, tel);
   let z = `[0:v]${sil.join(",")},${fon}`;
   z = fon.includes("[vfit]") ? z.replace("[vfit]", "[v0]") : z + "[v0]";
   // Yalnız kiçik yamaqlarda kənar izlərini yumşalt. Tam zolaqlar
   // və bir neçə piksel hündürlüyündəki ünvanlar yuxarıda artıq silinib.
-  const q = list.filter(b => b[2]*b[3] < 0.1).map(gorunen)
+  const q = list.filter(b => !vaxt && b[2]*b[3] < 0.1).map(gorunen)
     .map(([l, t, r, b]) => [2*Math.ceil(l/2), 2*Math.ceil(t/2), 2*Math.floor(r/2), 2*Math.floor(b/2)])
     .filter(([l, t, r, b]) => r - l >= 4 && b - t >= 4);
   q.forEach(([x, y, r, b], i) => {
@@ -197,12 +199,12 @@ function gedisVf(dur) {
   const dol = `drawbox=x=${x}:y=${y}:w='max(1\\,${w}*t/${d})':h=${h}:color=0xF5A30A@1:t=fill`;
   return { iz, dol, x, y, w, h, d };
 }
-function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], danisiq = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin = 160 }) {
+function renderArgs({ file, out, subs = "", ortuk = [], ortukSon, yazilar = [], danisiq = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin = 160 }) {
   const nitq = qutular(danisiq);
   const tel = Tel.telefon(width,height) && Tel.xerite(width,height,nitq);
   if (tel) panel = 0;
   const altyazi = Tel.altyaziSil(nitq,width,height,yazilar);
-  const filtr = loqoFiltri(ortuk, width, height, band, panel, yazilar, tel, altyazi);
+  const filtr = loqoFiltri(ortuk, width, height, band, panel, yazilar, tel, altyazi, ortukSon);
   const extra = [];
   const gedis = drawBar && duration > 0 ? gedisVf(duration) : null;
   if (gedis) extra.push(gedis.iz, gedis.dol);

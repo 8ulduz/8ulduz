@@ -54,6 +54,10 @@ function qeydPost(state, x, now, nets) {
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
   if (R.fbSehife(x)) xususiyyet.fbSehife = true;
+  if (x._berpa) {
+    xususiyyet.berpaAsli=x._ilkinId;
+    xususiyyet.berpaNets=[...x._berpa.nets];
+  }
   if (varOlan) {
     qebzVaxtiniSaxla(varOlan);
     Object.assign(varOlan,xususiyyet);
@@ -142,8 +146,8 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,botTesdiq,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
-    ({id,_avtoId,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
+    ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,sahibCehd,proses,hedefler:proses ? hedefler : undefined}));
   return { v: 1, evvel, montaj:state.montaj, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
@@ -310,7 +314,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
     const sebeb = Q.kinoYeri(namized,now);
     if (sebeb || !R.kinoYeri(pay,now)) return {ok:false,sebeb:sebeb || "kino üçün Meta növbəsi gözlənilir"};
   }
-  const te = Q.tekrar(x, namized, now);
+  const te = Q.tekrar(x, namized, now, {env});
   if (te) return { ok: false, sebeb: te };
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };

@@ -79,6 +79,7 @@ jobs:
             .github/scripts/video-yazi.cjs
             .github/scripts/youtube.cjs
             .github/scripts/v2/qayda.cjs
+            .github/scripts/sahib-yeniden.cjs
             .github/scripts/v2/movzu.cjs
             .github/scripts/v2/goruntu-izi.cjs
             .github/scripts/video-paket.cjs

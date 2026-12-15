@@ -51,6 +51,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/video-axin.cjs
             .github/scripts/sahib-bot.cjs
+            .github/scripts/sahib-yeniden.cjs
             .github/video-sahib.json
           sparse-checkout-cone-mode: false
       - name: Növbəyə yaz

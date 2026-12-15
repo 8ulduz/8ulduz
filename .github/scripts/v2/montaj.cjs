@@ -181,7 +181,7 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
   return {bitdi, sor, sorgular, opts:{
     probe:file => MD.probe(file,icra),
     goruntuIzi:file => require("./goruntu-izi.cjs").iz(file,{run:icra}),
-    kadrlar:(file,dir) => MD.kadrlar(file,dir,icra),
+    kadrlar:(file,dir,_,montaj) => MD.kadrlar(file,dir,icra,montaj),
     yaz:(file,o) => require("../video-yazi.cjs").yaz(file,{...o,run:icra}),
     render:o => MD.render(o,icra)
   }};
