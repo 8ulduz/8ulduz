@@ -1,4 +1,3 @@
-v2 fetch: 41 namizəd (sahib 0, x 26, tg 15, ig 0, rss 198)
 v2 skip: tg-oxuaze/203536 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 303 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +37,4 @@ v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-oxuaze/203536 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
