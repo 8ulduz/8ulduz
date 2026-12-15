@@ -1,40 +1,40 @@
-v2 secim: 1309 ms — gələn 52, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 skip: ig-18148540540614105 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 2/6, digər 0/4
+v2 az: 3 namizəd (başqa 3): ig-18029201708928025 35dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18148540540614105 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1447 ms — gələn 56, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 5, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 47 (isti 13), 4 dəq 0, rss 246
-v2 fetch: 51 namizəd (sahib 0, x 47, tg 5, ig 0, rss 246)
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 423 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 603 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 7, ig 13/15 hesab, video 5 (sorğu həddi, paylaşım qorunur), ig ünvansız 8, x 45 (isti 13), 4 dəq 1, rss 245
+v2 fetch: 56 namizəd (sahib 0, x 45, tg 7, ig 5, rss 245)
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 426 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 606 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18148540540614105 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 2/6, digər 0/4
+v2 az: 3 namizəd (başqa 3): ig-18029201708928025 35dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18148540540614105 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1405 ms — gələn 56, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 7, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 44 (isti 13), 4 dəq 1, rss 245
+v2 fetch: 50 namizəd (sahib 0, x 44, tg 7, ig 0, rss 245)
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 426 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 607 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 2/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1569 ms — gələn 51, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1590 ms — gələn 50, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 47 (isti 13), 4 dəq 0, rss 246
-v2 fetch: 52 namizəd (sahib 0, x 47, tg 6, ig 0, rss 246)
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 423 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 603 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 7, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 44 (isti 13), 4 dəq 1, rss 245
+v2 fetch: 50 namizəd (sahib 0, x 44, tg 7, ig 0, rss 245)
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 426 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 607 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 2/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1997 ms — gələn 52, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1933 ms — gələn 50, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 47 (isti 13), 4 dəq 0, rss 246
-v2 fetch: 52 namizəd (sahib 0, x 47, tg 6, ig 0, rss 246)
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 423 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 604 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 2/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1478 ms — gələn 52, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 47 (isti 13), 4 dəq 0, rss 246
-v2 fetch: 52 namizəd (sahib 0, x 47, tg 6, ig 0, rss 246)
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 423 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 604 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 2/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
