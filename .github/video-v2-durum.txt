@@ -1,40 +1,40 @@
-v2 secim: 4412 ms — gələn 75, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 36, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 4, rss 756
-v2 fetch: 77 namizəd (sahib 1, x 53, tg 36, ig 0, rss 756)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-metbuat/35967 — eyni hadisə 3 dəq ərzində
-v2 skip: tg-xqazeti/42377 — eyni hadisə 25 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
-v2 mix: xəbər 1/6, digər 1/4
-v2 az: 1 namizəd (eyni 1): tg-metbuat/35967 1dəq eyni hadisə 3 dəq ərzində
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5011 ms — gələn 77, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 4760 ms — gələn 77, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 1, az 0, dünya 62, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 36, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 4, rss 754
-v2 fetch: 77 namizəd (sahib 1, x 53, tg 36, ig 0, rss 754)
+v2 fetch: tg 42/42 kanal, video 37, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 3, rss 746
+v2 fetch: 77 namizəd (sahib 1, x 53, tg 37, ig 0, rss 746)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-metbuat/35967 — eyni hadisə 3 dəq ərzində
-v2 skip: tg-xqazeti/42377 — eyni hadisə 25 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 skip: tg-metbuat/35967 — yükləməyə vaxt qalmayıb
+v2 skip: tg-xqazeti/42377 — eyni hadisə 28 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 1 namizəd (eyni 1): tg-metbuat/35967 1dəq eyni hadisə 3 dəq ərzində
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-xqazeti/42399 3dəq keçdi | tg-metbuat/35967 4dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3844 ms — gələn 77, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 4956 ms — gələn 77, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 1, az 0, dünya 62, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 36, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 4, rss 754
-v2 fetch: 77 namizəd (sahib 1, x 53, tg 36, ig 0, rss 754)
+v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 2, rss 746
+v2 fetch: 75 namizəd (sahib 1, x 53, tg 35, ig 0, rss 746)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-metbuat/35967 — eyni hadisə 3 dəq ərzində
-v2 skip: tg-xqazeti/42377 — eyni hadisə 25 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 skip: tg-xqazeti/42399 — yükləməyə vaxt qalmayıb
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 1 namizəd (eyni 1): tg-metbuat/35967 1dəq eyni hadisə 3 dəq ərzində
+v2 az: 1 namizəd (başqa 1): tg-xqazeti/42399 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3725 ms — gələn 77, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 5012 ms — gələn 75, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 36, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 4, rss 753
-v2 fetch: 77 namizəd (sahib 1, x 53, tg 36, ig 0, rss 753)
+v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 2, rss 746
+v2 fetch: 75 namizəd (sahib 1, x 53, tg 35, ig 0, rss 746)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-metbuat/35967 — eyni hadisə 4 dəq ərzində
-v2 skip: tg-xqazeti/42377 — eyni hadisə 25 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 skip: tg-xqazeti/42399 — yükləməyə vaxt qalmayıb
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 1 namizəd (eyni 1): tg-metbuat/35967 1dəq eyni hadisə 4 dəq ərzində
+v2 az: 1 namizəd (başqa 1): tg-xqazeti/42399 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4164 ms — gələn 75, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 2, rss 746
+v2 fetch: 75 namizəd (sahib 1, x 53, tg 35, ig 0, rss 746)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-xqazeti/42399 — yükləməyə vaxt qalmayıb
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 1 namizəd (başqa 1): tg-xqazeti/42399 3dəq yükləməyə vaxt qalmayıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3073 ms — gələn 75, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
