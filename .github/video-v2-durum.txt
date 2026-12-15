@@ -1,40 +1,40 @@
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 485 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 666 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 668 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 5/6, digər 0/4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): tg-bakupost/28501 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1292 ms — gələn 51, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2138 ms — gələn 51, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 35 (isti 13), 4 dəq 0, rss 417
-v2 fetch: 51 namizəd (sahib 1, x 35, tg 17, ig 0, rss 417)
+v2 fetch: tg 41/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 34 (isti 13), 4 dəq 1, rss 452
+v2 fetch: 51 namizəd (sahib 1, x 34, tg 18, ig 0, rss 452)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 486 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 666 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 488 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 669 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 5/6, digər 0/4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): tg-bakupost/28501 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1423 ms — gələn 51, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2240 ms — gələn 51, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 35 (isti 13), 4 dəq 0, rss 417
-v2 fetch: 51 namizəd (sahib 1, x 35, tg 17, ig 0, rss 417)
+v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 34 (isti 13), 4 dəq 1, rss 452
+v2 fetch: 51 namizəd (sahib 1, x 34, tg 18, ig 0, rss 452)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 486 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 666 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 488 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 669 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 5/6, digər 0/4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): tg-bakupost/28501 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1304 ms — gələn 51, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2703 ms — gələn 51, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 17, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 35 (isti 13), 4 dəq 0, rss 417
-v2 fetch: 51 namizəd (sahib 1, x 35, tg 17, ig 0, rss 417)
+v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 34 (isti 13), 4 dəq 1, rss 450
+v2 fetch: 51 namizəd (sahib 1, x 34, tg 18, ig 0, rss 450)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 486 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 666 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 489 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 669 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 5/6, digər 0/4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): tg-bakupost/28501 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1965 ms — gələn 51, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
