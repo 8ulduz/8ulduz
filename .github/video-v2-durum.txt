@@ -1,35 +1,6 @@
-v2 az: 1 namizəd (başqa 1): tg-mediaaznews/218045 4dəq yükləməyə vaxt qalmayıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1323 ms — gələn 46, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 1, rss 96
-v2 fetch: 46 namizəd (sahib 0, x 40, tg 6, ig 0, rss 96)
-v2 skip: tg-mediaaznews/218045 — yükləməyə vaxt qalmayıb
-v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 451 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-mediaaznews/218045 4dəq yükləməyə vaxt qalmayıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1307 ms — gələn 46, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 1, rss 96
-v2 fetch: 46 namizəd (sahib 0, x 40, tg 6, ig 0, rss 96)
-v2 skip: tg-mediaaznews/218045 — yükləməyə vaxt qalmayıb
-v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 451 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-mediaaznews/218045 4dəq yükləməyə vaxt qalmayıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2544 ms — gələn 46, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 5, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 0, rss 96
-v2 fetch: 45 namizəd (sahib 0, x 40, tg 5, ig 0, rss 96)
-v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 452 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1295 ms — gələn 45, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1399 ms — gələn 45, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
 v2 fetch: tg 42/42 kanal, video 5, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 0, rss 95
 v2 fetch: 45 namizəd (sahib 0, x 40, tg 5, ig 0, rss 95)
@@ -38,3 +9,32 @@ v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 452 dəq əvvəl (
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1631 ms — gələn 45, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 5, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 0, rss 95
+v2 fetch: 45 namizəd (sahib 0, x 40, tg 5, ig 0, rss 95)
+v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 452 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2673 ms — gələn 45, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 5, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 0, rss 95
+v2 fetch: 45 namizəd (sahib 0, x 40, tg 5, ig 0, rss 95)
+v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 452 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2717 ms — gələn 45, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 5, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 40 (isti 13), 4 dəq 0, rss 95
+v2 fetch: 45 namizəd (sahib 0, x 40, tg 5, ig 0, rss 95)
+v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 453 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2918 ms — gələn 45, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2132642042970870143 — Dieqo Lopes UFC kəməri ilə qələbə sevincini qeyd edir — mesaj 2602
