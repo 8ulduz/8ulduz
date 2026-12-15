@@ -506,7 +506,16 @@ test("vəziyyət yalnız video-v2-durum budağına və vaxt həddi ilə yazılı
   assert.ok(calls.length > once, "Azərbaycan namizədinin səbəbi dərhal vəziyyət faylına yazılır");
 });
 
-test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async () => {
+test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", async t => {
+  // Reponun son videosu testdən bir neçə saat əvvəl gəlmiş ola bilər.
+  const dir = tmp(), x = xeber();
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, "data"));
+  fs.mkdirSync(path.join(dir, ".github"));
+  fs.writeFileSync(path.join(dir, "data/reels.json"), JSON.stringify({ items: [
+    { id:x.id, t:x.publishedAt, u:x.url, c:x.title, a:"test" }
+  ] }));
+  fs.copyFileSync(path.join(root, ".github/video-kanal.json"), path.join(dir, ".github/video-kanal.json"));
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {
     urls.push(String(url).split("?")[0]);
@@ -514,10 +523,11 @@ test("seçim şəbəkəni gözləmir və eyni ünvana təkrar sorğu vurmur", as
     opts.signal?.addEventListener("abort", () => { clearTimeout(t); rej(new Error("abort")); }, { once: true });
   });
   const t0 = Date.now();
-  const p = await M.topla({ env: {}, fetch: f, now: Date.now(), budceMs: 400, log() {} });
+  const p = await M.topla({ root:dir, env: {}, fetch: f, now: NOW, budceMs: 400, log() {} });
   assert.ok(Date.now() - t0 < 1500, Date.now() - t0);
+  assert.ok(urls.length > 0);
   assert.equal(new Set(urls).size, urls.length);
-  assert.ok(p.namized.length > 0);
+  assert.deepEqual(p.namized.map(item => item.id), [x.id]);
 });
 
 test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayanmır", () => {

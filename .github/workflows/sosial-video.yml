@@ -773,8 +773,7 @@ jobs:
           VIDEO_DINLE_FAYL: ${{ github.workspace }}/video-out/dinleme.json
           VIDEO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
         run: |
-          # PR: xəbər videosunun standart görüntüsü — xəbərin şəkilləri (video-sekil.cjs; bank klipləri 2026-11-29-dan söndürülüb) — süni
-          # şəkillərlə yoxlanır: üfüqi (sürüşmə) və şaquli (yaxınlaşma). Açar və şəbəkə yoxdur.
+          # PR: diktorlu slayd oxunuşu və real kadr qapısının rəddini yoxlayır.
           if [ "$EVENT" = pull_request ] && [ "$TUR" != hava ]; then
             ffmpeg -hide_banner -loglevel error -y -f lavfi -i mandelbrot=s=1600x900 -frames:v 1 -q:v 2 video-out/sekil-1.jpg
             ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=900x1200 -frames:v 1 -q:v 2 video-out/sekil-2.jpg
@@ -832,6 +831,34 @@ jobs:
           echo "::notice title=Ötürüldü::Montaj qapısı: video hazırlanmadı — $sebeb"
           echo "atla=1" >> "$GITHUB_OUTPUT"
           { echo "### Ötürüldü (qapı)"; echo; echo "$sebeb"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Slaydın rəddi və orijinal səsli montaj (PR)
+        if: github.event_name == 'pull_request' && matrix.tur != 'hava' && steps.sec.outputs.hazir == '1'
+        env:
+          VIDEO_CAGIRIS: '1'
+          VIDEO_ASS: '1'
+        run: |
+          node -e '
+            const x=require("./video-out/xeber.json"), m=require("./video-out/video.json");
+            if (m.sekil !== 2 || !m.voice || require("./.github/scripts/sosial-video.cjs").realQapi(x,m).ok)
+              throw Error("İki şəkilli diktorlu nümunə real kadr qapısında saxlanmalıdır");
+          '
+          python3 .github/scripts/dil_oxu.py yoxla video-out/video.json video-out/dinleme.json 240 son
+          mv video-out qapi-sinaq
+          mkdir video-out
+          # Yalnız PR üçün səsli sınaq cədvəli. video.json-u montaj özü yaradır.
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=720x1280:r=30:d=18 \
+            -f lavfi -i sine=frequency=440:duration=18 -c:v libx264 -preset veryfast -pix_fmt yuv420p \
+            -c:a aac -ar 48000 -ac 2 -shortest video-out/klip-pr.mp4
+          node -e '
+            const x=require("./qapi-sinaq/xeber.json");
+            delete x.sekiller;
+            x.menbeVideo={file:"klip-pr.mp4",kredit:"FFmpeg PR sınağı"};
+            x.yalnizReal=true;
+            require("fs").writeFileSync("video-out/xeber.json",JSON.stringify(x));
+          '
+          node .github/scripts/video-xeber.cjs video-out/xeber.json video-out/video.mp4
+          node -e 'const m=require("./video-out/video.json"); if (m.voice !== false || m.orijinal_ses !== true) throw Error("Klipin öz səsi saxlanmalıdır")'
+          mv video-out/klip-pr.mp4 qapi-sinaq/
       # Şəbəkələrin tələbi: 9:16, H.264 yuv420p, AAC 48 kHz, 3–90 s, moov əvvəldə (Instagram yükləməni oxuyarkən emal edir).
       - name: Videonu yoxla
         id: yoxla
@@ -986,12 +1013,19 @@ jobs:
           NUMUNE_CANLI: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: node .github/scripts/video-ortuk.cjs numune
       # PR: oxunuş qapısının üç halı nümunə videonun öz faylları ilə (2026-11-29, koordinator: diktorsuz video keçməli, oxunuşlu + hesabatsız
-      # saxlanmalı, oxunuşlu + hesabatlı hesabata görə). Diktorsuz hal üçün video.json-un nüsxəsində «voice» söndürülür.
+      # saxlanmalı, oxunuşlu + hesabatlı hesabata görə). Xəbər və maraqlı üçün hər iki montajın öz nəticəsi yoxlanır.
       - name: Oxunuş qapısının halları (PR)
         if: github.event_name == 'pull_request' && steps.yoxla.outcome == 'success'
         run: |
           mkdir -p qapi-sinaq
-          node -e 'const fs=require("fs"),m=JSON.parse(fs.readFileSync("video-out/video.json","utf8"));if(!m.voice)throw new Error("nümunə video oxunuşlu olmalıdır");fs.writeFileSync("qapi-sinaq/oxunuslu.json",JSON.stringify(m));fs.writeFileSync("qapi-sinaq/diktorsuz.json",JSON.stringify({...m,voice:false,ses:undefined,oxunan:undefined,orijinal_ses:true}));'
+          if [ "${{ matrix.tur }}" = hava ]; then
+            node -e 'const fs=require("fs"),m=require("./video-out/video.json");if(!m.voice)throw new Error("nümunə video oxunuşlu olmalıdır");fs.writeFileSync("qapi-sinaq/diktorsuz.json",JSON.stringify({...m,voice:false,ses:undefined,oxunan:undefined,orijinal_ses:true}));'
+            cp video-out/video.json qapi-sinaq/oxunuslu.json
+            cp video-out/dinleme.json qapi-sinaq/dinleme.json
+          else
+            cp video-out/video.json qapi-sinaq/diktorsuz.json
+            cp qapi-sinaq/video.json qapi-sinaq/oxunuslu.json
+          fi
           echo "1) diktorsuz video, hesabat yoxdur — keçməlidir"
           python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/diktorsuz.json qapi-sinaq/yoxdur.json 0 son | tee qapi-sinaq/1.txt
           grep -q "tətbiq olunmur — oxunuş yoxdur" qapi-sinaq/1.txt
@@ -1000,7 +1034,7 @@ jobs:
           [ "$kod" = 5 ] || { echo "::error::oxunuşlu + hesabatsız video saxlanmadı (kod $kod)"; exit 1; }
           [ -f qapi-sinaq/dinleme-alet-xetasi ] || { echo "::error::alət nişanı yazılmadı"; exit 1; }
           echo "3) oxunuşlu video, öz hesabatı ilə — hesabata görə"
-          python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/oxunuslu.json video-out/dinleme.json 0 son
+          python3 .github/scripts/dil_oxu.py yoxla qapi-sinaq/oxunuslu.json qapi-sinaq/dinleme.json 0 son
       # Səs sonu ölçüsü (PR; sahib, 2026-12-06: «səs qəfil kəsilir» — Marksofon, iş 47668535145): Marksofon ölçülü orijinal səsli bütöv
       # klip (11,9 s, pink noise, sonluq 3,6 s) real ffmpeg ilə video-xeber.cjs-in arqumentləri ilə yığılır; klipin son 1,5 s-i və sonluğa
       # keçid 0,25 s-lik pəncərələrdə ölçülür (astats RMS), yanında sönməsiz zəncir (köhnə). PR nümunəsinin (diktorlu) son 1,5 s-i də.
@@ -1026,8 +1060,8 @@ jobs:
           for (let s = 10.4; s < 12.6; s += 0.25) console.log(`| ${s.toFixed(2)}–${(s + 0.25).toFixed(2)} | ${rms("/tmp/ses/yeni.mp4", s, s + 0.25)} | ${rms("/tmp/ses/kohne.mp4", s, s + 0.25)} |`);
           console.log(`\nKlipin son 1,5 s-i (10,4–11,9 s): yeni ${vd("/tmp/ses/yeni.mp4", 10.4, 11.9)}; köhnə ${vd("/tmp/ses/kohne.mp4", 10.4, 11.9)}`);
           console.log(`Videonun son 1,5 s-i (13,77–15,27 s, sonluq): yeni ${vd("/tmp/ses/yeni.mp4", 13.77, 15.27)}`);
-          const m = require("./video-out/video.json"), d = Number(m.duration) || 0;
-          console.log(`PR nümunəsi (diktorlu, ${d.toFixed(1)} s): son 1,5 s — ${vd("video-out/video.mp4", Math.max(0, d - 1.5), d)}${m.klipSon ? `; klipin son 1,5 s-i — ${vd("video-out/video.mp4", Math.max(0, m.klipSon - 1.5), m.klipSon)}` : ""}`);
+          const m = require("./qapi-sinaq/video.json"), d = Number(m.duration) || 0;
+          console.log(`PR nümunəsi (diktorlu, ${d.toFixed(1)} s): son 1,5 s — ${vd("qapi-sinaq/video.mp4", Math.max(0, d - 1.5), d)}`);
           JS
       - name: Səs qrupu sınağı (Whisper, PR)
         if: github.event_name == 'pull_request' && matrix.tur == 'xeber' && steps.yoxla.outcome == 'success'
