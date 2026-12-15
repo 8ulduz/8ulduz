@@ -1,40 +1,40 @@
-v2 fetch: tg 42/42 kanal, video 6, ig 13/15 hesab, video 8 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 7, x 39 (isti 13), 4 dəq 0, rss 100
-v2 fetch: 49 namizəd (sahib 0, x 39, tg 6, ig 8, rss 100)
+v2 fetch: tg 42/42 kanal, video 6, ig 13/15 hesab, video 7 (sorğu həddi, paylaşım qorunur), ig ünvansız 7, x 38 (isti 13), 4 dəq 0, rss 100
+v2 fetch: 47 namizəd (sahib 0, x 38, tg 6, ig 7, rss 100)
 v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 445 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 448 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138330 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-17921144262500268 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakutvxeber/138330 — köhnə xəbər: ilk dərc 195 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 4 namizəd (başqa 4): ig-18122048188806934 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921144262500268 179dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 3 namizəd (başqa 3): ig-18122048188806934 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 97dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 168dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1526 ms — gələn 49, blok 1, köhnə 6, təkrar 0, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1469 ms — gələn 47, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 6, ig 13/15 hesab, video 8 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 7, x 39 (isti 13), 4 dəq 0, rss 100
-v2 fetch: 49 namizəd (sahib 0, x 39, tg 6, ig 8, rss 100)
+v2 fetch: tg 42/42 kanal, video 6, ig 13/15 hesab, video 7 (sorğu həddi, paylaşım qorunur), ig ünvansız 7, x 41 (isti 13), 4 dəq 0, rss 100
+v2 fetch: 50 namizəd (sahib 0, x 41, tg 6, ig 7, rss 100)
 v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 445 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 448 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138330 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-17921144262500268 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakutvxeber/138330 — köhnə xəbər: ilk dərc 195 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 4 namizəd (başqa 4): ig-18122048188806934 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921144262500268 179dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 3 namizəd (başqa 3): ig-18122048188806934 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 97dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 168dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1480 ms — gələn 49, blok 1, köhnə 6, təkrar 0, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2703 ms — gələn 50, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 6, ig 13/15 hesab, video 8 (publika.az_ 400 110 Invalid user id), ig ünvansız 7, x 39 (isti 13), 4 dəq 0, rss 100
-v2 fetch: 49 namizəd (sahib 0, x 39, tg 6, ig 8, rss 100)
+v2 fetch: tg 42/42 kanal, video 7, ig 13/15 hesab, video 7 (sorğu həddi, paylaşım qorunur), ig ünvansız 7, x 40 (isti 13), 4 dəq 1, rss 100
+v2 fetch: 50 namizəd (sahib 0, x 40, tg 7, ig 7, rss 100)
+v2 skip: tg-mediaaznews/218045 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 skip: ig-18122048188806934 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 445 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 448 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138330 — köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-17921144262500268 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakutvxeber/138330 — köhnə xəbər: ilk dərc 196 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 4 namizəd (başqa 4): ig-18122048188806934 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921144262500268 180dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 4 namizəd (başqa 4): tg-mediaaznews/218045 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | ig-18122048188806934 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 97dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 168dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2580 ms — gələn 50, blok 1, köhnə 5, təkrar 1, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
