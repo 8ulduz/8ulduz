@@ -99,7 +99,7 @@ test("montaj səsi saxlayır, ikinci səs və diktor yoxdur", () => {
   const args = MD.renderArgs({ file: "in.mp4", out: "out.mp4", font: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", ortuk: [[0.02, 0.02, 0.2, 0.08]] });
   assert.equal(args.filter(a => a === "-i").length, 1);
   assert.ok(args.includes("0:a:0?"));
-  assert.match(args.join(" "), /boxblur/);
+  assert.doesNotMatch(args.join(" "), /boxblur|delogo=/);
   assert.match(args.join("\n"), /comment=8ulduz\.az/);
   assert.doesNotMatch(args.join(" "), /apad|anullsrc|sine=/);
 });
@@ -706,7 +706,8 @@ test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
   assert.equal(Q.azHadise({ title: "Paşinyan Mayamidə velosiped sürür", text: "ABŞ" }), false);
   assert.equal(Q.azHadise({ title: "Alman siyasətçi İsrailin hökumətinə çağırıb", text: "" }), false);
   assert.equal(Q.avtomatik({ title: "Praqada qəza", text: "", sahib: true }), true);
-  assert.equal(Q.avtomatik({ title: "İstanbulda yağış", text: "", m: "hava" }), true);
+  assert.equal(Q.avtomatik({ title: "İstanbulda yağış", text: "", m: "hava" }), false);
+  assert.equal(Q.avtomatik({ title: "Bakıda yağış", text: "", m: "hava" }), true);
   assert.equal(Q.avtomatik({ title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "" }), false);
   assert.equal(Q.havaKohne({ m: "hava", publishedAt: "2026-12-13T10:00:00Z" }, Date.parse("2026-12-14T08:00:00Z")), "hava köhnə gündür");
   assert.equal(Q.havaKohne({ m: "hava", publishedAt: "2026-12-14T06:00:00Z" }, Date.parse("2026-12-14T08:00:00Z")), "");

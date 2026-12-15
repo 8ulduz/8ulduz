@@ -16,6 +16,7 @@ git -C "$DIR" fetch --depth 1 origin main
 git -C "$DIR" checkout -f FETCH_HEAD
 python3 -m venv "$DIR/.venv"
 "$DIR/.venv/bin/pip" install -q --upgrade pip
+"$DIR/.venv/bin/pip" install -q --only-binary=:all: "opencv-python-headless>=4.10,<5" numpy
 "$DIR/.venv/bin/pip" install -q faster-whisper || echo "!! altyazı paketi qurulmadı; xarici nitq bu dövrədə keçiləcək"
 install -d -m 0750 /var/lib/8ulduz-video /var/lib/8ulduz-video/out
 install -m 0644 "$DIR/.github/video-demon/8ulduz-video.service" /etc/systemd/system/8ulduz-video.service

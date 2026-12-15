@@ -139,7 +139,7 @@ test("şəxsi montaj gedərkən əvvəlki hazır redaksiya işi onun yerini tutm
 });
 
 const cp=require("node:child_process");
-test("Köhnə önbaxışda yeni şəxsi əmr qalan mənbə yazısını silir və səsi saxlayır",
+test("Köhnə önbaxışda yeni şəxsi əmr qalan su nişanını silir və səsi saxlayır",
   {skip:cp.spawnSync("ffmpeg",["-version"]).status!==0},async t=>{
   const {ctx,dir,file,state,now}=await numune(t);
   const ff=args=>cp.execFileSync("ffmpeg",["-nostdin","-v","error","-y",...args]);
@@ -150,7 +150,7 @@ test("Köhnə önbaxışda yeni şəxsi əmr qalan mənbə yazısını silir və
   let checks=0,posts=0;
   ctx.opts.sonYoxla=async (f,{qaliq})=>{
     if (++checks===1) {
-      qaliq([{tip:"danisiq",box_2d:[204,210,235,750]}]);
+      qaliq([{tip:"su_nisani",box_2d:[204,210,235,750]}]);
       return "mənbənin loqosu və ya yazısı montajda qalıb";
     }
     const pixel=ff(["-i",f,"-vf","crop=4:4:480:420","-frames:v","1","-pix_fmt","gray","-f","rawvideo","-"]);

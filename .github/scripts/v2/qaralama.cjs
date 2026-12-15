@@ -36,13 +36,17 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, now = Date.now() })
   if (env.TIKTOK === "0" || !env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) return null;
   const razi = Boolean(tesdiq && tesdiq === iz(file));
   if (!razi && !Q.avtomatik(x)) return null;
-  const { state, save } = await anbar(env, f);
   const meta = require("./paylas.cjs").metaOf(x);
   if (razi) meta.sahibBot = 1;
   const video = { meta, file };
+  const v2Berpa = v => v === video && Q.berpa(x,env,false,now) && x._berpa.nets.includes("tiktok") &&
+    require("./son-kadr.cjs").temiz(x,file);
+  // Eyni ID ilə saxlanan qəbzi də yalnız əsl əmrin özünə qaytar.
+  if ((x._berpa || meta.id.startsWith("berpa-")) && !v2Berpa(video)) return null;
+  const { state, save } = await anbar(env, f);
   const opt = { ...env, TIKTOK_MODE: "inbox", VIDEO_SONRA: "0", GUNLUK_PLAN: "1", TIKTOK_POLLS: "3", TIKTOK_POLL_MS: "2000" };
   // Yalnız borunun verdiyi bu konkret montaj. Artefakt göndərişində adi paket yoxlaması qalır.
-  await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log,
+  await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log, v2Berpa,
     v2Icaze: v => v === video && (razi || Q.avtomatik(x)) });
   await save();
   const e = state.posted?.[meta.id];

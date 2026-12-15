@@ -45,7 +45,7 @@ function xetaKodu(s = "") {
   if (/4 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";
 }
-const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
+const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : x._havaNamized || Q.azSayilir(x) ? "xeber" : "baxis";
 function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
@@ -116,10 +116,10 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
     isler.delete(k);
     if (emn) state.emn[job.id] = emn;
     if (!hazir || hazir.sec.id !== job.id) {
-      if (k === "kino" && job.kataloq) require("./sahne.cjs").yeniden(state,now);
+      if (k === "kino" && job.kataloq) require("./sahne.cjs").yeniden(state,now,job.id);
       const say = (state.cehd ||= {})[job.id] = (state.cehd[job.id] || 0) + 1;
       const iz = state.montaj[k];
-      iz.xeta = xetaKodu(sebeb);
+      iz.xeta = k === "kino" && ["nitq_yox","dil","xidmet"].includes(job.msg.kod) ? job.msg.kod : xetaKodu(sebeb);
       if (job.msg.sorgular) iz.sorgular = job.msg.sorgular;
       // Xidmət yüklənəndə qeyri-təcili önbaxışları seyrəlt. Sahib və
       // təzə xəbərlər başqa montaj yerində gözləmədən davam edir.
@@ -196,7 +196,7 @@ if (require.main === module) process.once("message", async ({x,xeber,dir,filmDir
     if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "4 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
-    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
+    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
     if (vaxt.bitdi()) process.send({sebeb:"4 dəqiqə həddi"}, () => process.exit(0));
     else { process.exitCode = 1; process.disconnect(); }

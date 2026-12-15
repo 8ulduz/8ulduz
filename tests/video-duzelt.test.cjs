@@ -151,7 +151,7 @@ test("Keçici yazı saxlanır, loqo ayrıca tanınır", async () => {
   assert.deepEqual([a.bas, a.son], [28.1, 30.6], "kartın görünmədiyi ən yaxın kadrlar (24,1 + 0,5·n)");
 });
 
-test("duzelt: if the transient box cannot be cut, the old rule stays — it is cleaned for the whole clip and checked again (the card never slips through)", async () => {
+test("duzelt: keçici su nişanı təkrar yoxlanır və adi altyazı silinmir", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "duzelt2-")), now = Date.parse("2026-12-01T12:00:00Z");
   const x = { id: "kart".padEnd(16, "0"), tur: "hesab", kind: "hesab", title: "Kart", text: "Mətn.", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" } };
   let verildi = false;
@@ -160,14 +160,15 @@ test("duzelt: if the transient box cannot be cut, the old rule stays — it is c
   const logs = [], onCalls = [];
   const args = { articles: [], env: { VIDEO_ACAR: "1", VIDEO_TUR: "hesab", GEMINI_API_KEY: "g" }, now, state: SV.readState("/yoxdur", now), dir, log: s => logs.push(s), hesab, dunya: async () => null, maraqli: async () => null };
   const got = await SV.ortukluSec(args, { log: s => logs.push(s), olcuFn: () => ({ w: 640, h: 360, dur: 74.3 }),
-    tapFn: async () => ({ sil: [], qutular: [], kecici: [kart], uzler: [], yol: "gemini+statik", ms: 900 }),
+    tapFn: async () => ({ sil: [], qutular: [], kecici: [kart,{...kart,tip:"su_nisani",yazi:"KANAL",y0:.15,y1:.22}], uzler: [], yol: "gemini+statik", ms: 900 }),
     onFn: async (f, p) => { onCalls.push(p.ortuk); return { ok: true }; },
     duzeltFn: async () => ({ redd: "kəsimin başı: söz ortasında" }) });
   assert.equal(got?.id, x.id, logs.join("\n"));
   assert.equal(onCalls.length, 2, "yoxlama bir də — kart təmizlənmiş planla");
-  assert.ok(logs.some(s => /örtmək\/kəsmək alınmadı: kəsimin başı/.test(s)) && logs.some(s => /keçici örtük \(«KART» 27\.1 s\) kəsilmədi: klip boyu təmizlənir/.test(s)), logs.join("\n"));
+  assert.ok(logs.some(s => /örtmək\/kəsmək alınmadı: kəsimin başı/.test(s)) && logs.some(s => /keçici örtük \(«KANAL» 27\.1 s\) kəsilmədi: klip boyu təmizlənir/.test(s)), logs.join("\n"));
   const j = JSON.parse(fs.readFileSync(path.join(dir, "xeber.json"), "utf8"));
   assert.equal(j.ortuk.sil.length, 1);
+  assert.equal(j.ortuk.sil[0].tip, "su_nisani");
 });
 
 test("duzelt: in the dense check a card seen on two close frames (28.3 and 30.3 s) is transient — its span is looked up and cut, not covered for the whole clip", async () => {

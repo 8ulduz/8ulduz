@@ -297,14 +297,42 @@ test("saatın sayı: a picked video whose result has not come back yet counts fo
   assert.deepEqual(r.fr, { 400: s - 60 });
 });
 
-test("növbə: a waiting run that does not find the picker's own state in the cache picks nothing (no second post of the same story) and writes nothing", () => {
+test("seçən işin qısa sorğusu digər GitHub API sorğularının vaxtını dəyişmir", async t => {
+  const vaxt = [];
+  t.mock.method(AbortSignal, "timeout", ms => { vaxt.push(ms); return new AbortController().signal; });
+  const f = async () => cavab({jobs:[]});
+  await D.api(ENV(), f, "/sinaq");
+  await D.secenDusdu({env:ENV(),fetch:f,secen:"400"});
+  await D.api(ENV(), f, "/sinaq", {timeoutMs:3500});
+  assert.deepEqual(vaxt,[20000,2000,3500]);
+});
+
+test("növbə: a waiting run that does not find the picker's own state in the cache picks nothing (no second post of the same story) and writes nothing", t => {
   const { spawnSync } = require("child_process"), dir = tmpDir(), st = path.join(dir, "state.json"), out = path.join(dir, "out.txt");
+  t.after(() => fs.rmSync(dir, {recursive:true,force:true}));
   const evvel = JSON.stringify({ v: { a: 1 }, sv: { run: "399", t: 1 } });
   fs.writeFileSync(st, evvel); fs.writeFileSync(out, "");
-  const env = { ...process.env, ...ENV(), VIDEO_STATE: st, VIDEO_SECEN: "400", GITHUB_OUTPUT: out, VIDEO_ISTI: "1", VIDEO_LAZIM: "var", VIDEO_ARXIV_FAYL: path.join(dir, "yox.json") };
-  const r = spawnSync(process.execPath, [path.join(root, ".github/scripts/sosial-video.cjs"), "sec", path.join(dir, "news.json"), path.join(dir, "v")], { cwd: root, env, encoding: "utf8" });
-  assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /::warning::video: növbə — keşdə seçən işin \(400\) vəziyyəti yoxdur \(399\)/);
+  // Alt proses də şəbəkəyə çıxmır. Hər iki sorğunun qısa vaxtı bitir.
+  const stub = path.join(dir,"offline.cjs");
+  fs.writeFileSync(stub,`
+    AbortSignal.timeout = ms => ms === 2000 ? AbortSignal.abort() : new AbortController().signal;
+    globalThis.fetch = async (url,{signal}) => {
+      console.log(new URL(url).hostname, "aborted", signal.aborted);
+      signal.throwIfAborted();
+      throw Error("gözlənilməz sorğu");
+    };
+  `);
+  const env = { ...ENV(), FB_PAGE_TOKEN:"test", VIDEO_STATE: st, VIDEO_SECEN: "400", GITHUB_OUTPUT: out, VIDEO_ISTI: "1", VIDEO_LAZIM: "var", VIDEO_ARXIV_FAYL: path.join(dir, "yox.json") };
+  const log = path.join(dir,"sec.log"), fd = fs.openSync(log,"w");
+  let r;
+  try {
+    r = spawnSync(process.execPath, ["--require",stub,path.join(root, ".github/scripts/sosial-video.cjs"), "sec", path.join(dir, "news.json"), path.join(dir, "v")], { cwd: root, env, stdio:["ignore",fd,fd] });
+  } finally { fs.closeSync(fd); }
+  const mesaj = fs.readFileSync(log,"utf8");
+  assert.equal(r.status, 0, mesaj);
+  assert.match(mesaj, /graph\.facebook\.com aborted true/);
+  assert.match(mesaj, /api\.github\.com aborted true/);
+  assert.match(mesaj, /::warning::video: növbə — keşdə seçən işin \(400\) vəziyyəti yoxdur \(399\)/);
   assert.match(fs.readFileSync(out, "utf8"), /^novbe=pozuldu$/m);
   assert.equal(fs.readFileSync(st, "utf8"), evvel, "vəziyyət yazılmır");
   assert.ok(!fs.existsSync(path.join(dir, "v", "xeber.json")));

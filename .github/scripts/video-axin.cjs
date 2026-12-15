@@ -5,17 +5,13 @@ const SAHIB_MAX_S = Math.floor(MAX_S - (OUTRO_S + 0.5) - 0.3 + 0.25);
 const SAHIB_CEHD = 3, SAHIB_ARA_DEQ = 60, SAHIB_BIZIM_ARA_DEQ = 360, SAHIB_GEDIR_DEQ = 100;
 const sehne = b => b?.sehne === true || b?.tip === "sehne";
 const ozNisan = b => /^@?8\s*ulduz(?:\s*\.\s*az)?$/iu.test(String(b?.yazi || b?.metn || b?.ad || "").trim());
-const loqodur = b => b?.tip === "loqo" && !sehne(b) && !ozNisan(b) && b.danisiq !== true;
-// Köhnə paketlərdə danisiq siyahısına səhnə yazıları da düşüb. Yalnız
-// mənbənin ayrıca təsnif olunmuş örtüklərini təmizləmək olar.
-const menbeYazisi = b => !sehne(b) && !ozNisan(b) && (
-  ["danisiq","altyazi","su_nisani","zolaq","kanal_adi","basliq","reklam"].includes(b?.tip) ||
-  (!b?.tip && b?.danisiq === true));
+// Mənbənin yalnız ayrıca işarələrini sil. Hər iki köhnə siyahıda həm
+// mənbə nişanı, həm də toxunulmaz mətn və səhnə yazıları ola bilər.
+const loqodur = b => ["loqo","su_nisani","kanal_adi"].includes(b?.tip) && !sehne(b) && !ozNisan(b) && b.danisiq !== true;
 function yalnizLoqo(o) {
-  if (!o?.sil?.length) return o;
-  const metn = o.sil.filter(b => !loqodur(b));
-  if (!metn.length) return o;
-  return { ...o, sil:o.sil.filter(loqodur), danisiq:[...(o.danisiq || []),...metn] };
+  if (!o?.sil?.some(b => !loqodur(b)) && !o?.danisiq?.some(loqodur)) return o;
+  const hamisi = [...(o.sil || []), ...(o.danisiq || [])];
+  return { ...o, sil:hamisi.filter(loqodur), danisiq:hamisi.filter(b => !loqodur(b)) };
 }
 const merhele = {
   sec:"Seçim", ses:"Səs və tərcümə", montaj:"Montaj", yoxla:"Video və səs yoxlaması",
@@ -101,4 +97,4 @@ function xeta(e,addim,s,texniki=false) {
   return e;
 }
 module.exports={ MAX_S,OUTRO_S,SAHIB_MAX_S,SAHIB_CEHD,SAHIB_ARA_DEQ,SAHIB_BIZIM_ARA_DEQ,SAHIB_GEDIR_DEQ,
-  loqodur,menbeYazisi,sehne,ozNisan,yalnizLoqo,merhele,isHali,sebebOf,ara,tekrarVaxt,bagli,novbeHal,xeta };
+  loqodur,sehne,ozNisan,yalnizLoqo,merhele,isHali,sebebOf,ara,tekrarVaxt,bagli,novbeHal,xeta };

@@ -84,9 +84,9 @@ function plan(state, now, env, x = {}) {
     // Sahibin təsdiq etdiyi montaj artıq seçilib. Hər iki hesabda
     // yumşaq üstünlük xəbərdə olsa belə təsdiq yalnız YouTube-a getməsin.
     const hazir = nov === "tesdiqYer" && x.tesdiqli === true && !x.kino;
-    // Hazır yerli xəbəri üstünlük pəncərəsi bitənədək saxlasaq,
-    // dörd dəqiqəlik vaxtı keçər. Boş Meta yerlərini də rezervə qat.
-    const teze = nov === "xeberYer" && payOf(x) === "az";
+    // Xəbər və hava dörd dəqiqəyə köhnəlir. Namizəd hələ seçilməmiş
+    // montaj planında da rezervdəki kimi bütün boş AZ yerlərini göstər.
+    const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => meta(n) && hesablar[n][nov]);
     const sigir = h => nov === "xeberYer" ? h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
     const nets = aciq.filter(n => hesablar[n][nov] || (secilib && meta(n) && sigir(hesablar[n])));

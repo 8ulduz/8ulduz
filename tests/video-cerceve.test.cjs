@@ -145,7 +145,7 @@ for (const h of HALLAR) {
           assert.equal(kw,1080);
           assert.ok(Math.abs(kw / kh - w / hh) < 0.01);
           if (hh > w) assert.ok(Math.abs(2 * ky + kh - 1920) <= 2);
-          else assert.equal(ky + kh, h.ortuk.sil.some(b=>b.tip!=="loqo") ? Math.floor(BLOK_UST/2)*2 : KADR_ALT);
+          else assert.equal(ky + kh, h.ortuk.sil.some(b=>!["loqo","su_nisani","kanal_adi"].includes(b.tip)) ? Math.floor(BLOK_UST/2)*2 : KADR_ALT);
           for (const u of h.ortuk.uzler) assert.ok(u.y0 * kh + ky >= 0 && u.y1 * kh + ky <= 1920);
         } else {
           assert.ok(kes, `${w}×${hh} kadr ${k.i}: kəsim gözlənirdi — ${k.filtr.slice(0, 80)}`);

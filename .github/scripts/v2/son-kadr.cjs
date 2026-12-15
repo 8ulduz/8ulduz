@@ -70,7 +70,7 @@ function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
 }
 
 // Təsdiq həmin montajın baytlarına aiddir. Köhnə iki bayraq kifayət etmir.
-const VERSIYA = "menbe-3";
+const VERSIYA = "loqo-5";
 function qeyd(x,file) {
   Object.assign(x,{ortukYoxlanib:true,blokYoxlanib:true,yoxlamaVersiyasi:VERSIYA,temizIz:MD.hash(file)});
 }
@@ -82,40 +82,33 @@ function temiz(x,file) {
 // Fon, boş zolaq və brend ayrıca giriş deyil. Hər düzəliş orijinalda
 // tətbiq olunur, loqo və tərcüməmiz bundan sonra bir dəfə əlavə edilir.
 function duzelt(o, xerite, qaliq, cehd) {
-  const yeni = {danisiq:[],ortuk:[]};
+  const yeni = [];
   const {sx,sy,dx,dy} = xerite || {};
-  function elave(nov,b) {
+  function elave(b) {
     if (!b) return;
     const [x,y,w,h]=b, d=.006*(cehd+1);
     const l=Math.max(0,x-d), t=Math.max(0,y-d);
     const q=[l,t,Math.min(1,x+w+d)-l,Math.min(1,y+h+d)-t];
     const uygun=a=>a[2]>0 && a[3]>0 && a[2]*a[3]<=.5 &&
-      (nov!=="danisiq" || (a[3]<=.22 && a[2]*a[3]<=.16)) &&
-      !o.yazilar.some(p=>Y.kesisir(a,p));
+      ![...o.yazilar,...(o.danisiq || [])].some(p=>Y.kesisir(a,p));
     const a=uygun(q)?q:uygun(b)?b:null;
-    if (a && !yeni[nov].some(p=>p.every((v,i)=>v===a[i]))) yeni[nov].push(a);
+    if (a && !yeni.some(p=>p.every((v,i)=>v===a[i]))) yeni.push(a);
   }
   if ([sx,sy,dx,dy].every(Number.isFinite) && sx>0 && sy>0) {
     for (const e of qaliq) {
       const b=Y.sahe(e);
-      if (!b || !["danisiq","loqo","kanal_adi","su_nisani","basliq","zolaq"].includes(e.tip)) continue;
+      if (!b || !Y.nisan(e.tip)) continue;
       const [x,y,w,h]=b;
       const l=Math.max(0,(1080*x-dx)/sx), t=Math.max(0,(1920*y-dy)/sy);
       const r=Math.min(1,(1080*(x+w)-dx)/sx), a=Math.min(1,(1920*(y+h)-dy)/sy);
-      if (l<r && t<a) elave(e.tip==="danisiq"?"danisiq":"ortuk",[l,t,r-l,a-t]);
+      if (l<r && t<a) elave([l,t,r-l,a-t]);
     }
   }
-  // Model sahə verməyibsə əvvəlki dar sərhədi ehtiyatla genişləndir.
-  if (!yeni.ortuk.length && !yeni.danisiq.length) {
-    for (const nov of Object.keys(yeni)) for (const b of o[nov]) elave(nov,b);
-  }
-  if (!yeni.ortuk.length && !yeni.danisiq.length) return false;
-  for (const nov of Object.keys(yeni)) {
-    const q=yeni[nov];
-    // Böyük sahə içində qalan əvvəlki filtri təkrar tətbiq etmə.
-    o[nov]=[...o[nov].filter(([x,y,w,h])=>!q.some(([l,t,a,b])=>
-      l<=x && t<=y && l+a>=x+w && t+b>=y+h)),...q];
-  }
+  // Əvvəlki cavabdan yazı və ya altyazı gəlsə, onu silmə.
+  if (!qaliq.length) for (const b of o.ortuk) elave(b);
+  if (!yeni.length) return false;
+  o.ortuk=[...o.ortuk.filter(([x,y,w,h])=>!yeni.some(([l,t,a,b])=>
+    l<=x && t<=y && l+a>=x+w && t+b>=y+h)),...yeni];
   return true;
 }
 // Köhnə önbaxışda yeni şəxsi əmr veriləndə orijinal montaj artıq
@@ -129,15 +122,17 @@ async function onbaxis(file, out, iz, izler, ctx) {
   const m={sx:1080,sy:1920,dx:0,dy:0};
   for (let i=0;i<2;i++) {
     if (!duzelt(o,m,izler,i)) return false;
-    const boxes=[...o.ortuk,...o.danisiq];
+    const boxes=o.ortuk;
     if (boxes.reduce((s,b)=>s+b[2]*b[3],0)>.22) return false;
-    const filtr=require("../video-telefon.cjs").altyaziSil(boxes,p.width,p.height,o.yazilar);
-    if (!filtr) return false;
-    await require("node:util").promisify(require("node:child_process").execFile)("ffmpeg",[
-      "-nostdin","-v","error","-y","-threads","2","-i",file,"-map","0:v:0","-map","0:a:0?",
-      "-vf",filtr,"-threads:v","2","-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p",
-      "-c:a","copy","-movflags","+faststart",out
-    ],{timeout:120000,killSignal:"SIGKILL"});
+    const r=require("../video-berpa.cjs").berpa({file,...o,dir:path.dirname(out)});
+    if (!r.ok || r.file===file) return false;
+    try {
+      await require("node:util").promisify(require("node:child_process").execFile)("ffmpeg",[
+        "-nostdin","-v","error","-y","-threads","2","-i",r.file,"-map","0:v:0","-map","0:a:0?",
+        "-threads:v","2","-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p",
+        "-c:a","copy","-movflags","+faststart",out
+      ],{timeout:120000,killSignal:"SIGKILL"});
+    } finally { r.temizle(); }
     const q=MD.probe(out);
     if (!q || q.audio!==p.audio || Math.abs(q.duration-p.duration)>.15 || MD.hash(file)!==iz) return false;
     const hash=MD.hash(out);
@@ -150,14 +145,26 @@ async function onbaxis(file, out, iz, izler, ctx) {
 }
 // Mənbəni tapmaqla iş bitmir. Montajdan çıxan faylın özündə yoxla.
 // Keşdə əvvəlki versiyadan qalan təsdiqli montaj da bu yoxlamadan keçməlidir.
-async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume }) {
+function ozYazimiz(title,subs,subAlt,duration) {
+  const yazimiz={basliq:String(title || "").slice(0,160)};
+  if (!subs || !Number.isFinite(subAlt) || !(duration>0) || !fs.existsSync(subs)) return yazimiz;
+  // Ekrana həqiqətən yazılan replikaları, bölünmələrini və vaxtını götür.
+  const setirler = fs.readFileSync(subs,"utf8").split(/\r?\n/).filter(s=>s.startsWith("Dialogue:")).map(s=>s.split(","));
+  const san = s => s.split(":").reduce((n,x)=>n*60+Number(x),0);
+  yazimiz.tercumeAltFaiz = Math.round(100*subAlt/1920);
+  yazimiz.kadrlarda = MD.anlar(duration,true).map(t=>setirler.filter(a=>a.length>=10 &&
+    san(a[1])<=Number(t)+.05 && san(a[2])>Number(t)-.05)
+    .map(a=>a.slice(9).join(",").replace(/\\N/g," ")).join(" ").slice(0,280));
+  return yazimiz;
+}
+async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya }) {
   try {
     const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true);
     if (kadrlar.length < 3 || ((!opts.kadrlar || env?.GITHUB_ACTIONS === "true") && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
     let sebeb = "";
     const gorunur = opts.bloklarVar ? opts.bloklarVar(kadrlar) : bloklarVar(kadrlar, spawnSync, s => { sebeb = s; });
     if (!gorunur) return sebeb || "8ulduz.az loqosu, sayt nişanı və ya ağ başlıq bütün kadrlarda görünmür";
-    const cavab = await (opts.sorgu || Y.sorgu)(Y.ORTUK_YOXLA, kadrlar, { env, fetch:f, log, gemini:opts.gemini, tercume });
+    const cavab = await (opts.sorgu || Y.sorgu)(Y.ORTUK_YOXLA, kadrlar, { env, fetch:f, log, gemini:opts.gemini, tercume, redaksiya });
     if (Y.temizSon(cavab)) return "";
     if (cavab?.yad === true || (Array.isArray(cavab?.qaliq) && cavab.qaliq.length)) {
       qaliq?.(Array.isArray(cavab.qaliq) ? cavab.qaliq.slice(0,12) : []);
@@ -176,4 +183,4 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume }) {
   } catch (e) { return Y.kadrXetasi(e); }
   return "mənbə örtüyü yoxlanmadı";
 }
-module.exports = { onbaxis, duzelt, qeyd, temiz, VERSIYA, yoxla, blokVar, bloklarVar };
+module.exports = { ozYazimiz, onbaxis, duzelt, qeyd, temiz, VERSIYA, yoxla, blokVar, bloklarVar };

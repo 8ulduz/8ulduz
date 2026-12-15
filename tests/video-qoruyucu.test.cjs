@@ -124,8 +124,9 @@ test("sosial-video: the guards sit before the selection — a stale cache become
   assert.ok(kk > vaxt.indexOf("await VDR.birlesdir({ state, ilk: true })") && kk < vaxt.indexOf("state.sv = {"), "fərqlər birləşəndən sonra, vəziyyət yazılmazdan əvvəl");
   assert.ok(vaxt.includes('output("rol", "artiq"); output("lazim", "yox"); return;'), "köhnə vəziyyət keşə yazılmır (Seçimi saxla işləmir)");
   const sec = src.slice(src.indexOf('if (cmd === "sec")'));
-  const fb = sec.indexOf("await VQR.fbAcar(process.env)");
+  const fb = sec.indexOf("await VQR.fbAcar(process.env,");
   assert.ok(fb > 0 && fb < sec.indexOf("const secen = String(process.env.VIDEO_SECEN"), "seçimdən və gözləmə yoxlamasından əvvəl");
+  assert.match(sec.slice(fb,sec.indexOf("if (fb.hal",fb)), /AbortSignal\.timeout\(2000\)/);
   assert.ok(sec.includes('output("fb", "olu"); output("novbe", "pozuldu"); return;'));
   const wf = fs.readFileSync(path.join(__dirname, "../.github/workflows/sosial-video.yml"), "utf8");
   assert.match(wf, /\n\s+\.github\/scripts\/video-qoruyucu\.cjs\n/, "sparse-checkout");
