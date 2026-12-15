@@ -208,3 +208,17 @@ test("19:20-də təsdiqli video 2/1 və 0/0 bölgülü iki açıq Meta hesabınd
     assert.ok(a.includes("facebook") && !a.includes("instagram"));
   }
 });
+
+test("təsdiqdən sonrakı seçim 15 dəqiqənin hər iki yarısında eynidir, boş yer və 6/4 şərti qalır",async()=>{
+  for (const deq of [0,5,7,8,14]) {
+    const t=now+deq*DEQ, s=H.bos(), x=video(99,false);
+    const r=await H.rezerv(s,x,{env:{},now:t});
+    assert.deepEqual(r.yalniz.slice(0,2),["facebook","instagram"]);
+    assert.equal(R.plan(s,t+30000,{},x).diger.includes("instagram"),false);
+    const dolu=H.bos();
+    for(let i=0;i<4;i++) H.qeydPost(dolu,video(i,false),t-(i+5)*15*DEQ,["instagram"]);
+    const p=R.plan(dolu,t,{},x);
+    assert.equal(p.diger.includes("instagram"),false);
+    assert.ok(p.diger.includes("facebook"));
+  }
+});
