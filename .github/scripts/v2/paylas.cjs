@@ -16,20 +16,49 @@ function metaOf(x) {
     sahib: x.sahib ? 1 : 0, sahibBot: x.sahib ? 1 : 0,
   };
 }
-const { hedefler } = require("./ritm.cjs");
+const { hedefler, fbSehife } = require("./ritm.cjs");
 const vaxtBitdi = x => Boolean(x.xeberSon && Date.now() >= x.xeberSon);
-async function fbIg(file, x, { env, fetch: f, log, qebz, yalniz, derc }) {
+function fbLimit(e) {
+  return [4,17,32,613].includes(Number(e?.code)) ||
+    /\b(?:too many requests|rate[ -]limit(?:ed|ing)?|(?:request|publishing|reels?) limit (?:reached|exceeded)|limit how often you can (?:post|publish))\b/i.test(e?.message || "");
+}
+function fbFasile(state, r, log) {
+  const now = Date.now(), s = String(r.headers?.get?.("retry-after") || "").trim();
+  const vaxt = /^\d+$/.test(s) ? now + Number(s)*1000 : /^[a-z]{3}, /i.test(s) ? Date.parse(s) : NaN;
+  const son = vaxt > now && Number.isFinite(new Date(vaxt).getTime()) ? vaxt : now + 3600e3;
+  const fasilə = state.fasileSon ||= {};
+  fasilə.facebook = Math.max(fasilə.facebook || 0, son);
+  log(`v2 post: facebook — sorğu həddi, ${Math.ceil((fasilə.facebook-now)/60000)} dəq fasilə`);
+}
+// Graph köməkçiləri HTTP statusunu və başlıqları nəticəyə daşımır.
+// Yalnız Facebook cavabının error sahəsinə bax, dərc mətninə yox.
+function fbSorqu(f, state, log) {
+  return async (...args) => {
+    if (state.fasileSon?.facebook > Date.now()) throw Error("Facebook sorğu həddinə görə gözləyir");
+    const r = await f(...args);
+    if (r.status === 429) { fbFasile(state,r,log); return r; }
+    return { ok:r.ok, status:r.status, headers:r.headers, json:async () => {
+      const j = await r.json();
+      if (fbLimit(j?.error)) fbFasile(state,r,log);
+      return j;
+    } };
+  };
+}
+async function fbIg(file, x, { env, fetch: f, log, qebz, yalniz, derc, state }) {
   const buf = fs.readFileSync(file), meta = metaOf(x), posted = [];
   const envIg = { ...env, VIDEO_XEBER_CANLI:"1", VIDEO_IG_WAIT_S: String(env.VIDEO_IG_WAIT_S || 60) };
   const nets = require("../sosial-video.cjs").networks(envIg).filter(n => !yalniz || yalniz.includes(n.name));
   await Promise.all(nets.map(n => C.hesab(n.name,x,async () => {
     try {
-      if (await n.prepare(f, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
+      // Rezervdən bəri əvvəlki göndəriş bu hesabı fasiləyə sala bilər.
+      if (n.name === "facebook" && state?.fasileSon?.facebook > Date.now()) return;
+      const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : f;
+      if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
       if (vaxtBitdi(x)) return;
       // Uzun Facebook videosu birbaşa dərc olunur. Reels və Instagram isə
       // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
-      if (n.name === "facebook" && Number(x.duration) > 90) derc?.(n.name);
-      const r = await n.post({ ...meta }, buf, f, log, async () => {
+      if (n.name === "facebook" && fbSehife(x)) derc?.(n.name);
+      const r = await n.post({ ...meta }, buf, sor, log, async () => {
         if (vaxtBitdi(x)) return "4 dəqiqə həddi";
         derc?.(n.name);
         return "";

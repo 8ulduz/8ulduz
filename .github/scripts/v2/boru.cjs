@@ -120,7 +120,7 @@ async function boru(opts = {}) {
     if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); azYaz(x, s); continue; }
     x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x); azYaz(x, "keçdi");
   }
-  const pay = R.plan(state, now, env);
+  const pay = R.plan(state, now, env, null);
   const teklif = T.yerVar(state,now);
   const hovuzSir = Q.secimHovuzu(kecen.filter(x => !canli || Q.avtomatik(x) || teklif), now, rss, state, pay);
   hesabat.ehtiyat = hovuzSir.ehtiyat;
@@ -386,7 +386,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   if (Q.azSayilir(sec)) sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
   async function gonder(fayl) {
     let nets = [];
-    try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }) || []; }
+    try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, state, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }) || []; }
     catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
     await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen);
     if (sec.sahib) {

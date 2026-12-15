@@ -128,7 +128,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         g.uzadildi = true;
         if (g.until - g.t >= 6 * 3600e3) g.until = g.q.t + 6 * 3600e3;
       }
-      if (ustun || !R.plan(state,now,env).tesdiqYer) continue;
+      if (ustun || !R.plan(state,now,env,null).tesdiqYer) continue;
     }
     if (netice || fasilə || now < g.sonra) continue;
     const file = path.join(dir, g.iz + ".mp4");
@@ -150,7 +150,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
           continue;
         }
       }
-      const deps = { env, fetch: f, log, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
+      const deps = { env, fetch: f, log, state, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
       const tekrar = g.yalnizTikTok;
       if (!tekrar) {
         x.tesdiqli = true;

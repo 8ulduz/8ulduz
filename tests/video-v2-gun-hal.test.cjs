@@ -35,8 +35,9 @@ test("gecikmiş qəbz və cavabı itən cəhd ilk rezervdən 24 saat keçəndə 
   assert.equal(yeni.posted[1].bitdi,gun+2000);
   assert.equal(yeni.posted[2].cehdVaxt.facebook,gun+3000);
   const fb = R.hesab(yeni,"facebook",now);
-  assert.equal(fb.say,2);
-  assert.equal(fb.rezerv,1);
+  assert.equal(fb.say,0);
+  assert.equal(fb.rezerv,0);
+  assert.equal(fb.reels,3);
   assert.deepEqual(fb,R.hesab(state,"facebook",now));
 });
 
@@ -65,7 +66,8 @@ test("sahibin yığcam jurnaldakı təkrar cəhdi bir yeri tutur, köhnə növb�
   const sahib = son.posted.find(p => p.id === x.id);
   assert.equal(sahib.sahibCehd,2);
   assert.equal(sahib.cehdVaxt.facebook,now);
-  assert.equal(R.hesab(son,"facebook",now).say,29);
+  assert.equal(R.hesab(son,"facebook",now).say,0);
+  assert.equal(R.hesab(son,"facebook",now).reels,30);
   assert.equal(R.hesab(son,"facebook",now).rezerv,1);
   assert.equal((await H.sahibCehd(son,g,x,{env,f,now})).dayan,true);
 });
@@ -88,4 +90,21 @@ test("köhnə jurnalda Instagram qəbzi Facebook paylaşımını növbəti Bakı
   state.posted[0].bitdi = gun-10000;
   await H.qebz(state,x,{})("instagram");
   assert.deepEqual(state.posted[0].vaxt,{ facebook:gun-10000, instagram:gun+1000 });
+});
+
+test("Facebook fasiləsi və uzun videonun növü bərpa olunur, Instagram və sahibin digər hesabları açıqdır",async()=>{
+  const state=H.bos(), now=gun+3*3600e3, x={id:"uzun",sahib:true,duration:120};
+  state.fasileSon={facebook:now+180000};
+  H.qeydPost(state,x,gun,["youtube"]);
+  H.qeydPost(state,{...x,id:"tam"},gun+1000,["facebook"]);
+  const g={id:x.id,rezT:gun/1000,cehd:0,tekrar:["facebook"]};
+  const {yeni,f}=await berpa(state,now);
+  H.birlesdir(yeni,{fasileSon:{facebook:now-1}});
+  assert.equal(yeni.fasileSon.facebook,now+180000);
+  assert.equal(R.hesab(yeni,"facebook",now).reels,0);
+  assert.ok(!R.plan(yeni,now,{},x).sahib.includes("facebook"));
+  assert.ok(R.plan(yeni,now,{},x).sahib.includes("instagram"));
+  assert.equal(await H.sahibCehd(yeni,g,x,{env,f,now}),null);
+  const r=await H.sahibCehd(yeni,g,x,{env,f,now:now+180000});
+  assert.deepEqual(r.yalniz,["facebook"]);
 });

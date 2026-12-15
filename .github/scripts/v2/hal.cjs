@@ -53,6 +53,7 @@ function qeydPost(state, x, now, nets) {
   const varOlan = (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
+  if (R.fbSehife(x)) xususiyyet.fbSehife = true;
   if (varOlan) {
     qebzVaxtiniSaxla(varOlan);
     Object.assign(varOlan,xususiyyet);
@@ -100,6 +101,9 @@ function birlesdir(local, remote) {
   local.posted.sort((a, b) => a.t - b.t);
   local.kino.sort((a, b) => a.t - b.t);
   if (remote.kilid) local.kilid = remote.kilid;
+  const son = remote.fasileSon?.facebook;
+  if (Number.isSafeInteger(son) && son > (local.fasileSon?.facebook || 0))
+    (local.fasileSon ||= {}).facebook = son;
   local.sahibBitdi = [...new Set([...(local.sahibBitdi || []), ...(remote.sahibBitdi || [])].map(String))];
   return local;
 }
@@ -133,10 +137,10 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,t,title,hash,nov,pay,nets,az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
-    ({id,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
+  }).map(({id,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
+    ({id,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,sahibCehd,proses,hedefler:proses ? hedefler : undefined}));
-  return { v: 1, evvel, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
+  return { v: 1, evvel, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
 async function uzaqOxu(env, f = globalThis.fetch) {
@@ -258,7 +262,7 @@ function sahibCehd(state, g, x, { env, f, now }) {
     if (!qalan.length) { birlesdir(state,yer); return { yalniz:[] }; }
     // Təkrar yalnız dərc sorğusu getməyən hesablar üçündür. Eyni yerin
     // əvvəlki rezervini iki dəfə sayma, digər qəbzləri isə olduğu kimi saxla.
-    const plan = R.plan({posted:yer.posted.map(q => q === p ? {...q,cehdVaxt:{}} : q)},now,env);
+    const plan = R.plan({...yer,posted:yer.posted.map(q => q === p ? {...q,cehdVaxt:{}} : q)},now,env,x);
     const yalniz = qalan.filter(n => plan.sahib.includes(n));
     if (!yalniz.length) return null;
     if (await kilidCanli(yer, env, f, now, run)) return null;
@@ -291,7 +295,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
   // birləşdirdikdən sonra, eyni kilid altında hədəfləri yenidən hesabla.
-  const yalniz = R.plan(namized, now, env)[R.payOf(x)];
+  const yalniz = R.plan(namized, now, env, x)[R.payOf(x)];
   if (!yalniz.length) return { ok:false, sebeb:"paylaşım həddi və ya 60/40 bölgüsündə uyğun yer yoxdur" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
