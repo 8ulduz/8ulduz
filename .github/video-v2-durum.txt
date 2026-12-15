@@ -1,4 +1,3 @@
-v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -38,3 +37,4 @@ v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 483 dəq əvvəl (
 v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 3 namizəd (başqa 3): tg-Axaraz/143609 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18122048188806934 106dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 132dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
