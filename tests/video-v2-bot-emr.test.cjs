@@ -54,6 +54,9 @@ test("köhnə bayraqlı önbaxış təkrar yoxlanır, mənbə yazısı və ya d�
   }
 });
 test("köhnə önbaxışda yeni imzalı qərar beş hesaba bir dəfə çatır, montaj təkrarlanmır",async t=>{
+  // İki saat əvvəlki dörd paylaşım eyni Bakı günündə olmalıdır.
+  // Gecə yarısını keçən sayğac ayrıca yoxlanır.
+  t.mock.timers.enable({apis:["Date"],now:Date.parse("2026-12-15T12:00:00+04:00")});
   const {dir,file,now,state,isler,bildiris,al,bas,ctx}=await numune(t);
   N.paket(state,env,dir,file,x,44,now-30*3600e3);
   for(let i=0;i<4;i++) H.qeydPost(state,{id:"old"+i,tesdiqli:true},now-2*3600e3,["facebook","instagram"]);

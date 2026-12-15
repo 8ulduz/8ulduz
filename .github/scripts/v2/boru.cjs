@@ -436,10 +436,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   } catch (e) {
     return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code === "KADR_REDD"};
   }
-  let title = sec.kino ? sec.film : secilmis || (Q.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq);
+  let title = sec.kino ? sec.film : secilmis || (Y.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq);
   let cues = xarici ? yox?.altyazi || [] : [];
   const uyusmur = () => !sec.sahib && !sec.kino && sec._az && Q.azHadise({title}) === false;
-  const basliqLazim = !sec.kino && !secilmis && (!Q.menaliBasliq(title) || uyusmur());
+  const basliqLazim = !sec.kino && !secilmis && (!Y.menaliBasliq(title) || uyusmur());
   const tercumeLazim = xarici && !cues.length;
   // Eyni montajı yenidən başlatmaq əvəzinə yalnız alınmayan mətni bir
   // dəfə düzəlt. Rədd edilmiş başlığı ikinci dəfə təsdiqlətmə.
@@ -457,7 +457,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     }
   }
   if (sec.tur === "tgfile") sec.text = "";
-  if (!title || (!sec.kino && !Q.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
+  if (!title || (!sec.kino && !Y.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
   if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
   if (uyusmur())
     return {ok:false,sebeb:"başlıqdakı ölkə yerli xəbərlə uyğun gəlmir"};

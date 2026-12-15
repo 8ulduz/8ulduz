@@ -1,0 +1,69 @@
+"use strict";
+const test=require("node:test"), assert=require("node:assert/strict");
+const Y=require("../.github/scripts/v2/yoxla.cjs");
+const menbe="Açılış bugün yapıldı. Toplam 24 proje için anlaşma imzalandı.";
+const nitq="The talks lasted 3 days.";
+const q={basliq:"",duzelt:true,menbe,nitq,tercume:false,vaxtlar:""};
+const duzelis="Tərəflər 24 layihə üzrə razılaşma imzaladı";
+async function sec(cavab,m=q) {
+  const j=await Y.sorgu(Y.YOXLA+JSON.stringify(m),[],{gemini:async parts=>{
+    const text=parts.at(-1).text;
+    const data=JSON.parse(text.slice(text.lastIndexOf("\n")+1));
+    assert.deepEqual(data.cumleler.map(c=>c.sira),[1,2,3]);
+    assert.equal(data.cumleler[1].metn,"Toplam 24 proje için anlaşma imzalandı.");
+    return JSON.stringify(cavab);
+  }});
+  return Y.basliqSec("",Y.basliqOxu(j),m.menbe,m.nitq);
+}
+test("Mətnin düzəlişi yalnız seçilən mənbə cümləsindəki rəqəmlərlə keçir",async()=>{
+  const j={duzelis,sira:2,uygun:true,altyazi:[]};
+  assert.equal(await sec(j),duzelis);
+  for(const d of [{sira:0},{sira:1},{sira:3},{sira:4},{sira:"2"},{sira:2.1},
+    {duzelis:duzelis.replace("24","42")},{uygun:false},{eded:true},{duzelis:"Tramp oturub danışır"}])
+    assert.equal(await sec({...j,...d}),"");
+  const nitqden="Danışıqlar 3 gün davam etdi";
+  assert.equal(await sec({...j,sira:3,duzelis:nitqden}),nitqden);
+});
+test("Mənbə mətni olmayan video üçün mənbə uydurulmur",async()=>{
+  const j=await Y.sorgu(Y.YOXLA+JSON.stringify({...q,menbe:"",nitq:""}),[],{gemini:async parts=>{
+    assert.ok(parts.at(-1).text.startsWith(Y.YOXLA));
+    return JSON.stringify({uygun:false,duzelis,esas:"24 layihə"});
+  }});
+  assert.equal(Y.basliqSec("",Y.basliqOxu(j),"",""),"");
+});
+test("Telefon sınağında 1.000.000 ayrıca cümlələrə bölünmür, başqa cümlənin rəqəmi götürülmür",async()=>{
+  const menbe="iPhone Duo, dayanıklılık testinde 1.000.000 katlamayı aştı. 2 milyon hedeflendi.";
+  const basliq="iPhone Duo dözümlülük sınağında 1 milyondan çox dəfə qatlandı";
+  for (const n of [1,2]) {
+    const j=await Y.sorgu(Y.YOXLA+JSON.stringify({...q,menbe,nitq:""}),[],{gemini:async parts=>{
+      const data=JSON.parse(parts.at(-1).text.split("\n").at(-1));
+      assert.equal(data.cumleler.length,2);
+      return JSON.stringify({uygun:true,duzelis:basliq.replace("1",String(n)),sira:1,altyazi:[]});
+    }});
+    assert.equal(Y.basliqSec("",Y.basliqOxu(j),menbe,""),n===1?basliq:"");
+  }
+});
+test("Mənbə cümləsi və təsdiq modelin cavabında məcburidir",async()=>{
+  const config=[];
+  const f=async(url,init)=>{
+    if (url.includes("models?"))return Response.json({models:[{name:"gemini-3-flash-lite",supportedGenerationMethods:["generateContent"]}]});
+    const cfg=JSON.parse(init.body).generationConfig;
+    config.push(cfg.responseSchema);
+    const text=JSON.stringify({uygun:true,sira:2,duzelis,altyazi:[]});
+    return Response.json({candidates:[{content:{parts:[{text}]}}]});
+  };
+  const j=await Y.sorgu(Y.YOXLA+JSON.stringify(q),[__filename],{env:{GEMINI_API_KEY:"test"},fetch:f});
+  assert.ok(config[0].required.includes("sira") && config[0].required.includes("uygun"));
+  assert.equal(Y.basliqSec("",Y.basliqOxu(j),menbe,nitq),duzelis);
+});
+test("Türk dilində nitq orijinaldır, redaksiya başlığı azərbaycanca olmalıdır",()=>{
+  const tr="Trump'ın sahibi olduğu otelde basın mensuplarından ücret alındı";
+  const az="Trampın otelində jurnalistlərdən ödəniş tələb olundu";
+  for (const text of [tr,"G20 Zirvesi'nde yaşanan olaylar gündem oldu"]) {
+    assert.equal(Y.menaliBasliq(text),false);
+    assert.equal(Y.basliqSec(text,Y.basliqOxu({uygun:true}),tr,""),"");
+  }
+  assert.equal(Y.basliqSec(tr,Y.basliqOxu({uygun:false,duzelis:az,esas:tr}),tr,""),az);
+  assert.ok(Y.menaliBasliq("Bakıda yeni yol açıldı"));
+  assert.equal(require("../.github/scripts/v2/altyazi.cjs").lazim({dil:"tr",audio:true,soz:10}),false);
+});
