@@ -1,4 +1,3 @@
-v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 43 AZ 2/6 digər 2/4, instagram son 60 dəq 1/4 AZ 0/6 digər 1/4, youtube son 60 dəq 1/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
 v2 az: 9 namizəd (başqa 9): ig-18145588330715695 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084733799398303 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125741357071485 28dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 36dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
