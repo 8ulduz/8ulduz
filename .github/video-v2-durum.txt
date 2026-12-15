@@ -1,40 +1,40 @@
-v2 fetch: tg 42/42 kanal, video 21, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 2, rss 399
-v2 fetch: 49 namizəd (sahib 0, x 32, tg 21, ig 0, rss 399)
-v2 skip: tg-metbuat/35947 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-publika_az1/54363 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 470 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 650 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132675687735824735 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132675597679858164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 4/6, digər 0/4
-v2 az: 2 namizəd (başqa 2): tg-metbuat/35947 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-publika_az1/54363 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1300 ms — gələn 49, blok 3, köhnə 4, təkrar 0, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3705 ms — gələn 58, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 21, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 2, rss 399
-v2 fetch: 49 namizəd (sahib 0, x 32, tg 21, ig 0, rss 399)
-v2 skip: tg-metbuat/35947 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-publika_az1/54363 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 470 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 651 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 19, ig 13/15 hesab, video 14 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 9, x 31 (isti 13), 4 dəq 3, rss 399
+v2 fetch: 58 namizəd (sahib 0, x 31, tg 19, ig 14, rss 399)
+v2 skip: ig-17999010606118116 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-lent_az/84639 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18661717369014467 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18115403939280101 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 473 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 653 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132675687735824735 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132675597679858164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 4/6, digər 0/4
-v2 az: 2 namizəd (başqa 2): tg-metbuat/35947 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-publika_az1/54363 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 6 namizəd (başqa 6): ig-17999010606118116 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-lent_az/84639 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661717369014467 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115403939280101 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18029201708928025 82dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1410 ms — gələn 49, blok 3, köhnə 4, təkrar 0, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2465 ms — gələn 58, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 21, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 32 (isti 13), 4 dəq 2, rss 399
-v2 fetch: 49 namizəd (sahib 0, x 32, tg 21, ig 0, rss 399)
-v2 skip: tg-metbuat/35947 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-publika_az1/54363 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 470 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 651 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 19, ig 13/15 hesab, video 14 (publika.az_ 400 110 Invalid user id), ig ünvansız 9, x 31 (isti 13), 4 dəq 3, rss 399
+v2 fetch: 58 namizəd (sahib 0, x 31, tg 19, ig 14, rss 399)
+v2 skip: ig-17999010606118116 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-lent_az/84639 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18661717369014467 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18115403939280101 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 473 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 654 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132675687735824735 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132675597679858164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 4/6, digər 0/4
-v2 az: 2 namizəd (başqa 2): tg-metbuat/35947 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-publika_az1/54363 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 6 namizəd (başqa 6): ig-17999010606118116 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-lent_az/84639 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661717369014467 13dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115403939280101 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18029201708928025 82dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1528 ms — gələn 58, blok 3, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 19, ig 13/15 hesab, video 14 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 9, x 31 (isti 13), 4 dəq 3, rss 399
