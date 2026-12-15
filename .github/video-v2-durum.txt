@@ -1,33 +1,16 @@
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 129dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1976 ms — gələn 87, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis endirme alinmadi cəhd 4
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 21, ig 15/15 hesab, video 23, sorğu 0, ig ünvansız 5, x 58 (isti 13), 4 dəq 0, rss 331
-v2 fetch: 87 namizəd (sahib 4, x 58, tg 21, ig 23, rss 331)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 420 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 223 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 129dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 130dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 581 ms — gələn 87, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 fetch: TG axtarışı 30000 ms, cavab 42/42, müddət 578 ms, yeni video yoxdur
+v2 secim: 2685 ms — gələn 86, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 21, ig 15/15 hesab, video 22, sorğu 1, ig ünvansız 5, x 58 (isti 13), 4 dəq 0, rss 331
+v2 fetch: tg 42/42 kanal, video 21, ig 15/15 hesab, video 22, sorğu 0, ig ünvansız 5, x 58 (isti 13), 4 dəq 0, rss 331
 v2 fetch: 86 namizəd (sahib 4, x 58, tg 21, ig 22, rss 331)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 420 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 421 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 224 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -36,5 +19,22 @@ v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 130dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2230 ms — gələn 86, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
+v2 secim: 723 ms — gələn 86, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 42/42, müddət 479 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 21, ig 15/15 hesab, video 22, sorğu 0, ig ünvansız 5, x 58 (isti 13), 4 dəq 0, rss 331
+v2 fetch: 86 namizəd (sahib 4, x 58, tg 21, ig 22, rss 331)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
+v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 421 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 224 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 130dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 692 ms — gələn 86, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2132943794039382095 — Yassir Zabiri Racing klubunun heyətində usta oyunu ilə diqqət mərkəzindədir — mesaj 2679
