@@ -1,4 +1,3 @@
-v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18084676595729328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18119560895152762 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18136274635828033 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 1/6, digər 1/4
 v2 az: 13 namizəd (eyni 1, başqa 12): tg-apa_az/132169 1dəq eyni hadisə 13 dəq ərzində («Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyana») | ig-18127054858948103 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084676595729328 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119560895152762 13dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18136274635828033 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661228918051315 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 106dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
