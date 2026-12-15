@@ -1,4 +1,3 @@
-v2 az: 2 namizəd (eyni 1, başqa 1): ig-18148540540614105 2dəq eyni video 1 dəq əvvəl | tg-baku_es/77209 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1308 ms — gələn 54, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
@@ -38,3 +37,4 @@ v2 skip: ig-18148540540614105 — yükləməyə vaxt qalmayıb
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 2/6, digər 0/4
 v2 az: 2 namizəd (keçdi 1, başqa 1): ig-18104405960654907 3dəq keçdi | ig-18148540540614105 3dəq yükləməyə vaxt qalmayıb
+v2 sahib: 0 növbədə, təzə 0
