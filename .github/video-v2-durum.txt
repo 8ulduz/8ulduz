@@ -1,20 +1,4 @@
-v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132865794241425807 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 38 AZ 2/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 (rezerv 1) AZ 0/6 digər 5/4
-v2 az: 12 namizəd (başqa 11, təhlükəsizlik 1): ig-17984047344138286 3dəq yükləməyə vaxt qalmayıb | ig-18118229053871833 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 45dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 77dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 118dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 142dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 143dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4401 ms — gələn 91, blok 4, köhnə 11, təkrar 1, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 45
-v2 fetch: tg 42/42 kanal, video 58, ig 11/15 hesab, video 29, sorğu 0, ig ünvansız 11, x 55 (isti 13), 4 dəq 4, rss 529
-v2 fetch: 92 namizəd (sahib 1, x 55, tg 58, ig 29, rss 529)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-apa_az/132200 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17984047344138286 — yükləməyə vaxt qalmayıb
+v2 skip: ig-17984047344138286 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18118229053871833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18610979218069524 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18506965357096613 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -29,12 +13,28 @@ v2 skip: 2132865794241425807 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 38 AZ 2/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 (rezerv 1) AZ 0/6 digər 5/4
-v2 az: 13 namizəd (başqa 12, təhlükəsizlik 1): tg-apa_az/132200 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 3dəq yükləməyə vaxt qalmayıb | ig-18118229053871833 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 45dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 77dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 118dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 142dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 143dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 38 AZ 2/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
+v2 az: 13 namizəd (başqa 12, təhlükəsizlik 1): tg-apa_az/132200 1dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 17dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 78dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 119dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 143dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 144dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 173dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5244 ms — gələn 92, blok 4, köhnə 12, təkrar 1, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: facebook — https://www.facebook.com/reel/2273800280148587
-v2 sahib: 2129876562246042016 natamam, nəticə çatdı
-v2 post: 2129876562246042016 — 400 min kilometr məsafəni nasazlıqsız qət edən 10 avtomobil modeli açıqlanıb. — facebook, youtube, telegram
-v2 merhele: 2129876562246042016 — aşkar 721077 s, endirmə 0 s, tərcümə 25 s, montaj 58 s, yükləmə 42 s, cəmi 721217 s
-v2 gecikme: 2129876562246042016 — 400 min kilometr məsafəni nasazlıqsız qət edən 10 avtomobil modeli açıqlanıb. — aşkar 721077 s, endirmə 0 s, tərcümə 25 s, montaj 58 s, yükləmə 42 s, cəmi 721217 s, təzə deyil facebook=https://www.facebook.com/reel/2273800280148587 youtube=https://youtu.be/hmv8GYzhXyc telegram=https://t.me/sekkizulduz_az/1563
+v2 secim: 3784 ms — gələn 91, blok 4, köhnə 12, təkrar 0, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 45
+v2 fetch: tg 42/42 kanal, video 57, ig 11/15 hesab, video 29, sorğu 1, ig ünvansız 11, x 55 (isti 13), 4 dəq 2, rss 528
+v2 fetch: 91 namizəd (sahib 1, x 55, tg 57, ig 29, rss 528)
+v2 skip: tg-apa_az/132200 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17984047344138286 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18118229053871833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18610979218069524 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18506965357096613 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106158530400895 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
+v2 skip: ig-18203881549382290 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132865794241425807 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 38 AZ 2/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
+v2 az: 13 namizəd (başqa 12, təhlükəsizlik 1): tg-apa_az/132200 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 17dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 78dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 119dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132865794241425807 143dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18040416140906528 144dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 173dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
