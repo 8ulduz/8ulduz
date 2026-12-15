@@ -1,13 +1,11 @@
-v2 skip: tg-xqazeti/42377 — eyni hadisə 9 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
-v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 1/4
-v2 az: 8 namizəd (başqa 8): ig-18661228918051315 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 91dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 126dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 8): ig-18661228918051315 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 132dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4898 ms — gələn 89, blok 1, köhnə 8, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3281 ms — gələn 93, blok 1, köhnə 8, təkrar 1, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 32, ig 13/15 hesab, video 19 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 53 (isti 13), 4 dəq 0, rss 757
-v2 fetch: 89 namizəd (sahib 1, x 53, tg 32, ig 19, rss 757)
+v2 fetch: tg 42/42 kanal, video 31, ig 13/15 hesab, video 20 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 56 (isti 13), 4 dəq 1, rss 778
+v2 fetch: 92 namizəd (sahib 1, x 56, tg 31, ig 20, rss 778)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: ig-18661228918051315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -15,16 +13,16 @@ v2 skip: ig-18138182521832025 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42377 — eyni hadisə 9 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 skip: tg-xqazeti/42377 — eyni hadisə 12 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 1/4
-v2 az: 8 namizəd (başqa 8): ig-18661228918051315 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 91dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 126dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 8): ig-18661228918051315 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 132dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4168 ms — gələn 89, blok 1, köhnə 8, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 5192 ms — gələn 92, blok 1, köhnə 8, təkrar 1, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 32, ig 13/15 hesab, video 19 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 53 (isti 13), 4 dəq 0, rss 756
-v2 fetch: 89 namizəd (sahib 1, x 53, tg 32, ig 19, rss 756)
+v2 fetch: tg 42/42 kanal, video 31, ig 13/15 hesab, video 20 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 56 (isti 13), 4 dəq 1, rss 778
+v2 fetch: 92 namizəd (sahib 1, x 56, tg 31, ig 20, rss 778)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: ig-18661228918051315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -32,9 +30,11 @@ v2 skip: ig-18138182521832025 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18131465834488980 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42377 — eyni hadisə 10 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 skip: tg-xqazeti/42377 — eyni hadisə 13 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 1/4
-v2 az: 8 namizəd (başqa 8): ig-18661228918051315 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 91dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 126dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 8): ig-18661228918051315 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18138182521832025 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18131465834488980 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18108052073034145 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 132dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 5113 ms — gələn 92, blok 1, köhnə 8, təkrar 1, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
