@@ -1,40 +1,40 @@
-v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 0 namizəd
+v2 az: 7 namizəd (başqa 7): ig-17905776264612164 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 146dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 166dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1346 ms — gələn 35, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2235 ms — gələn 43, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 24 (isti 13), 4 dəq 0, rss 155
-v2 fetch: 35 namizəd (sahib 0, x 24, tg 12, ig 0, rss 155)
-v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 12, ig 13/15 hesab, video 17 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 9, x 28 (isti 13), 4 dəq 1, rss 149
+v2 fetch: 47 namizəd (sahib 0, x 28, tg 12, ig 17, rss 149)
+v2 skip: ig-17905776264612164 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 0 namizəd
+v2 az: 7 namizəd (başqa 7): ig-17905776264612164 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 146dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1115 ms — gələn 35, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2794 ms — gələn 47, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 24 (isti 13), 4 dəq 0, rss 154
-v2 fetch: 35 namizəd (sahib 0, x 24, tg 12, ig 0, rss 154)
-v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 fetch: tg 42/42 kanal, video 12, ig 13/15 hesab, video 17 (publika.az_ 400 110 Invalid user id), ig ünvansız 9, x 28 (isti 13), 4 dəq 1, rss 149
+v2 fetch: 47 namizəd (sahib 0, x 28, tg 12, ig 17, rss 149)
+v2 skip: ig-17905776264612164 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 0 namizəd
+v2 az: 7 namizəd (başqa 7): ig-17905776264612164 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 146dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1095 ms — gələn 35, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1311 ms — gələn 47, blok 1, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 24 (isti 13), 4 dəq 0, rss 154
-v2 fetch: 35 namizəd (sahib 0, x 24, tg 12, ig 0, rss 154)
-v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2134 ms — gələn 35, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 12, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 24 (isti 13), 4 dəq 0, rss 154
-v2 fetch: 35 namizəd (sahib 0, x 24, tg 12, ig 0, rss 154)
-v2 skip: tg-telegrafmedia/42225 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 fetch: tg 42/42 kanal, video 12, ig 13/15 hesab, video 17 (publika.az_ 400 110 Invalid user id), ig ünvansız 9, x 28 (isti 13), 4 dəq 1, rss 148
+v2 fetch: 47 namizəd (sahib 0, x 28, tg 12, ig 17, rss 148)
+v2 skip: ig-17905776264612164 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17887479537651981 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
