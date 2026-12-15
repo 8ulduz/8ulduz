@@ -1,4 +1,3 @@
-v2 fetch: tg 42/42 kanal, video 76, ig 11/15 hesab, video 30, sorğu 0, ig ünvansız 13, x 15 (isti 13), 4 dəq 3, rss 548
 v2 fetch: 57 namizəd (sahib 0, x 15, tg 76, ig 30, rss 548)
 v2 skip: ig-18067438070555542 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: 2132837467271332083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 2/6 digər 3/4, instagram son 60 dəq 2/4 AZ 0/6 digər 2/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
 v2 az: 11 namizəd (başqa 11): ig-18067438070555542 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17959931799295334 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020201432985444 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
