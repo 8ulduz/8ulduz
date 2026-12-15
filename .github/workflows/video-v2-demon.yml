@@ -36,11 +36,22 @@ jobs:
           restore-keys: video-v2-demon-
       - name: ffmpeg və şrift
         run: |
+          # GitHub təsvirində hazır paketlər varsa bütün depoları gözləmə.
+          if command -v ffmpeg && command -v ffprobe && test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; then
+            ffmpeg -hide_banner -filters | grep -w ass
+            exit 0
+          fi
+          opts=(-o Acquire::Retries=1 -o Acquire::http::Timeout=12 -o Acquire::https::Timeout=12)
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            opts+=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          fi
           for n in 1 2 3; do
-            sudo apt-get update -qq -o Acquire::Retries=3 && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends -o Acquire::Retries=3 ffmpeg fonts-dejavu-core && break
+            sudo timeout 45s apt-get update -qq "${opts[@]}" || echo "::warning::yerli paket siyahısı sınanır"
+            sudo DEBIAN_FRONTEND=noninteractive timeout 90s apt-get install -y -qq --no-install-recommends "${opts[@]}" ffmpeg fonts-dejavu-core && break
             [ "$n" = 3 ] && { echo "::error::ffmpeg qurulmadı"; exit 1; }
             sleep $((n * 10))
           done
+          ffmpeg -hide_banner -filters | grep -w ass
       - name: Danışıq modeli
         id: whisper
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5

@@ -58,6 +58,26 @@ async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
 const CEHD = 4;
 let novbeBaglandi = false;
 
+// Son kadr xidməti cavab vermədikdə hazır fayl həmin işçinin qovluğunda
+// qalır. Eyni tapşırıq yenidən yoxlanarkən montajı təkrarlamaq lazım deyil.
+// Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
+function sahibMontaji(o, sec, cues, render, dir) {
+  const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
+    sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.yazilar,cues
+  ])).digest("hex");
+  const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
+  try {
+    const saved = JSON.parse(fs.readFileSync(qeyd,"utf8"));
+    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true};
+  } catch { /* ilk montaj və ya yarımçıq fayl */ }
+  const r = render(o);
+  if (r.ok) {
+    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out)}),{mode:0o600}); }
+    catch { /* keş qeydi olmasa da son yoxlama məcburidir */ }
+  }
+  return r;
+}
+
 async function boru(opts = {}) {
   const env = opts.env || process.env, log = opts.log || console.log, now = opts.now || Date.now(), f = opts.fetch || globalThis.fetch;
   const state = opts.state || H.bos(), dir = opts.dir || path.join(process.cwd(), "video-v2-out"), run = env.GITHUB_RUN_ID || "yerli";
@@ -369,7 +389,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const out = path.join(dir, "video.mp4");
   const tMo = saat();
   opts.merhele?.("ffmpeg");
-  const rend = (opts.render || MD.render)({ file: is, out, subs, ortuk: hokm.ortuk, yazilar: hokm.yazilar, trim, duration: trim || info.duration, maxBytes: 45e6, font: MD.fontTap(), title });
+  const render = opts.render || MD.render;
+  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.yazilar, trim, duration:trim || info.duration, maxBytes:45e6, font:MD.fontTap(), title };
+  const rend = canli && opts.hazirla && sec.sahib && sec.hash ?
+    sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
   if (canli) {
     opts.merhele?.("son-kadr");
