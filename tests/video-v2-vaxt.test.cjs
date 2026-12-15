@@ -1,0 +1,70 @@
+"use strict";
+const test = require("node:test"), assert = require("node:assert/strict");
+const M = require("../.github/scripts/v2/montaj.cjs");
+const Q = require("../.github/scripts/v2/qayda.cjs");
+const H = require("../.github/scripts/v2/hal.cjs");
+const R = require("../.github/scripts/v2/ritm.cjs");
+const now = Date.parse("2026-12-15T16:00:00Z");
+const x = {id:"ilk",nov:"tg",m:"xeber",_az:true,title:"Bakıda yeni tunel açılıb",_derc:now-160000,publishedAt:new Date(now-20000).toISOString()};
+
+test("Dörd dəqiqə ilk dərcdən hesablanır, FFmpeg və sorğu yükləmə vaxtını tutmur", async()=>{
+  let t=now, say=0;
+  const log=[];
+  const run=(cmd,args,opt)=>{log.push(opt.timeout);return {status:1}};
+  const f=async(url,init)=>{say++;return init.signal};
+  const a=M.xeberVaxti(x,()=>t,f,run);
+  assert.equal(Q.montajQal(t-x._derc),10000);
+  a.opts.probe("test");
+  const ac=new AbortController();
+  const signal=await a.sor("test",{signal:ac.signal});
+  assert.equal(signal.aborted,false);
+  ac.abort();assert.ok(signal.aborted);
+  t+=9900;
+  a.opts.probe("test");
+  t+=100;
+  assert.ok(a.bitdi());
+  assert.throws(()=>a.opts.probe("test"),/4 dəqiqə/);
+  await assert.rejects(a.sor("test"),/4 dəqiqə/);
+  assert.deepEqual(log,[10000,100]);assert.equal(say,1);
+  for(const props of [{sahib:true},{kino:true},{_az:false}]){
+    const b=M.xeberVaxti({...x,...props},()=>t,f,run);
+    assert.equal(b.bitdi(),false);
+    b.opts.probe("test");assert.equal(log.at(-1),15000);
+  }
+});
+
+test("Təzə xəbər hazırdırsa, 7,5 dəqiqəlik üstünlük onu yalnız YouTube-a ayırmır",async()=>{
+  const state=H.bos();
+  for(const n of ["facebook","instagram"])H.qeydPost(state,x,now-3600001,[n]);
+  const p=R.plan(state,now,{});
+  assert.equal(p.hesablar.facebook.xeberYer,false);
+  assert.equal(p.hesablar.instagram.xeberYer,false);
+  const y={...x,id:"son",title:"Sumqayıtda dəniz sahili təmizləndi"};
+  const r=await H.rezerv(state,y,{env:{},now});
+  assert.deepEqual(r.yalniz.slice(0,2),["facebook","instagram"]);
+  assert.ok(!R.plan(state,now,{},y).az.includes("instagram"));
+  const full=H.bos();
+  for(let i=0;i<6;i++) H.qeydPost(full,{...x,id:i+1},now-7200000+i*1000,["facebook"]);
+  assert.ok(!R.plan(full,now,{},y).az.includes("facebook"));
+});
+
+test("Xidmətin fasiləsi önbaxışa aiddir, təzə xəbər bir dəfə vaxtında yenidən yoxlanır",async t=>{
+  const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-vaxt-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const state=H.bos(), a={...x,_derc:now-20000}, b={id:"b",m:"maraqli"}, list=[];
+  const vaxt=M.xeberVaxti(a,()=>now,async()=>({status:429}));
+  await vaxt.sor("test:generateContent",{headers:{key:"məxfi"}});
+  const ctx={state,dir,env:{},now,log(){},baslat:()=>{
+    const child=new (require("node:events").EventEmitter)();
+    child.send=({x})=>{list.push(x.id);child.emit("message",{sebeb:"mənbə örtüyü yoxlanmadı",sorgular:vaxt.sorgular})};
+    return child;
+  }};
+  M.hazirla([a,b],ctx);
+  assert.equal(state.baxildi[a.id],now+Q.POLL_MS);
+  assert.deepEqual(state.montaj.xeber.sorgular,{limit:1,server:0,diger:0,cavab:0});
+  M.hazirla([a,{...b,id:"d"}],{...ctx,now:now+Q.POLL_MS});
+  assert.deepEqual(list,["ilk","b","ilk"]);
+  assert.equal(state.baxildi[a.id],now+Q.POLL_MS+300000);
+  M.hazirla([{...b,id:"d"}],{...ctx,now:now+60000});
+  assert.equal(list.at(-1),"d");
+});

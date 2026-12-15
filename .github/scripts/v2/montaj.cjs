@@ -36,7 +36,7 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
     const k = x === yoxlanacaq ? "xeber" : nov(x);
     if (sec.has(k) || isler.has(k) || (k === "xeber" && !pay.xeberYer)) continue;
     if (k === "kino" && (!pay.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
-    if (k === "baxis" && (!pay.tesdiqYer || !teklif)) continue;
+    if (k === "baxis" && (!pay.tesdiqYer || !teklif || state.baxisSonra > now)) continue;
     if (T.gozleyen(state,now,x) || [...isler.values(), ...sec.values()].some(v => T.eyni(v,x))) continue;
     sec.set(k, x);
   }
@@ -47,7 +47,7 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
     const yer = path.join(dir, k);
     fs.mkdirSync(yer, {recursive:true});
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
-    const job = { id:x.id, ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
+    const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
     isler.set(k,job);
     const iz = (state.montaj ||= {})[k] = { t:now, cehd:(state.cehd?.[job.id] || 0)+1, addim:"endirme" };
     if (x._kataloq) require("./sahne.cjs").goturuldu(x);
@@ -84,13 +84,22 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
     if (!hazir || hazir.sec.id !== job.id) {
       if (k === "kino" && job.kataloq) require("./sahne.cjs").yeniden(state,now);
       const say = (state.cehd ||= {})[job.id] = (state.cehd[job.id] || 0) + 1;
-      (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : k === "sahib" ? Math.min(30000 * say,300000) : 300000);
+      const iz = state.montaj[k];
+      iz.xeta = xetaKodu(sebeb);
+      if (job.msg.sorgular) iz.sorgular = job.msg.sorgular;
+      // Xidmət yüklənəndə qeyri-təcili önbaxışları seyrəlt. Sahib və
+      // təzə xəbərlər başqa montaj yerində gözləmədən davam edir.
+      const xidmet = ["xidmet","limit","vaxt"].includes(iz.xeta);
+      if (k === "baxis" && xidmet) state.baxisSonra = now + 60000;
+      // 5 dəqiqəlik fasilə bu xəbərin dörd dəqiqəsini tam itirirdi.
+      // Başqa namizəd də seçilə bilər. Yalnız qısa texniki xətada bir dəfə qayıt.
+      const tekrar = k === "xeber" && xidmet && say === 1 && Q.montajQal(now-job.ilk) >= 90000;
+      const ara = k === "sahib" ? Math.min(30000 * say,300000) : tekrar ? Q.POLL_MS : 300000;
+      (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : ara);
       if (k === "sahib" && !red && (job.msg.qati && say === 1 || !job.msg.qati && say === 3)) {
         const metn = job.msg.qati ? "Video alınmadı. " + sebeb : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
-      const iz = state.montaj[k];
-      iz.xeta = xetaKodu(sebeb);
       iz.novbeti = state.baxildi[job.id];
       log("v2 montaj: " + k + " " + iz.addim + " " + iz.xeta + " cəhd " + say);
       if (red && k === "sahib") {
@@ -104,16 +113,60 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
   }
   return null;
 }
+// Vaxtı bitən xəbərin şəbəkə sorğusu, FFmpeg-i və dinləməsi növbəti
+// xəbərin yerini tutmasın. Dərc, sahib və kino bu həddə daxil deyil.
+function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("node:child_process").spawnSync) {
+  const ilk = x._derc || Date.parse(x.publishedAt);
+  const qal = () => Number.isFinite(ilk) && Q.azSayilir(x) ? Q.montajQal(saat()-ilk) : Infinity;
+  const bitdi = () => qal() <= 0;
+  const vaxt = () => {
+    const ms = qal();
+    if (ms <= 0) throw Error("4 dəqiqə həddi");
+    return ms;
+  };
+  const sorgular = {limit:0,server:0,diger:0,cavab:0};
+  const sor = async (url, init = {}) => {
+    const ms = vaxt();
+    if (Number.isFinite(ms)) {
+      const son = AbortSignal.timeout(ms);
+      init = {...init,signal:init.signal ? AbortSignal.any([son,init.signal]) : son};
+    }
+    if (!String(url).endsWith(":generateContent")) return f(url,init);
+    // Yalnız say: açar, modelin cavabı, URL və şəxsi video qeydə düşmür.
+    try {
+      const r = await f(url,init);
+      sorgular[r.status === 429 ? "limit" : r.status >= 500 ? "server" : r.ok ? "cavab" : "diger"]++;
+      return r;
+    } catch(e) { sorgular.diger++; throw e; }
+  };
+  const icra = (cmd,args,opt) => {
+    const ms = vaxt();
+    return run(cmd,args,Number.isFinite(ms) ? {...opt,timeout:Math.min(ms,opt.timeout || ms),killSignal:"SIGKILL"} : opt);
+  };
+  const MD = require("./media.cjs");
+  return {bitdi, sor, sorgular, opts:{
+    probe:file => MD.probe(file,icra),
+    goruntuIzi:file => require("./goruntu-izi.cjs").iz(file,{run:icra}),
+    kadrlar:(file,dir) => MD.kadrlar(file,dir,icra),
+    yaz:(file,o) => require("../video-yazi.cjs").yaz(file,{...o,run:icra}),
+    render:o => MD.render(o,icra)
+  }};
+}
 if (require.main === module) process.once("message", async ({x,dir,filmDir,state}) => {
+  const vaxt = xeberVaxti(x);
   try {
     const evvel = state.emn[x.id];
-    const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:globalThis.fetch, state,
-      dir, VE:require("../video-eman.cjs"), opts:{ hazirla:true, filmDir, bildir:async()=>false,
+    const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:vaxt.sor, state,
+      dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, filmDir, bildir:async()=>false,
         merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
+    if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "4 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
-    process.send({ hazir:r.hazir, qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
-  } catch { process.exitCode = 1; process.disconnect(); }
+    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
+  } catch {
+    if (vaxt.bitdi()) process.send({sebeb:"4 dəqiqə həddi"}, () => process.exit(0));
+    else { process.exitCode = 1; process.disconnect(); }
+  }
 });
 const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
-module.exports = { hazirla, nov, kinoHazir };
+module.exports = { hazirla, nov, kinoHazir, xeberVaxti };

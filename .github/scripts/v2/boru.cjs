@@ -146,7 +146,7 @@ async function boru(opts = {}) {
     else if (!x.sahib && Q.azSayilir(x) && (!Number.isFinite(Date.parse(x.publishedAt)) || !Q.tezePenceresinde(saatOf(opts,now)() - x._derc))) {
       s = "4 dəqiqə həddi və ya dərc vaxtı məlum deyil"; nov = "kohne";
     } else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) nov = "kohne";
-    if (!s && canli && env.VIDEO_V2_MONTAJ === "1" && Q.azSayilir(x) && saatOf(opts,now)() - x._derc > Q.TEZE_MAX_SAN * 1000 - 70000) { s = "yükləməyə vaxt qalmayıb"; nov="kohne"; }
+    if (!s && canli && env.VIDEO_V2_MONTAJ === "1" && Q.azSayilir(x) && Q.montajQal(saatOf(opts,now)() - x._derc) <= 0) { s = "yükləməyə vaxt qalmayıb"; nov="kohne"; }
     if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now, {ilkin:true}))) nov = "tekrar";
     if (s && canli && x.sahib && nov === "blok" && emn[x.id]?.red) {
       const melumat = Q.sahibMesaji(emn[x.id].red);
@@ -340,7 +340,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       return { ok:false, qati:true, sebeb:"əsər qadağandır və ya bu yaxınlarda verilib" };
   }
   let danisiq = null;
-  if (canli && Q.azSayilir(sec) && gec() > Q.TEZE_MAX_SAN * 1000 - 45000) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, tərcüməyə vaxt qalmayıb` };
+  if (canli && Q.azSayilir(sec) && Q.montajQal(gec()) <= 0) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, yükləməyə vaxt qalmayıb` };
   if (info.audio && env.VIDEO_YAZI !== "0") {
     opts.merhele?.("nitq");
     try { danisiq = (opts.yaz || A.yaz)(is, { env, log }); }
@@ -451,8 +451,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   const askar = Math.max(0, tEnd - ilk);
   const merhele = () => `aşkar ${Math.round(askar / 1000)} s, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
   if (canli && Q.azSayilir(sec) && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 4 dəqiqə həddi` };
-  const qal = Q.TEZE_MAX_SAN * 1000 - hesabat.gecikmeMs;
-  if (canli && Q.azSayilir(sec) && qal < 70000) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, yükləməyə vaxt qalmayıb` };
+  if (canli && Q.azSayilir(sec) && Q.montajQal(hesabat.gecikmeMs) < 0) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, yükləməyə vaxt qalmayıb` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];
     setir(log, "merhele", `${sec.id} — ${merhele()}, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
