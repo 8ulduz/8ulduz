@@ -1,40 +1,40 @@
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 516 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2045 ms — gələn 54, blok 3, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2083 ms — gələn 53, blok 3, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 3, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 0, rss 97
-v2 fetch: 54 namizəd (sahib 0, x 51, tg 3, ig 0, rss 97)
+v2 fetch: tg 42/42 kanal, video 3, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 0, rss 96
+v2 fetch: 53 namizəd (sahib 0, x 50, tg 3, ig 0, rss 96)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132664135594737753 — köhnə xəbər: ilk dərc 228 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132664135594737753 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 516 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 518 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1273 ms — gələn 54, blok 3, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1234 ms — gələn 53, blok 3, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 3, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 0, rss 97
-v2 fetch: 54 namizəd (sahib 0, x 51, tg 3, ig 0, rss 97)
+v2 fetch: tg 42/42 kanal, video 3, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 0, rss 96
+v2 fetch: 53 namizəd (sahib 0, x 50, tg 3, ig 0, rss 96)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132664135594737753 — köhnə xəbər: ilk dərc 228 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132664135594737753 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 517 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 518 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1983 ms — gələn 54, blok 3, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1246 ms — gələn 53, blok 3, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 3, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 0, rss 97
-v2 fetch: 54 namizəd (sahib 0, x 51, tg 3, ig 0, rss 97)
+v2 fetch: tg 42/42 kanal, video 3, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 0, rss 96
+v2 fetch: 53 namizəd (sahib 0, x 50, tg 3, ig 0, rss 96)
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132664135594737753 — köhnə xəbər: ilk dərc 228 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132664135594737753 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 517 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 518 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2001 ms — gələn 53, blok 3, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2132661793415905783 — Polislər qanunsuz miqrantı saxladıqdan sonra onunla birgə mahnı oxuyublar — mesaj 2604
