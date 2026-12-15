@@ -8,7 +8,7 @@ nüsxəsi (30 saat): marşrutların vaxtı [id, dəqiqə, adi dəqiqə], tıxacl
 İki bülleten:
 - «Səhər pik saatı» (açar tixac-seher-<gün>): 07:00–08:45 ölçüləri, 08:45-dən 10:00-dək dərc olunur (şəhərə doğru).
 - «Axşam pik saatı» (açar tixac-axsam-<gün>): 17:00–18:45 ölçüləri, 18:45-dən 20:00-dək (şəhərdən çıxış).
-Hər bülletendə: başlıq (neçə küçədə tıxac olub, ən uzunu harada — 35 marşrutun ölçüsü), giriş, rayonlar üzrə tıxac balı,
+Hər bülletendə: başlıq (neçə küçədə tıxac olub, ən uzunu harada — 35 marşrutun ölçüsü), giriş, rayonlar üzrə yol vəziyyəti,
 ən uzun tıxaclar, səkkiz əsas yolun vəziyyəti (indi və pik ərzində ən pis), marşrutlarda gediş vaxtı
 (indi, adi halda, pik ərzində ən uzun və saatı), tıxacın təxminən neçə dəqiqə sürdüyü, yol hadisələri, dünənin eyni saatları ilə
 müqayisə və canlı səhifəyə keçid.
@@ -17,7 +17,7 @@ Sorğu: pəncərə ərzində tarix.json-a bir sorğu (dərc olunanda açar done-
 
 Daha iki xəbər (sahib 2026-11-14: «Bəli, qur»):
 - «Həftənin ən tıxaclı küçəsi» (açar tixac-hefte-<şənbə>): şənbə 10:00–12:00, hafta.json-dan bu həftənin iş günləri — ən tıxaclı
-  10 küçə (tıxacın ümumi müddəti), rayonların orta balı, ən ağır və ən yüngül gün. Ən az 4 tam iş günü lazımdır.
+  10 küçə (tıxacın ümumi müddəti), rayonlarda orta vəziyyət, ən ağır və ən yüngül gün. Ən az 4 tam iş günü lazımdır.
 - Ani xəbərdarlıq (açar tixac-ani-<gün>-x<küçə>): pik saatdan kənar gözlənilməz böyük tıxac; şərtlər ALERT_* sabitlərindədir.
 Sınaq: python oz_tixac.py --sinaq [--now 2026-11-16T08:50+04:00]
 """
@@ -117,9 +117,13 @@ def summarize(snaps):
                 seen.add(row[0])
                 st["jam_min"] += dur
         for row in s.get("z") or []:
-            z = rayons.setdefault(row[0], [0, 0])
+            if len(row) < 2 or type(row[1]) is not int or not 0 <= row[1] <= 10:
+                continue
+            z = rayons.setdefault(row[0], [0, 0, 0.0])
             z[0] += row[1]
             z[1] += 1
+            if len(row) >= 3:
+                z[2] = max(z[2], _km(row[2]))
         for row in s.get("w") or []:
             name, level, km = row[0], row[1], _km(row[2])
             r = roads.setdefault(name, {"name": name, "worst": "?", "jam_min": 0.0, "max_km": 0.0, "now": "?", "now_km": 0.0})
@@ -152,6 +156,15 @@ def _avg_extra(routes):
     return sum(vals) / len(vals) if vals else None
 
 
+def _district_lines(averages):
+    status = ox._u().tixac_rayon_text
+    for name, score, max_km in sorted(averages, key=lambda x: (-x[1], -x[2], x[0])):
+        line = f"{name} rayonunda ölçülən yollarda {status(score, max_km > 0, past=True)}."
+        if max_km > 0:
+            line += f" Tıxaclı hissələrin ümumi uzunluğu bir ölçüdə təxminən {_kmt(max_km)} km-ə çatıb."
+        yield line
+
+
 def bulletin(b, day, snaps, now):
     """Bir bülleten (xəbər lüğəti) və ya None (ölçü azdır)."""
     start, slot = _at(day, b["start"]), _at(day, b["slot"])
@@ -171,7 +184,7 @@ def bulletin(b, day, snaps, now):
         title = f"{ad} pik saatı: Bakıda {len(city)} küçədə tıxac olub, ən uzunu {top['name']}"
         lead = (f"8ulduz.az-ın ölçüsünə görə bu gün saat {b['start']}–{slot:%H:%M} arası {b['dir']} hərəkətdə ölçülən "
                 f"{measured} küçədən {len(city)} küçədə tıxac olub. Ən uzun tıxac {top['name']} üzərindədir: "
-                f"{_kmt(top['max_km'])} km, təxminən {round(top['jam_min'])} dəqiqə.")
+                f"təxminən {_kmt(top['max_km'])} km, təxminən {round(top['jam_min'])} dəqiqə.")
         if len(title) > TITLE_MAX:
             title = f"{ad} pik saatı: Bakıda {len(city)} küçədə tıxac olub"
     elif jams:
@@ -179,7 +192,7 @@ def bulletin(b, day, snaps, now):
         title = f"{ad} pik saatı: Bakıda {len(jams)} əsas yolda tıxac, ən sıxı {top['name']}" if len(jams) > 1 else \
             f"{ad} pik saatı: Bakıda {top['name']} tıxacdadır"
         lead = (f"8ulduz.az-ın ölçüsünə görə bu gün saat {b['start']}–{slot:%H:%M} arası {b['dir']} hərəkətdə ən uzun tıxac "
-                f"{top['name']} üzərində olub: {_kmt(top['max_km'])} km, təxminən {round(top['jam_min'])} dəqiqə.")
+                f"{top['name']} üzərində olub: təxminən {_kmt(top['max_km'])} km, təxminən {round(top['jam_min'])} dəqiqə.")
     else:
         title = f"{ad} pik saatı: Bakının səkkiz əsas yolunda ciddi tıxac yoxdur"
         lead = (f"8ulduz.az-ın ölçüsünə görə bu gün saat {b['start']}–{slot:%H:%M} arası {b['dir']} hərəkətdə ölçülən səkkiz "
@@ -191,8 +204,8 @@ def bulletin(b, day, snaps, now):
         if not r:
             continue
         line = f"{name}: indi {LEVEL.get(r['now'], 'ölçülməyib')}"
-        if r["now"] in BAD and r["now_km"]:
-            line += f" ({_kmt(r['now_km'])} km)"
+        if r["now"] != "?" and r["now_km"] > 0:
+            line += f" (tıxaclı hissə təxminən {_kmt(r['now_km'])} km)"
         if r["jam_min"] > 0 and (r["worst"] != r["now"] or r["now"] not in BAD):
             line += f"; pik ərzində {LEVEL[r['worst']]}, təxminən {round(r['jam_min'])} dəq"
         elif r["jam_min"] > 0:
@@ -202,11 +215,11 @@ def bulletin(b, day, snaps, now):
         body.append("Səkkiz əsas yolun vəziyyəti (" + b["dir"] + "):")
         body += lines
     if rayons:
-        avg = sorted(((n, round(v[0] / v[1])) for n, v in rayons.items() if v[1]), key=lambda x: (-x[1], x[0]))
-        body.append("Rayonlar üzrə tıxac balı (pik ərzində orta, 0–10): " + ", ".join(f"{n} {v}" for n, v in avg) + ".")
+        body.append("Pik saatlarda rayonlar üzrə orta vəziyyət")
+        body.extend(_district_lines((n, total / count, km) for n, (total, count, km) in rayons.items()))
     if len(city) > 1:
         body.append("Ən uzun tıxaclar:")
-        body += [f"{r['name']}: {_kmt(r['max_km'])} km, təxminən {round(r['jam_min'])} dəq." for r in city[:6]]
+        body += [f"{r['name']}: təxminən {_kmt(r['max_km'])} km, təxminən {round(r['jam_min'])} dəq." for r in city[:6]]
     names = ROUTE_AD[b["id"]]
     times = []
     for rid, r in routes.items():
@@ -229,7 +242,7 @@ def bulletin(b, day, snaps, now):
             diff = round(a - b2)
             body.append("Dünənin eyni saatları ilə müqayisədə marşrutlar orta hesabla " +
                         (f"{abs(diff)} dəqiqə {'çox' if diff > 0 else 'az'} vaxt aparıb." if diff else "eyni vaxt aparıb."))
-    body.append("Canlı vəziyyət 8ulduz.az-ın «Tıxac» bölməsində pik saatlarda 6 dəqiqədən bir yenilənir.")
+    body.append("Son ölçmələr 8ulduz.az-ın «Tıxac» bölməsindədir.")
     body.append("Ölçü Mapbox-un tıxac məlumatı əsasında aparılır, rəsmi məlumat deyil.")
     item = {"kind": f"tixac-{b['id']}", "key": key, "title": title, "lead": lead, "body": body, "credit": CREDIT, "link": PAGE,
             "topic": "yol", "slot": b["slot"], "worth": True, "list": False}
@@ -320,19 +333,20 @@ def weekly(doc, sat):
     if len(title) > TITLE_MAX:
         title = f"Həftənin ən tıxaclı küçəsi: {name}"
     lead = (f"8ulduz.az-ın ölçüsünə görə {span} iş günlərində Bakıda ən uzun tıxac {name} üzərində olub: "
-            f"{len(work)} gündə ümumilikdə təxminən {_hm(m)}, ən uzun tıxac {_kmt(kms.get(name, 0))} km.")
+            f"{len(work)} gündə ümumilikdə təxminən {_hm(m)}" +
+            (f", ən uzun tıxac təxminən {_kmt(kms[name])} km." if kms.get(name) else "."))
     body = ["Həftənin ən tıxaclı küçələri (iş günlərində tıxacın ümumi müddəti):"]
-    body += [f"{i}. {n} — təxminən {_hm(v)}" + (f", ən uzunu {_kmt(kms[n])} km" if kms.get(n) else "") + "."
+    body += [f"{i}. {n} — təxminən {_hm(v)}" + (f", ən uzunu təxminən {_kmt(kms[n])} km" if kms.get(n) else "") + "."
              for i, (n, v) in enumerate(top, 1)]
     if zsum and nsum:
-        avg = sorted(((n, round(z / nsum, 1)) for n, z in zsum.items()), key=lambda x: (-x[1], x[0]))
-        body.append("Rayonlar üzrə orta tıxac balı (0–10): " + ", ".join(f"{n} {_kmt(v)}" for n, v in avg) + ".")
+        body.append("İş günlərində rayonlar üzrə orta vəziyyət")
+        body.extend(_district_lines((n, z / nsum, 0) for n, z in zsum.items()))
     hard = max(per_day, key=lambda x: x[1])
     easy = min(per_day, key=lambda x: x[1])
     if hard[0] != easy[0]:
         body.append(f"Ən ağır gün {GUNLER[hard[0].weekday()]} olub ({hard[0].day} {ox.MONTHS[hard[0].month - 1]}), "
                     f"ən yüngülü {GUNLER[easy[0].weekday()]} ({easy[0].day} {ox.MONTHS[easy[0].month - 1]}).")
-    body.append("Ölçü Bakının 12 rayonunda 35 marşrut üzrə pik saatlarda 6, qalan vaxt 30 dəqiqədən bir aparılır.")
+    body.append("Son ölçmələr 8ulduz.az-ın «Tıxac» bölməsindədir.")
     body.append("Ölçü Mapbox-un tıxac məlumatı əsasında aparılır, rəsmi məlumat deyil.")
     item = {**base, "title": title, "lead": lead, "body": body, "credit": CREDIT, "link": PAGE, "worth": True, "list": False}
     return _owner_gate(item)
@@ -403,7 +417,7 @@ def alerts(snaps, now, done):
             break
     since = round((t_last - start).total_seconds() / 60)
     title = f"Bakıda gözlənilməz tıxac: {name}, {_kmt(km)} km"
-    lead = (f"8ulduz.az-ın ölçüsünə görə saat {t_last:%H:%M} ölçüsündə {name} üzərində ({row[1]}) {_kmt(km)} km "
+    lead = (f"8ulduz.az-ın ölçüsünə görə saat {t_last:%H:%M} ölçüsündə {name} üzərində ({row[1]}) təxminən {_kmt(km)} km "
             f"hissədə {LEVEL[row[2]]} var. Dünən bu saatlarda burada tıxac olmayıb.")
     body = [f"Tıxac ən azı {since} dəqiqədir davam edir (saat {start:%H:%M} ölçüsündən bəri)."]
     inc = [x for s in snaps[-3:] for x in (s.get("i") or []) if name in x]
@@ -411,7 +425,7 @@ def alerts(snaps, now, done):
         body.append("Bu yolda qeydə alınan hadisə: " + " ".join(dict.fromkeys(inc)))
     others = sorted(((_km(r[3]), n) for n, r in now_bad.items() if n != name), reverse=True)[:3]
     if others:
-        body.append("Hazırda tıxac olan digər küçələr: " + ", ".join(f"{n} ({_kmt(k)} km)" for k, n in others) + ".")
+        body.append("Hazırda tıxac olan digər küçələr: " + ", ".join(f"{n} (təxminən {_kmt(k)} km)" for k, n in others) + ".")
     body.append("Canlı vəziyyət 8ulduz.az-ın «Tıxac» bölməsindədir.")
     body.append("Ölçü Mapbox-un tıxac məlumatı əsasında aparılır, rəsmi məlumat deyil.")
     item = {"kind": "tixac-ani", "key": f"tixac-ani-{day}-x{_slug(name)}", "title": title, "lead": lead, "body": body,

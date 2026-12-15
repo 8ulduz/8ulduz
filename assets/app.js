@@ -631,17 +631,11 @@ document.addEventListener("error", (e) => { const t = e.target, f = t?.dataset?.
 /* ---- vəziyyət */
 const LANG_KEY = "8ulduz-lang"; // standart: "az"; "" = Hamısı
 function savedLang() { const v = storage.getItem(LANG_KEY); if (v === "") return null; return LANGS.some(l => l.code === v) ? v : "az"; }
-const S = { sports: null, data: null, error: null, offline: false, lastSync: null, lang: savedLang(), club: null, q: "", shown: PAGE, etag: null, markets: null, social: null, status: null, og: null, video: null, football: null, pray: null, prayOpen: false, warn: [], fxOpen: false, fxFrom: "USD", fxTo: "AZN", fxAmt: 100, wx: null, wxAll: null, wxSel: null, wxOpen: false, ads: null, tixArea: "merkez", tixUser: false, geo: null, geoBusy: false, geoErr: null };
+const S = { sports: null, data: null, error: null, offline: false, lastSync: null, lang: savedLang(), club: null, q: "", shown: PAGE, etag: null, markets: null, social: null, status: null, og: null, video: null, football: null, pray: null, prayOpen: false, warn: [], fxOpen: false, fxFrom: "USD", fxTo: "AZN", fxAmt: 100, wx: null, wxAll: null, wxSel: null, wxOpen: false, ads: null, geo: null, geoBusy: false, geoErr: null };
 const HIJRI_AZ = ["", "Məhərrəm", "Səfər", "Rəbiüləvvəl", "Rəbiülaxır", "Cümadəl-ula", "Cümadəl-axır", "Rəcəb", "Şaban", "Ramazan", "Şəvval", "Zilqədə", "Zilhiccə"];
 const PRAY_ORDER = [["Fajr", "Sübh"], ["Sunrise", "Günəş"], ["Dhuhr", "Zöhr"], ["Asr", "Əsr"], ["Maghrib", "Məğrib"], ["Isha", "İşa"]];
 // Tıxac səhifəsi aşağıdakı ROAD_RULES ilə süzülür.
 const HAVA_RE = /hava xəbərdar|güclü külək|güclü yağış|şaxta|çovğun|dolu yağ|yağış xəbərdar|(?:^|[^\p{L}])sel(?:[^\p{L}]|$)/iu;
-const TRAFFIC_AREAS = [
-  { id: "merkez", label: "Bakı mərkəz", lat: 40.4093, lon: 49.8671, zoom: 12 },
-  { id: "sumqayit", label: "Sumqayıt yolu", lat: 40.482, lon: 49.835, zoom: 13 },
-  { id: "hava", label: "Hava limanı yolu", lat: 40.45, lon: 50.0, zoom: 13 },
-  { id: "abseron", label: "Abşeron", lat: 40.45, lon: 49.95, zoom: 11 },
-];
 const ROAD_RULES = [
   { icon: "💥", kind: "qeza", re: /qəza(?!lı)/iu },
   { icon: "🚧", kind: "bagli", re: /(?:yol|küçə|prospekt|körpü|tunel|şose)\p{L}{0,6}\s*bağlan|bağlan\p{L}{0,8}\s+(?:yol|küçə|prospekt)|yol bağlı|hərəkət\p{L}{0,4}\s+məhdudlaş|(?:yol|küçə|prospekt|körpü|tunel|şose)\p{L}{0,8}.{0,40}təmir|təmir.{0,32}(?:yol|küçə|prospekt|körpü|tunel|şose)/iu },
@@ -656,7 +650,7 @@ function roadKind(title) {
   if (ROAD_FALLBACK.test(t)) return { icon: "🚦", kind: "yol" };
   return null;
 }
-// Ana səhifə, tıxac nişanı və xəritə eyni başlığı yoxlayır. Keşdə yalnız
+// Ana səhifə, tıxac nişanı və yol xəbərləri eyni başlığı yoxlayır. Keşdə yalnız
 // təsnifat qalır. Başlıq dəyişəndə yenilənir, xəbər silinəndə özü boşalır.
 const ROAD_KIND = new WeakMap();
 function roadItems(list) {
@@ -675,12 +669,6 @@ function localRoadItems(list) {
     const t = lc(a.title);
     return age >= 0 && age < 2 * HOUR && local.test(t) && !unrelated.test(t);
   });
-}
-const geoArea = () => S.geo?.lat != null ? { id: "konum", label: "📍 Konumum", lat: S.geo.lat, lon: S.geo.lon, zoom: 13 } : null;
-function tixArea() {
-  const konum = geoArea();
-  if (konum && (S.tixArea === "konum" || !S.tixUser)) return konum;
-  return TRAFFIC_AREAS.find(a => a.id === S.tixArea) || TRAFFIC_AREAS[0];
 }
 function bakuClock(date = new Date()) {
   const b = new Date(date.getTime() + 4 * HOUR);
@@ -709,7 +697,7 @@ function syncTixDot() {
   document.querySelectorAll(".tix-btn").forEach(el => {
     el.classList.toggle("hot", hot);
     el.setAttribute("aria-label", hot ? "Tıxac — pik saat və ya yol hadisəsi" : "Tıxac və yollar");
-    el.title = hot ? "Pik saat və ya təzə yol hadisəsi — xəritəyə baxın" : "Tıxac və yollar";
+    el.title = hot ? "Pik saat və ya təzə yol hadisəsi — yollarda vəziyyət" : "Tıxac və yollar";
   });
 }
 // Ani tıxac zolağı (sahib 2026-11-14: «ani tıxac xəbəri axtarmadan görünsün»): oz_tixac.alerts xəbəri (mənbə 8ULDUZ, başlıq «Bakıda
@@ -730,15 +718,20 @@ function tixAlert(list = S.data?.articles || []) {
   });
   if (!a) return null;
   const [, street, km] = decode(a.title).match(ANI_RE), d = S.tix;
-  if (d && Date.parse(d.updatedAt) > Date.parse(a.publishedAt) && !(d.streets || []).some(s => s.name === street && (s.level === "tixac" || s.level === "sixtixac"))) return null; // tıxac açılıb
+  if (d && Date.parse(d.updatedAt) > Date.parse(a.publishedAt)) {
+    const at = Date.parse(d.updatedAt);
+    const row = d.streets?.find(s => s.name === street && (s.level === "tixac" || s.level === "sixtixac") && (!s.at || s.at === at));
+    if (!row) return null;
+    if (row.jamM > 0) return { a, street, km: String(row.jamM / 1000).replace(".", ","), at };
+  }
   return { a, street, km };
 }
 function renderTixAlert(x) {
   if (route().name === "traffic") x = null;
   if (x) loadTixac(); // tıxacın açıldığını bilmək üçün: yalnız zolaq görünəndə, 5 dəqiqədən bir
   if (x && S.tixLoading && !S.tixAt) return; // ilk yoxlama gedir: zolaq çıxıb dərhal itməsin, cavabdan sonra loadTixac yenidən çağırır
-  const clock = x ? new Date(Date.parse(x.a.publishedAt) + 144e5).toISOString().slice(11, 16) : "";
-  const html = x ? `<div class="wrap"><a href="#/tixac"><span aria-hidden="true">🚗</span> <b>Tıxac:</b> ${esc(x.street)} — ${esc(x.km)} km · ${clock} <u>Tıxac-İndi ›</u></a><button type="button" data-act="tix-ani-off" data-ani="${esc(x.a.id)}" aria-label="Zolağı bağla">✕</button></div>` : "";
+  const clock = x ? new Date((x.at || Date.parse(x.a.publishedAt)) + 144e5).toISOString().slice(11, 16) : "";
+  const html = x ? `<div class="wrap"><a href="#/tixac"><span aria-hidden="true">🚗</span> <b>Tıxac:</b> ${esc(x.street)} — ${x.at ? "" : "≈"}${esc(x.km)} km · ${clock} <u>Tıxac-İndi ›</u></a><button type="button" data-act="tix-ani-off" data-ani="${esc(x.a.id)}" aria-label="Zolağı bağla">✕</button></div>` : "";
   if (html === (S.aniHtml || "")) return;
   let box = $("#tix-ani");
   if (!box) { const t = $("#ticker"); if (!t || !html) return; box = newEl("div"); box.id = "tix-ani"; box.setAttribute("role", "status"); t.after(box); }
@@ -953,8 +946,7 @@ async function loadNews(force = false) {
 
 // İlk ekran (data/first.json): baş səhifə və bölmə, azərbaycanca.
 const firstScreen = () => route().name === "home" && !S.q && S.lang === "az";
-// Bölmə keçidi: tam lenti (223 KB) gözləmək telefonda 3–6 s idi. Tıxac da (sahib 2026-12-06, telefon: «bu tıxacı basanda oldu»): xəritə
-// və ölçü lent istəmir, amma qismən lentdə səhifə əvəzinə ana səhifənin skeleti tam lentə qədər (4×-də 1,6–2,1 s) qalırdı.
+// Bölmə və Tıxac ilk xəbərlərlə açılır. Ölçü üçün tam lenti gözləməyə ehtiyac yoxdur.
 const partialOk = () => firstScreen() || /^(section|traffic)$/.test(route().name) && S.lang === "az";
 // İlk çəkiliş slayder şəklini gözləyir (LCP), ən çox 1,5 s.
 function heroPainted() {
@@ -1329,27 +1321,26 @@ function nearestCity(lat, lon) {
   const k = Math.cos(lat * Math.PI / 180);
   let best = null, bd = Infinity;
   for (const c of CITIES) { const d = Math.hypot((c[1] - lat) * 111, (c[2] - lon) * 111 * k); if (d < bd) { bd = d; best = c; } }
-  return bd <= 80 ? best : null; // xaricdə şəhər seçilmir, yalnız xəritə mərkəzlənir
+  return bd <= 80 ? best : null; // xaricdə şəhər seçilmir
 }
 function geoCity() { return (S.geo?.city && CITIES.find(c => c[0] === S.geo.city)) || CITIES[0]; }
 function applyGeo(pos) {
   const { latitude: lat, longitude: lon } = pos.coords;
-  S.geo = { lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100, city: nearestCity(lat, lon)?.[0] || null, at: Date.now() };
+  S.geo = { city: nearestCity(lat, lon)?.[0] || null };
   S.geoBusy = false; S.geoErr = null;
   storage.setItem(GEO_KEY, "1"); storage.setItem(GEO_CITY_KEY, S.geo.city || "");
   loadWeather(); loadWarnings();
   loadPrayer(savedPrayCity()); // seçilmiş şəhər qalır
   renderTopbar();
-  if (route().name === "traffic") renderView();
 }
 function locate(ask) {
   if (!navigator.geolocation) { if (ask) { S.geoErr = "Brauzer konumu dəstəkləmir"; renderTopbar(); } return Promise.resolve(false); }
   S.geoBusy = true; S.geoErr = null;
-  if (ask) { renderTopbar(); if (route().name === "traffic") renderView(); }
+  if (ask) renderTopbar();
   return new Promise(res => navigator.geolocation.getCurrentPosition(pos => { applyGeo(pos); res(true); }, err => {
     S.geoBusy = false;
     S.geoErr = err?.code === 1 ? "Konuma icazə verilmədi" : "Konum tapılmadı";
-    if (ask) { renderTopbar(); if (route().name === "traffic") renderView(); }
+    if (ask) renderTopbar();
     res(false);
   }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60e3 }));
 }
@@ -2100,8 +2091,8 @@ function heroBlock(list) {
 function alertStrip() {
   const hits = roadItems(S.data?.articles || []).slice(0, 3);
   const wx = (S.warn || []).join(" · ");
-  const rush = bakuRush() ? `<a class="rush" href="#/tixac">Pik saat — xəritəyə baxın</a>` : "";
-  return `<section class="alerts"><b>Yol və hava</b>${rush}<a class="tix-go" href="#/tixac">Tıxac xəritəsi</a>${wx ? `<span class="wxn">${esc(wx)}</span>` : ""}${hits.map(a => `<a href="${safeHref(a.sourceUrl || "#")}" ${OUT}>${a.icon} ${txt(a.title)}</a>`).join("")}</section>`;
+  const rush = bakuRush() ? `<a class="rush" href="#/tixac">Pik saat — yollarda vəziyyət</a>` : "";
+  return `<section class="alerts"><b>Yol və hava</b>${rush}<a class="tix-go" href="#/tixac">Tıxac və yollar</a>${wx ? `<span class="wxn">${esc(wx)}</span>` : ""}${hits.map(a => `<a href="${safeHref(a.sourceUrl || "#")}" ${OUT}>${a.icon} ${txt(a.title)}</a>`).join("")}</section>`;
 }
 function photoStrip(list) {
   const cut = Date.now() - 30 * HOUR;
@@ -2591,9 +2582,12 @@ function teamView(r) {
   }
   return S.teamFailedAt ? netErr("Komanda səhifəsi açılmadı") : skeleton();
 }
-// Tıxac-İndi səhifəsi tənbəl modulda (tixac-sehife.js): əsas kod ~4,5 KB yüngülləşir (sahib 2026-11-19: «yer açmaq lazımdır»)
-const tixHelpers = () => ({ S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, HOUR, loadTixac }); // xəritə ünvanları (Waze, Yandex) modulun özündədir
-const tixLoad = () => S.tixMod ||= import("./tixac-sehife.js").then(m => { S.tixView = m.view; if (route().name === "traffic") renderView(); }).catch(() => { S.tixMod = null; });
+// Tıxac düyməsinə toxunan kimi ölçü və səhifənin modulu paralel soruşulur.
+const tixHelpers = () => ({ S, localRoadItems, roadItems, esc, txt, safeHref, OUT, sourceName, shownSource, ago, HOUR, loadTixac });
+function tixLoad() {
+  loadTixac();
+  return S.tixMod ||= import("./tixac-sehife.js").then(m => { S.tixView = m.view; if (route().name === "traffic") renderView(); }).catch(() => { S.tixMod = null; });
+}
 function trafficView() {
   if (S.tixView) return S.tixView(tixHelpers());
   tixLoad();
@@ -2610,19 +2604,29 @@ function intent(e) {
   const t = e.target.closest?.("[data-act], a[href]"), hit = t && INTENT.find(([sel]) => t.matches(sel));
   if (hit && !INTENT_DONE.has(hit)) { INTENT_DONE.add(hit); hit[1](); }
 }
-// Avtomatik tıxac ölçüsü (sahib 2026-11-14): .github/scripts/tixac.cjs Mapbox ilə pik saatlarda 6, qalan vaxt 30 dəqiqədən bir ölçür,
-// nəticə «tixac» budağındadır (pik saatlarda 6, qalan vaxt 30 dəqiqədən bir). Yalnız Tıxac səhifəsində və yalnız açıq ikən 5 dəqiqədən bir oxunur (başqa səhifələrə yük yoxdur).
+// Ölçü yalnız səhifə açılarkən və ani tıxac zolağını yoxlayanda lazımdır.
+// Son uğurlu cavabı saxlayırıq. Xəta olsa, növbəti dəqiqə yenidən yoxlanılır.
 const TIX_URL = "https://raw.githubusercontent.com/8ulduz/8ulduz/tixac/tixac.json";
-function loadTixac() {
+async function loadTixac() {
   if (S.tixLoading || Date.now() - (S.tixAt || 0) < 5 * 60e3) return;
-  if (typeof fetch !== "function") return;
+  if (Date.now() < S.tixRetryAt || typeof fetch !== "function") return;
   S.tixLoading = true;
-  globalThis.fetch(`${TIX_URL}?t=${Date.now() / 3e5 | 0}`).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
-    const ok = !!(d && Array.isArray(d.events));
-    if (ok) S.tix = d;
-    S.tixAt = Date.now(); S.tixLoading = false;
-    if (route().name === "traffic") { if (ok) renderView(); } else syncTixDot(); // alınmasa da: ilk yoxlamanı gözləyən ani zolaq çıxsın
-  }).catch(() => {});
+  const controller = globalThis.AbortController && new AbortController();
+  const timer = controller && setTimeout(() => controller.abort(), 8000);
+  try {
+    const r = await globalThis.fetch(`${TIX_URL}?t=${Date.now() / 3e5 | 0}`, { signal: controller?.signal });
+    const d = r.ok && await r.json();
+    if (!Array.isArray(d?.events) || !Array.isArray(d.streets) || !Number.isFinite(Date.parse(d.updatedAt))) throw new Error("Tıxac ölçüsü alınmadı");
+    S.tix = d;
+    S.tixAt = Date.now(); S.tixRetryAt = 0; S.tixError = false;
+  } catch {
+    S.tixRetryAt = Date.now() + 60e3; S.tixError = true;
+  } finally {
+    clearTimeout(timer); S.tixLoading = false;
+  }
+  // Ölçü moduldan tez gəlsə, səhifəni modul özü çəkəcək.
+  if (route().name === "traffic") { if (S.tixView) renderView(); }
+  else syncTixDot();
 }
 // Yalnız dəyişən blok yenilənir.
 const PATCH_INSIDE = ".top2,.hero,.hero-strip,.hero-row,.prez,.prez-body,.prez-lent";
@@ -2776,15 +2780,17 @@ function renderView() {
     if (r.name === "section") { de.dataset.bolme = r.slug; if (S.data) setTimeout(() => import("./bolme.js?v=1").then(m => m.add(r.slug, SUB_TABS, SPORT_BY_NAME) && (S.viewPage = null, renderView(), renderNav())).catch(() => {})); } else delete de.dataset.bolme;
     // Paylaşılan keçid: tam lent gözlənilmir (loadShared).
     const shared = r.name === "team" || r.name === "article" && S.sharedStory?.id === r.id;
+    // Birbaşa #/tixac keçidində ölçü xəbər lentindən asılı deyil.
+    const waitForNews = (!S.data || onlyFirst) && !shared && r.name !== "traffic";
     // Hazır ilk ekran: məlumat gələnə qədər durur.
     const pre = !S.data && firstScreen() && !!v.querySelector?.(".pre-skel[data-prerender]");
-    if (S.error && (!S.data || onlyFirst) && !shared) {
+    if (S.error && waitForNews) {
       const alert = netErr("Xəbər lenti yüklənə bilmədi");
       if (pre) { if (!v.querySelector(".err")) v.insertAdjacentHTML("afterbegin", alert); return; }
       S.viewPage = null; v.innerHTML = alert; return;
     }
-    if ((!S.data || onlyFirst) && !shared) { if (pre) return; S.viewPage = null; v.innerHTML = skeleton(r.name === "article" ? "article" : ""); return; }
-    const err = S.error ? `<div class="err" role="status">Son yenilənmə alınmadı. Saxlanmış xəbərlər göstərilir. <button class="btn" data-act="retry">Yenidən yoxla</button></div>` : "";
+    if (waitForNews) { if (pre) return; S.viewPage = null; v.innerHTML = skeleton(r.name === "article" ? "article" : ""); return; }
+    const err = !S.error ? "" : !S.data ? netErr("Xəbər lenti yüklənə bilmədi") : `<div class="err" role="status">Son yenilənmə alınmadı. Saxlanmış xəbərlər göstərilir. <button class="btn" data-act="retry">Yenidən yoxla</button></div>`;
     if (r.name === "section" && r.slug === "idman") preTeam();
     const home = r.name === "home" && !S.q;
     if (S.viewHome && !home) keepHome(v); // ana səhifənin DOM-u kənara çıxanda saxlanır (restoreHome)
@@ -3078,14 +3084,7 @@ function onClick(e) {
   else if (act === "lang") { S.langOpen = !S.langOpen; renderTopbar(); }
   else if (act === "motion") toggleMotion();
   else if (act === "tix-ani-off") { storage.setItem(ANI_KEY, JSON.stringify([...aniOff(), t.dataset.ani].slice(-10))); renderTixAlert(null); }
-  else if (act === "tix-yandex") { S.tixYandex = !S.tixYandex; renderView(); }
-  else if (act === "tix-area") {
-    const id = t.dataset.area || "merkez";
-    if (id === tixArea().id) return;
-    S.tixArea = id; S.tixUser = true;
-    renderView();
-  }
-  else if (act === "geo") { if (t.dataset.for === "pray") storage.removeItem(PRAY_CITY_KEY); if (route().name === "traffic") S.tixUser = false; locate(true); }
+  else if (act === "geo") { if (t.dataset.for === "pray") storage.removeItem(PRAY_CITY_KEY); locate(true); }
   else if (act === "pray") { S.prayOpen = !S.prayOpen; renderTopbar(); }
   else if (act === "fx-close") { S.fxOpen = false; renderMarkets(); }
   else if (act === "theme" || act === "fs-down" || act === "fs-up") setPref(act);
@@ -3916,8 +3915,7 @@ let rushWas = bakuRush();
 setInterval(() => {
   syncTixDot();
   const rush = bakuRush(), n = route().name;
-  // Tıxac səhifəsi açıq ikən ölçü özü təzələnir (loadTixac 5 dəqiqədən bir soruşur, gələndə səhifəni çəkir). Əvvəl yalnız çəkilişdə
-  // soruşulurdu, xəritə açıq ikən isə çəkiliş həmişə təxirə düşür (readerBusy: #view iframe) — «HH:MM ölçüsü» köhnə qalırdı (audit 2026-11-29).
+  // Tıxac səhifəsi açıq ikən ölçü pik saat dəyişməsə də təzələnir.
   if (n === "traffic") loadTixac();
   if (rush === rushWas) return;
   rushWas = rush;

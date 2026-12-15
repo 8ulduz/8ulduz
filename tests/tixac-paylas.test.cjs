@@ -84,8 +84,15 @@ test("tixac-paylaş: the text links the site's Tıxac section, asks to subscribe
   assert.ok(tg.includes(P.SAYT) && fb.includes(P.SAYT) && !ig.includes("https://"), "Instagram-da keçid basılmır");
   assert.ok(tg.includes("A&lt;b&gt; küçəsi") && !tg.includes("A<b>"));
   assert.match(tg, /bildirişini açın/); assert.match(fb, /Səhifəni izləyin — tıxac xəbəri ilk sizə gəlsin: https:\/\/www\.facebook\.com\/8ulduz\.az\n/); assert.match(ig, /Profili izləyin/);
-  assert.match(tg, /08:12/); assert.match(fb, /Həmçinin: B \(şəhərə doğru\) — tıxac, 1,1 km/);
+  assert.match(tg, /08:12/); assert.match(fb, /Həmçinin: B \(şəhərə doğru\) — tıxac, təxminən 1,1 km/);
   const html = P.kartHtml(post, olcu([], []), "hekaye");
+  const precise = { ...post, main: { ...post.main, jamM: 2027 } };
+  assert.match(P.metn(precise, "facebook"), /2,027 km/);
+  const current = P.kartHtml(precise, { ...olcu([], []), watchMetres: { "Moskva prospekti": 1992, "Heydər Əliyev prospekti": 32, "Babək prospekti": null } });
+  assert.match(current, /sıx tıxac · 1,992 km/);
+  assert.match(current, /ləng · 32 m/);
+  assert.doesNotMatch(current, /0,0 km/);
+  for (const text of [tg, fb, ig, html]) assert.doesNotMatch(text, /xəritə|Waze|Yandex/iu, "paylaşım oxucunu olmayan xəritəyə yönəltmir");
   assert.ok(html.includes("font-variant-ligatures:none"), "«fi» liqaturası yoxdur (i-nin nöqtəsi itirdi)");
   assert.ok(html.includes("A&lt;b&gt; küçəsi") && html.includes("Canlı tıxac") && html.includes("8 əsas yol indi") && html.includes("ölçülmədi"));
   assert.ok(!/https?:\/\//.test(html.replace(/data:image\/png;base64,[^"]+/, "")), "kart xarici ünvan yükləmir");

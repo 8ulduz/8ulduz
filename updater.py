@@ -7842,7 +7842,7 @@ def section_page(slug, label, desc, articles, limit=30, stories=(), titles=None)
 
 # index.html-dəki siyasətlə eynidir (tests/browser-logic.test.cjs). connect-src qəsdən yoxdur: canlı kanala sorğu bloklanmasın.
 # connect-src olmayanda sendBeacon 8ulduz.goatcounter.com-a keçir. Skript gc.zgo.at-dandır; hər iki ünvan script-src-dədir.
-_CSP = "script-src 'self' {hashes} https://gc.zgo.at https://8ulduz.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com https://embed.waze.com https://yandex.com"
+_CSP = "script-src 'self' {hashes} https://gc.zgo.at https://8ulduz.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.youtube-nocookie.com"
 
 def _with_csp(page):
     """Səhifənin öz kiçik skriptlərindən başqa daxili skript işləmir."""
@@ -7860,7 +7860,7 @@ SERVICE_PAGES = [
     ("valyuta", "Valyuta məzənnəsi", "Dollar, avro, rubl və lirənin manatla bugünkü məzənnəsi, neft və qızıl qiyməti"),
     ("cedvel", "Premyer Liqa cədvəli", "Azərbaycan Premyer Liqasının turnir cədvəli"),
     # Sahib 2026-11-14: «Bakıda tıxac indi» səhifəsi — avtomatik ölçü (tixac.yml, Mapbox), pik saat bülletenləri (öz xəbər modulu), yol xəbərləri.
-    ("tixac", "Tıxac-İndi", "Bakının bütün rayonlarında yolların canlı vəziyyəti, pik saat bülletenləri, qəza və bağlanan yollar haqqında son xəbərlər"),
+    ("tixac", "Tıxac-İndi", "Bakı və Abşeronda ölçülən yollarda hərəkətin vəziyyəti, tıxacların uzunluğu, pik saat bülletenləri və son yol xəbərləri"),
     # Menyudakı «Son dəqiqə» və alt zolaqdakı «Video» həqiqi keçiddir (/bolme/<ad>/): səhifəsi olmasa Google 404 görür (2026-11-11).
     ("sondeqiqe", "Son dəqiqə", "Son bir saatın xəbərləri"),
     ("video", "Video xəbərlər", "Azərbaycan mətbuatının videolu xəbərləri"),
@@ -7895,7 +7895,7 @@ def service_body(slug, articles):
     road = [a for a in articles if (a.get("lang") or "az") == "az" and _ROAD_RX.search(a.get("title") or "")]
     road.sort(key=lambda a: a.get("publishedAt") or "", reverse=True)
     lis = "".join(f'<li><a href="{_xml(a.get("sourceUrl"))}" rel="noopener">{_xml(a.get("title"))}</a> <small>{_xml(a.get("source"))}</small></li>' for a in road[:20])
-    return f'<p><a href="../../#/tixac">Canlı tıxac xəritəsi</a></p>{tixac_status()}<h2>Yol xəbərləri</h2><ul>{lis}</ul>'
+    return f'<p><a href="../../#/tixac">Yolların son vəziyyətinə baxın</a></p>{tixac_status()}<h2>Yol xəbərləri</h2><ul>{lis}</ul>'
 
 # «Bakıda tıxac indi» səhifəsinin Google-un oxuduğu hissəsi: avtomatik ölçünün son nəticəsi (tixac.yml → «tixac» budağı).
 # QIRMIZI XƏTT 1: xəbər axını gözləmir — fayl ən çoxu 5 dəqiqədə bir, 3 saniyəlik sorğu ilə alınır, xəta və gecikmə səhifəni
@@ -7903,6 +7903,67 @@ def service_body(slug, articles):
 TIXAC_URL = "https://raw.githubusercontent.com/8ulduz/8ulduz/tixac/tixac.json"
 TIXAC_CACHE = CACHE_DIR / "tixac.json"
 TIXAC_LEVEL = {"sixtixac": "sıx tıxac", "tixac": "tıxac", "leng": "hərəkət ləngdir", "serbest": "hərəkət sərbəstdir", "?": "ölçülməyib"}
+
+def tixac_rayon_text(score, affected=False, *, past=False):
+    """Səhifə və bülleten üçün eyni bölgü. Qısa ləngimə yuvarlaqlaşdırmada itə bilər."""
+    if round(score) >= 7:
+        return "sıx tıxac olub" if past else "sıx tıxac var"
+    if round(score) >= 4:
+        return "tıxac olub" if past else "tıxac var"
+    if score > 0 or affected:
+        return "hərəkət ləng olub" if past else "hərəkət ləngdir"
+    return "hərəkət sərbəst olub" if past else "hərəkət sərbəstdir"
+
+def _tixac_length(metres):
+    return f"{metres} m" if metres < 1000 else f"{metres / 1000:g} km".replace(".", ",")
+
+def _tixac_legacy_km(value):
+    value = str(value).replace(".", ",")
+    if not re.fullmatch(r"\d+(?:,\d+)?", value):
+        return ""
+    return f"təxminən {value} km" if float(value.replace(",", ".")) > 0 else ""
+
+def _tixac_rayons(d):
+    rows = []
+    districts = d.get("districts") or {}
+    for z in d.get("rayons") or []:
+        if not isinstance(z, (list, tuple)) or len(z) < 3 or type(z[1]) is not int or not 0 <= z[1] <= 10:
+            continue
+        detail = districts.get(z[0]) if isinstance(districts, dict) else None
+        if isinstance(detail, dict):
+            if not all(type(detail.get(k)) is int and detail[k] >= 0 for k in ("jam", "mod", "known")) or detail["known"] < 2000:
+                continue
+            jam, mod = detail["jam"], detail["mod"]
+            text = (f"Ölçülən yollarda tıxaclı hissələrin ümumi uzunluğu {_tixac_length(jam)}-dir." if jam
+                    else "Ölçülən yollarda tıxac yoxdur.")
+            if mod:
+                text += f" {_tixac_length(mod)} boyunca hərəkət ləngdir."
+            elif not jam:
+                text += " Hərəkət sərbəstdir."
+        else:
+            length = _tixac_legacy_km(z[2])
+            text = f"Ölçülən yollarda {tixac_rayon_text(z[1], bool(length))}." if z[1] or length else "Ciddi tıxac qeydə alınmayıb."
+            if length:
+                text += f" Tıxaclı hissələrin ümumi uzunluğu {length}-dir."
+        rows.append((z[0], text))
+    return rows
+
+def _tixac_watch(d):
+    rows = []
+    lengths = d.get("watchMetres") or {}
+    for w in d.get("watch") or []:
+        if len(w) < 3:
+            continue
+        name, level, km = w[:3]
+        m = lengths.get(name)
+        length = "Ölçülməyib"
+        if level in TIXAC_LEVEL and level != "?":
+            if type(m) is int and m >= 0:
+                length = _tixac_length(m) if m else "Tıxac yoxdur"
+            elif name not in lengths:
+                length = _tixac_legacy_km(km) or "Dəqiq uzunluq məlum deyil"
+        rows.append((name, TIXAC_LEVEL.get(level, "ölçülməyib"), length))
+    return rows
 
 def _tixac_doc(now=None):
     now = now or time.time()
@@ -7924,18 +7985,25 @@ def tixac_status(doc=None, now=None):
         if not (datetime.timedelta(0) <= now_dt - at < datetime.timedelta(hours=3)):
             return ""
         clock = at.astimezone(BAKU).strftime("%H:%M")
-        rows = [(w[0], TIXAC_LEVEL.get(w[1], w[1]), (w[2] + " km") if w[1] in ("tixac", "sixtixac") else "") for w in d.get("watch") or [] if len(w) >= 3]
+        rows = _tixac_watch(d)
         ev = "".join(f'<li>{_xml(datetime.datetime.fromtimestamp(e["t"] / 1000, BAKU).strftime("%H:%M"))} — {_xml(e.get("text"))}</li>'
                      for e in (d.get("events") or [])[:10] if isinstance(e.get("t"), (int, float)))
-        out = ""
-        zl = [z for z in d.get("rayons") or [] if len(z) >= 3 and isinstance(z[1], int)]
-        if zl:  # 35 marşrut, bütün rayonlar (2026-11-14)
-            head = f"Bakıda tıxaclı küçə: {int(d.get('jammed') or 0)} (ölçülən {int(d.get('counted') or 0)} küçədən). " if d.get("counted") else ""
-            out += (f"<h2>Rayonlar üzrə tıxac balı ({clock})</h2><p>{head}Bal 0–10: rayonun ölçülən yollarında tıxaclı hissənin payı.</p>"
-                    + _table(("Rayon", "Bal", "Tıxac"), [(z[0], f"{z[1]}/10", (z[2] + " km") if z[2] != "0,0" else "") for z in zl]))
-        out += f"<h2>Səkkiz əsas yolun vəziyyəti ({clock})</h2>" + (_table(("Yol", "Vəziyyət", "Tıxac"), rows) if rows else "")
+        hour = at.astimezone(BAKU).hour
+        late = datetime.timedelta(minutes=15 if 7 <= hour < 10 or 17 <= hour < 20 else 45)
+        out = "<p>Yeni ölçü yoxdur. Yollarda vəziyyət dəyişmiş ola bilər.</p>" if now_dt - at > late else ""
+        if d.get("errors"):
+            out += "<p>Bəzi marşrutlar üzrə məlumat alınmayıb.</p>"
+        districts = _tixac_rayons(d)
+        if districts:
+            out += f"<h2>Rayonlarda yol vəziyyəti ({clock})</h2>"
+            if d.get("counted") and d.get("jammed") is not None:
+                jammed = int(d["jammed"])
+                summary = f"{jammed} küçədə tıxac var." if jammed else "Ciddi tıxac qeydə alınmayıb."
+                out += f"<p>Bakıda {int(d['counted'])} küçədə hərəkət ölçülüb. {summary}</p>"
+            out += _table(("Rayon", "Yol vəziyyəti"), districts)
+        out += f"<h2>Səkkiz əsas yolun vəziyyəti ({clock})</h2>" + (_table(("Yol", "Vəziyyət", "Tıxacın uzunluğu"), rows) if rows else "")
         out += f"<h2>Son dəyişikliklər</h2><ul>{ev}</ul>" if ev else ""
-        return out + "<p><small>Mənbə: Mapbox tıxac məlumatı, 8ulduz.az hesablaması. Pik saatlarda 6 dəqiqədən bir yenilənir.</small></p>"
+        return out + "<p><small>8ulduz.az yol vəziyyətini Mapbox məlumatları əsasında hesablayır. Saatlar Bakı vaxtı ilə göstərilir.</small></p>"
     except Exception as e:
         print("  ! tıxac səhifəsi:", type(e).__name__)
         return ""

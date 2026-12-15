@@ -1,93 +1,142 @@
-// Tıxac-İndi səhifəsi (#/tixac): tənbəl modul — yalnız səhifə açılanda yüklənir, ilk açılışa gəlmir
-// (sahib 2026-11-19: «kodu tam incələyib artıqları təmizləyib yer açmaq lazımdır … saytın hazırki işləyişinə qəti mənfi təsir etmədən»).
-// Kod app.js-dən olduğu kimi köçürülüb; əsas koddakı köməkçilər app.js-in tixHelpers() funksiyası ilə verilir.
-// Xəritə səhifə boyandıqdan sonra, boş anda (sahib 2026-12-06, telefon: «sayt ümumiyyətlə gec işləyir. bu tıxacı basanda oldu. geri də çox
-// çətin qayıdır»; 2026-11-14 qərarı qüvvədədir: Waze xəritəsi düyməsiz, dərhal). Waze iframe-i səhifə ilə birlikdə yüklənirdi: ~3 s şəbəkə
-// və ağır JS, Android-də saytla eyni prosesdə, əsas axında — Tıxac keçidinin kadrı ilə yarışırdı. İndi səhifədə əvvəl eyni ölçülü boş yer
-// (src-siz iframe, CSS-i eynidir, sürüşmə yoxdur) çəkilir, xəritə <template>-dədir; kadrdan sonra boş anda (ən gec 1,5 s) yerinə qoyulur.
-// Oxucu arada səhifədən çıxıbsa heç nə yüklənmir. tests/tixac-geri.test.cjs.
-let pend = 0;
-function loadMap() {
-  pend = 0;
-  const t = document.querySelector("#tix-map template.tix-tpl");
-  if (!t) return;
-  t.previousElementSibling?.matches(".tix-ph") && t.previousElementSibling.remove();
-  t.replaceWith(t.content);
-}
-// Lentin yol xəbərləri bir dəfə süzülür (lent və dil dəyişənə qədər): hər çəkilişdə ~1 100 başlığın hamısı roadKind-dan keçirdi
-// (4×-də ~80 ms: Tıxac basılanda və 5 dəqiqəlik təzələnmədə). Süzülmüş sətirlər yenə roadItems/localRoadItems-dən keçir (az sətir).
+// Tıxac-İndi. Bu modul və onun stilləri yalnız yol məlumatları üçün yüklənir.
 const ROADS = new WeakMap();
-// Xəritə ünvanları yalnız bu səhifədədir (app.js-dən köçürülüb, 2026-12-06).
-function wazeSrc(a) { return `https://embed.waze.com/iframe?zoom=${a.zoom}&lat=${a.lat}&lon=${a.lon}`; }
-function wazeLive(a) { return `https://www.waze.com/live-map?ll=${a.lat},${a.lon}&zoom=${a.zoom}`; }
-function wazeApp(a) { return `https://www.waze.com/ul?ll=${a.lat}%2C${a.lon}&zoom=${a.zoom}`; }
-function yandexSrc(a) { return `https://yandex.com/map-widget/v1/?ll=${a.lon}%2C${a.lat}&z=${a.zoom}&l=map%2Ctrf&lang=en_US`; }
+const OFFICIAL_ROAD = /NİİM|İntellektual İdarəetmə|Nəqliyyat Agentliyi|\bBNA\b|\bDYP\b|yol polisi|Daxili İşlər Nazirliyi|Avtomobil Yolları/iu;
+const LEVEL = { bagli: "Bağlı", sixtixac: "Sıx tıxac", tixac: "Tıxac", leng: "Ləng hərəkət", serbest: "Sərbəst" };
+const ORDER = Object.keys(LEVEL);
+const arr = v => Array.isArray(v) ? v : [];
+const km = v => Number(String(v).replace(",", ".")) * 1000;
+const clock = t => new Date(t + 144e5).toISOString().slice(11, 16);
+const lengthText = m => m < 1000 ? Math.round(m) + " m" : String(m / 1000).replace(".", ",") + " km";
+const delay = r => r?.typ > 0 && Number.isFinite(r.typ) && Number.isFinite(r.min) ? r.min - r.typ : 0;
+// 0,0 km əvvəlki formatda 50 metrdən qısa hissəni də ifadə edə bilər.
+function jamText(m, old) {
+  if (Number.isInteger(m) && m >= 0) return m ? lengthText(m) + " tıxac" : "Tıxac yoxdur";
+  if (m === undefined && old != null && old !== "" && km(old) >= 0) return km(old) ? "Təxminən " + lengthText(Math.round(km(old))) + " tıxac" : "0–50 m";
+  return "Tıxacın uzunluğu ölçülməyib";
+}
+const badge = (level, m) => {
+  const key = ORDER.includes(level) ? level : "unknown";
+  return `<strong class="tx-level tx-${key}">${key === "serbest" && m > 0 ? "Əsasən sərbəst" : LEVEL[key] || "Ölçülməyib"}</strong>`;
+};
+
+// Yeni ölçü metrlədir. Əvvəlki JSON-da baldan dəqiq məsafə çıxarmaq olmur.
+// 0 bal da yuvarlaqlaşdırma nəticəsi ola bilər. Bilinməyən uzunluğu uydurma.
+function district(d, [name, score, jamKm], esc) {
+  const z = d.districts?.[name], fresh = z?.known >= 2000 && Number.isInteger(z.jam) && z.jam >= 0 && Number.isInteger(z.mod) && z.mod >= 0;
+  const jam = fresh ? z.jam : z != null ? NaN : Math.round(km(jamKm));
+  const lines = [];
+  if (jam > 0) lines.push((fresh ? "" : "Təxminən ") + lengthText(jam) + " boyunca tıxac var.");
+  if (fresh && !jam) lines.push("Tıxac yoxdur.");
+  if (fresh && z.mod > 0) lines.push(lengthText(z.mod) + " boyunca hərəkət ləngdir.");
+  if (!lines.length) {
+    if (!Number.isFinite(score) || z != null) lines.push("Ölçülməyib");
+    else if (score >= 7) lines.push("Ölçülən yollarda sıx tıxac var.");
+    else if (score >= 4) lines.push("Ölçülən yollarda tıxac var.");
+    else if (score > 0) lines.push("Bəzi hissələrdə hərəkət ləngdir.");
+    else lines.push("Ciddi tıxac qeydə alınmayıb.");
+  }
+  if (!fresh && jam === 0 && jamKm != null && Number.isFinite(score)) lines.push("Tıxacın uzunluğu 0–50 m arasındadır.");
+  // Gecikmə bütün rayon üçün deyil, adı çəkilən marşrut üçündür.
+  let slow;
+  for (const r of arr(d.routes)) {
+    if (r?.rayon === name && r.name && delay(r) > delay(slow)) slow = r;
+  }
+  const example = slow ? `<small>${esc(slow.name)} · ${esc(slow.dir)} · ${delay(slow)} dəq gecikmə${Number.isFinite(slow.jamM) ? " · " + jamText(slow.jamM) : ""}</small>` : "";
+  return `<li><b>${esc(name)} rayonu</b><span>${lines.join(" ")}</span>${example}</li>`;
+}
+
+function routeTimes(data, esc) {
+  const routes = arr(data.routes).filter(r => r?.name && Number.isFinite(r.min) && r.min > 0);
+  if (!routes.length) return "";
+  routes.sort((a, b) => delay(b) - delay(a));
+  const row = r => `<li><div><b>${esc(r.name)}</b><small>${esc(r.dir)}${r.typ > 0 && Number.isFinite(r.typ) ? " · adətən " + r.typ + " dəq" : ""}</small><small>${jamText(r.jamM)}</small></div>
+    <div class="tx-duration"><b>${r.min} dəq</b>${delay(r) > 0 ? `<small>${delay(r)} dəq gecikmə</small>` : ""}</div></li>`;
+  const head = routes.slice(0, 3).map(row).join("");
+  const rest = routes.length > 3 ? `<details><summary>Digər marşrutlar (${routes.length - 3})</summary><ul>${routes.slice(3).map(row).join("")}</ul></details>` : "";
+  return `<section class="tix-olcu tx-rows"><h2>Marşrutlar üzrə vaxt</h2><ul>${head}</ul>${rest}</section>`;
+}
+
+function measure(S, esc) {
+  const d = S.tix, at = Date.parse(d?.updatedAt), age = Date.now() - at;
+  if (!Number.isFinite(at) || age < -60000 || age >= 3 * 3600e3) {
+    const state = S.tixLoading ? "Yenilənir…" : S.tixError ? "Məlumat alınmadı" : "Yeni ölçü yoxdur";
+    const note = S.tixLoading ? "" : "<p>Yollarda hərəkətin vəziyyəti hazırda məlum deyil. Ölçmələr Bakı vaxtı ilə 07:00–22:00 arasında aparılır.</p>";
+    return `<section class="tix-data tix-olcu" role="status"><h2>Yolların vəziyyəti</h2><b>${state}</b>${note}</section>`;
+  }
+  const hour = new Date(at + 144e5).getUTCHours();
+  const late = age > ((hour >= 7 && hour < 10 || hour >= 17 && hour < 20) ? 15 : 45) * 60e3;
+  const alerts = [];
+  if (S.tixError || late) alerts.push("Yeni ölçü yoxdur. Yollarda vəziyyət dəyişmiş ola bilər.");
+  if (d.errors > 0) alerts.push("Bəzi marşrutlar üzrə məlumat alınmayıb.");
+  const streets = arr(d.streets).filter(s => s?.name && (s.at == null || s.at === at) && (s.level !== "serbest" || s.jamM > 0));
+  const rank = s => ORDER.includes(s.level) ? ORDER.indexOf(s.level) : ORDER.length;
+  streets.sort((a, b) => rank(a) - rank(b) || b.extra - a.extra || km(b.jamKm) - km(a.jamKm));
+  const street = s => {
+    const note = [esc(s.dir), jamText(s.jamM, s.jamKm), Number.isFinite(s.extra) && s.extra > 0 && s.extra + " dəq gecikmə"].filter(Boolean);
+    return `<li><div><b>${esc(s.name)}</b><small>${note.join(" · ")}</small></div>${badge(s.level, s.jamM)}</li>`;
+  };
+  const more = streets.length > 3 ? `<details><summary>Digər küçələr (${streets.length - 3})</summary><ul>${streets.slice(3).map(street).join("")}</ul></details>` : "";
+  const list = streets.length ? `<ul>${streets.slice(0, 3).map(street).join("")}</ul>${more}` :
+    d.counted > 0 && !d.jammed ? "<p>Ölçülən küçələrdə ciddi tıxac qeydə alınmayıb.</p>" : "<p>Küçələr üzrə yeni məlumat yoxdur.</p>";
+  const districts = arr(d.rayons).filter(Array.isArray);
+  const ray = districts.length ? `<section class="tix-olcu tix-districts"><h2>Rayonlar üzrə vəziyyət</h2>
+    <p>Yalnız ölçülən marşrutlar üzrə</p><ul>${districts.map(z => district(d, z, esc)).join("")}</ul></section>` : "";
+  const watch = arr(d.watch).filter(Array.isArray);
+  const eight = watch.length ? `<section class="tix-olcu tx-rows"><h2>Səkkiz əsas yol</h2><ul>${watch.map(([name, level, k]) =>
+    `<li><div><b>${esc(name)}</b>${level === "?" ? "" : `<small>${jamText(d.watchMetres?.[name], k)}</small>`}</div>${badge(level,d.watchMetres?.[name])}</li>`).join("")}</ul></section>` : "";
+  const events = arr(d.events).filter(e => Number.isFinite(e?.t) && e.t <= at && at - e.t < 43200e3).slice(0, 10);
+  const feed = events.length ? `<section class="tix-olcu"><h2>Son dəyişikliklər</h2><ul class="tix-ev">${events.map(e => `<li><time>${clock(e.t)}</time> ${esc(e.text)}</li>`).join("")}</ul></section>` : "";
+  return `<div class="tix-data"><div class="tx-stamp"><span>Ölçü vaxtı <b>${clock(at)}</b></span><span>Mapbox · 8ulduz.az</span></div>
+    ${alerts.length ? `<div class="tx-alert" role="status">${alerts.join(" ")}</div>` : ""}
+    <div class="tx-grid"><div><section class="tix-olcu tx-rows"><h2>Yolların vəziyyəti</h2>${list}</section>${routeTimes(d, esc)}${eight}</div><div>${ray}${feed}</div></div>
+    <p class="tix-src">Mapbox məlumatları əsasında 8ulduz.az hesablayır. Ölçmə Bakı vaxtı ilə 07:00–22:00 arasında aparılır.</p></div>`;
+}
+
+// Yol xəbərlərini bir dəfə seç. Yaş və Bakı filtrini hər çəkilişdə yenilə.
 export function view(h) {
-  if (!pend && globalThis.requestAnimationFrame) pend = requestAnimationFrame(() => setTimeout(() => (globalThis.requestIdleCallback || setTimeout)(loadMap, { timeout: 1500 })));
-  const { S, tixArea, geoArea, localRoadItems, roadItems, TRAFFIC_AREAS, esc, txt, safeHref, OUT, sourceName, shownSource, ago, bakuRush, TOUCH_UI, HOUR, loadTixac } = h;
-  function roads() {
-    const list = S.data?.articles || [], c = ROADS.get(list);
-    if (c && c[0] === S.lang) return c[1];
-    const rows = roadItems(list);
-    ROADS.set(list, [S.lang, rows]);
-    return rows;
-  }
-  function trafficView() {
-    const area = tixArea(), konum = geoArea();
-    const items = localRoadItems(roads()).slice(0, 40);
-    const jump = a => `<button type="button" class="pill${a.id === area.id ? " on" : ""}" data-act="tix-area" data-area="${a.id}" aria-pressed="${a.id === area.id ? "true" : "false"}">${esc(a.label)}</button>`;
-    const jumps = (konum ? jump(konum) : `<button type="button" class="pill" data-act="geo"${S.geoBusy ? " disabled" : ""}>${S.geoBusy ? "Konum axtarılır…" : "📍 Konumum"}</button>`) + TRAFFIC_AREAS.map(jump).join("") + (S.geoErr && !konum ? `<span class="geo-err">${esc(S.geoErr)}</span>` : "");
-    const rush = bakuRush() ? `<a class="rush" href="#/tixac">Pik saat — xəritəyə baxın</a>` : "";
-    // Sahib 2026-11-14: «Waze-in mobil tətbiq xəritəsi açılsın bizdə». Telefonda da Waze-in öz xəritəsi (embed.waze.com: axtarış, tıxac
-    // rəngləri, «yerim» düyməsi), səhifə açılan kimi və ekran boyu. 2026-11-04-də telefonda Waze xəritə əvəzinə «tətbiqi yüklə» göstərirdi və
-    // Yandex-ə keçilmişdi; 2026-11-14-də telefon brauzerində (375 px, Android) xəritə açılır. Ehtiyat: oxucu bir toxunuşla Yandex-ə keçə bilər.
-    // Xəritə yalnız bu səhifədə yüklənir, səhifə boyandıqdan sonra (yuxarıya bax).
-    const map = TOUCH_UI && S.tixYandex
-      ? `<iframe title="Canlı tıxac xəritəsi (Yandex)" src="${esc(yandexSrc(area))}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`
-      : `<iframe title="Waze canlı xəritə" src="${esc(wazeSrc(area))}" allow="geolocation" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-    const rows = items.length
-      ? `<ul class="tix-list">${items.map(a => `<li><a href="${safeHref(a.sourceUrl || "#")}" ${OUT}><span class="ic" aria-hidden="true">${a.icon}</span><span class="tt">${txt(a.title)}</span><span class="meta">${sourceName(shownSource(a))} · ${ago(a.publishedAt)}</span></a></li>`).join("")}</ul>`
-      : `<p class="empty">Son 2 saatda Bakı və Abşeron üzrə uyğun yol xəbəri tapılmadı. Bu, yollarda tıxac olmadığı demək deyil. Cari vəziyyəti xəritədə yoxlayın.</p>`;
-    return `<div class="page-h"><div><h1>Tıxac-İndi</h1><p class="sec-desc">Bakı və Abşeronun canlı yol vəziyyəti.</p></div><span class="cnt">${items.length} xəbər</span></div>
-      ${rush}
-      <div class="tix-jumps">${jumps}</div>
-      <div class="tix-map" id="tix-map"><iframe class="tix-ph" title="Xəritə yüklənir" tabindex="-1" aria-hidden="true"></iframe><template class="tix-tpl">${map}</template><div class="tix-bar">${TOUCH_UI ? `<button type="button" class="tix-alt" data-act="tix-yandex">${S.tixYandex ? "Waze xəritəsinə qayıt" : "Xəritə görünmür? Yandex xəritəsi"}</button><a href="${esc(wazeApp(area))}" ${OUT}>Waze tətbiqində aç</a>` : `<a href="${esc(wazeLive(area))}" ${OUT}>Xəritəni tam ekranda aç</a>`}</div></div>
-      ${tixMeasure()}
-      ${officialRoad()}
-      <p class="tix-note">${TOUCH_UI && S.tixYandex ? "Xəritə Yandex Xəritələrdəndir." : "Xəritə Waze-dəndir."} Aşağıda son 2 saatın Bakı və Abşeron üzrə yol xəbərləri.</p>
-      ${rows}`;
-  }
-  // Rəsmi elanlar (sahib 2026-11-14: «rəsmi kanallardan yol bağlanması və təmir elanları»): son 12 saatın yol xəbərlərindən NİİM, BNA,
-  // DYP/Yol polisi və nazirliklərin elanları — mənbə qaydasından keçmiş lentdən, ayrıca sorğu yoxdur.
-  const OFFICIAL_ROAD = /NİİM|İntellektual İdarəetmə|Nəqliyyat Agentliyi|\bBNA\b|\bDYP\b|yol polisi|Daxili İşlər Nazirliyi|Avtomobil Yolları/iu;
-  function officialRoad() {
-    const rows = roads().filter(a => Date.now() - new Date(a.publishedAt) < 12 * HOUR && OFFICIAL_ROAD.test(`${a.title} ${a.summary || ""}`)).slice(0, 6);
-    if (!rows.length) return "";
-    return `<section class="tix-olcu" aria-label="Rəsmi elanlar"><h2>Rəsmi elanlar</h2><ul>${rows.map(a => `<li><a href="${safeHref(a.sourceUrl || "#")}" ${OUT}>${txt(a.title)}</a> <span class="muted">${sourceName(shownSource(a))} · ${ago(a.publishedAt)}</span></li>`).join("")}</ul></section>`;
-  }
+  const { S, localRoadItems, roadItems, esc, txt, safeHref, OUT, sourceName, shownSource, ago, HOUR, loadTixac } = h;
+  loadTixac();
+  const list = S.data?.articles || [];
+  let hit = ROADS.get(list);
+  if (!hit || hit[0] !== S.lang) ROADS.set(list, hit = [S.lang, roadItems(list)]);
+  const roads = hit[1];
+  const items = localRoadItems(roads).slice(0, 40);
+  const official = roads.filter(a => Date.now() - Date.parse(a.publishedAt) < 12 * HOUR && OFFICIAL_ROAD.test(`${a.title} ${a.summary || ""}`)).slice(0, 6);
+  const rows = news => `<ul class="tix-list">${news.map(a => `<li><a href="${safeHref(a.sourceUrl || "#")}" ${OUT}><span class="ic" aria-hidden="true">${a.icon}</span><span class="tt">${txt(a.title)}</span><span class="meta">${sourceName(shownSource(a))} · ${ago(a.publishedAt)}</span></a></li>`).join("")}</ul>`;
+  return `<div class="page-h"><div><h1>Tıxac-İndi</h1><p class="sec-desc">Bakı və Abşeron</p></div>${items.length ? `<span class="cnt">${items.length} xəbər</span>` : ""}</div>
+    ${measure(S, esc)}
+    ${official.length ? `<section class="tix-olcu"><h2>Rəsmi elanlar</h2>${rows(official)}</section>` : ""}
+    <section class="tix-olcu"><h2>Yol xəbərləri</h2>${items.length ? rows(items) : '<p>Son 2 saatda Bakı və Abşeron üzrə uyğun yol xəbəri tapılmadı.</p>'}</section>`;
+}
 
-  const TIX_LVL = { sixtixac: "🔴", tixac: "🟠", leng: "🟡", bagli: "⛔" };
-  function tixMeasure() {
-    loadTixac();
-    const d = S.tix, at = d && Date.parse(d.updatedAt);
-    if (!d || !(Date.now() - at < 3 * 3600e3)) return ""; // 3 saatdan köhnə ölçü göstərilmir (gecə ölçü yoxdur)
-    const clock = t => new Date(t + 144e5).toISOString().slice(11, 16);
-    const order = { sixtixac: 0, bagli: 1, tixac: 2, leng: 3 };
-    const now = [...(d.streets || [])].sort((a, b) => (order[a.level] ?? 9) - (order[b.level] ?? 9)).slice(0, 12);
-    const list = now.length
-      ? `<ul class="tix-now">${now.map(s => `<li><span aria-hidden="true">${TIX_LVL[s.level] || "•"}</span><b>${esc(s.name)}</b> <span class="muted">(${esc(s.dir)})</span> — ${esc(s.text)}${s.jamKm && s.jamKm !== "0,0" && s.level !== "leng" ? `, ${esc(s.jamKm)} km` : ""}</li>`).join("")}</ul>`
-      : `<p class="tix-ok">Ölçülən marşrutlarda ciddi tıxac yoxdur.</p>`;
-    // Səkkiz əsas yol: hər biri, sərbəst olsa da (sahib 2026-11-14: «səkkiz əsas yol üzrə»)
-    const W_TEXT = { sixtixac: "sıx tıxac", tixac: "tıxac", leng: "ləng", serbest: "sərbəst", "?": "ölçülməyib" };
-    const eight = Array.isArray(d.watch) && d.watch.length ? `<h3>Səkkiz əsas yol</h3><ul class="tix-now">${d.watch.map(([n, l, k]) => `<li><span aria-hidden="true">${TIX_LVL[l] || (l === "serbest" ? "🟢" : "⚪")}</span><b>${esc(n)}</b> — ${esc(W_TEXT[l] || l)}${(l === "tixac" || l === "sixtixac") && k !== "0,0" ? `, ${esc(k)} km` : ""}</li>`).join("")}</ul>` : "";
-    // Rayon balı 0–10 (35 marşrut, 2026-11-14) və bütün şəhər üzrə xülasə
-    const zl = Array.isArray(d.rayons) ? d.rayons : [], zc = b => b >= 7 ? "🔴" : b >= 4 ? "🟠" : b >= 2 ? "🟡" : "🟢";
-    const ray = zl.length ? `<h3>Rayonlar üzrə tıxac balı</h3><ul class="tix-now">${zl.map(([n, b, k]) => `<li><span aria-hidden="true">${zc(b)}</span><b>${esc(n)}</b> — ${b | 0}/10${k !== "0,0" ? `, ${esc(k)} km tıxac` : ""}</li>`).join("")}</ul>` : "";
-    const ev = (d.events || []).slice(0, 10);
-    const feed = ev.length ? `<h3>Son dəyişikliklər</h3><ul class="tix-ev">${ev.map(e => `<li class="${esc(e.kind || "")}"><time>${clock(e.t)}</time> ${esc(e.text)}</li>`).join("")}</ul>` : "";
-    return `<section class="tix-olcu" aria-label="Yolların vəziyyəti"><h2>Yolların vəziyyəti <span class="muted">· ${clock(at)} ölçüsü</span></h2>${list}${ray}${eight}${feed}<p class="tix-src">Mənbə: Mapbox tıxac məlumatı, 8ulduz.az hesablaması. Pik saatlarda 6, qalan vaxt 30 dəqiqədən bir yenilənir.</p></section>`;
-  }
-
-
-  return trafficView();
+// Ümumi səhifənin CSS yükü artmır. Yeni sorğu olmadan modul ilə gəlir.
+if (globalThis.document?.head?.append) {
+  const style = document.createElement("style");
+  style.textContent = `
+.tix-data{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tix-data .tix-olcu{padding:14px 16px}
+.tix-data h2{font-size:18px}
+.tx-stamp,.tx-rows li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tx-stamp,.tix-src,.tix-data small{font-size:14px;line-height:1.45;color:var(--muted)}
+.tx-stamp{margin:0 0 12px;flex-wrap:wrap}
+.tx-stamp b,.tx-duration small,.tx-alert,.tx-rows summary{color:var(--primary)}
+.tx-alert{font-size:15px;margin:0 0 12px}
+.tix-data li{font-size:16px;line-height:1.4;padding:10px 0;margin:0}
+.tix-data li+li{border-top:1px solid var(--border)}
+.tix-data li:last-child{padding-bottom:0}
+.tx-level,.tx-duration{flex:none;text-align:right;font-size:14px}
+.tx-level:before{content:"";background:var(--signal,var(--muted));width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:6px}
+.tx-bagli,.tx-sixtixac{--signal:#f05252}.tx-tixac{--signal:#ef8622}.tx-leng{--signal:#ecb81a}.tx-serbest{--signal:#19b287}
+.tix-data small,.tix-districts span{display:block;margin-top:3px}
+.tix-districts span{font-size:15px}
+.tx-duration b{font-size:16px}
+.tx-rows summary{padding:12px 0 2px;cursor:pointer;font-size:15px;font-weight:600}
+.tix-data .tix-ev li{font-size:15px}
+.tix-ev time{margin-right:6px}
+.tix-src{margin:0 0 18px}
+@media(min-width:830px){.tx-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}}
+@media(max-width:829px){.tx-grid,.tx-grid>div{display:contents}.tix-data:has(.tx-grid){display:flex;flex-direction:column}.tix-districts{order:1}.tx-grid .tx-rows:not(:first-child),.tx-grid .tix-olcu:not(.tx-rows,.tix-districts),.tix-src{order:2}}
+@media(max-width:365px){.tix-data .tix-olcu{padding:10px}.tx-rows li{flex-wrap:wrap}.tx-duration{text-align:left}}
+`;
+  document.head.append(style);
 }

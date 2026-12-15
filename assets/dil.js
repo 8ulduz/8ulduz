@@ -18,12 +18,29 @@ export function makeTr(lang, code) {
   const out = new Set(Object.values(w));
   const seen = new Map();
   const put = (tpl, ...parts) => parts.reduce((s, p, i) => s.replace(`$${i + 1}`, p), tpl);
+  const distance = (n, unit, approx) => {
+    const value = (code === "en" ? n.replace(",", ".") : n.replace(".", ",")) + " " + w[unit.toLowerCase()];
+    return approx ? put(t.approx, value) : value;
+  };
   const RULES = [
     [/^(\d+) dəqiqə əvvəl$/, m => put(t.min, m[1])],
     // Telefonda qısa yazı (app.js ago) və namaza qalan vaxt (app.js prayLeft): sahib, 2026-11-08 «XX dəq əvvəl dil dəyişmir».
     [/^(\d+) dəq əvvəl$/, m => put(t.minS, m[1])],
     [/^(\d+) saat (\d+) dəq$/, m => put(t.hm, m[1], m[2])],
     [/^(\d+) dəq$/, m => put(t.mins, m[1])],
+    // Tıxac-İndi. Rayonun tıxac və ləng hərəkət məsafələri eyni mətn düyünündə ola bilər.
+    [/^(təxm[iİ]nən )?(\d+(?:[,.]\d+)?) (k?m) boyunca t[ıI]xac var(?:\. (\d+(?:[,.]\d+)?) (k?m) boyunca hərəkət ləngd[iİ]r)?$/iu,
+      m => put(t.jam, distance(m[2], m[3], m[1])) + (m[4] ? ". " + put(t.slow, distance(m[4], m[5])) : "")],
+    [/^(\d+(?:[,.]\d+)?) (k?m) boyunca hərəkət ləngdir$/, m => put(t.slow, distance(m[1], m[2]))],
+    [/^(təxm[iİ]nən )?(\d+(?:[,.]\d+)?) (k?m) t[ıI]xac$/iu, m => put(t.jamLength, distance(m[2], m[3], m[1]))],
+    [/^(\d+) m-dən az tıxac$/, m => put(t.jamLength, put(t.under, distance(m[1], "m")))],
+    [/^([^.]+)\. (\d+ m-dən az tıxac|\d+(?:[,.]\d+)? k?m boyunca hərəkət ləngdir)$/,
+      m => w[m[1]] ? w[m[1]] + ". " + tr(m[2]).replace(/^./, c => c.toUpperCase()) : null],
+    [/^([^·]+) · ((?:şəhərdən çıxış|şəhərə doğru) · \d+ dəq gecikmə(?: · .+)?)$/, m => m[1] + " · " + tr(m[2])],
+    [/^(\d+) dəq gecikmə$/, m => put(t.delay, m[1])],
+    [/^adətən (\d+) dəq$/, m => put(t.usual, m[1])],
+    [/^(Digər marşrutlar|Digər küçələr) \((\d+)\)$/, m => w[m[1]] + " (" + m[2] + ")"],
+    [/^(Abşeron|Binəqədi|Nərimanov|Nizami|Xətai|Səbail|Qaradağ|Yasamal|Nəsimi|Sabunçu|Xəzər|Suraxanı) rayonu$/, m => put(t.district, tr(m[1]))],
     [/^(\d+) saat$/, m => put(t.hrs, m[1])],
     [/^(\d+) saat əvvəl$/, m => put(t.hour, m[1])],
     [/^(\d+) gün əvvəl$/, m => put(t.day, m[1])],

@@ -134,17 +134,21 @@ function aciqlar(d, st, o) {
   return out;
 }
 
-const cumle = r => `${r.name} (${r.dir}): ${LEVEL[r.level]}, ${r.jamKm} km hissədə hərəkət çətindir${r.extra >= 2 ? `, yol adi haldan təxminən ${r.extra} dəq çox çəkir` : ""}.`;
+function uzunluq(m, km) {
+  if (Number.isInteger(m) && m >= 0) return m === 0 ? "tıxac yoxdur" : m < 1000 ? m + " m" : String(m / 1000).replace(".", ",") + " km";
+  return m === undefined && kmNum(km) > 0 ? "təxminən " + String(km).replace(".", ",") + " km" : "ölçülməyib";
+}
+const cumle = r => `${r.name} (${r.dir}) — ${LEVEL[r.level]}. Tıxacın uzunluğu ${uzunluq(r.jamM, r.jamKm)}${r.extra >= 2 ? `, yol adi haldan təxminən ${r.extra} dəq çox çəkir` : ""}.`;
 // Paylaşım mətni. net: telegram (HTML), facebook, lent (Instagram: keçid basılmır).
 function metn(post, net) {
   const { main, others, t } = post, ic = main.level === "sixtixac" ? "🔴" : "🟠";
   const bas = `${ic} Canlı tıxac · ${bakuClock(t)}`;
-  const diger = others.length ? `\n\nHəmçinin: ${others.map(r => `${r.name} (${r.dir}) — ${LEVEL[r.level]}, ${r.jamKm} km`).join("; ")}.` : "";
+  const diger = others.length ? `\n\nHəmçinin: ${others.map(r => `${r.name} (${r.dir}) — ${LEVEL[r.level]}, ${uzunluq(r.jamM, r.jamKm)}`).join("; ")}.` : "";
   const menbe = "Ölçü: 8ulduz.az, Mapbox məlumatı ilə.";
-  if (net === "telegram") return `<b>${html(bas)}</b>\n\n${html(cumle(main))}${html(diger)}\n\n🗺 Bütün yollar canlı xəritədə: ${SAYT}\n🔔 Kanalın bildirişini açın — tıxacı yola çıxmadan bilin.\n\n<i>${html(menbe)}</i>`;
-  if (net === "facebook") return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: ${SAYT}\n👍 Səhifəni izləyin — tıxac xəbəri ilk sizə gəlsin: ${FB_SEHIFE}
+  if (net === "telegram") return `<b>${html(bas)}</b>\n\n${html(cumle(main))}${html(diger)}\n\n🚦 Yolların son vəziyyətinə baxın → ${SAYT}\n🔔 Kanalın bildirişini açın — tıxacı yola çıxmadan bilin.\n\n<i>${html(menbe)}</i>`;
+  if (net === "facebook") return `${bas}\n\n${cumle(main)}${diger}\n\n🚦 Yolların son vəziyyətinə baxın → ${SAYT}\n👍 Səhifəni izləyin — tıxac xəbəri ilk sizə gəlsin: ${FB_SEHIFE}
 🔔 Telegram: https://t.me/${TG_KANAL.slice(1)}\n\n${menbe}`;
-  return `${bas}\n\n${cumle(main)}${diger}\n\n🗺 Bütün yollar canlı xəritədə: 8ulduz.az → Tıxac (sayt keçidi profildədir)\n🔔 Profili izləyin — tıxacı yola çıxmadan bilin.\n\n${menbe}\n\n#tıxac #Bakı #yol #8ulduz`;
+  return `${bas}\n\n${cumle(main)}${diger}\n\n🚦 8ulduz.az → Tıxac (sayt keçidi profildədir)\n🔔 Profili izləyin — tıxacı yola çıxmadan bilin.\n\n${menbe}\n\n#tıxac #Bakı #yol #8ulduz`;
 }
 
 // Kart: hekaye 1080×1920 (Instagram-ın üst/alt zolağı boş qalır), lent 1080×1350 (Facebook, Telegram, Instagram lenti).
@@ -155,9 +159,9 @@ function kartHtml(post, d, size = "lent") {
   try { logo = `data:image/png;base64,${fs.readFileSync(LOGO).toString("base64")}`; } catch {}
   const watch = (Array.isArray(d.watch) ? d.watch : []).slice(0, 8).map(([name, lvl, jam]) => {
     const L = LEVEL[lvl] ? lvl : "?";
-    return `<div class="w"><i style="background:${COLOR[L]}"></i><span class="wn">${html(name)}</span><span class="ws" style="color:${COLOR[L]}">${html(LEVEL[L])}${bad(L) ? ` · ${html(jam)} km` : ""}</span></div>`;
+    return `<div class="w"><i style="background:${COLOR[L]}"></i><span class="wn">${html(name)}</span><span class="ws" style="color:${COLOR[L]}">${html(LEVEL[L])}${L !== "?" ? ` · ${html(uzunluq(d.watchMetres?.[name], jam))}` : ""}</span></div>`;
   }).join("");
-  const diger = others.map(r => `<div class="o"><i style="background:${COLOR[r.level]}"></i><span>${html(r.name)} <small>(${html(r.dir)})</small></span><b style="color:${COLOR[r.level]}">${html(r.jamKm)} km</b></div>`).join("");
+  const diger = others.map(r => `<div class="o"><i style="background:${COLOR[r.level]}"></i><span>${html(r.name)} <small>(${html(r.dir)})</small></span><b style="color:${COLOR[r.level]}">${html(uzunluq(r.jamM, r.jamKm))}</b></div>`).join("");
   const k = story ? 1 : 0.8;
   const px = n => `${Math.round(n * k)}px`;
   return `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>
@@ -197,10 +201,10 @@ h2{font-size:${px(36)};color:#94a3b8;font-weight:700;margin-top:${px(story ? 56 
 <h1>Canlı tıxac</h1>
 <div class="when">${bakuClock(t)} · ${html(bakuDate(t))}</div>
 <div class="main"><div class="lvl">${html(LEVEL[main.level])}</div><div class="road">${html(main.name)}</div><div class="dir">${html(main.dir)}</div>
-<div class="stats"><div class="stat"><b>${html(main.jamKm)} km</b><span>tıxaclı hissə</span></div>${main.extra >= 1 ? `<div class="stat"><b>+${main.extra | 0} dəq</b><span>adi haldan çox</span></div>` : ""}</div></div>
+<div class="stats"><div class="stat"><b>${html(uzunluq(main.jamM, main.jamKm))}</b><span>tıxaclı hissə</span></div>${main.extra >= 1 ? `<div class="stat"><b>+${main.extra | 0} dəq</b><span>adi haldan çox</span></div>` : ""}</div></div>
 ${diger ? `<div class="others">${diger}</div>` : ""}
 ${watch ? `<h2>8 əsas yol indi</h2>${watch}` : ""}</div></div>
-<div class="foot"><div class="cta">8ulduz.az → Tıxac<small>canlı xəritə və bütün yollar</small></div><div class="src">Ölçü: 8ulduz.az<br>Mapbox məlumatı</div></div>
+<div class="foot"><div class="cta">8ulduz.az → Tıxac<small>yollarda son vəziyyət</small></div><div class="src">Ölçü: 8ulduz.az<br>Mapbox məlumatı</div></div>
 <script>
 // Uzun küçə adı və çox yol sığmayanda məzmun kiçilir (en eyni qalır); render() şriftlər yüklənəndən sonra çağırır.
 window.fit = () => { const w = document.querySelector(".wrap"), c = document.querySelector(".in");

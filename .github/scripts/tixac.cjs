@@ -36,7 +36,9 @@ const ROUTES = [
   { id: "ataturk", rayon: "Nərimanov", name: "Təbriz — Atatürk prospekti — Nərimanov", pts: [[49.8550, 40.3900], [49.8700, 40.4040], [49.8850, 40.4150]] },
   { id: "kor", rayon: "Nərimanov", name: "Ziya Bünyadov — Koroğlu dairəsi", pts: [[49.8700, 40.4240], [49.9000, 40.4250], [49.9180, 40.4180]] },
   { id: "nobel", rayon: "Xətai", name: "Nobel prospekti — Əhmədli", pts: [[49.8700, 40.3700], [49.9000, 40.3720], [49.9400, 40.3750]] },
-  { id: "agseher", rayon: "Xətai", name: "Ağ şəhər — Xətai", pts: [[49.8650, 40.3650], [49.8850, 40.3600], [49.9100, 40.3680]] },
+  // Səhər köhnə nöqtələrdən 1 828 km dolama yol alınırdı. Nobel, Xocalı
+  // və Füzuli marşrutlarında ölçülən nöqtələrdən şəhərə doğru gedirik.
+  { id: "agseher", rayon: "Xətai", name: "Ağ şəhər — Xətai", pts: [[49.9000, 40.3720], [49.8950, 40.3880], [49.8750, 40.3780]] },
   { id: "xocali", rayon: "Xətai", name: "Xocalı prospekti — Həzi Aslanov", pts: [[49.8700, 40.3830], [49.8950, 40.3880], [49.9250, 40.3950]] },
   { id: "qarayev", rayon: "Nizami", name: "Koroğlu — Qara Qarayev — Əhmədli", pts: [[49.9000, 40.4200], [49.9300, 40.4050], [49.9550, 40.3900]] },
   { id: "bineqedi", rayon: "Binəqədi", name: "Binəqədi qəsəbəsi — Moskva prospekti", pts: [[49.8300, 40.4650], [49.8400, 40.4400], [49.8450, 40.4250]] },
@@ -118,7 +120,7 @@ function streets(route) {
         if (!row) continue;
         const m = dist[i] || 0, c = cong[i];
         row.m += m;
-        if (c !== "unknown") row.known += m;
+        if (["low","moderate","heavy","severe"].includes(c)) row.known += m;
         if (c === "heavy") row.heavy += m; else if (c === "severe") row.severe += m; else if (c === "moderate") row.moderate += m;
       }
       if (row) { row.dur += s.duration || 0; row.typ += s.duration_typical ?? s.duration ?? 0; }
@@ -138,31 +140,46 @@ function levelOf(st) {
 }
 
 // Marşrutun bütün hissələri üzrə: ağır+çox ağır, orta və tıxac dərəcəsi məlum olan məsafə (rayon balı üçün).
-function loadOf(route) {
+function loadOf(route, seen) {
+  // overview=full olduqda annotation-dakı hər məsafə iki yanaşı nöqtə
+  // arasındadır. Eyni rayonda üst-üstə düşən yolları bir dəfə sayırıq.
+  // Əks istiqamət ayrı hərəkət zolağıdır.
+  const points = route.geometry?.coordinates;
+  const count = (route.legs || []).reduce((n,l) => n + (l.annotation?.distance?.length || 0), 0);
+  const unique = seen && points?.length === count + 1;
+  let offset = 0;
   const o = { jam: 0, mod: 0, known: 0 };
   for (const leg of route.legs || []) {
     const cong = leg.annotation?.congestion || [], dist = leg.annotation?.distance || [];
     cong.forEach((c, i) => {
       const m = dist[i] || 0;
-      if (c === "unknown") return;
+      if (!m || !["low","moderate","heavy","severe"].includes(c)) return;
+      if (unique) {
+        const key = points[offset+i] + ">" + points[offset+i+1];
+        if (seen.has(key)) return;
+        seen.add(key);
+      }
       o.known += m;
       if (c === "heavy" || c === "severe") o.jam += m; else if (c === "moderate") o.mod += m;
     });
+    offset += dist.length;
   }
   return o;
 }
 
 // Rayon balı 0–10: rayonun marşrutlarında ağır tıxaclı yolun payı (orta tıxac yarım sayılır); 40% və çoxu = 10.
 // Sıra: ən tıxaclı rayon əvvəl. Məlumatı 2 km-dən az olan rayon yazılmır.
-function rayonScores(routes) {
+function rayonLoads(routes) {
   const by = new Map();
   for (const r of routes) {
     if (!r.rayon) continue;
     const z = by.get(r.rayon) || by.set(r.rayon, { jam: 0, mod: 0, known: 0 }).get(r.rayon);
     z.jam += r.jam || 0; z.mod += r.mod || 0; z.known += r.known || 0;
   }
-  return [...by].filter(([, z]) => z.known >= 2000)
-    .map(([name, z]) => [name, Math.min(10, Math.round((z.jam + z.mod / 2) / z.known * 25)), km(z.jam)])
+  return [...by].filter(([, z]) => z.known >= 2000);
+}
+function rayonScores(routes, loads = rayonLoads(routes)) {
+  return loads.map(([name, z]) => [name, Math.min(10, Math.round((z.jam + z.mod / 2) / z.known * 25)), km(z.jam)])
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "az"));
 }
 
@@ -179,14 +196,15 @@ function streetRow(st, dir, now) {
   const lvl = levelOf(st);
   if (!lvl) return null;
   const extra = Math.round((st.dur - st.typ) / 60);
-  return { id: `${st.name}|${dir}`, name: st.name, dir, level: lvl.id, text: lvl.text, km: km(st.m), jamKm: km(st.heavy + st.severe), extra: extra > 0 ? extra : 0, at: now };
+  return { id: `${st.name}|${dir}`, name: st.name, dir, level: lvl.id, text: lvl.text, km: km(st.m), jamKm: km(st.heavy + st.severe), jamM: Math.round(st.heavy + st.severe), extra: extra > 0 ? extra : 0, at: now };
 }
 
 function eventFor(row, was) {
   if (!row || row.level === was) return null;
   const where = `${row.name} (${row.dir})`;
+  const length = Number.isFinite(row.jamM) ? (row.jamM < 1000 ? row.jamM + " m" : String(row.jamM / 1000).replace(".", ",") + " km") : row.jamKm + " km";
   if (bad(row.level) && (!bad(was) || row.level === "sixtixac" && was === "tixac"))
-    return `${where}: ${row.text}, ${row.jamKm} km hissədə hərəkət çətindir${row.extra >= 2 ? `, yol adi haldan təxminən ${row.extra} dəq çox çəkir` : ""}.`;
+    return `${where}: ${row.text}, ${length} hissədə hərəkət çətindir${row.extra >= 2 ? `, yol adi haldan təxminən ${row.extra} dəq çox çəkir` : ""}.`;
   if (bad(was) && !bad(row.level)) return `${where}: tıxac azalıb, ${row.level === "serbest" ? "hərəkət sərbəstdir" : "hərəkət hələ ləngdir"}.`;
   return null;
 }
@@ -209,7 +227,7 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
   // Dövrə bütöv gedir ya heç getmir: yarımçıq ölçü rayon balını və «açıldı» xəbərlərini korlayardı.
   if (used + ROUTES.length > DAILY_CAP) { log(`  ! gündəlik hədd: bu gün ${used} sorğu, dövrə buraxıldı`); return { capped: true, day, used }; }
   const old = new Map((prev.streets || []).map(r => [r.id, r])), seen = new Set(prev.incIds || []);
-  const rows = [], events = [], routes = [], errors = [];
+  const rows = [], events = [], routes = [], errors = [], regionRows = [], edges = new Map();
   used += ROUTES.length;
   const got = await pool(ROUTES, PARALLEL, async base => {
     const route = directed(base, now);
@@ -217,10 +235,13 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
   });
   for (const { route, r, err } of got) { // marşrut sırası ilə: nəticə paralel gəlsə də eyni çıxır
     if (err) { errors.push(route.id + ": " + err); continue; }
-    routes.push({ id: route.id, name: route.name, rayon: route.rayon, dir: route.dir, min: Math.round(r.duration / 60), typ: Math.round((r.duration_typical ?? r.duration) / 60), km: km(r.distance), ...loadOf(r) });
+    if (!edges.has(route.rayon)) edges.set(route.rayon, new Set());
+    regionRows.push({ rayon: route.rayon, ...loadOf(r, edges.get(route.rayon)) });
+    const load = loadOf(r);
+    routes.push({ id: route.id, name: route.name, rayon: route.rayon, dir: route.dir, min: Math.round(r.duration / 60), typ: Math.round((r.duration_typical ?? r.duration) / 60), km: km(r.distance), jamM: load.known > 0 ? Math.round(load.jam) : null });
     for (const st of streets(r)) { // eyni küçə iki marşrutda: pis vəziyyət qalır
       const row = streetRow(st, route.dir, now), i = row ? rows.findIndex(x => x.id === row.id) : -1;
-      if (!row || i >= 0 && RANK[rows[i].level] >= RANK[row.level]) continue;
+      if (!row || i >= 0 && worstFirst(rows[i], row) <= 0) continue;
       if (i >= 0) rows.splice(i, 1);
       rows.push(row);
     }
@@ -237,17 +258,26 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
   for (const e of events) log(`  + ${bakuClock(e.t)} ${e.text}`);
   if (errors.length) log("  ! " + errors.join("; "));
   const measured = rows.filter(r => r.at === now);
+  // Rayonun yollarında tıxac və ləng hərəkət ayrı ölçülərdir. Məsafə
+  // metrlə verilir. Köhnə arxiv və bülletenlər üçün rayons dəyişmir.
+  const loads = rayonLoads(regionRows);
+  const districts = Object.fromEntries(loads.map(([name, z]) => [name, {
+    jam: Math.round(z.jam), mod: Math.round(z.mod), known: Math.round(z.known)
+  }]));
   return { updatedAt: new Date(now).toISOString(), source: "Mapbox", day, used,
-    routes: routes.map(({ jam, mod, known, ...r }) => r), rayons: rayonScores(routes),
+    routes, rayons: rayonScores(regionRows, loads), districts,
+    watchMetres: Object.fromEntries(WATCH.map(name => [name, worst(measured, name)?.jamM ?? null])),
     counted: new Set(measured.map(r => r.name)).size, jammed: new Set(measured.filter(r => bad(r.level)).map(r => r.name)).size,
-    streets: rows.filter(r => r.level !== "serbest").sort((a, b) => RANK[b.level] - RANK[a.level] || parseFloat(b.jamKm.replace(",", ".")) - parseFloat(a.jamKm.replace(",", "."))),
-    watch: watchOf(rows), events: all, incIds: [...seen].slice(-300), errors: errors.length };
+    streets: rows.filter(r => r.level !== "serbest" || r.jamM > 0).sort(worstFirst),
+    watch: watchOf(measured), events: all, incIds: [...seen].slice(-300), errors: errors.length };
 }
 
 // Səkkiz yolun vəziyyəti: hər yol üçün ən pis istiqamət; bu dövrədə ölçülməyibsə «?».
+const worstFirst = (a,b) => RANK[b.level] - RANK[a.level] || b.jamM - a.jamM;
+const worst = (rows, name) => rows.filter(r => r.name === name).sort(worstFirst)[0];
 function watchOf(rows) {
   return WATCH.map(name => {
-    const mine = rows.filter(r => r.name === name).sort((a, b) => RANK[b.level] - RANK[a.level])[0];
+    const mine = worst(rows, name);
     return mine ? [name, mine.level, mine.jamKm] : [name, "?", "0,0"];
   });
 }

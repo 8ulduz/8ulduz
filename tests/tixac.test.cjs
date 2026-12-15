@@ -10,6 +10,23 @@ function route(parts, incidents = []) {
   for (const [name, list, extra] of parts) { steps.push(step(name, list.length + 1, extra)); for (const c of list) { cong.push(c); dist.push(300); } }
   return { code: "Ok", routes: [{ distance: dist.reduce((a, b) => a + b, 0), duration: 900, duration_typical: 600, legs: [{ steps, incidents, annotation: { congestion: cong, distance: dist } }] }] };
 }
+function withDistances(sample, distances, coordinates) {
+  const r = sample.routes[0];
+  r.legs[0].annotation.distance = distances;
+  r.distance = distances.reduce((sum, m) => sum + m, 0);
+  if (coordinates) r.geometry = {type: "LineString", coordinates};
+  return sample;
+}
+const pathOf = r => r.pts.map(p => p.join(",")).join(";");
+function morningRun(samples, fallback) {
+  const now = Date.parse("2026-11-16T05:00:00Z"); // Bakı 09:00
+  const paths = new Map(T.ROUTES.map(r => [pathOf(T.directed(r, now)), r.id]));
+  const fetchFn = async u => {
+    const id = paths.get(new URL(u).pathname.split("/").pop());
+    return {ok: true, json: async () => samples[id] || fallback};
+  };
+  return T.run({ token: "pk.x", prev: {}, now, fetchFn, log() {} });
+}
 
 test("tixac: segments are summed per street and graded by the share of heavy and severe traffic", () => {
   const r = route([["Heydər Əliyev prospekti", ["heavy", "heavy", "severe", "low"]], ["Babək prospekti", ["low", "low", "moderate", "low"]], ["Dalan", ["severe"]]]).routes[0];
@@ -19,6 +36,67 @@ test("tixac: segments are summed per street and graded by the share of heavy and
   assert.equal(T.levelOf(by["Babək prospekti"]).id, "serbest");
   assert.equal(T.levelOf(by["Dalan"]), null, "600 m-dən qısa küçə xəbər vermir");
   assert.equal(T.levelOf({ m: 2000, known: 400, heavy: 2000, severe: 0, moderate: 0 }), null, "məlumatı az olan küçə xəbər vermir");
+});
+
+test("tixac: exact heavy and severe metres survive the street, route, district and eight-road summaries", async () => {
+  const [a, b, clear, unknown] = T.WATCH;
+  const sample = withDistances(route([[a, ["heavy", "severe"]], [b, ["heavy", "moderate"]], [clear, ["low"]], [unknown, ["unknown"]]]),
+    [617, 617, 912, 530, 895, 700]);
+  const unmeasured = route([[unknown, ["unknown", "unknown"]]]);
+  const d = await morningRun({simal: unmeasured}, sample);
+  assert.deepEqual(Object.fromEntries(d.streets.map(s => [s.name, s.jamM])), { [a]: 1234, [b]: 912 });
+  assert.ok(d.events.some(e => e.text.includes("1,234 km")) && d.events.some(e => e.text.includes("912 m")), "dəyişikliklərdə də eyni ölçülər verilir");
+  assert.deepEqual(Object.keys(d.watchMetres).sort(), [...T.WATCH].sort());
+  assert.deepEqual(T.WATCH.map(name => d.watchMetres[name]), [1234, 912, 0, null, null, null, null, null],
+    "sərbəst yol 0, məlumatı olmayan yol null");
+  assert.equal(d.routes.find(r => r.id === "simal").jamM, null);
+  const center = d.routes.filter(r => r.rayon === "Nəsimi");
+  assert.ok(center.length > 1 && center.every(r => r.jamM === 2146 && r.min === 15 && r.typ === 10));
+  assert.deepEqual(d.districts["Nəsimi"], {jam: center.length * 2146, mod: center.length * 530, known: center.length * 3571},
+    "rayon məsafələri yuvarlaq kilometrlərdən deyil, ölçülmüş metrlərdən yığılır");
+});
+
+test("tixac: a short jam below 50 m is not rounded down to clear traffic", async () => {
+  const name = T.WATCH[0];
+  const sample = withDistances(route([[name, ["heavy", "low"]]]), [28, 1200]);
+  const d = await morningRun({}, sample);
+  assert.equal(d.streets.find(s => s.name === name).jamM, 28);
+  assert.equal(d.watchMetres[name], 28);
+  assert.equal(d.routes[0].jamM, 28);
+});
+
+test("tixac: overlapping directed segments count once per district, while reverse travel remains distinct", async () => {
+  const [a, b, c] = [[49.84, 40.38], [49.85, 40.38], [49.86, 40.38]];
+  const forward = withDistances(route([["Küçə", ["heavy", "moderate"]]]), [1234, 1000], [a, b, c]);
+  const reverse = withDistances(route([["Küçə", ["moderate", "heavy"]]]), [1000, 1234], [c, b, a]);
+  const d = await morningRun({merkez: forward, fuzuli: forward, azadliq: reverse, qaradag: forward},
+    route([["Dalan", ["unknown"]]]));
+  assert.deepEqual(d.districts["Nəsimi"], {jam: 2468, mod: 2000, known: 4468});
+  assert.deepEqual(d.districts["Qaradağ"], {jam: 1234, mod: 1000, known: 2234});
+  assert.equal(d.routes.filter(r => r.jamM === 1234).length, 4, "rayon filtri fərdi marşrutları dəyişmir");
+});
+
+test("tixac: identical street names select the worst level, then the longest unrounded jam", async () => {
+  const name = T.WATCH[0];
+  const street = (jam, free) => withDistances(route([[name, ["heavy", "low"]]]), [jam, free]);
+  const d = await morningRun({simal: street(900, 700), qerb: street(912, 700), aeroport: street(1500, 2200)},
+    route([["Dalan", ["unknown"]]]));
+  assert.deepEqual(d.streets.map(s => [s.name, s.level, s.jamM]), [[name, "sixtixac", 912]]);
+  assert.equal(d.watchMetres[name], 912);
+});
+
+test("tixac: Ağ şəhər runs east to west in the morning and a 1,828 km detour cannot distort valid routes", async () => {
+  const now = Date.parse("2026-11-16T05:00:00Z"), base = T.ROUTES.find(r => r.id === "agseher");
+  const morning = T.directed(base, now), afternoon = T.directed(base, now + 8 * 3600e3);
+  assert.ok(morning.pts[0][0] > morning.pts.at(-1)[0], "səhər şərqdən qərbə, mərkəzə doğru");
+  assert.deepEqual(afternoon.pts, [...morning.pts].reverse());
+  const far = route([["Bərə yolu", ["heavy", "severe"]]]), good = route([[T.WATCH[0], ["low", "low"]]]);
+  far.routes[0].distance = 1828000;
+  const d = await morningRun({agseher: far}, good);
+  assert.equal(d.errors, 1);
+  assert.equal(d.routes.length, T.ROUTES.length - 1);
+  assert.ok(d.routes.every(r => r.id !== "agseher" && r.jamM === 0));
+  assert.equal(d.streets.length, 0);
 });
 
 test("tixac: news only when a street changes — jam starts, gets worse, clears; never on every cycle", () => {
@@ -33,7 +111,7 @@ test("tixac: news only when a street changes — jam starts, gets worse, clears;
 
 test("tixac: a run makes one request per route (35 routes, all districts), keeps the token out of logs, respects the daily cap and keeps 12 hours of news", async () => {
   const urls = [], logs = [], token = "pk.SIRRITOKEN123";
-  const jam = route([["Ziya Bünyadov prospekti", ["heavy", "heavy", "heavy", "low"]]], [{ id: "i1", type: "accident", affected_road_names: ["Ziya Bünyadov prospekti"], impact: "major" }]);
+  const jam = route([["Ziya Bünyadov prospekti", ["heavy", "heavy", "heavy", "moderate"]]], [{ id: "i1", type: "accident", affected_road_names: ["Ziya Bünyadov prospekti"], impact: "major" }]);
   const fetchFn = async url => { urls.push(url); return { ok: true, json: async () => jam }; };
   const now = Date.parse("2026-11-16T05:00:00Z"); // Bakı 09:00, şəhərə doğru
   const d = await T.run({ token, prev: { events: [{ t: now - 13 * 3600e3, text: "köhnə" }, { t: now - 3600e3, text: "təzə" }] }, now, fetchFn, log: s => logs.push(s) });
@@ -43,6 +121,11 @@ test("tixac: a run makes one request per route (35 routes, all districts), keeps
   assert.deepEqual(d.streets.map(s => s.level), ["sixtixac"], "eyni küçə 35 marşrutda: bir sətir");
   assert.equal(d.counted, 1); assert.equal(d.jammed, 1);
   assert.equal(d.rayons.length, 11, "bir marşrutlu Qaradağ (1,2 km məlumat) bal almır"); assert.ok(d.rayons.every(z => z[1] === 10));
+  assert.deepEqual(Object.keys(d.districts).sort(), d.rayons.map(([name]) => name).sort(), "yalnız ən azı 2 km ölçülmüş rayonların məsafələri verilir");
+  for (const [name] of d.rayons) {
+    const n = T.ROUTES.filter(r => r.rayon === name).length;
+    assert.deepEqual(d.districts[name], { jam: n * 900, mod: n * 300, known: n * 1200 }, name);
+  }
   assert.deepEqual(Array.from(d.watch[2]), ["Ziya Bünyadov prospekti", "sixtixac", "0,9"], "səkkiz yoldan biri"); assert.equal(d.watch.length, 8); assert.equal(d.watch[0][1], "?", "ölçülməyən yol «?»");
   const h = T.history([{ t: now - 31 * 3600e3 }, { t: now - 3600e3, r: [] }], d, now);
   assert.equal(h.length, 2, "30 saatdan köhnə nüsxə düşür"); assert.deepEqual(h[1].w, d.watch); assert.deepEqual(h[1].i, ["Qəza: Ziya Bünyadov prospekti. Təsiri böyükdür."]); assert.deepEqual(h[1].r[0], ["simal", 15, 10]);
@@ -66,6 +149,9 @@ test("tixac: a run makes one request per route (35 routes, all districts), keeps
   const err = await T.run({ token, prev: d, now: now + 900e3, fetchFn: failing, log: s => errLogs.push(s) });
   assert.ok(!errLogs.join("\n").includes(token) && errLogs.join("\n").includes("HTTP 401"));
   assert.deepEqual(err.streets.map(s => s.level), ["sixtixac"]); assert.equal(err.events.length, d.events.length);
+  assert.ok(err.watch.length === 8 && err.watch.every(([, level]) => level === "?"), "köhnə ölçü səkkiz əsas yolda cari vəziyyət kimi verilmir");
+  assert.deepEqual(T.WATCH.map(name => err.watchMetres[name]), Array(8).fill(null), "əvvəlki tıxacın uzunluğu saxlanmış sətirdən götürülmür");
+  assert.deepEqual(Object.keys(err.districts), [], "uğursuz ölçüdə rayonların əvvəlki məsafələri təzə sayılmır");
 });
 
 test("tixac: the workflow only writes the «tixac» branch, the token is only in the measuring steps, the budget fits the free plan", () => {
@@ -79,17 +165,13 @@ test("tixac: the workflow only writes the «tixac» branch, the token is only in
   assert.ok(y.includes("[ -f out/tixac.json ] || {") && y.includes("git add tixac.json tarix.json hafta.json"), "hədd günü heç nə yazılmır");
 });
 
-test("tixac: the Tıxac page shows the measurement only when it is fresh, with escaped street names", () => {
+// Təzəlik, qaçırılmış mətnlər və rayon adları render olunan səhifədə yoxlanır (tixac-geri.test.cjs).
+test("tixac: the site's data source and page title remain intact after removing the map", () => {
   const mod = fs.readFileSync(path.join(root, "assets/tixac-sehife.js"), "utf8"); // Tıxac səhifəsi tənbəl modulda (2026-11-19)
   const src = fs.readFileSync(path.join(root, "assets/app.js"), "utf8") + mod;
   assert.ok(src.includes('const TIX_URL = "https://raw.githubusercontent.com/8ulduz/8ulduz/tixac/tixac.json";'));
-  assert.ok(src.includes("if (!d || !(Date.now() - at < 3 * 3600e3)) return \"\";"), "köhnə ölçü göstərilmir");
-  assert.ok(src.includes("<b>${esc(s.name)}</b>") && src.includes("${esc(e.text)}"), "küçə adı və xəbər mətn kimi");
-  assert.ok(src.includes("Mənbə: Mapbox tıxac məlumatı"), "mənbə göstərilir");
-  const tix = mod.slice(mod.indexOf("function trafficView"), mod.indexOf("function officialRoad"));
-  assert.ok(tix.length > 500 && !/vtomatik/.test(tix) && !/vtomatik/.test(src.slice(src.indexOf("const TIX_URL"), src.indexOf("const TIX_URL") + 4000)), "sahib 2026-11-14: «avtomatik» sözü yoxdur");
   assert.ok(src.includes("<h1>Tıxac-İndi</h1>") && src.includes("name = \"Tıxac-İndi\""), "başlıq «Tıxac-İndi»");
-  assert.ok(src.includes("<h3>Rayonlar üzrə tıxac balı</h3>") && src.includes("<b>${esc(n)}</b> — ${b | 0}/10"), "rayon balı: ad mətn kimi, bal rəqəm kimi");
+  assert.doesNotMatch(mod, /<iframe\b|waze\.com|yandex\.com|tix-(?:map|tpl|ph)|loadMap\(/i, "xəritə dərhal və ya sonra yüklənmir");
   assert.ok(!src.includes("Bakıda tıxaclı küçə"), "sahib 2026-11-16: «Bakıda tıxaclı küçə: N (ölçülən M küçədən)» sətri silinib");
 });
 
