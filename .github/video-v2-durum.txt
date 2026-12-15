@@ -1,16 +1,3 @@
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 7 namizəd (başqa 7): ig-18063197951803507 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 45dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 95dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 152dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 161dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1404 ms — gələn 47, blok 2, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 14, ig 13/15 hesab, video 19 (publika.az_ 400 110 Invalid user id), ig ünvansız 10, x 26 (isti 13), 4 dəq 0, rss 215
-v2 fetch: 47 namizəd (sahib 0, x 26, tg 14, ig 19, rss 215)
-v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
 v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +25,16 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1243 ms — gələn 47, blok 2, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
 v2 fetch: tg 42/42 kanal, video 14, ig 13/15 hesab, video 19 (publika.az_ 400 110 Invalid user id), ig ünvansız 10, x 26 (isti 13), 4 dəq 0, rss 215
+v2 fetch: 47 namizəd (sahib 0, x 26, tg 14, ig 19, rss 215)
+v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132611689598042429 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18125184535982328 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18232009732329320 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132593106730016872 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda insan həyatına son qoyan ağır zorakılıq və hücum səhnəsi əks olunub.)
+v2 skip: ig-18380191720214009 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106992446054997 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-fanat_az/32131 — köhnə xəbər: ilk dərc 1767 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 7 namizəd (başqa 7): ig-18063197951803507 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18125184535982328 75dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18232009732329320 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18380191720214009 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106992446054997 162dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
