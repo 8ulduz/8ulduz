@@ -78,15 +78,18 @@ for (const status of [200,503]) test("rezerv zamanı digər videonun qəbzləri 
 
 test("eyni anda iki rezervdən yalnız biri sonuncu yeri götürür", async () => {
   const j = jurnal(() => 200), state = H.bos(), now = Date.now();
-  for (let i=0;i<29;i++) {
-    const nets = ["facebook"];
-    if (i<5) nets.push("youtube","tiktok","telegram");
+  // Facebook-da saatın 4-cü və son 24 saatın 30-cu Reels yeri boşdur.
+  for (let i=0;i<26;i++) H.qeydPost(state,{id:"kohne-"+i,sahib:true},now-7200e3,["facebook"]);
+  for (let i=0;i<5;i++) {
+    const nets = ["youtube","tiktok","telegram"];
+    if (i<3) nets.push("facebook");
     if (i<4) nets.push("instagram");
     H.qeydPost(state,{id:"evvel-"+i,sahib:true},now,nets);
   }
   const netice = await Promise.all([x,diger].map(video=>H.rezerv(state,video,{env,fetch:j.f,now})));
   assert.equal(netice.filter(r=>r.ok).length,1);
   assert.equal(j.say(),1);
-  assert.equal(j.oxu().posted.length,30);
-  assert.equal(state.posted.length,30);
+  assert.equal(j.oxu().posted.filter(p=>p.nets.includes("facebook")||p.hedefler?.includes("facebook")).length,30);
+  assert.deepEqual(netice.find(r=>r.ok).yalniz,["facebook"]);
+  assert.equal(state.posted.length,32);
 });

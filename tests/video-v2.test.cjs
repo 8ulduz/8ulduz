@@ -63,9 +63,11 @@ test("Facebook sayğacı saat başında sıfırlanmır, Instagram son 60 dəqiq�
   const state = H.bos(), R = require("../.github/scripts/v2/ritm.cjs");
   for (let i=0;i<10;i++) H.qeydPost(state,{id:"n"+i,nov:"tg",_az:i<6},NOW-3600000,["facebook"]);
   const secim = R.plan(state,NOW,{});
-  assert.equal(secim.hesablar.facebook.say,10);
+  assert.equal(secim.hesablar.facebook.say,0);
+  assert.equal(secim.hesablar.facebook.reels,10);
   assert.equal(secim.hesablar.instagram.say,0);
-  assert.ok(secim.az.includes("facebook") && secim.diger.includes("facebook"));
+  assert.ok(secim.az.includes("facebook") && !secim.diger.includes("facebook"));
+  assert.ok(R.plan(state,NOW+8*60e3,{}).diger.includes("facebook"));
   assert.ok(secim.sahib.includes("instagram"));
 });
 
