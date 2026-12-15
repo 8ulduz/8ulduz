@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1797351363,
+ "yenilendi": 1797353395,
  "qv": 2,
  "bloklar": [
   {
@@ -904,6 +904,36 @@
     "https://www.facebook.com/reel/2166084910690858/"
    ],
    "t": 1797313826
+  },
+  {
+   "acar": "iz:facebook:1192283756591692:2189335488323224",
+   "tip": "iz",
+   "bitir": 1797439642,
+   "iz": {
+    "ad": [
+     "trump",
+     "donal"
+    ],
+    "b": [
+     "trump"
+    ],
+    "z": [
+     [
+      "donal",
+      "trump"
+     ],
+     [
+      "donal",
+      "trump"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 1267 dəqiqə arayla (ortaq adlar: trump, donal); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1192283756591692/",
+    "https://www.facebook.com/reel/2189335488323224/"
+   ],
+   "t": 1797353395
   }
  ],
  "gorulen": {
@@ -959,6 +989,7 @@
   "tezlik:youtube:SKrqxvcoJUI": 1797350491,
   "tezlik:facebook:1709483827633232": 1797351087,
   "tezlik:youtube:tH1tkkI4MTk": 1797351363,
-  "tezlik:facebook:2355431381913633": 1797351363
+  "tezlik:facebook:2355431381913633": 1797351363,
+  "iz:facebook:1192283756591692:2189335488323224": 1797353395
  }
 }
