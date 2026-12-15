@@ -1,15 +1,3 @@
-v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: xəbər 6/6, digər 3/4
-v2 az: 8 namizəd (başqa 8): ig-18108052073034145 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 55dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 55dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 60dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 125dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 135dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3645 ms — gələn 91, blok 1, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 31, ig 13/15 hesab, video 16 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 14, x 53 (isti 13), 4 dəq 0, rss 780
-v2 fetch: 91 namizəd (sahib 1, x 53, tg 31, ig 16, rss 780)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18086497094347675 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106786559186801 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +26,15 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2492 ms — gələn 91, blok 1, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 31, ig 13/15 hesab, video 16 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 14, x 53 (isti 13), 4 dəq 0, rss 778
+v2 fetch: 91 namizəd (sahib 1, x 53, tg 31, ig 16, rss 778)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18086497094347675 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18106786559186801 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: xəbər 6/6, digər 3/4
+v2 az: 8 namizəd (başqa 8): ig-18108052073034145 13dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 55dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 60dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 125dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 135dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
