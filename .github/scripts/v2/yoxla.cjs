@@ -67,7 +67,12 @@ function sahe(e) {
   const b = e?.qutu ?? e;
   return qutu(b) ? b : null;
 }
-const kesisir = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+// Məsələn, 100/1000 + 200/1000 sərhədi 300/1000-dən çox görünə bilər.
+// Təkcə toplama xətasını çıx. Bir mindəbirlik kəsişmə də bloklanır.
+function kesisir(a,b) {
+  const en = i => Math.min(a[i]+a[i+2],b[i]+b[i+2]) - Math.max(a[i],b[i]);
+  return en(0) > 4*Number.EPSILON && en(1) > 4*Number.EPSILON;
+}
 const MENBE = new Set(["loqo", "su_nisani", "kanal_adi", "zolaq", "basliq"]);
 function tehlukesizlikOxu(j) {
   if (!j || typeof j !== "object") return { ok: false, sebeb: "cavab oxunmadı" };
@@ -87,7 +92,8 @@ function tehlukesizlikOxu(j) {
     // Köhnə cavabda qutunun növü məlum deyil. Yazı kimi qoru.
     if (!MENBE.has(e.tip)) { yazilar.push(b); continue; }
     if (b[2] * b[3] > 0.5) { ortukXeta = "mənbə örtüyü kadrın çoxunu tutur"; continue; }
-    menbe.push(b);
+    // Müxtəlif kadrlarda eyni nişan təkrarlanırsa onu bir dəfə ört.
+    if (!menbe.some(q => q.every((v,i) => v === b[i]))) menbe.push(b);
   }
   // Altyazını silmək və ya üst-üstə düşən nişanı montajda saxlamaq olmaz.
   const ortuk = menbe.filter(b => !yazilar.some(a => kesisir(a, b)));
@@ -177,13 +183,27 @@ function kadrXetasi(e) {
 const SON_SXEM = { type:"OBJECT", required:["yad","blok"], properties:{
   yad:{type:"BOOLEAN"}, blok:{type:"BOOLEAN"}, sebeb:{type:"STRING"}
 }};
+// İlk sorğuda iki növ sahənin eyni sərhəd formatında gəlməsini istə.
+// Ölçü, sıra və qorunan yazılarla kəsişmə yerli yoxlamadan da keçir.
+const serhed = {type:"ARRAY",minItems:"4",maxItems:"4",items:{type:"INTEGER",minimum:0,maximum:1000}};
+const metn = {type:"STRING"}, secim = {type:"BOOLEAN"};
+const KADR_SXEM = {type:"OBJECT",required:["red","basliq","azXeber","coxMuhum","yeniFakt",
+  "hava","kino","goruntu","ortuk","yazilar"],properties:{
+  red:metn,sebeb:metn,tesvir:metn,basliq:metn,azXeber:secim,coxMuhum:secim,yeniFakt:secim,
+  hava:secim,kino:secim,film:metn,goruntu:{type:"STRING",enum:["video","kart"]},
+  ortuk:{type:"ARRAY",items:{type:"OBJECT",required:["tip","box_2d"],properties:{
+    tip:{type:"STRING",enum:[...MENBE]},box_2d:serhed
+  }}},
+  yazilar:{type:"ARRAY",items:{type:"OBJECT",required:["box_2d"],properties:{box_2d:serhed}}}
+}};
 async function defaultGemini(parts, env, f, log) {
   const key = env.GEMINI_API_KEY;
   if (!key) return null;
   const VS = require("../video-ssenari.cjs");
   const prompt = parts.at(-1)?.text || "";
   return VS.gemini(parts, key, f, log, yoxlaMuhit(env), {
-    kadrSchema:prompt === ORTUK_YOXLA ? SON_SXEM : undefined,
+    kadrSchema:prompt === ORTUK_YOXLA ? SON_SXEM :
+      prompt.startsWith(PROMPT) && parts.some(p=>p.inline_data) ? KADR_SXEM : undefined,
     canliKadr:true, kes:true, natamam:raw => natamam(prompt,raw), kesQebul:raw => kesQebul(prompt,raw)
   });
 }

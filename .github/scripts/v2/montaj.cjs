@@ -32,6 +32,11 @@ function xetaKodu(s = "") {
   if (/yarımçıq|timeout|ETIMEDOUT/i.test(s)) return "vaxt";
   if (/limit|429/.test(s)) return "limit";
   if (/cavab vermədi|yoxlanmadı/.test(s)) return "xidmet";
+  if (/^qorunan yazının koordinatları/.test(s)) return "sahe_yazi";
+  if (/^mənbə örtüyünün koordinatları/.test(s)) return "sahe_menbe";
+  if (/^mənbə örtüyü qorunan yazı ilə kəsişir/.test(s)) return "sahe_kesisme";
+  if (/^mənbə örtüyü kadrın çoxunu/.test(s)) return "sahe_olcu";
+  if (/^mənbə örtüklərinin sayı/.test(s)) return "sahe_say";
   if (/koordinat|örtük|örtüyü|kəsişir/.test(s)) return "sahe";
   if (/loqosu və ya yazısı/.test(s)) return "menbe";
   if (/aşağı blok|sayt nişanı/.test(s)) return "blok";

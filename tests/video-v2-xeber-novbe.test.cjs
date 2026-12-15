@@ -92,3 +92,21 @@ test("kadr hökmü texniki xəta kimi təkrarlanmır",t=>{
     assert.equal(state.baxildi[x.id],now+300000);
   }
 });
+
+test("Mənbə sahəsinin beş fərqli xətası kadr mətni olmadan ayrılır", t=>{
+  const {poll,jobs,state} = sinaq(t);
+  const q = {tip:"loqo",box_2d:[25,50,175,260]};
+  const hall = [
+    [{yazilar:[{}]},"sahe_yazi"],
+    [{ortuk:[{}]},"sahe_menbe"],
+    [{ortuk:[q],yazilar:[q]},"sahe_kesisme"],
+    [{ortuk:[{...q,box_2d:[0,0,900,900]}]},"sahe_olcu"],
+    [{ortuk:Array.from({length:13},(_,i)=>({...q,box_2d:[i,10,i+2,100]}))},"sahe_say"]
+  ];
+  for(const [i,[j,kod]] of hall.entries()){
+    poll([{...yerli,id:"sahe"+i}]);
+    jobs[i].xeta(require("../.github/scripts/v2/yoxla.cjs").tehlukesizlikOxu(j).ortukXeta);
+    poll([]);
+    assert.equal(state.montaj.xeber.xeta,kod);
+  }
+});
