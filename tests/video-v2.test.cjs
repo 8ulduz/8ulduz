@@ -59,17 +59,13 @@ test("təkrar: 45 dəqiqədə eyni başlıq və həmişə eyni hash", () => {
   assert.equal(Q.tekrar(xeber({ id: "d", title: "Gəncədə yeni park açıldı bu gün", text: "Gəncədə yeni park açıldı bu gün" }), state, NOW + 50 * 60e3), "");
 });
 
-test("həcm: gündə 10, təcili və sahib ara gözləməyə sıxışmır, gecə yalnız onlar", () => {
-  const state = H.bos();
-  assert.equal(Q.hecm(state, NOW, { tecili: true }), "");
-  H.qeydPost(state, { id: "p", title: "bir başlıq kifayət etmir burada", nov: "x" }, NOW - 10 * 60e3, ["fb"]);
-  assert.match(Q.hecm(state, NOW, {}), /pay yayılır/);
-  assert.equal(Q.hecm(state, NOW, { tecili: true }), "");
-  assert.equal(Q.hecm(state, NOW, { sahib: true }), "");
-  for (let i = 0; i < 9; i++) H.qeydPost(state, { id: "n" + i, title: "başqa hadisə nömrə " + i + " burada", nov: "x" }, NOW - 3600e3 * (i + 1), ["fb"]);
-  assert.match(Q.hecm(state, NOW, { tecili: true }), /gündəlik hədd/);
-  assert.match(Q.hecm(H.bos(), Date.parse("2026-12-14T22:00:00Z"), {}), /gecə/);
-  assert.equal(Q.hecm(H.bos(), Date.parse("2026-12-14T22:00:00Z"), { tecili: true }), "");
+test("həcm hər hesabda son 60 dəqiqəyə görədir, günün ilk 10 videosu növbəti saatı bağlamır", () => {
+  const state = H.bos(), R = require("../.github/scripts/v2/ritm.cjs");
+  for (let i=0;i<10;i++) H.qeydPost(state,{id:"n"+i,nov:"tg",_az:i<6},NOW-3600000,["facebook"]);
+  const secim = R.plan(state,NOW,{});
+  assert.equal(secim.hesablar.facebook.say,0);
+  assert.ok(secim.az.includes("facebook") && secim.diger.includes("facebook"));
+  assert.ok(secim.sahib.includes("instagram"));
 });
 
 test("kino: gündə 2, 6 saat ara, başlıq yalnız film adıdır, 59 saniyə", () => {
@@ -168,6 +164,7 @@ function boruOrtaq(dir, ust = {}) {
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true, bayt: 1000 }; },
     probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
     kadrlar: () => [mp4],
+    sonYoxla: ust.sonYoxla || (async () => ""),
     render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
     hash: () => ust.hash || "hash-1",
     yaz: () => ({ audio: true, dil: "az", dil_p: 0.9, soz: 2, metn: "", hisseler: [] }),
@@ -177,7 +174,7 @@ function boruOrtaq(dir, ust = {}) {
       return ust.yox || { uygun: true, eded: false, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", altyazi: [] };
     },
     onizle: async p => { onizle.push(p.meta.title); return { ok: true }; },
-    paylas: async () => { posts.push("canli"); return [{ net: "facebook" }]; },
+    paylas: ust.paylas || (async () => { posts.push("canli"); return [{ net: "facebook" }]; }),
     bildir: async (_e, m) => { bildir.push(m); return true; },
   });
   return { state, log, posts, onizle, bildir, sorguN, hesabat: hesabatP, mp4 };
@@ -327,6 +324,7 @@ test("paylaşmadan əvvəl id, hash və hadisə yazılır", async () => {
     siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
     probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
+    sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(16)); return { ok: true }; },
     hash: () => "hash-nico",
     sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] } : { uygun: true, eded: false, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", altyazi: [] },
@@ -358,6 +356,7 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
     siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
     probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
+    sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h",
     sorgu: async () => ({ red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
     paylas: async () => { posted++; return [{ net: "facebook" }]; },
@@ -372,6 +371,7 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
     siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
     probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
+    sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h2",
     sorgu: async () => ({ red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
     paylas: async () => { posted2++; return [{ net: "facebook" }]; },
@@ -692,6 +692,7 @@ test("kvota boşdursa da 4 dəqiqə həddi qüvvədədir və sahibin videosu ön
     siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
     probe: () => ({ duration: 4, audio: false, width: 1080, height: 1920 }), kadrlar: () => [mp4], hereket: () => false, hash: () => "hash-quba",
+    sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
     sorgu: async () => ({ red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
     paylas: async () => { posted.push("facebook"); return [{ net: "facebook", id: "1", link: "https://www.facebook.com/reel/1" }]; },
@@ -713,6 +714,7 @@ test("köhnə Quba xəbəri boş kvotada da keçmir", async () => {
     siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.writeFileSync(dest, "x"); return { ok: true }; },
     probe: () => ({ duration: 4, audio: false }), kadrlar: () => ["k"], hereket: () => false, hash: () => "h-quba-gec",
+    sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; },
     sorgu: async () => ({ red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
   });
@@ -817,6 +819,7 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true }; },
     probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
     kadrlar: () => [mp4], hash: () => "hash-sahib",
+    sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
     yaz: () => ({ audio: true, dil: "tr", soz: 4, hisseler: [{ b: 0, s: 1, m: "merhaba" }] }),
     sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", goruntu: "kart", tesvir: "card", basliq: "Just a card", kino: false, film: "", ortuk: [] } : { uygun: false, tesvir: "card", altyazi: [] },
@@ -836,4 +839,21 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
     endir: async () => { throw new Error("endirilməməlidir"); },
   });
   assert.ok(iki.skip.some(s => /artıq paylaşılıb/.test(s.sebeb)));
+});
+
+test("son kadr yoxlamasında yad yazı və ya naməlum cavab alınarsa paylaşılmır",async () => {
+  const Son=require("../.github/scripts/v2/son-kadr.cjs");
+  for (const cavab of [null, {yad:true}, {yad:"false"}, {yad:false}]) {
+    const sec = [];
+    const r = boruOrtaq(tmp(), {env:{VIDEO_V2_CANLI:"1",KINO_VIDEO:"0"},
+      sonYoxla:async(file,ctx)=>Son.yoxla(file,{...ctx,opts:{
+        kadrlar:f=>{assert.equal(path.basename(f),"video.mp4");return ["ilk","orta","son"];},
+        sorgu:async prompt=>{assert.equal(prompt,Y.ORTUK_YOXLA);return cavab;}
+      }}),
+      paylas:async(_,x,d)=>{sec.push(d.yalniz);return [{net:"facebook"}];}});
+    await r.hesabat;
+    assert.equal(sec.length,Number(cavab?.yad===false),r.log.join("\n"));
+    if(sec.length) assert.ok(sec[0].includes("facebook"));
+    else assert.equal(r.state.posted.length,0);
+  }
 });

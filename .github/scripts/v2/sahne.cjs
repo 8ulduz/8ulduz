@@ -5,7 +5,7 @@ const Q = require("./qayda.cjs");
 const fayl = dir => path.join(dir, "sahne", require("../video-menbe.cjs").FAYL);
 let is = null, hazir = null;
 function namized(state, now, dir, env, log) {
-  if (env.KINO_VIDEO !== "1" || Q.kinoYeri(state, now) || !Q.bolgu(state, now).tesdiqYer) return null;
+  if (env.KINO_VIDEO !== "1" || Q.kinoYeri(state, now) || !require("./ritm.cjs").plan(state,now,env).tesdiqYer) return null;
   const { min } = Q.baku(now);
   if (min < 9*60 || min >= 23*60) return null;
   if (hazir && fs.existsSync(fayl(dir))) {

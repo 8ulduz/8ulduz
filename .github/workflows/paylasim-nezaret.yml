@@ -1,7 +1,7 @@
 name: Paylaşım nəzarətçisi
 # Hesablara çıxan videoları platformanın özündən yoxlayır (koordinator, 2026-12-02; .github/scripts/paylasim-nezaret.cjs): son 24 saatın
-# Instagram, Facebook və YouTube videoları — hava gündə birdən çox, eyni hadisə 3 saatda, eyni başlıq, Türkiyə gündə ikidən çox, saatda beşdən
-# çox, eyni video (kadr izi). Pozuntu olanda video-dayan budağına blok yazır (sosial-video seçimdə və paylaşmadan əvvəl oxuyur), «[nəzarətçi]»
+# Instagram, Facebook və YouTube videoları — hava gündə birdən çox, eyni hadisə 3 saatda, eyni başlıq, Türkiyə gündə ikidən çox,
+# şəbəkənin saatlıq həddi, eyni video (kadr izi). Pozuntu olanda video-dayan budağına blok yazır, «[nəzarətçi]»
 # başlıqlı issue açır (sahibə e-poçt), Telegram-a yazmır. Post silmir. Gemini işlətmir.
 #
 # Nə vaxt işləyir: yeniləmə nəzarətçisi zənciri (watchdog.yml, ~5 dəqiqədən bir) bunu 15 dəqiqədən bir dispatch edir; sosial-video hər
@@ -21,6 +21,7 @@ on:
   pull_request:
     paths:
       - .github/scripts/paylasim-nezaret.cjs
+      - .github/scripts/v2/qayda.cjs
       - .github/scripts/video-xeta.cjs
       - .github/scripts/saglamliq.cjs
       - .github/scripts/video-blok.cjs

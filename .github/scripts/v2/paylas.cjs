@@ -14,15 +14,7 @@ function metaOf(x) {
     sahib: x.sahib ? 1 : 0, sahibBot: x.sahib ? 1 : 0,
   };
 }
-function hedefler(env, x) {
-  const adlar = [];
-  if (env.VIDEO_FACEBOOK !== "0") adlar.push("facebook");
-  if (env.INSTAGRAM !== "0" && env.VIDEO_INSTAGRAM !== "0") adlar.push("instagram");
-  adlar.push("youtube");
-  if (env.TIKTOK !== "0") adlar.push("tiktok");
-  if (x.sahib) adlar.push("telegram");
-  return adlar;
-}
+const { hedefler } = require("./ritm.cjs");
 const vaxtBitdi = x => Boolean(x.xeberSon && Date.now() >= x.xeberSon);
 async function fbIg(file, x, { env, fetch: f, log, qebz, yalniz, derc }) {
   const buf = fs.readFileSync(file), meta = metaOf(x), posted = [];

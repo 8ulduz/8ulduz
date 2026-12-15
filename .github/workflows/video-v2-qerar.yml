@@ -7,9 +7,8 @@ on:
         type: string
 permissions:
   contents: write
-concurrency:
-  group: video-v2-qerar
-  cancel-in-progress: false
+# Ortaq concurrency qrupu ardıcıl cavablardan əvvəlkini növbədən silir.
+# qerarYaz yalnız oxuduğu SHA üzərinə yazır, toqquşanda siyahını yeniləyir.
 jobs:
   yaz:
     if: github.ref == 'refs/heads/main' && github.actor == 'github-actions[bot]'

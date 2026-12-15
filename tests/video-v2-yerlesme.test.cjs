@@ -42,29 +42,52 @@ function montaj(t, yazilar, opts = {}) {
   assert.ok(r.args.includes("0:a:0?"));
   assert.match(ass, /saytına baxın/);
   assert.match(ass, /Bakıda yeni/);
-  const logo = Number(fc.match(/overlay=100:(\d+):format=auto/)[1]);
-  assert.ok(ass.includes(`pos(100,${logo+44})`));
+  const logo = Number(fc.match(/overlay=60:(\d+):format=auto/)[1]);
+  assert.equal(logo, 1392);
+  assert.match(ass, /pos\(60,1436\)/);
+  assert.match(ass, /m 20 1384 .* l 908 1614 908 1608/);
+  assert.match(ass, /\\move\(66,1611,908,1611,/);
+  const rows = ass.split("\n").filter(s => s.includes(",Head,"));
+  assert.ok(rows.length >= 1 && rows.length <= 2);
+  for (const row of rows) {
+    const y = Number(row.match(/\\pos\(60,(\d+)\)/)[1]);
+    assert.ok(y > 1436 && y < 1550);
+    assert.doesNotMatch(row,/\\move|\\fad|\\1c/);
+  }
   return { fc, ass, logo, args:r.args };
 }
 
-test("V2 üst yazıda başlıq yerində qalır, altda yazı varsa bütün 8ulduz bloku yuxarı çəkilir", t => {
+test("V2 mənbənin altyazısı ilə 8ulduz bloku toqquşanda yalnız kadrın yeri dəyişir", t => {
   const ilk = montaj(t, []);
-  assert.equal(montaj(t, [[.1,.21,.75,.05]]).logo, ilk.logo);
+  const ust = montaj(t, [[.1,.21,.75,.05]]);
+  assert.doesNotMatch(ust.fc,/pad=/);
+  assert.equal(ust.ass, ilk.ass);
   const r = montaj(t, [[.1,.75,.8,.1]]);
-  assert.ok(r.logo < ilk.logo);
-  assert.doesNotMatch(r.fc, /pad=|boxblur/);
-  const clips = Array.from(r.ass.matchAll(/\\clip\(0,(\d+),1080,(\d+)\)/g));
-  assert.ok(clips.length && clips.every(m => Number(m[2]) < 1440));
+  assert.equal(r.ass, ilk.ass);
+  assert.match(r.fc, /scale=\d+:1264:.*pad=1080:1920/);
+  assert.doesNotMatch(r.fc, /crop=|boxblur/);
 });
 
-test("V2 tərcümənin uzun sətirləri üçün başlıqda yer saxlanır", t => {
+test("V2 tərcümə sətirləri sabit blokdan yuxarı, kadrın öz altyazısından aşağıdır", t => {
   const r = montaj(t, [], { cues:[{ b:0, s:3, m:"Bu uzun cümlə bir neçə sətir tutur. ".repeat(5) }] });
   assert.match(r.fc, /subtitles=/);
-  assert.ok(r.logo < montaj(t, []).logo);
+  assert.equal(r.ass, montaj(t, []).ass);
   const birlikde = montaj(t, [[.1,.85,.8,.1]], { cues:[{ b:0, s:2, m:"Tərcümə" }] });
-  assert.match(birlikde.fc, /force_style=MarginV=312/);
-  const alt = birlikde.ass.match(/\\clip\(0,\d+,1080,(\d+)\)/);
-  assert.ok(alt && Number(alt[1]) < 1608 - 64);
+  assert.match(birlikde.fc, /force_style=MarginV=680/);
+  assert.match(birlikde.fc, /scale=\d+:1152:.*pad=1080:1920/);
+  assert.equal(birlikde.ass, r.ass);
+});
+
+test("V2 qısa və uzun başlıqlarda, şaquli, kvadrat və üfüqi videolarda eyni blok qalır", t => {
+  for (const [width,height] of [[1080,1920],[1080,1080],[1920,1080]]) {
+    for (const title of ["Bakıda yeni yol", "Bakıda yeni salınan böyük istirahət parkı şəhər sakinlərinin istifadəsinə verilib"]) {
+      const r = montaj(t, [], { width, height, title });
+      const rows = r.ass.split("\n").filter(s => s.includes(",Head,"));
+      assert.equal(rows.length, title.length > 20 ? 2 : 1);
+      assert.equal(rows.map(s => s.split("}").at(-1)).join(" "), title);
+      if (width >= height) assert.match(r.fc, /overlay=0:\d+/);
+    }
+  }
 });
 
 test("V2 boş yer qalmadıqda başlıq mənbəni örtmür və əlavə vaxt almır", t => {
