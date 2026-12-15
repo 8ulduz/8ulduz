@@ -71,7 +71,7 @@ function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
 
 // Mənbəni tapmaqla iş bitmir. Montajdan çıxan faylın özündə yoxla.
 // Keşdə əvvəlki versiyadan qalan təsdiqli montaj da bu yoxlamadan keçməlidir.
-async function yoxla(file, { env, log, f, opts }) {
+async function yoxla(file, { env, log, f, opts, menbe }) {
   try {
     const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"));
     if (kadrlar.length < 3) return "son kadrlar oxunmadı";
@@ -82,6 +82,14 @@ async function yoxla(file, { env, log, f, opts }) {
     if (cavab?.yad === false && cavab.blok === true) return "";
     if (cavab?.yad === true) return "mənbənin loqosu və ya yazısı montajda qalıb";
     if (cavab?.yad === false) return "8ulduz.az başlığı və aşağı blok təsdiqlənmədi";
+    // Xidmət cavabsız qalanda yalnız əvvəlcədən baxılmış, yad qrafikası
+    // olmayan konkret orijinal və altı yoxlanmış son kadr sübut ola bilər.
+    // Modelin mənfi və ya natamam hökmü bu yolla keçmir.
+    if (cavab == null && kadrlar.length === 6 && menbe) {
+      const emr = require("./sahib.cjs").faylEmri(menbe.sec,env);
+      if (emr?.saheler?.temiz === true && Array.isArray(emr.saheler.ortuk) && !emr.saheler.ortuk.length &&
+          emr.basliq && menbe.sec.title === emr.basliq && MD.hash(menbe.file) === emr.sha256) return "";
+    }
   } catch { /* cavab təsdiqlənmədi */ }
   return "mənbə örtüyü yoxlanmadı";
 }

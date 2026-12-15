@@ -13,6 +13,7 @@ function xetaKodu(s = "") {
   if (/yarımçıq|timeout|ETIMEDOUT/i.test(s)) return "vaxt";
   if (/limit|429/.test(s)) return "limit";
   if (/cavab vermədi|yoxlanmadı/.test(s)) return "xidmet";
+  if (/koordinat|örtük|örtüyü|kəsişir/.test(s)) return "sahe";
   if (/loqosu və ya yazısı/.test(s)) return "menbe";
   if (/aşağı blok|sayt nişanı/.test(s)) return "blok";
   if (/təkrar|eyni |artıq göndərilib/.test(s)) return "tekrar";
