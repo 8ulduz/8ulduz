@@ -1,40 +1,40 @@
-v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 444 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 247 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 153dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (təhlükəsizlik 2): 2132968614273704098 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2132930387143970976 155dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1190 ms — gələn 85, blok 4, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1249 ms — gələn 92, blok 5, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 7
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 17, ig 15/15 hesab, video 23, sorğu 0, ig ünvansız 4, x 55 (isti 13), 4 dəq 0, rss 317
-v2 fetch: 85 namizəd (sahib 4, x 55, tg 17, ig 23, rss 317)
+v2 fetch: tg 42/42 kanal, video 17, ig 15/15 hesab, video 23, sorğu 0, ig ünvansız 4, x 62 (isti 13), 4 dəq 1, rss 306
+v2 fetch: 92 namizəd (sahib 4, x 62, tg 17, ig 23, rss 306)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203646 — köhnə xəbər: ilk dərc 362 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: tg-oxuaze/203646 — köhnə xəbər: ilk dərc 364 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 444 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 247 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 445 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 249 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 153dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (təhlükəsizlik 2): 2132968614273704098 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2132930387143970976 155dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 754 ms — gələn 85, blok 4, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132944972307714527 — təsdiq müddəti bitdi
+v2 secim: 692 ms — gələn 92, blok 5, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama kohne cəhd 7
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 17, ig 15/15 hesab, video 23, sorğu 0, ig ünvansız 4, x 55 (isti 13), 4 dəq 0, rss 315
-v2 fetch: 85 namizəd (sahib 4, x 55, tg 17, ig 23, rss 315)
+v2 fetch: tg 42/42 kanal, video 17, ig 15/15 hesab, video 23, sorğu 0, ig ünvansız 4, x 62 (isti 13), 4 dəq 1, rss 306
+v2 fetch: 92 namizəd (sahib 4, x 62, tg 17, ig 23, rss 306)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203646 — köhnə xəbər: ilk dərc 362 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: tg-oxuaze/203646 — köhnə xəbər: ilk dərc 364 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 444 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 247 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 446 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 249 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 153dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (təhlükəsizlik 2): 2132968614273704098 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2132930387143970976 155dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2342 ms — gələn 92, blok 5, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 6
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
