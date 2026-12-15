@@ -1,40 +1,40 @@
-v2 fetch: tg 42/42 kanal, video 32, ig 15/15 hesab, video 37, sorğu 0, ig ünvansız 8, x 37 (isti 13), 4 dəq 3, rss 502
-v2 fetch: 68 namizəd (sahib 5, x 37, tg 32, ig 37, rss 502)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/54427 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 338 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 0/6 digər 0/4, instagram son 60 dəq 2/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54427 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 661 ms — gələn 68, blok 3, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 819 ms — gələn 71, blok 3, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 32, ig 15/15 hesab, video 37, sorğu 0, ig ünvansız 8, x 37 (isti 13), 4 dəq 2, rss 502
-v2 fetch: 68 namizəd (sahib 5, x 37, tg 32, ig 37, rss 502)
+v2 fetch: tg 42/42 kanal, video 33, ig 15/15 hesab, video 39, sorğu 0, ig ünvansız 8, x 38 (isti 13), 4 dəq 1, rss 486
+v2 fetch: 71 namizəd (sahib 5, x 38, tg 33, ig 39, rss 486)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54427 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 339 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 0/6 digər 0/4, instagram son 60 dəq 2/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54427 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54427 4dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 662 ms — gələn 68, blok 3, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 42/42, müddət 670 ms, yeni video yoxdur
+v2 secim: 2196 ms — gələn 71, blok 3, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 32, ig 15/15 hesab, video 37, sorğu 0, ig ünvansız 8, x 37 (isti 13), 4 dəq 1, rss 501
-v2 fetch: 68 namizəd (sahib 5, x 37, tg 32, ig 37, rss 501)
+v2 fetch: tg 42/42 kanal, video 33, ig 15/15 hesab, video 39, sorğu 0, ig ünvansız 8, x 38 (isti 13), 4 dəq 1, rss 486
+v2 fetch: 71 namizəd (sahib 5, x 38, tg 33, ig 39, rss 486)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54427 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 339 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 0/6 digər 0/4, instagram son 60 dəq 2/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54427 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54427 4dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 799 ms — gələn 68, blok 3, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-publika_az1/54426 — Paşinyan Trampla görüşdə sənədlərin fotosunu çəkdi — mesaj 2665
+v2 secim: 697 ms — gələn 71, blok 3, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30003 ms, cavab 42/42, müddət 668 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 33, ig 15/15 hesab, video 39, sorğu 1, ig ünvansız 8, x 38 (isti 13), 4 dəq 1, rss 486
+v2 fetch: 71 namizəd (sahib 5, x 38, tg 33, ig 39, rss 486)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-publika_az1/54427 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132898350156448122 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 0/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54427 4dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
