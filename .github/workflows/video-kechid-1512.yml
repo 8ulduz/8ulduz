@@ -1,0 +1,156 @@
+name: Video xidmətini yenilə və çatışmayan Instagram qəbzini yoxla
+on:
+  push:
+    branches: [codex/video-kechid-1512]
+permissions: {}
+jobs:
+  kecid:
+    if: github.repository == '8ulduz/8ulduz' && github.actor == '8ulduz' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    steps:
+      - name: Yalnız əvvəlki işi göndəriş olmayan vaxtda dayandır
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          repo='repos/8ulduz/8ulduz'
+          old='49566883958'
+          test "$(gh api "$repo/pulls/988" --jq '.merge_commit_sha')" = "363faf7462cb271819e144bec9c7bb7d98421d57"
+          test "$(gh api "$repo/pulls/988" --jq '.merged')" = true
+          test "$(gh api "$repo/actions/workflows/video-v2-demon.yml" --jq '.state')" = active
+          test "$(gh api "$repo/actions/runs/$old" --jq '.path + ":" + .head_branch + ":" + .status')" = '.github/workflows/video-v2-demon.yml:main:in_progress'
+          idle() {
+            gh api "$repo/contents/.github/video-v2-hal.json?ref=video-v2-durum" --jq .content | base64 -d | jq -e --arg id "$old" '(.kilid.run == $id) and (now-(.kilid.t/1000)<150) and ([.posted[]|select(.proses == true)] | length == 0)' >/dev/null
+          }
+          for i in {1..10}; do
+            if idle; then
+              sleep 13
+              if idle; then
+                echo 'ROLL no active upload, normal SIGINT requested'
+                gh api --method POST "$repo/actions/runs/$old/cancel" --silent
+                exit 0
+              fi
+            fi
+            sleep 6
+          done
+          exit 1
+  instagram:
+    if: github.repository == '8ulduz/8ulduz' && github.actor == '8ulduz' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency:
+      group: video-v2-demon
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 363faf7462cb271819e144bec9c7bb7d98421d57
+          persist-credentials: false
+      - name: FFmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg)
+      - name: İmzalı təsdiqin yalnız çatışmayan hesabı
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID || '1470250006171917' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          INSTAGRAM: ${{ vars.INSTAGRAM }}
+          VIDEO_INSTAGRAM: ${{ vars.VIDEO_INSTAGRAM }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          VIDEO_FACEBOOK: "0"
+          NEZARET_SEKIL: "0"
+          VIDEO_IG_URL: "0"
+          VIDEO_IG_WAIT_S: "75"
+          VIDEO_XEBER_CANLI: "1"
+        run: |
+          node - <<'NODE'
+          let step="start";
+          (async()=>{
+          const env=process.env, v=n=>require("./.github/scripts/v2/"+n+".cjs"), mod=n=>require("./.github/scripts/"+n+".cjs");
+          const H=v("hal"),T=v("tesdiq"),R=v("ritm"),M=mod("paylasim-nezaret"), S=v("son-kadr"), B=mod("video-blok");
+          const check=(x,s)=>{step=s;if(!x)throw Error();};
+          const id="tg-haqqin_azz/219990", fb="1442250690997734", t=1797348019;
+          const state=H.bos(), read=async()=>{
+            step="journal";
+            check(await H.uzaqAl(state,env,fetch),"journal");
+            const list=state.posted.filter(x=>x.id===id);
+            const p=list[0];
+            check(list.length===1 && p.t===t && p.pay==="diger" && !p.proses && p.hash==="bcaf68e6c02f04b2167b6421f89bdaeeacf3abfbf398bd9612e132bd7cdf8791" && p.nets.includes("youtube") && p.nets.includes("facebook") && !p.nets.includes("instagram") && !p.hedefler?.includes("instagram") && !p.cehdVaxt?.instagram,"receipt");
+            const q=(await T.qerarAl(env)).filter(q=>q.token===T.tokenOf(id)).at(-1);
+            check(q?.qerar==="tesdiq" && q.t===1797347973377 && Date.now()-q.t<1800000 && q.imza===v("duyme").imza(env.TELEGRAM_BOT_TOKEN,q),"approval");
+            const h=R.hesab(state,"instagram",Date.now());
+            check(h.redaksiya && h.tesdiq<4 && !state.posted.some(z=>z.proses),"quota");
+            check(state.kilid?.run==="49566883958" && await H.runBitib(env,fetch,state.kilid.run),"idle");
+            return p;
+          };
+          check(env.GITHUB_REPOSITORY==="8ulduz/8ulduz" && env.FB_PAGE_ID==="1470250006171917" && env.GITHUB_RUN_ATTEMPT==="1","repo");
+          const p=await read();
+          const x={id,title:p.title,nov:p.nov,tesdiqli:true,hash:p.hash,source:"haqqin azz",link:"https://t.me/haqqin_azz/219990",duration:22.613};
+          check(x.title==="Paşinyan: Ermənistan ilk dəfə qlobal layihələrdə təmsil olunur" && v("qayda").menaliBasliq(x.title),"title");
+          const ig=mod("sosial-video").networks(env).find(n=>n.name==="instagram");
+          check(ig && await ig.prepare(fetch,()=>{}),"account");
+          const a={token:ig.token,ig:ig.ig},log=()=>{};
+          async function clear(){
+            step="duplicates";
+            const posts=await M.instagram(env,fetch,t-3600,a);
+            check(!posts.some(z=>z.metn.includes("qlobal layihələrdə")) && posts.filter(z=>z.tip==="video"&&z.t>Date.now()/1000-3600).length<4,"duplicates");
+          }
+          await clear();
+          const src=(await M.facebook(env,fetch,t-70,a)).find(z=>z.id===fb && z.tip==="video" && Math.abs(z.t-t)<120 && z.metn.includes(x.title));
+          check(src,"source");
+          const url="https://graph.facebook.com/"+(env.FB_GRAPH_VERSION||"v27.0")+"/"+fb+"?fields=id,source,length&access_token="+encodeURIComponent(a.token);
+          const j=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(15000)}).then(r=>r.json());
+          check(j.id===fb && j.source && new URL(j.source).protocol==="https:" && new URL(j.source).hostname.endsWith(".fbcdn.net") && Math.abs(j.length-x.duration)<0.1,"cdn");
+          const f=await fetch(j.source,{redirect:"error",signal:AbortSignal.timeout(20000)});
+          check(f.ok,"download");
+          const buf=Buffer.from(await f.arrayBuffer()),file="approved.mp4",MD=v("media");
+          check(buf.length>50000 && buf.length<4e7,"size");
+          require("node:fs").writeFileSync(file,buf);
+          const info=MD.probe(file);
+          check(info?.audio && Math.abs(info.duration-x.duration)<0.3 && Math.abs(info.width/info.height-9/16)<0.02,"video");
+          const frames=MD.kadrlar(file,"frames");
+          check(frames.length===6 && S.bloklarVar(frames),"brand");
+          console.log("IGFIX verified",frames.length,"frames");
+          async function allowed(){
+           const block=await B.oxu(env,{log});
+           check(block && !B.blokSebebi(x,block) && !mod("video-eman").blokSebebi(x,{env,fayl:file}) && !mod("video-tekrar").silinibTekrar(x,mod("video-tekrar").silinibOxu(env),Date.now()),"blocked");
+          }
+          await allowed();
+          step="upload";
+          const r=await ig.post(v("paylas").metaOf(x),buf,fetch,log,async()=>{
+            await clear();await allowed();const fresh=await read();
+            (fresh.cehdVaxt ||= {}).instagram=Date.now();
+            check((await H.hazir(state,env,fetch,Date.now())).ok,"reservation");
+            step="publish";return "";
+          });
+          check(r?.ok && r.id && /^https:\/\/www.instagram.com\/(reel|p)\/[a-zA-Z0-9_-]+\/?$/.test(r.link||""),r?.skip?"skipped":"not-confirmed");
+          console.log("IGFIX published",r.link);
+          await H.qebz(state,x,env,fetch)("instagram");
+          const verified=H.bos();await H.uzaqAl(verified,env);
+          check(verified.posted.find(z=>z.id===id)?.nets.includes("instagram"),"persist");
+          console.log("IGFIX recorded");
+          })().catch(()=>{console.log("IGFIX stopped",step);process.exitCode=1;});
+          NODE
+  davam:
+    needs: [kecid, instagram]
+    if: always() && github.repository == '8ulduz/8ulduz' && github.actor == '8ulduz' && github.run_attempt == 1 && needs.kecid.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Vahid xidməti main üzərindən davam etdir
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --method POST repos/8ulduz/8ulduz/actions/workflows/video-v2-demon.yml/dispatches -f ref=main --silent
+          echo 'ROLL main dispatched'
