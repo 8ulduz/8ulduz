@@ -1,3 +1,6 @@
+v2 skip: ig-18000246932841060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17984047344138286 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18118229053871833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18610979218069524 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18506965357096613 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -7,16 +10,17 @@ v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-publika_az1/54406 — köhnə xəbər: ilk dərc 230 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-apa_az/132191 — köhnə xəbər: ilk dərc 242 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54406 — köhnə xəbər: ilk dərc 232 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132191 — köhnə xəbər: ilk dərc 244 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 5/4
-v2 az: 11 namizəd (başqa 11): ig-18000246932841060 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 51dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 102dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 106dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 178dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 11 namizəd (başqa 11): ig-18000246932841060 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 52dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 82dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 108dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 155dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 180dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5953 ms — gələn 66, blok 2, köhnə 13, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3110 ms — gələn 67, blok 2, köhnə 13, təkrar 1, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber cəhd 1
 v2 fetch: sahib növbəsi 45
-v2 fetch: tg 42/42 kanal, video 47, ig 11/15 hesab, video 30, sorğu 1, ig ünvansız 10, x 29 (isti 13), 4 dəq 0, rss 512
-v2 fetch: 66 namizəd (sahib 2, x 29, tg 47, ig 30, rss 512)
+v2 fetch: tg 42/42 kanal, video 48, ig 11/15 hesab, video 29, sorğu 0, ig ünvansız 9, x 29 (isti 13), 4 dəq 1, rss 516
+v2 fetch: 66 namizəd (sahib 2, x 29, tg 48, ig 29, rss 516)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18000246932841060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17984047344138286 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -30,11 +34,7 @@ v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-publika_az1/54406 — köhnə xəbər: ilk dərc 230 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-apa_az/132191 — köhnə xəbər: ilk dərc 242 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-publika_az1/54406 — köhnə xəbər: ilk dərc 232 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132191 — köhnə xəbər: ilk dərc 244 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 5/4
-v2 az: 11 namizəd (başqa 11): ig-18000246932841060 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 51dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 106dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 178dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4336 ms — gələn 66, blok 2, köhnə 13, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
+v2 az: 10 namizəd (başqa 10): ig-18000246932841060 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 52dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 82dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 108dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 156dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
