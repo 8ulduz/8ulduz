@@ -2,16 +2,15 @@ v2 skip: ig-18082571774772057 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18350544106254315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18119163119017795 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 8 namizəd (başqa 8): tg-modern_azz/96523 4dəq yükləməyə vaxt qalmayıb | ig-18036676769914773 32dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18005658402041166 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 95dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18082571774772057 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 168dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (keçdi 1, başqa 7): ig-18159671287606979 2dəq keçdi | ig-18036676769914773 35dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18005658402041166 89dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 98dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18082571774772057 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1924 ms — gələn 104, blok 2, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 94, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2453 ms — gələn 104, blok 2, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 94, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 48, ig 13/15 hesab, video 19 (publika.az_ 400 110 Invalid user id), ig ünvansız 14, x 50 (isti 13), 4 dəq 2, rss 878
-v2 fetch: 104 namizəd (sahib 1, x 50, tg 48, ig 19, rss 878)
+v2 fetch: tg 41/42 kanal, video 40, ig 13/15 hesab, video 20 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 14, x 49 (isti 13), 4 dəq 3, rss 878
+v2 fetch: 100 namizəd (sahib 1, x 49, tg 40, ig 20, rss 878)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-modern_azz/96523 — yükləməyə vaxt qalmayıb
 v2 skip: ig-18036676769914773 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 304 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 307 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18005658402041166 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18273065767307453 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18124342492957527 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -19,16 +18,15 @@ v2 skip: ig-18082571774772057 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18350544106254315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18119163119017795 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 8 namizəd (başqa 8): tg-modern_azz/96523 4dəq yükləməyə vaxt qalmayıb | ig-18036676769914773 33dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18005658402041166 87dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 95dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18082571774772057 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 168dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (keçdi 1, başqa 7): ig-18159671287606979 2dəq keçdi | ig-18036676769914773 36dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18005658402041166 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 98dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18082571774772057 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2304 ms — gələn 104, blok 2, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 93, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2367 ms — gələn 100, blok 2, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 90, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 48, ig 13/15 hesab, video 19 (publika.az_ 400 110 Invalid user id), ig ünvansız 14, x 50 (isti 13), 4 dəq 2, rss 878
-v2 fetch: 104 namizəd (sahib 1, x 50, tg 48, ig 19, rss 878)
+v2 fetch: tg 40/42 kanal, video 44, ig 13/15 hesab, video 20 (publika.az_ 400 110 Invalid user id), ig ünvansız 14, x 49 (isti 13), 4 dəq 3, rss 878
+v2 fetch: 103 namizəd (sahib 1, x 49, tg 44, ig 20, rss 878)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-modern_azz/96523 — yükləməyə vaxt qalmayıb
 v2 skip: ig-18036676769914773 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 304 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 307 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18005658402041166 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18273065767307453 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18124342492957527 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -36,5 +34,7 @@ v2 skip: ig-18082571774772057 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18350544106254315 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18119163119017795 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 8 namizəd (başqa 8): tg-modern_azz/96523 4dəq yükləməyə vaxt qalmayıb | ig-18036676769914773 33dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18005658402041166 87dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 95dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18082571774772057 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 168dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (keçdi 1, başqa 7): ig-18159671287606979 2dəq keçdi | ig-18036676769914773 36dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18005658402041166 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 98dəq texnologiya videosu sahibin qərarı ilə dayandırılıb | ig-18082571774772057 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18350544106254315 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18119163119017795 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2296 ms — gələn 103, blok 2, köhnə 7, təkrar 0, sahib 0, təcili 0, az 0, dünya 93, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: sahib növbəsi 43
