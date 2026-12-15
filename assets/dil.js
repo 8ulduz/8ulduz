@@ -34,7 +34,7 @@ export function makeTr(lang, code) {
     [/^(\d+(?:[,.]\d+)?) (k?m) boyunca hərəkət ləngdir$/, m => put(t.slow, distance(m[1], m[2]))],
     [/^(təxm[iİ]nən )?(\d+(?:[,.]\d+)?) (k?m) t[ıI]xac$/iu, m => put(t.jamLength, distance(m[2], m[3], m[1]))],
     [/^(\d+) m-dən az tıxac$/, m => put(t.jamLength, put(t.under, distance(m[1], "m")))],
-    [/^([^.]+)\. (\d+ m-dən az tıxac|\d+(?:[,.]\d+)? k?m boyunca hərəkət ləngdir)$/,
+    [/^([^.]+)\. (Tıxacın uzunluğu 0–50 m arasındadır|\d+ m-dən az tıxac|\d+(?:[,.]\d+)? k?m boyunca hərəkət ləngdir)$/,
       m => w[m[1]] ? w[m[1]] + ". " + tr(m[2]).replace(/^./, c => c.toUpperCase()) : null],
     [/^([^·]+) · ((?:şəhərdən çıxış|şəhərə doğru) · \d+ dəq gecikmə(?: · .+)?)$/, m => m[1] + " · " + tr(m[2])],
     [/^(\d+) dəq gecikmə$/, m => put(t.delay, m[1])],

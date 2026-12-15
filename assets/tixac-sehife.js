@@ -14,6 +14,8 @@ function jamText(m, old) {
   if (m === undefined && old != null && old !== "" && km(old) >= 0) return km(old) ? "Təxminən " + lengthText(Math.round(km(old))) + " tıxac" : "0–50 m";
   return "Tıxacın uzunluğu ölçülməyib";
 }
+// Marşrutun ümumi məsafəsi ilə tıxac vəziyyəti məlum olan məsafə fərqlənir.
+const coverage = m => Number.isInteger(m) && m > 0 ? `<small class="tx-coverage">Ölçülən hissə · ${lengthText(m)}</small>` : "";
 const badge = (level, m) => {
   const key = ORDER.includes(level) ? level : "unknown";
   return `<strong class="tx-level tx-${key}">${key === "serbest" && m > 0 ? "Əsasən sərbəst" : LEVEL[key] || "Ölçülməyib"}</strong>`;
@@ -42,14 +44,14 @@ function district(d, [name, score, jamKm], esc) {
     if (r?.rayon === name && r.name && delay(r) > delay(slow)) slow = r;
   }
   const example = slow ? `<small>${esc(slow.name)} · ${esc(slow.dir)} · ${delay(slow)} dəq gecikmə${Number.isFinite(slow.jamM) ? " · " + jamText(slow.jamM) : ""}</small>` : "";
-  return `<li><b>${esc(name)} rayonu</b><span>${lines.join(" ")}</span>${example}</li>`;
+  return `<li><b>${esc(name)} rayonu</b><span>${lines.join(" ")}</span>${fresh ? coverage(z.known) : ""}${example}</li>`;
 }
 
 function routeTimes(data, esc) {
   const routes = arr(data.routes).filter(r => r?.name && Number.isFinite(r.min) && r.min > 0);
   if (!routes.length) return "";
   routes.sort((a, b) => delay(b) - delay(a));
-  const row = r => `<li><div><b>${esc(r.name)}</b><small>${esc(r.dir)}${r.typ > 0 && Number.isFinite(r.typ) ? " · adətən " + r.typ + " dəq" : ""}</small><small>${jamText(r.jamM)}</small></div>
+  const row = r => `<li><div><b>${esc(r.name)}</b><small>${esc(r.dir)}${r.typ > 0 && Number.isFinite(r.typ) ? " · adətən " + r.typ + " dəq" : ""}</small><small>${jamText(r.jamM)}</small>${coverage(r.knownM)}</div>
     <div class="tx-duration"><b>${r.min} dəq</b>${delay(r) > 0 ? `<small>${delay(r)} dəq gecikmə</small>` : ""}</div></li>`;
   const head = routes.slice(0, 3).map(row).join("");
   const rest = routes.length > 3 ? `<details><summary>Digər marşrutlar (${routes.length - 3})</summary><ul>${routes.slice(3).map(row).join("")}</ul></details>` : "";
@@ -73,7 +75,7 @@ function measure(S, esc) {
   streets.sort((a, b) => rank(a) - rank(b) || b.extra - a.extra || km(b.jamKm) - km(a.jamKm));
   const street = s => {
     const note = [esc(s.dir), jamText(s.jamM, s.jamKm), Number.isFinite(s.extra) && s.extra > 0 && s.extra + " dəq gecikmə"].filter(Boolean);
-    return `<li><div><b>${esc(s.name)}</b><small>${note.join(" · ")}</small></div>${badge(s.level, s.jamM)}</li>`;
+    return `<li><div><b>${esc(s.name)}</b><small>${note.join(" · ")}</small>${coverage(s.knownM)}</div>${badge(s.level, s.jamM)}</li>`;
   };
   const more = streets.length > 3 ? `<details><summary>Digər küçələr (${streets.length - 3})</summary><ul>${streets.slice(3).map(street).join("")}</ul></details>` : "";
   const list = streets.length ? `<ul>${streets.slice(0, 3).map(street).join("")}</ul>${more}` :
@@ -83,7 +85,7 @@ function measure(S, esc) {
     <p>Yalnız ölçülən marşrutlar üzrə</p><ul>${districts.map(z => district(d, z, esc)).join("")}</ul></section>` : "";
   const watch = arr(d.watch).filter(Array.isArray);
   const eight = watch.length ? `<section class="tix-olcu tx-rows"><h2>Səkkiz əsas yol</h2><ul>${watch.map(([name, level, k]) =>
-    `<li><div><b>${esc(name)}</b>${level === "?" ? "" : `<small>${jamText(d.watchMetres?.[name], k)}</small>`}</div>${badge(level,d.watchMetres?.[name])}</li>`).join("")}</ul></section>` : "";
+    `<li><div><b>${esc(name)}</b>${level === "?" ? "" : `<small>${jamText(d.watchMetres?.[name], k)}</small>${coverage(d.watchKnownM?.[name])}`}</div>${badge(level,d.watchMetres?.[name])}</li>`).join("")}</ul></section>` : "";
   const events = arr(d.events).filter(e => Number.isFinite(e?.t) && e.t <= at && at - e.t < 43200e3).slice(0, 10);
   const feed = events.length ? `<section class="tix-olcu"><h2>Son dəyişikliklər</h2><ul class="tix-ev">${events.map(e => `<li><time>${clock(e.t)}</time> ${esc(e.text)}</li>`).join("")}</ul></section>` : "";
   return `<div class="tix-data"><div class="tx-stamp"><span>Ölçü vaxtı <b>${clock(at)}</b></span><span>Mapbox · 8ulduz.az</span></div>
@@ -130,6 +132,7 @@ if (globalThis.document?.head?.append) {
 .tix-data small,.tix-districts span{display:block;margin-top:3px}
 .tix-districts span{font-size:15px}
 .tx-duration b{font-size:16px}
+.tix-data .tx-coverage{font-size:13px}
 .tx-rows summary{padding:12px 0 2px;cursor:pointer;font-size:15px;font-weight:600}
 .tix-data .tix-ev li{font-size:15px}
 .tix-ev time{margin-right:6px}

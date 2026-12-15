@@ -196,7 +196,7 @@ function streetRow(st, dir, now) {
   const lvl = levelOf(st);
   if (!lvl) return null;
   const extra = Math.round((st.dur - st.typ) / 60);
-  return { id: `${st.name}|${dir}`, name: st.name, dir, level: lvl.id, text: lvl.text, km: km(st.m), jamKm: km(st.heavy + st.severe), jamM: Math.round(st.heavy + st.severe), extra: extra > 0 ? extra : 0, at: now };
+  return { id: `${st.name}|${dir}`, name: st.name, dir, level: lvl.id, text: lvl.text, km: km(st.m), jamKm: km(st.heavy + st.severe), jamM: Math.round(st.heavy + st.severe), knownM: Math.round(st.known), extra: extra > 0 ? extra : 0, at: now };
 }
 
 function eventFor(row, was) {
@@ -238,7 +238,7 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
     if (!edges.has(route.rayon)) edges.set(route.rayon, new Set());
     regionRows.push({ rayon: route.rayon, ...loadOf(r, edges.get(route.rayon)) });
     const load = loadOf(r);
-    routes.push({ id: route.id, name: route.name, rayon: route.rayon, dir: route.dir, min: Math.round(r.duration / 60), typ: Math.round((r.duration_typical ?? r.duration) / 60), km: km(r.distance), jamM: load.known > 0 ? Math.round(load.jam) : null });
+    routes.push({ id: route.id, name: route.name, rayon: route.rayon, dir: route.dir, min: Math.round(r.duration / 60), typ: Math.round((r.duration_typical ?? r.duration) / 60), km: km(r.distance), knownM: Math.round(load.known), jamM: load.known > 0 ? Math.round(load.jam) : null });
     for (const st of streets(r)) { // eyni küçə iki marşrutda: pis vəziyyət qalır
       const row = streetRow(st, route.dir, now), i = row ? rows.findIndex(x => x.id === row.id) : -1;
       if (!row || i >= 0 && worstFirst(rows[i], row) <= 0) continue;
@@ -267,6 +267,7 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
   return { updatedAt: new Date(now).toISOString(), source: "Mapbox", day, used,
     routes, rayons: rayonScores(regionRows, loads), districts,
     watchMetres: Object.fromEntries(WATCH.map(name => [name, worst(measured, name)?.jamM ?? null])),
+    watchKnownM: Object.fromEntries(WATCH.map(name => [name, worst(measured, name)?.knownM ?? null])),
     counted: new Set(measured.map(r => r.name)).size, jammed: new Set(measured.filter(r => bad(r.level)).map(r => r.name)).size,
     streets: rows.filter(r => r.level !== "serbest" || r.jamM > 0).sort(worstFirst),
     watch: watchOf(measured), events: all, incIds: [...seen].slice(-300), errors: errors.length };

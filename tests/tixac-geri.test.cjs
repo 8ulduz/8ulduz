@@ -122,7 +122,7 @@ test("Tıxac: streets, actual route delays, districts, watched roads and officia
   const t = Date.now() - 3 * 60e3, watch = require("../.github/scripts/tixac.cjs").WATCH;
   S.tix = { updatedAt: new Date(t).toISOString(), counted: 120, jammed: 1, errors: 0,
     streets: [{name: "Təbriz <b>küçəsi</b>", dir: "şəhərə doğru", level: "sixtixac", text: "sıx tıxac", jamKm: "0,9", jamM: 912, extra: 5, at: t}],
-    routes: [{name: "Mərkəz — 28 May — Xətai", dir: "şəhərə doğru", rayon: "Nəsimi", min: 27, typ: 16, km: "9,4", jamM: 1234},
+    routes: [{name: "Mərkəz — 28 May — Xətai", dir: "şəhərə doğru", rayon: "Nəsimi", min: 27, typ: 16, km: "9,4", jamM: 1234, knownM: 5170},
       {name: "Mərdəkan — Qala", dir: "şəhərə doğru", rayon: "Xəzər", min: 18, typ: 18, jamM: 0},
       {name: "Badamdar — Bayıl", dir: "şəhərə doğru", rayon: "Səbail", min: 13, typ: 13, jamM: null}],
     rayons: [["Nəsimi", 7, "1,2"], ["Xəzər", 2, "0,0"], ["Yasamal <b>", 0, "0,0"]],
@@ -151,6 +151,7 @@ test("Tıxac: streets, actual route delays, districts, watched roads and officia
   const rows = [...html.matchAll(/<li\b[^>]*>([^]*?)<\/li>/g)].map(m => visible(m[1]));
   const row = name => rows.find(s => s.startsWith(name + " ")) || "";
   assert.match(row("Mərkəz — 28 May — Xətai"), /1,234 km/, "marşrutun tıxac uzunluğu ümumi yol məsafəsindən ayrıdır");
+  assert.match(row("Mərkəz — 28 May — Xətai"), /Ölçülən hissə · 5,17 km/, "bütün 9,4 km ölçülmüş kimi görünmür");
   assert.match(row("Mərdəkan — Qala"), /Tıxac yoxdur/);
   assert.match(row("Badamdar — Bayıl"), /ölçülməyib/iu);
   assert.doesNotMatch(row("Badamdar — Bayıl"), /Tıxac yoxdur/);

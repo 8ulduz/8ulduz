@@ -50,6 +50,11 @@ test("tixac: exact heavy and severe metres survive the street, route, district a
   assert.deepEqual(T.WATCH.map(name => d.watchMetres[name]), [1234, 912, 0, null, null, null, null, null],
     "sərbəst yol 0, məlumatı olmayan yol null");
   assert.equal(d.routes.find(r => r.id === "simal").jamM, null);
+  assert.equal(d.routes.find(r => r.id === "simal").knownM, 0);
+  assert.equal(d.routes.find(r => r.id === "qerb").knownM, 3571);
+  assert.equal(d.watchKnownM[b], 1442);
+  assert.equal(d.watchKnownM[unknown], null);
+  assert.equal(d.streets.find(s => s.name === b).knownM, 1442);
   const center = d.routes.filter(r => r.rayon === "Nəsimi");
   assert.ok(center.length > 1 && center.every(r => r.jamM === 2146 && r.min === 15 && r.typ === 10));
   assert.deepEqual(d.districts["Nəsimi"], {jam: center.length * 2146, mod: center.length * 530, known: center.length * 3571},
