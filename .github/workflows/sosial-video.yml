@@ -1073,7 +1073,7 @@ jobs:
           import json, sys
           sys.path.insert(0, ".github/scripts")
           import video_qrup as Q
-          o = Q.olc("video-out/video.mp4")
+          o = Q.olc("qapi-sinaq/video.mp4")
           o.pop("_pcm", None)
           q = Q.qrup({"id": "pr", "tur": "xeber", "menbeVideo": {"file": "video.mp4"}}, o, env={})
           print("Səs qrupu sınağı (öz videomuz, azərbaycanca oxunuş):", json.dumps(o, ensure_ascii=False), "→ qrup", q["grup"], q["qol"])
@@ -1084,7 +1084,9 @@ jobs:
         timeout-minutes: 15
         run: |
           pip install -q faster-whisper
-          python3 .github/scripts/video_dinle.py video-out/video.mp4 video-out/video.json >> "$GITHUB_STEP_SUMMARY"
+          oxunus=qapi-sinaq
+          if [ "${{ matrix.tur }}" = hava ]; then oxunus=video-out; fi
+          python3 .github/scripts/video_dinle.py "$oxunus/video.mp4" "$oxunus/video.json" >> "$GITHUB_STEP_SUMMARY"
       # Eyni klip (sosial-video.cjs kadrTekrar; sahib, 2026-12-11): nəzarətçinin kadr izləri (yalnız oxunur) — paylaşmadan əvvəl hazır video
       # son Instagram videoları ilə tutuşdurulur; eynidirsə yalnız bu video getmir (bütün paylaşım dayanmır).
       - name: Nəzarətçinin kadr izləri
