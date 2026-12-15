@@ -1,4 +1,3 @@
-v2 fetch: 59 namizəd (sahib 1, x 27, tg 68, ig 11, rss 757)
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
@@ -38,3 +37,4 @@ v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 47 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 4/5 AZ 2/6 digər 1/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
 v2 az: 2 namizəd (başqa 2): ig-18127054858948103 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 170dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
