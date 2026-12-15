@@ -36,6 +36,7 @@ Yalnız JSON: {"uygun":true,"eded":false,"duzelis":"","esas":"","hadise":false,"
 "uygun" yalnız mənalı, təbii Azərbaycan dilində olan və faktlara uyğun başlıq üçün true. "eded" başlıqda əsassız rəqəm varsa true.
 Kadr təsviri, pozası, "Tramp kresloda oturub danışır" və ya "Tramp açıqlama verdi" kimi məzmunsuz başlıq uyğun deyil. Çıxışda konkret olaraq kim nə deyib? Qərar, dəyişiklik, nəticə, model və ya vacib rəqəm itibsə də uyğun deyil. Mənbənin əsas faktını, rəqəmini və ölçü vahidini saxla. İddianı fakt kimi vermə, sitat uydurma.
 "duzelis" başlıq uyğun deyilsə həmin xəbərin düzəldilmiş tam başlığıdır (50–65 işarə hədəfi). "esas" düzəlişin sübutu olan mənbə və ya danışıqdan olduğu kimi qısa parçadır. Danışıqda deyilən fakt görüntüdə yazılmaya bilər. Mətndə əsas yoxdursa yalnız görüntüdən aydın olan konkret hadisə üçün "hadise":true və rəqəmsiz düzəliş ver. Fakt aydın deyilsə "duzelis" boş qalsın.
+duzelt=true olduqda əvvəlki mətn natamam olub. Başlıq boşdursa "uygun":false yaz, xəbəri əsas faktı ilə sıfırdan "duzelis" sahəsinə yaz. "esas" üçün orijinal mənbə və ya nitqdən həmin faktı təsdiqləyən ardıcıl parçanı tərcümə etmədən, ixtisarsız götür. Model, yarış, sammit adındakı rəqəm də həmin parçada olsun. Bir neçə hadisə varsa bir konkret, təsdiqlənən nəticəni seç. Başlıq doludursa onu dəyişmə, yalnız tələb olunan tərcüməni tamamla.
 "altyazi" yalnız tercume=true olarsa hər danışıq sətri üçün {"b": başlanğıc saniyə, "s": son saniyə, "m": dəqiq azərbaycanca tərcümə}. Vaxtları dəyişmə. Digər hallarda [].
 `;
 function jsonOxu(raw) {
@@ -125,7 +126,9 @@ function basliqSec(ilkin, yox, menbe, nitq) {
   if (yox.uygun && menaliBasliq(ilkin)) return ilkin;
   const t = yox.duzelis;
   if (!t || t.length > 160 || !menaliBasliq(t)) return "";
-  const sade = s => s.normalize("NFC").toLowerCase().replace(/\s+/g," ").trim();
+  // Eyni mənbə sitatında tipoqrafik apostrof və dırnaq fərqi
+  // faktın rəddinə səbəb olmasın. Söz, rəqəm və sıra dəyişmir.
+  const sade = s => s.normalize("NFC").toLowerCase().replace(/[‘’]/g,"'").replace(/[“”«»]/g,'"').replace(/\s+/g," ").trim();
   const esas = sade(yox.esas);
   const subut = esas.length >= 4 && [menbe,nitq].some(s => sade(s).includes(esas));
   if (!subut) return yox.hadise && !/\d/.test(t) ? t : "";

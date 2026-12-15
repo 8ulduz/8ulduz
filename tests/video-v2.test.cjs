@@ -170,10 +170,11 @@ function boruOrtaq(dir, ust = {}) {
     sonYoxla: ust.sonYoxla || (async () => ""),
     render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
     hash: () => ust.hash || "hash-1",
-    yaz: () => ({ audio: true, dil: "az", dil_p: 0.9, soz: 2, metn: "", hisseler: [] }),
+    yaz: ust.yaz || (() => ({ audio: true, dil: "az", dil_p: 0.9, soz: 2, metn: "", hisseler: [] })),
     sorgu: async prompt => {
       sorguN++;
       if (String(prompt).startsWith("Sən")) return ust.hokm || { red: "", sebeb: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] };
+      if (ust.yoxla) return ust.yoxla(JSON.parse(prompt.slice(Y.YOXLA.length)));
       return ust.yox || { uygun: true, eded: false, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", altyazi: [] };
     },
     onizle: async p => { onizle.push(p.meta.title); return { ok: true }; },
@@ -907,5 +908,38 @@ test("son kadr yoxlamasında yalnız yad yazısız və aşağı bloku təsdiqli 
     assert.equal(sec.length,Number(cavab?.yad===false && cavab.blok===true),r.log.join("\n"));
     if(sec.length) assert.ok(sec[0].includes("facebook"));
     else assert.equal(r.state.posted.length,0);
+  }
+});
+
+test("Canlı xəbərin və sahibin başlığı yalnız mənbədə təsdiqlənən düzəlişlə bərpa olunur",async()=>{
+  const esas = "Zirve’de 24 proje açıklandı", duzelis = "Zirvədə 24 layihə təqdim olundu";
+  const env = {VIDEO_V2_CANLI:"1"};
+  for(const [sahib,eded] of [[false,24],[true,24],[true,42]]) {
+    const suallar=[];
+    const namized=[xeber({sahib,nov:sahib?"sahib":"tg",text:esas})];
+    const a=boruOrtaq(tmp(),{env,namized,yoxla:m=>{
+      suallar.push(m);
+      return m.duzelt ? {uygun:false,duzelis:duzelis.replace("24",String(eded)),esas:esas.replace("’","'")} : {uygun:false};
+    }});
+    await a.hesabat;
+    assert.equal(suallar.length,2);
+    assert.equal(suallar[1].basliq,"");
+    assert.equal(a.posts.length,eded===24?1:0,a.log.join("\n"));
+    if(eded===24)assert.equal(a.state.posted[0].title,duzelis);
+  }
+});
+
+test("Mətn hazırdırsa təkrar sorğu yoxdur, çatışmayan tərcümə ayrıca tamamlanır",async()=>{
+  for(const dil of ["tr","az","en"]) {
+    const suallar=[];
+    const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},yaz:()=>({audio:true,dil,soz:5,hisseler:[{b:0,s:2,m:"The road has been closed."}]}),
+      yoxla:m=>{suallar.push(m);return {uygun:true,altyazi:m.duzelt?[{b:0,s:2,m:"Yol bağlanıb."}]:[]};}});
+    await a.hesabat;
+    assert.equal(suallar.length,dil==="en"?2:1);
+    assert.equal(a.posts.length,1,a.log.join("\n"));
+    if(dil==="en") {
+      assert.equal(suallar[1].basliq,suallar[0].basliq);
+      assert.ok(suallar[1].tercume);
+    }
   }
 });

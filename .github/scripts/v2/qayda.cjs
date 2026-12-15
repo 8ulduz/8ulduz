@@ -103,6 +103,22 @@ const yerler = t => Array.from(t.matchAll(seher), m => m[1] === "baku" ? "bakı"
 const reqemler = t => (t.match(/\d+/g) || []).join(" ");
 // Xəsarət alanların sayı dəyişə bilər. Marşrut, reys və məktəb nömrələri isə fərqləndiricidir.
 const nomreler = t => (t.match(/(?:\d+ (?:saylı|nömrəli)|(?:reys|marşrut|xətt|avtobus) \d+)/gu) || []).join(" ");
+// Natiqin adı və sitatdakı şəxsin adı ayrıca xəbərdə də keçə bilər.
+// Yalnız hər iki tərəfdə kifayət qədər məzmun olduqda və ortaq sözlərin
+// hamısı adlardan ibarət olduqda bu xəbərləri ayır.
+function sitatAyridir(a,b) {
+  const m = String(a || "").match(/^[^\p{L}\p{N}]*(\p{Lu}\p{L}+(?:\s+\p{Lu}\p{L}+){1,3})\s*:\s*["“«]([^"“”«»]+)["”»]/u);
+  if (!m) return false;
+  const adlar = new Set(sozler(m[1]));
+  const soz = m[2].match(/\p{Lu}\p{Ll}{3,}/gu) || [];
+  if (!soz.length || adlar.size < 2) return false;
+  for (const ad of soz) adlar.add(ad.toLocaleLowerCase("az"));
+  const B = new Set(sozler(b));
+  if ([...adlar].filter(w => B.has(w)).length < 3) return false;
+  const movzu = t => new Set(sozler(t).filter(w => !adlar.has(w)).map(w => w.slice(0,4)));
+  const x = movzu(m[2]), y = movzu(b);
+  return x.size >= 2 && y.size >= 2 && ![...x].some(w => y.has(w));
+}
 function ferqliHadise(a,b) {
   const x = basliqMetni(a), y = basliqMetni(b);
   const n = nomreler(x), m = nomreler(y);
@@ -126,6 +142,7 @@ function ferqliHadise(a,b) {
   };
   const ilk = merasim(x), son = merasim(y);
   if (ilk && son && ilk !== son) return true;
+  if (sitatAyridir(a,b) || sitatAyridir(b,a)) return true;
   const A = yerler(x), B = yerler(y);
   return A.length > 0 && B.length > 0 && !A.some(w => B.includes(w));
 }
