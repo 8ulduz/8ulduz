@@ -1,40 +1,40 @@
-v2 secim: 3418 ms — gələn 75, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 1, az 0, dünya 61, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 3, rss 766
-v2 fetch: 74 namizəd (sahib 1, x 51, tg 35, ig 0, rss 766)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42377 — eyni hadisə 21 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
-v2 mix: xəbər 0/6, digər 1/4
-v2 az: 1 namizəd (keçdi 1): tg-baku_es/77220 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4740 ms — gələn 74, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 1, az 0, dünya 60, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 2, rss 766
-v2 fetch: 74 namizəd (sahib 1, x 51, tg 35, ig 0, rss 766)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42377 — eyni hadisə 22 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
-v2 mix: xəbər 0/6, digər 1/4
-v2 az: 1 namizəd (keçdi 1): tg-baku_es/77220 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4106 ms — gələn 74, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 1, az 0, dünya 60, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: youtube — h2mRxZUI23g
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 2, rss 766
-v2 fetch: 74 namizəd (sahib 1, x 51, tg 35, ig 0, rss 766)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-baku_es/77220 — eyni video 0 dəq əvvəl
-v2 skip: tg-xqazeti/42377 — eyni hadisə 22 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 skip: tg-baku_es/77220 — eyni video 1 dəq əvvəl
+v2 skip: tg-xqazeti/42377 — eyni hadisə 23 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 1 namizəd (eyni 1): tg-baku_es/77220 1dəq eyni video 0 dəq əvvəl
+v2 az: 2 namizəd (keçdi 1, eyni 1): tg-modern_azz/96538 1dəq keçdi | tg-baku_es/77220 2dəq eyni video 1 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6441 ms — gələn 74, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2841 ms — gələn 75, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 1, az 0, dünya 60, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 35, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 2, rss 766
-v2 fetch: 74 namizəd (sahib 1, x 51, tg 35, ig 0, rss 766)
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 2, rss 765
+v2 fetch: 75 namizəd (sahib 1, x 51, tg 38, ig 0, rss 765)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-baku_es/77220 — eyni video 0 dəq əvvəl
-v2 skip: tg-xqazeti/42377 — eyni hadisə 22 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 skip: tg-baku_es/77220 — eyni video 1 dəq əvvəl
+v2 skip: tg-xqazeti/42377 — eyni hadisə 23 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 1 namizəd (eyni 1): tg-baku_es/77220 2dəq eyni video 0 dəq əvvəl
+v2 az: 1 namizəd (eyni 1): tg-baku_es/77220 3dəq eyni video 1 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4585 ms — gələn 75, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 2, rss 764
+v2 fetch: 75 namizəd (sahib 1, x 51, tg 38, ig 0, rss 764)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-baku_es/77220 — yükləməyə vaxt qalmayıb
+v2 skip: tg-xqazeti/42377 — eyni hadisə 23 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 1 namizəd (başqa 1): tg-baku_es/77220 3dəq yükləməyə vaxt qalmayıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 5187 ms — gələn 75, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 2, rss 762
+v2 fetch: 75 namizəd (sahib 1, x 51, tg 38, ig 0, rss 762)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-baku_es/77220 — yükləməyə vaxt qalmayıb
+v2 skip: tg-xqazeti/42377 — eyni hadisə 23 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
+v2 mix: xəbər 1/6, digər 1/4
+v2 az: 1 namizəd (başqa 1): tg-baku_es/77220 3dəq yükləməyə vaxt qalmayıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3672 ms — gələn 75, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/Dg-O69TT38L/
+v2 post: tg-baku_es/77220 — Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyanatın imzalanacağı məkanda — facebook, instagram, youtube
+v2 merhele: tg-baku_es/77220 — aşkar 40 s, endirmə 2 s, tərcümə 14 s, montaj 9 s, yükləmə 110 s, cəmi 189 s
+v2 gecikme: tg-baku_es/77220 — Azərbaycan, Türkiyə və Ermənistan XİN başçıları birgə bəyanatın imzalanacağı məkanda — aşkar 40 s, endirmə 2 s, tərcümə 14 s, montaj 9 s, yükləmə 110 s, cəmi 189 s, təzə facebook=https://www.facebook.com/reel/1162217509541040 instagram=https://www.instagram.com/reel/Dg-O69TT38L/ youtube=https://youtu.be/h2mRxZUI23g
