@@ -1,15 +1,3 @@
-v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 228 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 134dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 615 ms — gələn 89, blok 5, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 20, ig 15/15 hesab, video 22, sorğu 1, ig ünvansız 5, x 62 (isti 13), 4 dəq 1, rss 318
-v2 fetch: 89 namizəd (sahib 4, x 62, tg 20, ig 22, rss 318)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
 v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 425 dəq əvvəl (hədd 180 dəq)
@@ -38,3 +26,15 @@ v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 135dəq təhlükəsi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1822 ms — gələn 89, blok 5, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 20, ig 15/15 hesab, video 22, sorğu 0, ig ünvansız 5, x 62 (isti 13), 4 dəq 1, rss 318
+v2 fetch: 89 namizəd (sahib 4, x 62, tg 20, ig 22, rss 318)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
+v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 425 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 135dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
