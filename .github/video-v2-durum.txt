@@ -1,20 +1,10 @@
-v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
-v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132837467271332083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 42 AZ 2/6 digər 2/4, instagram son 60 dəq 1/4 (rezerv 1) AZ 0/6 digər 1/4, youtube son 60 dəq 2/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 5/4
-v2 az: 10 namizəd (başqa 10): tg-oxuaze/203617 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | ig-17959931799295334 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 6dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18145588330715695 21dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084733799398303 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3773 ms — gələn 57, blok 2, köhnə 9, təkrar 2, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 kino: yoxlamaya göndərilir tg-kulis_az/17496 — Sehrli xalat
-v2 kino: səhnə hazırdır
+v2 secim: 4325 ms — gələn 57, blok 2, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama xidmet cəhd 4
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 85, ig 10/15 hesab, video 27, sorğu 1, ig ünvansız 14, x 14 (isti 13), 4 dəq 3, rss 648
-v2 fetch: 56 namizəd (sahib 1, x 14, tg 85, ig 27, rss 648)
-v2 skip: 2131353501213282766 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203617 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 fetch: tg 42/42 kanal, video 85, ig 10/15 hesab, video 27, sorğu 0, ig ünvansız 14, x 14 (isti 13), 4 dəq 2, rss 644
+v2 fetch: 57 namizəd (sahib 1, x 14, tg 85, ig 27, rss 644)
+v2 skip: tg-oxuaze/203617 — yükləməyə vaxt qalmayıb
 v2 skip: ig-17959931799295334 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18114094487243158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18145588330715695 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -26,15 +16,25 @@ v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin 
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132837467271332083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 42 AZ 2/6 digər 2/4, instagram son 60 dəq 1/4 (rezerv 1) AZ 0/6 digər 1/4, youtube son 60 dəq 2/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 5/4
-v2 az: 10 namizəd (başqa 10): tg-oxuaze/203617 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | ig-17959931799295334 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 6dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18145588330715695 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084733799398303 26dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 60dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 41 AZ 2/6 digər 2/4, instagram son 60 dəq 2/4 AZ 0/6 digər 1/4, youtube son 60 dəq 2/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
+v2 az: 10 namizəd (başqa 10): tg-oxuaze/203617 4dəq yükləməyə vaxt qalmayıb | ig-17959931799295334 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18145588330715695 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084733799398303 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 139dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2728 ms — gələn 56, blok 2, köhnə 9, təkrar 2, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber son-kadr xidmet cəhd 1
-v2 post: facebook — https://www.facebook.com/reel/1717910703302197
+v2 secim: 3503 ms — gələn 57, blok 2, köhnə 10, təkrar 0, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 2
 v2 fetch: sahib növbəsi 43
-v2 post: instagram — https://www.instagram.com/reel/Dg-ax3RRYa2/
-v2 sahib: 2131353501213282766 natamam, nəticə çatdı
-v2 post: 2131353501213282766 — iPhone Duo-nun sınaqda 1 milyondan çox qatlandığı bildirilir — facebook, instagram, youtube, telegram
-v2 merhele: 2131353501213282766 — aşkar 361457 s, endirmə 0 s, tərcümə 1 s, montaj 47 s, yükləmə 45 s, cəmi 361566 s
-v2 gecikme: 2131353501213282766 — iPhone Duo-nun sınaqda 1 milyondan çox qatlandığı bildirilir — aşkar 361457 s, endirmə 0 s, tərcümə 1 s, montaj 47 s, yükləmə 45 s, cəmi 361566 s, təzə deyil facebook=https://www.facebook.com/reel/1717910703302197 instagram=https://www.instagram.com/reel/Dg-ax3RRYa2/ youtube=https://youtu.be/9H_O8ypMSG0 telegram=https://t.me/sekkizulduz_az/1560
+v2 fetch: tg 42/42 kanal, video 85, ig 10/15 hesab, video 27, sorğu 1, ig ünvansız 14, x 14 (isti 13), 4 dəq 2, rss 642
+v2 fetch: 57 namizəd (sahib 1, x 14, tg 85, ig 27, rss 642)
+v2 skip: tg-oxuaze/203617 — yükləməyə vaxt qalmayıb
+v2 skip: ig-17959931799295334 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18114094487243158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18145588330715695 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18084733799398303 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132837467271332083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18142156120629199 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 41 AZ 2/6 digər 2/4, instagram son 60 dəq 2/4 AZ 0/6 digər 1/4, youtube son 60 dəq 2/5 AZ 2/6 digər 3/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
+v2 az: 10 namizəd (başqa 10): tg-oxuaze/203617 4dəq yükləməyə vaxt qalmayıb | ig-17959931799295334 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18114094487243158 8dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18145588330715695 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084733799398303 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18142156120629199 139dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
