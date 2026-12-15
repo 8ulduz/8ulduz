@@ -1,4 +1,3 @@
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2703 ms — gələn 47, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
@@ -38,3 +37,4 @@ v2 skip: ig-18148540540614105 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 2/6, digər 0/4
 v2 az: 3 namizəd (başqa 3): ig-18029201708928025 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18148540540614105 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
