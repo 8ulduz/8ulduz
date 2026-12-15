@@ -1,12 +1,3 @@
-v2 skip: ig-18000246932841060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17984047344138286 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18118229053871833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18610979218069524 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18506965357096613 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-18106158530400895 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18203881549382290 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 5/4
@@ -38,3 +29,12 @@ v2 secim: 5305 ms — gələn 71, blok 2, köhnə 12, təkrar 1, sahib 0, təcil
 v2 post: tiktok — qaralama hələ təsdiqlənməyib
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 26/42 kanal, video 21, ig 10/15 hesab, video 21, sorğu 15, ig ünvansız 7, x 24 (isti 13), 4 dəq 0, rss 522
+v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
+v2 fetch: 41 namizəd (sahib 5, x 24, tg 21, ig 21, rss 522)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 339 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 5/4
+v2 az: 0 namizəd
