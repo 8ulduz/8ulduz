@@ -1,8 +1,3 @@
-v2 skip: ig-18021744767976525 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18023987711966684 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18115403939280101 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 517 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 697 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
@@ -38,3 +33,8 @@ v2 skip: ig-18021744767976525 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18023987711966684 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18115403939280101 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 517 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 697 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 8 namizəd (başqa 8): ig-18615287878067415 6dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18363472519173786 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18148939777594857 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18021744767976525 36dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18023987711966684 39dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115403939280101 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18029201708928025 126dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 134dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
