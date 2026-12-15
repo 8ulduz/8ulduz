@@ -1,40 +1,40 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 912 ms — gələn 68, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis yoxlama kohne cəhd 6
-v2 fetch: TG axtarışı 30002 ms, cavab 42/42, müddət 524 ms, yeni video yoxdur
+v2 secim: 2099 ms — gələn 68, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 6
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 12, sorğu 0, ig ünvansız 4, x 48 (isti 13), 4 dəq 0, rss 242
-v2 fetch: 68 namizəd (sahib 4, x 48, tg 10, ig 12, rss 242)
+v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 12, sorğu 0, ig ünvansız 4, x 48 (isti 13), 4 dəq 0, rss 239
+v2 fetch: 68 namizəd (sahib 4, x 48, tg 10, ig 12, rss 239)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 240 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 243 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 78dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 560 ms — gələn 68, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 2
+v2 secim: 447 ms — gələn 68, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30003 ms, cavab 42/42, müddət 465 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 12, sorğu 0, ig ünvansız 4, x 48 (isti 13), 4 dəq 0, rss 242
-v2 fetch: 68 namizəd (sahib 4, x 48, tg 10, ig 12, rss 242)
+v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 12, sorğu 1, ig ünvansız 4, x 48 (isti 13), 4 dəq 0, rss 240
+v2 fetch: 68 namizəd (sahib 4, x 48, tg 10, ig 12, rss 240)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 240 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 243 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 78dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 515 ms — gələn 68, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 742 ms — gələn 68, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 12, sorğu 0, ig ünvansız 4, x 48 (isti 13), 4 dəq 0, rss 242
-v2 fetch: 68 namizəd (sahib 4, x 48, tg 10, ig 12, rss 242)
+v2 fetch: tg 42/42 kanal, video 10, ig 15/15 hesab, video 12, sorğu 0, ig ünvansız 4, x 48 (isti 13), 4 dəq 0, rss 240
+v2 fetch: 68 namizəd (sahib 4, x 48, tg 10, ig 12, rss 240)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 240 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 243 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 78dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 447 ms — gələn 68, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis son-kadr menbe cəhd 6
