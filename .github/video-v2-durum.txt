@@ -1,4 +1,3 @@
-v2 fetch: 69 namizəd (sahib 3, x 29, tg 50, ig 29, rss 518)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18000246932841060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17984047344138286 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: tg-publika_az1/54406 — köhnə xəbər: ilk dərc 239 dəq əvvəl (h
 v2 skip: tg-apa_az/132191 — köhnə xəbər: ilk dərc 251 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 5/4
 v2 az: 10 namizəd (başqa 10): ig-18000246932841060 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 60dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 89dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 162dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
