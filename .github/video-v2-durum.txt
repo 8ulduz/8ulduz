@@ -1,40 +1,40 @@
-v2 az: 1 namizəd (başqa 1): tg-milli_az/54111 4dəq yükləməyə vaxt qalmayıb
+v2 az: 3 namizəd (başqa 3): tg-reportnewsaz/197971 0dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-Banker_az/32209 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4482 ms — gələn 71, blok 2, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 4248 ms — gələn 74, blok 2, köhnə 2, təkrar 2, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 43, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 49 (isti 13), 4 dəq 3, rss 734
-v2 fetch: 72 namizəd (sahib 1, x 49, tg 43, ig 0, rss 734)
+v2 fetch: tg 42/42 kanal, video 40, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 4, rss 730
+v2 fetch: 74 namizəd (sahib 1, x 50, tg 40, ig 0, rss 730)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 skip: tg-mediaaznews/218104 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-milli_az/54111 — yükləməyə vaxt qalmayıb
+v2 skip: tg-Banker_az/32209 — yükləməyə vaxt qalmayıb
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 2 namizəd (başqa 2): tg-mediaaznews/218104 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-milli_az/54111 4dəq yükləməyə vaxt qalmayıb
+v2 az: 3 namizəd (başqa 3): tg-reportnewsaz/197971 0dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-Banker_az/32209 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5098 ms — gələn 72, blok 2, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3144 ms — gələn 74, blok 2, köhnə 2, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 42, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 3, rss 733
-v2 fetch: 73 namizəd (sahib 1, x 50, tg 42, ig 0, rss 733)
+v2 fetch: tg 42/42 kanal, video 41, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 5, rss 728
+v2 fetch: 75 namizəd (sahib 1, x 50, tg 41, ig 0, rss 728)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-mediaaznews/218104 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-modern_azz/96540 — yükləməyə vaxt qalmayıb
+v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-mediaaznews/218104 — yükləməyə vaxt qalmayıb
+v2 skip: tg-Banker_az/32209 — yükləməyə vaxt qalmayıb
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 2 namizəd (başqa 2): tg-mediaaznews/218104 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-modern_azz/96540 4dəq yükləməyə vaxt qalmayıb
+v2 az: 4 namizəd (keçdi 1, başqa 3): tg-azertacnews/57153 0dəq keçdi | tg-reportnewsaz/197971 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq yükləməyə vaxt qalmayıb | tg-Banker_az/32209 3dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3665 ms — gələn 73, blok 2, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3314 ms — gələn 75, blok 2, köhnə 3, təkrar 1, sahib 0, təcili 1, az 0, dünya 56, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 40, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 3, rss 733
-v2 fetch: 73 namizəd (sahib 1, x 50, tg 40, ig 0, rss 733)
+v2 fetch: tg 42/42 kanal, video 41, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 50 (isti 13), 4 dəq 5, rss 728
+v2 fetch: 75 namizəd (sahib 1, x 50, tg 41, ig 0, rss 728)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-mediaaznews/218104 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 skip: tg-oxuaze/203607 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-reportnewsaz/197971 — Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 skip: tg-mediaaznews/218104 — yükləməyə vaxt qalmayıb
+v2 skip: tg-Banker_az/32209 — yükləməyə vaxt qalmayıb
 v2 skip: 2132809004967399699 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-metbuat/35956 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 1/6, digər 1/4
-v2 az: 2 namizəd (başqa 2): tg-mediaaznews/218104 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-oxuaze/203607 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5012 ms — gələn 73, blok 2, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-xqazeti/42395 — Donald Tramp bəzi dünya liderlərinə hörmət etmədiyini bildirib — sahibə getmədi
+v2 az: 4 namizəd (keçdi 1, başqa 3): tg-azertacnews/57153 0dəq keçdi | tg-reportnewsaz/197971 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | tg-mediaaznews/218104 3dəq yükləməyə vaxt qalmayıb | tg-Banker_az/32209 4dəq yükləməyə vaxt qalmayıb
