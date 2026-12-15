@@ -1,40 +1,40 @@
-v2 skip: 2132723062470553862 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 84dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1266 ms — gələn 74, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1478 ms — gələn 74, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 43 (isti 13), 4 dəq 0, rss 788
-v2 fetch: 74 namizəd (sahib 1, x 43, tg 38, ig 0, rss 788)
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 1, rss 785
+v2 fetch: 74 namizəd (sahib 1, x 42, tg 38, ig 0, rss 785)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: 2132723062470553862 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 84dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 87dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2739 ms — gələn 74, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1372 ms — gələn 74, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 0, rss 788
-v2 fetch: 73 namizəd (sahib 1, x 42, tg 38, ig 0, rss 788)
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 1, rss 785
+v2 fetch: 74 namizəd (sahib 1, x 42, tg 38, ig 0, rss 785)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: 2132723062470553862 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 87dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1393 ms — gələn 73, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1875 ms — gələn 74, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 0, rss 788
-v2 fetch: 73 namizəd (sahib 1, x 42, tg 38, ig 0, rss 788)
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 1, rss 785
+v2 fetch: 74 namizəd (sahib 1, x 42, tg 38, ig 0, rss 785)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: 2132723062470553862 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 88dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1428 ms — gələn 73, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1909 ms — gələn 74, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 0, rss 788
-v2 fetch: 73 namizəd (sahib 1, x 42, tg 38, ig 0, rss 788)
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 1, rss 785
+v2 fetch: 74 namizəd (sahib 1, x 42, tg 38, ig 0, rss 785)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: 2132723062470553862 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132723062470553862 88dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1383 ms — gələn 74, blok 2, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 38, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 42 (isti 13), 4 dəq 1, rss 784
