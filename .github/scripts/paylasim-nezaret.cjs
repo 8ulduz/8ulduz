@@ -546,12 +546,13 @@ const azMi = p => azMovzu({ basliq: p.basliq, govde: p.govde });
 // Cari Bakı günü. Hədəfi dünənin qalıqları və natamam saatlarla müqayisə etmə.
 function facebookHesabati(postlar, now = Date.now()) {
   const basla = gunBasi(now) / 1000, hedd = HEDD.gunde.facebook;
-  const rows = postlar.filter(p => p.net === "facebook" && !p.sekil && p.tip !== "sekil" && p.t >= basla && p.t <= now / 1000);
+  const sonGun = postlar.filter(p => p.net === "facebook" && !p.sekil && p.tip !== "sekil" && p.t > now / 1000 - 86400 && p.t <= now / 1000);
+  const rows = sonGun.filter(p => p.t >= basla);
   const az = rows.filter(p => p.hava || azMi(p)).length, azHedef = Math.round(hedd * TEZE_PAY);
-  return { gun: VB.bakuGun(now), cem: rows.length, az, diger: rows.length - az, hedd, azHedef, digerHedef: hedd - azHedef };
+  return { gun: VB.bakuGun(now), son24: sonGun.length, cem: rows.length, az, diger: rows.length - az, hedd, azHedef, digerHedef: hedd - azHedef };
 }
 function facebookMetn(h) {
-  return `Facebook — Bakı günü ${h.gun}, video ${h.cem}/${h.hedd}, başlığa görə təxminən ${h.az} yerli, ${h.diger} digər. Gündəlik hədəf ${h.azHedef} yerli, ${h.digerHedef} digər.`;
+  return `Facebook — Bakı günü ${h.gun}, video ${h.cem}/${h.hedd}, başlığa görə təxminən ${h.az} yerli, ${h.diger} digər. Gündəlik hədəf ${h.azHedef} yerli, ${h.digerHedef} digər. Son 24 saatda ${h.son24} video görünür.`;
 }
 // Instagram-ın saatlıq hesabatı. Hava da yerli xəbərdir.
 function saatHesabati(postlar, now = Date.now(), { saatda = [3, RITM.instagram],

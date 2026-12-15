@@ -336,7 +336,8 @@ test("Facebook hesabatında 30 videodan 18-i yerli, hava daxildir, şəkil və I
   const list = Array.from({length:30},(_,i)=>({net:"facebook", t:now/1000-(i+1)*1200,
     basliq:i<17?"Gəncədə sərgi açıldı":"Roma",hava:i===17}));
   list.push({...list[0],tip:"sekil"},{...list[1],net:"instagram"},{...list[29],t:list[29].t-1},{...list[0],t:now/1000+1});
-  assert.deepEqual(N.facebookHesabati(list,now), {gun:"2026-12-15",cem:30,az:18,diger:12,hedd:30,azHedef:18,digerHedef:12});
+  list.push({...list[0],t:now/1000-86400});
+  assert.deepEqual(N.facebookHesabati(list,now), {gun:"2026-12-15",son24:31,cem:30,az:18,diger:12,hedd:30,azHedef:18,digerHedef:12});
   assert.equal(N.facebookHesabati(list,Date.parse("2026-12-15T20:00:00Z")).cem,0);
 });
 
@@ -346,7 +347,7 @@ test("Facebook-un gündəlik həddi dolanda saatlıq gerilik və boşluq siqnal�
   const g = saxtaGithub({ig, fb}), logs = [];
   const r = await N.isle({env:{...ENV, NEZARET_QURU:"1"}, f:g.f, now:NOW, log:s=>logs.push(s), iz:()=>null});
   assert.equal(r.facebookH.cem,30);
-  assert.match(logs.join("\n"), /Facebook — Bakı günü 2026-12-02, video 30\/30.*18 yerli, 12 digər/);
+  assert.match(logs.join("\n"), /Facebook — Bakı günü 2026-12-02, video 30\/30.*18 yerli, 12 digər.*Son 24 saatda 30 video/);
   assert.doesNotMatch(logs.join("\n"), /facebook — .*tam saat|::warning::nəzarətçi: facebook —/i);
   assert.equal(r.vf.problem,false);
   const vf = N.videoFasile(r.postlar.filter(p=>p.net==="facebook"),[],NOW);

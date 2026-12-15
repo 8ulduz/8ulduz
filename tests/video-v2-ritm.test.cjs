@@ -137,3 +137,14 @@ test("yalnız qaralama yeri qalanda hazır təsdiq saxlanılır", () => {
   assert.equal(p.tesdiqYer,false);
   assert.equal(p.xeberYer,false);
 });
+
+test("köhnə jurnalda pay sahəsi olmayan xəbərlər sayılır, sahib və dünənki xəbər bugünkü bölgüyə düşmür", () => {
+  const s = H.bos();
+  for (let i=0;i<8;i++) s.posted.push({
+    id:"old"+i, t:gun/1000 + (i-1)*1200, nov:i===1?"sahib":"tg",
+    az:true, nets:i===7?["facebook"]:["facebook","instagram"]
+  });
+  const t=now+8*DEQ, fb=R.hesab(s,"facebook",t), ig=R.hesab(s,"instagram",t);
+  assert.deepEqual([fb.say,fb.az,fb.tesdiq,fb.xeberYer],[8,6,0,false]);
+  assert.deepEqual([ig.say,ig.az,ig.tesdiq,ig.xeberYer],[0,5,0,true]);
+});
