@@ -1,40 +1,40 @@
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28502 — eyni hadisə 3 dəq ərzində
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 672 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 495 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 675 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 2dəq eyni hadisə 3 dəq ərzində
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54365 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3427 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2555 ms — gələn 50, blok 1, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 33 (isti 13), 4 dəq 1, rss 450
-v2 fetch: 50 namizəd (sahib 1, x 33, tg 18, ig 0, rss 450)
+v2 fetch: tg 42/42 kanal, video 18, ig 13/15 hesab, video 21 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 9, x 33 (isti 13), 4 dəq 1, rss 447
+v2 fetch: 63 namizəd (sahib 1, x 33, tg 18, ig 21, rss 447)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28502 — eyni hadisə 3 dəq ərzində
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 672 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18023987711966684 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17999010606118116 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18661717369014467 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18115403939280101 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 495 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 675 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 2dəq eyni hadisə 3 dəq ərzində
+v2 az: 6 namizəd (başqa 6): ig-18023987711966684 17dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17999010606118116 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661717369014467 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115403939280101 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18029201708928025 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1302 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1470 ms — gələn 63, blok 1, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 33 (isti 13), 4 dəq 1, rss 450
-v2 fetch: 50 namizəd (sahib 1, x 33, tg 18, ig 0, rss 450)
+v2 fetch: tg 42/42 kanal, video 18, ig 13/15 hesab, video 21 (sorğu həddi, paylaşım qorunur), ig ünvansız 9, x 33 (isti 13), 4 dəq 1, rss 447
+v2 fetch: 63 namizəd (sahib 1, x 33, tg 18, ig 21, rss 447)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28502 — eyni hadisə 3 dəq ərzində
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 672 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18023987711966684 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17999010606118116 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18661717369014467 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18115403939280101 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 495 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 675 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 2dəq eyni hadisə 3 dəq ərzində
+v2 az: 6 namizəd (başqa 6): ig-18023987711966684 17dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17999010606118116 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18661717369014467 34dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115403939280101 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18029201708928025 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2574 ms — gələn 50, blok 1, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1956 ms — gələn 63, blok 1, köhnə 8, təkrar 0, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 18, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 33 (isti 13), 4 dəq 1, rss 450
-v2 fetch: 50 namizəd (sahib 1, x 33, tg 18, ig 0, rss 450)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-bakupost/28502 — eyni hadisə 4 dəq ərzində
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 673 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28502 3dəq eyni hadisə 4 dəq ərzində
-v2 sahib: 0 növbədə, təzə 0
+v2 fetch: tg 42/42 kanal, video 19, ig 13/15 hesab, video 21 (sorğu həddi, paylaşım qorunur), ig ünvansız 9, x 33 (isti 13), 4 dəq 2, rss 447
