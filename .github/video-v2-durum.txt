@@ -1,40 +1,40 @@
-v2 fetch: tg 42/42 kanal, video 38, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 514
-v2 fetch: 80 namizəd (sahib 5, x 57, tg 38, ig 21, rss 514)
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 41/42 kanal, video 37, ig 10/15 hesab, video 21, sorğu 1, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 521
+v2 fetch: 80 namizəd (sahib 5, x 57, tg 37, ig 21, rss 521)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132908861380268173 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 44dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 46dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3822 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 4104 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 38, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 514
-v2 fetch: 80 namizəd (sahib 5, x 57, tg 38, ig 21, rss 514)
+v2 fetch: tg 42/42 kanal, video 37, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 520
+v2 fetch: 80 namizəd (sahib 5, x 57, tg 37, ig 21, rss 520)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132908861380268173 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 44dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 46dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4240 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 4187 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 38, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 514
-v2 fetch: 80 namizəd (sahib 5, x 57, tg 38, ig 21, rss 514)
+v2 fetch: tg 42/42 kanal, video 36, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 519
+v2 fetch: 79 namizəd (sahib 5, x 57, tg 36, ig 21, rss 519)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 342 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132908861380268173 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 44dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 46dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4756 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 48
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
+v2 secim: 4128 ms — gələn 79, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2132810812888899881 — mənbənin loqosu və ya yazısı montajda qalıb
