@@ -61,12 +61,27 @@ test("dil-qrammatika.duzelt: Gemini suffix-only fix is accepted; word-changing f
   assert.equal(GQ.geminiOf({ env: {} }), null);
 });
 
-test("kino: the only on-screen text is the film name — no chip, source line, film credit, outro text or subscribe call", () => {
+test("kino: 8ulduz.az and the site badge accompany only the film title, without source or scene description", () => {
   const a = { id: "k".repeat(16), kind: "kino", tur: "kino", title: "Ulduz filmində kişi otaqda danışır", text: "Kişi otaqda danışır.", film: { ad: "Ulduz", il: 1964, rejissor: ["A B"] }, publishedAt: "2026-12-08T10:00:00Z" };
   const p = VX.prepare(a, { footage: true, menbe: true });
   const ev = VX.ass(p, VX.timeline(p, { dur: 40 })).split("\n").filter(l => l.startsWith("Dialogue:"));
   const styles = new Set(ev.map(l => l.split(",")[3]));
-  for (const bad of ["Chip", "Small", "Outro", "When"]) assert.ok(!styles.has(bad), `kino has no «${bad}» text`);
+  for (const bad of ["Small", "Outro", "When"]) assert.ok(!styles.has(bad), `kino has no «${bad}» text`);
+  assert.ok(ev.some(l => /,Brand,.*8ulduz\.az$/.test(l)));
+  assert.deepEqual(ev.filter(l => l.includes(",Chip,")).map(l => l.split("}").at(-1)), ["saytına baxın"]);
   const head = ev.filter(l => l.split(",")[3] === "Head").map(l => l.replace(/^Dialogue:[^{]*/, "").replace(/\{[^}]*\}/g, "")).join(" ");
-  assert.match(head, /Ulduz \(1964\)/);
+  assert.equal(head, "Ulduz (1964)");
+});
+
+test("kino: qısa film adı yalnız orijinal danışıq təsdiqlənəndə hər iki hesabda paylaşılır", () => {
+  const { metaOf } = require("../.github/scripts/v2/paylas.cjs");
+  const { fbText, igText } = require("../.github/scripts/sosial-video.cjs");
+  const x = { id:"film1", kino:true, film:"Ulduz", title:"Ulduz", dil:"az", text:"Ulduz filmində kişi otaqda danışır." };
+  for (const post of [fbText, igText]) {
+    assert.deepEqual(post(metaOf(x)).split("\n\n").slice(0, -1), ["Ulduz"]);
+    assert.equal(post(metaOf({ ...x, kino:false })), "");
+    assert.equal(post(metaOf({ ...x, dil:"ru" })), "");
+    assert.equal(post(metaOf({ ...x, film:"Sevil" })), "");
+    assert.equal(post(metaOf({ ...x, title:"https://example.com", film:"https://example.com" })), "");
+  }
 });

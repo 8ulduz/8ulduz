@@ -84,11 +84,35 @@ test("two parallel runs with the same state: only one picks — the older keeps 
   assert.deepEqual(await D.tesdiq({ env: ENV(1, { VIDEO_PAYLAS: "0" }), fetch: async () => { throw new Error("sorğu olmamalıdır"); } }), { ok: true });
   // «Xəbər seç»: təsdiq hər yoxlamadan əvvəl, novbeYarat yalnız təsdiqdən sonra; ziddiyyətdə keşə yazılmır (novbe=pozuldu).
   const sv = fs.readFileSync(path.join(__dirname, "../.github/scripts/sosial-video.cjs"), "utf8");
-  assert.match(sv, /const tq = canli \? await VDR\.tesdiq\(\) : \{ ok: true \};\n\s+if \(!tq\.ok && tq\.dayan\) \{[^\n]*output\("novbe", "pozuldu"\); return; \}\n\s+if \(n === 1 && io\.on && canli && tq\.ok\) await VDR\.novbeYarat/);
+  assert.match(sv, /const tq = canli \? await VDR\.tesdiq\(\) : \{ ok: true \};\n\s+if \(!tq\.ok\) \{[^\n]*clearTimeout\(secDivar\); output\("novbe", "pozuldu"\); return; \}\n\s+if \(n === 1 && io\.on && canli && tq\.ok\) await VDR\.novbeYarat/);
   assert.match(sv, /x = tq\.ok \? await ortukluSec\(args, \{ log: yaz \}\) : null;/);
   // Gözləyən işin «secen» çıxışı (VIDEO_SECEN) yenə yazılır — #553-də şərhin içində qalmışdı.
   const vd = fs.readFileSync(path.join(__dirname, "../.github/scripts/video-durum.cjs"), "utf8");
   assert.match(vd, /\n\s+output\("s", String\(r\.s\)\); output\("secen", r\.secen \|\| ""\);/);
+});
+
+test("Növbə təsdiqlənməyəndə birbaşa və ehtiyat seçimlər fayl endirmir, keşə yazmır", t => {
+  const { spawnSync } = require("node:child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "novbe-"));
+  t.after(() => fs.rmSync(dir, {recursive:true,force:true}));
+  const root = path.join(__dirname, ".."), mock = path.join(dir, "api.cjs");
+  fs.writeFileSync(mock, 'global.fetch = async () => Response.json({workflow_runs:[]});');
+  const state = path.join(dir, "state.json"), out = path.join(dir, "out"), dest = path.join(dir, "video");
+  const initial = JSON.stringify({sv:{run:"399",t:1}});
+  fs.writeFileSync(state, initial);
+  const env = { ...ENV(500), VIDEO_STATE:state, VIDEO_LAZIM:"var", GITHUB_OUTPUT:out };
+  for (const cmd of ["sec","sec-ehtiyat"]) {
+    fs.writeFileSync(out, "");
+    const r = spawnSync(process.execPath, ["--require", mock, ".github/scripts/sosial-video.cjs", cmd, path.join(dir,"news.json"), dest],
+      { cwd:root, encoding:"utf8", env, timeout:5000 });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /növbənin görünüşü köhnədir/);
+    assert.equal(fs.readFileSync(out,"utf8").trim(), "novbe=pozuldu");
+    assert.equal(fs.readFileSync(state,"utf8"), initial);
+    assert.ok(!fs.existsSync(dest), "birbaşa seçimə başlamır");
+  }
+  const wf = fs.readFileSync(path.join(root, ".github/workflows/sosial-video.yml"), "utf8");
+  assert.match(wf, /! grep -qx 'novbe=pozuldu' "\$GITHUB_OUTPUT"; then\n\s+echo .*\n\s+timeout "\$qalan" node .* sec-ehtiyat/);
 });
 
 // --- Platformanın öz siyahısı -------------------------------------------------------------------------------------------------

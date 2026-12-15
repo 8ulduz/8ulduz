@@ -51,12 +51,20 @@ function linksiz(s) {
 function eyniMovzu(a, b) {
   if (eyniBasliq(a, b)) return true;
   const stem = w => w.slice(0, 5);
-  const A = sozler(a).map(stem), B = new Set(sozler(b).map(stem));
-  return A.some(w => w.length >= 5 && B.has(w));
+  const A = sozler(a), text = sozler(b), B = new Set(text.map(stem));
+  if (A.some(w => w.length >= 5 && B.has(stem(w)))) return true;
+  // «Park» və «parkda» eyni sözdür. İlk dörd hərfi eyni olan «parkinq»
+  // və ya təkcə ümumi söz, şəhər adı və rəqəm kifayət etmir.
+  const yerlik = new Set(text.filter(w => /^\p{L}{4}d[aə]$/u.test(w)).map(w => w.slice(0, 4)));
+  return A.some(w => w.length === 4 && yerlik.has(w) && !UMUMI.has(w) && !yerAdi.test(w)) && !ferqliHadise(a, b);
 }
 // Paylaşım yazısı: yalnız videoya uyğun azərbaycanca. Mənbənin başqa hekayəsi və keçid düşür.
 function yazi(x) {
   const title = linksiz(x?.title);
+  // «Ulduz», «Sevil» kimi qısa adlarda xəbər başlığının hərf meyarı işləmir.
+  // Yalnız danışığı təsdiqlənmiş klipdə filmin öz adını, əlavə izahsız götür.
+  if (x?.kino && x.dil === "az" && typeof x.film === "string" && title === kinoBasliq(x.film) &&
+      /\p{L}/u.test(title) && !/[^\p{Script=Latin}\p{N}\p{P}\p{Zs}]/u.test(title)) return title;
   if (!azBasliq(title)) return "";
   const govde = [x?.tesvir, x?.summary, x?.text].map(linksiz).find(t => t && t !== title && azBasliq(t) && eyniMovzu(title, t)) || "";
   const metn = [title, govde].filter(Boolean).join("\n\n");

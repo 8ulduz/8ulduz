@@ -194,19 +194,16 @@ test("the plan: tekrarPlanla dispatches video-yeniden.yml for the failed network
 });
 
 test("CLI tekrar: without the first attempt's result in the state it posts nothing; the next attempt is planned only while attempts remain", () => {
-  const cli = cehd => {
-    const d = fs.mkdtempSync(path.join(os.tmpdir(), "tekrar-cli-")), out = path.join(d, "out.txt");
-    const env = { PATH: process.env.PATH, VIDEO_STATE: path.join(d, "state.json"), GITHUB_OUTPUT: out, ...ENV };
-    const r = spawnSync(process.execPath, [path.join(root, ".github/scripts/sosial-video.cjs"), "tekrar", qovluq(), "instagram", String(PT), cehd, path.join(d, "ferq.json")], { cwd: root, env, encoding: "utf8" });
-    return { r, out: fs.readFileSync(out, "utf8"), ferq: fs.existsSync(path.join(d, "ferq.json")) };
-  };
-  const a = cli("1");
+  const a = tekrarCli({ ilkYoxdur: true, cehd: 1 });
   assert.equal(a.r.status, 0, a.r.stderr);
   assert.match(a.r.stdout, /::warning::təkrar: ilk işin paylaşım nəticəsi \(pn \d+\) vəziyyətdə hələ yoxdur — bu cəhd keçir/);
   assert.match(a.r.stdout, /instagram: 2-ci təkrar cəhd planlanmadı — iş nömrəsi yoxdur/, "iş nömrəsi olmadan (yerli) dispatch yoxdur; işdə — 2-ci cəhd");
   assert.match(a.out, /^var=0\n$/);
-  assert.equal(a.ferq, false);
-  const b = cli("2");
+  assert.equal(a.ferq, null);
+  assert.equal(a.iz, "");
+  const b = tekrarCli({ ilkYoxdur: true, cehd: 2 });
+  assert.equal(b.r.status, 1);
+  assert.equal(b.iz, "");
   assert.match(b.r.stdout, /::warning::təkrar: instagram — 2 cəhddən sonra da alınmadı/);
   assert.doesNotMatch(b.r.stdout, /təkrar cəhd planlanmadı/, "üçüncü cəhd planlanmır");
 });
@@ -215,7 +212,6 @@ test("workflow: «Paylaş» plans the retry through video-sonra.cjs (no own retr
   const wf = fs.readFileSync(path.join(root, ".github/workflows/sosial-video.yml"), "utf8");
   assert.ok(!/Təkrar cəhdi planla|paylasim-tekrar\.yml/.test(wf), "ikinci mexanizm yoxdur");
   assert.ok(!fs.existsSync(path.join(root, ".github/workflows/paylasim-tekrar.yml")));
-  assert.match(wf, /VIDEO_SONRA: \$\{\{ vars\.VIDEO_SONRA \}\}\n          GH_TOKEN: \$\{\{ github\.token \}\}\n        run: node \.github\/scripts\/sosial-video\.cjs paylas video-out/);
   const y = fs.readFileSync(path.join(root, ".github/workflows/video-yeniden.yml"), "utf8"), meta = y.slice(y.indexOf("\n  meta:\n"));
   assert.ok(meta.includes("  meta:\n    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.tesdiq-kilid.result == 'success' || ((inputs.sebeke == 'facebook' || inputs.sebeke == 'instagram') && (inputs.cehd == '1' || inputs.cehd == '2') && inputs.pt != ''))\n"));
   assert.match(meta, /actions: write/);
@@ -224,7 +220,21 @@ test("workflow: «Paylaş» plans the retry through video-sonra.cjs (no own retr
   assert.match(meta, /            \.github\/scripts\/video-sonra\.cjs\n/);
   assert.match(meta, /run-id: \$\{\{ inputs\.run_id \}\}/);
   assert.match(meta, /SONRA_RUN: \$\{\{ inputs\.run_id \}\}/);
-  assert.match(meta, /run: node \.github\/scripts\/sosial-video\.cjs tekrar video-out "\$SEBEKE" "\$PT" "\$CEHD" video-durum\/ferq\.json/);
+  for (const [workflow, id, command] of [
+    [wf, "paylas", "paylas video-out"],
+    [meta, "tekrar", 'tekrar video-out "$SEBEKE" "$PT" "$CEHD" video-durum/ferq.json'],
+  ]) {
+    const step = workflow.split("        id: " + id + "\n")[1].split("\n      - ")[0];
+    assert.match(step, /VIDEO_SONRA: \$\{\{ vars\.VIDEO_SONRA \}\}/);
+    assert.match(step, /GH_TOKEN: \$\{\{ github\.token \}\}/);
+    assert.match(step, /VIDEO_V2_CANLI: \$\{\{ vars\.VIDEO_V2_CANLI \}\}/);
+    assert.match(step, /run: \|\n +rejim=.*git show origin\/video-v2-durum:\.github\/video-v2-rejim/);
+    const guard = 'if [ "$rejim" = canli ]; then export VIDEO_V2_CANLI=1; fi';
+    const lines = step.split("\n").map(s => s.trim());
+    const i = lines.indexOf(guard);
+    assert.ok(i >= 0);
+    assert.equal(lines[i + 1], "node .github/scripts/sosial-video.cjs " + command);
+  }
   assert.match(meta, /name: video-durum\n          path: video-durum\/ferq\.json/);
   assert.match(meta, /VIDEO_BLOK: '1'/, "nəzarətçinin blokları təkrarda da oxunur");
   assert.ok(!/actions\/cache\/save/.test(meta), "təkrar keşə yazmır");
@@ -258,8 +268,11 @@ test("sifirla: the null diff removes only that key when merged; other keys and n
 
 // CLI: real «tekrar» əmri, saxta Graph API ilə (--require; şəbəkəyə çıxış yoxdur). Saat — real saatdan (CLI Date.now() oxuyur): pn açarı
 // və postun vaxtı ona nisbətən qurulur, sabit tarix yoxdur.
-function saxtaGraph(iz, igList) {
+function saxtaGraph(iz, igList, marker, rejim) {
   const fs = require("fs");
+  // Əmrin öz prosesində rejim faylını modelləşdiririk. Repo canlı rejimdə qalır.
+  const oxu = fs.readFileSync;
+  fs.readFileSync = (file, ...args) => file === marker ? rejim : oxu(file, ...args);
   const res = (status, body) => ({ ok: status < 400, status, json: async () => body, text: async () => JSON.stringify(body), headers: { get: () => null } });
   globalThis.fetch = async (url, init = {}) => {
     fs.appendFileSync(iz, `${init.method || "GET"} ${url}\n`);
@@ -268,16 +281,28 @@ function saxtaGraph(iz, igList) {
     return res(404, { error: { message: `gözlənilməz ${url}` } });
   };
 }
-function tekrarCli({ sifirla, igList }) {
+function tekrarCli({ sifirla, igList = [], ilkYoxdur = false, cehd = 2, rejim = "quru", canli = "" }) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "sifirla-cli-")), out = path.join(d, "out.txt"), iz = path.join(d, "iz.txt");
   const pt = Math.floor(Date.now() / 1000) - 600, st = { pn: { [pt]: { n: ["facebook", "instagram"], tur: "xeber" } }, instagram: { [X.id]: pt, diger: pt }, facebook: { [X.id]: pt } };
-  fs.writeFileSync(path.join(d, "state.json"), JSON.stringify(st));
-  fs.writeFileSync(path.join(d, "graph.cjs"), `(${saxtaGraph})(${JSON.stringify(iz)}, ${JSON.stringify(igList)});`);
-  const env = { PATH: process.env.PATH, VIDEO_STATE: path.join(d, "state.json"), GITHUB_OUTPUT: out, ...ENV, ...(sifirla ? { VIDEO_SIFIRLA: "1" } : {}) };
-  const r = spawnSync(process.execPath, ["--require", path.join(d, "graph.cjs"), path.join(root, ".github/scripts/sosial-video.cjs"), "tekrar", qovluq(), "instagram", String(pt), "2", path.join(d, "ferq.json")], { cwd: root, env, encoding: "utf8" });
+  if (!ilkYoxdur) fs.writeFileSync(path.join(d, "state.json"), JSON.stringify(st));
+  const args = [iz, igList, path.join(root, ".github/video-v2-rejim"), rejim];
+  fs.writeFileSync(path.join(d, "graph.cjs"), "(" + saxtaGraph + ")(..." + JSON.stringify(args) + ");");
+  const env = { PATH: process.env.PATH, VIDEO_STATE: path.join(d, "state.json"), GITHUB_OUTPUT: out, VIDEO_V2_CANLI: canli, ...ENV, ...(sifirla ? { VIDEO_SIFIRLA: "1" } : {}) };
+  const r = spawnSync(process.execPath, ["--require", path.join(d, "graph.cjs"), path.join(root, ".github/scripts/sosial-video.cjs"), "tekrar", qovluq(), "instagram", String(pt), String(cehd), path.join(d, "ferq.json")], { cwd: root, env, encoding: "utf8" });
   const fq = path.join(d, "ferq.json");
-  return { r, iz: fs.existsSync(iz) ? fs.readFileSync(iz, "utf8") : "", ferq: fs.existsSync(fq) ? JSON.parse(fs.readFileSync(fq, "utf8")) : null };
+  return { r, out: fs.existsSync(out) ? fs.readFileSync(out, "utf8") : "", iz: fs.existsSync(iz) ? fs.readFileSync(iz, "utf8") : "", ferq: fs.existsSync(fq) ? JSON.parse(fs.readFileSync(fq, "utf8")) : null };
 }
+
+test("V2 canlıdırsa köhnə təkrar hətta sifirla ilə də vəziyyəti dəyişmir və Graph sorğusu göndərmir", () => {
+  for (const mode of [{ rejim: "canli" }, { canli: "1" }]) {
+    const a = tekrarCli({ ...mode, sifirla: true });
+    assert.equal(a.r.status, 0, a.r.stderr);
+    assert.match(a.r.stdout, /video v2 canlıdır — köhnə sistem paylaşmır/);
+    assert.equal(a.iz, "");
+    assert.equal(a.ferq, null);
+    assert.equal(a.out, "");
+  }
+});
 
 test("CLI tekrar without sifirla: unchanged — the state's entry stops it, no Graph call, no null in the diff", () => {
   const a = tekrarCli({ sifirla: false, igList: [] });

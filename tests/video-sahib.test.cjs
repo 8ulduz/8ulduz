@@ -101,6 +101,14 @@ test("sahib queue: file order, posted items out, a failed try waits an hour, thr
   assert.deepEqual([fayl.find(x => x.id === "2127752929318993967").dayan, fayl.find(x => x.id === "2127752929318993967").sahibIcaze], [undefined, true], "Muş — sahibin icazəsi");
 });
 
+test("Siyahıdakı eyni mövzu yalnız arada başqa video dərc ediləndən sonra yenidən seçilir", () => {
+  const t = NOW / 1000, items = [it(1), it(2)];
+  const state = { sq: { 1: { s: 1, t, movzu: "heyvan" } }, pn: { [t]: { n: ["instagram"] }, [t + 60]: { n: [] } } };
+  assert.equal(VD.sahibNovbe(state, NOW + 90000, { items }).item, null);
+  state.pn[t + 60] = { n: ["facebook"], tur: "xeber" };
+  assert.equal(VD.sahibNovbe(state, NOW + 90000, { items }).item, items[1]);
+});
+
 test("sahib queue: the X path takes the item with our explanation even when it is not in data/reels.json — manual arm, second sentence from the frames, old rejection trace not read", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahib-")), file = path.join(dir, "reels.json"), logs = [];
   // Siyahıda eyni video türkcə izahla var — növbənin izahı onu əvəz edir; ikinci video siyahıda ümumiyyətlə yoxdur.

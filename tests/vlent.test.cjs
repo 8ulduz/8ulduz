@@ -129,7 +129,12 @@ test('Video lenti: the next YouTube video is primed — it plays at once when ch
   assert.ok(v.includes('if (f && n !== cur && items[n].kind === "yt" && !f._prime) { f._prime = 1; ytCmd(f, "mute"); ytCmd(f, "playVideo"); }'),
     'hazırlıq səssizdir, yalnız YouTube və yalnız oynamayan kart üçün, bir dəfə');
   assert.ok(v.includes('if (st === 1 && f._prime === 1) { f._prime = 2; ytCmd(f, "pauseVideo"); }'), 'ilk kadrda dayanır: seçilməmiş video oynamır');
-  assert.ok(!v.includes('"seekTo"'), 'əvvələ qaytarılmır: seekTo axını yenidən yükləyir (ölçü: +0,5 s)');
+  // Avtomatik hazırlıq videonu geri sarmır. Tam ekranda isə oxucu
+  // sürüşdürmə xətti ilə vaxtı özü seçə bilər.
+  const seek = /const seek = c\.querySelector\("\.vl-seek"\);[\s\S]*?const go = e => \{[\s\S]*?\n    \};/.exec(v)?.[0] || '';
+  assert.match(seek, /ytCmd\(f, "seekTo", \[p \* f\._dur, true\]\)/);
+  assert.equal((v.match(/["']seekTo["']/g) || []).length, 1, 'yalnız oxucunun seçdiyi vaxta keçid olmalıdır');
+  assert.match(v, /seek\.addEventListener\("pointerdown", e => \{[^}]*go\(e\)/);
   // Sahib 2026-11-25 (telefon ekranının videosu): kartda YouTube-un qara yükləmə ekranı, fırlanan dairə və «Shorts» yazısı görünməməlidir.
   assert.ok(!/setTimeout\(\(\) => f\.classList\.add\("go"\)/.test(v), 'YouTube oynadıcısı vaxtla açılmır (video başlamadan yükləmə ekranı görünürdü)');
   assert.ok(v.includes('else if (st === 1) f.classList.add("go");') && v.includes('.vl-c.on .vl-v>iframe.go{opacity:1}') && v.includes('.vl-v>iframe{pointer-events:none;background:transparent;opacity:0}'),

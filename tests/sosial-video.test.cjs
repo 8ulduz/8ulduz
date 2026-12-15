@@ -246,13 +246,22 @@ test("sosial-video: frequency safety — a platform limit answer (2207051, spam,
   assert.equal(SV.due({ ...st, geri: { ...geri, t: NOW / 1000 - 25 * 3600 }, _last: NOW / 1000 - 15 * 60 }, NOW, opt), "", "24 saatdan sonra özü qalxır");
   // Paylaşımda məhdudiyyət cavabı: state.geri yazılır; vəziyyət faylından oxunur.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "geri-"));
-  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "g".repeat(16), title: "Sınaq", text: "Mətn.", link: "https://8ulduz.az/", tur: "kanal" }));
+  fs.writeFileSync(path.join(dir, "xeber.json"), JSON.stringify({ id: "g".repeat(16), title: "Bakıda küçə təmirə bağlandı", text: "Bakıda küçə təmirə bağlandı. Sürücülər başqa yola yönəldildi.", link: "https://8ulduz.az/", tur: "kanal" }));
   fs.writeFileSync(path.join(dir, "video.mp4"), "v");
   fs.writeFileSync(path.join(dir, "video.json"), JSON.stringify({ menbeVideo: true, klip: 1, goruntu: "Telegram" }));
   const state = SV.readState("/yoxdur", NOW), logs = [];
-  const fetch = async u => (String(u).includes("?fields=access_token") ? { ok: true, status: 200, json: async () => ({ id: "1" }) }   // prepare: səhifə açarı
-    : { ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" });
-  await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", INSTAGRAM: "0" }, now: NOW, state, fetch, log: s => logs.push(s) });
+  const posts = [];
+  const fetch = async (u, opt) => {
+    if (String(u).includes("?fields=access_token")) return { ok: true, status: 200, json: async () => ({ id: "1" }) };
+    if (opt?.method !== "POST") return { ok: true, status: 200, json: async () => ({ data: [] }) };
+    posts.push(String(u));
+    return { ok: false, status: 400, json: async () => ({ error: { message: "spam", code: 368 } }), text: async () => "" };
+  };
+  const r = await SV.paylas({ dir, env: { FB_PAGE_TOKEN: "tok", FB_PAGE_ID: "1", INSTAGRAM: "0" }, now: NOW, state, fetch, log: s => logs.push(s) });
+  assert.equal(posts.length, 1, logs.join("\n"));
+  assert.match(posts[0], /\/1\/video_reels$/);
+  assert.deepEqual(r.failed, ["facebook"]);
+  assert.equal(r.tekrarla, undefined);
   assert.equal(state.geri?.net, "facebook", logs.join("\n"));
   const f = path.join(dir, "state.json");
   fs.writeFileSync(f, JSON.stringify(state));
@@ -607,7 +616,9 @@ test("sosial-video: the weather video has its own slot — first window after 20
   assert.deepEqual(SV.bakuClock(Date.parse("2026-11-24T20:30:00Z")), { day: "2026-11-25", min: 30, h: 0 }, "Bakı günü UTC+4 ilə");
 });
 
-test("sosial-video: in its window the run makes the weather video (the news waits one window); Open-Meteo down — the news goes", async () => {
+test("sosial-video: in its window the run makes the weather video (the news waits one window); Open-Meteo down — the news goes", async t => {
+  // HAVA_BU_GUN compares the forecast with the wall clock as well as the selection time.
+  t.mock.method(Date, "now", () => Date.parse(HAVA.now));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "svh-")), out = path.join(dir, "out.txt"), old = process.env.GITHUB_OUTPUT;
   process.env.GITHUB_OUTPUT = out;
   try {
@@ -620,6 +631,7 @@ test("sosial-video: in its window the run makes the weather video (the news wait
     assert.equal(saved.title, "Hava proqnozu, 25 noyabr: Bakıda güclü külək, +7°…+14°");
     assert.equal(saved.link, "https://8ulduz.az/bolme/hava/");
     assert.ok(!saved.klipler, "görüntü açarı yoxdur — brend fonu");
+    assert.equal(SV.realQapi(saved, { klip: 0 }).ok, false, "hava qrafiki paylaşılmır");
     assert.equal(st.hava["2026-11-24"], now / 1000, "gündə bir: seçim günü sayır");
     assert.equal(st._last, last, "xəbər videosunun fasiləsi dəyişmir");
     assert.deepEqual(st.v, {});

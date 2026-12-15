@@ -66,18 +66,20 @@ function halOf(job) {
 const NOVB_MS = 10000, SEC_MS = 60000, ILISIB_MS = 12000;
 // Seçim 60 s-dən uzundursa yeni iş ona gözləmir. Addımın divarı 12 s-dir: ondan uzun «Xəbər seç» ləğv olunur.
 function kohnedir(x, now = Date.now()) {
-  if (!(Number(x?.bas) > 1e11) && !(Number(x?.secBas) > 1e11)) return false;
-  const secT = Number(x.secBas) > 1e11 ? x.secBas : (x.hal === "secir" && Number(x.bas) > 1e11 ? x.bas : 0);
-  if (secT) return now - secT > SEC_MS;
-  if (x.hal === "erken" || x.hal === "bilinmir") return now - Number(x.bas) > NOVB_MS;
+  // Quraşdırma dəqiqələrlə çəkə bilər. Addımın başlama vaxtı görünməyəndə
+  // işin yaşına görə gedən seçəni köhnə saymaq iki paralel seçimə yol açır.
+  if (x.hal === "secir") return Number(x.secBas) > 1e11 && now - Number(x.secBas) > SEC_MS;
+  if (x.hal === "erken") return Number(x.bas) > 1e11 && now - Number(x.bas) > NOVB_MS;
   return false;
 }
 function qerar(isler, me, menBas = Infinity, now = Date.now()) {
   const evvel = x => x.bas < menBas || (x.bas === menBas && Number(x.run) < Number(me));
   const diger = isler.filter(x => String(x.run) !== String(me) && !kohnedir(x, now));
   const kohne = isler.filter(x => String(x.run) !== String(me) && kohnedir(x, now));
-  const erken = diger.find(x => (x.hal === "erken" || x.hal === "bilinmir") && evvel(x));
-  if (erken) return { rol: "gozle", run: erken.run, kohne, sebeb: erken.hal === "bilinmir" ? `iş ${erken.run} gedir, halı bilinmir — ən çox 10 s` : `iş ${erken.run} növbədədir (seçimə hazırlaşır) — ən çox 10 s` };
+  const bilinmir = diger.find(x => x.hal === "bilinmir" && evvel(x));
+  if (bilinmir) return { rol: "artiq", run: bilinmir.run, kohne, sebeb: `iş ${bilinmir.run} gedir, halı bilinmir` };
+  const erken = diger.find(x => x.hal === "erken" && evvel(x));
+  if (erken) return { rol: "gozle", run: erken.run, kohne, sebeb: `iş ${erken.run} növbədədir (seçimə hazırlaşır) — ən çox 10 s` };
   const secen = diger.find(x => x.hal === "secir");
   if (secen) return { rol: "gozle", run: secen.run, kohne, sebeb: `iş ${secen.run} seçir` };
   return { rol: "sec", run: kohne[0]?.run || null, kohne, sebeb: kohne.length ? `köhnə iş ${kohne.map(x => x.run).join(",")} həddi keçib — bu iş seçir` : "növbədə başqa iş yoxdur" };

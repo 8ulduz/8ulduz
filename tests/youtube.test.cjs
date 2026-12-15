@@ -402,10 +402,11 @@ test("youtube: title, description and tags always fit YouTube's limits and carry
   assert.ok(r.snippet.description.endsWith("#Shorts"));
   assert.ok(tagCost(r.snippet.tags) <= Y.TAGS_MAX, `teqlər ${tagCost(r.snippet.tags)}`);
   assert.ok(r.snippet.tags.every(t => t.length <= 30));
-  // İcmal: uzun xülasə + 10 uzun başlıq (azərbaycan hərfi 2 baytdır) 5000 baytı keçir — kəsilən mətn olur, keçid və heşteqlər qalır.
-  const ic = Y.resourceOf({ id: "icmal-2026-11-22-axsam", own: true, title: "Axşam icmalı", summary: "şəçğıöü ".repeat(300),
-    items: Array.from({ length: 10 }, (_, i) => ({ title: `${i} ` + "ğşçəıöü ".repeat(30) })) }, Y.options({})).snippet.description;
+  // Başlıqla əlaqəli xülasə və 10 maddə 5000 baytı keçir. Heşteqlər qalır, keçidlər çıxarılır.
+  const ic = Y.resourceOf({ id: "icmal-2026-11-22-axsam", own: true, title: "Axşam icmalı", summary: "Axşam icmalında " + "şəçğıöü ".repeat(300),
+    items: Array.from({ length: 10 }, (_, i) => ({ title: `${i} https://apa.az/${i} ` + "ğşçəıöü ".repeat(30) })) }, Y.options({})).snippet.description;
   assert.ok(Buffer.byteLength(ic) <= Y.DESC_MAX && Buffer.byteLength(ic) > 4500, `${Buffer.byteLength(ic)} bayt`);
+  assert.match(ic, /Axşam icmalında .*\n\n1\. 0 ğşçəıöü/);
   assert.ok(ic.endsWith("#Shorts") && !/https?:\/\//.test(ic));
   assert.deepEqual(r.snippet.tags.slice(0, 9), ["8ulduz", "8 ulduz", "səkkiz ulduz", "səkkizulduz", "8ulduz.az", "xəbər", "xəbərlər", "son xəbərlər", "Azərbaycan xəbərləri"],
     "«8 ulduz», «səkkiz ulduz», «səkkizulduz» axtarışı da tapsın");
@@ -474,7 +475,7 @@ test("youtube: hooked to the video module — main only, real posting runs only,
   assert.match(fs.readFileSync(path.join(root, ".github/scripts/youtube.cjs"), "utf8"), /maxS: Math\.max\(1, Math\.min\(num\(env\.YOUTUBE_MAX_S, 60\), 60\)\)/);
 });
 
-test("youtube: the video module's artifact (video.mp4 + video.json, next to xeber.json) goes up with the story's share link", async () => {
+test("youtube: the video module's artifact goes up with the matching explanation and no share link", async () => {
   const dir = tmp(), id = "9fa597ae98cb32a9";
   fs.writeFileSync(path.join(dir, "video.mp4"), mp4({ dur: 27.4, salt: id }));
   // video-xeber.cjs-in yazdığı video.json: xəbərin sahələri + texniki sahələr (createdAt yoxdur, publishedAt var).
@@ -490,6 +491,24 @@ test("youtube: the video module's artifact (video.mp4 + video.json, next to xebe
   const d = initBody(yt).snippet.description;
   assert.ok(d.startsWith("Bakıda yeni park açıldı\n\nParkda 500 ağac əkilib. Giriş pulsuzdur."), d);
   assert.doesNotMatch(d, /https?:\/\//);
+});
+
+test("YouTube izahında dörd hərfli sözün yerlik halı tanınır, yad xəbər və ümumi söz uyğun sayılmır", () => {
+  const title = "Bakıda yeni park açıldı";
+  const desc = text => Y.descriptionOf({ title, text });
+  assert.match(desc("Parkda uşaqlar üçün oyun meydançası qurulub."), /Parkda uşaqlar/);
+  for (const text of ["Gəncədə yeni parkda ağaclar əkildi.", "Parkinq pulsuzdur.", "Yeni körpü istifadəyə verildi.", "Məktəblərdə dərslər başlayır."])
+    assert.equal(desc(text), desc(""), text);
+});
+
+test("YouTube mətnində iri heşteq və çoxbaytlı işarələr də 5000 bayt həddini aşmır", () => {
+  const meta = { title:"Bakıda məktəb açıldı https://apa.az/xeber", text:"Məktəbdə " + "5 > 3 hər yerdə. ".repeat(500), hashtags:["a".repeat(5100), "təhsil"] };
+  const d = Y.descriptionOf(meta);
+  assert.equal(Y.titleOf(meta), "Bakıda məktəb açıldı");
+  assert.match(d, /Məktəbdə 5 › 3/);
+  assert.match(d, /#təhsil #8ulduz #xəbərlər #Shorts$/);
+  assert.doesNotMatch(d, /https?:\/\/|www\.|[<>]/);
+  assert.ok(Buffer.byteLength(d) <= Y.DESC_MAX && Buffer.byteLength(d) > 4500);
 });
 
 // youtube.yml «sinaq-video» işi: ffmpeg ilə hazırlanmış əsl 9:16 video oxunur və saxta YouTube-a tam göndərilir.

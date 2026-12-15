@@ -676,13 +676,16 @@ jobs:
           elif [ "$EVENT" = pull_request ]; then
             node .github/scripts/sosial-video.cjs numune tests/fixtures/video-xeber.json video-out
           else
+            SECONDS=0
             timeout 12 bash -c '
               timeout 10 node .github/scripts/sosial-video.cjs sec data/news.json video-out
             ' || true
             hazir="$(grep '^hazir=' "$GITHUB_OUTPUT" 2>/dev/null | tail -1 | cut -d= -f2-)"
-            if [ "$hazir" != "1" ]; then
+            # Növbə yoxlaması alınmayıbsa ehtiyat seçim də dayansın.
+            qalan=$((10 - SECONDS))
+            if [ "$hazir" != "1" ] && [ "$qalan" -gt 0 ] && ! grep -qx 'novbe=pozuldu' "$GITHUB_OUTPUT"; then
               echo "video: birbaşa ünvanlar — X, Telegram CDN, Instagram CDN; RSS yalnız vaxtdır"
-              node .github/scripts/sosial-video.cjs sec-ehtiyat data/news.json video-out || true
+              timeout "$qalan" node .github/scripts/sosial-video.cjs sec-ehtiyat data/news.json video-out || true
             fi
           fi
       # Seçimdən dərhal sonra vəziyyət keşə yazılır (video-durum.cjs): gözləyən iş onu oxuyub seçməyə başlayır — bu iş montajla məşğul

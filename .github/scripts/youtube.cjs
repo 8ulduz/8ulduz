@@ -49,6 +49,7 @@ const MARK = Buffer.from("8ulduz.az");
 // Abunə çağırışı (sahib, 2026-11-25: «baxanlar abunə olsunlar»): vəd videodakı ilə eynidir (eyni profil). Keçid kanalı abunə
 // pəncərəsi ilə açır (Shorts təsvirində keçid basılmır; adi baxış səhifəsində basılır). VED, CHANNEL — az profilininki.
 const { dil, videonunDili, fmt } = require("./video-dil.cjs");
+const Q = require("./v2/qayda.cjs");
 const VTK = require("./video-tekrar.cjs");
 const VE = require("./video-eman.cjs");
 const VSN = require("./video-sonra.cjs");
@@ -87,7 +88,7 @@ const noAngle = s => String(s ?? "").replace(/</g, "‹").replace(/>/g, "›");
 const sleep = ms => new Promise(ok => setTimeout(ok, ms));
 const hostOf = u => { try { return new URL(String(u)).hostname; } catch { return ""; } };
 const sha = b => crypto.createHash("sha256").update(b).digest("hex").slice(0, 16);
-const titleKey = t => "t:" + sha(clean(t).toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu, ""));
+const titleKey = t => "t:" + sha(Q.linksiz(clean(t)).toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu, ""));
 function hourOf(iso) { const m = String(iso || "").match(/^20(\d\d)-(\d\d)-(\d\d)T(\d\d)/); return m ? m.slice(1).join("") : ""; }
 function cutBytes(s, n) {
   s = String(s);
@@ -324,22 +325,21 @@ function linkOf(m) {
   if (kindOf(m) === "xeber" && /^[0-9a-f]{16}$/.test(id)) { const h = hourOf(m.publishedAt); return `https://www.8ulduz.az/${id}${h ? `?h=${h}` : ""}`; }
   return HOME;
 }
-const titleOf = m => cut(noAngle(clean(m.title)), TITLE_MAX);
+const titleOf = m => cut(noAngle(Q.linksiz(clean(m.title))), TITLE_MAX);
 function hashtagsOf(m) {
-  const own = (Array.isArray(m.hashtags) ? m.hashtags : []).map(t => "#" + String(t).replace(/^#+/, "").replace(/[^\p{L}\p{N}_]/gu, "")).filter(t => t.length > 1).slice(0, 3);
+  const own = (Array.isArray(m.hashtags) ? m.hashtags : []).map(t => "#" + String(t).replace(/^#+/, "").replace(/[^\p{L}\p{N}_]/gu, "")).filter(t => t.length > 1 && t.length <= TAG_MAX + 1).slice(0, 3);
   return [...new Set([...own, ...videonunDili(m).youtube.hashtaglar])].join(" ");
 }
 const abuneLine = m => { const D = videonunDili(m); return fmt(D.youtube.abune, { ved: (D.abune[kindOf(m)] || D.abune.xeber).ved, kanal: D.youtube.kanal }); };
 function descriptionOf(m) {
   const k = kindOf(m);
-  const items = (Array.isArray(m.items) ? m.items : []).filter(x => clean(x?.title)).slice(0, 10);
-  const list = k === "icmal" && items.length ? items.map((x, i) => `${i + 1}. ${cut(x.title, 140)}`).join("\n") : "";
-  let yaz = "";
-  try { yaz = require("./v2/qayda.cjs").yazi(m); } catch { yaz = ""; }
-  const tail = [hashtagsOf(m)].filter(Boolean).join("\n\n");
-  const body = [yaz, list].filter(Boolean).join("\n\n");
-  const room = DESC_MAX - Buffer.byteLength(noAngle(tail)) - 4;
-  return noAngle([body ? cutBytes(body, room) : "", tail].filter(Boolean).join("\n\n"));
+  const items = (Array.isArray(m.items) ? m.items : []).map(x => Q.linksiz(clean(x?.title))).filter(Boolean).slice(0, 10);
+  const list = k === "icmal" ? items.map((t, i) => `${i + 1}. ${cut(t, 140)}`).join("\n") : "";
+  // ‹ və › UTF-8-də üç baytdır. Həddi işarələri dəyişəndən sonra ölç.
+  const tail = noAngle(hashtagsOf(m));
+  const body = noAngle([Q.yazi(m), list].filter(Boolean).join("\n\n"));
+  const room = DESC_MAX - Buffer.byteLength(tail) - 2;
+  return [cutBytes(body, room), tail].filter(Boolean).join("\n\n");
 }
 // Teqlər: YouTube-un sayma qaydası ilə cəmi ≤ 500 (vergül 1, boşluqlu teq +2 dırnaq).
 function tagsOf(m) {
@@ -563,7 +563,7 @@ async function run({ videos = [], env = process.env, now = Date.now(), fetch: f 
   const list = [];
   for (const v of videos) {
     const m = v.meta, id = clean(m.id).slice(0, 80), name = cut(m.title || id, 120);
-    if (!id || !clean(m.title)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
+    if (!id || !titleOf(m)) { res.skipped.push([id, "id/başlıq yoxdur"]); continue; }
     if (!VTK.icaze(m, v.file, env)) { res.skipped.push([id, "sahibin təsdiqi yoxdur"]); ctx.log("youtube: sahibin təsdiqi yoxdur"); continue; }
     const gec = VTK.texnologiya(m) || VTK.vaxtRedd(VTK.xeberSon(m, env));
     if (gec) { res.skipped.push([id, gec]); ctx.log("youtube: " + gec + " — " + name); continue; }
