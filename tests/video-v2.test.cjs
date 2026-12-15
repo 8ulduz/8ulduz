@@ -490,9 +490,9 @@ test("eyni hadisənin erkən mənbəsi qalır, 4 dəqiqəlik video köhnədən �
   assert.ok(s.some(x => x.id === "erk"));
 });
 
-test("42 telegram kanalı, 15 instagram və Reportaj paralel soruşulur", async () => {
-  assert.equal(M.telegramKanallar(root).length, 42);
-  assert.equal(M.instagramKanallar(root).length, 15);
+test("42 aktiv Telegram kanalı, 15 aktiv Instagram hesabı və Reportaj paralel soruşulur", async () => {
+  assert.equal(M.telegramKanallar(root).filter(m=>m.aktiv!==false).length, 42);
+  assert.equal(M.instagramKanallar(root).filter(m=>m.aktiv!==false).length, 15);
   assert.ok(M.xIstiler(root).some(h => h.a === "Reportaj_biz"));
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {
@@ -505,8 +505,9 @@ test("42 telegram kanalı, 15 instagram və Reportaj paralel soruşulur", async 
   assert.ok(Date.now() - t0 < 2000, Date.now() - t0);
   const tg = urls.filter(u => u.startsWith("https://t.me/s/"));
   assert.equal(new Set(tg).size, 42);
+  assert.ok(tg.includes("https://t.me/s/TrendNewsAgency"));
   assert.ok(urls.some(u => u.includes("/Reportaj_biz")));
-  assert.equal(urls.filter(u => u.includes("graph.facebook.com")).length >= 15, true);
+  assert.equal(urls.filter(u => u.includes("graph.facebook.com")).length, 15);
 });
 
 test("istifadəçi adı eyni olanda Telegram videosu qalır", async () => {

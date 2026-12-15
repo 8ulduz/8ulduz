@@ -1014,12 +1014,9 @@ function cerceveSetri(meta, ok, sebeb = "") {
 
 async function main() {
   const [cmd, a1, a2] = process.argv.slice(2);
-  // Daimi nümunə (koordinator, 2026-11-29: «bu klip daimi test nümunəsi olsun»): tests/fixtures/ortuk-aktyor — iş 46280397051-in
-  // paylaşılmış videosunun son qapı kadrları və ASS-i; mənbənin çəhrayı fonlu altyazısı bizim blokun altındadır. Qapı onu
-  // buraxsa iş qırmızıdır (sosial-video.yml PR addımı); Gemini cavab verməsə yalnız xəbərdarlıq.
-  // İkinci nümunə (video-material, 2026-11-29): tests/fixtures/ortuk-proyektor — önizləmə işi 46297134004, proyektorun gövdəsindəki
-  // «DLP TEXAS INSTRUMENTS», «4K ULTRA HD» və divara salınan menyu səhnə yazısıdır; mənbənin örtüyü yoxdur. Qapı onu saxlasa iş qırmızıdır
-  // (numune.json «gozle»: "kecir"). Qapı hər iki tərəfə yoxlanır: yad örtüyü buraxmır, səhnəni yad saymır.
+  // Aktyor nümunəsində mənbənin çəhrayı altyazısı, proyektorda
+  // cihazın üzərindəki yazılar qalır. Loqo və su nişanının ayrıca
+  // yoxlaması tests/video-ortuk.test.cjs faylındadır.
   if (cmd === "numune") {
     const kok = path.join(__dirname, "..", "..", "tests", "fixtures");
     for (const dir of a1 ? [a1] : ["ortuk-aktyor", "ortuk-proyektor"].map(d => path.join(kok, d))) {

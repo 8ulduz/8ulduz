@@ -1022,12 +1022,8 @@ jobs:
           GEMINI_API_KEY_2: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_2 || '' }}   # ikinci açar: yalnız birincinin günlük limitindən sonra (gemini-say.cjs acarlar)
           GEMINI_API_KEY_3: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY_3 || '' }}   # üçüncü açar (istəyə bağlı): açar 2 kimi
         run: node .github/scripts/video-ortuk.cjs yoxla video-out/video.mp4 video-out/video.json
-      # Daimi nümunə (koordinator, 2026-11-29): aktyor klipi (iş 46280397051) — mənbənin çəhrayı fonlu altyazısı bizim blokun altında idi və
-      # paylaşıldı. Son qapı (OCR + bizim ASS sətirləri) onu buraxsa PR qırmızıdır; Gemini cavab verməsə yalnız xəbərdarlıq.
-      - name: Yad örtük nümunələri (aktyor saxlanmalı, proyektor keçməli; PR)
-        # Kvota (koordinator, 2026-11-29): PR-da açar verilmir — nümunələr qeydə alınmış real Gemini cavabı (tests/fixtures/ortuk-*/ocr-1.json)
-        # ilə qapının özündən keçir: aktyoru buraxsa və ya proyektoru saxlasa PR qırmızıdır. Real Gemini ilə yoxlama əl ilə: workflow_dispatch,
-        # «numune» işarəli (paylaşmadan) — NUMUNE_CANLI=1.
+      # Altyazı və çəkilişdəki yazı saxlanır. PR qeydə alınmış cavablarla işləyir.
+      - name: Yad örtük nümunələri (aktyor altyazısı və proyektordakı yazı qalır, PR)
         if: (github.event_name == 'pull_request' && matrix.tur == 'xeber') || (github.event_name == 'workflow_dispatch' && inputs.numune)
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}   # PR canlı açarın kvotasından yemir
