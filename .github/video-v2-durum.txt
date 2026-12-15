@@ -1,11 +1,3 @@
-v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 473 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 0/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1503 ms — gələn 48, blok 3, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 4, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 44 (isti 13), 4 dəq 0, rss 99
 v2 fetch: 48 namizəd (sahib 0, x 44, tg 4, ig 0, rss 99)
 v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
@@ -38,3 +30,11 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1894 ms — gələn 48, blok 3, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 4, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 44 (isti 13), 4 dəq 0, rss 99
+v2 fetch: 48 namizəd (sahib 0, x 44, tg 4, ig 0, rss 99)
+v2 skip: 2132647162156867979 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
+v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 474 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 0/6, digər 0/4
+v2 az: 0 namizəd
