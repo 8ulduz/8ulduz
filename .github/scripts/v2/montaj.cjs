@@ -46,7 +46,7 @@ function xetaKodu(s = "") {
   return "alinmadi";
 }
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : x._havaNamized || Q.azSayilir(x) ? "xeber" : "baxis";
-function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
+function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
   const teklif = T.yerVar(state,now);
@@ -86,7 +86,7 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
       child.on("message", msg => {
         if (addimlar.has(msg?.addim)) { iz.addim = msg.addim; return; }
         job.msg = msg;
-        if (msg?.hazir) iz.addim = "hazir";
+        if (msg?.hazir) { iz.addim = "hazir"; oyat?.(); }
       });
       child.once("error", () => { job.msg = { sebeb:"montaj işə düşmədi" }; });
       child.once("exit", () => { job.msg ||= { sebeb:"montaj yarımçıq qaldı" }; });
@@ -203,5 +203,6 @@ if (require.main === module) process.once("message", async ({x,xeber,dir,filmDir
   }
 });
 const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
+const xeberHazir = () => Q.azSayilir(isler.get("xeber")?.msg?.hazir?.sec);
 const sahibGedir = () => isler.has("sahib");
-module.exports = { hazirla, nov, kinoHazir, sahibGedir, xeberVaxti };
+module.exports = { hazirla, nov, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };

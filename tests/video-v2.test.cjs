@@ -414,10 +414,10 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
     sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h2",
     sorgu: async () => ({ uygun:true, red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
-    paylas: async () => { posted2++; return [{ net: "facebook" }]; },
+    paylas: async (_,x) => { assert.equal(x.xeberSon, NOW+150000); posted2++; return [{ net: "facebook" }]; },
   });
-  assert.equal(posted2, 0);
-  assert.ok(log2.some(s => /yükləməyə vaxt qalmayıb/.test(s)));
+  assert.equal(posted2, 1);
+  assert.ok(log2.some(s => /cəmi 180 s/.test(s)));
 });
 
 test("yeni demon köhnə iş bitənə qədər gözləyir", async () => {

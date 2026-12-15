@@ -15,7 +15,22 @@ function yaxsiQuru(h) {
 }
 function gozle(ms) { return new Promise(r => setTimeout(r, Math.max(0, ms))); }
 
-async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now, fetch: f } = {}) {
+// Siqnallar birləşir. Eyni jurnal üçün ikinci paralel dövrə açılmır.
+function bildiris() {
+  let hazir = false, bitir;
+  return {
+    oyat() { if (bitir) bitir(); else hazir = true; },
+    gozle(ms) {
+      if (hazir) { hazir = false; return Promise.resolve(); }
+      return new Promise(resolve => {
+        bitir = () => { clearTimeout(timer); bitir = null; resolve(); };
+        const timer = setTimeout(bitir, ms);
+      });
+    },
+  };
+}
+
+async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K.yaz, dir, now, fetch: f } = {}) {
   const indi = now || Date.now();
   if (env.GITHUB_ACTIONS === "true") {
     const haz = await H.hazir(state, env, f || globalThis.fetch, indi);
@@ -24,7 +39,7 @@ async function birDovr({ state, env, log, boruFn = boru, kecid = K.yaz, dir, now
   const canli = state.rejim === "canli";
   const mühit = { ...env, VIDEO_V2_CANLI: canli ? "1" : "0" };
   let hesabat;
-  try { hesabat = await boruFn({ state, env: mühit, log, dir, now }); }
+  try { hesabat = await boruFn({ state, env: mühit, log, dir, now, tgLent, oyat, fetch:f }); }
   catch (e) { hesabat = { xeta: String(e.message || e).slice(0, 200), canli, geriye: canli }; }
   if (canli && hesabat && (hesabat.geriye || hesabat.xeta)) {
     if (env.VIDEO_V2_MONTAJ === "1") {
@@ -77,6 +92,7 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 }
 const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
+const LENT_ARA = 30000;
 let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
 function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino):/.test(s); }
 function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
@@ -97,7 +113,7 @@ let yenilenir;
 function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
   if (env.GITHUB_ACTIONS !== "true") return;
   if (yenilenir) return yenilenir;
-  const sahib = indi - sonSahib >= 12000, lent = indi - sonLent >= 60000;
+  const sahib = indi - sonSahib >= 12000, lent = indi - sonLent >= LENT_ARA;
   if (!sahib && !lent) return;
   if (sahib) sonSahib = indi;
   if (lent) sonLent = indi;
@@ -177,31 +193,37 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     const rejim = baslangicRejimi(state,env);
     setir(log,"canli","başlanğıc rejimi " + rejim,env);
   }
-  while (!dayan()) {
-    if (limit && indi() - basla >= limit) break;
-    const bas = indi();
-    if (bir) await bir();
-    else {
-      lentYenile(env, bas, git, () => { yenile = true; });
-      try { await birDovr({ state, env, log, dir, fetch: f }); }
-      finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
-    }
-    if (dayan()) break;
-    if (limit && indi() - basla >= limit) break;
-    if (yenile && limit && env.VIDEO_V2_VARIS !== "0") {
-      yenile = false;
-      await require("./catdir.cjs").bitir();
-      H.yaz(fayl, state);
-      const v = await varis(env,f).catch(() => null);
-      if (v?.ok) {
-        setir(log,"varis","yeni video kodu üçün əsas budaqdan növbəti iş çağırıldı",env);
-        return v;
+  const siqnal = state && env.VIDEO_V2_MONTAJ === "1" ? bildiris() : null;
+  const tgLent = siqnal && require("./menbe.cjs").tgIzle({ f, log, indi, oyat:siqnal.oyat });
+  try {
+    while (!dayan()) {
+      if (limit && indi() - basla >= limit) break;
+      const bas = indi();
+      if (bir) await bir();
+      else {
+        lentYenile(env, bas, git, () => { yenile = true; });
+        try { await birDovr({ state, env, log, dir, fetch: f, tgLent, oyat:siqnal?.oyat }); }
+        finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
       }
-      setir(log,"varis","növbəti iş açılmadı, bu iş davam edir",env);
+      if (dayan()) break;
+      if (limit && indi() - basla >= limit) break;
+      if (yenile && limit && env.VIDEO_V2_VARIS !== "0") {
+        yenile = false;
+        await require("./catdir.cjs").bitir();
+        H.yaz(fayl, state);
+        const v = await varis(env,f).catch(() => null);
+        if (v?.ok) {
+          setir(log,"varis","yeni video kodu üçün əsas budaqdan növbəti iş çağırıldı",env);
+          return v;
+        }
+        setir(log,"varis","növbəti iş açılmadı, bu iş davam edir",env);
+      }
+      const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
+      const lentQal = siqnal && env.GITHUB_ACTIONS === "true" && !yenilenir ? sonLent + LENT_ARA - indi() : Infinity;
+      const fasilə = Math.max(0, Math.min(Q.POLL_MS - (indi() - bas), qalan, lentQal));
+      await (siqnal?.gozle || gozleFn)(fasilə);
     }
-    const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
-    await gozleFn(Math.min(Math.max(0, Q.POLL_MS - (indi() - bas)), qalan));
-  }
+  } finally { tgLent?.dayan(); }
   if (state) {
     await require("./catdir.cjs").bitir();
     H.yaz(fayl, state);
@@ -244,4 +266,4 @@ async function main() {
   await dovrler({ env: process.env, fayl, dir, dayan: () => dayanBay });
 }
 if (require.main === module) main().catch(e => { console.error(`v2: ${String(e.message || e).slice(0, 300)}`); process.exitCode = 1; });
-module.exports = { baslangicRejimi, lentYenile, birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, kohneBitene, SERI, OMUR_MS };
+module.exports = { bildiris, baslangicRejimi, lentYenile, birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, kohneBitene, SERI, OMUR_MS };

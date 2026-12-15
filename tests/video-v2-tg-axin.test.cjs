@@ -1,0 +1,90 @@
+"use strict";
+const test = require("node:test"), assert = require("node:assert/strict");
+const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+const M = require("../.github/scripts/v2/menbe.cjs");
+const now = Date.parse("2026-12-15T05:00:46Z");
+const gozle = () => new Promise(resolve => setImmediate(resolve));
+const kanal = "oxuaze";
+const env = { VIDEO_V2_SAHIB_BUDAQ:"0", X_ISTI:"0" };
+function cavab(id, ad = kanal, post = kanal, vaxt = now) {
+  return new Response(`<div class="tgme_channel_info_header_username">@${ad}</div>
+    <div class="tgme_widget_message" data-post="${post}/${id}">
+    <div class="tgme_widget_message_text">Bakıda 14 nömrəli avtobusun marşrutu dəyişib</div>
+    <video src="https://cdn4.telesco.pe/file/demo"></video><time datetime="${new Date(vaxt).toISOString()}"></time></div>`);
+}
+function hazirla(t, f) {
+  t.mock.timers.enable({apis:["setInterval","setTimeout","Date"],now});
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),"8u-tg-"));
+  fs.mkdirSync(path.join(root,".github"));
+  const yaz = aktiv => fs.writeFileSync(path.join(root,".github/video-kanal.json"),
+    JSON.stringify({telegram:[{kanal,aktiv},{kanal:"qapali",aktiv:false}]}));
+  yaz(true);
+  let say = 0;
+  const tgLent = M.tgIzle({ f, oyat: () => say++ });
+  t.after(() => { tgLent.dayan(); fs.rmSync(root,{recursive:true,force:true}); });
+  return { yaz, tgLent, say:() => say,
+    oxu:async () => (await M.topla({root,env,tgLent,fetch:f})).namized,
+    kec:async ms => { t.mock.timers.tick(ms); await gozle(); } };
+}
+test("Telegram müstəqil 30 saniyəlik dövrədədir, yalnız yeni video oyadır, köhnə xəbər təzələnmir", async t => {
+  let id = 12, sorgu = 0;
+  const a = hazirla(t, async u => { assert.equal(u,"https://t.me/s/oxuaze"); sorgu++; return cavab(id); });
+  assert.equal(sorgu,0);
+  await a.oxu();
+  await gozle();
+  assert.equal(a.say(),1);
+  const [x] = await a.oxu();
+  x.title = "dəyişdi";
+  assert.notEqual((await a.oxu())[0].title,x.title);
+  await a.kec(29999);
+  assert.equal(sorgu,1);
+  await a.kec(1);
+  assert.equal(sorgu,2);
+  assert.equal(a.say(),1);
+  id++;
+  await a.kec(30000);
+  assert.equal(a.say(),2);
+  assert.equal((await a.oxu())[0].id,"tg-oxuaze/13");
+  await a.kec(181000);
+  assert.deepEqual(await a.oxu(),[]);
+  a.tgLent.dayan();
+  const son = sorgu;
+  await a.kec(30000);
+  assert.equal(sorgu,son);
+});
+test("Kanal və post sahibinin adı yoxlanır, deaktiv kanalın köhnə nüsxəsi seçilmir", async t => {
+  const s = [cavab(12,"yanlis"),cavab(13,kanal,"yanlis"),cavab(14)];
+  const a = hazirla(t, async () => s.shift());
+  await a.oxu();
+  await gozle();
+  assert.deepEqual(await a.oxu(),[]);
+  await a.kec(30000);
+  assert.deepEqual(await a.oxu(),[]);
+  assert.equal(a.say(),0);
+  await a.kec(30000);
+  assert.equal((await a.oxu()).length,1);
+  a.yaz(false);
+  assert.deepEqual(await a.oxu(),[]);
+});
+test("7 saniyədən gec gələn cavab qəbul edilmir və sorğular üst-üstə düşmür", async t => {
+  let bitir, say = 0, sig;
+  const a = hazirla(t, (_, {signal}) => {
+    sig = signal; say++;
+    return new Promise(resolve => { bitir = resolve; });
+  });
+  await a.oxu();
+  await a.kec(7000);
+  assert.equal(sig.aborted,true);
+  await a.kec(23000);
+  assert.equal(say,1);
+  bitir(cavab(12));
+  await gozle();
+  assert.deepEqual(await a.oxu(),[]);
+  await a.kec(30000);
+  assert.equal(say,2);
+  a.tgLent.dayan();
+  assert.equal(sig.aborted,true);
+  bitir(cavab(13));
+  await gozle();
+  assert.equal(a.say(),0);
+});
