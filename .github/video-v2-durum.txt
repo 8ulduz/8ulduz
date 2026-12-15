@@ -1,40 +1,40 @@
-v2 secim: 2384 ms — gələn 86, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 1, rss 825
-v2 fetch: 86 namizəd (sahib 1, x 58, tg 33, ig 0, rss 825)
+v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 13 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 58 (isti 13), 4 dəq 0, rss 848
+v2 fetch: 96 namizəd (sahib 1, x 58, tg 34, ig 13, rss 848)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
+v2 az: 5 namizəd (başqa 5): ig-18084577106394259 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 113dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4011 ms — gələn 86, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3074 ms — gələn 96, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 849
-v2 fetch: 86 namizəd (sahib 1, x 58, tg 33, ig 0, rss 849)
+v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 13 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 11, x 58 (isti 13), 4 dəq 0, rss 848
+v2 fetch: 96 namizəd (sahib 1, x 58, tg 34, ig 13, rss 848)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
+v2 az: 5 namizəd (başqa 5): ig-18084577106394259 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 64dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 113dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2071 ms — gələn 86, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2535 ms — gələn 96, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 849
-v2 fetch: 86 namizəd (sahib 1, x 58, tg 33, ig 0, rss 849)
+v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 13 (publika.az_ 400 110 Invalid user id), ig ünvansız 11, x 58 (isti 13), 4 dəq 0, rss 847
+v2 fetch: 96 namizəd (sahib 1, x 58, tg 34, ig 13, rss 847)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
+v2 az: 5 namizəd (başqa 5): ig-18084577106394259 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 64dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5542 ms — gələn 86, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2486 ms — gələn 96, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 849
-v2 fetch: 86 namizəd (sahib 1, x 58, tg 33, ig 0, rss 849)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2038 ms — gələn 86, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 849
-v2 fetch: 86 namizəd (sahib 1, x 58, tg 33, ig 0, rss 849)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 mix: xəbər 6/6, digər 2/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
