@@ -1,4 +1,3 @@
-v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 8 namizəd (başqa 8): ig-18108052073034145 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 88dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 8 namizəd (başqa 8): ig-18108052073034145 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 51dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 89dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
