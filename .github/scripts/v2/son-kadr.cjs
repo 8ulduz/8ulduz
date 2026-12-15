@@ -1,5 +1,6 @@
 "use strict";
-const fs = require("node:fs"), path = require("node:path");
+const fs = require("node:fs"), path = require("node:path"), os = require("node:os");
+const { randomUUID } = require("node:crypto");
 const { spawnSync } = require("node:child_process");
 const MD = require("./media.cjs"), Y = require("./yoxla.cjs");
 
@@ -33,7 +34,7 @@ function blokVar(rgb) {
 
 // Bütün JPEG-lər bir prosesdə açılır. Fayl adları FFmpeg-ə ötürülmür,
 // giriş yalnız məhdud ölçülü JPEG baytlarıdır. Oxunmayan kadr da rəddir.
-function bloklarVar(kadrlar, run = spawnSync) {
+function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
   if (!kadrlar.length || kadrlar.length > 6) return false;
   const data = [];
   for (const f of kadrlar) {
@@ -44,10 +45,27 @@ function bloklarVar(kadrlar, run = spawnSync) {
     data.push(jpg);
   }
   const n = data.length, uzunluq = n * BAYT;
-  const r = run("ffmpeg", ["-nostdin","-v","error","-xerror","-f","mjpeg","-i","pipe:0",
-    "-vf",`scale=540:960,crop=${EN}:${H}:0:690`,"-frames:v",String(n),"-f","rawvideo","-pix_fmt","rgb24","pipe:1"],
-    { input: Buffer.concat(data), timeout:15000, maxBuffer:uzunluq + 65536 });
-  if (r.status !== 0 || r.stdout?.length !== uzunluq) return false;
+  // Böyük JPEG-ləri stdin-ə yazarkən eyni anda RGB çıxışını gözləmək bəzi
+  // mühitlərdə ilişir. Anonim faylın deskriptorunu birbaşa stdin kimi ver.
+  const yol = path.join(os.tmpdir(), `8u-kadr-${randomUUID()}.mjpeg`);
+  const fd = fs.openSync(yol, "wx+", 0o600);
+  let r;
+  try {
+    fs.unlinkSync(yol);
+    let pos = 0;
+    for (const jpg of data) {
+      // Mövqeyi açıq göstəririk ki, oxu göstəricisi 0-da qalsın.
+      if (fs.writeSync(fd, jpg, 0, jpg.length, pos) !== jpg.length) return false;
+      pos += jpg.length;
+    }
+    r = run("ffmpeg", ["-nostdin","-v","error","-xerror","-filter_threads","1","-f","mjpeg","-threads:v","1","-i","pipe:0",
+      "-vf",`scale=540:960,crop=${EN}:${H}:0:690`,"-frames:v",String(n),"-vsync","0","-threads:v","1","-f","rawvideo","-pix_fmt","rgb24","pipe:1"],
+      { stdio:[fd,"pipe","pipe"], timeout:15000, killSignal:"SIGKILL", maxBuffer:uzunluq + 65536 });
+  } finally { fs.closeSync(fd); }
+  if (r.status !== 0 || r.stdout?.length !== uzunluq) {
+    xeta(`son kadrlar açıla bilmədi (FFmpeg ${r.error?.code || r.signal || r.status}, ${r.stdout?.length || 0}/${uzunluq} bayt)`);
+    return false;
+  }
   return data.every((_, i) => blokVar(r.stdout.subarray(i * BAYT, (i+1) * BAYT)));
 }
 
@@ -57,7 +75,9 @@ async function yoxla(file, { env, log, f, opts }) {
   try {
     const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"));
     if (kadrlar.length < 3) return "son kadrlar oxunmadı";
-    if (!(opts.bloklarVar || bloklarVar)(kadrlar)) return "8ulduz.az loqosu, sayt nişanı və ya ağ başlıq bütün kadrlarda görünmür";
+    let sebeb = "";
+    const gorunur = opts.bloklarVar ? opts.bloklarVar(kadrlar) : bloklarVar(kadrlar, spawnSync, s => { sebeb = s; });
+    if (!gorunur) return sebeb || "8ulduz.az loqosu, sayt nişanı və ya ağ başlıq bütün kadrlarda görünmür";
     const cavab = await (opts.sorgu || Y.sorgu)(Y.ORTUK_YOXLA, kadrlar, { env, fetch:f, log, gemini:opts.gemini });
     if (cavab?.yad === false && cavab.blok === true) return "";
     if (cavab?.yad === true) return "mənbənin loqosu və ya yazısı montajda qalıb";

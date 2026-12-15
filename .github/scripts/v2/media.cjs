@@ -36,13 +36,16 @@ function kadrlar(file, dir, run = spawnSync) {
   const p = probe(file, run);
   const dur = p?.duration || 1;
   // Qısa giriş loqosu və sondakı kanal lövhəsi ortadakı kadrlarda görünməyə bilər.
-  const anlar = [0, 0.15 * dur, 0.4 * dur, 0.65 * dur, 0.85 * dur, Math.max(0.9 * dur, dur - 0.3)].map(t => t.toFixed(2));
+  const son = Math.max(0, dur - Math.min(0.3, Math.max(0.08, 0.1 * dur)));
+  const anlar = [0, 0.15 * dur, 0.4 * dur, 0.65 * dur, 0.85 * dur, son].map(t => Math.min(t, son).toFixed(2));
   const out = [];
   for (const [i, t] of anlar.entries()) {
     const dest = path.join(dir, `k${i}.jpg`);
     // Bəzi axtarışlarda FFmpeg 0 ilə çıxır, amma heç bir kadr yazmır.
     fs.rmSync(dest, { force: true });
-    const r = run("ffmpeg", ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-ss", t, "-i", file, "-frames:v", "1", "-vf", "scale=512:-2", dest], { timeout: 20000 });
+    const r = run("ffmpeg", ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_threads", "1",
+      "-ss", t, "-threads:v", "2", "-i", file, "-frames:v", "1", "-vf", "scale=512:-2", "-threads:v", "1", dest],
+      { timeout: 20000, killSignal: "SIGKILL" });
     if (r.status === 0 && fs.existsSync(dest) && fs.statSync(dest).size > 0) out.push(dest);
   }
   return out;
@@ -179,7 +182,7 @@ function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], trim = 0, 
     const margin = Math.max(1920 - require("../video-xeber.cjs").TERCUME_ALT, subMargin);
     extra.push("subtitles=" + filterYol(subs) + ":charenc=UTF-8:fontsdir=" + filterYol(fontDir) + ":force_style=MarginV=" + margin);
   }
-  const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", file];
+  const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_complex_threads", "1", "-threads:v", "2", "-i", file];
   if (trim > 0) args.push("-t", String(Math.min(180, trim)));
   if (filtr) {
     let { z, son } = filtr;
@@ -194,7 +197,7 @@ function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], trim = 0, 
     args.push("-vf", vf.join(","), "-map", "0:v:0");
   }
   // Tək video girişi. Səs orijinal axındır (0:a). Diktor yoxdur, səs silinmir, saxta səssizlik əlavə olunmur.
-  args.push("-map", "0:a:0?", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30");
+  args.push("-map", "0:a:0?", "-c:v", "libx264", "-threads:v", "2", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30");
   const san = trim > 0 ? Math.min(180, trim, duration || trim) : duration;
   if (maxBytes > 0 && Number.isFinite(maxBytes) && san > 0 && Number.isFinite(san)) {
     // Eyni kodlaşmada Telegram üçün 128 kbit/s səs, iki saniyəlik VBV buferi və 5% ehtiyat.
@@ -252,16 +255,20 @@ function render(o, run = spawnSync) {
   const args = renderArgs({ ...o, font:"", duration, drawBar:false, width, height, band:alt.band, panel:alt.panel, subMargin:alt.subMargin });
   // Bütün yollar bir qrafikdə bitir. FFmpeg yalnız başlıq və loqo əlavə
   // olunmuş çıxışı xəritələyir. Yazısız ehtiyat montaj yaradılmır.
-  args.splice(args.indexOf("-i") + 2, 0, "-loop", "1", "-i", alt.logo);
+  // PNG bir dəfə açılır. Onu overlay saxlayır, müddəti əsas video müəyyən edir.
+  args.splice(args.indexOf("-i") + 2, 0, "-threads:v", "1", "-i", alt.logo);
   const vi = args.indexOf("-vf"), fi = args.indexOf("-filter_complex"), mi = args.indexOf("-map");
   const chain = vi >= 0 ? "[0:v]" + args[vi+1] + "," : args[fi+1] + ";" + args[mi+1];
   const fonts = alt.fonts ? ":fontsdir=" + filterYol(alt.fonts) : "";
-  const graph = chain + "ass=" + filterYol(alt.ass) + ":shaping=simple" + fonts + "[t];" +
-    "[1:v]scale=-1:" + alt.logoH + ":flags=lanczos,format=rgba[lg];" +
-    "[t][lg]overlay=" + alt.textX + ":" + alt.logoY + ":format=auto:shortest=1[branded]";
+  // 30 kadr/s həddini böyütmə və yazılardan əvvəl tətbiq et. Tam kadrı hər dəfə
+  // RGB-yə və geri çevirmək əvəzinə yalnız loqonu alfa kanallı YUV-a çevir.
+  const graph = chain.replace(/^\[0:v\]/, "[0:v]fps=30:eof_action=pass,") +
+    "setsar=1,ass=" + filterYol(alt.ass) + ":shaping=simple" + fonts + "[t];" +
+    "[1:v]scale=-1:" + alt.logoH + ":flags=lanczos,format=yuva420p[lg];" +
+    "[t][lg]overlay=" + alt.textX + ":" + alt.logoY + ":format=yuv420:eof_action=repeat:repeatlast=1[branded]";
   args.splice(vi >= 0 ? vi : fi, 2, "-filter_complex", graph);
   args[mi+1] = "[branded]";
-  const r = run("ffmpeg", args, { timeout: 120000 });
+  const r = run("ffmpeg", args, { timeout: 120000, killSignal: "SIGKILL" });
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
   if (!hazir) {
     const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);

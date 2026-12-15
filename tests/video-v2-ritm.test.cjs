@@ -191,3 +191,20 @@ test("iki ayrı əsər hər iki Meta hesabına gedir, yatmış rezerv və parale
   assert.match((await H.rezerv(s,c,{env,now:t+12*SAAT})).sebeb,/2 klip/);
   assert.equal((await H.rezerv(s,c,{env,now:t+GUN})).ok,true);
 });
+
+test("19:20-də təsdiqli video 2/1 və 0/0 bölgülü iki açıq Meta hesabından yalnız birinə sərf edilmir", async()=>{
+  const s=H.bos(),t=gun+(19*60+20)*DEQ;
+  for(let i=0;i<3;i++)H.qeydPost(s,video(i,i<2),t-(90-i*15)*DEQ,["facebook"]);
+  const p=R.plan(s,t,{});
+  assert.equal(p.hesablar.instagram.tesdiqYer,false);
+  assert.equal(p.hesablar.facebook.tesdiqYer,true);
+  assert.deepEqual(p.diger.slice(0,2),["facebook","instagram"]);
+  const r=await H.rezerv(s,video(7,false),{now:t,env:{}});
+  assert.deepEqual(r.yalniz.slice(0,2),["facebook","instagram"]);
+  for (const nov of [true,false]) {
+    const q=H.bos();
+    for(let i=0;i<(nov?6:4);i++)H.qeydPost(q,video(i,nov),t-(240-i*15)*DEQ,["instagram"]);
+    const a=R.plan(q,t+3*DEQ,{})[nov?"az":"diger"];
+    assert.ok(a.includes("facebook") && !a.includes("instagram"));
+  }
+});

@@ -42,7 +42,11 @@ function montaj(t, yazilar, opts = {}) {
   assert.ok(r.args.includes("0:a:0?"));
   assert.match(ass, /saytına baxın/);
   assert.match(ass, /Bakıda yeni/);
-  const logo = Number(fc.match(/overlay=60:(\d+):format=auto/)[1]);
+  const logo = Number(fc.match(/overlay=60:(\d+):format=yuv420:eof_action=repeat:repeatlast=1\[branded\]/)[1]);
+  assert.ok(!r.args.includes("-loop"));
+  assert.match(fc,/^\[0:v\]fps=30:eof_action=pass,/);
+  assert.match(fc,/setsar=1,ass=/);
+  assert.equal(r.args[r.args.indexOf("-filter_complex_threads")+1],"1");
   assert.equal(logo, 1392);
   assert.match(ass, /pos\(60,1436\)/);
   assert.match(ass, /m 20 1384 .* l 908 1614 908 1608/);

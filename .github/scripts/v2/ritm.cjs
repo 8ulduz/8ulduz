@@ -63,9 +63,14 @@ function plan(state, now, env, x = {}) {
   const adlar = hedefler(env, {sahib:true, duration:x?.duration});
   const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now)]));
   const aciq = adlar.filter(n => n !== "telegram" && hesablar[n].redaksiya);
+  const meta = n => n === "facebook" || n === "instagram";
   // Təkcə TikTok qaralaması üçün xəbər və ya hazır təsdiq sərf etmə.
   const redaksiya = nov => {
-    const nets = aciq.filter(n => hesablar[n][nov]);
+    // 7,5 dəqiqəlik üstünlük iki açıq hesabı ayırmasın. Hesablardan
+    // biri bu növü seçibsə, digərində də saatlıq və onluq hədlərini yoxla.
+    const secilib = aciq.some(n => meta(n) && hesablar[n][nov]);
+    const sigir = h => nov === "xeberYer" ? h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
+    const nets = aciq.filter(n => hesablar[n][nov] || (secilib && meta(n) && sigir(hesablar[n])));
     return nets.some(n => n !== "tiktok") ? nets : [];
   };
   const az = redaksiya("xeberYer");

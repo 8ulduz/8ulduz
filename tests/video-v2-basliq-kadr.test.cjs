@@ -38,6 +38,13 @@ test("FFmpeg bütün JPEG-ləri bir çağırışda yoxlayır, bircə yazısız k
   ffmpeg("-f","lavfi","-i","color=c=0x384557:s=480x270:r=15:d=0.5","-c:v","libx264",file);
   const r = MD.render({file,out,title:"Bakıda körpü açıldı"});
   assert.equal(r.ok,true,r.sebeb);
+  const alti = MD.kadrlar(out,path.join(dir,"son-kadr"));
+  assert.equal(alti.length,6);
+  assert.equal(Son.bloklarVar(alti),true);
+  assert.ok(Math.abs(MD.probe(out).duration - MD.probe(file).duration) < 0.05);
+  let sebeb = "";
+  assert.equal(Son.bloklarVar(alti, () => ({status:null,signal:"SIGKILL"}), s=>{sebeb=s;}),false);
+  assert.match(sebeb,/FFmpeg SIGKILL/);
   function jpeg(name, vf) {
     const jpg = path.join(dir,name+".jpg");
     ffmpeg("-i",out,"-vf",vf,"-frames:v","1",jpg);
@@ -52,9 +59,9 @@ test("FFmpeg bütün JPEG-ləri bir çağırışda yoxlayır, bircə yazısız k
   assert.equal(await yoxla(kadrlar),"");
   const basliqsiz = jpeg("basliqsiz","drawbox=x=50:y=1440:w=870:h=161:color=black:t=fill,scale=512:-2");
   const xett = jpeg("xett","drawbox=x=40:y=1380:w=880:h=223:color=black:t=fill,scale=512:-2");
-  for (const [i, pis] of [xett,basliqsiz,xett].entries()) {
-    const k = kadrlar.slice();
-    k[i] = pis;
+  for (const i of alti.keys()) {
+    const k = alti.slice();
+    k[i] = i % 2 ? basliqsiz : xett;
     assert.match(await yoxla(k),/ağ başlıq/);
   }
   fs.writeFileSync(kicik,"korlanmış jpeg");

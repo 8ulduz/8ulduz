@@ -113,10 +113,27 @@ async function sorgu(prompt, yollar, { env = process.env, fetch: f = globalThis.
 function yoxlaMuhit(env) {
   return { ...env, GEMINI_TEZ: "0" };
 }
+// Eyni montajda yararsız koordinatlar, tərcümə və son kadr yoxlaması
+// altı saat ərzində təkrarlanmasın. Təhlükəsizlik rəddi etibarlı hökmdür.
+function kesQebul(prompt, raw) {
+  const j = jsonOxu(raw);
+  if (prompt === ORTUK_YOXLA) return j?.yad === false && j.blok === true;
+  if (prompt.startsWith(PROMPT)) {
+    const h = tehlukesizlikOxu(j);
+    return h.ok && typeof j.red === "string" && !h.ortukXeta;
+  }
+  if (prompt.startsWith(YOXLA)) {
+    const m = jsonOxu(prompt.slice(YOXLA.length)), y = basliqOxu(j);
+    if (!m || !y || !basliqSec(m.basliq || "", y, m.menbe || "", m.nitq || "")) return false;
+    return !m.tercume || y.altyazi.some(c => Number.isFinite(c.b) && Number.isFinite(c.s) && c.b >= 0 && c.b < 180);
+  }
+  return true;
+}
 async function defaultGemini(parts, env, f, log) {
   const key = env.GEMINI_API_KEY;
   if (!key) return null;
   const VS = require("../video-ssenari.cjs");
-  return VS.gemini(parts, key, f, log, yoxlaMuhit(env), { kes: true });
+  const prompt = parts.at(-1)?.text || "";
+  return VS.gemini(parts, key, f, log, yoxlaMuhit(env), { canliKadr:true, kes:true, kesQebul: raw => kesQebul(prompt, raw) });
 }
 module.exports = { PROMPT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };

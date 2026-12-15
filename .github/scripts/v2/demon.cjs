@@ -78,7 +78,7 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
 let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
-function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib):/.test(s); }
+function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino):/.test(s); }
 function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
 function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync(path.join(__dirname, "../../video-v2-rejim"), "utf8")) {
   if (env.VIDEO_V2_CANLI === "0") state.rejim = "quru";
@@ -94,7 +94,7 @@ function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync
 const sonQrup = new Map();
 const git = require("node:util").promisify(require("node:child_process").execFile);
 let yenilenir;
-function lentYenile(env = process.env, indi = Date.now(), icra = git) {
+function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
   if (env.GITHUB_ACTIONS !== "true") return;
   if (yenilenir) return yenilenir;
   const sahib = indi - sonSahib >= 12000, lent = indi - sonLent >= 60000;
@@ -109,6 +109,14 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git) {
     if (sahib) await fetch("sahib-novbe").catch(()=>{});
     if (lent) {
       await fetch("main");
+      // Artıq endirilmiş ağacları müqayisə et. İşləyən prosesdə kodu
+      // dəyişmirik. Təkcə xəbər axını dəyişəndə yeni iş açılmır.
+      if (yeniKod && env.GITHUB_REF === "refs/heads/main" && env.GITHUB_REPOSITORY === "8ulduz/8ulduz") {
+        const diff = await repo("diff","--name-only","HEAD","refs/remotes/origin/main","--",
+          ".github/scripts/v2/",".github/scripts/video-ssenari.cjs",".github/workflows/video-v2-demon.yml",
+          ".github/video-tehlukesizlik.json",".github/video-v2-rejim");
+        if (diff?.stdout?.trim()) yeniKod();
+      }
       await repo("checkout","refs/remotes/origin/main","--","data/reels.json","data/news.json",".github/video-sahib.json");
     }
   })().catch(()=>{}).finally(()=>{yenilenir=null;});
@@ -159,6 +167,7 @@ function jurnal(env, s) {
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
   const limit = omurMs(env);
   const basla = indi();
+  let yenile = false;
   const state = bir ? null : H.oxu(fayl);
   if (state) {
     const rejim = baslangicRejimi(state,env);
@@ -169,12 +178,23 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     const bas = indi();
     if (bir) await bir();
     else {
-      lentYenile(env);
+      lentYenile(env, bas, git, () => { yenile = true; });
       try { await birDovr({ state, env, log, dir, fetch: f }); }
       finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
     }
     if (dayan()) break;
     if (limit && indi() - basla >= limit) break;
+    if (yenile && limit && env.VIDEO_V2_VARIS !== "0") {
+      yenile = false;
+      await require("./catdir.cjs").bitir();
+      H.yaz(fayl, state);
+      const v = await varis(env,f).catch(() => null);
+      if (v?.ok) {
+        setir(log,"varis","yeni video kodu üçün əsas budaqdan növbəti iş çağırıldı",env);
+        return v;
+      }
+      setir(log,"varis","növbəti iş açılmadı, bu iş davam edir",env);
+    }
     const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
     await gozleFn(Math.min(Math.max(0, Q.POLL_MS - (indi() - bas)), qalan));
   }

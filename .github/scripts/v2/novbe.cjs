@@ -130,7 +130,11 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         g.uzadildi = true;
         if (g.until - g.t >= 6 * 3600e3) g.until = g.q.t + 6 * 3600e3;
       }
-      if (ustun || !R.plan(state,now,env).tesdiqYer) continue;
+      const plan = R.plan(state,now,env);
+      if (ustun || !plan.tesdiqYer) continue;
+      // Təsdiqli montaj bir dəfə istifadə olunur. Meta üçün yer tezliklə
+      // açılırsa, həmin faylı təkcə YouTube-a vermə. Müddəti ötürmə.
+      if (g.until - now > 60000 && !R.kinoYeri(plan,now)) continue;
     }
     if (netice || fasilə || now < g.sonra) continue;
     const file = path.join(dir, g.iz + ".mp4");

@@ -198,6 +198,7 @@ async function boru(opts = {}) {
       (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !R.plan(state,now,env).tesdiqYer)) ||
       VB.blokSebebi(x,blok,now);
     if (red || !fs.existsSync(hazir.out) || require("./qaralama.cjs").iz(hazir.out) !== hazir.iz) {
+      if (x._kataloq) require("./sahne.cjs").yeniden(state,now);
       (state.baxildi ||= {})[x.id] = now + (red ? 300000 : 30000);
       setir(log,"skip",x.id + " — " + (red || "montaj dəyişib"),env);
       return hesabat;
@@ -245,6 +246,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (canli && Q.azSayilir(sec) && !Q.tezePenceresinde(gec())) return { ok: false, sebeb: "4 dəqiqə həddi" };
 
   const tEnd = saat();
+  opts.merhele?.("endirme");
   const is = path.join(dir, "in.mp4");
   const en = sec.tur === "tgfile" ? require("./sahib.cjs").gotur(sec,dir,is) : sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f);
   const endirme = saat() - tEnd;
@@ -261,6 +263,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (blokFayl) return { ok: false, sebeb: blokFayl };
 
   const tTr = saat();
+  opts.merhele?.("kadr");
   const yollar = (opts.kadrlar || MD.kadrlar)(is, path.join(dir, "kadr"));
   if (!yollar.length) return { ok: false, sebeb: "kadr çıxmadı" };
   const sorgu = opts.sorgu || Y.sorgu;
@@ -270,6 +273,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     try { return Y.tehlukesizlikOxu(await sorgu(`${Y.PROMPT}${sec.text || sec.title || ""}${muqayise}`, yollar, { env, fetch: f, log, gemini: opts.gemini })); }
     catch (e) { return { ok: false, sebeb: e.message }; }
   };
+  opts.merhele?.("yoxlama");
   let hokm = await yoxlaBir();
   if (!hokm?.ok && /cavab oxunmadı|cavab vermədi|timeout|aborted|abort/i.test(`${hokm?.sebeb || ""}`)) {
     setir(log, "yoxla", `${sec.id} — xidmət cavab vermədi, bir də`, env);
@@ -310,6 +314,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   let danisiq = null;
   if (canli && Q.azSayilir(sec) && gec() > Q.TEZE_MAX_SAN * 1000 - 45000) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, tərcüməyə vaxt qalmayıb` };
   if (info.audio && env.VIDEO_YAZI !== "0") {
+    opts.merhele?.("nitq");
     try { danisiq = (opts.yaz || A.yaz)(is, { env, log }); }
     catch (e) { if (!sec.sahib) return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
     if (danisiq == null && !sec.sahib) return { ok: false, sebeb: "danışıq yazılmadı, xarici nitq ola bilər" };
@@ -331,10 +336,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const nitq = (A.hisseler(danisiq).map(h => h.m).join(" ") || danisiq?.metn || "").slice(0,2500);
   const melumat = { basliq:hokm.basliq, menbe, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
   let yox = null;
-  try {
+  const secilmis = Sahib.faylEmri(sec,env)?.basliq;
+  // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
+  // Xarici nitq varsa tərcüməni yenə al.
+  if (xarici || (!secilmis && !sec.kino)) try {
+    opts.merhele?.("basliq");
     yox = Y.basliqOxu(await sorgu(Y.YOXLA + JSON.stringify(melumat), yollar, { env, fetch: f, log, gemini: opts.gemini }));
   } catch { yox = null; }
-  const secilmis = Sahib.faylEmri(sec,env)?.basliq;
   const eser = sec.sahib && hokm.kino && Q.kinoBasliq(hokm.film);
   // Qısa əsər adında Azərbaycan hərfi olmaya bilər. Sahibin öz
   // təsdiqli səhnəsi redaksiyanın iki yerindən istifadə etmir.
@@ -360,9 +368,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const subs = cues.length ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
   const out = path.join(dir, "video.mp4");
   const tMo = saat();
+  opts.merhele?.("ffmpeg");
   const rend = (opts.render || MD.render)({ file: is, out, subs, ortuk: hokm.ortuk, yazilar: hokm.yazilar, trim, duration: trim || info.duration, maxBytes: 45e6, font: MD.fontTap(), title });
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
   if (canli) {
+    opts.merhele?.("son-kadr");
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts});
     if (sebeb) return {ok:false,sebeb};
     sec.ortukYoxlanib = true;
