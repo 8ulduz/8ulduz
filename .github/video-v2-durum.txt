@@ -1,4 +1,3 @@
-v2 skip: ig-18086497094347675 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106786559186801 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: 2132774357252317273 — köhnə xəbər: ilk dərc 180 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 7 namizəd (başqa 7): ig-18086497094347675 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 79dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 89dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
