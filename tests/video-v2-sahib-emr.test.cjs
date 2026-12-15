@@ -87,3 +87,28 @@ test("kino və tamaşanın altı saatlıq arası Bakı gecə yarısında sıfır
   assert.match(Q.kinoYeri(state,t),/6 saat/);
   assert.equal(Q.kinoYeri(state,t+6*3600e3),"");
 });
+
+test("Son yoxlama alınmasa hazır video saxlanır, dəyişmiş fayl və ya başlıq yenidən montaj olunur",async t=>{
+  const {dir,env,state}=hazir(t);
+  const out=path.join(dir,"video.mp4");
+  let say=0,yoxla=0;
+  const opts={hazirla:true,endir:async()=>({ok:true}),probe:()=>({duration:30,audio:false}),hash:()=>sha,
+    kadrlar:()=>["kadr"],sorgu:async prompt=>{
+      assert.ok(prompt.startsWith("Sən"));
+      return {red:"ai",ortuk:[],yazilar:[],basliq:title};
+    },
+    render:({title,out})=>{say++;fs.writeFileSync(out,title);return {ok:true};},
+    sonYoxla:async()=>++yoxla===1?"mənbə örtüyü yoxlanmadı":""};
+  const run=()=>B.emal({...owner},{dir,env,state,now,canli:true,log(){},opts,hesabat:{red:[]},VE:require("../.github/scripts/video-eman.cjs")});
+  assert.equal((await run()).ok,false);
+  assert.ok((await run()).hazir.sec.blokYoxlanib);
+  assert.equal(say,1);assert.equal(yoxla,2);
+  fs.writeFileSync(out,"dəyişmiş nüsxə");
+  assert.ok((await run()).ok);assert.equal(say,2);
+  const j=JSON.parse(fs.readFileSync(env.VIDEO_TEHLUKESIZLIK));
+  j.sahib[0].basliq="Ekran qatlanma sınağından keçdi";
+  fs.writeFileSync(env.VIDEO_TEHLUKESIZLIK,JSON.stringify(j));
+  assert.equal((await run()).hazir.sec.title,j.sahib[0].basliq);
+  assert.equal(say,3);assert.equal(yoxla,4);
+  assert.equal(state.posted.length,0);
+});

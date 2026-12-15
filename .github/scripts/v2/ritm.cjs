@@ -68,7 +68,10 @@ function plan(state, now, env, x = {}) {
   const redaksiya = nov => {
     // 7,5 dəqiqəlik üstünlük iki açıq hesabı ayırmasın. Hesablardan
     // biri bu növü seçibsə, digərində də saatlıq və onluq hədlərini yoxla.
-    const secilib = aciq.some(n => meta(n) && hesablar[n][nov]);
+    // Sahibin təsdiq etdiyi montaj artıq seçilib. Hər iki hesabda
+    // yumşaq üstünlük xəbərdə olsa belə təsdiq yalnız YouTube-a getməsin.
+    const hazir = nov === "tesdiqYer" && x.tesdiqli === true && !x.kino;
+    const secilib = hazir || aciq.some(n => meta(n) && hesablar[n][nov]);
     const sigir = h => nov === "xeberYer" ? h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
     const nets = aciq.filter(n => hesablar[n][nov] || (secilib && meta(n) && sigir(hesablar[n])));
     return nets.some(n => n !== "tiktok") ? nets : [];

@@ -18,10 +18,10 @@ const PROMPT = `Sən 8ulduz.az-ın video redaktorusan. Kadrlara bax və yalnız 
 "hava" yalnız Azərbaycan hava proqnozu və ya real yerli hava xəbəridirsə true.
 "kino" film, serial, teatr və ya televiziya tamaşasından səhnədirsə true.
 "film" filmin və ya tamaşanın adı, yoxdursa "".
-"ortuk" mənbələrin videoya əlavə etdiyi BÜTÜN qrafikalardır. Hər element {"tip":"loqo|su_nisani|kanal_adi|zolaq|basliq","qutu":[x,y,en,hündürlük]}.
+"ortuk" mənbələrin videoya əlavə etdiyi BÜTÜN qrafikalardır. Hər element {"tip":"loqo|su_nisani|kanal_adi|zolaq|basliq","box_2d":[y_min,x_min,y_max,x_max]}.
 Hər kadrı yoxla: kiçik ağ hərflə yazılmış künc adı (nömrə ilə də ola bilər), künc loqosu, ortadakı iri yarımşəffaf sayt adı (məsələn Patrul.az), @hesab, aşağıda təkrarlanan ünvanlar, kanal adı, xəbər başlığı, qaçan yazı və rəngli xəbər zolağı. Bir videoda bir neçə mənbə ola bilər. Aşağı xəbər panelini (məsələn BAKUPOST) fonu, loqosu və alt sətri ilə bütöv bir qutuya al. Hərəkət edən nişanın keçdiyi sahəni əhatə et. Ayrı yerlərdə görünürsə ayrı qutular ver.
-"yazilar" yalnız qorunacaq mətnlərdir: danışığın istənilən dildə altyazısı və tərcüməsi, səhnənin özündəki lövhə, forma və digər yazılar. Mənbənin xəbər başlığı danışıq altyazısı deyil. "ortuk" sahələrini "yazilar"a təkrar salma. Hər element [x,y,en,hündürlük]. Eyni yerdə dəyişən danışıq sətirlərini bir sahə kimi göstər.
-Hər iki siyahıda koordinatlar orijinal kadrın sol üstündən 0–1 payıdır. Yoxdursa [].
+"yazilar" yalnız qorunacaq mətnlərdir: danışığın istənilən dildə altyazısı və tərcüməsi, səhnənin özündəki lövhə, forma və digər yazılar. Mənbənin xəbər başlığı danışıq altyazısı deyil. "ortuk" sahələrini "yazilar"a təkrar salma. Hər element {"box_2d":[y_min,x_min,y_max,x_max]}. Eyni yerdə dəyişən danışıq sətirlərini bir sahə kimi göstər.
+Hər iki siyahıda "box_2d" orijinal kadrın yuxarı, sol, aşağı, sağ sərhədlərini bu ardıcıllıqla göstərir. 0–1000 aralığında tam ədədlər işlət. Sol üst künc (0,0), sağ alt künc (1000,1000). y_min < y_max və x_min < x_max olmalıdır. Məsələn, sağ yuxarı küncdəki loqo üçün {"tip":"loqo","box_2d":[20,800,110,980]}. Sahə yoxdursa [].
 "goruntu" "video" real çəkilmiş hərəkətli görüntüdədir: oyun, qol, ustalıq, küçə, müsahibə. Kart, şəkil, slayd, kolaj, mətn lövhəsi, stok şəkil və ya hərəkətsiz kadr "kart" olsun.
 Mənbə mətni (fakt üçündür, başlıq ona zidd olmasın):
 `;
@@ -53,18 +53,37 @@ function kadrHissesi(yollar, fs = require("fs")) {
 }
 const qutu = b => Array.isArray(b) && b.length === 4 && b.every(v => Number.isFinite(v) && v >= 0) &&
   b[2] > 0 && b[3] > 0 && b[0] + b[2] <= 1.000001 && b[1] + b[3] <= 1.000001;
+// Yalnız box_2d sahəsi Gemini-nin sərhəd formatındadır. Köhnə qutu
+// və adsız massiv həmişə [x,y,en,hündürlük] nisbətləri kimi oxunur.
+function sahe(e) {
+  if (e && Object.hasOwn(e,"box_2d")) {
+    const b = e.box_2d;
+    if (Object.hasOwn(e,"qutu") || !Array.isArray(b) || b.length !== 4 ||
+        !b.every(v => Number.isInteger(v) && v >= 0 && v <= 1000)) return null;
+    const [y0,x0,y1,x1] = b;
+    if (!(x1 > x0 && y1 > y0)) return null;
+    return [x0/1000,y0/1000,(x1-x0)/1000,(y1-y0)/1000];
+  }
+  const b = e?.qutu ?? e;
+  return qutu(b) ? b : null;
+}
 const kesisir = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
 const MENBE = new Set(["loqo", "su_nisani", "kanal_adi", "zolaq", "basliq"]);
 function tehlukesizlikOxu(j) {
   if (!j || typeof j !== "object") return { ok: false, sebeb: "cavab oxunmadı" };
   const red = String(j.red || "");
   if (red && !redmi(red)) return { ok: false, sebeb: "cavabın rədd kodu tanınmır" };
-  const yazilar = Array.isArray(j.yazilar) ? j.yazilar.filter(qutu) : [];
+  const yazilar = [];
   const menbe = [];
   let ortukXeta = "";
+  for (const e of Array.isArray(j.yazilar) ? j.yazilar : []) {
+    const b = sahe(e);
+    if (!b) { ortukXeta = "qorunan yazının koordinatları yararsızdır"; continue; }
+    yazilar.push(b);
+  }
   for (const e of Array.isArray(j.ortuk) ? j.ortuk : []) {
-    const b = e?.qutu ?? e;
-    if (!qutu(b)) { ortukXeta = "mənbə örtüyünün koordinatları yararsızdır"; continue; }
+    const b = sahe(e);
+    if (!b) { ortukXeta = "mənbə örtüyünün koordinatları yararsızdır"; continue; }
     // Köhnə cavabda qutunun növü məlum deyil. Yazı kimi qoru.
     if (!MENBE.has(e.tip)) { yazilar.push(b); continue; }
     if (b[2] * b[3] > 0.5) { ortukXeta = "mənbə örtüyü kadrın çoxunu tutur"; continue; }

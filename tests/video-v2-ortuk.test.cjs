@@ -127,3 +127,40 @@ test("FFmpeg tərcüməni şəffaf fonda brendin dərhal üstündə, başlığı
     assert.ok(Math.abs(a[654*540+25]-85)<8, size+" tərcümə arxasında rəng dəyişməyib");
   }
 });
+
+test("Gemini box_2d yuxarı, sol, aşağı, sağ sərhədlərini hər iki siyahıda eyni dəqiqliklə çevirir", () => {
+  assert.match(Y.PROMPT, /"box_2d":\[y_min,x_min,y_max,x_max\]/);
+  assert.match(Y.PROMPT, /0–1000/);
+  const r = Y.tehlukesizlikOxu({
+    ortuk:[{tip:"loqo",box_2d:[20,800,110,980]}, {tip:"zolaq",box_2d:[910,0,1000,1000]}],
+    yazilar:[{box_2d:[710,125,799,887]}]
+  });
+  assert.equal(r.ortukXeta,"");
+  assert.deepEqual(r.ortuk,[[.8,.02,.18,.09],[0,.91,1,.09]]);
+  assert.deepEqual(r.yazilar,[[.125,.71,.762,.089]]);
+});
+
+test("box_2d və köhnə qutu kəsişəndə altyazı qorunur, naməlum nişan silinmir", () => {
+  const loqo={tip:"loqo",box_2d:[700,200,810,420]};
+  for (const y of [{box_2d:[800,410,890,935]}, [.41,.8,.525,.09]]) {
+    const r=Y.tehlukesizlikOxu({ortuk:[loqo],yazilar:[y]});
+    assert.match(r.ortukXeta,/kəsişir/);
+    assert.deepEqual(r.ortuk,[]);
+    assert.deepEqual(r.yazilar,[[.41,.8,.525,.09]]);
+  }
+  const r=Y.tehlukesizlikOxu({ortuk:[{tip:"altyazi",box_2d:loqo.box_2d}]});
+  assert.deepEqual(r.ortuk,[]);
+  assert.deepEqual(r.yazilar,[[.2,.7,.22,.11]]);
+});
+
+test("səhv, qarışıq və adsız koordinatlar box_2d kimi təxmin edilmir", () => {
+  for (const box_2d of [null,[],[0,0,20],[-1,0,20,30],[0,0,20,1001],[0,0,20.5,200],
+      [0,"0",20,200],[90,0,90,100],[35,40,20,200],[0,50,20,50],[0,60,20,10],[0,0,.3,.7]]) {
+    assert.match(Y.tehlukesizlikOxu({ortuk:[{tip:"loqo",box_2d}]}).ortukXeta,/yararsız/);
+    assert.match(Y.tehlukesizlikOxu({yazilar:[{box_2d}]}).ortukXeta,/yararsız/);
+  }
+  const qutu=[20,800,110,980];
+  for (const e of [qutu,{tip:"loqo",qutu},{tip:"loqo",qutu:[0,0,.2,.1],box_2d:qutu}])
+    assert.match(Y.tehlukesizlikOxu({ortuk:[e]}).ortukXeta,/yararsız/);
+  assert.match(Y.tehlukesizlikOxu({ortuk:[{tip:"basliq",box_2d:[0,0,800,950]}]}).ortukXeta,/çoxunu/);
+});
