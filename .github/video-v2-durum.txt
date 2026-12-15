@@ -1,32 +1,3 @@
-v2 mix: xəbər 6/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5360 ms — gələn 84, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 81, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132793290084741280 — Vitinyadan Çempionlar Liqasında ustalıqla verilən ötürmə — mesaj 2608
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 57 (isti 13), 4 dəq 0, rss 855
-v2 fetch: 84 namizəd (sahib 1, x 57, tg 33, ig 0, rss 855)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 385 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3356 ms — gələn 84, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 57 (isti 13), 4 dəq 0, rss 855
-v2 fetch: 84 namizəd (sahib 1, x 57, tg 33, ig 0, rss 855)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 385 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3976 ms — gələn 84, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 57 (isti 13), 4 dəq 0, rss 855
-v2 fetch: 84 namizəd (sahib 1, x 57, tg 33, ig 0, rss 855)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 385 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2963 ms — gələn 84, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
@@ -38,3 +9,32 @@ v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 385 dəq əvvəl (h�
 v2 mix: xəbər 6/6, digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4318 ms — gələn 84, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 57 (isti 13), 4 dəq 0, rss 855
+v2 fetch: 84 namizəd (sahib 1, x 57, tg 33, ig 0, rss 855)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 385 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 5725 ms — gələn 84, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 855
+v2 fetch: 85 namizəd (sahib 1, x 58, tg 33, ig 0, rss 855)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 386 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3188 ms — gələn 85, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 81, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 59 (isti 13), 4 dəq 0, rss 855
+v2 fetch: 86 namizəd (sahib 1, x 59, tg 33, ig 0, rss 855)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 386 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3759 ms — gələn 86, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 82, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: youtube — rOzta8iF3i0
