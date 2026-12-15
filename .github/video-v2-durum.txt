@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 932 ms — gələn 67, blok 3, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: tiktok — qaralama hələ təsdiqlənməyib
 v2 fetch: sahib növbəsi 48
@@ -38,3 +37,4 @@ v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 219 dəq əvvəl (həd
 v2 skip: 2132946036234829833 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın qorilla qəfəsə düşməsi və təhlükəli vəziyyətdə olması.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): tg-oxuaze/203652 473dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132968614273704098 54dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
