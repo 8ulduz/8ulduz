@@ -1,15 +1,3 @@
-v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18036676769914773 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 350 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-18273065767307453 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18124342492957527 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 6/6, digər 0/4
-v2 az: 6 namizəd (başqa 6): ig-18378024184213375 5dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18036676769914773 79dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 142dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2455 ms — gələn 99, blok 2, köhnə 6, təkrar 0, sahib 0, təcili 0, az 0, dünya 90, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 39, ig 13/15 hesab, video 17 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 10, x 52 (isti 13), 4 dəq 1, rss 850
-v2 fetch: 99 namizəd (sahib 1, x 52, tg 39, ig 17, rss 850)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +26,15 @@ v2 az: 6 namizəd (başqa 6): ig-18378024184213375 5dəq 4 dəqiqə həddi və y
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2798 ms — gələn 99, blok 2, köhnə 6, təkrar 0, sahib 0, təcili 0, az 0, dünya 90, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 39, ig 13/15 hesab, video 17 (publika.az_ 400 110 Invalid user id), ig ünvansız 10, x 52 (isti 13), 4 dəq 1, rss 850
+v2 fetch: 99 namizəd (sahib 1, x 52, tg 39, ig 17, rss 850)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18036676769914773 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 351 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18273065767307453 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18124342492957527 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 6 namizəd (başqa 6): ig-18378024184213375 5dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 39dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 46dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18036676769914773 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18273065767307453 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18124342492957527 142dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
