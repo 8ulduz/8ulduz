@@ -59,11 +59,12 @@ test("təkrar: 45 dəqiqədə eyni başlıq və həmişə eyni hash", () => {
   assert.equal(Q.tekrar(xeber({ id: "d", title: "Gəncədə yeni park açıldı bu gün", text: "Gəncədə yeni park açıldı bu gün" }), state, NOW + 50 * 60e3), "");
 });
 
-test("həcm hər hesabda son 60 dəqiqəyə görədir, günün ilk 10 videosu növbəti saatı bağlamır", () => {
+test("Facebook sayğacı saat başında sıfırlanmır, Instagram son 60 dəqiqəni ayrıca sayır", () => {
   const state = H.bos(), R = require("../.github/scripts/v2/ritm.cjs");
   for (let i=0;i<10;i++) H.qeydPost(state,{id:"n"+i,nov:"tg",_az:i<6},NOW-3600000,["facebook"]);
   const secim = R.plan(state,NOW,{});
-  assert.equal(secim.hesablar.facebook.say,0);
+  assert.equal(secim.hesablar.facebook.say,10);
+  assert.equal(secim.hesablar.instagram.say,0);
   assert.ok(secim.az.includes("facebook") && secim.diger.includes("facebook"));
   assert.ok(secim.sahib.includes("instagram"));
 });

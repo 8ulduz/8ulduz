@@ -124,6 +124,18 @@ function fakeNet(fail = {}) {
 }
 const ENV = { TELEGRAM_BOT_TOKEN: "TGSECRET", FB_PAGE_ID: "1470250006171917", FB_PAGE_TOKEN: "FBSECRET", TIXAC_IG_LENT: "1" };
 
+test("Instagram həddinin mənbəyi yalnız oxu yoxlamasında görünür", async () => {
+  for (const [config, gozlenen] of [[{quota_total: 100}, "40/100 (Meta config.quota_total)"],
+    [{quota_total: 80}, "40/80 (Meta config.quota_total)"], [undefined, "40/100 (ehtiyat hədd)"]]) {
+    const net = fakeNet(), logs = [];
+    const f = (u, i) => String(u).includes("content_publishing_limit") ?
+      Promise.resolve({ ok:true, json: async () => ({ data: [{ quota_usage:40, config }] }) }) : net.f(u,i);
+    await P.sebekeler({ ...ENV, TELEGRAM_BOT_TOKEN:"" }, f).yoxla(s=>logs.push(s));
+    assert.ok(logs.includes("instagram: 24 saatlıq API həddi " + gozlenen));
+    assert.ok(net.calls.every(c=>!c.init.method || c.init.method === "GET"));
+  }
+});
+
 test("tixac-paylaş: one measurement → Telegram photo, Facebook photo post, Instagram story via the fbcdn copy; state, counts and delay are kept", async () => {
   const m = row("Moskva prospekti", "sixtixac", "4,5"), d = olcu([m], [pis(m)]), { f, calls } = fakeNet(), logs = [];
   let clock = AT + 20000;

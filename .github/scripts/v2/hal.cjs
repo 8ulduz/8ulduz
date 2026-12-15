@@ -41,6 +41,11 @@ function tut(state, x, now, run) {
 function burax(state, id) { if (state.tutulub && String(state.tutulub.id) === String(id)) state.tutulub = null; }
 const KILID_MS = 15 * 60 * 1000;
 const HAL_YOL = ".github/video-v2-hal.json";
+// Köhnə jurnalda hər hesabın vaxtı ayrıca yazılmırdı. Digər hesabın
+// gecikmiş qəbzi bitdi-ni dəyişəndə əvvəlki paylaşımın günü dəyişməsin.
+function qebzVaxtiniSaxla(p) {
+  for (const net of p.nets || []) (p.vaxt ||= {})[net] ??= p.bitdi || p.t * 1000;
+}
 function qeydPost(state, x, now, nets) {
   const t = Math.floor(now / 1000);
   const id = String(x.id);
@@ -49,6 +54,7 @@ function qeydPost(state, x, now, nets) {
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
   if (varOlan) {
+    qebzVaxtiniSaxla(varOlan);
     Object.assign(varOlan,xususiyyet);
     if (nets?.length) varOlan.pay = R.payOf(x);
     varOlan.nets = [...new Set([...(varOlan.nets || []), ...(nets || [])])];
@@ -120,11 +126,16 @@ function kilidTut(state, run, now) {
   state.kilid = { run: String(run || "yerli"), t: now };
 }
 function slim(state) {
-  // 30/saat sürətində 80 tam qeyd bütün Bakı gününü əhatə etmir. Köhnə
-  // qəbzlərdən yalnız bölgü və eyni hadisənin 24 saatlıq yoxlaması üçün lazım olanı saxla.
-  const son = state.posted.at(-1)?.t || 0;
-  const evvel = state.posted.slice(0,-80).filter(p => son - p.t < 86400 && p.nets?.length)
-    .map(({id,t,title,hash,nov,pay,nets,az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise}) => ({id,t,title,hash,nov,pay,nets,az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180)}));
+  // Son 80 tam qeyddən əvvəlki 24 saatlıq hesabı da saxla. Gecikən
+  // qəbz və sahibin təkrar cəhdi ilk rezervdən sonra gələ bilər.
+  const son = Math.max(state.kilid?.t || 0, (state.posted.at(-1)?.t || 0) * 1000);
+  const evvel = state.posted.slice(0,-80).filter(p => {
+    if (!p.nets?.length && !p.proses && !p.cehdVaxt && p.pay !== "sahib") return false;
+    const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
+    return son - vaxt < 86400e3;
+  }).map(({id,t,title,hash,nov,pay,nets,az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
+    ({id,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
+      bitdi,cehdVaxt,sahibCehd,proses,hedefler:proses ? hedefler : undefined}));
   return { v: 1, evvel, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
@@ -222,6 +233,7 @@ function qebz(state, x, env, f) {
     if (!["instagram","facebook","youtube","tiktok"].includes(net) && !(x.sahib && net === "telegram")) return;
     const p = [...state.posted].reverse().find(p => p.id === String(x.id));
     if (!p || p.nets.includes(net)) return;
+    qebzVaxtiniSaxla(p);
     p.nets.push(net);
     p.bitdi = Date.now();
     (p.vaxt ||= {})[net] = p.bitdi;
@@ -234,7 +246,7 @@ function sahibCehd(state, g, x, { env, f, now }) {
   return ardicil(state, async () => {
     const yer = structuredClone(state), v = {}, run = env.GITHUB_RUN_ID || "yerli";
     if (!await uzaqAl(yer, env, f, v)) return null;
-    const tap = hal => hal?.posted.findLast(p => p.id === g.id);
+    const tap = hal => hal?.posted.findLast(p => p.id === g.id) || hal?.evvel?.findLast(p => p.id === g.id);
     const p = tap(yer), son = env.GITHUB_ACTIONS === "true" ? tap(v.hal) : p;
     const uygundur = q => q?.pay === "sahib" && q.t === g.rezT && (!q.hash || q.hash === x.hash) && Array.isArray(q.nets);
     if (!x.sahib || !uygundur(p) || !uygundur(son) || !Number.isSafeInteger(g.cehd) || (p.sahibCehd || 0) !== g.cehd ||
@@ -280,7 +292,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
   // birləşdirdikdən sonra, eyni kilid altında hədəfləri yenidən hesabla.
   const yalniz = R.plan(namized, now, env)[R.payOf(x)];
-  if (!yalniz.length) return { ok:false, sebeb:"saatlıq hədd və ya 60/40 bölgüsündə uyğun yer yoxdur" };
+  if (!yalniz.length) return { ok:false, sebeb:"paylaşım həddi və ya 60/40 bölgüsündə uyğun yer yoxdur" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
   const te = Q.tekrar(x, namized, now);
