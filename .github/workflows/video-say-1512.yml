@@ -1,0 +1,34 @@
+name: Video yoxlamasının cəmi
+on:
+  push:
+    branches: [codex/video-say-1512]
+permissions:
+  contents: read
+jobs:
+  say:
+    if: github.repository == '8ulduz/8ulduz' && github.actor == '8ulduz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .video-v2
+          key: video-v2-demon-49584087362
+      - name: Son işin sayları
+        run: |
+          node - <<'NODE'
+          const fs=require('fs');
+          if(!fs.existsSync('.video-v2/gemini.json')) { console.log('CHECK empty');process.exit(0) }
+          const j=JSON.parse(fs.readFileSync('.video-v2/gemini.json','utf8'));
+          const n=Object.keys(j.n||{}); const done=Object.keys(j.bitib||{});
+          console.log('CHECK counted',n.length,'limit',done.length,'failed',Number(j.alinmadi));
+          for(const m of [...new Set([...n,...done])].sort().filter(a=>/lite/.test(a)).slice(0,6)){
+            const name=m.match(/^gemini-[0-9.]*-?flash-lite(-latest)?/)?.[0];
+            console.log('CHECK',name||'lite',Number(j.n?.[m]||0),'exhausted',!!j.bitib?.[m], Number(j.limit?.[m]||0));
+          }
+          const c=JSON.parse(fs.readFileSync('.video-v2/gemini-kes.json','utf8'));
+          const valid=Object.values(c).filter(e=>e.t>Date.now()/1000-3600);
+          let safety=0,last=0,title=0;
+          for(const v of valid){const a=v.raw||'';if(a.includes('"red"'))safety++;if(a.includes('"yad"'))last++;if(a.includes('"uygun"'))title++}
+          console.log('CHECK 1h cached',valid.length,'first',safety,'headline',title,'last',last)
+          NODE
