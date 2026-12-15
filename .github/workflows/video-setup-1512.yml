@@ -1,0 +1,36 @@
+name: Yarımçıq quraşdırmanı əsas budaqdan yenilə
+on:
+  push:
+    branches: [codex/video-setup-1512]
+permissions:
+  contents: read
+  actions: write
+  pull-requests: read
+jobs:
+  qurasdir:
+    if: github.repository == '8ulduz/8ulduz' && github.actor == '8ulduz' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Yalnız FFmpeg quraşdırmasında qalmış işə aid keçid
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          repo=repos/8ulduz/8ulduz
+          old=49577945521
+          test "$(gh api "$repo/pulls/989" --jq '.merge_commit_sha')" = "143bdc0e15c6aaff7e27d05e1ce8441133fd4c2a"
+          test "$(gh api "$repo/pulls/989" --jq '.merged')" = true
+          test "$(gh api "$repo/actions/runs/$old" --jq '.path + ":" + .head_sha')" = '.github/workflows/video-v2-demon.yml:053961d256ad119918e0701a29ba5c6b95fc2776'
+          step() {
+            gh api "$repo/actions/jobs/152661082471" --jq '.steps[]|select(.status=="in_progress")|.name'
+          }
+          if [ "$(step)" != 'ffmpeg və şrift' ]; then
+            echo 'ROLL install finished, no intervention'
+            exit 0
+          fi
+          gh api --method POST "$repo/actions/workflows/video-v2-demon.yml/dispatches" -f ref=main --silent
+          if [ "$(step)" = 'ffmpeg və şrift' ]; then
+            gh api --method POST "$repo/actions/runs/$old/cancel" --silent
+            echo 'ROLL setup refreshed'
+          fi
