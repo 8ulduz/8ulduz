@@ -44,3 +44,15 @@ test("Mənbə cümləsi və təsdiq modelin cavabında məcburidir",async()=>{
   assert.ok(config[0].required.includes("sira") && config[0].required.includes("uygun"));
   assert.equal(Y.basliqSec("",Y.basliqOxu(j),menbe,nitq),duzelis);
 });
+test("Türk dilində nitq orijinaldır, redaksiya başlığı azərbaycanca olmalıdır",()=>{
+  const Q=require("../.github/scripts/v2/qayda.cjs");
+  const tr="Trump'ın sahibi olduğu otelde basın mensuplarından ücret alındı";
+  const az="Trampın otelində jurnalistlərdən ödəniş tələb olundu";
+  for (const text of [tr,"G20 Zirvesi'nde yaşanan olaylar gündem oldu"]) {
+    assert.equal(Q.menaliBasliq(text),false);
+    assert.equal(Y.basliqSec(text,Y.basliqOxu({uygun:true}),tr,""),"");
+  }
+  assert.equal(Y.basliqSec(tr,Y.basliqOxu({uygun:false,duzelis:az,esas:tr}),tr,""),az);
+  assert.ok(Q.menaliBasliq("Bakıda yeni yol açıldı"));
+  assert.equal(require("../.github/scripts/v2/altyazi.cjs").lazim({dil:"tr",audio:true,soz:10}),false);
+});

@@ -39,7 +39,11 @@ function azBasliq(s) {
   const w = raw.toLocaleLowerCase("az").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(x => x.length >= 2);
   const en = w.filter(x => EN_SOZ.has(x)).length;
   if (!az && en >= 1) return false;
-  return az;
+  if (!az) return false;
+  // Türk və Azərbaycan əlifbasındakı ortaq hərflər təkbaşına dili
+  // təsdiqləmir. Bu, yalnız redaksiya başlığıdır, orijinal səs dəyişmir.
+  const dil = require("../dil-yoxla.cjs").yaziYoxla(raw,{say:false});
+  return !dil.subheli.some(x => x.nov === "turk");
 }
 // Kadrın sadə təsviri başlıq üçün yetərli deyil. Çıxışın mövzusu,
 // qərarı və ya nəticəsi olmalıdır. Əsər adları bu süzgəcdən keçmir.
