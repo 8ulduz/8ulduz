@@ -7,25 +7,25 @@ const R = require("../.github/scripts/v2/ritm.cjs");
 const now = Date.parse("2026-12-15T16:00:00Z");
 const x = {id:"ilk",nov:"tg",m:"xeber",_az:true,title:"Bakıda yeni tunel açılıb",_derc:now-160000,publishedAt:new Date(now-20000).toISOString()};
 
-test("Dörd dəqiqə ilk dərcdən hesablanır, FFmpeg və sorğu yükləmə vaxtını tutmur", async()=>{
+test("Dörd dəqiqə ilk dərcdən hesablanır, FFmpeg və sorğu son saniyəyə qədər işləyə bilir", async()=>{
   let t=now, say=0;
   const log=[];
   const run=(cmd,args,opt)=>{log.push(opt.timeout);return {status:1}};
   const f=async(url,init)=>{say++;return init.signal};
   const a=M.xeberVaxti(x,()=>t,f,run);
-  assert.equal(Q.montajQal(t-x._derc),10000);
+  assert.equal(Q.montajQal(t-x._derc),80000);
   a.opts.probe("test");
   const ac=new AbortController();
   const signal=await a.sor("test",{signal:ac.signal});
   assert.equal(signal.aborted,false);
   ac.abort();assert.ok(signal.aborted);
-  t+=9900;
+  t+=79900;
   a.opts.probe("test");
   t+=100;
   assert.ok(a.bitdi());
   assert.throws(()=>a.opts.probe("test"),/4 dəqiqə/);
   await assert.rejects(a.sor("test"),/4 dəqiqə/);
-  assert.deepEqual(log,[10000,100]);assert.equal(say,1);
+  assert.deepEqual(log,[15000,100]);assert.equal(say,1);
   for(const props of [{sahib:true},{kino:true},{_az:false}]){
     const b=M.xeberVaxti({...x,...props},()=>t,f,run);
     assert.equal(b.bitdi(),false);
@@ -67,4 +67,46 @@ test("Xidmətin fasiləsi önbaxışa aiddir, təzə xəbər bir dəfə vaxtınd
   assert.equal(state.baxildi[a.id],now+Q.POLL_MS+300000);
   M.hazirla([{...b,id:"d"}],{...ctx,now:now+60000});
   assert.equal(list.at(-1),"d");
+});
+
+test("Hazır xəbər gözləməni kəsir, paralel göndəriş açılmır", async t => {
+  const D=require("../.github/scripts/v2/demon.cjs"), siqnal=D.bildiris();
+  const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-siqnal-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  t.mock.timers.enable({apis:["setTimeout"]});
+  const state=H.bos(), child=new (require("node:events").EventEmitter)();
+  child.send=()=>{};
+  const opts={state,dir,now,env:{},oyat:siqnal.oyat,log(){},baslat:()=>child};
+  assert.ok(!M.hazirla([x],opts));
+  let say=0;
+  const gozle=()=>siqnal.gozle(12000).then(()=>say++);
+  const novbeti=gozle();
+  child.emit("message",{addim:"ffmpeg"});
+  await Promise.resolve();
+  assert.equal(say,0);
+  child.emit("message",{hazir:{sec:x}});
+  await novbeti;
+  assert.ok(M.xeberHazir());
+  assert.equal(M.hazirla([],opts).sec.id,x.id);
+  assert.ok(!M.xeberHazir());
+  siqnal.oyat(); siqnal.oyat();
+  await gozle();
+  const son=gozle();
+  t.mock.timers.tick(11999);
+  await Promise.resolve();
+  assert.equal(say,2);
+  t.mock.timers.tick(1);
+  await son;
+  assert.equal(say,3);
+});
+
+test("Saytın video lenti də 30 saniyə keçən kimi yenilənir", async()=>{
+  const D=require("../.github/scripts/v2/demon.cjs"), env={GITHUB_ACTIONS:"true"};
+  let say=0;
+  const git=async (_,args)=>{ if(args[0]==="fetch" && args.at(-1).endsWith("/main")) say++; };
+  await D.lentYenile(env,now,git);
+  await D.lentYenile(env,now+29999,git);
+  assert.equal(say,1);
+  await D.lentYenile(env,now+30000,git);
+  assert.equal(say,2);
 });

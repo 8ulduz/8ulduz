@@ -22,13 +22,14 @@ const fbSehife = x => Number(x?.duration) > Q.REELS_MAX_S;
 function hesab(state, net, now) {
   const hedd = Q.HEDD[net], posted = [];
   const fb = net === "facebook", meta = fb || net === "instagram", gun = Q.gunBasi(now);
-  let say = 0, rezerv = 0, son = 0, reels = 0;
+  let say = 0, rezerv = 0, son = 0, reels = 0, gedirBuHesaba = false;
   for (const p of state.posted || []) {
     const catdi = p.nets?.includes(net);
     const t = p.t * 1000;
     // Köhnə rezervlər bütün hesablara açılıb. Yeni rezerv yalnız seçilmiş
     // hədəfləri tutur. Qəti uğursuzluq başqa videonun yerini bağlamır.
     const gedir = p.proses && (!p.hedefler || p.hedefler.includes(net)) && now-t < 900e3;
+    if (gedir && !catdi) gedirBuHesaba = true;
     const cehd = p.cehdVaxt?.[net] || 0;
     const vaxt = catdi ? p.vaxt?.[net] || p.bitdi || t : gedir ? t : cehd;
     // Köhnə jurnalda format yazılmayıb. Təkrar cəhd, rezerv və cavabı
@@ -62,6 +63,7 @@ function hesab(state, net, now) {
   const azUstun = pay.az < Math.round((pay.az + pay.tesdiq + 1) * Q.TEZE_PAY);
   const sec = meta && kecen % ara < ara / 2;
   return { ...pay, say, rezerv, hedd, yer, redaksiya, azUstun, reels, fasileSon,
+    tezeYer:meta && yer && !gedirBuHesaba && pay.xeberYer,
     xeberYer:pay.xeberYer && (!sec || azUstun),
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
 }
@@ -77,6 +79,11 @@ function plan(state, now, env, x = {}) {
   const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now)]));
   const aciq = adlar.filter(n => n !== "telegram" && hesablar[n].redaksiya);
   const meta = n => n === "facebook" || n === "instagram";
+  // Təzə xəbər 15 dəqiqəlik növbəsini gözləsə köhnələr. Seçimdə
+  // boş yeri göstər, rezervdə ilk dərci və hesabın hədlərini yenidən yoxla.
+  const derc = Date.parse(x.publishedAt);
+  const tezeAz = payOf(x) === "az" && Q.tezePenceresinde(now-derc) &&
+    Q.tezePenceresinde(now-(x._derc ?? derc));
   // Təkcə TikTok qaralaması üçün xəbər və ya hazır təsdiq sərf etmə.
   const redaksiya = nov => {
     // 7,5 dəqiqəlik üstünlük iki açıq hesabı ayırmasın. Hesablardan
@@ -89,14 +96,18 @@ function plan(state, now, env, x = {}) {
     const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => meta(n) && hesablar[n][nov]);
     const sigir = h => nov === "xeberYer" ? h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
-    const nets = aciq.filter(n => hesablar[n][nov] || (secilib && meta(n) && sigir(hesablar[n])));
+    const nets = adlar.filter(n => (teze && tezeAz && hesablar[n].tezeYer) ||
+      (aciq.includes(n) && (hesablar[n][nov] || (secilib && meta(n) && sigir(hesablar[n])))));
     return nets.some(n => n !== "tiktok") ? nets : [];
   };
   const az = redaksiya("xeberYer");
   const diger = redaksiya("tesdiqYer");
   const sahib = adlar.filter(n => hesablar[n].yer);
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);
-  return { hesablar, az, diger, sahib, xeberYer:!!az.length, tesdiqYer:!!diger.length, ustun };
+  // Seçimdən əvvəl yalnız imkan məlumdur. Konkret hədəflər ilk
+  // dərc vaxtı yoxlanmış namizədin rezervində əlavə olunur.
+  const xeberYer = !!az.length || (x.id == null && adlar.some(n => hesablar[n].tezeYer));
+  return { hesablar, az, diger, sahib, xeberYer, tesdiqYer:!!diger.length, ustun };
 }
 // Səhnə təzə xəbər kimi 4 dəqiqəyə köhnəlmir. Hazır faylı saxla ki,
 // günün iki yerindən biri sırf YouTube üçün sərf olunmasın. Meta

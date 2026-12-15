@@ -427,8 +427,9 @@ function pilleOf(x) {
   if (xeberdir(x) || ["x", "tg", "ig"].includes(x?.nov)) return "dunya";
   return "genis";
 }
-// Montaj və bütün yoxlamalar bitəndən sonra dərcə 70 saniyə qalmalıdır.
-const montajQal = yasMs => TEZE_MAX_SAN * 1000 - 70000 - yasMs;
+// Montaj və dərc eyni son vaxta tabedir. Hazır video üçün sabit
+// yükləmə ehtiyatı saxlamırıq, hər hesab dərcdən əvvəl vaxtı yoxlayır.
+const montajQal = yasMs => TEZE_MAX_SAN * 1000 - yasMs;
 function tezePenceresinde(yasMs) { const s = Number(yasMs) / 1000; return s >= 0 && s <= TEZE_MAX_SAN; }
 function ilkVaxt(x, now, goren, articles = []) {
   let pub = Date.parse(x?.publishedAt || "");

@@ -56,10 +56,11 @@ test("naməlum xəbərin ilkin yoxlaması da ilk dərc vaxtına tabedir",t=>{
   const x = {...namelum,_derc:now-160000};
   poll([x]);
   assert.equal(jobs[0].xeber,true);
-  assert.equal(jobs[0].timeout,10000);
-  const vaxt = M.xeberVaxti(x,()=>now+10000,undefined,undefined,jobs[0].xeber);
+  assert.equal(jobs[0].timeout,80000);
+  assert.equal(M.xeberVaxti(x,()=>now+79999,undefined,undefined,true).bitdi(),false);
+  const vaxt = M.xeberVaxti(x,()=>now+80000,undefined,undefined,jobs[0].xeber);
   assert.equal(vaxt.bitdi(),true);
-  assert.equal(M.xeberVaxti(x,()=>now+10000).bitdi(),false);
+  assert.equal(M.xeberVaxti(x,()=>now+80000).bitdi(),false);
 });
 
 test("ikinci xarici nəticə əvvəlki faylı əvəz etmir, yeni yerli xəbərə yer qalır",t=>{

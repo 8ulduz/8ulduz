@@ -94,7 +94,7 @@ async function boru(opts = {}) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), budceMs);
   let paket = { namized: [], rss: [], say: {} };
-  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec }) || paket; }
+  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec, tgLent:opts.tgLent }) || paket; }
   catch (e) { if (!ac.signal.aborted) setir(log, "fetch", `alınmadı (${e.message})`, env); }
   clearTimeout(timer);
   const kohneSahib = env.VIDEO_SAHIB_BASLA ? [] : await M.sahibKohne(env, f).catch(() => []);
@@ -206,13 +206,14 @@ async function boru(opts = {}) {
     const kinoHazir = !fasilə && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").kinoHazir() &&
       !Q.kinoYeri(state,now) && R.kinoYeri(pay,now) &&
       !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
-    const ustun = sahibGozleyir || kinoHazir || (sira.some(Q.azSayilir) && pay.ustun);
+    const xeberHazir = env.VIDEO_V2_MONTAJ === "1" && pay.xeberYer && require("./montaj.cjs").xeberHazir();
+    const ustun = sahibGozleyir || xeberHazir || kinoHazir || (sira.some(Q.azSayilir) && pay.ustun);
     const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə,
       sahibNetice: (x,r,nets) => sahibNetice(x,r,nets,{state,env,f,opts,log}) });
     if (hazir) return Object.assign(hesabat, hazir);
     if (fasilə || !(sahibGozleyir ? pay.sahib.length : pay.xeberYer || pay.tesdiqYer)) {
       if (!fasilə && env.VIDEO_V2_MONTAJ === "1") require("./montaj.cjs").hazirla(
-        sira.filter(x=>x.sahib), { state,dir,env,now,log,f,saxla:true });
+        sira.filter(x=>x.sahib), { state,dir,env,now,log,f,saxla:true,oyat:opts.oyat });
       setir(log, "sec", fasilə || "hesablarda uyğun yer yoxdur, növbə saxlanır", env);
       return hesabat;
     }
@@ -229,7 +230,7 @@ async function boru(opts = {}) {
     const namizedler = sahibGozleyir ? [...sira.filter(x=>x.sahib), ...kecen.filter(Q.azSayilir)] :
       MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
     Hava.sirala(namizedler,state,env,now);
-    const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok });
+    const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok,oyat:opts.oyat });
     if (!hazir) return hesabat;
     const x = hazir.sec;
     hesabat.secildi = x.id;
@@ -523,7 +524,6 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   const askar = Math.max(0, tEnd - ilk);
   const merhele = () => `aşkar ${Math.round(askar / 1000)} s, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
   if (canli && Q.azSayilir(sec) && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 4 dəqiqə həddi` };
-  if (canli && Q.azSayilir(sec) && Q.montajQal(hesabat.gecikmeMs) < 0) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, yükləməyə vaxt qalmayıb` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];
     setir(log, "merhele", `${sec.id} — ${merhele()}, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
@@ -540,10 +540,17 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     }
   }
   const rezervVaxt = saat();
+  if (Q.azSayilir(sec)) {
+    sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
+    if (rezervVaxt >= sec.xeberSon) return {ok:false,sebeb:"4 dəqiqə həddi"};
+  }
   const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now:rezervVaxt, run: env.GITHUB_RUN_ID || "yerli" });
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   const tYu = saat();
-  if (Q.azSayilir(sec)) sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
+  if (sec.xeberSon && tYu >= sec.xeberSon) {
+    await H.bitir(state,sec,rezervVaxt,[],env,f);
+    return {ok:false,sebeb:"4 dəqiqə həddi"};
+  }
   async function gonder(fayl) {
     let nets = [];
     try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, state, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }) || []; }

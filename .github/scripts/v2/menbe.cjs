@@ -360,10 +360,78 @@ function xSorular(hesablar, {env, now, f, qisa, say, elave}) {
   }
   return isler;
 }
+async function tgOxu(m, f, signal, log) {
+  const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal });
+  if (!r?.ok || signal.aborted || typeof r.text !== "function") return null;
+  if (m.aktiv === false) return [];
+  const html = await r.text();
+  if (signal.aborted) return null;
+  const info = require("../video-kanal.cjs").tgKanal(String(html).slice(0, 500000));
+  const ad = m.kanal.toLowerCase();
+  if (info.kanal && info.kanal.toLowerCase() !== ad) {
+    log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`);
+    return [];
+  }
+  return info.postlar.filter(p => String(p.kanal || "").toLowerCase() === ad);
+}
+// Yalnız açıq kanalın xam postlarını saxla. Əmr, seçim, hadisə və
+// dərc vaxtı hər dövrədə yenidən yoxlanır. Montajın növbəsini gözləmirik.
+function tgIzle({ f = globalThis.fetch, log = () => {}, indi = Date.now, oyat = () => {} } = {}) {
+  let kanallar = new Map(), kes = new Map(), timer, gedir, dayandi = false, evvelki;
+  async function yenile() {
+    if (dayandi || gedir || !kanallar.size) return;
+    const bas = indi(), ara = evvelki == null ? "ilk" : (bas-evvelki) + " ms";
+    evvelki = bas;
+    gedir = new AbortController();
+    const { signal } = gedir;
+    const son = setTimeout(() => gedir.abort(), 7000);
+    son.unref?.();
+    const yeni = new Map();
+    try {
+      await Promise.allSettled([...kanallar].map(async ([ad,m]) => {
+        const posts = await tgOxu(m, f, signal, log);
+        if (posts && !signal.aborted) yeni.set(ad,posts);
+      }));
+      if (dayandi) return;
+      const now = indi();
+      let teze = false;
+      // Bir neçə kanal eyni vaxtda cavab versə də yalnız bir dəfə oyat.
+      for (const [ad,posts] of yeni) {
+        if (!kanallar.has(ad)) { yeni.delete(ad); continue; }
+        const evvel = kes.get(ad) || [];
+        if (posts.some(p => Q.tezePenceresinde(now-p.at) && tgAday(p,kanallar.get(ad)) &&
+          !evvel.some(v => v.post === p.post && v.video))) teze = true;
+      }
+      kes = yeni;
+      if (teze) oyat();
+      log(`v2 fetch: TG axtarışı ${ara}, cavab ${yeni.size}/${kanallar.size}, müddət ${now-bas} ms, yeni video ${teze ? "var" : "yoxdur"}`);
+    } finally {
+      clearTimeout(son);
+      gedir = null;
+    }
+  }
+  function oxu(list) {
+    if (dayandi) return new Map();
+    kanallar = new Map(list.filter(m => m.aktiv !== false).map(m => [m.kanal.toLowerCase(),m]));
+    if (!timer) {
+      timer = setInterval(yenile, 30000);
+      timer.unref?.();
+      void yenile();
+    }
+    return kes;
+  }
+  function dayan() {
+    dayandi = true;
+    clearInterval(timer);
+    gedir?.abort();
+    kes.clear();
+  }
+  return { oxu, dayan };
+}
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000 } = {}) {
+  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));
@@ -460,23 +528,23 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       if (acar && acar !== sonSahib) sahibTimer = setTimeout(() => ac.abort(), 1000);
       sonSahib = acar;
     })());
-    let VK = null;
-    try { VK = require("../video-kanal.cjs"); } catch (e) { log(`v2 fetch: kanal siyahısı oxunmadı (${String(e.message || e).slice(0, 80)})`); }
-    for (const m of tgKanallar) isler.push((async () => {
-      const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal: qisa() }).catch(() => null);
-      if (r?.ok) say.tgCavab = (say.tgCavab || 0) + 1;
-      if (!r?.ok || m.aktiv === false || signal.aborted || typeof r.text !== "function") return;
-      const info = VK ? VK.tgKanal(String(await r.text().catch(() => "")).slice(0, 500000)) : null;
-      if (info?.kanal && String(info.kanal).toLowerCase() !== String(m.kanal).toLowerCase()) { log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`); return; }
-      for (const p of info?.postlar || []) {
-        if (String(p.kanal || "").toLowerCase() !== String(m.kanal).toLowerCase()) continue;
+    const tgElave = (m, posts) => {
+      if (!posts || signal.aborted || m.aktiv === false) return;
+      say.tgCavab = (say.tgCavab || 0) + 1;
+      for (const p of posts) {
         if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
+        // Namizədin bütün sahələri hər oxunuşda yenidən yaradılır.
         const a = tgAday(p, m);
         if (a && !out.some(x => x.id === a.id)) { out.push({ ...a, az: true }); say.tg++; }
       }
-    })());
+    };
+    if (tgLent) {
+      const kes = tgLent.oxu(tgKanallar);
+      for (const m of tgKanallar) tgElave(m,kes.get(m.kanal.toLowerCase()));
+    } else for (const m of tgKanallar) isler.push(tgOxu(m,f,qisa(),log).then(posts => tgElave(m,posts)));
     isler.push((async () => {
       if (!igKanallar.length) return;
+      const VK = require("../video-kanal.cjs");
       const igSig = () => { const u = AbortSignal.timeout(8000); return signal ? AbortSignal.any([signal, u]) : u; };
       if (now < igSusUntil) { say.igXeta = "sorğu həddi, paylaşım qorunur"; }
       const nom = await igNomre(env, f, igSig(), now);
@@ -668,4 +736,4 @@ async function novbeBitir(env, f, ids) {
   }
   return false;
 }
-module.exports = { reportajTesdiqli, siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, igKecPost, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };
+module.exports = { reportajTesdiqli, siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, igKecPost, tgIzle, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };
