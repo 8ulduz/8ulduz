@@ -1,22 +1,4 @@
-v2 skip: ig-17893297170476239 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-17959931799295334 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132863889796899153 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-18020201432985444 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
-v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 2/6 digər 3/4, instagram son 60 dəq 1/4 AZ 0/6 digər 2/4, youtube son 60 dəq 1/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
-v2 az: 13 namizəd (başqa 12, təhlükəsizlik 1): ig-18121310921591508 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18067438070555542 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 65dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17959931799295334 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132863889796899153 91dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18020201432985444 101dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 113dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 126dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 133dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5078 ms — gələn 71, blok 4, köhnə 12, təkrar 0, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 77, ig 11/15 hesab, video 29, sorğu 1, ig ünvansız 12, x 32 (isti 13), 4 dəq 1, rss 571
-v2 fetch: 70 namizəd (sahib 0, x 32, tg 77, ig 29, rss 571)
+v2 fetch: 70 namizəd (sahib 0, x 32, tg 77, ig 29, rss 574)
 v2 skip: ig-18121310921591508 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18067438070555542 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -33,8 +15,26 @@ v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
 v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 2/6 digər 3/4, instagram son 60 dəq 1/4 AZ 0/6 digər 2/4, youtube son 60 dəq 1/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
-v2 az: 12 namizəd (başqa 11, təhlükəsizlik 1): ig-18121310921591508 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 18dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18067438070555542 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 60dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 65dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132863889796899153 91dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18020201432985444 101dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 113dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 127dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 133dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 171dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 12 namizəd (başqa 11, təhlükəsizlik 1): ig-18121310921591508 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18067438070555542 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 60dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132863889796899153 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18020201432985444 102dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 127dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 134dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3451 ms — gələn 70, blok 4, köhnə 11, təkrar 0, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 tesdiq: tg-modern_azz/96584 — Ramiz Rövşən ünvanına səsləndirilən təbriklərə görə təşəkkür edib — sahibə getmədi
+v2 secim: 5635 ms — gələn 70, blok 4, köhnə 11, təkrar 0, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 77, ig 11/15 hesab, video 29, sorğu 0, ig ünvansız 13, x 32 (isti 13), 4 dəq 1, rss 574
+v2 fetch: 70 namizəd (sahib 0, x 32, tg 77, ig 29, rss 574)
+v2 skip: ig-18121310921591508 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18067438070555542 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17949568707090515 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17893297170476239 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18011190962793261 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132863889796899153 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: ig-18020201432985444 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132857522637918427 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: ig-17912643393332172 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
+v2 skip: ig-18127054858948103 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 34 AZ 2/6 digər 3/4, instagram son 60 dəq 1/4 AZ 0/6 digər 2/4, youtube son 60 dəq 1/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 5/4
+v2 az: 12 namizəd (başqa 11, təhlükəsizlik 1): ig-18121310921591508 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18067438070555542 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17949568707090515 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17893297170476239 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2132863889796899153 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | ig-18020201432985444 102dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17912643393332172 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 134dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18127054858948103 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
