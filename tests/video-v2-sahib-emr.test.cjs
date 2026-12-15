@@ -112,3 +112,43 @@ test("Son yoxlama alınmasa hazır video saxlanır, dəyişmiş fayl və ya baş
   assert.equal(say,3);assert.equal(yoxla,4);
   assert.equal(state.posted.length,0);
 });
+
+test("Ölçülmüş sahələr yalnız SHA-256 ilə yoxlanmış sahib faylına aiddir, təhlükəsizlik və son yoxlama qalır", async t=>{
+  const {dir,env,state}=hazir(t);
+  const cfg=JSON.parse(fs.readFileSync(env.VIDEO_TEHLUKESIZLIK));
+  cfg.sahib[0].saheler={ortuk:[],yazilar:[[0,0,1,1]]};
+  fs.writeFileSync(env.VIDEO_TEHLUKESIZLIK,JSON.stringify(cfg));
+  let red="ai", final=0,hash=sha;
+  const opts={hazirla:true,endir:async()=>({ok:true}),probe:()=>({duration:30,audio:false}),hash:()=>hash,
+    kadrlar:()=>["kadr"],sorgu:async()=>({red,ortuk:[{tip:"zolaq",box_2d:[500,0,450,1000]}]}),
+    render:({out,ortuk,yazilar})=>{
+      assert.deepEqual(ortuk,[]);assert.deepEqual(yazilar,[[0,0,1,1]]);
+      fs.writeFileSync(out,"test");return {ok:true};
+    },sonYoxla:async()=>++final===1?"mənbənin loqosu qalıb":""};
+  const run=()=>B.emal({...owner},{dir,env,state,now,canli:true,log(){},opts,hesabat:{red:[]},VE:require("../.github/scripts/video-eman.cjs")});
+  assert.equal((await run()).ok,false);
+  assert.equal((await run()).ok,true);
+  hash="b".repeat(64);assert.equal((await run()).ok,false);
+  hash=sha;red="usaq";assert.equal((await run()).ok,false);
+  assert.equal(final,2);
+});
+
+test("Cavabsız son xidmət yalnız yoxlanmış təmiz orijinalı, eyni başlığı və altı brendli kadrı tanıyır",async t=>{
+  const {dir,env}=hazir(t), file=path.join(dir,"source"), Son=v2("son-kadr");
+  fs.writeFileSync(file,"original");
+  const hash=v2("media").hash(file);
+  const cfg=JSON.parse(fs.readFileSync(env.VIDEO_TEHLUKESIZLIK));
+  Object.assign(cfg.sahib[0],{sha256:hash,saheler:{temiz:true,ortuk:[],yazilar:[[0,0,1,1]]}});
+  fs.writeFileSync(env.VIDEO_TEHLUKESIZLIK,JSON.stringify(cfg));
+  const menbe={file,sec:{...owner,hash}};
+  const yoxla=(q=null,n=6,logo=true,m=menbe)=>Son.yoxla("out",{env,menbe:m,
+    opts:{kadrlar:()=>Array(n).fill("kadr"),bloklarVar:()=>logo,sorgu:async()=>q}});
+  assert.equal(await yoxla(),"");
+  for(const q of [{yad:true,blok:true},{yad:false,blok:false},{}, {blok:true}])assert.ok(await yoxla(q));
+  assert.ok(await yoxla(null,5));assert.ok(await yoxla(null,6,false));
+  assert.ok(await yoxla(null,6,true,null));
+  assert.ok(await yoxla(null,6,true,{file,sec:{...menbe.sec,sahib:false}}));
+  assert.ok(await yoxla(null,6,true,{file,sec:{...menbe.sec,title:"Başqa başlıq"}}));
+  fs.writeFileSync(file,"changed");
+  assert.ok(await yoxla());
+});

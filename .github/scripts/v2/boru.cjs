@@ -313,6 +313,14 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     }
     return { ok: false, sebeb: hokm.sebeb || hokm.red };
   }
+  const emr = Sahib.faylEmri(sec,env);
+  // Mənbəyə əl ilə baxış yalnız imzaya uyğun orijinal faylın sahələrini
+  // müəyyən edir. Modelin təhlükəsizlik hökmü və son yoxlama qüvvədədir.
+  if (emr?.saheler && Array.isArray(emr.saheler.ortuk) && Array.isArray(emr.saheler.yazilar)) {
+    const {ortuk,yazilar,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar});
+    if (ortukXeta) return {ok:false,sebeb:ortukXeta};
+    hokm = {...hokm,ortuk,yazilar,ortukXeta};
+  }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
   setir(log, "yoxla", `${sec.id} — ${hokm.red && istisna ? `istisna, ${hokm.red} tətbiq olunmur` : "keçdi"}`, env);
   if (!sec.sahib && !sec._kataloq) {
@@ -356,7 +364,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const nitq = (A.hisseler(danisiq).map(h => h.m).join(" ") || danisiq?.metn || "").slice(0,2500);
   const melumat = { basliq:hokm.basliq, menbe, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
   let yox = null;
-  const secilmis = Sahib.faylEmri(sec,env)?.basliq;
+  const secilmis = emr?.basliq;
   // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
   // Xarici nitq varsa tərcüməni yenə al.
   if (xarici || (!secilmis && !sec.kino)) try {
@@ -396,7 +404,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
   if (canli) {
     opts.merhele?.("son-kadr");
-    const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts});
+    const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
+      menbe:emr && !subs && !trim && !hokm.ortuk.length ? {sec,file:is} : null});
     if (sebeb) return {ok:false,sebeb};
     sec.ortukYoxlanib = true;
     sec.blokYoxlanib = true;
