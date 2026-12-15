@@ -1,40 +1,40 @@
-v2 skip: ig-18148540540614105 — eyni video 1 dəq əvvəl
-v2 skip: tg-baku_es/77209 — yükləməyə vaxt qalmayıb
-v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: xəbər 2/6, digər 0/4
-v2 az: 2 namizəd (eyni 1, başqa 1): ig-18148540540614105 2dəq eyni video 1 dəq əvvəl | tg-baku_es/77209 4dəq yükləməyə vaxt qalmayıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1453 ms — gələn 54, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1569 ms — gələn 57, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 2 (sorğu həddi, paylaşım qorunur), ig ünvansız 4, x 50 (isti 13), 4 dəq 2, rss 160
-v2 fetch: 54 namizəd (sahib 0, x 50, tg 4, ig 2, rss 160)
-v2 skip: ig-18148540540614105 — eyni video 2 dəq əvvəl
-v2 skip: tg-baku_es/77209 — yükləməyə vaxt qalmayıb
+v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 2, rss 172
+v2 fetch: 57 namizəd (sahib 0, x 53, tg 6, ig 0, rss 172)
+v2 skip: tg-olkeaz/17339 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-baku_es/77210 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 2/6, digər 0/4
-v2 az: 2 namizəd (eyni 1, başqa 1): ig-18148540540614105 2dəq eyni video 2 dəq əvvəl | tg-baku_es/77209 4dəq yükləməyə vaxt qalmayıb
+v2 az: 2 namizəd (başqa 2): tg-olkeaz/17339 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-baku_es/77210 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1978 ms — gələn 54, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1337 ms — gələn 57, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 4, ig 13/15 hesab, video 2 (sorğu həddi, paylaşım qorunur), ig ünvansız 4, x 50 (isti 13), 4 dəq 2, rss 160
-v2 fetch: 54 namizəd (sahib 0, x 50, tg 4, ig 2, rss 160)
-v2 skip: ig-18148540540614105 — eyni video 2 dəq əvvəl
-v2 skip: tg-baku_es/77209 — yükləməyə vaxt qalmayıb
+v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 2, rss 172
+v2 fetch: 57 namizəd (sahib 0, x 53, tg 6, ig 0, rss 172)
+v2 skip: tg-olkeaz/17339 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-baku_es/77210 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 2/6, digər 0/4
-v2 az: 2 namizəd (eyni 1, başqa 1): ig-18148540540614105 3dəq eyni video 2 dəq əvvəl | tg-baku_es/77209 4dəq yükləməyə vaxt qalmayıb
+v2 az: 2 namizəd (başqa 2): tg-olkeaz/17339 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-baku_es/77210 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1300 ms — gələn 54, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2895 ms — gələn 57, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
-v2 fetch: tg 42/42 kanal, video 3, ig 13/15 hesab, video 2 (sorğu həddi, paylaşım qorunur), ig ünvansız 4, x 50 (isti 13), 4 dəq 2, rss 160
-v2 fetch: 54 namizəd (sahib 0, x 50, tg 3, ig 2, rss 160)
-v2 skip: ig-18148540540614105 — yükləməyə vaxt qalmayıb
+v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 2, rss 172
+v2 fetch: 57 namizəd (sahib 0, x 53, tg 6, ig 0, rss 172)
+v2 skip: tg-olkeaz/17339 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-baku_es/77210 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 2/6, digər 0/4
-v2 az: 2 namizəd (keçdi 1, başqa 1): ig-18104405960654907 3dəq keçdi | ig-18148540540614105 3dəq yükləməyə vaxt qalmayıb
+v2 az: 2 namizəd (başqa 2): tg-olkeaz/17339 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-baku_es/77210 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1318 ms — gələn 54, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/Dg9LPhLuUI4/
-v2 post: ig-18148540540614105 — Donald Tramp Azərbaycandan xoşu gəldiyini bildirib — facebook, instagram, youtube
-v2 merhele: ig-18148540540614105 — aşkar 19 s, endirmə 0 s, tərcümə 11 s, montaj 14 s, yükləmə 124 s, cəmi 178 s
-v2 gecikme: ig-18148540540614105 — Donald Tramp Azərbaycandan xoşu gəldiyini bildirib — aşkar 19 s, endirmə 0 s, tərcümə 11 s, montaj 14 s, yükləmə 124 s, cəmi 178 s, təzə deyil facebook=https://www.facebook.com/reel/2703054023478667 instagram=https://www.instagram.com/reel/Dg9LPhLuUI4/ youtube=https://youtu.be/Be-XdknlAgI
+v2 secim: 1599 ms — gələn 57, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 42
+v2 fetch: tg 42/42 kanal, video 6, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 2, rss 172
+v2 fetch: 57 namizəd (sahib 0, x 53, tg 6, ig 0, rss 172)
+v2 skip: tg-olkeaz/17339 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-baku_es/77210 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2132671747178606935 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: xəbər 2/6, digər 0/4
+v2 az: 2 namizəd (başqa 2): tg-olkeaz/17339 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-baku_es/77210 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
