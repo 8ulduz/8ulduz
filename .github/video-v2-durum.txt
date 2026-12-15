@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4412 ms — gələn 75, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 36, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 53 (isti 13), 4 dəq 4, rss 756
@@ -38,3 +37,4 @@ v2 skip: tg-metbuat/35967 — eyni hadisə 4 dəq ərzində
 v2 skip: tg-xqazeti/42377 — eyni hadisə 25 dəq ərzində («Rusiya və Ukrayna arasında genişmiqyaslı əsir mübadiləsi keç»)
 v2 mix: xəbər 1/6, digər 1/4
 v2 az: 1 namizəd (eyni 1): tg-metbuat/35967 1dəq eyni hadisə 4 dəq ərzində
+v2 sahib: 0 növbədə, təzə 0
