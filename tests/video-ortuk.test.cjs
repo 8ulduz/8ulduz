@@ -264,9 +264,8 @@ test("ortuk: the permanent aktyor sample — Gemini's real OCR answers (run 4628
     const g = await VO.yoxla("numune.mp4", { env: { GEMINI_API_KEY: "g" }, vaxtlar: n.vaxtlar, bizim, deps: { kadrlar: () => n.vaxtlar.map((_, i) => fs.readFileSync(path.join(AKTYOR, `kadr-${i + 1}.jpg`))), kadrSor: async () => ({ j: oxu(f) }) } });
     assert.match(g.gecmir, /mənbə yazısı ilə bizim yazı üst-üstə düşür/);
     const prep=V.prepare(require("./fixtures/video-xeber.json"),{footage:true}), ys=[];
-    await V.bloklaMontaj(prep,async()=>ys.push(V.blok(prep).lineY),async()=>ys.length===1?g:{ok:true});
-    assert.equal(ys.length,2);
-    assert.ok(ys[1]<ys[0] && prep.tamNitq.y!==null);
+    await assert.rejects(V.bloklaMontaj(prep,async()=>ys.push(V.blok(prep).lineY),async()=>g),e=>e.qapi && /üst-üstə/.test(e.message));
+    assert.deepEqual(ys,[V.LF.lineY]);
   }
   assert.match(VO.tutusdur(oxu("on-ocr-1.json"), [], []).gecmir, /«Tanınmış azərbaycanlı aktyor küçələrdə yaşayır»/, "montajdan əvvəl də saxlanır");
 });

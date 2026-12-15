@@ -2,16 +2,48 @@
 // Qeyri-Azərbaycan video (hava və sahibin növbəsi istisna) sahibin botuna gedir. Təsdiqdən sonra paylaşılır.
 const fs = require("fs"), crypto = require("crypto");
 const Q = require("./qayda.cjs");
+const MV = require("./movzu.cjs"), GI = require("./goruntu-izi.cjs");
 const YOL = ".github/video-v2-tesdiq.json";
 function tokenOf(id) { return crypto.createHash("sha1").update(String(id)).digest("hex").slice(0, 12); }
 const { duymə } = require("./duyme.cjs");
 // Bir cavabsız video bütün növbəni 30 dəqiqə (bəzən 6 saat) saxlamasın.
 // Ardıcıl cavab gəlsə də sahibə bir anda bir neçə önbaxış göndərmirik.
 const GOZLEYEN_MAX = 4, TEKLIF_ARA_MS = 3 * 60e3;
+// Eyni material başqa kanalda fərqli nömrə və kodlaşma ilə gəlir.
+// Açıq növbədə şəxsi mətn, video ünvanı və Telegram faylı saxlanmır.
+function basliqIzi(title) {
+  if (!title) return "";
+  const ad = Q.linksiz(title).normalize("NFC").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  return Q.deqiqBasliq(ad,ad) ? crypto.createHash("sha256").update(ad).digest("hex") : "";
+}
+function izler(x) {
+  const iz = {};
+  for (const k of ["hash","goruntuIzi","nitqIzi","_avtoId"])
+    if (typeof x[k] === "string" && x[k]) iz[k] = x[k];
+  const ad = /^[a-f0-9]{64}$/.test(x.basliqIzi) ? x.basliqIzi : basliqIzi(x.title);
+  if (ad) iz.basliqIzi = ad;
+  return iz;
+}
+function eyni(g, x) {
+  if (!g || !x) return false;
+  const id = v => String(v || "");
+  if ([g.id,g._avtoId].some(k => k && (id(k) === id(x.id) || id(k) === id(x._avtoId)))) return true;
+  if (g.hash && g.hash === x.hash) return true;
+  if (g.nitqIzi && x.nitqIzi && MV.eyniNitq(g.nitqIzi,x.nitqIzi)) return true;
+  if (g.goruntuIzi && x.goruntuIzi && GI.eyni(g.goruntuIzi,x.goruntuIzi)) return true;
+  // Ayrı şəxsi tapşırıq təkcə oxşar başlığa görə nə dayansın,
+  // nə də başqa videonun cavabsız önbaxışını növbədən çıxarsın.
+  if (x.sahib || g.sahib) return false;
+  const ad = g.basliqIzi || basliqIzi(g.title);
+  return Boolean(ad && ad === (x.basliqIzi || basliqIzi(x.title)));
+}
+function gozleyen(state, now, x) {
+  return state.gozle?.find(g => g.until > now && eyni(g,x)) || null;
+}
 function yerVar(state, now, x) {
   const baxisa = (state.gozle || []).filter(g => !g.sahib && !g.yalnizTikTok && g.until > now);
   if (baxisa.filter(g => !g.q).length >= GOZLEYEN_MAX) return false;
-  if (x && baxisa.some(g => g.id === String(x.id) || (x.hash && g.hash === x.hash))) return false;
+  if (x && gozleyen(state, now, x)) return false;
   return ![...baxisa, ...(state.teklifler || [])].some(g => now - g.t < TEKLIF_ARA_MS);
 }
 function metn(x, now = Date.now()) {
@@ -94,4 +126,4 @@ async function qerarYaz(env, qerar, f = globalThis.fetch) {
   }
   return false;
 }
-module.exports = { tokenOf, duymə, yerVar, metn, klaviatura, gonder, qerarAl, qerarYaz, YOL };
+module.exports = { tokenOf, duymə, izler, eyni, gozleyen, yerVar, metn, klaviatura, gonder, qerarAl, qerarYaz, YOL };

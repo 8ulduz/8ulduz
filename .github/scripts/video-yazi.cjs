@@ -102,8 +102,9 @@ const TERCUME = { pencere_s: 180,   // video-xeber.cjs MAX_S (ümumi hədd 90 s,
   // tərcümə tələb edib «tam tərcümə yoxdur» ilə videonu 3 dəfə rədd etdi. Dilin əminliyi aşağıdırsa da (≥ 0,3) və dil az deyilsə, tərcümə
   // hazırlanır: qrup sonradan 1 və ya 3 çıxsa tərcümə işlənmir; çıxmasa — tərcümə hazırdır. Azərbaycanca danışığa (dil az) toxunmur.
   dil_p: 0.3 };
-// Tərcümə lazımdır: səs var, xarici dildə ən azı 3 söz (qısa danışıq da tərcüməsiz qalmasın), dilin əminliyi 0,5.
-const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Boolean(y?.audio) && Boolean(y?.dil) && y.dil !== (D?.lent?.dil || "az")
+// Azərbaycanca və türkcə danışıq orijinal səslə gedir. Yalnız dil kodu əsasdır, mənbənin ölkəsi deyil.
+const tercumesiz = dil => typeof dil === "string" && /^(?:az|aze|tr|tur)(?:[-_][a-z]{4})?(?:[-_](?:[a-z]{2}|\d{3}))?$/i.test(dil.trim());
+const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Boolean(y?.audio) && Boolean(y?.dil) && !tercumesiz(y.dil) && y.dil !== D?.lent?.dil
   && (y.soz || 0) >= TERCUME.soz && (y.dil_p || 0) >= TERCUME.dil_p && seqmentler(y).length > 0;
 // Klipin göstərilən pəncərəsindəki (video-menbe.cjs KADR_PENCERE_S, 59 s) hissələr: [{ b, s, m }].
 function seqmentler(y, pencere = TERCUME.pencere_s) {
@@ -468,5 +469,5 @@ const DIKTORSUZ = { ehate: 0.75 };
 const diktorsuzEk = mn => (Array.isArray(mn?.diktorsuz) && mn.diktorsuz.length ? { diktorsuz: mn.diktorsuz.map(x => ({ b: x.b, s: x.s })), diktorsuz_pay: Number(mn.diktorsuz_pay) || 0 } : {});
 
 module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
-  IKINCI_REY, ikinciLazim, TERCUME, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
+  IKINCI_REY, ikinciLazim, TERCUME, tercumesiz, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
   adLugeti, adYoxla, tercumeMena, DIKTORSUZ, diktorsuzEk, kontekstYad, TERROR, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

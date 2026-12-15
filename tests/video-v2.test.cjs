@@ -203,13 +203,34 @@ test("boru quru rejimdə paylaşmır və sahibə mesaj göndərmir", async () =>
   assert.ok(h.hovuz.qalan >= 1);
 });
 
-test("başlıq yoxlaması keçməyəndə literal təsvir yazılır", async () => {
-  const dir = tmp();
-  const r = await boruOrtaq(dir, { yox: { uygun: false, eded: true, tesvir: "Yol çöküb və maşın çuxurda dayanıb.", altyazi: [] } });
-  const h = await r.hesabat;
-  assert.equal(h.quru, true);
-  assert.equal(r.onizle.length, 0);
-  assert.ok(r.log.some(s => s.includes("literal: Yol çöküb və maşın çuxurda dayanıb.")));
+test("başlıq rədd ediləndə yalnız əsaslı düzəliş qəbul edilir, kadr təsviri başlığa keçmir", async () => {
+  const yox = { uygun:false, eded:true, tesvir:"Yolda maşın dayanıb.", duzelis:"Bakıda yol çöküb, avtomobil çuxura düşüb", esas:xeber().text };
+  const r = await boruOrtaq(tmp(), {yox});
+  assert.equal((await r.hesabat).quru,true);
+  assert.ok(r.log.some(s => s.includes("düzəliş: " + yox.duzelis)));
+  for (const duzelis of ["", "Tramp kresloda oturub danışır", "Bakıda yol çöküb, 12 avtomobil çuxura düşüb"]) {
+    const a = await boruOrtaq(tmp(), {yox:{...yox,duzelis}});
+    assert.equal((await a.hesabat).quru,false);
+    assert.ok(!fs.existsSync(path.join(path.dirname(a.mp4),"video.mp4")));
+  }
+});
+
+test("başlıq xəbərin əsas faktını saxlayır, çıxışda sözlər, sınaqda model və nəticə əsasdır", () => {
+  for (const s of ["Tramp kürsüdə çıxış edir, altdakı yazıda Azərbaycan və Ermənistan sülhündən bəhs olunur.", "Tramp kredloda oturub danışır", "Tramp kresloda oturub danışır", "Prezident kürsüdə çıxış edir", "Tramp açıqlama verdi", "Sahibin göndərdiyi video"]) {
+    assert.equal(Y.basliqSec(s,Y.basliqOxu({uygun:true}),"",""),"",s);
+    assert.equal(Q.yazi({title:s}),"",s);
+  }
+  const duzelis = "Tramp sülh sazişinin şərtlərini açıqladı";
+  const esas = "Here are the terms of the peace agreement";
+  const y = Y.basliqOxu({uygun:false,duzelis,esas});
+  assert.equal(Y.basliqSec("",y,"",esas),duzelis);
+  assert.equal(Y.basliqSec("",y,"",""),"");
+  const test = "iPhone Duo, dayanıklılık testinde 1.000.000 katlamayı aştı.";
+  const telefon = "iPhone Duo dözümlülük sınağında 1 milyondan çox dəfə qatlandı";
+  const netice = Y.basliqOxu({uygun:false,duzelis:telefon,esas:test});
+  assert.equal(Y.basliqSec("Telefon sınaqdan keçirilir",netice,test,""),telefon);
+  assert.equal(Y.basliqSec("",{...netice,duzelis:telefon.replace("1","2")},test,""),"");
+  assert.equal(Y.basliqSec("",Y.basliqOxu({uygun:false,duzelis:"Külək ağacı yolun ortasına aşırdı",hadise:true}),"",""),"Külək ağacı yolun ortasına aşırdı");
 });
 
 test("təhlükəsizlik rəddi yapışıqdır və sahibə səbəb gedir", async () => {
@@ -232,7 +253,8 @@ test("təhlükəsizlik rəddi yapışıqdır və sahibə səbəb gedir", async (
 });
 
 test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
-  const qur = async (altyazi) => {
+  const qur = async (altyazi,dil="en") => {
+    let subs,metn;
     const dir = tmp();
     const src = path.join(dir, "src.mp4");
     fs.writeFileSync(src, Buffer.alloc(32));
@@ -244,13 +266,17 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
       endir: async (_u, dest) => { fs.copyFileSync(src, dest); return { ok: true }; },
       probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
       kadrlar: () => [src],
-      render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
+      render: ({ out, subs:s }) => { subs=s; fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
       hash: () => "hash-tr",
-      yaz: () => ({ audio: true, dil: "tr", soz: 8, hisseler: [{ b: 0, s: 1, m: "merhaba" }] }),
-      sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", tesvir: "Adam küçədə danışır.", basliq: "Adam küçədə danışır", kino: false, film: "", ortuk: [] } : { uygun: true, eded: false, tesvir: "Adam küçədə danışır.", altyazi },
+      yaz: () => ({ audio: true, dil, soz: 2, hisseler: [{ b: 0, s: 1, m: "Road collapsed" }] }),
+      sorgu: async prompt => {
+        if (prompt.startsWith("Sən")) return {red:"",basliq:"Bakıda yol çöküb",ortuk:[]};
+        metn=JSON.parse(prompt.slice(Y.YOXLA.length));
+        return {uygun:true,altyazi};
+      },
       onizle: async () => ({ ok: true }), paylas: async () => [],
     });
-    return { h, log };
+    return { h, log, subs, metn };
   };
   const sus = await qur([]);
   assert.equal(sus.h.quru, false);
@@ -259,6 +285,17 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
   assert.equal(var_.h.quru, true);
   assert.equal(var_.h.post.includes("quru"), true);
   assert.ok(var_.log.some(s => /altyazı/.test(s)));
+  assert.ok(var_.subs);
+  for (const dil of ["az","tr","az-Latn-AZ","TR_tr","tur"]) {
+    const yerli = await qur([{b:0,s:1,m:"Əlavə yazı"}],dil);
+    assert.ok(yerli.h.quru,dil);
+    assert.equal(yerli.subs,"");
+    assert.equal(yerli.metn.tercume,false);
+    assert.equal(yerli.metn.nitq,"Road collapsed");
+  }
+  const A = require("../.github/scripts/v2/altyazi.cjs");
+  assert.equal(A.lazim({audio:false,dil:"ru",soz:10}),false);
+  assert.equal(A.lazim({audio:true,dil:"de",soz:0,hisseler:[]}),false);
 });
 
 test("ingilis başlıq və jarqon kalkası keçmir, təbii tərcümə keçir", () => {
@@ -361,7 +398,7 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
     probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
     sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h",
-    sorgu: async () => ({ red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
+    sorgu: async () => ({ uygun:true, red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
     paylas: async () => { posted++; return [{ net: "facebook" }]; },
   });
   assert.equal(posted, 0);
@@ -376,7 +413,7 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
     probe: () => ({ duration: 4, audio: false }), kadrlar: () => [mp4],
     sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h2",
-    sorgu: async () => ({ red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
+    sorgu: async () => ({ uygun:true, red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
     paylas: async () => { posted2++; return [{ net: "facebook" }]; },
   });
   assert.equal(posted2, 0);
@@ -707,7 +744,7 @@ test("kvota boşdursa da 4 dəqiqə həddi qüvvədədir və sahibin videosu ön
     probe: () => ({ duration: 4, audio: false, width: 1080, height: 1920 }), kadrlar: () => [mp4], hereket: () => false, hash: () => "hash-quba",
     sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
-    sorgu: async () => ({ red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
+    sorgu: async () => ({ uygun:true, red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
     paylas: async () => { posted.push("facebook"); return [{ net: "facebook", id: "1", link: "https://www.facebook.com/reel/1" }]; },
   });
   assert.equal(r.secildi, "sahib-1");
@@ -729,7 +766,7 @@ test("köhnə Quba xəbəri boş kvotada da keçmir", async () => {
     probe: () => ({ duration: 4, audio: false }), kadrlar: () => ["k"], hereket: () => false, hash: () => "h-quba-gec",
     sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; },
-    sorgu: async () => ({ red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
+    sorgu: async () => ({ uygun:true, red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
   });
   assert.equal(h.secildi, "sahib-gec");
   assert.ok(log.some(s => /tg-quba-gec.*4 dəqiqə həddi/.test(s)));
@@ -801,7 +838,7 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
   fs.writeFileSync(path.join(dir, ".github/video-kanal.json"), JSON.stringify({ telegram: [], instagram: [] }));
   fs.writeFileSync(path.join(dir, "data/reels.json"), JSON.stringify({ items: [] }));
   fs.writeFileSync(path.join(dir, "data/news.json"), JSON.stringify({ articles: [] }));
-  const item = { id: "2132350890480968054", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/ext_tw_video/a.mp4", link: "https://x.com/bpthaber/status/2132350890480968054", t: "2026-12-13T05:44:04Z", c: "G20 summit clip" };
+  const item = { id: "2132350890480968054", a: "bpthaber", n: "BP", m: "xeber", u: "https://video.twimg.com/ext_tw_video/a.mp4", link: "https://x.com/bpthaber/status/2132350890480968054", t: "2026-12-13T05:44:04Z", c: "G20 leaders agreed on trade rules" };
   const body = Buffer.from(JSON.stringify({ qeyd: "", items: [item], tekrar: [] })).toString("base64").replace(/(.{60})/g, "$1\n");
   const log = [];
   const urls = [];
@@ -835,14 +872,14 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
     sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
     yaz: () => ({ audio: true, dil: "tr", soz: 4, hisseler: [{ b: 0, s: 1, m: "merhaba" }] }),
-    sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", goruntu: "kart", tesvir: "card", basliq: "Just a card", kino: false, film: "", ortuk: [] } : { uygun: false, tesvir: "card", altyazi: [] },
+    sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", goruntu: "kart", tesvir: "card", basliq: "Just a card", kino: false, film: "", ortuk: [] } : { uygun: false, duzelis:"G20 liderləri ticarət qaydaları barədə razılığa gəldi", esas:item.c, altyazi: [] },
     tesdiq: async () => { tesdiq.push(1); return 0; },
     paylas: async () => links,
     bildir: async (_e, m) => { bildir.push(m); return true; },
   });
   assert.equal(tesdiq.length, 0);
   assert.deepEqual(h.post, ["facebook", "youtube"]);
-  assert.match(bildir[0], /Paylaşıldı: Sahibin göndərdiyi video/);
+  assert.match(bildir[0], /Paylaşıldı: G20 liderləri ticarət qaydaları barədə razılığa gəldi/);
   assert.match(bildir[0], /https:\/\/www\.facebook\.com\/reel\/1/);
   assert.match(bildir[0], /https:\/\/youtu\.be\/abc/);
   const iki = await boru({
@@ -854,18 +891,18 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
   assert.ok(iki.skip.some(s => /artıq paylaşılıb/.test(s.sebeb)));
 });
 
-test("son kadr yoxlamasında yad yazı və ya naməlum cavab alınarsa paylaşılmır",async () => {
+test("son kadr yoxlamasında yalnız yad yazısız və aşağı bloku təsdiqli montaj paylaşılır",async () => {
   const Son=require("../.github/scripts/v2/son-kadr.cjs");
-  for (const cavab of [null, {yad:true}, {yad:"false"}, {yad:false}]) {
+  for (const cavab of [null, {yad:true,blok:true}, {yad:"false",blok:true}, {yad:false}, {yad:false,blok:false}, {yad:false,blok:"true"}, {yad:false,blok:true}]) {
     const sec = [];
     const r = boruOrtaq(tmp(), {env:{VIDEO_V2_CANLI:"1",KINO_VIDEO:"0"},
       sonYoxla:async(file,ctx)=>Son.yoxla(file,{...ctx,opts:{
-        kadrlar:f=>{assert.equal(path.basename(f),"video.mp4");return ["ilk","orta","son"];},
+        kadrlar:f=>{assert.equal(path.basename(f),"video.mp4");return ["ilk","orta","son"];}, bloklarVar:()=>true,
         sorgu:async prompt=>{assert.equal(prompt,Y.ORTUK_YOXLA);return cavab;}
       }}),
       paylas:async(_,x,d)=>{sec.push(d.yalniz);return [{net:"facebook"}];}});
     await r.hesabat;
-    assert.equal(sec.length,Number(cavab?.yad===false),r.log.join("\n"));
+    assert.equal(sec.length,Number(cavab?.yad===false && cavab.blok===true),r.log.join("\n"));
     if(sec.length) assert.ok(sec[0].includes("facebook"));
     else assert.equal(r.state.posted.length,0);
   }

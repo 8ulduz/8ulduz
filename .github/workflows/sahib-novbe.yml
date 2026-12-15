@@ -33,10 +33,8 @@ on:
 permissions:
   contents: read
 
-# Yazılar bir-bir: eyni anda iki element gəlsə ikincisi birincini gözləyir (lease yenə qoruyur).
-concurrency:
-  group: sahib-novbe
-  cancel-in-progress: false
+# Ortaq concurrency qrupu yalnız son gözləyən işi saxlayır. Hər tapşırıq
+# öz işində yazılır. Eyni budağa yazılar git lease və təkrar oxu ilə qorunur.
 
 jobs:
   yaz:

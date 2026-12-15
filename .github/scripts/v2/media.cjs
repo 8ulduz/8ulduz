@@ -51,23 +51,34 @@ function fontTap() {
   for (const p of ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"]) if (fs.existsSync(p)) return p;
   return "";
 }
+const fontDir = path.join(__dirname, "../fonts");
 function assVaxt(s) {
-  const t = Math.max(0, Number(s) || 0), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t - h * 3600 - m * 60;
-  return `${h}:${String(m).padStart(2, "0")}:${sec.toFixed(2).padStart(5, "0")}`;
+  const t = Math.round(Math.max(0, Number(s) || 0) * 100);
+  const iki = n => String(Math.floor(n)).padStart(2,"0");
+  return Math.floor(t/360000) + ":" + iki(t/6000%60) + ":" + iki(t/100%60) + "." + iki(t%100);
 }
-const assQac = s => String(s || "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
+const assQac = s => String(s || "").replace(/[{}]/g, "").replace(/\\/g, "/").replace(/\s+/g, " ").trim();
 function assYaz(cues, file) {
-  const setir = (cues || []).filter(c => c && assQac(c.m) && Number(c.s) > Number(c.b)).map(c =>
-    `Dialogue: 0,${assVaxt(c.b)},${assVaxt(c.s)},Default,,0,0,0,,${assQac(c.m)}`).join("\n");
+  const V = require("../video-xeber.cjs");
+  const { SABIT, TERCUME, TERCUME_ALT } = V;
+  // Tərcümə həmişə blokun üstündədir. Uzun replikanı öz vaxtı daxilində
+  // böl, yazıya görə nə başlıq yuxarı qalxsın, nə də kadr kiçilsin.
+  const seq = (cues || []).map(c => ({b:Math.max(0,Number(c?.b)), s:Number(c?.s), az:assQac(c?.m)}))
+    .filter(c => c.az && Number.isFinite(c.s) && c.s > c.b && c.b < 180)
+    .map(c => ({...c,s:Math.min(c.s,180)}));
+  const setir = V.tercumeParcala(seq, TERCUME).map(c => {
+    const txt = V.wrap(c.az, TERCUME.size, "black", TERCUME.w).join("\\N");
+    return "Dialogue: 0," + assVaxt(c.b) + "," + assVaxt(c.s) + ",Default,,0,0,0,," + txt;
+  }).join("\n");
   if (!setir) return "";
   const body = `[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
-WrapStyle: 0
+WrapStyle: 2
 [V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,DejaVu Sans,52,&H00FFFFFF,&H00000000,&H80000000,-1,1,3,0,2,40,40,160,1
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Roboto Black,${TERCUME.size},&H00FFFFFF,&H00FFFFFF,&H00000000,&HFF000000,-1,0,0,0,100,100,0,0,1,${TERCUME.outline},0,2,${SABIT.textX},${1080 - SABIT.right},${1920 - TERCUME_ALT},1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ${setir}
@@ -164,7 +175,10 @@ function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], trim = 0, 
   const gedis = drawBar && duration > 0 ? gedisVf(duration) : null;
   if (gedis) extra.push(gedis.iz, gedis.dol);
   if (font) extra.push(`drawtext=fontfile=${filterYol(font)}:text='8ulduz.az':fontsize=42:fontcolor=white:borderw=2:bordercolor=black@0.6:x=40:y=48:enable='lt(t,3)'`);
-  if (subs) extra.push(`subtitles=${filterYol(subs)}:charenc=UTF-8${subMargin > 160 ? ":force_style=MarginV=" + subMargin : ""}`);
+  if (subs) {
+    const margin = Math.max(1920 - require("../video-xeber.cjs").TERCUME_ALT, subMargin);
+    extra.push("subtitles=" + filterYol(subs) + ":charenc=UTF-8:fontsdir=" + filterYol(fontDir) + ":force_style=MarginV=" + margin);
+  }
   const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", file];
   if (trim > 0) args.push("-t", String(Math.min(180, trim)));
   if (filtr) {
@@ -190,117 +204,68 @@ function renderArgs({ file, out, subs = "", ortuk = [], yazilar = [], trim = 0, 
   args.push("-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-metadata", "comment=8ulduz.az", out);
   return args;
 }
-// 9:16 nümunəsinin sabit yeri. Şaquli xətt 1,85%, mətn 5,56%,
-// loqo 72,5%, gediş xətti 84%. Mənbəyə görə dəyişən yalnız görüntü sahəsidir.
-const SABIT = Object.freeze({ lineX:20, textX:60, right:908, logoY:1392 });
-function basliq(V, title) {
-  const en = SABIT.right - SABIT.textX - 24;
-  for (const size of [68,64,60,56,52,48,44]) {
-    const uzunluq = s => V.textWidth(s,size,"black");
-    const lines = V.wrap(title,size,"black",en);
-    if (!lines.length || lines.length > 2 || lines.some(s => uzunluq(s) > en)) continue;
-    // İkinci sətrə tək söz düşməsin deyə sətirlərin enini tarazla.
-    if (lines.length === 2) {
-      const sozler = lines[0].split(" ");
-      while (sozler.length > 1) {
-        const alt = sozler.pop() + " " + lines[1];
-        if (uzunluq(alt) >= uzunluq(lines[0])) break;
-        lines[0] = sozler.join(" ");
-        lines[1] = alt;
-      }
-    }
-    return {size,lines};
-  }
-  const qisa = V.basliqQisalt(title);
-  return qisa && qisa !== title ? basliq(V,qisa) : null;
-}
 function altBlok(title, duration, dest, { width, height, yazilar = [], subs }) {
   const V = require("../video-xeber.cjs");
-  const head = basliq(V,title);
+  const { SABIT } = V;
+  const head = V.sabitBasliq(title);
   if (!head) return null;
-  const p = { footage:true, head, sabitBlok:SABIT, tur:"xeber" };
+  const p = { footage:true, head, sabitBlok:SABIT, tur:"xeber", tercumeVaxt:Boolean(subs) };
   const fade = V.blok(p).fadeTop;
   // Tərcüməni brenddən yuxarı saxla. Mövcud altyazı ilə yer bölüşmür.
-  const subBottom = fade - 32;
+  const subBottom = V.TERCUME_ALT;
   let subHeight = 0;
   if (subs && fs.existsSync(subs)) {
     const setirler = fs.readFileSync(subs, "utf8").split(/\r?\n/).filter(s => s.startsWith("Dialogue:"));
-    const n = Math.max(1, ...setirler.map(s => V.wrap(s.split(",").slice(9).join(","), 52, "bold", 800).length));
+    const n = Math.max(1, ...setirler.map(s => s.split("\\N").length));
     subHeight = n * 64;
   }
-  const band = subHeight ? subBottom - subHeight - 24 : fade - 8;
+  // Tərcümənin arxasında əsas kadr görünür. Yalnız mənbənin öz
+  // yazısı ilə toqquşma olduqda onun üçün ayrıca sahə ayır.
+  const normal = fade - 8;
+  const ust = subHeight ? subBottom - subHeight - 24 : normal;
   // Şaquli mənbənin öz yazısı kəsilərsə və ya yeni başlıq/altyazının
   // altına düşərsə, kadrı bütöv saxlayıb ayrıca yerə yerləşdir.
-  const yer = kadrYer(width,height,band);
-  const panel = (yer && yer.sy > band) || yazilar.some(b => {
-    const q = ekranda(b,width,height,band);
-    return !q || q[3] > band || (!yer && (q[0] <= 0 || q[2] >= 1080));
-  }) ? band : 0;
+  const yer = kadrYer(width,height,normal);
+  const toxunur = yazilar.some(b => {
+    const q = ekranda(b,width,height,normal);
+    return !q || q[3] > ust || (!yer && (q[0] <= 0 || q[2] >= 1080));
+  });
+  const band = toxunur ? ust : normal;
+  const panel = (yer ? yer.sy > band : toxunur) ? band : 0;
   const d = Math.max(0.5, Number(duration) || 1);
   const tl = { duration: d, head: [0, 0.35], lead: 0.35, chunks: [], outro: [d, d], cumle: 0, voiceCut: null };
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, V.ass(p, tl));
   const b = V.blok(p);
-  const fonts = path.join(__dirname, "../fonts");
-  return { ass: dest, logoY: b.logoY, band, panel, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fonts) ? fonts : "" };
+  return { ass: dest, logoY: b.logoY, band, panel, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fontDir) ? fontDir : "" };
 }
 function render(o, run = spawnSync) {
+  if (!String(o.title || "").trim()) return { ok:false, sebeb:"8ulduz.az başlığı yoxdur" };
   const olcu = o.file && fs.existsSync(o.file) ? probe(o.file, run) : null;
   const width = o.width || olcu?.width || 0, height = o.height || olcu?.height || 0;
   let duration = Number(o.duration) || Number(olcu?.duration) || 0;
   if (o.trim > 0) duration = Math.min(duration || Number(o.trim), Number(o.trim));
   const alt = o.title && duration > 0 ? altBlok(o.title, duration, path.join(path.dirname(o.out || "."), "alt.ass"), { ...o, width, height }) : null;
-  const altVar = Boolean(alt && fs.existsSync(alt.logo));
-  if (o.title && !altVar) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
+  if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
   if (o.ortuk?.length && (!width || !height || qutular(o.ortuk).length !== o.ortuk.length))
     return { ok:false, sebeb:"mənbə örtüyünün ölçüsü məlum deyil" };
-  const args = renderArgs({ ...o, font: altVar ? "" : o.font, duration, drawBar: false, width, height, band: alt?.band, panel: alt?.panel, subMargin: alt?.subMargin });
-  if (altVar) {
-    const at = args.indexOf("-i") + 2;
-    args.splice(at, 0, "-loop", "1", "-i", alt.logo);
-    const fonts = alt.fonts ? `:fontsdir=${filterYol(alt.fonts)}` : "";
-    const ass = `ass=${filterYol(alt.ass)}:shaping=simple${fonts}`;
-    const logo = `[1:v]scale=-1:${alt.logoH}:flags=lanczos,format=rgba[lg]`;
-    const qoy = chain => `${chain},${ass}[t];${logo};[t][lg]overlay=${alt.textX}:${Math.round(alt.logoY)}:format=auto:shortest=1[vout]`;
-    const vi = args.indexOf("-vf");
-    const fi = args.indexOf("-filter_complex");
-    if (vi >= 0) {
-      args.splice(vi, 2, "-filter_complex", `[0:v]${qoy(args[vi + 1])}`);
-      for (let i = 0; i < args.length; i++) if (args[i] === "-map" && args[i + 1] === "0:v:0") args[i + 1] = "[vout]";
-    } else if (fi >= 0) {
-      const m = args[fi + 1].match(/\[(v\d+|vout)\]$/);
-      if (m) {
-        args[fi + 1] = args[fi + 1].replace(new RegExp(`\\[${m[1]}\\]$`), "[vpre]") + `;[vpre]${ass}[t];${logo};[t][lg]overlay=${alt.textX}:${Math.round(alt.logoY)}:format=auto:shortest=1[vout]`;
-        for (let i = 0; i < args.length; i++) if (args[i] === "-map" && args[i + 1] === `[${m[1]}]`) args[i + 1] = "[vout]";
-      }
-    }
-  } else if (duration > 0) {
-    const g = gedisVf(duration);
-    const at = args.indexOf("-i") + 2;
-    args.splice(at, 0, "-f", "lavfi", "-i", `color=c=0xF5A30A:s=16x16:r=30:d=${g.d},format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-7.5,Y-7.5),8),255,0)'`);
-    const knob = `[1:v]overlay=x='${g.x}+${g.w}*t/${g.d}-8':y=${g.y - 5}:eval=frame:shortest=1`;
-    const vi = args.indexOf("-vf");
-    const fi = args.indexOf("-filter_complex");
-    if (vi >= 0) {
-      const chain = `${args[vi + 1]},${g.iz},${g.dol}`;
-      args.splice(vi, 2, "-filter_complex", `[0:v]${chain}[vbar];[vbar]${knob}[vout]`);
-      for (let i = 0; i < args.length; i++) if (args[i] === "-map" && args[i + 1] === "0:v:0") args[i + 1] = "[vout]";
-    } else if (fi >= 0) {
-      const m = args[fi + 1].match(/\[(v\d+|vout)\]$/);
-      const son = m ? m[1] : "vout";
-      args[fi + 1] = args[fi + 1].replace(new RegExp(`\\[${son}\\]$`), "[vbar]") + `;[vbar]${g.iz},${g.dol}[vdol];[vdol]${knob}[vout]`;
-      for (let i = 0; i < args.length; i++) if (args[i] === "-map" && (args[i + 1] === `[${son}]` || args[i + 1] === "0:v:0")) args[i + 1] = "[vout]";
-    }
-  }
+  const args = renderArgs({ ...o, font:"", duration, drawBar:false, width, height, band:alt.band, panel:alt.panel, subMargin:alt.subMargin });
+  // Bütün yollar bir qrafikdə bitir. FFmpeg yalnız başlıq və loqo əlavə
+  // olunmuş çıxışı xəritələyir. Yazısız ehtiyat montaj yaradılmır.
+  args.splice(args.indexOf("-i") + 2, 0, "-loop", "1", "-i", alt.logo);
+  const vi = args.indexOf("-vf"), fi = args.indexOf("-filter_complex"), mi = args.indexOf("-map");
+  const chain = vi >= 0 ? "[0:v]" + args[vi+1] + "," : args[fi+1] + ";" + args[mi+1];
+  const fonts = alt.fonts ? ":fontsdir=" + filterYol(alt.fonts) : "";
+  const graph = chain + "ass=" + filterYol(alt.ass) + ":shaping=simple" + fonts + "[t];" +
+    "[1:v]scale=-1:" + alt.logoH + ":flags=lanczos,format=rgba[lg];" +
+    "[t][lg]overlay=" + alt.textX + ":" + alt.logoY + ":format=auto:shortest=1[branded]";
+  args.splice(vi >= 0 ? vi : fi, 2, "-filter_complex", graph);
+  args[mi+1] = "[branded]";
   const r = run("ffmpeg", args, { timeout: 120000 });
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
-  if (!hazir && altVar) {
-    const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);
-    return { ok: false, sebeb: `aşağı blok alınmadı (${r.status ?? r.signal ?? "?"}${xeta ? `: ${xeta}` : ""})` };
-  }
   if (!hazir) {
     const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);
-    return { ok: false, sebeb: `montaj alınmadı (${r.status ?? r.signal ?? "?"}${xeta ? `: ${xeta}` : ""})` };
+    return { ok: false, sebeb: `aşağı blok alınmadı (${r.status ?? r.signal ?? "?"}${xeta ? `: ${xeta}` : ""})` };
   }
   return { ok: true, args };
 }

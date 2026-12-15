@@ -28,23 +28,26 @@ test("Ev sxemindəki 87 mətn qutusu videonu bağlamır, yalnız loqo təmizlən
   const qarisiq=await yoxla([...soz,{metn:"Başqa TV",tip:"loqo",box:[20,20,80,120]}]);
   assert.deepEqual(qarisiq.yad.map(b=>b.tip),["loqo"]);
 });
-test("8ulduz bloku öz-özünə yerini dəyişir, dar yerdə bir sətirə sığır, yer yoxdursa son karta keçir",async()=>{
+test("8ulduz bloku tərpənmir, toqquşmada yazısız ikinci montaj hazırlanmır", async()=>{
   const p=VX.prepare({...require("./fixtures/video-xeber.json"),title:"Müstəqil ev tikənlərə məsləhət",qisa:""},{footage:true});
-  const ilk=VX.blok(p).logoY, yerler=[];
-  let n=0;
-  await VX.bloklaMontaj(p,async()=>yerler.push(VX.blok(p).logoY),async()=>++n===1 ?
-    {toqqusma:1,danisiq:[{box:[700,100,880,800]}]}:{ok:true});
-  assert.equal(n,2);
-  assert.ok(yerler[1]<ilk && VX.blok(p).lineY<1344);
-  const dar=VX.uygunBlok(p,[[211,1459]]);
-  assert.ok(dar.y>1459 && dar.top>1459);
-  assert.equal(p.head.lines.length,1);
-  assert.equal(p.head.lines[0],"Müstəqil ev tikənlərə məsləhət");
-  let say=0;
-  await VX.bloklaMontaj(p,async()=>say++,async()=>({toqqusma:1,danisiq:[{box:[0,0,1000,1000]}]}));
-  assert.equal(say,2);
-  assert.equal(p.tamNitq.y,null);
-  assert.match(VX.ass(p,VX.timeline(p,null)),/Müstəqil ev tikənlərə məsləhət/);
+  const ilk=VX.blok(p), yerler=[];
+  for (const box of [[700,100,880,800],[0,0,1000,1000]]) {
+    await assert.rejects(VX.bloklaMontaj(p,async()=>yerler.push(VX.blok(p)),async()=>({toqqusma:1,danisiq:[{box}]})),e=>e.qapi && /üst-üstə/.test(e.message));
+    assert.deepEqual(VX.blok(p),ilk);
+    const ass=VX.ass(p,VX.timeline(p,null));
+    assert.match(ass,/^Dialogue: .*?,Head,/m);
+    assert.match(ass,/saytına baxın/);
+  }
+  assert.deepEqual(yerler,[ilk,ilk]);
+});
+test("Tərcümə bütün montajlarda sabit aşağı blokun üstündə, şəffaf fondadır",()=>{
+  const title="Müstəqil ev tikənlərə məsləhət";
+  const p={footage:true,sabitBlok:VX.SABIT,head:VX.sabitBasliq(title),tercumeVaxt:[[0,3]]};
+  const ass=VX.ass(p,{duration:3,outro:[3,3],tercume:true,chunks:[{text:"Bu nümunəyə birlikdə baxaq.",at:[0,3]}]});
+  assert.match(ass,/\\an2\\pos\(484,1348\)\\q2\}Bu nümunəyə/);
+  assert.match(ass,/Style: Cap,Roboto Black,60,.*1,2\.5,0,2,/);
+  assert.equal(VX.blok(p).logoY,1392);
+  assert.equal(VX.blok(p).fadeTop,1372);
 });
 const loqo = { tip: "loqo", x0: .01, y0: .01, x1: .12, y1: .07, yazi: "TV" };
 test("səsdəki dəqiq cümlə danışıqdır, eyni mətnli loqo və başqa yazı qapıda qalır",()=>{
@@ -156,22 +159,23 @@ test("Başqa örtük olmadan da montaj danışıq üçün tam kadrı seçir", ()
   const file = "klip-menbe.mp4", clip = { file, dur: 40, w: 480, h: 852 };
   const ortuk = { file, sil: [], danisiq: [nitq] };
   const args = VX.ffmpegArgs({ tl: VX.timeline(prep, null), assFile: "a.ass", logo: "l.png", out: "o.mp4", clips: [clip], p: prep, ortuk });
-  const m = VX.tamEnXerite(VX.ortukKlip(clip, ortuk, prep));
-  assert.equal(m.sx,1080);
-  assert.equal(m.sy,1916);
   const base = VX.blok(prep);
   prep.tamNitq = VX.tamNitqPlan(clip,ortuk,prep);
+  const m = VX.tamEnXerite(VX.ortukKlip(clip, ortuk, prep));
+  assert.equal(prep.tamNitq.panel,true);
+  assert.ok(m.sx<=1080 && m.sy-m.oy<=base.fadeTop);
+  assert.ok(Math.abs(m.sx/m.sy-clip.w/clip.h)<.002);
   const ass = VX.ass(prep,VX.timeline(prep,null));
   assert.match(ass, /^Dialogue: .*?,Head,/m);
   assert.match(ass, /^Dialogue: 2,.*?,Shape,/m);
-  assert.equal(VX.blok(prep).logoY, base.logoY - prep.tamNitq.shift);
-  assert.ok(prep.tamNitq.bottom < nitq.y0*m.sy-m.oy);
+  assert.equal(VX.blok(prep).logoY, base.logoY);
+  assert.ok(nitq.y1*m.sy-m.oy < base.fadeTop);
   assert.ok(args[args.indexOf("-filter_complex")+1].includes(":"+VX.blok(prep).logoY+":format=rgb"));
-  assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:1}]},prep).y,null);
+  assert.equal(VX.tamNitqPlan(clip,{danisiq:[{...nitq,y0:0,y1:1}]},prep).panel,true);
   assert.equal(VX.tamNitqPlan({w:1080,h:1920},{}),null);
   assert.ok(args[args.indexOf("-filter_complex") + 1].includes("pad=1080:1920:" + (-m.ox) + ":" + (-m.oy)));
 });
-test("Şaquli kadrda nitq üstədirsə blok qalır, toqquşursa loqo, başlıq, fon və xətt birlikdə çəkilir", () => {
+test("Şaquli kadrda nitq üstədirsə görüntü qalır, toqquşursa yalnız görüntü bloka qədər sığdırılır", () => {
   const p = VX.prepare(require("./fixtures/video-xeber.json"), {cats:[],footage:true});
   p.label="ÇOX BAXILAN";
   const clip={w:1080,h:1920,file:"v.mp4"}, base=VX.blok(p), tl=VX.timeline(p,null);
@@ -188,12 +192,12 @@ test("Şaquli kadrda nitq üstədirsə blok qalır, toqquşursa loqo, başlıq, 
     assert.ok(ass.includes(VX.kuncXett(VX.LF.lineX,b.lineTop,b.lineY,VX.LF.right)));
     assert.equal(b.logoY,p.tamNitq.y);
     assert.equal(base.headTop-b.headTop,base.logoY-b.logoY);
-    if(y1===.54) {
-      assert.equal(b.logoY,base.logoY);
-      assert.ok(b.fadeTop>y1*1920);
-    } else {
-      assert.ok(b.lineY<base.lineY && p.tamNitq.bottom<y0*1920);
-    }
+    assert.equal(b.logoY,base.logoY);
+    assert.equal(b.lineY,base.lineY);
+    const m=VX.tamEnXerite(VX.ortukKlip(clip,ortuk,p));
+    assert.ok(y1*m.sy-m.oy<=b.fadeTop);
+    if(y1===.54) assert.equal(m.sy,1920);
+    else assert.ok(m.sy<=base.fadeTop);
   }
 });
 test("9:16 danışıq videosunda şəklin ölçüsü 1080×1920-dir, kəsim və bulanıq kənar yoxdur", () => {

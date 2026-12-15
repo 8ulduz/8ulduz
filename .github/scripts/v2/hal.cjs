@@ -66,9 +66,14 @@ function qeydPost(state, x, now, nets) {
     state.posted.push({ id, t, ...xususiyyet, kino: Boolean(x.kino), proses: !nets?.length && Boolean(x._rezerv), ...(x._rezerv ? {hedefler:x._rezerv} : {}), pay: R.payOf(x), title: String(x.title || "").slice(0, 180), hash: String(x.hash || ""), hadise: Q.hadisə(x), nov: x.nov || "", az: Q.azSayilir(x), nets: nets || [] });
   }
   if (x.hash && !(state.hash || []).includes(String(x.hash))) state.hash.push(String(x.hash));
-  if (x.kino && nets?.length && !state.kino.some(p => p.id === id)) state.kino.push({ id, t, film: String(x.film || x.title || "").slice(0, 120) });
+  if (nets?.length) kinoQebzi(state,x,now);
   burax(state, x.id);
   temize(state, now);
+}
+function kinoQebzi(state,x,now) {
+  const id = String(x.id);
+  if (!x.kino || x.sahib || state.kino.some(p => p.id === id)) return;
+  state.kino.push({id,t:Math.floor(now/1000),film:String(x.film || x.title || "").slice(0,120)});
 }
 function qeydOnceden(state, x, now) {
   qeydPost(state, x, now, []);
@@ -137,8 +142,8 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
-    ({id,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
+  }).map(({id,_avtoId,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
+    ({id,_avtoId,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,sahibCehd,proses,hedefler:proses ? hedefler : undefined}));
   return { v: 1, evvel, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
@@ -241,6 +246,7 @@ function qebz(state, x, env, f) {
     p.nets.push(net);
     p.bitdi = Date.now();
     (p.vaxt ||= {})[net] = p.bitdi;
+    kinoQebzi(state,x,p.bitdi);
     if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
 }
@@ -295,10 +301,15 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
   // birləşdirdikdən sonra, eyni kilid altında hədəfləri yenidən hesabla.
-  const yalniz = R.plan(namized, now, env, x)[R.payOf(x)];
+  const pay = R.plan(namized,now,env,x);
+  const yalniz = pay[R.payOf(x)];
   if (!yalniz.length) return { ok:false, sebeb:"paylaşım həddi və ya 60/40 bölgüsündə uyğun yer yoxdur" };
   const is = run || env.GITHUB_RUN_ID || "yerli";
   const Q = require("./qayda.cjs");
+  if (x.kino && !x.sahib) {
+    const sebeb = Q.kinoYeri(namized,now);
+    if (sebeb || !R.kinoYeri(pay,now)) return {ok:false,sebeb:sebeb || "kino üçün Meta növbəsi gözlənilir"};
+  }
   const te = Q.tekrar(x, namized, now);
   if (te) return { ok: false, sebeb: te };
   const k = await kilidCanli(namized, env, f, now, is);
@@ -331,7 +342,10 @@ function azadSiyasi(state) {
 }
 function qeydEmn(state, id, sebeb, red, now) {
   const k = String(id || "");
-  if (!k || state.emn[k]) return;
+  const kohne = state.emn[k];
+  // Daha sərt hökm əvvəlki redaksiya rəddinin arxasında qalmamalıdır.
+  if (!k || (kohne && !(["usaq","cilpaq"].includes(red) &&
+      ["ai","qan","siyasi"].includes(kohne.red)))) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
 module.exports = { qebz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };

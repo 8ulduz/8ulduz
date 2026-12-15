@@ -99,3 +99,31 @@ test("FFmpeg mənbənin beş yazısını gizlədir, qorunan danışıq yazısın
     else assert.ok(sonra[idx] < 130, "sahə "+i+" parlaqlıq "+sonra[idx]);
   }
 });
+
+test("FFmpeg tərcüməni şəffaf fonda brendin dərhal üstündə, başlığı bütün nisbətlərdə eyni yerdə saxlayır", {skip:!ffmpegVar}, t => {
+  const dir = qovluq(t);
+  const ffmpeg = args => {
+    const r = spawnSync("ffmpeg",["-nostdin","-v","error",...args],{timeout:30000});
+    assert.equal(r.status,0,String(r.stderr || r.error));
+    return r.stdout;
+  };
+  const subs = MD.assYaz([{b:0,s:1,m:"Bu layihəni şəhər sakinləri ilə birlikdə həyata keçirdik."}],path.join(dir,"sub.ass"));
+  for (const size of ["270x480","360x360","480x270"]) {
+    const file = path.join(dir,size+".mp4"), out = path.join(dir,size+"-out.mp4");
+    ffmpeg(["-f","lavfi","-i","color=c=0x555555:s="+size+":r=15:d=0.4","-c:v","libx264",file]);
+    let say = 0;
+    const r = MD.render({file,out,subs,title:"Bakıda yeni körpünün açılışı keçirildi"},(cmd,args,opts)=>{
+      if (cmd==="ffmpeg") say++;
+      return spawnSync(cmd,args,opts);
+    });
+    assert.equal(say,1);
+    assert.equal(r.ok,true,r.sebeb);
+    const a = ffmpeg(["-ss","0.1","-i",out,"-vf","scale=540:960","-frames:v","1","-f","rawvideo","-pix_fmt","gray","-"]);
+    const parlaq = (ust,alt) => a.subarray(ust*540,alt*540).filter(x=>x>195).length;
+    assert.ok(parlaq(610,643)>200 && parlaq(643,675)>200, size+" iki tərcümə sətri");
+    assert.equal(parlaq(675,692),0);
+    assert.ok(parlaq(695,720)>100 && parlaq(725,800)>500, size+" loqo və başlıq");
+    assert.equal(parlaq(816,960),0);
+    assert.ok(Math.abs(a[654*540+25]-85)<8, size+" tərcümə arxasında rəng dəyişməyib");
+  }
+});

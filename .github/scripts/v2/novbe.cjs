@@ -3,6 +3,7 @@ const aktiv = new WeakSet();
 const sonQerar = new WeakMap();
 const C = require("./catdir.cjs");
 const R = require("./ritm.cjs");
+const Sahib = require("./sahib.cjs");
 const { createHmac } = require("node:crypto");
 const fs = require("node:fs"), path = require("node:path");
 const H = require("./hal.cjs"), Q = require("./qayda.cjs"), T = require("./tesdiq.cjs");
@@ -16,7 +17,7 @@ function paket(state, env, dir, file, x, mesaj, now, yalnizTikTok = false) {
   const yer = env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir;
   fs.mkdirSync(yer, { recursive: true });
   const g = { token, mesaj, t: now, until: now + (yalnizTikTok ? 6 * 3600 : Q.tesdiqSan(x)) * 1000,
-    id: String(x.id), hash:x.hash, iz: iz(file), yalnizTikTok };
+    id: String(x.id), ...T.izler(x), iz: iz(file), yalnizTikTok };
   const data = V.seal({ x, video: fs.readFileSync(file).toString("base64") }, env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
   fs.writeFileSync(path.join(yer, g.iz + ".enc"), data);
   (state.gozle ||= []).push(g);
@@ -26,7 +27,8 @@ function paket(state, env, dir, file, x, mesaj, now, yalnizTikTok = false) {
 function sahibUstun(state, x, env, dir) {
   if (!x.sahib || !x.sahibBot || !Array.isArray(state.gozle)) return;
   for (const g of [...state.gozle]) {
-    if (g.id !== String(x.id) || g.yalnizTikTok || g.sahib || g.q || aktiv.has(g)) continue;
+    if (g.yalnizTikTok || g.sahib || g.q || aktiv.has(g)) continue;
+    if (!T.eyni(g,x)) continue;
     state.gozle = state.gozle.filter(v=>v!==g);
     if (/^[0-9a-f]{64}$/.test(g.iz) && !state.gozle.some(v=>v.iz===g.iz))
       fs.rmSync(path.join(env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir, g.iz + ".enc"),{force:true});
@@ -136,13 +138,18 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       const data = V.unseal(fs.readFileSync(enc, "utf8"), env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
       const x = data?.x;
       if (x?.sahib && !sahibYenidir(x,env)) { sil(); continue; }
+      const {icaze,emn} = x ? Sahib.yoxlama(x,state,env) : {};
       if (!x || String(x.id) !== g.id || T.tokenOf(x.id) !== g.token || (!g.q && !Q.avtomatik(x)) ||
         (g.sahib && (!x.sahib || !g.yalnizTikTok || g.q)) ||
         (g.q && !yoxla(g, g.q, env, now)) || VTK.silinibTekrar(x, silinib, now) ||
-        VE.blokSebebi(x, { env, state: { emn: state.emn } }) || (!VE.istisnaVar(x, env) && siyaset(x))) { await yekun(); continue; }
+        VE.blokSebebi(x, { env, state: { emn } }) || (!icaze && !VE.istisnaVar(x, env) && siyaset(x))) { await yekun(); continue; }
+      if (!x.kino && !Q.menaliBasliq(x.title)) {
+        log("v2 tesdiq: " + g.id + " — köhnə montajın başlığında xəbər yoxdur");
+        await yekun(); continue;
+      }
       fs.writeFileSync(file, Buffer.from(data.video, "base64"));
       if (iz(file) !== g.iz) { await yekun(); continue; }
-      if (!x.ortukYoxlanib) {
+      if (!x.ortukYoxlanib || !x.blokYoxlanib) {
         const sebeb = await (opts.sonYoxla || require("./son-kadr.cjs").yoxla)(file,{env,log,f,opts});
         if (sebeb) {
           log("v2 tesdiq: " + g.id + " — " + sebeb);
