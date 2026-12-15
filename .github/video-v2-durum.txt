@@ -1,8 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2326 ms — gələn 80, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 36, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 0, rss 849
-v2 fetch: 80 namizəd (sahib 1, x 51, tg 36, ig 0, rss 849)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 356 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 0/4
@@ -38,3 +33,8 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2548 ms — gələn 81, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
 v2 fetch: tg 42/42 kanal, video 37, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 1, rss 849
+v2 fetch: 81 namizəd (sahib 1, x 51, tg 37, ig 0, rss 849)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: 2132754360526676277 — köhnə xəbər: ilk dərc 357 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 6/6, digər 0/4
+v2 az: 0 namizəd
