@@ -1,4 +1,3 @@
-v2 fetch: 51 namizəd (sahib 1, x 35, tg 17, ig 0, rss 417)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 485 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 666 dəq əvvəl (hədd 180 dəq)
@@ -38,3 +37,4 @@ v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 666 dəq əvvəl (hədd
 v2 skip: 2132677070312604144 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 5/6, digər 0/4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
