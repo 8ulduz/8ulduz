@@ -6,6 +6,20 @@ const T = require("./tesdiq.cjs");
 const R = require("./ritm.cjs");
 const isler = new Map();
 const sira = ["sahib", "xeber", "kino", "baxis"];
+// İctimai jurnala yalnız mərhələ və sabit xəta kodu gedir.
+// Şəxsi videonun mətni, keçidi və modelin cavabı burada saxlanmır.
+const addimlar = new Set(["endirme","kadr","yoxlama","nitq","basliq","ffmpeg","son-kadr"]);
+function xetaKodu(s = "") {
+  if (/yarımçıq|timeout|ETIMEDOUT/i.test(s)) return "vaxt";
+  if (/limit|429/.test(s)) return "limit";
+  if (/cavab vermədi|yoxlanmadı/.test(s)) return "xidmet";
+  if (/loqosu və ya yazısı/.test(s)) return "menbe";
+  if (/aşağı blok|sayt nişanı/.test(s)) return "blok";
+  if (/təkrar|eyni |artıq göndərilib/.test(s)) return "tekrar";
+  if (/başlıq|altyazı/.test(s)) return "metn";
+  if (/4 dəqiqə|gecikmə/.test(s)) return "kohne";
+  return "alinmadi";
+}
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
 function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
@@ -32,12 +46,17 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
     const yer = path.join(dir, k);
     fs.mkdirSync(yer, {recursive:true});
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
-    const job = { id:x.id, ...T.izler(x), gelib:x.gelib, yer };
+    const job = { id:x.id, ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
     isler.set(k,job);
+    const iz = (state.montaj ||= {})[k] = { t:now, cehd:(state.cehd?.[job.id] || 0)+1, addim:"endirme" };
     if (x._kataloq) require("./sahne.cjs").goturuldu(x);
     const basla = item => {
       const child = baslat(__filename, [], { env:e, timeout:300000, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
-      child.once("message", msg => { job.msg = msg; });
+      child.on("message", msg => {
+        if (addimlar.has(msg?.addim)) { iz.addim = msg.addim; return; }
+        job.msg = msg;
+        if (msg?.hazir) iz.addim = "hazir";
+      });
       child.once("error", () => { job.msg = { sebeb:"montaj işə düşmədi" }; });
       child.once("exit", () => { job.msg ||= { sebeb:"montaj yarımçıq qaldı" }; });
       child.send({ x:item, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn,
@@ -49,7 +68,7 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
         else job.msg = {sebeb:r.sebeb, qati:r.qati};
       }).catch(()=>{job.msg = {sebeb:"video mənbəyi cavab vermədi"};});
     } else basla(x);
-    log("v2 montaj: " + k + " " + x.id);
+    log("v2 montaj: " + k + " cəhd " + iz.cehd);
   }
   for (const k of sira) {
     const job = isler.get(k);
@@ -62,13 +81,17 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
     isler.delete(k);
     if (emn) state.emn[job.id] = emn;
     if (!hazir || hazir.sec.id !== job.id) {
+      if (k === "kino" && job.kataloq) require("./sahne.cjs").yeniden(state,now);
       const say = (state.cehd ||= {})[job.id] = (state.cehd[job.id] || 0) + 1;
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : k === "sahib" ? Math.min(30000 * say,300000) : 300000);
       if (k === "sahib" && !red && (job.msg.qati && say === 1 || !job.msg.qati && say === 3)) {
         const metn = job.msg.qati ? "Video alınmadı. " + sebeb : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
-      log("v2 montaj: " + job.id + " — " + String(sebeb || "alınmadı").slice(0,120));
+      const iz = state.montaj[k];
+      iz.xeta = xetaKodu(sebeb);
+      iz.novbeti = state.baxildi[job.id];
+      log("v2 montaj: " + k + " " + iz.addim + " " + iz.xeta + " cəhd " + say);
       if (red && k === "sahib") {
         (state.sahibBildiris ||= {})[job.id] = [job.gelib,job.id,red].join("|");
         require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),f).catch(()=>{});
@@ -84,7 +107,8 @@ if (require.main === module) process.once("message", async ({x,dir,filmDir,state
   try {
     const evvel = state.emn[x.id];
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:globalThis.fetch, state,
-      dir, VE:require("../video-eman.cjs"), opts:{ hazirla:true, filmDir, bildir:async()=>false }, canli:true, hesabat:{red:[]} });
+      dir, VE:require("../video-eman.cjs"), opts:{ hazirla:true, filmDir, bildir:async()=>false,
+        merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
     process.send({ hazir:r.hazir, qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));

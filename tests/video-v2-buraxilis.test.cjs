@@ -101,3 +101,43 @@ test("Saat limiti videonu hazırlamağa mane olmur, hazır surət yer açılana 
   a.equal(M.hazirla([x],opt),null); a.equal(say,1);
   a.equal(M.hazirla([x],{...opt,saxla:false}).sec.id,x.id);a.equal(say,1);
 });
+test("Canlı video kodunun dəyişməsi artıq endirilmiş ağacdan görünür, adi lent keçid yaratmır", async()=>{
+  let ferq="", kecid=0;
+  const git=async(_,args)=>{
+    if (args[0]!=="diff") return;
+    a.ok(args.includes(".github/scripts/v2/"));
+    a.ok(args.includes("HEAD") && args.includes("refs/remotes/origin/main"));
+    a.ok(!args.includes("data/news.json"));
+    return {stdout:ferq};
+  };
+  await D.lentYenile(env,250000,git,()=>kecid++);
+  a.equal(kecid,0);
+  ferq=".github/scripts/v2/montaj.cjs";
+  await D.lentYenile(env,320000,git,()=>kecid++);
+  await D.lentYenile({...env,GITHUB_REF:"refs/heads/test"},390000,git,()=>kecid++);
+  a.equal(kecid,1);
+});
+
+test("Montajın mərhələsi və fasiləsi kilid jurnalına bir dəfə, şəxsi məlumat olmadan düşür", async t=>{
+  const dir=qovluq(t),state=H.bos(),M=v("montaj"),now=Date.now();
+  const baslat=()=>{
+    const child=new (require("node:events").EventEmitter)();
+    child.send=()=>{
+      child.emit("message",{addim:"ffmpeg"});
+      child.emit("message",{addim:"son-kadr"});
+      child.emit("message",{sebeb:"mənbə örtüyü yoxlanmadı məxfi"});
+    };
+    return child;
+  };
+  a.equal(M.hazirla([{...x,id:"mexfi"}],{state,dir,env,now,log(){},baslat}),null);
+  const put=[];
+  const fetch=async (_,opt)=>{
+    if(opt.method!=="PUT")return Response.json({}, {status:404});
+    put.push(JSON.parse(Buffer.from(JSON.parse(opt.body).content,"base64").toString()));
+    return Response.json({});
+  };
+  a.ok((await H.hazir(state,{...env,GITHUB_TOKEN:"test"},fetch,now)).ok);
+  a.equal(put.length,1);
+  a.deepEqual(put[0].montaj.sahib,{addim:"son-kadr",cehd:1,t:now,xeta:"xidmet",novbeti:now+30000});
+  a.doesNotMatch(JSON.stringify(put[0]),/mexfi|məxfi|yazını/);
+});

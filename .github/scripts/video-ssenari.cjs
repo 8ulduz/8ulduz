@@ -121,15 +121,25 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const say = Boolean(GS && env.GEMINI_SAY_FAYL), kim = say ? GS.cagiran() : "";   // çağıran: ilk gözləmədən əvvəl (yığın sonra itir)
   const kf = info?.kes ? kesFayl(env) : "";
   const kesBody = kf ? JSON.stringify(Array.isArray(prompt) ? prompt : [{ text: prompt }]) : "", acar = kf ? kesAcar(info?.kesId ? `${info.kesId}\u0001${kesBody}` : kesBody) : "";   // kesId: elementin nömrəsi (2026-12-09 — keş elementə bağlıdır)
+  // Yoxlama köhnə keşə də aiddir. Yeni cavab qəbul olunmasa belə, onu
+  // çağırana qaytarırıq ki, öz rədd və ya təkrar qaydasını tətbiq etsin.
+  const kesQebul = raw => {
+    if (typeof info?.kesQebul !== "function") return true;
+    try { return info.kesQebul(raw) === true; } catch { return false; }
+  };
   if (acar) {
     const h = kesOxu(kf)[acar];
-    if (h) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; sonCavab = { model: h.model, raw: h.raw }; return h.raw; }
+    if (h && kesQebul(h.raw)) { log(`video: Gemini cavabı keşdən (${Math.round((Date.now() / 1000 - h.t) / 60)} dəq əvvəlki eyni sorğu, ${h.model}) — kvotadan yemir`); info.model = h.model; info.kes = "hit"; sonCavab = { model: h.model, raw: h.raw }; return h.raw; }
   }
+  // Canlı montajda ayrı-ayrı 120 saniyəlik gözləmələr bütün işi
+  // öldürə bilər. Vaxt bütün modellərə və açarlara birlikdə ayrılır.
+  const kadr = info?.canliKadr === true;
+  const son = kadr ? Date.now() + 55000 : Infinity;
   const ms = await modelSiyahisi(key, f), listed = ms.flash;
   const TEZ = tezMi(env), tezMs = Number(env.GEMINI_TEZ_MS) || 25000, tezSon = Date.now() + (Number(env.GEMINI_TEZ_BUTCE_MS) || 60000);
   let order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
   // Təcili: lite (ən sürətli, 500/gün) birinci, sonra flash; bu kvota günü hər açar üçün bitmiş modellər siyahıdan çıxır.
-  if (TEZ) {
+  if (TEZ || kadr) {
     const bitmis = m => say && (GS.acarlar(key, env) || [{ n: 1 }]).every(a => GS.bitibGun(adi0(m, a.n), { env }));
     const adi0 = (m, n) => (GS ? GS.acarAdi(m, n) : n > 1 ? `${m} (açar ${n})` : m);
     const lite = order.filter(m => /lite/.test(m)), flash = order.filter(m => !/lite/.test(m));
@@ -170,12 +180,15 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
     // ona görə dəyişmir; darboğaz 503-dür: 3 cəhddə uğur ~33%, 5 cəhddə ~49% (hər cəhd ~12,5%). Vaxt aşımı yenə təkrarlanmır.
     const ehtiyat = /lite/.test(model) && tried.some(t => /lite/.test(t)), cehd = TEZ ? 2 : gemma ? 2 : ehtiyat ? Math.max(3, Number(env.GEMINI_EHTIYAT_CEHD) || 5) : 3;
     const gozle = a => (TEZ ? wait(Number(env.GEMINI_TEZ_WAIT_MS ?? 1000)) : wait(Number(env.VIDEO_GEMINI_WAIT_MS ?? 10000) * (a + 1)));
-    for (let attempt = 0; attempt < cehd; attempt++) {
+    for (let attempt = 0; attempt < (kadr ? 1 : cehd); attempt++) {
+      if (kadr && Date.now() >= son) break;
       if (TEZ && Date.now() > tezSon) { tried.push(`${ad}: təcili büdcə bitib`); break; }
       let r;
       const t0 = Date.now(), cagriLog = d => { if (env.GITHUB_ACTIONS === "true" || env.GEMINI_VAXT_LOG === "1") { const l = `video: Gemini çağırışı ${ad}${TEZ ? " (tez rejim)" : ""} cəhd ${attempt + 1} — ${((Date.now() - t0) / 1000).toFixed(1)} s: ${d}\n`; try { fs.writeSync(1, l); } catch {} } };
       try {
-        r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body: gemma ? bodyGemma : body, signal: AbortSignal.timeout(TEZ ? tezMs : 120000),
+        const vaxt = kadr ? { signal: AbortSignal.timeout(Math.max(1, Math.min(45000, son - Date.now()))) }
+          : { signal: AbortSignal.timeout(TEZ ? tezMs : 120000) };
+        r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body: gemma ? bodyGemma : body, ...vaxt,
           headers: { "x-goog-api-key": kAcar, "content-type": "application/json" } });
       } catch (e) { cagriLog(e?.name || "xəta"); tried.push(`${ad}: ${e?.name || "xəta"}`); break; }
       cagriLog(String(r.status));
@@ -183,10 +196,10 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
         const q = await quota(r);
         tried.push(`${ad}: 429${q.daily ? ` günlük limit${q.limit ? ` ${q.limit}` : ""}` : ""}`);
         if (q.daily && say) GS.bitdi(ad, q.limit, { env });
-        if (q.daily) break;
+        if (q.daily || kadr) break;
         await gozle(attempt); continue;
       }
-      if (r.status >= 500) { tried.push(`${ad}: ${r.status}`); await gozle(attempt); continue; }
+      if (r.status >= 500) { tried.push(`${ad}: ${r.status}`); if (kadr) break; await gozle(attempt); continue; }
       if (!r.ok) {
         const ax = await acarXetasi(r);
         if (ax) {
@@ -207,7 +220,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       if (say) info.meqsed = GS.qeyd(ad, { env, kim, ehtiyat: eh });
       const cavab = parts.filter(p => !p.thought).map(p => p.text || "").join("");
       sonCavab = { model, raw: cavab };
-      if (acar) kesYaz(kf, acar, cavab, model);
+      if (acar && kesQebul(cavab)) kesYaz(kf, acar, cavab, model);
       return cavab;
     }
   }

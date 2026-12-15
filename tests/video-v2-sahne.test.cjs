@@ -288,3 +288,62 @@ test("2000-dən çox namizəd arasından gün dəyişdikcə başqa əsərlər se
   assert.equal((await sec(now)).id,bir.id);
   assert.notEqual((await sec(now+86400e3)).id,bir.id);
 });
+
+test("montaj rəddindən sonra növbəti axtarış 3, 6, 12, 24, 30 dəqiqə gözləyir, qəbz fasiləni sıfırlayır",()=>{
+  const state=H.bos();
+  let t=now;
+  for (const deq of [3,6,12,24,30,30]) {
+    state.kinoSonra=t+30*60e3;
+    S.yeniden(state,t);
+    assert.equal(state.kinoSonra,t+deq*60e3);
+    t=state.kinoSonra;
+  }
+  state.kino=[{id:"tg-kulis_az/1",film:"Ulduz",t:(t-7*3600e3)/1000}];
+  state.kinoSonra=t+30*60e3;
+  S.yeniden(state,t);
+  assert.equal(state.kinoSonra,t+3*60e3);
+  state.kino.push({id:"tg-kulis_az/2",film:"Sevil",t:t/1000});
+  state.kinoSonra=t+30*60e3;
+  S.yeniden(state,t);
+  assert.equal(state.kinoSonra,t+30*60e3);
+});
+
+test("şəbəkə xətası səhnəni bir sutka bağlamır, montaja götürülən eyni video təkrar edilmir",async t=>{
+  const state={},dir=qovluq(t),kino=[];
+  let say=0;
+  t.mock.method(MD,"probe",()=>video);
+  const f=async()=>++say===2?{ok:false,status:503}:cavab(tg());
+  const sec=vaxt=>S.arxiv({state,kino,dir,kat,now:vaxt,f});
+  assert.equal(await sec(now),null);
+  assert.equal(await sec(now+14*60e3),null);
+  assert.equal(say,2);
+  assert.equal((await sec(now+15*60e3)).id,"tg-kulis_az/17629");
+  assert.equal(await sec(now+90*60e3),null);
+  assert.equal(say,4);
+});
+
+test("kataloq klipi montajda və ya son fayl yoxlamasında rədd ediləndə növbəti axtarış tezləşir",async t=>{
+  const dir=qovluq(t), state=H.bos(), log=()=>{};
+  const x={id:"tg-kulis_az/17593",film:"Qonşu qonşu olsa...",kino:true,dil:"az",m:"kino",nov:"tg",_kataloq:"iz"};
+  state.kinoSonra=now+30*60e3;
+  const baslat=()=>{
+    const child=new EventEmitter();
+    child.send=()=>child.emit("message",{sebeb:"son kadrlar açıla bilmədi"});
+    return child;
+  };
+  M.hazirla([x],{state,dir,env,now,log,baslat});
+  assert.equal(state.kinoSonra,now+3*60e3);
+  const vaxt=state.kinoSonra;
+  state.kinoSonra=vaxt+30*60e3;
+  state.arxivSonra=vaxt+60*60e3;
+  t.mock.method(M,"hazirla",()=>({sec:{...x,id:"tg-kulis_az/17629",film:"Metronpaj"},out:path.join(dir,"olmayan.mp4")}));
+  const h=await B.boru({state,dir,now:vaxt,log,
+    env:{...env,VIDEO_V2_CANLI:"1",VIDEO_V2_MONTAJ:"1",VIDEO_SAHIB_BASLA:"2026-12-14T00:00:00Z"},
+    topla:async()=>({namized:[],rss:[]}),siyaset:()=>"",fetch:async()=>{throw Error("şəbəkə bağlıdır");},
+    eman:{blokSebebi:()=>"",istisnaVar:()=>false},tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""}
+  });
+  assert.equal(h.secildi,"tg-kulis_az/17629");
+  assert.deepEqual(h.post,[]);
+  assert.equal(state.kinoSonra,vaxt+6*60e3);
+  assert.equal(state.kino.length,0);
+});
