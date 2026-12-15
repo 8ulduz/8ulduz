@@ -120,23 +120,33 @@ function ekranda([x, y, en, hund], w, h, band, panel) {
   const x1 = Math.min(1080, (x + en) * sx + dx), y1 = Math.min(1920, (y + hund) * sy + dy);
   return x1 > x0 && y1 > y0 ? [x0, y0, x1, y1] : null;
 }
+// 0.1 + 0.2 kimi cəmlərdə tam pikselə düşən sərhədi bir piksel
+// sürüşdürmə. Həqiqətən kəsr olan sərhədi yuvarlaqlaşdırmaq olmaz.
+const EPS = 4*Number.EPSILON;
+function piksel(pay, olcu) {
+  const p = pay*olcu, n = Math.round(p);
+  return Math.abs(p-n) <= EPS*olcu ? n : p;
+}
 // Xam kadrı ölçü dəyişmədən təmizlə. Beləcə üfüqi videonun arxa fonuna da
 // mənbə loqosu düşmür. Kənarları və geniş zolağı tam qeyri-şəffaf ört,
 // içəridəki nişanın yerini qonşu piksellərlə doldur. Tək bulanıqlıqla
 // iri və yarımşəffaf yazını oxumaq olurdu.
 function menbeFiltri([x,y,en,hund], w, h, yazilar) {
-  const sol = Math.floor(x*w), sag = Math.ceil((x+en)*w);
-  const ust = Math.floor(y*h), alt = Math.ceil((y+hund)*h);
+  const sol = Math.floor(piksel(x,w)), sag = Math.ceil(piksel(x+en,w));
+  const ust = Math.floor(piksel(y,h)), alt = Math.ceil(piksel(y+hund,h));
   const dx = Math.ceil(w*0.012), dy = Math.ceil(h*0.008);
   let l = Math.max(0,sol-dx), r = Math.min(w,sag+dx);
   let t = Math.max(0,ust-dy), b = Math.min(h,alt+dy);
-  // Ehtiyat kənarı qonşu danışıq yazısını tutmasın.
+  // Qonşuluğu pikselə çevirməzdən əvvəl müəyyən et. Ortaq sərhəd
+  // pikselin içindən keçirsə, həmin piksel qorunan yazıda qalır.
   for (const [sx,sy,sw,sh] of yazilar) {
-    if ((sx+sw)*w <= sol) l = Math.max(l,Math.ceil((sx+sw)*w));
-    if (sx*w >= sag) r = Math.min(r,Math.floor(sx*w));
-    if ((sy+sh)*h <= ust) t = Math.max(t,Math.ceil((sy+sh)*h));
-    if (sy*h >= alt) b = Math.min(b,Math.floor(sy*h));
+    if (sx+sw <= x+EPS) l = Math.max(l,Math.ceil(piksel(sx+sw,w)));
+    if (sx >= x+en-EPS) r = Math.min(r,Math.floor(piksel(sx,w)));
+    if (sy+sh <= y+EPS) t = Math.max(t,Math.ceil(piksel(sy+sh,h)));
+    if (sy >= y+hund-EPS) b = Math.min(b,Math.floor(piksel(sy,h)));
   }
+  // FFmpeg drawbox sıfır eni və ya hündürlüyü bütün kadr kimi qəbul edir.
+  if (r<=l || b<=t) throw new RangeError("mənbə örtüyü üçün qorunan yazıdan kənar piksel yoxdur");
   const yer = `x=${l}:y=${t}:w=${r-l}:h=${b-t}`;
   if (l < 2 || t < 2 || r > w-2 || b > h-2 || (en >= 0.65 && y >= 0.55))
     return `drawbox=${yer}:color=0x0b1426@1:t=fill`;
@@ -252,7 +262,13 @@ function render(o, run = spawnSync) {
   if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
   if (o.ortuk?.length && (!width || !height || qutular(o.ortuk).length !== o.ortuk.length))
     return { ok:false, sebeb:"mənbə örtüyünün ölçüsü məlum deyil" };
-  const args = renderArgs({ ...o, font:"", duration, drawBar:false, width, height, band:alt.band, panel:alt.panel, subMargin:alt.subMargin });
+  let args;
+  try {
+    args = renderArgs({ ...o, font:"", duration, drawBar:false, width, height, band:alt.band, panel:alt.panel, subMargin:alt.subMargin });
+  } catch (e) {
+    if (e instanceof RangeError) return {ok:false,sebeb:e.message};
+    throw e;
+  }
   // Bütün yollar bir qrafikdə bitir. FFmpeg yalnız başlıq və loqo əlavə
   // olunmuş çıxışı xəritələyir. Yazısız ehtiyat montaj yaradılmır.
   // PNG bir dəfə açılır. Onu overlay saxlayır, müddəti əsas video müəyyən edir.
