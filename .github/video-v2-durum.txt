@@ -1,40 +1,40 @@
-v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 5/4
-v2 az: 11 namizəd (başqa 11): ig-18137009524745812 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18141000208637848 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18000246932841060 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 147dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3021 ms — gələn 71, blok 2, köhnə 12, təkrar 1, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 41, ig 11/15 hesab, video 28, sorğu 0, ig ünvansız 7, x 30 (isti 13), 4 dəq 1, rss 518
-v2 fetch: 71 namizəd (sahib 5, x 30, tg 41, ig 28, rss 518)
+v2 fetch: tg 42/42 kanal, video 38, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 514
+v2 fetch: 80 namizəd (sahib 5, x 57, tg 38, ig 21, rss 514)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 337 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-18137009524745812 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18141000208637848 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18000246932841060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17984047344138286 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18118229053871833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18610979218069524 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18506965357096613 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132908861380268173 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-18106158530400895 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18203881549382290 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 5/4
-v2 az: 11 namizəd (başqa 11): ig-18137009524745812 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18141000208637848 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18000246932841060 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 87dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 142dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 147dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 44dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5305 ms — gələn 71, blok 2, köhnə 12, təkrar 1, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
+v2 secim: 3822 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 26/42 kanal, video 21, ig 10/15 hesab, video 21, sorğu 15, ig ünvansız 7, x 24 (isti 13), 4 dəq 0, rss 522
-v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
-v2 fetch: 41 namizəd (sahib 5, x 24, tg 21, ig 21, rss 522)
+v2 fetch: tg 42/42 kanal, video 38, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 514
+v2 fetch: 80 namizəd (sahib 5, x 57, tg 38, ig 21, rss 514)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 339 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132908861380268173 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 5/4
-v2 az: 0 namizəd
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 44dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4240 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 38, ig 10/15 hesab, video 21, sorğu 0, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 514
+v2 fetch: 80 namizəd (sahib 5, x 57, tg 38, ig 21, rss 514)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132908861380268173 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132895727307141147 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 3) AZ 0/6 digər 5/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 44dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4756 ms — gələn 80, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 48
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
