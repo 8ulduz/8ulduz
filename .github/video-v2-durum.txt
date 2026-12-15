@@ -1,5 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1632 ms — gələn 54, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
 v2 fetch: tg 42/42 kanal, video 8, ig 13/15 hesab, video 12 (publika.az_ 400 110 Invalid user id), ig ünvansız 7, x 42 (isti 13), 4 dəq 0, rss 118
 v2 fetch: 54 namizəd (sahib 0, x 42, tg 8, ig 12, rss 118)
@@ -10,9 +8,9 @@ v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 5 namizəd (başqa 5): ig-18122048188806934 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 159dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 5 namizəd (başqa 5): ig-18122048188806934 44dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1481 ms — gələn 54, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1567 ms — gələn 54, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
 v2 fetch: tg 42/42 kanal, video 8, ig 13/15 hesab, video 12 (milli.az.resmi 400 110 Invalid user id), ig ünvansız 7, x 42 (isti 13), 4 dəq 0, rss 118
 v2 fetch: 54 namizəd (sahib 0, x 42, tg 8, ig 12, rss 118)
@@ -23,9 +21,9 @@ v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 5 namizəd (başqa 5): ig-18122048188806934 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 159dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 5 namizəd (başqa 5): ig-18122048188806934 44dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1444 ms — gələn 54, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1591 ms — gələn 54, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
 v2 fetch: tg 42/42 kanal, video 8, ig 13/15 hesab, video 12 (publika.az_ 400 110 Invalid user id), ig ünvansız 7, x 42 (isti 13), 4 dəq 0, rss 118
 v2 fetch: 54 namizəd (sahib 0, x 42, tg 8, ig 12, rss 118)
@@ -36,5 +34,7 @@ v2 skip: ig-18063197951803507 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18106577141392338 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18499147624129158 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 0/6, digər 0/4
-v2 az: 5 namizəd (başqa 5): ig-18122048188806934 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 159dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 5 namizəd (başqa 5): ig-18122048188806934 44dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17887479537651981 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18063197951803507 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106577141392338 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18499147624129158 165dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2751 ms — gələn 54, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2132649343505289500 — Coş Allen xərçənglə mübarizə aparan azyaşlı azarkeşi ilə görüşdü — mesaj 2601
