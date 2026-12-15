@@ -62,6 +62,10 @@ test("önbaxış yerindədirsə Telegram-dan fayl alınmır, dolu hesaba ayrıca
 });
 test("keş boşdursa Telegram-dakı hazır video bərpa olunur, yenidən başlayanda ikinci dəfə getmir",async t=>{
   const {ctx,isler,al,state,now}=await numune(t);
+  // İtmiş keşdə mənbə obyekti yoxdur. Həqiqi qaydanı işlədərək
+  // Bakı barədə başlığın xarici xəbər sayılmadığını yoxla.
+  ctx.siyaset=v("boru").siyasetVarsayilan();
+  a.ok(ctx.siyaset({id:"evvel",title:x.title,text:x.title}));
   await N.isle(ctx);
   a.deepEqual(al,["tg"]);
   a.equal(isler[0].length,5);

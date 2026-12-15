@@ -84,7 +84,11 @@ async function isle(ctx, list) {
         if (r.hash!==iz(file) || (b.iz && b.iz!==r.hash)) throw Error();
         b.iz=r.hash;
       }
-      const x = b.x || {id,tur:"tgfile",title:a.title,text:a.title,hash:b.iz,_tgHash:b.iz,duration:a.duration};
+      // Botun əvvəlki kartında mənbə obyekti qalmayıbsa, imza ilə alınan
+      // Telegram faylı şəxsi tapşırıqdır. Onu mənbəyi naməlum xarici
+      // xəbər kimi yoxlama. Arxivdəki mənbə varsa ilkin qaydaları saxla.
+      const x = b.x || {id,tur:"tgfile",sahib:true,sahibBot:1,nov:"sahib",
+        title:a.title,text:a.title,hash:b.iz,_tgHash:b.iz,duration:a.duration};
       if (!Q.menaliBasliq(x.title) || VTK.silinibTekrar(x,silinib,now) ||
           VE.blokSebebi(x,{env,state:{emn:state.emn},fayl:file}) ||
           (!VE.istisnaVar(x,env) && siyaset(x))) {
