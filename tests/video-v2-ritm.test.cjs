@@ -168,3 +168,26 @@ test("köhnə jurnalda pay sahəsi olmayan xəbərlər sayılır, sahib və dün
   assert.deepEqual([fb.say,fb.reels,fb.az,fb.tesdiq,fb.xeberYer],[0,8,6,0,false]);
   assert.deepEqual([ig.say,ig.az,ig.tesdiq,ig.xeberYer],[0,5,0,true]);
 });
+
+test("iki ayrı əsər hər iki Meta hesabına gedir, yatmış rezerv və paralel iş gündəlik həddi aşmır",async()=>{
+  const s=H.bos(),env={};
+  const film=(i,ad)=>({...video(i,false),kino:true,film:ad,title:ad,dil:"az",nov:"kino"});
+  const a=film(1,"Ulduz"),b=film(2,"Metronpaj"),c=film(3,"Qəm pəncərəsi");
+  // 09:00-da əvvəlcə xəbər üçündür, tək YouTube-a sərf olunmur.
+  assert.equal((await H.rezerv(s,a,{env,now})).ok,false);
+  assert.equal(s.kino.length,0);
+  const t=now+9*DEQ;
+  const p=await H.rezerv(s,a,{env,now:t});
+  assert.ok(p.ok,p.sebeb);
+  assert.deepEqual(p.yalniz.slice(0,2),["facebook","instagram"]);
+  assert.equal(s.kino.length,0);
+  assert.equal((await H.rezerv(s,b,{env,now:t})).ok,false);
+  await H.bitir(s,a,t,p.yalniz,env);
+  assert.match((await H.rezerv(s,b,{env,now:t+5*SAAT})).sebeb,/6 saat/);
+  const q=await H.rezerv(s,b,{env,now:t+6*SAAT});
+  assert.ok(q.ok,q.sebeb);
+  await H.bitir(s,b,t+6*SAAT,q.yalniz,env);
+  assert.equal(s.kino.length,2);
+  assert.match((await H.rezerv(s,c,{env,now:t+12*SAAT})).sebeb,/2 klip/);
+  assert.equal((await H.rezerv(s,c,{env,now:t+GUN})).ok,true);
+});

@@ -8,7 +8,7 @@ const K = script("v2/kanal"), TK = script("v2/qaralama");
 const now = Date.now();
 const env = { TELEGRAM_BOT_TOKEN:"test", TELEGRAM_CHAT:"@sekkizulduz_az",
   YOUTUBE_CLIENT_ID:"test", YOUTUBE_CLIENT_SECRET:"test", YOUTUBE_REFRESH_TOKEN:"test" };
-const x = { ortukYoxlanib:true, id:"sahib-1", sahib:true, title:"Sahibin göndərdiyi video", url:"https://video.twimg.com/video.mp4", hash:"bir", duration:8 };
+const x = { ortukYoxlanib:true, blokYoxlanib:true, id:"sahib-1", sahib:true, title:"Bakıda metronun yeni stansiyası istifadəyə verildi", url:"https://video.twimg.com/video.mp4", hash:"bir", duration:8 };
 function is(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),"v2-sahib-"));
   t.after(() => fs.rmSync(dir,{recursive:true,force:true}));

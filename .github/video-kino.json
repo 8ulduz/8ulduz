@@ -1,5 +1,5 @@
 {
- "_izah": "Köhnə Azərbaycan kinosu (video-kino.cjs). menbeler — filmi öz serverində açıq saxlayan saytlardakı fayllar (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil): rutube (video nömrəsi), ok (OK.ru video nömrəsi, kino-ussr.ru kataloqundan), archive (element/fayl). Bir film — bir neçə nüsxə; nüsxədə dil (Whisper-in yoxlaması: az — keçir, ru və başqa dil — atılır), h (hündürlük, ən az 480p) və loqo (yad künc loqosu var/yox) yazılır — ölçü və işləmə zamanı tapılan (state.kd). Loqosuz, yüksək keyfiyyətli, azərbaycanca nüsxə öndədir; açılmayan növbətiyə keçir. Ölçü: iş 47641999418. Nüsxənin «dil» sahəsi — Whisper-in yoxlaması (az keçir, ru və başqa dil atılır; iş 47643522918: Qayınana rutube nüsxəsi rusca); «h» — hündürlük, «loqo» — künc loqosu; «qutu» — loqonun yeri ([x0, y0, x1, y1], kadrın kəsri), montajın örtük addımına verilir (Qaraca qız: Azərbaycanfilm nişanı sol yuxarıda). qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır, tapılmasa getmir.",
+ "_izah": "Azərbaycan kinosu və televiziya tamaşaları. sehneler siyahısında video-kanal.json faylındakı təsdiqlənmiş Telegram kanallarından bütöv qısa səhnələr var (v2/sahne.cjs). Yalnız kanal adı və paylaşım nömrəsi ilə açılır. Hər səhnədə əsərin adı və Azərbaycan dilində orijinal danışıq yoxlanılır. menbeler — filmi öz serverində açıq saxlayan saytlardakı fayllar (sahib və koordinator, 2026-12-06: film saytları; Instagram kino üçün mənbə deyil): rutube (video nömrəsi), ok (OK.ru video nömrəsi, kino-ussr.ru kataloqundan), archive (element/fayl). Bir film — bir neçə nüsxə; nüsxədə dil (Whisper-in yoxlaması: az — keçir, ru və başqa dil — atılır), h (hündürlük, ən az 480p) və loqo (yad künc loqosu var/yox) yazılır — ölçü və işləmə zamanı tapılan (state.kd). Loqosuz, yüksək keyfiyyətli, azərbaycanca nüsxə öndədir; açılmayan növbətiyə keçir. Ölçü: iş 47641999418. Nüsxənin «dil» sahəsi — Whisper-in yoxlaması (az keçir, ru və başqa dil atılır; iş 47643522918: Qayınana rutube nüsxəsi rusca); «h» — hündürlük, «loqo» — künc loqosu; «qutu» — loqonun yeri ([x0, y0, x1, y1], kadrın kəsri), montajın örtük addımına verilir (Qaraca qız: Azərbaycanfilm nişanı sol yuxarıda). qadagan — siyasi, müharibə və qan səhnəli filmlər (koordinator, 2026-12-06). yalniz_yumor — yalnız yumorlu səhnəsi gedən film. filmler — Wikidata-dan (ad, il, rejissor, studiya, janr, Q-nömrə; 2026-12-06): istinad «Film: \"…\" (il), rejissor …, studiya» buradan yazılır; siyahıda olmayan film işləmə zamanı Wikidata-da axtarılır, tapılmasa getmir.",
  "menbeler": [
   {
    "ad": "Arşın mal alan",
@@ -158,6 +158,101 @@
      "id": "67df14af68b7b73c0e2b3653024a3b42"
     }
    ]
+  },
+  {
+   "ad": "Qəm pəncərəsi",
+   "il": 1986,
+   "fayllar": [
+    {
+     "sayt": "archive",
+     "id": "gam-penceresi/Gam Penceresi (The Window of the Sadness).mp4",
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "ad": "Böyük dayaq",
+   "il": 1962,
+   "fayllar": [
+    {
+     "sayt": "archive",
+     "id": "boyuk-dayaq-1962/Böyük dayaq (1962).mp4",
+     "h": 480
+    }
+   ]
+  }
+ ],
+ "arxiv_kanallari": [
+  "kulis_az"
+ ],
+ "sehneler": [
+  {
+   "kanal": "kulis_az",
+   "post": "17629",
+   "ad": "Metronpaj",
+   "il": 1982,
+   "tamasa": true
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17593",
+   "ad": "Qonşu qonşu olsa...",
+   "il": 1989,
+   "tamasa": true
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17425",
+   "ad": "Şirbalanın məhəbbəti",
+   "il": 1991
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17417",
+   "ad": "Bəxt üzüyü",
+   "il": 1991
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17079",
+   "ad": "Bəyin oğurlanması",
+   "il": 1985
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17731",
+   "ad": "Firəngiz",
+   "il": 1975
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17702",
+   "ad": "Bircəciyim",
+   "il": 1986
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17680",
+   "ad": "Bayquş gələndə",
+   "il": 1978
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17690",
+   "ad": "Köhnə bərə",
+   "il": 1984
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17671",
+   "ad": "Gümüşgöl əfsanəsi",
+   "il": 1984
+  },
+  {
+   "kanal": "kulis_az",
+   "post": "17496",
+   "ad": "Sehrli xalat",
+   "il": 1964
   }
  ],
  "qadagan": [
@@ -701,6 +796,19 @@
    "q": "Q12846221"
   },
   {
+   "ad": "Firəngiz",
+   "il": 1975,
+   "rejissor": [
+    "Əbdül Mahmudov",
+    "Ənvər Əbluc"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi"
+   ],
+   "q": "Q16416275"
+  },
+  {
    "ad": "Dərviş Parisi partladır",
    "il": 1976,
    "rejissor": [
@@ -778,6 +886,19 @@
     "musiqili film"
    ],
    "q": "Q4410065"
+  },
+  {
+   "ad": "Bayquş gələndə…",
+   "il": 1978,
+   "rejissor": [
+    "Şamil Mahmudbəyov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "uşaq filmi"
+   ],
+   "q": "Q12837455"
   },
   {
    "ad": "Gözlə məni",
@@ -888,6 +1009,33 @@
    "q": "Q12847408"
   },
   {
+   "ad": "Köhnə bərə",
+   "il": 1984,
+   "rejissor": [
+    "Elxan Qasımov"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "məhəbbət filmi"
+   ],
+   "q": "Q12841098"
+  },
+  {
+   "ad": "Gümüşgöl əfsanəsi",
+   "il": 1984,
+   "rejissor": [
+    "Eldar Quliyev"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "komediya filmi",
+    "məhəbbət filmi"
+   ],
+   "q": "Q4256911"
+  },
+  {
    "ad": "Bəyin oğurlanması",
    "il": 1985,
    "rejissor": [
@@ -933,6 +1081,33 @@
    "q": "Q6446246"
   },
   {
+   "ad": "Qəm pəncərəsi",
+   "il": 1986,
+   "rejissor": [
+    "Anar"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "faciəvi komediya"
+   ],
+   "q": "Q12844756"
+  },
+  {
+   "ad": "Bircəciyim",
+   "il": 1986,
+   "rejissor": [
+    "Ənvər Əbluc"
+   ],
+   "studiya": "Azərbaycanfilm",
+   "janr": [
+    "dram filmi",
+    "detektiv filmi",
+    "məhəbbət filmi"
+   ],
+   "q": "Q25545355"
+  },
+  {
    "ad": "Yaşıl eynəkli adam",
    "il": 1987,
    "rejissor": [
@@ -971,6 +1146,19 @@
    ],
    "studiya": "Azərbaycantelefilm",
    "q": "Q135391479"
+  },
+  {
+   "ad": "Qonşu qonşu olsa...",
+   "il": 1989,
+   "rejissor": [
+    "Ramiz Həsənoğlu"
+   ],
+   "studiya": "Azərbaycan Televiziyası",
+   "janr": [
+    "komediya filmi",
+    "musiqili film"
+   ],
+   "q": "Q85987746"
   },
   {
    "ad": "Bir dəfə",

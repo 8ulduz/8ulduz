@@ -19,10 +19,17 @@ async function kanal(x, { env, f, VK = require("../video-kanal.cjs") }) {
     return M.tgAday(p,m);
   }
   if (x.id !== "ig-" + y.kod || !env.FB_PAGE_TOKEN) return null;
+  // Sahib eyni videonu göndəribsə bu dövrədə artıq oxunmuş
+  // təsdiqli hesabı yenidən soruşub Meta sorğu həddini doldurma.
+  const hesablar = list.instagram.filter(m => !x.hesab || x.hesab.toLowerCase() === m.hesab.toLowerCase());
+  if (!hesablar.length) return null;
+  for (const m of hesablar) {
+    const media = M.igKecPost(m,x._avtoId,y.kod);
+    if (media) return media;
+  }
   const ig = await VK.igHesab(env,read);
   if (!ig) return null;
-  for (const m of list.instagram) {
-    if (x.hesab && x.hesab.toLowerCase() !== m.hesab.toLowerCase()) continue;
+  for (const m of hesablar) {
     if (end.aborted) break;
     const r = await VK.igMedia(m.hesab,{ig,env,fetch:read});
     if (r.limit) break;
@@ -58,4 +65,30 @@ function fayldir(x) {
   return x?.sahib && x.tur === "tgfile" && /^tgfile-[a-f0-9]{32}$/.test(x.id) &&
     /^[a-f0-9]{64}$/.test(x._tgHash) && x.hash === x._tgHash;
 }
-module.exports = { kanal, hazirla, gotur, fayldir };
+// Birbaşa göstəriş redaksiya seçimindən üstündür. Sahib kimi etiketlənmə
+// təkbaşına kifayət etmir. Keçiddən əvvəlki icazə yalnız konkret fayla aiddir.
+function faylEmri(x, env, ilkin = false) {
+  if (!x?.sahib || !x.sahibBot || x.nov !== "sahib") return false;
+  try {
+    const fayl = env?.VIDEO_TEHLUKESIZLIK || require("../video-eman.cjs").FAYL;
+    const list = JSON.parse(fs.readFileSync(fayl,"utf8")).sahib;
+    return Array.isArray(list) && list.find(y => y.id === x.id && y.link === x.link &&
+      /^[a-f0-9]{64}$/.test(y.sha256) && (ilkin && !x.hash || x.hash === y.sha256));
+  } catch { return false; }
+}
+function birbasa(x, env, ilkin = false) {
+  if (!x?.sahib || !x.sahibBot || x.nov !== "sahib") return false;
+  return x._sahibImzali === true || Boolean(faylEmri(x,env,ilkin));
+}
+const redaksiya = red => ["ai","siyasi","qan"].includes(red);
+// Əvvəlki redaksiya hökmü avtomatik namizədlər üçün qalır. Faylın
+// silinmə siyahısı, ayrıca qoyulmuş bloklar və vizual təhlükəsizlik yoxlanır.
+function yoxlama(x, state, env, ilkin = false) {
+  const icaze = birbasa(x,env,ilkin);
+  const e = state.emn?.[x.id];
+  if (!icaze || !redaksiya(e?.red)) return {icaze, emn:state.emn};
+  const emn = {...state.emn};
+  delete emn[x.id];
+  return {icaze, emn};
+}
+module.exports = { faylEmri, birbasa, redaksiya, yoxlama, kanal, hazirla, gotur, fayldir };

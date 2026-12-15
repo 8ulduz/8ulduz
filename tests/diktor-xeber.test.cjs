@@ -75,21 +75,40 @@ test("diktorluNov/dublajNov: an unknown kind is not news (no voice when unsure);
   assert.equal(V.dublajNov({ tur: "kanal" }, { VIDEO_DIKTOR_XEBER: "0" }), true, "köhnə qayda");
 });
 
-test("körpü: a kanal clip (Baku.ws) with Turkish speech gets timed subtitles, not the dubbing narrator (2026-12-08); the same speech in site news also gets subtitles (global rule 2026-12-08: no narrator on a clip with its own sound)", async () => {
+test("körpü: foreign speech gets timed subtitles in both channel clips and site news with original sound", async () => {
   mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-08T12:00:00Z") });
   const dir = hazir();
   try {
     const x = { ...fixture, id: "dkor".padEnd(16, "0"), kind: "kanal", tur: "kanal", category: "", qisa: "Körpünün vəziyyəti", menbeVideo: { file: "klip-menbe.mp4", kredit: "Baku.ws (Instagram)" },
-      ses_qrup: { grup: 2, qol: "oxunus", sebeb: "xarici dildə danışıq (tr 0.97)", dil: "tr" }, tercume: { dil: "tr", ehate: 1, seqmentler: SEG } };
+      ses_qrup: { grup: 2, qol: "oxunus", sebeb: "xarici dildə danışıq (ru 0.97)", dil: "ru" }, tercume: { dil: "ru", ehate: 1, seqmentler: SEG } };
     const logs = [], ses = [];
     await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(dir, logs, { dublajSes: s => { ses.push(s); return null; } })), e => e.qapi !== true);
     assert.equal(ses.length, 0, "diktorlu tərcümə çağırılmır");
-    assert.ok(logs.some(s => /diktorsuz; tərcümə \(tr\) altyazı ilə: 3 seqment/.test(s)), logs.join("\n"));
+    assert.ok(logs.some(s => /diktorsuz; tərcümə \(ru\) altyazı ilə: 3 seqment/.test(s)), logs.join("\n"));
     assert.ok(!logs.some(s => /seqment diktorla/.test(s)), logs.join("\n"));
     // Qlobal qayda (sahib, 2026-12-08): səsli klipdə saytın xəbəri də diktorlu tərcümə almır — altyazı.
     logs.length = 0;
     await assert.rejects(V.render({ ...x, kind: undefined, tur: undefined }, path.join(dir, "video.mp4"), opt(dir, logs, { dublajSes: () => null })));
-    assert.ok(logs.some(s => /tərcümə \(tr\) altyazı ilə/.test(s)), logs.join("\n"));
+    assert.ok(logs.some(s => /tərcümə \(ru\) altyazı ilə/.test(s)), logs.join("\n"));
     assert.ok(!logs.some(s => /seqment diktorla/.test(s)), logs.join("\n"));
+  } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("türkcə və azərbaycanca danışıq öz səsi ilə qalır, köhnə tərcümə əlavə edilmir və başqa dili qapıdan keçirmir", async () => {
+  mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-08T12:00:00Z") });
+  const dir = hazir(), out = path.join(dir, "video.mp4");
+  try {
+    const x = { ...fixture, id: "dtr".padEnd(16, "0"), tur: "kanal", kind: "kanal", menbeVideo: { file: "klip-menbe.mp4", kredit: "Baku.ws (Instagram)" } };
+    const kohne = { dil: "tr", ehate: 1, seqmentler: SEG };
+    assert.equal(V.tercumeOxu(kohne), null);
+    for (const [dil, tercume] of [["tr", undefined], ["TR-TR", kohne], ["az", { ...kohne, dil: "en" }]]) {
+      const logs = [];
+      await assert.rejects(V.render({ ...x, ses_qrup: { grup: 2, qol: "oxunus", dil }, tercume }, out, opt(dir, logs)), e => !e.qapi);
+      assert.ok(logs.some(s => /diktorsuz: klipin öz səsi/.test(s)), logs.join("\n"));
+      assert.ok(!logs.some(s => /tərcümə \(|seqment diktorla/.test(s)), logs.join("\n"));
+    }
+    for (const dil of ["en", undefined]) {
+      await assert.rejects(V.render({ ...x, ses_qrup: { grup: 2, dil }, tercume: kohne }, out, opt(dir, [])), /tam tərcümə yoxdur/);
+    }
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });

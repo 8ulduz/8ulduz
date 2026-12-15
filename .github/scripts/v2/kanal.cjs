@@ -11,7 +11,7 @@ async function gonder(file, x, { env, fetch: f = globalThis.fetch }) {
       !(chat.toLowerCase() === KANAL || /^-100\d{6,}$/.test(chat))) return null;
   const n = fs.statSync(file).size;
   if (!n || n > 49e6) return null;
-  const caption = Q.yazi({ title:x.title, tesvir:x.tesvir });
+  const caption = Q.yazi({ title:x.title, tesvir:x.tesvir, kino:x.kino, film:x.film, dil:x.dil });
   if (!caption) return null;
   const form = new FormData();
   form.append("chat_id", chat);

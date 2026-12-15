@@ -71,10 +71,11 @@ test("V2 mənbənin altyazısı ilə 8ulduz bloku toqquşanda yalnız kadrın ye
 test("V2 tərcümə sətirləri sabit blokdan yuxarı, kadrın öz altyazısından aşağıdır", t => {
   const r = montaj(t, [], { cues:[{ b:0, s:3, m:"Bu uzun cümlə bir neçə sətir tutur. ".repeat(5) }] });
   assert.match(r.fc, /subtitles=/);
-  assert.equal(r.ass, montaj(t, []).ass);
+  assert.match(r.fc, /force_style=MarginV=572/);
+  assert.match(r.ass, /pos\(0,1372\)/);
   const birlikde = montaj(t, [[.1,.85,.8,.1]], { cues:[{ b:0, s:2, m:"Tərcümə" }] });
-  assert.match(birlikde.fc, /force_style=MarginV=680/);
-  assert.match(birlikde.fc, /scale=\d+:1152:.*pad=1080:1920/);
+  assert.match(birlikde.fc, /force_style=MarginV=572/);
+  assert.match(birlikde.fc, /scale=\d+:1260:.*pad=1080:1920/);
   assert.equal(birlikde.ass, r.ass);
 });
 
@@ -115,4 +116,22 @@ test("Telegram ölçüsü üçün VBV real müddəti, səsi və buferi bir kodla
   const { args } = montaj(t, [], {duration:180, trim:59, maxBytes});
   assert.equal(rate(args, "-maxrate"), rate(MD.renderArgs({duration:59, maxBytes}), "-maxrate"));
   assert.equal(rate(args,"-t"), 59);
+});
+
+test("V2 eyni başlıq və tərcüməni bir montajda göstərir, yazısız çıxış yoxdur", t => {
+  for (const title of [undefined, "", "   "]) {
+    const r = MD.render({title,duration:2}, () => assert.fail("yazısız montaj"));
+    assert.equal(r.ok, false);
+  }
+  const cues = [{b:0, s:7, m:"Bu gün səhər şəhərin mərkəzində yeni körpünün açılışı oldu. Mərasimdən dərhal sonra piyadalar körpüdən keçməyə başladılar."}];
+  const {fc,args} = montaj(t, [], {cues,width:1920,height:1080});
+  assert.match(fc,/overlay=0:756/);
+  assert.equal(args.filter(s=>s==="-filter_complex").length,1);
+  assert.equal(args[args.indexOf("-map")+1], "[branded]");
+  const ass = fs.readFileSync(path.join(path.dirname(args.at(-1)),"sub.ass"),"utf8");
+  assert.match(ass, /Style: Default,Roboto Black,60,.*&HFF000000,.*1,2\.5,0,2,60,172,572,1/);
+  const lines = ass.split("\n").filter(x=>x.startsWith("Dialogue:")).map(x=>x.split(",").slice(9).join(",").split("\\N"));
+  assert.ok(lines.length>1 && lines.every(row=>row.length<=2));
+  assert.equal(lines.flat().join(" "),cues[0].m);
+  assert.equal(MD.assVaxt(59.999),"0:01:00.00");
 });

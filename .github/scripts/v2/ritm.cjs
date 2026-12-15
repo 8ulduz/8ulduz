@@ -74,6 +74,14 @@ function plan(state, now, env, x = {}) {
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);
   return { hesablar, az, diger, sahib, xeberYer:!!az.length, tesdiqYer:!!diger.length, ustun };
 }
+// Səhnə təzə xəbər kimi 4 dəqiqəyə köhnəlmir. Hazır faylı saxla ki,
+// günün iki yerindən biri sırf YouTube üçün sərf olunmasın. Meta
+// fasiləsi olan və ya bağlanmış hesab digər hesabları saxlamır.
+function kinoYeri(pay, now) {
+  if (!pay.tesdiqYer) return false;
+  const meta = ["facebook","instagram"].filter(n => pay.hesablar[n]?.fasileSon <= now);
+  return !meta.length || meta.some(n => pay.diger.includes(n));
+}
 function hesabat(plan) {
   return Object.entries(plan.hesablar).filter(([ad]) => ad !== "telegram").map(([ad, h]) =>
     ad + " son 60 dəq " + h.say + "/" + h.hedd + (h.rezerv ? " (rezerv " + h.rezerv + ")" : "") +
@@ -81,4 +89,4 @@ function hesabat(plan) {
     " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY)
   ).join(", ");
 }
-module.exports = { hedefler, payOf, fbSehife, hesab, plan, hesabat };
+module.exports = { hedefler, payOf, fbSehife, hesab, plan, kinoYeri, hesabat };

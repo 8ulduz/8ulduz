@@ -546,7 +546,11 @@ test("tam tərcümə: every foreign-speech segment is translated in the same tex
     { b: 0, s: 5.2, m: "Ребята, вот такой смартфон выпустила компания Huawei." }, { b: 5.2, s: 11, m: "И для него вот такой профессиональный объектив." },
     { b: 11, s: 17.5, m: "Просто прикладываешь, он распознал, и камера открывается." }, { b: 181, s: 186, m: "Это уже за окном кадра." }] };
   assert.equal(VY.xariciDanisiq(y, D, {}), true);
-  assert.equal(VY.xariciDanisiq({ ...y, dil: "az" }, D, {}), false, "azərbaycanca danışıq tərcümə olunmur");
+  for (const dil of ["az", "aze", "az-Latn-AZ", "tr", "tur", "TR_tr", " tr-TR "]) {
+    assert.equal(VY.tercumesiz(dil), true, dil);
+    assert.equal(VY.xariciDanisiq({ ...y, dil }, D, {}), false, dil);
+  }
+  for (const dil of ["ru", "en-TR", "tk", "trg", "az/ru", "tr+en", "", undefined]) assert.equal(VY.tercumesiz(dil), false, dil);
   assert.equal(VY.xariciDanisiq(y, D, { TERCUME_TAM: "0" }), false);
   assert.equal(VY.xariciDanisiq({ ...y, soz: 2 }, D, {}), false, "2 söz — danışıq deyil");
   assert.equal(VY.xariciDanisiq({ ...y, dil_p: 0.432, soz: 6 }, D, {}), true, "qısa nitqdə «small» dil əminliyi 0,43 (@Ronieutd 2128497642644885828): tərcümə hazırlanır");
@@ -594,7 +598,7 @@ test("danışığın yazısı: an unsure az/tr answer gets the montage model's s
   assert.deepEqual([y.dil, y.dil_p, y.ikinci], ["tr", 0.95, { dil: "az", dil_p: 0.6 }]);
   assert.deepEqual(cavablar, [{ model: "small", qov: "" }, { model: "large-v3-turbo", qov }], "turbo geri dinləmənin keşindən");
   assert.ok(logs.some(s => /az 0\.6 əmin deyil, ikinci rəy large-v3-turbo: tr 0\.95, 21 söz/.test(s)), logs.join(" | "));
-  assert.equal(VY.xariciDanisiq(y, require("../.github/scripts/video-dil.cjs").dil(), {}), true, "indi tərcümə hazırlanır");
+  assert.equal(VY.xariciDanisiq(y, require("../.github/scripts/video-dil.cjs").dil(), {}), false, "ikinci rəy türkcəni təsdiqləyib, tərcümə hazırlanmır");
   // Əmin az, xarici dil, keş yoxdur, söndürülüb — ikinci rəy yoxdur.
   for (const [ad, c, e] of [["əmin az", { ...small, dil_p: 0.9 }, env], ["ingiliscə", { ...small, dil: "en" }, env], ["keş yoxdur", small, {}], ["söndürülüb", small, { ...env, YAZI_IKINCI: "0" }], ["az söz", { ...small, soz: 2 }, env]]) {
     cavablar.length = 0;

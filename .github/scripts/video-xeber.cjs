@@ -42,6 +42,7 @@ const qapiXeta = m => Object.assign(new Error(m), { qapi: true });
 const FAYL_HEDEF_B = 68e6, AUDIO_BPS = 128e3;
 const maxrateOf = (D, k = 1) => { const bps = Math.min(8e6, Math.max(2.5e6, Math.floor(FAYL_HEDEF_B * 8 / Math.max(1, Number(D) || 1) - AUDIO_BPS))); return `${Math.round(bps * k / 1000)}k`; };
 const { dil, fmt } = require("./video-dil.cjs");
+const { tercumesiz } = require("./video-yazi.cjs");
 const SR = require("./video-serhed.cjs");
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -464,6 +465,7 @@ function dublajNov(a, env = process.env) {
   return diktorluNov(a, env) && tur !== "kanal" && a?.kind !== "kanal";
 }
 function tercumeOxu(t) {
+  if (tercumesiz(t?.dil)) return null;
   const seq = (Array.isArray(t?.seqmentler) ? t.seqmentler : [])
     .map(x => ({ b: Number(x?.b), s: Number(x?.s), az: clean(x?.az) }))
     .filter(x => Number.isFinite(x.b) && Number.isFinite(x.s) && x.s > x.b && x.b >= 0 && x.az)
@@ -720,6 +722,33 @@ const FOOT_W = LF.right - LF.textX;   // blokda mətnin eni (780 = CAPF.w)
 const LH = 1.17;                       // Roboto: sətrin hündürlüyü ≈ 1,17 × ölçü (libass)
 // Blokun yerləri (başlığın sətir sayına görə): altyazıya həmişə 2 sətirlik yer var — başlıq və loqo videonun ortasında yerindən oynamır.
 // Başlığın sətir addımı: iri ölçüdə libass-ın 1,17-si sətirlər arasında boşluq qoyurdu (sahibin işarələdiyi yer) — sətirlər ayrıca yazılır.
+// 9:16 nümunəsinin sabit yeri. Şaquli xətt 1,85%, mətn 5,56%,
+// loqo 72,5%, gediş xətti 84%. Mənbəyə görə dəyişən yalnız görüntü sahəsidir.
+const SABIT = Object.freeze({ lineX:20, textX:60, right:908, logoY:1392 });
+const TERCUME = Object.freeze({ size:60, w:SABIT.right - SABIT.textX - 36, lines:2, outline:2.5 });
+const TERCUME_ALT = SABIT.logoY - 44;
+const TERCUME_UST = TERCUME_ALT - TERCUME.lines * 64 - 24;
+function sabitBasliq(title) {
+  const en = SABIT.right - SABIT.textX - 24;
+  for (const size of [68,64,60,56,52,48,44]) {
+    const uzunluq = s => textWidth(s,size,"black");
+    const lines = wrap(title,size,"black",en);
+    if (!lines.length || lines.length > 2 || lines.some(s => uzunluq(s) > en)) continue;
+    // İkinci sətrə tək söz düşməsin deyə sətirlərin enini tarazla.
+    if (lines.length === 2) {
+      const sozler = lines[0].split(" ");
+      while (sozler.length > 1) {
+        const alt = sozler.pop() + " " + lines[1];
+        if (uzunluq(alt) >= uzunluq(lines[0])) break;
+        lines[0] = sozler.join(" ");
+        lines[1] = alt;
+      }
+    }
+    return {size,lines};
+  }
+  const qisa = basliqQisalt(title);
+  return qisa && qisa !== title ? sabitBasliq(qisa) : null;
+}
 const HEAD_LH = 1.04;
 const headStep = p => Math.round(p.head.size * HEAD_LH);
 // Platformaların örtük zonaları (kadr pikseli, 1080×1920). Instagram — sahibin ekran şəklindən ölçü (2026-11-29); qalanları rəsmi deyil:
@@ -741,14 +770,14 @@ const PLATFORMA = {
 // Mənbə sətri (sahib, 2026-11-29: «heç harda saxlama»): standartda yoxdur; VIDEO_MENBE=1 kadrda və paylaşım mətnində qaytarır.
 const menbeAcik = (env = process.env) => env.VIDEO_MENBE === "1";
 function blok(p) {
-  const lineY = LF.lineY - (p.tamNitq?.shift || 0) - (p.menbe ? LF.srcGap + 46 + (p.film ? (p.film.lines.length - 1) * FILM_LH : 0) : 0);   // kino: istinadın ikinci sətri də   // mənbə sətri qayıdanda xətt qalxır: sətir təhlükəsiz zonada (≤ PLATFORMA.zona.alt) qalsın
+  const lineY = LF.lineY - (p.menbe ? LF.srcGap + 46 + (p.film ? (p.film.lines.length - 1) * FILM_LH : 0) : 0);   // kino: istinadın ikinci sətri də   // mənbə sətri qayıdanda xətt qalxır: sətir təhlükəsiz zonada (≤ PLATFORMA.zona.alt) qalsın
   // Altyazı yoxdur (sahib, 2026-12-06): başlığın altı xəttin LF.headGap üstündədir.
   const headBottom = lineY - LF.headGap;
   const y = headBottom - ((p.head.lines.length - 1) * headStep(p) + Math.round(p.head.size * LH));
   const logoY = p.sabitBlok?.logoY ?? (y - LF.logoGap - LF.logoH);
   // V2: bir və iki sətirli başlıq eyni loqo ilə gediş xəttinin arasında mərkəzləşir.
   const headTop = p.sabitBlok ? Math.round((logoY + LF.logoH + LF.logoGap + y) / 2) : y;
-  return { lineY, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: p.tamNitq?.top ?? (logoY - LF.fade) };
+  return { lineY, headTop, headBottom, logoY, lineTop: logoY - 8, fadeTop: p.tamNitq?.top ?? (p.tercumeVaxt ? TERCUME_ALT + 24 : logoY - LF.fade) };
 }
 // Sonluğun loqosu: «8ulduz.az» şəkli (ffmpeg) ekranın ortasında.
 function outroLogo() {
@@ -805,8 +834,8 @@ function assFootage(p, tl, dlg) {
   // (LF.fadeEnd-də heç biri qalmır): ondan aşağı video açıqdır. Açıq görüntüdə də blok oxunur.
   const n = LF.fadeLayers, rise = (b.headTop - b.fadeTop) / (n - 1);
   const limit = p.tamNitq?.y != null ? `\\clip(0,${b.fadeTop},${W},${p.tamNitq.bottom})` : "";
-  for (let i = 0; p.tamNitq?.y !== null && i < n; i++) {
-    const y = Math.round(b.fadeTop + i * rise), end = Math.min(p.tamNitq?.bottom ?? H, LF.fadeEnd - (p.tamNitq?.shift || 0) - i * LF.fadeOut);
+  for (let i = 0; i < n; i++) {
+    const y = Math.round(b.fadeTop + i * rise), end = Math.min(p.tamNitq?.bottom ?? H, LF.fadeEnd - i * LF.fadeOut);
     dlg(0, 0, D, "Shape", `{\\an7\\pos(0,${y})\\p1\\bord0\\shad0\\blur24${limit}\\1c${assColor(COLOR.bg)}\\1a${LF.fadeAlpha}}${rect(W, end - y)}`);
   }
   // Sonluq: bütün ekran tündləşir; ortada böyük loqo (şəkli ffmpeg-dədir, outroLogo), altında qısa narıncı xətt
@@ -815,16 +844,9 @@ function assFootage(p, tl, dlg) {
   const ol = outroLogo();
   dlg(3, out, D, "Brand", `{\\an1\\pos(${ol.x},${ol.y + ol.h})\\fs${ol.h}}${BRAND_ASS}`);
   dlg(3, out, D, "Shape", `{\\an7\\pos(${(W - 120) / 2},${ol.y + ol.h + 44})\\p1\\bord0\\shad0\\1c${lit}\\fad(300,0)}${rect(120, LF.thick)}`);
-  if (p.tamNitq?.y === null) {
-    // Bütün klip yazı ilə doludursa başlığı son kartda göstər.
-    const sonBasliq = p.head.lines.map(assText).join("\\N");
-    dlg(3,out,D,"Outro", "{\\an8\\pos(540,1200)\\fad(160,200)\\fs50\\1c" + white + "}" + sonBasliq);
-    if (!p.kino) subOutro(dlg, out, D, L.outroY, p.tur, assText(dil().video.etrafli) + " 8ulduz.az");
-    return;
-  }
   // Künc xətti: oynanmamış hissə ağın 30%-i (iz), oynanmış hissə sarı dolur. Şaquli hissə və künc başdan sarıdır
   // (kəsim x=106-dan başlayır), üfüqi hissə video boyu sağa dolur. Nöqtə dolmanın ucundadır.
-  const y2 = LF.lineY - (p.tamNitq?.shift || 0);
+  const y2 = LF.lineY;
   const L2 = kuncXett(lineX, b.lineTop, y2, right), full = lineX + LF.corner + LF.thick;
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${white}\\1a&HB2&${fade}}${L2}`);
   dlg(2, 0, out + 0.3, "Shape", `{\\an7\\pos(0,0)\\p1\\bord0\\shad0\\1c${lit}\\clip(0,0,${full},${H})\\t(0,${ms(out)},\\clip(0,0,${right},${H}))${fade}}${L2}`);
@@ -849,7 +871,11 @@ function assFootage(p, tl, dlg) {
   const alt = p.menbe ? assText(sig) : "";
   if (p.film) p.film.lines.forEach((t, i) => dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${x},${b.lineY + LF.srcGap + i * FILM_LH})\\fs${p.film.fs}${fade}}${assText(t)}`));
   else if (alt) dlg(3, 0, out + 0.3, "Small", `{\\an7\\pos(${x},${b.lineY + LF.srcGap})\\fs30${fade}}${alt}`);
-  // Altyazı yoxdur (sahib, 2026-12-06: «altyazı ümumiyyətlə olmasın»): mətn yalnız oxunur.
+  if (tl.tercume) tl.chunks.forEach((c,i) => {
+    const text = wrap(c.text, TERCUME.size, "black", TERCUME.w).map(assText).join("\\N");
+    const x = (SABIT.textX + SABIT.right) / 2;
+    dlg(4, c.at[0], altyaziSonu(tl,i,out), "Cap", "{\\an2\\pos(" + x + "," + TERCUME_ALT + ")\\q2}" + text);
+  });
   // Abunə çağırışı: loqo sətrində sağda; bölmə nişanı ilə toqquşsa loqo sətrinin üstündə.
   if (p.cagiris && !p.kino) {
     const chipSon = x + lw + (p.label ? LOGO_ARA + 16 + textWidth(p.label, 28, "black") : 0);
@@ -906,6 +932,7 @@ function ass(p, tl) {
     st("Small", 36, COLOR.gray, false),
     st("Outro", 60, COLOR.gray, false, { font: " Medium", align: 5 }),
   ];
+  if (tl.tercume) styles.push(st("Cap", TERCUME.size, COLOR.white, true, { font:" Black", outline:TERCUME.outline, align:2 }));
   const ev = [];
   const dlg = (layer, from, to, style, text) => ev.push(`Dialogue: ${layer},${assTime(from)},${assTime(to)},${style},,0,0,0,,${text}`);
   if (p.footage) assFootage(p, tl, dlg); else assTund(p, tl, dlg);
@@ -1204,7 +1231,7 @@ function tamEnXerite(c) {
   }
   if (c.danisiq && c.blokUst > 0) {
     // Şaquli danışıq videosu bütün ekrana, üfüqi və kvadrat klip başlığın üstünə sığır.
-    const saquli = c.h > c.w;
+    const saquli = c.h > c.w && !c.nitqPanel;
     const alt = saquli ? H : Math.floor(c.blokUst / 2) * 2, k = Math.min(W / c.w, alt / c.h);
     const sx = Math.max(2, 2 * Math.floor(c.w * k / 2)), sy = Math.max(2, 2 * Math.floor(c.h * k / 2));
     return { sx, sy, ox: -2 * Math.floor((W - sx) / 4), oy: saquli ? -2 * Math.floor((H - sy) / 4) : sy - alt };
@@ -1300,70 +1327,23 @@ function tamNitqPlan(c, ortuk, p) {
   const boxes = VO.yalnizLoqo(ortuk)?.danisiq || [];
   if (!boxes.length) return null;
   const m = tamEnXerite({ ...c, danisiq: true, blokUst: H });
-  return blokYeri(p, boxes.map(q => [Math.floor(q.y0 * m.sy - m.oy), Math.ceil(q.y1 * m.sy - m.oy)]));
+  const b = blok({ ...p, tamNitq:null });
+  const alt = p.tercumeVaxt ? TERCUME_UST : b.fadeTop - 8;
+  const panel = boxes.some(q => Math.ceil(q.y1*m.sy-m.oy) > alt);
+  return { y:b.logoY, top:b.fadeTop, bottom:LF.fadeEnd, panel };
 }
-function blokYeri(p, bands, gap = 48) {
-  const b = blok({ ...p, tamNitq: null });
-  // Dar sahədə də mətndən sonra giriş hərəkəti üçün yer saxla.
-  for (const end of [LF.lineY, ...bands.map(([y]) => y - Math.max(48,gap)).sort((a,b) => b-a)]) {
-    const shift = LF.lineY - end, start = b.lineTop - shift;
-    if (shift < 0 || start < (H - W * 5 / 4) / 2) continue;
-    if (!bands.every(([lo, hi]) => hi + gap <= start || lo - gap >= end)) continue;
-    let top = b.fadeTop - shift, bottom = LF.fadeEnd - shift;
-    for (const [lo, hi] of bands) {
-      if (hi < start) top = Math.max(top, hi + gap);
-      else bottom = Math.min(bottom, lo - gap);
-    }
-    return { y: b.logoY - shift, shift, top, bottom };
-  }
-  return { y: null };
-}
-// Əvvəl adi ölçü, sonra daha yığcam başlıq. Qrafikanı mənbəyə yandırmadan
-// əvvəl şrift, xətt, fon və loqo üçün bir yerdə boş sahə tap.
-function uygunBlok(p, bands) {
-  const ilkin = p.head.size;
-  for (const size of [ilkin, 64, 56, 48, 40].filter(s=>s<=ilkin)) {
-    const yer = blokYeri({...p,head:{...p.head,size}},bands);
-    if (yer.y != null) {
-      p.head = {...p.head,size};
-      return yer;
-    }
-  }
-  // Dar zolaqda başlıq bir sətirə sığırsa loqo ilə birgə saxla.
-  const text = p.head.lines.join(" ");
-  for (const size of [48,44,40,36]) {
-    if (size>ilkin || textWidth(text,size,"black") > FOOT_W) continue;
-    const head = {...p.head,size,lines:[text]};
-    const yer = blokYeri({...p,head},bands,16);
-    if (yer.y != null) { p.head = head; return yer; }
-  }
-  return {y:null};
-}
-// Səs, mənbə, vaxt xətti və kadr ölçüsü sabit qalır. Yalnız 8ulduz
-// qrafikası yenilənir. Ən çox bir yerdəyişmə və bir son kart cəhdi.
+// Mənbə yazısını qorumaq üçün kadrın ölçüsü əvvəlcədən seçilir. Son
+// yoxlama uğursuz olsa, başlıqsız ikinci nüsxə hazırlamaq olmaz.
 async function bloklaMontaj(p, yig, oxu) {
-  const bands = [];
-  for (let n = 0; ; n++) {
-    await yig();
-    if (!oxu || p.tamNitq?.y === null) return;
-    const r = await oxu();
-    if (!r?.toqqusma) return;
-    for (const q of r.danisiq || []) {
-      if (!Array.isArray(q.box) || !q.box.every(Number.isFinite) || !(q.box[2]>q.box[0])) continue;
-      bands.push([Math.floor(q.box[0]*H/1000),Math.ceil(q.box[2]*H/1000)]);
-    }
-    p.cagiris = false;
-    const old = blok(p), size = p.head.size;
-    const next = !n && bands.length ? uygunBlok(p,bands) : {y:null};
-    p.tamNitq = next.y === old.logoY && size === p.head.size ? {y:null} : next;
-  }
+  await yig();
+  if (oxu && (await oxu())?.toqqusma) throw qapiXeta("mənbə yazısı ilə 8ulduz.az başlığı üst-üstə düşür");
 }
 function ortukKlip(c, ortuk, p) {
   ortuk = require("./video-ortuk.cjs").yalnizLoqo(ortuk);
   const VO = require("./video-ortuk.cjs"), blokUst = p ? blok(p).fadeTop : H;
   const danisiq = [...(ortuk.danisiq || []), ...(ortuk.sil || []).filter(VO.danisiqdir)];
   if (danisiq.length) {
-    c = { ...c, tamEn: true, danisiq: true, blokUst, uzSebeb: "danışıq altyazısı qorunur" };
+    c = { ...c, tamEn: true, danisiq: true, nitqPanel: Boolean(p?.tamNitq?.panel), blokUst:p?.tercumeVaxt ? TERCUME_UST : blokUst, uzSebeb: "danışıq altyazısı qorunur" };
     const m = tamEnXerite(c), e = 8 + VO.YUMSAQ;
     // Loqo üçün yamağın yumşaq kənarı da danışıq mətninə dəyməməlidir.
     const sil = (ortuk.sil || []).filter(q => !VO.danisiqdir(q) && !danisiq.some(b =>
@@ -1436,7 +1416,9 @@ function goruntuSahe(c, alt, nitq = null) {
   const m = c.tamEn ? tamEnXerite(c) : { sx: W, sy: H, ox: 0, oy: 0 };
   const x = Math.max(0, -m.ox), w = Math.min(W, m.sx);
   let y = Math.max(0, -m.oy), h = Math.min(alt - y, m.kh || m.sy);
-  // Başlıq yuxarı çəkiləndə əsas görüntü aşağıda qala bilər.
+  // Əvvəlki montajların keyfiyyət yoxlamasında blok yuxarıda və ya
+  // kadrdan kənarda ola bilər. Ən böyük açıq sahəni ölç. Yeni montajda
+  // başlıq aşağıda sabitdir, danışıq panelinin boş fonunu sayma.
   if (c.danisiq && nitq && c.h > c.w) {
     const end = Math.min(H, y + m.sy);
     if (nitq.y === null) h = end - y;
@@ -1486,6 +1468,8 @@ function goruntuYoxla(file, s, { x, y, w, h }) {
 
 function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], focus = null, p = null, origAudio = "", ortuk = null, uz = null, klipSes = "", dublaj = null, tecili = false }) {
   const D = tl.duration.toFixed(2);
+  if (p && !p.tamNitq && ortuk?.danisiq?.length)
+    p = { ...p, tamNitq:tamNitqPlan(clips.find(c => c.file === ortuk.file), ortuk, p) };
   // Köhnə paketdə qalan yazı qutularını da loqo kimi işlətmə.
   ortuk = require("./video-ortuk.cjs").yalnizLoqo(ortuk);
   const temiz = ortuk?.sil?.length;
@@ -1522,7 +1506,6 @@ function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], fo
     bg = "[0:v]format=rgb24";
   }
   const li = plan.length || 1, ai = li + 1, foot = Boolean(p?.footage && plan.length);
-  const tamNitq = p?.tamNitq || tamNitqPlan(clips.find(c => c.file === ortuk?.file), ortuk, p);
   // Görüntülü videoda loqo şəkli kadr axınıdır (-loop 1): blokdakı loqo sonluqda sönür, sonluğun loqosu yavaşca görünür (fade).
   if (foot) args.push("-loop", "1", "-framerate", String(FPS), "-t", D);
   args.push("-i", logo);
@@ -1567,7 +1550,7 @@ function ffmpegArgs({ saheYaz, tl, assFile, logo, voiceFile, out, clips = [], fo
     // Görüntülü video: loqo blokda sonluğa qədər (blokla birlikdə 0,3 s-də söner), sonluqda ortada böyük loqo (outroLogo).
     const o = tl.outro[0].toFixed(2), off = (tl.outro[0] + 0.3).toFixed(2), ol = outroLogo();
     video = `${bg},ass=${assFile}${ASS_SHAPING}[t];[${li}:v]split=2[l1][l2];`
-      + `[l1]scale=-1:${LF.logoH}:flags=lanczos,format=rgba,fade=t=out:st=${o}:d=0.3:alpha=1[lg];[t][lg]overlay=${LF.textX}:${tamNitq?.y ?? blok(p).logoY}:format=rgb:enable='lt(t,${tamNitq?.y === null ? 0 : off})'[t2];`
+      + `[l1]scale=-1:${LF.logoH}:flags=lanczos,format=rgba,fade=t=out:st=${o}:d=0.3:alpha=1[lg];[t][lg]overlay=${p.sabitBlok?.textX ?? LF.textX}:${blok(p).logoY}:format=rgb:enable='lt(t,${off})'[t2];`
       + `[l2]scale=-1:${ol.h}:flags=lanczos,format=rgba,fade=t=in:st=${o}:d=0.3:alpha=1[lo];[t2][lo]overlay=${ol.x}:${ol.y}:format=rgb:enable='gte(t,${o})',format=yuv420p[v]`;
   } else {
     video = `${bg},ass=${assFile}${ASS_SHAPING}[t];[${li}:v]scale=-1:${L.logoH}:flags=lanczos,format=rgba[lg];[t][lg]overlay=${logoX()}:${logoY()}:format=rgb,format=yuv420p[v]`;
@@ -1856,12 +1839,14 @@ async function render(a, out, opt = {}) {
     if (Object.keys(d).length) a = { ...a, ...d };
   }
   const p = prepare(a, { cats, footage: clips.length > 0 || sekiller.length > 0 });
-  p.tamNitq = tamNitqPlan(mv, a.ortuk, p);
-  if (p.tamNitq?.y === null && mv) {
-    const m = tamEnXerite({...mv,danisiq:true,blokUst:H});
-    p.tamNitq = uygunBlok(p,a.ortuk.danisiq.map(q=>[Math.floor(q.y0*m.sy-m.oy),Math.ceil(q.y1*m.sy-m.oy)]));
+  if (mv) {
+    p.sabitBlok = SABIT;
+    p.head = sabitBasliq(p.head.lines.join(" "));
+    if (!p.head) throw qapiXeta("8ulduz.az başlığı bloka sığmır");
+    p.menbe = false;
+    p.film = null;
   }
-  p.cagiris = !p.tamNitq && cagirisQolu(opt.now ?? Date.now());
+  p.cagiris = !mv && cagirisQolu(opt.now ?? Date.now());
   // klip_boyu (X videosu): video ən azı klipin uzunluğu qədər (həddə qədər) davam edir — baxılan şey görüntünün özüdür.
   if (mv && Number(a.klip_boyu) > 0) p.min_s = Math.min(mv.dur, Number(a.klip_boyu));
   // Oxunuş sınağı (sahib, 2026-11-29; video_qrup.py): diktorsuz qolda mənbənin öz səsi gedir, video klip boyudur. Azərbaycanca danışıqda
@@ -1882,8 +1867,12 @@ async function render(a, out, opt = {}) {
   // video-material — xeber.json-a danışığın vaxtına bağlı tərcüməni yazır): Babək yox, orijinal səs; altyazılar seqmentlərin vaxtı ilə
   // (≤ 8 s, ≤ 2 sətir); klip başdan göstərilir, yalnız danışıqdan sonrakı səssiz quyruq kəsilir. Qrup 2-də tərcümə yoxdursa, əhatəsi
   // TERCUME_EHATE-dən azdırsa və ya danışıq göstərilən pəncərədən uzundursa video hazırlanmır. VIDEO_TERCUME=0 qapını söndürür.
-  const tc = mv ? tercumeOxu(a.tercume) : null;
-  if (mv && a.ses_qrup?.grup === 2 && process.env.VIDEO_TERCUME !== "0" && process.env.VIDEO_SES_QRUP !== "0") {
+  // Montajda ölçülmüş dil seçimdəki yazıdan üstündür. Köhnə tərcümə qrup 2 üçün dil sübutu ola bilməz.
+  const ozDil = tercumesiz(a.ses_qrup?.dil || a.yazi_dil || a.esli?.yazi_dil);
+  const xarici = a.ses_qrup?.grup === 2 && !ozDil;
+  const tc = mv && !ozDil ? tercumeOxu(a.tercume) : null;
+  if (mv && ozDil && menbeSesli(a)) a = { ...a, orijinal_ses: true, ses: false, yalniz_basliq: true };
+  if (mv && xarici && process.env.VIDEO_TERCUME !== "0" && process.env.VIDEO_SES_QRUP !== "0") {
     if (!tc) throw qapiXeta(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — tam tərcümə yoxdur: video hazırlanmır`);
     // Diktorsuz qalan sətirlər əhatəyə tərcümə kimi sayılmır, amma danışığın özü göstərilir: tərcümə + diktorsuz ≥ TERCUME_EHATE, tərcümənin
     // özü isə ən azı DIKTORSUZ_EHATE (video-yazi.cjs DIKTORSUZ.ehate) — video tərcüməsiz qalmasın.
@@ -1903,7 +1892,7 @@ async function render(a, out, opt = {}) {
   const envD = opt.env || process.env, diktorsuz = Boolean(mv && p.klip_s > 0 && (!diktorluNov(a, envD) || (tc && !dublajNov(a, envD))));
   const novAd = menbeSesli(a) ? "klipin öz səsi var — qlobal qayda: diktor yoxdur" : `xəbər deyil (${a.tur || "xeber"}${a.movzu ? `, ${a.movzu}` : ""})`;
   if (diktorsuz && tc && !kinoMu(a)) {
-    const parca = tercumeParcala(tc.seqmentler);
+    const parca = tercumeParcala(tc.seqmentler, TERCUME);
     p.chunks = parca.map(x => x.az); p.say = [...p.chunks, p.say.at(-1)]; p.davam = p.say.map(() => false);
     p.tercumeVaxt = parca.map(x => [x.b, x.s]); p.klip_bas = 0;
     a = { ...a, orijinal_ses: true, ses: false };
@@ -1937,7 +1926,6 @@ async function render(a, out, opt = {}) {
     // hesabatında «qısa klip» ayrıca sayılır, A/B-ni pozmur).
     // Xarici dildə danışıq (qrup 2; koordinator, 2026-11-30, iş 46350760548 — ingiliscə mətbuat konfransı 0 altyazı ilə getdi): oxunuş
     // sığmırsa video tərcüməsiz getmir — orijinal səs + azərbaycanca yazı (sınağın «altyazi» qolu kimi); yazı da sığmırsa video hazırlanmır.
-    const xarici = a.ses_qrup?.grup === 2;
     if (v && mv && tl.cumle < CUMLE_MIN) {
       log(`video: klip ${mv.dur.toFixed(1)} s — oxunuşun ${tl.cumle} cümləsi sığır (ən az ${CUMLE_MIN}): oxunuşsuz, orijinal səs${xarici ? " + azərbaycanca yazı (xarici danışıq)" : ""}`);
       orijinal = true; qisaKlip = true; v = null;
@@ -1991,6 +1979,7 @@ async function render(a, out, opt = {}) {
     const faydali = mv && goruntuMuddeti(mv.dur, tl);
     const planN = mv && fitsWide(mv) && a.ortuk?.uzler?.length ? (opt.planDeyisir || planDeyisir)(mv.file) : 0;
     const uzBilgi = mv && Array.isArray(a.ortuk?.uzler) ? { file: mv.file, uzler: a.ortuk.uzler, plan: planN } : null;
+    p.tamNitq = tamNitqPlan(mv, a.ortuk, p);
     let uzQerar = mv ? cerceve(mv, uzBilgi ? uzBilgi.uzler : null, { plan: planN }) : null;
     if (mv && a.ortuk?.danisiq?.length) uzQerar = ortukKlip(uzQerar, { sil: [], danisiq: a.ortuk.danisiq }, p);
     const uzFaiz = uzQerar?.tamEn ? kesimFaizi({ ...uzQerar, blokUst: blok(p).fadeTop, kadrAlt: blok(p).lineTop }) : 0;
@@ -2023,7 +2012,7 @@ async function render(a, out, opt = {}) {
       const bizim = VO.assYazilar(ass(p, tl));
       const vaxtlar = VO.qapiVaxtlari({duration:probe(hazir).duration,cover_s},bizim);
       const r = await VO.yoxla(hazir,{bizim,vaxtlar,cehd:1,log,nitq:a.ortuk?.nitq || []});
-      if (r.toqqusma) log("video: mənbə yazısı ilə toqquşma, 8ulduz bloku yenidən yerləşdirilir");
+      if (r.toqqusma) log("video: mənbə yazısı ilə toqquşma, montaj saxlanıldı");
       return r;
     } : null;
     await bloklaMontaj(p,async () => {
@@ -2060,7 +2049,7 @@ async function render(a, out, opt = {}) {
     // Çərçivə (koordinator, 2026-12-02): rejim, səbəbi və mənbənin ölçüsü — son qapı (video-ortuk.cjs cerceveSetri) hökmü ilə bir sətirdə yazır.
     // Son kadr yoxlaması başlığı hərəkət saymasın, aşağıdakı real görüntü də ölçülsün.
     if (mv && p.tamNitq && Math.abs(mv.w / mv.h - W / H) < 0.01)
-      meta.nitqBlok = p.tamNitq.y === null ? [] : [p.tamNitq.top, p.tamNitq.bottom];
+      meta.nitqBlok = [p.tamNitq.top, p.tamNitq.bottom];
     if (mv) { const rejim = meta.kesilen > 0 ? "kesim" : "tam_en"; meta.cerceve = { rejim, sebeb: uzQerar?.uzSebeb || "", menbe: `${mv.w}×${mv.h}`, kesim_faiz: rejim === "tam_en" ? uzFaiz : kesimFaizi(mv) }; }
     fs.writeFileSync(out.replace(/\.mp4$/i, "") + ".json", JSON.stringify(meta, null, 1));
     if (opt.keepAss) fs.copyFileSync(path.join(dir, "video.ass"), out.replace(/\.mp4$/i, "") + ".ass");
@@ -2084,7 +2073,7 @@ function mp4Qutu(buf) {
   return { moov: !!moov, faststart: !!moov && (!mdat || moov.o < mdat.o), elst };
 }
 
-module.exports = { bloklaMontaj, uygunBlok, goruntuMuddeti, goruntuSahe, goruntuYoxla, tamNitqPlan, montajEt, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
+module.exports = { SABIT, TERCUME, TERCUME_ALT, sabitBasliq, bloklaMontaj, goruntuMuddeti, goruntuSahe, goruntuYoxla, tamNitqPlan, montajEt, MONTAJ_TIMEOUT_MS, TECILI_MONTAJ_MS, filmSetirleri, basliqCumleTam, FILM_LH, oxuMuddeti, ALTYAZI_OXU_MAX_S, mp4Qutu, diktorluNov, menbeSesli, dublajNov, SES_SONME_S, KLIP_SON_PAY_S, DUBLAJ, dublajPlan, dublajAudio, nitqAraligi, klipSesAraligi, KLIP_SES_GIRIS_S, maxrateOf, FAYL_HEDEF_B, ICZ, icEksen, icZolaqOxu, icPiksel, icZolaqOf, icQutu, icQutular, icCrop, planDeyisir, PLAN_SCENE, KLIP_SAQULI_HEDD, KESIM_HEDD, kesimFaizi, cerceve, uzSigir, fitsWide, CAGIRIS, cagirisQolu, cagirisAnlari, abuneCagiris, kapsul, igGunu, uzKesim, tamEnXerite, uzlerGorunur, UZ_KENAR, tercumeOxu, tercumeParcala, TERCUME_EHATE, DIKTORSUZ_EHATE, altyaziSonu, ortukKlip, menbeAcik, PLATFORMA, KOMPAS, kompasGulu, kompasli, HEAD_LH, menbeKlip, menbeKlipXeta, sekilFilter, sekilKlipleri, HEREKET, render, prepare, timeline, ass, ffmpegArgs, shotPlan, shotBounds, wordTimes, clipFilter, focusX, focusOf, blok, vurgu, kuncXett, LF, BASLIQ, basliqSigir, iriBasliq, basliqXeta, basliqQisalt, CAPF, FOOT_W, captionChunks, captionSentences, bodyText, fitHeadline, wrap, textWidth, sourceLine, bakuTime, probe, storyFields,
   W, H, FPS, MIN_S, MAX_S, TAM_MAX_S, SAHIB_MAX_S, klipSetri, L, COLOR,
   // Hava videosu (video-hava.cjs) eyni brendi, səsi, altyazını və kodlaşdırmanı işlədir: qayda iki yerdə yazılmır.
   clean, voice, sesAdi, run, assColor, assTime, assText, rect, circle, logoX, logoY, logoW, LOGO, BRAND_ASS, X0, TEXT_W, FONT, CAP_SIZE, CAP_PAD, CAP_W,

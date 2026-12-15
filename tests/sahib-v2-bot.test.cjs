@@ -45,7 +45,7 @@ test("şəxsi video şifrələnir, növbə və jurnalda şəxsi məlumat görün
   assert.match(first.id,/^tgfile-[a-f0-9]{32}$/);
   assert.equal(first.oncelik,now);
   assert.equal(first.tur,"tgfile");
-  assert.deepEqual(Object.keys(first).sort(),["bot","gelib","id","oncelik","tgenc","tur"]);
+  assert.deepEqual(Object.keys(first).sort(),["bot","gelib","id","imza","oncelik","tgenc","tur"]);
   const publicData = JSON.stringify([b.sent,b.nv.oxu(),b.logs]);
   for(const text of [env.TELEGRAM_BOT_TOKEN,env.SAHIB_TELEGRAM,privateFile.file_id,privateFile.file_unique_id,"Şəxsi videonun izahı"]) {
     assert.equal(publicData.includes(text),false);
@@ -308,4 +308,125 @@ test("yeni sahib əmri ləng kanalları gözləmir, digər seçimlər növbəti 
   assert.equal(first.namized[0].url,x.v2u);
   slow=false;
   assert.equal((await run()).namized[0].id,x.id);
+});
+
+test("yalnız sahibin özünün şəxsi əmri imzalanır, X keçidinin imzası git yazısından sonra da yoxlanır",async t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const id="9123456789012345", u="https://video.twimg.com/demo.mp4";
+  const b=setup(t,{items:[],arxiv:[item(id,"Source",{u})]});
+  const text="https://x.com/Source/status/"+id;
+  for (const from of [null,{id:123,is_bot:false},{id:env.SAHIB_TELEGRAM,is_bot:true}])
+    assert.deepEqual(await b.send({from,text}),[]);
+  assert.equal(b.sent.length,0);
+  await b.send({text});
+  let branch={items:[]};
+  const git=([op],input)=>{
+    if(op==="ls-remote") return "abcdef";
+    if(op==="show") return JSON.stringify(branch);
+    if(op==="hash-object") branch=JSON.parse(input);
+    return "ok";
+  };
+  const nv=SB.budaqNovbe(git,SB.BUDAQ,Date.parse(start));
+  const save=i=>SB.novbeYaz(nv,JSON.parse(b.sent[i].element),now,Date.parse(start));
+  const run=async (it,config={})=>(await M.topla({root:b.ctx.root,now,env:{...env,...config,X_ISTI:"0"},
+    fetch:async()=>Response.json({content:Buffer.from(JSON.stringify({items:[it]})).toString("base64")})})).namized;
+  assert.equal(save(0),"yazıldı");
+  const [first]=branch.items;
+  assert.equal(first.v2u,u);
+  assert.equal(first.u,undefined);
+  assert.ok(SB.imzaliElement(first,env));
+  assert.equal((await run(first))[0]._sahibImzali,true);
+  assert.equal((await run({...first,title:"kənar məlumat",_avtoId:"x"}))[0].title,"");
+  assert.equal((await run({...first,title:"kənar məlumat",_avtoId:"x"}))[0]._avtoId,undefined);
+  assert.doesNotMatch(JSON.stringify(b.sent),new RegExp(env.SAHIB_TELEGRAM+"|"+env.TELEGRAM_BOT_TOKEN));
+  for (const patch of [{id:"123123123"},{v2u:u+"?q=1"},{oncelik:now},{gelib:start},{imza:"0".repeat(64)},{imza:""}])
+    assert.deepEqual(await run({...first,...patch,_sahibImzali:true}),[]);
+  for (const config of [{SAHIB_TELEGRAM:"1234567"},{TELEGRAM_BOT_TOKEN:"different"}])
+    assert.deepEqual(await run(first,config),[]);
+  const {imza,...kohne}=first;
+  assert.equal((await run({...kohne,_sahibImzali:true}))[0]._sahibImzali,undefined);
+  assert.equal(M.sahibAday({...first,_sahibImzali:true},now)._sahibImzali,undefined);
+  await b.send({text:"Təcili "+text});
+  assert.equal(save(1),"yazıldı");
+  assert.equal(branch.items.length,1);
+  assert.notEqual(branch.items[0].imza,first.imza);
+  assert.equal((await run(branch.items[0]))[0]._sahibImzali,true);
+});
+
+test("fayllar sərbəst mətn sayğacına düşmür, imzalı tapşırıq bərpa olunur",async t=>{
+  const b=setup(t);
+  b.ctx.say.mesaj=41;
+  await b.send({video:privateFile});
+  assert.equal(b.sent.length,1);
+  const [x]=b.nv.oxu().data.items;
+  assert.ok(SB.imzaliElement(x,env));
+  assert.equal(SB.imzaliElement({...x,tgenc:x.tgenc+"1"},env),null);
+});
+
+test("yığcam jurnalın qəbzi eyni videonu yenidən göndərməyə qoymur",async t=>{
+  const x=item("123456789","Source");
+  const b=setup(t,{items:[x]},{evvel:[{id:x.id,nov:"sahib",nets:["facebook","instagram"]}],posted:[]});
+  const [status]=await b.send({text:"/novbe"});
+  assert.match(status.text,/Növbədə 0 video/);
+  assert.match(status.text,/Facebook, Instagram/);
+  const [r]=await b.send({text:"Təcili https://x.com/Source/status/"+x.id});
+  assert.match(r.text,/Facebook, Instagram/);
+  assert.equal(b.sent.length,0);
+});
+
+test("bir kanal postu iki nömrə ilə gələndə yalnız imzalı bot tapşırığı seçilir",async t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  M.igSifirla();
+  t.after(()=>M.igSifirla());
+  const b=setup(t);
+  fs.mkdirSync(path.join(b.ctx.root,".github"));
+  fs.writeFileSync(path.join(b.ctx.root,".github/video-kanal.json"),JSON.stringify({
+    telegram:[{kanal:"Sinaq",ad:"Sınaq"}],instagram:[{hesab:"sinaq"}]}));
+  await b.send({text:"https://t.me/sinaq/17\nhttps://www.instagram.com/reel/AbCdE/"});
+  assert.equal(b.sent.length,2);
+  const data=b.nv.oxu().data;
+  const fetch=async url=>{
+    if(url.includes("contents/video-sahib.json")) return Response.json({content:Buffer.from(JSON.stringify(data)).toString("base64")});
+    if(url.includes("t.me/s/")) return new Response('<html><div class="tgme_widget_message" data-post="Sinaq/17"><video src="https://cdn4.telesco.pe/file/demo"></video><time datetime="'+date+'"></time></div>');
+    if(url.includes("graph.facebook.com")) return Response.json({business_discovery:{media:{data:[
+      {id:"123456",media_type:"VIDEO",permalink:"https://www.instagram.com/sinaq/p/AbCdE/?ig=123",
+      media_url:"https://cdninstagram.com/a.mp4",timestamp:date}]}}});
+    return new Response("",{status:404});
+  };
+  const {namized,say}=await M.topla({root:b.ctx.root,now,env:{...env,X_ISTI:"0",IG_USER_ID:"123456",FB_PAGE_TOKEN:"stub"},fetch});
+  assert.deepEqual(namized.map(x=>[x.id,x._avtoId]),[["tg-sinaq-17","tg-Sinaq/17"],["ig-AbCdE","ig-123456"]]);
+  assert.ok(namized.every(x=>x.sahib && x._sahibImzali));
+  assert.deepEqual([say.sahib,say.tg,say.ig],[2,0,0]);
+  t.mock.method(Date,"now",()=>now);
+  const S=require("../.github/scripts/v2/sahib.cjs"), VK=require("../.github/scripts/video-kanal.cjs");
+  let sorqu=0;
+  const opts={VK:{...VK,menbeler:()=>({instagram:[{hesab:"sinaq"}]}),
+    igHesab:async()=>{sorqu++;return null;}},env:{FB_PAGE_TOKEN:"stub"}};
+  const ig=namized[1];
+  assert.equal((await S.kanal(ig,opts)).id,ig._avtoId);
+  assert.equal(sorqu,0);
+  for(const patch of [{_avtoId:"ig-1"},{hesab:"başqa"},{id:"ig-BaSqa",link:"https://www.instagram.com/reel/BaSqa/"}])
+    assert.equal(await S.kanal({...ig,...patch},opts),null);
+  assert.equal(sorqu,2);
+});
+
+test("eyni anda gələn üç imzalı video yazılmasa eyni dəqiqədə bərpa olunur",async t=>{
+  const b=setup(t);
+  const yaz=b.ctx.gonder;
+  b.ctx.gonder=async()=>false;
+  for (let i=0;i<3;i++) await b.send({video:{...privateFile,file_unique_id:"video-"+i}});
+  assert.equal(b.ctx.gozle.length,3);
+  b.ctx.gonder=yaz;
+  b.ctx.now=()=>now+61000;
+  assert.deepEqual(await SB.tesdiq(b.ctx),[]);
+  const items=b.nv.oxu().data.items;
+  assert.equal(new Set(items.map(x=>x.id)).size,3);
+  assert.ok(items.every(x=>SB.imzaliElement(x,env)));
+  b.ctx.now=()=>now+122000;
+  assert.deepEqual(await SB.tesdiq(b.ctx),[]);
+  assert.equal(b.ctx.gozle.length,0);
+  assert.equal(b.sent.length,3);
+  const [one]=items;
+  assert.throws(()=>SB.novbeYaz(b.nv,{...one,imza:"zədə"},now),/imzası/);
+  assert.equal(SB.novbeTemiz({items:[{...one,imza:"zədə"}]}).items[0].imza,"");
 });

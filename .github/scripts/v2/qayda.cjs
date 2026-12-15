@@ -41,6 +41,18 @@ function azBasliq(s) {
   if (!az && en >= 1) return false;
   return az;
 }
+// Kadrın sadə təsviri başlıq üçün yetərli deyil. Çıxışın mövzusu,
+// qərarı və ya nəticəsi olmalıdır. Əsər adları bu süzgəcdən keçmir.
+function menaliBasliq(s) {
+  if (!azBasliq(s) || linksiz(s) !== s || s.includes("@")) return false;
+  const t = basliqMetni(s);
+  if (/^(?:sahibin göndərdiyi video|təcili xəbər|son dəqiqə|maraqlı (?:video|görüntülər)|günün videosu|videoda görünənlər)$/.test(t)) return false;
+  if (/(?:^| )(?:altdakı yazıda|ekrandakı yazıda|kadrın aşağısında|kadrlarda görünən|videoda gördüyünüz|videonun altında) /.test(t)) return false;
+  if (/^(?:kadrda|videoda|görüntüdə|şəkildə) .*(?:görünür|əks olunub|göstərilir|yer alır)$/.test(t)) return false;
+  if (/(?:^| )(?:danışır|danışdı|çıxış (?:edir|etdi)|nitq söyləyir|açıqlama (?:verdi|verir)|müsahibə (?:verdi|verir)|sual(?:lar)?a cavab verir|oturub|əyləşib|kameraya baxır)$/.test(t) &&
+      !/ (?:barədə|haqqında|haqda|ilə bağlı|dair|uğrunda|əleyhinə|lehinə|səbəbindən|üzündən|etiraz olaraq) /.test(t)) return false;
+  return true;
+}
 function linksiz(s) {
   return String(s || "")
     .replace(/https?:\/\/\S+/gi, "")
@@ -67,8 +79,8 @@ function yazi(x) {
   // Yalnız danışığı təsdiqlənmiş klipdə filmin öz adını, əlavə izahsız götür.
   if (x?.kino && x.dil === "az" && typeof x.film === "string" && title === kinoBasliq(x.film) &&
       /\p{L}/u.test(title) && !/[^\p{Script=Latin}\p{N}\p{P}\p{Zs}]/u.test(title)) return title;
-  if (!azBasliq(title)) return "";
-  const govde = [x?.tesvir, x?.summary, x?.text].map(linksiz).find(t => t && t !== title && azBasliq(t) && eyniMovzu(title, t)) || "";
+  if (!menaliBasliq(title)) return "";
+  const govde = [x?.tesvir, x?.summary, x?.text].map(linksiz).find(t => t && basliqMetni(t) !== basliqMetni(title) && menaliBasliq(t) && eyniMovzu(title, t)) || "";
   const metn = [title, govde].filter(Boolean).join("\n\n");
   return /https?:\/\/|\bwww\./i.test(metn) ? "" : metn;
 }
@@ -225,7 +237,8 @@ function tekrar(x, state, now, { ilkin = false } = {}) {
     if (x?.hash && p.hash && p.hash === x.hash) return "eyni media hash";
     if (x?.nitqIzi && p.nitqIzi && MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
     if (x?.goruntuIzi && p.goruntuIzi && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)) return "eyni video kadrları";
-    if (x?.id && String(p.id) === String(x.id) && sec - Number(p.t) <= TEKRAR_DEQ * 60) return "eyni video";
+    if (x?.id && (String(p.id) === String(x.id) || (x._avtoId && x._avtoId === p.id) || p._avtoId === x.id) &&
+        (p.nets?.length || sec - Number(p.t) <= TEKRAR_DEQ * 60)) return "eyni video";
   }
   const eyni = bagliXeberler(x,state,now);
   const p = eyni[0];
@@ -245,11 +258,12 @@ function tekrar(x, state, now, { ilkin = false } = {}) {
   return x ? MV.limit(x,state,now) : "";
 }
 function kinoYeri(state, now) {
-  if (state.posted?.some(p => p.kino && p.proses && now/1000 - p.t < 900)) return "kino göndərilir";
+  if (state.posted?.some(p => p.kino && p.pay !== "sahib" && p.proses && now/1000 - p.t < 900)) return "kino göndərilir";
   const day = baku(now).day;
   const bu = (state.kino || []).filter(k => baku(k.t * 1000).day === day).sort((a, b) => b.t - a.t);
   if (bu.length >= KINO_GUN) return `kino: bu gün ${bu.length} klip var (hədd ${KINO_GUN})`;
-  if (bu[0] && now / 1000 - bu[0].t < KINO_ARA_S) return `kino: sonuncu ${Math.round((now / 1000 - bu[0].t) / 60)} dəq əvvəl (ara 6 saat)`;
+  const son = Math.max(0,...(state.kino || []).map(k=>k.t));
+  if (son && now / 1000 - son < KINO_ARA_S) return `kino: sonuncu ${Math.round((now / 1000 - son) / 60)} dəq əvvəl (ara 6 saat)`;
   return "";
 }
 function kinoBasliq(film) {
@@ -371,6 +385,6 @@ function siraQur(list, state, now) {
 }
 module.exports = {
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

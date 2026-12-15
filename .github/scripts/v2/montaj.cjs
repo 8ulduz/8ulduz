@@ -2,13 +2,15 @@
 // Montajçılar yalnız fayl qaytarır. Telegram, hesablar, rezerv və göndəriş jurnalı əsas prosesdə qalır.
 const fs = require("node:fs"), path = require("node:path");
 const Q = require("./qayda.cjs");
+const T = require("./tesdiq.cjs");
+const R = require("./ritm.cjs");
 const isler = new Map();
 const sira = ["sahib", "xeber", "kino", "baxis"];
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
 function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
-  const pay = require("./ritm.cjs").plan(state,now,env);
-  const teklif = require("./tesdiq.cjs").yerVar(state,now);
+  const pay = R.plan(state,now,env);
+  const teklif = T.yerVar(state,now);
   // Başlıqda şəhər yoxdursa, yerli kanalın təzə görüntüsünü kadrdan
   // yoxlaya bilərik. Nəticə yalnız emaldan sonra Azərbaycan xəbəri sayılır.
   const namelum = x => nov(x) === "baxis" && ["tg","ig"].includes(x.nov) && x.m === "xeber" &&
@@ -20,17 +22,17 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
     if (sec.has(k) || isler.has(k) || (k === "xeber" && !pay.xeberYer)) continue;
     if (k === "kino" && (!pay.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
     if (k === "baxis" && (!pay.tesdiqYer || !teklif)) continue;
-    if ([...isler.values(), ...sec.values()].some(v => v.id === x.id)) continue;
+    if (T.gozleyen(state,now,x) || [...isler.values(), ...sec.values()].some(v => T.eyni(v,x))) continue;
     sec.set(k, x);
   }
   // İki montaj yeri təcili işlər üçündür. Adi baxış və səhnə bir yeri bölüşür.
   for (const k of sira) {
     const x = sec.get(k);
-    if (!x || (["kino","baxis"].includes(k) && (isler.has("kino") || isler.has("baxis")))) continue;
+    if (!x || (["kino","baxis"].includes(k) && (isler.has("kino") || (isler.has("baxis") && !isler.get("baxis").msg)))) continue;
     const yer = path.join(dir, k);
     fs.mkdirSync(yer, {recursive:true});
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
-    const job = { id:x.id, yer };
+    const job = { id:x.id, ...T.izler(x), gelib:x.gelib, yer };
     isler.set(k,job);
     if (x._kataloq) require("./sahne.cjs").goturuldu(x);
     const basla = item => {
@@ -38,7 +40,8 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
       child.once("message", msg => { job.msg = msg; });
       child.once("error", () => { job.msg = { sebeb:"montaj işə düşmədi" }; });
       child.once("exit", () => { job.msg ||= { sebeb:"montaj yarımçıq qaldı" }; });
-      child.send({ x:item, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn } });
+      child.send({ x:item, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn,
+        gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g)})) } });
     };
     if (x.sahib && ["tgfile","kanal"].includes(x.tur)) {
       require("./sahib.cjs").hazirla(x,{env,dir:yer,f}).then(r=>{
@@ -51,8 +54,11 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
   for (const k of sira) {
     const job = isler.get(k);
     if (!job?.msg || (saxla && (job.msg.hazir || k !== "sahib"))) continue;
-    if (k === "kino" && (blok || !pay.tesdiqYer || Q.kinoYeri(state,now))) continue;
+    if (k === "kino" && job.msg.hazir && (blok || !R.kinoYeri(pay,now) || Q.kinoYeri(state,now))) continue;
     const { hazir, sebeb, emn, red } = job.msg;
+    // Montaj gedərkən yer dolubsa eyni faylı yenidən hazırlama.
+    if (hazir && k === "sahib" && !pay.sahib.length) continue;
+    if (hazir && !Q.avtomatik(hazir.sec) && !teklif && !T.gozleyen(state,now,hazir.sec)) continue;
     isler.delete(k);
     if (emn) state.emn[job.id] = emn;
     if (!hazir || hazir.sec.id !== job.id) {
@@ -63,7 +69,10 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
       log("v2 montaj: " + job.id + " — " + String(sebeb || "alınmadı").slice(0,120));
-      if (red && k === "sahib") require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),f).catch(()=>{});
+      if (red && k === "sahib") {
+        (state.sahibBildiris ||= {})[job.id] = [job.gelib,job.id,red].join("|");
+        require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),f).catch(()=>{});
+      }
       continue;
     }
     if (state.cehd) delete state.cehd[job.id];
@@ -73,10 +82,13 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
 }
 if (require.main === module) process.once("message", async ({x,dir,filmDir,state}) => {
   try {
+    const evvel = state.emn[x.id];
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:globalThis.fetch, state,
       dir, VE:require("../video-eman.cjs"), opts:{ hazirla:true, filmDir, bildir:async()=>false }, canli:true, hesabat:{red:[]} });
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
-    process.send({ hazir:r.hazir, qati:eyni, sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn:state.emn[x.id], red:state.emn[x.id]?.red }, () => process.exit(0));
+    const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
+    process.send({ hazir:r.hazir, qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch { process.exitCode = 1; process.disconnect(); }
 });
-module.exports = { hazirla, nov };
+const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
+module.exports = { hazirla, nov, kinoHazir };
