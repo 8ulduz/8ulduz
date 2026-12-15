@@ -272,11 +272,11 @@ test("düstur: any 60 minutes hold at most 4 — 3 at the end of an hour and 3 a
   for (const t of ts) assert.ok(ts.filter(u => u > t - 3600 && u <= t).length <= 4, new Date(t * 1000).toISOString());
   // SAAT_SURUSEN=0 — əvvəlki say: 11:05-də saatın özündə 1 video, yer açıqdır (3 + 3 halı).
   assert.equal(SV.dustur({ pn }, at(5), { SAAT_SURUSEN: "0" }).b.cem, 1);
-  // Hər iki hesabda dərc vaxtının sürüşməsinə bir video güzəşt. 24 saatlıq hədd yalnız Facebook Reels üçündür.
+  // Hər iki hesabda dərc vaxtının sürüşməsinə bir video güzəşt.
   const { HEDD } = require("../.github/scripts/paylasim-nezaret.cjs");
   assert.equal(HEDD.saatda.instagram,5);
   assert.equal(HEDD.saatda.facebook, 5);
-  assert.equal(HEDD.fbReels24, 30);
+  assert.equal(HEDD.fbReels24, undefined);
 });
 
 // Eyni klip (sahib, 2026-12-11 — nəzarətçi: «eyni video 191 dəqiqə arayla (3/3 kadr eyni)», Kiyevdə partlayış): paylaşmadan əvvəl hazır

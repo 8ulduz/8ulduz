@@ -78,7 +78,7 @@ for (const status of [200,503]) test("rezerv zamanı digər videonun qəbzləri 
 
 test("eyni anda iki rezervdən yalnız biri sonuncu yeri götürür", async () => {
   const j = jurnal(() => 200), state = H.bos(), now = Date.now();
-  // Facebook-da saatın 4-cü və son 24 saatın 30-cu Reels yeri boşdur.
+  // Facebook-da son 60 dəqiqənin 4-cü yeri boşdur.
   for (let i=0;i<26;i++) H.qeydPost(state,{id:"kohne-"+i,sahib:true},now-7200e3,["facebook"]);
   for (let i=0;i<5;i++) {
     const nets = ["youtube","tiktok","telegram"];

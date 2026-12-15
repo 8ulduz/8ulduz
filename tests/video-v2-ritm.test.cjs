@@ -8,7 +8,7 @@ const video = (i, az=true) => ({ id:"v"+i, hash:"h"+i, _az:az, nov:"tg", tesdiql
 const gun = Date.parse("2026-12-14T20:00:00Z"); // Bakı 00:00
 const SAAT=3600e3, GUN=24*SAAT, DEQ=60000;
 
-test("yalnız qısa videolarla iki Bakı günü: Facebook 30 Reels, Instagram saatda 3–4, hər onluqda 6 yerli", async () => {
+test("yalnız qısa videolarla iki Bakı günü: Facebook və Instagram saatda 3–4, hər onluqda 6 yerli", async () => {
   const state = H.bos();
   // Hər 2 dəqiqədə yeni namizəd var. Qəbul edilməmiş namizəd yer tutmur.
   for (let i=0; i<2*GUN/(2*DEQ); i++) {
@@ -23,30 +23,21 @@ test("yalnız qısa videolarla iki Bakı günü: Facebook 30 Reels, Instagram sa
   for (const start of [gun,gun+GUN]) {
     for (const net of ["instagram","facebook"]) {
       const rows = state.posted.filter(p=>p.nets.includes(net) && p.vaxt[net]>=start && p.vaxt[net]<start+GUN);
-      if (net==="facebook") {
-        assert.equal(rows.length,30);
-        assert.equal(rows.filter(p=>p.pay==="az").length,18);
-        for (let i=0;i<7;i++) {
-          const h=rows.filter(p=>Math.floor((p.vaxt[net]-start)/SAAT)===i);
-          assert.ok([3,4].includes(h.length));
-        }
-        if (start===gun) assert.ok(rows.every(p=>p.nets.includes("instagram")));
-      } else {
-        for (let i=0;i<24;i++) {
-          const n=rows.filter(p=>Math.floor((p.vaxt[net]-start)/SAAT)===i).length;
-          assert.ok([3,4].includes(n),i+"-ci saatda "+n);
-        }
+      assert.ok(rows.every(p=>p.nets.includes("instagram") && p.nets.includes("facebook")));
+      for (let i=0;i<24;i++) {
+        const n=rows.filter(p=>Math.floor((p.vaxt[net]-start)/SAAT)===i).length;
+        assert.ok([3,4].includes(n),net+" "+i+"-ci saatda "+n);
       }
       for (let i=0;i+10<=rows.length;i+=10)
         assert.equal(rows.slice(i,i+10).filter(p=>p.pay==="az").length,6,net);
     }
   }
   const log = R.hesabat(R.plan(state,gun+2*GUN-1,{}));
-  assert.match(log,/facebook son 60 dəq 0\/4 Reels son 24 saat 30\/30/);
+  assert.match(log,/facebook son 60 dəq [34]\/4 Reels və naməlum format/);
   assert.match(log,/instagram son 60 dəq [34]\/4/);
 });
 
-test("eyni montaj hər iki hesaba 15 dəqiqəlik pəncərədə gedir, uzun videolar Reels yerini tutmur", async () => {
+test("eyni montaj hər iki hesaba 15 dəqiqəlik pəncərədə gedir, uzun və qısa videolar eyni saatlıq həddə daxildir", async () => {
   const s=H.bos();
   for(let i=0;i<40;i++) {
     const t=gun+i*15*DEQ;
@@ -65,10 +56,10 @@ test("eyni montaj hər iki hesaba 15 dəqiqəlik pəncərədə gedir, uzun video
   const t=gun+10*SAAT;
   assert.equal(s.posted.filter(p=>p.pay==="az").length,24);
   assert.equal(R.hesab(s,"facebook",t).reels,30);
-  assert.equal(R.plan(s,t,{},null).az.includes("facebook"),true);
+  assert.equal(R.plan(s,t,{}).az.includes("facebook"),true);
   for (const duration of [90,undefined,30]) {
     const adlar=R.plan(s,t,{}, {duration}).az;
-    assert.ok(!adlar.includes("facebook") && adlar.includes("instagram"));
+    assert.ok(adlar.includes("facebook") && adlar.includes("instagram"));
   }
   const uzun={...video(45),duration:90.01};
   assert.ok(!R.plan(s,t,{VIDEO_FB_UZUN:"0"},uzun).sahib.includes("facebook"));
@@ -78,16 +69,18 @@ test("eyni montaj hər iki hesaba 15 dəqiqəlik pəncərədə gedir, uzun video
   assert.equal(R.hesab(s,"facebook",t).rezerv,1);
 });
 
-test("Bakı gecə yarısında bölgü yenilənir, Facebook 24 saat tamamlanana qədər 31-ci videonu buraxmır", () => {
+test("Bakı gecə yarısında bölgü yenilənir, 30 Reels növbəti paylaşımı dayandırmır", () => {
   const s=H.bos();
   for(let i=0;i<30;i++) H.qeydPost(s,video(i),gun+i*48*DEQ,["facebook"]);
   const t=gun+GUN;
-  assert.equal(R.hesab(s,"facebook",t-1).yer,false);
+  assert.equal(R.hesab(s,"facebook",t-1).reels,30);
+  assert.equal(R.hesab(s,"facebook",t-1).yer,true);
+  assert.equal(R.hesab(s,"facebook",t).reels,29);
   assert.equal(R.hesab(s,"facebook",t).yer,true);
   assert.equal(R.hesab(s,"facebook",t).az,0);
   const son=s.posted[0];
   son.vaxt={facebook:gun+DEQ};
-  assert.equal(R.plan(s,t,{}).sahib.includes("facebook"),false);
+  assert.equal(R.plan(s,t,{}).sahib.includes("facebook"),true);
   assert.equal(R.plan(s,t,{}).az.includes("instagram"),true);
   assert.equal(R.plan(s,t+DEQ,{}).az.includes("facebook"),true);
 });
@@ -109,7 +102,7 @@ test("gecə yarısından əvvəlki aktiv rezerv yeni günün ilk yerini qoruyur,
 test("son yeri paralel yalnız biri tutur, saat sərhədi yeni yer açmır, digər şəbəkə işləyir", async () => {
   const state = H.bos();
   for (let i=0; i<29; i++)
-    H.qeydPost(state,{id:"owner"+i,sahib:true},gun-60000,["facebook"]);
+    H.qeydPost(state,{id:"owner"+i,sahib:true},i<3?now-(i+1)*15*DEQ:gun-60000,["facebook"]);
   for (let i=0; i<5; i++)
     H.qeydPost(state,{id:"other"+i,sahib:true},now-60000,["youtube","tiktok"]);
   const r = await Promise.all([1,2].map(i=>H.rezerv(state,video(i),{env:{},now})));
@@ -119,11 +112,11 @@ test("son yeri paralel yalnız biri tutur, saat sərhədi yeni yer açmır, dig�
   await H.bitir(state,video(1),now,["facebook"],{});
   const ig = await H.rezerv(state,video(3),{env:{},now:now+1000});
   assert.deepEqual(ig.yalniz,["instagram"]);
-  assert.equal(R.hesab(state,"facebook",now+1000).say,1);
+  assert.equal(R.hesab(state,"facebook",now+1000).say,4);
   assert.equal(R.hesab(state,"facebook",now+1000).reels,30);
   assert.equal(R.hesab(state,"instagram",now+1000).rezerv,1);
   assert.equal(R.hesab(state,"facebook",now+3540000).reels,30);
-  assert.equal(R.hesab(state,"facebook",gun+GUN).reels,1);
+  assert.equal(R.hesab(state,"facebook",gun+GUN).reels,4);
 });
 
 test("qəbz vaxtı Bakı gününü müəyyən edir, cavabı itən cəhd yalnız öz hesabında yer tutur", async () => {

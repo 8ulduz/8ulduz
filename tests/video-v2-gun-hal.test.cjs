@@ -52,7 +52,7 @@ test("gecə yarısını keçən rezerv bərpadan sonra yalnız ayrılmış hesab
 test("sahibin yığcam jurnaldakı təkrar cəhdi bir yeri tutur, köhnə növbə onu təkrar aça bilmir", async () => {
   const state = H.bos(), now = gun+90000, x = {id:"sahib",sahib:true};
   for (let i = 0; i < 29; i++)
-    H.qeydPost(state,{id:"fb-"+i,sahib:true},gun-(30-i)*1800000,["facebook"]);
+    H.qeydPost(state,{id:"fb-"+i,sahib:true},gun-(i<3?(i+1)*600000:(30-i)*1800000),["facebook"]);
   H.qeydPost(state,x,gun-120000,[]);
   const p = state.posted.at(-1);
   p.cehdVaxt = { facebook:gun-60000 };
@@ -66,16 +66,16 @@ test("sahibin yığcam jurnaldakı təkrar cəhdi bir yeri tutur, köhnə növb�
   const sahib = son.posted.find(p => p.id === x.id);
   assert.equal(sahib.sahibCehd,2);
   assert.equal(sahib.cehdVaxt.facebook,now);
-  assert.equal(R.hesab(son,"facebook",now).say,0);
+  assert.equal(R.hesab(son,"facebook",now).say,3);
   assert.equal(R.hesab(son,"facebook",now).reels,30);
   assert.equal(R.hesab(son,"facebook",now).rezerv,1);
   assert.equal((await H.sahibCehd(son,g,x,{env,f,now})).dayan,true);
 });
 
-test("başqa videolar 30 yeri tutubsa, gecə yarısından sonra da sahibin təkrarı açılmır", async () => {
+test("başqa videolar saatın 4 yerini tutubsa, gecə yarısından sonra da sahibin təkrarı açılmır", async () => {
   const state = H.bos(), now = gun+90000, x = {id:"sahib",sahib:true};
-  for (let i = 0; i < 30; i++)
-    H.qeydPost(state,{id:"fb-"+i,sahib:true},gun-(30-i)*1800000,["facebook"]);
+  for (let i = 0; i < 4; i++)
+    H.qeydPost(state,{id:"fb-"+i,sahib:true},gun-(i+1)*600000,["facebook"]);
   H.qeydPost(state,x,gun-120000,["instagram"]);
   const g = { id:x.id, rezT:state.posted.at(-1).t, cehd:0, tekrar:["facebook"] };
   const { yeni, f } = await berpa(state,now);

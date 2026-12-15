@@ -15,7 +15,7 @@ function hedefler(env, x) {
 const payOf = x => x.sahib ? "sahib" : Q.azSayilir(x) && !x.tesdiqli ? "az" : "diger";
 // Yalnız montajı 90 saniyədən uzun olan video /videos ünvanına gedir.
 const fbSehife = x => Number(x?.duration) > Q.REELS_MAX_S;
-function hesab(state, net, now, sehife = false) {
+function hesab(state, net, now) {
   const hedd = Q.HEDD[net], posted = [];
   const fb = net === "facebook", meta = fb || net === "instagram", gun = Q.gunBasi(now);
   let say = 0, rezerv = 0, son = 0, reels = 0;
@@ -46,7 +46,7 @@ function hesab(state, net, now, sehife = false) {
   posted.sort((a,b) => a.t - b.t);
   const pay = Q.bolgu({posted}, now);
   const fasileSon = state.fasileSon?.[net] || 0;
-  const yer = say + rezerv < hedd && now >= fasileSon && (!fb || sehife || reels < Q.FB_REELS_24);
+  const yer = say + rezerv < hedd && now >= fasileSon;
   // Eyni 15 dəqiqəlik pəncərədə eyni montajı hər iki hesaba seç.
   // Bir hesabın gecikmiş qəbzi və ya dolu kvotası digərini saxlamır.
   const ara = SAAT / hedd, kecen = now - gun;
@@ -59,12 +59,9 @@ function hesab(state, net, now, sehife = false) {
     xeberYer:pay.xeberYer && (!sec || azUstun),
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
 }
-// Seçimdə (x === null) montajın uzunluğu hələ bilinmir. Yekun
-// rezerv və təkrar cəhd isə həmişə faktiki fayla görə qərar verir.
 function plan(state, now, env, x = {}) {
-  const sehife = env.VIDEO_FB_UZUN !== "0" && (x === null || fbSehife(x));
   const adlar = hedefler(env, {sahib:true, duration:x?.duration});
-  const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now, sehife)]));
+  const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now)]));
   const aciq = adlar.filter(n => n !== "telegram" && hesablar[n].redaksiya);
   // Təkcə TikTok qaralaması üçün xəbər və ya hazır təsdiq sərf etmə.
   const redaksiya = nov => {
@@ -80,7 +77,7 @@ function plan(state, now, env, x = {}) {
 function hesabat(plan) {
   return Object.entries(plan.hesablar).filter(([ad]) => ad !== "telegram").map(([ad, h]) =>
     ad + " son 60 dəq " + h.say + "/" + h.hedd + (h.rezerv ? " (rezerv " + h.rezerv + ")" : "") +
-    (ad === "facebook" ? " Reels son 24 saat " + h.reels + "/" + Q.FB_REELS_24 : "") +
+    (ad === "facebook" ? " Reels və naməlum format (24 saat, rezerv daxil) " + h.reels : "") +
     " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY)
   ).join(", ");
 }

@@ -120,7 +120,7 @@ async function boru(opts = {}) {
     if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); azYaz(x, s); continue; }
     x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x); azYaz(x, "keçdi");
   }
-  const pay = R.plan(state, now, env, null);
+  const pay = R.plan(state, now, env);
   const teklif = T.yerVar(state,now);
   const hovuzSir = Q.secimHovuzu(kecen.filter(x => !canli || Q.avtomatik(x) || teklif), now, rss, state, pay);
   hesabat.ehtiyat = hovuzSir.ehtiyat;
