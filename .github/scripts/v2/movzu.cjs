@@ -39,6 +39,7 @@ function qeyd(x) {
   if (x.hadiseId) m.hadiseId=String(x.hadiseId);
   if (x.ikinci === true) m.ikinci=true;
   if (x._avtoId) m._avtoId=x._avtoId;
+  if (x.botTesdiq) m.botTesdiq=true;
   if (x.goruntuIzi) m.goruntuIzi=x.goruntuIzi;
   if (x.nitqIzi) m.nitqIzi=x.nitqIzi;
   return m;

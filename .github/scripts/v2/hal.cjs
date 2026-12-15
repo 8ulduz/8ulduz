@@ -142,8 +142,8 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
-    ({id,_avtoId,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
+  }).map(({id,_avtoId,botTesdiq,t,title,hash,nov,pay,nets,az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
+    ({id,_avtoId,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,sahibCehd,proses,hedefler:proses ? hedefler : undefined}));
   return { v: 1, evvel, montaj:state.montaj, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }

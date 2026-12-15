@@ -1,0 +1,114 @@
+"use strict";
+const test = require("node:test"), a = require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
+const v = n=>require("../.github/scripts/v2/"+n+".cjs");
+const N=v("novbe"), H=v("hal"), D=v("duyme"), T=v("tesdiq"), R=v("ritm");
+const env={TELEGRAM_BOT_TOKEN:"33:test",SAHIB_TELEGRAM:"55",GH_TOKEN:"test"};
+const x={id:"tg-numune/321",title:"Bakıda küçələrin birində sərgi açıldı",_az:false,nov:"tg",m:"xeber",
+  url:"https://video.twimg.com/test.mp4",source:"Nümunə",hash:"menbe",ortukYoxlanib:true,blokYoxlanib:true};
+async function numune(t) {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-emr-")),file=path.join(dir,"in.mp4");
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  fs.writeFileSync(file,"ilkin video");
+  const now=Date.now()+3000, state=H.bos(), isler=[], bildiris=[], al=[];
+  const qerar=[];
+  const bas=async (n=44,red=false)=>{
+    const q={data:(red?"v2r:":"v2t:")+T.tokenOf(x.id),from:{id:55},message:{
+      chat:{id:55,type:"private"},message_id:n,from:{is_bot:true,id:33},date:Math.floor((now-30*3600e3)/1000),
+      caption:T.metn(x,now,true),video:{file_id:"tg",file_unique_id:"uniq",duration:16,file_size:100}}};
+    a.ok(await D.gonder(q,env,async (_,o)=>{qerar.push(JSON.parse(JSON.parse(o.body).inputs.qerar));return {ok:true};}));
+  };
+  await bas();
+  const ctx={env,dir,state,now,log:()=>{},f:async()=>{throw Error("şəbəkə yoxdur");},siyaset:()=>"",
+    VE:{blokSebebi:()=>"",istisnaVar:()=>false},VTK:{silinibTekrar:()=>""},
+    sahibNetice:async (_,r)=>bildiris.push(r),opts:{
+      bildir:async (_,s)=>bildiris.push(s),qerarAl:async()=>qerar,
+      sonYoxla:async()=>"",
+      tesdiqFayl:async (data,o)=>{al.push(data.file_id);fs.copyFileSync(file,o.file);return {ok:true,hash:v("qaralama").iz(o.file)};},
+      paylas:async (f,y,d)=>{
+        a.equal(y.sahib,true); a.equal(y.title,x.title); a.equal(fs.readFileSync(f,"utf8"),"ilkin video");
+        isler.push(d.yalniz);return d.yalniz.map(net=>({net}));
+      }
+    }};
+  return {dir,file,now,state,isler,bildiris,al,bas,qerar,ctx};
+}
+test("köhnə önbaxışda yeni imzalı qərar beş hesaba bir dəfə çatır, montaj təkrarlanmır",async t=>{
+  const {dir,file,now,state,isler,bildiris,al,bas,ctx}=await numune(t);
+  N.paket(state,env,dir,file,x,44,now-30*3600e3);
+  for(let i=0;i<4;i++) H.qeydPost(state,{id:"old"+i,tesdiqli:true},now-2*3600e3,["facebook","instagram"]);
+  await N.isle({...ctx,ustun:true,sahibGozleyir:true});
+  a.equal(isler.length,0);
+  await N.isle({...ctx,ustun:true});
+  a.deepEqual(isler,[["facebook","instagram","youtube","tiktok","telegram"]]);
+  a.equal(bildiris[0].tam,true);
+  a.equal(R.hesab(state,"instagram",now).tesdiq,5);
+  a.equal(state.gozle.length,0);
+  await bas();
+  await N.isle({...ctx,now:now+40000});
+  a.equal(isler.length,1);
+  a.ok(al.length<=1);
+});
+test("önbaxış yerindədirsə Telegram-dan fayl alınmır, dolu hesaba ayrıca çatır",async t=>{
+  const {dir,file,now,state,isler,al,ctx}=await numune(t);
+  N.paket(state,env,dir,file,x,44,now-60000);
+  state.fasileSon={facebook:now+60000};
+  await N.isle(ctx);
+  a.equal(al.length,0);
+  a.deepEqual(isler,[["instagram","youtube","tiktok","telegram"]]);
+  a.deepEqual(state.gozle[0].tekrar,["facebook"]);
+  await N.isle({...ctx,now:now+61000});
+  a.deepEqual(isler[1],["facebook"]);
+  a.equal(state.gozle.length,0);
+});
+test("keş boşdursa Telegram-dakı hazır video bərpa olunur, yenidən başlayanda ikinci dəfə getmir",async t=>{
+  const {ctx,isler,al,state,now}=await numune(t);
+  await N.isle(ctx);
+  a.deepEqual(al,["tg"]);
+  a.equal(isler[0].length,5);
+  const berpa=H.birlesdir(H.bos(),JSON.parse(JSON.stringify(state)));
+  await N.isle({...ctx,state:berpa,now:now+90000});
+  a.equal(isler.length,1);
+});
+test("rədd, köhnə imza, yanlış fayl, artıq göndərilmiş və silinmiş video keçmir",async t=>{
+  for(const hal of ["rədd","imza","köhnə","fayl","dərc","silinib","təhlükəsizlik"]) {
+    const {ctx,isler,bas,qerar,state,file,dir,now}=await numune(t);
+    if(hal==="rədd") await bas(44,true);
+    if(hal==="imza") qerar[0].mesaj++;
+    if(hal==="köhnə") {delete qerar[0].emr;qerar[0].imza=D.imza(env.TELEGRAM_BOT_TOKEN,qerar[0]);}
+    if(hal==="fayl") {
+      const g=N.paket(state,env,dir,file,x,44,now-3600e3);
+      fs.unlinkSync(path.join(dir,g.iz+".enc"));
+      fs.writeFileSync(file,"başqa video");
+    }
+    if(hal==="dərc") H.qeydPost(state,{...x,id:"tg-numune-321"},now-2*3600e3,["instagram"]);
+    if(hal==="silinib") ctx.VTK.silinibTekrar=()=>"silinib";
+    if(hal==="təhlükəsizlik")ctx.VE.blokSebebi=()=>"blok";
+    await N.isle(ctx);
+    a.deepEqual(isler,[],hal);
+  }
+});
+test("eyni hesabda işləyən sorğu kəsilmir, sonrakı şəxsi tapşırıqlar bütün gözləyənlərdən əvvəldir",async()=>{
+  const C=v("catdir"), s=[];
+  let bitir;
+  const bas=C.hesab("instagram",{},()=>new Promise(r=>{bitir=r;}));
+  await Promise.resolve();
+  const list=[false,false,true,true].map((sahib,i)=>C.hesab("instagram",{sahib},()=>s.push(i)));
+  bitir(); await Promise.all([bas,...list]);
+  a.deepEqual(s,[2,3,0,1]);
+});
+test("şəxsi montaj gedərkən əvvəlki hazır redaksiya işi onun yerini tutmur",t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"oncelik-")),m=v("montaj"),jobs={};
+  t.after(()=>fs.rmSync(dir,{force:true,recursive:true}));
+  const ayar={now:Date.now(),dir,env:{},state:H.bos(),log:()=>{},baslat:()=>{
+    const child=new (require("node:events").EventEmitter)();
+    child.send=({x})=>jobs[x.id]=()=>child.emit("message",{hazir:{sec:x}});return child;
+  }};
+  m.hazirla([x],ayar); jobs[x.id]();
+  const s={id:"men",nov:"sahib",sahib:true};
+  a.equal(m.hazirla([s],ayar),null);
+  a.equal(m.sahibGedir(),true);
+  a.equal(m.hazirla([],ayar),null);
+  jobs.men();
+  a.equal(m.hazirla([],ayar).sec.id,s.id);
+  a.equal(m.hazirla([],ayar).sec.id,x.id);
+});

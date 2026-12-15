@@ -47,7 +47,7 @@ async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
   const metn = [
     (derc.length ? "Paylaşıldı: " : "Video: ") + (x.title || x.id),
     derc.length ? siyahi(derc) : "",
-    r.post.includes("tiktok") ? "TikTok qaralamanı qəbul etdi." : "",
+    r.post.includes("tiktok") ? "TikTok qaralamanı qəbul etdi. Tətbiqdə gələnlər qutusunu yoxlayın." : "",
     r.tekrar.length ? (r.gozleyir ? "Yenidən yoxlanacaq: " : "Çatmadı: ") + siyahi(r.tekrar) : "",
     r.qeyriMueyyen.length ? "Qəbul təsdiqlənmədi: " + siyahi(r.qeyriMueyyen) : "",
     ...nets.map(n=>n.link).filter(l=>/^https:\/\//.test(l || ""))
@@ -182,6 +182,9 @@ async function boru(opts = {}) {
   setir(log, "sahib", `${sahibSay.length} növbədə, təzə ${sahibTeze.length}${sahibTeze.length ? ": " + sahibTeze.map(x => x.id).join(" ") : ""}`, env);
   setir(log, "secim", `${hesabat.secimMs} ms — gələn ${hovuz.gelen}, blok ${hovuz.blok}, köhnə ${hovuz.kohne}, təkrar ${hovuz.tekrar}, sahib ${hovuz.sahib}, təcili ${hovuz.tecili}, az ${hovuz.az}, dünya ${hovuz.dunya}, geniş ${hovuz.genis}, 4dəq-az ${hesabat.tezeAz}, kvota-az ${hesabat.kvotaAz}`, env);
   let blok;
+  // Növbə müvəqqəti oxunmasa belə gedən şəxsi montaj öz yerini saxlayır.
+  const sahibGozleyir = sira.some(x => x.sahib) ||
+    (canli && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").sahibGedir());
   if (canli) {
     const VB = require("../video-blok.cjs");
     blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now }) : VB.bos();
@@ -189,30 +192,36 @@ async function boru(opts = {}) {
     const kinoHazir = !fasilə && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").kinoHazir() &&
       !Q.kinoYeri(state,now) && R.kinoYeri(pay,now) &&
       !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
-    const ustun = sira.some(x => x.sahib) || kinoHazir || (sira.some(Q.azSayilir) && pay.ustun);
-    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, fasilə,
+    const ustun = sahibGozleyir || kinoHazir || (sira.some(Q.azSayilir) && pay.ustun);
+    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə,
       sahibNetice: (x,r,nets) => sahibNetice(x,r,nets,{state,env,f,opts,log}) });
     if (hazir) return Object.assign(hesabat, hazir);
-    if (fasilə || !(sira.some(x => x.sahib) ? pay.sahib.length : pay.xeberYer || pay.tesdiqYer)) {
+    if (fasilə || !(sahibGozleyir ? pay.sahib.length : pay.xeberYer || pay.tesdiqYer)) {
       if (!fasilə && env.VIDEO_V2_MONTAJ === "1") require("./montaj.cjs").hazirla(
         sira.filter(x=>x.sahib), { state,dir,env,now,log,f,saxla:true });
       setir(log, "sec", fasilə || "hesablarda uyğun yer yoxdur, növbə saxlanır", env);
       return hesabat;
     }
   }
-  if (canli && !sira.some(x => x.sahib)) {
+  if (canli && !sahibGozleyir) {
     const film = require("./sahne.cjs").namized(state, now, dir, env, log);
     if (film) sira.splice(sira.some(Q.azSayilir) ? 1 : 0, 0, film);
   }
   if (canli && env.VIDEO_V2_MONTAJ === "1") {
     const VB = require("../video-blok.cjs");
     const kinoBlok = ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
-    const namizedler = MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
+    const namizedler = sahibGozleyir ? sira.filter(x=>x.sahib) : MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
     const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok });
     if (!hazir) return hesabat;
     const x = hazir.sec;
     hesabat.secildi = x.id;
     const {icaze,emn} = Sahib.yoxlama(x,state,env);
+    // Montaj gedərkən növbədən geri götürülmüş və ya yenilənmiş
+    // tapşırığın əvvəlki versiyasını göndərmə.
+    if (x.sahib && x._budaq && !list.some(a=>a._budaq && a.id===x.id && a.gelib===x.gelib)) {
+      setir(log,"sahib","montajın tapşırığı artıq növbədə yoxdur və ya dəyişib",env);
+      return hesabat;
+    }
     const red = Q.tekrar(x, state, now) || VTK.silinibTekrar(x, silinib, now) ||
       VE.blokSebebi(x,{env,state:{emn},fayl:hazir.out}) || (!icaze && !VE.istisnaVar(x,env) && siyaset(x)) ||
       (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !R.plan(state,now,env).tesdiqYer)) ||
@@ -407,7 +416,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.yazilar, danisiq:hokm.danisiq, trim, duration:trim || info.duration, maxBytes:45e6, font:MD.fontTap(), title };
+  const montajOpts = { file:is, out, subs, ortuk:hokm.ortuk, yazilar:hokm.yazilar, danisiq:hokm.danisiq, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const rend = canli && opts.hazirla && sec.sahib && sec.hash ?
     sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
   if (!rend.ok) return { ok: false, sebeb: rend.sebeb };

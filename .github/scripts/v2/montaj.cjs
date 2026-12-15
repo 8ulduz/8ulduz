@@ -103,6 +103,8 @@ function hazirla(list, { state, dir, env, now, log, blok, saxla = false, f = glo
   }
   for (const k of [...sira,ehtiyat]) {
     const job = isler.get(k);
+    // Hazır redaksiya işi yüklənən şəxsi videonun son boş yerini tutmasın.
+    if (k !== "sahib" && sahibGedir()) continue;
     if (!job?.msg || (saxla && (job.msg.hazir || k !== "sahib"))) continue;
     if (k === ehtiyat && T.gozleyen(state,now,job.msg.hazir.sec)) { isler.delete(k); continue; }
     if (k === ehtiyat && !pay.tesdiqYer) continue;
@@ -201,4 +203,5 @@ if (require.main === module) process.once("message", async ({x,xeber,dir,filmDir
   }
 });
 const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
-module.exports = { hazirla, nov, kinoHazir, xeberVaxti };
+const sahibGedir = () => isler.has("sahib");
+module.exports = { hazirla, nov, kinoHazir, sahibGedir, xeberVaxti };

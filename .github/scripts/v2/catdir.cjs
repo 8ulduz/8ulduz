@@ -3,15 +3,26 @@
 // Bir hesabda yalnız bir yazı gedir. Digər hesabın və növbəti montajın işi onu gözləmir.
 const fs = require("node:fs"), path = require("node:path");
 const siralar = new Map(), isler = new Set();
+// Başlamış sorğunu kəsmək dublikat yarada bilər. Növbəti boş yerə
+// əvvəl sahibin, sonra redaksiyanın ən köhnə gözləyən işi keçir.
 function hesab(ad, x, fn) {
-  const is = (siralar.get(ad) || Promise.resolve()).catch(() => {}).then(() => {
-    if (x.xeberSon && Date.now() >= x.xeberSon) return null;
-    return fn();
+  let s = siralar.get(ad);
+  if (!s) {
+    s = { sahib:[], adi:[] };
+    siralar.set(ad,s);
+    queueMicrotask(async () => {
+      while (s.sahib.length || s.adi.length) {
+        const job = s.sahib.shift() || s.adi.shift();
+        try {
+          job.resolve(job.son && Date.now() >= job.son ? null : await job.fn());
+        } catch (e) { job.reject(e); }
+      }
+      siralar.delete(ad);
+    });
+  }
+  return new Promise((resolve, reject) => {
+    (x.sahib ? s.sahib : s.adi).push({fn,son:x.xeberSon,resolve,reject});
   });
-  siralar.set(ad,is);
-  const sil = () => { if (siralar.get(ad) === is) siralar.delete(ad); };
-  is.then(sil,sil);
-  return is;
 }
 function basla(file, fn, log) {
   const dir = fs.mkdtempSync(path.join(path.dirname(file),"post-"));
