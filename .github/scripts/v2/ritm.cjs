@@ -38,7 +38,9 @@ function hesab(state, net, now) {
     }
     if ((catdi && vaxt >= gun) || (gedir && !catdi)) {
       // Gecə yarısını keçən montaj hələ yoldadırsa, yeni günün yerini də tut.
-      const pay = p.pay ?? (p.nov === "sahib" ? "sahib" : p.az === true ? "az" : p.az === false ? "diger" : undefined);
+      // Düymə ilə seçilmiş redaksiya materialının çatdırılması üstün olsa da,
+      // o, növbəti avtomatik seçimdə digər materiallar arasında sayılır.
+      const pay = p.botTesdiq ? "diger" : p.pay ?? (p.nov === "sahib" ? "sahib" : p.az === true ? "az" : p.az === false ? "diger" : undefined);
       posted.push({ t:Math.max(gun,vaxt) / 1000, pay, nets:p.nets, proses:p.proses });
     }
   }
@@ -58,6 +60,13 @@ function hesab(state, net, now) {
   return { ...pay, say, rezerv, hedd, yer, redaksiya, azUstun, reels, fasileSon,
     xeberYer:pay.xeberYer && (!sec || azUstun),
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
+}
+// TikTok-un gələnlər qutusundakı qaralama açıq paylaşım deyil.
+// Artıq təsdiq edilmiş montajı ayrıca çatdıranda ictimai 60/40
+// bölgüsünü ikinci dəfə tətbiq etmirik. Hesabın fasiləsi və həddi qalır.
+function qaralamaYeri(state, now, env, x) {
+  return env.TIKTOK !== "0" && (x?.tesdiqli === true || x?.sahib === true) &&
+    hesab(state, "tiktok", now).yer;
 }
 function plan(state, now, env, x = {}) {
   const adlar = hedefler(env, {sahib:true, duration:x?.duration});
@@ -100,4 +109,4 @@ function hesabat(plan) {
     " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY)
   ).join(", ");
 }
-module.exports = { hedefler, payOf, fbSehife, hesab, plan, kinoYeri, hesabat };
+module.exports = { hedefler, payOf, fbSehife, hesab, qaralamaYeri, plan, kinoYeri, hesabat };

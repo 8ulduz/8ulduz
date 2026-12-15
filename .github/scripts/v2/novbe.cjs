@@ -4,22 +4,28 @@ const sonQerar = new WeakMap();
 const C = require("./catdir.cjs");
 const R = require("./ritm.cjs");
 const Sahib = require("./sahib.cjs");
+const Emr = require("./bot-emr.cjs");
 const { createHmac } = require("node:crypto");
 const fs = require("node:fs"), path = require("node:path");
 const H = require("./hal.cjs"), Q = require("./qayda.cjs"), T = require("./tesdiq.cjs");
 const P = require("./paylas.cjs"), V = require("../veziyyet.cjs");
 const { imza } = require("./duyme.cjs"), { iz } = require("./qaralama.cjs");
+// TikTok 24 saatlıq hədd qoyanda ilk açıq yerdə eyni montajı yoxla.
+// Bu vaxt yeni təsdiq və ya ikinci ictimai dərc üçün icazə vermir.
+const DERC_MS = 6 * 3600e3, QARALAMA_MS = 25 * 3600e3;
 
 // Keşdə yalnız şifrəli montaj. Hər videonun Telegram mesajı və baytları birlikdə yoxlanır.
-function paket(state, env, dir, file, x, mesaj, now, yalnizTikTok = false) {
+function paket(state, env, dir, file, x, mesaj, now, yalnizTikTok = false, sahib = false) {
   if (!env.TELEGRAM_BOT_TOKEN || (!mesaj && !yalnizTikTok)) return;
   const token = T.tokenOf(x.id);
   const yer = env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir;
   fs.mkdirSync(yer, { recursive: true });
   const g = { token, mesaj, t: now, until: now + (yalnizTikTok ? 6 * 3600 : Q.tesdiqSan(x)) * 1000,
     id: String(x.id), ...T.izler(x), iz: iz(file), yalnizTikTok };
-  const data = V.seal({ x, video: fs.readFileSync(file).toString("base64") }, env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
+  const data = V.seal({ x, video: fs.readFileSync(file).toString("base64"),
+    ...(!yalnizTikTok && {tesdiq:{mesaj,t:now}}), ...(sahib && {sahib:true}) }, env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
   fs.writeFileSync(path.join(yer, g.iz + ".enc"), data);
+  if (!yalnizTikTok) Emr.yaddaSaxla(state,g,x,env);
   (state.gozle ||= []).push(g);
   return g;
 }
@@ -52,6 +58,11 @@ function sahibImza(g, env) {
     "sahib-v2",g.id,g.iz,g.rezT,g.t,g.until,g.cehd,g.hedefler,g.tekrar
   ])).digest("hex");
 }
+function qaralamaImza(g, env) {
+  return createHmac("sha256",env.TELEGRAM_BOT_TOKEN).update(JSON.stringify([
+    "tesdiq-tiktok-v2",g.id,g.iz,g.rezT,g.t,g.until,g.q.imza
+  ])).digest("hex");
+}
 // İlk göndərişin qəbzlərini saxla. Yalnız dərcə çatmayan şəbəkələr və
 // publish_id ilə yoxlanılan qaralama eyni şifrəli montajla davam edir.
 function sahibPaket(state, env, dir, file, x, now, nets, ayrilmis) {
@@ -64,18 +75,23 @@ function sahibPaket(state, env, dir, file, x, now, nets, ayrilmis) {
   const varOlan = state.gozle?.find(item => item.sahib && item.id === id);
   if (varOlan) return { ...r, gozleyir:true };
   try {
-    const paketim = paket(state,env,dir,file,x,0,now,true);
+    const paketim = paket(state,env,dir,file,x,0,now,true,true);
     Object.assign(paketim, g, { tekrar:r.tekrar, sonra:now+60000 });
+    if (r.tekrar.includes("tiktok")) paketim.until = now + QARALAMA_MS;
     paketim.icaze = sahibImza(paketim,env);
     r.gozleyir = true;
   } catch { /* natamam göndəriş sahibə bildiriləcək */ }
   return r;
 }
 async function qerarOxu(state, env, f, opts, now) {
-  if (!state.gozle.some(g => !g.yalnizTikTok && !g.q && g.mesaj)) return [];
+  if (!env.SAHIB_TELEGRAM && !state.gozle?.some(g => !g.yalnizTikTok && !g.q && g.mesaj)) return [];
   if (env.GITHUB_ACTIONS === "true") {
-    if (now - (sonQerar.get(state) ?? -Infinity) < 30000) return [];
-    sonQerar.set(state, now);
+    const son=sonQerar.get(state);
+    // Ardıcıl seçimləri növbəti GitHub oxunuşunadək ləngitmə.
+    if (son && now - son.t < 30000) return son.list;
+    const list=await (opts.qerarAl || T.qerarAl)(env,f);
+    sonQerar.set(state,{t:now,list});
+    return list;
   }
   return (opts.qerarAl || T.qerarAl)(env, f);
 }
@@ -83,10 +99,16 @@ function yoxla(g, q, env, now) {
   return !!(env.TELEGRAM_BOT_TOKEN && q && q.token === g.token && q.mesaj === g.mesaj && q.mesaj > 0 &&
     q.t >= g.t - 30000 && q.t <= now + 30000 && q.t < g.until && q.imza === imza(env.TELEGRAM_BOT_TOKEN, q));
 }
-async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, fasilə, sahibNetice }) {
+async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə, sahibNetice }) {
+  const qerarlar = await qerarOxu(state,env,f,opts,now);
+  // Botun yeni əmri hətta əvvəlki işçinin önbaxış keşi bitəndə də oxunur.
+  if (qerarlar.some(q=>q?.emr)) {
+    const r=await Emr.isle({state,env,f,dir,now,log,opts,VE,VTK,silinib,siyaset,sahibGozleyir,
+      fasilə,sahibNetice,sahibPaket},qerarlar);
+    if (r) return r;
+  }
   if (!state.gozle?.length) return;
   const list = state.gozle;
-  const qerarlar = await qerarOxu(state,env,f,opts,now);
   let netice;
   const sıra = g => g.sahib ? -1 : Number(g.yalnizTikTok);
   for (const g of [...list].sort((a,b) => sıra(a) - sıra(b))) {
@@ -123,7 +145,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       continue;
     }
     if (!g.yalnizTikTok) {
-      g.q ||= qerarlar.find(q => yoxla(g, q, env, now));
+      g.q ||= qerarlar.find(q => !q.emr && yoxla(g, q, env, now));
       if (!yoxla(g, g.q, env, now)) continue;
       if (g.q.qerar !== "tesdiq") { sil(); continue; }
       if (!g.uzadildi) {
@@ -136,7 +158,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       // açılırsa, həmin faylı təkcə YouTube-a vermə. Müddəti ötürmə.
       if (g.until - now > 60000 && !R.kinoYeri(plan,now)) continue;
     }
-    if (netice || fasilə || now < g.sonra) continue;
+    if (netice || fasilə || now < g.sonra || (sahibGozleyir && !g.sahib)) continue;
     const file = path.join(dir, g.iz + ".mp4");
     try {
       const data = V.unseal(fs.readFileSync(enc, "utf8"), env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
@@ -144,9 +166,23 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       if (x?.sahib && !sahibYenidir(x,env)) { sil(); continue; }
       const {icaze,emn} = x ? Sahib.yoxlama(x,state,env) : {};
       if (!x || String(x.id) !== g.id || T.tokenOf(x.id) !== g.token || (!g.q && !Q.avtomatik(x)) ||
-        (g.sahib && (!x.sahib || !g.yalnizTikTok || g.q)) ||
-        (g.q && !yoxla(g, g.q, env, now)) || VTK.silinibTekrar(x, silinib, now) ||
+        (g.sahib && (!x.sahib || !g.yalnizTikTok || g.q)) || (data.sahib && !g.sahib) ||
+        (data.tesdiq && (!g.q || data.tesdiq.t !== g.t || data.tesdiq.mesaj !== g.mesaj)) ||
+        (g.q && (g.q.qerar !== "tesdiq" || !yoxla(g, g.q, env, now) || g.q.t >= g.t + Q.tesdiqSan(x)*1000)) ||
+        VTK.silinibTekrar(x, silinib, now) ||
         VE.blokSebebi(x, { env, state: { emn } }) || (!icaze && !VE.istisnaVar(x, env) && siyaset(x))) { await yekun(); continue; }
+      if (g.yalnizTikTok && !g.sahib && g.q) {
+        // Əvvəlki keşdə olan 6 saatlıq qaralamanın vaxtı uzadılmır.
+        const imzali = data.tesdiq || g.icaze || g.rezT != null;
+        const p = state.posted.findLast(p => p.id === g.id);
+        if ((imzali ? g.icaze !== qaralamaImza(g,env) || p?.t !== g.rezT : g.until > g.q.t + 2 * DERC_MS) ||
+            !p || (p.hash && p.hash !== x.hash) || p.nets.includes("tiktok") ||
+            !p.nets.some(n => ["facebook","instagram","youtube"].includes(n)) || env.TIKTOK === "0") {
+          sil(); continue;
+        }
+        x.tesdiqli = true;
+        if (!R.qaralamaYeri(state,now,env,x)) { g.sonra = now + 60000; continue; }
+      }
       if (!x.kino && !Q.menaliBasliq(x.title)) {
         log("v2 tesdiq: " + g.id + " — köhnə montajın başlığında xəbər yoxdur");
         await yekun(); continue;
@@ -171,13 +207,16 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         if (!rez.ok) continue;
         deps.yalniz = rez.yalniz;
         g.yalnizTikTok = true;
-        g.until = now + 6 * 3600e3;
+        g.rezT = Math.floor(now/1000);
+        g.until = now + QARALAMA_MS;
+        g.icaze = qaralamaImza(g,env);
       }
-      g.sonra = now + (tekrar ? 300000 : 180000);
+      g.sonra = now + (tekrar ? 300000 : 60000);
       async function gonder(fayl) {
         try {
           if (g.sahib) {
-            const r = await H.sahibCehd(state,g,x,{env,f,now});
+            const icazeli = now < g.t + DERC_MS ? g : {...g,tekrar:g.tekrar.filter(n=>n==="tiktok")};
+            const r = await H.sahibCehd(state,icazeli,x,{env,f,now});
             if (!r) { g.sonra = now + 60000; return; }
             if (r.dayan || !r.yalniz.length) { await yekun(x,[],[]); return; }
             let nets = [];
@@ -190,12 +229,14 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             // İş ortada düşsə, jurnaldakı böyük nömrə ikinci dərci dayandırır.
             g.tekrar = qalan.tekrar;
             g.cehd++;
+            if (!g.tekrar.includes("tiktok")) g.until = Math.min(g.until,g.t + DERC_MS);
             g.icaze = sahibImza(g,env);
-            g.sonra = now + Math.min(900000, 60000 * 2 ** g.cehd);
+            g.sonra = now + Math.min(300000, 60000 * 2 ** g.cehd);
             if (!g.tekrar.length) await yekun(x,nets);
             return;
           }
           if (tekrar) {
+            if (g.q) deps.qaralamaSon = g.until;
             const t = await (opts.tiktok || P.tiktok)(fayl, x, deps);
             if (t) { await deps.qebz("tiktok"); sil(); }
             return;
@@ -203,7 +244,8 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
           const nets = await (opts.paylas || P.paylas)(fayl, x, deps);
           const post = nets.map(n => n.net);
           await H.bitir(state, x, now, post, env, f, nets.qeyriMueyyen);
-          if (post.includes("tiktok") || env.TIKTOK === "0" || (deps.yalniz && !deps.yalniz.includes("tiktok"))) sil();
+          // İlk rezervdə TikTok üçün yer olmaması təsdiqli montajı silmir.
+          if (post.includes("tiktok") || env.TIKTOK === "0") sil();
           log("v2 post: təsdiq " + g.id + " — " + post.join(", "));
           return { secildi: g.id, post, links: nets };
         } finally { aktiv.delete(g); }

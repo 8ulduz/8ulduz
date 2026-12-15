@@ -46,9 +46,10 @@ function yerVar(state, now, x) {
   if (x && gozleyen(state, now, x)) return false;
   return ![...baxisa, ...(state.teklifler || [])].some(g => now - g.t < TEKLIF_ARA_MS);
 }
-function metn(x, now = Date.now()) {
+function metn(x, now = Date.now(), emr = false) {
   const bas = String(x.title || "").slice(0, 180);
   const menbe = String(x.source || x.hesab || x.link || "").slice(0, 120);
+  if (emr) return `Təsdiq gözləyir.\n${bas}\nMənbə: ${menbe}\nTəsdiq etsəniz, video bütün aktiv hesablar üçün növbəyə düşəcək.\n8U2#${tokenOf(x.id)}`;
   const saniye = Q.tesdiqSan(x), son = Q.baku(now + saniye * 1000);
   const muddet = saniye % 3600 ? saniye / 60 + " dəqiqə" : saniye / 3600 + " saat";
   const vaxt = [Math.floor(son.min / 60), son.min % 60].map(n => String(n).padStart(2, "0")).join(":");
@@ -74,7 +75,7 @@ async function gonder(env, file, x, f = globalThis.fetch) {
   if (!/^[1-9]\d{0,19}$/.test(chat) || !env.TELEGRAM_BOT_TOKEN || !file || !fs.existsSync(file)) return false;
   const { body, boundary } = forma({
     chat_id: chat,
-    caption: metn(x).slice(0, 1000),
+    caption: metn(x,Date.now(),true).slice(0, 1000),
     reply_markup: JSON.stringify(klaviatura(x.id)),
   }, file);
   try {

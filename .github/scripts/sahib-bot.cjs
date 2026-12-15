@@ -46,7 +46,7 @@ const readJson = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } c
 const sahibChat = (env = process.env) => { const s = String(env.SAHIB_TELEGRAM || "").trim(); return /^-?\d{3,20}$/.test(s) ? s : ""; };
 const sahibdir = (msg, env = process.env) => Boolean(msg?.chat?.type === "private" && sahibChat(env) && String(msg.chat.id) === sahibChat(env));
 const sekilDoc = msg => /^image\/(jpeg|png|webp)$/.test(String(msg?.document?.mime_type || ""));
-const videoFayl = msg => msg?.video || (/^video\//i.test(msg?.document?.mime_type) ||
+const videoFayl = msg => msg?.video || msg?.video_note || (/^video\//i.test(msg?.document?.mime_type) ||
   /\.(mp4|mov|mkv|m4v|webm)$/i.test(msg?.document?.file_name) ? msg.document : null);
 const emr = text => (/^\/([A-Za-z]+)(?:@\w+)?(?:\s|$)/.exec(String(text || "").trim()) || [])[1]?.toLowerCase() || "";
 
@@ -238,6 +238,7 @@ function budaqMetni(data, basla, v2Id) {
 const novbeTemiz = j => ({ ...bosNovbe(), items: (Array.isArray(j?.items) ? j.items : []).map(it => {
   const e = budaqElement(it);
   if (e && it.edildi === 1) e.edildi = 1;
+  if (e && it.dayan) e.dayan = 1;
   return e;
 }).filter(Boolean), ...(Array.isArray(j?.arxiv) ? {arxiv:j.arxiv.map(budaqElement).filter(Boolean).slice(-50)} : {}), ...(tekrarTemiz(j?.tekrar).length ? { tekrar: tekrarTemiz(j.tekrar) } : {}) });
 
@@ -290,14 +291,27 @@ async function v2Oxu(ctx) {
     return data;
   } catch { return null; }
 }
+// Lentdə tg-Kanal/123, botda tg-kanal-123 olur. Instagram kodu hərfə həssasdır.
+function botId(id) {
+  const tg = /^tg-([a-z][a-z0-9_]{3,31})[/-](\d{1,10})$/i.exec(id);
+  if (tg) return "tg-" + tg[1].toLowerCase() + "-" + tg[2];
+  return /^(?:\d{5,25}|(?:tg|ig|tgfile)-[\w.-]{2,80})$/.test(id) ? String(id) : "";
+}
+function jurnalQeydleri(p) {
+  const id = botId(p?.id), alias = botId(p?._avtoId);
+  if (!id) return [];
+  const q = [{ ...p, id }];
+  if (alias && alias !== id && id.startsWith("ig-") && alias.startsWith("ig-")) q.push({ ...p,id:alias });
+  return q;
+}
 // V2 yükləmədən əvvəl də posted-ə rezerv yazır. Yalnız şəbəkənin qəbzi çatdırılma sübutudur.
 function v2Qeyd(data, evvel, now, basla) {
-  const sq = Object.fromEntries(Object.entries(evvel).filter(([, e]) => e?.s && e.nets));
+  const sq = Object.fromEntries(Object.entries(evvel).filter(([, e]) => e?.s && e.nets).map(([id,e])=>[botId(id)||id,e]));
   const kecid = new Set();
-  for (const p of [...(Array.isArray(data.evvel) ? data.evvel : []), ...data.posted]) {
-    if (!p?.id || !/^(?:\d{5,25}|(?:tg|ig|tgfile)-[\w.-]{2,80})$/.test(p.id)) continue;
+  const bitdi = new Set((Array.isArray(data.sahibBitdi) ? data.sahibBitdi : []).map(botId).filter(Boolean));
+  for (const p of [...(Array.isArray(data.evvel) ? data.evvel : []), ...data.posted].flatMap(jurnalQeydleri)) {
     if (p.nov === "sahib" && p.proses == null && p.t > 0 && p.t*1000 < basla &&
-        Array.isArray(p.nets) && !p.nets.length && data.sahibBitdi?.includes(p.id)) {
+        Array.isArray(p.nets) && !p.nets.length && bitdi.has(p.id)) {
       kecid.add(p.id);
       continue;
     }
@@ -313,7 +327,7 @@ function v2Qeyd(data, evvel, now, basla) {
       sq[p.id] = { t:p.t, v2:true, canli };
     }
   }
-  for (const id of Array.isArray(data.sahibBitdi) ? data.sahibBitdi : []) {
+  for (const id of bitdi) {
     if (!sq[id] && !kecid.has(id)) sq[id] = { v2:true, bagli:true, canli:"Növbə bağlanıb. Hesab cavabı jurnalda yoxdur." };
   }
   return sq;
@@ -326,10 +340,10 @@ function teciliTekrar(e, vaxt) {
     (String(e.sebeb).startsWith("video süni intellektlə hazırlanıb") ||
      (!e.qati && e.n >= SAHIB_CEHD && !e.bizim && e.sebeb)));
 }
-function gozleyir(it, sq) {
+function gozleyir(it, sq, v2) {
   const e = sq?.[String(it.id)] || {};
   if (it.edildi || e.bagli) return false;
-  return !e.s && (!Axin.bagli(e) || teciliTekrar(e,it.oncelik)) && !(Number(it.dur) > MAX_S) && !it.dayan;   // bizim: video-dunya.cjs SAHIB_BIZIM
+  return !e.s && (!Axin.bagli(e) || teciliTekrar(e,it.oncelik)) && (v2 || !(Number(it.dur) > MAX_S)) && !it.dayan;
 }
 // Keçidin vaxtını video işi ilə eyni yerdən götür. İlk mənbənin yaşı (it.t) sahibin tapşırıq vaxtı deyil.
 function kecmis(ctx, it, data) {
@@ -343,7 +357,7 @@ function gozleyenler(ctx, data) {
   const sq = sqOf(ctx), repo = ctx.v2 ? [] : repoSiyahi(ctx), ids = new Set(repo.map(x => String(x.id)));
   const now = ctx.now(), vaxt = new Map(data.items.map(x => [String(x.id), oncelik(x, now)]));
   return [...repo.map(x => ({ ...x, oncelik: vaxt.get(String(x.id)) })), ...data.items.filter(x => !ids.has(String(x.id)))]
-    .filter(x => !kecmis(ctx,x,data) && gozleyir(x, sq))
+    .filter(x => !kecmis(ctx,x,data) && gozleyir(x, sq, ctx.v2))
     .sort((a,b) => oncelik(b, now) - oncelik(a, now) || Number(Boolean(b.bot)) - Number(Boolean(a.bot)));
 }
 // Yazı (2026-12-03 auditi: sirri olan iş repoya yazmır — tests/veziyyet.test.cjs): bot işi (izle.yml, Telegram tokeni) budağı yalnız
@@ -366,6 +380,7 @@ async function gonder(ctx, inputs) {
   if (r.ok && inputs.tur === "tekrar") await videoBaslat(ctx);
   return r.ok;
 }
+const emrVaxti = it => Math.max(Date.parse(it?.gelib) || 0, Number(it?.oncelik) || 0);
 // → { n: növbədəki yeri, var: artıq var idimi } və ya { xeta }.
 async function elaveEt(ctx, item, chat, snapshot) {
   let r;
@@ -380,21 +395,23 @@ async function elaveEt(ctx, item, chat, snapshot) {
   if (hal?.v2) return { veziyyet: statusMetn(hal,ctx) };
   if (ctx.v2 && hal?.s && hal.nets) return { veziyyet: statusMetn({...hal,v2:true},ctx) };
   if (kohne?.edildi || ctx.v2 && repo?.edildi) return { veziyyet: bitdiMetn };
-  if (ctx.v2 && (repo?.dayan || item.dayan)) return { xeta:"Sahibin qərarı ilə dayandırılmış video yenidən açılmadı." };
+  if (ctx.v2 && (repo?.dayan || kohne?.dayan || item.dayan)) return { xeta:"Sahibin qərarı ilə dayandırılmış video yenidən açılmadı." };
   // Repodakı tarixi siyahı mənbə məlumatıdır. Yalnız sahibin bu yeni əmri növbəyə yazılır.
   if (ctx.v2 && !kohne && repo) {
     item = { ...item, gelib:new Date(ctx.now()).toISOString() };
     delete item.oncelik;
   }
-  const yeniden = kohne && !hal?.s && !kohne.dayan && kecmis(ctx,kohne,data);
-  if (yeniden) item = { ...item, gelib: new Date(ctx.now()).toISOString() };
+  // Yeni sahib mesajı eyni ID-nin yarımçıq tapşırığını yerində yeniləyir.
+  // Mənbə vaxtı (t) dəyişmir. Telegram təkrarında yeni file_id və izah işlənir.
+  const yeniden = kohne && !hal?.s && !kohne.dayan && (kecmis(ctx,kohne,data) ||
+    ctx.v2 && ctx.now() > emrVaxti(kohne));
+  if (yeniden) item = { ...item, ...(kohne.t ? { t:kohne.t } : {}), gelib: new Date(ctx.now()).toISOString() };
   if (ctx.tecili) {
     const sq = sqOf(ctx);
     if (sq[item.id]?.s) return { paylasilib: true };
-    const it = kohne || item, e = sq[item.id] || {};
+    const it = kohne || item;
     if (it.dayan) return { sessiz: true };
-    if (Number(it.dur) > MAX_S) return { sessiz: true };
-    if (!gozleyir({ ...it, oncelik: ctx.now() }, sq)) return { sessiz: true };
+    if (!gozleyir({ ...it, oncelik: ctx.now() }, sq, ctx.v2)) return { sessiz: true };
   }
   if (kohne && !ctx.tecili && !yeniden) {
     // Artıq növbədədir — amma rədd olunub bağlanıbsa (SAHIB_CEHD cəhd; 2026-12-08: @bpthaber linki köhnə azyaşlı qapısı ilə düşmüşdü, sahib
@@ -410,7 +427,7 @@ async function elaveEt(ctx, item, chat, snapshot) {
     }
     return { n: yer(data), var: true, info: statusMetn(e, ctx) + (ctx.sonHal?.includes("alınmadı") ? ctx.sonHal : "") };
   }
-  const temiz = elementTemiz(yeniden ? item : kohne || item);
+  const temiz = elementTemiz(yeniden || ctx.v2 && ctx.tecili ? item : kohne || item);
   if (!temiz) return { xeta: "element qurulmadı" };
   if (ctx.tecili) temiz.oncelik = ctx.now();
   else if (yeniden) delete temiz.oncelik;
@@ -423,7 +440,9 @@ async function elaveEt(ctx, item, chat, snapshot) {
   const evvel = ctx.gozle.findIndex(x => x.id === id);
   if (evvel >= 0) ctx.gozle[evvel] = g;
   else ctx.gozle.push(g);
-  if (!kohne) ctx.gonderilen.push(temiz);
+  const once = ctx.gonderilen.findIndex(eyni);
+  if (once >= 0) ctx.gonderilen[once] = temiz;
+  else ctx.gonderilen.push(temiz);
   if (!(await novbeGonder(ctx, g))) return { xeta: "Növbə ilə əlaqə alınmadı. Sorğunu saxladım, avtomatik yenidən sınayacağam. " + g.link };
   return ctx.tecili ? { tecili: true, v2:ctx.v2 } : { n: yer({ ...data, items: [...data.items, temiz] }), v2: ctx.v2 };
 }
@@ -439,6 +458,9 @@ async function tesdiq(ctx) {
   try { items = ctx.novbe.oxu().data.items; } catch { items = null; }
   const out = [], qalan = [], berpa = [];
   for (const g of ctx.gozle) {
+    // İlk dispatch gecikəndə arada çatmış qəbz və ya rezerv təkrarı bağlayır.
+    const hal = ctx.v2 && sqOf(ctx)[g.id];
+    if (hal?.v2 || hal?.s && hal.nets) continue;
     if (items?.some(x => String(x.id) === g.id && (!g.yenile || Date.parse(x.gelib) >= Date.parse(g.yenile)) &&
         (!g.oncelik || x.oncelik >= g.oncelik) && (!g.item?.imza || imzaliElement(x,ctx.env)))) continue;
     const yas = ctx.now() - g.t;
@@ -470,13 +492,16 @@ function novbeYaz(nv, element, now = Date.now(), basla = Date.parse(process.env.
     const r = nv.oxu();
     const kohne = r.data.items.find(x => String(x.id) === String(it.id));
     if (it.oncelik && !it.imza) it.oncelik = Math.min(now, it.oncelik);
-    if (kohne && !kohne.edildi && !kohne.dayan && Date.parse(kohne.gelib) < basla && Date.parse(it.gelib) >= basla) {
+    if (kohne && !kohne.edildi && !kohne.dayan && (
+      it.imza && Date.parse(it.gelib) > emrVaxti(kohne) ||
+      !kohne.imza && Date.parse(kohne.gelib) < basla && Date.parse(it.gelib) >= basla)) {
       const items = r.data.items.map(x => x === kohne ? it : x);
       if (nv.yaz({ ...r.data, items }, r.tip)) return "yazıldı";
       continue;
     }
     if (kohne) {
-      if (kohne.edildi || kohne.dayan || !it.oncelik || it.oncelik <= (kohne.oncelik || 0) || (kohne.imza && !it.imza)) return "var";
+      if (kohne.edildi || kohne.dayan || !it.oncelik || it.oncelik <= (kohne.oncelik || 0) ||
+          kohne.imza && (!it.imza || it.oncelik < emrVaxti(kohne))) return "var";
       const items = r.data.items.map(x => x === kohne ? (it.imza ? it : { ...x, oncelik: it.oncelik }) : x);
       if (nv.yaz({ ...r.data, items }, r.tip)) return "yazıldı";
       continue;
@@ -992,7 +1017,7 @@ async function xElement(ctx, { a, id, r = null, arxiv = false, sahibMetni = "" }
   const u = tw ? mp4(video) : String(r.u || "");
   if (!/^https:\/\/video\.twimg\.com\/[^\s]+\.mp4(\?[^\s]*)?$/.test(u)) return { yox: "videonun faylı alınmadı (X açıq mp4 vermir)" };
   const dur = Number(video?.duration || r?.dur) || 0;
-  if (dur > MAX_S) return { yox: `klip ${Math.round(dur)} s-dir — 3 dəqiqə qaydası (bütöv, ${MAX_S} s-dək; yarımçıq kəsilmir) — növbəyə düşmür` };
+  if (!ctx.v2 && dur > MAX_S) return { yox: `klip ${Math.round(dur)} s-dir — 3 dəqiqə qaydası (bütöv, ${MAX_S} s-dək; yarımçıq kəsilmir) — növbəyə düşmür` };
   const hesab = clean(tw?.author?.screen_name) || a || r?.a || "";
   if (!/^[A-Za-z0-9_]{1,20}$/.test(hesab)) return { yox: "X hesabı oxunmadı" };
   const metn = t => clean(t).replace(/https?:\/\/\S+/gi, " ").replace(/\s+/g, " ").trim();
@@ -1000,7 +1025,7 @@ async function xElement(ctx, { a, id, r = null, arxiv = false, sahibMetni = "" }
   const n = clean(r?.n) || clean(tw?.author?.name) || hesab;
   // Qısa mətn rədd səbəbi deyil (sahib, 2026-12-10 — @tnglngx480156, çincə 13 simvol: «Tapılmadı … mətni çox qısadır»): sahibin videosunda
   // izahı sosial-video kadrdan və danışığın yazısından yazır (video-dunya.cjs gorunti: sahib). X mətni boşdursa Telegram izahı kadr təhlilinə ipucu verir.
-  if (!c && !src) return { yox: "X paylaşımında mətn yoxdur. Linklə eyni mesajda videonun mövzusunu yazın. Bir söz də kifayətdir." };
+  if (!ctx.v2 && !c && !src) return { yox: "X paylaşımında mətn yoxdur. Linklə eyni mesajda videonun mövzusunu yazın. Bir söz də kifayətdir." };
   const yox = qaydaYox(ctx, { id, title: c || src, n, link, a: hesab });
   if (yox) return { yox };
   const m = [r?.m, istiM(ctx, hesab)].find(x => M_IZINLI.has(String(x || ""))) || "maraqli";
@@ -1025,25 +1050,37 @@ function kanalElement(ctx, l) {
 
 function novbeyeDusdu(r, it) {
   const link = linkOf(it), yer = r.n ? " (" + r.n + "-ci)" : "";
+  const kesim = r.v2 && it.dur > 180 ? "\nVideo 3 dəqiqədən uzundur. İlk 90 saniyəsi hazırlanacaq." : "";
   if (r.veziyyet) return "ℹ️ " + link + "\n" + r.veziyyet;
   if (r.paylasilib) return "ℹ️ Bu video artıq paylaşılıb: " + link;
-  if (r.tecili) return r.v2 ? "⚡ Təcili tapşırığı qəbul etdim. İkinci təsdiq tələb olunmur. " + link : "⚡ Təcili sorğu göndərildi. Növbədə bir saat üstünlük veriləcək. " + link;
+  if (r.tecili) return r.v2 ? "⚡ Təcili tapşırığı qəbul etdim. İkinci təsdiq tələb olunmur. " + link + kesim : "⚡ Təcili sorğu göndərildi. Növbədə bir saat üstünlük veriləcək. " + link;
   if (r.tekrar) return "♻️ Yenidən növbəyə əlavə edildi: " + link + "\nYenidən yoxlanacaq.";
   if (r.var) return "ℹ️ Artıq növbədədir" + yer + ": " + link + (r.info ? "\n" + r.info : "");
-  const ad = it.tur === "kanal" || it.tur === "tgfile" ? link : "@" + it.a + " — " + qisa(it.c || it.src, 120);
+  const ad = it.tur === "kanal" || it.tur === "tgfile" || !(it.c || it.src) ? link : "@" + it.a + " — " + qisa(it.c || it.src, 120);
   return (r.v2 ? "✅ Tapşırığı qəbul etdim. " : "✅ Növbəyə düşdü" + yer + ": ") + ad +
-    "\nYoxlamalardan keçsə, ikinci təsdiq istəmədən göndərəcəyəm. TikTok-a qaralama kimi gedir." +
+    "\nYoxlamalardan keçsə, ikinci təsdiq istəmədən göndərəcəyəm. TikTok-a qaralama kimi gedir." + kesim +
     (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram videosu yalnız siyahıdakı hesablarda tapılsa hazırlanacaq." : "");
 }
 
 async function xLinkElement(ctx, l) {
   const snapshot = ctx.novbe.oxu();
   const tapId = items => items.find(x => String(x?.id) === l.id);
-  // Növbədə olan paylaşım üçün yenidən MP4 axtarma. Əvvəlki nəticə və təkrar qaydası elaveEt-dədir.
+  // Qəbz və rezerv varsa mənbəyə yenidən sorğu göndərmə.
   const item = tapId(snapshot.data.items) || tapId(ctx.gonderilen) || (!ctx.v2 && tapId(repoSiyahi(ctx)));
-  if (item) return { item, snapshot };
+  const hal = sqOf(ctx)[l.id];
+  if (ctx.v2 && (hal?.v2 || hal?.s && hal.nets)) return { item:item || l, snapshot };
+  if (item) {
+    if (!ctx.v2 || item.edildi || item.dayan || !ctx.tecili && ctx.now() <= emrVaxti(item)) return { item, snapshot };
+    // Təzə MP4 ünvanı yoxlanır. İmzasız köhnə ünvan yeni əmrlə imzalanmır.
+    const evvel = imzaliElement(item,ctx.env);
+    if (evvel && ctx.now() <= emrVaxti(item)) return { item:evvel, snapshot };
+    const yeni = await xElement(ctx, l);
+    if (yeni.oxunmadi && evvel) return { item:evvel, snapshot };
+    if (yeni.oxunmadi && !item.u && kecmis(ctx,item,snapshot.data)) return { item:{id:l.id,a:l.a}, snapshot };
+    return { ...yeni, snapshot };
+  }
   const arxiv = tapId(snapshot.data.arxiv || []) || (ctx.v2 && tapId(repoSiyahi(ctx)));
-  if (arxiv?.u) {
+  if (arxiv?.u && (!Object.hasOwn(arxiv,"imza") || imzaliElement(arxiv,ctx.env))) {
     const { oncelik, ...yenisi } = arxiv;
     return { item:{ ...yenisi, gelib:new Date(ctx.now()).toISOString() }, snapshot };
   }
@@ -1158,7 +1195,7 @@ function novbeMetn(ctx) {
     if (hal) info = " — " + hal;
     return (i + 1) + ". " + (oncelik(it, now) ? "⚡ " : "") + ad(it) + info;
   });
-  const biten = data.items.filter(it => !gozleyir(it, sq) || kecmis(ctx,it,data)).slice(-10).reverse().map(it => {
+  const biten = data.items.filter(it => !gozleyir(it, sq, ctx.v2) || kecmis(ctx,it,data)).slice(-10).reverse().map(it => {
     const e = sq[it.id] || {};
     const net = String(e.nets || "").split("+").filter(Boolean).join(", ");
     const status = e.v2 ? statusMetn(e,ctx) : it.edildi && !e.s ? bitdiMetn : e.s ? "paylaşım qeydi" + (net ? " ("+net+")" : "")

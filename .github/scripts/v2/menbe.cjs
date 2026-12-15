@@ -348,6 +348,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     if (!budaq && cutoff && !gonderis && !(t >= cutoff)) return;
     const a = sahibAday(it, now);
     if (!a) { log("v2 sahib: tapşırıqda video ünvanı yoxdur"); return; }
+    if (budaq) a._budaq = true;
     if (imzali) a._sahibImzali = true;
     if (budaq && gonderis && gonderis > (Date.parse(a.gelib)||0)) a.gelib = new Date(gonderis).toISOString();
     const idx = out.findIndex(x => x.id === a.id);

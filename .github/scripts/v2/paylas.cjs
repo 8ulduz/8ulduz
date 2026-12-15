@@ -16,7 +16,7 @@ function metaOf(x) {
     sahib: x.sahib ? 1 : 0, sahibBot: x.sahib ? 1 : 0,
   };
 }
-const { hedefler, fbSehife } = require("./ritm.cjs");
+const { hedefler, fbSehife, qaralamaYeri } = require("./ritm.cjs");
 const vaxtBitdi = x => Boolean(x.xeberSon && Date.now() >= x.xeberSon);
 function fbLimit(e) {
   const msg = e?.message || "";
@@ -93,7 +93,16 @@ async function youtube(file, x, { env, fetch: f, log, derc }) {
   log(`v2 post: youtube — ${id}`);
   return { net: "youtube", id, link: `https://youtu.be/${id}` };
 }
-const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => require("./qaralama.cjs").tiktok(file,x,deps));
+const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => {
+  // Əvvəlki yükləmə gözləyərkən son yer dolmuş ola bilər. Yalnız
+  // ayrıca gələn təsdiqli qaralamanın öz rezervi yoxdur.
+  if (deps.qaralamaSon) {
+    const now = Date.now();
+    if (now >= deps.qaralamaSon || !qaralamaYeri(deps.state,now,deps.env,x)) return null;
+    deps = {...deps,now};
+  }
+  return require("./qaralama.cjs").tiktok(file,x,deps);
+});
 async function paylas(file, x, deps) {
   if (!require("./sahib.cjs").fayldir(x) && !(x?._kataloq && x.kino && x.dil === "az" && x.film) && !require("./menbe.cjs").urlOlur(x?.url || "")) {
     deps.log("v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır");

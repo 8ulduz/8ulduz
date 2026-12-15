@@ -373,8 +373,9 @@ async function main(root) {
       state.offset = u.update_id + 1;
       if (/^v2[tr]:/.test(u.callback_query?.data || "") && String(u.callback_query.message?.chat?.id || "") === String(process.env.SAHIB_TELEGRAM || "")) {
         const ok = await require("./v2/duyme.cjs").gonder(u.callback_query, process.env).catch(() => false);
+        const qebul = u.callback_query.data.startsWith("v2t:") ? "Təsdiqiniz yoxlama üçün növbəyə göndərildi." : "Rədd qərarınız göndərildi.";
         await call(token, { method: "answerCallbackQuery", callback_query_id: u.callback_query.id,
-          text: ok ? "Qərar yoxlamaya göndərildi" : "Qərar göndərilmədi. Yenidən cəhd edin.", show_alert: !ok }).catch(() => {});
+          text: ok ? qebul : "Qərar göndərilmədi. Yenidən cəhd edin.", show_alert: !ok }).catch(() => {});
         save(file, state); lastSave = Date.now();
         continue;
       }
