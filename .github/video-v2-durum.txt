@@ -1,4 +1,3 @@
-v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 46 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 5/5 AZ 2/6 digər 2/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
 v2 az: 3 namizəd (başqa 3): tg-xqazeti/42405 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | ig-18127054858948103 30dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 172dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: tg-oxuaze/203595 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 46 AZ 2/6 digər 1/4, instagram son 60 dəq 4/4 AZ 0/6 digər 0/4, youtube son 60 dəq 5/5 AZ 2/6 digər 2/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 5/4
 v2 az: 3 namizəd (başqa 3): tg-xqazeti/42405 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | ig-18127054858948103 31dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 173dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
