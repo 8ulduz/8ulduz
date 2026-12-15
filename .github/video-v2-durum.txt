@@ -1,4 +1,3 @@
-v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Kadrlarda hərbi birləşmələrə endirilən zərbə və ölüm anı əks olunub.)
 v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 526 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-modern_azz/96502 2dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: 2132643888036810790 — təhlükəsizlik rəddi yapışıqdır (qan: Ka
 v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 526 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-modern_azz/96502 3dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
