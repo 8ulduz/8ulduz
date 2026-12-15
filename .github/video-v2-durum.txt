@@ -1,40 +1,40 @@
-v2 secim: 4540 ms — gələn 71, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 0, rss 757
-v2 fetch: 71 namizəd (sahib 1, x 51, tg 27, ig 0, rss 757)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42377 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
-v2 mix: xəbər 6/6, digər 3/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4736 ms — gələn 71, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 51 (isti 13), 4 dəq 0, rss 756
-v2 fetch: 71 namizəd (sahib 1, x 51, tg 27, ig 0, rss 756)
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-xqazeti/42377 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3047 ms — gələn 71, blok 1, köhnə 2, təkrar 0, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 3755 ms — gələn 78, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 792
-v2 fetch: 78 namizəd (sahib 1, x 58, tg 27, ig 0, rss 792)
+v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 790
+v2 fetch: 78 namizəd (sahib 1, x 58, tg 27, ig 0, rss 790)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
 v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3702 ms — gələn 78, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2925 ms — gələn 78, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 792
-v2 fetch: 78 namizəd (sahib 1, x 58, tg 27, ig 0, rss 792)
+v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 790
+v2 fetch: 78 namizəd (sahib 1, x 58, tg 27, ig 0, rss 790)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
 v2 mix: xəbər 6/6, digər 3/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2990 ms — gələn 78, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132823993312821424 — "İnter" futbolçularından Çempionlar Liqasında gözəl hücum kombinasiyası — mesaj 2620
+v2 secim: 4185 ms — gələn 78, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 790
+v2 fetch: 78 namizəd (sahib 1, x 58, tg 27, ig 0, rss 790)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 6/6, digər 3/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3604 ms — gələn 78, blok 1, köhnə 1, təkrar 0, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 27, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 58 (isti 13), 4 dəq 0, rss 789
+v2 fetch: 78 namizəd (sahib 1, x 58, tg 27, ig 0, rss 789)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 skip: tg-lent_az/84669 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132155 — köhnə xəbər: ilk dərc 180 dəq əvvəl (hədd 180 dəq)
+v2 mix: xəbər 6/6, digər 3/4
+v2 az: 0 namizəd
