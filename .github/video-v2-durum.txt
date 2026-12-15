@@ -1,4 +1,3 @@
-v2 skip: tg-xqazeti/42310 — köhnə xəbər: ilk dərc 520 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-Axaraz/143612 — köhnə xəbər: ilk dərc 700 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: ig-18029201708928025 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18121297213823937 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 0/4
 v2 az: 8 namizəd (keçdi 1, başqa 7): ig-17916348363562872 2dəq keçdi | ig-18615287878067415 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18363472519173786 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18148939777594857 13dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18021744767976525 39dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115403939280101 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18029201708928025 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18121297213823937 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
