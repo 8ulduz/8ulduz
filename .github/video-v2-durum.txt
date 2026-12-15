@@ -1,40 +1,40 @@
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2779 ms — gələn 96, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 5030 ms — gələn 85, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qorunur), ig ünvansız 11, x 57 (isti 13), 4 dəq 1, rss 833
-v2 fetch: 96 namizəd (sahib 1, x 57, tg 34, ig 13, rss 833)
+v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 57 (isti 13), 4 dəq 1, rss 817
+v2 fetch: 85 namizəd (sahib 1, x 57, tg 33, ig 0, rss 817)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 5 namizəd (başqa 5): ig-18084577106394259 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 124dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5171 ms — gələn 96, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2695 ms — gələn 85, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qorunur), ig ünvansız 11, x 57 (isti 13), 4 dəq 1, rss 832
-v2 fetch: 96 namizəd (sahib 1, x 57, tg 34, ig 13, rss 832)
+v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 57 (isti 13), 4 dəq 1, rss 817
+v2 fetch: 85 namizəd (sahib 1, x 57, tg 33, ig 0, rss 817)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 5 namizəd (başqa 5): ig-18084577106394259 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 124dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2914 ms — gələn 96, blok 1, köhnə 5, təkrar 0, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2846 ms — gələn 85, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 43
-v2 fetch: tg 42/42 kanal, video 34, ig 13/15 hesab, video 13 (sorğu həddi, paylaşım qorunur), ig ünvansız 11, x 57 (isti 13), 4 dəq 1, rss 832
-v2 fetch: 96 namizəd (sahib 1, x 57, tg 34, ig 13, rss 832)
+v2 fetch: tg 42/42 kanal, video 33, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 57 (isti 13), 4 dəq 1, rss 816
+v2 fetch: 85 namizəd (sahib 1, x 57, tg 33, ig 0, rss 816)
 v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18378024184213375 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18129672403927833 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18159671287606979 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: xəbər 6/6, digər 2/4
-v2 az: 5 namizəd (başqa 5): ig-18084577106394259 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 67dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18378024184213375 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18129672403927833 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18159671287606979 124dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1865 ms — gələn 85, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 32, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 56 (isti 13), 4 dəq 1, rss 816
+v2 fetch: 84 namizəd (sahib 1, x 56, tg 32, ig 0, rss 816)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 mix: xəbər 6/6, digər 2/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2597 ms — gələn 84, blok 1, köhnə 0, təkrar 0, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 43
+v2 fetch: tg 42/42 kanal, video 32, ig 0/15 hesab, video 0 (sorğu həddi, paylaşım qorunur), x 56 (isti 13), 4 dəq 1, rss 816
+v2 fetch: 84 namizəd (sahib 1, x 56, tg 32, ig 0, rss 816)
+v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
+v2 mix: xəbər 6/6, digər 2/4
