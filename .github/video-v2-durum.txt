@@ -1,40 +1,40 @@
-v2 secim: 4519 ms — gələn 43, blok 1, köhnə 4, təkrar 0, sahib 1, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber ffmpeg kohne cəhd 1
+v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 (rezerv 1) AZ 0/6 digər 3/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 5/4
+v2 az: 4 namizəd (başqa 4): ig-17921722779263797 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 144dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3872 ms — gələn 41, blok 0, köhnə 4, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 44
-v2 fetch: tg 42/42 kanal, video 65, ig 3/15 hesab, video 7, sorğu 0, ig ünvansız 1, x 15 (isti 13), 4 dəq 1, rss 560
-v2 fetch: 43 namizəd (sahib 1, x 15, tg 65, ig 7, rss 560)
+v2 fetch: tg 42/42 kanal, video 63, ig 4/15 hesab, video 10, sorğu 1, ig ünvansız 1, x 15 (isti 13), 4 dəq 1, rss 561
+v2 fetch: 44 namizəd (sahib 1, x 15, tg 63, ig 10, rss 561)
+v2 skip: 2132752262627721636 — sahibin videosu artıq paylaşılıb
+v2 skip: ig-18391344091232969 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17868411162693280 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
-v2 az: 4 namizəd (başqa 4): ig-17921722779263797 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 143dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 1: 2132752262627721636
-v2 secim: 3760 ms — gələn 43, blok 1, köhnə 4, təkrar 0, sahib 1, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 (rezerv 1) AZ 0/6 digər 3/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 (rezerv 1) AZ 0/6 digər 5/4
+v2 az: 6 namizəd (başqa 6): ig-18391344091232969 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17868411162693280 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 144dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3286 ms — gələn 44, blok 1, köhnə 6, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: facebook — https://www.facebook.com/reel/1723005769348996
 v2 fetch: sahib növbəsi 44
-v2 fetch: tg 42/42 kanal, video 65, ig 3/15 hesab, video 7, sorğu 0, ig ünvansız 1, x 15 (isti 13), 4 dəq 1, rss 561
-v2 fetch: 43 namizəd (sahib 1, x 15, tg 65, ig 7, rss 561)
+v2 post: instagram — https://www.instagram.com/reel/Dg-mAP1tDvm/
+v2 fetch: tg 42/42 kanal, video 62, ig 4/15 hesab, video 10, sorğu 0, ig ünvansız 1, x 15 (isti 13), 4 dəq 0, rss 571
+v2 fetch: 43 namizəd (sahib 1, x 15, tg 62, ig 10, rss 571)
+v2 skip: ig-18391344091232969 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17868411162693280 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18049122641840111 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntülər süni intellekt vasitəsilə saxtalaşdırılıb.)
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
-v2 az: 4 namizəd (başqa 4): ig-17921722779263797 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 144dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 1: 2132752262627721636
-v2 secim: 5132 ms — gələn 43, blok 1, köhnə 4, təkrar 0, sahib 1, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 44
-v2 fetch: tg 42/42 kanal, video 65, ig 3/15 hesab, video 7, sorğu 0, ig ünvansız 1, x 15 (isti 13), 4 dəq 1, rss 561
-v2 fetch: 43 namizəd (sahib 1, x 15, tg 65, ig 7, rss 561)
-v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18040416140906528 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18130078537920446 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18104461262658480 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakupost/28534 — təhlükəsizlik rəddi yapışıqdır (ai: Emin Musəvinin saxta profillərinin yaradılması və onun adından pul yığılması.)
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 36 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 3/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
-v2 az: 4 namizəd (başqa 4): ig-17921722779263797 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 144dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 163dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 1: 2132752262627721636
-v2 secim: 5099 ms — gələn 43, blok 1, köhnə 4, təkrar 0, sahib 1, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 44
-v2 post: youtube — lR_tM1Fm6fE
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 3/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 5/4
+v2 az: 6 namizəd (başqa 6): ig-18391344091232969 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17868411162693280 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18040416140906528 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18130078537920446 145dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18104461262658480 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 4115 ms — gələn 43, blok 1, köhnə 6, təkrar 0, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sahib: 2132752262627721636 natamam, nəticə çatdı
+v2 post: 2132752262627721636 — Çin avtomobillərinin inanılmaz imkanları sınaqdan keçirildi — facebook, instagram, youtube, telegram
+v2 merhele: 2132752262627721636 — aşkar 33848 s, endirmə 0 s, tərcümə 8 s, montaj 40 s, yükləmə 43 s, cəmi 33958 s
+v2 gecikme: 2132752262627721636 — Çin avtomobillərinin inanılmaz imkanları sınaqdan keçirildi — aşkar 33848 s, endirmə 0 s, tərcümə 8 s, montaj 40 s, yükləmə 43 s, cəmi 33958 s, təzə deyil facebook=https://www.facebook.com/reel/1723005769348996 instagram=https://www.instagram.com/reel/Dg-mAP1tDvm/ youtube=https://youtu.be/lR_tM1Fm6fE telegram=https://t.me/sekkizulduz_az/1562
