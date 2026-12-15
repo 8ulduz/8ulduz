@@ -1,6 +1,3 @@
-v2 skip: 2131353501213282766 — təhlükəsizlik rəddi (2131353501213282766: Görüntü süni intellektlə hazırlanmış saxta videodur.) — avtomatik təkrar yoxdur, yalnız sahibin açıq istisnası açır
-v2 skip: ig-18108052073034145 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17876562486643319 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18086497094347675 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18106786559186801 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +35,6 @@ v2 skip: ig-18106786559186801 — 4 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18479020309188060 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17974217774963029 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18084577106394259 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18120154666839616 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: xəbər 6/6, digər 3/4
+v2 az: 8 namizəd (başqa 8): ig-18108052073034145 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17876562486643319 19dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18086497094347675 52dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106786559186801 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18479020309188060 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17974217774963029 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18084577106394259 122dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18120154666839616 132dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
