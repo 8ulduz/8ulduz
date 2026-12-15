@@ -31,6 +31,18 @@ test("Mənbə mətni olmayan video üçün mənbə uydurulmur",async()=>{
   }});
   assert.equal(Y.basliqSec("",Y.basliqOxu(j),"",""),"");
 });
+test("Telefon sınağında 1.000.000 ayrıca cümlələrə bölünmür, başqa cümlənin rəqəmi götürülmür",async()=>{
+  const menbe="iPhone Duo, dayanıklılık testinde 1.000.000 katlamayı aştı. 2 milyon hedeflendi.";
+  const basliq="iPhone Duo dözümlülük sınağında 1 milyondan çox dəfə qatlandı";
+  for (const n of [1,2]) {
+    const j=await Y.sorgu(Y.YOXLA+JSON.stringify({...q,menbe,nitq:""}),[],{gemini:async parts=>{
+      const data=JSON.parse(parts.at(-1).text.split("\n").at(-1));
+      assert.equal(data.cumleler.length,2);
+      return JSON.stringify({uygun:true,duzelis:basliq.replace("1",String(n)),sira:1,altyazi:[]});
+    }});
+    assert.equal(Y.basliqSec("",Y.basliqOxu(j),menbe,""),n===1?basliq:"");
+  }
+});
 test("Mənbə cümləsi və təsdiq modelin cavabında məcburidir",async()=>{
   const config=[];
   const f=async(url,init)=>{
