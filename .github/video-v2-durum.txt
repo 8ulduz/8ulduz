@@ -1,4 +1,3 @@
-v2 skip: ig-18020687696972988 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17921722779263797 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 5/4
 v2 az: 11 namizəd (başqa 11): ig-18137009524745812 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18141000208637848 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18000246932841060 57dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17984047344138286 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18118229053871833 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18610979218069524 85dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18506965357096613 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18106158530400895 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18203881549382290 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18020687696972988 141dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-17921722779263797 147dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +37,4 @@ v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 339 dəq əvvəl (hədd
 v2 skip: 2132888046945108259 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 37 AZ 2/6 digər 4/4, instagram son 60 dəq 3/4 AZ 0/6 digər 4/4, youtube son 60 dəq 3/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 4) AZ 0/6 digər 5/4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
