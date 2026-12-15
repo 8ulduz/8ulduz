@@ -44,12 +44,3 @@ test("Mənbə cümləsi və təsdiq modelin cavabında məcburidir",async()=>{
   assert.ok(config[0].required.includes("sira") && config[0].required.includes("uygun"));
   assert.equal(Y.basliqSec("",Y.basliqOxu(j),menbe,nitq),duzelis);
 });
-test("Təzə xəbərə ayrılan kodlaşdırma axınları görüntü və səs parametrlərini dəyişmir",()=>{
-  const M=require("../.github/scripts/v2/media.cjs");
-  const o={file:"in.mp4",out:"out.mp4",width:720,height:1280,duration:30};
-  const a=M.renderArgs(o), b=M.renderArgs({...o,teze:true});
-  const i=b.lastIndexOf("-threads:v")+1;
-  assert.equal(b[i],String(Math.min(4,require("node:os").availableParallelism())));
-  b[i]="2";
-  assert.deepEqual(b,a);
-});

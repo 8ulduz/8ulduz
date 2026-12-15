@@ -175,7 +175,7 @@ function gedisVf(dur) {
 }
 // Loqo bərpası render() daxilində yalnız mənbənin öz ölçüsündə gedir.
 // FFmpeg qrafiki artıq hazırlanmış görüntünü çərçivələyir və brendi əlavə edir.
-function renderArgs({ file, out, teze = false, subs = "", yazilar = [], danisiq = [], obyektler = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin }) {
+function renderArgs({ file, out, subs = "", yazilar = [], danisiq = [], obyektler = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin }) {
   const saxla = qorunan(yazilar,danisiq);
   const tel = Tel.telefon(width,height) && Tel.xerite(width,height,saxla);
   if (tel) panel = 0;
@@ -200,10 +200,7 @@ function renderArgs({ file, out, teze = false, subs = "", yazilar = [], danisiq 
     args.push("-vf", vf.join(","), "-map", "0:v:0");
   }
   // Tək video girişi. Səs orijinal axındır (0:a). Diktor yoxdur, səs silinmir, saxta səssizlik əlavə olunmur.
-  // Dörd dəqiqəlik son həddi olan xəbər boş prosessor gücündən
-  // yararlansın. Ölçü, kadr sayı, keyfiyyət və səs eynidir.
-  const axin = teze ? Math.min(4,require("node:os").availableParallelism()) : 2;
-  args.push("-map", "0:a:0?", "-c:v", "libx264", "-threads:v", String(axin), "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30");
+  args.push("-map", "0:a:0?", "-c:v", "libx264", "-threads:v", "2", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30");
   const san = trim > 0 ? Math.min(180, trim, duration || trim) : duration;
   if (maxBytes > 0 && Number.isFinite(maxBytes) && san > 0 && Number.isFinite(san)) {
     // Eyni kodlaşmada Telegram üçün 128 kbit/s səs, iki saniyəlik VBV buferi və 5% ehtiyat.
