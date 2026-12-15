@@ -1,4 +1,3 @@
-v2 az: 1 namizəd (başqa 1): ig-17887479537651981 156dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2068 ms — gələn 51, blok 3, köhnə 3, təkrar 0, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 42
@@ -38,3 +37,4 @@ v2 skip: tg-bakutvxeber/138331 — köhnə xəbər: ilk dərc 508 dəq əvvəl (
 v2 skip: 2132636652249980996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: xəbər 0/6, digər 0/4
 v2 az: 1 namizəd (başqa 1): ig-17887479537651981 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
