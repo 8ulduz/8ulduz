@@ -1,5 +1,3 @@
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 41/42 kanal, video 37, ig 10/15 hesab, video 21, sorğu 1, ig ünvansız 7, x 57 (isti 13), 4 dəq 0, rss 521
 v2 fetch: 80 namizəd (sahib 5, x 57, tg 37, ig 21, rss 521)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-Axaraz/143740 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
@@ -38,3 +36,5 @@ v2 az: 1 namizəd (təhlükəsizlik 1): 2132908861380268173 46dəq təhlükəsiz
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4128 ms — gələn 79, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: 2132810812888899881 — mənbənin loqosu və ya yazısı montajda qalıb
+v2 post: sahib 2132810812888899881 — natamam, qəbz youtube, telegram, facebook, instagram
+v2 sahib: 2132810812888899881 natamam, nəticə çatdı
