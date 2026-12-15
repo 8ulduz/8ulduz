@@ -31,6 +31,9 @@ function eyni(g, x) {
   if (g.hash && g.hash === x.hash) return true;
   if (g.nitqIzi && x.nitqIzi && MV.eyniNitq(g.nitqIzi,x.nitqIzi)) return true;
   if (g.goruntuIzi && x.goruntuIzi && GI.eyni(g.goruntuIzi,x.goruntuIzi)) return true;
+  // Ayrı şəxsi tapşırıq təkcə oxşar başlığa görə nə dayansın,
+  // nə də başqa videonun cavabsız önbaxışını növbədən çıxarsın.
+  if (x.sahib || g.sahib) return false;
   const ad = g.basliqIzi || basliqIzi(g.title);
   return Boolean(ad && ad === (x.basliqIzi || basliqIzi(x.title)));
 }

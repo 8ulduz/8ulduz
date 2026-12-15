@@ -75,6 +75,9 @@ test("təsdiq növbəsinin izi emaldan və mənbə adından asılı deyil, sahib
   assert.equal(T.gozleyen(c.state,now+200000,{id:"ig-44",title}),g);
   assert.ok(!JSON.stringify(g).includes(title));
   N.sahibUstun(c.state,{...owner,hash:"b".repeat(64)},env,c.dir);
+  assert.equal(c.state.gozle.length,1);
+  assert.equal(T.gozleyen(c.state,now,owner),null);
+  N.sahibUstun(c.state,{...owner,hash:sha},env,c.dir);
   assert.equal(c.state.gozle.length,0);
   H.qeydPost(c.state,{...owner,_avtoId:x.id},now,["facebook"]);
   assert.equal(Q.tekrar(x,c.state,now+5*3600e3),"eyni video");
