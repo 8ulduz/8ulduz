@@ -1,40 +1,40 @@
-v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132916145359303034 — köhnə xəbər: ilk dərc 199 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 25 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 104dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2389 ms — gələn 87, blok 4, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 42/42, müddət 517 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 20, ig 15/15 hesab, video 24, sorğu 0, ig ünvansız 6, x 57 (isti 13), 4 dəq 0, rss 358
-v2 fetch: 87 namizəd (sahib 5, x 57, tg 20, ig 24, rss 358)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 395 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 397 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132916145359303034 — köhnə xəbər: ilk dərc 199 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132916145359303034 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 25 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 104dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 680 ms — gələn 87, blok 4, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1507 ms — gələn 87, blok 4, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 20, ig 15/15 hesab, video 24, sorğu 0, ig ünvansız 6, x 57 (isti 13), 4 dəq 0, rss 360
-v2 fetch: 87 namizəd (sahib 5, x 57, tg 20, ig 24, rss 360)
+v2 fetch: tg 42/42 kanal, video 20, ig 15/15 hesab, video 24, sorğu 0, ig ünvansız 6, x 57 (isti 13), 4 dəq 0, rss 353
+v2 fetch: 87 namizəd (sahib 5, x 57, tg 20, ig 24, rss 353)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 395 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 397 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2132916145359303034 — köhnə xəbər: ilk dərc 199 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132916145359303034 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 25 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 104dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 628 ms — gələn 87, blok 4, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132936231184941561 — təsdiq müddəti bitdi
+v2 secim: 600 ms — gələn 87, blok 4, köhnə 3, təkrar 1, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 20, ig 15/15 hesab, video 24, sorğu 0, ig ünvansız 6, x 57 (isti 13), 4 dəq 0, rss 353
+v2 fetch: 87 namizəd (sahib 5, x 57, tg 20, ig 24, rss 353)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-oxuaze/203643 — köhnə xəbər: ilk dərc 398 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132931560504438916 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2132930387143970976 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132926875097870635 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132921798912348608 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2132917815879631342 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2132916145359303034 — köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 25 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 2) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132930387143970976 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
