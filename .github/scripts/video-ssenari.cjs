@@ -46,24 +46,42 @@ let tezRejim = false;
 const tez = v => { if (v !== undefined) tezRejim = Boolean(v); return tezRejim; };
 const tezMi = env => tezRejim || (env && env.GEMINI_TEZ === "1");
 const modelKes = new Map();   // açar → { t, v }: model siyahısı prosesdə 30 dəqiqə saxlanır (hər sorğuda 20 s-lik siyahı sorğusu yox)
-async function modelSiyahisi(key, f) {
-  const k = String(key || ""), h = modelKes.get(k);
+async function modelSiyahisi(key, f, kadr = false) {
+  const k = (kadr ? "kadr:" : "") + String(key || ""), h = modelKes.get(k);
   if (h && h.f === f && Date.now() - h.t < 30 * 60e3) return h.v;   // eyni fetch ilə (testlərdə hər testin öz f-i var)
-  const v = await modelSiyahisiAl(key, f);
+  const v = await modelSiyahisiAl(key, f, kadr);
   if (v.flash.length) modelKes.set(k, { t: Date.now(), v, f });
   return v;
 }
-async function modelSiyahisiAl(key, f) {
+async function modelSiyahisiAl(key, f, kadr) {
   try {
-    const r = await f(`${GEMINI}?pageSize=200`, { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(tezRejim ? 8000 : 20000) });
+    const r = await f(`${GEMINI}?pageSize=200`, { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(kadr ? 4000 : tezRejim ? 8000 : 20000) });
     const j = r?.ok ? await r.json() : {};
     const gen = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => String(m.name || "").split("/").pop());
     const names = gen.filter(n => /flash/.test(n) && !/image|tts|audio|live|exp|preview|thinking/.test(n)).sort(nomreSira);
+    if (kadr) return { flash:names, gemma:[] };
     // Əvvəl ən yeni 3 flash, sonra 2 flash-lite. 2026-11-22: pulsuz səviyyənin gündəlik limitini X yazıcısı (hər 20 dəqiqə, lite
     // işlətmir) axşama qədər bitirir — lite modellərin limiti ayrıdır, video üçün qalır.
     const gemma = gen.filter(n => /^gemma-/.test(n) && !/embed|tts|audio|vision-only/.test(n)).sort(nomreSira).slice(0, 2);
     return { flash: [...names.filter(n => !/lite/.test(n)).slice(0, 3), ...names.filter(n => /lite/.test(n)).slice(0, 2)], gemma };
   } catch { return { flash: [], gemma: [] }; }
+}
+// Kadrlar yalnız sabit Flash modellərinə gedir. Eyni versiyanın nömrəli
+// adı və "latest" ayrıca ehtiyat və ya ayrıca kvota yaratmır.
+function kadrSirasi(names, bitmis) {
+  const versiya = new Map();
+  for (const n of names) {
+    if (!/^gemini-(?:\d+(?:\.\d+)?-flash(?:-lite)?(?:-\d{3})?|flash(?:-lite)?-latest)$/.test(n)) continue;
+    const ad = n.replace(/-\d{3}$/,"");
+    if (!versiya.has(ad) || ad === n) versiya.set(ad,n);
+  }
+  const sec = lite => {
+    const qrup = [...versiya.values()].filter(m => m.includes("-lite") === lite);
+    return qrup.filter(m => (qrup.length === 1 || !m.endsWith("-latest")) && !bitmis(m));
+  };
+  const lite = sec(true), flash = sec(false);
+  // Kvotası bitənləri əvvəl çıxar. Üçüncü lite da növbəyə düşə bilər.
+  return [...lite.slice(0,3), ...flash.slice(0,2), ...lite.slice(3), ...flash.slice(2)].slice(0,5);
 }
 async function models(key, f) { return (await modelSiyahisi(key, f)).flash; }
 
@@ -136,19 +154,20 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
   const kadr = info?.canliKadr === true;
   const son = kadr ? Date.now() + 55000 : Infinity;
   let natamam = false;
-  const ms = await modelSiyahisi(key, f), listed = ms.flash;
+  const ms = await modelSiyahisi(key, f, kadr), listed = ms.flash;
   const TEZ = tezMi(env), tezMs = Number(env.GEMINI_TEZ_MS) || 25000, tezSon = Date.now() + (Number(env.GEMINI_TEZ_BUTCE_MS) || 60000);
-  let order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))].slice(0, 6);
+  let order = [...new Set([env.GEMINI_MODEL, ...(listed.length ? listed : FALLBACK_MODELS)].filter(Boolean))];
+  if (!kadr) order = order.slice(0,6);
   // Təcili: lite (ən sürətli, 500/gün) birinci, sonra flash; bu kvota günü hər açar üçün bitmiş modellər siyahıdan çıxır.
   if (TEZ || kadr) {
     const bitmis = m => say && (GS.acarlar(key, env) || [{ n: 1 }]).every(a => GS.bitibGun(adi0(m, a.n), { env }));
     const adi0 = (m, n) => (GS ? GS.acarAdi(m, n) : n > 1 ? `${m} (açar ${n})` : m);
     const lite = order.filter(m => /lite/.test(m)), flash = order.filter(m => !/lite/.test(m));
-    order = [...lite, ...flash].filter(m => !bitmis(m));
+    order = kadr ? kadrSirasi(order,bitmis) : [...lite, ...flash].filter(m => !bitmis(m));
   }
   // Gemma — yalnız mətn sorğusu üçün son ehtiyat (FALLBACK_GEMMA-ya bax).
   const sekilli = Array.isArray(prompt) && prompt.some(p => p && (p.inline_data || p.inlineData));
-  const gemmaOrder = env.GEMINI_GEMMA === "0" || sekilli || TEZ ? [] : (ms.gemma.length ? ms.gemma : FALLBACK_GEMMA);
+  const gemmaOrder = kadr || env.GEMINI_GEMMA === "0" || sekilli || TEZ ? [] : (ms.gemma.length ? ms.gemma : FALLBACK_GEMMA);
   // Qeyri-vacib iş (gemini-say.cjs qeyriVacibAcar; koordinator, 2026-12-03): hər açar öz tutumu ilə — açar 1-in 80%-i, açar 2-nin 50%-i.
   // Seçilən açardan başqasına keçmir (429-da da): payı yalnız öz açarındandır.
   let qAcar = 0;
@@ -159,7 +178,8 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
     if (qAcar === 2) log("video: qeyri-vacib iş — açar 1-in payı dolub, açar 2 ilə (onun ən çox 50%-i)");
   }
   const body = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
-    generationConfig: { temperature: 0.3, maxOutputTokens: 8000, responseMimeType: "application/json" } });
+    generationConfig: { temperature: 0.3, maxOutputTokens: 8000, responseMimeType: "application/json",
+      ...(kadr && info.kadrSchema ? { responseSchema:info.kadrSchema } : {}) } });
   const bodyGemma = JSON.stringify({ contents: [{ role: "user", parts: Array.isArray(prompt) ? prompt : [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8000 } });   // JSON rejimi yoxdur
   const tried = [];
@@ -173,7 +193,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
     // Açar 2: birinci açarın bu model üçün günlük limiti bitəndə — və ya birinci açar ümumiyyətlə işləmirsə.
     // Açar 3 (varsa) eyni qayda ilə: ondan əvvəlki açarlardan biri bu model üçün günlük limiti bitiribsə və ya işləmirsə.
     if (nAcar > 1 && qAcar !== nAcar && !acarList.some(a => a.n < nAcar && (pisAcar.has(a.n) || tried.some(t => t.startsWith(`${adi(model, a.n)}: 429 günlük limit`) || t === `${adi(model, a.n)}: günlük limit bitib (dəftər)`)))) continue;
-    if (say && (TEZ ? GS.bitibGun(ad, { env }) : GS.bitib(ad, { env }))) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
+    if (say && (TEZ || kadr ? GS.bitibGun(ad, { env }) : GS.bitib(ad, { env }))) { tried.push(`${ad}: günlük limit bitib (dəftər)`); continue; }
     if (TEZ && Date.now() > tezSon) { tried.push(`${ad}: təcili büdcə bitib`); break; }
     // Ehtiyat lite model (əsas lite bu çağırışda cavab vermədi — limit, 429, 5xx): 503-də daha çox təkrar (koordinator, 2026-12-02 — kvota
     // tədbiri 6). Ölçü (iş 46918387190, 16:00 UTC, gemini-3.1-flash-lite-a 24 sorğu, hədd 300 s): 3 uğurlu (9–49 s), 20 dəfə 503 «high
@@ -187,7 +207,9 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       let r;
       const t0 = Date.now(), cagriLog = d => { if (env.GITHUB_ACTIONS === "true" || env.GEMINI_VAXT_LOG === "1") { const l = `video: Gemini çağırışı ${ad}${TEZ ? " (tez rejim)" : ""} cəhd ${attempt + 1} — ${((Date.now() - t0) / 1000).toFixed(1)} s: ${d}\n`; try { fs.writeSync(1, l); } catch {} } };
       try {
-        const vaxt = kadr ? { signal: AbortSignal.timeout(Math.max(1, Math.min(45000, son - Date.now()))) }
+        // Birinci model ilişəndə 55 saniyənin ən azı 20 saniyəsi ehtiyata qalır.
+        const hedd = kadr && model !== order.at(-1) ? 30000 : 45000;
+        const vaxt = kadr ? { signal: AbortSignal.timeout(Math.max(1, Math.min(hedd, son - Date.now()))) }
           : { signal: AbortSignal.timeout(TEZ ? tezMs : 120000) };
         r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body: gemma ? bodyGemma : body, ...vaxt,
           headers: { "x-goog-api-key": kAcar, "content-type": "application/json" } });
@@ -225,11 +247,11 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
         // Xidmətin öz rəddi mətnsiz 200 ola bilər. Başqa modelə ötürmə.
         if (j?.promptFeedback?.blockReason || namized?.safetyRatings?.some(r => r?.blocked) ||
             (namized?.finishReason && !["STOP","MAX_TOKENS"].includes(namized.finishReason)))
-          throw Error("Gemini kadr sorğusunu rədd etdi");
+          throw Object.assign(Error("Gemini kadr sorğusunu rədd etdi"), {code:"KADR_REDD"});
         if (info.natamam(cavab)) {
           // Eyni vaxt həddində yalnız bir əlavə cavab al. Boş 200-dən
           // sonra digər model də işləməsə, bunu xidmət kəsintisi sayma.
-          if (natamam) throw Error("Gemini kadr cavabı natamamdır");
+          if (natamam) throw Object.assign(Error("Gemini kadr cavabı natamamdır"), {code:"KADR_NATAMAM"});
           natamam = true;
           tried.push(`${ad}: natamam cavab`);
           break;
@@ -241,7 +263,7 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
     }
   }
   if (say) GS.alinmadi({ env });
-  if (natamam) throw Error("Gemini kadr cavabı natamamdır");
+  if (natamam) throw Object.assign(Error("Gemini kadr cavabı natamamdır"), {code:"KADR_NATAMAM"});
   log(`video: Gemini cavab vermədi (${tried.join(", ") || "model yoxdur"})`);
   return null;
 }

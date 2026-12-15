@@ -291,14 +291,16 @@ const MV = require("./movzu.cjs");
 const PILLE = ["sahib", "tecili", "az", "hava", "dunya", "genis"];
 const azMenbe = x => Boolean(x?.az) || x?.nov === "tg" || x?.nov === "rss" || (x?.nov === "ig" && x?.m !== "hesab");
 const herf = s => String(s || "").toLocaleLowerCase("az").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c");
-const AZ_YER = "baki gence semkir sumqayit naxcivan sirvan mingecevir lenkeran quba samaxi agdam xankendi susa yevlax berde zaqatala qax sabirabad salyan masalli astara imisli kurdemir goycay agsu ismayilli qusar xacmaz siyezen qobustan xezer qebele oguz balaken tovuz qazax agstafa goranboy terter agcabedi beyleqan fizuli cebrail zengilan qubadli lacin kelbecer neftcala bilasuvar saatli hacigabul azerbaycan azerbaycanli qarabag masazir absheron abseron yasamal suraxani zabrat bilgeh pirallahi xirdalan sabuncu goygol goytepe agdere xocali xocavend zerdab samux gedebey xizi lerik yardimli sabran".split(" ");
-const XARICI_YER = "praqa prague miami mayami israil israel alman germaniya pasinyan pashinyan turkiye istanbul ankara moskva moscow paris london tehran tbilisi erevan yerevan kiyev kyiv berlin madrid pekin tokyo tokiyo afina roma varshava".split(" ");
+const AZ_YER = "baki gence semkir sumqayit naxcivan sirvan mingecevir lenkeran quba samaxi agdam xankendi susa yevlax berde zaqatala qax sabirabad salyan masalli astara imisli kurdemir goycay agsu ismayilli qusar xacmaz siyezen qobustan xezer qebele oguz balaken tovuz agstafa goranboy terter agcabedi beyleqan fizuli cebrail zengilan qubadli lacin kelbecer neftcala bilasuvar saatli hacigabul azerbaycan azerbaycanli qarabag masazir absheron abseron yasamal suraxani zabrat bilgeh pirallahi xirdalan sabuncu goygol goytepe agdere xocali xocavend zerdab samux gedebey xizi lerik yardimli sabran".split(" ");
+const XARICI_YER = "qazaxistan qazaxstan praqa prague miami mayami israil israel alman germaniya pasinyan pashinyan turkiye istanbul ankara moskva moscow paris london tehran tbilisi erevan yerevan kiyev kyiv berlin madrid pekin tokyo tokiyo afina roma varshava".split(" ");
 const sozVar = (t, w) => new RegExp(`(^|[^a-z])${w}`).test(t);
 // true: hadisə Azərbaycandadır və ya azərbaycanlını birbaşa tutur. false: xarici hadisə (Azərbaycan kanalı paylaşsa da). null: bəlli deyil.
 function azHadise(x) {
   const t = herf(`${x?.title || ""} ${x?.text || ""}`);
   const yer = String(x?.title || "")+" "+String(x?.text || "");
-  const az = AZ_YER.some(w => sozVar(t, w)) || MV.lider(x) ||
+  // Qazaxıstanı Qazax kimi sayma. Rayon və qəsəbələrin hallanmış
+  // adlarını da eyni hadisənin yerini tutuşduran siyahıdan götür.
+  const az = AZ_YER.some(w => sozVar(t, w)) || yerler(yer.toLocaleLowerCase("az")).length > 0 || MV.lider(x) ||
     /(?:^|[^\p{L}])(?:Şəki(?:də|nin|dən|yə|ni|li)?|Kür çay[ı\p{L}]*|Şərqi Zəngəzur\p{L}*|Binə qəsəbə\p{L}*|Daşkəsən\p{L}*)(?!\p{L})/iu.test(yer);
   const xar = XARICI_YER.some(w => sozVar(t, w));
   if (MV.lider(x) || az && !xar) return true;

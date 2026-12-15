@@ -70,3 +70,34 @@ test("boş 200-dən sonrakı 503 də əl ilə yoxlanmış fayl üçün xidmət k
   assert.ok(await yoxla(sina(cavab('{"yad":true'))));
   assert.ok(await yoxla(sina({promptFeedback:{blockReason:"SAFETY"}})));
 });
+
+test("Son kadr üçün iki məcburi məntiqi sahə, rədd və yarımçıq cavabın fərqli səbəbləri var", async()=>{
+  const env={GEMINI_API_KEY:"test"};
+  const sorgular=[];
+  const f=async(url,init)=>{
+    if (url.includes("models?"))return Response.json({models:[{name:"gemini-3-flash-lite",supportedGenerationMethods:["generateContent"]}]});
+    const cfg=JSON.parse(init.body).generationConfig;
+    sorgular.push(cfg.responseSchema);
+    return Response.json(cavab(cfg.responseSchema ? kecdi : {red:""}));
+  };
+  await Y.sorgu(Y.PROMPT,[],{env,fetch:f});
+  assert.deepEqual(await Y.sorgu(Y.ORTUK_YOXLA,[],{env,fetch:f}),kecdi);
+  assert.equal(sorgular[0],undefined);
+  assert.deepEqual(sorgular[1].required,["yad","blok"]);
+  for (const k of ["blok","yad"])assert.equal(sorgular[1].properties[k].type,"BOOLEAN");
+  const yoxla=({env,f})=>Son.yoxla("out",{env,f,opts:{
+    kadrlar:()=>Array(6).fill(__filename),bloklarVar:()=>true}});
+  assert.equal(await yoxla(sina(undefined,{promptFeedback:{blockReason:"SAFETY"}})),"Kadr rəddi");
+  assert.equal(await yoxla(sina(cavab(""),cavab(""))),"Kadr cavabı natamamdır");
+  assert.equal(await yoxla(sina()),"mənbə örtüyü yoxlanmadı");
+  assert.equal(Y.kadrXetasi(Error("məxfi məlumat")),"Kadr emalı alınmadı");
+});
+
+test("Qazaxıstan Qazax deyil, Azərbaycan rayonlarının hallanmış adları tanınır",()=>{
+  const Q=require("../.github/scripts/v2/qayda.cjs");
+  for (const title of ["Füzulidə məktəb açıldı","Biləsuvarda su xətti çəkildi","Nərimanovda yollar bağlanıb",
+    "Qazaxda güclü yağış yağıb","BİLƏCƏRİDƏ TIXAC VAR"])assert.equal(Q.azHadise({title}),true,title);
+  for (const title of ["Qazaxıstanda zəlzələ oldu","QAZAXISTANIN PAYTAXTINDA QAR YAĞIR"])
+    assert.equal(Q.azHadise({title}),false,title);
+  assert.equal(Q.azHadise({title:"Şəkillər yayıldı"}),null);
+});
