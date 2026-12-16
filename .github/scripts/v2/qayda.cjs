@@ -64,6 +64,31 @@ function linksiz(s) {
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
+// İlk sətir rubrika, əsas xəbər növbəti sətir ola bilər. Seçim,
+// təkrar yoxlaması və montaj eyni mənbə başlığını görməlidir.
+function menbeSetri(metn) {
+  const setirler = String(metn || "").normalize("NFC").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const [ilk="", ikinci=""] = setirler;
+  const sade = s=>s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"").trim();
+  const ad = sade(ilk), fakt = sade(ikinci);
+  const adi = {basliq:ilk};
+  if (!fakt || ad.length>70 || /[?？؟]/.test(ad) || !/\p{L}/u.test(fakt) ||
+      /[@#]|https?:|www\.|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu.test(fakt)) return adi;
+  if (/^(?:son dəqiqə|təcili(?: xəbər)?|günün xəbəri|video|xəbər)[!: .-]*$/iu.test(ad) ||
+      !ad || /^#[\p{L}\d_]+$/u.test(ad)) return {basliq:fakt,etiket:ad};
+  if (ad.length + fakt.length > 157 || /[@#]|https?:|www\./iu.test(ad)) return adi;
+  // Saatı və tarix aralığını nəticə kimi oxuma. Hesabın hər iki
+  // tərəfində komanda adı, yuxarıda yarış adı olmalıdır.
+  const yaris = /(?:liqası|kuboku|çempionatı|liqa|turniri|final|league|championship|cup)(?!\p{L})/iu.test(ad);
+  const oyun = yaris && fakt.match(/^(.+?)\s+(\d{1,3})\s*[:–-]\s*(\d{1,3})\s+(.+)$/u);
+  if (oyun && [oyun[1],oyun[4]].every(t=>/\p{L}/u.test(t) && t.length<=45) &&
+      !/(?:^|\s)saat\s/iu.test(fakt) && !/\s\d\d:\d\d\s/u.test(fakt)) {
+    const terefler=[oyun[1],oyun[4]].map(s=>s.replace(/["“”«»]/gu,"").trim());
+    return {basliq:ad.replace(/:$/,"")+" — "+fakt,etiket:ad,hesab:oyun[2]+":"+oyun[3],terefler};
+  }
+  if (ad.endsWith(":") && !/[.!?]\s+\p{L}/u.test(fakt)) return {basliq:ad+" "+fakt,etiket:ad};
+  return adi;
+}
 function eyniMovzu(a, b) {
   if (eyniBasliq(a, b)) return true;
   const stem = w => w.slice(0, 5);
@@ -502,6 +527,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
+  menbeSetri,
   kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
