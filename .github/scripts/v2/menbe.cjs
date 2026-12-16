@@ -150,7 +150,7 @@ async function saytFayli(x,f,signal,now,kanallar,isare) {
   if (base && !signal.aborted) return yoxla(await saytSehife(base,f,signal),base);
 }
 const saytKes = new WeakMap();
-async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanallar, yerliAxin }) {
+async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanallar, yerliAxin, tam }) {
   if (!saytKes.has(f)) saytKes.set(f,new Map());
   const kes = saytKes.get(f), VK = require("../video-kanal.cjs"), VM = require("../video-menbe.cjs");
   for (const [u, k] of kes) if (now-k.ilk>3600e3) kes.delete(u);
@@ -177,11 +177,22 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
     x.publishedAt = new Date(k.ilk).toISOString();
     if (isare || !siyahi.has(x.sourceUrl)) siyahi.set(x.sourceUrl,{x,k,isare});
   }
-  // Yeni sorğular saytı yeniləyən dövrədən ayrıdır. Bir dövrədə ən çox
-  // üç məqalə, yavaş və videosuz səhifəyə eyni anda ikinci sorğu yoxdur.
-  let yer = 3;
+  // Ayrı oxunuşda əvvəl hər redaksiyanın ən yeni video xəbərinə
+  // yer ayır. Eyni səhifənin ikinci sorğusu ilk sorğunu gözləyir.
+  let yer = tam ? 12 : 3;
   const list = [...siyahi.values()].sort((a,b)=>Number(b.isare)-Number(a.isare) ||
     Number(!!a.k.sonra)-Number(!!b.k.sonra) || b.k.ilk-a.k.ilk);
+  if (tam) {
+    const sira=new Map();
+    for(const row of list) {
+      const {x,k,isare}=row;
+      if (isare && k.isare===false) k.sonra=0;
+      if (k.fayl || now<k.sonra) continue;
+      row.sira=sira.get(x.source)||0;
+      sira.set(x.source,row.sira+1);
+    }
+    list.sort((a,b)=>Number(b.isare)-Number(a.isare) || (a.sira||0)-(b.sira||0));
+  }
   await Promise.allSettled(list.map(async ({x,k,isare}) => {
     if (isare && k.isare===false) k.sonra=0;
     if (!k.fayl && now >= k.sonra && yer > 0 && !signal.aborted) {
@@ -446,16 +457,17 @@ function secSira(list, now = Date.now(), deq = 4) {
 }
 
 // Dövrə 12 saniyə çəkir, eyni profili hər dəfə yenidən soruşmuruq.
-// Reportaj 30 saniyədə, digər hesablar ən tez beş dəqiqədə bir.
+// Daimi izləyicidə hər hesab 30 saniyədə bir, tək icrada qısa keş işləyir.
 // Cavabın özü saxlanır, lentlə tutuşdurma hər dövrədə yenidən aparılır.
 const xKes = new WeakMap();
-function xSorular(hesablar, {env, now, f, qisa, say, elave}) {
+function xSorular(hesablar, {env, now, f, qisa, say, elave, dovrSay=0}) {
   const XI = require("../video-x-isti.cjs"), o = XI.options(env);
   if (!o.on || !hesablar.length) return [];
   if (!xKes.has(f)) xKes.set(f, {hesab:new Map(), vaxt:[], sus:0});
   const k = xKes.get(f);
   k.vaxt = k.vaxt.filter(t => now - t < 3600000);
-  const max = Math.max(0, Math.min(300, Math.floor(o.saat)));
+  const tutum=dovrSay ? dovrSay*120 : 300;
+  const max = Math.max(0, Math.min(tutum, env.X_ISTI_SAAT ? Math.floor(o.saat) : tutum));
   const isler = [], sor = [];
   for (const h of hesablar) {
     const ad = h.a.toLowerCase();
@@ -471,7 +483,9 @@ function xSorular(hesablar, {env, now, f, qisa, say, elave}) {
     kes.gedir = true;
     k.vaxt.push(now);
     say.xSorgu = (say.xSorgu || 0) + 1;
-    const ara = h.a === REPORTAJ ? 30000 : Math.max(300,o.araS)*1000;
+    // Ayrı taymerdə hər hesaba bir dəfə növbə gəlir. Serverin
+    // verdiyi daha uzun fasilə həmişə üstün qalır.
+    const ara = dovrSay ? 0 : h.a === REPORTAJ ? 30000 : Math.max(300,o.araS)*1000;
     kes.novbeti = now + ara;
     isler.push((async()=>{
       const signal = qisa();
@@ -542,15 +556,31 @@ async function tgOxu(m, f, signal, log) {
 // dərc vaxtı hər dövrədə yenidən yoxlanır. Montajın növbəsini gözləmirik.
 function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = Date.now, oyat = () => {} } = {}) {
   const reportaj = yerli && env.X_ISTI!=="0" && env.X_VIDEO!=="0";
+  const tam=!!yerli && env.VIDEO_MENBE_30==="1";
+  const instagram=tam ? require("./ig-axin.cjs").izle({env,f,log,indi,oyat,igKec,igNomre,igAday,igYenile,
+    yerliSayt,igSus:()=>igSusUntil,sus:t=>{igSusUntil=Math.max(igSusUntil,t);}}) : null;
+  let profiller=[];
+  const xTaymer=new Set();
   const dayandir = new AbortController();
-  async function xIzle() {
-    const now=indi(), kod=REPORTAJ.toLowerCase();
+  async function xIzle(h={a:REPORTAJ,n:"Reportaj.biz",m:"xeber"}) {
+    const now=indi(), kod=h.a.toLowerCase();
     const evvel=new Set(xKes.get(f)?.hesab.get(kod)?.posts.map(p=>p.id));
-    const isler=xSorular([{a:REPORTAJ,n:"Reportaj.biz",m:"xeber"}],{env,now,f,say:{},elave:()=>{},
+    const isler=xSorular([h],{env,now,f,say:{},elave:()=>{},dovrSay:tam?profiller.length:0,
       qisa:()=>AbortSignal.any([dayandir.signal,AbortSignal.timeout(7500)])});
     await Promise.allSettled(isler);
     if (!dayandir.signal.aborted && xKes.get(f)?.hesab.get(kod)?.posts.some(p=>
         !evvel.has(p.id) && Q.tezePenceresinde(indi()-Date.parse(p.t)))) oyat();
+  }
+  function xBasla() {
+    if (!tam) { void xIzle().catch(()=>log("v2 fetch: Reportaj oxunmadı")); return; }
+    // Reportaj birinci gəlir. Qalan hesabların sorğuları 26 saniyəyə yayılır.
+    profiller.forEach((h,i)=>{
+      const basla=()=>{if(!dayandi) void xIzle(h).catch(()=>log("v2 fetch: X oxunmadı"));};
+      if (!i) return basla();
+      const t=setTimeout(()=>{xTaymer.delete(t);basla();},Math.floor(26000*i/profiller.length));
+      t.unref?.();
+      xTaymer.add(t);
+    });
   }
   let kanallar = new Map(), kes = new Map(), timer, gedir, dayandi = false, evvelki;
   async function yenile() {
@@ -567,17 +597,21 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
     let teze = false;
     try {
       const list=[...kanallar];
-      let i=0;
-      await Promise.allSettled(Array.from({length:Math.min(list.length,24)},async()=>{
-        while(i<list.length && !signal.aborted) {
-          const [ad,m]=list[i++], vaxt=new AbortController();
+      const sor=async ([ad,m],index)=>{
+          if (tam && index) {
+            // Növbəti kanalı yavaş cavab saxlamır. Telegram sorğularını
+            // on saniyəyə yay, hər dövrədə kanal eyni vaxtda başlasın.
+            await new Promise(r=>setTimeout(r,Math.floor(10000*index/list.length)).unref?.());
+          }
+          if (signal.aborted || dayandi) return;
+          const vaxt=new AbortController();
           const stop=AbortSignal.any([signal,vaxt.signal]);
           const limit=setTimeout(()=>vaxt.abort(),7000);
           limit.unref?.();
           try {
             const posts = await tgOxu(m,f,stop,log);
-            if (stop.aborted || !kanallar.has(ad)) continue;
-            if (!posts) { kes.delete(ad); continue; }
+            if (stop.aborted || !kanallar.has(ad)) return;
+            if (!posts) { kes.delete(ad); return; }
             const evvel=kes.get(ad)||[];
             const indiMs=indi();
             for (const p of posts) if (p.video)
@@ -592,7 +626,11 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
             }
           } catch { /* Digər kanallar oxunur. */ }
           finally { clearTimeout(limit); }
-        }
+      };
+      let i=0;
+      if(tam) await Promise.allSettled(list.map(sor));
+      else await Promise.allSettled(Array.from({length:Math.min(list.length,24)},async()=>{
+        while(i<list.length && !signal.aborted) await sor(list[i++],0);
       }));
       if (dayandi) return;
       const now = indi();
@@ -604,12 +642,14 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       gedir = null;
     }
   }
-  function oxu(list) {
+  function oxu(list,hesablar=[]) {
     if (dayandi) return new Map();
+    if(tam) profiller=[...new Map(hesablar.map(h=>[h.a.toLowerCase(),h])).values()]
+      .sort((a,b)=>Number(b.a===REPORTAJ)-Number(a.a===REPORTAJ));
     kanallar = new Map(list.filter(m => m.aktiv !== false).map(m => [m.kanal.toLowerCase(),m]));
     if (!timer) {
       const basla=()=>{
-        if (reportaj) void xIzle().catch(()=>log("v2 fetch: Reportaj oxunmadı"));
+        if (reportaj) xBasla();
         void yenile().catch(()=>log("v2 fetch: Telegram oxunmadı"));
         void yerli?.yenile().catch(()=>log("v2 fetch: yerli lent oxunmadı"));
       };
@@ -624,15 +664,18 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
     clearInterval(timer);
     gedir?.abort();
     dayandir.abort();
+    for (const t of xTaymer) clearTimeout(t);
+    xTaymer.clear();
+    instagram?.dayan();
     yerli?.dayan();
     kes.clear();
   }
-  return { oxu, dayan, yerli, reportaj, son:()=>kes };
+  return { oxu, dayan, yerli, reportaj, tam, instagram, son:()=>kes };
 }
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, saat, havaYoxla = () => false } = {}) {
+  tgSay, igSay, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, saat, havaYoxla = () => false } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));
@@ -703,9 +746,11 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   const qisa = () => { const u = AbortSignal.timeout(tgTimeoutMs); return signal ? AbortSignal.any([signal, u]) : u; };
   const isler = [];
   const aktivIlk = (a,b) => Number(a.aktiv === false) - Number(b.aktiv === false);
-  const esas = telegramKanallar(root).sort(aktivIlk).slice(0, tgSay);
+  tgSay ??= tgLent?.tam ? Infinity : 42;
+  igSay ??= tgLent?.tam ? Infinity : 15;
+  const esas = telegramKanallar(root).filter(m=>!tgLent?.tam || m.aktiv!==false).sort(aktivIlk).slice(0, tgSay);
   const tgKanallar = tgLent?.yerli && tgSay>0 ? tgLent.yerli.telegram(esas) : esas;
-  const igKanallar = instagramKanallar(root).sort(aktivIlk).slice(0, igSay);
+  const igKanallar = instagramKanallar(root).filter(m=>!tgLent?.tam || m.aktiv!==false).sort(aktivIlk).slice(0, igSay);
   const xHesablar = xIstiler(root);
   say.tgKanal = tgKanallar.length; say.igHesab = igKanallar.length; say.xHesab = xHesablar.length;
   let tgKes;
@@ -741,7 +786,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
           if (signal.aborted) return;
           const yerli=tgLent?.yerli?.oxu(now,rss);
           if (yerli) {
-            rss.push(...yerli.meqaleler);
+            rss.push(...yerli.meqaleler,...(yerli.tarix||[]));
             for(const x of yerli.fayllar) if (urlOlur(x.url,x) && !havaYoxla(x) &&
               !out.some(y=>x.id===y.id || y.url===x.url)) {
               out.push(x);
@@ -749,7 +794,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
             }
           }
           return saytVideolari(rss,{now,f,signal,havaYoxla,say,kanallar:tgKanallar,
-            yerliAxin:env.VIDEO_YERLI_AXIN==="1",elave:x=>{
+            yerliAxin:env.VIDEO_YERLI_AXIN==="1",tam:tgLent?.tam,elave:x=>{
             const varIdi=out.find(y=>x.id===y.id || y.url===x.url);
             if (varIdi) {
               if (!varIdi.sahib && Date.parse(x.publishedAt)<Date.parse(varIdi.publishedAt)) varIdi.publishedAt=x.publishedAt;
@@ -774,12 +819,14 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       if (acar && acar !== sonSahib) sahibTimer = setTimeout(() => ac.abort(), 1000);
       sonSahib = acar;
     })());
-    if (tgLent) tgKes = tgLent.oxu(tgKanallar);
+    if (tgLent) tgKes = tgLent.oxu(tgKanallar,xHesablar);
     else for (const m of tgKanallar) isler.push(tgOxu(m,f,qisa(),log).then(posts => {
       if (!signal.aborted) tgElave(m,posts);
     }));
     isler.push((async () => {
       if (!igKanallar.length) return;
+      if (tgLent?.instagram) return tgLent.instagram.oxu({kanallar:igKanallar,rss,now,say,out,pencerDeq,
+        havaYoxla,tg:tgLent.son,tgKanallar,yerli:tgLent.yerli});
       const VK = require("../video-kanal.cjs");
       const igSig = () => { const u = AbortSignal.timeout(8000); return signal ? AbortSignal.any([signal, u]) : u; };
       if (now < igSusUntil) { say.igXeta = "sorğu həddi, paylaşım qorunur"; }
@@ -827,7 +874,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       }));
     })());
     const sor=tgLent?.reportaj ? xHesablar.filter(h=>h.a!==REPORTAJ) : xHesablar;
-    isler.push(...xSorular(sor,{env,now,f,qisa,say,elave:xElave}));
+    if(!tgLent?.tam) isler.push(...xSorular(sor,{env,now,f,qisa,say,elave:xElave}));
   }
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
   clearTimeout(timer);
@@ -840,7 +887,9 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     for (const m of tgKanallar) tgElave(m,son.get(m.kanal.toLowerCase()));
   }
   say.rss = rss.filter(a => now - Date.parse(a?.publishedAt || "") < pencerDeq * 60e3 && now >= Date.parse(a?.publishedAt || "")).length;
-  if (tgLent?.reportaj) for (const p of xKes.get(f)?.hesab.get(REPORTAJ.toLowerCase())?.posts || []) xElave(p);
+  if (tgLent?.reportaj) for (const h of tgLent.tam ? xHesablar : [{a:REPORTAJ}]) {
+    for (const p of xKes.get(f)?.hesab.get(h.a.toLowerCase())?.posts || []) xElave(p);
+  }
   for (const x of reportajlar) {
     if (out.some(v => v.id === x.id)) continue;
     const a = reportajAday(x, rss, now);
@@ -871,7 +920,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     .filter(x => !["tg","ig"].includes(x.nov) || Q.tezePenceresinde(now - Date.parse(x.publishedAt)) || Q.azHadise(x) !== true)];
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
   const rx=xKes.get(f)?.hesab.get(REPORTAJ.toLowerCase());
-  if (env.VIDEO_YERLI_AXIN==="1" && say.igSorgu) {
+  if (env.VIDEO_YERLI_AXIN==="1" && (say.igSorgu || tgLent?.tam)) {
     const ig=igKanallar.map(m=>{
       const k=igKec.get(m.hesab);
       if (!k?.media) return "-";
@@ -885,7 +934,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     });
     log("v2 fetch: IG sıra "+ig.join(",")+" X sıra "+x.join(","));
   }
-  log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}, sorğu ${say.igSorgu || 0}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}, sayt videosu ${say.sayt||0}, səhifə ${say.saytSorgu||0}, fb ${say.fb||0}, Reportaj ${rx?.hal||"—"} video ${reportajlar.length}, uyğun ${say.reportaj||0}`);
+  log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}, ${tgLent?.tam ? "keş "+(say.igKes||0) : "sorğu "+(say.igSorgu||0)}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}, sayt videosu ${say.sayt||0}, səhifə ${say.saytSorgu||0}, fb ${say.fb||0}, Reportaj ${rx?.hal||"—"} video ${reportajlar.length}, uyğun ${say.reportaj||0}`);
   if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
   return { namized: sirali, rss, say };
 }

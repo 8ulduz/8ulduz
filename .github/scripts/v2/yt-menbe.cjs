@@ -9,7 +9,22 @@ const ID = /^UC[\w-]{22}$/;
 const yol = /^(?:@|c\/|user\/)?[\w.-]{3,64}$/;
 const kes = new WeakMap();
 const yuklemeler = new WeakMap();
+// Hər oxuyucu və təsdiqli kanal üçün yalnız lent, yükləmələr və TV
+// kartlarının süzgəcdən keçmiş nəticələri. HTML, XML və açar saxlanmır.
+const sebeke = new WeakMap();
 let pozur;
+
+function fasilə(value,now,say) {
+  const s=String(value||"").trim();
+  if (/^\d+$/.test(s)) {
+    const ms=Number(s)*1000;
+    if (Number.isSafeInteger(now+ms)) return now+Math.max(ms,30000);
+  }
+  const date=/^[A-Za-z]{3}, /.test(s) ? Date.parse(s) : NaN;
+  if (Number.isFinite(date)) return Math.max(now+30000,date);
+  // Retry-After gəlməyəndə yarım dəqiqədən 15 dəqiqəyədək.
+  return now+Math.min(900000,30000*2**Math.min(say,5));
+}
 
 const rows = require("../../video-yerli-yt.json").kanallar.flatMap(r => {
   const policy = VK.qayda(), domen = policy.azSources[r.ad]?.[0];
@@ -21,21 +36,28 @@ function kanallar() { return rows.slice(); }
 
 // Köhnə /user/ və /c/ ünvanları həmin YouTube kanalının yeni @ad-ına
 // yönləndirilə bilər. Başqa hosta, giriş və razılıq səhifələrinə getmə.
-async function oxuMetn(url, f, signal, max, hops = 0) {
+async function oxuMetn(url, f, signal, max, hops = 0, saved) {
   signal.throwIfAborted();
   const r = await f(url,{redirect:"manual",signal,headers:{
     "user-agent":"Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)",
     "accept-language":"en-US,en;q=0.9",
+    ...saved?.headers,
   }});
+  if (r.status===304 && !r.redirected && saved) {
+    await r.body?.cancel?.();
+    signal.throwIfAborted();
+    return {eyni:true,headers:r.headers};
+  }
   if (!r.ok || r.redirected || Number(r.headers?.get("content-length")) > max) {
     await r.body?.cancel?.();
+    const wait=r.headers?.get?.("retry-after");
+    if (r.status===429 || wait) throw Object.assign(Error("limit"),{wait});
     if ([301,302,303,307,308].includes(r.status) && hops < 2 && !url.startsWith(HOST+"/feeds/")) {
       const u = new URL(r.headers.get("location"),url);
       if (u.origin===HOST && !u.username && !u.password && /^\/(?:@[\w.-]+|channel\/UC[\w-]{22})(?:\/videos)?\/?$/.test(u.pathname))
         return oxuMetn(HOST+u.pathname,f,signal,max,hops+1);
     }
-    throw Error(r.status===429 || r.headers?.get?.("retry-after") ? "limit" : [401,403,451].includes(r.status) ? "icaze" :
-      /^[45]\d\d$/.test(r.status) ? String(r.status) : "xeta");
+    throw Error([401,403,451].includes(r.status) ? "icaze" : /^[45]\d\d$/.test(r.status) ? String(r.status) : "xeta");
   }
   let s;
   if (r.body?.[Symbol.asyncIterator]) {
@@ -52,7 +74,30 @@ async function oxuMetn(url, f, signal, max, hops = 0) {
     if (Buffer.byteLength(s)>max) throw Error("xeta");
   }
   signal.throwIfAborted();
-  return {s,date:Date.parse(r.headers?.get("date"))};
+  return {s,date:Date.parse(r.headers?.get("date")),headers:hops ? null : r.headers};
+}
+
+// ETag eyni kanalın müxtəlif ünvanları arasında da daşınmır.
+async function lent(state,key,url,f,signal,max,now,parse) {
+  const saved=state[key]?.url===url ? state[key] : undefined;
+  const response=await oxuMetn(url,f,signal,max,0,saved);
+  const h=response.headers;
+  const saxla=h && !/\bno-store\b/i.test(h.get("cache-control")) && h.get("vary")!=="*";
+  if (response.eyni) {
+    if (!saxla) delete state[key];
+    // HTTP Date sorğunun vaxtıdır. Nisbi kart vaxtı birinci cavabda
+    // hesablanıb, 304 cavabında təzələnməməlidir.
+    return saved.list.filter(x=>Q.tezePenceresinde(now-Date.parse(x.publishedAt))).map(x=>({...x}));
+  }
+  delete state[key];
+  const list=parse(response);
+  if (saxla) {
+    const etag=h.get("etag"), modified=h.get("last-modified"), headers={};
+    if (/^(?:W\/)?"[!#-~]{0,512}"$/.test(etag)) headers["if-none-match"]=etag;
+    if (Number.isFinite(Date.parse(modified))) headers["if-modified-since"]=new Date(modified).toUTCString();
+    if (Object.keys(headers).length) state[key]={url,headers,list:list.map(x=>({...x}))};
+  }
+  return list;
 }
 
 // Video kartının sahibini və ya tövsiyə edilən kanalı götürmə. Kanalın
@@ -151,11 +196,16 @@ function kartlar({s,date},row,id,now) {
   return list;
 }
 async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={}) {
-  let merhele="kanal";
+  let merhele="kanal",state;
   try {
     const m = rows.find(r=>r.ad===row?.ad && r.kanal===row?.kanal && r.sayt===row?.sayt);
     if (!m) throw Error("icaze");
     if (!Number.isFinite(now)) throw Error("xeta");
+    if (!sebeke.has(f)) sebeke.set(f,new Map());
+    const cache=sebeke.get(f);
+    if (!cache.has(m)) cache.set(m,{say:0});
+    state=cache.get(m);
+    if (now<state.son) {hal("gozle","",state.son);return [];}
     const limit = AbortSignal.timeout(8500);
     const stop = signal ? AbortSignal.any([signal,limit]) : limit;
     const id = await idTap(m,f,now,stop);
@@ -167,24 +217,29 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     let list;
     try {
       const q=playlist ? "playlist_id=UU"+id.slice(2) : "channel_id="+id;
-      const {s} = await oxuMetn(HOST+"/feeds/videos.xml?"+q,f,stop,600000);
-      list = atom(s,m,id,now);
+      list = await lent(state,playlist?"playlist":"feed",HOST+"/feeds/videos.xml?"+q,f,stop,600000,now,
+        ({s})=>atom(s,m,id,now));
     } catch(e) {
       if (playlist) { kecid.delete(id); throw e; }
       if (e.message==="503") kecid.add(id);
       if (!m.tv || e.message!=="404") throw e;
       merhele="kart";
-      list = kartlar(await oxuMetn(HOST+"/channel/"+id+"/videos",f,stop,3200000),m,id,now);
+      list = await lent(state,"kart",HOST+"/channel/"+id+"/videos",f,stop,3200000,now,
+        data=>kartlar(data,m,id,now));
     }
     const unique = new Map();
     for (const x of list) if (!unique.has(x.id) || unique.get(x.id).publishedAt>x.publishedAt) unique.set(x.id,x);
+    state.say=0;
+    state.son=0;
     hal("ok");
     return [...unique.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
   } catch(e) {
     const kod=["icaze","limit"].includes(e?.message)?e.message:"xeta";
     const sebeb=/^[45]\d\d$/.test(e?.message)?e.message :
       e?.name==="TimeoutError" || e?.name==="AbortError" ? "vaxt" : e?.message==="xeta"?"format":"sebeke";
-    hal(kod,merhele+"_"+sebeb);
+    if (state && kod==="limit") state.son=fasilə(e.wait,now,state.say++);
+    if (state && kod==="icaze") state.son=now+30*60000;
+    hal(kod,merhele+"_"+sebeb,state?.son>now ? state.son : undefined);
     return [];
   }
 }

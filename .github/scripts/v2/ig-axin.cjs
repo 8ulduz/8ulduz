@@ -1,0 +1,205 @@
+"use strict";
+// Hər hesab 30 saniyədən bir növbəyə baxır. Business Discovery-də hər
+// hesab ayrıca sorğudur. Keşə baxmaq yeni API cavabı sayılmır.
+// https://developers.facebook.com/docs/graph-api/overview/rate-limiting/
+// https://developers.facebook.com/docs/graph-api/batch-requests/
+const Q = require("./qayda.cjs");
+const VK = require("../video-kanal.cjs");
+const ARA = 30000, SAAT = 3600000, FASILE = VK.YUK_DEQ*60000;
+const SAHE = "id,media_type,media_product_type,media_url,permalink,caption,timestamp";
+
+// Eyni işçinin Facebook və Instagram oxunuşları ortaq həddi bölüşür.
+const fasileler=new WeakMap();
+function metaFasile(f,now,until=0) {
+  const t=Math.max(fasileler.get(f)||0,Number.isFinite(until)?until:0);
+  if (t<=now) {fasileler.delete(f);return 0;}
+  fasileler.set(f,t);
+  return t;
+}
+function gosterici(r) {
+  const get = ad=>r?.headers?.get?.(ad);
+  let yuk = Math.max(VK.yukOf(get("x-app-usage")),VK.yukOf(get("x-page-usage")));
+  try {
+    for (const a of Object.values(JSON.parse(get("x-business-use-case-usage") || "{}")))
+      if (Array.isArray(a)) for (const v of a) yuk=Math.max(yuk,VK.yukOf(JSON.stringify(v)));
+  } catch { /* Digər başlıqlar qüvvədədir. */ }
+  return yuk;
+}
+function fayl(x) {
+  if (x.media_type!=="VIDEO") return false;
+  try {
+    const u=new URL(x.media_url);
+    return u.protocol==="https:" && !u.port && !u.username && !u.password && !u.searchParams.has("access_token") &&
+      /^(?:[a-z0-9-]+\.)*(?:cdninstagram\.com|fbcdn\.net)$/.test(u.hostname);
+  } catch { return false; }
+}
+function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{},
+  igKec, igNomre, igAday, igYenile, yerliSayt, igSus=()=>0, sus=()=>{}}) {
+  // IG_OXU_SAAT yalnız Meta-da təsdiqlənmiş, digər oxunuşlar və dərc
+  // ehtiyatı çıxıldıqdan sonra qalan saatlıq axtarış büdcəsidir.
+  const limit=/^[1-9]\d{0,3}$/.test(env.IG_OXU_SAAT) ? Math.min(1800,Number(env.IG_OXU_SAAT)) : 100;
+  const token=env.FB_PAGE_TOKEN;
+  const ver=/^v\d{1,2}\.\d$/.test(env.FB_GRAPH_VERSION) ? env.FB_GRAPH_VERSION : "v27.0";
+  let list=[], axin={}, timer, gedir, bitdi=false, bas, son, kredit=0, ireli=0, fasile=0, hal="";
+  const vaxt=[];
+  const kes=m=>igKec.get(m.hesab);
+  const gozle=now=>now < Math.max(fasile,igSus(),metaFasile(f,now));
+  const saxla=(t,kod)=>{
+    fasile=Math.max(fasile,t);
+    hal=kod;
+    sus(fasile);
+    if (kod==="limit") metaFasile(f,indi(),t);
+  };
+
+  function novbe(now) {
+    const {rss=[],tg,tgKanallar=[],yerli,havaYoxla=()=>false}=axin;
+    const yeni=new Set();
+    const uygun=(t,x)=>t<=now && Q.montajQal(now-t)>0 && Q.azHadise(x)===true && !havaYoxla(x);
+    const lent=typeof tg==="function" ? tg() : tg;
+    for (const m of tgKanallar) if (m.ad && m.aktiv!==false &&
+        lent?.get(m.kanal.toLowerCase())?.some(p=>uygun(p.at,{title:p.text,nov:"tg",m:"xeber"}))) yeni.add(m.ad);
+    for (const x of [...rss,...(yerli?.oxu?.(now,[])?.meqaleler || [])]) {
+      if (x?.lang==="az" && x.category!=="dunya" && x.source &&
+          uygun(Date.parse(x.publishedAt),{...x,nov:"rss",m:"xeber",text:x.summary}) &&
+          yerliSayt(x.source,x.sourceUrl)) yeni.add(x.source);
+    }
+    // Hər üçüncü yer ən çox gözləyən hesabındır. Fayl verməyən hesab
+    // növbədən çıxmır. Mənbə siqnalı videoya yerli status vermir.
+    const aktiv=m=>yeni.has(m.ad) || kes(m)?.media?.some(x=>
+      x.media_url && uygun(Date.parse(x.timestamp),igAday(x,m,"ig")));
+    const qalan=list.filter(m=>!(kes(m)?.sonra>now))
+      .sort((a,b)=>(kes(a)?.sorgu ?? -1)-(kes(b)?.sorgu ?? -1));
+    const sira=[], say=Math.min(Math.floor(kredit+1e-9),limit-vaxt.length);
+    while (qalan.length && sira.length<say) {
+      const i=ireli<2 ? qalan.findIndex(aktiv) : 0;
+      ireli=i>0?ireli+1:0;
+      sira.push(qalan.splice(Math.max(0,i),1)[0]);
+    }
+    return sira;
+  }
+  async function yenile() {
+    const now=indi();
+    if (bitdi || gedir || !list.length || !token || (son!=null && now-son<ARA)) return;
+    while (vaxt.length && vaxt[0]<=now-SAAT) vaxt.shift();
+    // İlk oxunuş da sürüşən saata daxildir. Sonrakı sorğuları bərabər
+    // yay ki, saatın son dəqiqələrində bütün lent dayanmasın.
+    const ilk=Math.min(list.length,limit);
+    bas??=now;
+    const suret=now-bas<SAAT ? (limit-ilk)/(SAAT-ARA) : limit/SAAT;
+    kredit=son==null ? ilk : Math.min(ilk,kredit+(now-son)*suret);
+    son=now;
+    if (gozle(now)) return;
+    const sira=novbe(now);
+    if (!sira.length) return;
+    const ac=gedir=new AbortController(), bitir=AbortSignal.any([ac.signal,AbortSignal.timeout(24000)]);
+    let say=0;
+    const graph=async (address,opt={})=>{
+      const u=new URL(address);
+      if (u.origin!=="https://graph.facebook.com" || u.username || u.password || bitir.aborted || gozle(indi()))
+        throw Error("Meta oxunuşu dayandı");
+      u.searchParams.delete("access_token");
+      const r=await f(u.href,{signal:opt.signal,redirect:"error",headers:{Authorization:"Bearer "+token}});
+      if (r?.status===429 || gosterici(r)>=VK.YUK_HEDD) {
+        const saniye=Number(r?.headers?.get?.("retry-after"));
+        saxla(indi()+Math.max(FASILE,Number.isFinite(saniye)?saniye*1000:0),"limit");
+      }
+      return r;
+    };
+    const siqnal=()=>AbortSignal.any([bitir,AbortSignal.timeout(4500)]);
+    try {
+      const nom=await igNomre({...env,FB_GRAPH_VERSION:ver},graph,siqnal(),now);
+      if (nom.sus) saxla(indi()+FASILE,"limit");
+      if (gozle(indi())) {hal="limit";return;}
+      if (!/^\d{5,25}$/.test(nom.id)) {hal="nomre";return;}
+      hal="";
+      async function sor(m) {
+        if (bitir.aborted || gozle(indi())) return;
+        const evvel=kes(m), start=indi();
+        const fields="business_discovery.username("+m.hesab+"){username,media.limit("+VK.IG_MEDIA+"){"+SAHE+"}}";
+        const url="https://graph.facebook.com/"+ver+"/"+nom.id+"?"+new URLSearchParams({fields});
+        const signal=siqnal();
+        const k={...evvel,sorgu:start,sonra:now+ARA,hal:"xeta"};
+        vaxt.push(start);kredit--;say++;
+        try {
+          const r=await graph(url,{signal});
+          const j=await r.json().catch(()=>null);
+          if (bitir.aborted || signal.aborted) throw Error("vaxt");
+          const d=j?.business_discovery, kod=Number(j?.error?.code);
+          if (r.status===429 || [4,17,32,613].includes(kod) || /request limit|rate limit|too many/i.test(j?.error?.message)) {
+            k.hal="limit"; saxla(indi()+FASILE,k.hal);
+          } else if ([401,403].includes(r.status) || [10,190,200].includes(kod)) {
+            k.hal="icaze"; saxla(indi()+FASILE,k.hal);
+          } else if (!r.ok || r.redirected || j?.error || !Array.isArray(d?.media?.data) ||
+              String(d.username).toLowerCase()!==m.hesab.toLowerCase()) {
+            k.hal=kod===110?"hesab":"xeta";
+            k.sonra=now+(kod===110?FASILE:90000);
+          } else {
+            // Lisenziyalı səs və ya yükləməyə bağlı Reels üçün Meta
+            // media_url verməyə bilər. Başqa yoldan fayl axtarılmır.
+            const media=d.media.data.slice(0,VK.IG_MEDIA).filter(x=>x?.id && !JSON.stringify(x).includes(token))
+              .map(x=>fayl(x)?x:{...x,media_url:""});
+            k.media=igYenile(media,evvel?.media);
+            k.hal="ok";k.alindi=start;
+            igKec.set(m.hesab,k);
+            if (k.media.some(x=>x.media_url && Q.tezePenceresinde(indi()-Date.parse(x.timestamp)) &&
+                !evvel?.media?.some(y=>y.id===x.id && y.media_url))) oyat();
+            return;
+          }
+        } catch { k.hal=signal.aborted?"vaxt":"sebeke"; }
+        if (!bitdi) igKec.set(m.hesab,k);
+      }
+      // Birinci cavabın istifadə həddini görmədən qalan sorğuları açma.
+      await sor(sira[0]);
+      let i=1;
+      await Promise.all(Array.from({length:Math.min(3,sira.length-1)},async()=>{
+        while(i<sira.length && !bitir.aborted && !gozle(indi())) await sor(sira[i++]);
+      }));
+    } finally {
+      gedir=null;
+      if (!bitdi) {
+        const sira=list.map(m=>{
+          const k=kes(m), video=k?.media?.filter(x=>x.media_type==="VIDEO")||[];
+          return k?[k.hal==="ok" && k.alindi<now?"kes":k.hal,k.alindi==null?"-":Math.round((indi()-k.alindi)/1000),k.media?.length||0,
+            video.length,video.filter(x=>x.media_url).length].join("/"):"-";
+        });
+        log("v2 fetch: IG sıra "+sira.join(",")+", sorğu "+say+", saat "+vaxt.length+"/"+limit+(hal?", "+hal:""));
+      }
+    }
+  }
+  function oxu({kanallar,now,say,out,pencerDeq,...melumat}) {
+    if (bitdi) return;
+    if (!token) {say.igXeta="acar";return;}
+    axin=melumat;
+    const aktiv=kanallar.filter(m=>m.aktiv!==false && typeof m.hesab==="string" && /^[a-z0-9_.]{1,30}$/i.test(m.hesab));
+    list=[...new Map(aktiv.map(m=>[m.hesab.toLowerCase(),m])).values()];
+    if (!timer && list.length) {
+      const basla=()=>{
+        if (bitdi) return;
+        // Vaxtölçən 1 ms tez oyansa, növbəti dövrəni itirmə.
+        const qaldi=son==null ? 0 : son+ARA-indi();
+        timer=setTimeout(basla,qaldi>0 ? qaldi : ARA);
+        timer.unref?.();
+        if (qaldi<=0) void yenile().catch(()=>log("v2 fetch: Instagram oxunmadı"));
+      };
+      basla();
+    }
+    if (gozle(now) || hal==="nomre") say.igXeta=hal || "limit";
+    for (const m of list) {
+      const k=kes(m);
+      if (!k?.media || k.alindi==null) continue;
+      if (k.hal==="ok" && k.alindi>=son && k.alindi<=now && now-k.alindi<ARA)
+        say.igCavab=(say.igCavab||0)+1;
+      else say.igKes=(say.igKes||0)+1;
+      for (const x of k.media) {
+        const at=Date.parse(x.timestamp);
+        if (!Number.isFinite(at) || now-at>pencerDeq*60000) continue;
+        const a=x.media_type==="VIDEO" && igAday(x,m,"ig");
+        if (a && !out.some(y=>y.id===a.id)) {out.push(a);say.ig=(say.ig||0)+1;}
+        else if (!a && x.media_type==="VIDEO") say.igUrlYox=(say.igUrlYox||0)+1;
+      }
+    }
+  }
+  function dayan() {bitdi=true;clearTimeout(timer);gedir?.abort();}
+  return {oxu,yenile,dayan};
+}
+module.exports={izle,metaFasile,gosterici};

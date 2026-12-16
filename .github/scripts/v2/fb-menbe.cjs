@@ -5,6 +5,7 @@ const path = require("node:path");
 const Q = require("./qayda.cjs");
 const VK = require("../video-kanal.cjs");
 const VM = require("../video-menbe.cjs");
+const { metaFasile, gosterici } = require("./ig-axin.cjs");
 const NOMRE = /^[1-9]\d{5,24}$/;
 const ARALIQ = 60e3;
 const fasile = new WeakMap();
@@ -102,22 +103,63 @@ function meqaleler(items,rss=[]) {
   }
   return rows;
 }
-async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,env=process.env,hal=()=>{}}={}) {
-  const bos = kod => { hal(kod); return []; };
+const idOf = m => m.nomre || m.kanal;
+const kodOf = p => /^[1-9]\d{0,7}$/.test(p?.error?.code) ? Number(p.error.code) : 0;
+function icazeYox(p) {
+  const code=kodOf(p);
+  return [10,190,200].includes(code) || (code===100 && (Number(p.error.error_subcode)===33 ||
+    /permission|access token|unsupported get request|not authorized/i.test(p.error.message)));
+}
+function sehifeOxu(m,p,now,token,meta,hal) {
+  if (p?.error || !Array.isArray(p?.videos?.data)) {
+    hal(kodOf(p) ? "graph_"+kodOf(p) : "format");
+    return [];
+  }
+  if (!sehife(m,p)) { hal("sayt"); return []; }
+  const items=p.videos.data.slice(0,5).map(v=>aday(v,p,m,now,token,meta)).filter(Boolean);
+  hal(meta ? "meta" : "ok");
+  return items;
+}
+// ids sorğusunda cavabın sırası mənbəni göstərmir. Adla soruşulan
+// səhifə rəqəmli açarla gəlsə də həm açarı, həm username-i yoxla.
+function cavab(m,j) {
+  const id=idOf(m);
+  if (Object.hasOwn(j,id)) return j[id];
+  if (NOMRE.test(id)) return;
+  return Object.entries(j).find(([k,v])=>(k.toLowerCase()===id.toLowerCase() || (NOMRE.test(k) && v?.id===k)) &&
+    typeof v?.username==="string" && v.username.toLowerCase()===id.toLowerCase())?.[1];
+}
+async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.env,hal=()=>{}},birge) {
+  const bos = kod => { for (const m of rows) hal(m,kod); return []; };
   const token=env.FB_PAGE_TOKEN;
   if (!token) return bos("acar");
   if (signal?.aborted || !Number.isFinite(now)) return [];
-  const m=tap(row?.ad,row?.kanal,row?.sayt);
-  if (!m) return bos("sayt");
-  // Bir işçinin bütün səhifələrinə ortaqdır. Dərc və Instagram
-  // axtarışı eyni Meta həddinə düşür. İcazə rəddində saatda bir sınaq.
-  const rejim=fasile.get(f) || {sonra:0,meta:false};
-  if (now < rejim.sonra) return bos("gozle");
+  const etibarli=new Map();
+  for (const row of rows) {
+    const m=tap(row?.ad,row?.kanal,row?.sayt);
+    if (!m || row.aktiv===false) { hal(row,"sayt"); continue; }
+    etibarli.set(idOf(m),m);
+  }
+  rows=[...etibarli.values()];
+  if (!rows.length) return [];
+  // Eyni prosesdə adi və toplu sorğular ortaq fasiləyə tabedir.
+  const rejim=fasile.get(f) || {sonra:0,meta:false,sira:0};
+  if (now < rejim.sonra || rejim.gedir || metaFasile(f,now)) return bos("gozle");
   const dayan = (ms,kod)=>{rejim.sonra=now+ms;return bos(kod);};
-  rejim.sonra=now+ARALIQ;
+  const tekNovbe = () => { rejim.tekSonra=now+3600e3; delete rejim.yuk; };
+  if (birge && now<rejim.tekSonra) {
+    const m=rows[rejim.sira++ % rows.length];
+    for (const row of rows) if (row!==m) hal(row,"gozle");
+    rows=[m];
+    birge=false;
+  }
+  rejim.gedir=true;
+  rejim.sonra=now+(birge ? 30000 : ARALIQ);
   fasile.set(f,rejim);
   const ver=/^v\d{1,2}\.\d$/.test(env.FB_GRAPH_VERSION) ? env.FB_GRAPH_VERSION : "v27.0";
-  const url = new URL("https://graph.facebook.com/"+ver+"/"+(m.nomre || m.kanal));
+  const url = new URL("https://graph.facebook.com/"+ver+"/"+(birge ? "" : idOf(rows[0])));
+  // Bir GET, əlavə batch alt-sorğuları, səhifələmə və dərhal təkrar yoxdur.
+  if (birge) url.searchParams.set("ids",rows.map(idOf).join(","));
   const since = Math.floor(now/1000)-Q.TEZE_MAX_SAN;
   const fields=rejim.meta ? "id,created_time,from{id},description" :
     "id,created_time,from{id},published,is_crosspost_video,title,description,source";
@@ -133,28 +175,73 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,env=process.env
     const p=await r.json().catch(()=>null);
     if (signal?.aborted || deadline.aborted) return bos("vaxt");
     alindi=true;
-    // Graph xəta mətni açar və sorğu ünvanı saxlaya bilər. Yalnız rəqəmli kod çıxır.
-    const code=/^[1-9]\d{0,7}$/.test(p?.error?.code) ? Number(p.error.code) : 0;
-    if ([401,403].includes(r.status) || [10,190,200].includes(code) ||
-        (code===100 && (Number(p.error.error_subcode)===33 ||
-          /permission|access token|unsupported get request|not authorized/i.test(p.error.message))))
-      return dayan(3600e3,"icaze");
-    if (r.status===429 || [4,17,32,613].includes(code) ||
-        ["x-app-usage","x-page-usage"].some(k=>VK.yukOf(r.headers?.get?.(k))>=VK.YUK_HEDD))
-      return dayan(VK.YUK_DEQ*60e3,"limit");
+    // İcazə və yük əlamətləri cavabın bir hissəsində də olsa,
+    // bütün oxunuş dayanır. Graph xəta mətni jurnala yazılmır.
+    const kodlar=[p];
+    if (birge && p && typeof p==="object") {
+      for (const seh of Object.values(p)) {
+        if (seh?.error) kodlar.push(seh);
+        if (seh?.videos?.error) kodlar.push(seh.videos);
+      }
+    }
+    const code=kodOf(p);
+    const headers=["x-app-usage","x-page-usage"].map(k=>r.headers?.get?.(k));
+    const yuk=gosterici(r);
+    const limit=r.status===429 || kodlar.some(j=>[4,17,32,613].includes(kodOf(j))) || yuk>=VK.YUK_HEDD;
+    if (limit) {
+      // İki oxucu yalnız fasilənin sonunu paylaşır. FB səhifə
+      // icazəsinin olmaması Instagram-ı dayandırmır.
+      const retry=r.headers?.get?.("retry-after");
+      const vaxt=Number(retry)>0 ? Number(retry)*1000 : Math.max(0,(Date.parse(retry)||0)-now);
+      const ara=Math.max(VK.YUK_DEQ*60e3,vaxt);
+      metaFasile(f,now,now+ara);
+      if ([401,403].includes(r.status) || kodlar.some(icazeYox)) return dayan(Math.max(3600e3,ara),"icaze");
+      return dayan(ara,"limit");
+    }
+    if ([401,403].includes(r.status) || kodlar.some(icazeYox)) return dayan(3600e3,"icaze");
+    if (birge && (code===803 || (code===100 && /\bids?\b|username|numeric/i.test(p.error.message)))) {
+      tekNovbe();
+      return dayan(ARALIQ,"graph_"+code);
+    }
     // Sahə dəstəklənmirsə, növbəti dəqiqədə yalnız xəbərin izini axtar.
-    // Bu rejimdə fayl götürülmür, redaksiyanın öz saytı ayrıca yoxlanır.
     if (code===100 && !rejim.meta && (r.status===400 || r.ok)) {
       rejim.meta=true;
-      return bos("graph_100");
+      return dayan(ARALIQ,"graph_100");
     }
     if (code) return dayan(5*60e3,"graph_"+code);
     if (!r.ok && /^[45]\d\d$/.test(r.status)) return dayan(5*60e3,"http_"+r.status);
-    if (!r.ok || p?.error || !Array.isArray(p?.videos?.data)) return dayan(5*60e3,"format");
-    if (!sehife(m,p)) return bos("sayt");
-    const items=p.videos.data.slice(0,5).map(v=>aday(v,p,m,now,token,rejim.meta)).filter(Boolean);
-    hal(rejim.meta ? "meta" : "ok");
-    return items;
+    if (!r.ok || !p || p.error || typeof p!=="object" || Array.isArray(p) || (!birge && !Array.isArray(p.videos?.data)))
+      return dayan(5*60e3,"format");
+    if (!birge) return sehifeOxu(rows[0],p,now,token,rejim.meta,k=>hal(rows[0],k));
+    // Meta yüklənməni ayrıca hesablaya bilər. Ölçü yoxdursa və ya
+    // bir dövrədə yük sürətlə artırsa, adi dəqiqəlik növbəni saxla.
+    const cavablar=rows.map(m=>[m,cavab(m,p)]);
+    const adlar=cavablar.filter(([m])=>!NOMRE.test(idOf(m)));
+    const adsiz=adlar.length && !adlar.some(([,data])=>data?.id);
+    const olculdu=headers.some(h=>{
+      try {
+        const j=JSON.parse(h);
+        return ["call_count","total_time","total_cputime"].some(k=>Number.isFinite(j?.[k]));
+      } catch { return false; }
+    });
+    if (!olculdu || adsiz || (rejim.yuk != null && yuk-rejim.yuk>=2) || kodlar.some(j=>kodOf(j)===803)) {
+      tekNovbe();
+      rejim.sonra=now+ARALIQ;
+    } else rejim.yuk=yuk;
+    const items=new Map();
+    for (const [m,data] of cavablar) {
+      try {
+        for (const x of sehifeOxu(m,data,now,token,rejim.meta,k=>hal(m,k))) items.set(x.id,x);
+      } catch { hal(m,"xeta"); }
+    }
+    return [...items.values()];
   } catch { return bos(signal?.aborted || deadline.aborted ? "vaxt" : alindi ? "xeta" : "sebeke"); }
+  finally { rejim.gedir=false; }
 }
-module.exports={kanallar,oxu,tesdiqli,meqaleler};
+function oxu(row,opts={}) {
+  return sorgu([row],{...opts,hal:(_,k)=>opts.hal?.(k)},false);
+}
+function oxuHamisi(list,opts={}) {
+  return sorgu(list,opts,true);
+}
+module.exports={kanallar,oxu,oxuHamisi,tesdiqli,meqaleler};

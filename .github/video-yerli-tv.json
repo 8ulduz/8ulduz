@@ -3,6 +3,9 @@
   "_izah": "Yalnız açıq rəsmi lent və siyahılar. Məqalənin öz pleyerini menbe.saytVideolari yoxlayır. Siyahıdakı önizləmə, şəkil və kənar pleyer paylaşım üçün fayl sayılmır.",
   "tv": [
     {"ad":"Oxu.az","kanal":"oxu.az","sayt":"https://oxu.az/","lent":"https://oxu.az/feed","nov":"rss","yerliMeqale":true},
+    {"ad":"Qafqazinfo","kanal":"www.qafqazinfo.az","sayt":"https://www.qafqazinfo.az/","lent":"https://www.qafqazinfo.az/rss","nov":"rss"},
+    {"ad":"Nocomment.az","kanal":"nocomment.az","sayt":"https://nocomment.az/","lent":"https://nocomment.az/feed","nov":"rss"},
+    {"ad":"News24.az","kanal":"news24.az","sayt":"https://news24.az/","lent":"https://news24.az/feed/rss","nov":"rss"},
     {"ad":"AZƏRTAC","kanal":"video.azertag.az","sayt":"https://video.azertag.az/","lent":"https://video.azertag.az/","nov":"azertac"},
     {"ad":"Bizim.Media","kanal":"bizim.media","sayt":"https://bizim.media/","lent":"https://bizim.media/rss","nov":"rss"},
     {"ad":"Lent.az","kanal":"lent.az","sayt":"https://lent.az/","lent":"https://lent.az/rss","nov":"rss"},
@@ -14,6 +17,9 @@
     {"ad":"Modern.az","kanal":"modern.az","sayt":"https://modern.az/","lent":"https://modern.az/rss","nov":"rss"},
     {"ad":"Olke.az","kanal":"olke.az","sayt":"https://olke.az/","lent":"https://olke.az/rss","nov":"rss"},
     {"ad":"Bakupost","kanal":"www.bakupost.az","sayt":"https://www.bakupost.az/","lent":"https://www.bakupost.az/rss","nov":"rss"},
-    {"ad":"Gəncəxəbər","kanal":"gencexeber.az","sayt":"https://gencexeber.az/","lent":"https://gencexeber.az/butun-xeberler","nov":"gence"}
+    {"ad":"Gəncəxəbər","kanal":"gencexeber.az","sayt":"https://gencexeber.az/","lent":"https://gencexeber.az/butun-xeberler","nov":"gence"},
+    {"ad":"Axar.az","kanal":"axar.az","sayt":"https://axar.az/","lent":"https://axar.az/rss/","nov":"rss"},
+    {"ad":"Aznews.az","kanal":"www.aznews.az","sayt":"https://www.aznews.az/","lent":"https://www.aznews.az/rss/","nov":"rss"},
+    {"ad":"Azpolitika.info","kanal":"azpolitika.info","sayt":"https://azpolitika.info/","lent":"https://azpolitika.info/rss","nov":"rss"}
   ]
 }

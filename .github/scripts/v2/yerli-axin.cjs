@@ -15,7 +15,10 @@ function telegram(list) {
   return [...list,...TG.filter(m=>!varIdi.has(m.kanal.toLowerCase()))];
 }
 const teze = (x,now) => x?.id && Q.tezePenceresinde(now-Date.parse(x.publishedAt));
-function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv=TV,yt=YT,fb=FB}) {
+function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv=TV,yt=YT,fb=FB,
+    lent=require("./yerli-lent.cjs"),gozle=ms=>new Promise(r=>setTimeout(r,ms))}) {
+  const tam=env.VIDEO_MENBE_30==="1";
+  const fasilə=new Map(), tarix=new Map();
   const kes={tv:new Map(),yt:new Map(),fb:new Map()};
   const saytlar=tv.kanallar(), kanallar=yt.kanallar(), sehifeler=fb.kanallar();
   const sonra=new Map();
@@ -25,8 +28,9 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   const ehtiyat=yt.ehtiyat?.({env:{YOUTUBE_CLIENT_ID:env.YOUTUBE_CLIENT_ID,
     YOUTUBE_CLIENT_SECRET:env.YOUTUBE_CLIENT_SECRET,YOUTUBE_REFRESH_TOKEN:env.YOUTUBE_REFRESH_TOKEN},f});
   let ytHal="—";
-  let kanal=0,sehife=0,metaVaxt=0,metaHal="",gedir,dayandi=false;
+  let kanal=0,sehife=0,metaVaxt=0,metaHal="",gedir,dayandi=false,sonBas;
   function temiz(now) {
+    for (const [id,x] of tarix) if (now-Date.parse(x.publishedAt)>7200e3) tarix.delete(id);
     // Əvvəl başlamış seçim daha yeni sorğunun cavabını silməsin.
     for (const m of Object.values(kes)) for (const [id,x] of m)
       if (Date.parse(x.publishedAt)<=now && !teze(x,now)) m.delete(id);
@@ -41,30 +45,44 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
     for (const x of lent) if (x?.source && x.lang==="az" && x.category!=="dunya" &&
         teze(x,now) && !Q.proqnoz(x) && Q.azHadise(x)===true) tezeMenbe.set(x.source,Date.parse(x.publishedAt));
     return {meqaleler:[...a,...yt.meqaleler(y,lent),...fb.meqaleler(b,lent)],
+      ...(tam ? {tarix:[...tarix.values()].filter(x=>now-Date.parse(x.publishedAt)>Q.TEZE_MAX_SAN*1000)} : {}),
       fayllar:b.filter(fb.tesdiqli).map(x=>({...x}))};
   }
   async function yenile() {
     if (dayandi || gedir) return;
-    const now=indi(), ac=gedir=new AbortController(), timer=setTimeout(()=>ac.abort(),22500);
+    const now=indi(), ac=gedir=new AbortController(), timer=setTimeout(()=>ac.abort(),tam?28500:22500);
+    const ara=sonBas==null?"ilk":(now-sonBas)+" ms";
+    sonBas=now;
     timer.unref?.();
     const say={tv:0,yt:0,icaze:0,limit:0,xeta:0};
     const alinmadi=[], saytXeta=[], ytXeta=new Map();
-    let yeni=false;
+    let yeni=false,sonOyanis=0;
     temiz(now);
     function saxla(nov,items) {
       for (const x of items) {
         if (!teze(x,indi())) continue;
+        // Dörd dəqiqə keçəndə fayl seçimdən çıxır. İlk vaxtı müqayisə
+        // üçün saxla. ID və ünvanı olmayan sətir namizəd ola bilməz.
+        if (tam && nov==="tv" && x.title && x.video) {
+          const ilk=tarix.get(x.id);
+          if (!ilk || Date.parse(x.publishedAt)<Date.parse(ilk.publishedAt))
+            tarix.set(x.id,{title:x.title,publishedAt:x.publishedAt});
+          if (tarix.size>512) tarix.delete(tarix.keys().next().value);
+        }
         const old=kes[nov].get(x.id);
-        if (!old && !yeni) { yeni=true; queueMicrotask(()=>{if(!dayandi) oyat();}); }
+        if (!old && (!yeni || (tam && x.video && indi()-sonOyanis>=2000))) {
+          yeni=true; sonOyanis=indi(); queueMicrotask(()=>{if(!dayandi) oyat();});
+        }
         kes[nov].set(x.id,old && Date.parse(old.publishedAt)<Date.parse(x.publishedAt) ? {...x,publishedAt:old.publishedAt} : x);
       }
     }
     async function sor(nov,mod,m) {
       if (dayandi || ac.signal.aborted) return;
-      let status="xeta", sebeb="";
+      let status="xeta", sebeb="",bitir;
+      if(tam) netice.set(m,"vaxt");
       try {
-        const items=await mod.oxu(m,{f,now,signal:ac.signal,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
-          hal:(k,s)=>{status=k; sebeb=s;}});
+        const items=await mod.oxu(m,{f,now:tam?indi():now,signal:ac.signal,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
+          hal:(k,s,t)=>{status=k; sebeb=s; bitir=t;}});
         if (dayandi || ac.signal.aborted) return;
         saxla(nov,items);
       } catch { status="xeta"; }
@@ -83,13 +101,37 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         }
         if (nov==="tv") saytXeta.push(m.kanal+" "+status);
         say[status==="icaze"?"icaze":status==="limit"?"limit":"xeta"]++;
-        if (status==="icaze" || status==="limit") sonra.set(m,now+(status==="limit"?15:30)*60e3);
+        if (Number.isFinite(bitir) && bitir>now) sonra.set(m,bitir);
+        else if (status==="icaze" || status==="limit") sonra.set(m,now+(status==="limit"?15:30)*60e3);
       }
+    }
+    async function digerLentler() {
+      const skip=[],ok=[],xeta=[];
+      for(const [ad,t] of fasilə) {
+        if(t>now) skip.push(ad); else fasilə.delete(ad);
+      }
+      const bitdi=await lent.oxu({now,skip,signal:ac.signal,netice:(ad,hal,rows)=>{
+        if(dayandi || ac.signal.aborted) return;
+        if(hal==="ok") { ok.push(ad); saxla("tv",rows); }
+        else {
+          xeta.push(ad+" "+hal);
+          if(hal==="icaze" || hal==="limit") fasilə.set(ad,now+(hal==="limit"?15:30)*60e3);
+        }
+      }}).catch(()=>false);
+      log(`v2 fetch: əlavə lent ${ok.length}/${ok.length+xeta.length}, fasilə ${skip.length}, müddət ${indi()-now} ms${bitdi?"":", natamam"}${xeta.length?", "+xeta.join(", "):""}`);
     }
     try {
       const isler=saytlar.filter(m=>!(sonra.get(m)>now)).map(m=>()=>sor("tv",tv,m));
       const tvSay=isler.length;
-      if(sehifeler.length && now>=metaVaxt) {
+      if(tam && sehifeler.length && fb.oxuHamisi) {
+        isler.push(async()=>{
+          const items=await fb.oxuHamisi(sehifeler,{f,now,signal:ac.signal,
+            env:{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION},
+            hal:(m,k)=>{if(k!=="gozle"){metaHal=k;netice.set(m,k);}}
+          }).catch(()=>{metaHal="xeta";return [];});
+          if(!dayandi && !ac.signal.aborted) saxla("fb",items);
+        });
+      } else if(sehifeler.length && now>=metaVaxt) {
         metaVaxt=now+60000;
         const m=sehifeler[sehife];
         isler.push(async()=>{
@@ -99,14 +141,19 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         });
       }
       const ytSay=isler.length;
-      // Hər dövrədə növbəti 15 kanal, eyni kanalın iki paralel oxunuşu yoxdur.
-      for(let i=0;i<Math.min(15,kanallar.length);i++) {
+      // Hər kanalın dövrə daxilində öz sabit başlanğıcı olur. Bir kanalın
+      // gecikməsi digərlərinin sorğusunu növbəti dövrəyə saxlamır.
+      for(let i=0;i<(tam?kanallar.length:Math.min(15,kanallar.length));i++) {
         const m=kanallar[kanal];
         kanal=(kanal+1)%kanallar.length;
-        if (!(sonra.get(m)>now)) isler.push(()=>sor("yt",yt,m));
+        if (!(sonra.get(m)>now)) isler.push(async()=>{
+          if(tam && i) await gozle(i*180);
+          await sor("yt",yt,m);
+        });
       }
       let j=0;
-      await Promise.all(Array.from({length:Math.min(10,isler.length)},async()=>{
+      if(tam) await Promise.all([digerLentler(),...isler.map(is=>is())]);
+      else await Promise.all(Array.from({length:Math.min(10,isler.length)},async()=>{
         while(j<isler.length && !ac.signal.aborted) await isler[j++]();
       }));
       if (dayandi) return;
@@ -122,6 +169,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       log(`v2 fetch: yerli sayt ${say.tv}/${tvSay}, YouTube ${say.yt}/${isler.length-ytSay} (${kanallar.length}), YT API ${ytHal}, Facebook ${metaHal || "—"} (${sehifeler.length}), icazə ${say.icaze}, limit ${say.limit}, xəta ${say.xeta}, təzə sayt/yt/fb ${kes.tv.size}/${kes.yt.size}/${kes.fb.size}${sebebler.length?", "+sebebler.join(", "):""}`);
       const sira=arr=>arr.map(m=>netice.get(m)||"-").join(",");
       if (env.VIDEO_YERLI_AXIN==="1") {
+        if(tam) log(`v2 fetch: yerli dövrə ${ara}, müddət ${indi()-now} ms, sayt fasilə ${saytlar.length-tvSay}, YT fasilə ${kanallar.length-(isler.length-ytSay)}`);
         log("v2 fetch: YT sıra "+sira(kanallar));
         log("v2 fetch: TV sıra "+sira(saytlar)+" FB sıra "+sira(sehifeler));
       }

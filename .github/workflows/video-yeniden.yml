@@ -435,6 +435,7 @@ jobs:
             .github/scripts/v2/baku-tv.cjs
             .github/scripts/v2/tg-meqale.cjs
             .github/scripts/v2/fb-menbe.cjs
+            .github/scripts/v2/ig-axin.cjs
             .github/video-yerli-fb.json
             .github/scripts/v2/log.cjs
             .github/scripts/video-baxis.cjs
