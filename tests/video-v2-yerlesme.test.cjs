@@ -191,21 +191,23 @@ test("V2 eyni başlıq və tərcüməni bir montajda göstərir, yazısız çıx
   assert.equal(MD.assVaxt(59.999),"0:01:00.00");
 });
 
-test("Telefon formatı panel istəyi, loqo, kənar yazı və tərcümə olduqda da tam ekrandır", t=>{
+test("Telefon formatı panel istəyi, loqo, kənar yazı və tərcümə olduqda da kəsilmir", t=>{
   const Tel = require("../.github/scripts/video-telefon.cjs");
   for(const [width,height] of [[480,852],[540,960],[1080,1920],[1284,2778],[720,1200],[900,2000]]){
     const {fc} = montaj(t,[[0,.69,1,.21]],{width,height,panel:1260,ortuk:[[.08,.4,.08,.04]],
       cues:[{b:0,s:2,m:"İlk nəticələr açıqlandı."}]});
     const {sx,sy,ox,oy} = Tel.xerite(width,height);
-    assert.ok(sx>=1080 && sy>=1920 && ox>=0 && oy>=0);
+    assert.ok(sx<=1080 && sy<=1920 && ox<=0 && oy<=0);
+    assert.ok((sx===1080 || sy===1920) && sx-ox<=1080 && sy-oy<=1920);
     assert.ok(Math.abs(sx/sy-width/height)<.002);
     assert.ok(fc.includes("scale="+sx+":"+sy+":flags=lanczos"));
-    assert.doesNotMatch(fc,/pad=|\[bg\]/);
+    assert.doesNotMatch(fc,/crop=|\[bg\]/);
     assert.doesNotMatch(fc,/delogo=|boxblur=|drawbox=/);
     assert.match(fc,/subtitles=.*overlay=60:1392/);
-    if (sy>1920 || sx>1080) assert.ok(fc.includes("crop=1080:1920:"+ox+":"+oy));
+    if (sy<1920 || sx<1080) assert.ok(fc.includes("pad=1080:1920:"+(-ox)+":"+(-oy)));
+    else assert.doesNotMatch(fc,/pad=/);
     const direct = MD.renderArgs({width,height,panel:1200,band:1200}).join(" ");
-    assert.doesNotMatch(direct,/pad=/);
+    assert.doesNotMatch(direct,/crop=/);
   }
   const tel = Tel.xerite(900,2000,[[.1,.92,.8,.07]]);
   assert.ok(tel.sy*.99-tel.oy <= 1920);
@@ -260,4 +262,68 @@ test("Maşının və ya üzün üstünə mənbənin fonu köçürülmür, şəff
     assert.equal(adi.ass,ass);
     assert.match(adi.fc,/force_style=MarginV=572/);
   }
+});
+
+test("3:4 və 4:5 ölçülü çəkiliş böyüdülüb kəsilmir, hər dörd kənarı görünür", t=>{
+  for (const [width,height] of [[480,642],[720,960],[1080,1350]]) {
+    const {fc} = montaj(t,[],{width,height});
+    const [,sx,sy,x,y]=fc.match(/scale=(\d+):(\d+):flags=lanczos,setsar=1,pad=1080:1920:(\d+):(\d+)/).map(Number);
+    assert.doesNotMatch(fc,/crop=/);
+    assert.ok(sx>=1000 && sx+x<=1080 && sy+y<=1384);
+    assert.ok(Math.abs(sx/sy-width/height)<.002);
+  }
+});
+
+function numune(w,h,a,b,n,yazi=true) {
+  const buf=Buffer.alloc(w*h*n,32);
+  for (let k=0;k<n;k++) {
+    for (let y=a;y<b;y++) for(let x=0;x<w;x++) {
+      buf[(k*h+y)*w+x]=97+(x*17+y*19+k*31)%140;
+    }
+    if (yazi) for (let y=b+30;y<b+42;y++) for (let x=20;x<w-20;x+=12) {
+      const i=(k*h+y)*w+x;
+      buf.fill(232,i,i+6);
+    }
+  }
+  return buf;
+}
+test("Mənbənin asimmetrik dizaynı ayrılır, səma, divar və dəyişən sərhəd kəsilmir",()=>{
+  const {pencere}=require("../.github/scripts/video-telefon.cjs");
+  const oxu=buf=>pencere(buf,192,674);
+  const s=numune(192,674,100,404,6);
+  assert.deepEqual(oxu(s),{a:100,b:404,xett:1});
+  assert.equal(oxu(s.subarray(0,192*674)),null);
+  assert.equal(oxu(Buffer.alloc(s.length,20)),null);
+  assert.equal(oxu(numune(192,674,100,674,6,false)),null);
+  assert.equal(oxu(numune(192,674,100,404,6,false)),null);
+  const ferqli=numune(192,674,0,674,1,false);
+  ferqli.copy(s,192*674*3);
+  assert.equal(oxu(s),null);
+});
+
+test("FFmpeg mənbə panelini həm fondan, həm ön plandan çıxarır, səs və 8ulduz.az bloku qalır",
+  {skip:spawnSync("ffmpeg",["-version"]).status!==0}, t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-panel-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,"in.mp4"), out=path.join(dir,"out.mp4");
+  execFileSync("ffmpeg",["-nostdin","-v","error","-f","rawvideo","-pixel_format","gray",
+    "-video_size","320x400","-framerate","8","-i","pipe:0","-f","lavfi","-i","sine=duration=1.5",
+    "-pix_fmt","yuv420p","-c:v","libx264","-crf","10","-threads:v","1","-c:a","aac","-shortest",file],
+    {input:numune(320,400,60,240,12),timeout:30000});
+  const {sablonOf}=require("../.github/scripts/video-xeber.cjs");
+  const yoxla=ic=>assert.deepEqual([ic?.x,ic?.y,ic?.w,ic?.h],[0,60,320,180]);
+  yoxla(sablonOf({file,w:320,h:400,dur:1.5}));
+  const kadrlar=MD.kadrlar(file,dir);
+  assert.equal(kadrlar.length,6);
+  const r=MD.render({file,out,kadrlar,title:"Bakıda su xəttində qəza baş verdi",teze:true,
+    yazilar:[[.15,.75,.65,.06]],ortuk:[[.02,.01,.05,.04]]});
+  assert.ok(r.ok,r.sebeb);
+  yoxla(r.ic);
+  const fc=r.args[r.args.indexOf("-filter_complex")+1];
+  assert.match(fc,/crop=320:180:0:60,split\[fg\]\[bg\]/);
+  assert.match(fc,/\[fg\]scale=1080:608:flags=lanczos,setsar=1\[fg\]/);
+  assert.match(fc,/overlay=60:1392/);
+  assert.equal(r.cevirme.sahe[1],r.cevirme.dy+r.cevirme.sy*60/400);
+  const {width,height,audio}=MD.probe(out);
+  assert.deepEqual([width,height,audio],[1080,1920,true]);
 });

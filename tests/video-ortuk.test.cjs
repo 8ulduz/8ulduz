@@ -154,17 +154,18 @@ test("ortuk: in the pick a clip that cannot be cleaned is dropped and the next c
   } finally { if (old === undefined) delete process.env.GITHUB_OUTPUT; else process.env.GITHUB_OUTPUT = old; }
 });
 
-test("ortuk: cleaning quality — a small corner logo is cropped out by a light zoom (≤ 1.2), a centre logo gets delogo plus a blurred patch, the bus band still zooms out", () => {
+test("Künc, mərkəz və zolaqdakı nişanlar üçün kadr böyüdülmür", () => {
   const p = V.prepare(JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "video-xeber.json"), "utf8")), { cats: [], footage: true });
   const klip = { file: "k.mp4", w: 720, h: 1280, cx: 0.5, d: 5 };
-  // Küncdəki kiçik loqo: kadrdan çıxır — delogo və yamaq yoxdur.
+  // Küncdəki kiçik loqo üçün də hər iki kənar saxlanır.
   const kunc = V.ortukKlip(klip, { sil: [{ x0: 0.8, y0: 0.03, x1: 0.96, y1: 0.1, tip: "loqo" }] }, p);
-  assert.ok(kunc.kesim && kunc.kesim.z > 1 && kunc.kesim.z <= 1.2 && kunc.ortuk === "" && !kunc.yamaq, JSON.stringify(kunc));
+  assert.ok(!kunc.kesim && kunc.tamEn && /^delogo=/.test(kunc.ortuk) && kunc.yamaq.length===1);
+  assert.match(V.clipFilter(kunc,0),/scale=1080:1920:flags=bicubic,delogo=/);
   // Mərkəzdəki loqo (yük maşını videosu, iş 46274809532): çıxmır — delogo + bulanıq yamaq.
   const orta = V.ortukKlip(klip, { sil: [{ x0: 0.42, y0: 0.42, x1: 0.67, y1: 0.5, tip: "loqo" }] }, p);
   assert.ok(!orta.kesim && /^delogo=/.test(orta.ortuk) && orta.yamaq.length === 1, JSON.stringify(orta));
   assert.match(V.clipFilter(orta, 0), /delogo=x=\d+:y=\d+:w=\d+:h=\d+\[y0_0\];\[y0_0\]split=2\[y0_0a\]\[y0_0b\];\[y0_0b\]crop=\d+:\d+:\d+:\d+,boxblur=lr=\d+:lp=2:cr=\d+:cp=2/);
-  // Avtobus: loqolar kadrda qalır (ikisini çıxarmaq 1,2-dən çox böyütmə istəyir), zolaq 1,34 ilə çıxır.
+  // Avtobusda üç nişanın heç biri üçün kəsim yoxdur.
   const avt = V.ortukKlip(klip, { sil: VO.qerar(AVTOBUS).sil.map(b => ({ ...b, x0: b.x0, x1: b.x1 })) }, p);
   assert.ok(!avt.kesim && !/drawbox/.test(avt.ortuk) && avt.yamaq.length === 3);
   // VIDEO_ZUM=0: böyütmə yoxdur.

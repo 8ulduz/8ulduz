@@ -113,6 +113,15 @@ ${setir}
   return file;
 }
 const qutular = ortuk => (Array.isArray(ortuk) ? ortuk : []).filter(b => Array.isArray(b) && b.length === 4 && b.every(n => Number.isFinite(n) && n >= 0 && n <= 1) && b[2] > 0 && b[3] > 0 && b[0]+b[2] <= 1.000001 && b[1]+b[3] <= 1.000001);
+// Mənbədəki [sol,üst,en,hündürlük] → çəkilişdəki qutu.
+function icQutular(list,ic) {
+  if(!ic) return list;
+  return (list || []).flatMap(([x,y,w,h])=>{
+    const l=Math.max(0,(x*ic.W0-ic.x)/ic.w), t=Math.max(0,(y*ic.H0-ic.y)/ic.h);
+    const r=Math.min(1,((x+w)*ic.W0-ic.x)/ic.w), b=Math.min(1,((y+h)*ic.H0-ic.y)/ic.h);
+    return r>l && b>t ? [[l,t,r-l,b-t]] : [];
+  });
+}
 const filterYol = p => String(p).replace(/\\/g, "/").replace(/:/g, "\\\\:").replace(/'/g, "\\'");
 const KADR_ALT = 1320;
 function kadrSigir(w, h) { return w > 0 && h > 0 && w / h >= 0.9; }
@@ -127,25 +136,23 @@ function kadrYer(w, h, band, panel) {
   const y = sy <= alt ? alt - sy : 0;
   return { sy, y };
 }
-function kadrFon(w, h, band, panel, tel) {
-  if (tel) {
-    const {sx,sy,ox,oy} = tel;
-    const kes = sx > 1080 || sy > 1920 ? `,crop=1080:1920:${ox}:${oy}` : "";
-    return `scale=${sx}:${sy}:flags=lanczos${kes},setsar=1`;
+function kadrFon(w, h, band, panel, tel, ic) {
+  const yer = kadrYer(w, h, band, panel);
+  if (!yer) {
+    const {sx,sy,ox,oy}=tel || Tel.xerite(w,h);
+    const fon = sx<1080 || sy<1920 ? `,pad=1080:1920:${-ox}:${-oy}:color=0x0b1426` : "";
+    return `scale=${sx}:${sy}:flags=lanczos${fon},setsar=1`;
   }
-  const yer = kadrYer(w, h, band, panel);
-  if (panel) return `scale=${yer.sx}:${yer.sy}:flags=lanczos,setsar=1,pad=1080:1920:(ow-iw)/2:0:color=0x0b1421`;
-  if (!yer) return "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1";
-  return `split[fg][bg];[bg]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=8:2,scale=1080:1920,eq=brightness=-0.2[bg];[fg]scale=1080:${yer.sy}:flags=lanczos,setsar=1[fg];[bg][fg]overlay=0:${yer.y}[vfit]`;
+  if (panel) return `scale=${yer.sx}:${yer.sy}:flags=lanczos,setsar=1,pad=1080:1920:${2*Math.floor((1080-yer.sx)/4)}:0:color=0x0b1426`;
+  // Fona ancaq ayrılmış çəkiliş gedir. Kəsim ön planda tətbiq edilmir.
+  const reng = ic ? ",drawbox=color=0x0b1426@0.52:t=fill" : "";
+  return `split[fg][bg];[bg]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=8:2${reng},scale=1080:1920,eq=brightness=-0.2[bg];[fg]scale=1080:${yer.sy}:flags=lanczos,setsar=1[fg];[bg][fg]overlay=0:${yer.y}[vfit]`;
 }
-// Mətn və loqo eyni çevirmədən keçsin. Kadr ya ortadan kəsilir, ya da boş sahəyə yerləşir.
 function cevirme(w, h, band, panel, tel) {
-  const yer = kadrYer(w, h, band, panel);
-  const k = w > 0 && h > 0 ? Math.max(1080 / w, 1920 / h) : 0;
-  const sx = tel ? tel.sx : yer || !k ? (yer?.sx || 1080) : w * k;
-  const sy = tel ? tel.sy : yer ? yer.sy : k ? h * k : 1920;
-  const dx = tel ? -tel.ox : (1080 - sx) / 2, dy = tel ? -tel.oy : yer ? yer.y : (1920 - sy) / 2;
-  return {sx,sy,dx,dy};
+  const yer = kadrYer(w,h,band,panel);
+  if (yer) return {sx:yer.sx || 1080,sy:yer.sy,dx:yer.sx ? 2*Math.floor((1080-yer.sx)/4) : 0,dy:yer.y};
+  const {sx,sy,ox,oy}=tel || Tel.xerite(w,h);
+  return {sx,sy,dx:-ox || 0,dy:-oy || 0};
 }
 function ekranda([x, y, en, hund], w, h, band, panel, tel) {
   const {sx,sy,dx,dy}=cevirme(w,h,band,panel,tel);
@@ -194,10 +201,11 @@ function gedisVf(dur) {
 }
 // Loqo bərpası render() daxilində yalnız mənbənin öz ölçüsündə gedir.
 // FFmpeg qrafiki artıq hazırlanmış görüntünü çərçivələyir və brendi əlavə edir.
-function renderArgs({ file, out, subs = "", yazilar = [], danisiq = [], obyektler = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin }) {
+function renderArgs({ file, out, ic, subs = "", yazilar = [], danisiq = [], obyektler = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin }) {
   const saxla = qorunan(yazilar,danisiq);
   const tel = Tel.telefon(width,height) && Tel.xerite(width,height,saxla);
   if (tel) panel = 0;
+  const crop = ic ? `crop=${ic.w}:${ic.h}:${ic.x}:${ic.y},` : "";
   const extra = [];
   const gedis = drawBar && duration > 0 ? gedisVf(duration) : null;
   if (gedis) extra.push(gedis.iz, gedis.dol);
@@ -211,11 +219,11 @@ function renderArgs({ file, out, subs = "", yazilar = [], danisiq = [], obyektle
   const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_complex_threads", "1", "-threads:v", "2", "-i", file];
   if (trim > 0) args.push("-t", String(Math.min(180, trim)));
   if (!panel && kadrSigir(width, height)) {
-    const z = `[0:v]${kadrFon(width, height, band).replace("[vfit]", extra.length ? "[vpre]" : "[v0]")}`;
+    const z = `[0:v]${crop}${kadrFon(width, height, band, panel, tel, ic).replace("[vfit]", extra.length ? "[vpre]" : "[v0]")}`;
     if (extra.length) args.push("-filter_complex", `${z};[vpre]${extra.join(",")}[vout]`, "-map", "[vout]");
     else args.push("-filter_complex", z, "-map", "[v0]");
   } else {
-    const vf = [kadrFon(width, height, band, panel, tel), ...extra];
+    const vf = [crop + kadrFon(width, height, band, panel, tel), ...extra];
     args.push("-vf", vf.join(","), "-map", "0:v:0");
   }
   // Tək video girişi. Səs orijinal axındır (0:a). Diktor yoxdur, səs silinmir, saxta səssizlik əlavə olunmur.
@@ -291,15 +299,16 @@ function altBlok(title, duration, dest, { width, height, yazilar, obyektler = []
   const {subBottom,subHeight} = tercumeAlt(V,subs,width,height,yazilar,obyektler,tel);
   const normal = fade - 8;
   const ust = subHeight ? subBottom - subHeight - 24 : normal;
-  // Telefon kadrı həmişə ekranı doldurur. Yazıya görə panel
-  // yalnız başqa nisbətli videolarda seçilə bilər.
+  // 9:16 dəyişmir. 3:4 və 4:5 kimi kliplər başlığın üstündə bütöv qalır.
   const yer = kadrYer(width,height,normal);
   const toxunur = !telefon && yazilar.some(b => {
     const q = ekranda(b,width,height,normal);
     return !q || q[3] > ust || (!yer && (q[0] <= 0 || q[2] >= 1080));
   });
   const band = toxunur ? ust : normal;
-  const panel = (yer ? yer.sy > band : toxunur) ? band : 0;
+  let panel = (yer ? yer.sy > band : toxunur) ? band : 0;
+  // 3:4 və 4:5 videolarda başlığı hərəkətin altına sal.
+  if (!yer && !panel && width/height>=.70) panel = subHeight ? ust : V.blok(p).lineTop-8;
   const d = Math.max(0.5, Number(duration) || 1);
   const tl = { duration: d, head: [0, 0.35], lead: 0.35, chunks: [], outro: [d, d], cumle: 0, voiceCut: null };
   fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -322,11 +331,26 @@ function render(o, run = spawnSync) {
   if ([o.ortuk,o.danisiq,o.yazilar].some(a=>a!=null && (!Array.isArray(a) || qutular(a).length !== a.length)) ||
       o.ortuk?.some(b=>b[2]*b[3]>.5))
     return { ok:false, sebeb:"mənbə örtüyünün ölçüsü məlum deyil" };
-  o = { ...o, yazilar:qorunan(o.yazilar,o.danisiq), danisiq:[] };
+  o = { ...o, ic:null, yazilar:qorunan(o.yazilar,o.danisiq), danisiq:[] };
   // Şəxsi video da bir keçiddə yığılır. Xəbərin ilk dərc vaxtı və
   // hesab bölgüsü burada dəyişmir. Bütün kadr və səs yoxlamaları qalır.
   const birbasa = o.teze || o.sahib;
-  const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, width, height, teze:birbasa });
+  // Həm bərpa, həm də montaj ölçüsü yoxlanmış eyni mənbədən başlamalıdır.
+  const eyni = () => {
+    const son = stat();
+    return son && son.dev===ilk.dev && son.ino===ilk.ino && son.size===ilk.size && son.ctimeMs===ilk.ctimeMs;
+  };
+  if (!eyni()) return xeta;
+  // Bərpa orijinal ölçüdədir. Çərçivə yalnız göstərilən kadrın və
+  // tərcümənin yerini dəyişir. Orijinaldan kənar paneli bərpa etmə.
+  const ic = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
+  if (ic) {
+    o.ic = ic;
+    o.ortuk = (o.ortuk || []).filter(q=>icQutular([q],ic).length);
+  }
+  const goruntu = ic ? {width:ic.w,height:ic.h,yazilar:icQutular(o.yazilar,ic),
+    obyektler:icQutular(qutular(o.obyektler),ic)} : {width,height};
+  const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, ...goruntu, teze:birbasa });
   if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
   try {
     for (const q of o.ortuk || []) menbePikseli(q,width,height,o.yazilar || []);
@@ -334,12 +358,6 @@ function render(o, run = spawnSync) {
     if (e instanceof RangeError) return {ok:false,sebeb:e.message};
     throw e;
   }
-  // Həm bərpa, həm də montaj ölçüsü yoxlanmış eyni mənbədən başlamalıdır.
-  const eyni = () => {
-    const son = stat();
-    return son && son.dev===ilk.dev && son.ino===ilk.ino && son.size===ilk.size && son.ctimeMs===ilk.ctimeMs;
-  };
-  if (!eyni()) return xeta;
   // Bərpa edilmiş kadrı birbaşa son montaja ötür.
   // Aralıq H.264 faylı yazılmır, səs birbaşa orijinaldan gəlir.
   if (birbasa) {
@@ -356,7 +374,8 @@ function render(o, run = spawnSync) {
 }
 function yig(o,alt,run) {
   const {width,height} = o;
-  const args = renderArgs({ ...o, font:"", drawBar:false, band:alt.band, panel:alt.panel, subMargin:alt.subMargin });
+  const ic=o.ic, w=ic?.w || width, h=ic?.h || height;
+  const args = renderArgs({ ...o, width:w, height:h, font:"", drawBar:false, band:alt.band, panel:alt.panel, subMargin:alt.subMargin });
   // Bütün yollar bir qrafikdə bitir. FFmpeg yalnız başlıq və loqo əlavə
   // olunmuş çıxışı xəritələyir. Yazısız ehtiyat montaj yaradılmır.
   // PNG bir dəfə açılır. Onu overlay saxlayır, müddəti əsas video müəyyən edir.
@@ -396,8 +415,11 @@ function yig(o,alt,run) {
     const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);
     return { ok: false, sebeb: `aşağı blok alınmadı (${r.status ?? r.signal ?? "?"}${xeta ? `: ${xeta}` : ""})` };
   }
-  const tel = Tel.telefon(width,height) && Tel.xerite(width,height,o.yazilar);
-  return { ok: true, args, subAlt:1920-alt.subMargin, cevirme:cevirme(width,height,alt.band,alt.panel,tel) };
+  const m=cevirme(w,h,alt.band,alt.panel);
+  // Son yoxlamanın koordinatları yenidən ilkin fayla aiddir.
+  const xerite=ic ? {sx:m.sx*width/w,sy:m.sy*height/h,dx:m.dx-ic.x*m.sx/w,dy:m.dy-ic.y*m.sy/h,
+    sahe:[m.dx,m.dy,m.dx+m.sx,m.dy+m.sy]} : m;
+  return {ok:true,args,subAlt:1920-alt.subMargin,cevirme:xerite,ic:ic || null};
 }
 function hereketYoxdur(yollar) {
   if (!Array.isArray(yollar) || yollar.length < 2) return false;
