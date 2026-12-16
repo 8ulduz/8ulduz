@@ -1,7 +1,6 @@
-v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 500/0,500/0,500/0,500/0,500/0,500/1,500/2,500/0,500/8,500/0,500/18,500/0,500/5
-v2 fetch: tg 70/71 kanal, video 105, ig 0/16 hesab, video 0, keş 0 (limit), x 37 (isti 13), 4 dəq 0, rss 910, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 92 namizəd (sahib 6, x 37, tg 105, ig 0, rss 910)
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 500/0,500/0,200/5,500/0,200/0,500/1,500/2,500/0,500/8,500/0,500/18,500/0,500/5
+v2 fetch: tg 70/71 kanal, video 106, ig 0/16 hesab, video 0, keş 0 (limit), x 38 (isti 13), 4 dəq 1, rss 906, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 95 namizəd (sahib 6, x 38, tg 106, ig 0, rss 906)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
@@ -14,14 +13,13 @@ v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyr
 v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
 v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 1/6 digər 0/4, instagram son 60 dəq 1/4 AZ 4/6 digər 4/4, youtube son 60 dəq 0/5 AZ 2/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): 2133117564217663724 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2133117564217663724 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 833 ms — gələn 92, blok 7, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 74, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 825 ms — gələn 95, blok 7, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 51
-v2 fetch: TG axtarışı 30000 ms, cavab 70/71, müddət 10482 ms, yeni video yoxdur, əskik telegrafmedia
-v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 500/0,500/0,500/0,500/0,200/0,500/1,500/2,500/0,500/8,500/0,500/18,500/0,500/5
-v2 fetch: tg 70/71 kanal, video 107, ig 0/16 hesab, video 0, keş 0 (limit), x 36 (isti 13), 4 dəq 0, rss 910, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 92 namizəd (sahib 6, x 36, tg 107, ig 0, rss 910)
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 500/0,500/0,200/5,500/0,200/0,500/1,500/2,500/0,500/8,500/0,500/18,500/0,500/5
+v2 fetch: tg 70/71 kanal, video 106, ig 0/16 hesab, video 0, keş 0 (limit), x 38 (isti 13), 4 dəq 1, rss 906, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 95 namizəd (sahib 6, x 38, tg 106, ig 0, rss 906)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
@@ -34,7 +32,9 @@ v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyr
 v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
 v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 1/6 digər 0/4, instagram son 60 dəq 1/4 AZ 4/6 digər 4/4, youtube son 60 dəq 0/5 AZ 2/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): 2133117564217663724 68dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2133117564217663724 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2148 ms — gələn 92, blok 7, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 74, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
+v2 secim: 832 ms — gələn 95, blok 7, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10247 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 51
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 500/0,500/0,500/5,500/0,500/0,500/1,500/2,500/0,500/8,500/0,500/18,500/0,500/5
