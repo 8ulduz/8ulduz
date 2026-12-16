@@ -457,6 +457,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec()) > 20000))) {
     const sor = { ...melumat, basliq:basliqLazim ? "" : title,
       tercume:tercumeLazim, vaxtlar:tercumeLazim ? melumat.vaxtlar : "", duzelt:true };
+    // Başlıq hazırdırsa əvvəlki ümumi kadr sorğusunu təkrarlama.
+    // Sətirləri qısaldılmış, yuvarlaqlaşdırılmış mətndən çıxarmırıq.
+    if (tercumeLazim && !basliqLazim) sor.hisseler=A.hisseler(danisiq);
     try {
       const j = await sorgu(Y.YOXLA + JSON.stringify(sor), yollar, { env, fetch:f, log, gemini:opts.gemini });
       const netice = Y.basliqOxu(j);

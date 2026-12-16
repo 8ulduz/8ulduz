@@ -76,3 +76,45 @@ test("canlı montaj ilk 503 cavabında eyni modeli gözləmir, digər pulsuz mod
   assert.match(calls[0],/flash-lite:/);
   assert.match(calls[1],/flash:/);
 });
+
+const hisseler=[{b:0.052,s:2.668,m:"The bridge has opened."},{b:2.7,s:5.332,m:"It has 4 lanes."}];
+const ehtiyat=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq,hisseler,menbe:"Mənbənin başlığı",vaxtlar:"yarımçıq"});
+const metnler=["Körpü açıldı.","Yolda 4 hərəkət zolağı var."];
+test("təsdiqli başlığın boş tərcüməsi yalnız səs mətni ilə bərpa olunur, vaxtı model seçmir",async()=>{
+  let call=0;
+  const fetch=async(url,opts)=>{
+    if(url.includes("models?"))return Response.json({models:[]});
+    call++;
+    const body=JSON.parse(opts.body),parts=body.contents[0].parts;
+    assert.equal(parts.length,1);
+    assert.equal(parts[0].inline_data,undefined);
+    assert.match(parts[0].text,/It has 4 lanes/);
+    assert.doesNotMatch(parts[0].text,/yarımçıq|Mənbənin başlığı|0\.052/);
+    const sxem=body.generationConfig.responseSchema.properties.setirler;
+    assert.equal(sxem.minItems,"2");
+    assert.equal(sxem.maxItems,"2");
+    return Response.json({candidates:[{content:{parts:[{text:JSON.stringify({setirler:metnler,duzelis:"Yad başlıq",b:42})}]}}]});
+  };
+  const j=await Y.sorgu(ehtiyat,["olmayan.jpg"],{env:{GEMINI_API_KEY:"test"},fetch});
+  assert.equal(call,1);
+  assert.deepEqual(j,{uygun:true,altyazi:hisseler.map((h,i)=>({...h,m:metnler[i]}))});
+  assert.equal(Y.basliqSec(basliq,Y.basliqOxu(j),"",""),basliq);
+});
+
+test("boş, yarımçıq, kopyalanmış, linkli, artıq rəqəmli cavab keşə düşmür",async t=>{
+  const bad=[[],["Körpü açıldı."],["","Yol açıldı."],hisseler.map(x=>x.m),
+    ["Körpü açıldı.","Yolda 19 hərəkət zolağı var."],["https://example.org/","Yol açıldı."]];
+  const s=sinaq(t,[...bad.map(setirler=>({setirler})),{setirler:metnler}]);
+  for (const a of bad) assert.equal(await s.sor(ehtiyat),null);
+  for(let i=0;i<2;i++)assert.equal((await s.sor(ehtiyat)).altyazi[1].m,metnler[1]);
+  assert.equal(s.say(),bad.length+1);
+});
+
+test("tərcümə düzəlişi rəddi, çatışmayan nitqi və yanlış vaxtı ötürmür",async()=>{
+  const gemini=async()=>JSON.stringify({uygun:false,setirler:metnler});
+  await assert.rejects(Y.sorgu(ehtiyat,[],{gemini}),{code:"KADR_REDD"});
+  for (const seq of [[],[{b:1,s:0,m:"Test"}],[{b:-1,s:2,m:"Test"}]]) {
+    const p=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq,hisseler:seq});
+    assert.equal(await Y.sorgu(p,[],{gemini:()=>assert.fail("sorğu getməməlidir")}),null);
+  }
+});
