@@ -1,0 +1,103 @@
+"use strict";
+const test=require("node:test"), assert=require("node:assert/strict");
+const path=require("node:path"), root=path.resolve(__dirname,"..");
+const A=require("../.github/scripts/v2/yerli-axin.cjs");
+const M=require("../.github/scripts/v2/menbe.cjs");
+const Q=require("../.github/scripts/v2/qayda.cjs");
+const TV=require("../.github/scripts/v2/tv-menbe.cjs"),YT=require("../.github/scripts/v2/yt-menbe.cjs");
+const FB=require("../.github/scripts/v2/fb-menbe.cjs");
+const env={VIDEO_MENBE_30:"1",VIDEO_YERLI_AXIN:"1"};
+const now=Date.parse("2026-12-16T09:38:00+04:00");
+const bitir=()=>new Promise(r=>setImmediate(r));
+const bos={kanallar:()=>[],meqaleler:()=>[],tesdiqli:()=>false};
+
+test("hər 30 saniyədə hər Telegram kanalı və X hesabı ayrıca oxunur, gecikən kanalı gözləmirlər",async t=>{
+  t.mock.timers.enable({apis:["setInterval","setTimeout","Date"],now});
+  const tg=A.telegram(M.telegramKanallar(root).filter(m=>m.aktiv!==false)),x=M.xIstiler(root);
+  assert.ok(tg.length>=70 && x.length>=13);
+  const vaxt=new Map(), dongu=[];
+  const f=async (u,{signal})=>{
+    if(!vaxt.has(u)) vaxt.set(u,[]);
+    vaxt.get(u).push(Date.now());
+    if(u.endsWith("/"+tg[0].kanal)) await new Promise(r=>signal.addEventListener("abort",r,{once:true}));
+    return u.startsWith("https://t.me/") ? new Response("") : Response.json({results:[]});
+  };
+  const yerli={yenile:async()=>{dongu.push(Date.now());},dayan(){}};
+  const iz=M.tgIzle({env,yerli,f});
+  t.after(()=>iz.dayan());
+  iz.oxu(tg,x);
+  for(let i=0;i<60;i++) {
+    iz.oxu(tg,x);
+    await bitir();
+    t.mock.timers.tick(1000);
+  }
+  iz.dayan();
+  t.mock.timers.tick(30000);
+  await bitir();
+  assert.deepEqual(dongu,[now,now+30000,now+60000]);
+  assert.equal(vaxt.size,tg.length+x.length);
+  for(const [url,v] of vaxt) {
+    assert.equal(v[1]-v[0],30000,url);
+    assert.ok(v.length<=3);
+    if(v[2]) assert.equal(v[2]-v[1],30000);
+  }
+});
+
+test("57 YouTube, 19 sayt və 25 Facebook ünvanı eyni dövrədə yoxlanır, yalnız məhdud mənbə fasilə verir",async t=>{
+  let vaxt=now,ilk,son,ac;
+  const j=[], wait=new Promise(r=>ac=r), qeyd=(m)=>j.push(m.kanal);
+  const yt={...bos,kanallar:YT.kanallar,oxu:async(m,{hal})=>{
+    qeyd(m);
+    if(m===ilk && vaxt===now) {await wait;hal("limit","",now+60000);}
+    else hal("ok");
+    return [];
+  }};
+  const siyahi=yt.kanallar();
+  ilk=siyahi[0];son=siyahi.at(-1);
+  yt.kanallar=()=>siyahi;
+  const tv={...bos,kanallar:TV.kanallar,oxu:async(m,{hal})=>{qeyd(m);hal("ok");return [];}};
+  const fb={...bos,kanallar:FB.kanallar,oxuHamisi:async(ms,{hal})=>{
+    for(const m of ms) {qeyd(m);hal(m,"ok");}return [];
+  }};
+  const skips=[];
+  const lent={oxu:async({skip,netice})=>{
+    skips.push(skip);if(!skip.length) netice("Ordu.az","icaze",[]);return true;
+  }};
+  const ax=A.izle({env,tv,yt,fb,lent,indi:()=>vaxt,gozle:async()=>{}});
+  t.after(()=>ax.dayan());
+  const say=tv.kanallar().length+yt.kanallar().length+fb.kanallar().length;
+  assert.ok(say>=101);
+  const bir=ax.yenile();
+  await bitir();
+  assert.equal(j.length,say);
+  assert.ok(j.includes(son.kanal));
+  await ax.yenile();
+  assert.equal(j.length,say);
+  ac();await bir;
+  vaxt+=30000;await ax.yenile();
+  assert.equal(j.length,2*say-1);
+  vaxt+=30000;await ax.yenile();
+  assert.equal(j.length,3*say-1);
+  assert.deepEqual(skips,[[],["Ordu.az"],["Ordu.az"]]);
+});
+
+test("Qafqazinfo-nun vaxtı seçimdən sonra da qalır, eyni xəbərin sonrakı nüsxəsi təzələnmir",async t=>{
+  let vaxt=now,oyandi=0;
+  const title="Ramanada “Mercedes”lər toqquşdu";
+  const lent={oxu:async({netice})=>{
+    netice("Qafqazinfo","ok",[{title,id:"ilk",source:"Qafqazinfo",video:true,lang:"az",publishedAt:new Date(now).toISOString()}]);
+    return true;
+  }};
+  const ax=A.izle({env,indi:()=>vaxt,tv:bos,fb:bos,yt:bos,lent,oyat:()=>oyandi++});
+  t.after(()=>ax.dayan());
+  await ax.yenile();
+  assert.equal(ax.oxu(vaxt,[]).meqaleler.length,1);
+  vaxt+=40*60000;await ax.yenile();
+  const {meqaleler,tarix}=ax.oxu(vaxt,[]);
+  assert.deepEqual(meqaleler,[]);
+  assert.equal(tarix.length,1);
+  assert.equal(tarix[0].id,undefined);
+  assert.equal(Q.ilkVaxt({title:title+" - VİDEO"},vaxt,vaxt,tarix),now);
+  assert.equal(oyandi,1);
+  assert.deepEqual(ax.oxu(now+7200001,[]).tarix,[]);
+});

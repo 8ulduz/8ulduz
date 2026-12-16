@@ -39,7 +39,10 @@ async function sehife(row,f,signal,hal) {
   }
   return Buffer.concat(hisse).toString("utf8");
 }
-const ac = s => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&amp;/gi,"&")
+// Qafqazinfo xülasəni XML-də kodlanmış CDATA ilə verir. Onu HTML
+// teqləri ilə birlikdə silsək, hadisənin yerini də itiririk.
+const ac = s => String(s || "").replace(/&lt;!\[CDATA\[([\s\S]*?)\]\]&gt;/gi,"$1")
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&#(?:10|13);/g," ").replace(/&amp;/gi,"&")
   .replace(/&(?:quot|#34);/gi,'"').replace(/&(?:apos|#39);/gi,"'").replace(/&nbsp;/gi," ")
   .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const video = /v[iİ]deo|görüntü/iu;
@@ -59,10 +62,13 @@ function* xml(s, r) {
     } else {
       const title = al("title"), link = al("link"), bolme = al("category");
       if (/^(?:dünya|xarici|digər ölkələr)/iu.test(bolme)) continue;
-      // BakuPost çox vaxt VİDEO işarəsini təkcə məqalənin ünvanında saxlayır.
+      if (r.ad === "Axar.az" && (/^planet$/i.test(bolme) || /\/news\/planet\//i.test(link))) continue;
+      // BakuPost və Qafqazinfo VİDEO işarəsini təkcə ünvanda saxlaya bilir.
       // Oxu.az-ın yerli xəbəri isə video işarəsi olmadan da səhifə yoxlamasına gedir.
+      const yol = link.split(/[?#]/,1)[0];
       const isare = video.test(title) || /^(?:veb tv|v[iİ]deolent)$/i.test(bolme) ||
-        /\/videolent\//i.test(link) || (r.ad === "Bakupost" && /-video\/?$/i.test(link));
+        /\/videolent\//i.test(yol) || (r.ad === "Bakupost" && /-video\/?$/i.test(yol)) ||
+        (r.ad === "Qafqazinfo" && /\/news\/detail\/[^/]+-video-\d+\/?$/i.test(yol));
       if (isare || r.yerliMeqale) yield [link,title,al("pubDate"),al("description"),isare];
     }
   }
@@ -116,7 +122,9 @@ async function oxu(row,{f=fetch,now=Date.now(),signal,hal=()=>{}}={}) {
     if (!Number.isFinite(t) || t > now) continue;
     let u;
     try { u = new URL(link,r.lent); } catch { continue; }
-    if (u.origin !== "https://"+r.kanal || u.username || u.password || u.pathname === "/" ||
+    // Bu lentdə məqalənin daimi ünvanı /?p=<nömrə> formasındadır.
+    const nomre = r.ad === "Azpolitika.info" && /^\?p=[1-9]\d{0,11}$/.test(u.search);
+    if (u.origin !== "https://"+r.kanal || u.username || u.password || (u.pathname === "/" && !nomre) ||
         /\/(?:dunyaa?|world|xarici|ru|en)\//i.test(u.pathname)) continue;
     if (r.kanal === "lent.az") u.pathname = u.pathname.replace(/(-\d+)\/1$/,"$1");
     u.hash = "";
