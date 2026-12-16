@@ -141,7 +141,7 @@ async function fbIg(file, x, deps) {
           derc?.(n.name);
           return "";
         }, {onKonteyner, ...(tez && {dercSira,sonVaxt:x.xeberSon,fon:C.izle})});
-        if (r?.ok && (r.id || r.link)) { posted.push({ net: n.name, id: r.id || "", link: r.link || "" }); await qebz?.(n.name); log(`v2 post: ${n.name} — ${r.link || r.id}`); }
+        if (r?.ok && (r.id || r.link)) { posted.push({ net: n.name, id: r.id || "", link: r.link || "" }); await qebz?.(n.name, r.id); log(`v2 post: ${n.name} — ${r.link || r.id}`); }
         else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || (vaxtBitdi(x)?"4 dəqiqə həddi":"alınmadı"), env).slice(0, 180)}`);
       } catch (e) { log(`v2 post: ${n.name} — ${gizle(e.message || e, env).slice(0, 160)}`); }
     });

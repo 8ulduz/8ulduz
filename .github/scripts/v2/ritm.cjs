@@ -47,7 +47,7 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
     // itən dərc də qəbz gələnə qədər yalnız bir yer tutur.
     if (fb && !p.fbSehife && vaxt && vaxt > now-GUN) reels++;
     const pay = Q.payNovu(p);
-    const kenar = ayrica && (pay==="sahib" || pay==="tesdiq" || p.proqnoz || p.nov==="hava");
+    const kenar = ayrica && Q.elavePaylasim(p, pay);
     if (vaxt && vaxt > now-SAAT && kenar) {
       if (catdi) elave++;
     } else if (vaxt && vaxt > now-SAAT) {

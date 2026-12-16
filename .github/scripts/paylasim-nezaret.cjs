@@ -20,7 +20,7 @@ const VB = require("./video-blok.cjs");
 const VTK = require("./video-tekrar.cjs");
 const SQ = require("./saglamliq.cjs");
 const { oxuJSON } = require("./social.cjs");
-const { HEDD: RITM, TEZE_PAY, gunBasi, REELS_MAX_S } = require("./v2/qayda.cjs");
+const { HEDD: RITM, TEZE_PAY, gunBasi, REELS_MAX_S, elavePaylasim } = require("./v2/qayda.cjs");
 
 const HEDD = {
   pencereS: 24 * 3600,   // oxunan və yoxlanan dövr
@@ -252,8 +252,45 @@ function novler(postlar, { izOf, trOf } = {}) {
 }
 const gunOf = t => VB.bakuGun(t * 1000);
 const qisa = p => ({ net: p.net, id: p.id, t: p.t, basliq: String(p.basliq || "").slice(0, 120), link: p.link, ...(p.sekil ? { sekil: true } : {}) });
+// Saatlıq redaksiya həddini göndərici ilə eyni qəbzlərlə yoxla.
+// Başlıq və vaxt oxşarlığı ilə istisna etmirik. Oxunmayan jurnal heç kimi azad etmir.
+const META = ["instagram", "facebook"];
+async function metaQebzleri(env, f, log) {
+  if (env.GITHUB_ACTIONS !== "true" || env.GITHUB_REPOSITORY !== "8ulduz/8ulduz") return [];
+  const token = env.GH_TOKEN || env.GITHUB_TOKEN;
+  try {
+    if (!token) throw Error();
+    const r = await f("https://api.github.com/repos/8ulduz/8ulduz/contents/.github/video-v2-hal.json?ref=video-v2-durum", {
+      headers: { authorization: "Bearer " + token, accept: "application/vnd.github+json", "user-agent": "8ulduz-video" },
+      signal: AbortSignal.timeout(8000), redirect: "error"
+    });
+    if (!r.ok) throw Error();
+    const j = await r.json();
+    const hal = JSON.parse(Buffer.from(j.content, "base64").toString("utf8"));
+    if (!Array.isArray(hal.posted) || (hal.evvel != null && !Array.isArray(hal.evvel))) throw Error();
+    const rows = [...(hal.evvel || []), ...hal.posted];
+    if (!rows.every(p => p?.id && Number.isFinite(p.t))) throw Error();
+    return rows;
+  } catch {
+    log("::warning::Nəzarətçi dərc jurnalını oxuya bilmədi, bütün videolar tezlik hesabına daxildir");
+    return [];
+  }
+}
+function elaveNomreler(qebzler) {
+  const ids = new Set();
+  for (const p of qebzler) {
+    if (!Array.isArray(p.nets) || !elavePaylasim(p)) continue;
+    for (const net of META) {
+      const id = p.metaId?.[net];
+      if (p.nets.includes(net) && p.vaxt?.[net] > 0 && typeof id === "string" && /^[1-9]\d{0,24}$/.test(id))
+        ids.add(net + "|" + id);
+    }
+  }
+  return ids;
+}
 // → [{ qayda, acar, net, postlar, sebeb, blok }] — blok: { tip, bitir, gun?, iz?, soz? } və ya null (bitib — yalnız xəbərdarlıq).
-function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
+function pozuntular(postlar, now = Date.now(), hedd = HEDD, qebzler = []) {
+  const elave = elaveNomreler(qebzler);
   const sec = Math.floor(now / 1000), out = [], qr = {};
   for (const p of postlar) (qr[p.net] ||= []).push(p);
   for (const [net, list0] of Object.entries(qr)) {
@@ -300,8 +337,9 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD) {
     // Tezlik: (t − 3600, t] pəncərəsi. Eyni partlayışın ilk postuna yalnız bir xəbərdarlıq.
     const saatda = typeof hedd.saatda === "number" ? hedd.saatda : hedd.saatda[net] ?? 5;
     const gorulen = new Set();
-    for (let j = 0; j < videolar.length; j++) {
-      const w = videolar.filter(p => p.t > videolar[j].t - 3600 && p.t <= videolar[j].t);
+    const sayilan = videolar.filter(p => !elave.has(net + "|" + p.id));
+    for (const sonPost of sayilan) {
+      const w = sayilan.filter(p => p.t > sonPost.t - 3600 && p.t <= sonPost.t);
       if (w.length <= saatda || gorulen.has(w[0].id)) continue;
       gorulen.add(w[0].id);
       const son = w[w.length - 1].t;
@@ -473,7 +511,9 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
   izleriTap(postlar, kes, { log, iz });
   novler(postlar, { izOf, trOf });
   const { d, sha } = await VB.oxuXam(env, f);
-  const poz = [...pozuntular(postlar, now), ...(env.NEZARET_KINO === "0" ? [] : await kinoPozuntular(env, postlar, d, { f, now, log, oxuApi: kinoApi }).catch(e => { log(`::warning::nəzarətçi: kino yoxlanmadı — ${clean(e?.message).slice(0, 160)}`); return []; }))];
+  const lazim = META.some(n => postlar.filter(p => p.net === n && !p.sekil).length > HEDD.saatda[n]);
+  const qebzler = lazim ? await metaQebzleri(env, f, log) : [];
+  const poz = [...pozuntular(postlar, now, HEDD, qebzler), ...(env.NEZARET_KINO === "0" ? [] : await kinoPozuntular(env, postlar, d, { f, now, log, oxuApi: kinoApi }).catch(e => { log(`::warning::nəzarətçi: kino yoxlanmadı — ${clean(e?.message).slice(0, 160)}`); return []; }))];
   const ac = env.NEZARET_AC === "1", quru = env.NEZARET_QURU === "1";
   if (ac) d.bloklar = [];
   const evvel = JSON.stringify(VB.aktiv(normalKopya(d), now));
@@ -584,7 +624,7 @@ function bosluqHesabati(postlar, now = Date.now(), { gecikmeS = 3 * 3600, oxundu
 }
 
 module.exports = { videoSaylari, postSayi, KINO_RE, kinoMu, kinoHokmu, kinoPozuntular, gecOxu, FASILE, videoFasile, videoFasileMetn, HEDD, SABIT, num, clean, hisseler, basliqOf, graphSiyahi, instagram, facebook, youtube, oxu, dhash, hamming, kadrIzi, izleriTap, eyniVideo,
-  sonPostlar, QAYDA_V, AZ_YER, azMi, saatHesabati, facebookHesabati, bosluqHesabati, HAVA_RE, havaMi, novler, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
+  sonPostlar, QAYDA_V, AZ_YER, azMi, saatHesabati, facebookHesabati, bosluqHesabati, HAVA_RE, havaMi, novler, metaQebzleri, pozuntular, bloklaraYaz, xeberdarliq, issueAc, telegramYaz, BILINEN, isle };
 
 if (require.main === module) {
   const fs = require("fs"), path = require("path");

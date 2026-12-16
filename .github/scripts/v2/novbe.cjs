@@ -275,7 +275,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
               if (on) igOn.delete(g);
               nets = await (opts.paylas || P.paylas)(fayl,x,{...deps,yalniz:r.yalniz,igOn:on}) || [];
             } catch { log("v2 post: sahib — dərc cavabı alınmadı"); }
-            for (const n of nets) if (r.yalniz.includes(n.net)) await deps.qebz(n.net);
+            for (const n of nets) if (r.yalniz.includes(n.net)) await deps.qebz(n.net, n.id);
             const qalan = sahibHal(state,g,nets,[...r.saxla, ...r.yalniz.filter(n => (nets.tekrar || ["tiktok"]).includes(n))]);
             // Əvvəlki rezervin vaxtını silmə. Dərcə çatmayan məhz bu
             // yükləmə yenidən sınanana qədər hazır video irəli keçə bilər.
