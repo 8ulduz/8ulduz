@@ -1,40 +1,40 @@
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 70/70 kanal, video 39, ig 15/15 hesab, video 9, sorğu 0, ig ünvansız 1, x 9 (isti 13), 4 dəq 0, rss 383, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 40 namizəd (sahib 4, x 9, tg 39, ig 9, rss 383)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
+v2 skip: ig-18422253919086657 — təhlükəsizlik rəddi yapışıqdır (qan: Mezumunda olum hadisesi ve olumden sonra yayimlanmasi istelen goruntuler oldugu ucun qaydalara uygun olaraq red olundu.)
+v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 558 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 26 AZ 0/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 326 ms — gələn 40, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 70/70, müddət 1049 ms, yeni video yoxdur
+v2 secim: 355 ms — gələn 40, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 70/70 kanal, video 39, ig 15/15 hesab, video 9, sorğu 0, ig ünvansız 1, x 9 (isti 13), 4 dəq 0, rss 377, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 40 namizəd (sahib 4, x 9, tg 39, ig 9, rss 377)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
+v2 skip: ig-18422253919086657 — təhlükəsizlik rəddi yapışıqdır (qan: Mezumunda olum hadisesi ve olumden sonra yayimlanmasi istelen goruntuler oldugu ucun qaydalara uygun olaraq red olundu.)
+v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 558 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 26 AZ 0/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 330 ms — gələn 40, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: yerli sayt 6/7, YouTube 0/15 (57), Facebook icaze (25), icazə 0, limit 0, xəta 16, təzə sayt/yt/fb 0/0/0
+v2 fetch: TG axtarışı 30002 ms, cavab 70/70, müddət 998 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 70/70 kanal, video 38, ig 15/15 hesab, video 9, sorğu 1, ig ünvansız 1, x 9 (isti 13), 4 dəq 1, rss 377, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 40 namizəd (sahib 4, x 9, tg 38, ig 9, rss 377)
+v2 fetch: tg 70/70 kanal, video 39, ig 15/15 hesab, video 9, sorğu 0, ig ünvansız 1, x 9 (isti 13), 4 dəq 0, rss 377, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 40 namizəd (sahib 4, x 9, tg 39, ig 9, rss 377)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
 v2 skip: ig-18422253919086657 — təhlükəsizlik rəddi yapışıqdır (qan: Mezumunda olum hadisesi ve olumden sonra yayimlanmasi istelen goruntuler oldugu ucun qaydalara uygun olaraq red olundu.)
-v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 555 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 559 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 26 AZ 0/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 734 ms — gələn 40, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1478 ms — gələn 40, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 70/70 kanal, video 38, ig 15/15 hesab, video 9, sorğu 0, ig ünvansız 1, x 9 (isti 13), 4 dəq 1, rss 377, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 40 namizəd (sahib 4, x 9, tg 38, ig 9, rss 377)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: ig-18422253919086657 — təhlükəsizlik rəddi yapışıqdır (qan: Mezumunda olum hadisesi ve olumden sonra yayimlanmasi istelen goruntuler oldugu ucun qaydalara uygun olaraq red olundu.)
-v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 555 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 26 AZ 0/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 328 ms — gələn 40, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: tiktok — qaralama hələ təsdiqlənməyib
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 70/70 kanal, video 38, ig 15/15 hesab, video 9, sorğu 0, ig ünvansız 1, x 9 (isti 13), 4 dəq 1, rss 377, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 40 namizəd (sahib 4, x 9, tg 38, ig 9, rss 377)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: ig-18422253919086657 — təhlükəsizlik rəddi yapışıqdır (qan: Mezumunda olum hadisesi ve olumden sonra yayimlanmasi istelen goruntuler oldugu ucun qaydalara uygun olaraq red olundu.)
-v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 556 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 26 AZ 0/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
