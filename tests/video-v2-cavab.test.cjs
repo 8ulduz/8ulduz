@@ -107,4 +107,10 @@ test("Qazaxıstan Qazax deyil, Azərbaycan rayonlarının hallanmış adları ta
   }
   for (const title of ["Babək yeni tamaşada rol aldı","İranın Culfa şəhərində yanğın olub"])
     assert.notEqual(Q.azHadise({title}),true,title);
+  const post={nov:"tg",m:"xeber",title:"🚗 В Баку водители, пытаясь объехать пробку на проспекте Бабека, массово выехали на тротуары"};
+  assert.equal(Q.azSayilir(post),true);
+  assert.equal(Q.azSayilir({...post,_az:false}),false);
+  assert.equal(Q.azSayilir({...post,title:"В Сумгайыте перекрыли дорогу"}),true);
+  assert.equal(Q.azSayilir({...post,title:"В Польше прошли выборы @mediaaznews"}),false);
+  assert.equal(Q.azSayilir({...post,title:"В Бакунино прошло заседание"}),false);
 });

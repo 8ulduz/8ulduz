@@ -48,7 +48,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       ...(tam ? {tarix:[...tarix.values()].filter(x=>now-Date.parse(x.publishedAt)>Q.TEZE_MAX_SAN*1000)} : {}),
       fayllar:b.filter(fb.tesdiqli).map(x=>({...x}))};
   }
-  async function yenile() {
+  async function yenile(ilkMenbe) {
     if (dayandi || gedir) return;
     const now=indi(), ac=gedir=new AbortController(), timer=setTimeout(()=>ac.abort(),tam?28500:22500);
     const ara=sonBas==null?"ilk":(now-sonBas)+" ms";
@@ -59,6 +59,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
     let yeni=false,sonOyanis=0;
     temiz(now);
     function saxla(nov,items) {
+      let meqale=false;
       for (const x of items) {
         if (!teze(x,indi())) continue;
         // Dörd dəqiqə keçəndə fayl seçimdən çıxır. İlk vaxtı müqayisə
@@ -70,18 +71,23 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
           if (tarix.size>512) tarix.delete(tarix.keys().next().value);
         }
         const old=kes[nov].get(x.id);
-        if (!old && (!yeni || (tam && x.video && indi()-sonOyanis>=2000))) {
+        const deyisdi=!old || (x.video && !old.video) || (x.url && !old.url) || (x.meqale && !old.meqale);
+        if (deyisdi && (!yeni || (tam && (x.video || x.url) && indi()-sonOyanis>=2000))) {
           yeni=true; sonOyanis=indi(); queueMicrotask(()=>{if(!dayandi) oyat();});
         }
         kes[nov].set(x.id,old && Date.parse(old.publishedAt)<Date.parse(x.publishedAt) ? {...x,publishedAt:old.publishedAt} : x);
+        if (nov==="tv" ? x.video : !x.url) meqale=true;
       }
+      // Hər lentin cavabı öz vaxtında çatır. Pleyeri axtarmaq üçün
+      // qalan saytların və ümumi xəbər lentinin cavabı tələb olunmur.
+      if (tam && meqale && ilkMenbe) ilkMenbe();
     }
     async function sor(nov,mod,m) {
       if (dayandi || ac.signal.aborted) return;
       let status="xeta", sebeb="",bitir;
       if(tam) netice.set(m,"vaxt");
       try {
-        const items=await mod.oxu(m,{f,now:tam?indi():now,signal:ac.signal,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
+        const items=await mod.oxu(m,{f,now:tam?indi():now,indi,signal:ac.signal,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
           hal:(k,s,t)=>{status=k; sebeb=s; bitir=t;}});
         if (dayandi || ac.signal.aborted) return;
         saxla(nov,items);

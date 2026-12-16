@@ -67,8 +67,8 @@ function* xml(s, r) {
       // Oxu.az-ın yerli xəbəri isə video işarəsi olmadan da səhifə yoxlamasına gedir.
       const yol = link.split(/[?#]/,1)[0];
       const isare = video.test(title) || /^(?:veb tv|v[iİ]deolent)$/i.test(bolme) ||
-        /\/videolent\//i.test(yol) || (r.ad === "Bakupost" && /-video\/?$/i.test(yol)) ||
-        (r.ad === "Qafqazinfo" && /\/news\/detail\/[^/]+-video-\d+\/?$/i.test(yol));
+        /(?:^|[-_/])(?:videolent|video)(?:[-_/]|$)/i.test(yol) ||
+        /<(?:video\b|(?:media:content|enclosure)\b[^>]*\btype=["']video\/)|\bdata-telegram-post=["']/i.test(kart);
       if (isare || r.yerliMeqale) yield [link,title,al("pubDate"),al("description"),isare];
     }
   }
@@ -115,7 +115,7 @@ function* siyahiOxu(s, r, now) {
   }
 }
 
-async function oxu(row,{f=fetch,now=Date.now(),signal,hal=()=>{}}={}) {
+async function oxu(row,{f=fetch,now=Date.now(),indi,signal,hal=()=>{}}={}) {
   const r = kanallar().find(k => k.kanal === row?.kanal && k.ad === row.ad && k.lent === row.lent);
   if (!r || signal?.aborted) { hal(r ? "xeta" : "icaze"); return []; }
   const limit = AbortSignal.timeout(7500);
@@ -123,6 +123,8 @@ async function oxu(row,{f=fetch,now=Date.now(),signal,hal=()=>{}}={}) {
   let s;
   try { s = await sehife(r,f,stop,hal); } catch { hal("xeta"); return []; }
   if (s === null) return [];
+  // Sorğu yolda ikən çıxan video növbəti 30 saniyəlik dövrəyə qalmasın.
+  if (indi) now=Math.max(now,indi());
   const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,bakuws:/class="post-item-date-time"/,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/};
   if (stop.aborted || !format[r.nov]?.test(s)) { hal("xeta"); return []; }
   hal("ok");
