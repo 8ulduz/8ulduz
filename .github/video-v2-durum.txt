@@ -1,4 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/54459 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +37,4 @@ v2 skip: tg-azxeber1/66519 — köhnə xəbər: ilk dərc 191 dəq əvvəl (həd
 v2 skip: 2133163399769145465 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 növbə 18:29:17 gün AZ 7 digər 0 təsdiq 6 şəxsi 8, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
