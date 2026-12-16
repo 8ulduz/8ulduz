@@ -1,4 +1,3 @@
-v2 fetch: 82 namizəd (sahib 7, x 34, tg 80, ig 21, rss 890)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
@@ -38,3 +37,4 @@ v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayand
 v2 skip: tg-reportnewsaz/198081 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 1/4 AZ 5/6 digər 4/4, youtube son 60 dəq 1/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
