@@ -5,6 +5,10 @@ const Q = require("./qayda.cjs");
 const SAAT = 3600e3, GUN = 24 * SAAT;
 const META_ARA = 15 * 60000;
 const metadir = n => n === "facebook" || n === "instagram";
+// Yalnız dərc sorğusundan ƏVVƏL bitdiyi təsdiqlənmiş həmin cəhd.
+// Sonrakı yükləmə, cavabsız dərc və qəbz öz yerini saxlayır.
+const bosaldi = (p,n) => p.pay==="sahib" && metadir(n) && !!p.cehdVaxt?.[n] &&
+  p.derceCatmadi?.[n]===p.cehdVaxt[n];
 function hedefler(env, x) {
   const adlar = [];
   if (env.VIDEO_FACEBOOK !== "0" && !(env.VIDEO_FB_UZUN === "0" && fbSehife(x))) adlar.push("facebook");
@@ -35,7 +39,7 @@ function hesab(state, net, now, minimum = false) {
     const gedir = p.proses && (!p.hedefler || p.hedefler.includes(net)) && now-t < 900e3;
     // Qaralama növbəsinə baxmaq yükləmə deyil. TikTok-da naməlum
     // yükləmənin yerini ayrıca şifrəli publish_id jurnalı qoruyur.
-    const cehd = net === "tiktok" ? 0 : p.cehdVaxt?.[net] || 0;
+    const cehd = net === "tiktok" || bosaldi(p,net) ? 0 : p.cehdVaxt?.[net] || 0;
     const vaxt = catdi ? p.vaxt?.[net] || p.bitdi || t : gedir ? t : cehd;
     // Köhnə jurnalda format yazılmayıb. Təkrar cəhd, rezerv və cavabı
     // itən dərc də qəbz gələnə qədər yalnız bir yer tutur.
@@ -93,7 +97,8 @@ function plan(state, now, env, x = {}) {
   // hesaba çatmış qəbz və tək TikTok qaralaması bu hesabı saxlamır.
   const gozleyen = n => metadir(n) && state.gozle?.find(g => g.sahib &&
     g.until>now && g.t+6*SAAT>now && g.tekrar?.includes(n) &&
-    state.posted?.some(p=>p.id===g.id && p.t===g.rezT && !p.nets?.includes(n)));
+    state.posted?.some(p=>p.id===g.id && p.t===g.rezT && !p.nets?.includes(n) &&
+      !(bosaldi(p,n) && g.sonra>now)));
   const ilk = Object.fromEntries(adlar.map(n=>[n,gozleyen(n)]));
   const aciq = adlar.filter(n => n !== "telegram" && !ilk[n] && hesablar[n].yer);
   // Yalnız sabit 6/4 rejimində proqnoza altıncı yer lazımdır.

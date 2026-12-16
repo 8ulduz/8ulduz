@@ -98,6 +98,8 @@ function birlesdir(local, remote) {
       const vaxt = { ...p.vaxt, ...old.vaxt };
       const cehdVaxt = { ...old.cehdVaxt };
       for (const [net, t] of Object.entries(p.cehdVaxt || {})) cehdVaxt[net] = Math.max(cehdVaxt[net] || 0,t);
+      const derceCatmadi = { ...old.derceCatmadi };
+      for (const [net,t] of Object.entries(p.derceCatmadi || {})) derceCatmadi[net] = Math.max(derceCatmadi[net] || 0,t);
       const cehd = Math.max(old.sahibCehd || 0, p.sahibCehd || 0);
       if (p.bitdi > (old.bitdi || 0) || (p.havaQalan && p.bitdi === old.bitdi && old.proses && !p.proses)) Object.assign(old, p);
       if (p.proqnoz) old.proqnoz ||= p.proqnoz;
@@ -105,6 +107,7 @@ function birlesdir(local, remote) {
       if (cehd) old.sahibCehd = cehd;
       if (Object.keys(vaxt).length) old.vaxt = vaxt;
       if (Object.keys(cehdVaxt).length) old.cehdVaxt = cehdVaxt;
+      if (Object.keys(derceCatmadi).length) old.derceCatmadi = derceCatmadi;
       old.nets = nets;
       continue;
     }
@@ -157,9 +160,9 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && !p.havaQalan && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
-      bitdi,cehdVaxt,sahibCehd,proses,havaQalan,hedefler:proses || havaQalan ? hedefler : undefined}));
+      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,hedefler:proses || havaQalan ? hedefler : undefined}));
   return { v: 1, evvel, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
