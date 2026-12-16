@@ -53,6 +53,7 @@ test("Standart sürüşən saatda 100 sorğunu aşmır, ilk oxunuş və faylsız
   q.oxu();await bitir();
   for(let dt=30000;dt<7200000;dt+=30000) await q.addim(dt);
   assert.ok(q.calls.length>=190 && q.calls.length<=200,q.calls.length);
+  assert.equal(new Set(q.calls.map(x=>x.vaxt)).size,q.calls.length);
   for(let i=100;i<q.calls.length;i++) assert.ok(q.calls[i].vaxt-q.calls[i-100].vaxt>=3600000);
   for(let i=0;i<15;i++) assert.ok(q.calls.filter(x=>x.ad==="hesab"+i).length>3);
   const result=q.oxu();
@@ -60,15 +61,16 @@ test("Standart sürüşən saatda 100 sorğunu aşmır, ilk oxunuş və faylsız
   assert.ok((result.say.igCavab||0)<=1);
   assert.equal(result.say.igUrlYox,14);
   assert.equal(result.out.length,1);
-  assert.equal(result.out[0].publishedAt,media(now-5000).timestamp);
+  assert.equal(result.out[0].publishedAt,media(q.calls.find(x=>x.ad==="hesab14").vaxt-5000).timestamp);
   assert.ok(!q.logs.join("").includes(token));
 });
 test("Sayt və Telegram siqnalları sıranı dəyişir, yalnız təsdiqlənmiş Instagram faylı işlənir",async t=>{
   for(const extra of [{rss:[{source:"ad4",lang:"az",sourceUrl:"https://apa.az/xeber",title:media(now).caption,publishedAt:media(now).timestamp}]},
     {tgKanallar:[{ad:"ad4",kanal:"APA"}],tg:()=>new Map([["apa",[{at:now,text:media(now).caption}]]])}]) {
-    const q=qur(t,{say:5,extra,al:(ad,vaxt,n)=>cavab(ad,n===6?[media(vaxt-6000)]:[])});
+    const q=qur(t,{say:5,extra,al:(ad,vaxt,n)=>cavab(ad,n===1?[media(vaxt-6000)]:[])});
     q.oxu();await bitir();await q.addim(60000);
-    assert.equal(q.calls[5].ad,"hesab4");
+    assert.equal(q.calls[0].ad,"hesab4");
+    assert.equal(q.calls[1].ad,"hesab0");
     assert.equal(q.oyat(),1);
     assert.equal(q.oxu().out[0].url,media(now).media_url);
   }
@@ -77,11 +79,59 @@ test("Ayrıca video siqnalına ilk yer verilir, hazır Telegram faylı və yoxla
   const article={lang:"az",sourceUrl:"https://apa.az/xeber",title:media(now).caption,publishedAt:media(now).timestamp};
   const extra={tgKanallar:[{ad:"ad1",kanal:"APA"}],tg:()=>new Map([["apa",[{at:now,text:article.title,video:"ok.mp4"}]]]),
     rss:[{...article,source:"ad2"}],yerli:{oxu:()=>({meqaleler:[{...article,source:"ad4",video:true,title:"Tədbirdən görüntülər"}]})}};
-  const q=qur(t,{say:5,extra});
+  const q=qur(t,{say:8,extra});
   q.oxu();await bitir();
   for (const dt of [60000,90000,120000,150000,210000]) await q.addim(dt);
-  assert.deepEqual(q.calls.slice(5,8).map(x=>x.ad),["hesab4","hesab2","hesab0"]);
-  assert.equal(q.calls.slice(5).filter(x=>x.ad==="hesab4").length,1);
+  assert.deepEqual(q.calls.slice(0,3).map(x=>x.ad),["hesab4","hesab2","hesab0"]);
+  assert.equal(q.calls.filter(x=>x.ad==="hesab4").length,1);
+});
+test("Meta fasiləsindən sonra yığılmış sorğular eyni anda açılmır",async t=>{
+  const q=qur(t,{say:16});
+  q.oxu();await bitir();
+  assert.equal(q.calls.length,1);
+  IG.metaFasile(q.f,now,now+1200000);
+  for(let dt=30000;dt<1200000;dt+=30000) await q.addim(dt);
+  assert.equal(q.calls.length,1);
+  await q.addim(1200000);
+  assert.equal(q.calls.length,2);
+  await q.addim(1230000);
+  assert.ok(q.calls.length<=3);
+});
+test("Saytsız yerli elandan sonra gec çıxan Reel vaxtında tapılır, uyğun fayl varsa ikinci üstünlük verilmir",async t=>{
+  for(const hazir of [true,false]) {
+    const siqnal={source:"ad7",title:media(now).caption,publishedAt:media(now).timestamp};
+    const extra={yerli:{oxu:()=>({siqnallar:[siqnal]})}};
+    const q=qur(t,{say:12,extra,al:(ad,vaxt)=>cavab(ad,ad==="hesab7" && (hazir || vaxt>=now+90000)?[media(vaxt)]:[])});
+    q.oxu();await bitir();
+    assert.equal(q.calls[0].ad,"hesab7");
+    assert.equal(q.oxu().out.length,Number(hazir));
+    for (let dt=30000;dt<=240000;dt+=30000) await q.addim(dt);
+    assert.deepEqual(q.calls.filter(x=>x.ad==="hesab7").map(x=>x.vaxt-now),hazir?[0]:[0,90000]);
+    assert.equal(q.oyat(),1);
+    assert.equal(q.oxu().out[0].id,"ig-123");
+  }
+});
+test("Köhnə, gələcək, kənar və hava elanları növbəyə təsir etmir",async t=>{
+  const x={source:"ad7",title:media(now).caption,publishedAt:media(now).timestamp};
+  const siqnallar=[{...x,publishedAt:media(now-241000).timestamp},{...x,publishedAt:media(now+1000).timestamp},
+    {...x,title:"Sabah Bakıda hava proqnozu"},{...x,source:"ad99"}];
+  const q=qur(t,{extra:{yerli:{oxu:()=>({siqnallar})}}});
+  q.oxu();await bitir();
+  assert.equal(q.calls[0].ad,"hesab0");
+  assert.equal(q.oxu().out.length,0);
+});
+test("Telegram iri videonun yalnız müddətini verəndə redaksiyanın hesabı adi xəbərdən əvvəl yoxlanır",async t=>{
+  const p={text:media(now).caption,at:now,video:"",dur:44};
+  const extra={tgKanallar:[{ad:"ad3",kanal:"APA"},{ad:"ad6",kanal:"OxuAz"}],
+    tg:()=>new Map([["apa",[{...p,dur:0}]],["oxuaz",[p]]])};
+  const q=qur(t,{extra});
+  q.oxu();await bitir();
+  assert.equal(q.calls[0].ad,"hesab6");
+  assert.deepEqual(q.oxu().out,[]);
+  const tgLent={tam:true,oxu:ms=>new Map([[ms[0].kanal.toLowerCase(),[p]]])};
+  const r=await M.topla({env:{VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0"},now,tgLent,igSay:0,tgSay:1});
+  assert.equal(r.say.tg,0);
+  assert.ok(r.rss.some(x=>x.title===p.text && !x.id && !x.sourceUrl && Date.parse(x.publishedAt)===now));
 });
 test("İcazə və hədd xətaları növbəni saxlayır, gizli cavab mətni jurnala getmir",async t=>{
   for(const al of [
@@ -100,7 +150,7 @@ test("İcazə və hədd xətaları növbəni saxlayır, gizli cavab mətni jurna
   }
 });
 test("Yanlış hesab, yad ünvan, boş fayl və dəyişmiş tarix yenilik deyil",async t=>{
-  const q=qur(t,{say:5,al:(ad,vaxt)=>{
+  const q=qur(t,{say:5,env:{IG_OXU_SAAT:"600"},al:(ad,vaxt)=>{
     if (ad==="hesab0") return cavab("yad",[media(now)]);
     return cavab(ad,[{...media(vaxt-3000,ad),media_url:[null,null,"https://cdninstagram.com.evil.az/az.mp4",
       "https://cdninstagram.com/az.mp4?access_token=secret","https://cdninstagram.com/az.mp4"][Number(ad.at(-1))]}]);

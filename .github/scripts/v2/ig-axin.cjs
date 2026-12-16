@@ -53,9 +53,9 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
 
   function novbe(now) {
     const {rss=[],tg,tgKanallar=[],yerli,havaYoxla=()=>false}=axin;
-    // Video bölməsinin siqnalı adi xəbərdən əvvəl gəlir. Bir siqnal
-    // üzrə uğurlu yoxlamadan sonra eyni hesab büdcəni yenidən tutmur.
-    const yeni=new Map(), video=new Map();
+    // Video bəzən xəbər səhifəsindən sonra Instagram-a qoyulur.
+    // Yalnız təsdiqli yerli video elanı ikinci baxış ala bilər.
+    const yeni=new Map(), video=new Map(), gec=new Map();
     const qeyd=(ad,t,x,isare=false)=>{
       if (!(t<=now && Q.montajQal(now-t)>0) || havaYoxla(x) || Q.proqnoz(x)) return;
       const az=Q.azHadise(x);
@@ -64,23 +64,38 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       // Dəqiqə ilə göstərilən tarix oxunuşdan 59 saniyə geridə qala bilər.
       const son=t+(x.nov==="rss" && t%60000===0 ? 59999 : 0);
       set.set(ad,Math.max(set.get(ad)||0,son));
+      if (isare && az===true && t>(gec.get(ad)?.t??-1)) gec.set(ad,{t,title:x.title});
     };
     const lent=typeof tg==="function" ? tg() : tg;
     for (const m of tgKanallar) if (m.ad && m.aktiv!==false)
       for (const p of lent?.get(m.kanal.toLowerCase()) || [])
-        if (!p.video) qeyd(m.ad,p.at,{title:p.text,nov:"tg",m:"xeber"});
-    for (const x of [...rss,...(yerli?.oxu?.(now,[])?.meqaleler || [])]) {
+        if (!p.video && p.text && p.at<=now && Q.montajQal(now-p.at)>0) {
+          // Telegram iri klipin özünü verməsə də, müddəti görünür.
+          const title=Q.menbeSetri(p.text).basliq;
+          if (title) qeyd(m.ad,p.at,{title,text:p.text,nov:"tg",m:"xeber"},p.dur>0);
+        }
+    const yerliLent=yerli?.oxu?.(now,[]);
+    for (const x of [...rss,...(yerliLent?.meqaleler || [])]) {
       if (x?.lang==="az" && x.category!=="dunya" && x.source && yerliSayt(x.source,x.sourceUrl))
         qeyd(x.source,Date.parse(x.publishedAt),{...x,nov:"rss",m:"xeber",text:x.summary},x.video===true);
     }
+    for (const x of yerliLent?.siqnallar || [])
+      qeyd(x.source,Date.parse(x.publishedAt),{...x,nov:"elan",m:"xeber",lang:"az"},true);
     // Hər üçüncü yer ən çox gözləyən hesabındır. Fayl verməyən hesab
     // növbədən çıxmır. Mənbə siqnalı videoya yerli status vermir.
-    const aktiv=set=>m=>set.has(m.ad) && (kes(m)?.alindi ?? -1)<=set.get(m.ad);
+    const aktiv=set=>m=>set.has(m.ad) && (kes(m)?.alindi ?? -1)<set.get(m.ad);
+    const ikinci=m=>{
+      const x=gec.get(m.ad), k=kes(m);
+      if (!x || k?.hal!=="ok" || k.alindi<x.t || k.alindi>=x.t+90000 ||
+          now-x.t<90000 || now-k.alindi<60000 || Q.montajQal(now-x.t)<75000) return false;
+      return !k.media?.some(v=>v.media_url && Q.eyniBasliq(x.title,v.caption));
+    };
     const qalan=list.filter(m=>!(kes(m)?.sonra>now))
       .sort((a,b)=>(kes(a)?.sorgu ?? -1)-(kes(b)?.sorgu ?? -1));
     const sira=[], say=Math.min(Math.floor(kredit+1e-9),limit-vaxt.length);
     while (qalan.length && sira.length<say) {
       let i=ireli<2 ? qalan.findIndex(aktiv(video)) : 0;
+      if (i<0) i=qalan.findIndex(ikinci);
       if (i<0) i=qalan.findIndex(aktiv(yeni));
       ireli=i>0?ireli+1:0;
       sira.push(qalan.splice(Math.max(0,i),1)[0]);
@@ -91,14 +106,15 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
     const now=indi();
     if (bitdi || gedir || !list.length || !token || (son!=null && now-son<ARA)) return;
     while (vaxt.length && vaxt[0]<=now-SAAT) vaxt.shift();
-    // İlk oxunuş da sürüşən saata daxildir. Sonrakı sorğuları bərabər
-    // yay ki, saatın son dəqiqələrində bütün lent dayanmasın.
-    const ilk=Math.min(list.length,limit);
+    // Demonu yenidən başladanda və Meta fasiləsindən sonra növbələri
+    // birləşdirmə. Hər dövrədə yalnız həmin 30 saniyənin payını götür.
+    const ilk=Math.min(list.length,Math.ceil(limit*ARA/SAAT));
     bas??=now;
     const suret=now-bas<SAAT ? (limit-ilk)/(SAAT-ARA) : limit/SAAT;
-    kredit=son==null ? ilk : Math.min(ilk,kredit+(now-son)*suret);
+    const pay=son==null ? ilk : kredit+(now-son)*suret;
+    kredit=pay>=ilk+1-1e-9 ? ilk : pay;
     son=now;
-    if (gozle(now)) return;
+    if (gozle(now)) {kredit=ilk;return;}
     const sira=novbe(now);
     if (!sira.length) return;
     const ac=gedir=new AbortController(), bitir=AbortSignal.any([ac.signal,AbortSignal.timeout(24000)]);
@@ -129,7 +145,7 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
         const url="https://graph.facebook.com/"+ver+"/"+nom.id+"?"+new URLSearchParams({fields});
         const signal=siqnal();
         const k={...evvel,sorgu:start,sonra:now+ARA,hal:"xeta"};
-        vaxt.push(start);kredit--;say++;
+        vaxt.push(start);kredit=Math.max(0,kredit-1);say++;
         try {
           const r=await graph(url,{signal});
           const j=await r.json().catch(()=>null);
