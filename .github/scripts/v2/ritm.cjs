@@ -6,10 +6,6 @@ const SAAT = 3600e3, GUN = 24 * SAAT;
 const META_ARA = 15 * 60000;
 const AZ_SAAT = 3;
 const metadir = n => n === "facebook" || n === "instagram";
-function elavePaylasim(p, pay = Q.payNovu(p)) {
-  return pay==="sahib" || pay==="tesdiq" || !!p.proqnoz || p.nov==="hava";
-}
-const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 // Yalnız dərc sorğusundan ƏVVƏL bitdiyi təsdiqlənmiş həmin cəhd.
 // Sonrakı yükləmə, cavabsız dərc və qəbz öz yerini saxlayır.
 const bosaldi = (p,n) => p.pay==="sahib" && metadir(n) && !!p.cehdVaxt?.[n] &&
@@ -50,7 +46,7 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
     // itən dərc də qəbz gələnə qədər yalnız bir yer tutur.
     if (fb && !p.fbSehife && vaxt && vaxt > now-GUN) reels++;
     const pay = Q.payNovu(p);
-    const kenar = ayrica && elavePaylasim(p, pay);
+    const kenar = ayrica && Q.elavePaylasim(p, pay);
     if (vaxt && vaxt > now-SAAT && kenar) {
       if (catdi) elave++;
     } else if (vaxt && vaxt > now-SAAT) {
@@ -208,4 +204,4 @@ function hesabat(plan) {
       " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY))
   ).join(", ");
 }
-module.exports = { hedefler, payOf, fbSehife, hesab, elavePaylasim, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin };
+module.exports = { hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin };

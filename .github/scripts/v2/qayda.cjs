@@ -477,6 +477,10 @@ function payNovu(p) {
   if (p.sahib || p.nov === "sahib" || p.pay === "sahib") return "sahib";
   return p.pay ?? (p.az === true ? "az" : p.az === false ? "diger" : undefined);
 }
+function elavePaylasim(p, pay = payNovu(p)) {
+  return pay==="sahib" || pay==="tesdiq" || !!p.proqnoz || p.nov==="hava";
+}
+const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 const redaksiya = p => p && ["az","diger"].includes(payNovu(p));
 function bolgu(state, now, minimum = false) {
   const gun = baku(now).day;
@@ -541,7 +545,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
-  payNovu,
+  payNovu, elavePaylasim,
   menbeSetri,
   kinoAcar,
   berpa, berpaVaxti, menbe,

@@ -20,9 +20,7 @@ const VB = require("./video-blok.cjs");
 const VTK = require("./video-tekrar.cjs");
 const SQ = require("./saglamliq.cjs");
 const { oxuJSON } = require("./social.cjs");
-const { HEDD: RITM, TEZE_PAY, gunBasi, REELS_MAX_S } = require("./v2/qayda.cjs");
-const { elavePaylasim } = require("./v2/ritm.cjs");
-const H = require("./v2/hal.cjs");
+const { HEDD: RITM, TEZE_PAY, gunBasi, REELS_MAX_S, elavePaylasim } = require("./v2/qayda.cjs");
 
 const HEDD = {
   pencereS: 24 * 3600,   // oxunan və yoxlanan dövr
@@ -259,13 +257,24 @@ const qisa = p => ({ net: p.net, id: p.id, t: p.t, basliq: String(p.basliq || ""
 const META = ["instagram", "facebook"];
 async function metaQebzleri(env, f, log) {
   if (env.GITHUB_ACTIONS !== "true" || env.GITHUB_REPOSITORY !== "8ulduz/8ulduz") return [];
-  const v = {};
-  await H.uzaqAl(H.bos(), { GITHUB_ACTIONS:"true", GITHUB_TOKEN:env.GH_TOKEN || env.GITHUB_TOKEN }, f, v);
-  if (!v.hal) {
+  const token = env.GH_TOKEN || env.GITHUB_TOKEN;
+  try {
+    if (!token) throw Error();
+    const r = await f("https://api.github.com/repos/8ulduz/8ulduz/contents/.github/video-v2-hal.json?ref=video-v2-durum", {
+      headers: { authorization: "Bearer " + token, accept: "application/vnd.github+json", "user-agent": "8ulduz-video" },
+      signal: AbortSignal.timeout(8000), redirect: "error"
+    });
+    if (!r.ok) throw Error();
+    const j = await r.json();
+    const hal = JSON.parse(Buffer.from(j.content, "base64").toString("utf8"));
+    if (!Array.isArray(hal.posted) || (hal.evvel != null && !Array.isArray(hal.evvel))) throw Error();
+    const rows = [...(hal.evvel || []), ...hal.posted];
+    if (!rows.every(p => p?.id && Number.isFinite(p.t))) throw Error();
+    return rows;
+  } catch {
     log("::warning::Nəzarətçi dərc jurnalını oxuya bilmədi, bütün videolar tezlik hesabına daxildir");
     return [];
   }
-  return [...(v.hal.evvel || []), ...v.hal.posted];
 }
 function elaveNomreler(qebzler) {
   const ids = new Set();
