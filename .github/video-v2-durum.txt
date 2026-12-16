@@ -1,40 +1,40 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 22:20:12 gün AZ 13 digər 1 təsdiq 13 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 9 digər 0 təsdiq 13 şəxsi 13, youtube son 60 dəq 5/5 gün AZ 15 digər 1 təsdiq 13 şəxsi 12, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 11
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-kulis_az/17803 0dəq keçdi | 2133261752695398666 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2133230292836004083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133227336661184824 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxs barəsində çıxarılan həbs qərarı səbəbindən polisdən yayınmağa çalışıb.)
+v2 skip: 2133226649097552346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-mediaaznews/218252 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin manevr qaydalarını pozaraq baş yola çıxması nəticəsində qəza baş verib.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 22:20:12 gün AZ 13 digər 1 təsdiq 13 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 9 digər 0 təsdiq 13 şəxsi 13, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 13 şəxsi 12, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 11
+v2 az: 1 namizəd (başqa 1): 2133261752695398666 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1016 ms — gələn 73, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 1, az 0, dünya 45, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 12 s
+v2 secim: 506 ms — gələn 71, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 60
-v2 fetch: IG sıra ok/247/8/8/0,ok/187/8/6/4,ok/5/8/3/2,ok/155/8/3/1,ok/65/8/3/0,ok/607/8/7/4,ok/577/8/4/3,ok/547/8/6/6,ok/517/8/2/0,ok/457/8/7/5,ok/427/8/0/0,ok/397/8/2/2,ok/367/8/6/2,ok/337/8/8/8,ok/35/8/5/4,ok/277/8/8/6 X sıra 500/3,500/0,500/0,404/0,500/2,200/6,200/7,500/0,500/8,500/1,500/5,404/0,404/0
-v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 12, keş 15, ig ünvansız 5, x 46 (isti 13), 4 dəq 3, rss 520, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 73 namizəd (sahib 6, x 46, tg 34, ig 12, rss 520)
+v2 fetch: IG sıra ok/304/8/8/0,ok/244/8/6/4,ok/62/8/3/2,ok/213/8/3/1,ok/122/8/3/0,ok/32/8/7/4,ok/634/8/4/3,ok/604/8/6/6,ok/574/8/2/0,ok/514/8/7/5,ok/484/8/0/0,ok/454/8/2/2,ok/424/8/6/2,ok/394/8/8/8,ok/92/8/5/4,ok/334/8/8/6 X sıra 500/3,500/0,500/0,404/0,500/2,500/6,200/7,404/0,500/8,500/1,500/5,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 12, keş 16, ig ünvansız 5, x 45 (isti 13), 4 dəq 3, rss 525, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 71 namizəd (sahib 6, x 45, tg 33, ig 12, rss 525)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133261752695398666 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2133255862944702826 — köhnə xəbər: ilk dərc 217 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133255862944702826 — köhnə xəbər: ilk dərc 218 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-globalinfo_az/52198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
 v2 skip: 2133230292836004083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133227336661184824 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxs barəsində çıxarılan həbs qərarı səbəbindən polisdən yayınmağa çalışıb.)
 v2 skip: 2133226649097552346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/218252 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin manevr qaydalarını pozaraq baş yola çıxması nəticəsində qəza baş verib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 22:20:12 gün AZ 13 digər 1 təsdiq 13 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 9 digər 0 təsdiq 13 şəxsi 13, youtube son 60 dəq 5/5 gün AZ 15 digər 1 təsdiq 13 şəxsi 12, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 11
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-kulis_az/17803 0dəq keçdi | 2133261752695398666 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 22:20:12 gün AZ 13 digər 1 təsdiq 13 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 9 digər 0 təsdiq 13 şəxsi 13, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 13 şəxsi 12, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 11
+v2 az: 1 namizəd (başqa 1): 2133261752695398666 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 926 ms — gələn 73, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 1, az 0, dünya 45, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 522 ms — gələn 71, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 60
-v2 fetch: IG sıra ok/247/8/8/0,ok/187/8/6/4,ok/6/8/3/2,ok/156/8/3/1,ok/66/8/3/0,ok/608/8/7/4,ok/578/8/4/3,ok/548/8/6/6,ok/517/8/2/0,ok/457/8/7/5,ok/427/8/0/0,ok/397/8/2/2,ok/367/8/6/2,ok/337/8/8/8,ok/36/8/5/4,ok/277/8/8/6 X sıra 500/3,500/0,500/0,404/0,500/2,200/6,200/7,500/0,500/8,500/1,500/5,404/0,404/0
-v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 12, keş 15, ig ünvansız 5, x 46 (isti 13), 4 dəq 3, rss 520, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 73 namizəd (sahib 6, x 46, tg 34, ig 12, rss 520)
+v2 fetch: IG sıra ok/311/8/8/0,ok/251/8/6/4,ok/70/8/3/2,ok/220/8/3/1,ok/130/8/3/0,ok/39/8/7/4,ok/642/8/4/3,ok/612/8/6/6,ok/581/8/2/0,ok/521/8/7/5,ok/491/8/0/0,ok/461/8/2/2,ok/431/8/6/2,ok/401/8/8/8,ok/100/8/5/4,ok/341/8/8/6 X sıra 500/3,500/0,500/0,404/0,500/2,500/6,200/7,404/0,500/8,500/1,500/5,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 12, keş 16, ig ünvansız 5, x 45 (isti 13), 4 dəq 3, rss 525, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 71 namizəd (sahib 6, x 45, tg 33, ig 12, rss 525)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133261752695398666 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2133255862944702826 — köhnə xəbər: ilk dərc 217 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133255862944702826 — köhnə xəbər: ilk dərc 218 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-globalinfo_az/52198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
 v2 skip: 2133230292836004083 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133227336661184824 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxs barəsində çıxarılan həbs qərarı səbəbindən polisdən yayınmağa çalışıb.)
 v2 skip: 2133226649097552346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/218252 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin manevr qaydalarını pozaraq baş yola çıxması nəticəsində qəza baş verib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 22:20:12 gün AZ 13 digər 1 təsdiq 13 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 9 digər 0 təsdiq 13 şəxsi 13, youtube son 60 dəq 5/5 gün AZ 15 digər 1 təsdiq 13 şəxsi 12, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 11
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-kulis_az/17803 0dəq keçdi | 2133261752695398666 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 551 ms — gələn 73, blok 6, köhnə 2, təkrar 1, sahib 0, təcili 1, az 0, dünya 45, geniş 0, 4dəq-az 1, kvota-az 0
-v2 tesdiq: 2133254579336745099 — Şaxta baba geyimində olan şəxs basketbol səbətinə akrobatik zərbə endirir. — mesaj 2791
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 22:20:12 gün AZ 13 digər 1 təsdiq 13 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 9 digər 0 təsdiq 13 şəxsi 13, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 13 şəxsi 12, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 11
+v2 az: 1 namizəd (başqa 1): 2133261752695398666 11dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
