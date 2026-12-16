@@ -1,5 +1,3 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 303 ms — gələn 46, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
 v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 0, x 41 (isti 13), 4 dəq 0, rss 118
@@ -38,3 +36,5 @@ v2 skip: 2132999097468719277 — təhlükəsizlik rəddi yapışıqdır (usaq: U
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1026 ms — gələn 47, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
