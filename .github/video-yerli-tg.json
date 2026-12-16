@@ -2,6 +2,7 @@
   "_izah": "Yalnız video axtarışı üçün əlavə yerli kanallar. Nümunələr yoxlama üçündür, paylaşım növbəsinə daxil edilmir. Hər nümunənin ilk 32 baytı sorğulanıb (HTTP 206, MP4 ftyp). bayt faylın tam ölçüsüdür. sonVideo yoxlanmış nümunənin UTC vaxtıdır.",
   "yoxlanib": "2026-12-16",
   "telegram": [
+    {"ad": "Oxu.az", "kanal": "xeberleroxu", "sayt": "https://oxu.az/", "basliq": "Oxu.az Video", "yoxlama": "Oxu.az məqaləsinin içindəki Telegram vidceti t.me/xeberleroxu/181291, kanal başlığı Oxu.az Video və birbaşa video", "numune": "xeberleroxu/181291", "sonVideo": "2026-12-16T08:49:33.000Z", "bayt": 7908885},
     {"ad": "AzTV", "kanal": "aztv_resmi", "sayt": "https://aztv.az/", "basliq": "AzTV", "yoxlama": "aztv.az → t.me/aztv_resmi, Telegram təsdiq nişanı", "numune": "aztv_resmi/50458", "sonVideo": "2026-12-16T00:10:39.000Z", "bayt": 1931107},
     {"ad": "CBC TV Azerbaijan", "kanal": "cbctvaz", "sayt": "https://cbctv.az/", "basliq": "CBC TV Azerbaijan", "yoxlama": "cbctv.az → t.me/cbctvaz, Telegram təsdiq nişanı", "numune": "cbctvaz/75205", "sonVideo": "2026-12-15T23:13:00.000Z", "bayt": 3510884},
     {"ad": "Shimal.News", "kanal": "shimalnews", "sayt": "https://shimal.news/", "basliq": "Shimal.News", "yoxlama": "shimal.news → t.me/shimalnews, Telegram təsdiq nişanı", "numune": "shimalnews/26951", "sonVideo": "2026-12-14T16:38:42.000Z", "bayt": 1086410},
