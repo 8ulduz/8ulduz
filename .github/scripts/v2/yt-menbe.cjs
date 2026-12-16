@@ -263,13 +263,16 @@ function meqaleler(items,rss=[]) {
   return out;
 }
 // Rəsmi Data API yalnız açıq lent texniki xəta verəndə işə düşür.
-// Dərc işçisinin icazələrini artırmır. Hər dövrədə ən çox bir kanala,
-// iki dəqiqədə ən çox bir playlistItems.list sorğusu. Axtarış API-si yoxdur.
-function ehtiyat({env,f=globalThis.fetch}) {
-  let novbeti=0, access="", son=0;
-  const sonOxu=new Map();
-  return async (failed,{now,signal,hal,teze=new Set()})=>{
-    if (signal.aborted || now<novbeti || !failed.length) return [];
+// Hər sorğuda 50-yə qədər təsdiqli kanalın açıq video sayı oxunur.
+// Artım yalnız növbə siqnalıdır. Dərc tarixi yenə playlistItems-dən gəlir.
+// 30 saniyədə ən çox 2 toplu sorğu. Pleylist üçün hər 2 dəqiqəyə bir
+// adi yer, yeni video siqnalına dəqiqədə ən çox 1 əlavə yer ayrılır.
+function ehtiyat({env,f=globalThis.fetch,izle=false}) {
+  let novbeti=0, access="", son=0, sayVaxt=0, artimVaxt=0, apiFasile=0;
+  const sonOxu=new Map(), saylar=new Map(), artim=new Map();
+  return async (failed,{now,signal,hal,teze=new Set(),olcu=()=>{}})=>{
+    // Ayrı dövrənin 1–2 ms tez başlaması tam bir yoxlamanı itirməsin.
+    if (signal.aborted || now<apiFasile || (izle ? now+10<sayVaxt : now<novbeti) || !failed.length) return [];
     // Kanalın özündən oxunmuş nömrə də keçərlidir. İstifadəçi adını
     // playlistId kimi işlətmə, vaxtı keçmiş uyğunluğu təkrar qəbul etmə.
     const nomre=r=>{
@@ -278,11 +281,9 @@ function ehtiyat({env,f=globalThis.fetch}) {
       return k && k.son>now ? k.id : "";
     };
     const aktiv=r=>teze.has(r.ad) && now-(sonOxu.get(r)||0)>=240000;
-    const m=failed.filter(r=>rows.includes(r) && ID.test(nomre(r)))
-      .sort((a,b)=>Number(aktiv(b))-Number(aktiv(a)) || (sonOxu.get(a)||0)-(sonOxu.get(b)||0)||Number(!!b.tv)-Number(!!a.tv))[0];
-    if (!m) return [];
-    novbeti=now+120000;
-    sonOxu.set(m,now);
+    const uygun=[...new Set(failed)].filter(r=>rows.includes(r) && ID.test(nomre(r)));
+    if (!uygun.length) return [];
+    if (izle) sayVaxt=now+30000;
     if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) {
       hal("açar"); return [];
     }
@@ -295,25 +296,63 @@ function ehtiyat({env,f=globalThis.fetch}) {
         };
         const tok=await require("../youtube.cjs").token(secure,env);
         if (!/(^|\s)https:\/\/www\.googleapis\.com\/auth\/youtube(?:\.readonly|\.force-ssl)?(?:\s|$)/.test(tok.scope)) {
-          hal("icaze"); novbeti=Infinity; return [];
+          hal("icaze"); apiFasile=Infinity; return [];
         }
         access=tok.access; son=now+45*60000;
       }
+      const api=async(yol,q)=>{
+        const r=await f("https://www.googleapis.com/youtube/v3/"+yol+"?"+q,{
+          redirect:"error",signal:stop,headers:{authorization:"Bearer "+access}});
+        if ([401,403,429].includes(r.status)) {
+          apiFasile=Infinity;
+          hal("http_"+r.status);
+          return;
+        }
+        if (!r.ok || r.redirected || Number(r.headers?.get("content-length"))>600000) {
+          hal("xeta"); return;
+        }
+        const data=await r.json();
+        if (!Array.isArray(data?.items) || stop.aborted) {hal("format");return;}
+        return data.items;
+      };
+      if (izle) {
+        const ids=[...new Set(uygun.map(nomre))], oxundu=new Set();
+        for (const [id,t] of artim) if (!Q.tezePenceresinde(now-t)) artim.delete(id);
+        for (let i=0;i<Math.min(100,ids.length);i+=50) {
+          const qrup=ids.slice(i,i+50);
+          const items=await api("channels",new URLSearchParams({part:"statistics",id:qrup.join(","),
+            maxResults:"50",fields:"items(id,statistics/videoCount)"}));
+          if (!items) {
+            if (apiFasile>now || stop.aborted) return [];
+            sayVaxt=now+120000;
+            break;
+          }
+          for (const v of items) {
+            const id=v?.id, say=v?.statistics?.videoCount;
+            if (!qrup.includes(id) || oxundu.has(id) || typeof say!=="string" || !/^\d{1,14}$/.test(say)) continue;
+            const n=Number(say);
+            if (saylar.has(id) && n>saylar.get(id)) artim.set(id,now);
+            saylar.set(id,n);
+            oxundu.add(id);
+          }
+        }
+        olcu(uygun.filter(r=>oxundu.has(nomre(r))),uygun.length,artim.size);
+      }
+      const yeni=r=>artim.has(nomre(r));
+      const m=uygun.sort((a,b)=>Number(yeni(b))-Number(yeni(a)) || Number(aktiv(b))-Number(aktiv(a)) ||
+        (sonOxu.get(a)||0)-(sonOxu.get(b)||0)||Number(!!b.tv)-Number(!!a.tv))[0];
+      if (now<novbeti && (!yeni(m) || now<artimVaxt)) return [];
+      if (yeni(m)) artimVaxt=now+60000;
+      novbeti=now+120000;
+      sonOxu.set(m,now);
       const id=nomre(m), playlistId="UU"+id.slice(2);
       const q=new URLSearchParams({part:"snippet,contentDetails,status",playlistId,maxResults:"5",
         fields:"items(snippet(playlistId,channelId,videoOwnerChannelId,title,description,resourceId/videoId),contentDetails(videoId,videoPublishedAt),status/privacyStatus)"});
-      const r=await f("https://www.googleapis.com/youtube/v3/playlistItems?"+q,{
-        redirect:"error",signal:stop,headers:{authorization:"Bearer "+access}});
-      if (r.status===401 || r.status===403 || r.status===429) {
-        novbeti=Infinity;
-        hal("http_"+r.status);
-        return [];
-      }
-      if (!r.ok || r.redirected || Number(r.headers?.get("content-length"))>600000) {hal("xeta");return [];}
-      const data=await r.json();
-      if (!Array.isArray(data?.items) || stop.aborted) {hal("format");return [];}
+      const items=await api("playlistItems",q);
+      if (!items) return [];
+      artim.delete(id);
       const list=[];
-      for (const a of data.items.slice(0,5)) {
+      for (const a of items.slice(0,5)) {
         const s=a?.snippet,c=a?.contentDetails;
         if (s?.channelId!==id || s.videoOwnerChannelId!==id || s.playlistId!==playlistId ||
             !c?.videoId || s.resourceId?.videoId!==c.videoId || a.status?.privacyStatus!=="public" ||
@@ -323,7 +362,7 @@ function ehtiyat({env,f=globalThis.fetch}) {
       }
       hal("ok",m);
       return list;
-    } catch { hal("xeta");novbeti=now+15*60000;return []; }
+    } catch { hal("xeta");apiFasile=now+15*60000;return []; }
   };
 }
 module.exports = {kanallar,oxu,meqaleler,ehtiyat};
