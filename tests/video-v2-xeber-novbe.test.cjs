@@ -63,6 +63,72 @@ test("naməlum xəbərin ilkin yoxlaması da ilk dərc vaxtına tabedir",t=>{
   assert.equal(M.xeberVaxti(x,()=>now+80000).bitdi(),false);
 });
 
+test("bir video yoxlanarkən yerli xəbər öz vaxtı ilə başlayır və hazır olanda dərhal çıxır",t=>{
+  const {poll,jobs,M}=sinaq(t);
+  poll([namelum]);
+  jobs[0].mesaj({addim:"ffmpeg"});
+  const ikinci={...yerli,_derc:now-40000};
+  poll([namelum,ikinci],15000);
+  poll([ikinci,namelum],16000);
+  assert.deepEqual(jobs.map(j=>j.x.id),[namelum.id,ikinci.id]);
+  assert.notEqual(jobs[0].dir,jobs[1].dir);
+  assert.equal(jobs[1].timeout,185000);
+  assert.equal(jobs[1].xeber,true);
+  jobs[1].bitir(true);
+  assert.equal(M.xeberHazir(),true);
+  assert.equal(poll([],20000).sec.id,ikinci.id);
+  assert.equal(M.xeberHazir(),false);
+  jobs[0].bitir(false);
+  assert.equal(poll([],30000).sec._az,false);
+});
+
+test("iki yerli xəbər paralel hazırlanır, bot birinci, sonra vaxtı az olan xəbər gəlir",t=>{
+  const {poll,jobs}=sinaq(t);
+  const az2={...yerli,id:"futbol",title:"Sumqayıtda futbol yarışına start verilib",_derc:now-85000};
+  const az3={...yerli,id:"uc",title:"Şəkidə körpü açılıb"};
+  const sahib={id:"emr",sahib:true};
+  poll([yerli,{...yerli,id:"kopya"},az2,az3]);
+  assert.deepEqual(jobs.map(j=>j.x.id),[yerli.id,az2.id]);
+  poll([sahib],1000);
+  jobs[0].bitir(true);
+  jobs[1].bitir(true);
+  assert.equal(poll([],2000),null);
+  jobs[2].bitir(false);
+  assert.equal(poll([],3000).sec.id,sahib.id);
+  const a=poll([],4000),b=poll([],5000);
+  assert.deepEqual([a.sec.id,b.sec.id],[az2.id,yerli.id]);
+  for(const r of [a,b]) assert.equal(fs.readFileSync(r.out,"utf8"),r.sec.id);
+  assert.equal(poll([],6000),null);
+});
+
+test("dolu baxış növbəsində xarici video nitqə və montaja çatmır, sonradan təsdiqə gedə bilir",async t=>{
+  const {state,poll,jobs}=sinaq(t);
+  state.teklifler=[{t:now}];
+  poll([namelum]);
+  const {xeber,yalnizXeber}=jobs[0];
+  assert.equal(yalnizXeber,true);
+  const addimlar=[];
+  const r=await require("../.github/scripts/v2/boru.cjs").emal({...namelum},{
+    env:{},now,canli:true,dir:jobs[0].dir,state,log(){},hesabat:{red:[]},
+    VE:{blokSebebi:()=>"",istisnaVar:()=>false},
+    opts:{now,xeber,yalnizXeber,hazirla:true,endir:async()=>({ok:true}),hash:()=>"a".repeat(64),
+      probe:()=>({duration:15,audio:true}),kadrlar:()=>["kadr"],hereket:()=>false,
+      merhele:s=>addimlar.push(s),sorgu:async()=>({red:"",azXeber:false,ortuk:[],yazilar:[]})}});
+  assert.equal(r.kod,"baxis");
+  assert.deepEqual(addimlar,["endirme","kadr","yoxlama"]);
+  jobs[0].mesaj(r);
+  poll([namelum],10000);
+  poll([namelum],20000);
+  assert.equal(jobs.length,1);
+  assert.equal(state.cehd?.[namelum.id],undefined);
+  state.teklifler=[];
+  poll([namelum],30000);
+  assert.equal(jobs.length,2);
+  assert.equal(jobs[1].xeber,false);
+  jobs[1].bitir(false);
+  assert.equal(Q.avtomatik(poll([],40000).sec),false);
+});
+
 test("ikinci xarici nəticə əvvəlki faylı əvəz etmir, yeni yerli xəbərə yer qalır",t=>{
   const {poll,jobs,state} = sinaq(t);
   state.teklifler = [{t:now}];
