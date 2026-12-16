@@ -1,8 +1,36 @@
 {
  "v": 1,
- "yenilendi": 1797447669,
+ "yenilendi": 1797450210,
  "qv": 2,
- "bloklar": [],
+ "bloklar": [
+  {
+   "acar": "iz:youtube:_cQm5Zxld3E:tA0In2FVcXs",
+   "tip": "iz",
+   "bitir": 1797536582,
+   "iz": {
+    "ad": [
+     "yeni",
+     "kürdə",
+     "abşer"
+    ],
+    "b": [
+     "yeni"
+    ],
+    "z": [
+     [
+      "kürdə",
+      "yeni"
+     ]
+    ]
+   },
+   "sebeb": "youtube: eyni hadisə 212 dəqiqə arayla (ortaq adlar: yeni); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.youtube.com/shorts/_cQm5Zxld3E",
+    "https://www.youtube.com/shorts/tA0In2FVcXs"
+   ],
+   "t": 1797450210
+  }
+ ],
  "gorulen": {
   "iz:facebook:1442559037633571:2103498783684930": 1797246600,
   "tezlik:facebook:4671949876465963": 1797248328,
@@ -61,6 +89,7 @@
   "tezlik:facebook:1656458862367568": 1797444404,
   "tezlik:facebook:1818786642754928": 1797445248,
   "tezlik:instagram:18050094461831289": 1797446131,
-  "tezlik:facebook:1169051066055333": 1797447669
+  "tezlik:facebook:1169051066055333": 1797447669,
+  "iz:youtube:_cQm5Zxld3E:tA0In2FVcXs": 1797450210
  }
 }
