@@ -21,6 +21,42 @@ test("Əlavə kanalların hamısı oxunur, ünvanı dəyişmiş və söndürülm
   assert.deepEqual(x,[{kanal:"AZTV_RESMI",aktiv:false}]);
 });
 
+test("İlk mənbənin videosu ləng lentlər və ümumi RSS bitmədən tapılır, yalnız bir pleyer soruşulur",async t=>{
+  const cfg={...env,VIDEO_MENBE_30:"1"};
+  let burax,umumi,oyan=0,say=0,rssSay=0;
+  const gec=new Promise(r=>burax=r),rss=new Promise(r=>umumi=r);
+  const f=async u=>{
+    if(u.startsWith("https://raw.githubusercontent.com/")) {rssSay++;await rss;return Response.json({articles:[{...row,id:"evvel",publishedAt:iso(now-241000)}]});}
+    if(u!==row.sourceUrl) throw Error("ünvan");
+    say++;
+    return new Response('<article><video><source src="/video/123.mp4" type="video/mp4"></video></article>');
+  };
+  const tv={kanallar:()=>[{},{gec:true}],oxu:async(m,{hal})=>{
+    if(m.gec) await gec;
+    hal("ok");return [row];
+  }};
+  const log=[],oyat=()=>oyan++;
+  const yerli=A.izle({env:cfg,indi:()=>now,oyat,tv,yt:bos,fb:bos,lent:{oxu:async()=>true},f});
+  const tgLent=M.tgIzle({env:cfg,indi:()=>now,oyat,log:s=>log.push(s),yerli,f});
+  t.after(()=>{burax();umumi();tgLent.dayan();});
+  const run=()=>M.topla({root:__dirname,env:cfg,fetch:f,tgLent,now,tgSay:0,igSay:0,budceMs:500});
+  tgLent.oxu([]);
+  await new Promise(r=>setImmediate(r));
+  assert.equal(say,1);
+  assert.ok(oyan>=2);
+  assert.ok(log.some(s=>s.includes("ilk mənbə AZƏRTAC, video 20 s")));
+  for (let i=0;i<2;i++) {
+    const {namized}=await run();
+    assert.equal(namized.length,1);
+    assert.equal(namized[0].url,"https://video.azertag.az/video/123.mp4");
+    assert.equal(namized[0].publishedAt,row.publishedAt);
+    assert.equal(Q.avtomatik(namized[0]),true);
+  }
+  assert.equal(rssSay,1);
+  burax();umumi();await new Promise(r=>setImmediate(r));
+  assert.deepEqual((await run()).namized,[]);
+  assert.equal(say,1);
+});
 test("Televiziya məqaləsi, sayt faylı, qısa keş və orijinal vaxt eyni boruda işləyir",async t=>{
   let vaxt=now, count=0, oyandi=0;
   const f=async u=>{

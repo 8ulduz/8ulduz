@@ -400,7 +400,10 @@ function azHadise(x) {
   const yer = String(x?.title || "")+" "+String(x?.text || "");
   // Qazaxıstanı Qazax kimi sayma. Rayon və qəsəbələrin hallanmış
   // adlarını da eyni hadisənin yerini tutuşduran siyahıdan götür.
-  const az = AZ_YER.some(w => sozVar(t, w)) || yerler(yer.toLocaleLowerCase("az")).length > 0 || MV.lider(x) ||
+  // Media.az kimi yerli redaksiyalar hadisənin yerini rusca da yazır.
+  // Kanalın adı və ya abunə keçidi təkbaşına məkan sübutu deyil.
+  const rusYer = azMenbe(x) && /(?<!\p{L})(?:в|под|из)\s+(?:баку|азербайджан[еа]|сумга(?:йы|и)т[еа]|гяндж[еи]|нахчыван[еиа]|абшерон[еа]|шуш[еи]|шеки|ханкенди)(?!\p{L})/iu.test(yer);
+  const az = rusYer || AZ_YER.some(w => sozVar(t, w)) || yerler(yer.toLocaleLowerCase("az")).length > 0 || MV.lider(x) ||
     /(?:^|[^\p{L}])(?:Şəki(?:də|nin|dən|yə|ni|li)?|Kür çay[ı\p{L}]*|Şərqi Zəngəzur\p{L}*|Binə qəsəbə\p{L}*|Daşkəsən\p{L}*)(?!\p{L})/iu.test(yer);
   const xar = XARICI_YER.some(w => sozVar(t, w));
   if (MV.lider(x) || az && !xar) return true;

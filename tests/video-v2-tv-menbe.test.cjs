@@ -74,6 +74,17 @@ test("Baku TV-də yalnız Azərbaycan dilində ilk dərc vaxtı, Veb TV-də GMT"
   assert.equal((await oxu("Xezerxeber",rss(x.replace("</item>","<category>Veb TV</category></item>")))).length,1);
 });
 
+test("Sorğu gedərkən çıxan xəbərdə video işarəsi keçid və pleyerdən tanınır, RSS faylı birbaşa işlənmir",async()=>{
+  const u="https://modern.az/az/olke/860225/",at="Wed, 16 Dec 2026 08:54:01 +0400";
+  const a=item(u+"bakida-yol-video/",at,"Bakıda yol açıldı");
+  const b=item(u+"sergi/",at,"Bakıda sərgi açıldı").replace("</item>",'<description><![CDATA[<video><source src="/a.mp4"></video>]]></description></item>');
+  const c=item(u+"seher/",at,"Şəhərdə tədbir keçirildi").replace("</item>",'<enclosure type="video/mp4" url="https://example.com/a.mp4"/></item>');
+  const s=rss(a+b+c+item(u+"sekil/",at,"Bakıda fotoşəkil sərgisi"));
+  assert.equal((await oxu("Modern.az",s)).length,0);
+  const list=await oxu("Modern.az",s,{indi:()=>now+1500});
+  assert.equal(list.length,3);
+  assert.ok(list.every(x=>x.video && !x.url && x.publishedAt==="2026-12-16T04:54:01.000Z"));
+});
 test("RSS köhnə, gələcək, videosuz, başqa domen, xarici bölmə və təkrarı ayırır",async()=>{
   const u = "https://bizim.media/az/iqtisadiyyat/653292/yol/";
   const s = item(u)+item(u+"2","Wed, 16 Dec 2026 08:49:59 +0400")+item(u+"3","Wed, 16 Dec 2026 08:54:01 +0400")+

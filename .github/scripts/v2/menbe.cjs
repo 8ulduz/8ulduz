@@ -151,7 +151,7 @@ async function saytFayli(x,f,signal,now,kanallar,isare) {
   if (base && !signal.aborted) return yoxla(await saytSehife(base,f,signal),base);
 }
 const saytKes = new WeakMap();
-async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanallar, yerliAxin, tam }) {
+async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanallar, yerliAxin, tam, qabaq }) {
   if (!saytKes.has(f)) saytKes.set(f,new Map());
   const kes = saytKes.get(f), VK = require("../video-kanal.cjs"), VM = require("../video-menbe.cjs");
   for (const [u, k] of kes) if (now-k.ilk>3600e3) kes.delete(u);
@@ -180,7 +180,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
   }
   // Ayrı oxunuşda əvvəl hər redaksiyanın ən yeni video xəbərinə
   // yer ayır. Eyni səhifənin ikinci sorğusu ilk sorğunu gözləyir.
-  let yer = tam ? 12 : 3;
+  let yer = qabaq ? qabaq.qalan : tam ? 12 : 3;
   const list = [...siyahi.values()].sort((a,b)=>Number(b.isare)-Number(a.isare) ||
     Number(!!a.k.sonra)-Number(!!b.k.sonra) || b.k.ilk-a.k.ilk);
   if (tam) {
@@ -196,12 +196,20 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
   }
   await Promise.allSettled(list.map(async ({x,k,isare}) => {
     if (isare && k.isare===false) k.sonra=0;
-    if (!k.fayl && now >= k.sonra && yer > 0 && !signal.aborted) {
+    const sor=!k.fayl && !k.gedir && now >= k.sonra && yer > 0 && !signal.aborted;
+    if (qabaq && !sor) return;
+    if (sor) {
       yer--;
+      if (qabaq) qabaq.qalan--;
       say.saytSorgu = (say.saytSorgu || 0)+1;
+      k.gedir=true;
       k.sonra = now+30000;
       k.isare=isare;
-      k.fayl = await saytFayli(x,f,AbortSignal.any([signal,AbortSignal.timeout(3500)]),now,kanallar,isare);
+      try {
+        const stop=AbortSignal.any([signal,AbortSignal.timeout(3500)]);
+        const fayl=await saytFayli(x,f,stop,now,kanallar,isare);
+        if (!stop.aborted) k.fayl=fayl;
+      } finally { k.gedir=false; }
       if (!k.fayl && !isare) k.sonra = now+60000;
     }
     if (!signal.aborted && k.fayl) {
@@ -584,6 +592,44 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
     });
   }
   let kanallar = new Map(), kes = new Map(), timer, gedir, dayandi = false, evvelki;
+  // Dəqiqəlik lent yalnız tutuşdurma və əlavə mənbədir. Cari nüsxə
+  // hazır olana qədər son sağlam nüsxə ilə işlə, eyni sorğunu təkrarlama.
+  let lentGedir=false;
+  function rssKes(now) {
+    const deq=Math.floor((now-45000)/60000), son=sonLent.get(f);
+    if (!dayandi && !lentGedir && son?.deq!==deq) {
+      lentGedir=true;
+      const stop=AbortSignal.any([dayandir.signal,AbortSignal.timeout(7000)]);
+      void canliRss(f,now,stop).then(()=>{
+        if (!dayandi && sonLent.get(f)?.deq===deq) oyat();
+      }).finally(()=>{lentGedir=false;});
+    }
+    return son && (son.deq===deq || son.deq===deq-1) ? son.articles : [];
+  }
+  // Yalnız məqalə və pleyerin ünvanı qabaqcadan yoxlanır. Faylı endirən,
+  // montaj edən və dərcə rezerv açan yenə əsas seçimdir. Eyni URL üçün
+  // hər iki yol saytKes-də eyni sorğunu və ilk tarixi bölüşür.
+  function ilkMenbe(qabaq) {
+    if (dayandi || !tam || env.MENBE_VIDEO==="0" || env.VIDEO_V2_MONTAJ!=="1" ||
+        env.QAYNAR_CANLI==="0" || env.GITHUB_ACTIONS!=="true" || !qabaq.qalan || qabaq.gozle) return;
+    qabaq.gozle=true;
+    queueMicrotask(async()=>{
+      qabaq.gozle=false;
+      if (dayandi) return;
+      try {
+        const now=indi(), {meqaleler,tarix=[]}=yerli.oxu(now,[]);
+        const rows=meqaleler.filter(x=>x.video);
+        if (!rows.length) return;
+        await saytVideolari([...rows,...tarix],{now,f,signal:dayandir.signal,kanallar:[...kanallar.values()],
+          say:{},yerliAxin:true,tam:true,qabaq,havaYoxla:Q.proqnoz,elave:x=>{
+            const yas=indi()-Date.parse(x.publishedAt);
+            if (dayandi || !Q.tezePenceresinde(yas)) return;
+            log("v2 fetch: ilk mənbə "+x.source+", video "+Math.round(yas/1000)+" s");
+            oyat();
+          }});
+      } catch { if (!dayandi) log("v2 fetch: ilkin video yoxlaması alınmadı"); }
+    });
+  }
   async function yenile() {
     if (dayandi || gedir || !kanallar.size) return;
     const bas = indi(), ara = evvelki == null ? "ilk" : (bas-evvelki) + " ms";
@@ -620,7 +666,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
             yeni.set(ad,posts);
             // Yeni xəbər uzaq kanalın cavabını gözləmədən seçilə bilər.
             kes.set(ad,posts);
-            if (!teze && posts.some(p=>Q.tezePenceresinde(indiMs-p.at) && tgAday(p,m) &&
+            if ((!teze || tam) && posts.some(p=>Q.tezePenceresinde(indiMs-p.at) && tgAday(p,m) &&
                 !evvel.some(v=>v.post===p.post && v.video))) {
               teze=true;
               oyat();
@@ -652,7 +698,8 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       const basla=()=>{
         if (reportaj) xBasla();
         void yenile().catch(()=>log("v2 fetch: Telegram oxunmadı"));
-        void yerli?.yenile().catch(()=>log("v2 fetch: yerli lent oxunmadı"));
+        const qabaq={qalan:12};
+        void yerli?.yenile(()=>ilkMenbe(qabaq)).catch(()=>log("v2 fetch: yerli lent oxunmadı"));
       };
       timer = setInterval(basla, 30000);
       timer.unref?.();
@@ -671,7 +718,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
     yerli?.dayan();
     kes.clear();
   }
-  return { oxu, dayan, yerli, reportaj, tam, instagram, son:()=>kes };
+  return { oxu, dayan, yerli, reportaj, tam, instagram, son:()=>kes, rssKes:tam ? rssKes : null };
 }
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
@@ -775,7 +822,8 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   };
   if (qaldi() > 200 && !signal.aborted) {
     if (env.GITHUB_ACTIONS === "true" && env.QAYNAR_CANLI !== "0") {
-      const canli = canliRss(f, now, qisa()).then(articles => {
+      const lent = tgLent?.rssKes ? Promise.resolve(tgLent.rssKes(now)) : canliRss(f,now,qisa());
+      const canli = lent.then(articles => {
         if (signal.aborted) return;
         // Əvvəlki dərc vaxtını yeni nüsxə ilə əvəz etmə.
         const kohne = new Map(rss.map(a => [a?.id, a?.publishedAt]));
