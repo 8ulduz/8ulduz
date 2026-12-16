@@ -1,4 +1,3 @@
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 2/4 AZ 3/6 digər 4/4, youtube son 60 dəq 3/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
 v2 az: 1 namizəd (keçdi 1): 2133087229153268176 107dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -38,3 +37,4 @@ v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd
 v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 2/4 AZ 3/6 digər 4/4, youtube son 60 dəq 3/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
 v2 az: 1 namizəd (keçdi 1): 2133087229153268176 107dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
