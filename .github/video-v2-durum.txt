@@ -1,40 +1,40 @@
-v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
 v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-modern_azz/96613 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-modern_azz/96613 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 1/4 AZ 5/6 digər 4/4, youtube son 60 dəq 1/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): tg-lent_az/84738 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1640 ms — gələn 86, blok 5, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 631 ms — gələn 83, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/468/8/8/0,ok/167/8/1/1,ok/257/8/5/0,ok/16/8/5/4,ok/137/8/3/0,ok/106/8/7/4,ok/378/8/5/5,ok/438/8/6/5,ok/46/8/2/0,ok/979/8/4/4,ok/859/8/0/0,ok/738/8/2/2,ok/889/8/5/2,ok/227/8/8/8,ok/588/8/6/5,ok/528/8/8/6 X sıra 500/1,500/0,500/5,500/0,500/1,404/2,500/1,500/0,404/7,500/1,500/14,500/0,500/5
-v2 fetch: tg 71/71 kanal, video 84, ig 1/16 hesab, video 21, keş 15, ig ünvansız 20, x 34 (isti 13), 4 dəq 2, rss 888, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 86 namizəd (sahib 7, x 34, tg 84, ig 21, rss 888)
+v2 fetch: IG sıra ok/564/8/8/0,ok/263/8/1/1,ok/353/8/5/0,ok/112/8/5/4,ok/233/8/3/0,ok/202/8/7/4,ok/474/8/5/5,ok/534/8/6/5,ok/142/8/2/0,ok/51/8/4/4,ok/955/8/0/0,ok/834/8/2/2,ok/21/8/5/2,ok/323/8/8/8,ok/684/8/6/5,ok/624/8/8/6 X sıra 500/1,500/0,500/5,500/0,500/1,404/2,500/1,500/0,404/7,500/1,500/14,500/0,500/5
+v2 fetch: tg 71/71 kanal, video 83, ig 1/16 hesab, video 22, keş 15, ig ünvansız 19, x 33 (isti 13), 4 dəq 0, rss 879, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 83 namizəd (sahib 7, x 33, tg 83, ig 22, rss 879)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-lent_az/84738 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
 v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-modern_azz/96613 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-modern_azz/96613 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 1/4 AZ 5/6 digər 4/4, youtube son 60 dəq 1/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): tg-lent_az/84738 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 675 ms — gələn 86, blok 5, köhnə 2, təkrar 1, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 640 ms — gələn 83, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/480/8/8/0,ok/179/8/1/1,ok/269/8/5/0,ok/28/8/5/4,ok/149/8/3/0,ok/118/8/7/4,ok/390/8/5/5,ok/450/8/6/5,ok/58/8/2/0,ok/991/8/4/4,ok/871/8/0/0,ok/750/8/2/2,ok/901/8/5/2,ok/239/8/8/8,ok/600/8/6/5,ok/540/8/8/6 X sıra 500/1,500/0,500/5,500/0,500/1,404/2,500/1,500/0,404/7,500/1,500/14,500/0,500/5
-v2 fetch: tg 71/71 kanal, video 84, ig 1/16 hesab, video 21, keş 15, ig ünvansız 20, x 34 (isti 13), 4 dəq 2, rss 880, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 86 namizəd (sahib 7, x 34, tg 84, ig 21, rss 880)
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10177 ms, yeni video yoxdur
+v2 fetch: IG sıra ok/579/8/8/0,ok/278/8/1/1,ok/368/8/5/0,ok/127/8/5/4,ok/248/8/3/0,ok/218/8/7/4,ok/489/8/5/5,ok/549/8/6/5,ok/157/8/2/0,ok/67/8/4/4,ok/970/8/0/0,ok/849/8/2/2,ok/37/8/5/2,ok/338/8/8/8,ok/699/8/6/5,ok/639/8/8/6 X sıra 500/1,500/0,500/5,500/0,500/1,404/2,500/1,500/0,404/7,500/1,500/14,500/0,500/5
+v2 fetch: tg 71/71 kanal, video 82, ig 0/16 hesab, video 22, keş 16, ig ünvansız 19, x 33 (isti 13), 4 dəq 0, rss 879, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 83 namizəd (sahib 7, x 33, tg 82, ig 22, rss 879)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-lent_az/84738 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
 v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-modern_azz/96613 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-modern_azz/96613 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 1/4 AZ 5/6 digər 4/4, youtube son 60 dəq 1/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): tg-lent_az/84738 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1688 ms — gələn 83, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
