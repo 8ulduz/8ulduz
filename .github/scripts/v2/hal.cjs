@@ -27,6 +27,7 @@ function temize(state, now) {
   state.posted = (state.posted || []).filter(p => p && sec - Number(p.t) < SAXLA_SAN);
   state.kino = (state.kino || []).filter(p => p && sec - Number(p.t) < SAXLA_SAN);
   for (const [id, t] of Object.entries(state.goren || {})) if (sec - Math.floor(Number(t) / 1000) > 2 * 86400) delete state.goren[id];
+  if (state.menbeQaliq) state.menbeQaliq = state.menbeQaliq.filter(a => now-a.vaxt <= require("./qayda.cjs").TEZE_DEQ*60000);
   const emn = Object.entries(state.emn || {});
   if (emn.length > 2000) state.emn = Object.fromEntries(emn.slice(-2000));
   state.hash = [...new Set(state.hash || [])].slice(-5000);

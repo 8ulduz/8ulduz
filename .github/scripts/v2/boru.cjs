@@ -96,7 +96,7 @@ async function boru(opts = {}) {
   const timer = setTimeout(() => ac.abort(), budceMs);
   let paket = { namized: [], rss: [], say: {} };
   const secimSaati = opts.tgLent && saatOf(opts,now);
-  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec, tgLent:opts.tgLent, saat:secimSaati, havaYoxla:Hava.proqnoz }) || paket; }
+  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec, tgLent:opts.tgLent, saat:secimSaati, menbeQaliq:state.menbeQaliq, havaYoxla:Hava.proqnoz }) || paket; }
   catch (e) { if (!ac.signal.aborted) setir(log, "fetch", `alınmadı (${e.message})`, env); }
   clearTimeout(timer);
   if (secimSaati) now = secimSaati();
@@ -138,6 +138,9 @@ async function boru(opts = {}) {
     const ilk = H.gor(state, x.id, now);
     if (Hava.proqnoz(x)) continue;
     x._derc = Q.ilkVaxt(x, now, ilk, rss);
+    // Eyni postun vaxtını redaktə ilə irəli çəkmək olmaz.
+    if (!x.sahib && Q.azSayilir(x) && !Q.havadir(x) && x._derc <= now)
+      state.goren[x.id] = x._derc = Math.min(ilk,x._derc);
     if (!x.sahib && /(?:tamaşasından|filmindən|teletamaşa|kinofilmdən)/iu.test(x.text || x.title)) x.m = "kino";
     let s = "", nov = "";
     if (x.sahib && Q.yeniden(x,state,env)) x._yeniden = Date.parse(env.VIDEO_SAHIB_BASLA);
@@ -305,6 +308,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const info = (opts.probe || MD.probe)(is);
   if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
   sec.duration = info.duration; sec.audio = info.audio; sec.hash = (opts.hash || MD.hash)(is);
+  if (sec._ehtiyat && sec.hash && sec._evvelkiHash === sec.hash)
+    return {ok:false,sebeb:"eyni video başqa kanalda təkrar edilib"};
   if (!opts.probe || opts.goruntuIzi) sec.goruntuIzi = (opts.goruntuIzi || require("./goruntu-izi.cjs").iz)(is);
   const icra = sec._berpa?.operator ? env : undefined;
   const hs = Q.tekrar(sec, state, now, {ilkin:true,env:icra});

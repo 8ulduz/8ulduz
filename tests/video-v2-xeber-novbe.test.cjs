@@ -19,7 +19,7 @@ function sinaq(t) {
     child.send = m => jobs.push({...m,timeout:opt.timeout,bitir(hokm) {
       fs.writeFileSync(path.join(m.dir,"video.mp4"),m.x.id);
       child.emit("message",{hazir:{sec:{...m.x,_az:hokm}}});
-    },xeta:sebeb=>child.emit("message",{sebeb})});
+    },xeta:sebeb=>child.emit("message",{sebeb}),mesaj:m=>child.emit("message",m)});
     return child;
   }
   return {M,state,jobs,poll:(list,ms=0,oyat)=>M.hazirla(list,{dir,state,baslat,oyat,env:{},now:now+ms,log(){}})};
@@ -124,4 +124,61 @@ test("Uğursuz montajın yerini gözləyən ikinci yerli xəbər planlı fasilə
   assert.equal(say,2);
   poll([yerli,ikinci],1000,oyat);
   assert.deepEqual(jobs.map(j=>j.x.id),[yerli.id,ikinci.id]);
+});
+
+test("Loqo təmirdən sonra qalıbsa başqa redaksiyanın videosu ilk dərcin qalan vaxtında bir dəfə sınanır",t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const {state,poll,jobs}=sinaq(t);
+  const bir={...yerli,source:"Oxu.az",url:"https://cdn4.telesco.pe/a",_derc:now-40000};
+  const iki={...yerli,source:"Report",id:"tg-reportnewsaz/16",url:"https://cdn4.telesco.pe/b",
+    publishedAt:new Date(now-10000).toISOString()};
+  const uc={...iki,id:"ig-3",nov:"ig",source:"APA",url:"https://cdninstagram.com/3.mp4",
+    publishedAt:new Date(now).toISOString()};
+  const sec=(list,ms=0)=>M.secSira(list,now+ms,4,state.menbeQaliq);
+  let oyandi=0;
+  const list=[uc,iki,bir];
+  assert.deepEqual(sec(list),[bir]);
+  poll(sec(list),0,()=>oyandi++);
+  jobs[0].mesaj({addim:"son-kadr"});
+  jobs[0].mesaj({sebeb:"mənbənin loqosu və ya yazısı montajda qalıb",menbeHash:"a".repeat(64)});
+  poll(sec(list),80000,()=>oyandi++);
+  assert.equal(oyandi,2);
+  assert.deepEqual(sec([bir,{...iki,source:bir.source}]),[]);
+  assert.deepEqual(sec([bir,{...iki,url:"https://example.org/video.mp4"}]),[]);
+  assert.deepEqual(sec([iki],200001),[]);
+  assert.deepEqual(sec([iki,{...uc,publishedAt:new Date(now-241000).toISOString()}]),[]);
+  const s=sec(list,80000);
+  assert.deepEqual(sec([iki],80000),s);
+  assert.equal(s.length,1);
+  assert.equal(s[0].url,iki.url);
+  assert.equal(s[0].source,iki.source);
+  assert.equal(s[0]._evvelkiHash,"a".repeat(64));
+  assert.equal(Date.parse(s[0].publishedAt),bir._derc);
+  poll(s,80000);
+  assert.equal(jobs[1].timeout,120000);
+  assert.deepEqual(sec(list,81000),[]);
+  jobs[1].bitir(true);
+  assert.equal(poll([],120000).sec.id,iki.id);
+  assert.deepEqual(sec(list,121000),[]);
+  H.temize(state,now+4*3600000);
+  assert.deepEqual(state.menbeQaliq,[]);
+});
+test("Təhlükəsizlik rəddi, sahib əmri və gecikmə ehtiyat mənbə açmır",t=>{
+  for (const nov of ["redd","sahib","kohne"]) {
+    const {state,poll,jobs}=sinaq(t);
+    poll([{...yerli,source:"Oxu.az",sahib:nov==="sahib"}]);
+    jobs[0].mesaj({addim:"son-kadr"});
+    jobs[0].mesaj({sebeb:"mənbənin loqosu və ya yazısı montajda qalıb",
+      ...(nov==="redd" ? {emn:{red:"qan"}} : {})});
+    poll([],nov==="kohne" ? 240000 : 2000);
+    assert.equal(state.menbeQaliq,undefined);
+  }
+});
+test("Başqa kanaldan eyni fayl gəldikdə ikinci render və kadr sorğusu yoxdur",async()=>{
+  const x={...yerli,_ehtiyat:"tg-b/2",_evvelkiHash:"a".repeat(64)};
+  const r=await require("../.github/scripts/v2/boru.cjs").emal(x,{
+    now,canli:true,dir:"test",opts:{now,endir:async()=>({ok:true}),hash:()=>x._evvelkiHash,
+      probe:()=>({duration:15}),kadrlar:()=>assert.fail("eyni orijinal təkrar emal olundu")}});
+  assert.equal(r.ok,false);
+  assert.match(r.sebeb,/eyni video/);
 });
