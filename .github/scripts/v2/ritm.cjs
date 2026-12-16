@@ -6,6 +6,7 @@ const SAAT = 3600e3, GUN = 24 * SAAT;
 const META_ARA = 15 * 60000;
 const AZ_SAAT = 3;
 const metadir = n => n === "facebook" || n === "instagram";
+const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 // Yalnız dərc sorğusundan ƏVVƏL bitdiyi təsdiqlənmiş həmin cəhd.
 // Sonrakı yükləmə, cavabsız dərc və qəbz öz yerini saxlayır.
 const bosaldi = (p,n) => p.pay==="sahib" && metadir(n) && !!p.cehdVaxt?.[n] &&

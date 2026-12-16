@@ -480,7 +480,6 @@ function payNovu(p) {
 function elavePaylasim(p, pay = payNovu(p)) {
   return pay==="sahib" || pay==="tesdiq" || !!p.proqnoz || p.nov==="hava";
 }
-const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 const redaksiya = p => p && ["az","diger"].includes(payNovu(p));
 function bolgu(state, now, minimum = false) {
   const gun = baku(now).day;
