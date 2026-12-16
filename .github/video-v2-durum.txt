@@ -1,40 +1,40 @@
+v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
+v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 0/4 AZ 5/6 digər 4/4, youtube son 60 dəq 0/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1737 ms — gələn 81, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 40/66, fasilə 4, müddət 16728 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, Haqqin.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sə
-v2 fetch: yerli sayt 15/17, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 6/0/0, www.bakupost.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30001 ms, müddət 16729 ms, sayt fasilə 3, YT fasilə 0
+v2 secim: 673 ms — gələn 83, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 52
+v2 fetch: IG sıra ok/667/8/8/0,ok/637/8/1/1,ok/486/8/5/0,ok/456/8/6/4,ok/426/8/3/0,ok/366/8/7/4,ok/336/8/5/5,ok/577/8/6/5,ok/276/8/2/0,ok/246/8/4/4,ok/216/8/0/0,ok/156/8/2/2,ok/126/8/6/2,ok/66/8/8/8,ok/36/8/6/5,ok/723/8/8/6 X sıra 500/2,500/0,500/3,500/0,500/2,500/2,500/0,500/0,500/6,500/1,500/12,500/0,500/6
+v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 21, keş 16, ig ünvansız 22, x 35 (isti 13), 4 dəq 0, rss 866, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 6, uyğun 0
+v2 fetch: 83 namizəd (sahib 7, x 35, tg 76, ig 21, rss 866)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1164 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
+v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
+v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 0/4 AZ 5/6 digər 4/4, youtube son 60 dəq 0/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 671 ms — gələn 83, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12206 ms, yeni video yoxdur
+v2 fetch: əlavə lent 39/66, fasilə 4, müddət 16728 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, İki Sahil vaxt, Femida.az vaxt, Azernews vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordub
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 16/17, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 8/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30002 ms, müddət 16912 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,xeta,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/504/8/8/0,ok/474/8/1/1,ok/323/8/5/0,ok/293/8/6/4,ok/263/8/3/0,ok/203/8/7/4,ok/173/8/5/5,ok/414/8/6/5,ok/113/8/2/0,ok/83/8/4/4,ok/53/8/0/0,ok/560/8/2/2,ok/560/8/5/2,ok/560/8/8/8,ok/559/8/6/5,ok/559/8/8/6 X sıra 404/0,500/0,404/3,500/0,500/2,500/2,500/0,404/0,500/6,500/1,200/12,500/0,404/6
-v2 fetch: tg 70/71 kanal, video 76, ig 0/16 hesab, video 21, keş 16, ig ünvansız 21, x 34 (isti 13), 4 dəq 2, rss 905, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 6, uyğun 0
-v2 fetch: 82 namizəd (sahib 7, x 34, tg 76, ig 21, rss 905)
+v2 fetch: IG sıra ok/680/8/8/0,ok/650/8/1/1,ok/499/8/5/0,ok/469/8/6/4,ok/439/8/3/0,ok/379/8/7/4,ok/349/8/5/5,ok/590/8/6/5,ok/289/8/2/0,ok/259/8/4/4,ok/229/8/0/0,ok/169/8/2/2,ok/139/8/6/2,ok/79/8/8/8,ok/49/8/6/5,ok/735/8/8/6 X sıra 500/2,500/0,500/3,500/0,500/2,500/2,500/0,500/0,500/6,500/1,500/12,500/0,500/6
+v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 21, keş 16, ig ünvansız 22, x 35 (isti 13), 4 dəq 0, rss 866, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 6, uyğun 0
+v2 fetch: 83 namizəd (sahib 7, x 35, tg 76, ig 21, rss 866)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1162 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1165 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 0/4 AZ 5/6 digər 4/4, youtube son 60 dəq 0/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 698 ms — gələn 82, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/512/8/8/0,kes/482/8/1/1,kes/331/8/5/0,kes/301/8/4/4,kes/271/8/3/0,kes/211/8/7/4,kes/181/8/5/5,kes/421/8/5/5,kes/121/8/2/0,kes/91/8/4/4,kes/61/8/0/0,ok/1/8/2/2,kes/568/8/4/2,kes/568/8/8/8,kes/567/8/5/5,kes/567/8/8/6, sorğu 1, saat 29/100
-v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/516/8/8/0,ok/486/8/1/1,ok/335/8/5/0,ok/305/8/6/4,ok/275/8/3/0,ok/215/8/7/4,ok/185/8/5/5,ok/426/8/6/5,ok/125/8/2/0,ok/95/8/4/4,ok/65/8/0/0,ok/5/8/2/2,ok/572/8/5/2,ok/572/8/8/8,ok/571/8/6/5,ok/571/8/8/6 X sıra 200/2,500/0,404/3,500/0,500/2,500/2,500/0,404/0,500/6,500/1,200/12,500/0,200/6
-v2 fetch: tg 71/71 kanal, video 77, ig 1/16 hesab, video 21, keş 15, ig ünvansız 21, x 36 (isti 13), 4 dəq 2, rss 904, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 6, uyğun 0
-v2 fetch: 84 namizəd (sahib 7, x 36, tg 77, ig 21, rss 904)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1162 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
-v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
-v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 3/6 digər 0/4, instagram son 60 dəq 0/4 AZ 5/6 digər 4/4, youtube son 60 dəq 0/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 746 ms — gələn 84, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
