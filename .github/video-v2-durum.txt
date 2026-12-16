@@ -1,4 +1,3 @@
-v2 fetch: 105 namizəd (sahib 8, x 51, tg 79, ig 18, rss 884)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +37,4 @@ v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: M
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 35 növbə 17:50:33 gün AZ 11 digər 0 təsdiq 6 şəxsi 7, instagram son 60 dəq 2/4 növbə 17:50:57 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
