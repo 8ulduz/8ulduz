@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 48
 v2 fetch: tg 42/42 kanal, video 1, ig 15/15 hesab, video 2, sorğu 0, x 41 (isti 13), 4 dəq 1, rss 123
 v2 fetch: 46 namizəd (sahib 4, x 41, tg 1, ig 2, rss 123)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: tg-modern_azz/96594 — Prezident mövzusundan sonra 5 başqa Azərbayc
 v2 skip: 2132999097468719277 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyəti ilə əlaqədar red olundu.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-modern_azz/96594 4dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 sahib: 0 növbədə, təzə 0
