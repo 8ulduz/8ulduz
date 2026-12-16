@@ -1,40 +1,40 @@
-v2 fetch: IG sıra ok/227/8/8/0,ok/347/8/4/2,ok/317/8/2/0,ok/197/8/5/2,ok/437/8/4/0,ok/257/8/7/4,ok/137/8/4/4,ok/107/8/6/6,ok/47/8/2/0,ok/17/8/4/3,ok/495/8/0/0,ok/495/8/0/0,ok/494/8/7/2,ok/494/8/8/8,ok/494/8/5/4,ok/494/8/8/6 X sıra 500/3,500/0,500/4,500/1,404/6,500/3,500/2,500/4,500/3,500/2,500/11,404/0,500/6
-v2 fetch: tg 71/71 kanal, video 53, ig 1/16 hesab, video 14, keş 15, ig ünvansız 14, x 43 (isti 13), 4 dəq 0, rss 774, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 89 namizəd (sahib 8, x 43, tg 53, ig 14, rss 774)
+v2 fetch: tg 71/71 kanal, video 52, ig 1/16 hesab, video 14, keş 15, ig ünvansız 14, x 43 (isti 13), 4 dəq 0, rss 771, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 88 namizəd (sahib 8, x 43, tg 52, ig 14, rss 771)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1341 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1343 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 702 ms — gələn 89, blok 2, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1526 ms — gələn 88, blok 2, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
+v2 kino: yoxlanılır – Sehrli xalat
 v2 fetch: sahib növbəsi 56
-v2 fetch: IG sıra ok/239/8/8/0,ok/359/8/4/2,ok/329/8/2/0,ok/209/8/5/2,ok/449/8/4/0,ok/269/8/7/4,ok/149/8/4/4,ok/119/8/6/6,ok/59/8/2/0,ok/29/8/4/3,ok/507/8/0/0,ok/507/8/0/0,ok/507/8/7/2,ok/506/8/8/8,ok/506/8/5/4,ok/506/8/8/6 X sıra 500/3,500/0,500/4,500/1,404/6,500/3,500/2,500/4,500/3,500/2,500/11,404/0,500/6
-v2 fetch: tg 71/71 kanal, video 53, ig 1/16 hesab, video 14, keş 15, ig ünvansız 14, x 43 (isti 13), 4 dəq 0, rss 774, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 89 namizəd (sahib 8, x 43, tg 53, ig 14, rss 774)
+v2 fetch: IG sıra ok/359/8/8/0,ok/479/8/4/2,ok/449/8/2/0,ok/329/8/5/2,ok/569/8/4/0,ok/389/8/7/4,ok/269/8/4/4,ok/239/8/6/6,ok/179/8/2/0,ok/149/8/4/3,ok/119/8/0/0,ok/59/8/0/0,ok/28/8/7/2,ok/626/8/8/8,ok/626/8/5/4,ok/626/8/8/6 X sıra 500/3,500/0,500/4,500/1,404/6,200/3,404/2,500/4,500/3,500/2,500/11,200/0,500/6
+v2 fetch: tg 71/71 kanal, video 51, ig 1/16 hesab, video 14, keş 15, ig ünvansız 14, x 43 (isti 13), 4 dəq 0, rss 771, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 87 namizəd (sahib 8, x 43, tg 51, ig 14, rss 771)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1342 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1344 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 700 ms — gələn 89, blok 2, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/241/8/8/0,kes/361/8/2/2,kes/331/8/2/0,kes/211/8/2/2,kes/451/8/3/0,kes/271/8/7/4,kes/151/8/4/4,kes/121/8/6/6,kes/61/8/2/0,kes/31/8/3/3,ok/0/8/0/0,kes/508/8/0/0,kes/508/8/5/2,kes/508/8/8/8,kes/508/8/4/4,kes/508/8/8/6, sorğu 1, saat 28/100
+v2 secim: 711 ms — gələn 87, blok 2, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 4, dərc edilib 11, emalda 0
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: yoxlanılır – Böyük dayaq
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10612 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 56
-v2 fetch: IG sıra ok/244/8/8/0,ok/364/8/4/2,ok/334/8/2/0,ok/214/8/5/2,ok/454/8/4/0,ok/274/8/7/4,ok/154/8/4/4,ok/124/8/6/6,ok/64/8/2/0,ok/34/8/4/3,ok/4/8/0/0,ok/511/8/0/0,ok/511/8/7/2,ok/511/8/8/8,ok/511/8/5/4,ok/511/8/8/6 X sıra 500/3,500/0,500/4,500/1,404/6,500/3,500/2,500/4,500/3,500/2,500/11,404/0,500/6
-v2 fetch: tg 71/71 kanal, video 53, ig 1/16 hesab, video 14, keş 15, ig ünvansız 14, x 43 (isti 13), 4 dəq 0, rss 776, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 89 namizəd (sahib 8, x 43, tg 53, ig 14, rss 776)
+v2 fetch: IG sıra ok/373/8/8/0,ok/493/8/4/2,ok/463/8/2/0,ok/343/8/5/2,ok/583/8/4/0,ok/403/8/7/4,ok/283/8/4/4,ok/253/8/6/6,ok/193/8/2/0,ok/163/8/4/3,ok/133/8/0/0,ok/73/8/0/0,ok/42/8/7/2,ok/640/8/8/8,ok/640/8/5/4,ok/640/8/8/6 X sıra 500/3,500/0,500/4,500/1,200/5,200/3,404/2,500/4,500/3,500/2,500/11,200/0,500/6
+v2 fetch: tg 71/71 kanal, video 51, ig 0/16 hesab, video 14, keş 16, ig ünvansız 14, x 43 (isti 13), 4 dəq 0, rss 771, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 87 namizəd (sahib 8, x 43, tg 51, ig 14, rss 771)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1342 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1344 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 709 ms — gələn 89, blok 2, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
