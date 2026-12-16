@@ -94,13 +94,18 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       const xeber = k === "xeber";
       const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) : 300000;
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
+      const bitir = msg => {
+        if (job.msg) return;
+        job.msg = msg;
+        if (msg?.hazir) iz.addim = "hazir";
+        if (msg?.hazir || xeber) oyat?.();
+      };
       child.on("message", msg => {
         if (addimlar.has(msg?.addim)) { iz.addim = msg.addim; return; }
-        job.msg = msg;
-        if (msg?.hazir) { iz.addim = "hazir"; oyat?.(); }
+        bitir(msg);
       });
-      child.once("error", () => { job.msg = { sebeb:"montaj işə düşmədi" }; });
-      child.once("exit", () => { job.msg ||= { sebeb:"montaj yarımçıq qaldı" }; });
+      child.once("error", () => bitir({ sebeb:"montaj işə düşmədi" }));
+      child.once("exit", () => bitir({ sebeb:"montaj yarımçıq qaldı" }));
       child.send({ x:item, xeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn,
         gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g)})) } });
     };
@@ -147,6 +152,10 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       }
       iz.novbeti = state.baxildi[job.id];
       log("v2 montaj: " + k + " " + iz.addim + " " + iz.xeta + " cəhd " + say);
+      // Yeni tapşırıq seçiləndə bu yer hələ dolu idi. Digər yerli xəbər
+      // varsa, boşalan yer üçün növbəti planlı dövrəni gözləmə.
+      if (k === "xeber" && list.some(x=>x.id!==job.id && Q.azSayilir(x) &&
+          !(state.baxildi?.[x.id]>now) && !T.gozleyen(state,now,x))) oyat?.();
       if (red && k === "sahib") {
         (state.sahibBildiris ||= {})[job.id] = [job.gelib,job.id,red].join("|");
         require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),f).catch(()=>{});

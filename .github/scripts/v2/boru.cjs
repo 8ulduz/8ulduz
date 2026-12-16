@@ -80,7 +80,8 @@ function sahibMontaji(o, sec, cues, render, dir) {
 }
 
 async function boru(opts = {}) {
-  const env = opts.env || process.env, log = opts.log || console.log, now = opts.now || Date.now(), f = opts.fetch || globalThis.fetch;
+  const env = opts.env || process.env, log = opts.log || console.log, f = opts.fetch || globalThis.fetch;
+  let now = opts.now || Date.now();
   const state = opts.state || H.bos(), dir = opts.dir || path.join(process.cwd(), "video-v2-out"), run = env.GITHUB_RUN_ID || "yerli";
   const t0 = Date.now(), canli = env.VIDEO_V2_CANLI === "1", hesabat = bosHesabat(canli);
   fs.mkdirSync(dir, { recursive: true });
@@ -94,9 +95,11 @@ async function boru(opts = {}) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), budceMs);
   let paket = { namized: [], rss: [], say: {} };
-  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec, tgLent:opts.tgLent, havaYoxla:Hava.proqnoz }) || paket; }
+  const secimSaati = opts.tgLent && saatOf(opts,now);
+  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec, tgLent:opts.tgLent, saat:secimSaati, havaYoxla:Hava.proqnoz }) || paket; }
   catch (e) { if (!ac.signal.aborted) setir(log, "fetch", `alınmadı (${e.message})`, env); }
   clearTimeout(timer);
+  if (secimSaati) now = secimSaati();
   const kohneSahib = env.VIDEO_SAHIB_BASLA ? [] : await M.sahibKohne(env, f).catch(() => []);
   state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), ...kohneSahib].map(String))];
   if (kohneSahib.length && !novbeBaglandi) {
@@ -251,7 +254,7 @@ async function boru(opts = {}) {
       setir(log,"skip",x.id + " — " + (red || "montaj dəyişib"),env);
       return hesabat;
     }
-    const r = await catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat});
+    const r = await catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat,rss});
     if (!r.ok) setir(log,"skip",x.id + " — " + r.sebeb,env);
     return hesabat;
   }
@@ -262,7 +265,7 @@ async function boru(opts = {}) {
     if (kilid) { setir(log, "skip", `${sec.id} — ${kilid}`, env); continue; }
     setir(log, "sec", `${sec.id} — ${sec._pille}${sec.sahib ? " sahib" : ""}${sec._tecili ? " təcili" : ""}`, env);
     hesabat.secildi = sec.id;
-    const r = await emal(sec, { env, log, now, f, state, dir, run, VE, opts, canli, hesabat });
+    const r = await emal(sec, { env, log, now, f, state, dir, run, VE, opts, canli, hesabat, rss });
     if (r.geriye) hesabat.geriye = true;
     if (r.ok) { oldu = true; hesabat.geriye = false; break; }
     setir(log, "skip", `${sec.id} — ${r.sebeb}`, env);
@@ -286,7 +289,7 @@ function saatOf(opts, now) {
   if (opts.now) return () => opts.now;
   return () => Date.now();
 }
-async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesabat }) {
+async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesabat, rss }) {
   const saat = saatOf(opts, now);
   const ilk = sec._derc || Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
   const gec = () => Math.max(0, saat() - ilk);
@@ -513,10 +516,22 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   setir(log, "render", `${sec.id} — ${Math.round(sec.duration)} s${trim ? `, kəsildi ${trim} s` : ""}${sec.duration > Q.REELS_MAX_S ? ", səhifə videosu" : ""}${subs ? ", altyazı" : ""}`, env);
   const hazir = { sec, out, ilk, tEnd, endirme, tercume, montaj };
   if (opts.hazirla) return { ok:true, hazir:{...hazir, iz:require("./qaralama.cjs").iz(out)} };
-  return catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat});
+  return catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat,rss});
 }
-async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,state,dir,opts,canli,hesabat}) {
+async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,state,dir,opts,canli,hesabat,rss}) {
   const title = sec.title, saat = saatOf(opts, now), gec = () => Math.max(0, saat() - ilk);
+  // Montajda dəqiqləşən başlığı və bu arada gələn xəbərləri də tutuşdur.
+  // Vaxt yalnız əvvələ çəkilə bilər. Şəxsi əmr və hava ayrıca işləyir.
+  if (rss?.length && Q.azSayilir(sec) && !Q.havadir(sec)) {
+    const evvel = Q.ilkVaxt(sec,now,ilk,rss);
+    if (evvel < ilk) {
+      sec._derc = ilk = evvel;
+      if (!Q.tezePenceresinde(gec())) {
+        if (canli) (state.baxildi ||= {})[sec.id] = saat()+300000;
+        return {ok:false,sebeb:"son başlığa görə ilk dərc 4 dəqiqədən köhnədir"};
+      }
+    }
+  }
   if (canli) {
     if (sec._berpa && !Q.berpa(sec,env,false,now)) return {ok:false,sebeb:"təkrar əmri təsdiqlənmədi"};
     if (env.GITHUB_ACTIONS === "true" && !Son.temiz(sec,out)) return {ok:false,sebeb:"yoxlamadan sonra montaj dəyişib"};
@@ -547,7 +562,9 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   hesabat.gecikmeMs = gec();
   hesabat.teze = Q.xeberdir(sec) && Q.tezePenceresinde(hesabat.gecikmeMs);
   const askar = Math.max(0, tEnd - ilk);
-  const merhele = () => `aşkar ${Math.round(askar / 1000)} s, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
+  const tgVaxt = sec.nov==="tg" && !sec.sahib && sec._tgOxundu>=ilk && sec._tgOxundu<=tEnd ?
+    ` (ilk oxunuş ${Math.round((sec._tgOxundu-ilk)/1000)} s, növbə ${Math.round((tEnd-sec._tgOxundu)/1000)} s)` : "";
+  const merhele = () => `aşkar ${Math.round(askar / 1000)} s${tgVaxt}, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
   if (canli && Q.azSayilir(sec) && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 4 dəqiqə həddi` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];

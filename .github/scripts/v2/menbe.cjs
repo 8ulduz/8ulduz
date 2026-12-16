@@ -288,7 +288,7 @@ function tgAday(p, m) {
   if (!p?.video || !urlOlur(p.video)) return null;
   return { id: `tg-${p.post}`, nov: "tg", m: "xeber", sahib: false, title: String(p.text || "").split("\n")[0].slice(0, 300), text: String(p.text || "").slice(0, 600),
     url: p.video, link: p.link, sourceUrl: p.link, publishedAt: p.at ? new Date(p.at).toISOString() : "", hesab: m.kanal, kanal: m.kanal,
-    source: m.ad || m.kanal, sayt: m.sayt || "" };
+    source: m.ad || m.kanal, sayt: m.sayt || "", ...(p.oxundu ? {_tgOxundu:p.oxundu} : {}) };
 }
 function igAday(x, m, nov) {
   const url = String(x?.media_url || "");
@@ -526,13 +526,17 @@ async function tgOxu(m, f, signal, log) {
   if (m.aktiv === false) return [];
   const html = await r.text();
   if (signal.aborted) return null;
-  const info = require("../video-kanal.cjs").tgKanal(String(html).slice(0, 500000));
+  // Ən yeni postlar səhifənin sonundadır. Yarımçıq və ya giriş
+  // səhifəsini uğurlu oxunuş kimi sayma.
+  if (Buffer.byteLength(html) > 3e6) return null;
+  const info = require("../video-kanal.cjs").tgKanal(html);
   const ad = m.kanal.toLowerCase();
   if ((m.basliq && (!info.kanal || info.ad!==m.basliq)) || (info.kanal && info.kanal.toLowerCase() !== ad)) {
     log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`);
     return [];
   }
-  return info.postlar.filter(p => String(p.kanal || "").toLowerCase() === ad);
+  const posts = info.postlar.filter(p => p.kanal.toLowerCase() === ad && p.at);
+  return posts;
 }
 // Yalnız açıq kanalın xam postlarını saxla. Əmr, seçim, hadisə və
 // dərc vaxtı hər dövrədə yenidən yoxlanır. Montajın növbəsini gözləmirik.
@@ -572,12 +576,15 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
           limit.unref?.();
           try {
             const posts = await tgOxu(m,f,stop,log);
-            if (!posts || stop.aborted || !kanallar.has(ad)) continue;
+            if (stop.aborted || !kanallar.has(ad)) continue;
+            if (!posts) { kes.delete(ad); continue; }
             const evvel=kes.get(ad)||[];
+            const indiMs=indi();
+            for (const p of posts) if (p.video)
+              p.oxundu = evvel.find(v=>v.post===p.post && v.video)?.oxundu || indiMs;
             yeni.set(ad,posts);
             // Yeni xəbər uzaq kanalın cavabını gözləmədən seçilə bilər.
             kes.set(ad,posts);
-            const indiMs=indi();
             if (!teze && posts.some(p=>Q.tezePenceresinde(indiMs-p.at) && tgAday(p,m) &&
                 !evvel.some(v=>v.post===p.post && v.video))) {
               teze=true;
@@ -590,8 +597,8 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       if (dayandi) return;
       const now = indi();
       kes = yeni;
-      const eksik=list.filter(([ad])=>!yeni.has(ad)).map(([ad])=>ad);
-      log(`v2 fetch: TG axtarışı ${ara}, cavab ${yeni.size}/${kanallar.size}, müddət ${now-bas} ms, yeni video ${teze ? "var" : "yoxdur"}${eksik.length?", əskik "+eksik.join(","):""}`);
+      const eksik=list.filter(([ad])=>!yeni.get(ad)?.length).map(([ad])=>ad);
+      log(`v2 fetch: TG axtarışı ${ara}, cavab ${list.length-eksik.length}/${list.length}, müddət ${now-bas} ms, yeni video ${teze ? "var" : "yoxdur"}${eksik.length?", əskik "+eksik.join(","):""}`);
     } finally {
       clearTimeout(son);
       gedir = null;
@@ -620,12 +627,12 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
     yerli?.dayan();
     kes.clear();
   }
-  return { oxu, dayan, yerli, reportaj };
+  return { oxu, dayan, yerli, reportaj, son:()=>kes };
 }
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, havaYoxla = () => false } = {}) {
+  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, saat, havaYoxla = () => false } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));
@@ -701,6 +708,25 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   const igKanallar = instagramKanallar(root).sort(aktivIlk).slice(0, igSay);
   const xHesablar = xIstiler(root);
   say.tgKanal = tgKanallar.length; say.igHesab = igKanallar.length; say.xHesab = xHesablar.length;
+  let tgKes;
+  const tgElave = (m, posts) => {
+    if (!posts?.length || m.aktiv === false) return;
+    say.tgCavab = (say.tgCavab || 0) + 1;
+    for (const p of posts) {
+      if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
+      const a = tgAday(p,m);
+      if (!a) continue;
+      const eyni = out.find(x=>x.id===a.id);
+      if (eyni) {
+        if (!eyni.sahib) {
+          if (p.at < Date.parse(eyni.publishedAt)) eyni.publishedAt=a.publishedAt;
+          if (p.oxundu) eyni._tgOxundu=p.oxundu;
+        }
+        continue;
+      }
+      out.push({ ...a, az: true }); say.tg++;
+    }
+  };
   if (qaldi() > 200 && !signal.aborted) {
     if (env.GITHUB_ACTIONS === "true" && env.QAYNAR_CANLI !== "0") {
       const canli = canliRss(f, now, qisa()).then(articles => {
@@ -748,20 +774,10 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       if (acar && acar !== sonSahib) sahibTimer = setTimeout(() => ac.abort(), 1000);
       sonSahib = acar;
     })());
-    const tgElave = (m, posts) => {
-      if (!posts || signal.aborted || m.aktiv === false) return;
-      say.tgCavab = (say.tgCavab || 0) + 1;
-      for (const p of posts) {
-        if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
-        // Namizədin bütün sahələri hər oxunuşda yenidən yaradılır.
-        const a = tgAday(p, m);
-        if (a && !out.some(x => x.id === a.id)) { out.push({ ...a, az: true }); say.tg++; }
-      }
-    };
-    if (tgLent) {
-      const kes = tgLent.oxu(tgKanallar);
-      for (const m of tgKanallar) tgElave(m,kes.get(m.kanal.toLowerCase()));
-    } else for (const m of tgKanallar) isler.push(tgOxu(m,f,qisa(),log).then(posts => tgElave(m,posts)));
+    if (tgLent) tgKes = tgLent.oxu(tgKanallar);
+    else for (const m of tgKanallar) isler.push(tgOxu(m,f,qisa(),log).then(posts => {
+      if (!signal.aborted) tgElave(m,posts);
+    }));
     isler.push((async () => {
       if (!igKanallar.length) return;
       const VK = require("../video-kanal.cjs");
@@ -816,6 +832,13 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   if (isler.length) await Promise.race([Promise.allSettled(isler), gozle(signal)]);
   clearTimeout(timer);
   clearTimeout(sahibTimer);
+  // Digər sorğular gedərkən gələn son qrup da bu seçimə düşür.
+  // Əlavə şəbəkə sorğusu etmirik, sahib əmri əvvəlki kimi birincidir.
+  if (tgKes) {
+    if (saat) now = saat();
+    const son = tgLent.son?.() || tgKes;
+    for (const m of tgKanallar) tgElave(m,son.get(m.kanal.toLowerCase()));
+  }
   say.rss = rss.filter(a => now - Date.parse(a?.publishedAt || "") < pencerDeq * 60e3 && now >= Date.parse(a?.publishedAt || "")).length;
   if (tgLent?.reportaj) for (const p of xKes.get(f)?.hesab.get(REPORTAJ.toLowerCase())?.posts || []) xElave(p);
   for (const x of reportajlar) {

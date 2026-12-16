@@ -151,3 +151,42 @@ test("YouTube ehtiyatı yalnız texniki xətadan sonra işə düşür, açar adi
   assert.doesNotMatch(log[0],/yt-|fb-|gh-/);
   axin.dayan();
 });
+
+test("Əvvəlki dövrənin saatı yeni cavabı silmir, gələcək və vaxtı keçən xəbər seçilmir",async t=>{
+  const tv={kanallar:()=>[{}],oxu:async(m,{hal})=>{hal("ok");return [row];}};
+  const axin=A.izle({tv,yt:bos,fb:bos,indi:()=>now});
+  t.after(()=>axin.dayan());
+  await axin.yenile();
+  const oxu=ms=>axin.oxu(now+ms,[]).meqaleler;
+  assert.deepEqual(oxu(-21000),[]);
+  assert.deepEqual(oxu(0),[row]);
+  assert.deepEqual(oxu(220001),[]);
+  assert.deepEqual(oxu(0),[]);
+});
+
+test("Montajın dəqiqləşdirdiyi başlıq əvvəlki xəbərə uyğun gələndə rezerv açılmır",async t=>{
+  const fs=require("node:fs"), path=require("node:path");
+  const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"8u-ilk-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const out=path.join(dir,"video.mp4");
+  fs.writeFileSync(out,"montaj");
+  const state=require("../.github/scripts/v2/hal.cjs").bos();
+  const ilk=now-90000;
+  const evvel={title:"Ramanada “Mercedes”lər toqquşdu",publishedAt:iso(now-2400000)};
+  const x={...row,nov:"rss",m:"xeber",_az:true,title:"Yeni Ramanada ağır qəza – Video",publishedAt:iso(ilk)};
+  assert.equal(Q.ilkVaxt(x,now,ilk,[evvel]),ilk);
+  const hazir={sec:{...x,title:"Yeni Ramanada iki Mercedes markalı avtomobil toqquşub"},
+    ilk,out,iz:require("../.github/scripts/v2/qaralama.cjs").iz(out),tEnd:now-30000};
+  t.mock.method(require("../.github/scripts/v2/montaj.cjs"),"hazirla",()=>hazir);
+  let rezerv=0;
+  const log=[];
+  const r=await require("../.github/scripts/v2/boru.cjs").boru({dir,state,now,log:s=>log.push(s),
+    env:{VIDEO_V2_CANLI:"1",VIDEO_V2_MONTAJ:"1",VIDEO_SAHIB_BASLA:"2026-12-01T00:00:00Z"},
+    topla:async()=>({namized:[],rss:[evvel]}),siyaset:()=>"",fetch:async()=>{throw Error("şəbəkə bağlıdır");},
+    eman:{blokSebebi:()=>"",istisnaVar:()=>false},tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""},
+    rezerv:async()=>{rezerv++;return {ok:false};}});
+  assert.equal(rezerv,0);
+  assert.deepEqual(r.post,[]);
+  assert.ok(state.baxildi[x.id]>now);
+  assert.ok(log.some(s=>s.includes("son başlığa görə ilk dərc")),log.join("\n"));
+});

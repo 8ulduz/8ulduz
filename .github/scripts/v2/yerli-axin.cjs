@@ -27,11 +27,14 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   let ytHal="—";
   let kanal=0,sehife=0,metaVaxt=0,metaHal="",gedir,dayandi=false;
   function temiz(now) {
-    for (const m of Object.values(kes)) for (const [id,x] of m) if (!teze(x,now)) m.delete(id);
+    // Əvvəl başlamış seçim daha yeni sorğunun cavabını silməsin.
+    for (const m of Object.values(kes)) for (const [id,x] of m)
+      if (Date.parse(x.publishedAt)<=now && !teze(x,now)) m.delete(id);
   }
   function oxu(now,rss) {
     temiz(now);
-    const b=[...kes.fb.values()], y=[...kes.yt.values()], a=[...kes.tv.values()];
+    const gorunen = m => [...m.values()].filter(x=>teze(x,now));
+    const b=gorunen(kes.fb), y=gorunen(kes.yt), a=gorunen(kes.tv);
     // İlkin vaxt həm cari lentlə, həm də həmin redaksiyanın
     // saytındakı elanla tutuşdurulur. Pleyer fayl kimi ötürülmür.
     const lent=[...a,...rss];
@@ -108,7 +111,8 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       }));
       if (dayandi) return;
       if (ehtiyat && alinmadi.length && !ac.signal.aborted) {
-        for (const [ad,t] of tezeMenbe) if (!Q.tezePenceresinde(now-t)) tezeMenbe.delete(ad);
+        const cari=indi();
+        for (const [ad,t] of tezeMenbe) if (!Q.tezePenceresinde(cari-t)) tezeMenbe.delete(ad);
         const items=await ehtiyat(alinmadi,{now,signal:ac.signal,teze:tezeMenbe,
           hal:(k,m)=>{ytHal=k+(m?" #"+(kanallar.indexOf(m)+1):"");}});
         if (dayandi) return;
