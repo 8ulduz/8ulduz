@@ -73,6 +73,16 @@ test("Sayt və Telegram siqnalları sıranı dəyişir, yalnız təsdiqlənmiş 
     assert.equal(q.oxu().out[0].url,media(now).media_url);
   }
 });
+test("Ayrıca video siqnalına ilk yer verilir, hazır Telegram faylı və yoxlanmış siqnal təkrar önə keçmir",async t=>{
+  const article={lang:"az",sourceUrl:"https://apa.az/xeber",title:media(now).caption,publishedAt:media(now).timestamp};
+  const extra={tgKanallar:[{ad:"ad1",kanal:"APA"}],tg:()=>new Map([["apa",[{at:now,text:article.title,video:"ok.mp4"}]]]),
+    rss:[{...article,source:"ad2"}],yerli:{oxu:()=>({meqaleler:[{...article,source:"ad4",video:true,title:"Tədbirdən görüntülər"}]})}};
+  const q=qur(t,{say:5,extra});
+  q.oxu();await bitir();
+  for (const dt of [60000,90000,120000,150000,210000]) await q.addim(dt);
+  assert.deepEqual(q.calls.slice(5,8).map(x=>x.ad),["hesab4","hesab2","hesab0"]);
+  assert.equal(q.calls.slice(5).filter(x=>x.ad==="hesab4").length,1);
+});
 test("İcazə və hədd xətaları növbəni saxlayır, gizli cavab mətni jurnala getmir",async t=>{
   for(const al of [
     ()=>new Response("",{status:429,headers:{"retry-after":"1800"}}),

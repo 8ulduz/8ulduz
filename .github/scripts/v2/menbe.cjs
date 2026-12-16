@@ -117,7 +117,8 @@ async function saytFayli(x,f,signal,now,kanallar,isare) {
   const VM = require("../video-menbe.cjs");
   const sehife = u=>saytSehife(u,f,signal);
   const tam = await sehife(x.sourceUrl);
-  if (x.source==="Baku TV") return require("./baku-tv.cjs").oxu(tam,x,{now,sehife});
+  if (x.source==="Baku TV" || (x.source==="Baku.ws" && tam.includes("player-area-")))
+    return require("./baku-tv.cjs").oxu(tam,x,{now,sehife});
   const esas=VM.meqale(tam);
   const govde=esas.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1];
   // Başlıqda VİDEO yoxdursa səhifənin menyusu, başqa xəbər və

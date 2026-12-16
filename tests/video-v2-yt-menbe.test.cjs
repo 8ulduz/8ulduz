@@ -201,6 +201,23 @@ test("İctimai YouTube səhifəsindən təsdiqlənən kanal nömrəsi texniki x�
   assert.equal(calls.length,n);
 });
 
+test("404-dən sonra eyni kanalın yükləmələr siyahısı yoxlanır, yad kanal keçmir",async()=>{
+  const pid="UU"+id.slice(2);
+  for (const [head,len] of [["<yt:playlistId>"+pid+"</yt:playlistId>",1],
+    ["<id>yt:playlist:"+pid+"</id>",1],["<yt:playlistId>"+pid+"x</yt:playlistId>",0],
+    ["<yt:channelId>yad</yt:channelId><yt:playlistId>"+pid+"</yt:playlistId>",0]]) {
+    const urls=[];
+    const f=async u=>{
+      urls.push(u);
+      if (urls.length===1) return new Response("",{status:404});
+      return new Response("<feed>"+head+entry()+entry({ch:"yad",vid:"Zbcd_eF-g12"})+"</feed>");
+    };
+    assert.deepEqual(await Y.oxu(report,{now,f}),[]);
+    assert.equal((await Y.oxu(report,{now:now+30000,f})).length,len);
+    assert.equal(urls.length,2);
+    assert.equal(new URL(urls[1]).searchParams.get("playlist_id"),pid);
+  }
+});
 test("503-dən sonra növbəti dövrə həmin kanalın yükləmələrini soruşur, sorğu sayı artmır",async()=>{
   const urls=[];
   const f=async u=>{

@@ -97,7 +97,10 @@ function deqiqBasliq(a,b) {
 }
 // Ümumi sözlər üst-üstə düşsə də başqa şəhər və ya marşrut nömrəsi ayrı xəbərdir.
 // Yer adını şəkilçisiz müqayisə edirik. Tərəflərin birində yer yoxdursa fərq sübut olunmur.
-const seher = new RegExp("(" + yerAdi.source + ")(?:da|də|dan|dən|dakı|dəki|ya|yə|a|ə|n?[ıiuü]n)?(?!\\p{L})", "gu");
+// Naxçıvan rayonları həm seçimin, həm də hadisə müqayisəsinin bir hissəsidir.
+// Babək şəxs adı da ola bilər. İranın Culfasını yerli xəbər sayma.
+const naxcivan = /(?<!\p{L})(?:şahbuz|şərur|ordubad|sədərək|kəngərli|babək(?=də|dən|\s+(?:rayon|şəhər|prospekt))|(?<!iran(?:ın)?[\s-]+)culfa)/u;
+const seher = new RegExp("(" + yerAdi.source + "|" + naxcivan.source + ")(?:da|də|dan|dən|dakı|dəki|ya|yə|a|ə|n?[ıiuü]n)?(?!\\p{L})", "gu");
 const yerler = t => Array.from(t.matchAll(seher), m => m[1] === "baku" ? "bakı" : m[1])
   .filter(w => w !== "azərbaycan" && w !== "azerbaycan");
 const reqemler = t => (t.match(/\d+/g) || []).join(" ");

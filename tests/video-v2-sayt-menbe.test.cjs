@@ -137,6 +137,21 @@ function bakuSehife(t=iso(-72000),fields={}) {
 const oxuAz={...baku,source:"Oxu.az",sourceUrl:"https://oxu.az/hadise/bakida-mubahise",video:false};
 const btv='<article class="post-detail-content"><meta itemprop="embedUrl" content="'+embed+'"></article>';
 const ilk={env:{...env,VIDEO_YERLI_AXIN:"1"}};
+test("Baku.ws kartı, video metadatası və Baku TV pleyeri eyni xəbəri və ilk vaxtı təsdiqləyir",async()=>{
+  const x={...baku,source:"Baku.ws",sourceUrl:"https://baku.ws/social/bakida-mubahise"};
+  const ws='<meta property="article:published_time" content="'+iso(-60000)+'"/><h1>'+x.title+
+    '</h1><div class="post-detail-content resize-area"><div id="player-area-'+videoId+'"></div>'+
+    '<script type="application/ld+json">'+JSON.stringify({"@type":"VideoObject",name:x.title,uploadDate:iso(-75000),embedUrl:embed})+'</script></div>';
+  const run=async (page,at)=> (await hazirla([x],u=>u===x.sourceUrl?page:bakuSehife(at),ilk).run()).namized;
+  const [a]=await run(ws);
+  assert.equal(a.url,fayl);
+  assert.equal(a.sourceUrl,baku.sourceUrl);
+  assert.equal(a.publishedAt,iso(-75000));
+  for (const page of [ws.replace(videoId,"123"),ws.replace(iso(-75000),iso(-241000)),
+    ws.replace(iso(-60000),iso(-241000)),ws.replace(embed,embed+"1"),ws.replace(x.title,news.title)])
+    assert.deepEqual(await run(page),[]);
+  assert.deepEqual(await run(ws,iso(-241000)),[]);
+});
 test("Baku TV öz pleyerindən əsas faylı bir sorğuda verir, sonrakı xəbər saatı yeniləmir",async()=>{
   const a=hazirla([baku],()=>bakuSehife());
   const [x]=(await a.run()).namized;

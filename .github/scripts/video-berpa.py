@@ -32,6 +32,7 @@ class Restore:
     def __init__(self,w,h,opt):
         self.w,self.h=w,h
         self.size=min(w,h)
+        self.fps=opt.get('fps',FPS)
         self.until=opt.get('ortukSon') or math.inf
         self.protect=np.zeros((h,w),np.uint8)
         for box in opt['yazilar']:
@@ -60,7 +61,7 @@ class Restore:
                                cv.bitwise_not(cv.dilate(protected,None,iterations=4))))
 
     def entry(self,im,i):
-        return im,self.active if i/FPS < self.until else self.clear
+        return im,self.active if i/self.fps < self.until else self.clear
 
     def fix(self,cur,refs):
         im,mask=cur
@@ -141,20 +142,27 @@ class Restore:
         return result
 
 
-def main(file,out,config):
+def main(file,out,config,montage=()):
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',file]))['streams'][0]
     w,h=meta['width'],meta['height']
     if any(int(e.get('rotation',0))%180 for e in meta.get('side_data_list',[])):
         w,h=h,w
     if min(w,h)<16 or w*h>4096*2160:
         raise ValueError('size')
+    fps=config.get('fps',FPS)
+    if montage and (fps not in (25,30) or (w,h)!=(config['width'],config['height']) or
+                    montage[-1]!=out or 'pipe:0' not in montage or '[branded]' not in montage):
+        raise ValueError('montage')
     restore=Restore(w,h,config)
     ff=['ffmpeg','-nostdin','-loglevel','error','-threads','2','-filter_threads','1']
     trim=['-t',str(config['trim'])] if (config.get('trim') or 0)>0 else []
-    dec=subprocess.Popen(ff+['-i',file,*trim,'-an','-vf','fps=30:eof_action=pass','-pix_fmt','bgr24','-c:v','rawvideo','-threads','1','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
-    enc=subprocess.Popen(ff+['-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r',str(FPS),'-i','pipe:0','-i',file,
+    dec=subprocess.Popen(ff+['-i',file,*trim,'-an','-vf',f'fps={fps}:eof_action=pass','-pix_fmt','bgr24','-c:v','rawvideo','-threads','1','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
+    # The fresh-news path sends restored frames straight to the branded
+    # encoder. Other callers still request a standalone intermediate file.
+    command=['ffmpeg',*montage] if montage else ff+['-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r',str(FPS),'-i','pipe:0','-i',file,
         '-map','0:v:0','-map','1:a:0?',*trim,'-c:v','libx264','-threads','2','-preset','ultrafast','-crf','13','-pix_fmt','yuv420p',
-        '-c:a','copy','-map_metadata','-1','-y',out],stdin=subprocess.PIPE)
+        '-c:a','copy','-map_metadata','-1','-y',out]
+    enc=subprocess.Popen(command,stdin=subprocess.PIPE)
     # Limit retained originals, even for portrait 4K footage.
     step=max(1,min(10,200000000//(w*h*24)))
     future=deque()
@@ -194,4 +202,4 @@ def main(file,out,config):
 
 
 if __name__=='__main__':
-    main(sys.argv[1],sys.argv[2],json.load(sys.stdin))
+    main(sys.argv[1],sys.argv[2],json.load(sys.stdin),sys.argv[3:])

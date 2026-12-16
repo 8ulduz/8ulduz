@@ -53,25 +53,35 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
 
   function novbe(now) {
     const {rss=[],tg,tgKanallar=[],yerli,havaYoxla=()=>false}=axin;
-    const yeni=new Set();
-    const uygun=(t,x)=>t<=now && Q.montajQal(now-t)>0 && Q.azHadise(x)===true && !havaYoxla(x);
+    // Video bölməsinin siqnalı adi xəbərdən əvvəl gəlir. Bir siqnal
+    // üzrə uğurlu yoxlamadan sonra eyni hesab büdcəni yenidən tutmur.
+    const yeni=new Map(), video=new Map();
+    const qeyd=(ad,t,x,isare=false)=>{
+      if (!(t<=now && Q.montajQal(now-t)>0) || havaYoxla(x) || Q.proqnoz(x)) return;
+      const az=Q.azHadise(x);
+      if (az===false || (!isare && az!==true)) return;
+      const set=isare ? video : yeni;
+      // Dəqiqə ilə göstərilən tarix oxunuşdan 59 saniyə geridə qala bilər.
+      const son=t+(x.nov==="rss" && t%60000===0 ? 59999 : 0);
+      set.set(ad,Math.max(set.get(ad)||0,son));
+    };
     const lent=typeof tg==="function" ? tg() : tg;
-    for (const m of tgKanallar) if (m.ad && m.aktiv!==false &&
-        lent?.get(m.kanal.toLowerCase())?.some(p=>uygun(p.at,{title:p.text,nov:"tg",m:"xeber"}))) yeni.add(m.ad);
+    for (const m of tgKanallar) if (m.ad && m.aktiv!==false)
+      for (const p of lent?.get(m.kanal.toLowerCase()) || [])
+        if (!p.video) qeyd(m.ad,p.at,{title:p.text,nov:"tg",m:"xeber"});
     for (const x of [...rss,...(yerli?.oxu?.(now,[])?.meqaleler || [])]) {
-      if (x?.lang==="az" && x.category!=="dunya" && x.source &&
-          uygun(Date.parse(x.publishedAt),{...x,nov:"rss",m:"xeber",text:x.summary}) &&
-          yerliSayt(x.source,x.sourceUrl)) yeni.add(x.source);
+      if (x?.lang==="az" && x.category!=="dunya" && x.source && yerliSayt(x.source,x.sourceUrl))
+        qeyd(x.source,Date.parse(x.publishedAt),{...x,nov:"rss",m:"xeber",text:x.summary},x.video===true);
     }
     // Hər üçüncü yer ən çox gözləyən hesabındır. Fayl verməyən hesab
     // növbədən çıxmır. Mənbə siqnalı videoya yerli status vermir.
-    const aktiv=m=>yeni.has(m.ad) || kes(m)?.media?.some(x=>
-      x.media_url && uygun(Date.parse(x.timestamp),igAday(x,m,"ig")));
+    const aktiv=set=>m=>set.has(m.ad) && (kes(m)?.alindi ?? -1)<=set.get(m.ad);
     const qalan=list.filter(m=>!(kes(m)?.sonra>now))
       .sort((a,b)=>(kes(a)?.sorgu ?? -1)-(kes(b)?.sorgu ?? -1));
     const sira=[], say=Math.min(Math.floor(kredit+1e-9),limit-vaxt.length);
     while (qalan.length && sira.length<say) {
-      const i=ireli<2 ? qalan.findIndex(aktiv) : 0;
+      let i=ireli<2 ? qalan.findIndex(aktiv(video)) : 0;
+      if (i<0) i=qalan.findIndex(aktiv(yeni));
       ireli=i>0?ireli+1:0;
       sira.push(qalan.splice(Math.max(0,i),1)[0]);
     }

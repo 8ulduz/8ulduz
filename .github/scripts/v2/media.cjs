@@ -6,7 +6,7 @@ const { urlOlur } = require("./menbe.cjs");
 const Tel = require("../video-telefon.cjs");
 const MAX_BAYT = 40_000_000;
 function probe(file, run = spawnSync) {
-  const r = run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height:stream_side_data=rotation:stream_tags=rotate", "-of", "json", file], { encoding: "utf8", timeout: 15000 });
+  const r = run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height,avg_frame_rate:stream_side_data=rotation:stream_tags=rotate", "-of", "json", file], { encoding: "utf8", timeout: 15000 });
   if (r.status !== 0) return null;
   let j = {};
   try { j = JSON.parse(r.stdout || "{}"); } catch { return null; }
@@ -14,7 +14,9 @@ function probe(file, run = spawnSync) {
   // Kadr çıxaranda və montajda FFmpeg telefonun döndürmə işarəsini tətbiq edir.
   const bucaq = Number(v?.side_data_list?.find(o => o.rotation != null)?.rotation ?? v?.tags?.rotate);
   const donub = Math.abs(bucaq % 180) === 90;
+  const [n,d] = String(v?.avg_frame_rate).split("/").map(Number);
   return { duration: Number(j.format?.duration) || 0, audio: (j.streams || []).some(s => s.codec_type === "audio"),
+    ...(n/d >= 23.95 && n/d <= 25.01 ? {fps:25} : {}),
     width: Number(donub ? v.height : v?.width) || 0, height: Number(donub ? v.width : v?.height) || 0 };
 }
 function hash(file) {
@@ -314,7 +316,8 @@ function render(o, run = spawnSync) {
       !Number.isFinite(olcu.duration) || olcu.duration<=0) return xeta;
   const {width,height} = olcu;
   const duration = o.trim > 0 ? Math.min(olcu.duration, Number(o.trim)) : olcu.duration;
-  if ([o.ortuk,o.danisiq,o.yazilar].some(a=>a!=null && (!Array.isArray(a) || qutular(a).length !== a.length)))
+  if ([o.ortuk,o.danisiq,o.yazilar].some(a=>a!=null && (!Array.isArray(a) || qutular(a).length !== a.length)) ||
+      o.ortuk?.some(b=>b[2]*b[3]>.5))
     return { ok:false, sebeb:"mənbə örtüyünün ölçüsü məlum deyil" };
   o = { ...o, yazilar:qorunan(o.yazilar,o.danisiq), danisiq:[] };
   const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, width, height });
@@ -331,6 +334,12 @@ function render(o, run = spawnSync) {
     return son && son.dev===ilk.dev && son.ino===ilk.ino && son.size===ilk.size && son.ctimeMs===ilk.ctimeMs;
   };
   if (!eyni()) return xeta;
+  // Təzə xəbərdə bərpa edilmiş kadrı birbaşa son montaja ötür.
+  // Aralıq H.264 faylı yazılmır, səs birbaşa orijinaldan gəlir.
+  if (o.teze) {
+    const netice = yig({...o,width,height,duration,fps:olcu.fps || 30},alt,run);
+    return eyni() ? netice : xeta;
+  }
   const b = require("../video-berpa.cjs").berpa({...o,dir:path.dirname(o.out)},run);
   if (!b.ok) return b;
   try {
@@ -351,13 +360,27 @@ function yig(o,alt,run) {
   const fonts = alt.fonts ? ":fontsdir=" + filterYol(alt.fonts) : "";
   // 30 kadr/s həddini böyütmə və yazılardan əvvəl tətbiq et. Tam kadrı hər dəfə
   // RGB-yə və geri çevirmək əvəzinə yalnız loqonu alfa kanallı YUV-a çevir.
-  const graph = chain.replace(/^\[0:v\]/, "[0:v]fps=30:eof_action=pass,") +
+  const axin = o.teze && o.ortuk?.length;
+  const fps = o.teze && o.fps===25 ? 25 : 30;
+  args[args.indexOf("-r")+1] = String(fps);
+  const giris = axin ? "[2:v]format=yuv420p," : "[0:v]fps="+fps+":eof_action=pass,";
+  const graph = chain.replace(/^\[0:v\]/, giris) +
     "setsar=1,ass=" + filterYol(alt.ass) + ":shaping=simple" + fonts + "[t];" +
     "[1:v]scale=-1:" + alt.logoH + ":flags=lanczos,format=yuva420p[lg];" +
     "[t][lg]overlay=" + alt.textX + ":" + alt.logoY + ":format=yuv420:eof_action=repeat:repeatlast=1[branded]";
   args.splice(vi >= 0 ? vi : fi, 2, "-filter_complex", graph);
   args[mi+1] = "[branded]";
-  const r = run("ffmpeg", args, { timeout: 120000, killSignal: "SIGKILL" });
+  let r;
+  if (axin) {
+    // -t çıxış seçimidir, son -i parametrindən sonra qalmalıdır.
+    args.splice(args.indexOf(alt.logo)+1,0,"-f","rawvideo","-pix_fmt","bgr24",
+      "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
+    r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
+      input:JSON.stringify({ortuk:o.ortuk,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height}),
+      encoding:"utf8",timeout:185000,killSignal:"SIGKILL"
+    });
+    if (!/^OK [1-9]\d*/.test(r.stdout || "")) return {ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};
+  } else r = run("ffmpeg", args, { timeout: 120000, killSignal: "SIGKILL" });
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
   if (!hazir) {
     const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);
