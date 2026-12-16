@@ -316,3 +316,19 @@ test("Yeri yalnız kadrda təsdiqlənmiş xəbər nişan qaldıqda başqa redaks
     assert.equal(state.menbeQaliq?.length||0,Number(yerli));
   }
 });
+
+test("Nişanla qorunan yazı kəsişəndə eyni xəbərin fərqli faylı ilk tarixlə seçilir",t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const {state,poll,jobs}=sinaq(t);
+  const bir={...yerli,source:"Oxu.az",url:"https://cdn4.telesco.pe/a",_derc:now-20000};
+  const iki={...yerli,source:"Report",id:"tg-reportnewsaz/16",url:"https://cdn4.telesco.pe/b",
+    publishedAt:new Date(now-10000).toISOString()};
+  poll([bir]);
+  jobs[0].mesaj({addim:"yoxlama"});
+  jobs[0].mesaj({sebeb:"mənbə örtüyü qorunan yazı ilə kəsişir",menbeHash:"a".repeat(64)});
+  poll([],40000);
+  const alt=M.secSira([bir,iki],now+40000,4,state.menbeQaliq);
+  assert.deepEqual(alt.map(x=>x.id),[iki.id]);
+  assert.equal(Date.parse(alt[0].publishedAt),bir._derc);
+  assert.deepEqual(M.secSira([bir,iki],now+220001,4,state.menbeQaliq),[]);
+});

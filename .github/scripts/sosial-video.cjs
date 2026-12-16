@@ -1551,6 +1551,8 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
       // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.
       const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 10);
+      if (env.VIDEO_META_REDAKSIYA==="1" && Number.isSafeInteger(Number(lim?.quota_usage)) && lim?.quota_usage!=null)
+        log(`v2 post: instagram — son 24 saatda API ilə ${Number(lim.quota_usage)}/${kvota}${Number(lim?.config?.quota_total)>0?"":" (ehtiyat hədd)"}`);
       if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };
       // rupload «ProcessingFailedError» (retriable: false). Yükləmə sorğusu faylı alıb emalı ~30 s gözləyir; emal o vaxtda bitməsə 400
       // qaytarır, amma konteyner emalı davam etdirir (IN_PROGRESS). 2026-12-06 ölçüsü (iki günün 43 videosu, koordinator «B»): 30 s-dən

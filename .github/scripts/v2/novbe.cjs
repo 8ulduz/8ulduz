@@ -69,9 +69,9 @@ function qaralamaImza(g, env) {
 }
 // Vaxtı çatmayan hesab uğursuz cəhd deyil. Yalnız həmin hesab üçün
 // cəhdlərarası fasiləni növbənin açıldığı vaxta qədər qısalt.
-function metaVaxti(state, saxla, now, sonra) {
+function metaVaxti(state, saxla, now, sonra, env) {
   for (const n of saxla) if (n==="instagram" || n==="facebook") {
-    const t = R.hesab(state,n,now).novbeti;
+    const t = R.sahibVaxti(state,n,now,env);
     if (t>now) sonra = Math.min(sonra,t);
   }
   return sonra;
@@ -89,7 +89,7 @@ function sahibPaket(state, env, dir, file, x, now, nets, ayrilmis) {
   if (varOlan) return { ...r, gozleyir:true };
   try {
     const paketim = paket(state,env,dir,file,x,0,now,true,true);
-    Object.assign(paketim, g, { tekrar:r.tekrar, sonra:metaVaxti(state,saxla,now,now+60000) });
+    Object.assign(paketim, g, { tekrar:r.tekrar, sonra:metaVaxti(state,saxla,now,now+60000,env) });
     if (r.tekrar.includes("tiktok")) paketim.until = now + QARALAMA_MS;
     paketim.icaze = sahibImza(paketim,env);
     r.gozleyir = true;
@@ -174,7 +174,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         g.uzadildi = true;
         if (g.until - g.t >= 6 * 3600e3) g.until = g.q.t + 6 * 3600e3;
       }
-      const plan = R.plan(state,now,env,{tesdiqli:true});
+      const plan = R.plan(state,now,env,{tesdiqli:true,botTesdiq:true});
       if (ustun || !plan.tesdiqYer) continue;
       // Təsdiqli montaj bir dəfə istifadə olunur. Meta üçün yer tezliklə
       // açılırsa, həmin faylı təkcə YouTube-a vermə. Müddəti ötürmə.
@@ -189,10 +189,10 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       const qalan = g.tekrar.filter(n=>!p?.nets.includes(n));
       if (p && qalan.includes("instagram") && !p.cehdVaxt?.instagram && !igOn.has(g) &&
           env.VIDEO_V2_CANLI==="1" && env.VIDEO_V2_MONTAJ==="1" && env.VIDEO_INSTAGRAM!=="0" && env.INSTAGRAM!=="0") {
-        const h=R.hesab(state,"instagram",now);
-        qabaqcadan=h.fasileSon<=now && h.novbeti-now>=60000 && h.novbeti-now<=900000;
+        const t=R.sahibVaxti(state,"instagram",now,env);
+        qabaqcadan=!(state.fasileSon?.instagram>now) && t-now>=60000 && t-now<=900000;
       }
-      gozle=p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] || R.hesab(state,n,now).yer);
+      gozle=p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] || R.sahibVaxti(state,n,now,env)<=now);
       if (gozle && !qabaqcadan) continue;
     }
     const file = path.join(dir, g.iz + ".mp4");
@@ -295,7 +295,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             g.icaze = sahibImza(g,env);
             g.sonra = now + (g.tekrar.length === 1 && g.tekrar[0] === "tiktok" ?
               60000 : Math.min(300000, 60000 * 2 ** g.cehd));
-            g.sonra = metaVaxti(state,r.saxla,now,g.sonra);
+            g.sonra = metaVaxti(state,r.saxla,now,g.sonra,env);
             if (bos.length) g.sonra = Math.max(g.sonra, (env.GITHUB_ACTIONS==="true" ? Date.now() : now) + 60000);
             if (!g.tekrar.length) await yekun(x,nets);
             return;

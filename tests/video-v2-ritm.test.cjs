@@ -256,7 +256,7 @@ test("demon gün ərzində təsdiq gözləmədən altıncı, yeddinci və sonrak
   await D.birDovr({state,now,env:{HAVA_VIDEO:"1",TIKTOK:"0"},log:()=>{},boruFn:async opts=>{env=opts.env;return {};}});
   for(let i=0;i<11;i++) H.qeydPost(state,{...video("s"+i),sahib:true,nov:"sahib",botTesdiq:i<6},gun+i*16*DEQ,nets);
   for(let i=0;i<12;i++) {
-    const t=now+i*16*DEQ, x={...video(i),publishedAt:new Date(t-DEQ).toISOString()};
+    const t=now+i*20*DEQ, x={...video(i),publishedAt:new Date(t-DEQ).toISOString()};
     const p=R.plan(state,t,env);
     assert.equal(p.xeberYer,true);
     assert.deepEqual(Q.secimHovuzu([x],t,[],state,p).list,[x]);
@@ -264,11 +264,13 @@ test("demon gün ərzində təsdiq gözləmədən altıncı, yeddinci və sonrak
     assert.ok(r.ok,r.sebeb);
     assert.deepEqual(r.yalniz.slice(0,2),nets);
     await H.bitir(state,x,t,r.yalniz,env);
+    if (i>=2) for (const n of nets)
+      assert.equal(R.plan(state,t+20*DEQ-1,env).az.includes(n),false,"dördüncü xəbər son 60 dəqiqəyə düşmür");
   }
-  for (const net of nets) assert.deepEqual(R.hesab(state,net,now+3*SAAT).gunluk,{az:12,diger:0,tesdiq:6,sahib:5});
+  for (const net of nets) assert.deepEqual(R.hesab(state,net,now+4*SAAT).gunluk,{az:12,diger:0,tesdiq:6,sahib:5});
   const t=gun+20*SAAT+30*DEQ;
   for(let i=0;i<3;i++) H.qeydPost(state,video(20+i),t-(15*i+1)*DEQ,nets);
   const x={...video(24),publishedAt:new Date(t-DEQ).toISOString()};
-  assert.equal(R.plan(state,t,env,x).az.includes("instagram"),false,"20:45 hava buraxılışının saatlıq yeri qalır");
+  assert.equal(R.plan(state,t,env,x).az.includes("instagram"),false,"üç xəbərdən sonra növbəti xəbər gözləyir");
   assert.deepEqual(R.plan(state,t+15*DEQ,env,{...x,m:"hava",publishedAt:new Date(t+15*DEQ).toISOString()}).az.slice(0,2),nets);
 });
