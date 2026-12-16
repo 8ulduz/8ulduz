@@ -1,40 +1,40 @@
+v2 fetch: IG sıra kes/481/8/8/0,kes/391/8/0/0,kes/91/8/4/0,kes/511/8/4/4,kes/601/8/3/0,kes/271/8/7/4,kes/121/8/5/5,ok/0/8/5/5,kes/61/8/2/0,kes/902/8/4/4,kes/872/8/0/0,kes/812/8/2/2,kes/782/8/5/2,kes/721/8/8/8,kes/181/8/5/5,kes/571/8/8/6, sorğu 1, saat 48/100
+v2 fetch: sahib növbəsi 52
+v2 fetch: IG sıra ok/484/8/8/0,ok/394/8/1/0,ok/94/8/4/0,ok/514/8/6/4,ok/604/8/3/0,ok/274/8/7/4,ok/124/8/5/5,ok/3/8/6/5,ok/64/8/2/0,ok/904/8/4/4,ok/874/8/0/0,ok/814/8/2/2,ok/784/8/6/2,ok/724/8/8/8,ok/184/8/6/5,ok/574/8/8/6 X sıra 500/2,500/0,404/3,500/0,404/2,404/2,500/0,404/0,500/6,500/1,500/12,500/0,500/6
+v2 fetch: tg 71/71 kanal, video 76, ig 1/16 hesab, video 21, keş 15, ig ünvansız 20, x 34 (isti 13), 4 dəq 3, rss 868, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 6, uyğun 0
+v2 fetch: 83 namizəd (sahib 6, x 34, tg 76, ig 21, rss 868)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-sumqayit24_az/24750 — eyni video
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1174 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1175 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: tg-oxuaze/203685 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 4/6 digər 0/4, instagram son 60 dəq 0/4 (rezerv 1) AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 5/6 digər 0/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-sumqayit24_az/24750 1dəq eyni video | tg-idmanbiz/67294 2dəq keçdi
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 4/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 5/6 digər 0/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24750 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 934 ms — gələn 83, blok 4, köhnə 1, təkrar 3, sahib 0, təcili 1, az 0, dünya 67, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: TG axtarışı 29999 ms, cavab 70/71, müddət 11419 ms, yeni video var, əskik shimalnews
-v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16710 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 16/17, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 6/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 29999 ms, müddət 16710 ms, sayt fasilə 3, YT fasilə 0
+v2 secim: 1120 ms — gələn 83, blok 4, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30758 ms, cavab 71/71, müddət 10391 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 52
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16902 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 16/17, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 9/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30758 ms, müddət 16903 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: facebook — https://www.facebook.com/reel/1917779946302400
-v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/415/8/8/0,ok/325/8/1/0,ok/25/8/4/0,ok/445/8/6/4,ok/535/8/3/0,ok/205/8/7/4,ok/55/8/5/5,ok/295/8/6/5,ok/866/8/2/0,ok/836/8/4/4,ok/806/8/0/0,ok/746/8/2/2,ok/716/8/6/2,ok/655/8/8/8,ok/115/8/6/5,ok/505/8/8/6 X sıra 500/2,500/0,404/3,200/0,404/2,xəta/2,500/0,404/0,500/6,500/1,500/12,500/0,500/6
-v2 fetch: tg 70/71 kanal, video 74, ig 1/16 hesab, video 21, keş 15, ig ünvansız 20, x 34 (isti 13), 4 dəq 3, rss 875, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 6, uyğun 0
-v2 fetch: 83 namizəd (sahib 6, x 34, tg 74, ig 21, rss 875)
+v2 fetch: IG sıra ok/499/8/8/0,ok/409/8/1/0,ok/109/8/4/0,ok/529/8/6/4,ok/619/8/3/0,ok/289/8/7/4,ok/139/8/5/5,ok/18/8/6/5,ok/79/8/2/0,ok/920/8/4/4,ok/890/8/0/0,ok/830/8/2/2,ok/800/8/6/2,ok/739/8/8/8,ok/199/8/6/5,ok/589/8/8/6 X sıra 500/2,500/0,404/3,500/0,404/2,404/2,500/0,404/0,500/6,500/1,500/12,500/0,500/6
+v2 fetch: tg 71/71 kanal, video 76, ig 1/16 hesab, video 21, keş 15, ig ünvansız 20, x 33 (isti 13), 4 dəq 3, rss 869, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 6, uyğun 0
+v2 fetch: 82 namizəd (sahib 6, x 33, tg 76, ig 21, rss 869)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-sumqayit24_az/24750 — eyni video
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1174 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1176 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: tg-oxuaze/203685 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 4/6 digər 0/4, instagram son 60 dəq 0/4 (rezerv 1) AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 5/6 digər 0/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-sumqayit24_az/24750 2dəq eyni video | tg-idmanbiz/67294 2dəq keçdi
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 4/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 5/6 digər 0/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24750 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1896 ms — gələn 83, blok 4, köhnə 1, təkrar 3, sahib 0, təcili 1, az 0, dünya 67, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber cəhd 1
-v2 post: instagram — https://www.instagram.com/reel/DhAlSkWhmF7/
-v2 post: tg-sumqayit24_az/24750 — Sumqayıtda 594 nömrəli avtobusa minə bilməyən sərnişinlərin narazılığı — facebook, instagram, youtube
-v2 merhele: tg-sumqayit24_az/24750 — aşkar 22 s (ilk oxunuş 21 s, növbə 1 s), endirmə 1 s, tərcümə 13 s, montaj 24 s, yükləmə 40 s, cəmi 105 s
-v2 gecikme: tg-sumqayit24_az/24750 — Sumqayıtda 594 nömrəli avtobusa minə bilməyən sərnişinlərin narazılığı — aşkar 22 s (ilk oxunuş 21 s, növbə 1 s), endirmə 1 s, tərcümə 13 s, montaj 24 s, yükləmə 40 s, cəmi 105 s, təzə facebook=https://www.facebook.com/reel/1917779946302400 instagram=https://www.instagram.com/reel/DhAlSkWhmF7/ youtube=https://youtu.be/DNxegColbMY
+v2 secim: 4583 ms — gələn 82, blok 4, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
