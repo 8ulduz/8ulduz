@@ -33,6 +33,18 @@ function fayl(x) {
       /^(?:[a-z0-9-]+\.)*(?:cdninstagram\.com|fbcdn\.net)$/.test(u.hostname);
   } catch { return false; }
 }
+// Albomun üz qabığı şəkil ola bilər. Yalnız həmin rəsmi cavabda
+// tək videosu olan albomdan istifadə et. Dərc tarixi və mətn ana postundur.
+function albom(x) {
+  if (x.media_type!=="CAROUSEL_ALBUM") return x;
+  const {children,...post}=x;
+  const clips=children?.data;
+  if (!Array.isArray(clips) || children.paging?.next || clips.length>20 ||
+      clips.some(a=>!["IMAGE","VIDEO"].includes(a?.media_type))) return post;
+  const v=clips.filter(a=>a.media_type==="VIDEO");
+  if (v.length!==1 || !v[0].id || !fayl(v[0])) return post;
+  return {...post,media_type:"VIDEO",media_url:v[0].media_url};
+}
 function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{},
   igKec, igNomre, igAday, igYenile, yerliSayt, igSus=()=>0, sus=()=>{}}) {
   // IG_OXU_SAAT yalnız Meta-da təsdiqlənmiş, digər oxunuşlar və dərc
@@ -42,6 +54,7 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
   const ver=/^v\d{1,2}\.\d$/.test(env.FB_GRAPH_VERSION) ? env.FB_GRAPH_VERSION : "v27.0";
   let list=[], axin={}, timer, gedir, bitdi=false, bas, son, kredit=0, ireli=0, fasile=0, hal="";
   const vaxt=[];
+  let albomOlur=true;
   const kes=m=>igKec.get(m.hesab);
   const gozle=now=>now < Math.max(fasile,igSus(),metaFasile(f,now));
   const saxla=(t,kod)=>{
@@ -141,7 +154,9 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       async function sor(m) {
         if (bitir.aborted || gozle(indi())) return;
         const evvel=kes(m), start=indi();
-        const fields="business_discovery.username("+m.hesab+"){username,media.limit("+VK.IG_MEDIA+"){"+SAHE+"}}";
+        const genis=albomOlur && evvel?.albom;
+        const sahe=SAHE+(genis?",children.limit(20){id,media_type,media_url}":"");
+        const fields="business_discovery.username("+m.hesab+"){username,media.limit("+VK.IG_MEDIA+"){"+sahe+"}}";
         const url="https://graph.facebook.com/"+ver+"/"+nom.id+"?"+new URLSearchParams({fields});
         const signal=siqnal();
         const k={...evvel,sorgu:start,sonra:now+ARA,hal:"xeta"};
@@ -157,13 +172,16 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
             k.hal="icaze"; saxla(indi()+FASILE,k.hal);
           } else if (!r.ok || r.redirected || j?.error || !Array.isArray(d?.media?.data) ||
               String(d.username).toLowerCase()!==m.hesab.toLowerCase()) {
+            // Dəstəklənməyən sahəni burax, dərhal ikinci sorğu göndərmə.
+            if (genis && kod===100) albomOlur=false;
             k.hal=kod===110?"hesab":"xeta";
             k.sonra=now+(kod===110?FASILE:90000);
           } else {
             // Lisenziyalı səs və ya yükləməyə bağlı Reels üçün Meta
             // media_url verməyə bilər. Başqa yoldan fayl axtarılmır.
-            const media=d.media.data.slice(0,VK.IG_MEDIA).filter(x=>x?.id && !JSON.stringify(x).includes(token))
-              .map(x=>fayl(x)?x:{...x,media_url:""});
+            const rows=d.media.data.slice(0,VK.IG_MEDIA).filter(x=>x?.id && !JSON.stringify(x).includes(token));
+            k.albom=rows.some(x=>x.media_type==="CAROUSEL_ALBUM");
+            const media=rows.map(albom).map(x=>fayl(x)?x:{...x,media_url:""});
             k.media=igYenile(media,evvel?.media);
             k.hal="ok";k.alindi=start;
             igKec.set(m.hesab,k);

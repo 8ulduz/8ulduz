@@ -235,3 +235,32 @@ test("Demonun müstəqil oxunuşu seçim və sahib əmri ilə eyni məlumatı b�
   assert.equal(r.namized[0].url,"https://cdninstagram.com/2.mp4");
   assert.equal(M.igKecPost(instagram[0],"ig-123","Code_1234",vaxt).url,r.namized[0].url);
 });
+
+test("Instagram albomunun tək açıq videosu ana postun tarixi ilə bir dəfə götürülür",async t=>{
+  const row={...media(now-24000),media_type:"CAROUSEL_ALBUM",media_url:"https://cdninstagram.com/poster.jpg"};
+  const v=media(now,"124"),foto={id:"125",media_type:"IMAGE"};
+  for(const [list,ok] of [[[foto,v],true],[[v,v],false],[[foto],false],[[{...v,media_url:"https://evil.test/a.mp4"}],false]]){
+    const q=qur(t,{say:1,env:{IG_OXU_SAAT:"120"},al:(ad,ms,n)=>cavab(ad,[n===1?row:{...row,children:{data:list}}])});
+    q.oxu();await bitir();
+    assert.equal(q.oxu().out.length,0);
+    await q.addim(30000);
+    assert.equal(q.calls.length,2);
+    assert.match(new URL(q.calls[1].url).searchParams.get("fields"),/children.limit/);
+    const a=q.oxu().out;
+    assert.equal(a.length,ok?1:0);
+    if (ok) {
+      assert.equal(a[0].url,v.media_url);
+      assert.equal(a[0].id,"ig-"+row.id);
+      assert.equal(a[0].publishedAt,row.timestamp);
+    }
+  }
+});
+test("Albom sahəsi dəstəklənmirsə sonrakı oxunuş adi olur, əlavə sorğu getmir",async t=>{
+  const q=qur(t,{say:1,env:{IG_OXU_SAAT:"120"},al:(ad,ms,n)=>n===2?Response.json({error:{code:100}},{status:400}):
+    cavab(ad,[{...media(now),media_type:"CAROUSEL_ALBUM"}])});
+  q.oxu();await bitir();await q.addim(30000);
+  assert.equal(q.calls.length,2);
+  await q.addim(120000);
+  assert.equal(q.calls.length,3);
+  assert.doesNotMatch(new URL(q.calls[2].url).searchParams.get("fields"),/children/);
+});

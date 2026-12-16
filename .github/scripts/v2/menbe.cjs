@@ -3,6 +3,7 @@
 const fs = require("fs"), path = require("path");
 const { gizle } = require("./log.cjs");
 const Q = require("./qayda.cjs");
+const Meqale = require("./meqale-video.cjs");
 const Y = require("../sahib-yeniden.cjs");
 const HOST_RE = /^(?:video\.twimg\.com|(?:[a-z0-9-]+\.)*(?:telesco\.pe|cdn-telegram\.org|telegram-cdn\.org|cdninstagram\.com|fbcdn\.net))$/i;
 function urlOlur(u,x) {
@@ -83,6 +84,7 @@ function saytTesdiqli(x) {
       !yerliSayt(x.source,x.sourceUrl)) return false;
   try {
     const u = new URL(x.url), VM = require("../video-menbe.cjs");
+    if (x.pleyer && Meqale.milli(x) && Meqale.variant(x.url,x.pleyer)) return true;
     if (u.protocol !== "https:" || u.port || u.username || u.password || u.hash ||
         !/\.(?:mp4|m4v|mov|webm)$/i.test(u.pathname) || VM.YAD.test(x.url) || VM.REKLAM.test(x.url)) return false;
     if (x.pleyer) {
@@ -141,10 +143,18 @@ function apaVideo(html,x,now) {
   if (url && saytTesdiqli({...x,url}))
     return {url,publishedAt:new Date(Math.min(at,Date.parse(x.publishedAt))).toISOString()};
 }
-async function saytFayli(x,f,signal,now,kanallar,isare) {
+async function saytFayli(x,f,signal,now,kanallar,isare,tgIz) {
   const VM = require("../video-menbe.cjs");
   const sehife = u=>saytSehife(u,f,signal);
   const tam = await sehife(x.sourceUrl);
+  let info;
+  if (tgIz) {
+    info=Meqale.meqale(tam,x,now);
+    if (!info) return;
+    x={...x,...info};
+  }
+  if (Meqale.milli(x) && tam.includes("newstube.az/embed/"))
+    return Meqale.newsTube(tam,x,now,sehife);
   if (x.source==="Baku TV" || (x.source==="Baku.ws" && tam.includes("player-area-")))
     return require("./baku-tv.cjs").oxu(tam,x,{now,sehife});
   const esas=VM.meqale(tam);
@@ -152,7 +162,7 @@ async function saytFayli(x,f,signal,now,kanallar,isare) {
   // Başlıqda VİDEO yoxdursa səhifənin menyusu, başqa xəbər və
   // alt hissəsi heç vaxt mənbə sayılmır.
   if (!isare && !govde) return;
-  const html = x.source==="Oxu.az" || !isare ? govde || "" : esas;
+  const html = x.source==="Oxu.az" || !isare || tgIz ? govde || "" : esas;
   if (x.source==="APA" && html.includes("cdn.apa.az/storage/apa.az/video-cdn/")) {
     const video=apaVideo(html,x,now);
     if (video) return video;
@@ -174,7 +184,7 @@ async function saytFayli(x,f,signal,now,kanallar,isare) {
       if (!src) continue;
       const url = new URL(src.replace(/&amp;/gi,"&"),base).href;
       const fayl = {url,pleyer:base === x.sourceUrl ? "" : base};
-      if (saytTesdiqli({...x,...fayl})) return fayl;
+      if (saytTesdiqli({...x,...fayl})) return {...info,...fayl};
     }
   };
   const video = yoxla(html,x.sourceUrl);
@@ -208,7 +218,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
     kes.set(x.sourceUrl,k);
     if (!Q.tezePenceresinde(now-k.ilk)) continue;
     x.publishedAt = new Date(k.ilk).toISOString();
-    if (isare || !siyahi.has(x.sourceUrl)) siyahi.set(x.sourceUrl,{x,k,isare});
+    if (isare || !siyahi.has(x.sourceUrl)) siyahi.set(x.sourceUrl,{x,k,isare,tgIz:a.tgIz===true});
   }
   // Ayrı oxunuşda əvvəl hər redaksiyanın ən yeni video xəbərinə
   // yer ayır. Eyni səhifənin ikinci sorğusu ilk sorğunu gözləyir.
@@ -226,7 +236,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
     }
     list.sort((a,b)=>Number(b.isare)-Number(a.isare) || (a.sira||0)-(b.sira||0));
   }
-  await Promise.allSettled(list.map(async ({x,k,isare}) => {
+  await Promise.allSettled(list.map(async ({x,k,isare,tgIz}) => {
     if (isare && k.isare===false) k.sonra=0;
     const sor=!k.fayl && !k.gedir && now >= k.sonra && yer > 0 && !signal.aborted;
     if (qabaq && !sor) return;
@@ -239,7 +249,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
       k.isare=isare;
       try {
         const stop=AbortSignal.any([signal,AbortSignal.timeout(3500)]);
-        const fayl=await saytFayli(x,f,stop,now,kanallar,isare);
+        const fayl=await saytFayli(x,f,stop,now,kanallar,isare,tgIz);
         if (!stop.aborted) k.fayl=fayl;
       } finally { k.gedir=false; }
       if (!k.fayl && !isare) k.sonra = now+60000;
@@ -717,8 +727,9 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
             yeni.set(ad,posts);
             // Yeni xəbər uzaq kanalın cavabını gözləmədən seçilə bilər.
             kes.set(ad,posts);
-            if ((!teze || tam) && posts.some(p=>Q.tezePenceresinde(indiMs-p.at) && tgAday(p,m) &&
-                !evvel.some(v=>v.post===p.post && v.video))) {
+            if ((!teze || tam) && posts.some(p=>Q.tezePenceresinde(indiMs-p.at) &&
+                (tgAday(p,m) ? !evvel.some(v=>v.post===p.post && v.video) :
+                  tam && Meqale.elan(p,m,indiMs) && !evvel.some(v=>v.post===p.post && v.text===p.text && v.dur===p.dur)))) {
               teze=true;
               oyat();
             }
@@ -898,7 +909,9 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
               say.fb=(say.fb||0)+1;
             }
           }
-          return saytVideolari(rss,{now,f,signal,havaYoxla,say,kanallar:tgKanallar,
+          const izler=tgLent?.tam && env.VIDEO_YERLI_AXIN==="1"
+            ? Meqale.izler(rss,tgKanallar,tgLent.son?.() || tgKes,now,yerliSayt) : rss;
+          return saytVideolari(izler,{now,f,signal,havaYoxla,say,kanallar:tgKanallar,
             yerliAxin:env.VIDEO_YERLI_AXIN==="1",tam:tgLent?.tam,elave:x=>{
             const varIdi=out.find(y=>x.id===y.id || y.url===x.url);
             if (varIdi) {

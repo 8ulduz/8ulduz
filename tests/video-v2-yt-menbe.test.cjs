@@ -233,3 +233,34 @@ test("503-dən sonra növbəti dövrə həmin kanalın yükləmələrini soruşu
   await Y.oxu(report,{now,f:async()=>new Response("",{status:503,headers:{"retry-after":"300"}}),hal:k=>codes.push(k)});
   assert.deepEqual(codes,["limit"]);
 });
+
+test("İşləməyən @ad yalnız 404 cavabından sonra rəsmi forHandle ilə yoxlanır və təkrar soruşulmur",async()=>{
+  for(const [status,ad,ok] of [[404,ntv.kanal,true],[404,"@wrong",false],[403,ntv.kanal,false],[429,ntv.kanal,false]]) {
+    const calls=[],codes=[];
+    const f=async(url,opt)=>{
+      calls.push(url);
+      const u=new URL(url);
+      if (url.endsWith(ntv.kanal)) return new Response("",{status});
+      if (u.hostname==="oauth2.googleapis.com") return Response.json({access_token:"test",scope});
+      if (url.includes("/feeds/")) return new Response(atom(entry()));
+      assert.equal(opt.redirect,"error");
+      if (u.searchParams.has("forHandle")) {
+        assert.equal(u.searchParams.get("forHandle"),ntv.kanal);
+        return Response.json({items:[{id,snippet:{customUrl:ad}}]});
+      }
+      if (u.pathname.endsWith("channels")) return Response.json({items:[{id,statistics:{videoCount:"32"}}]});
+      return Response.json({items:[]});
+    };
+    const ehtiyat=Y.ehtiyat({izle:true,env:apiEnv,f});
+    const yoxla=t=>ehtiyat([ntv],{now:t,signal:new AbortController().signal,hal:k=>codes.push(k)});
+    await Y.oxu(ntv,{now,f});
+    await yoxla(now);
+    await yoxla(now+30000);
+    assert.equal(calls.filter(s=>s.includes("forHandle=")).length,status===404?1:0);
+    assert.equal(codes.includes("ad_ok"),ok);
+    if (ok) {
+      await Y.oxu(ntv,{now:now+60000,f});
+      assert.ok(calls.at(-1).endsWith("channel_id="+id));
+    } else assert.ok(!calls.some(s=>s.includes("playlistItems")));
+  }
+});

@@ -220,3 +220,61 @@ test("APA-nın öz video bölməsində MP4 çərçivəsi ilk dərcdən seçimə 
     assert.equal(bad.calls.length,1);
   }
 });
+
+const meta=(x,t=x.publishedAt)=>'<head><meta property="og:url" content="'+x.sourceUrl+'">'+
+  '<meta property="og:title" content="'+x.title+'"><meta property="article:published_time" content="'+t+'"></head>';
+test("Milli.az xəbərinin NewsTube pleyerində yalnız məqalənin öz faylı, vaxtı və nömrəsi qəbul olunur",async()=>{
+  const x={...news,source:"Milli.az",sourceUrl:"https://news.milli.az/politics/1354651.html"};
+  const frame="https://newstube.az/embed/204696";
+  const mp4=n=>"https://newstube.az/get_file/1/"+"a".repeat(32)+"/204000/204696/204696_"+n+"p.mp4/";
+  const html=meta(x,iso(-90000))+'<div class="article_text"><p><iframe src="'+frame+'"></iframe></p></div>';
+  const player='<script>var video_url = [];\n'+[360,720,480].map(n=>'video_url.push("['+n+'p]'+mp4(n)+'");').join("\n")+
+    '\nfunction makeCorrelator() {} var player = new Playerjs({id: "daytube_player",file: video_url.toString(),embed: "'+frame+'"});</script>';
+  const a=hazirla([x],u=>u===frame?player:html);
+  const [v]=(await a.run()).namized;
+  assert.equal(v.url,mp4(720));
+  assert.equal(v.publishedAt,iso(-90000));
+  assert.equal(M.urlOlur(v.url,v),true);
+  assert.equal((await a.run(150001)).namized.length,0);
+  for (const k of [{source:"APA"},{pleyer:frame+"1"},{url:mp4(720)+"?key=1"},{url:mp4(720).replace("/204000/","/123000/")}])
+    assert.equal(M.saytTesdiqli({...v,...k}),false);
+  for (const p of [player.replace(frame,frame+"1"),player.replace("204696_720","204695_720"),
+    player.replace("720p]https://newstube.az","720p]https://evil.test"),player.replace("[720p]","[1080p]")])
+    assert.equal((await hazirla([x],u=>u===frame?p:html).run()).namized.length,0);
+  for (const s of [html.replace(iso(-90000),iso(-250000)),html.replace("article_text","ad"),html.replace(frame,frame+"?foo"),
+    html.replace(x.title,"Tam başqa hadisə baş verib"),html.replace("news.milli.az","news.milli.az.evil")]) {
+    const b=hazirla([x],()=>s);
+    assert.equal((await b.run()).namized.length,0);
+    assert.equal(b.calls.length,1);
+  }
+});
+
+test("Telegram faylı olmayan video elanı yalnız öz saytının eyni vaxtlı məqaləsinə aparır",async()=>{
+  const m={ad:"Trend",kanal:"TrendNewsAgency"},sourceUrl="https://www.trend.az/azerbaijan/4258999.html";
+  const title="Bakıda metronun 2 yeni çıxışı istifadəyə verilib";
+  const p={kanal:m.kanal,post:m.kanal+"/105",video:"",at:now-22000,text:title,dur:42,links:[sourceUrl]};
+  const x={...news,sourceUrl,source:m.ad,title};
+  const html=meta(x)+'<article><video src="/real.mp4"></video></article>';
+  const yoxla=async(post,h=html,rows=[])=>{
+    const kes=new Map([[m.kanal.toLowerCase(),[post]]]);
+    const tgLent={tam:true,oxu:()=>kes,son:()=>kes,yerli:{telegram:()=>[m],oxu:()=>({meqaleler:[],fayllar:[]})}};
+    const a=hazirla(rows,u=>u===sourceUrl?h:"",{tgLent,env:{...env,VIDEO_YERLI_AXIN:"1"}});
+    const r=await a.run();
+    return {list:r.namized,calls:a.calls};
+  };
+  const {list:[v]}=await yoxla(p);
+  assert.equal(v.url,"https://www.trend.az/real.mp4");
+  assert.equal(v.publishedAt,x.publishedAt);
+  assert.equal(v.source,m.ad);
+  for (const k of [{links:["https://evil.test/news/12345"]},{at:now-241000},{fwd:{}},{dur:0},{kanal:"fake"},{links:[sourceUrl,sourceUrl+"2"]}]) {
+    const a=await yoxla({...p,...k});
+    assert.equal(a.calls.length,0);
+    assert.equal(a.list.length,0);
+  }
+  for (const h of [html.replace("2 yeni","3 yeni"),html.replace(x.publishedAt,iso(-241000)),
+    html.replace("article:published_time","article:modified_time"),html.replace("trend.az","evil.az"),html.replaceAll("article>","aside>")])
+    assert.equal((await yoxla(p,h)).list.length,0);
+  const res=await yoxla({...p,links:[],at:now-85000},html,[{...x,video:false}]);
+  assert.equal(res.list[0].publishedAt,iso(-85000));
+  assert.equal(res.calls.length,1);
+});

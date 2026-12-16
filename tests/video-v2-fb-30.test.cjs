@@ -150,3 +150,12 @@ test("Instagram və Facebook arasında yalnız Meta yük fasiləsi ortaqdır",as
   await run(f,wait);
   assert.equal(calls,1);
 });
+
+test("Facebook icazə diaqnostikası yalnız məlum kodu saxlayır",async()=>{
+  for (const [code,k] of [[10,"graph_10"],[190,"token"],[100,"obyekt_100_33"]]) {
+    const d=[],f=async()=>Response.json({error:{code,error_subcode:33,message:env.FB_PAGE_TOKEN}},{status:400});
+    await run(f,0,list,{diaqnoz:s=>d.push(s)});
+    await run(f,30000,list,{diaqnoz:s=>d.push(s)});
+    assert.deepEqual(d,[k]);
+  }
+});
