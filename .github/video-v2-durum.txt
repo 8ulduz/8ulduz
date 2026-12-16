@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 50
 v2 fetch: tg 70/70 kanal, video 78, ig 12/15 hesab, video 13, sorğu 0, ig ünvansız 3, x 26 (isti 13), 4 dəq 1, rss 568, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 82 namizəd (sahib 6, x 26, tg 78, ig 13, rss 568)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 622 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 25 AZ 3/6 digər 4/4, instagram son 60 dəq 2/4 AZ 1/6 digər 4/4, youtube son 60 dəq 5/5 AZ 4/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
