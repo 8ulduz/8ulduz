@@ -1,40 +1,40 @@
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 2/4 AZ 3/6 digər 4/4, youtube son 60 dəq 3/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
-v2 az: 1 namizəd (keçdi 1): 2133087229153268176 107dəq keçdi
+v2 az: 1 namizəd (keçdi 1): 2133087229153268176 108dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 776 ms — gələn 97, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30188 ms, cavab 70/70, müddət 10818 ms, yeni video yoxdur
-v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16729 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 16/17, YouTube 51/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 5/0/0, gencexeber.az xeta, kanal_format 1, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30188 ms, müddət 16729 ms, sayt fasilə 2, YT fasilə 0
+v2 secim: 765 ms — gələn 97, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 70/70, müddət 10348 ms, yeni video var
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16726 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 16/17, YouTube 51/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 4/0/0, gencexeber.az xeta, kanal_format 1, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30001 ms, müddət 16726 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/438/8/2/1,ok/498/8/4/0,ok/167/8/5/2,ok/378/8/2/1,ok/348/8/7/6,ok/468/8/7/6,ok/258/8/6/4,ok/17/8/3/0,ok/798/8/5/5,ok/678/8/1/1,ok/858/8/1/1,ok/648/8/3/0,ok/47/8/8/8,ok/77/8/7/7,ok/558/8/8/7 X sıra 404/4,500/0,500/5,500/0,500/0,404/0,500/1,500/0,200/4,500/0,500/17,200/0,500/3
-v2 fetch: tg 70/70 kanal, video 101, ig 1/15 hesab, video 19, keş 14, ig ünvansız 7, x 35 (isti 13), 4 dəq 0, rss 810, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 97 namizəd (sahib 6, x 35, tg 101, ig 19, rss 810)
+v2 fetch: IG sıra ok/498/8/2/1,ok/558/8/4/0,ok/228/8/5/2,ok/438/8/2/1,ok/408/8/7/6,ok/528/8/7/6,ok/318/8/6/4,ok/17/8/3/0,ok/858/8/5/5,ok/738/8/1/1,ok/918/8/1/1,ok/708/8/3/0,ok/107/8/8/8,ok/137/8/7/7,ok/618/8/8/7 X sıra 500/4,500/0,500/5,500/0,500/0,404/0,500/1,500/0,500/4,500/0,500/17,500/0,500/3
+v2 fetch: tg 70/70 kanal, video 103, ig 1/15 hesab, video 19, keş 14, ig ünvansız 7, x 35 (isti 13), 4 dəq 0, rss 813, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 97 namizəd (sahib 6, x 35, tg 103, ig 19, rss 813)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
 v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
-v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 2/4 AZ 3/6 digər 4/4, youtube son 60 dəq 3/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
-v2 az: 1 namizəd (keçdi 1): 2133087229153268176 107dəq keçdi
+v2 az: 1 namizəd (keçdi 1): 2133087229153268176 108dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 839 ms — gələn 97, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
-v2 kino: yoxlamaya göndərilir tg-kulis_az/17722 — Arşın mal alan
-v2 kino: səhnə hazırdır
-v2 post: tiktok — son 24 saatda qutuda 4, dərc edilib 9, emalda 0
+v2 secim: 915 ms — gələn 97, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/452/8/2/1,ok/512/8/4/0,ok/181/8/5/2,ok/392/8/2/1,ok/362/8/7/6,ok/482/8/7/6,ok/272/8/6/4,ok/31/8/3/0,ok/812/8/5/5,ok/692/8/1/1,ok/872/8/1/1,ok/662/8/3/0,ok/61/8/8/8,ok/91/8/7/7,ok/572/8/8/7 X sıra 404/4,500/0,500/5,500/0,500/0,404/0,500/1,500/0,200/4,500/0,500/17,200/0,500/3
-v2 fetch: tg 70/70 kanal, video 102, ig 0/15 hesab, video 19, keş 15, ig ünvansız 7, x 35 (isti 13), 4 dəq 0, rss 810, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 97 namizəd (sahib 6, x 35, tg 102, ig 19, rss 810)
+v2 fetch: IG sıra ok/510/8/2/1,ok/570/8/4/0,ok/239/8/5/2,ok/450/8/2/1,ok/420/8/7/6,ok/540/8/7/6,ok/330/8/6/4,ok/29/8/3/0,ok/870/8/5/5,ok/750/8/1/1,ok/930/8/1/1,ok/720/8/3/0,ok/119/8/8/8,ok/149/8/7/7,ok/630/8/8/7 X sıra 500/4,500/0,500/5,500/0,500/0,404/0,500/1,500/0,500/4,500/0,500/17,500/0,500/3
+v2 fetch: tg 70/70 kanal, video 103, ig 1/15 hesab, video 19, keş 14, ig ünvansız 7, x 35 (isti 13), 4 dəq 0, rss 813, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 97 namizəd (sahib 6, x 35, tg 103, ig 19, rss 813)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
 v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
-v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 2/4 AZ 3/6 digər 4/4, youtube son 60 dəq 3/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
-v2 az: 1 namizəd (keçdi 1): 2133087229153268176 107dəq keçdi
+v2 az: 1 namizəd (keçdi 1): 2133087229153268176 108dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 799 ms — gələn 97, blok 4, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/511/8/1/1,kes/571/8/4/0,kes/241/8/2/2,kes/451/8/1/1,kes/421/8/7/6,kes/541/8/6/6,kes/331/8/4/4,kes/31/8/1/0,kes/871/8/5/5,kes/751/8/1/1,ok/1/8/1/1,kes/721/8/1/0,kes/121/8/8/8,kes/151/8/7/7,kes/631/8/8/7, sorğu 1, saat 47/100
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
