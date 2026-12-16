@@ -1,4 +1,3 @@
-v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: tg-oxuaze/203685 — köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 4/6 digər 0/4, instagram son 60 dəq 1/4 AZ 0/6 digər 0/4, youtube son 60 dəq 1/5 AZ 5/6 digər 0/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
 v2 az: 1 namizəd (keçdi 1): 2133146114245488877 122dəq keçdi
@@ -38,3 +37,4 @@ v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq:
 v2 skip: tg-oxuaze/203685 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 31 AZ 4/6 digər 1/4, instagram son 60 dəq 1/4 (rezerv 1) AZ 0/6 digər 1/4, youtube son 60 dəq 2/5 AZ 5/6 digər 1/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
 v2 az: 1 namizəd (keçdi 1): 2133146114245488877 122dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
