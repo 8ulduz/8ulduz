@@ -23,3 +23,17 @@ test("Sitatda natiqin adı, mənbə, durğu və yazılış dəyişəndə əvvəl
     assert.deepEqual(M.secSira([fresh,old],now),[old]);
   }
 });
+
+test("Başlıqda təkrarlanan söz ayrı hadisənin vaxtını dəyişmir",()=>{
+  const fresh=row("Bakıda sərgi açıldı, Bakıda festivala hazırlıq başladı");
+  const old=row("Bakıda yollar bağlandı",600000);
+  for (const [a,b] of [[fresh,old],[old,fresh]]) {
+    assert.equal(Q.eyniBasliq(a.title,b.title),false);
+    assert.equal(M.eyniHadise(a,b),false);
+    assert.equal(Q.ilkVaxt(a,now,now,[b]),Date.parse(a.publishedAt));
+    assert.deepEqual(M.secSira([a,b],now),[fresh,old]);
+  }
+  const same=row("Bakıda sərgi açıldı, festivala hazırlıq başladı",600000);
+  assert.equal(Q.ilkVaxt(fresh,now,now,[same]),now-600000);
+  assert.deepEqual(M.secSira([fresh,same],now),[same]);
+});

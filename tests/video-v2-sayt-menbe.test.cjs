@@ -193,3 +193,30 @@ test("İşarəsiz xəbər məqaləsində yalnız öz gövdəsi oxunur, sonradan 
   assert.equal(x.url,"https://oxu.az/real.mp4");
   assert.equal(x.publishedAt,item.publishedAt);
 });
+
+test("APA-nın öz video bölməsində MP4 çərçivəsi ilk dərcdən seçimə çatır",async()=>{
+  const slug="bakida-metronun-yeni-cixisi-video-100025";
+  const article={...news,source:"APA",sourceUrl:"https://apa.az/incident/"+slug};
+  const url="https://cdn.apa.az/storage/apa.az/video-cdn/"+"a".repeat(32)+".mp4";
+  const meta={"@type":"NewsArticle",url:"https://apa.az/hadise/"+slug,headline:news.title,datePublished:iso(-94000)};
+  const tab='<div class="tab  active_tab " id="video">\n<div class="video_block mb-site">\n<iframe \n src="'+url+'" width="100%" height="400"></iframe></div></div>';
+  const html=(a,block)=>'<script type="application/ld+json">'+JSON.stringify(a)+'</script>'+block;
+  const {calls,run}=hazirla([article],()=>html(meta,tab));
+  const [x]=(await run()).namized;
+  assert.equal(x.url,url);
+  assert.equal(x.publishedAt,meta.datePublished);
+  assert.equal(Q.azSayilir(x),true);
+  assert.equal(M.urlOlur(url,x),true);
+  assert.deepEqual((await run(146001)).namized,[]);
+  assert.deepEqual(calls,[[article.sourceUrl,"error"]]);
+  for (const a of [{headline:"Başqa xəbər"},{url:meta.url+"1"},{url:meta.url.replace("apa.az","apa.az.invalid")},
+    {datePublished:iso(-240001)},{datePublished:iso(1000)},{datePublished:""}]) {
+    assert.deepEqual((await hazirla([article],()=>html({...meta,...a},tab)).run()).namized,[]);
+  }
+  for (const b of [tab+tab,tab.replace('id="video"','id="reklam"'),tab.replace("cdn.apa.az","cdn.apa.az.test"),
+    tab.replace("video-cdn","promo"),tab.replace(".mp4",".mp4.exe"),"<!--"+tab+"-->","<script>"+tab+"</script>"]) {
+    const bad=hazirla([article],()=>html(meta,b));
+    assert.deepEqual((await bad.run()).namized,[]);
+    assert.equal(bad.calls.length,1);
+  }
+});
