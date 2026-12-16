@@ -21,6 +21,11 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   const fasilə=new Map(), tarix=new Map();
   const kes={tv:new Map(),yt:new Map(),fb:new Map()};
   const saytlar=tv.kanallar(), kanallar=yt.kanallar(), sehifeler=fb.kanallar();
+  // Sosial elanın ünvanı və ya mətni fayl icazəsi vermir. Yalnız öz
+  // siyahımızda təsdiqlənən redaksiyanın videosu növbəyə təsir edə bilər.
+  const elan=x=>x?.sahib===false && x.lang==="az" && x.title &&
+    (x.nov==="yt"?kanallar:x.nov==="fb"?sehifeler:[]).some(m=>
+      m.aktiv!==false && m.ad===x.source && m.kanal===x.kanal && m.sayt===x.sayt);
   const sonra=new Map();
   // Hesab sırası konfiqurasiyadakı kimidir. Son dövrədə soruşulmayan
   // hesabın əvvəlki nəticəsi saxlanır. Naməlum cavab mətni jurnala getmir.
@@ -45,7 +50,11 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
     for (const x of lent) if (x?.source && x.lang==="az" && x.category!=="dunya" &&
         teze(x,now) && !Q.proqnoz(x) && Q.azHadise(x)===true) tezeMenbe.set(x.source,Date.parse(x.publishedAt));
     return {meqaleler:[...a,...yt.meqaleler(y,lent),...fb.meqaleler(b,lent)],
-      ...(tam ? {tarix:[...tarix.values()].filter(x=>now-Date.parse(x.publishedAt)>Q.TEZE_MAX_SAN*1000)} : {}),
+      ...(tam ? {
+        siqnallar:[...y,...b].filter(x=>!x.url && elan(x)).map(({source,title,publishedAt})=>({source,title,publishedAt})),
+        tarix:[...tarix.values()].filter(x=>x.sosial || now-Date.parse(x.publishedAt)>Q.TEZE_MAX_SAN*1000)
+          .map(({title,publishedAt})=>({title,publishedAt}))
+      } : {}),
       fayllar:b.filter(fb.tesdiqli).map(x=>({...x}))};
   }
   async function yenile(ilkMenbe) {
@@ -64,10 +73,10 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         if (!teze(x,indi())) continue;
         // Dörd dəqiqə keçəndə fayl seçimdən çıxır. İlk vaxtı müqayisə
         // üçün saxla. ID və ünvanı olmayan sətir namizəd ola bilməz.
-        if (tam && nov==="tv" && x.title && x.video) {
+        if (tam && (nov==="tv" ? x.title && x.video : x.nov===nov && elan(x))) {
           const ilk=tarix.get(x.id);
           if (!ilk || Date.parse(x.publishedAt)<Date.parse(ilk.publishedAt))
-            tarix.set(x.id,{title:x.title,publishedAt:x.publishedAt});
+            tarix.set(x.id,{title:x.title,publishedAt:x.publishedAt,sosial:nov!=="tv"});
           if (tarix.size>512) tarix.delete(tarix.keys().next().value);
         }
         const old=kes[nov].get(x.id);

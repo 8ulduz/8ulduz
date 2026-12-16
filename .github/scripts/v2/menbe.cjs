@@ -859,6 +859,11 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     for (const p of posts) {
       if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
       const a = tgAday(p,m);
+      // Açıq faylı olmayan video elanı yalnız ilk vaxtı sübut edir.
+      if (tgLent?.tam && !p.video && p.dur>0 && p.text && p.at<=now) {
+        const title=Q.menbeSetri(p.text).basliq.slice(0,300);
+        if (title) rss.push({title,publishedAt:new Date(p.at).toISOString()});
+      }
       if (!a) continue;
       const eyni = out.find(x=>x.id===a.id);
       if (eyni) {

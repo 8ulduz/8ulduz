@@ -81,6 +81,30 @@ test("57 YouTube, 19 sayt və 25 Facebook ünvanı eyni dövrədə yoxlanır, ya
   assert.deepEqual(skips,[[],["Ordu.az"],["Ordu.az"]]);
 });
 
+test("YouTube və Facebook elanı fayla çevrilmir, eyni xəbərin ilk vaxtını qoruyur",async t=>{
+  const title="Bakıda yeni metro stansiyası açıldı";
+  for (const [nov,mod] of [["yt",YT],["fb",FB]]) {
+    const m=mod.kanallar().find(m=>m.ad==="APA");
+    const x={id:nov+"-12345678901",source:m.ad,kanal:m.kanal,sayt:m.sayt,nov,sahib:false,lang:"az",
+      title,publishedAt:new Date(now).toISOString()};
+    const items=[x,{...x,id:x.id+"1",kanal:"yad"},{...x,id:x.id+"2",sahib:true}];
+    const modul={...bos,kanallar:()=>[m],oxu:async()=>items,oxuHamisi:async()=>items,meqaleler:mod.meqaleler};
+    const ax=A.izle({env,tv:bos,fb:bos,yt:bos,[nov]:modul,lent:{oxu:async()=>true},indi:()=>now});
+    t.after(()=>ax.dayan());
+    await ax.yenile();
+    const r=ax.oxu(now,[]);
+    assert.deepEqual(r.siqnallar,[{source:m.ad,title,publishedAt:x.publishedAt}]);
+    assert.deepEqual(r.meqaleler,[]);
+    assert.deepEqual(r.fayllar,[]);
+    const tarix=[{title,publishedAt:x.publishedAt}];
+    assert.deepEqual(r.tarix,tarix);
+    const gec=ax.oxu(now+241000,[]);
+    assert.deepEqual(gec.siqnallar,[]);
+    assert.deepEqual(gec.tarix,tarix);
+    assert.equal(Q.ilkVaxt({title},now+241000,now+241000,gec.tarix),now);
+  }
+});
+
 test("Qafqazinfo-nun vaxtı seçimdən sonra da qalır, eyni xəbərin sonrakı nüsxəsi təzələnmir",async t=>{
   let vaxt=now,oyandi=0;
   const title="Ramanada “Mercedes”lər toqquşdu";
