@@ -97,7 +97,7 @@ test("Son yoxlama alınmasa hazır video saxlanır, dəyişmiş fayl və ya baş
       assert.ok(prompt.startsWith("Sən"));
       return {red:"ai",ortuk:[],yazilar:[],basliq:title};
     },
-    render:({title,out})=>{say++;fs.writeFileSync(out,title);return {ok:true};},
+    render:({title,out,sahib,teze})=>{assert.equal(sahib,true);assert.equal(teze,false);say++;fs.writeFileSync(out,title);return {ok:true};},
     sonYoxla:async()=>++yoxla===1?"mənbə örtüyü yoxlanmadı":""};
   const run=()=>B.emal({...owner},{dir,env,state,now,canli:true,log(){},opts,hesabat:{red:[]},VE:require("../.github/scripts/video-eman.cjs")});
   assert.equal((await run()).ok,false);

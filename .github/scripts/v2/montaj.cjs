@@ -50,6 +50,7 @@ function xetaKodu(s = "") {
   if (/^mənbə örtüklərinin sayı/.test(s)) return "sahe_say";
   if (/koordinat|örtük|örtüyü|kəsişir/.test(s)) return "sahe";
   if (/loqosu və ya yazısı/.test(s)) return "menbe";
+  if (/^aşağı blok alınmadı/.test(s)) return "kodlama";
   if (/aşağı blok|sayt nişanı/.test(s)) return "blok";
   if (/təkrar|eyni |artıq göndərilib/.test(s)) return "tekrar";
   if (/başlıqdakı ölkə/.test(s)) return "olke";

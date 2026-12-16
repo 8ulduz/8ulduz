@@ -65,7 +65,7 @@ test("Telefonun döndürülmüş kadrı düzgün ölçülür, ilk və son anlar 
 });
 
 const ffmpegVar = ["ffmpeg","ffprobe"].every(cmd => spawnSync(cmd,["-version"]).status === 0);
-for (const teze of [false,true]) test((teze?"Birbaşa":"Aralıq")+" montajda loqo silinir, başlıq, altyazı və səs qalır", {skip:!ffmpegVar}, t => {
+for (const [teze,sahib] of [[false,false],[true,false],[false,true]]) test((sahib?"Şəxsi":teze?"Birbaşa":"Aralıq")+" montajda loqo silinir, başlıq, altyazı və səs qalır", {skip:!ffmpegVar}, t => {
   const dir = qovluq(t), file = path.join(dir,"in.mp4"), out = path.join(dir,"out.mp4");
   const ffmpeg = args => {
     const r = spawnSync("ffmpeg",["-nostdin","-v","error",...args],{timeout:30000});
@@ -82,7 +82,7 @@ for (const teze of [false,true]) test((teze?"Birbaşa":"Aralıq")+" montajda loq
   });
   ffmpeg(["-f","lavfi","-i","color=c=0x556677:size=270x480:r=25:d=0.6,"+nisanlar.join(","),
     "-f","lavfi","-i","sine=d=0.6","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",file]);
-  const opts={file,out,teze,trim:teze ? .4 : 0,ortuk:nisan,yazilar,danisiq,title:"Bakıda yeni körpünün açılışı keçirildi"};
+  const opts={file,out,teze,sahib,trim:teze ? .4 : 0,ortuk:nisan,yazilar,danisiq,title:"Bakıda yeni körpünün açılışı keçirildi"};
   assert.equal(MD.render({...opts,ortuk:[[0,0,1,.6]]}).ok,false);
   const r = MD.render(opts);
   assert.equal(r.ok,true,r.sebeb);
@@ -90,6 +90,11 @@ for (const teze of [false,true]) test((teze?"Birbaşa":"Aralıq")+" montajda loq
   assert.equal(probe.audio,true);
   assert.equal(probe.width,1080);
   assert.equal(probe.height,1920);
+  if (sahib) {
+    assert.equal(probe.fps,25);
+    assert.ok(Math.abs(probe.duration-.6)<.06);
+    assert.ok(r.args.includes("pipe:0"));
+  }
   if (teze) {
     assert.equal(probe.fps,25);
     assert.ok(Math.abs(probe.duration-.4)<.06);
@@ -167,4 +172,21 @@ test("səhv, qarışıq və adsız koordinatlar box_2d kimi təxmin edilmir", ()
   for (const e of [qutu,{tip:"loqo",qutu},{tip:"loqo",qutu:[0,0,.2,.1],box_2d:qutu}])
     assert.match(Y.tehlukesizlikOxu({ortuk:[e]}).ortukXeta,/yararsız/);
   assert.match(Y.tehlukesizlikOxu({ortuk:[{tip:"loqo",box_2d:[0,0,800,950]}]}).ortukXeta,/çoxunu/);
+});
+
+test("uzun şəxsi video üçün 25 kadr/s və sürətli kodlama, yarımçıq fayl üçün ayrıca vaxt xətası",t=>{
+  const dir=qovluq(t),file=path.join(dir,"in.mp4"),out=path.join(dir,"out.mp4");
+  fs.writeFileSync(file,"test");
+  const run=(cmd,args,opts)=>{
+    if(cmd==="ffprobe")return {status:0,stdout:JSON.stringify({streams:[{codec_type:"video",width:1080,height:1920,avg_frame_rate:"25/1"}],format:{duration:135}})};
+    assert.equal(cmd,"ffmpeg");
+    assert.equal(args[args.indexOf("-preset")+1],"superfast");
+    assert.equal(args[args.indexOf("-r")+1],"25");
+    assert.equal(opts.timeout,210000);
+    fs.writeFileSync(out,"yarımçıq");
+    return {status:null,error:{code:"ETIMEDOUT"}};
+  };
+  const r=MD.render({file,out,title:"Bakıda körpü açıldı",sahib:true},run);
+  assert.equal(r.ok,false);
+  assert.match(r.sebeb,/timeout/);
 });
