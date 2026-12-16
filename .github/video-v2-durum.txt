@@ -1,40 +1,40 @@
-v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 274 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 506 ms — gələn 58, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 2191 ms — gələn 57, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 10
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 9, ig 15/15 hesab, video 10, sorğu 0, ig ünvansız 3, x 39 (isti 13), 4 dəq 0, rss 206
-v2 fetch: 58 namizəd (sahib 4, x 39, tg 9, ig 10, rss 206)
+v2 fetch: tg 42/42 kanal, video 9, ig 15/15 hesab, video 10, sorğu 0, ig ünvansız 3, x 38 (isti 13), 4 dəq 0, rss 203
+v2 fetch: 57 namizəd (sahib 4, x 38, tg 9, ig 10, rss 203)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 274 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 524 ms — gələn 58, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 42/42, müddət 473 ms, yeni video yoxdur
+v2 secim: 430 ms — gələn 57, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama kohne cəhd 10
+v2 fetch: TG axtarışı 30001 ms, cavab 42/42, müddət 524 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 9, ig 15/15 hesab, video 10, sorğu 0, ig ünvansız 3, x 39 (isti 13), 4 dəq 0, rss 205
-v2 fetch: 58 namizəd (sahib 4, x 39, tg 9, ig 10, rss 205)
+v2 fetch: tg 42/42 kanal, video 9, ig 15/15 hesab, video 10, sorğu 0, ig ünvansız 3, x 38 (isti 13), 4 dəq 0, rss 204
+v2 fetch: 57 namizəd (sahib 4, x 38, tg 9, ig 10, rss 204)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 274 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 561 ms — gələn 58, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
+v2 secim: 540 ms — gələn 57, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 6
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 9, ig 15/15 hesab, video 10, sorğu 1, ig ünvansız 3, x 39 (isti 13), 4 dəq 0, rss 205
-v2 fetch: 58 namizəd (sahib 4, x 39, tg 9, ig 10, rss 205)
+v2 fetch: tg 42/42 kanal, video 9, ig 15/15 hesab, video 10, sorğu 1, ig ünvansız 3, x 37 (isti 13), 4 dəq 0, rss 204
+v2 fetch: 56 namizəd (sahib 4, x 37, tg 9, ig 10, rss 204)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2132956528919371811 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların da olduğu evə edilən soyğun təhlükəli vəziyyət yaratdığı üçün kadrlar qadağan edilib.)
-v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 274 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32144 — köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1818 ms — gələn 56, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis basliq tercume cəhd 6
+v2 fetch: sahib növbəsi 48
