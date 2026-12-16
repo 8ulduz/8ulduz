@@ -1,5 +1,6 @@
+v2 montaj: baxis cəhd 1
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/482/8/8/0,ok/120/8/4/2,ok/29/8/5/3,ok/542/8/1/0,ok/391/8/3/0,ok/240/8/7/4,ok/452/8/4/3,ok/422/8/6/5,ok/361/8/2/1,xeta/993/8/7/6,ok/270/8/0/0,ok/210/8/3/1,ok/180/8/5/1,xeta/722/8/8/8,ok/572/8/5/5,ok/59/8/8/5 X sıra 500/3,500/0,500/5,500/2,500/3,500/9,500/4,500/3,500/6,500/0,500/7,500/3,500/0
+v2 fetch: IG sıra ok/506/8/8/0,ok/144/8/4/2,ok/53/8/5/3,ok/566/8/1/0,ok/415/8/3/0,ok/264/8/7/4,ok/476/8/4/3,ok/446/8/6/5,ok/385/8/2/1,xeta/1017/8/7/6,ok/294/8/0/0,ok/234/8/3/1,ok/204/8/5/1,xeta/746/8/8/8,ok/23/8/5/5,ok/83/8/8/5 X sıra 500/3,500/0,500/5,500/2,500/3,500/9,500/4,500/3,500/6,500/0,500/7,500/3,500/0
 v2 fetch: tg 71/71 kanal, video 37, ig 1/16 hesab, video 20, keş 15, ig ünvansız 9, x 58 (isti 13), 4 dəq 1, rss 434, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 90 namizəd (sahib 6, x 58, tg 37, ig 20, rss 434)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -9,32 +10,31 @@ v2 skip: tg-mediaaznews/218287 — eyni video
 v2 skip: 2133281461516316999 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxs küçədə gözləyən iki nəfərə silahlı hücum edib.)
 v2 skip: ig-18130791451993896 — eyni video
 v2 skip: 2133261752695398666 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2133257921551011867 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133257921551011867 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2133261752695398666 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 809 ms — gələn 90, blok 2, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/484/8/8/0,kes/122/8/2/2,kes/31/8/3/3,kes/544/8/0/0,kes/392/8/1/0,kes/242/8/7/4,kes/454/8/3/3,kes/423/8/5/5,kes/362/8/2/1,xeta/995/8/6/6,kes/272/8/0/0,kes/212/8/2/1,kes/182/8/2/1,xeta/724/8/8/8,ok/1/8/5/5,kes/61/8/8/5, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10172 ms, yeni video yoxdur
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11204 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11204 ms, sayt fasilə 3, YT fasilə 0
+v2 secim: 1207 ms — gələn 90, blok 2, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10090 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/518/8/8/0,ok/156/8/4/2,ok/65/8/5/3,ok/578/8/1/0,ok/427/8/3/0,ok/276/8/7/4,ok/488/8/4/3,ok/458/8/6/5,ok/397/8/2/1,xeta/1029/8/7/6,ok/306/8/0/0,ok/246/8/3/1,ok/216/8/5/1,xeta/758/8/8/8,ok/35/8/5/5,ok/95/8/8/5 X sıra 500/3,500/0,500/5,500/2,500/3,500/9,500/4,500/3,500/6,500/0,500/7,500/3,500/0
+v2 fetch: tg 71/71 kanal, video 37, ig 0/16 hesab, video 20, keş 16, ig ünvansız 9, x 58 (isti 13), 4 dəq 1, rss 434, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 90 namizəd (sahib 6, x 58, tg 37, ig 20, rss 434)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-xeberleroxu/181351 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin sərxoş vəziyyətdə idarə edilməsi)
+v2 skip: tg-mediaaznews/218287 — eyni video
+v2 skip: 2133281461516316999 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxs küçədə gözləyən iki nəfərə silahlı hücum edib.)
+v2 skip: ig-18130791451993896 — eyni video
+v2 skip: 2133261752695398666 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2133257921551011867 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2133261752695398666 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1029 ms — gələn 90, blok 2, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11289 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11289 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/494/8/8/0,ok/132/8/4/2,ok/41/8/5/3,ok/554/8/1/0,ok/403/8/3/0,ok/252/8/7/4,ok/464/8/4/3,ok/434/8/6/5,ok/373/8/2/1,xeta/1005/8/7/6,ok/282/8/0/0,ok/222/8/3/1,ok/192/8/5/1,xeta/734/8/8/8,ok/11/8/5/5,ok/71/8/8/5 X sıra 500/3,500/0,500/5,500/2,500/3,500/9,500/4,500/3,500/6,500/0,500/7,500/3,500/0
-v2 fetch: tg 71/71 kanal, video 37, ig 1/16 hesab, video 20, keş 15, ig ünvansız 9, x 58 (isti 13), 4 dəq 1, rss 434, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 90 namizəd (sahib 6, x 58, tg 37, ig 20, rss 434)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-xeberleroxu/181351 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin sərxoş vəziyyətdə idarə edilməsi)
-v2 skip: tg-mediaaznews/218287 — eyni video
-v2 skip: 2133281461516316999 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxs küçədə gözləyən iki nəfərə silahlı hücum edib.)
-v2 skip: ig-18130791451993896 — eyni video
-v2 skip: 2133261752695398666 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2133257921551011867 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133261752695398666 153dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 873 ms — gələn 90, blok 2, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133283487847227891 — təsdiq müddəti bitdi
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
