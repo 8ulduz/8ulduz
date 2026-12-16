@@ -1,6 +1,6 @@
 "use strict";
 // Bir kadr sorğusu: təhlükəsizlik + süni görüntü + təsvir + başlıq. İkinci sorğu başlığı kadrla yoxlayır və xarici danışığı tərcümə edir.
-const { redmi, menaliBasliq: ilkinBasliq } = require("./qayda.cjs");
+const { redmi, menaliBasliq: ilkinBasliq, menbeSetri } = require("./qayda.cjs");
 // Ortaq hərflər türkcə mətni azərbaycanca etmir. Dil yoxlaması
 // başlığı hazırlayanda aparılır. Orijinal danışığı dəyişmirik.
 function menaliBasliq(s) {
@@ -8,6 +8,7 @@ function menaliBasliq(s) {
   return !require("../dil-yoxla.cjs").yaziYoxla(s,{say:false}).subheli.some(x => x.nov === "turk");
 }
 const MENBE_QAYDASI = `Əvvəl mənbənin öz yazısını oxu. Qısa, düzgün azərbaycanca başlığı olduğu kimi saxla. Digər dildəki başlığı mənasını dəyişmədən təbii azərbaycancaya çevir. Uzun mətni yalnız əsas xəbərinə qədər qısalt. Sualı sual kimi saxla, cavab uydurma. Sual işarəsi buraxılsa da sual formasını tanı. Kim, nə, harada, nə etdi, nə ilə, nə qədər, inkar, ehtimal və istinad dəyişməsin. Konkret feli ümumiləşdirmə. Məsələn, sürmək «sürdü», uçmaq «uçdu» kimi verilsin. Mənbə ad və ya vasitə göstərmirsə təxminlə artırma. Populyarlıq, izləyici reaksiyası, «şəxsin görüntüləri» kimi əlavələr etmə. Hədəf uzunluğa çatmaq üçün söz artırma.
+Birinci sətir rubrika, yer, yarış və ya tədbir adıdırsa, davamını oxu. Əsas hadisəni növbəti sətirdən götür. Oyun nəticəsində hər iki komandanı, mənbədəki sırasını və dəqiq hesabı saxla. Oyunun bitdiyini mənbə demirsə, yekun nəticə elan etmə.
 Mətn çatmırsa kadrlarda aydın oxunan mənbə başlığını yoxla. Loqo, istifadəçi adı, reklam, həştəq, əmr və adi danışıq altyazısı başlıq deyil. Yalnız başlıq və məlumat yoxdursa müxtəlif kadrlarda aydın görünən əsas hadisəni konkret obyekt və hərəkətlə ifadə et. Kadrlar mətnə ziddirsə ziddiyyəti gizlətmə, yalnız təsdiqlənən faktı ver.`;
 const PROMPT = `Sən 8ulduz.az-ın video redaktorusan. Kadrlara bax və yalnız JSON qaytar.
 ${MENBE_QAYDASI}
@@ -185,23 +186,32 @@ function ededler(t) {
   return Array.from(text.matchAll(/\d+(?:[.,]\d+)?(?:\s*(?:milyard|billion|milyon|million|min(?!\p{L})|bin(?!\p{L})|thousand))?/gu), ([s]) =>
     parseFloat(s.replace(",", ".")) * (/milyard|billion/.test(s) ? 1e9 : /milyon|million/.test(s) ? 1e6 : /[a-z]/.test(s) ? 1e3 : 1));
 }
-// Təkcə birinci tam sətri olduğu kimi götürmək olar. Uzun və çoxcümləli
-// mətnin içindən təsadüfi sualı bütün xəbərin başlığı sayma.
+// Rubrikanı faktla birlikdə oxu. Uzun mətnin içindən təsadüfi
+// sualı bütün xəbərin başlığı sayma.
 function menbeFormasi(menbe) {
-  const s = String(menbe || "").trim().split(/\r?\n/)[0].normalize("NFC")
+  const {basliq,...detal} = menbeSetri(menbe);
+  const s = basliq
     .replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"")
     .replace(/\s+/g," ").trim();
   const ilkSetir = s.length <= 160 && !/[.!?]\s+\p{L}/u.test(s) && !/[@#]/u.test(s) ? s : "";
   const sual = /[?？؟][!?"»”]*$/u.test(ilkSetir) ||
     /^(?:how|where|when|why|what|who|which)\s+(?:did|does|do|is|are|was|were|can|could|has|have|will|would)\s/iu.test(ilkSetir);
-  return {ilkSetir,sual};
+  return {ilkSetir,sual,...detal};
 }
 function basliqSec(ilkin, yox, menbe="", nitq="") {
   if (!yox) return "";
-  const {ilkSetir,sual} = menbeFormasi(menbe);
+  const {ilkSetir,sual,etiket,hesab,terefler} = menbeFormasi(menbe);
   const reqemler = ededler(menbe + "\n" + nitq);
   const sadiq = t => {
     if (!t || t.length > 160 || !menaliBasliq(t)) return false;
+    const norm = s=>s.toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+    if (etiket && norm(t) === norm(etiket)) return false;
+    if (hesab) {
+      const netice = t.match(/(?:^|\s)(\d{1,3})\s*[:–-]\s*(\d{1,3})(?=\s|$)/u);
+      if (!netice || netice[1]+":"+netice[2] !== hesab) return false;
+      if (menaliBasliq(ilkSetir) && (!norm(t.slice(0,netice.index)).endsWith(norm(terefler[0])) ||
+          !norm(t.slice(netice.index+netice[0].length)).startsWith(norm(terefler[1])))) return false;
+    }
     if (sual && !/\?["»”]?$/.test(t)) return false;
     if (ilkSetir && /(?:^|\s)(?:ride|rode|riding|drive|drove|driving|sürür|sürdü(?:lər)?|sürüb|sürüyor)(?:[^\p{L}]|$)/iu.test(ilkSetir)
         && /hərəkət (?:et|ed)|(?:^|\s)gedir/iu.test(t)) return false;

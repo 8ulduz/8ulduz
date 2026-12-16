@@ -71,7 +71,7 @@ function aday(v,p,m,now,token,meta) {
       VK.muxalifetMetn(raw) || VK.muxalifet(muellif)) return;
   const link = "https://www.facebook.com/watch/?v="+v.id;
   const x = {id:"fb-"+v.id,nov:"fb",m:"xeber",sahib:false,source:m.ad,lang:"az",
-    title:text.split("\n")[0].slice(0,300),text,summary:text,publishedAt:new Date(v.created_time).toISOString(),
+    title:Q.menbeSetri(text).basliq.slice(0,300),text,summary:text,publishedAt:new Date(v.created_time).toISOString(),
     link,sourceUrl:link,kanal:m.kanal,sayt:m.sayt,muellif};
   if (Q.azHadise(x)===false || VM.yayim(x) || Q.proqnoz(x)) return;
   const urls = (raw.match(/https:\/\/[^\s<>"']+/gi) || []).map(u=>u.replace(/[).,;]+$/,""));

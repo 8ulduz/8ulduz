@@ -5,6 +5,29 @@ const menbe="Açılış bugün yapıldı. Toplam 24 proje için anlaşma imzalan
 const nitq="The talks lasted 3 days.";
 const q={basliq:"",duzelt:true,menbe,nitq,tercume:false,vaxtlar:""};
 const duzelis="Tərəflər 24 layihə üzrə razılaşma imzaladı";
+test("rubrika ayrıca başlıq olmur, oyunçuların sırası və hesab dəyişmir",()=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const s='Azərbaycan I Liqası\n\n"Şahdağ Qusar" 2:0 "Şimal"';
+  const tam='Azərbaycan I Liqası — "Şahdağ Qusar" 2:0 "Şimal"';
+  const tg=M.tgAday({post:"kanal/1",text:s,video:"https://cdn4.telesco.pe/a"},{kanal:"kanal"});
+  const ig=M.igAday({id:"1",caption:s,media_url:"https://cdninstagram.com/a.mp4"},{hesab:"kanal"},"ig");
+  assert.equal(tg.title,tam);
+  assert.equal(ig.title,tam);
+  assert.equal(Y.basliqSec("Azərbaycan I Liqası",{olduguKimi:true},s),tam);
+  assert.equal(Y.basliqSec(tam,{uygun:true},s),tam);
+  for(const sehv of ["Azərbaycan I Liqası",tam.replace("2:0","0:2"),'“Şimal” 2:0 “Şahdağ Qusar”'])
+    assert.equal(Y.basliqSec(sehv,{uygun:true},s),"");
+  const diger='Azərbaycan I Liqası\n"Zaqatala" 1:1 "Mingəçevir"';
+  assert.equal(M.eyniHadise(tg,{title:Y.menbeFormasi(diger).ilkSetir}),false);
+  assert.equal(Y.menbeFormasi("Azərbaycan Kuboku\nOyun saat 18:30 başlayır").hesab,undefined);
+});
+test("sual başlığı, ayrıca fakt, rubrika və abunə sətri ayrılır",()=>{
+  const az="Tunel nə vaxt açılacaq?";
+  assert.equal(Y.menbeFormasi("❗ Son dəqiqə\n\n"+az).ilkSetir,az);
+  assert.equal(Y.menbeFormasi("Nazir açıqladı:\nYeni məktəb açılacaq").ilkSetir,"Nazir açıqladı: Yeni məktəb açılacaq");
+  assert.equal(Y.menbeFormasi(az+"\nƏtraflı məlumat üçün bizi izləyin").ilkSetir,az);
+  assert.equal(Y.menbeFormasi("Xəbər\n@reklam").ilkSetir,"Xəbər");
+});
 test("Qısa mənbə başlığı, sual və rəqəm həm ilkin, həm də düzəliş yolunda qorunur",async()=>{
   const az="Tunel nə vaxt istifadəyə veriləcək?", y=Y.basliqOxu({uygun:true,olduguKimi:true});
   assert.equal(Y.basliqSec("Tunel istifadəyə verildi",y,"🔥 "+az+"\nDigər məlumatlar",""),az);

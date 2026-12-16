@@ -306,14 +306,14 @@ async function sahibBudaq(env, f, signal) {
 }
 function tgAday(p, m) {
   if (!p?.video || !urlOlur(p.video)) return null;
-  return { id: `tg-${p.post}`, nov: "tg", m: "xeber", sahib: false, title: String(p.text || "").split("\n")[0].slice(0, 300), text: String(p.text || "").slice(0, 600),
+  return { id: `tg-${p.post}`, nov: "tg", m: "xeber", sahib: false, title: Q.menbeSetri(p.text).basliq.slice(0, 300), text: String(p.text || "").slice(0, 600),
     url: p.video, link: p.link, sourceUrl: p.link, publishedAt: p.at ? new Date(p.at).toISOString() : "", hesab: m.kanal, kanal: m.kanal,
     source: m.ad || m.kanal, sayt: m.sayt || "", ...(p.oxundu ? {_tgOxundu:p.oxundu} : {}) };
 }
 function igAday(x, m, nov) {
   const url = String(x?.media_url || "");
   if (!urlOlur(url) || x?.media_type === "IMAGE") return null;
-  return { id: `ig-${x.id}`, nov, m: nov === "hesab" ? "hesab" : "xeber", sahib: false, title: String(x.caption || "").split("\n")[0].slice(0, 300),
+  return { id: `ig-${x.id}`, nov, m: nov === "hesab" ? "hesab" : "xeber", sahib: false, title: Q.menbeSetri(x.caption).basliq.slice(0, 300),
     text: String(x.caption || "").slice(0, 600), url, link: x.permalink || `https://www.instagram.com/${m.hesab}/`,
     sourceUrl: x.permalink || "", publishedAt: x.timestamp || "", hesab: m.hesab, source: m.ad || m.hesab, sayt: m.sayt || "" };
 }
