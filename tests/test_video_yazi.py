@@ -3,6 +3,8 @@ qoruyan süzgəc (temiz) təmiz funksiyadır."""
 import os
 import sys
 import unittest
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".github", "scripts"))
 import video_yazi as Y  # noqa: E402
@@ -10,6 +12,49 @@ import video_yazi as Y  # noqa: E402
 
 def h(m, b=0.0, s=2.0, sessiz=0.05, logp=-0.3, sixilma=1.4):
     return {"b": b, "s": s, "m": m, "sessiz": sessiz, "logp": logp, "sixilma": sixilma}
+
+
+class Dil(unittest.TestCase):
+    def test_az_tr_ne_transkript_ne_de_soz_vaxti_yaradir(self):
+        for dil in ("az", "tr", "tr-TR", "az-Latn-AZ"):
+            model = Mock()
+            model.detect_language.return_value = (dil, .95, [])
+            model.transcribe.side_effect = AssertionError("yerli danışıq yazıldı")
+            with patch.object(Y, "nitq_aralari", return_value=[{"start": 0, "end": 160000}]):
+                y, xam, soz = Y.nitqi_yaz(range(160000), model, word_timestamps=True)
+            self.assertEqual((y["dil"], y["nitq_s"], y["soz"], y["metn"], y["hisseler"], xam, soz),
+                             (dil, 10, 0, "", [], [], []))
+            self.assertEqual(Y.dinle("olmayan.mp4", 0, 1, dil, model)["soz"], [])
+            model.transcribe.assert_not_called()
+
+    def test_yerli_nitqden_evvel_qisa_kuy_xarici_danisiq_sayilmir(self):
+        model = Mock()
+        model.detect_language.side_effect = [("ko", .36, []), ("az", .96, [])]
+        with patch.object(Y, "nitq_aralari", return_value=[{"start":0,"end":15520}, {"start":32000,"end":224000}]):
+            y, _, _ = Y.nitqi_yaz(range(224000), model)
+        self.assertEqual(y["dil"], "az")
+        model.transcribe.assert_not_called()
+
+    def test_dil_qarisiqdirsa_yalniz_xarici_hisse_oz_vaxtinda(self):
+        model = Mock()
+        model.detect_language.side_effect = [("az", .95, []), ("en", .9, []), ("tr", .8, [])]
+        model.transcribe.return_value = ([SimpleNamespace(start=.5, end=2, text="Hello", no_speech_prob=.1,
+                                                         avg_logprob=-.4, compression_ratio=1.1)], None)
+        with patch.object(Y, "nitq_aralari", return_value=[{"start": i, "end": i + 48000} for i in range(0,144000,48000)]):
+            y, _, _ = Y.nitqi_yaz(range(144000), model)
+        self.assertEqual(model.transcribe.call_count, 1)
+        self.assertEqual(model.transcribe.call_args.args[0], range(48000,96000))
+        self.assertEqual(y["hisseler"], [{"b": 3.5, "s": 5, "m": "Hello"}])
+
+    def test_kino_sessizlik_ve_bolunmus_dil_ehtimali(self):
+        for cavab, yalniz, ara in [(("en", .94, []), True, True), (("fa", .3, [("az",.22),("tr",.18)]), False, True),
+                                    (None, False, False)]:
+            model = Mock()
+            model.detect_language.return_value = cavab
+            with patch.object(Y, "nitq_aralari", return_value=[{"start": 0, "end": 64000}] if ara else []):
+                y, _, _ = Y.nitqi_yaz(range(64000), model, yalniz_dil=yalniz)
+            self.assertTrue(y["yalniz_dil"])
+            model.transcribe.assert_not_called()
 
 
 class Temiz(unittest.TestCase):

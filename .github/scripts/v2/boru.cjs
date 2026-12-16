@@ -425,12 +425,14 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       if (!d || ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(d,net,now))) return {ok:false,sebeb:"kino üzrə aktiv blok"};
     }
   }
+  danisiq = require("../video-yazi.cjs").yazisiz(danisiq);
   if (danisiq) sec.nitqIzi = MV.nitqIzi(danisiq.metn || A.hisseler(danisiq).map(h=>h.m).join(" "));
   const xarici = A.lazim(danisiq);
   setir(log, "ses", info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
   const menbe = Q.linksiz(sec.text || sec.title || "").slice(0,1500);
   const nitq = (A.hisseler(danisiq).map(h => h.m).join(" ") || danisiq?.metn || "").slice(0,2500);
-  const melumat = { basliq:hokm.basliq, menbe, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
+  const forma = Y.menbeFormasi(menbe);
+  const melumat = { basliq:hokm.basliq, menbe, ...forma, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
   let yox = null;
   const secilmis = emr?.basliq;
   const eser = sec.sahib && hokm.kino && Q.kinoBasliq(hokm.film);
@@ -441,10 +443,18 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
   // Xarici nitq varsa tərcüməni yenə al.
+  let basliqKadrlari = yollar;
   if (xarici && setirler && danisiq.hisseler===setirler && secilmis) yox={altyazi:setirler};
   else if (xarici || (!secilmis && !sec.kino)) try {
     opts.merhele?.("basliq");
-    const j = await sorgu(Y.YOXLA + JSON.stringify(melumat), yollar, { env, fetch: f, log, gemini: opts.gemini });
+    // Mənbə qısadırsa eyni altı kadrı təkrar göndərmə. İlk saniyələrdəki
+    // hərəkəti və aralıq anları mövcud ikinci sorğuda yoxla.
+    if (!secilmis && !sec.kino && (menbe.length < 80 || forma.sual || !Y.menaliBasliq(hokm.basliq)) &&
+        (!canli || sec.sahib || !Q.azSayilir(sec) || Q.montajQal(gec()) > 20000)) {
+      const ara = (opts.kadrlar || MD.kadrlar)(is,path.join(dir,"basliq-kadr"),undefined,"basliq");
+      if (ara.length >= 3) basliqKadrlari = ara;
+    }
+    const j = await sorgu(Y.YOXLA + JSON.stringify(melumat), basliqKadrlari, { env, fetch: f, log, gemini: opts.gemini });
     if (j == null) return {ok:false,sebeb:"başlıq xidməti cavab vermədi"};
     yox = Y.basliqOxu(j);
     if (!yox) return {ok:false,sebeb:"Kadr cavabı natamamdır"};
@@ -459,14 +469,14 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // Eyni montajı yenidən başlatmaq əvəzinə yalnız alınmayan mətni bir
   // dəfə düzəlt. Rədd edilmiş başlığı ikinci dəfə təsdiqlətmə.
   if (canli && (basliqLazim || tercumeLazim) &&
-      (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec()) > 20000))) {
+      (sec.sahib || (!sec.kino && !Q.azSayilir(sec) && basliqLazim) || (Q.azSayilir(sec) && Q.montajQal(gec()) > 20000))) {
     const sor = { ...melumat, basliq:basliqLazim ? "" : title,
       tercume:tercumeLazim, vaxtlar:tercumeLazim ? melumat.vaxtlar : "", duzelt:true };
     // Başlıq hazırdırsa əvvəlki ümumi kadr sorğusunu təkrarlama.
     // Sətirləri qısaldılmış, yuvarlaqlaşdırılmış mətndən çıxarmırıq.
     if (tercumeLazim && !basliqLazim) sor.hisseler=A.hisseler(danisiq);
     try {
-      const j = await sorgu(Y.YOXLA + JSON.stringify(sor), yollar, { env, fetch:f, log, gemini:opts.gemini });
+      const j = await sorgu(Y.YOXLA + JSON.stringify(sor), basliqKadrlari, { env, fetch:f, log, gemini:opts.gemini });
       const netice = Y.basliqOxu(j);
       if (netice && basliqLazim) title = Y.basliqSec("",netice,menbe,nitq);
       if (netice && tercumeLazim) cues = netice.altyazi;
@@ -483,7 +493,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   setir(log, "basliq", `${sec.id} — ${secilmis ? "sahib" : title === hokm.basliq || sec.kino ? "uyğun" : "düzəliş"}: ${title}`, env);
   if (!sec.sahib && require("../video-tekrar.cjs").texnologiya({ ...sec,title })) return {ok:false,sebeb:"texnologiya seçimi bağlıdır"};
   if (!sec.sahib) sec.text ||= sec.title;
-  sec.title = title; sec.tesvir = hokm.tesvir || "";
+  sec.title = title;
+  sec.tesvir = title === hokm.basliq && !forma.sual ? hokm.tesvir || "" : "";
   const tt = Q.tekrar(sec, state, now,{env:icra});
   if (tt) return { ok: false, sebeb: tt };
   if (!sec.sahib && T.gozleyen(state,saat(),sec)) return {ok:false,sebeb:"eyni video təsdiq növbəsindədir"};

@@ -86,7 +86,7 @@ def birlesdir(olcu, ikinci):
     if not ikinci or "dil" not in ikinci:
         return olcu
     out = dict(olcu)
-    out.update({k: ikinci[k] for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz", "e_nitq_s", "e_soz") if k in ikinci})
+    out.update({k: ikinci[k] for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz", "e_nitq_s", "e_soz", "yalniz_dil") if k in ikinci})
     out["base"] = {k: olcu.get(k) for k in ("dil", "dil_p", "az_p", "tr_p", "nitq_s", "soz")}
     out["model"] = IKINCI_MODEL
     return out
@@ -124,6 +124,8 @@ def qrup(x, olcu, env=None):
     out = {k: olcu.get(k) for k in ("audio", "db", "dil", "dil_p", "nitq_s", "soz", "e_nitq_s", "e_soz", "az_p", "tr_p", "dur", "model", "base")}
     if not olcu.get("audio") or (olcu.get("db") is not None and olcu["db"] < SESSIZ_DB):
         grup, sebeb = 3, "səs yoxdur"
+    elif olcu.get("yalniz_dil") and olcu.get("dil") in ("az", "tr"):
+        grup, sebeb = 1, f"orijinal danışıq ({olcu['dil']}), yazısız"
     elif _guclu_xarici(olcu, tur):
         grup, sebeb = 2, f"xarici dildə danışıq ({olcu.get('dil')} {olcu.get('dil_p') or 0:.2f}; {olcu.get('nitq_s') or 0:.1f} s nitq, {olcu.get('soz') or 0} söz — dil əminliyi aşağı, nitq güclü)"
     elif (olcu.get("nitq_s") or 0) >= NITQ_MIN_S and (olcu.get("soz") or 0) >= SOZ_MIN and _eminlik(olcu) >= DIL_P_MIN:
@@ -204,16 +206,13 @@ def _yaz(pcm, model_adi, qovluq=None):
     if not audio.size:
         return {}
     model = WhisperModel(model_adi, device="cpu", compute_type="int8", download_root=qovluq or None)
-    segs, info = model.transcribe(audio, language=None, beam_size=1, vad_filter=True, condition_on_previous_text=False)
-    segs = list(segs)
-    probs = dict(info.all_language_probs or [])
     import video_yazi as VY
-    his = VY.temiz([{"b": s.start, "s": s.end, "m": s.text, "sessiz": s.no_speech_prob, "logp": s.avg_logprob, "sixilma": s.compression_ratio} for s in segs])
-    return {"e_nitq_s": round(sum(max(0.0, h["s"] - h["b"]) for h in his), 1), "e_soz": sum(len(h["m"].split()) for h in his),
-            "dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
-            "az_p": round(float(probs.get("az", 0)), 3), "tr_p": round(float(probs.get("tr", 0)), 3),
-            "nitq_s": round(sum(max(0.0, s.end - s.start) for s in segs), 1),
-            "soz": sum(len(s.text.split()) for s in segs), "metn": " ".join(s.text.strip() for s in segs)[:300]}
+    y, xam, _ = VY.nitqi_yaz(audio, model, beam_size=1)
+    if y["yalniz_dil"]:
+        return y
+    return {**y, "e_nitq_s": y["nitq_s"], "e_soz": y["soz"],
+            "nitq_s": round(sum(h["s"] - h["b"] for h in xam), 1),
+            "soz": sum(len(h["m"].split()) for h in xam), "metn": y["metn"][:300]}
 
 
 # Söz vaxtları (koordinator, 2026-11-30; sahib Flora Kərimova videosunu sildi: «mahnı çox yarımçıq kəsilirdi … söz yarıyarımçıq
@@ -225,6 +224,9 @@ SOZ_PENCERE_S = 60
 
 def soz_vaxtlari(fayl, model_adi="base", qovluq=None, dil=None):
     """[[başlanğıc, son(, 1)], …] — klipin ilk SOZ_PENCERE_S saniyəsində Whisper-in eşitdiyi sözlər (saniyə, klipin öz vaxtı)."""
+    import video_yazi as VY
+    if VY.yerlidir(dil):
+        return []
     import numpy as np
     from faster_whisper import WhisperModel
     pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", str(SOZ_PENCERE_S), "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
@@ -233,11 +235,9 @@ def soz_vaxtlari(fayl, model_adi="base", qovluq=None, dil=None):
     if not audio.size:
         return []
     model = WhisperModel(model_adi, device="cpu", compute_type="int8", download_root=qovluq or None)
-    segs, _ = model.transcribe(audio, language=dil if dil in ("az", "tr", "en", "ru") else None, beam_size=1, vad_filter=True,
-                               condition_on_previous_text=False, word_timestamps=True)
+    _, _, soz = VY.nitqi_yaz(audio, model, beam_size=1, word_timestamps=True)
     # Durğu ilə bitən söz (cümlə, misra, vergül) — üçüncü element 1: montaj ondan sonra kəsə bilər (Whisper-in söz vaxtları adətən bitişikdir).
-    return [[round(float(w.start), 2), round(float(w.end), 2)] + ([1] if re.search(r"[.!?…,;:]$", (w.word or "").strip()) else [])
-            for s in segs for w in (s.words or []) if w.end > w.start]
+    return [[round(b, 2), round(s, 2)] + ([1] if re.search(r"[.!?…,;:]$", w) else []) for b, s, w in soz]
 
 
 def main():
