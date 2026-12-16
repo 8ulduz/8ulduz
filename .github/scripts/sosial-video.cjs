@@ -1548,12 +1548,20 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
     async post(x, video, f, log, tekrar = async () => "", opt = {}) {
       if (!igText(x)) return { skip: "yazı videoya uyğun azərbaycanca deyil" };
       const q = `access_token=${encodeURIComponent(this.token)}`, get = u => f(u, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
-      const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
-      // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.
-      const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 10);
-      if (env.VIDEO_META_REDAKSIYA==="1" && Number.isSafeInteger(Number(lim?.quota_usage)) && lim?.quota_usage!=null)
-        log(`v2 post: instagram — son 24 saatda API ilə ${Number(lim.quota_usage)}/${kvota}${Number(lim?.config?.quota_total)>0?"":" (ehtiyat hədd)"}`);
-      if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };
+      const sonVaxt = Number.isFinite(opt.sonVaxt) ? opt.sonVaxt : Infinity;
+      const bitdi = (gozleme=0) => indi()+gozleme>=sonVaxt;
+      const gec = {skip:"4 dəqiqə həddi"};
+      const igHedd = async () => {
+        const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
+        // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.
+        const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 10);
+        if (env.VIDEO_META_REDAKSIYA==="1" && Number.isSafeInteger(Number(lim?.quota_usage)) && lim?.quota_usage!=null)
+          log(`v2 post: instagram — son 24 saatda API ilə ${Number(lim.quota_usage)}/${kvota}${Number(lim?.config?.quota_total)>0?"":" (ehtiyat hədd)"}`);
+        if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };
+      };
+      if (bitdi()) return gec;
+      const hedd = await igHedd();
+      if (hedd || bitdi()) return hedd || gec;
       // rupload «ProcessingFailedError» (retriable: false). Yükləmə sorğusu faylı alıb emalı ~30 s gözləyir; emal o vaxtda bitməsə 400
       // qaytarır, amma konteyner emalı davam etdirir (IN_PROGRESS). 2026-12-06 ölçüsü (iki günün 43 videosu, koordinator «B»): 30 s-dən
       // qısa və 10 MB-dan kiçik videolar ilk cəhddə keçirdi; 60 s-dən uzunların heç biri ilk cəhddə keçmədi. Rədddən 60–90 s sonra
@@ -1579,7 +1587,9 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
         let st = "", baytVar = false, vsYox = false;
         const yukBas = indi();
         for (let i = 0, n = Math.ceil(emalS * 1000 / Math.max(1, igPoll)); i < n; i++) {
+          if (bitdi(igPoll)) return {gec:true};
           await gozle(igPoll);
+          if (bitdi()) return {gec:true};
           const s = await get(`${root}${id}?fields=status_code,status&${q}`);
           st = s?.status_code || "";
           if (st === "FINISHED") return { ok: true };
@@ -1665,12 +1675,17 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
           return false;
         };
         for (; t < cehdSay; t++) {
+          if (bitdi(igPoll)) return { xeta:gec.skip };
           if (t) {
             if (indi() - bas >= budce) { log(`instagram: ${Math.round((indi() - bas) / 1000)} s keçdi (VIDEO_IG_BUDCE_S ${budce / 1000}) — bu işdə yeni konteyner yoxdur`); break; }
-            await gozle(num(env.VIDEO_IG_RETRY_MS, 60000) * (t + 1) / 2);
+            const ara=num(env.VIDEO_IG_RETRY_MS, 60000) * (t + 1) / 2;
+            if (bitdi(ara+igPoll)) return { xeta:gec.skip };
+            await gozle(ara);
+            if (bitdi(igPoll)) return { xeta:gec.skip };
             log(`instagram: yükləmə alınmadı (${son}) — yeni konteynerlə təkrar (${t + 1}/${cehdSay})`);
           }
           let init = await konteyner();
+          if (bitdi(igPoll)) return { xeta:gec.skip };
           if (!init?.id) return { xeta: `konteyner: ${JSON.stringify(init?.error || init).slice(0, 300)}` };
           let id = encodeURIComponent(init.id), url = init.uri || `https://rupload.facebook.com/ig-api-upload/${ver}/${init.id}`;
           let r = yol === "hisseli" && buf.length > HISSE ? await hisseli(url, id, buf) : await tekSorgu(url, buf);
@@ -1699,6 +1714,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
           if (!ok && b === 0) { if (yukXetasi(`${xetaOf(up, upj)}; server faylı almayıb`, fileXOf(vs0))) return { son, t: t + 1, fileX }; continue; }
           if (!ok) log(`instagram: yükləmə cavabı xəta idi (${xetaOf(up, upj)}) — konteynerin emalı gözlənilir (ən çox ${emalS} s)`);
           const e = await emal(id, ok);
+          if (e.gec || bitdi()) return { xeta:gec.skip };
           const vs = e.ok ? null : await diaq(id, e.yukXeta ? `tez aşkar: ${e.yukXeta}` : e.xeta ? `emal ${e.xeta.split(" ")[0]}` : `gözləmə bitdi, ${emalS} s`);
           if (e.yukXeta) { if (yukXetasi(`${ok ? "HTTP 200" : xetaOf(up, upj)}; ${e.yukXeta}`, (e.yukXeta.match(/FILE_(DELETED|NOT_FOUND)/) || [])[0] || fileXOf(vs))) return { son, t: t + 1, fileX }; continue; }
           // Gözləmədən sonra server bir bayt da almayıbsa (bytes_transferred 0) bu emal deyil, yükləmə xətasıdır: növbəti cəhd və ya
@@ -1739,18 +1755,22 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const urlYolu = async () => {
         const on = await onKonteyner();
         if (on) return on;
+        if (bitdi(igPoll)) return gec;
         let t = null;
-        try { t = await igUrl(video, { env, f }); } catch (e) { log(`instagram: ünvan yolu — ${String(e?.message || e).slice(0, 160)} — rupload yoluna keçid`); return null; }
+        try { t = await igUrl(video, { env, f, fon:opt.fon }); } catch (e) { log(`instagram: ünvan yolu — ${String(e?.message || e).slice(0, 160)} — rupload yoluna keçid`); return null; }
         if (!t) return null;
         if (t.xeta) { log(`instagram: ünvan yolu — ${t.xeta} — rupload yoluna keçid`); return null; }
         try {
+          if (bitdi(igPoll)) return gec;
           const init = await form(f, `${root}${encodeURIComponent(this.ig)}/media`, { media_type: "REELS", video_url: t.url, caption: igText(x),
             thumb_offset: String(Math.round((x.cover_s || 1.5) * 1000)) }, this.token).then(json).catch(e => ({ error: { message: String(e?.message || e) } }));
           if (!init?.id) { log(`instagram: ünvan yolu — konteyner: ${JSON.stringify(init?.error?.message || init?.error || init).slice(0, 200)} — rupload yoluna keçid`); return null; }
           const id = encodeURIComponent(init.id), son = indi() + Math.min(emalS, num(env.VIDEO_IG_URL_WAIT_S, 420)) * 1000;
           let st = "", s = {};
           while (indi() < son) {
+            if (bitdi(igPoll)) return gec;
             await gozle(igPoll);
+            if (bitdi()) return gec;
             s = await get(`${root}${id}?fields=status_code,status&${q}`);
             st = s?.status_code || "";
             if (st === "FINISHED") { log(`instagram: ünvan yolu — Meta faylı özü çəkdi, konteyner hazırdır (${(video.length / 1e6).toFixed(1)} MB)`); return { hazir: true, init }; }
@@ -1759,11 +1779,15 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
           log(`instagram: ünvan yolu — konteyner ${st || "?"} (${String(s?.status || "vaxt bitdi").slice(0, 160)}) — rupload yoluna keçid`);
           return null;
         } finally {
-          const ok = await t.sil();
-          if (!ok) log("instagram: ünvan yolu — müvəqqəti fayl silinmədi (6 saat sonra növbəti iş silir)");
+          const sil = async () => {
+            if (!await t.sil()) log("instagram: ünvan yolu — müvəqqəti fayl silinmədi (6 saat sonra növbəti iş silir)");
+          };
+          if (opt.fon) opt.fon(sil().catch(()=>log("instagram: müvəqqəti fayl silinmədi")));
+          else await sil();
         }
       };
       const uy = await urlYolu();
+      if (uy?.skip || bitdi()) return gec;
       // Yalnız konteyner (ig-on): dərc yoxdur — konteynerin nömrəsi və mətni faylda qalır, paylaşım onu götürür.
       if (opt.konteynerYalniz) return uy?.hazir ? { ok: true, konteyner: uy.init.id, cap: igText(x) } : { ok: false, error: "ön konteyner hazır olmadı" };
       const ehtiyatOlar = video.length > num(env.VIDEO_IG_EHTIYAT_MB, 15) * 1e6 && env.VIDEO_IG_EHTIYAT !== "0";
@@ -1782,6 +1806,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
         if (indi() - bas >= budce) { log(`instagram: bitreyt ehtiyatı (${k + 1}-ci pillə) yoxdur — ${Math.round((indi() - bas) / 1000)} s keçdi (VIDEO_IG_BUDCE_S ${budce / 1000})`); break; }
         const hedef = pl.mb * 1e6;
         if (cari.length <= hedef) continue;
+        if (bitdi(igPoll)) return gec;
         const kicik = await kodla(video, hedef, dur, log, { zorla720: pl.zorla720 });
         if (!(kicik?.length && kicik.length < cari.length)) break;
         log(`instagram: bitreyt ehtiyatı (${k + 1}-ci pillə${pl.zorla720 ? ", 720p" : ""}) — ${(video.length / 1e6).toFixed(1)} MB → ${(kicik.length / 1e6).toFixed(1)} MB (yalnız Instagram; Facebook orijinalı alıb), bir cəhd`);
@@ -1792,33 +1817,43 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
         cari = kicik;
       }
       if (!yd.hazir) return { ok: false, error: `yükləmə (${yd.t} cəhd): ${yd.son}` };
-      const init = yd.init;
-      // Dərcdən dərhal əvvəl hesabın öz siyahısı bir də (emal vaxtında başqa iş eyni videonu dərc edə bilərdi). Dərc olunmayan konteyner
-      // 24 saatda özü silinir.
-      const tk = await tekrar();
-      if (tk) return { skip: tk };
-      const basla = Date.now();
-      const pub = await dercCavab(form(f, `${root}${encodeURIComponent(this.ig)}/media_publish`, { creation_id: init.id }, this.token));
-      const pj = await dercCavab(json(pub));
-      // Görünmə yoxlaması (koordinator, 2026-12-01: «bal yarmarkası» və «Avtomobilə…» ProcessingFailedError-dan sonra «paylaşıldı» yazıldı,
-      // amma hesabın media siyahısında yox idi): media nömrəsi hesabın son mediaları arasında permalink ilə görünməlidir. Dərc cavabı
-      // nömrə verməyibsə (konteyner PUBLISHED) post son medialarda mətnə və vaxta görə axtarılır. Görünməyən post «alınmadı» sayılır.
-      const gorun = async mediaId => {
-        const son = Date.now() + num(env.VIDEO_IG_GORUN_S, 45) * 1000, mtn = igText(x).slice(0, 120);
-        for (let i = 0; ; i++) {
-          if (i) await wait(num(env.VIDEO_IG_GORUN_MS, 10000));
-          const l = await get(`${root}${encodeURIComponent(this.ig)}/media?fields=id,permalink,caption,timestamp&limit=10&${q}`);
-          const m = (l?.data || []).find(m => mediaId ? String(m.id) === String(mediaId)
-            : String(m.caption || "").slice(0, 120) === mtn && Date.parse(m.timestamp) >= basla - 120000);
-          if (m) return { ok: true, id: String(m.id), link: m.permalink || "" };
-          if (Date.now() >= son) return { ok: false, error: `dərc cavabı ${mediaId ? `media nömrəsi verdi (${mediaId})` : "xəta idi, konteyner PUBLISHED"}, amma post hesabın son mediaları arasında görünmür (${num(env.VIDEO_IG_GORUN_S, 45)} s)` };
+      const dercEt = async () => {
+        if (bitdi()) return gec;
+        // Paralel emalda başqa yazı son yeri tuta bilər. Bu oxunuş
+        // və media_publish eyni hesab növbəsində ayrılmazdır.
+        if (opt.dercSira) {
+          const yeniHedd=await igHedd();
+          if (yeniHedd || bitdi()) return yeniHedd || gec;
         }
+        const init = yd.init;
+        // Dərcdən dərhal əvvəl hesabın öz siyahısı bir də (emal vaxtında başqa iş eyni videonu dərc edə bilərdi). Dərc olunmayan konteyner
+        // 24 saatda özü silinir.
+        const tk = await tekrar();
+        if (tk) return { skip: tk };
+        const basla = Date.now();
+        const pub = await dercCavab(form(f, `${root}${encodeURIComponent(this.ig)}/media_publish`, { creation_id: init.id }, this.token));
+        const pj = await dercCavab(json(pub));
+        // Görünmə yoxlaması (koordinator, 2026-12-01: «bal yarmarkası» və «Avtomobilə…» ProcessingFailedError-dan sonra «paylaşıldı» yazıldı,
+        // amma hesabın media siyahısında yox idi): media nömrəsi hesabın son mediaları arasında permalink ilə görünməlidir. Dərc cavabı
+        // nömrə verməyibsə (konteyner PUBLISHED) post son medialarda mətnə və vaxta görə axtarılır. Görünməyən post «alınmadı» sayılır.
+        const gorun = async mediaId => {
+          const son = Date.now() + num(env.VIDEO_IG_GORUN_S, 45) * 1000, mtn = igText(x).slice(0, 120);
+          for (let i = 0; ; i++) {
+            if (i) await wait(num(env.VIDEO_IG_GORUN_MS, 10000));
+            const l = await get(`${root}${encodeURIComponent(this.ig)}/media?fields=id,permalink,caption,timestamp&limit=10&${q}`);
+            const m = (l?.data || []).find(m => mediaId ? String(m.id) === String(mediaId)
+              : String(m.caption || "").slice(0, 120) === mtn && Date.parse(m.timestamp) >= basla - 120000);
+            if (m) return { ok: true, id: String(m.id), link: m.permalink || "" };
+            if (Date.now() >= son) return { ok: false, error: `dərc cavabı ${mediaId ? `media nömrəsi verdi (${mediaId})` : "xəta idi, konteyner PUBLISHED"}, amma post hesabın son mediaları arasında görünmür (${num(env.VIDEO_IG_GORUN_S, 45)} s)` };
+          }
+        };
+        if (pub.ok && pj?.id) return gorun(pj.id);
+        // social.cjs (2026-11-13…20): dərc cavabı xəta olsa da post çıxa bilir — konteynerin statusu yoxlanır.
+        await wait(num(env.VIDEO_POLL_MS, 15000) / 3);
+        if ((await get(`${root}${encodeURIComponent(init.id)}?fields=status_code&${q}`))?.status_code === "PUBLISHED") return gorun(null);
+        return { ok: false, error: `dərc: HTTP ${pub.status} ${JSON.stringify(pj?.error || pj).slice(0, 300)}` };
       };
-      if (pub.ok && pj?.id) return gorun(pj.id);
-      // social.cjs (2026-11-13…20): dərc cavabı xəta olsa da post çıxa bilir — konteynerin statusu yoxlanır.
-      await wait(num(env.VIDEO_POLL_MS, 15000) / 3);
-      if ((await get(`${root}${encodeURIComponent(init.id)}?fields=status_code&${q}`))?.status_code === "PUBLISHED") return gorun(null);
-      return { ok: false, error: `dərc: HTTP ${pub.status} ${JSON.stringify(pj?.error || pj).slice(0, 300)}` };
+      return opt.dercSira ? opt.dercSira(dercEt) : dercEt();
     } });
   return list;
 }

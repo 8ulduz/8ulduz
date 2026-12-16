@@ -41,5 +41,8 @@ function izle(is) {
   isler.add(is);
   return is.finally(() => isler.delete(is));
 }
-async function bitir() { await Promise.allSettled([...isler]); }
+async function bitir() {
+  // Son göndəriş bitərkən müvəqqəti faylın silinməsi də başlaya bilər.
+  while (isler.size) await Promise.allSettled([...isler]);
+}
 module.exports = { hesab, basla, bitir, izle };

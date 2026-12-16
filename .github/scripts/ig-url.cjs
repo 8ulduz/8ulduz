@@ -53,10 +53,14 @@ async function temizle(cfg, { f = globalThis.fetch, now = Date.now() } = {}) {
 }
 
 // video (Buffer) → { url, sil() } | { xeta }. sil() xətanı atmır.
-async function hazirla(video, { env = process.env, f = globalThis.fetch, now = Date.now(), rnd } = {}) {
+async function hazirla(video, { env = process.env, f = globalThis.fetch, now = Date.now(), rnd, fon } = {}) {
   const cfg = cfgOf(env);
   if (!cfg) return null;
-  await temizle(cfg, { f, now });
+  // Yalnız 6 saatdan köhnə fayllar silinir. Təzə videonun yüklənməsi
+  // siyahını gözləmir, işçi bağlananda təmizliyin sonunu gözləyir.
+  const qaliq=temizle(cfg,{f,now});
+  if (fon) fon(qaliq);
+  else await qaliq;
   const name = adOf(rnd);
   const put = await VV.s3(cfg, "PUT", name, { body: video, type: "video/mp4", cache: "no-store", f, now }).catch(e => ({ ok: false, status: 0, code: String(e?.message || e).slice(0, 80) }));
   if (!put.ok) return { xeta: `R2-yə yazılmadı (${put.status} ${put.code || ""})`.trim() };
