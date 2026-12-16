@@ -80,7 +80,8 @@ function sahibMontaji(o, sec, cues, render, dir) {
 }
 
 async function boru(opts = {}) {
-  const env = opts.env || process.env, log = opts.log || console.log, now = opts.now || Date.now(), f = opts.fetch || globalThis.fetch;
+  const env = opts.env || process.env, log = opts.log || console.log, f = opts.fetch || globalThis.fetch;
+  let now = opts.now || Date.now();
   const state = opts.state || H.bos(), dir = opts.dir || path.join(process.cwd(), "video-v2-out"), run = env.GITHUB_RUN_ID || "yerli";
   const t0 = Date.now(), canli = env.VIDEO_V2_CANLI === "1", hesabat = bosHesabat(canli);
   fs.mkdirSync(dir, { recursive: true });
@@ -94,9 +95,11 @@ async function boru(opts = {}) {
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), budceMs);
   let paket = { namized: [], rss: [], say: {} };
-  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec, tgLent:opts.tgLent, havaYoxla:Hava.proqnoz }) || paket; }
+  const secimSaati = opts.tgLent && saatOf(opts,now);
+  try { paket = await (opts.topla || (o => M.topla(o)))({ root: opts.root, env, fetch: f, now, log, signal: ac.signal, budceMs, bas: basSec, tgLent:opts.tgLent, saat:secimSaati, havaYoxla:Hava.proqnoz }) || paket; }
   catch (e) { if (!ac.signal.aborted) setir(log, "fetch", `alınmadı (${e.message})`, env); }
   clearTimeout(timer);
+  if (secimSaati) now = secimSaati();
   const kohneSahib = env.VIDEO_SAHIB_BASLA ? [] : await M.sahibKohne(env, f).catch(() => []);
   state.sahibBitdi = [...new Set([...(state.sahibBitdi || []), ...kohneSahib].map(String))];
   if (kohneSahib.length && !novbeBaglandi) {
@@ -547,7 +550,9 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   hesabat.gecikmeMs = gec();
   hesabat.teze = Q.xeberdir(sec) && Q.tezePenceresinde(hesabat.gecikmeMs);
   const askar = Math.max(0, tEnd - ilk);
-  const merhele = () => `aşkar ${Math.round(askar / 1000)} s, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
+  const tgVaxt = sec.nov==="tg" && !sec.sahib && sec._tgOxundu>=ilk && sec._tgOxundu<=tEnd ?
+    ` (ilk oxunuş ${Math.round((sec._tgOxundu-ilk)/1000)} s, növbə ${Math.round((tEnd-sec._tgOxundu)/1000)} s)` : "";
+  const merhele = () => `aşkar ${Math.round(askar / 1000)} s${tgVaxt}, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
   if (canli && Q.azSayilir(sec) && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 4 dəqiqə həddi` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];

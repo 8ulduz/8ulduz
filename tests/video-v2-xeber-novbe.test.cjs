@@ -22,7 +22,7 @@ function sinaq(t) {
     },xeta:sebeb=>child.emit("message",{sebeb})});
     return child;
   }
-  return {M,state,jobs,poll:(list,ms=0)=>M.hazirla(list,{dir,state,baslat,env:{},now:now+ms,log(){}})};
+  return {M,state,jobs,poll:(list,ms=0,oyat)=>M.hazirla(list,{dir,state,baslat,oyat,env:{},now:now+ms,log(){}})};
 }
 
 test("dolu təsdiq növbəsi xəbəri saxlamır, gözləyən iki montajın faylları ayrıdır",t=>{
@@ -110,4 +110,18 @@ test("Mənbə sahəsinin beş fərqli xətası kadr mətni olmadan ayrılır", t
     poll([]);
     assert.equal(state.montaj.xeber.xeta,kod);
   }
+});
+
+test("Uğursuz montajın yerini gözləyən ikinci yerli xəbər planlı fasiləni gözləmir",t=>{
+  const {poll,jobs}=sinaq(t);
+  const ikinci={...yerli,id:"tg-f/22",title:"Şəkidə körpü açılıb"};
+  let say=0;
+  const oyat=()=>say++;
+  poll([yerli],0,oyat);
+  jobs[0].xeta("Kadr rəddi");
+  assert.equal(say,1);
+  poll([yerli,ikinci],500,oyat);
+  assert.equal(say,2);
+  poll([yerli,ikinci],1000,oyat);
+  assert.deepEqual(jobs.map(j=>j.x.id),[yerli.id,ikinci.id]);
 });

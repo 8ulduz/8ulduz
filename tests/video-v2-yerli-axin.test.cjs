@@ -151,3 +151,15 @@ test("YouTube ehtiyatı yalnız texniki xətadan sonra işə düşür, açar adi
   assert.doesNotMatch(log[0],/yt-|fb-|gh-/);
   axin.dayan();
 });
+
+test("Əvvəlki dövrənin saatı yeni cavabı silmir, gələcək və vaxtı keçən xəbər seçilmir",async t=>{
+  const tv={kanallar:()=>[{}],oxu:async(m,{hal})=>{hal("ok");return [row];}};
+  const axin=A.izle({tv,yt:bos,fb:bos,indi:()=>now});
+  t.after(()=>axin.dayan());
+  await axin.yenile();
+  const oxu=ms=>axin.oxu(now+ms,[]).meqaleler;
+  assert.deepEqual(oxu(-21000),[]);
+  assert.deepEqual(oxu(0),[row]);
+  assert.deepEqual(oxu(220001),[]);
+  assert.deepEqual(oxu(0),[]);
+});

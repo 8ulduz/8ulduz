@@ -22,7 +22,7 @@ function hazirla(t, f) {
   let say = 0;
   const tgLent = M.tgIzle({ f, oyat: () => say++ });
   t.after(() => { tgLent.dayan(); fs.rmSync(root,{recursive:true,force:true}); });
-  return { yaz, tgLent, say:() => say,
+  return { root, yaz, tgLent, say:() => say,
     oxu:async () => (await M.topla({root,env,tgLent,fetch:f})).namized,
     kec:async ms => { t.mock.timers.tick(ms); await gozle(); } };
 }
@@ -87,4 +87,44 @@ test("7 saniyədən gec gələn cavab qəbul edilmir və sorğular üst-üstə d
   bitir(cavab(13));
   await gozle();
   assert.equal(a.say(),0);
+});
+
+test("Sahib növbəsi oxunarkən gələn TG videosu həmin seçimdədir, bir dəfə sayılır, ilk anı dəyişmir",async t=>{
+  let basla, sorgu=0;
+  const f=async u=>{
+    if(u.startsWith("https://t.me/")) { sorgu++; return cavab(101,kanal,kanal,now+1000); }
+    return new Promise(r=>{basla=()=>r(Response.json([]));});
+  };
+  const a=hazirla(t,f);
+  const is=M.topla({root:a.root,env:{X_ISTI:"0"},fetch:f,now,tgLent:a.tgLent,saat:Date.now});
+  await a.kec(1500);
+  basla();
+  const r=await is;
+  assert.equal(sorgu,1);
+  assert.equal(r.say.tgCavab,1);
+  assert.equal(r.say.tg,1);
+  assert.equal(r.namized[0].id,"tg-oxuaze/101");
+  assert.equal(Date.parse(r.namized[0].publishedAt),now+1000);
+  assert.equal(r.namized[0]._tgOxundu,now+1500);
+  await a.kec(30000);
+  assert.equal((await a.oxu())[0]._tgOxundu,now+1500);
+  assert.equal(sorgu,2);
+});
+
+test("HTTP 200 olan boş və başqa kanala aid səhifələr oxunmuş sayılmır, uzun səhifənin son videosu itməz",async t=>{
+  const son=await cavab(199).text();
+  const s=[new Response("giriş"),cavab(12,"basqa"),cavab(13,kanal,"basqa"),
+    new Response(son.replace('<div class="tgme_widget_message"', ' '.repeat(510000)+'<div class="tgme_widget_message"'))];
+  const f=async()=>s.shift();
+  const a=hazirla(t,f);
+  const yoxla=()=>M.topla({root:a.root,env,tgLent:a.tgLent,fetch:f});
+  await yoxla();
+  for(const ms of [0,30000,30000]) {
+    await a.kec(ms);
+    assert.equal((await yoxla()).say.tgCavab || 0,0);
+  }
+  await a.kec(30000);
+  const r=await yoxla();
+  assert.equal(r.say.tgCavab,1);
+  assert.equal(r.namized[0].id,"tg-oxuaze/199");
 });
