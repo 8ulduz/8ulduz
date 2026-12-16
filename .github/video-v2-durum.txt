@@ -1,13 +1,12 @@
-v2 skip: tg-xeberleroxu/181297 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 4/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (keçdi 2): tg-gencexeberaz/38350 3dəq keçdi | 2133146114245488877 159dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1122 ms — gələn 98, blok 6, köhnə 1, təkrar 2, sahib 0, təcili 1, az 0, dünya 79, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11244 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 15/1/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30745 ms, müddət 11244 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 54
-v2 fetch: IG sıra ok/814/8/8/0,ok/303/8/3/2,ok/453/8/3/0,ok/634/8/6/4,ok/604/8/4/0,ok/513/8/7/4,ok/393/8/5/5,ok/242/8/6/6,ok/151/8/2/0,ok/212/8/4/4,ok/121/8/0/0,ok/91/8/2/2,ok/544/8/6/2,ok/30/8/8/8,ok/899/8/6/5,ok/423/8/8/6 X sıra 500/2,500/0,404/1,500/1,500/4,404/4,500/1,500/0,500/3,500/1,500/12,500/0,500/8
-v2 fetch: tg 71/71 kanal, video 79, ig 1/16 hesab, video 19, keş 15, ig ünvansız 19, x 43 (isti 13), 4 dəq 2, rss 901, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 8, uyğun 0
-v2 fetch: 98 namizəd (sahib 8, x 43, tg 79, ig 19, rss 901)
+v2 fetch: IG sıra ok/832/8/8/0,ok/321/8/3/2,ok/471/8/3/0,ok/652/8/6/4,ok/622/8/4/0,ok/531/8/7/4,ok/411/8/5/5,ok/260/8/6/6,ok/169/8/2/0,ok/230/8/4/4,ok/139/8/0/0,ok/109/8/2/2,ok/562/8/6/2,ok/48/8/8/8,ok/17/8/6/5,ok/441/8/8/6 X sıra 500/2,500/0,404/1,500/1,500/4,404/4,500/1,500/0,500/3,500/1,500/12,500/0,500/8
+v2 fetch: tg 71/71 kanal, video 80, ig 1/16 hesab, video 18, keş 15, ig ünvansız 19, x 43 (isti 13), 4 dəq 3, rss 901, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 8, uyğun 0
+v2 fetch: 98 namizəd (sahib 8, x 43, tg 80, ig 18, rss 901)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-xqazeti/42585 — eyni hadisə barədə artıq iki xəbər var
@@ -18,23 +17,24 @@ v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-xeberleroxu/181297 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 4/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (keçdi 2): tg-gencexeberaz/38350 3dəq keçdi | 2133146114245488877 159dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1123 ms — gələn 98, blok 6, köhnə 1, təkrar 2, sahib 0, təcili 1, az 0, dünya 79, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/815/8/8/0,kes/305/8/2/2,kes/455/8/3/0,kes/635/8/4/4,kes/605/8/4/0,kes/515/8/7/4,kes/395/8/5/5,kes/244/8/6/6,kes/153/8/2/0,kes/214/8/4/4,kes/123/8/0/0,kes/93/8/2/2,kes/545/8/5/2,kes/31/8/8/8,ok/1/8/5/5,kes/425/8/8/6, sorğu 1, saat 37/100
-v2 fetch: sahib növbəsi 54
-v2 fetch: IG sıra ok/820/8/8/0,ok/309/8/3/2,ok/459/8/3/0,ok/640/8/6/4,ok/610/8/4/0,ok/519/8/7/4,ok/399/8/5/5,ok/248/8/6/6,ok/157/8/2/0,ok/218/8/4/4,ok/127/8/0/0,ok/97/8/2/2,ok/550/8/6/2,ok/36/8/8/8,ok/5/8/6/5,ok/429/8/8/6 X sıra 500/2,500/0,404/1,500/1,500/4,404/4,500/1,500/0,500/3,500/1,500/12,500/0,500/8
-v2 fetch: tg 71/71 kanal, video 79, ig 1/16 hesab, video 18, keş 15, ig ünvansız 19, x 43 (isti 13), 4 dəq 2, rss 902, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 8, uyğun 0
-v2 fetch: 97 namizəd (sahib 8, x 43, tg 79, ig 18, rss 902)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-xqazeti/42585 — eyni hadisə barədə artıq iki xəbər var
-v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
-v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
-v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-xeberleroxu/181297 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 4/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (keçdi 2): tg-gencexeberaz/38350 3dəq keçdi | 2133146114245488877 159dəq keçdi
+v2 az: 2 namizəd (keçdi 2): tg-gencexeberaz/38350 4dəq keçdi | 2133146114245488877 159dəq keçdi
 v2 sahib: 1 növbədə, təzə 1: 2133097113907028228
+v2 secim: 2699 ms — gələn 98, blok 6, köhnə 1, təkrar 2, sahib 1, təcili 1, az 0, dünya 79, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: sahib növbəsi 54
+v2 fetch: IG sıra ok/843/8/8/0,ok/332/8/3/2,ok/482/8/3/0,ok/662/8/6/4,ok/632/8/4/0,ok/542/8/7/4,ok/422/8/5/5,ok/271/8/6/6,ok/180/8/2/0,ok/241/8/4/4,ok/150/8/0/0,ok/120/8/2/2,ok/572/8/6/2,ok/58/8/8/8,ok/28/8/6/5,ok/452/8/8/6 X sıra 500/2,500/0,404/1,500/1,500/4,404/4,500/1,500/0,500/3,500/1,500/12,500/0,500/8
+v2 fetch: tg 71/71 kanal, video 80, ig 1/16 hesab, video 18, keş 15, ig ünvansız 19, x 43 (isti 13), 4 dəq 3, rss 901, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 8, uyğun 0
+v2 fetch: 98 namizəd (sahib 8, x 43, tg 80, ig 18, rss 901)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-xqazeti/42585 — eyni hadisə barədə artıq iki xəbər var
+v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
+v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
+v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-xeberleroxu/181297 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 4/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
+v2 az: 2 namizəd (keçdi 2): tg-gencexeberaz/38350 4dəq keçdi | 2133146114245488877 159dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2133097113907028228
+v2 secim: 1420 ms — gələn 98, blok 6, köhnə 1, təkrar 2, sahib 1, təcili 1, az 0, dünya 79, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
