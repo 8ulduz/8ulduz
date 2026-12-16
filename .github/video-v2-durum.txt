@@ -1,40 +1,40 @@
-v2 skip: 2133296530824249478 — təhlükəsizlik rəddi yapışıqdır (ai: Heyvanların qeyri-adi və gözlənilməz şəkildə qarşılaşması.)
-v2 skip: tg-mediaaznews/218287 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 430 ms — gələn 59, blok 3, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/475/8/8/1,ok/145/8/4/2,ok/85/8/5/3,ok/445/8/1/0,ok/325/8/2/0,ok/115/8/7/4,ok/385/8/4/3,ok/355/8/6/5,ok/25/8/1/1,ok/295/8/7/6,ok/265/8/0/0,ok/205/8/3/1,ok/175/8/5/1,ok/565/8/8/8,ok/505/8/6/6,ok/535/8/8/5 X sıra 500/2,500/0,500/5,500/1,500/2,200/0,500/1,500/1,500/4,500/0,500/4,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 28, ig 1/16 hesab, video 8, keş 15, ig ünvansız 5, x 31 (isti 13), 4 dəq 0, rss 327, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 59 namizəd (sahib 6, x 31, tg 28, ig 8, rss 327)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133320313614008651 — təhlükəsizlik rəddi yapışıqdır (usaq: Saint West'in doğum günü kutlaması)
 v2 skip: tg-xeberleroxu/181351 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin sərxoş vəziyyətdə idarə edilməsi)
 v2 skip: 2133296530824249478 — təhlükəsizlik rəddi yapışıqdır (ai: Heyvanların qeyri-adi və gözlənilməz şəkildə qarşılaşması.)
-v2 skip: tg-mediaaznews/218287 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 485 ms — gələn 59, blok 3, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/481/8/8/1,kes/151/8/2/2,kes/91/8/5/3,kes/451/8/0/0,kes/331/8/0/0,kes/121/8/7/4,kes/391/8/3/3,kes/361/8/5/5,kes/31/8/1/1,kes/301/8/6/6,kes/271/8/0/0,kes/211/8/2/1,kes/181/8/2/1,ok/1/8/8/8,kes/511/8/6/6,kes/541/8/8/5, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10109 ms, yeni video yoxdur
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11141 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11141 ms, sayt fasilə 3, YT fasilə 0
+v2 secim: 1702 ms — gələn 58, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10103 ms, yeni video yoxdur
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11145 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11145 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/487/8/8/1,ok/157/8/4/2,ok/97/8/5/3,ok/457/8/1/0,ok/337/8/2/0,ok/127/8/7/4,ok/397/8/4/3,ok/367/8/6/5,ok/37/8/1/1,ok/307/8/7/6,ok/277/8/0/0,ok/217/8/3/1,ok/187/8/5/1,ok/7/8/8/8,ok/517/8/6/6,ok/547/8/8/5 X sıra 500/2,500/0,500/5,500/1,500/2,200/0,500/1,500/1,500/4,500/0,500/4,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 28, ig 1/16 hesab, video 8, keş 15, ig ünvansız 5, x 31 (isti 13), 4 dəq 0, rss 327, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 59 namizəd (sahib 6, x 31, tg 28, ig 8, rss 327)
+v2 fetch: IG sıra ok/574/8/8/1,ok/244/8/4/2,ok/184/8/5/3,ok/544/8/1/0,ok/424/8/2/0,ok/214/8/7/4,ok/484/8/4/3,ok/454/8/6/5,ok/124/8/1/1,ok/394/8/7/6,ok/364/8/0/0,ok/304/8/3/1,ok/274/8/5/1,ok/94/8/8/8,ok/34/8/6/6,ok/64/8/8/5 X sıra 500/2,500/0,500/5,500/1,500/2,200/0,500/1,500/1,500/4,500/0,500/4,200/1,500/0
+v2 fetch: tg 71/71 kanal, video 27, ig 0/16 hesab, video 8, keş 16, ig ünvansız 5, x 31 (isti 13), 4 dəq 0, rss 326, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 6, x 31, tg 27, ig 8, rss 326)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133320313614008651 — təhlükəsizlik rəddi yapışıqdır (usaq: Saint West'in doğum günü kutlaması)
 v2 skip: tg-xeberleroxu/181351 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin sərxoş vəziyyətdə idarə edilməsi)
 v2 skip: 2133296530824249478 — təhlükəsizlik rəddi yapışıqdır (ai: Heyvanların qeyri-adi və gözlənilməz şəkildə qarşılaşması.)
-v2 skip: tg-mediaaznews/218287 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 452 ms — gələn 58, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra vaxt/575/8/8/1,kes/245/8/2/2,kes/185/8/5/3,kes/545/8/0/0,kes/425/8/0/0,kes/215/8/7/4,kes/485/8/3/3,kes/455/8/5/5,kes/125/8/1/1,kes/395/8/6/6,kes/365/8/0/0,kes/305/8/2/1,kes/275/8/2/1,kes/95/8/8/8,kes/35/8/6/6,kes/65/8/8/5, sorğu 1, saat 100/100
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra vaxt/588/8/8/1,ok/258/8/4/2,ok/198/8/5/3,ok/558/8/1/0,ok/438/8/2/0,ok/228/8/7/4,ok/498/8/4/3,ok/468/8/6/5,ok/138/8/1/1,ok/408/8/7/6,ok/378/8/0/0,ok/318/8/3/1,ok/288/8/5/1,ok/108/8/8/8,ok/48/8/6/6,ok/78/8/8/5 X sıra 500/2,500/0,500/5,500/1,500/2,200/0,500/1,500/1,500/4,500/0,500/4,200/2,500/0
+v2 fetch: tg 71/71 kanal, video 27, ig 0/16 hesab, video 8, keş 16, ig ünvansız 5, x 32 (isti 13), 4 dəq 1, rss 326, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 59 namizəd (sahib 6, x 32, tg 27, ig 8, rss 326)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133320313614008651 — təhlükəsizlik rəddi yapışıqdır (usaq: Saint West'in doğum günü kutlaması)
+v2 skip: tg-xeberleroxu/181351 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin sərxoş vəziyyətdə idarə edilməsi)
+v2 skip: 2133296530824249478 — təhlükəsizlik rəddi yapışıqdır (ai: Heyvanların qeyri-adi və gözlənilməz şəkildə qarşılaşması.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 446 ms — gələn 59, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 14, emalda 0
