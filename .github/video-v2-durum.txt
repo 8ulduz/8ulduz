@@ -1,18 +1,8 @@
-v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
-v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 2/6 digər 0/4, instagram son 60 dəq 0/4 (rezerv 1) AZ 5/6 digər 4/4, youtube son 60 dəq 1/5 AZ 3/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (başqa 2): tg-shimalnews/26992 4dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2133117564217663724 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 835 ms — gələn 98, blok 8, köhnə 2, təkrar 3, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: facebook — https://www.facebook.com/1470250006171917/videos/2092265188151599
-v2 fetch: TG axtarışı 30000 ms, cavab 70/71, müddət 10382 ms, yeni video yoxdur, əskik reportnewsaz
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: yoxlanılır – Sehrli xalat
+v2 gecikme: tg-shimalnews/26992 — Şəki və Qusarda taxıl sahələri gəmiricilərdən qorunur — aşkar 7 s (ilk oxunuş 6 s, növbə 1 s), endirmə 3 s, tərcümə 31 s, montaj 147 s, yükləmə 70 s, cəmi 260 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/2092265188151599 youtube=https://youtu.be/j7l6ra8GWaA
 v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/133/8/8/0,ok/133/8/4/4,ok/133/8/6/0,ok/133/8/6/3,ok/133/8/2/1,ok/132/8/7/4,ok/131/8/6/6,ok/131/8/7/5,ok/131/8/3/0,ok/131/8/6/6,ok/131/8/1/1,ok/130/8/1/1,ok/44/8/4/1,ok/129/8/8/8,ok/129/8/7/6,ok/74/8/8/7 X sıra 500/0,500/0,500/5,500/0,500/0,500/1,500/2,500/0,500/9,500/0,200/16,500/0,500/4
-v2 fetch: tg 70/71 kanal, video 96, ig 0/16 hesab, video 23, keş 16, ig ünvansız 19, x 37 (isti 13), 4 dəq 0, rss 907, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 96 namizəd (sahib 6, x 37, tg 96, ig 23, rss 907)
+v2 fetch: IG sıra ok/145/8/8/0,ok/145/8/4/4,ok/145/8/6/0,ok/144/8/6/3,ok/144/8/2/1,ok/144/8/7/4,ok/143/8/6/6,ok/143/8/7/5,ok/143/8/3/0,ok/142/8/6/6,ok/142/8/1/1,ok/142/8/1/1,ok/56/8/4/1,ok/140/8/8/8,ok/140/8/7/6,ok/86/8/8/7 X sıra 500/0,500/0,500/5,500/0,500/0,500/1,500/2,500/0,500/9,500/0,200/16,500/0,500/4
+v2 fetch: tg 70/71 kanal, video 96, ig 0/16 hesab, video 23, keş 16, ig ünvansız 19, x 37 (isti 13), 4 dəq 0, rss 913, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 96 namizəd (sahib 6, x 37, tg 96, ig 23, rss 913)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
@@ -24,17 +14,27 @@ v2 skip: tg-modern_azz/96611 — eyni video
 v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-real süni intellekt tərəfindən yaradılmış videodur.)
 v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 2/6 digər 0/4, instagram son 60 dəq 0/4 (rezerv 1) AZ 5/6 digər 4/4, youtube son 60 dəq 1/5 AZ 3/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 2/6 digər 0/4, instagram son 60 dəq 0/4 AZ 4/6 digər 4/4, youtube son 60 dəq 1/5 AZ 3/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
 v2 az: 1 namizəd (başqa 1): 2133117564217663724 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1393 ms — gələn 96, blok 7, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 16952 ms, Femida.az xeta, Qarabağ Media xeta, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 17/17, YouTube 51/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 8/0/0, kanal_format 1, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30001 ms, müddət 17086 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: instagram — 4 dəqiqə həddi
-v2 post: tg-shimalnews/26992 — Şəki və Qusarda taxıl sahələri gəmiricilərdən qorunur — facebook, youtube
-v2 merhele: tg-shimalnews/26992 — aşkar 7 s (ilk oxunuş 6 s, növbə 1 s), endirmə 3 s, tərcümə 31 s, montaj 147 s, yükləmə 70 s, cəmi 260 s
-v2 gecikme: tg-shimalnews/26992 — Şəki və Qusarda taxıl sahələri gəmiricilərdən qorunur — aşkar 7 s (ilk oxunuş 6 s, növbə 1 s), endirmə 3 s, tərcümə 31 s, montaj 147 s, yükləmə 70 s, cəmi 260 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/2092265188151599 youtube=https://youtu.be/j7l6ra8GWaA
+v2 secim: 1038 ms — gələn 96, blok 7, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 51
+v2 fetch: IG sıra ok/146/8/8/0,ok/146/8/4/4,ok/146/8/6/0,ok/145/8/6/3,ok/145/8/2/1,ok/145/8/7/4,ok/143/8/6/6,ok/143/8/7/5,ok/143/8/3/0,ok/143/8/6/6,ok/143/8/1/1,ok/143/8/1/1,ok/57/8/4/1,ok/141/8/8/8,ok/141/8/7/6,ok/87/8/8/7 X sıra 500/0,500/0,500/5,500/0,500/0,500/1,500/2,500/0,500/9,500/0,200/16,500/0,500/4
+v2 fetch: tg 70/71 kanal, video 96, ig 0/16 hesab, video 23, keş 16, ig ünvansız 19, x 37 (isti 13), 4 dəq 0, rss 913, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 96 namizəd (sahib 6, x 37, tg 96, ig 23, rss 913)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
+v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-minval_az/174211 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-xqazeti/42565 — eyni video
+v2 skip: 2133117564217663724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-modern_azz/96611 — eyni video
+v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-real süni intellekt tərəfindən yaradılmış videodur.)
+v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 2/6 digər 0/4, instagram son 60 dəq 0/4 AZ 4/6 digər 4/4, youtube son 60 dəq 1/5 AZ 3/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
+v2 az: 1 namizəd (başqa 1): 2133117564217663724 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 858 ms — gələn 96, blok 7, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
