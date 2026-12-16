@@ -277,6 +277,16 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             } catch { log("v2 post: sahib — dərc cavabı alınmadı"); }
             for (const n of nets) if (r.yalniz.includes(n.net)) await deps.qebz(n.net);
             const qalan = sahibHal(state,g,nets,[...r.saxla, ...r.yalniz.filter(n => (nets.tekrar || ["tiktok"]).includes(n))]);
+            // Əvvəlki rezervin vaxtını silmə. Dərcə çatmayan məhz bu
+            // yükləmə yenidən sınanana qədər hazır video irəli keçə bilər.
+            const p = state.posted.findLast(p => p.id===g.id && p.t===g.rezT);
+            const bos = r.yalniz.filter(n => (n==="instagram" || n==="facebook") &&
+              nets.tekrar?.includes(n) && !nets.qeyriMueyyen?.includes(n) &&
+              qalan.tekrar.includes(n) && p?.cehdVaxt?.[n]===now);
+            for (const n of bos) {
+              (p.derceCatmadi ||= {})[n] = now;
+              log("v2 post: " + n + " — dərcə çatmayan yükləmə növbəni saxlamır");
+            }
             // Növbənin nəslini yalnız nəticə bəlli olandan sonra artır.
             // İş ortada düşsə, jurnaldakı böyük nömrə ikinci dərci dayandırır.
             g.tekrar = qalan.tekrar;
@@ -286,6 +296,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             g.sonra = now + (g.tekrar.length === 1 && g.tekrar[0] === "tiktok" ?
               60000 : Math.min(300000, 60000 * 2 ** g.cehd));
             g.sonra = metaVaxti(state,r.saxla,now,g.sonra);
+            if (bos.length) g.sonra = Math.max(g.sonra, (env.GITHUB_ACTIONS==="true" ? Date.now() : now) + 60000);
             if (!g.tekrar.length) await yekun(x,nets);
             return;
           }

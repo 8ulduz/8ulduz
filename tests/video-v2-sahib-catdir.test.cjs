@@ -304,3 +304,52 @@ test("Instagram emal vaxtı yalnız təzə xəbər üçün 60 saniyədir, hesab�
   await P.fbIg(file,x,{...d,env:{...env,VIDEO_IG_WAIT_S:"240"}});
   assert.deepEqual(s,[undefined,"60","240"]);
 });
+
+test("Instagram yükləməni dərcdən əvvəl rədd edəndə ikinci hazır video keçir, ilkin fayl növbədə qalır",async t=>{
+  const {ctx,state,file,dir}=qalan(t,["instagram"]), R=script("v2/ritm"), c=[];
+  const ikinci={...x,id:"sahib-2",hash:"iki"};
+  fs.writeFileSync(file,"ikinci video");
+  script("v2/son-kadr").qeyd(ikinci,file);
+  H.qeydPost(state,ikinci,now+1,hesablar.filter(n=>n!=="instagram"));
+  N.sahibPaket(state,env,dir,file,ikinci,now+1,Object.assign([],{tekrar:["instagram"]}));
+  const bas=now+61000;
+  ctx.opts.paylas=async (_,g,d)=>{
+    c.push(g.id);
+    assert.deepEqual(d.yalniz,["instagram"]);
+    if(c.length===1) return Object.assign([],{tekrar:["instagram"],qeyriMueyyen:[]});
+    return [qebz("instagram")];
+  };
+  await N.isle({...ctx,now:bas});
+  assert.equal(R.hesab(state,"instagram",bas).rezerv,0);
+  assert.equal(R.plan(state,bas+1000,env,ikinci).sahib.includes("instagram"),true);
+  assert.equal(R.plan(state,bas+1000,env).az.includes("instagram"),false);
+  await N.isle({...ctx,now:bas+1000});
+  assert.deepEqual(c,[x.id,ikinci.id]);
+  assert.deepEqual(state.gozle.map(g=>g.id),[x.id]);
+  const acilir=state.posted[1].vaxt.instagram+900000;
+  await N.isle({...ctx,now:acilir-61000});
+  assert.equal(c.length,2);
+  await N.isle({...ctx,now:acilir});
+  assert.deepEqual(c,[x.id,ikinci.id,x.id]);
+  assert.equal(state.gozle.length,0);
+});
+
+test("qəti yükləmə xətası yalnız eyni cəhdi açır, yeni rezerv və cavabsız dərc qorunur",async t=>{
+  const {ctx,state}=qalan(t,["instagram"]), R=script("v2/ritm");
+  const a=now+61000,b=a+121000;
+  let say=0;
+  ctx.opts.paylas=async()=> ++say===1 ? Object.assign([],{tekrar:["instagram"]}) :
+    Object.assign([],{tekrar:[],qeyriMueyyen:["instagram"]});
+  await N.isle({...ctx,now:a});
+  const kohne=structuredClone(state);
+  assert.ok(R.plan(state,a+1000,env).az.includes("instagram"));
+  await N.isle({...ctx,now:b});
+  assert.equal(say,2);
+  for(const [yerli,uzaq] of [[structuredClone(state),kohne],[kohne,state]]){
+    H.birlesdir(yerli,uzaq);
+    assert.equal(yerli.posted[0].derceCatmadi.instagram,a);
+    assert.equal(R.hesab(yerli,"instagram",b).novbeti,b+900000);
+    assert.equal(R.hesab(yerli,"instagram",b).rezerv,1);
+  }
+  assert.equal(state.gozle.length,0);
+});
