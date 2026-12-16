@@ -84,7 +84,7 @@ test("eyni anda iki rezervdən yalnız biri sonuncu yeri götürür", async () =
     const nets = ["youtube","tiktok","telegram"];
     if (i<3) nets.push("facebook");
     if (i<4) nets.push("instagram");
-    H.qeydPost(state,{id:"evvel-"+i,sahib:true},now,nets);
+    H.qeydPost(state,{id:"evvel-"+i,sahib:true},i<3?now-(i+1)*900000:now,nets);
   }
   const netice = await Promise.all([x,diger].map(video=>H.rezerv(state,video,{env,fetch:j.f,now})));
   assert.equal(netice.filter(r=>r.ok).length,1);

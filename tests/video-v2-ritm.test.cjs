@@ -242,7 +242,8 @@ test("şəxsi göndəriş və bot təsdiqi bölgünün hər iki tərəfindən ç
   assert.deepEqual(ig.gunluk,{az:6,diger:1,tesdiq:2,sahib:1});
   assert.deepEqual(fb.gunluk,{az:6,diger:1,tesdiq:1,sahib:1});
   assert.deepEqual([ig.az,ig.tesdiq,ig.say,ig.rezerv,ig.yer],[6,1,3,1,false]);
-  assert.deepEqual([fb.az,fb.tesdiq,fb.say,fb.rezerv,fb.yer],[6,1,2,0,true]);
+  assert.deepEqual([fb.az,fb.tesdiq,fb.say,fb.rezerv,fb.yer],[6,1,2,0,false]);
+  assert.equal(fb.novbeti,now+400000);
   assert.match(R.hesabat(plan),/instagram .*gün AZ 6 digər 1 təsdiq 2 şəxsi 1/);
   assert.deepEqual(R.hesab(s,"instagram",gun+GUN).gunluk,{az:0,diger:0,tesdiq:0,sahib:0});
 });
@@ -269,5 +270,5 @@ test("demon gün ərzində təsdiq gözləmədən altıncı, yeddinci və sonrak
   for(let i=0;i<3;i++) H.qeydPost(state,video(20+i),t-(15*i+1)*DEQ,nets);
   const x={...video(24),publishedAt:new Date(t-DEQ).toISOString()};
   assert.equal(R.plan(state,t,env,x).az.includes("instagram"),false,"20:45 hava buraxılışının saatlıq yeri qalır");
-  assert.deepEqual(R.plan(state,t,env,{...x,m:"hava"}).az.slice(0,2),nets);
+  assert.deepEqual(R.plan(state,t+15*DEQ,env,{...x,m:"hava",publishedAt:new Date(t+15*DEQ).toISOString()}).az.slice(0,2),nets);
 });

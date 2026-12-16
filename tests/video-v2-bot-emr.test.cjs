@@ -185,3 +185,21 @@ test("Köhnə önbaxışda yeni şəxsi əmr qalan su nişanını silir və səs
   a.equal(posts,1);
   a.equal(v("media").hash(file),iz);
 });
+
+test("təsdiq ilk boş Meta yerinə keçir, növbə vaxtından əvvəl açılmır və qəbzlər təkrarlanmır",async t=>{
+  const {dir,file,now,state,isler,ctx}=await numune(t);
+  H.qeydPost(state,{id:"evvel",nov:"tg",_az:true},now-120000,["facebook","instagram"]);
+  N.paket(state,env,dir,file,x,44,now-60000);
+  await N.isle(ctx);
+  a.deepEqual(isler,[["youtube","tiktok","telegram"]]);
+  const acilir=R.hesab(state,"instagram",now).novbeti;
+  a.equal(acilir,Math.floor(now/1000)*1000+13*60000);
+  await N.isle({...ctx,now:acilir-1});
+  a.equal(isler.length,1);
+  a.ok(!R.plan(state,acilir,env).az.includes("instagram"));
+  await N.isle({...ctx,now:acilir});
+  a.deepEqual(isler[1],["facebook","instagram"]);
+  a.equal(state.gozle.length,0);
+  await N.isle({...ctx,now:acilir+900000});
+  a.equal(isler.length,2);
+});

@@ -52,7 +52,7 @@ test("gecə yarısını keçən rezerv bərpadan sonra yalnız ayrılmış hesab
 test("sahibin yığcam jurnaldakı təkrar cəhdi bir yeri tutur, köhnə növbə onu təkrar aça bilmir", async () => {
   const state = H.bos(), now = gun+90000, x = {id:"sahib",sahib:true};
   for (let i = 0; i < 29; i++)
-    H.qeydPost(state,{id:"fb-"+i,sahib:true},gun-(i<3?(i+1)*600000:(30-i)*1800000),["facebook"]);
+    H.qeydPost(state,{id:"fb-"+i,sahib:true},gun-(i<3?(i+1)*900000:(30-i)*1800000),["facebook"]);
   H.qeydPost(state,x,gun-120000,[]);
   const p = state.posted.at(-1);
   p.cehdVaxt = { facebook:gun-60000 };

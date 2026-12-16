@@ -110,3 +110,26 @@ test("Saytın video lenti də 30 saniyə keçən kimi yenilənir", async()=>{
   await D.lentYenile(env,now+30000,git);
   assert.equal(say,2);
 });
+
+test("Hazır xəbəri 15-ci dəqiqədən əvvəl tək YouTube-a sərf etmir, iki yaxın qəbzə bir montaj saxlayır", t=>{
+  const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-meta-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const state=H.bos(), env={VIDEO_AZ_BOLGU:"minimum",VIDEO_V2_MONTAJ:"1"};
+  H.qeydPost(state,{id:"q",sahib:true},now-13*60000,["facebook","instagram"]);
+  state.posted[0].vaxt={facebook:now-13*60000,instagram:now-13*60000+10000};
+  const a={...x,id:"hazir",_derc:now-20000};
+  let say=0;
+  const opts={state,env,dir,log(){},baslat:()=>{
+    const c=new (require("node:events").EventEmitter)();
+    c.send=({x})=>{say++;c.emit("message",{hazir:{sec:x}});};
+    return c;
+  }};
+  assert.equal(M.hazirla([a],{...opts,now}),null);
+  assert.equal(M.hazirla([a],{...opts,now:now+120000}),null);
+  const vaxt=now+130000;
+  const hazir=M.hazirla([a],{...opts,now:vaxt});
+  assert.equal(hazir.sec.id,a.id);
+  assert.equal(say,1);
+  assert.deepEqual(R.plan(state,vaxt,env,a).az.slice(0,2),["facebook","instagram"]);
+  assert.equal(R.xeberGozlesin(R.plan(state,now,env),now,now-160000),false);
+});
