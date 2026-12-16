@@ -1,4 +1,3 @@
-v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 1/6 digər 0/4, instagram son 60 dəq 1/4 AZ 4/6 digər 4/4, youtube son 60 dəq 1/5 AZ 2/6 digər 0/4, tiktok son 60 dəq 2/5 AZ 0/6 digər 4/4
 v2 az: 3 namizəd (başqa 2, keçdi 1): tg-unikal_az/102435 27dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2133117564217663724 42dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2133087229153268176 162dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 878 ms — gələn 101, blok 6, köhnə 2, təkrar 3, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
@@ -38,3 +37,4 @@ v2 fetch: 17 namizəd (sahib 6, x 11, tg 0, ig 0, rss 900)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 1/6 digər 0/4, instagram son 60 dəq 1/4 AZ 4/6 digər 4/4, youtube son 60 dəq 1/5 AZ 2/6 digər 0/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
 v2 az: 1 namizəd (keçdi 1): 2133087229153268176 168dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
