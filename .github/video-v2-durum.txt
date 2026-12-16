@@ -1,4 +1,3 @@
-v2 fetch: tg 42/42 kanal, video 4, ig 15/15 hesab, video 3, sorğu 1, ig ünvansız 2, x 25 (isti 13), 4 dəq 0, rss 138
 v2 fetch: 33 namizəd (sahib 4, x 25, tg 4, ig 3, rss 138)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -38,3 +37,4 @@ v2 skip: 2132968614273704098 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: tg-oxuaze/203646 — köhnə xəbər: ilk dərc 532 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (təhlükəsizlik 1): 2132968614273704098 171dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
