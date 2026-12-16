@@ -1,11 +1,16 @@
+v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1277 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
+v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
+v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 35 növbə 17:50:33 gün AZ 11 digər 0 təsdiq 6 şəxsi 7, instagram son 60 dəq 2/4 növbə 17:50:57 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
 v2 az: 1 namizəd (eyni 1): ig-18160041418527649 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 787 ms — gələn 82, blok 4, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 692 ms — gələn 82, blok 4, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
 v2 sec: hesablarda uyğun yer yoxdur, növbə saxlanır
 v2 fetch: sahib növbəsi 56
-v2 fetch: IG sıra ok/273/8/8/0,ok/62/8/5/4,ok/182/8/2/0,ok/92/8/6/4,ok/32/8/4/0,ok/152/8/7/4,ok/330/8/4/4,ok/330/8/6/6,ok/330/8/2/0,ok/330/8/4/4,ok/330/8/0/0,ok/330/8/2/2,ok/329/8/6/2,ok/329/8/8/8,ok/329/8/6/5,ok/329/8/8/6 X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/2,404/0,404/0,500/1,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 80, ig 0/16 hesab, video 17, keş 16, ig ünvansız 16, x 26 (isti 13), 4 dəq 1, rss 878, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 82 namizəd (sahib 8, x 26, tg 80, ig 17, rss 878)
+v2 fetch: IG sıra ok/299/8/8/0,ok/88/8/5/4,ok/208/8/2/0,ok/118/8/6/4,ok/58/8/4/0,ok/178/8/7/4,ok/356/8/4/4,ok/356/8/6/6,ok/356/8/2/0,ok/356/8/4/4,ok/356/8/0/0,ok/356/8/2/2,ok/355/8/6/2,ok/355/8/8/8,ok/355/8/6/5,ok/355/8/8/6 X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/2,404/0,404/0,500/1,500/0,500/0,500/0
+v2 fetch: tg 70/71 kanal, video 79, ig 0/16 hesab, video 17, keş 16, ig ünvansız 16, x 26 (isti 13), 4 dəq 1, rss 878, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 82 namizəd (sahib 8, x 26, tg 79, ig 17, rss 878)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18160041418527649 — eyni video
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -13,15 +18,16 @@ v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə 
 v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1277 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
-v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 35 növbə 17:50:33 gün AZ 11 digər 0 təsdiq 6 şəxsi 7, instagram son 60 dəq 2/4 növbə 17:50:57 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 11 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
-v2 az: 1 namizəd (eyni 1): ig-18160041418527649 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 35 növbə 17:50:33 gün AZ 11 digər 0 təsdiq 6 şəxsi 7, instagram son 60 dəq 2/4 növbə 17:50:57 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
+v2 az: 1 namizəd (eyni 1): ig-18160041418527649 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 865 ms — gələn 82, blok 4, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 607 ms — gələn 82, blok 4, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
 v2 sec: hesablarda uyğun yer yoxdur, növbə saxlanır
-v2 post: youtube — SCw3KcMTC3s
+v2 fetch: IG sıra kes/301/8/8/0,kes/90/8/4/4,kes/210/8/2/0,kes/120/8/4/4,kes/60/8/3/0,kes/180/8/7/4,ok/0/8/4/4,kes/359/8/6/6,kes/359/8/2/0,kes/359/8/4/4,kes/359/8/0/0,kes/358/8/2/2,kes/358/8/5/2,kes/358/8/8/8,kes/358/8/5/5,kes/358/8/8/6, sorğu 1, saat 24/100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
 v2 fetch: sahib növbəsi 56
-v2 fetch: IG sıra ok/278/8/8/0,ok/67/8/5/4,ok/187/8/2/0,ok/97/8/6/4,ok/37/8/4/0,ok/157/8/7/4,ok/336/8/4/4,ok/336/8/6/6,ok/336/8/2/0,ok/335/8/4/4,ok/335/8/0/0,ok/335/8/2/2,ok/335/8/6/2,ok/335/8/8/8,ok/335/8/6/5,ok/334/8/8/6 X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/2,404/0,404/0,500/1,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 80, ig 0/16 hesab, video 17, keş 16, ig ünvansız 16, x 26 (isti 13), 4 dəq 1, rss 879, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: IG sıra ok/307/8/8/0,ok/96/8/5/4,ok/216/8/2/0,ok/126/8/6/4,ok/66/8/4/0,ok/186/8/7/4,ok/6/8/4/4,ok/365/8/6/6,ok/365/8/2/0,ok/364/8/4/4,ok/364/8/0/0,ok/364/8/2/2,ok/364/8/6/2,ok/364/8/8/8,ok/364/8/6/5,ok/363/8/8/6 X sıra 500/0,404/0,500/0,500/0,500/0,500/0,500/2,404/0,404/0,500/1,500/0,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 80, ig 1/16 hesab, video 17, keş 15, ig ünvansız 16, x 26 (isti 13), 4 dəq 1, rss 879, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
 v2 fetch: 82 namizəd (sahib 8, x 26, tg 80, ig 17, rss 879)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18160041418527649 — eyni video
@@ -31,10 +37,4 @@ v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1277 dəq əvvəl (hə
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 35 növbə 17:50:33 gün AZ 11 digər 0 təsdiq 6 şəxsi 7, instagram son 60 dəq 2/4 növbə 17:50:57 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
-v2 az: 1 namizəd (eyni 1): ig-18160041418527649 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 728 ms — gələn 82, blok 4, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: hesablarda uyğun yer yoxdur, növbə saxlanır
-v2 post: ig-18160041418527649 — Naxçıvan şəhərinin Əziz Əliyev prospektində 225-ci su xəttində partlayış baş verib. — youtube
-v2 merhele: ig-18160041418527649 — aşkar 124 s, endirmə 0 s, tərcümə 18 s, montaj 37 s, yükləmə 10 s, cəmi 192 s
-v2 gecikme: ig-18160041418527649 — Naxçıvan şəhərinin Əziz Əliyev prospektində 225-ci su xəttində partlayış baş verib. — aşkar 124 s, endirmə 0 s, tərcümə 18 s, montaj 37 s, yükləmə 10 s, cəmi 192 s, təzə deyil youtube=https://youtu.be/SCw3KcMTC3s
+v2 az: 1 namizəd (eyni 1): ig-18160041418527649 4dəq eyni video
