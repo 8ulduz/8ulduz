@@ -54,6 +54,7 @@ function qeydPost(state, x, now, nets, yeniHava = false) {
   const varOlan = !yeniHava && (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
+  if (x._rezerv && x.kino && !x.sahib && x.temizIz) xususiyyet.kinoIz=x.temizIz;
   if (x.proqnoz && Q.azSayilir(x)) xususiyyet.proqnoz = x.proqnoz;
   if (R.fbSehife(x)) xususiyyet.fbSehife = true;
   if (x._berpa) {
@@ -320,7 +321,7 @@ async function bitir(state, x, now, nets, env, f, qeyriMueyyen = [], tekrar = []
 function rezerv(state, x, opts) {
   return ardicil(state, () => rezervYaz(state, x, opts));
 }
-async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run } = {}) {
+async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run, kinoQalan } = {}) {
   const namized = structuredClone(state), versiya = {};
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
@@ -346,7 +347,23 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
     if (posted.length!==namized.posted.length)
       tarixce = {...namized,posted,hash:namized.hash.filter(h=>h!==x.hash)};
   }
-  if (x.kino && !x.sahib) {
+  if (kinoQalan) {
+    // Yalnız bu montajın ilk rezervinə daxil olmayan tək Meta hesabı.
+    // Qəbz və ya cavabı naməlum cəhd, hətta köhnə keşlə də yenilənmir.
+    const {net,rezT}=kinoQalan;
+    const tap=s=>s?.posted?.findLast(p=>p.id===String(x.id));
+    const p=tap(namized), son=env.GITHUB_ACTIONS==="true" ? tap(versiya.hal) : p;
+    const uygun=a=>a?.kino && a.pay==="diger" && !a.proses && a.t===rezT && a.hash===x.hash &&
+      a.kinoIz===x.temizIz && a.hedefler?.length && !a.hedefler.includes(net) && !a.cehdVaxt?.[net] &&
+      !a.nets.includes(net) && a.nets.some(n=>n==="facebook" || n==="instagram");
+    if (!x.kino || x.sahib || x.tesdiqli || x._berpa || !Q.avtomatik(x) || !x.hash || !x.temizIz ||
+        !["facebook","instagram"].includes(net) || !yalniz.includes(net) ||
+        !uygun(p) || !uygun(son) || now<rezT*1000 || now-rezT*1000>=1800000 ||
+        Q.gunBasi(now)!==Q.gunBasi(rezT*1000)) return {ok:false,sebeb:"səhnənin digər hesabı uyğun deyil"};
+    yalniz=[net];
+    tarixce={...namized,posted:namized.posted.filter(q=>q!==p),hash:namized.hash.filter(h=>h!==x.hash)};
+    (p.cehdVaxt ||= {})[net]=now;
+  } else if (x.kino && !x.sahib) {
     const sebeb = Q.kinoYeri(namized,now,x.film || x.title,require("../video-kino.cjs").options(env).filmGun);
     if (sebeb || !R.kinoYeri(pay,now)) return {ok:false,sebeb:sebeb || "kino üçün Meta növbəsi gözlənilir"};
   }
@@ -355,7 +372,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
   kilidTut(namized, is, now);
-  qeydPost(namized, { ...x, _rezerv:yalniz }, now, [], hava);
+  if (!kinoQalan) qeydPost(namized, { ...x, _rezerv:yalniz }, now, [], hava);
   if (env.GITHUB_ACTIONS === "true") {
     const w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
     if (!w?.ok) return { ok: false, sebeb: `vəziyyət yazılmadı (${w?.status || "?"}), paylaşılmır` };

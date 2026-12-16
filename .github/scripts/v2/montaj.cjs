@@ -119,7 +119,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       const ilk = state.menbeQaliq?.find(a=>a.id === x._ehtiyat);
       if (ilk) ilk.bagli = true;
       log("v2 montaj: başqa mənbə, ilk dərcdən "+Math.round((now-job.ilk)/1000)+" s");
-    } else if (xeber && Q.azSayilir(x) && x.source && x.title && !Q.havadir(x)) {
+    } else if (xeber && (Q.azSayilir(x) || job.yoxlanir) && x.source && x.title && !Q.havadir(x)) {
       job.menbe = {id:x.id,title:x.title,source:x.source,vaxt:job.ilk};
     }
     isler.set(k,job);
@@ -197,7 +197,10 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       const ara = k === "sahib" ? Math.min(30000 * say,300000) : tekrar ? Q.POLL_MS : 300000;
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : ara);
       const faylYox = iz.addim === "endirme" && ["fayl","olcu"].includes(iz.xeta);
-      const basqaMenbe = job.menbe && (faylYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
+      // Yeri yalnız kadrlardan təsdiqlənən xəbər də eyni ehtiyat
+      // qaydasına tabedir. Təsdiqsiz video əlavə mənbə açmır.
+      const yerli = !job.yoxlanir || job.msg.yerli===true;
+      const basqaMenbe = yerli && job.menbe && (faylYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati && say === 1 || !job.msg.qati && say === 3)) {
@@ -271,7 +274,7 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
     const menbeHash = xeber && xetaKodu(r.sebeb)==="menbe" ? x.hash : undefined;
-    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
+    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
     if (vaxt.bitdi()) process.send({sebeb:"4 dəqiqə həddi"}, () => process.exit(0));
     else { process.exitCode = 1; process.disconnect(); }

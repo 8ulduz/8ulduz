@@ -158,7 +158,7 @@ function ozYazimiz(title,subs,subAlt,duration) {
     .map(a=>a.slice(9).join(",").replace(/\\N/g," ")).join(" ").slice(0,280));
   return yazimiz;
 }
-async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya }) {
+async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc }) {
   try {
     const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true);
     if (kadrlar.length < 3 || ((!opts.kadrlar || env?.GITHUB_ACTIONS === "true") && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
@@ -168,7 +168,16 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
     const cavab = await (opts.sorgu || Y.sorgu)(Y.ORTUK_YOXLA, kadrlar, { env, fetch:f, log, gemini:opts.gemini, tercume, redaksiya });
     if (Y.temizSon(cavab)) return "";
     if (cavab?.yad === true || (Array.isArray(cavab?.qaliq) && cavab.qaliq.length)) {
-      qaliq?.(Array.isArray(cavab.qaliq) ? cavab.qaliq.slice(0,12) : []);
+      let izler=Array.isArray(cavab.qaliq) ? cavab.qaliq.slice(0,12) : [];
+      // İlk yoxlama nişan gördü, lakin koordinat vermədi. Əlavə ölçü
+      // rəddi ləğv etmir. Yalnız yenidən montaj və yeni yoxlama kömək edə bilər.
+      if (yenidenOlc && cavab.yad===true && !izler.length) {
+        const prompt=Y.ORTUK_YOXLA+"\nƏvvəlki baxışda yad nişan şübhəsi var. Görünürsə yalnız həmin loqonun, kanal adının və ya su nişanının dəqiq yerini qaliq sahəsində göstər. Müəyyən edilmirsə boş saxla.";
+        const olcu=await (opts.sorgu || Y.sorgu)(prompt,kadrlar,{env,fetch:f,log,gemini:opts.gemini,tercume,redaksiya});
+        if (olcu?.yad===true && Array.isArray(olcu.qaliq))
+          izler=olcu.qaliq.slice(0,12).filter(e=>e && Y.nisan(e.tip) && Y.sahe(e));
+      }
+      qaliq?.(izler);
       return "mənbənin loqosu və ya yazısı montajda qalıb";
     }
     if (cavab?.yad === false) return "8ulduz.az başlığı və aşağı blok təsdiqlənmədi";
