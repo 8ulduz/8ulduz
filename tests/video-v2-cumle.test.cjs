@@ -104,3 +104,72 @@ test("Türk dilində nitq orijinaldır, redaksiya başlığı azərbaycanca olma
   assert.ok(Y.menaliBasliq("Bakıda yeni yol açıldı"));
   assert.equal(require("../.github/scripts/v2/altyazi.cjs").lazim({dil:"tr",audio:true,soz:10}),false);
 });
+
+const metnle=(menbe,basliq="",extra={})=>Y.YOXLA+JSON.stringify({
+  menbe,basliq,...Y.menbeFormasi(menbe),menbeEsas:true,tercume:false,...extra
+});
+test("Mənbə başlığı birbaşa tərcümə olunur, nə şəkil, nə də ilkin fərziyyə dil sorğusuna gedir",async()=>{
+  const src="Drone savaşlarının acımasız iç yüzü.";
+  const ad="Dron müharibələrinin amansız iç üzü";
+  const sehv="Dron hücumu nəticəsində bir nəfər həlak olub";
+  for(const duzelt of [false,true]) {
+    const j=await Y.sorgu(metnle(src,duzelt?"":sehv,{duzelt,nitq:"Əlavə nitq"}),["olmayan.jpg"],{gemini:async parts=>{
+      assert.equal(parts.length,1);
+      const text=parts[0].text;
+      assert.equal(JSON.parse(text.split("\n").at(-1)).metn,src);
+      assert.ok(!text.includes(sehv) && !text.includes("Əlavə nitq"));
+      return JSON.stringify({dil:"tr",duzelis:ad,uygun:true,hadise:true,altyazi:[]});
+    }});
+    assert.equal(Y.basliqSec(sehv,Y.basliqOxu(j),src),ad);
+  }
+  for(const t of [sehv,"Hücumda bir nəfər yaralanıb","Hadisədən sonra saxlanılan şəxs həbs olunub",
+    "Hadisədə iki nəfər xilas edilib","Hücum zamanı sürücü həyatını itirib"]) {
+    for(const y of [{uygun:true},{uygun:false,hadise:true,duzelis:t},{uygun:false,duzelis:t,esas:src}])
+      assert.equal(Y.basliqSec(t,Y.basliqOxu(y),src),"",t);
+  }
+  assert.equal(Y.basliqSec(sehv,{uygun:true},"",""),"");
+  const x="Kazada iki kişi hayatını kaybetti.";
+  assert.equal(Y.basliqSec(sehv,{uygun:true},x),"");
+  const a="Qəzada iki nəfər həlak olub";
+  assert.equal(Y.basliqSec(a,{uygun:true},x),a);
+});
+test("Azərbaycanca başlıq ilkin variantdan və xülasədən üstün tutulur, altyazı ayrıdır",async()=>{
+  const ad="Bakıya ilk qar nə vaxt yağacaq?",src="❄️ "+ad+" #Bakı\nSabah hava soyuyacaq.";
+  const sub={b:0,s:2,m:"Hava soyuyacaq."};
+  const j=await Y.sorgu(metnle(src,"Qar yağdı",{tercume:true,vaxtlar:"Cold."}),[],{gemini:async parts=>{
+    const m=JSON.parse(parts[0].text.split("\n").at(-1));
+    assert.deepEqual(m,{metn:ad,sual:true,vaxtlar:"Cold."});
+    return JSON.stringify({dil:"az",duzelis:"Qarın yağacağı gün açıqlandı",altyazi:[sub]});
+  }});
+  const yox=Y.basliqOxu(j);
+  assert.deepEqual(yox.altyazi,[sub]);
+  assert.equal(Y.basliqSec("Qar yağdı",yox,src),ad);
+});
+test("Qısa mətnin dilini müəyyən edən cavab məcburidir, xarici mətn dəyişmədən keçmir",async()=>{
+  const src="Why did the train stop?", ad="Qatar niyə dayandı?";
+  const f=async(url,init)=>{
+    if(url.includes("models?"))return Response.json({models:[{name:"gemini-3-flash-lite",supportedGenerationMethods:["generateContent"]}]});
+    const data=JSON.parse(init.body);
+    assert.ok(data.generationConfig.responseSchema.required.includes("dil"));
+    assert.equal(data.contents[0].parts.length,1);
+    const text=JSON.stringify({dil:"digər",duzelis:ad,altyazi:[]});
+    return Response.json({candidates:[{content:{parts:[{text}]}}]});
+  };
+  const j=await Y.sorgu(metnle(src),[__filename],{env:{GEMINI_API_KEY:"test"},fetch:f});
+  assert.equal(Y.basliqSec("",Y.basliqOxu(j),src),ad);
+  const p=metnle("Drone savaşlarının acımasız iç yüzü.");
+  await assert.rejects(Y.sorgu(p,[],{gemini:async()=>'{"uygun":true}'}),{code:"KADR_NATAMAM"});
+  const t=await Y.sorgu(p,[],{gemini:async()=>JSON.stringify({dil:"tr",duzelis:"Drone savaşlarının acımasız iç yüzü."})});
+  assert.equal(Y.basliqSec("",Y.basliqOxu(t),"Drone savaşlarının acımasız iç yüzü."),"");
+});
+
+test("İtkinin inkarı təsdiqə çevrilmir, say itmir və ikinci adam sayı artırılmır",async()=>{
+  const y={uygun:true};
+  for(const s of ["Kazada can kaybı olmadı","No deaths were reported","Hadisədə ölən yoxdur"])
+    assert.equal(Y.basliqSec("Qəzada sürücü həlak olub",y,s),"");
+  assert.equal(Y.basliqSec("Hadisədə ölən yoxdur",y,"No deaths were reported"),"Hadisədə ölən yoxdur");
+  assert.equal(Y.basliqSec("Bir uşaq və iki sərnişin xilas edilib",y,"One child was rescued"),"");
+  const src="The train carried 26 passengers";
+  const j=await Y.sorgu(metnle(src),[],{gemini:()=>JSON.stringify({dil:"digər",duzelis:"Qatar sərnişinləri daşıdı"})});
+  assert.equal(Y.basliqSec("",Y.basliqOxu(j),src),"");
+});

@@ -436,7 +436,6 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const menbe = Q.linksiz(sec.text || sec.title || "").slice(0,1500);
   const nitq = (A.hisseler(danisiq).map(h => h.m).join(" ") || danisiq?.metn || "").slice(0,2500);
   const forma = Y.menbeFormasi(menbe);
-  const melumat = { basliq:hokm.basliq, menbe, ...forma, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
   let yox = null;
   const secilmis = emr?.basliq;
   const eser = sec.sahib && hokm.kino && Q.kinoBasliq(hokm.film);
@@ -445,15 +444,20 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (eser && !secilmis && require("../video-kino.cjs").dilHokmu(danisiq).dil === "az") {
     sec.kino = true; sec.film = eser; sec.dil = "az";
   }
+  if (!secilmis && !sec.kino && hokm.menbeHal==="zidd")
+    return { ok:false, sebeb:"mənbə başlığı başqa hadisəyə aiddir" };
+  const menbeEsas = !secilmis && !sec.kino && hokm.menbeHal!=="bos" &&
+    forma.ilkSetir.length>=4 && /\p{L}/u.test(forma.ilkSetir);
+  const melumat = { basliq:hokm.basliq, menbe, ...forma, menbeEsas, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
   // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
   // Xarici nitq varsa tərcüməni yenə al.
   let basliqKadrlari = yollar;
   if (xarici && setirler && danisiq.hisseler===setirler && secilmis) yox={altyazi:setirler};
   else if (xarici || (!secilmis && !sec.kino)) try {
     opts.merhele?.("basliq");
-    // Mənbə qısadırsa eyni altı kadrı təkrar göndərmə. İlk saniyələrdəki
-    // hərəkəti və aralıq anları mövcud ikinci sorğuda yoxla.
-    if (!secilmis && !sec.kino && (menbe.length < 80 || forma.sual || !Y.menaliBasliq(hokm.basliq)) &&
+    // Başlıq hazır mənbə mətnindən gəlirsə əlavə kadr çıxarma.
+    // Mətn çatmırsa ilk saniyələri və aralıq anları ayrıca yoxla.
+    if (!menbeEsas && !secilmis && !sec.kino && (menbe.length < 80 || forma.sual || !Y.menaliBasliq(hokm.basliq)) &&
         (!canli || sec.sahib || !Q.azSayilir(sec) || Q.montajQal(gec()) > 20000)) {
       const ara = (opts.kadrlar || MD.kadrlar)(is,path.join(dir,"basliq-kadr"),undefined,"basliq");
       if (ara.length >= 3) basliqKadrlari = ara;
@@ -498,7 +502,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (!sec.sahib && require("../video-tekrar.cjs").texnologiya({ ...sec,title })) return {ok:false,sebeb:"texnologiya seçimi bağlıdır"};
   if (!sec.sahib) sec.text ||= sec.title;
   sec.title = title;
-  sec.tesvir = title === hokm.basliq && !forma.sual ? hokm.tesvir || "" : "";
+  sec.tesvir = title === hokm.basliq && !forma.sual && Y.neticeEsasli(hokm.tesvir,menbe) ? hokm.tesvir || "" : "";
   const tt = Q.tekrar(sec, state, now,{env:icra});
   if (tt) return { ok: false, sebeb: tt };
   if (!sec.sahib && T.gozleyen(state,saat(),sec)) return {ok:false,sebeb:"eyni video təsdiq növbəsindədir"};

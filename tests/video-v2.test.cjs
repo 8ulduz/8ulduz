@@ -971,3 +971,24 @@ test("Mətn hazırdırsa təkrar sorğu yoxdur, çatışmayan tərcümə ayrıca
     }
   }
 });
+
+test("İlkin fərziyyə montaja keçmir, sahib və avtomatik xəbər eyni mənbə qaydasından keçir",async()=>{
+  for(const sahib of [true,false]){
+    const src="Bakıda güclü yağış yağdı",sehv="Bakıda yağış zamanı bir nəfər həlak olub";
+    let say=0;
+    const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},
+      namized:[xeber({sahib,nov:sahib?"sahib":"x",text:src,title:sehv})],
+      hokm:{red:"",basliq:sehv,menbeHal:"basliq",azXeber:true,ortuk:[],tesvir:sehv},
+      yoxla:m=>{
+        assert.equal(m.menbeEsas,true);
+        return Y.sorgu(Y.YOXLA+JSON.stringify(m),[],{gemini:async()=>{
+          say++;
+          return JSON.stringify(say===1?{dil:"digər",duzelis:sehv}:{dil:"az",duzelis:""});
+        }});
+      }});
+    await a.hesabat;
+    assert.equal(say,2,a.log.join("\n"));
+    assert.equal(a.posts.length,1,a.log.join("\n"));
+    assert.equal(a.state.posted[0].title,src);
+  }
+});
