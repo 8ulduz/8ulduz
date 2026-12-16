@@ -453,8 +453,8 @@ function tekrarSil(list) {
   return qal;
 }
 // 4 dəqiqəlik video varsa o, yoxsa ən təzə. Sıra ən təzədən.
-function secSira(list, now = Date.now(), deq = 4) {
-  const unik = tekrarSil(list);
+function secSira(list, now = Date.now(), deq = 4, qaliq = []) {
+  const unik = tekrarSil(qaliq.length ? ehtiyatMenbe(list,now,qaliq) : list);
   const qap = deq * 60e3, teze = [], qalan = [];
   for (const a of unik) {
     const t = Date.parse(a.publishedAt || "");
@@ -463,6 +463,30 @@ function secSira(list, now = Date.now(), deq = 4) {
   }
   const by = (a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
   return [...teze.sort(by), ...qalan.sort(by)];
+}
+
+// Yalnız təmirdən sonra da nişan qalan orijinalı dəyiş. Bir hadisəyə
+// bir ehtiyat verilir. İlk kanal artıq lentdə olmasa da saat sıfırlanmır.
+function ehtiyatMenbe(list,now,qaliq) {
+  const secim = [], qruplar = new Map();
+  for (const x of list) {
+    const ilk = qaliq.find(a => a.id === x.id || (eyniHadise(x,a) && !Q.yeniInkisaf(x.title,a.title)));
+    if (!ilk) { secim.push(x); continue; }
+    if (ilk.bagli) continue;
+    if (!qruplar.has(ilk)) qruplar.set(ilk,{vaxt:ilk.vaxt,at:Infinity});
+    const q = qruplar.get(ilk);
+    const at = Date.parse(x.publishedAt);
+    if (!Number.isFinite(at) || at>now) continue;
+    q.vaxt = Math.min(q.vaxt,at);
+    if (x.id === ilk.id || !x.source || x.source === ilk.source || at >= q.at ||
+        !["tg","ig","fb","rss"].includes(x.nov) || !Q.azSayilir(x) || !urlOlur(x.url,x)) continue;
+    q.x=x; q.at=at;
+  }
+  for (const [ilk,q] of qruplar) {
+    if (q.x && Q.tezePenceresinde(now-q.vaxt)) secim.push({...q.x, _ehtiyat:ilk.id,
+      _evvelkiHash:ilk.hash, publishedAt:new Date(q.vaxt).toISOString()});
+  }
+  return secim;
 }
 
 // Dövrə 12 saniyə çəkir, eyni profili hər dəfə yenidən soruşmuruq.
@@ -723,7 +747,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay, igSay, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, saat, havaYoxla = () => false } = {}) {
+  tgSay, igSay, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, saat, menbeQaliq, havaYoxla = () => false } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));
@@ -965,7 +989,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   });
   // Köhnə yerli post yalnız təkrarlar tutuşdurulandan sonra çıxır. Yoxsa
   // başqa kanalın eyni videonu yeni vaxtla verməsi onu təzə xəbər kimi göstərir.
-  const sirali = [...sahib, ...secSira(avtomatik, now, Q.AZ_KVOTA_DEQ)
+  const sirali = [...sahib, ...secSira(avtomatik, now, Q.AZ_KVOTA_DEQ, menbeQaliq)
     .filter(x => !["tg","ig"].includes(x.nov) || Q.tezePenceresinde(now - Date.parse(x.publishedAt)) || Q.azHadise(x) !== true)];
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
   const rx=xKes.get(f)?.hesab.get(REPORTAJ.toLowerCase());
@@ -985,6 +1009,12 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   }
   log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}, ${tgLent?.tam ? "keş "+(say.igKes||0) : "sorğu "+(say.igSorgu||0)}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}, sayt videosu ${say.sayt||0}, səhifə ${say.saytSorgu||0}, fb ${say.fb||0}, Reportaj ${rx?.hal||"—"} video ${reportajlar.length}, uyğun ${say.reportaj||0}`);
   if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
+  // Montaj davam edərkən gec cavab verən kanaldan daha erkən dərc
+  // gələ bilər. Seçimdən çıxan postun da tarixi son yoxlamaya çatır.
+  if (tgLent?.tam) for (const x of avtomatik) {
+    if (["tg","ig","fb"].includes(x.nov) && x.title && Q.azHadise(x)!==false)
+      rss.push({title:x.title,publishedAt:x.publishedAt});
+  }
   return { namized: sirali, rss, say };
 }
 function kanalSiyahisi(root) {

@@ -62,6 +62,34 @@ test("Telegram-da 5 dəqiqəlik xəbər başqa kanalda yenidən çıxanda təzə
   assert.equal(s.say.tg,2);
   assert.deepEqual(s.namized,[]);
 });
+test("Montaj gedərkən cavab verən kanalın köhnə videosu son vaxt yoxlamasına da çatır", async t=>{
+  const root=lent(t), telegram=[{kanal:"oxuaze"},{kanal:"reportnewsaz"}];
+  fs.writeFileSync(path.join(root,".github/video-kanal.json"), JSON.stringify({telegram}));
+  const posts=new Map();
+  const elave=(m,ms)=>posts.set(m.kanal,[{post:m.kanal+"/9",text:title,at:now+ms,video:"https://cdn4.telesco.pe/file/"+m.kanal}]);
+  const run=()=>M.topla({root,now,env:{VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0"},tgLent:{tam:true,oxu:()=>posts}});
+  elave(telegram[0],-30000);
+  const [x]=(await run()).namized;
+  assert.equal(x.id,"tg-oxuaze/9");
+  elave(telegram[1],-300000);
+  const ikinci=await run();
+  assert.deepEqual(ikinci.namized,[]);
+  const Q=require("../.github/scripts/v2/qayda.cjs");
+  assert.equal(Q.ilkVaxt(x,now,now,ikinci.rss),now-300000);
+});
+test("Redaktə edilmiş yerli postun ilk vaxtı lentdən çıxsa da saat yenidən başlamır",async t=>{
+  const dir=lent(t), state=require("../.github/scripts/v2/hal.cjs").bos();
+  const id="tg-oxuaze/45";
+  const run=(ms,at)=>require("../.github/scripts/v2/boru.cjs").boru({dir,state,env:{},log(){},now:now+ms,
+    topla:async()=>({namized:[{id,title,nov:"tg",m:"xeber",publishedAt:iso(at)}],rss:[]}),
+    siyaset:()=>"",eman:{blokSebebi:()=>"",istisnaVar:()=>false},tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""},
+    endir:async()=>({ok:false,sebeb:"sınaq"})});
+  assert.equal((await run(0,-60000)).secildi,id);
+  assert.equal(state.goren[id],now-60000);
+  const r=await run(180001,180000);
+  assert.equal(r.hovuz.kohne,1);
+  assert.equal(r.hovuz.qalan,0);
+});
 const igEnv = { VIDEO_V2_SAHIB_BUDAQ:"0", X_ISTI:"0", FB_PAGE_TOKEN:"fake-test-token", IG_USER_ID:"123456" };
 const media = {id:"video",media_type:"VIDEO",media_url:"https://cdninstagram.com/bus.mp4",caption:title,timestamp:iso(-5000)};
 const ig = (data=[],headers={}) => Response.json({business_discovery:{media:{data}}},{headers});
