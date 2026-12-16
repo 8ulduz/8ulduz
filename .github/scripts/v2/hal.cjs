@@ -158,7 +158,7 @@ function slim(state) {
   }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,sahibCehd,proses,hedefler}) =>
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,sahibCehd,proses,havaQalan,hedefler:proses || havaQalan ? hedefler : undefined}));
-  return { v: 1, evvel, montaj:state.montaj, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
+  return { v: 1, evvel, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
 async function uzaqOxu(env, f = globalThis.fetch) {
@@ -250,15 +250,15 @@ async function kilidHazir(state, env, f, now) {
   tesdiqliKilid.set(state, state.kilid);
   return { ok: true };
 }
-function qebz(state, x, env, f) {
+function qebz(state, x, env, f, qaralama) {
   return async net => {
     if (!["instagram","facebook","youtube","tiktok"].includes(net) && !(x.sahib && net === "telegram")) return;
     const p = [...state.posted].reverse().find(p => p.id === String(x.id));
-    if (!p || p.nets.includes(net)) return;
+    if (!p || p.nets.includes(net) || (qaralama && (net !== "tiktok" || p.t !== qaralama.rezT))) return;
     qebzVaxtiniSaxla(p);
     p.nets.push(net);
     p.bitdi = Date.now();
-    (p.vaxt ||= {})[net] = p.bitdi;
+    (p.vaxt ||= {})[net] = qaralama?.vaxt || p.bitdi;
     kinoQebzi(state,x,p.bitdi,[net]);
     if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
@@ -285,7 +285,7 @@ function sahibCehd(state, g, x, { env, f, now }) {
     const yalniz = qalan.filter(n => plan.sahib.includes(n));
     if (!yalniz.length) return null;
     if (await kilidCanli(yer, env, f, now, run)) return null;
-    for (const n of yalniz) (p.cehdVaxt ||= {})[n] = now;
+    for (const n of yalniz) if (n !== "tiktok") (p.cehdVaxt ||= {})[n] = now;
     kilidTut(yer, run, now);
     p.sahibCehd = g.cehd + 1;
     if (env.GITHUB_ACTIONS === "true") {

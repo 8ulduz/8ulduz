@@ -32,11 +32,70 @@ async function anbar(env, f) {
   }
   return { state, save };
 }
-async function tiktok(file, x, { env, fetch: f, log, tesdiq, now = Date.now() }) {
+const C = require("./catdir.cjs"), H = require("./hal.cjs");
+const sorgu = new WeakMap();
+const ayar = env => ({ ...env, TIKTOK_MODE:"inbox", VIDEO_SONRA:"0", GUNLUK_PLAN:"1",
+  TIKTOK_POLLS:"3", TIKTOK_POLL_MS:"2000" });
+const catdi = e => Boolean(e?.p && e.v === "inbox" && ["SEND_TO_USER_INBOX","PUBLISH_COMPLETE"].includes(e.s));
+function yenile(hal, state, env, now) {
+  const d = TT.inboxDurum(state,now,TT.options(ayar(env)));
+  if (hal) {
+    // Açıq jurnala yalnız say və vaxt çıxır. TikTok açarları və
+    // publish_id həmişə şifrəli vəziyyətdə qalır.
+    hal.tiktok = {t:now, ...d};
+    (hal.fasileSon ||= {}).tiktok = d.sonra;
+  }
+  return d;
+}
+const saylar = d => "son 24 saatda qutuda " + d.qutu + ", dərc edilib " + d.derc + ", emalda " + d.emal;
+function sebeb(e, res, d, id) {
+  const xeta = res.failed.find(([k])=>k===id || k==="token")?.[1];
+  const kod = s => /^[a-z0-9_]{1,64}$/.test(s || "") ? s : "naməlum";
+  if (e?.s?.startsWith("FAILED:")) return "TikTok rədd etdi (" + kod(e.s.slice(7)) + ")";
+  if (e?.s === "upload_failed") return "fayl yüklənmədi";
+  if (e?.p && res.statusXeta) return "status alınmadı, mövcud yükləmə yenidən yoxlanacaq";
+  if (e?.p) return "yükləmə açılıb, qutu qəbzi gözlənilir";
+  if (xeta) return "yükləmə açılmadı (" + kod(xeta) + ")";
+  if (res.skipped.length) return "göndəriş yoxlamadan keçmədi";
+  if (d.fasilə) return "TikTok fasiləsi " + new Date(d.fasilə).toISOString();
+  if (d.saatSon) return "saatlıq hədd " + new Date(d.saatSon).toISOString();
+  if (d.dolu) return "qaralama həddi dolub, video növbədədir";
+  return res.wait || "yükləmə başlamadı";
+}
+// Yeni video gəlməsə və ya montajın keşi itmiş olsa belə, açılmış
+// yükləmənin statusunu eyni hesab kilidi altında oxu. Fayl göndərilmir.
+function izle(hal, {env, fetch:f, log, now=Date.now()}) {
+  if (env.TIKTOK === "0" || !env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET ||
+      !(env.GITHUB_TOKEN || env.VIDEO_V2_GH_TOKEN) || now < sorgu.get(hal)) return;
+  sorgu.set(hal,Infinity);
+  return C.izle(C.hesab("tiktok",{},async () => {
+    const {state,save} = await anbar(env,f);
+    const res = await TT.run({ videos:[], state, save, now, env:ayar(env), fetch:f, log:()=>{}, v2Icaze:()=>false });
+    if (!state.auth || res.failed.some(([k])=>k==="token")) throw Error();
+    await save();
+    const d = yenile(hal,state,env,now);
+    for (const [id,e] of Object.entries(state.posted || {})) {
+      if (!catdi(e) || now - e.t*1000 >= 25*3600e3) continue;
+      const p = hal.posted.findLast(p => p.id===id);
+      if (!p || p.nets.includes("tiktok") || e.t < p.t || e.t*1000 > now ||
+          (e.rezT != null ? e.rezT !== p.t : !p.hedefler?.includes("tiktok") && !p.cehdVaxt?.tiktok)) continue;
+      await H.qebz(hal,p,env,f,{rezT:p.t,vaxt:e.t*1000})("tiktok");
+      log("v2 post: tiktok — gecikmiş qəbz (" + e.s + ")");
+    }
+    if (res.statusXeta) hal.tiktok.statusXeta = true;
+    log("v2 post: tiktok — " + (res.statusXeta ? "status natamamdır, " : "") + saylar(d));
+    sorgu.set(hal,now + (d.emal || res.statusXeta ? 30000 : d.dolu ? 60000 : 300000));
+  }).catch(() => {
+    sorgu.set(hal,now+60000);
+    log("v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq");
+  }));
+}
+async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, now = Date.now() }) {
   if (env.TIKTOK === "0" || !env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) return null;
   const razi = Boolean(tesdiq && tesdiq === iz(file));
   if (!razi && !Q.avtomatik(x)) return null;
   const meta = require("./paylas.cjs").metaOf(x);
+  meta.rezT = hal?.posted?.findLast(p => p.id === String(x.id))?.t;
   if (razi) meta.sahibBot = 1;
   const video = { meta, file };
   const v2Berpa = v => v === video && Q.berpa(x,env,false,now) && x._berpa.nets.includes("tiktok") &&
@@ -44,14 +103,28 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, now = Date.now() })
   // Eyni ID ilə saxlanan qəbzi də yalnız əsl əmrin özünə qaytar.
   if ((x._berpa || meta.id.startsWith("berpa-")) && !v2Berpa(video)) return null;
   const { state, save } = await anbar(env, f);
-  const opt = { ...env, TIKTOK_MODE: "inbox", VIDEO_SONRA: "0", GUNLUK_PLAN: "1", TIKTOK_POLLS: "3", TIKTOK_POLL_MS: "2000" };
+  const opt = ayar(env);
+  const once = state.posted?.[meta.id];
+  if (once && meta.rezT != null && (once.t < meta.rezT || (once.rezT != null && once.rezT !== meta.rezT))) {
+    log("v2 post: tiktok — əvvəlki göndərişin qəbzi yeni rezervə yazılmadı");
+    return null;
+  }
+  // Təzə xəbər və ya önbaxış növbədəki birbaşa əmrin yerini tutmasın.
+  if (!x.sahib && !once && hal?.gozle?.some(g => g.sahib && g.until > now && g.tekrar?.includes("tiktok") &&
+      !state.posted?.[g.id]?.p && !hal.posted.some(p => p.id===g.id && p.t===g.rezT && p.nets.includes("tiktok")))) {
+    log("v2 post: tiktok — sahibin qaralaması əvvəl göndərilir");
+    return null;
+  }
   // Yalnız borunun verdiyi bu konkret montaj. Artefakt göndərişində adi paket yoxlaması qalır.
-  await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log, v2Berpa,
+  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa,
     v2Icaze: v => v === video && (razi || Q.avtomatik(x)) });
-  await save();
+  if (state.auth) await save();
   const e = state.posted?.[meta.id];
-  if (!e?.p || e.v !== "inbox" || !["SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"].includes(e.s)) {
-    log("v2 post: tiktok — qaralama hələ təsdiqlənməyib");
+  const d = yenile(hal,state,env,now);
+  if (!catdi(e)) {
+    if (hal && (e?.p || d.dolu) && sorgu.get(hal) !== Infinity)
+      sorgu.set(hal, Math.min(sorgu.get(hal) || Infinity, now + (e?.p ? 30000 : 60000)));
+    log("v2 post: tiktok — " + sebeb(e,res,d,meta.id) + ", " + saylar(d));
     return null;
   }
   log("v2 post: tiktok — qəbul edildi (" + e.s + ")");
@@ -79,4 +152,4 @@ if (require.main === module) yoxla(process.env, globalThis.fetch).catch(() => {
   console.error("TikTok bağlantısı yoxlanmadı");
   process.exitCode = 1;
 });
-module.exports = { anbar, tiktok, iz };
+module.exports = { anbar, tiktok, iz, izle };

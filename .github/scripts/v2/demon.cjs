@@ -38,6 +38,7 @@ async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K
   } else await H.uzaqAl(state, env, f || globalThis.fetch);
   const canli = state.rejim === "canli";
   const mühit = { ...env, VIDEO_V2_CANLI: canli ? "1" : "0" };
+  if (canli) require("./qaralama.cjs").izle(state, {env:mühit, fetch:f || globalThis.fetch, log, now:indi});
   let hesabat;
   try { hesabat = await boruFn({ state, env: mühit, log, dir, now, tgLent, oyat, fetch:f }); }
   catch (e) { hesabat = { xeta: String(e.message || e).slice(0, 200), canli, geriye: canli }; }

@@ -36,5 +36,10 @@ function basla(file, fn, log) {
     });
   isler.add(is);
 }
+// Faylsız status sorğusu da işçi dəyişəndə son qəbzini yazıb bitsin.
+function izle(is) {
+  isler.add(is);
+  return is.finally(() => isler.delete(is));
+}
 async function bitir() { await Promise.allSettled([...isler]); }
-module.exports = { hesab, basla, bitir };
+module.exports = { hesab, basla, bitir, izle };

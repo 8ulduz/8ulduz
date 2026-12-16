@@ -17,14 +17,20 @@ function temizMontaj(file,x,{env,log,tesdiq}) {
 
 function metaOf(x, { metaKredit = false } = {}) {
   const hava = !x.sahib && Hava.ozumuz(x);
+  // TikTok son həddi ilkin dərc vaxtı ilə birlikdə yoxlayır.
+  // Eyni xəbərin daha erkən vaxtı tapılıbsa, onu saxla. Montajın
+  // yaranma vaxtı mənbədə çatışmayan tarixin əvəzi deyil.
+  const at = Date.parse(x.publishedAt || "");
+  const publishedAt = !hava && Number.isFinite(x._derc) && x._derc > 0 && x._derc < at
+    ? new Date(x._derc).toISOString() : x.publishedAt;
   // FB və Instagram özləri kredit əlavə edir. YouTube və TikTok üçün
   // diktor mətni ilə yanaşı Open-Meteo atribusiyasını da saxla.
   const text = hava && metaKredit ? x.summary : x.text || x.title;
   return {
     id: String(x.id).slice(0, 80), title: x.title, text, summary: hava ? text : x.tesvir || x.text || "",
-    xeberSon: x.xeberSon, duration: x.duration, link: x.link || "https://8ulduz.az/", sourceUrl: x.sayt || x.link || "", source: x.source || "8ulduz",
+    publishedAt, xeberSon: x.xeberSon, duration: x.duration, link: x.link || "https://8ulduz.az/", sourceUrl: x.sayt || x.link || "", source: x.source || "8ulduz",
     tur: x.kino ? "kino" : "xeber", kind: x.nov === "x" ? "x" : x.nov === "hesab" ? "hesab" : x.kino ? "kino" : "kanal",
-    ...(hava ? { tur:"hava", kind:"hava", category:"hava", day:x.day, publishedAt:x.publishedAt, hashtags:x.hashtags } : {}),
+    ...(hava ? { tur:"hava", kind:"hava", category:"hava", day:x.day, hashtags:x.hashtags } : {}),
     // lang paylaşımın dilidir. dil isə boru.cjs-də yoxlanmış orijinal danışıqdır.
     ...(x.kino && x.dil === "az" && x.film ? { kino:true, dil:x.dil, film:x.film } : {}),
     sayt: x.sayt || "", lang: "az", own: true, createdAt: new Date().toISOString(), cover_s: 1.5, aigc: false,

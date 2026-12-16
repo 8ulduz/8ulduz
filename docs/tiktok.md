@@ -170,7 +170,11 @@ https://www.tiktok.com/v2/auth/authorize/?client_key=<CLIENT_KEY>&scope=user.inf
 
 ### Addım 6. Gündəlik iş (hər video ~20 saniyə)
 
-Video modulu 15–30 dəqiqədən bir video hazırlayır. TikTok-a aralarında ən az 60 dəqiqə olmaqla qaralama gedir: 24 saatda ən çox 5 **dərc gözləyən** qaralama (TikTok: «at most 5 pending shares within any 24-hour period»).
+Canlı Video v2 yalnız TikTok-un gələnlər qutusuna göndərir. Telegram-dan sahibin tapşırığı birincidir. Son 60 dəqiqədə ən çox 5 göndəriş, son 24 saatda ən çox 5 **dərc gözləyən** qaralama ola bilər. TikTok əlavə fasilə qoyarsa, növbə onu gözləyir. Tətbiqdə dərc edilmiş qaralamalar köhnə sistemin gündəlik 10 video həddi ilə v2-ni saxlamır.
+
+İşçi yeni video gəlməsə də emaldakı yükləməni təxminən 30 saniyədən bir yoxlayır. Qutu dolanda dərc statusunu dəqiqədə bir yeniləyir. Cavabı itmiş yükləmənin əvvəlki nömrəsi ilə status soruşulur. `SEND_TO_USER_INBOX` qutuya çatmağı, `PUBLISH_COMPLETE` dərc olunmağı bildirir. Telefonun bildirişi göstərib-göstərmədiyini API bildirmir.
+
+`video-v2-durum` budağındakı `.github/video-v2-hal.json` faylının `tiktok` bölməsində son 24 saatın sayları var. `qutu` dərc gözləyən, `derc` tətbiqdə dərc edilmiş, `emal` hələ qəbzi gəlməmiş videoları sayır. `statusXeta` varsa status tam yenilənməyib. Qəbz nömrələri şifrəli jurnaldadır.
 
 1. Telefonda TikTok-dan bildiriş gəlir → **Inbox** → 8ulduz videosu → redaktor açılır.
 2. Mətni yapışdırın: GitHub → Actions → həmin «Video xəbər» işi → xülasədə «TikTok-da yapışdırılacaq mətn» bloku.
