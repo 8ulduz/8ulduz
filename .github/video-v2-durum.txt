@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 773 ms — gələn 72, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 50
 v2 fetch: IG sıra ok/266/8/2/1,ok/56/8/2/0,ok/146/8/4/3,ok/686/8/2/1,ok/236/8/8/7,ok/446/8/7/4,ok/206/8/6/4,ok/26/8/4/0,ok/896/8/6/6,ok/776/8/1/1,ok/116/8/2/2,ok/746/8/6/0,ok/626/8/8/8,ok/476/8/7/7,ok/356/8/8/6 X sıra 500/0,500/0,500/3,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/0,500/0,500/1
@@ -38,3 +37,4 @@ v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 27 AZ 5/6 digər 4/4, instagram son 60 dəq 3/4 AZ 3/6 digər 4/4, youtube son 60 dəq 3/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (keçdi 1): 2133087229153268176 66dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
