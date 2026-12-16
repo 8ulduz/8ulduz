@@ -1,4 +1,3 @@
-v2 fetch: tg 70/70 kanal, video 63, ig 15/15 hesab, video 15, sorğu 1, ig ünvansız 2, x 15 (isti 13), 4 dəq 1, rss 517, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 64 namizəd (sahib 5, x 15, tg 63, ig 15, rss 517)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-oxuaze/203662 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
@@ -38,3 +37,4 @@ v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxi
 v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38334 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
