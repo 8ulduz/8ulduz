@@ -1,11 +1,3 @@
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 70/70 kanal, video 60, ig 15/15 hesab, video 14, sorğu 0, ig ünvansız 2, x 18 (isti 13), 4 dəq 4, rss 452, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 65 namizəd (sahib 4, x 18, tg 60, ig 14, rss 452)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 588 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 1/6 digər 4/4, instagram son 60 dəq 0/4 AZ 0/6 digər 4/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24737 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 789 ms — gələn 65, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 1, az 0, dünya 55, geniş 0, 4dəq-az 1, kvota-az 0
@@ -38,3 +30,11 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 993 ms — gələn 65, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 1, az 0, dünya 55, geniş 0, 4dəq-az 1, kvota-az 0
 v2 montaj: xeber cəhd 1
 v2 fetch: sahib növbəsi 48
+v2 fetch: tg 70/70 kanal, video 60, ig 15/15 hesab, video 14, sorğu 0, ig ünvansız 2, x 18 (isti 13), 4 dəq 3, rss 452, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 65 namizəd (sahib 4, x 18, tg 60, ig 14, rss 452)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
+v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 588 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 1/6 digər 4/4, instagram son 60 dəq 0/4 AZ 0/6 digər 4/4, youtube son 60 dəq 2/5 AZ 2/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24737 2dəq keçdi
