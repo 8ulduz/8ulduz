@@ -1,4 +1,3 @@
-v2 fetch: 82 namizəd (sahib 6, x 26, tg 78, ig 13, rss 568)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-oxuaze/203662 — köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
@@ -38,3 +37,4 @@ v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxi
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
