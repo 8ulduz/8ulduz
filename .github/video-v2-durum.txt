@@ -1,36 +1,9 @@
-v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 127)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1750 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 4, sorğu 1, ig ünvansız 2, x 27 (isti 13), 4 dəq 0, rss 126
 v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 126)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1621 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 4, sorğu 0, ig ünvansız 2, x 27 (isti 13), 4 dəq 0, rss 126
-v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 126)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1547 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30004 ms, cavab 42/42, müddət 481 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 4, sorğu 0, ig ünvansız 2, x 27 (isti 13), 4 dəq 0, rss 126
-v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 126)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 219 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2132981331432783882 — təsdiq müddəti bitdi
-v2 montaj: baxis cəhd 10
+v2 secim: 332 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
 v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 4, sorğu 0, ig ünvansız 1, x 27 (isti 13), 4 dəq 0, rss 126
 v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 126)
@@ -38,3 +11,30 @@ v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1452 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 4, sorğu 0, ig ünvansız 1, x 27 (isti 13), 4 dəq 0, rss 126
+v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 126)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 209 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30003 ms, cavab 42/42, müddət 705 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 4, sorğu 0, ig ünvansız 1, x 27 (isti 13), 4 dəq 0, rss 125
+v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 125)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 238 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 4, sorğu 1, ig ünvansız 1, x 27 (isti 13), 4 dəq 0, rss 125
+v2 fetch: 34 namizəd (sahib 4, x 27, tg 3, ig 4, rss 125)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 764 ms — gələn 34, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
