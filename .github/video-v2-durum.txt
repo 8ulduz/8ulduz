@@ -1,4 +1,3 @@
-v2 montaj: baxis cəhd 3
 v2 fetch: sahib növbəsi 61
 v2 fetch: IG sıra ok/538/8/8/0,ok/56/8/5/2,xeta/176/8/5/3,ok/628/8/1/0,ok/357/8/3/0,ok/237/8/7/4,ok/508/8/4/3,ok/478/8/6/5,ok/327/8/2/1,ok/297/8/7/6,ok/267/8/0/0,ok/146/8/3/1,xeta/839/8/5/1,xeta/1380/8/8/8,ok/688/8/5/5,ok/718/8/8/5 X sıra 500/2,500/0,500/7,500/2,500/4,500/10,500/7,500/3,500/7,500/0,500/8,500/3,500/0
 v2 fetch: tg 71/71 kanal, video 38, ig 0/16 hesab, video 20, keş 16, ig ünvansız 10, x 58 (isti 13), 4 dəq 0, rss 461, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
@@ -38,3 +37,4 @@ v2 skip: tg-globalinfo_az/52198 — texnologiya videosu sahibin qərarı ilə da
 v2 skip: 2133251676576338397 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 2 namizəd (başqa 2): 2133261752695398666 130dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2133251676576338397 170dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
