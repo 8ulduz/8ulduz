@@ -394,6 +394,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (!sec.sahib && !sec._kataloq && !require("./sahne.cjs").uygunAd(sec.film,state.kino,now))
       return { ok:false, qati:true, sebeb:"əsər qadağandır və ya bu yaxınlarda verilib" };
   }
+  // Təsdiq növbəsi dolu olanda qeyri-yerli videonun nitqini və
+  // montajını xəbər işçisində başlatma. Sahib və səhnə öz yolunda qalır.
+  if (canli && opts.hazirla && opts.xeber && opts.yalnizXeber &&
+      !sec.sahib && !sec.kino && !Q.azSayilir(sec)) return {ok:false,kod:"baxis"};
   let danisiq = null;
   if (canli && Q.azSayilir(sec) && Q.montajQal(gec()) <= 0) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, yükləməyə vaxt qalmayıb` };
   // Yalnız SHA-256 ilə tutuşdurulmuş orijinalın redaktə edilmiş
