@@ -136,7 +136,7 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
           ".github/scripts/video-hava.cjs",".github/scripts/video-kino.cjs",".github/scripts/video-yazi.cjs",".github/scripts/video_yazi.py",
           ".github/video-yerli-tg.json",".github/video-yerli-tv.json",".github/video-yerli-fb.json",".github/video-yerli-yt.json",
           "updater.py","content_policy.py","assets/content-policy.js",".github/x-isti-hesablar.json",".github/video-kino.json",".github/video-eserler.json",".github/video-kanal.json",
-          ".github/video-tehlukesizlik.json",".github/video-v2-rejim");
+          ".github/video-tehlukesizlik.json",".github/video-kanal.json",".github/video-v2-rejim");
         if (diff?.stdout?.trim()) yeniKod();
       }
       await repo("checkout","refs/remotes/origin/main","--","data/reels.json","data/news.json",".github/video-sahib.json");

@@ -106,6 +106,7 @@ test("Canlı video kodunun dəyişməsi artıq endirilmiş ağacdan görünür, 
   const git=async(_,args)=>{
     if (args[0]!=="diff") return;
     a.ok(args.includes(".github/scripts/v2/"));
+    a.ok(args.includes(".github/video-kanal.json"));
     a.ok(args.includes("HEAD") && args.includes("refs/remotes/origin/main"));
     a.ok(!args.includes("data/news.json"));
     return {stdout:ferq};
