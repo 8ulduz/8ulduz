@@ -214,6 +214,7 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     const limit = AbortSignal.timeout(8500);
     const stop = signal ? AbortSignal.any([signal,limit]) : limit;
     const id = await idTap(m,f,now,stop);
+    state.ad404=false;
     merhele="lent";
     // 503 və TV-dən kənar 404 üçün növbəti planlı yoxlamada açıq yükləmələr
     // lentinə keçir. İkinci paralel sorğu yoxdur, müəllif yenə yoxlanır.
@@ -240,6 +241,7 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     return [...unique.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
   } catch(e) {
     const kod=["icaze","limit"].includes(e?.message)?e.message:"xeta";
+    if (state) state.ad404=merhele==="kanal" && e?.message==="404";
     const sebeb=/^[45]\d\d$/.test(e?.message)?e.message :
       e?.name==="TimeoutError" || e?.name==="AbortError" ? "vaxt" : e?.message==="xeta"?"format":"sebeke";
     if (state && kod==="limit") state.son=fasilə(e.wait,now,state.say++);
@@ -275,6 +277,7 @@ function meqaleler(items,rss=[]) {
 function ehtiyat({env,f=globalThis.fetch,izle=false}) {
   let novbeti=0, access="", son=0, sayVaxt=0, artimVaxt=0, apiFasile=0;
   const sonOxu=new Map(), saylar=new Map(), artim=new Map();
+  const adSoruldu=new Map();
   return async (failed,{now,signal,hal,teze=new Set(),olcu=()=>{}})=>{
     // Ayrı dövrənin 1–2 ms tez başlaması tam bir yoxlamanı itirməsin.
     if (signal.aborted || now<apiFasile || (izle ? now+10<sayVaxt : now<novbeti) || !failed.length) return [];
@@ -287,7 +290,11 @@ function ehtiyat({env,f=globalThis.fetch,izle=false}) {
     };
     const aktiv=r=>teze.has(r.ad) && now-(sonOxu.get(r)||0)>=240000;
     const uygun=[...new Set(failed)].filter(r=>rows.includes(r) && ID.test(nomre(r)));
-    if (!uygun.length) return [];
+    // Yalnız @ad səhifəsi 404 verəndə YouTube-un rəsmi forHandle
+    // sorğusu. Hər dövrədə bir hesab, eyni ad üçün 12 saatda bir.
+    const ad=izle && failed.find(r=>rows.includes(r) && /^@/.test(r.kanal) &&
+      sebeke.get(f)?.get(r)?.ad404 && !nomre(r) && !(adSoruldu.get(r)>now));
+    if (!uygun.length && !ad) return [];
     if (izle) sayVaxt=now+30000;
     if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) {
       hal("açar"); return [];
@@ -314,12 +321,27 @@ function ehtiyat({env,f=globalThis.fetch,izle=false}) {
           return;
         }
         if (!r.ok || r.redirected || Number(r.headers?.get("content-length"))>600000) {
-          hal("xeta"); return;
+          hal(r.status===404?"http_404":"xeta"); return;
         }
         const data=await r.json();
         if (!Array.isArray(data?.items) || stop.aborted) {hal("format");return;}
         return data.items;
       };
+      if (ad) {
+        adSoruldu.set(ad,now+12*3600e3);
+        const items=await api("channels",new URLSearchParams({part:"snippet",forHandle:ad.kanal,
+          maxResults:"1",fields:"items(id,snippet/customUrl)"}));
+        if (apiFasile>now || stop.aborted) return [];
+        const row=items?.length===1 && items[0];
+        if (row && ID.test(row.id) && typeof row.snippet?.customUrl==="string" &&
+            row.snippet.customUrl.toLowerCase()===ad.kanal.toLowerCase()) {
+          if (!kes.has(f)) kes.set(f,new Map());
+          kes.get(f).set(ad,{id:row.id,son:now+12*3600e3});
+          hal("ad_ok",ad);
+          uygun.unshift(ad);
+        } else if (items) hal("ad_yox",ad);
+        if (!uygun.length) return [];
+      }
       if (izle) {
         const ids=[...new Set(uygun.map(nomre))], oxundu=new Set();
         for (const [id,t] of artim) if (!Q.tezePenceresinde(now-t)) artim.delete(id);

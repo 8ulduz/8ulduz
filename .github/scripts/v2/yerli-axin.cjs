@@ -32,7 +32,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   const netice=new Map(), tezeMenbe=new Map();
   const ehtiyat=yt.ehtiyat?.({izle:tam,env:{YOUTUBE_CLIENT_ID:env.YOUTUBE_CLIENT_ID,
     YOUTUBE_CLIENT_SECRET:env.YOUTUBE_CLIENT_SECRET,YOUTUBE_REFRESH_TOKEN:env.YOUTUBE_REFRESH_TOKEN},f});
-  let ytHal="—";
+  let ytHal="—",fbSebeb="";
   let kanal=0,sehife=0,metaVaxt=0,metaHal="",gedir,dayandi=false,sonBas;
   function temiz(now) {
     for (const [id,x] of tarix) if (now-Date.parse(x.publishedAt)>7200e3) tarix.delete(id);
@@ -142,6 +142,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         isler.push(async()=>{
           const items=await fb.oxuHamisi(sehifeler,{f,now,signal:ac.signal,
             env:{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION},
+            diaqnoz:s=>{fbSebeb=s;},
             hal:(m,k)=>{if(k!=="gozle"){metaHal=k;netice.set(m,k);}}
           }).catch(()=>{metaHal="xeta";return [];});
           if(!dayandi && !ac.signal.aborted) saxla("fb",items);
@@ -180,11 +181,14 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
             const idler=oxundu.map(m=>kanallar.indexOf(m)+1).sort((a,b)=>a-b);
             log(`v2 fetch: YT say ${oxundu.length}/${hamisi}, artım ${artim}, sıra ${idler.join(",")}`);
           },
-          hal:(k,m)=>{ytHal=k+(m?" #"+(kanallar.indexOf(m)+1):"");}});
+          hal:(k,m)=>{ytHal=k+(m?" #"+(kanallar.indexOf(m)+1):"");
+            if (k==="ad_ok" || k==="ad_yox") log("v2 fetch: YouTube "+ytHal);
+          }});
         if (dayandi) return;
         if (!ac.signal.aborted) saxla("yt",items);
       }
       const sebebler=[...saytXeta,...Array.from(ytXeta,([s,n])=>s+" "+n)];
+      if (metaHal==="icaze" && fbSebeb) sebebler.push("FB "+fbSebeb);
       log(`v2 fetch: yerli sayt ${say.tv}/${tvSay}, YouTube ${say.yt}/${isler.length-ytSay} (${kanallar.length}), YT API ${ytHal}, Facebook ${metaHal || "—"} (${sehifeler.length}), icazə ${say.icaze}, limit ${say.limit}, xəta ${say.xeta}, təzə sayt/yt/fb ${kes.tv.size}/${kes.yt.size}/${kes.fb.size}${sebebler.length?", "+sebebler.join(", "):""}`);
       const sira=arr=>arr.map(m=>netice.get(m)||"-").join(",");
       if (env.VIDEO_YERLI_AXIN==="1") {

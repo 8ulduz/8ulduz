@@ -129,7 +129,7 @@ function cavab(m,j) {
   return Object.entries(j).find(([k,v])=>(k.toLowerCase()===id.toLowerCase() || (NOMRE.test(k) && v?.id===k)) &&
     typeof v?.username==="string" && v.username.toLowerCase()===id.toLowerCase())?.[1];
 }
-async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.env,hal=()=>{}},birge) {
+async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.env,hal=()=>{},diaqnoz=()=>{}},birge) {
   const bos = kod => { for (const m of rows) hal(m,kod); return []; };
   const token=env.FB_PAGE_TOKEN;
   if (!token) return bos("acar");
@@ -185,6 +185,15 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
       }
     }
     const code=kodOf(p);
+    const imtina=kodlar.find(icazeYox);
+    if (imtina || [401,403].includes(r.status)) {
+      // Yalnız məhdud sayda məlum kod. Mətn, səhifə adı və açar yazılmır.
+      const c=kodOf(imtina);
+      const sebeb=c===190 || r.status===401 ? "token" :
+        c===100 && Number(imtina?.error?.error_subcode)===33 ? "obyekt_100_33" :
+        [10,100,200].includes(c) ? "graph_"+c : "http_403";
+      diaqnoz(sebeb);
+    }
     const headers=["x-app-usage","x-page-usage"].map(k=>r.headers?.get?.(k));
     const yuk=gosterici(r);
     const limit=r.status===429 || kodlar.some(j=>[4,17,32,613].includes(kodOf(j))) || yuk>=VK.YUK_HEDD;
