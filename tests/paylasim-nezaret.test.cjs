@@ -384,3 +384,48 @@ test("Reels siyahısı oxunmadıqda yalnız təsdiqlənən keçidlər sayılır,
   const h = N.facebookHesabati(rows,NOW);
   assert.deepEqual([h.son24,h.reels24,h.namelum24],[3,1,1]);
 });
+
+test("Meta tezliyi yalnız müvafiq şəbəkənin dəqiq dərc qəbzini ayırır, təkrarı yoxlamağa davam edir", () => {
+  for (const net of ["instagram", "facebook"]) {
+    const ps = N.novler(Array.from({length:12}, (_,i) =>
+      post(String(100+i), new Date(NOW-i*250000).toISOString(), i<2 ? "Abşeronda dəniz sahilində festival keçirildi" : "Xəbər "+i, {net})));
+    const q = ps.slice(0,6).map((p,i) => ({pay:"sahib", botTesdiq:i<4, nets:[net], metaId:{[net]:p.id}, vaxt:{[net]:p.t*1000}}));
+    const yox = (p,r) => N.pozuntular(p,NOW,N.HEDD,r);
+    const tez = (p,r) => yox(p,r).filter(x=>x.qayda==="tezlik");
+    const alti = ps.slice(0,6);
+    assert.equal(tez(alti,[]).length,1);
+    assert.equal(tez(alti,q).length,0);
+    assert.ok(yox(alti,q).some(x=>x.qayda==="basliq" || x.qayda==="iz"));
+    assert.equal(tez(alti,[{...q[0],nets:[]}]).length,1);
+    assert.equal(tez(alti,[{...q[0],vaxt:{}}]).length,1);
+    assert.equal(tez(alti,[{...q[0],metaId:{[net]:"999"},title:ps[0].basliq}]).length,1);
+    assert.equal(tez(alti,[{...q[0],pay:"az",botTesdiq:false}]).length,1);
+    assert.equal(tez(alti,[{...q[0],pay:"az",botTesdiq:false,proqnoz:"2026-12-03"}]).length,0);
+    assert.equal(tez(alti.map(p=>({...p,net:net==="instagram"?"facebook":"instagram"})),q).length,1);
+    assert.deepEqual(tez(ps,q)[0].postlar.map(p=>p.id).sort(), ps.slice(6).map(p=>p.id));
+  }
+});
+
+test("Dərc nömrələri paralel qəbzlərdə, 80-ci qeyddən sonra və nəzarətçinin oxusunda qorunur",async () => {
+  const H = require("../.github/scripts/v2/hal.cjs");
+  const state=H.bos(), env={GITHUB_ACTIONS:"true",GITHUB_REPOSITORY:"8ulduz/8ulduz",GH_TOKEN:"test"};
+  const p={id:"n1",t:NOW/1000,pay:"sahib",nets:[]};
+  state.posted.push(p);
+  const fb=structuredClone(state);
+  await H.qebz(state,p,{})("instagram","18050094461831289");
+  await H.qebz(fb,p,{})("facebook","84792510101110012");
+  H.birlesdir(state,fb);
+  assert.deepEqual(p.metaId,{instagram:"18050094461831289",facebook:"84792510101110012"});
+  for(let i=0;i<80;i++) state.posted.push({id:"x"+i,t:p.t+i,nets:[]});
+  let content=Buffer.from(JSON.stringify({posted:[]})).toString("base64");
+  const f=async (url,opt)=>{
+    if (opt.method==="PUT") content=JSON.parse(opt.body).content;
+    return content ? {ok:true,json:async()=>({content,sha:"test"})} : {status:404};
+  };
+  await H.qebz(state,state.posted.at(-1),{...env,GITHUB_TOKEN:"test"},f)("instagram","https://invalid.example/secret");
+  const z=await N.metaQebzleri(env,f,()=>{});
+  assert.equal(z.length,81);
+  assert.deepEqual(z[0].metaId,p.metaId);
+  assert.equal(z.at(-1).metaId,undefined);
+  assert.deepEqual(await N.metaQebzleri(env,async()=>({status:403}),()=>{}),[]);
+});

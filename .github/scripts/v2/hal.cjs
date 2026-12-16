@@ -97,6 +97,7 @@ function birlesdir(local, remote) {
     if (old) {
       const nets = [...new Set([...(old.nets || []), ...(p.nets || [])])];
       const vaxt = { ...p.vaxt, ...old.vaxt };
+      const metaId = { ...p.metaId, ...old.metaId };
       const cehdVaxt = { ...old.cehdVaxt };
       for (const [net, t] of Object.entries(p.cehdVaxt || {})) cehdVaxt[net] = Math.max(cehdVaxt[net] || 0,t);
       const derceCatmadi = { ...old.derceCatmadi };
@@ -107,6 +108,7 @@ function birlesdir(local, remote) {
       if (p.botTesdiq) old.botTesdiq = true;
       if (cehd) old.sahibCehd = cehd;
       if (Object.keys(vaxt).length) old.vaxt = vaxt;
+      if (Object.keys(metaId).length) old.metaId = metaId;
       if (Object.keys(cehdVaxt).length) old.cehdVaxt = cehdVaxt;
       if (Object.keys(derceCatmadi).length) old.derceCatmadi = derceCatmadi;
       old.nets = nets;
@@ -161,8 +163,8 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && !p.havaQalan && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
-    ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,hadise:hadise?.slice(0,180),
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
+    ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,hedefler:proses || havaQalan ? hedefler : undefined}));
   return { v: 1, evvel, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
@@ -257,7 +259,7 @@ async function kilidHazir(state, env, f, now) {
   return { ok: true };
 }
 function qebz(state, x, env, f, qaralama) {
-  return async net => {
+  return async (net, mediaId) => {
     if (!["instagram","facebook","youtube","tiktok"].includes(net) && !(x.sahib && net === "telegram")) return;
     const p = [...state.posted].reverse().find(p => p.id === String(x.id));
     if (!p || p.nets.includes(net) || (qaralama && (net !== "tiktok" || p.t !== qaralama.rezT))) return;
@@ -265,6 +267,9 @@ function qebz(state, x, env, f, qaralama) {
     p.nets.push(net);
     p.bitdi = Date.now();
     (p.vaxt ||= {})[net] = qaralama?.vaxt || p.bitdi;
+    // Yalnız platformanın açıq dərc nömrəsi. Keçid və yükləmə açarı saxlanmır.
+    if ((net === "instagram" || net === "facebook") && typeof mediaId === "string" && /^[1-9]\d{0,24}$/.test(mediaId))
+      (p.metaId ||= {})[net] = mediaId;
     kinoQebzi(state,x,p.bitdi,[net]);
     if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
