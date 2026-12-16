@@ -1,18 +1,15 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1235 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 3/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
-v2 az: 1 namizəd (keçdi 1): 2133146114245488877 173dəq keçdi
+v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 34 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 3/4 (rezerv 1) gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
+v2 az: 1 namizəd (keçdi 1): 2133146114245488877 174dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 786 ms — gələn 104, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 821 ms — gələn 104, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 54
-v2 fetch: IG sıra ok/485/8/8/0,ok/34/8/3/2,ok/64/8/3/0,ok/244/8/6/4,ok/94/8/4/0,ok/543/8/7/4,ok/304/8/5/5,ok/184/8/6/6,ok/274/8/2/0,ok/543/8/4/4,ok/542/8/0/0,ok/542/8/2/2,ok/542/8/6/2,ok/542/8/8/8,ok/394/8/6/5,ok/541/8/8/6 X sıra 404/2,404/0,500/1,404/1,404/5,404/4,500/1,500/0,404/4,500/1,500/12,500/0,404/8
-v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 17, keş 16, ig ünvansız 18, x 50 (isti 13), 4 dəq 1, rss 869, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 8, uyğun 0
-v2 fetch: 104 namizəd (sahib 8, x 50, tg 76, ig 17, rss 869)
+v2 fetch: IG sıra ok/504/8/8/0,ok/52/8/3/2,ok/82/8/3/0,ok/262/8/6/4,ok/112/8/4/0,ok/562/8/7/4,ok/322/8/5/5,ok/202/8/6/6,ok/292/8/2/0,ok/561/8/4/4,ok/561/8/0/0,ok/561/8/2/2,ok/561/8/6/2,ok/561/8/8/8,ok/412/8/6/5,ok/560/8/8/6 X sıra 404/2,404/0,500/1,404/1,404/5,404/4,500/1,500/0,404/4,500/1,500/12,500/0,404/8
+v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 17, keş 16, ig ünvansız 18, x 50 (isti 13), 4 dəq 1, rss 874, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 8, uyğun 0
+v2 fetch: 104 namizəd (sahib 8, x 50, tg 76, ig 17, rss 874)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -23,11 +20,12 @@ v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 34 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 3/4 (rezerv 1) gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
 v2 az: 1 namizəd (keçdi 1): 2133146114245488877 174dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 991 ms — gələn 104, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 936 ms — gələn 104, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/512/8/8/0,kes/60/8/2/2,kes/90/8/3/0,kes/270/8/4/4,kes/120/8/4/0,ok/0/8/7/4,kes/330/8/5/5,kes/210/8/6/6,kes/300/8/2/0,kes/569/8/4/4,kes/569/8/0/0,kes/569/8/2/2,kes/569/8/5/2,kes/569/8/8/8,kes/420/8/5/5,kes/568/8/8/6, sorğu 1, saat 29/100
 v2 fetch: sahib növbəsi 54
-v2 fetch: IG sıra ok/491/8/8/0,ok/39/8/3/2,ok/69/8/3/0,ok/249/8/6/4,ok/99/8/4/0,ok/549/8/7/4,ok/309/8/5/5,ok/189/8/6/6,ok/279/8/2/0,ok/548/8/4/4,ok/548/8/0/0,ok/548/8/2/2,ok/548/8/6/2,ok/548/8/8/8,ok/399/8/6/5,ok/547/8/8/6 X sıra 404/2,404/0,500/1,404/1,404/5,404/4,500/1,500/0,404/4,500/1,500/12,500/0,404/8
-v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 17, keş 16, ig ünvansız 18, x 50 (isti 13), 4 dəq 1, rss 870, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 8, uyğun 0
-v2 fetch: 104 namizəd (sahib 8, x 50, tg 76, ig 17, rss 870)
+v2 fetch: IG sıra ok/513/8/8/0,ok/61/8/3/2,ok/91/8/3/0,ok/271/8/6/4,ok/121/8/4/0,ok/1/8/7/4,ok/331/8/5/5,ok/211/8/6/6,ok/301/8/2/0,ok/570/8/4/4,ok/570/8/0/0,ok/570/8/2/2,ok/570/8/6/2,ok/569/8/8/8,ok/421/8/6/5,ok/569/8/8/6 X sıra 404/2,404/0,500/1,404/1,404/5,404/4,500/1,500/0,404/4,500/1,500/12,500/0,404/8
+v2 fetch: tg 71/71 kanal, video 76, ig 1/16 hesab, video 17, keş 15, ig ünvansız 18, x 49 (isti 13), 4 dəq 1, rss 874, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 8, uyğun 0
+v2 fetch: 103 namizəd (sahib 8, x 49, tg 76, ig 17, rss 874)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +36,5 @@ v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 34 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 3/4 (rezerv 1) gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
 v2 az: 1 namizəd (keçdi 1): 2133146114245488877 174dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 979 ms — gələn 103, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
