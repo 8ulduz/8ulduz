@@ -2,7 +2,7 @@
 // Bahar Muradova (iş 46853559973, Bizim.Media, reel DgcTFGNhybk): tapma «üzlər: yoxdur» dedi, ağıllı kəsim 40 s boyu boş divara və
 // müxbirin telefonuna baxdı, danışan yalnız 22–26 s-də sağ kənarda yarım üzlə göründü. PUA (iş 46846633403, 5-tv.ru, reel DgcRLRUBRwA):
 // «üzlər: yoxdur», pəncərə ortadakı böyük «50» gerbinə baxdı, dronlar kənarlarda yarı kəsildi.
-// Qayda: üfüqi mənbənin standartı tam endir; 9:16 kəsim yalnız üz pəncərəyə tam sığanda. Son qapı kəsilmiş kadrda kəsik obyekti saxlayır.
+// Qayda: hər mənbənin real çəkilişi tam saxlanır. Son qapı kəsilmiş kadrda kəsik obyekti saxlayır.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -53,24 +53,24 @@ test("çərçivə: faces unknown (no tapma, another clip of the montage) — ful
   assert.match(V.cerceve(BAHAR, []).uzSebeb, /üz yoxdur/);
 });
 
-// Kəsim həddi 15% (koordinator, 2026-12-03; Muş, iş 47063199239 — 540×540, bir üz pəncərədə idi, kəsim 44% atdı, qadın sağ kənarda yarım):
-// üfüqi, kvadrat, 4:5, 3:4 mənbə üz sığsa da tam endir; kəsim yalnız 9:16-ya yaxın şaquli mənbədə (itən pay ≤ 15%).
+// Yalnız mənbənin ayrıca şablonu çıxır. Səhnənin itkisi sıfırdır.
 const YAXIN = { file: "klip-menbe.mp4", w: 700, h: 1080, dur: 60 };   // en/hündürlük 0,65 — 9:16 kəsim 13% atır
-test("çərçivə: the crop is allowed only when ≤15% of the source is lost and the face fits — then the window holds it whole", () => {
+test("çərçivə: üz sığsa da 13% kəsimə yol verilmir", () => {
   const uz = [{ x0: 0.42, y0: 0.15, x1: 0.56, y1: 0.45 }];
   // 16:9, 4:3, kvadrat, 4:5, 3:4 — üz sığsa da tam en, pəncərə hesablanmır.
   for (const [w, h] of [[1920, 1080], [1440, 1080], [540, 540], [480, 600], [720, 960]]) {
     const { fc: f, fokus } = montaj({ ...BAHAR, w, h }, { file: BAHAR.file, uzler: uz });
     assert.doesNotMatch(f, KESIM, `${w}×${h}: 9:16 kəsimi yoxdur`);
     assert.equal(fokus, 0, `${w}×${h}: hərəkətə görə pəncərə hesablanmır`);
-    assert.match(V.cerceve({ ...BAHAR, w, h }, uz).uzSebeb, /^9:16 kəsim mənbə kadrının \d+%-ni atardı \(hədd 15%\)$/);
+    assert.match(V.cerceve({ ...BAHAR, w, h }, uz).uzSebeb, /^9:16 kəsim mənbə kadrının \d+%-ni atardı \(hədd 0%\)$/);
   }
-  assert.equal(V.KESIM_HEDD, 0.15);
+  assert.equal(V.KESIM_HEDD, 0);
   assert.equal(V.kesimFaizi(YAXIN), 13);
   const { fc: f, fokus } = montaj(YAXIN, { file: YAXIN.file, uzler: uz });
-  assert.ok(fokus > 0, "üz sığanda pəncərənin yeri hərəkətə görə seçilir");
-  const x = +f.match(/scale=1244:1920:flags=bicubic,crop=1080:1920:(\d+):0/)[1];
-  assert.ok(x / 1244 <= uz[0].x0 - V.UZ_KENAR + 0.005 && (x + 1080) / 1244 >= uz[0].x1 + V.UZ_KENAR - 0.005, `pəncərə ${x}: üz 0,42–0,56 tam içindədir`);
+  assert.equal(fokus,0);
+  assert.doesNotMatch(f,KESIM);
+  assert.match(f,/scale=1080:1666:flags=bicubic,pad=1080:1920:0:126/);
+  assert.equal(V.kesimFaizi(V.cerceve(YAXIN,uz)),0);
   // Üz kənardadır, iki üz pəncərəyə sığmır — tam en.
   assert.equal(V.cerceve(BAHAR, [{ x0: 0.86, y0: 0.2, x1: 0.99, y1: 0.5 }]).tamEn, true, "üz kadrın kənarındadır");
   assert.equal(V.cerceve(BAHAR, [{ x0: 0.1, y0: 0.2, x1: 0.2, y1: 0.4 }, { x0: 0.8, y0: 0.2, x1: 0.9, y1: 0.4 }]).tamEn, true, "iki üz sığmır");
@@ -188,7 +188,7 @@ test("çərçivə: a fitting face does not allow the crop when the clip changes 
   // Rachel-in klipi 640×360-dır (kəsim həddi ilə onsuz da tam en); plan qaydası 9:16-ya yaxın şaquli mənbədə yoxlanır.
   assert.equal(V.cerceve({ file: "k.mp4", w: 640, h: 360 }, [{ x0: 0.44, y0: 0.12, x1: 0.61, y1: 0.52 }]).tamEn, true);
   const c = { file: "k.mp4", w: 700, h: 1080 }, uz = [{ x0: 0.44, y0: 0.12, x1: 0.61, y1: 0.52 }];
-  assert.equal(V.cerceve(c, uz).tamEn, undefined, "bir planda üz sığır, itən pay 13% — kəsimə icazə var");
+  assert.equal(V.cerceve(c, uz).tamEn, true, "bir planda da hər iki kənar qalır");
   const t = V.cerceve(c, uz, { plan: 6 });
   assert.equal(t.tamEn, true);
   assert.match(t.uzSebeb, /klipdə plan dəyişir \(6 kəsim\) — üzün yeri hər planda bilinmir/);
@@ -198,7 +198,7 @@ test("çərçivə: a fitting face does not allow the crop when the clip changes 
   assert.equal(args[args.indexOf("-vf") + 1], "scale=160:-2,select=gt(scene\\,0.35),showinfo");
 });
 
-// --- Tam en, artığı kəsilir (sahib, 2026-12-06: «Tam en, artığı kəsilsin») -------------------------------------------------------------
+// Tam kadr, o cümlədən 3:4 və 4:5.
 const tamEnKadr = f => {
   const m = f.match(/scale=(\d+):(\d+):flags=bicubic(?:,crop=(\d+):(\d+):(\d+):(\d+))?(?:,pad=1080:1920:(\d+):(\d+))?/);
   assert.ok(m, "tam en kadrı oxunmadı");
@@ -214,8 +214,8 @@ test("Şaquli videonun altı başlığa görə kəsilmir, boşluq bulanıqlaşd�
     assert.ok(Math.abs((k.ch ?? k.sy) + 2 * k.y - 1920) <= 2);
     assert.ok(Math.abs(k.sx / k.sy - w / h) < 0.01);
     assert.doesNotMatch(f, /boxblur=8:2/);
-    if (h >= 1250) assert.equal(k.y, 0);
-    assert.ok(V.kesimFaizi({ w,h,tamEn:true,blokUst:BLOK_UST }) <= 15);
+    if (w*16===h*9) assert.equal(k.y, 0);
+    assert.equal(V.kesimFaizi({ w,h,tamEn:true,blokUst:BLOK_UST }),0);
   }
 });
 test("Şaquli videolarda üzlər bütöv qalır", ({mock}) => {
@@ -228,7 +228,7 @@ test("Şaquli videolarda üzlər bütöv qalır", ({mock}) => {
     ];
     for (const [w, h] of [[720, 1088], [720, 900], [600, 800], [720, 1280], [1080, 1920]]) {
       for (const [uzler, ad] of hallar) {
-        // 720×1088-də sığan bir üz 9:16 kəsim verir (itən en ≤ KESIM_HEDD — uzKesim); plan dəyişən klip həmişə tam endir.
+        // Plan dəyişəndə də eyni çərçivə saxlanır.
         const { fc: f } = montaj({ file: "k.mp4", w, h, dur: 20 }, { file: "k.mp4", uzler, plan: h === 1088 ? 2 : 0 });
         const k = tamEnKadr(f);
         assert.equal(k.en, 1080, `${w}×${h} ${ad}`);
@@ -251,13 +251,13 @@ test("Şaquli videolarda üzlər bütöv qalır", ({mock}) => {
         clips: [{ file: "s.mp4", w: 1080, h: 1920, dur: 20, sekil: "zoom" }], p: V.prepare(require("./fixtures/video-xeber.json"), { footage: true }) }));
       assert.match(sekil, /\[0:v\][^;]*crop=1080:1920,setsar=1\[c0\]/, "şəkil klipi ekranı doldurur");
     }
-    // Üzlər pəncərəyə sığmırsa yuxarıdakı üz tam görünür (başı kəsilmir).
+    // İki üzdən heç biri kəsilmir.
     const iki = [{ x0: 0.1, y0: 0.1, x1: 0.3, y1: 0.3 }, { x0: 0.6, y0: 0.75, x1: 0.8, y1: 0.95 }];
     const mi = V.tamEnXerite({ w: 720, h: 1088, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop, uzler: iki });
-    assert.ok(V.uzlerGorunur(mi, iki.slice(0, 1)) && !V.uzlerGorunur(mi, iki), JSON.stringify(mi));
-    // Kəsimdən kənarda qalan üz uzlerGorunur-da görünmür sayılır (m.kh).
+    assert.ok(V.uzlerGorunur(mi, iki), JSON.stringify(mi));
+    // Fokus yuxarıda olsa da altdakı üz qalır.
     const m = V.tamEnXerite({ w: 720, h: 1088, blokUst: BLOK_UST, kadrAlt: BLOK.lineTop, cy: 0 });
-    assert.equal(V.uzlerGorunur(m, [{ x0: 0.4, y0: 0.85, x1: 0.6, y1: 0.98 }]), false);
+    assert.equal(V.uzlerGorunur(m, [{ x0: 0.4, y0: 0.85, x1: 0.6, y1: 0.98 }]), true);
   } finally { mock.timers.reset(); }
 });
 

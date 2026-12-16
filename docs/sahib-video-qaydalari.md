@@ -283,15 +283,15 @@ Sahibin Türkiyə videolarının sırası barədə sözü tapılmadı. Məsələ
   - Post mətnində: SV `fbAbune`, `igAbune`, `fbSerh`.
 - **Test:** `tests/video-cagiris.test.cjs`, `tests/sosial-video.test.cjs`.
 
-### 25. Tam en çərçivə — tətbiq olunub
-- **Sahib:**
-  - 2026-12-01: «Dünyanın ən uca qadını videoda insanın üzünün yarısı görünür. Belə video olar?»
-  - videoları silərkən: «kadrda hər şey yarım düşür… bəs düzəlmişdi bu məsələ?»
-- **Koordinator, 2026-12-02:** «tam en» qaydası.
-- **Kod:**
-  - VX `cerceve`, `fitsWide`, `KLIP_SAQULI_HEDD` 0.6, `planDeyisir`. Hər klip buradan keçir.
-  - Son qapı: VO `kesik`.
-- **Test:** `tests/video-cerceve.test.cjs` (reqressiya dəsti `fixtures/cerceve-hallari.json` — Bahar Muradova, PUA, Rümeysa, 4:5 gəmi, Rachel), `tests/video-uz.test.cjs`.
+### 25. Çəkilişin tam saxlanması və mənbə çərçivəsinin ayrılması
+
+Sahibin 1–2 dekabr və 16 dekabr 2026 göstərişləri avtomatik, təsdiqlənmiş və Telegram vasitəsilə göndərilmiş bütün videolara aiddir.
+
+- 9:16 çəkiliş 1080×1920 ekranı doldurur. Başqa nisbətdə hər dörd kənar görünür, görüntü dartılmır. Video üz, obyekt və ya yazıya görə böyüdülüb kəsilmir.
+- Mənbənin ayrıca dizaynı varsa, bir neçə anda en boyunca sabit sərhəd, kənardakı qrafika və içəridə hərəkət yoxlanılır. Yalnız çəkilişdən aydın ayrılan üst və alt panellər çıxarılır. Sərhəd şübhəlidirsə, bütün görüntü saxlanılır.
+- Üst fon və aşağı başlıq 8ulduz.az üslubunda hazırlanır. Mənbənin dizaynı fon üçün də istifadə edilmir. Çəkilişin özündəki yazılar kəsim üçün əsas deyil.
+- Hər iki montaj yolu `video-telefon.cjs` modulundakı `xerite` və `pencere` funksiyalarından, eləcə də `video-xeber.cjs` modulundakı `sablonOf` funksiyasından istifadə edir.
+- Sınaqlar `tests/video-cerceve.test.cjs`, `tests/video-uz.test.cjs` və `tests/video-v2-yerlesme.test.cjs` fayllarındadır.
 
 ### 26. Düzüm — tətbiq olunub
 - **Sahib:**

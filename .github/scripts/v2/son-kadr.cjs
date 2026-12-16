@@ -99,8 +99,9 @@ function duzelt(o, xerite, qaliq, cehd) {
       const b=Y.sahe(e);
       if (!b || !Y.nisan(e.tip)) continue;
       const [x,y,w,h]=b;
-      const l=Math.max(0,(1080*x-dx)/sx), t=Math.max(0,(1920*y-dy)/sy);
-      const r=Math.min(1,(1080*(x+w)-dx)/sx), a=Math.min(1,(1920*(y+h)-dy)/sy);
+      const [sol,ust,sag,alt]=xerite.sahe || [0,0,1080,1920];
+      const l=Math.max(0,(Math.max(sol,1080*x)-dx)/sx), t=Math.max(0,(Math.max(ust,1920*y)-dy)/sy);
+      const r=Math.min(1,(Math.min(sag,1080*(x+w))-dx)/sx), a=Math.min(1,(Math.min(alt,1920*(y+h))-dy)/sy);
       if (l<r && t<a) elave([l,t,r-l,a-t]);
     }
   }

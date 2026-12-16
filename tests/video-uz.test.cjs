@@ -16,19 +16,21 @@ const YAXIN = { file: "klip-menbe.mp4", w: 700, h: 1080 }, YUZ = [{ x0: 0.05, y0
 test("üz: a square source (Rümeysa, 44% lost) is never cropped even though her face fits — full width", () => {
   const q = V.uzKesim({ ...RUMEYSA, cx: 0.75 }, RUZ);
   assert.equal(q.tamEn, true);
-  assert.equal(q.uzSebeb, "9:16 kəsim mənbə kadrının 44%-ni atardı (hədd 15%)");
+  assert.equal(q.uzSebeb, "9:16 kəsim mənbə kadrının 44%-ni atardı (hədd 0%)");
   assert.equal(V.cerceve({ ...RUMEYSA, cx: 0.75 }, RUZ).tamEn, true);
   assert.equal(V.uzSigir(RUMEYSA, RUZ), false, "pəncərənin yeri (focusOf) hesablanmır");
 });
 
-test("üz: in a near-vertical source the 9:16 window takes the whole face — a motion window that would halve it moves onto it", () => {
+test("üz: hərəkət bir kənarda olsa da qarşı kənar saxlanır", () => {
   const evvel = pencere(YAXIN, 0.75);
   assert.ok(evvel[0] > YUZ[0].x0, `əvvəl: pəncərə ${evvel.map(x => x.toFixed(2))} üzün solunu (0,05) kəsirdi`);
   const q = V.uzKesim({ ...YAXIN, cx: 0.75 }, YUZ);
-  assert.ok(!q.tamEn && q.cx < 0.75, JSON.stringify(q));
-  const [a, b] = pencere(YAXIN, q.cx);
-  assert.ok(a <= YUZ[0].x0 - V.UZ_KENAR + 0.005 && b >= YUZ[0].x1 + V.UZ_KENAR - 0.005, `sonra: pəncərə ${a.toFixed(2)}–${b.toFixed(2)} üzü (0,05–0,30) tam içinə alır`);
-  assert.deepEqual(V.uzKesim({ ...YAXIN, cx: 0.45 }, YUZ).cx, 0.45, "hərəkətin pəncərəsi üzü onsuz da alırsa yeri dəyişmir");
+  assert.equal(q.tamEn,true);
+  for (const cx of [.1,.45,.75]) {
+    const m=V.tamEnXerite(V.cerceve({...YAXIN,cx},YUZ));
+    assert.deepEqual(m,{sx:1080,sy:1666,ox:0,oy:-126});
+    assert.ok(V.uzlerGorunur(m,YUZ));
+  }
 });
 
 test("üz: faces that do not fit (two people, a wide shot) — no crop, the full width over its blurred copy", () => {
@@ -51,12 +53,13 @@ test("üz: faces that do not fit (two people, a wide shot) — no crop, the full
   // hündürdür: kadr 496-dan 397-yə qalxdı — rəqəm blokdan hesablanır.
   assert.ok(fc.includes("pad=1080:1920:0:" + (Math.floor(V.blok(p).lineTop / 2) * 2 - 608) + ":color="));
   assert.doesNotMatch(fc, /\[0:v\][^;]*crop=1080:1920:\d+:0/, "9:16 kəsimi yoxdur");
-  // Kvadrat mənbə (Rümeysa) üz sığsa da tam en; 9:16-ya yaxın şaquli mənbədə üzə görə kəsim: pəncərə uzKesim-in yerində.
+  // Kvadrat mənbə (Rümeysa) üz sığsa da tam en; eyni qayda şaquli klipə aiddir.
   const r2 = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ ...RUMEYSA, dur: 20 }], p, focus: () => 0.75, uz: { file: RUMEYSA.file, uzler: RUZ } });
   assert.doesNotMatch(r2[r2.indexOf("-filter_complex") + 1], /\[0:v\][^;]*crop=1080:1920:\d+:0/, "kvadrat mənbədə 9:16 kəsimi yoxdur");
   const a2 = V.ffmpegArgs({ tl, assFile: "v.ass", logo: "L.png", out: "o.mp4", clips: [{ ...YAXIN, dur: 20 }], p, focus: () => 0.75, uz: { file: YAXIN.file, uzler: YUZ } });
-  const x = +a2[a2.indexOf("-filter_complex") + 1].match(/scale=1244:1920:flags=bicubic,crop=1080:1920:(\d+):0/)[1];
-  assert.ok(x / 1244 <= YUZ[0].x0 && (x + 1080) / 1244 >= YUZ[0].x1, `kəsim ${x}`);
+  const f=a2[a2.indexOf("-filter_complex")+1];
+  assert.match(f,/scale=1080:1666:flags=bicubic,pad=1080:1920:0:126/);
+  assert.doesNotMatch(f,/crop=1080:1920/);
 });
 
 test("üz: cleaning a foreign overlay never zooms or shifts the crop onto half a face; in full width no zoom at all", () => {

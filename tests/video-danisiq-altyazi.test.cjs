@@ -203,15 +203,16 @@ test("Telefon videosu ekranı doldurur, mənbə altyazısı başlığın yerind�
     assert.equal(filter,VX.clipFilter({...clip,d:1},3));
   }
 });
-test("Telefon kadrında 9:16, 9:19, 9:20 və sərhəd ölçüsü boş zolaqsızdır, kənardakı altyazı saxlanılır", () => {
+test("Telefon kadrında 9:16, 9:19, 9:20 və sərhəd ölçüsü bütövdür, kənardakı altyazı saxlanılır", () => {
   for(const [w,h] of [[480,852],[720,1280],[1080,2280],[1080,2400],[720,1200]]) {
     const clip={w,h,d:1}, ortuk={danisiq:[{...nitq,y0:.92,y1:.99}],sil:[]};
     const c=VX.ortukKlip(clip,ortuk,{...p,tamNitq:VX.tamNitqPlan(clip,ortuk,p)});
     for(const plan of [c,VX.cerceve(clip,[])]) {
       const m=VX.tamEnXerite(plan), filter=VX.clipFilter(plan,0);
-      assert.ok(m.sx>=1080 && m.sy>=1920 && !m.kh);
-      if(m.sx>1080 || m.sy>1920) assert.match(filter,/,crop=1080:1920:/);
-      assert.doesNotMatch(filter,/,pad=|boxblur=|split=|overlay=|drawbox=/);
+      assert.ok(m.sx<=1080 && m.sy<=1920 && (m.sx===1080 || m.sy===1920) && !m.kh);
+      if(m.sx<1080 || m.sy<1920) assert.match(filter,/,pad=1080:1920:/);
+      else assert.doesNotMatch(filter,/,pad=/);
+      assert.doesNotMatch(filter,/,crop=|boxblur=|split=|overlay=|drawbox=/);
       assert.doesNotMatch(filter,/delogo=/);
       if(plan===c) assert.ok(.99*m.sy-m.oy <= 1920);
     }
