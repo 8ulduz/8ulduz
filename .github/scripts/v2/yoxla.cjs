@@ -23,14 +23,18 @@ const PROMPT = `Sən 8ulduz.az-ın video redaktorusan. Kadrlara bax və yalnız 
 "yeniFakt" yalnız əvvəlki xəbərin başlığı ayrıca verilibsə və həmin hadisənin gedişini dəyişən yeni faktı həm mənbə, həm də yeni kadrlar təsdiq edirsə true. Başqa çəkiliş, şərh, eyni açıqlama və ya fərqli sözlər kifayət deyil. Şübhədə hər iki sahə false.
 "hava" yalnız Azərbaycan hava proqnozu və ya real yerli hava xəbəridirsə true.
 "kino" film, serial, teatr və ya televiziya tamaşasından səhnədirsə true.
-"film" filmin və ya tamaşanın adı, yoxdursa "".
+"film" təsdiqlənmiş kino və ya tamaşa səhnəsinin adıdır. Kadrlar mənbədəki əsəri təsdiqləyirsə, mənbədən yalnız əsərin dəqiq adını götür, tərcümə və ya ixtisar etmə. Səhnə deyilsə və ya ad məlum deyilsə "" yaz. Təkcə mənbə mətninə görə səhnəni təsdiqləmə.
 "ortuk" yalnız sonradan vurulmuş mənbə nişanları üçündür. Hər element {"tip":"loqo|su_nisani|kanal_adi","box_2d":[y_min,x_min,y_max,x_max]}.
-Hər kadrda künc loqosu, yarımşəffaf su nişanı, sayt və ya kanal adı, @hesab və mənbənin tanıtım ünvanını ayrıca, dar qutuya al. Xəbər panelində yalnız nişanın özünü seç. Xəbər yazısını, altyazını, rəngli zolağı, kadrdakı əşyaları və panelin qalanını "ortuk"a daxil etmə.
-"yazilar" saxlanacaq yazılardır. Hər element {"tip":"danisiq|sehne","box_2d":[y_min,x_min,y_max,x_max]}. Bütün dillərdə mənbə altyazıları, danışıq, tərcümə və dəyişən yazı sətirləri "danisiq" olsun. Başlıq, qaçan yazı, yol nişanı, avtomobilin nömrəsi və markası, digər yazılar "sehne" olsun. Bunların hamısı olduğu kimi qalır. Nişanın qutusunu yazı ilə birləşdirmə.
+Bütün kadrları yoxla. Eyni yerdə təkrarlanan eyni nişanı bütün video üçün yalnız bir dəfə qaytar. Künc loqosu, yarımşəffaf su nişanı, sayt və ya kanal adı, @hesab və mənbənin tanıtım ünvanını ayrıca, dar qutuya al. Hərfləri bir-bir ayırma. Ən çox 12 ayrı nişan ver. Xəbər panelində yalnız nişanın özünü seç. Xəbər yazısını, altyazını, rəngli zolağı, kadrdakı əşyaları və panelin qalanını "ortuk"a daxil etmə.
+"yazilar" saxlanacaq yazılardır. Hər element {"tip":"danisiq|sehne","box_2d":[y_min,x_min,y_max,x_max]}. Bütün dillərdə mənbə altyazıları, danışıq, tərcümə və dəyişən yazı sətirləri "danisiq" olsun. Başlıq, qaçan yazı, yol nişanı, avtomobilin nömrəsi və markası, digər yazılar "sehne" olsun. Bunların hamısı olduğu kimi qalır. Nişanın qutusunu yazı ilə birləşdirmə. Nişanın daxilindəki kanal adını "yazilar"da təkrarlama. Hər yazı sətrinə öz dar qutusunu ver, yazısız fonu daxil etmə.
 "obyektler" tərcümə yazısı ilə örtülməməli əsas obyektin, məsələn hərəkətdəki maşının və ya danışanın üzünün sahəsidir. Kadrlarda həmin obyektin tutduğu yeri əhatə et. Fon, yol və tamaşaçıları daxil etmə. Ən çox 3 element ver, hər biri {"box_2d":[y_min,x_min,y_max,x_max]}. Bu sahələr örtüləcək loqo deyil.
 Bütün siyahılarda "box_2d" orijinal kadrın yuxarı, sol, aşağı, sağ sərhədlərini bu ardıcıllıqla göstərir. 0–1000 aralığında tam ədədlər işlət. Sol üst künc (0,0), sağ alt künc (1000,1000). y_min < y_max və x_min < x_max olmalıdır. Məsələn, sağ yuxarı küncdəki loqo üçün {"tip":"loqo","box_2d":[20,800,110,980]}. Sahə yoxdursa [].
 "goruntu" "video" real çəkilmiş hərəkətli görüntüdədir: oyun, qol, ustalıq, küçə, müsahibə. Kart, şəkil, slayd, kolaj, mətn lövhəsi, stok şəkil və ya hərəkətsiz kadr "kart" olsun.
 Mənbə mətni (fakt üçündür, başlıq ona zidd olmasın):
+`;
+const ORTUK_DUZELT = `
+Əvvəlki cavabda sahə ölçüləri yararsız idi. Kadrları yenidən yoxla və tam cavab ver. "ortuk" yalnız sonradan vurulan mənbə nişanları üçündür. Bir neçə kadrda eyni yerdəki nişan üçün bir dəqiq qutu ver. "yazilar"da bütün orijinal altyazıları və digər yazıları saxla. Kanal loqosu yazıya bitişibsə, qutuların sərhədini loqo ilə yazının arasından keçir. Eyni nişanı iki siyahıya salma. Yazını kəsmə, həqiqi kəsişməni gizlətmə. Hər "box_2d" tam ədədlərlə [y_min,x_min,y_max,x_max] olmalıdır.
+Mənbə mətni:
 `;
 const ORTUK_YOXLA = `Hazır videonun hər kadrını yoxla. Yalnız JSON qaytar: {"yad":false,"blok":true,"qaliq":[],"sebeb":""}. İki sahəni ayrı qiymətləndir.
 "blok" yalnız kadrın aşağı hissəsində 8ulduz.az loqosu, sarı «saytına baxın» nişanı, ağ başlıq və sarı xətt birlikdə görünürsə true. Yazısız, tək loqolu və ya başlığı ortada/yuxarıda olan nüsxədə false. 8ulduz-un əlavə etdiyi tərcümə varsa, bu blokun üstündə olmalıdır. Tərcümə məcburi deyil.
@@ -105,6 +109,28 @@ function kesisir(a,b) {
   return en(0) > 4*Number.EPSILON && en(1) > 4*Number.EPSILON;
 }
 const MENBE = new Set(["loqo", "su_nisani", "kanal_adi"]);
+// Altı kadrda eyni sabit nişanın sərhədi bir neçə mindəbir oynaya
+// bilər. Bütün ölçmələri saxlayan ən dar qutunu götür. Hərəkət edən
+// və ya yanaşı nişanlar bir geniş zolağa çevrilməməlidir.
+function nisanlariTopla(qutular, yazilar) {
+  const netice = [];
+  for (const b of qutular) {
+    let eyni = false;
+    for (const [i,a] of netice.entries()) {
+      const l = Math.min(a[0],b[0]), t = Math.min(a[1],b[1]);
+      const w = Math.max(a[0]+a[2],b[0]+b[2])-l, h = Math.max(a[1]+a[3],b[1]+b[3])-t;
+      if (w*h > .5 || w-Math.min(a[2],b[2]) > Math.min(.006,w*.15) ||
+          h-Math.min(a[3],b[3]) > Math.min(.006,h*.15)) continue;
+      const birlik = [l,t,w,h];
+      if (yazilar.some(y => kesisir(y,birlik))) continue;
+      netice[i] = birlik;
+      eyni = true;
+      break;
+    }
+    if (!eyni) netice.push(b);
+  }
+  return netice;
+}
 function tehlukesizlikOxu(j) {
   if (!j || typeof j !== "object") return { ok: false, sebeb: "cavab oxunmadı" };
   const red = String(j.red || "");
@@ -130,8 +156,9 @@ function tehlukesizlikOxu(j) {
     if (!menbe.some(q => q.every((v,i) => v === b[i]))) menbe.push(b);
   }
   // Mənbənin altyazısını, başlığını və səhnənin öz yazılarını qoru.
-  const ortuk = menbe.filter(b => !yazilar.some(a => kesisir(a, b)));
-  if (ortuk.length !== menbe.length) ortukXeta = "mənbə örtüyü qorunan yazı ilə kəsişir";
+  const uygun = menbe.filter(b => !yazilar.some(a => kesisir(a, b)));
+  if (uygun.length !== menbe.length) ortukXeta = "mənbə örtüyü qorunan yazı ilə kəsişir";
+  const ortuk = nisanlariTopla(uygun,yazilar);
   if (ortuk.length > 12) ortukXeta = "mənbə örtüklərinin sayı çoxdur";
   const goruntu = /^(kart|sekil|şəkil|slayd|stok|foto)$/i.test(String(j.goruntu || "")) ? "kart" : "video";
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
@@ -261,10 +288,10 @@ const DUZELIS_SXEM = {type:"OBJECT",required:["sira","duzelis","uygun","altyazi"
     properties:{b:{type:"NUMBER"},s:{type:"NUMBER"},m:metn}}}
 }};
 const KADR_SXEM = {type:"OBJECT",required:["red","basliq","azXeber","coxMuhum","yeniFakt",
-  "hava","kino","goruntu","ortuk","yazilar","obyektler"],properties:{
+  "hava","kino","film","goruntu","ortuk","yazilar","obyektler"],properties:{
   red:metn,sebeb:metn,tesvir:metn,basliq:metn,azXeber:secim,coxMuhum:secim,yeniFakt:secim,
   hava:secim,kino:secim,film:metn,goruntu:{type:"STRING",enum:["video","kart"]},
-  ortuk:{type:"ARRAY",items:{type:"OBJECT",required:["tip","box_2d"],properties:{
+  ortuk:{type:"ARRAY",maxItems:"12",items:{type:"OBJECT",required:["tip","box_2d"],properties:{
     tip:{type:"STRING",enum:[...MENBE]},box_2d:serhed
   }}},
   obyektler:{type:"ARRAY",maxItems:"3",items:{type:"OBJECT",required:["box_2d"],properties:{box_2d:serhed}}},
@@ -281,4 +308,4 @@ async function defaultGemini(parts, env, f, log) {
     canliKadr:true, kes:true, natamam:raw => natamam(prompt,raw), kesQebul:raw => kesQebul(prompt,raw)
   });
 }
-module.exports = { menaliBasliq, nisan:tip=>MENBE.has(tip), temizSon, sahe, kesisir, kadrXetasi, PROMPT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };
+module.exports = { menaliBasliq, nisan:tip=>MENBE.has(tip), temizSon, sahe, kesisir, kadrXetasi, PROMPT, ORTUK_DUZELT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };

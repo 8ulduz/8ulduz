@@ -1,0 +1,125 @@
+"use strict";
+const test=require("node:test"), assert=require("node:assert/strict");
+const M=require("../.github/scripts/v2/menbe.cjs");
+const Q=require("../.github/scripts/v2/qayda.cjs");
+const now=Date.parse("2026-12-16T04:40:50Z");
+const iso=t=>new Date(now+t).toISOString();
+const env={GITHUB_ACTIONS:"true",VIDEO_V2_MONTAJ:"1",VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0"};
+const news={source:"Bizim.Media",sourceUrl:"https://bizim.media/az/metro",id:"r1",title:"Bakıda metronun yeni çıxışı istifadəyə verilib",video:true,lang:"az",category:"cemiyyet",publishedAt:iso(-58000)};
+function hazirla(items,f,extra={}) {
+  const calls=[];
+  const fetch=async (url,opt)=>{
+    if (url.startsWith("https://raw.githubusercontent.com/")) return Response.json({articles:items});
+    calls.push([url,opt?.redirect]);
+    const html=f(url);
+    return typeof html==="string"? new Response(html):html;
+  };
+  const run=(dt=0)=>M.topla({root:__dirname,env,now:now+dt,fetch,...extra});
+  return {calls,run};
+}
+test("Yerli xəbər səhifəsinin öz pleyeri, bir dəfə oxunuş və ilk dərcin dörd dəqiqəlik həddi",async()=>{
+  const frame="https://player.bizim.media/?v=60570", clip="https://cdn.bizim.media/video/2026/12/15/60570.mp4";
+  const {calls,run}=hazirla([news],u=>u===frame?
+    '<video><source src="//cdn.bizim.media/video/2026/12/15/60570.mp4" type="video/mp4"/></video>':
+    '<iframe src="//player.bizim.media/?v=60570"></iframe>');
+  const r=await run(), [x]=r.namized;
+  assert.equal(r.say.sayt,1);
+  assert.equal(x.url,clip);
+  assert.equal(x.nov,"rss");
+  assert.equal(Q.azSayilir(x),true);
+  assert.equal(M.urlOlur(x.url,x),true);
+  assert.equal(M.urlOlur(x.url),false);
+  assert.equal(M.urlOlur(clip+"?bad",x),false);
+  assert.equal(M.saytTesdiqli({...x,source:"APA"}),false);
+  assert.equal(M.saytTesdiqli({...x,pleyer:frame+"7"}),false);
+  assert.equal((await run(12000)).namized[0].publishedAt,news.publishedAt);
+  assert.equal((await run(183000)).namized.length,0);
+  assert.deepEqual(calls,[[news.sourceUrl,"error"],[frame,"error"]]);
+});
+test("Başqa saytın hava proqnozuna sorğu getmir, yalnız xəbər səhifələri növbə ilə oxunur",async()=>{
+  const items=Array.from({length:5},(_,i)=>({...news,id:"r"+i,sourceUrl:news.sourceUrl+i}));
+  const hava={...news,title:"Sabah Azərbaycanda gözlənilən hava şəraiti",video:true,id:"hava",sourceUrl:news.sourceUrl+"hava",publishedAt:iso(-20000)};
+  const {calls,run}=hazirla([...items,hava],u=>u===hava.sourceUrl?
+    '<video src="/files/proqnoz.mp4"></video>':'<img src="https://bizim.media/qrafik.jpg">',
+    {havaYoxla:require("../.github/scripts/v2/hava.cjs").proqnoz});
+  const r=await run();
+  assert.equal(calls.length,3);
+  assert.deepEqual(r.namized,[]);
+  await run(12000);
+  assert.deepEqual(calls.map(c=>c[0]),items.map(a=>a.sourceUrl));
+  assert.ok(!calls.some(([url])=>url===hava.sourceUrl));
+});
+test("Etibarsız ünvan, tək şəkil, saytın bəzəyi, reklam və başqa xəbər keçmir", async()=>{
+  for (const html of ['<video src="https://apa.az/f.mp4"></video>','<video src="https://evil.bizim.media.example.com/1.mp4"></video>',
+    '<video src="https://test@bizim.media/1.mp4"></video>','<video src="https://bizim.media:8443/f.mp4"></video>',
+    '<video src="/promo.mp4"></video>', '<video src="/file.mp4.exe"></video>', '<img src="/f.jpg">/f.mp4',
+    '<iframe src="https://example.com/embed/1.html"></iframe>', '<link href="https://bizim.media/site.webmanifest">',
+    '<title>'+news.title+'</title><h1>'+news.title+'</h1><h1>Keçmiş</h1><video src="/keçmiş.mp4"></video>']) {
+    const {run,calls}=hazirla([news],()=>html);
+    assert.equal((await run()).namized.length,0,html);
+    assert.equal(calls.length,1,html);
+  }
+  for (const a of [{source:"APA"},{lang:"en"},{publishedAt:iso(-241000)},{category:"dunya"},{title:"Praqada yeni yol açılıb"},
+      {summary:"Mənbə: Meydan TV"},{video:false},{sourceUrl:"https://bizim.media.test/f"}]){
+    const {run,calls}=hazirla([{...news,...a}],()=>'<video src="/ok.mp4"></video>');
+    assert.deepEqual((await run()).namized,[]);
+    assert.equal(calls.length,0);
+  }
+});
+test("Etibarlı Bax.tv pleyerində yalnız ilk video və təsdiqli host keçir", async()=>{
+  const frame="https://bax.tv/embed/123456.html";
+  const {run}=hazirla([news],u=>u===frame?
+    '<video><source src="https://video.bax.tv/123/456.mp4"></video><video src="https://video.bax.tv/987/654.mp4"></video>':
+    '<iframe src="https://bax.tv/embed/123456.html"></iframe>');
+  const [x]=(await run()).namized;
+  assert.equal(x.url,"https://video.bax.tv/123/456.mp4");
+  assert.equal(M.saytTesdiqli({...x,pleyer:""}),false);
+  assert.equal(M.saytTesdiqli({...x,url:"https://bax.tv/123/456.mp4"}),false);
+});
+test("Səhifəyə yeni ad və vaxt verilsə belə ilk dərc irəli çəkilmir",async()=>{
+  const items=[{...news}];
+  const {calls,run}=hazirla(items,()=>'<video src="/video.mp4"></video>');
+  assert.equal((await run()).namized.length,1);
+  items[0]={...news,publishedAt:iso(180000),title:"Metro haqqında daha ətraflı məlumat"};
+  assert.deepEqual((await run(190000)).namized,[]);
+  assert.equal(calls.length,1);
+});
+test("Sayt cavabı ölçü həddini keçirsə, yönləndirilirsə və ya mənbə videosu söndürülübsə xəbər götürülmür",async()=>{
+  let stop=false;
+  const body={async *[Symbol.asyncIterator](){
+    yield Buffer.alloc(3000001);
+    assert.fail("həddən yuxarı mətn oxunur");
+  },async cancel(){stop=true;}};
+  for (const props of [{},{redirected:true},{headers:new Headers({"content-length":"3000001"})}]) {
+    const {run}=hazirla([news],()=>({ok:true,body,...props,text:()=>'<video src="/no.mp4"></video>'}));
+    assert.deepEqual((await run()).namized,[]);
+  }
+  assert.equal(stop,true);
+  const {run,calls}=hazirla([news],()=>'<video src="/no.mp4"></video>',{env:{...env,MENBE_VIDEO:"0"}});
+  assert.deepEqual((await run()).namized,[]);
+  assert.equal(calls.length,0);
+});
+test("Kənar hava proqnozu RSS-də və Instagram-da olsa da həmin hesab sıranı qabaqlamır",async t=>{
+  const fs=require("node:fs"), path=require("node:path"), os=require("node:os");
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"8u-sayt-hava-"));
+  M.igSifirla();
+  t.after(()=>{ M.igSifirla(); fs.rmSync(root,{recursive:true,force:true}); });
+  fs.mkdirSync(path.join(root,".github"));
+  fs.mkdirSync(path.join(root,"data"));
+  const instagram=[{ad:"APA",hesab:"apaazerbaijan",fayl:true},{ad:"Oxu.az",hesab:"oxuaz",fayl:true}];
+  const title="Sabah Azərbaycanda gözlənilən hava şəraiti";
+  const forecast={...news,source:"Oxu.az",sourceUrl:"https://oxu.az/xeber/hava",title};
+  fs.writeFileSync(path.join(root,".github/video-kanal.json"),JSON.stringify({instagram}));
+  fs.writeFileSync(path.join(root,"data/news.json"),JSON.stringify({articles:[forecast]}));
+  const calls=[];
+  const fetch=async url=>{
+    const ad=new URL(url).searchParams.get("fields").match(/username\((\w+)\)/)[1];
+    calls.push(ad);
+    const data=ad==="oxuaz"?[{id:"hava",media_type:"VIDEO",media_url:"https://cdninstagram.com/hava.mp4",caption:title,timestamp:forecast.publishedAt}]:[];
+    return Response.json({business_discovery:{media:{data}}});
+  };
+  for(const dt of [0,96000]) await M.topla({root,fetch,now:now+dt,
+    env:{VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0",IG_USER_ID:"123456",FB_PAGE_TOKEN:"test"},
+    havaYoxla:require("../.github/scripts/v2/hava.cjs").proqnoz});
+  assert.deepEqual(calls,["apaazerbaijan","oxuaz","apaazerbaijan"]);
+});

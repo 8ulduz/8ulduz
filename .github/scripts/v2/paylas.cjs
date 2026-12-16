@@ -4,6 +4,7 @@
 const fs = require("fs");
 const C = require("./catdir.cjs");
 const Son = require("./son-kadr.cjs");
+const Hava = require("./hava.cjs");
 const { gizle } = require("./log.cjs");
 
 // Hesab növbəsində gözləmiş faylı da məhz göndəriş üçün oxunanda tutuşdur.
@@ -14,11 +15,16 @@ function temizMontaj(file,x,{env,log,tesdiq}) {
   return false;
 }
 
-function metaOf(x) {
+function metaOf(x, { metaKredit = false } = {}) {
+  const hava = !x.sahib && Hava.ozumuz(x);
+  // FB və Instagram özləri kredit əlavə edir. YouTube və TikTok üçün
+  // diktor mətni ilə yanaşı Open-Meteo atribusiyasını da saxla.
+  const text = hava && metaKredit ? x.summary : x.text || x.title;
   return {
-    id: String(x.id).slice(0, 80), title: x.title, text: x.text || x.title, summary: x.tesvir || x.text || "",
+    id: String(x.id).slice(0, 80), title: x.title, text, summary: hava ? text : x.tesvir || x.text || "",
     xeberSon: x.xeberSon, duration: x.duration, link: x.link || "https://8ulduz.az/", sourceUrl: x.sayt || x.link || "", source: x.source || "8ulduz",
     tur: x.kino ? "kino" : "xeber", kind: x.nov === "x" ? "x" : x.nov === "hesab" ? "hesab" : x.kino ? "kino" : "kanal",
+    ...(hava ? { tur:"hava", kind:"hava", category:"hava", day:x.day, publishedAt:x.publishedAt, hashtags:x.hashtags } : {}),
     // lang paylaşımın dilidir. dil isə boru.cjs-də yoxlanmış orijinal danışıqdır.
     ...(x.kino && x.dil === "az" && x.film ? { kino:true, dil:x.dil, film:x.film } : {}),
     sayt: x.sayt || "", lang: "az", own: true, createdAt: new Date().toISOString(), cover_s: 1.5, aigc: false,
@@ -59,7 +65,7 @@ function fbSorqu(f, state, log) {
 async function fbIg(file, x, deps) {
   if (!temizMontaj(file,x,deps)) return [];
   const { env, fetch: f, log, qebz, yalniz, derc, state } = deps;
-  const buf = fs.readFileSync(file), meta = metaOf(x), posted = [];
+  const buf = fs.readFileSync(file), meta = metaOf(x,{metaKredit:true}), posted = [];
   const envIg = { ...env, VIDEO_XEBER_CANLI:"1", VIDEO_IG_WAIT_S: String(env.VIDEO_IG_WAIT_S || 60) };
   const nets = require("../sosial-video.cjs").networks(envIg).filter(n => !yalniz || yalniz.includes(n.name));
   await Promise.all(nets.map(n => C.hesab(n.name,x,async () => {
@@ -118,7 +124,12 @@ const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => {
   return require("./qaralama.cjs").tiktok(file,x,deps);
 });
 async function paylas(file, x, deps) {
-  if (!require("./sahib.cjs").fayldir(x) && !(x?._kataloq && x.kino && x.dil === "az" && x.film) && !require("./menbe.cjs").urlOlur(x?.url || "")) {
+  if (!x?.sahib && Hava.proqnoz(x)) {
+    if (!Hava.ozumuz(x) || !Son.temiz(x,file)) {
+      deps.log("v2 post: yalnız 8ulduz.az-ın yoxlanmış hava buraxılışı paylaşılır");
+      return [];
+    }
+  } else if (!require("./sahib.cjs").fayldir(x) && !(x?._kataloq && x.kino && x.dil === "az" && x.film) && !require("./menbe.cjs").urlOlur(x?.url || "",x)) {
     deps.log("v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır");
     return [];
   }

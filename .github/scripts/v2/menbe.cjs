@@ -5,7 +5,10 @@ const { gizle } = require("./log.cjs");
 const Q = require("./qayda.cjs");
 const Y = require("../sahib-yeniden.cjs");
 const HOST_RE = /^(?:video\.twimg\.com|(?:[a-z0-9-]+\.)*(?:telesco\.pe|cdn-telegram\.org|telegram-cdn\.org|cdninstagram\.com|fbcdn\.net))$/i;
-const urlOlur = u => { try { const h = new URL(u); return h.protocol === "https:" && HOST_RE.test(h.hostname); } catch { return false; } };
+function urlOlur(u,x) {
+  if (x?.nov === "rss") return x.url === u && saytTesdiqli(x);
+  try { const h = new URL(u); return h.protocol === "https:" && HOST_RE.test(h.hostname); } catch { return false; }
+}
 function reelsOxu(file) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return Array.isArray(j?.items) ? j.items : []; } catch { return []; }
 }
@@ -59,6 +62,109 @@ function yerliSayt(ad, link) {
     const uygun = host => url.hostname === host || url.hostname.endsWith("." + host);
     return hosts.some(uygun) && !policy.blockedHosts.some(uygun);
   } catch { return false; }
+}
+// Yalnız redaksiyanın icazəli xəbər səhifəsi, onun öz videosu və
+// həmin səhifəyə yerləşdirilmiş tanınmış pleyerin açıq video faylı.
+// Sosial şəbəkələrə verilən ümumi ünvan icazəsi genişləndirilmir.
+function pleyer(url,x) {
+  if (!url) return false;
+  return /^https:\/\/bax\.tv\/embed\/\d+\.html$/.test(url) ||
+    (x.source === "Bizim.Media" && /^https:\/\/player\.bizim\.media\/\?v=\d+$/.test(url));
+}
+function saytTesdiqli(x) {
+  if (x?.nov !== "rss" || x.sahib || !x.url || x.source === "8ULDUZ" ||
+      !yerliSayt(x.source,x.sourceUrl)) return false;
+  try {
+    const u = new URL(x.url), VM = require("../video-menbe.cjs");
+    if (u.protocol !== "https:" || u.port || u.username || u.password || u.hash ||
+        !/\.(?:mp4|m4v|mov|webm)$/i.test(u.pathname) || VM.YAD.test(x.url) || VM.REKLAM.test(x.url)) return false;
+    if (x.pleyer) {
+      if (!pleyer(x.pleyer,x)) return false;
+      if (x.pleyer.startsWith("https://bax.tv/"))
+        return u.hostname === "video.bax.tv" && /^\/\d+\/\d+\.mp4$/.test(u.pathname);
+      return u.hostname === "cdn.bizim.media" && u.pathname.endsWith("/"+new URL(x.pleyer).searchParams.get("v")+".mp4");
+    }
+    return yerliSayt(x.source,x.url) || (x.source === "Lent.az" && u.hostname === "cdn.apa.az" && u.pathname.startsWith("/storage/apa.az/video-cdn/"));
+  } catch { return false; }
+}
+async function saytSehife(url, f, signal) {
+  const r = await f(url,{redirect:"error", signal, headers:{"user-agent":"Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)"}});
+  if (!r?.ok || r.redirected || signal.aborted || Number(r.headers?.get?.("content-length")) > 3e6) {
+    await r?.body?.cancel?.();
+    return "";
+  }
+  if (r.body?.[Symbol.asyncIterator]) {
+    const hisseler = [];
+    let bayt = 0;
+    for await (const hisse of r.body) {
+      bayt += hisse.length;
+      if (bayt > 3e6 || signal.aborted) return "";
+      hisseler.push(hisse);
+    }
+    return Buffer.concat(hisseler).toString("utf8");
+  }
+  const html = await r.text();
+  return Buffer.byteLength(html) <= 3e6 ? html : "";
+}
+async function saytFayli(x,f,signal) {
+  const VM = require("../video-menbe.cjs");
+  const html = VM.meqale(await saytSehife(x.sourceUrl,f,signal));
+  // Səhifənin bəzəyi, reklamı, şəkli, pleyerdəki növbəti klip alınmır.
+  const yoxla = (s, base) => {
+    const video = s.match(/<video\b[^>]*>[\s\S]*?<\/video>/i)?.[0] || "";
+    for (const tag of video.match(/<(?:video|source)\b[^>]*>/gi) || []) {
+      const src = tag.match(/\ssrc\s*=\s*["']([^"']+)["']/i)?.[1];
+      if (!src) continue;
+      const url = new URL(src.replace(/&amp;/gi,"&"),base).href;
+      const fayl = {url,pleyer:base === x.sourceUrl ? "" : base};
+      if (saytTesdiqli({...x,...fayl})) return fayl;
+    }
+  };
+  const video = yoxla(html,x.sourceUrl);
+  if (video) return video;
+  const base = VM.linkler(html,x.sourceUrl).cercive.find(u => pleyer(u,x));
+  if (base && !signal.aborted) return yoxla(await saytSehife(base,f,signal),base);
+}
+const saytKes = new WeakMap();
+async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say }) {
+  if (!saytKes.has(f)) saytKes.set(f,new Map());
+  const kes = saytKes.get(f), VK = require("../video-kanal.cjs"), VM = require("../video-menbe.cjs");
+  for (const [u, k] of kes) if (now-k.ilk>3600e3) kes.delete(u);
+  const siyahi = new Map();
+  for (const a of rss) {
+    const at = Date.parse(a?.publishedAt);
+    if (!a?.id || a.lang !== "az" || a.category === "dunya" || a.source === "8ULDUZ" ||
+        !a.title || !Q.tezePenceresinde(now-at)) continue;
+    const x = {id:"rss-"+a.id,nov:"rss",m:"xeber",sahib:false,source:a.source,
+      title:a.title,text:[a.title,a.summary].filter(Boolean).join("\n").slice(0,900),
+      sourceUrl:a.sourceUrl,link:a.sourceUrl,publishedAt:a.publishedAt};
+    // Proqnozu yalnız 8ulduz özü hazırlayır. Başqa saytın proqnozu
+    // təsdiqə də göndərilmir, məqalə və pleyer sorğusu açılmır.
+    if ((!a.video && !/v[iİ]deo|görüntü/iu.test(x.title)) || havaYoxla(x)) continue;
+    if (Q.azHadise(x) === false || !yerliSayt(x.source,x.sourceUrl) || VM.yayim(a)) continue;
+    lentQaydasi ||= require("../topics.cjs").loadApp(path.resolve(__dirname,"../../..")).policyViolation;
+    if (lentQaydasi(a) || VK.muxalifet(a.source) || VK.muxalifetMetn(x.text)) continue;
+    const k = kes.get(x.sourceUrl) || {ilk:at,sonra:0};
+    k.ilk = Math.min(k.ilk,Q.ilkVaxt(x,now,at,rss));
+    kes.set(x.sourceUrl,k);
+    if (!Q.tezePenceresinde(now-k.ilk)) continue;
+    x.publishedAt = new Date(k.ilk).toISOString();
+    siyahi.set(x.sourceUrl,{x,k});
+  }
+  // Yeni sorğular saytı yeniləyən dövrədən ayrıdır. Bir dövrədə ən çox
+  // üç məqalə, yavaş və videosuz səhifəyə eyni anda ikinci sorğu yoxdur.
+  let yer = 3;
+  const list = [...siyahi.values()].sort((a,b)=>b.k.ilk-a.k.ilk);
+  await Promise.allSettled(list.map(async ({x,k}) => {
+    if (!k.fayl && now >= k.sonra && yer > 0 && !signal.aborted) {
+      yer--;
+      say.saytSorgu = (say.saytSorgu || 0)+1;
+      k.sonra = now+30000;
+      k.fayl = await saytFayli(x,f,AbortSignal.any([signal,AbortSignal.timeout(3500)]));
+      if (!k.fayl) k.sonra = now+90000;
+    }
+    if (!signal.aborted && k.fayl && saytTesdiqli({...x,...k.fayl})) elave({...x,...k.fayl});
+  }));
 }
 function reportajTesdiqli(x) {
   return reportajStatus(x) && x._reportajTesdiq === true && yerliSayt(x._reportajMenbe, x.sayt);
@@ -180,7 +286,7 @@ function igYenile(media, evvel) {
 // Sorğu sayını artırmadan, təzə yerli videolar verən hesaba və həmin
 // mənbənin yeni yerli xəbərinə üstünlük ver. Üçüncü yer ümumi sıranındır.
 // Mənbə siqnalı yalnız sorğu sırasını dəyişir, videoya yerli status vermir.
-function igNovbe(kanallar, now, rss) {
+function igNovbe(kanallar, now, rss, havaYoxla) {
   if (now < igNovbeti || now < igSusUntil) return;
   const list = kanallar.filter(m=>m.aktiv !== false && igKec.get(m.hesab)?.sonra <= now)
     .sort((a,b)=>igKec.get(a.hesab).sonra - igKec.get(b.hesab).sonra);
@@ -190,11 +296,13 @@ function igNovbe(kanallar, now, rss) {
     for (const a of rss) {
       const yas = now - Date.parse(a?.publishedAt);
       if (a?.source && a.lang === "az" && a.category !== "dunya" && yas >= 0 && Q.montajQal(yas)>0 &&
-          Q.azHadise(a) === true && yerliSayt(a.source,a.sourceUrl)) yeni.add(a.source);
+          Q.azHadise(a) === true && !havaYoxla({...a,nov:"rss",m:"xeber",text:a.summary}) && yerliSayt(a.source,a.sourceUrl)) yeni.add(a.source);
     }
     const aktiv = list.find(m=>yeni.has(m.ad) || igKec.get(m.hesab).media?.some(x=>{
       const yas = now - Date.parse(x?.timestamp);
-      return Q.tezePenceresinde(yas) && igAday(x,m,"ig") && Q.azHadise({title:x.caption}) === true;
+      if (!Q.tezePenceresinde(yas)) return false;
+      const a = igAday(x,m,"ig");
+      return a && Q.azHadise({title:x.caption}) === true && !havaYoxla(a);
     }));
     if (aktiv && aktiv !== list[0]) {
       igIreli++;
@@ -431,7 +539,7 @@ function tgIzle({ f = globalThis.fetch, log = () => {}, indi = Date.now, oyat = 
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
-  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent } = {}) {
+  tgSay = 42, igSay = 15, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, havaYoxla = () => false } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
   const repoSahib = sahibFayl(path.join(root, ".github/video-sahib.json"));
   const repoId = new Map(repoSahib.map(it => [String(it?.id || ""), it]));
@@ -508,12 +616,20 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   say.tgKanal = tgKanallar.length; say.igHesab = igKanallar.length; say.xHesab = xHesablar.length;
   if (qaldi() > 200 && !signal.aborted) {
     if (env.GITHUB_ACTIONS === "true" && env.QAYNAR_CANLI !== "0") {
-      isler.push(canliRss(f, now, qisa()).then(articles => {
+      const canli = canliRss(f, now, qisa()).then(articles => {
         if (signal.aborted) return;
         // Əvvəlki dərc vaxtını yeni nüsxə ilə əvəz etmə.
         const kohne = new Map(rss.map(a => [a?.id, a?.publishedAt]));
         for (const a of articles) if (kohne.get(a.id) !== a.publishedAt) rss.push(a);
-      }));
+      });
+      isler.push(canli);
+      if (env.VIDEO_V2_MONTAJ === "1" && env.MENBE_VIDEO !== "0") {
+        isler.push(canli.then(()=>saytVideolari(rss,{now,f,signal,havaYoxla,say,elave:x=>{
+          if (out.some(y=>x.id===y.id || y.url===x.url)) return;
+          out.push(x);
+          say.sayt=(say.sayt || 0)+1;
+        }})));
+      }
     }
     isler.push((async () => {
       const budaq = await sahibBudaq(env, f, qisa());
@@ -555,7 +671,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
         return;
       }
       let scrape = 0;
-      const yenile = igNovbe(igKanallar,now,rss);
+      const yenile = igNovbe(igKanallar,now,rss,havaYoxla);
       await Promise.all(igKanallar.map(async m => {
         const kec = igKec.get(m.hesab);
         let media = kec?.media, alindi = kec?.alindi;
@@ -625,7 +741,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   const sirali = [...sahib, ...secSira(avtomatik, now, Q.AZ_KVOTA_DEQ)
     .filter(x => !["tg","ig"].includes(x.nov) || Q.tezePenceresinde(now - Date.parse(x.publishedAt)) || Q.azHadise(x) !== true)];
   const dord = sirali.filter(a => { const t = Date.parse(a.publishedAt || ""); return t > 0 && now >= t && now - t <= 4 * 60e3; }).length;
-  log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}, sorğu ${say.igSorgu || 0}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}`);
+  log(`v2 fetch: tg ${say.tgCavab || 0}/${say.tgKanal} kanal, video ${say.tg}, ig ${say.igCavab || 0}/${say.igHesab} hesab, video ${say.ig}, sorğu ${say.igSorgu || 0}${say.igXeta ? ` (${say.igXeta})` : ""}${say.igUrlYox ? `, ig ünvansız ${say.igUrlYox}` : ""}, x ${say.x} (isti ${say.xHesab}), 4 dəq ${dord}, rss ${say.rss}, sayt videosu ${say.sayt||0}, səhifə ${say.saytSorgu||0}`);
   if (signal?.aborted) log("v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam");
   return { namized: sirali, rss, say };
 }
@@ -736,4 +852,4 @@ async function novbeBitir(env, f, ids) {
   }
   return false;
 }
-module.exports = { reportajTesdiqli, siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, igKecPost, tgIzle, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };
+module.exports = { saytTesdiqli, reportajTesdiqli, siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, igKecPost, tgIzle, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };
