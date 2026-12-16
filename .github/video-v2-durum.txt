@@ -1,40 +1,40 @@
-v2 skip: tg-globalinfo_az/52198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 9 digər 0 təsdiq 14 şəxsi 14, youtube son 60 dəq 3/5 gün AZ 15 digər 1 təsdiq 14 şəxsi 14, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 12
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 517 ms — gələn 70, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/241/8/8/0,kes/211/8/1/1,kes/181/8/4/4,kes/151/8/1/1,kes/91/8/1/0,kes/61/8/7/4,kes/31/8/3/3,ok/1/8/6/6,kes/541/8/2/0,kes/511/8/6/6,kes/451/8/0/0,kes/421/8/2/1,kes/391/8/2/1,kes/361/8/8/8,kes/331/8/4/4,kes/271/8/8/5, sorğu 1, saat 24/100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/244/8/8/0,ok/214/8/4/1,ok/184/8/5/4,ok/154/8/2/1,ok/94/8/3/0,ok/64/8/7/4,ok/34/8/4/3,ok/4/8/6/6,ok/544/8/2/0,ok/514/8/7/6,ok/454/8/0/0,ok/424/8/3/1,ok/394/8/5/1,ok/364/8/8/8,ok/334/8/5/4,ok/274/8/8/5 X sıra 500/2,500/0,404/6,404/1,404/3,404/11,500/0,500/0,500/0,200/0,200/8,500/1,200/0
-v2 fetch: tg 71/71 kanal, video 39, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 41 (isti 13), 4 dəq 0, rss 502, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 70 namizəd (sahib 6, x 41, tg 39, ig 16, rss 502)
+v2 fetch: IG sıra ok/315/8/8/0,ok/285/8/4/1,ok/255/8/5/4,ok/225/8/2/1,ok/165/8/3/0,ok/135/8/7/4,ok/105/8/4/3,ok/75/8/6/6,ok/45/8/2/0,ok/585/8/7/6,ok/525/8/0/0,ok/495/8/3/1,ok/465/8/5/1,ok/435/8/8/8,ok/405/8/5/4,ok/345/8/8/5 X sıra 500/2,200/0,500/7,500/1,500/3,500/11,200/6,200/5,500/0,200/0,200/8,500/1,200/0
+v2 fetch: tg 71/71 kanal, video 40, ig 0/16 hesab, video 15, keş 16, ig ünvansız 9, x 53 (isti 13), 4 dəq 1, rss 496, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
+v2 fetch: 82 namizəd (sahib 6, x 53, tg 40, ig 15, rss 496)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18130791451993896 — eyni video
 v2 skip: tg-globalinfo_az/52198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 9 digər 0 təsdiq 14 şəxsi 14, youtube son 60 dəq 3/5 gün AZ 15 digər 1 təsdiq 14 şəxsi 14, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 12
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 9 digər 0 təsdiq 14 şəxsi 14, youtube son 60 dəq 3/5 gün AZ 15 digər 1 təsdiq 14 şəxsi 14, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 12
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 532 ms — gələn 70, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 13042 ms, yeni video yoxdur
-v2 fetch: əlavə lent 40/66, fasilə 4, müddət 16725 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Qarabağ Media xeta, Cenub.az format, Aia.az format, Reyting.az vaxt, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, S
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 16/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 1/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 16914 ms, sayt fasilə 3, YT fasilə 0
+v2 secim: 785 ms — gələn 82, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/316/8/8/0,ok/286/8/4/1,ok/256/8/5/4,ok/226/8/2/1,ok/166/8/3/0,ok/136/8/7/4,ok/106/8/4/3,ok/76/8/6/6,ok/46/8/2/0,ok/586/8/7/6,ok/526/8/0/0,ok/496/8/3/1,ok/466/8/5/1,ok/436/8/8/8,ok/406/8/5/4,ok/346/8/8/5 X sıra 500/2,200/0,500/7,500/1,500/3,500/11,500/6,200/5,500/0,200/0,200/8,500/1,200/0
+v2 fetch: tg 71/71 kanal, video 40, ig 0/16 hesab, video 15, keş 16, ig ünvansız 9, x 53 (isti 13), 4 dəq 1, rss 499, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
+v2 fetch: 82 namizəd (sahib 6, x 53, tg 40, ig 15, rss 499)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: ig-18130791451993896 — eyni video
+v2 skip: tg-globalinfo_az/52198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 9 digər 0 təsdiq 14 şəxsi 14, youtube son 60 dəq 3/5 gün AZ 15 digər 1 təsdiq 14 şəxsi 14, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 12
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 802 ms — gələn 82, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16843 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Qarabağ Media xeta, Cenub.az format, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 16/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 1/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29999 ms, müddət 16843 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/257/8/8/0,ok/227/8/4/1,ok/197/8/5/4,ok/167/8/2/1,ok/107/8/3/0,ok/77/8/7/4,ok/47/8/4/3,ok/17/8/6/6,ok/558/8/2/0,ok/528/8/7/6,ok/468/8/0/0,ok/438/8/3/1,ok/407/8/5/1,ok/377/8/8/8,ok/347/8/5/4,ok/287/8/8/5 X sıra 500/2,500/0,200/7,200/1,200/3,200/11,200/6,500/0,500/0,200/0,200/8,500/1,200/0
-v2 fetch: tg 71/71 kanal, video 39, ig 1/16 hesab, video 15, keş 15, ig ünvansız 9, x 48 (isti 13), 4 dəq 0, rss 501, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 76 namizəd (sahib 6, x 48, tg 39, ig 15, rss 501)
+v2 fetch: IG sıra ok/326/8/8/0,ok/296/8/4/1,ok/266/8/5/4,ok/236/8/2/1,ok/176/8/3/0,ok/146/8/7/4,ok/116/8/4/3,ok/86/8/6/6,ok/56/8/2/0,ok/596/8/7/6,ok/536/8/0/0,ok/506/8/3/1,ok/476/8/5/1,ok/446/8/8/8,ok/416/8/5/4,ok/356/8/8/5 X sıra 500/2,200/0,500/7,500/1,500/3,500/11,500/6,500/5,500/0,200/0,200/8,500/1,200/0
+v2 fetch: tg 71/71 kanal, video 40, ig 0/16 hesab, video 15, keş 16, ig ünvansız 9, x 53 (isti 13), 4 dəq 1, rss 499, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
+v2 fetch: 82 namizəd (sahib 6, x 53, tg 40, ig 15, rss 499)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18130791451993896 — eyni video
 v2 skip: tg-globalinfo_az/52198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 9 digər 0 təsdiq 14 şəxsi 14, youtube son 60 dəq 3/5 gün AZ 15 digər 1 təsdiq 14 şəxsi 14, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 12
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 9 digər 0 təsdiq 14 şəxsi 14, youtube son 60 dəq 3/5 gün AZ 15 digər 1 təsdiq 14 şəxsi 14, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 12
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 571 ms — gələn 76, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 2
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
