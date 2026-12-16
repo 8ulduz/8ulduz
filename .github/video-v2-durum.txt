@@ -1,30 +1,4 @@
-v2 fetch: tg 71/71 kanal, video 83, ig 1/16 hesab, video 22, keş 15, ig ünvansız 23, x 37 (isti 13), 4 dəq 0, rss 878, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
-v2 fetch: 90 namizəd (sahib 7, x 37, tg 83, ig 22, rss 878)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
-v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-minval_az/174211 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-xqazeti/42565 — eyni video
-v2 skip: 2133117564217663724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-modern_azz/96611 — eyni video
-v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-real süni intellekt tərəfindən yaradılmış videodur.)
-v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 3/6 digər 0/4, instagram son 60 dəq 2/4 AZ 5/6 digər 4/4, youtube son 60 dəq 2/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): 2133117564217663724 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 758 ms — gələn 90, blok 6, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11200 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 12/0/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30001 ms, müddət 11432 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 13027 ms, yeni video yoxdur, əskik ikisahil
-v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/1039/8/8/0,ok/1009/8/3/1,ok/17/8/7/0,ok/138/8/6/3,ok/529/8/4/1,ok/108/8/7/4,ok/649/8/5/5,ok/409/8/7/6,ok/619/8/3/0,ok/499/8/6/6,ok/349/8/1/1,ok/289/8/1/1,ok/439/8/4/1,ok/199/8/8/8,ok/77/8/7/6,ok/1096/8/8/7 X sıra 404/0,404/0,404/6,404/0,404/0,404/1,500/2,404/0,404/9,404/1,500/15,404/0,404/6
-v2 fetch: tg 70/71 kanal, video 83, ig 1/16 hesab, video 22, keş 15, ig ünvansız 23, x 37 (isti 13), 4 dəq 0, rss 875, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
-v2 fetch: 90 namizəd (sahib 7, x 37, tg 83, ig 22, rss 875)
+v2 fetch: 90 namizəd (sahib 7, x 37, tg 83, ig 22, rss 877)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
@@ -38,3 +12,29 @@ v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə daya
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 3/6 digər 0/4, instagram son 60 dəq 2/4 AZ 5/6 digər 4/4, youtube son 60 dəq 2/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
 v2 az: 1 namizəd (başqa 1): 2133117564217663724 149dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 732 ms — gələn 90, blok 6, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10238 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11119 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 13/1/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30002 ms, müddət 11119 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 52
+v2 fetch: IG sıra ok/1099/8/8/0,ok/1069/8/3/1,ok/77/8/7/0,ok/197/8/6/3,ok/47/8/4/1,ok/167/8/7/4,ok/709/8/5/5,ok/469/8/7/6,ok/679/8/3/0,ok/559/8/6/6,ok/409/8/1/1,ok/349/8/1/1,ok/499/8/4/1,ok/259/8/8/8,ok/137/8/7/6,ok/1156/8/8/7 X sıra 404/0,404/0,404/6,404/0,404/0,404/1,500/2,500/0,200/9,200/1,500/15,200/0,404/6
+v2 fetch: tg 71/71 kanal, video 83, ig 0/16 hesab, video 22, keş 16, ig ünvansız 23, x 37 (isti 13), 4 dəq 0, rss 869, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 4, uyğun 0
+v2 fetch: 90 namizəd (sahib 7, x 37, tg 83, ig 22, rss 869)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
+v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-minval_az/174211 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-xqazeti/42565 — eyni video
+v2 skip: 2133117564217663724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-modern_azz/96611 — eyni video
+v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-real süni intellekt tərəfindən yaradılmış videodur.)
+v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 3/6 digər 0/4, instagram son 60 dəq 2/4 AZ 5/6 digər 4/4, youtube son 60 dəq 2/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
+v2 az: 1 namizəd (başqa 1): 2133117564217663724 150dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 925 ms — gələn 90, blok 6, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
