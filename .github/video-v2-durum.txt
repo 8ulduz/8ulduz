@@ -1,40 +1,40 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132999097468719277 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyəti ilə əlaqədar red olundu.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 981 ms — gələn 47, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 42/42, müddət 1000 ms, yeni video yoxdur
+v2 secim: 311 ms — gələn 47, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 0, x 42 (isti 13), 4 dəq 0, rss 123
-v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 123)
+v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 0, x 42 (isti 13), 4 dəq 0, rss 122
+v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 122)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132999097468719277 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyəti ilə əlaqədar red olundu.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 302 ms — gələn 47, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 464 ms — gələn 47, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 0, x 42 (isti 13), 4 dəq 0, rss 123
-v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 123)
+v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 0, x 42 (isti 13), 4 dəq 0, rss 122
+v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 122)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132999097468719277 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyəti ilə əlaqədar red olundu.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 534 ms — gələn 47, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 306 ms — gələn 47, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 1, x 42 (isti 13), 4 dəq 0, rss 123
-v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 123)
+v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 0, x 42 (isti 13), 4 dəq 0, rss 118
+v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 118)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132999097468719277 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyəti ilə əlaqədar red olundu.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 710 ms — gələn 47, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 42/42, müddət 879 ms, yeni video yoxdur
+v2 secim: 292 ms — gələn 47, blok 1, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 42/42, müddət 930 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 0, x 42 (isti 13), 4 dəq 0, rss 123
-v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 123)
+v2 fetch: tg 42/42 kanal, video 0, ig 15/15 hesab, video 3, sorğu 1, x 42 (isti 13), 4 dəq 0, rss 117
+v2 fetch: 47 namizəd (sahib 4, x 42, tg 0, ig 3, rss 117)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132999097468719277 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyəti ilə əlaqədar red olundu.)
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1291 ms — gələn 47, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — qaralama hələ təsdiqlənməyib
