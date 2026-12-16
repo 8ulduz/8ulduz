@@ -144,8 +144,8 @@ function plan(state, now, env, x = {}) {
     const sigir = h => teze ? minimum || h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
     const nets = aciq.filter(n => now>=(teze ? hesablar[n].xeberVaxt : hesablar[n].digerVaxt) && !saxla(n,teze) &&
       (hesablar[n][nov] || (secilib && metadir(n) && sigir(hesablar[n]))));
-    if (teze ? Q.havadir(x) : x.tesdiqli && x.botTesdiq)
-      for (const n of elave) if (!nets.includes(n)) nets.push(n);
+    if (elave.length && (teze ? Q.havadir(x) : x.tesdiqli && x.botTesdiq))
+      return adlar.filter(n=>elave.includes(n) || nets.includes(n));
     return nets.some(n => n !== "tiktok") ? nets : [];
   };
   const az = redaksiya("xeberYer");
