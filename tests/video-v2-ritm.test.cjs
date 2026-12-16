@@ -222,3 +222,52 @@ test("təsdiqdən sonrakı seçim 15 dəqiqənin hər iki yarısında eynidir, b
     assert.ok(p.diger.includes("facebook"));
   }
 });
+
+test("şəxsi göndəriş və bot təsdiqi bölgünün hər iki tərəfindən çıxır, qəbz və rezerv saatda qalır", () => {
+  const Q=require("../.github/scripts/v2/qayda.cjs"), s=H.bos(), nets=["instagram","facebook"];
+  for(let i=0;i<6;i++) H.qeydPost(s,video(i),gun+i*20*DEQ,nets);
+  H.qeydPost(s,{...video(6,false),kino:true},gun+3*SAAT,nets);
+  const t=now/1000;
+  s.posted.push(
+    {id:"a",nov:"sahib",az:true,t:t-700,nets},
+    {id:"b",botTesdiq:true,pay:"diger",t:t-500,nets},
+    {id:"c",pay:"az",az:true,t:t-400,nets:["instagram"]},
+    {id:"d",botTesdiq:true,pay:"sahib",t:t-100,nets:[],proses:true,hedefler:["instagram"]}
+  );
+  H.birlesdir(s,{posted:[{id:"c",t:t-400,nets:["instagram"],botTesdiq:true}]});
+  assert.deepEqual(Q.azPay(s),{n:7,az:6,lazim:false});
+  assert.deepEqual(Q.bolgu(s,now,true),{az:6,tesdiq:1,xeberYer:true,tesdiqYer:true});
+  const plan=R.plan(s,now,{VIDEO_AZ_BOLGU:"minimum"});
+  const {instagram:ig,facebook:fb}=plan.hesablar;
+  assert.deepEqual(ig.gunluk,{az:6,diger:1,tesdiq:2,sahib:1});
+  assert.deepEqual(fb.gunluk,{az:6,diger:1,tesdiq:1,sahib:1});
+  assert.deepEqual([ig.az,ig.tesdiq,ig.say,ig.rezerv,ig.yer],[6,1,3,1,false]);
+  assert.deepEqual([fb.az,fb.tesdiq,fb.say,fb.rezerv,fb.yer],[6,1,2,0,true]);
+  assert.match(R.hesabat(plan),/instagram .*gün AZ 6 digər 1 təsdiq 2 şəxsi 1/);
+  assert.deepEqual(R.hesab(s,"instagram",gun+GUN).gunluk,{az:0,diger:0,tesdiq:0,sahib:0});
+});
+
+test("demon gün ərzində təsdiq gözləmədən altıncı, yeddinci və sonrakı təzə xəbərləri hər iki hesaba buraxır",async()=>{
+  const D=require("../.github/scripts/v2/demon.cjs"), Q=require("../.github/scripts/v2/qayda.cjs");
+  const state=H.bos(),nets=["facebook","instagram"];
+  state.rejim="canli";
+  let env;
+  await D.birDovr({state,now,env:{HAVA_VIDEO:"1",TIKTOK:"0"},log:()=>{},boruFn:async opts=>{env=opts.env;return {};}});
+  for(let i=0;i<11;i++) H.qeydPost(state,{...video("s"+i),sahib:true,nov:"sahib",botTesdiq:i<6},gun+i*16*DEQ,nets);
+  for(let i=0;i<12;i++) {
+    const t=now+i*16*DEQ, x={...video(i),publishedAt:new Date(t-DEQ).toISOString()};
+    const p=R.plan(state,t,env);
+    assert.equal(p.xeberYer,true);
+    assert.deepEqual(Q.secimHovuzu([x],t,[],state,p).list,[x]);
+    const r=await H.rezerv(state,x,{env,now:t});
+    assert.ok(r.ok,r.sebeb);
+    assert.deepEqual(r.yalniz.slice(0,2),nets);
+    await H.bitir(state,x,t,r.yalniz,env);
+  }
+  for (const net of nets) assert.deepEqual(R.hesab(state,net,now+3*SAAT).gunluk,{az:12,diger:0,tesdiq:6,sahib:5});
+  const t=gun+20*SAAT+30*DEQ;
+  for(let i=0;i<3;i++) H.qeydPost(state,video(20+i),t-(15*i+1)*DEQ,nets);
+  const x={...video(24),publishedAt:new Date(t-DEQ).toISOString()};
+  assert.equal(R.plan(state,t,env,x).az.includes("instagram"),false,"20:45 hava buraxılışının saatlıq yeri qalır");
+  assert.deepEqual(R.plan(state,t,env,{...x,m:"hava"}).az.slice(0,2),nets);
+});

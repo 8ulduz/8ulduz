@@ -101,6 +101,7 @@ function birlesdir(local, remote) {
       const cehd = Math.max(old.sahibCehd || 0, p.sahibCehd || 0);
       if (p.bitdi > (old.bitdi || 0) || (p.havaQalan && p.bitdi === old.bitdi && old.proses && !p.proses)) Object.assign(old, p);
       if (p.proqnoz) old.proqnoz ||= p.proqnoz;
+      if (p.botTesdiq) old.botTesdiq = true;
       if (cehd) old.sahibCehd = cehd;
       if (Object.keys(vaxt).length) old.vaxt = vaxt;
       if (Object.keys(cehdVaxt).length) old.cehdVaxt = cehdVaxt;
