@@ -1,40 +1,40 @@
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 611dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 302 ms — gələn 46, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 479 ms — gələn 46, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 2, ig 15/15 hesab, video 1, sorğu 0, x 41 (isti 13), 4 dəq 1, rss 124
-v2 fetch: 46 namizəd (sahib 4, x 41, tg 2, ig 1, rss 124)
+v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 1, sorğu 1, x 41 (isti 13), 4 dəq 1, rss 134
+v2 fetch: 46 namizəd (sahib 4, x 41, tg 3, ig 1, rss 134)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54428 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 611dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 613dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 989 ms — gələn 46, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 1, sorğu 0, x 41 (isti 13), 4 dəq 1, rss 134
+v2 fetch: 46 namizəd (sahib 4, x 41, tg 3, ig 1, rss 134)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-publika_az1/54428 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 613dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 306 ms — gələn 46, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 42/42, müddət 877 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 48
+v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 1, sorğu 0, x 41 (isti 13), 4 dəq 1, rss 134
+v2 fetch: 46 namizəd (sahib 4, x 41, tg 3, ig 1, rss 134)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-publika_az1/54428 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 613dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 298 ms — gələn 46, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 42/42, müddət 844 ms, yeni video var
 v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 1, sorğu 0, x 41 (isti 13), 4 dəq 1, rss 124
-v2 fetch: 46 namizəd (sahib 4, x 41, tg 3, ig 1, rss 124)
+v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 1, sorğu 0, x 43 (isti 13), 4 dəq 2, rss 134
+v2 fetch: 48 namizəd (sahib 4, x 43, tg 3, ig 1, rss 134)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54428 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 611dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 613dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 304 ms — gələn 46, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 1, sorğu 0, x 41 (isti 13), 4 dəq 1, rss 124
-v2 fetch: 46 namizəd (sahib 4, x 41, tg 3, ig 1, rss 124)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/54428 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 611dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 325 ms — gələn 46, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 1, sorğu 1, x 41 (isti 13), 4 dəq 1, rss 123
-v2 fetch: 46 namizəd (sahib 4, x 41, tg 3, ig 1, rss 123)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/54428 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-publika_az1/54428 611dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
+v2 secim: 745 ms — gələn 48, blok 0, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
