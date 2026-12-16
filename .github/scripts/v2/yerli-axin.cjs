@@ -25,7 +25,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   // Hesab sırası konfiqurasiyadakı kimidir. Son dövrədə soruşulmayan
   // hesabın əvvəlki nəticəsi saxlanır. Naməlum cavab mətni jurnala getmir.
   const netice=new Map(), tezeMenbe=new Map();
-  const ehtiyat=yt.ehtiyat?.({env:{YOUTUBE_CLIENT_ID:env.YOUTUBE_CLIENT_ID,
+  const ehtiyat=yt.ehtiyat?.({izle:tam,env:{YOUTUBE_CLIENT_ID:env.YOUTUBE_CLIENT_ID,
     YOUTUBE_CLIENT_SECRET:env.YOUTUBE_CLIENT_SECRET,YOUTUBE_REFRESH_TOKEN:env.YOUTUBE_REFRESH_TOKEN},f});
   let ytHal="—";
   let kanal=0,sehife=0,metaVaxt=0,metaHal="",gedir,dayandi=false,sonBas;
@@ -161,6 +161,10 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         const cari=indi();
         for (const [ad,t] of tezeMenbe) if (!Q.tezePenceresinde(cari-t)) tezeMenbe.delete(ad);
         const items=await ehtiyat(alinmadi,{now,signal:ac.signal,teze:tezeMenbe,
+          olcu:(oxundu,hamisi,artim)=>{
+            const idler=oxundu.map(m=>kanallar.indexOf(m)+1).sort((a,b)=>a-b);
+            log(`v2 fetch: YT say ${oxundu.length}/${hamisi}, artım ${artim}, sıra ${idler.join(",")}`);
+          },
           hal:(k,m)=>{ytHal=k+(m?" #"+(kanallar.indexOf(m)+1):"");}});
         if (dayandi) return;
         if (!ac.signal.aborted) saxla("yt",items);
