@@ -24,7 +24,7 @@ function hash(file) {
 }
 async function endir(url, dest, f = globalThis.fetch, x) {
   if (!urlOlur(url,x)) return { ok: false, sebeb: "video ünvanı tanınmır" };
-  const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(40000), redirect: x?.nov === "rss" ? "error" : "follow" }).catch(e => ({ err: e }));
+  const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(40000), redirect: ["rss","fb"].includes(x?.nov) ? "error" : "follow" }).catch(e => ({ err: e }));
   if (r?.err || !r?.ok) return { ok: false, sebeb: `fayl alınmadı (${r?.status || r?.err?.name || "şəbəkə"})` };
   const boyuk = {ok:false,sebeb:"fayl böyükdür"};
   if (Number(r.headers?.get?.("content-length")) > MAX_BAYT) {

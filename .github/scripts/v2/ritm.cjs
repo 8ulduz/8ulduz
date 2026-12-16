@@ -87,12 +87,18 @@ function plan(state, now, env, x = {}) {
   // 20:45 üçün AZ onluğunda yer saxla. Dörd başqa video artıq
   // çıxıbsa altıncı xəbər bloku tamamlayır və yeni altılıq açılır.
   // Saatlıq son yeri yalnız buraxılışdan əvvəlki 60 dəqiqədə qoru.
-  const hava = env.HAVA_VIDEO === "1" && !Q.havadir(x) &&
-    !(state.posted || []).some(p => p.proqnoz === Q.baku(now+GUN).day &&
-      (p.nets?.some(n=>n!=="tiktok") || (p.proses && now-p.t*1000 < 900e3)));
+  const hava = env.HAVA_VIDEO === "1" && !Q.havadir(x);
+  const gun = Q.baku(now+GUN).day;
+  const kecmis = hava ? (state.posted || []).filter(p=>p.proqnoz===gun) : [];
   const yaxindir = hava && now >= require("./hava.cjs").basla(env,now)-SAAT;
-  const saxla = (h,teze) => hava && ((teze && h.az === Q.AZ_SAY-1 && h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY) ||
-    (yaxindir && h.say+h.rezerv >= h.hedd-1));
+  // Məsələn YouTube qəbzi gələndə Instagram üçün saxlanan yeri itirmə.
+  const saxla = (n,teze) => {
+    if (!hava || kecmis.some(p=>p.nets?.includes(n) || p.cehdVaxt?.[n] || p.proses || !p.havaQalan?.includes(n)) ||
+        kecmis.filter(p=>p.hedefler?.includes(n)).length>=3) return false;
+    const h=hesablar[n];
+    return (teze && h.az===Q.AZ_SAY-1 && h.tesdiq<Q.AZ_ONLUQ-Q.AZ_SAY) ||
+      (yaxindir && h.say+h.rezerv>=h.hedd-1);
+  };
   // Təkcə TikTok qaralaması üçün xəbər və ya hazır təsdiq sərf etmə.
   const redaksiya = nov => {
     // 7,5 dəqiqəlik üstünlük iki açıq hesabı ayırmasın. Hesablardan
@@ -105,7 +111,7 @@ function plan(state, now, env, x = {}) {
     const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => meta(n) && hesablar[n][nov]);
     const sigir = h => nov === "xeberYer" ? h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
-    const nets = adlar.filter(n => !saxla(hesablar[n],teze) && ((teze && tezeAz && hesablar[n].tezeYer) ||
+    const nets = adlar.filter(n => !saxla(n,teze) && ((teze && tezeAz && hesablar[n].tezeYer) ||
       (aciq.includes(n) && (hesablar[n][nov] || (secilib && meta(n) && sigir(hesablar[n]))))));
     return nets.some(n => n !== "tiktok") ? nets : [];
   };
@@ -115,7 +121,7 @@ function plan(state, now, env, x = {}) {
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);
   // Seçimdən əvvəl yalnız imkan məlumdur. Konkret hədəflər ilk
   // dərc vaxtı yoxlanmış namizədin rezervində əlavə olunur.
-  const xeberYer = !!az.length || (x.id == null && adlar.some(n => hesablar[n].tezeYer && !saxla(hesablar[n],true)));
+  const xeberYer = !!az.length || (x.id == null && adlar.some(n => hesablar[n].tezeYer && !saxla(n,true)));
   return { hesablar, az, diger, sahib, xeberYer, tesdiqYer:!!diger.length, ustun };
 }
 // Səhnə təzə xəbər kimi 4 dəqiqəyə köhnəlmir. Hazır faylı saxla ki,

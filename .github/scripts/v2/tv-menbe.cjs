@@ -1,0 +1,131 @@
+"use strict";
+
+// Rəsmi mənbələrin birbaşa video siyahıları. Hələ namizəddir, fayl deyil.
+// Məqalədə faylın mənsubiyyətini, digər lentlərdə ilkin vaxtı menbe.cjs yoxlayır.
+const {createHash} = require("node:crypto");
+const path = require("node:path");
+const VK = require("../video-kanal.cjs");
+const VM = require("../video-menbe.cjs");
+const Q = require("./qayda.cjs");
+const siyahi = require("../../video-yerli-tv.json").tv;
+const LIMIT = 1_000_000;
+let pozuntu;
+
+function kanallar() {
+  const p = VK.qayda();
+  return siyahi.filter(r => {
+    const uygun = h => r.kanal === h || r.kanal.endsWith("." + h);
+    return [r.sayt,r.lent].every(u => new URL(u).origin === "https://" + r.kanal && !new URL(u).username && !new URL(u).password) &&
+      p.azSources[r.ad]?.some(uygun) && !p.blockedHosts.some(uygun) && !VK.muxalifet(r.ad);
+  }).map(r => ({...r}));
+}
+async function sehife(row,f,signal,hal) {
+  const r = await f(row.lent,{signal,redirect:"error",headers:{"user-agent":"Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)"}});
+  if (!r?.ok || r.redirected || signal.aborted || Number(r.headers?.get?.("content-length")) > LIMIT) {
+    await r?.body?.cancel?.();
+    hal(r?.status===429 ? "limit" : [401,403].includes(r?.status) ? "icaze" : "xeta");
+    return null;
+  }
+  if (!r.body?.[Symbol.asyncIterator]) {
+    const s = await r.text();
+    if (Buffer.byteLength(s)>LIMIT) throw new Error("Lent böyükdür");
+    return s;
+  }
+  const hisse = [];
+  let n = 0;
+  for await (const b of r.body) {
+    if ((n += b.length) > LIMIT || signal.aborted) throw new Error("Lent yarımçıqdır");
+    hisse.push(b);
+  }
+  return Buffer.concat(hisse).toString("utf8");
+}
+const ac = s => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&amp;/gi,"&")
+  .replace(/&(?:quot|#34);/gi,'"').replace(/&(?:apos|#39);/gi,"'").replace(/&nbsp;/gi," ")
+  .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+const video = /v[iİ]deo|görüntü/iu;
+const baku = (gun,saat) => gun.split(".").reverse().join("-")+"T"+saat+":00+04:00";
+
+function* xml(s, sitemap) {
+  const ad = sitemap ? "url" : "item";
+  for (const h of s.split(new RegExp("<"+ad+">","i")).slice(1)) {
+    const i = h.indexOf("</"+ad+">");
+    if (i < 0) continue;
+    const kart = h.slice(0,i);
+    const al = t => ac(kart.match(new RegExp("<"+t+">([\\s\\S]*?)</"+t+">","i"))?.[1]);
+    if (sitemap) {
+      if (al("news:language") === "az")
+        yield [al("loc"),al("news:title"),al("news:publication_date")];
+    } else {
+      const title = al("title"), link = al("link"), bolme = al("category");
+      if (!video.test(title) && !/^(?:veb tv|v[iİ]deolent)$/i.test(bolme) && !/\/videolent\//i.test(link)) continue;
+      if (/^(?:dünya|xarici|digər ölkələr)/iu.test(bolme)) continue;
+      yield [link,title,al("pubDate"),al("description")];
+    }
+  }
+}
+
+function* siyahiOxu(s, nov) {
+  if (nov === "rss" || nov === "sitemap") return yield* xml(s,nov === "sitemap");
+  if (nov === "azertac") {
+    // Öndəki kartda tarix başlıqdan sonra, son videolarda isə əvvəldir.
+    for (const kart of s.split(/<div class="sa-post\b/i).slice(1)) {
+      const bas = kart.match(/<h2 class="entry-title[^"]*">\s*<a href="(\/video\/\d+)">([^<]+)/i);
+      const vaxt = kart.match(/<li>\s*(\d\d\.\d\d\.\d{4}) \[(\d\d:\d\d)\]\s*<\/li>/);
+      if (bas && vaxt) yield [bas[1],ac(bas[2]),baku(vaxt[1],vaxt[2])];
+    }
+  }
+  if (nov === "ntv") {
+    const adlar = new Map();
+    for (const [,u,metn] of s.matchAll(/<a\b[^>]*\shref="(\/news\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      const t = ac(metn);
+      if (video.test(t)) adlar.set(u,t);
+      const v = t.match(/^(\d\d:\d\d) (\d\d\.\d\d\.\d{4})$/);
+      if (v && adlar.has(u)) yield [u,adlar.get(u),baku(v[2],v[1])];
+    }
+  }
+  if (nov === "gence") {
+    for (const kart of s.split(/<div class="post__item"/i).slice(1)) {
+      const vaxt = kart.match(/<time\b[^>]*itemprop="datePublished"[^>]*datetime="([^"]+)"/i)?.[1];
+      const bas = kart.match(/<h3\b[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>\s*<span itemprop="headline">([^<]+)/i);
+      if (bas && vaxt && (video.test(bas[2]) || /class="post-item-icon" title="Video"/i.test(kart)))
+        yield [bas[1],ac(bas[2]),vaxt];
+    }
+  }
+}
+
+async function oxu(row,{f=fetch,now=Date.now(),signal,hal=()=>{}}={}) {
+  const r = kanallar().find(k => k.kanal === row?.kanal && k.ad === row.ad && k.lent === row.lent);
+  if (!r || signal?.aborted) { hal(r ? "xeta" : "icaze"); return []; }
+  const limit = AbortSignal.timeout(7500);
+  const stop = signal ? AbortSignal.any([signal,limit]) : limit;
+  let s;
+  try { s = await sehife(r,f,stop,hal); } catch { hal("xeta"); return []; }
+  if (s === null) return [];
+  const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/};
+  if (stop.aborted || !format[r.nov]?.test(s)) { hal("xeta"); return []; }
+  hal("ok");
+  const xeberler = new Map();
+  for (const [link,title,vaxt,metn] of siyahiOxu(s,r.nov)) {
+    if (!link || !title || title.length > 500 || !/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/i.test(vaxt)) continue;
+    const t = Date.parse(vaxt);
+    if (!Number.isFinite(t) || t > now) continue;
+    let u;
+    try { u = new URL(link,r.lent); } catch { continue; }
+    if (u.origin !== "https://"+r.kanal || u.username || u.password || u.pathname === "/" ||
+        /\/(?:dunyaa?|world|xarici|ru|en)\//i.test(u.pathname)) continue;
+    if (r.kanal === "lent.az") u.pathname = u.pathname.replace(/(-\d+)\/1$/,"$1");
+    u.hash = "";
+    const sourceUrl = u.href;
+    if (xeberler.has(sourceUrl) && Date.parse(xeberler.get(sourceUrl).publishedAt) <= t) continue;
+    const id = createHash("sha256").update(sourceUrl).digest("hex").slice(0,20);
+    xeberler.set(sourceUrl,{id,source:r.ad,lang:"az",sourceUrl,title,summary:(metn || "").slice(0,500),
+      category:"xeber",publishedAt:new Date(t).toISOString(),video:true});
+  }
+  return [...xeberler.values()].filter(a => {
+    if (!Q.tezePenceresinde(now-Date.parse(a.publishedAt))) return false;
+    const text = a.title+" "+a.summary;
+    pozuntu ||= require("../topics.cjs").loadApp(path.resolve(__dirname,"../../..")).policyViolation;
+    return !pozuntu(a) && !VK.muxalifetMetn(text) && !VM.yayim(a) && Q.azHadise({title:a.title,text}) !== false;
+  });
+}
+module.exports = {kanallar,oxu};

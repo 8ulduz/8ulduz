@@ -47,18 +47,14 @@ test("20:45-də başqa proqnoz önbaxışa belə getmir, təzə AZ xəbəri birb
     assert.deepEqual(r.bot,[]);
   }
 });
-test("gün yalnız proqnoz qəbzi ilə bağlanır, paralel rezerv qorunur",async()=>{
+test("Kənar Telegram videosu özünü proqnoz kimi göstərib günün yerini tuta bilmir",async()=>{
   const s=H.bos(), gun=W.sabah(now);
-  const e={...x,proqnoz:gun};
+  const e={...x,id:"hava-"+gun,own:true,proqnoz:gun};
   const a=await H.rezerv(s,e,{env,now});
-  assert.equal(a.ok,true);
-  const b=await H.rezerv(s,{...e,id:"digər",title:"Gəncədə külək əsəcək"},{env,now});
-  assert.equal(b.ok,false);
-  assert.match(b.sebeb,/proqnoz/);
-  await H.bitir(s,e,now,["tiktok"],env);
+  assert.equal(a.ok,false);
+  assert.match(a.sebeb,/proqnoz/);
+  assert.deepEqual(s.posted,[]);
   assert.equal(W.tutulub(s,gun,now),false);
-  H.qeydPost(s,e,now,["instagram"]);
-  assert.equal(W.tutulub(H.birlesdir(H.bos(),s),gun,now),true);
 });
 test("köhnə, bağlı, kart və xarici xəbər AZ proqnozu ola bilmir", async t=>{
   for(const [nam,opts] of [[x,{env:{HAVA_VIDEO:"0"}}],[x,{goruntu:"kart"}],

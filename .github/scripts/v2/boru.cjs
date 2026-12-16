@@ -17,7 +17,7 @@ const Sahib = require("./sahib.cjs");
 const Hava = require("./hava.cjs");
 const { setir } = require("./log.cjs");
 
-function yerliKanal(x) { return M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab") || (x?.nov === "rss" && M.saytTesdiqli(x)); }
+function yerliKanal(x) { return (x?.nov === "fb" && M.urlOlur(x.url,x)) || M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab") || (x?.nov === "rss" && M.saytTesdiqli(x)); }
 function siyasetVarsayilan() {
   let app, VK, xeta = "";
   return x => {
@@ -580,7 +580,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     let nets = [];
     try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, state, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }) || []; }
     catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
-    await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen);
+    await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen, nets.tekrar);
     if (sec.sahib) {
       const r = N.sahibPaket(state,env,dir,fayl,sec,saat(),nets,rez.yalniz);
       await sahibNetice(sec,r,nets,{state,env,f,opts,log});

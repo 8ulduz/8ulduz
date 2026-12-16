@@ -133,7 +133,8 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
           ".github/scripts/video-ssenari.cjs",".github/workflows/video-v2-demon.yml",
           ".github/scripts/video-berpa.cjs",".github/scripts/video-berpa.py",".github/scripts/video-xeber.cjs",
           ".github/scripts/video-hava.cjs",".github/scripts/video-kino.cjs",".github/scripts/video-yazi.cjs",".github/scripts/video_yazi.py",
-          ".github/video-kino.json",".github/video-eserler.json",".github/video-kanal.json",
+          ".github/video-yerli-tg.json",".github/video-yerli-tv.json",".github/video-yerli-fb.json",".github/video-yerli-yt.json",
+          "assets/content-policy.js",".github/x-isti-hesablar.json",".github/video-kino.json",".github/video-eserler.json",".github/video-kanal.json",
           ".github/video-tehlukesizlik.json",".github/video-v2-rejim");
         if (diff?.stdout?.trim()) yeniKod();
       }
@@ -194,7 +195,9 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     setir(log,"canli","başlanğıc rejimi " + rejim,env);
   }
   const siqnal = state && env.VIDEO_V2_MONTAJ === "1" ? bildiris() : null;
-  const tgLent = siqnal && require("./menbe.cjs").tgIzle({ f, log, indi, oyat:siqnal.oyat });
+  const yerli = siqnal && env.VIDEO_YERLI_AXIN==="1" && env.MENBE_VIDEO!=="0" ?
+    require("./yerli-axin.cjs").izle({f,env,log,indi,oyat:siqnal.oyat}) : null;
+  const tgLent = siqnal && require("./menbe.cjs").tgIzle({ yerli, env, f, log, indi, oyat:siqnal.oyat });
   try {
     while (!dayan()) {
       if (limit && indi() - basla >= limit) break;

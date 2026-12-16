@@ -130,6 +130,7 @@ jobs:
       - name: Dövrə
         env:
           VIDEO_V2_MONTAJ: "1"
+          VIDEO_YERLI_AXIN: "1"
           KINO_VIDEO: "1"
           KINO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
           HAVA_VIDEO: "1"

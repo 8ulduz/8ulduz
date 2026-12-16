@@ -93,3 +93,23 @@ test("429 gözləmə müddəti başa çatmadan yeni sorğu getmir, 5xx-dən sonr
   assert.equal(c.calls.length,2);
   assert.equal((await c.run(200000)).namized.length,0);
 });
+test("Reportaj.biz X paylaşımından sabit əlaqə sətrləri ayrılır, müəllif və faktlar dəyişmir",async t=>{
+  const p={...post,author:{...post.author,id:"2050157446988005376"},
+    text:"🔴 "+title+"\n\nƏtraflı məlumat və bütün detallar:\n🔗 https://reportaj.biz/baki/\n━━━━━━━━━━━━━━\n🔔 Son xəbərlər | 📩 Bizimlə əlaqə"};
+  const b=fixture(t,[],(_,n)=>n===1 ? new Response("",{status:404}) : Response.json({results:[p]}),{VIDEO_YERLI_AXIN:"1"});
+  b.articles(rss);
+  const [x]=(await b.run()).namized;
+  assert.ok(M.reportajTesdiqli(x));
+  assert.equal(x.text,title);
+  assert.equal(x.publishedAt,rss.publishedAt);
+  assert.match(b.calls[1],/\/reportaj_biz\/statuses$/);
+  assert.equal((await b.run(181000)).namized.length,0);
+  for(const replace of [{author:{screen_name:"Reportaj_biz",id:"21"}},{text:p.text.replace(title,title+" 2 nəfər")}]) {
+    const c=fixture(t,[],()=>Response.json({results:[{...p,...replace}]}),{VIDEO_YERLI_AXIN:"1"});
+    c.articles(rss);
+    assert.equal((await c.run()).namized.length,0);
+  }
+  const d=fixture(t,[],()=>new Response("",{status:404}),{X_ISTI_SAAT:"1"});
+  await d.run();
+  assert.equal(d.calls.length,1);
+});
