@@ -68,14 +68,15 @@ function fbSorqu(f, state, log) {
     } };
   };
 }
-// Təzə xəbərin son vaxtı ayrıca yoxlanır. Şəxsi və uzun videolarda
-// Graph müştərisinin müddətə uyğun emal vaxtını 60 saniyəyə kəsmə.
+// Meta-da artıq emal olunan faylı 60-cı saniyədə atıb eyni videonu
+// sıfırdan yükləmə. Son vaxt ilk mənbədən hesablanır.
 function metaEnv(env,x) {
   const e = { ...env, VIDEO_XEBER_CANLI:"1" };
   // Şəxsi əmrlər və imzalı təsdiqlər son boş API yerlərindən də
   // istifadə edir. Hesabın öz 24 saatlıq həddi dərcdən qabaq yoxlanır.
   if (env.VIDEO_META_REDAKSIYA==="1" && (x.sahib || x.botTesdiq)) e.IG_KVOTA_PAY="0";
-  if (x.xeberSon && !e.VIDEO_IG_WAIT_S) e.VIDEO_IG_WAIT_S="60";
+  if (x.xeberSon && !e.VIDEO_IG_WAIT_S)
+    e.VIDEO_IG_WAIT_S=String(Math.max(1,Math.ceil((x.xeberSon-Date.now())/1000)));
   return e;
 }
 // Yalnız Meta-da dərc edilməmiş konteyner hazırla. Növbə və qəbz
@@ -96,28 +97,55 @@ async function fbIg(file, x, deps) {
   const buf = fs.readFileSync(file), meta = metaOf(x,{metaKredit:true}), posted = [];
   const envIg = metaEnv(env,x);
   const nets = require("../sosial-video.cjs").networks(envIg).filter(n => !yalniz || yalniz.includes(n.name));
-  await Promise.all(nets.map(n => C.hesab(n.name,x,async () => {
-    try {
-      // Rezervdən bəri əvvəlki göndəriş bu hesabı fasiləyə sala bilər.
-      if (state?.fasileSon?.[n.name] > Date.now()) return;
-      const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : f;
-      if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
-      if (vaxtBitdi(x)) return;
-      // Uzun Facebook videosu birbaşa dərc olunur. Reels və Instagram isə
-      // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
-      if (n.name === "facebook" && fbSehife(x)) derc?.(n.name);
-      const on = n.name==="instagram" && x.sahib && deps.igOn ? await deps.igOn : null;
-      const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
-        Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
-      const r = await n.post({ ...meta }, buf, sor, log, async () => {
-        if (vaxtBitdi(x)) return "4 dəqiqə həddi";
-        derc?.(n.name);
-        return "";
-      }, {onKonteyner});
-      if (r?.ok && (r.id || r.link)) { posted.push({ net: n.name, id: r.id || "", link: r.link || "" }); await qebz?.(n.name); log(`v2 post: ${n.name} — ${r.link || r.id}`); }
-      else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || "alınmadı", env).slice(0, 180)}`);
-    } catch (e) { log(`v2 post: ${n.name} — ${gizle(e.message || e, env).slice(0, 160)}`); }
-  })));
+  await Promise.all(nets.map(n => {
+    // Bir təzə xəbər sahibi gözləyərkən də emal oluna bilər. İctimai
+    // yazı isə yalnız hesabın ortaq növbəsində və öz rezervi ilə gedir.
+    const tez=n.name==="instagram" && !x.sahib && Number.isFinite(x.xeberSon) && x.xeberSon>0;
+    const bas=Date.now();
+    let dercBasladi=false;
+    const dercSira=tez ? fn=>{
+      const hazir=Date.now();
+      return C.hesab(n.name,x,async()=>{
+        if (vaxtBitdi(x) || state?.fasileSon?.instagram>Date.now()) return {skip:"dərc vaxtı bağlıdır"};
+        if (!temizMontaj(file,x,deps)) return {skip:"montaj dəyişib"};
+        log(`v2 merhele: instagram hazırlıq ${Math.round((hazir-bas)/1000)} s, növbə ${Math.round((Date.now()-hazir)/1000)} s, qalıb ${Math.floor((x.xeberSon-Date.now())/1000)} s`);
+        return fn();
+      });
+    } : undefined;
+    // Yükləmə dörd dəqiqəni keçə bilməz. Başlamış dərcin cavabı,
+    // görünmə yoxlaması və müvəqqəti faylın silinməsi isə tamamlanmalıdır.
+    const igSorqu=async (url,opt={})=>{
+      if (dercBasladi || opt.method==="DELETE") return f(url,opt);
+      const qalan=x.xeberSon-Date.now();
+      if (qalan<=0) throw Error("4 dəqiqə həddi");
+      const son=AbortSignal.timeout(Math.ceil(qalan));
+      return f(url,{...opt,signal:opt.signal ? AbortSignal.any([son,opt.signal]) : son});
+    };
+    return C.hesab(tez ? "instagram-hazirliq" : n.name,x,async () => {
+      try {
+        // Rezervdən bəri əvvəlki göndəriş bu hesabı fasiləyə sala bilər.
+        if (state?.fasileSon?.[n.name] > Date.now()) return;
+        const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : tez ? igSorqu : f;
+        if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
+        if (vaxtBitdi(x)) return;
+        // Uzun Facebook videosu birbaşa dərc olunur. Reels və Instagram isə
+        // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
+        if (n.name === "facebook" && fbSehife(x)) derc?.(n.name);
+        const on = n.name==="instagram" && x.sahib && deps.igOn ? await deps.igOn : null;
+        const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
+          Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
+        const r = await n.post({ ...meta }, buf, sor, log, async () => {
+          if (vaxtBitdi(x)) return "4 dəqiqə həddi";
+          if (state?.fasileSon?.[n.name] > Date.now()) return "hesab fasiləsi";
+          dercBasladi=true;
+          derc?.(n.name);
+          return "";
+        }, {onKonteyner, ...(tez && {dercSira,sonVaxt:x.xeberSon,fon:C.izle})});
+        if (r?.ok && (r.id || r.link)) { posted.push({ net: n.name, id: r.id || "", link: r.link || "" }); await qebz?.(n.name); log(`v2 post: ${n.name} — ${r.link || r.id}`); }
+        else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || (vaxtBitdi(x)?"4 dəqiqə həddi":"alınmadı"), env).slice(0, 180)}`);
+      } catch (e) { log(`v2 post: ${n.name} — ${gizle(e.message || e, env).slice(0, 160)}`); }
+    });
+  }));
   return posted;
 }
 async function youtube(file, x, deps) {

@@ -23,6 +23,18 @@ function is(t) {
 }
 const hesablar = ["facebook","instagram","youtube","tiktok","telegram"];
 const qebz = net => ({net,id:net+"-1"});
+test("işçi bağlanarkən son göndərişin başladığı təmizlik də tamamlanır",async()=>{
+  let ac,bitdi=false;
+  const sil=new Promise(r=>{ ac=r; });
+  C.izle(Promise.resolve().then(()=>{ C.izle(sil); }));
+  const son=C.bitir().then(()=>{ bitdi=true; });
+  await new Promise(r=>setImmediate(r));
+  const tez=bitdi;
+  ac();
+  await son;
+  assert.equal(tez,false);
+  assert.equal(bitdi,true);
+});
 test("canlı dərc yalnız son yoxlamadan keçmiş faylın özünə açılır, növbədə dəyişən qaralama getmir",async t=>{
   const {ctx,file}=is(t), isler=[];
   const d={env:{...env,GITHUB_ACTIONS:"true"},fetch:ctx.f,log:ctx.log,yalniz:["tiktok"]};
@@ -295,14 +307,14 @@ test("imzalı şəxsi montaj üçün 15 dəqiqə tamam olmadan yalnız Instagram
   assert.equal(state.posted.find(p=>p.id===x.id).nets.includes("instagram"),true);
 });
 
-test("Instagram emal vaxtı yalnız təzə xəbər üçün 60 saniyədir, hesabın öz ayarı qorunur",async t=>{
+test("Instagram emal vaxtı təzə xəbərin qalan müddətidir, hesabın öz ayarı qorunur",async t=>{
   const {file,ctx}=is(t),s=[];
   t.mock.method(V,"networks",e=>{s.push(e.VIDEO_IG_WAIT_S);return [];});
   const d={env,fetch:ctx.f,log:ctx.log,yalniz:["instagram"]};
   await P.fbIg(file,{...x,duration:160},d);
   await P.fbIg(file,{...x,sahib:false,xeberSon:Date.now()+120000},d);
   await P.fbIg(file,x,{...d,env:{...env,VIDEO_IG_WAIT_S:"240"}});
-  assert.deepEqual(s,[undefined,"60","240"]);
+  assert.deepEqual(s,[undefined,"120","240"]);
 });
 
 test("Instagram yükləməni dərcdən əvvəl rədd edəndə ikinci hazır video keçir, ilkin fayl növbədə qalır",async t=>{
@@ -384,5 +396,51 @@ test("Instagram hesabın son boş yerini bota açır, Meta-nın faktiki həddind
     assert.equal(calls.some(p=>p.endsWith("/media")),yukle);
     assert.ok(logs.some(s=>s.includes(used+"/37")));
     assert.ok(!logs.join("").includes(e.FB_PAGE_TOKEN));
+  }
+});
+
+test("Sahibin Instagram yazısı gedərkən xəbər emal olunur, yalnız dərc növbəni gözləyir",async t=>{
+  const {file,ctx}=is(t);
+  const rows=[],log=()=>{};
+  const y={...x,id:"az",sahib:false,xeberSon:Date.now()+120000};
+  const d={env,log,fetch:ctx.f,yalniz:["instagram"]};
+  let ac;
+  const bagli=new Promise(r=>{ac=r;});
+  t.mock.method(V,"networks",()=>[{name:"instagram",prepare:async()=>true,post:async(m,b,f,l,son,opt)=>{
+    if(m.sahib) {
+      rows.push("sahib başlayır");await bagli;
+      rows.push("sahib bitir");return {ok:true,id:"ilk"};
+    }
+    rows.push("xəbər hazırdır");
+    return opt.dercSira(async()=>{
+      assert.equal(await son(),"");
+      rows.push("xəbər gedir");
+      return {ok:true,id:"son"};
+    });
+  }}]);
+  const bir=P.fbIg(file,x,d);
+  await new Promise(r=>setImmediate(r));
+  const iki=P.fbIg(file,y,d);
+  await new Promise(r=>setImmediate(r));
+  ac();
+  const r=await Promise.all([bir,iki]);
+  assert.deepEqual(rows,["sahib başlayır","xəbər hazırdır","sahib bitir","xəbər gedir"]);
+  assert.deepEqual(r.flat().map(x=>x.id),["ilk","son"]);
+});
+test("Təzə xəbər gözləyəndə vaxt, fayl və hesab fasiləsi son anda yenidən yoxlanır",async t=>{
+  for(const nov of ["vaxt","fayl","fasilə"]){
+    const {file,ctx}=is(t),state={};
+    const y={...x,id:"az",sahib:false,xeberSon:Date.now()+120000};
+    let hazir=0,derc=0;
+    const m=t.mock.method(V,"networks",()=>[{name:"instagram",prepare:async()=>true,post:async(a,b,f,l,s,opt)=>{
+      hazir++;
+      if(nov==="vaxt") y.xeberSon=Date.now()-1;
+      if(nov==="fayl") fs.appendFileSync(file,"z");
+      if(nov==="fasilə") state.fasileSon={instagram:Date.now()+60000};
+      return opt.dercSira(()=>{derc++;return {ok:true,id:"x"};});
+    }}]);
+    await P.fbIg(file,y,{state,env:{...env,VIDEO_V2_CANLI:"1"},log:ctx.log,fetch:ctx.f,yalniz:["instagram"]});
+    m.mock.restore();
+    assert.deepEqual([hazir,derc],[1,0]);
   }
 });

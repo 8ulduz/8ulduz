@@ -93,3 +93,65 @@ test("ig url: temizle 6 saatdan köhnə ig-tmp qalıqlarını silir, təzəyə t
   assert.equal(n, 1);
   assert.deepEqual(calls.filter(c => c.method === "DELETE").map(c => c.url.split("/").pop()), ["kohne.mp4"]);
 });
+
+test("Təzə xəbər 120 saniyə qalanda 85-ci saniyədə hazır olan ilk Instagram konteyneri ilə bir dəfə gedir",async()=>{
+  const m=meta(),fon=[];
+  let ac,derc=0;
+  const silinir=new Promise(r=>{ac=r;});
+  const igUrl=async()=>({url:"https://u/ig-tmp/a.mp4",sil:()=>silinir});
+  const ig=SV.networks(ENV,{...m.saat,igUrl}).find(n=>n.name==="instagram");
+  const f=async (url,o)=>{
+    const r=await m.f(url,o);
+    if(url.includes("fields=status_code") && m.saat.indi()<85000) return res(200,{status_code:"IN_PROGRESS"});
+    return r;
+  };
+  const r=await ig.post(x,Buffer.alloc(80),f,()=>{},async()=>{derc++;return "";},
+    {sonVaxt:120000,dercSira:fn=>fn(),fon:p=>fon.push(p)});
+  assert.equal(r.ok,true);
+  assert.equal(m.saat.indi(),85000);
+  assert.equal(derc,1);
+  assert.equal(m.calls.filter(c=>c.url.endsWith("/media")).length,1);
+  assert.equal(m.calls.filter(c=>c.url.endsWith("/media_publish")).length,1);
+  assert.equal(m.calls.filter(c=>c.url.includes("ig-api-upload")).length,0);
+  assert.equal(fon.length,1);
+  ac(true);await Promise.all(fon);
+});
+test("Emal gecikəndə, növbədə vaxt keçəndə və son yer tutulanda yeni konteyner və dərc yoxdur",async()=>{
+  for(const hal of ["emal","sira","hedd"]){
+    const m=meta({urlStatus:hal==="emal"?"IN_PROGRESS":"FINISHED"});
+    let limit=0,derc=0,silindi=0;
+    const igUrl=async()=>({url:"https://u/ig-tmp/a.mp4",sil:async()=>{silindi++;return true;}});
+    const ig=SV.networks(ENV,{...m.saat,igUrl}).find(n=>n.name==="instagram");
+    const f=async(url,o)=>{
+      if(url.includes("content_publishing_limit") && ++limit===2 && hal==="hedd")
+        return res(200,{data:[{quota_usage:100,config:{quota_total:100}}]});
+      return m.f(url,o);
+    };
+    const r=await ig.post(x,Buffer.alloc(80),f,()=>{},async()=>{derc++;return "";},{
+      sonVaxt:30000,dercSira:async fn=>{if(hal==="sira")await m.saat.gozle(25000);return fn();}
+    });
+    assert.match(r.skip,hal==="hedd"?/hədd dolub/:/4 dəqiqə/);
+    assert.deepEqual([derc,silindi],[0,1]);
+    assert.ok(m.saat.indi()<=30000);
+    assert.equal(m.calls.filter(c=>c.url.endsWith("/media")).length,1);
+    assert.equal(m.calls.filter(c=>c.url.endsWith("/media_publish")).length,0);
+  }
+});
+test("Köhnə obyektlərin siyahısı ləngiyəndə yeni fayl dərhal yazılır",async()=>{
+  const env={R2_ENDPOINT:"https://acc.r2.cloudflarestorage.com",R2_ACCESS_KEY_ID:"AK",R2_SECRET_ACCESS_KEY:"SK"};
+  const fon=[],metod=[];
+  let ac;
+  const siyahi=new Promise(r=>{ac=r;});
+  const f=async(url,o)=>{
+    metod.push(o.method||"GET");
+    if(!o.method) await siyahi;
+    return res(200,{});
+  };
+  const is=IU.hazirla(Buffer.alloc(5),{env,f,fon:p=>fon.push(p)});
+  await new Promise(r=>setImmediate(r));
+  ac();
+  assert.deepEqual(metod,["GET","PUT"]);
+  assert.equal(fon.length,1);
+  await Promise.all(fon);
+  assert.ok((await is).url);
+});
