@@ -124,3 +124,30 @@ test("70 kanalda son qrup da öz 7 saniyəsini alır, təzə xəbər ilk cavabla
   assert.equal(say,list.length);
   assert.equal(max,24);
 });
+
+test("YouTube ehtiyatı yalnız texniki xətadan sonra işə düşür, açar adi lentə və jurnala getmir",async()=>{
+  const gerek={YOUTUBE_CLIENT_ID:"yt-id",YOUTUBE_CLIENT_SECRET:"yt-secret",YOUTUBE_REFRESH_TOKEN:"yt-key"};
+  const list=[{i:0},{i:1},{i:2},{i:3}], log=[], cagirilan=[], adi=[];
+  let acarlar, oyat=0;
+  const yt={kanallar:()=>list,meqaleler:x=>x,
+    oxu:async(m,o)=>{
+      adi.push(o.env);
+      o.hal(["xeta","icaze","limit","ok"][m.i],m.i===0?"lent_500":"");
+      return [];
+    },
+    ehtiyat:opts=>{
+      acarlar=opts.env;
+      return async(ms,{hal})=>{cagirilan.push(ms);hal("ok");return [row];};
+    }};
+  const axin=A.izle({env:{...gerek,FB_PAGE_TOKEN:"fb-key",GITHUB_TOKEN:"gh-key"},
+    tv:bos,yt,fb:bos,indi:()=>now,oyat:()=>oyat++,log:s=>log.push(s)});
+  await axin.yenile();
+  assert.deepEqual(cagirilan,[[list[0]]]);
+  assert.deepEqual(acarlar,gerek);
+  assert.deepEqual(adi,[{},{},{},{}]);
+  assert.deepEqual(axin.oxu(now,[]).meqaleler,[row]);
+  assert.equal(oyat,1);
+  assert.match(log[0],/YT API ok.*lent_500 1/);
+  assert.doesNotMatch(log[0],/yt-|fb-|gh-/);
+  axin.dayan();
+});

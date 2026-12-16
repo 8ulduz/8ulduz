@@ -59,8 +59,9 @@ function video(x) {
     x.sourceUrl===x.link && !!tap(x.source,x.kanal,x.sayt);
 }
 const tesdiqli = x => video(x) && fayl(x.url);
-function aday(v,p,m,now,token) {
-  if (!NOMRE.test(v?.id) || v.from?.id!==p.id || v.published!==true || v.is_crosspost_video ||
+function aday(v,p,m,now,token,meta) {
+  if (!NOMRE.test(v?.id) || v.from?.id!==p.id || v.is_crosspost_video ||
+      (v.published!==true && !(meta && v.published===undefined)) ||
       !Q.tezePenceresinde(now-Date.parse(v.created_time))) return;
   const raw = [v.title,v.description].filter(t=>typeof t==="string").join("\n");
   const text = VK.metnTemiz(raw);
@@ -80,7 +81,7 @@ function aday(v,p,m,now,token) {
   if (article) x.meqale=article;
   // İcazəli video sahəsi yoxdursa yalnız öz xəbər səhifəsindəki
   // orijinal fayl ümumi sayt yoxlamalarından keçə bilər.
-  if (v.source) {
+  if (!meta && v.source) {
     if (!fayl(v.source) || v.source.includes(token)) return;
     x.url=v.source;
   }
@@ -110,31 +111,50 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,env=process.env
   if (!m) return bos("sayt");
   // Bir işçinin bütün səhifələrinə ortaqdır. Dərc və Instagram
   // axtarışı eyni Meta həddinə düşür. İcazə rəddində saatda bir sınaq.
-  if (now < (fasile.get(f) || 0)) return bos("gozle");
-  const dayan = (ms,kod)=>{fasile.set(f,now+ms);return bos(kod);};
-  fasile.set(f,now+ARALIQ);
+  const rejim=fasile.get(f) || {sonra:0,meta:false};
+  if (now < rejim.sonra) return bos("gozle");
+  const dayan = (ms,kod)=>{rejim.sonra=now+ms;return bos(kod);};
+  rejim.sonra=now+ARALIQ;
+  fasile.set(f,rejim);
   const ver=/^v\d{1,2}\.\d$/.test(env.FB_GRAPH_VERSION) ? env.FB_GRAPH_VERSION : "v27.0";
   const url = new URL("https://graph.facebook.com/"+ver+"/"+(m.nomre || m.kanal));
   const since = Math.floor(now/1000)-Q.TEZE_MAX_SAN;
-  url.searchParams.set("fields","id,name,username,website,videos.limit(5).since("+since+"){id,created_time,from{id},published,is_crosspost_video,title,description,source}");
+  const fields=rejim.meta ? "id,created_time,from{id},description" :
+    "id,created_time,from{id},published,is_crosspost_video,title,description,source";
+  url.searchParams.set("fields","id,name,username,website,videos.limit(5).since("+since+"){"+fields+"}");
+  const deadline=AbortSignal.timeout(3000);
+  let alindi=false;
   try {
-    const deadline=AbortSignal.timeout(3000);
     const r=await f(url.href,{redirect:"error",headers:{Authorization:"Bearer "+token},
       signal:signal ? AbortSignal.any([signal,deadline]) : deadline});
-    if (!r || r.redirected || signal?.aborted || deadline.aborted) return bos("xeta");
+    if (!r) return bos("sebeke");
+    if (r.redirected || (r.status>=300 && r.status<400)) return bos("yon");
+    if (signal?.aborted || deadline.aborted) return bos("vaxt");
     const p=await r.json().catch(()=>null);
-    if (signal?.aborted || deadline.aborted) return [];
-    const code=Number(p?.error?.code);
+    if (signal?.aborted || deadline.aborted) return bos("vaxt");
+    alindi=true;
+    // Graph xəta mətni açar və sorğu ünvanı saxlaya bilər. Yalnız rəqəmli kod çıxır.
+    const code=/^[1-9]\d{0,7}$/.test(p?.error?.code) ? Number(p.error.code) : 0;
     if ([401,403].includes(r.status) || [10,190,200].includes(code) ||
-        (code===100 && Number(p.error.error_subcode)===33)) return dayan(3600e3,"icaze");
+        (code===100 && (Number(p.error.error_subcode)===33 ||
+          /permission|access token|unsupported get request|not authorized/i.test(p.error.message))))
+      return dayan(3600e3,"icaze");
     if (r.status===429 || [4,17,32,613].includes(code) ||
         ["x-app-usage","x-page-usage"].some(k=>VK.yukOf(r.headers?.get?.(k))>=VK.YUK_HEDD))
       return dayan(VK.YUK_DEQ*60e3,"limit");
-    if (!r.ok || p?.error || !Array.isArray(p?.videos?.data)) return dayan(5*60e3,"xeta");
+    // Sahə dəstəklənmirsə, növbəti dəqiqədə yalnız xəbərin izini axtar.
+    // Bu rejimdə fayl götürülmür, redaksiyanın öz saytı ayrıca yoxlanır.
+    if (code===100 && !rejim.meta && (r.status===400 || r.ok)) {
+      rejim.meta=true;
+      return bos("graph_100");
+    }
+    if (code) return dayan(5*60e3,"graph_"+code);
+    if (!r.ok && /^[45]\d\d$/.test(r.status)) return dayan(5*60e3,"http_"+r.status);
+    if (!r.ok || p?.error || !Array.isArray(p?.videos?.data)) return dayan(5*60e3,"format");
     if (!sehife(m,p)) return bos("sayt");
-    const items=p.videos.data.slice(0,5).map(v=>aday(v,p,m,now,token)).filter(Boolean);
-    hal("ok");
+    const items=p.videos.data.slice(0,5).map(v=>aday(v,p,m,now,token,rejim.meta)).filter(Boolean);
+    hal(rejim.meta ? "meta" : "ok");
     return items;
-  } catch { return bos("xeta"); }
+  } catch { return bos(signal?.aborted || deadline.aborted ? "vaxt" : alindi ? "xeta" : "sebeke"); }
 }
 module.exports={kanallar,oxu,tesdiqli,meqaleler};

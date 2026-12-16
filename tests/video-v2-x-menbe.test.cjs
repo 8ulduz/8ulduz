@@ -113,3 +113,25 @@ test("Reportaj.biz X paylaşımından sabit əlaqə sətrləri ayrılır, müəl
   await d.run();
   assert.equal(d.calls.length,1);
 });
+
+test("Reportaj 500 verəndə eyni profilin ikinci yazılışı yalnız bir dəfə və fasilə yoxdursa soruşulur",async t=>{
+  const p={...post,author:{...post.author,id:"2050157446988005376"}};
+  const b=fixture(t,[],(_,n)=>n===1 ? new Response("",{status:500}) : Response.json({results:[p]}),{VIDEO_YERLI_AXIN:"1"});
+  b.articles(rss);
+  assert.ok(M.reportajTesdiqli((await b.run()).namized[0]));
+  await b.run(30000);
+  assert.equal(b.calls.length,3);
+  assert.match(b.calls[1],/\/reportaj_biz\/statuses$/);
+  assert.equal(b.calls[2],b.calls[1]);
+  const c=fixture(t,[],(_,n)=>new Response("",{status:n===2?404:500}));
+  await c.run(); await c.run(30000); await c.run(119999);
+  assert.equal(c.calls.length,2);
+  await c.run(120000);
+  assert.equal(c.calls.length,3);
+  const d=fixture(t,[],()=>new Response("",{status:500,headers:{"Retry-After":"240"}}));
+  await d.run(); await d.run(239999);
+  assert.equal(d.calls.length,1);
+  const e=fixture(t,[],()=>new Response("",{status:500}),{X_ISTI_SAAT:"1"});
+  await e.run(); await e.run(120000);
+  assert.equal(e.calls.length,1);
+});

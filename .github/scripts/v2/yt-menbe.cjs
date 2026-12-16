@@ -33,7 +33,8 @@ async function oxuMetn(url, f, signal, max, hops = 0) {
       if (u.origin===HOST && !u.username && !u.password && /^\/(?:@[\w.-]+|channel\/UC[\w-]{22})(?:\/videos)?\/?$/.test(u.pathname))
         return oxuMetn(HOST+u.pathname,f,signal,max,hops+1);
     }
-    throw Error(r.status===429 ? "limit" : [401,403,451].includes(r.status) ? "icaze" : r.status===404 ? "404" : "xeta");
+    throw Error(r.status===429 ? "limit" : [401,403,451].includes(r.status) ? "icaze" :
+      /^[45]\d\d$/.test(r.status) ? String(r.status) : "xeta");
   }
   let s;
   if (r.body?.[Symbol.asyncIterator]) {
@@ -113,14 +114,16 @@ function elan(row, videoId, title, desc, date, now) {
   if (pozur({...x,sourceUrl:x.meqale || x.sayt})) return;
   return x;
 }
+// Bəzi Atom lentlərində identifikatorun əvvəlindəki UC yazılmır.
+const eyniId = (s,id) => ID.test(id) && (s===id || s===id.slice(2));
 function atom(s, row, id, now) {
   const [head,...parts] = s.split(/<entry\b[^>]*>/i);
   if (!/<feed\b/i.test(head) || !/<\/feed>/i.test(s) ||
-      (xml(head,"yt:channelId")||xml(head,"id").replace(/^yt:channel:/,""))!==id ||
+      !eyniId(xml(head,"yt:channelId")||xml(head,"id").replace(/^yt:channel:/,""),id) ||
       VK.muxalifet(xml(head,"title"))) throw Error("xeta");
   const list = [];
   for (const part of parts.slice(0,20)) {
-    if (!part.includes("</entry>") || xml(part,"yt:channelId")!==id) continue;
+    if (!part.includes("</entry>") || !eyniId(xml(part,"yt:channelId"),id)) continue;
     const at = xml(part,"published");
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(at)) continue;
     const x = elan(row,xml(part,"yt:videoId"),xml(part,"title"),xml(part,"media:description"),Date.parse(at),now);
@@ -147,19 +150,22 @@ function kartlar({s,date},row,id,now) {
   return list;
 }
 async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={}) {
+  let merhele="kanal";
   try {
     const m = rows.find(r=>r.ad===row?.ad && r.kanal===row?.kanal && r.sayt===row?.sayt);
     if (!m) throw Error("icaze");
     if (!Number.isFinite(now)) throw Error("xeta");
-    const limit = AbortSignal.timeout(5500);
+    const limit = AbortSignal.timeout(8500);
     const stop = signal ? AbortSignal.any([signal,limit]) : limit;
     const id = await idTap(m,f,now,stop);
+    merhele="lent";
     let list;
     try {
       const {s} = await oxuMetn(HOST+"/feeds/videos.xml?channel_id="+id,f,stop,600000);
       list = atom(s,m,id,now);
     } catch(e) {
       if (!m.tv || e.message!=="404") throw e;
+      merhele="kart";
       list = kartlar(await oxuMetn(HOST+"/channel/"+id+"/videos",f,stop,3200000),m,id,now);
     }
     const unique = new Map();
@@ -167,7 +173,10 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     hal("ok");
     return [...unique.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
   } catch(e) {
-    hal(["icaze","limit"].includes(e?.message)?e.message:"xeta");
+    const kod=["icaze","limit"].includes(e?.message)?e.message:"xeta";
+    const sebeb=/^[45]\d\d$/.test(e?.message)?e.message :
+      e?.name==="TimeoutError" || e?.name==="AbortError" ? "vaxt" : e?.message==="xeta"?"format":"sebeke";
+    hal(kod,merhele+"_"+sebeb);
     return [];
   }
 }
@@ -190,4 +199,60 @@ function meqaleler(items,rss=[]) {
   }
   return out;
 }
-module.exports = {kanallar,oxu,meqaleler};
+// Rəsmi Data API yalnız açıq lent texniki xəta verəndə işə düşür.
+// Dərc işçisinin icazələrini artırmır. Hər dövrədə ən çox bir kanala,
+// iki dəqiqədə ən çox bir playlistItems.list sorğusu. Axtarış API-si yoxdur.
+function ehtiyat({env,f=globalThis.fetch}) {
+  let novbeti=0, access="", son=0;
+  const sonOxu=new Map();
+  return async (failed,{now,signal,hal})=>{
+    if (signal.aborted || now<novbeti || !failed.length) return [];
+    const m=failed.filter(r=>rows.includes(r) && ID.test(r.kanal))
+      .sort((a,b)=>(sonOxu.get(a)||0)-(sonOxu.get(b)||0)||Number(!!b.tv)-Number(!!a.tv))[0];
+    if (!m) return [];
+    novbeti=now+120000;
+    sonOxu.set(m,now);
+    if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) {
+      hal("açar"); return [];
+    }
+    const stop=AbortSignal.any([signal,AbortSignal.timeout(6500)]);
+    try {
+      if (!access || now>=son) {
+        const secure=(url,init)=>{
+          if (url!=="https://oauth2.googleapis.com/token") throw Error("url");
+          return f(url,{...init,redirect:"error",signal:stop});
+        };
+        const tok=await require("../youtube.cjs").token(secure,env);
+        if (!/(^|\s)https:\/\/www\.googleapis\.com\/auth\/youtube(?:\.readonly|\.force-ssl)?(?:\s|$)/.test(tok.scope)) {
+          hal("icaze"); novbeti=Infinity; return [];
+        }
+        access=tok.access; son=now+45*60000;
+      }
+      const id=m.kanal, playlistId="UU"+id.slice(2);
+      const q=new URLSearchParams({part:"snippet,contentDetails,status",playlistId,maxResults:"5",
+        fields:"items(snippet(playlistId,channelId,videoOwnerChannelId,title,description,resourceId/videoId),contentDetails(videoId,videoPublishedAt),status/privacyStatus)"});
+      const r=await f("https://www.googleapis.com/youtube/v3/playlistItems?"+q,{
+        redirect:"error",signal:stop,headers:{authorization:"Bearer "+access}});
+      if (r.status===401 || r.status===403 || r.status===429) {
+        novbeti=Infinity;
+        hal("http_"+r.status);
+        return [];
+      }
+      if (!r.ok || r.redirected || Number(r.headers?.get("content-length"))>600000) {hal("xeta");return [];}
+      const data=await r.json();
+      if (!Array.isArray(data?.items) || stop.aborted) {hal("format");return [];}
+      const list=[];
+      for (const a of data.items.slice(0,5)) {
+        const s=a?.snippet,c=a?.contentDetails;
+        if (s?.channelId!==id || s.videoOwnerChannelId!==id || s.playlistId!==playlistId ||
+            !c?.videoId || s.resourceId?.videoId!==c.videoId || a.status?.privacyStatus!=="public" ||
+            typeof s.title!=="string" || !/Z$/.test(c.videoPublishedAt)) continue;
+        const x=elan(m,c.videoId,s.title,String(s.description||""),Date.parse(c.videoPublishedAt),now);
+        if (x) list.push(x);
+      }
+      hal("ok");
+      return list;
+    } catch { hal("xeta");novbeti=now+15*60000;return []; }
+  };
+}
+module.exports = {kanallar,oxu,meqaleler,ehtiyat};

@@ -124,3 +124,58 @@ test("TV lenti 404 olanda yalnız həmin kanalın vaxtı təsdiqlənən kartı g
   assert.equal(x.publishedAt,iso(185000));
   for (const rel of ["3 minutes ago","1 day ago",""]) assert.deepEqual(await Y.oxu(ntv,{now,f:fetch(rel)}),[]);
 });
+
+test("Atom lentinin UC prefikssiz yazılışı yalnız eyni kanal nömrəsinə uyğundur",async()=>{
+  assert.equal((await read(atom(entry({ch:id.slice(2)}),id.slice(2)))).length,1);
+  assert.deepEqual(await read(atom(entry({ch:id.slice(3)}),id.slice(2))),[]);
+});
+
+const apiEnv={YOUTUBE_CLIENT_ID:"id",YOUTUBE_CLIENT_SECRET:"test-value",YOUTUBE_REFRESH_TOKEN:"test-refresh"};
+const scope="https://www.googleapis.com/auth/youtube.readonly";
+const sample={snippet:{channelId:id,videoOwnerChannelId:id,playlistId:"UU"+id.slice(2),title,description:link,resourceId:{videoId:vid}},
+  contentDetails:{videoPublishedAt:iso(40000),videoId:vid},status:{privacyStatus:"public"}};
+test("Rəsmi YouTube ehtiyatı yalnız açıq videoları oxuyur, limit, ünvan və vaxt qorunur",async()=>{
+  const calls=[],codes=[],signal=new AbortController().signal;
+  const f=async(u,o)=>{
+    calls.push({u,o});
+    if (u.startsWith("https://oauth2."))return Response.json({access_token:"sample",scope});
+    return Response.json({items:[sample,{...sample,snippet:{...sample.snippet,channelId:"other"}},
+      {...sample,status:{privacyStatus:"private"}},{...sample,contentDetails:{videoPublishedAt:iso(250000),videoId:vid}},
+      {...sample,snippet:{...sample.snippet,videoOwnerChannelId:"other"}}]});
+  };
+  const back=Y.ehtiyat({env:apiEnv,f}), run=(ms,r=report)=>back([r],{now:now+ms,signal,hal:k=>codes.push(k)});
+  assert.deepEqual(await run(0,{...report}),[]);
+  assert.equal(calls.length,0);
+  const list=await run(0);
+  assert.equal(list.length,1);
+  assert.equal(list[0].publishedAt,iso(40000));
+  assert.equal(list[0].meqale,link);
+  assert.equal(list[0].url,undefined);
+  assert.deepEqual(await run(119999),[]);
+  assert.equal(calls.length,2);
+  await run(120000);
+  assert.equal(calls.length,3);
+  assert.equal(calls[0].u,"https://oauth2.googleapis.com/token");
+  for(const {u,o} of calls.slice(1)){
+    const url=new URL(u);
+    assert.equal(url.origin+url.pathname,"https://www.googleapis.com/youtube/v3/playlistItems");
+    assert.equal(url.searchParams.get("playlistId"),sample.snippet.playlistId);
+    assert.ok(!u.includes("sample")&&!u.includes(apiEnv.YOUTUBE_CLIENT_SECRET));
+    assert.equal(o.redirect,"error");
+    assert.equal(o.headers.authorization,"Bearer sample");
+  }
+  assert.deepEqual(codes,["ok","ok"]);
+});
+test("YouTube oxuma icazəsi yoxdursa və ya sorğu həddi dolubsa təkrar API çağırışı yoxdur",async()=>{
+  for (const granted of [false,true]){
+    let n=0;
+    const codes=[];
+    const back=Y.ehtiyat({env:apiEnv,f:async u=>{
+      n++;
+      return u.includes("oauth2.")?Response.json({access_token:"demo",scope:granted?scope:scope.replace("readonly","upload")}):new Response("",{status:429});
+    }});
+    for(const ms of [0,300000])assert.deepEqual(await back([report],{now:now+ms,signal:new AbortController().signal,hal:k=>codes.push(k)}),[]);
+    assert.equal(n,granted?2:1);
+    assert.deepEqual(codes,[granted?"http_429":"icaze"]);
+  }
+});
