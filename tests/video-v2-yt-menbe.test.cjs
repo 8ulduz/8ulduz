@@ -179,3 +179,40 @@ test("YouTube oxuma icazəsi yoxdursa və ya sorğu həddi dolubsa təkrar API �
     assert.deepEqual(codes,[granted?"http_429":"icaze"]);
   }
 });
+
+test("İctimai YouTube səhifəsindən təsdiqlənən kanal nömrəsi texniki xətada rəsmi ehtiyatla işləyir",async()=>{
+  const calls=[];
+  const f=async url=>{
+    calls.push(url);
+    if (url.endsWith(ntv.kanal)) return new Response(page);
+    if (url.includes("/feeds/")) return new Response("",{status:503});
+    if (url.startsWith("https://oauth2.")) return Response.json({access_token:"sample",scope});
+    return Response.json({items:[]});
+  };
+  await Y.oxu(ntv,{now,f});
+  let selected;
+  const api=Y.ehtiyat({env:apiEnv,f});
+  const opts={now,teze:new Set([ntv.ad]),hal:(k,m)=>selected=m,signal:new AbortController().signal};
+  await api([report,ntv],opts);
+  assert.equal(selected,ntv);
+  assert.equal(new URL(calls.at(-1)).searchParams.get("playlistId"),"UU"+id.slice(2));
+  const n=calls.length;
+  await api([ntv],{...opts,now:now+13*3600000});
+  assert.equal(calls.length,n);
+});
+
+test("503-dən sonra növbəti dövrə həmin kanalın yükləmələrini soruşur, sorğu sayı artmır",async()=>{
+  const urls=[];
+  const f=async u=>{
+    urls.push(u);
+    return urls.length===1 ? new Response("",{status:503}) : new Response(atom(entry()));
+  };
+  assert.deepEqual(await Y.oxu(report,{now,f}),[]);
+  assert.equal(urls.length,1);
+  assert.equal((await Y.oxu(report,{now:now+120000,f})).length,1);
+  assert.equal(urls.length,2);
+  assert.equal(new URL(urls[1]).searchParams.get("playlist_id"),"UU"+id.slice(2));
+  const codes=[];
+  await Y.oxu(report,{now,f:async()=>new Response("",{status:503,headers:{"retry-after":"300"}}),hal:k=>codes.push(k)});
+  assert.deepEqual(codes,["limit"]);
+});

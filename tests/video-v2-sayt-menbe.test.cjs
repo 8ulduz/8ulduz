@@ -123,3 +123,58 @@ test("Kənar hava proqnozu RSS-də və Instagram-da olsa da həmin hesab sıran�
     havaYoxla:require("../.github/scripts/v2/hava.cjs").proqnoz});
   assert.deepEqual(calls,["apaazerbaijan","oxuaz","apaazerbaijan"]);
 });
+
+const baku={...news,source:"Baku TV",sourceUrl:"https://baku.tv/cemiyyet/bakida-fehlelerle-sakinler-arasinda-mubahise",
+  title:"Bakıda fəhlələrlə sakinlər arasında mübahisə"};
+const videoId="288887", embed="https://baku.tv/embed/"+videoId;
+const fayl="https://cdn.baku.tv/videos/683dd3b3956bbcaa6fae8742d73e7184.mp4";
+function bakuSehife(t=iso(-72000),fields={}) {
+  const data={id:videoId,name:"Baku.TV",player:"#bakutvplayer",link:baku.sourceUrl,embed_link:embed,
+    sources:[{src:fayl,type:"video/mp4",default:true}],...fields};
+  return '<meta property="article:published_time" content="'+t+'"/><h1>'+baku.title+'</h1><script>bakuTv.setting('+
+    JSON.stringify(data).replaceAll("https://","https:\\/\\/").replace("],"," ,],")+');</script>';
+}
+const oxuAz={...baku,source:"Oxu.az",sourceUrl:"https://oxu.az/hadise/bakida-mubahise",video:false};
+const btv='<article class="post-detail-content"><meta itemprop="embedUrl" content="'+embed+'"></article>';
+const ilk={env:{...env,VIDEO_YERLI_AXIN:"1"}};
+test("Baku TV öz pleyerindən əsas faylı bir sorğuda verir, sonrakı xəbər saatı yeniləmir",async()=>{
+  const a=hazirla([baku],()=>bakuSehife());
+  const [x]=(await a.run()).namized;
+  assert.equal(x.url,fayl);
+  assert.equal(M.saytTesdiqli(x),true);
+  assert.equal(x.publishedAt,iso(-72000));
+  assert.equal((await a.run(168001)).namized.length,0);
+  assert.deepEqual(a.calls,[[baku.sourceUrl,"error"]]);
+  for (const fields of [{link:baku.sourceUrl+"2"},{id:"123"},{embed_link:embed+"1"},
+      {sources:[{src:"https://cdn.baku.tv.invalid/videos/abc.mp4",type:"video/mp4"}]},
+      {sources:[],ads:{src:fayl}}]) {
+    assert.deepEqual((await hazirla([baku],()=>bakuSehife(undefined,fields)).run()).namized,[]);
+  }
+});
+test("Oxu.az-da işarəsiz yerli məqalədən Baku TV-nin ilk dərcinə gedilir və ikinci nüsxə seçilmir",async()=>{
+  const read=u=>u===oxuAz.sourceUrl?btv:bakuSehife();
+  const a=hazirla([oxuAz],read,ilk);
+  const [x]=(await a.run()).namized;
+  assert.equal(x.sourceUrl,baku.sourceUrl);
+  assert.equal(x.publishedAt,iso(-72000));
+  assert.deepEqual(a.calls.map(c=>c[0]),[oxuAz.sourceUrl,embed,baku.sourceUrl]);
+  assert.equal((await hazirla([baku,oxuAz],read,ilk).run()).namized.length,1);
+  for (const at of [iso(-241000),iso(1000),""]) {
+    const b=hazirla([oxuAz],u=>u===oxuAz.sourceUrl?btv:bakuSehife(at),ilk);
+    assert.deepEqual((await b.run()).namized,[]);
+  }
+  const c=hazirla([oxuAz],u=>u===oxuAz.sourceUrl?btv:bakuSehife().replace(baku.title,news.title),ilk);
+  assert.deepEqual((await c.run()).namized,[]);
+});
+test("İşarəsiz xəbər məqaləsində yalnız öz gövdəsi oxunur, sonradan video əlavə olunanda dərhal tapılır",async()=>{
+  const item={...oxuAz};
+  const body='<article><p>Məlumat</p></article><aside><video src="/diger.mp4"></video></aside>';
+  const b=hazirla([item],()=>item.video?'<article><video src="/real.mp4"></video></article>':body,ilk);
+  assert.deepEqual((await b.run()).namized,[]);
+  assert.deepEqual((await b.run(12000)).namized,[]);
+  assert.equal(b.calls.length,1);
+  item.video=true;
+  const [x]=(await b.run(72000)).namized;
+  assert.equal(x.url,"https://oxu.az/real.mp4");
+  assert.equal(x.publishedAt,item.publishedAt);
+});

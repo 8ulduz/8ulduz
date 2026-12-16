@@ -2,6 +2,7 @@
   "yoxlanib": "2026-12-16",
   "_izah": "Yalnız açıq rəsmi lent və siyahılar. Məqalənin öz pleyerini menbe.saytVideolari yoxlayır. Siyahıdakı önizləmə, şəkil və kənar pleyer paylaşım üçün fayl sayılmır.",
   "tv": [
+    {"ad":"Oxu.az","kanal":"oxu.az","sayt":"https://oxu.az/","lent":"https://oxu.az/feed","nov":"rss","yerliMeqale":true},
     {"ad":"AZƏRTAC","kanal":"video.azertag.az","sayt":"https://video.azertag.az/","lent":"https://video.azertag.az/","nov":"azertac"},
     {"ad":"Bizim.Media","kanal":"bizim.media","sayt":"https://bizim.media/","lent":"https://bizim.media/rss","nov":"rss"},
     {"ad":"Lent.az","kanal":"lent.az","sayt":"https://lent.az/","lent":"https://lent.az/rss","nov":"rss"},
@@ -9,6 +10,10 @@
     {"ad":"Xezerxeber","kanal":"xezerxeber.az","sayt":"https://xezerxeber.az/az","lent":"https://xezerxeber.az/rss.xml","nov":"rss"},
     {"ad":"Baku TV","kanal":"baku.tv","sayt":"https://baku.tv/","lent":"https://baku.tv/sitemap-news-az.xml","nov":"sitemap"},
     {"ad":"Naxçıvan TV","kanal":"ntv.az","sayt":"https://ntv.az/","lent":"https://ntv.az/news","nov":"ntv"},
+    {"ad":"AZƏRTAC","kanal":"azertag.az","sayt":"https://azertag.az/","lent":"https://azertag.az/rss","nov":"rss"},
+    {"ad":"Modern.az","kanal":"modern.az","sayt":"https://modern.az/","lent":"https://modern.az/rss","nov":"rss"},
+    {"ad":"Olke.az","kanal":"olke.az","sayt":"https://olke.az/","lent":"https://olke.az/rss","nov":"rss"},
+    {"ad":"Bakupost","kanal":"www.bakupost.az","sayt":"https://www.bakupost.az/","lent":"https://www.bakupost.az/rss","nov":"rss"},
     {"ad":"Gəncəxəbər","kanal":"gencexeber.az","sayt":"https://gencexeber.az/","lent":"https://gencexeber.az/butun-xeberler","nov":"gence"}
   ]
 }

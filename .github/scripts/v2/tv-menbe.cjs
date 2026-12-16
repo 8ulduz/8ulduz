@@ -45,7 +45,8 @@ const ac = s => String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").repl
 const video = /v[iİ]deo|görüntü/iu;
 const baku = (gun,saat) => gun.split(".").reverse().join("-")+"T"+saat+":00+04:00";
 
-function* xml(s, sitemap) {
+function* xml(s, r) {
+  const sitemap = r.nov === "sitemap";
   const ad = sitemap ? "url" : "item";
   for (const h of s.split(new RegExp("<"+ad+">","i")).slice(1)) {
     const i = h.indexOf("</"+ad+">");
@@ -57,15 +58,19 @@ function* xml(s, sitemap) {
         yield [al("loc"),al("news:title"),al("news:publication_date")];
     } else {
       const title = al("title"), link = al("link"), bolme = al("category");
-      if (!video.test(title) && !/^(?:veb tv|v[iİ]deolent)$/i.test(bolme) && !/\/videolent\//i.test(link)) continue;
       if (/^(?:dünya|xarici|digər ölkələr)/iu.test(bolme)) continue;
-      yield [link,title,al("pubDate"),al("description")];
+      // BakuPost çox vaxt VİDEO işarəsini təkcə məqalənin ünvanında saxlayır.
+      // Oxu.az-ın yerli xəbəri isə video işarəsi olmadan da səhifə yoxlamasına gedir.
+      const isare = video.test(title) || /^(?:veb tv|v[iİ]deolent)$/i.test(bolme) ||
+        /\/videolent\//i.test(link) || (r.ad === "Bakupost" && /-video\/?$/i.test(link));
+      if (isare || r.yerliMeqale) yield [link,title,al("pubDate"),al("description"),isare];
     }
   }
 }
 
-function* siyahiOxu(s, nov) {
-  if (nov === "rss" || nov === "sitemap") return yield* xml(s,nov === "sitemap");
+function* siyahiOxu(s, r) {
+  const {nov} = r;
+  if (nov === "rss" || nov === "sitemap") return yield* xml(s,r);
   if (nov === "azertac") {
     // Öndəki kartda tarix başlıqdan sonra, son videolarda isə əvvəldir.
     for (const kart of s.split(/<div class="sa-post\b/i).slice(1)) {
@@ -105,7 +110,7 @@ async function oxu(row,{f=fetch,now=Date.now(),signal,hal=()=>{}}={}) {
   if (stop.aborted || !format[r.nov]?.test(s)) { hal("xeta"); return []; }
   hal("ok");
   const xeberler = new Map();
-  for (const [link,title,vaxt,metn] of siyahiOxu(s,r.nov)) {
+  for (const [link,title,vaxt,metn,isare=true] of siyahiOxu(s,r)) {
     if (!link || !title || title.length > 500 || !/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/i.test(vaxt)) continue;
     const t = Date.parse(vaxt);
     if (!Number.isFinite(t) || t > now) continue;
@@ -116,16 +121,22 @@ async function oxu(row,{f=fetch,now=Date.now(),signal,hal=()=>{}}={}) {
     if (r.kanal === "lent.az") u.pathname = u.pathname.replace(/(-\d+)\/1$/,"$1");
     u.hash = "";
     const sourceUrl = u.href;
-    if (xeberler.has(sourceUrl) && Date.parse(xeberler.get(sourceUrl).publishedAt) <= t) continue;
+    const kohne = xeberler.get(sourceUrl);
+    if (kohne && Date.parse(kohne.publishedAt) <= t) {
+      kohne.video ||= isare;
+      continue;
+    }
     const id = createHash("sha256").update(sourceUrl).digest("hex").slice(0,20);
     xeberler.set(sourceUrl,{id,source:r.ad,lang:"az",sourceUrl,title,summary:(metn || "").slice(0,500),
-      category:"xeber",publishedAt:new Date(t).toISOString(),video:true});
+      category:"xeber",publishedAt:new Date(t).toISOString(),video:isare || !!kohne?.video});
   }
   return [...xeberler.values()].filter(a => {
     if (!Q.tezePenceresinde(now-Date.parse(a.publishedAt))) return false;
     const text = a.title+" "+a.summary;
     pozuntu ||= require("../topics.cjs").loadApp(path.resolve(__dirname,"../../..")).policyViolation;
-    return !pozuntu(a) && !VK.muxalifetMetn(text) && !VM.yayim(a) && Q.azHadise({title:a.title,text}) !== false;
+    if (pozuntu(a) || VK.muxalifetMetn(text) || VM.yayim(a) || Q.proqnoz(a)) return false;
+    const yerli = Q.azHadise({title:a.title,text});
+    return a.video ? yerli !== false : yerli === true;
   });
 }
 module.exports = {kanallar,oxu};

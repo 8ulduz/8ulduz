@@ -19,6 +19,9 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   const kes={tv:new Map(),yt:new Map(),fb:new Map()};
   const saytlar=tv.kanallar(), kanallar=yt.kanallar(), sehifeler=fb.kanallar();
   const sonra=new Map();
+  // Hesab sırası konfiqurasiyadakı kimidir. Son dövrədə soruşulmayan
+  // hesabın əvvəlki nəticəsi saxlanır. Naməlum cavab mətni jurnala getmir.
+  const netice=new Map(), tezeMenbe=new Map();
   const ehtiyat=yt.ehtiyat?.({env:{YOUTUBE_CLIENT_ID:env.YOUTUBE_CLIENT_ID,
     YOUTUBE_CLIENT_SECRET:env.YOUTUBE_CLIENT_SECRET,YOUTUBE_REFRESH_TOKEN:env.YOUTUBE_REFRESH_TOKEN},f});
   let ytHal="—";
@@ -32,6 +35,8 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
     // İlkin vaxt həm cari lentlə, həm də həmin redaksiyanın
     // saytındakı elanla tutuşdurulur. Pleyer fayl kimi ötürülmür.
     const lent=[...a,...rss];
+    for (const x of lent) if (x?.source && x.lang==="az" && x.category!=="dunya" &&
+        teze(x,now) && !Q.proqnoz(x) && Q.azHadise(x)===true) tezeMenbe.set(x.source,Date.parse(x.publishedAt));
     return {meqaleler:[...a,...yt.meqaleler(y,lent),...fb.meqaleler(b,lent)],
       fayllar:b.filter(fb.tesdiqli).map(x=>({...x}))};
   }
@@ -60,6 +65,11 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         if (dayandi || ac.signal.aborted) return;
         saxla(nov,items);
       } catch { status="xeta"; }
+      if (status!=="gozle") {
+        const kod=status==="xeta" && /^(kanal|lent|kart)_(\d{3}|vaxt|format|sebeke)$/.test(sebeb) ?
+          sebeb[0]+sebeb.split("_")[1] : status;
+        netice.set(m,kod);
+      }
       if (nov==="fb") {
         if (status!=="gozle") metaHal=status;
       } else if (status==="ok") say[nov]++;
@@ -98,12 +108,19 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       }));
       if (dayandi) return;
       if (ehtiyat && alinmadi.length && !ac.signal.aborted) {
-        const items=await ehtiyat(alinmadi,{now,signal:ac.signal,hal:k=>{ytHal=k;}});
+        for (const [ad,t] of tezeMenbe) if (!Q.tezePenceresinde(now-t)) tezeMenbe.delete(ad);
+        const items=await ehtiyat(alinmadi,{now,signal:ac.signal,teze:tezeMenbe,
+          hal:(k,m)=>{ytHal=k+(m?" #"+(kanallar.indexOf(m)+1):"");}});
         if (dayandi) return;
         if (!ac.signal.aborted) saxla("yt",items);
       }
       const sebebler=[...saytXeta,...Array.from(ytXeta,([s,n])=>s+" "+n)];
       log(`v2 fetch: yerli sayt ${say.tv}/${tvSay}, YouTube ${say.yt}/${isler.length-ytSay} (${kanallar.length}), YT API ${ytHal}, Facebook ${metaHal || "—"} (${sehifeler.length}), icazə ${say.icaze}, limit ${say.limit}, xəta ${say.xeta}, təzə sayt/yt/fb ${kes.tv.size}/${kes.yt.size}/${kes.fb.size}${sebebler.length?", "+sebebler.join(", "):""}`);
+      const sira=arr=>arr.map(m=>netice.get(m)||"-").join(",");
+      if (env.VIDEO_YERLI_AXIN==="1") {
+        log("v2 fetch: YT sıra "+sira(kanallar));
+        log("v2 fetch: TV sıra "+sira(saytlar)+" FB sıra "+sira(sehifeler));
+      }
     } finally { clearTimeout(timer); gedir=null; }
   }
   function dayan() { dayandi=true; gedir?.abort(); }

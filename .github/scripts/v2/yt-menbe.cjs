@@ -8,6 +8,7 @@ const HOST = "https://www.youtube.com";
 const ID = /^UC[\w-]{22}$/;
 const yol = /^(?:@|c\/|user\/)?[\w.-]{3,64}$/;
 const kes = new WeakMap();
+const yuklemeler = new WeakMap();
 let pozur;
 
 const rows = require("../../video-yerli-yt.json").kanallar.flatMap(r => {
@@ -33,7 +34,7 @@ async function oxuMetn(url, f, signal, max, hops = 0) {
       if (u.origin===HOST && !u.username && !u.password && /^\/(?:@[\w.-]+|channel\/UC[\w-]{22})(?:\/videos)?\/?$/.test(u.pathname))
         return oxuMetn(HOST+u.pathname,f,signal,max,hops+1);
     }
-    throw Error(r.status===429 ? "limit" : [401,403,451].includes(r.status) ? "icaze" :
+    throw Error(r.status===429 || r.headers?.get?.("retry-after") ? "limit" : [401,403,451].includes(r.status) ? "icaze" :
       /^[45]\d\d$/.test(r.status) ? String(r.status) : "xeta");
   }
   let s;
@@ -159,11 +160,18 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     const stop = signal ? AbortSignal.any([signal,limit]) : limit;
     const id = await idTap(m,f,now,stop);
     merhele="lent";
+    // 503 verən kanal növbəti planlı yoxlamada öz açıq yükləmələr
+    // lentinə keçir. İkinci paralel sorğu yoxdur, müəllif yenə yoxlanır.
+    if (!yuklemeler.has(f)) yuklemeler.set(f,new Set());
+    const kecid=yuklemeler.get(f), playlist=kecid.has(id);
     let list;
     try {
-      const {s} = await oxuMetn(HOST+"/feeds/videos.xml?channel_id="+id,f,stop,600000);
+      const q=playlist ? "playlist_id=UU"+id.slice(2) : "channel_id="+id;
+      const {s} = await oxuMetn(HOST+"/feeds/videos.xml?"+q,f,stop,600000);
       list = atom(s,m,id,now);
     } catch(e) {
+      if (playlist) { kecid.delete(id); throw e; }
+      if (e.message==="503") kecid.add(id);
       if (!m.tv || e.message!=="404") throw e;
       merhele="kart";
       list = kartlar(await oxuMetn(HOST+"/channel/"+id+"/videos",f,stop,3200000),m,id,now);
@@ -205,10 +213,18 @@ function meqaleler(items,rss=[]) {
 function ehtiyat({env,f=globalThis.fetch}) {
   let novbeti=0, access="", son=0;
   const sonOxu=new Map();
-  return async (failed,{now,signal,hal})=>{
+  return async (failed,{now,signal,hal,teze=new Set()})=>{
     if (signal.aborted || now<novbeti || !failed.length) return [];
-    const m=failed.filter(r=>rows.includes(r) && ID.test(r.kanal))
-      .sort((a,b)=>(sonOxu.get(a)||0)-(sonOxu.get(b)||0)||Number(!!b.tv)-Number(!!a.tv))[0];
+    // Kanalın özündən oxunmuş nömrə də keçərlidir. İstifadəçi adını
+    // playlistId kimi işlətmə, vaxtı keçmiş uyğunluğu təkrar qəbul etmə.
+    const nomre=r=>{
+      if (ID.test(r.kanal)) return r.kanal;
+      const k=kes.get(f)?.get(r);
+      return k && k.son>now ? k.id : "";
+    };
+    const aktiv=r=>teze.has(r.ad) && now-(sonOxu.get(r)||0)>=240000;
+    const m=failed.filter(r=>rows.includes(r) && ID.test(nomre(r)))
+      .sort((a,b)=>Number(aktiv(b))-Number(aktiv(a)) || (sonOxu.get(a)||0)-(sonOxu.get(b)||0)||Number(!!b.tv)-Number(!!a.tv))[0];
     if (!m) return [];
     novbeti=now+120000;
     sonOxu.set(m,now);
@@ -228,7 +244,7 @@ function ehtiyat({env,f=globalThis.fetch}) {
         }
         access=tok.access; son=now+45*60000;
       }
-      const id=m.kanal, playlistId="UU"+id.slice(2);
+      const id=nomre(m), playlistId="UU"+id.slice(2);
       const q=new URLSearchParams({part:"snippet,contentDetails,status",playlistId,maxResults:"5",
         fields:"items(snippet(playlistId,channelId,videoOwnerChannelId,title,description,resourceId/videoId),contentDetails(videoId,videoPublishedAt),status/privacyStatus)"});
       const r=await f("https://www.googleapis.com/youtube/v3/playlistItems?"+q,{
@@ -250,7 +266,7 @@ function ehtiyat({env,f=globalThis.fetch}) {
         const x=elan(m,c.videoId,s.title,String(s.description||""),Date.parse(c.videoPublishedAt),now);
         if (x) list.push(x);
       }
-      hal("ok");
+      hal("ok",m);
       return list;
     } catch { hal("xeta");novbeti=now+15*60000;return []; }
   };
