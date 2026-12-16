@@ -97,3 +97,51 @@ test("TV oxunuşu icazəni, kvotanı, xətanı və boş lenti ayırır",async()=
   });
   assert.deepEqual(hal,["icaze","xeta","icaze","limit","xeta","xeta","xeta","ok"]);
 });
+
+test("Oxu.az öz lentində videosuz başlıq yerli məqalədir, video faylı sayılmır",async()=>{
+  const u = "https://oxu.az/cemiyyet/bakida-uc-yoloturucude-neqliyyatin-hereketi-mehdudlasdirilacaq";
+  const bas = "Bakıda üç yolötürücüdə nəqliyyatın hərəkəti məhdudlaşdırılacaq";
+  const vaxt = "Tue, 15 Dec 2026 17:41:00 +0400";
+  const opts = {now:Date.parse("2026-12-15T17:41:30+04:00")};
+  assert.equal(kanal("Oxu.az").lent,"https://oxu.az/feed");
+  const meqale = item(u,vaxt,"<![CDATA["+bas+"]]>").replace("</item>",
+    '<enclosure url="https://images.oxu.az/2026/12/15/640.webp" type="image/jpeg"/><category>Cəmiyyət</category></item>');
+  const xs = await oxu("Oxu.az",rss(meqale+
+    item(u+"/x",vaxt,"Müsabiqəyə yekun vuruldu")+
+    item(u+"/hava",vaxt,"Bakıda hava proqnozu")+
+    item(u.replace("/cemiyyet/","/dunya/"),vaxt,bas)+
+    item(u.replace("oxu.az","oxu.az.example"),vaxt,bas)),opts);
+  assert.equal(xs.length,1);
+  assert.equal(xs[0].sourceUrl,u);
+  assert.equal(xs[0].source,"Oxu.az");
+  assert.equal(xs[0].title,bas);
+  assert.equal(xs[0].publishedAt,"2026-12-15T13:41:00.000Z");
+  assert.equal(xs[0].video,false);
+  assert.equal(xs[0].url,undefined);
+  assert.equal(saytTesdiqli({...xs[0],nov:"rss"}),false);
+  const yenilendi = item(u,"Tue, 15 Dec 2026 17:43:00 +0400",bas+" - VİDEO");
+  for (const s of [meqale+yenilendi,yenilendi+meqale]) {
+    const [x] = await oxu("Oxu.az",rss(s),{now:opts.now+120000});
+    assert.equal(x.video,true);
+    assert.equal(x.id,xs[0].id);
+    assert.equal(x.publishedAt,xs[0].publishedAt);
+    assert.deepEqual(await oxu("Oxu.az",rss(s),{now:opts.now+240000}),[]);
+  }
+});
+
+test("Rəsmi RSS ünvanları ayrıca oxunur, BakuPost video işarəsini keçiddə də verir",async()=>{
+  for (const [ad,lent,link] of [
+    ["AZƏRTAC","https://azertag.az/rss","https://azertag.az/xeber/merasim_video-4554789"],
+    ["Modern.az","https://modern.az/rss","https://modern.az/az/medeniyyet/860080/tesekkur-video/"],
+    ["Olke.az","https://olke.az/rss","https://olke.az/siyaset/491703/merasim-video/"],
+    ["Bakupost","https://www.bakupost.az/rss","https://www.bakupost.az/bakida-yeni-yol-video"]
+  ]) {
+    const r = tv.kanallar().find(k=>k.lent===lent);
+    assert.equal(r.ad,ad);
+    const s = item(link,undefined,ad==="Bakupost" ? "Bakıda yeni yol açılıb" : "Bakıda tədbir keçirildi - VİDEO");
+    const xs = await tv.oxu(r,{now,f:async()=>new Response(rss(s))});
+    assert.equal(xs[0].sourceUrl,link);
+    assert.equal(xs[0].video,true);
+    assert.equal(xs[0].url,undefined);
+  }
+});
