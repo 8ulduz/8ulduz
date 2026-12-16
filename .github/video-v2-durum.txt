@@ -1,4 +1,3 @@
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 272 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +37,4 @@ v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq:
 v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 34 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, instagram son 60 dəq 4/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
 v2 az: 1 namizəd (keçdi 1): 2133146114245488877 180dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
