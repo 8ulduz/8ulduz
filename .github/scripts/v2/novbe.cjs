@@ -65,6 +65,15 @@ function qaralamaImza(g, env) {
     "tesdiq-tiktok-v2",g.id,g.iz,g.rezT,g.t,g.until,g.q.imza
   ])).digest("hex");
 }
+// Vaxtı çatmayan hesab uğursuz cəhd deyil. Yalnız həmin hesab üçün
+// cəhdlərarası fasiləni növbənin açıldığı vaxta qədər qısalt.
+function metaVaxti(state, saxla, now, sonra) {
+  for (const n of saxla) if (n==="instagram" || n==="facebook") {
+    const t = R.hesab(state,n,now).novbeti;
+    if (t>now) sonra = Math.min(sonra,t);
+  }
+  return sonra;
+}
 // İlk göndərişin qəbzlərini saxla. Yalnız dərcə çatmayan şəbəkələr və
 // publish_id ilə yoxlanılan qaralama eyni şifrəli montajla davam edir.
 function sahibPaket(state, env, dir, file, x, now, nets, ayrilmis) {
@@ -78,7 +87,7 @@ function sahibPaket(state, env, dir, file, x, now, nets, ayrilmis) {
   if (varOlan) return { ...r, gozleyir:true };
   try {
     const paketim = paket(state,env,dir,file,x,0,now,true,true);
-    Object.assign(paketim, g, { tekrar:r.tekrar, sonra:now+60000 });
+    Object.assign(paketim, g, { tekrar:r.tekrar, sonra:metaVaxti(state,saxla,now,now+60000) });
     if (r.tekrar.includes("tiktok")) paketim.until = now + QARALAMA_MS;
     paketim.icaze = sahibImza(paketim,env);
     r.gozleyir = true;
@@ -170,6 +179,13 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       if (g.until - now > 60000 && !R.kinoYeri(plan,now)) continue;
     }
     if (netice || fasilə || now < g.sonra || (sahibGozleyir && !g.sahib)) continue;
+    // Hazır şəxsi videonu hər dəqiqə diskdən açıb yenidən yoxlama.
+    // Yeri açılan hesab ilk dövrədə imzalı növbədən eyni montajı alır.
+    if (g.sahib && g.tekrar.some(n=>n==="facebook" || n==="instagram")) {
+      const p = state.posted.findLast(p=>p.id===g.id && p.t===g.rezT);
+      const qalan = g.tekrar.filter(n=>!p?.nets.includes(n));
+      if (p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] || R.hesab(state,n,now).yer)) continue;
+    }
     const file = path.join(dir, g.iz + ".mp4");
     try {
       const data = V.unseal(fs.readFileSync(enc, "utf8"), env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
@@ -252,6 +268,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             g.icaze = sahibImza(g,env);
             g.sonra = now + (g.tekrar.length === 1 && g.tekrar[0] === "tiktok" ?
               60000 : Math.min(300000, 60000 * 2 ** g.cehd));
+            g.sonra = metaVaxti(state,r.saxla,now,g.sonra);
             if (!g.tekrar.length) await yekun(x,nets);
             return;
           }

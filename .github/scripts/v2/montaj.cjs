@@ -152,6 +152,10 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     if (k === ehtiyat && !pay.tesdiqYer) continue;
     if (k === "kino" && job.msg.hazir && (blok || !R.kinoYeri(pay,now) || Q.kinoYeri(state,now))) continue;
     const { hazir, sebeb, emn, red } = job.msg;
+    if (hazir && xeberler.includes(k) && Q.azSayilir(hazir.sec)) {
+      if (Q.montajQal(now-job.ilk) <= 0) { isler.delete(k); continue; }
+      if (R.xeberGozlesin(pay,now,job.ilk)) continue;
+    }
     // Montaj gedərkən yer dolubsa eyni faylı yenidən hazırlama.
     if (hazir && k === "sahib" && !pay.sahib.length) continue;
     if (hazir && !Q.avtomatik(hazir.sec) && !teklif && !T.gozleyen(state,now,hazir.sec)) continue;
