@@ -6,8 +6,8 @@
 // kino-ussr.ru kataloqundan), archive.org (birbaşa mp4). Ölçü: iş 47641999418 (Actions-dan ilk 30 s yükləndi). Fayl yalnız açıq gəlir —
 // DRM, giriş, CAPTCHA yoxdur, imza/token hesablanmır; YouTube və Instagram pleyeri yoxdur. Siyahı: video-kino.json menbeler (film → fayllar).
 // Hər klip:
-//   - film bütövdür, səhnəni özümüz seçirik: filmin içindən PENCERE_S (200 s) pəncərə yüklənir (titrlər atlanır), Whisper danışığı yazır,
-//     Gemini ondan bir bütöv səhnə seçir (sahneSec: dialoq/mahnı əvvəlindən sonuna), səhnə danışıq sərhədində kəsilir (sahneKes);
+//   - film bütövdür, səhnəni özümüz seçirik: filmin içindən PENCERE_S (200 s) pəncərə yüklənir (titrlər atlanır), səsin dili ölçülür,
+//     səhnə danışıq fasilələrinə görə seçilir (fasileSec), sonra kəsilən səhnənin dili və kadrları yoxlanır;
 //     hər pəncərə bir dəfə (state.kp) — eyni səhnə təkrar gəlmir;
 //   - filmi tanınır: kataloq (video-kino.json filmler — Wikidata-dan) və ya Wikidata (bir dəfə, state.kk-da saxlanır). Rejissoru
 //     bilinməyən film getmir: istinad «Film: "…" (il), rejissor …» səhv ola bilməz;
@@ -295,7 +295,9 @@ function avtomatikSira(pool, kat, state, o, now) {
 const DIL_AZ_P = 0.7, DIL_MIN_SOZ = 20;
 function dilHokmu(y) {
   const d = String(y?.dil || ""), p = Number(y?.dil_p) || 0;
-  if (!y?.audio || !d || !(Number(y?.soz) >= DIL_MIN_SOZ)) return {};
+  // Dil ayrıca ölçüləndə söz sayı yoxdur. VAD ilə ən azı 8 saniyə nitq tələb et.
+  const nitq = y?.yalniz_dil === true ? Number.isFinite(y.nitq_s) && y.nitq_s >= 8 : Number(y?.soz) >= DIL_MIN_SOZ;
+  if (!y?.audio || !d || !nitq) return {};
   if (d === "az") return p >= DIL_AZ_P ? { dil: "az", p } : {};
   return { dil: d, p, yad: `${d === "ru" ? "rusca" : d} (${p})` };
 }
@@ -340,6 +342,31 @@ function sonKesik(seg, dur) {
 // YouTube «60 saniyədən uzundur» dedi). Hazır videoda klipdən əlavə başlanğıc (LEAD_S) və sonluq (OUTRO_S + 0,3) var: klip ən çox
 // KINO_SHORTS_S − əlavə. Uzun səhnə sondan təbii sərhəddə kəsilir: danışıq hissəsinin sonu (cümlə sonu öndədir) və ondan sonra fasilə.
 const KINO_SHORTS_S = 59, MONTAJ_ELAVE_S = 3.6, KINO_KLIP_MAX_S = Math.round((KINO_SHORTS_S - MONTAJ_ELAVE_S) * 10) / 10;
+// Azərbaycan nitqindən yalnız vaxtlar alınır. Süni 15 saniyəlik
+// pəncərə sərhədi və ya ölçünün sonu danışıq fasiləsi sayılmır.
+function fasileSec(y, dur, basdan = false) {
+  const son = Math.min(dur, y.olculen_s);
+  const aralar = y.nitq_vaxtlari;
+  const yox = {yox:"kəsim üçün təbii danışıq fasiləsi tapılmadı"};
+  if (!Number.isFinite(son) || !Array.isArray(aralar) || !aralar.length) return yox;
+  const baslar = [0];
+  let sec = null;
+  for (const [i,ara] of aralar.entries()) {
+    if (!Array.isArray(ara)) return yox;
+    const [b,s] = ara, sonra = aralar[i+1]?.[0] ?? son;
+    if (![b,s,sonra].every(Number.isFinite) || b<0 || s<=b || s>son+.01 || sonra<s-.01) return yox;
+    if (sonra-s < 0.6) continue;
+    const bitir = s + Math.min(0.4,(sonra-s)/2);
+    for (const start of baslar) {
+      const uzun = bitir-start;
+      if (uzun < MIN_S || uzun > KINO_KLIP_MAX_S || (sec && uzun <= sec.s-sec.b)) continue;
+      const nitq = aralar.slice(0,i+1).reduce((t,[a,z])=>t+Math.max(0,z-Math.max(a,start)),0);
+      if (nitq>=8) sec = {b:start, s:bitir, sebeb:"danışıq fasiləsi"};
+    }
+    if (!basdan) baslar.push(sonra-Math.min(0.4,(sonra-s)/2));
+  }
+  return sec || yox;
+}
 function shortsKesim(seg, dur, { max = KINO_KLIP_MAX_S, min = MIN_S, fasile = 0.3 } = {}) {
   if (!(dur > max)) return null;
   const nam = [];
@@ -465,7 +492,7 @@ Filmdə səhnələşdirilmiş olsa da eyni qayda (iş 47692200397, «Qaraca qız
 function promptOf(c, film, seg, n) {
   return PROMPT.replace("{ad}", () => film.ad).replace("{il}", String(film.il)).replace("{rejissor}", () => (film.rejissor || []).join(", "))
     .replace("{metn}", () => c.metn.slice(0, 600) || "(yoxdur)").replace("{kadr_qayda}", () => (n ? KADR_QAYDA.replace("{n}", String(n)) : ""))
-    .replace("{hisseler}", () => (seg.length ? seg.map((h, i) => `${i + 1}. [${h.b.toFixed(1)}–${h.s.toFixed(1)}] ${h.m}`).join("\n") : "(danışıq yoxdur)"))
+    .replace("{hisseler}", () => (seg.length ? seg.map((h, i) => `${i + 1}. [${h.b.toFixed(1)}–${h.s.toFixed(1)}] ${h.m}`).join("\n") : "(danışıq mətnə çevrilməyib, sözləri təxmin etmə)"))
     .replace("{kadr_json}", () => (n ? `, ${VQ.KADR_JSON}` : ""));
 }
 const kadrParts = (prompt, jpg) => [{ text: prompt }, ...jpg.flatMap((b, i) => [{ text: `Kadr ${i + 1}:` }, { inline_data: { mime_type: "image/jpeg", data: Buffer.from(b).toString("base64") } }])];
@@ -846,7 +873,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
       if (yErr) { sil(); log(`kino: «${film.ad}» ${nu} — pəncərə ${p0.i + 1}/${p0.n} yüklənmədi: ${yErr}`); continue; }
       const q0 = (deps.olc || olc)(parca);
       if (!q0 || q0.dur < MIN_S) { sil(); isle(c, p0.i); at(`pəncərə ${p0.i + 1}/${p0.n} qısadır`); continue filmler; }
-      const y0 = (deps.yaz || VY.yaz)(parca, { env: { ...env, YAZI_SANIYE: String(Math.ceil(q0.dur) + 1) }, log });
+      const y0 = (deps.yaz || VY.yaz)(parca, { env: { ...env, YAZI_YALNIZ_DIL:"1", YAZI_SANIYE: String(Math.ceil(q0.dur) + 1) }, log });
       if (!y0 && env.VIDEO_YAZI !== "0") { sil(); log(`kino: danışığın yazısı alınmadı — səhnə seçilə bilmir, növbəti dövrədə («${film.ad}»)`); continue filmler; }
       // Azərbaycan dili təsdiqlənmirsə növbəti nüsxəyə keç.
       const dh = dilHokmu(y0);
@@ -871,7 +898,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
     if (sorulan >= GEMINI_CEHD) { sil(); log(`kino: bu dövrənin Gemini payı (${GEMINI_CEHD}) bitdi`); break; }
     if (!zorla && kg.n + KLIP_GEMINI > o.gunGemini) { sil(); log(`kino: bu günün Gemini payı (${o.gunGemini}; ${kg.n} sorğu) yeni səhnəyə çatmır — sabah`); break; }
     sorulan++;
-    let sc = await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
+    let sc = y.yalniz_dil ? fasileSec(y,pp.dur) : await (deps.sahneSec || sahneSec)(film, hep, pn.bas, pp.dur, { env, fetch: f, log });
     if (sc.gec) { sil(); kg.gec = true; log(`kino: səhnə indi seçilmir (${sc.gec}) — növbəti dövrədə`); return null; }
     if (sc.yox) { sil(); isle(c, pn.i); at(`pəncərə ${pn.i + 1}/${pn.n} (${Math.floor(pn.bas / 60)}-cü dəq): ${sc.yox}`); continue; }
     const kErr = (deps.sahneKes || sahneKes)(parca, sc.b, sc.s, yer);
@@ -881,7 +908,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
     if (!p || p.dur < MIN_S || p.dur > MAX_S) { sil(); isle(c, pn.i); at(`səhnə ${Math.round(p?.dur || 0)} s (${MIN_S}–${MAX_S} s olmalıdır)`); continue; }
     if (p.dur < USTUN_MIN || p.dur > USTUN_MAX) log(`kino: səhnə ${Math.round(p.dur)} s — üstün aralıq ${USTUN_MIN}–${USTUN_MAX} s deyil, amma bütövdür`);
     // Səhnənin hissələri: seçilən aralıq, vaxt səhnənin başından.
-    let seg = hep.slice(sc.bas - 1, sc.son).map(h => ({ b: Math.max(0, h.b - sc.b), s: Math.min(p.dur, h.s - sc.b), m: h.m })).filter(h => h.s > h.b);
+    let seg = y.yalniz_dil ? [] : hep.slice(sc.bas - 1, sc.son).map(h => ({ b: Math.max(0, h.b - sc.b), s: Math.min(p.dur, h.s - sc.b), m: h.m })).filter(h => h.s > h.b);
     // YouTube Shorts: uzun səhnə sondan təbii sərhəddə kəsilir (shortsKesim).
     let shortsKesildi = null;
     if (env.KINO_SHORTS !== "0" && p.dur > KINO_KLIP_MAX_S) {
@@ -899,7 +926,7 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
       sc = { ...sc, s: sc.b + p.dur };
     }
     // Film birdən çox dildə ola bilər. Yekun kəsiyin öz səsini də yoxla.
-    const sonYazi = (deps.yaz || VY.yaz)(yer, { env: { ...env, YAZI_SANIYE: String(Math.ceil(p.dur) + 1) }, log });
+    const sonYazi = (deps.yaz || VY.yaz)(yer, { env: { ...env, YAZI_YALNIZ_DIL:"1", YAZI_SANIYE: String(Math.ceil(p.dur) + 1) }, log });
     if (dilHokmu(sonYazi).dil !== "az") {
       sil();
       if (sonYazi) isle(c, pn.i);
@@ -948,4 +975,4 @@ function yazGeden(state, x, t) {
 
 module.exports = { shortsKesim, KINO_SHORTS_S, KINO_KLIP_MAX_S, gedib, GEMINI_GUN, TEKRAR_MIN, KLIP_GEMINI, geminiSay, FAYL, SEBEKE, MIN_S, MAX_S, USTUN_MIN, USTUN_MAX, FILM_GUN, options, due, normal, siyahi, filmAcar, kataloqdan, qadaganmi, wikidata, filmBil,
   kredit, SAYT, sablonPozur, yaziSehvi, basliqFeil, basliqSetir, qohum, pencereAt, kadrYoxla, KADR_YOXLA, DEYISME, deyismeHokmu, basliqCumleden, hlsSec, PENCERE_S, BAS_ATLA, SON_ATLA, pencereSec, namizedler, uzunluq, parcaYukle, sahneKes, hisseler, sonKesik,
-  sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_AZ_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };
+  fasileSec, sahneSerhed, sahneGenislet, sahneSec, nusxeAcar, nusxeler, dilHokmu, DIL_AZ_P, DIL_MIN_SOZ, qutuOf, promptOf, metnQaydasi, metnYaz, hazirla, yazGeden };

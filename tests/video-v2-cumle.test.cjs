@@ -5,6 +5,20 @@ const menbe="Açılış bugün yapıldı. Toplam 24 proje için anlaşma imzalan
 const nitq="The talks lasted 3 days.";
 const q={basliq:"",duzelt:true,menbe,nitq,tercume:false,vaxtlar:""};
 const duzelis="Tərəflər 24 layihə üzrə razılaşma imzaladı";
+test("Qısa mənbə başlığı, sual və rəqəm həm ilkin, həm də düzəliş yolunda qorunur",async()=>{
+  const az="Tunel nə vaxt istifadəyə veriləcək?", y=Y.basliqOxu({uygun:true,olduguKimi:true});
+  assert.equal(Y.basliqSec("Tunel istifadəyə verildi",y,"🔥 "+az+"\nDigər məlumatlar",""),az);
+  assert.equal(Y.basliqSec(az,Y.basliqOxu({uygun:true}),"When will the tunnel open?",""),az);
+  assert.equal(Y.basliqSec("Tunel istifadəyə verildi",y,"When will the tunnel open?",""),"");
+  assert.equal(Y.basliqSec("Tunel 2027-ci ildə açılacaq",y,"The tunnel will open soon",""),"");
+  assert.equal(Y.basliqSec("O, necə hərəkət etdi?",y,"How did he drive on ice?",""),"");
+  const menbe="Why did the train stop?", duzelis="Qatar niyə dayandı?";
+  const j=await Y.sorgu(Y.YOXLA+JSON.stringify({...q,menbe,nitq:""}),[],{gemini:async parts=>{
+    assert.equal(JSON.parse(parts.at(-1).text.split("\n").at(-1)).sual,true);
+    return JSON.stringify({uygun:true,duzelis,sira:1,altyazi:[]});
+  }});
+  assert.equal(Y.basliqSec("",Y.basliqOxu(j),menbe,""),duzelis);
+});
 async function sec(cavab,m=q) {
   const j=await Y.sorgu(Y.YOXLA+JSON.stringify(m),[],{gemini:async parts=>{
     const text=parts.at(-1).text;

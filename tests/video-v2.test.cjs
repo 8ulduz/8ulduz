@@ -184,6 +184,32 @@ function boruOrtaq(dir, ust = {}) {
   return { state, log, posts, onizle, bildir, sorguN, hesabat: hesabatP, mp4 };
 }
 
+test("Sahibin göndərdiyi xarici sualın mənası saxlanır, az/tr danışığı başlığa və altyazıya getmir",async()=>{
+  const src="How did she ride on water 🔥🔥🔥🔥", cavab="O, suyun üstündə necə sürdü?";
+  const sehv="Suda hərəkət edən şəxsin görüntüləri sosial şəbəkələrdə maraqla qarşılanıb.";
+  assert.equal(Y.menaliBasliq(sehv),false);
+  assert.deepEqual(MD.anlar(75,"basliq").slice(0,2),["2.00","4.00"]);
+  assert.equal(M.sahibAday({id:"12345",u:xeber().url,c:sehv,src}).text,src);
+  for (const dil of ["az","tr","az-Latn-AZ","tr-TR"]) {
+    const suallar=[];
+    const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},namized:[xeber({sahib:true,nov:"sahib",text:src,title:sehv})],
+      hokm:{red:"",basliq:sehv,ortuk:[],tesvir:sehv},
+      yaz:()=>({audio:true,dil,soz:12,metn:"köhnə nitq",hisseler:[{b:0,s:2,m:"köhnə nitq"}]}),
+      yoxla:m=>{suallar.push(m);return m.duzelt ? {uygun:false,duzelis:cavab,esas:"How did she ride on water"} : {uygun:true};}});
+    await a.hesabat;
+    assert.equal(suallar.length,2,a.log.join("\n"));
+    for(const m of suallar) {
+      assert.equal(m.menbe,src);
+      assert.equal(m.sual,true);
+      assert.equal(m.nitq,"");
+      assert.equal(m.vaxtlar,"");
+      assert.equal(m.tercume,false);
+    }
+    assert.equal(a.posts.length,1,a.log.join("\n"));
+    assert.equal(a.state.posted[0].title,cavab);
+  }
+});
+
 test("boru quru rejimdə paylaşmır və sahibə mesaj göndərmir", async () => {
   const dir = tmp();
   const r = await boruOrtaq(dir);
@@ -287,12 +313,14 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
   assert.equal(var_.h.post.includes("quru"), true);
   assert.ok(var_.log.some(s => /altyazı/.test(s)));
   assert.ok(var_.subs);
+  assert.equal(var_.metn.nitq,"Road collapsed");
   for (const dil of ["az","tr","az-Latn-AZ","TR_tr","tur"]) {
     const yerli = await qur([{b:0,s:1,m:"Əlavə yazı"}],dil);
     assert.ok(yerli.h.quru,dil);
     assert.equal(yerli.subs,"");
     assert.equal(yerli.metn.tercume,false);
-    assert.equal(yerli.metn.nitq,"Road collapsed");
+    assert.equal(yerli.metn.nitq,"");
+    assert.equal(yerli.metn.vaxtlar,"");
   }
   const A = require("../.github/scripts/v2/altyazi.cjs");
   assert.equal(A.lazim({audio:false,dil:"ru",soz:10}),false);

@@ -4,6 +4,25 @@ const fs = require("node:fs"), path = require("node:path"), os = require("node:o
 const D = require("../.github/scripts/v2/kino-dil.cjs");
 const az = { audio:true, dil:"az", dil_p:0.7, soz:20 };
 const zeif = { ...az, dil_p:0.69 };
+test("Arxiv və tam filmdə kəsim yalnız ölçülmüş fasiləyə düşür", () => {
+  const K = require("../.github/scripts/video-kino.cjs");
+  const y = {olculen_s:60,nitq_vaxtlari:[[0,14],[14,28],[28,42],[42,55],[55,60]]};
+  assert.ok(K.fasileSec(y,150,true).yox);
+  const v = {...y,nitq_vaxtlari:[[0,13],[13,26],[28,40],[40,51],[52,60]]};
+  assert.equal(K.fasileSec(v,150,true).s,51.4);
+  const tam = K.fasileSec({...y,olculen_s:100,nitq_vaxtlari:[[0,12],[13,25],[25,40],[40,54],[54,66],[68,81],[81,95]]},100);
+  assert.ok(tam.b>=12 && tam.b<13 && tam.s>66 && tam.s<68 && tam.s-tam.b<=K.KINO_KLIP_MAX_S);
+});
+test("kino səsi mətnə çevrilmədən nitqin müddəti və dili təsdiqlənir", () => {
+  const ses = { ...az, yalniz_dil:true, nitq_s:8, soz:0, metn:"", hisseler:[] };
+  const {r,isler} = yoxla([{...ses,dil_p:0.55},ses]);
+  assert.equal(r.ok,true);
+  assert.equal(isler.length,2);
+  assert.ok(isler.every(i=>i.env.YAZI_YALNIZ_DIL==="1"));
+  assert.equal(yoxla([{...ses,dil:"tr"}]).r.ok,false);
+  assert.equal(yoxla([{...ses,nitq_s:7.9}]).r.ok,false);
+  assert.equal(yoxla([{...ses,nitq_s:0}]).r.kod,"nitq_yox");
+});
 function yoxla(cavablar, opts = {}) {
   const env = Object.freeze({ YAZI_MODEL:"small", KINO_DINLE_QOVLUQ:os.tmpdir(), ...opts.env });
   const isler = [];

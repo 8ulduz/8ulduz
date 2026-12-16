@@ -34,15 +34,17 @@ function qur(log = () => {}, run = spawnSync) {
 // modeli ilə (large-v3-turbo, geri dinləmənin keşi VIDEO_DINLE_QOVLUQ — yeni yükləmə yoxdur) bir də alınır və qərar onunla verilir.
 // Keş yoxdursa ikinci rəy yoxdur. Söndürmək: YAZI_IKINCI=0.
 const IKINCI_REY = { model: "large-v3-turbo", dil_p: 0.7, soz: 4 };
+const ikinciNitq = y => y?.yalniz_dil === true ? y.nitq_s >= 1.6 : (y?.soz || 0) >= IKINCI_REY.soz;
 const ikinciLazim = (y, env = process.env) => env.YAZI_IKINCI !== "0" && Boolean(y?.audio) && ["az", "tr"].includes(y?.dil) && (y.dil_p || 0) < IKINCI_REY.dil_p
-  && (y.soz || 0) >= IKINCI_REY.soz && Boolean(env.VIDEO_DINLE_QOVLUQ) && fs.existsSync(env.VIDEO_DINLE_QOVLUQ);
+  && ikinciNitq(y) && Boolean(env.VIDEO_DINLE_QOVLUQ) && fs.existsSync(env.VIDEO_DINLE_QOVLUQ);
 // Faylın yazısı: { audio, db, dil, dil_p, nitq_s, soz, metn, hisseler } və ya null (söndürülüb, qurulmadı, alınmadı).
 function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) {
   if (env.VIDEO_YAZI === "0") return null;
   if (!qur(log, run)) return null;
   const y = yazBir(file, { env, log, run });
   if (!ikinciLazim(y, env)) return y;
-  const ik = yazBir(file, { env: { ...env, YAZI_MODEL: IKINCI_REY.model, YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ }, log, run });
+  const ik = yazBir(file, { env: { ...env, YAZI_MODEL: IKINCI_REY.model, YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ,
+    YAZI_YALNIZ_DIL:"1" }, log, run });
   if (!ik?.audio || !ik.dil) { log(`video: danışığın yazısı — ikinci rəy alınmadı, birinci ilə (${y.dil} ${y.dil_p})`); return y; }
   log(`video: danışığın yazısı — ${y.dil} ${y.dil_p} əmin deyil, ikinci rəy ${IKINCI_REY.model}: ${ik.dil} ${ik.dil_p}, ${ik.soz} söz`);
   return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p } };
@@ -54,7 +56,7 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
 const YAZI_KES = { say: 400, saat: 48 };
 const yaziKes = new Map();
 function yaziAcar(file, env) {
-  try { return `${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
+  try { return `v2|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
 }
 function kesOxu(fayl) { try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return j && typeof j === "object" ? j : {}; } catch { return {}; } }
 function kesTap(fayl, acar) {
@@ -70,16 +72,20 @@ function kesYaz(fayl, acar, j, t = Date.now()) {
   const qalan = Object.entries(k).filter(([, e]) => e && now - Number(e.t) < YAZI_KES.saat * 3600e3).sort((a, b) => b[1].t - a[1].t).slice(0, YAZI_KES.say);
   try { fs.mkdirSync(path.dirname(fayl), { recursive: true }); fs.writeFileSync(fayl, JSON.stringify(Object.fromEntries(qalan))); } catch {}
 }
+function yazisiz(y) {
+  return y && (y.yalniz_dil || tercumesiz(y.dil)) ? { ...y, metn:"", hisseler:[] } : y;
+}
 function yazBir(file, { env, log, run }) {
   const t0 = Date.now();
   const kesF = env.YAZI_KES_FAYL || "", acar = kesF ? yaziAcar(file, { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 180) }) : "";
-  const kesde = acar ? kesTap(kesF, acar) : null;
+  const kesde = acar ? yazisiz(kesTap(kesF, acar)) : null;
   if (kesde) { log(`video: danışığın yazısı — keşdən (eyni fayl, ${kesde.audio ? `dil ${kesde.dil || "?"}, ${kesde.soz ?? 0} söz` : "səs yoxdur"}; ${Math.round((Date.now() - t0) / 100) / 10} s)`); return kesde; }
   const r = run("python3", [PY, file], { encoding: "utf8", maxBuffer: 16 << 20, timeout: 300000, env: { ...env, YAZI_SANIYE: String(env.YAZI_SANIYE || 180) } });
   let j = null;
   try { j = JSON.parse(String(r.stdout || "").trim().split("\n").filter(Boolean).pop()); } catch {}
   if (!j || j.xeta) { log(`video: danışığın yazısı alınmadı — ${String(j?.xeta || r.stderr || r.error?.message || "cavab yoxdur").trim().slice(-160)}`); return null; }
   log(`video: danışığın yazısı — ${j.audio ? `dil ${j.dil || "?"} ${j.dil_p ?? ""}, nitq ${j.nitq_s ?? 0} s, ${j.soz ?? 0} söz${j.atilan ? `, ${j.atilan} hissə atıldı` : ""}` : "səs yoxdur"} (${Math.round((Date.now() - t0) / 100) / 10} s)`);
+  j = yazisiz(j);
   if (acar) kesYaz(kesF, acar, j);
   return j;
 }
@@ -309,7 +315,7 @@ function kenarKes(soz, g) {
 }
 // → segs => [{ metn, s } | null] (sıra ilə; s — bütün çağırışın müddəti) və ya null (söndürülüb, fayl yoxdur).
 function dinleOf(file, { env = process.env, log = () => {}, run = spawnSync, dil = "" } = {}) {
-  if (!file || env.TERCUME_DINLE === "0" || env.VIDEO_YAZI === "0") return null;
+  if (!file || tercumesiz(dil) || env.TERCUME_DINLE === "0" || env.VIDEO_YAZI === "0") return null;
   return segs => {
     if (!segs.length || !qur(log, run)) return segs.map(() => null);
     const qov = env.VIDEO_DINLE_QOVLUQ && fs.existsSync(env.VIDEO_DINLE_QOVLUQ) ? { YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ } : {};
@@ -469,5 +475,5 @@ const DIKTORSUZ = { ehate: 0.75 };
 const diktorsuzEk = mn => (Array.isArray(mn?.diktorsuz) && mn.diktorsuz.length ? { diktorsuz: mn.diktorsuz.map(x => ({ b: x.b, s: x.s })), diktorsuz_pay: Number(mn.diktorsuz_pay) || 0 } : {});
 
 module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
-  IKINCI_REY, ikinciLazim, TERCUME, tercumesiz, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
+  IKINCI_REY, ikinciNitq, ikinciLazim, yazisiz, TERCUME, tercumesiz, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
   adLugeti, adYoxla, tercumeMena, DIKTORSUZ, diktorsuzEk, kontekstYad, TERROR, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

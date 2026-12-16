@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Videodakı danışığın yazısı (transkript) — mətn videonun özündən gəlsin (koordinator, 2026-11-29; sahib: «səsini kəsib tərcüməsini
-Az dilində verə bilərikmi»). Sahibin seçdiyi hesabların və X videolarının dəyəri danışıqdadır, paylaşımın izahında yox: izah çox vaxt
-bir-iki sözdür. faster-whisper (pulsuz, GitHub Actions-da) ilk N saniyəni yazır; azərbaycanca mətn bu yazının faktlarından qurulur.
+"""Əvvəlcə səsdən dili tanı. Azərbaycan və türk nitqini yazıya çevirmə.
+Yalnız başqa dildəki nitqi tərcümə üçün öz vaxtları ilə yaz.
 
 İşlədilmə: python3 video_yazi.py <fayl> [<fayl> …]   → hər fayla bir JSON sətri (stdout):
   {"fayl", "audio", "db", "dil", "dil_p", "nitq_s", "soz", "metn", "hisseler": [{"b", "s", "m"}], "xeta"?}
@@ -49,6 +48,84 @@ def temiz(hisseler, uzun=None):
     return out
 
 
+def yerlidir(dil):
+    return re.split("[-_]", (dil or "").strip().lower())[0] in ("az", "aze", "tr", "tur")
+
+
+def nitq_aralari(audio):
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    return get_speech_timestamps(audio, VadOptions(min_speech_duration_ms=250, min_silence_duration_ms=1000,
+                                                   max_speech_duration_s=15, speech_pad_ms=100))
+
+
+def dil_olc(audio, model, yalniz_dil=False):
+    """Dil tanıma söz yaratmır. Qarışıq videoda xarici hissələr ayrıca işlənir."""
+    hisseler = []
+    aralar = nitq_aralari(audio)
+    # Uzun film parçasında dili müxtəlif yerlərdən ölç. Seçilən səhnə
+    # sonradan yenidən tam yoxlanır. Fasilələr həmişə bütün parçadandır.
+    yoxla = aralar
+    if yalniz_dil and len(aralar) > 6:
+        yoxla = [max(aralar[i*len(aralar)//6:(i+1)*len(aralar)//6], key=lambda a: a["end"]-a["start"]) for i in range(6)]
+    for h in yoxla:
+        b, s = h["start"], h["end"]
+        dil, p, ehtimal = model.detect_language(audio=audio[b:s])
+        ehtimal = dict(ehtimal or [])
+        az, tr = ehtimal.get("az", 0), ehtimal.get("tr", 0)
+        # Modelin az və tr arasında bölünən səsi zəif xarici cavabdan qoru.
+        if not yerlidir(dil) and az + tr > p:
+            dil, p = ("az", az) if az >= tr else ("tr", tr)
+        if dil:
+            hisseler.append((b, s, dil, p, az, tr))
+    # Qısa küyün dil ehtimalı zəif olur. Məsələn, 55 saniyə yerli nitqin
+    # əvvəlində 0,97 saniyəlik "ko 0,36" bütöv klipi xarici etməməlidir.
+    yerli = any(yerlidir(h[2]) for h in hisseler)
+    xarici = [h for h in hisseler if not yerlidir(h[2]) and
+              (h[3] >= .7 or ((h[1] - h[0]) >= 2 * 16000 and (not yerli or h[3] >= .5)))]
+    secim = hisseler if yalniz_dil or not xarici else xarici
+    cavab = {"yalniz_dil": True, "nitq_s": 0, "soz": 0, "metn": "", "hisseler": []}
+    if not secim:
+        return cavab, []
+    muddet = {}
+    for b, s, dil, *_ in secim:
+        muddet[dil] = muddet.get(dil, 0) + s - b
+    dil = max(muddet, key=muddet.get)
+    cem = sum(muddet.values())
+    def orta(i):
+        return round(sum((h[1] - h[0]) * h[i] for h in secim if i != 3 or h[2] == dil) / cem, 3)
+    cavab.update(dil=dil, dil_p=orta(3), az_p=orta(4), tr_p=orta(5), nitq_s=round(cem / 16000, 1))
+    if yalniz_dil:
+        cavab["nitq_vaxtlari"] = [[round(h["start"]/16000, 2), round(h["end"]/16000, 2)] for h in aralar]
+        cavab["olculen_s"] = len(audio)/16000
+    if yalniz_dil or not xarici:
+        return cavab, []
+    return cavab, xarici
+
+
+def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=False):
+    olcu, xarici = dil_olc(audio, model, yalniz_dil)
+    xam, soz = [], []
+    for b, s, dil, *_ in xarici:
+        segs, _ = model.transcribe(audio[b:s], language=dil, beam_size=beam_size, word_timestamps=word_timestamps,
+                                   vad_filter=False, condition_on_previous_text=False)
+        # Hər hissənin vaxtını orijinal videonun vaxtına qaytar.
+        def vaxt(t):
+            return min(s / 16000, b / 16000 + t)
+        for sg in segs:
+            if vaxt(sg.start) >= vaxt(sg.end):
+                continue
+            xam.append({"b": vaxt(sg.start), "s": vaxt(sg.end), "m": sg.text,
+                        "sessiz": sg.no_speech_prob, "logp": sg.avg_logprob, "sixilma": sg.compression_ratio})
+            if word_timestamps:
+                soz.extend((vaxt(w.start), vaxt(w.end), w.word.strip()) for w in sg.words or [] if vaxt(w.start) < vaxt(w.end))
+    if xarici:
+        his = temiz(xam)
+        olcu.update(yalniz_dil=False, nitq_s=round(sum(h["s"] - h["b"] for h in his), 1),
+                    soz=sum(len(h["m"].split()) for h in his), metn=" ".join(h["m"] for h in his),
+                    hisseler=his, atilan=len(xam) - len(his))
+    return olcu, xam, soz
+
+
 def olc(fayl, model, saniye):
     def run(args):
         return subprocess.run(args, capture_output=True, text=True, timeout=180)
@@ -67,12 +144,7 @@ def olc(fayl, model, saniye):
     audio = np.frombuffer(pcm, dtype=np.float32)
     if not audio.size:
         return o
-    segs, info = model.transcribe(audio, language=None, beam_size=5, vad_filter=True, condition_on_previous_text=False)
-    xam = [{"b": s.start, "s": s.end, "m": s.text, "sessiz": s.no_speech_prob, "logp": s.avg_logprob, "sixilma": s.compression_ratio} for s in segs]
-    his = temiz(xam, audio.size / 16000)
-    o.update({"dil": info.language, "dil_p": round(float(info.language_probability or 0), 3),
-              "nitq_s": round(sum(max(0.0, h["s"] - h["b"]) for h in his), 1), "soz": sum(len(h["m"].split()) for h in his),
-              "metn": " ".join(h["m"] for h in his), "hisseler": his, "atilan": len(xam) - len(his)})
+    o.update(nitqi_yaz(audio, model, yalniz_dil=os.environ.get("YAZI_YALNIZ_DIL") == "1")[0])
     return o
 
 
@@ -81,6 +153,8 @@ DINLE_PAY = 1.5
 
 def dinle(fayl, b, s, dil, model):
     """Hissənin [b, s] səsini ±DINLE_PAY kontekstlə söz vaxtları ilə yazır; aralığa düşən sözlər."""
+    if yerlidir(dil):
+        return {"metn": "", "soz": []}
     bas = max(0.0, b - DINLE_PAY)
     pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", f"{bas:.2f}", "-t", f"{(s + DINLE_PAY) - bas:.2f}", "-i", fayl,
                           "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, timeout=120).stdout
@@ -88,13 +162,12 @@ def dinle(fayl, b, s, dil, model):
     audio = np.frombuffer(pcm, dtype=np.float32)
     if not audio.size:
         return {"xeta": "səs yoxdur"}
-    segs, _ = model.transcribe(audio, language=dil or None, beam_size=5, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+    _, _, soz = nitqi_yaz(audio, model, word_timestamps=True)
     sozler = []
-    for sg in segs:
-        for w in sg.words or []:
-            wb, ws = bas + float(w.start), bas + float(w.end)
-            if b <= (wb + ws) / 2 <= s:
-                sozler.append([round(wb, 2), round(ws, 2), w.word.strip()])
+    for start, end, w in soz:
+        wb, ws = bas + start, bas + end
+        if b <= (wb + ws) / 2 <= s:
+            sozler.append([round(wb, 2), round(ws, 2), w])
     return {"metn": re.sub(r"\s+", " ", " ".join(x[2] for x in sozler)).strip(), "soz": sozler}
 
 

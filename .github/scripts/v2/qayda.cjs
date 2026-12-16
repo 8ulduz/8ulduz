@@ -47,6 +47,8 @@ function menaliBasliq(s) {
   if (!azBasliq(s) || linksiz(s) !== s || s.includes("@")) return false;
   const t = basliqMetni(s);
   if (/^(?:sahibin göndərdiyi video|təcili xəbər|son dəqiqə|maraqlı (?:video|görüntülər)|günün videosu|videoda görünənlər)$/.test(t)) return false;
+  if (/(?:^| )(?:görüntülər\p{L}*|kadrlar\p{L}*|video\p{L}*) (?:sosial (?:şəbəkələrdə|mediada) |internetdə )?(?:(?:böyük )?maraqla qarşılan|(?:böyük )?maraq doğur|diqqət çək|viral ol)\p{L}*$/u.test(t)) return false;
+  if (/hərəkət edən (?:şəxsin|insanın|birinin) (?:görüntüləri|videosu)(?: |$)/u.test(t)) return false;
   if (/(?:^| )(?:altdakı yazıda|ekrandakı yazıda|kadrın aşağısında|kadrlarda görünən|videoda gördüyünüz|videonun altında) /.test(t)) return false;
   if (/^(?:kadrda|videoda|görüntüdə|şəkildə) .*(?:görünür|əks olunub|göstərilir|yer alır)$/.test(t)) return false;
   if (/(?:^| )(?:danışır|danışdı|çıxış (?:edir|etdi)|nitq söyləyir|açıqlama (?:verdi|verir)|müsahibə (?:verdi|verir)|sual(?:lar)?a cavab verir|oturub|əyləşib|kameraya baxır)$/.test(t) &&

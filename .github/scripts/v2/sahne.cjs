@@ -207,7 +207,7 @@ function tamasaLazim({kino,kat,state,now}) {
   return !kino.some(k => Q.baku(k.t*1000).day===gun &&
     (k.tamasa ?? state.tapilan?.[k.id]?.tamasa ?? kat.sehneler.some(s=>s.tamasa && id(s)===k.id)));
 }
-// Uzun səhnənin yalnız cümlə sonunda bitən Azərbaycan dilində hissəsi.
+// Uzun səhnənin təbii danışıq fasiləsində bitən Azərbaycan dilində hissəsi.
 // Kəsilmiş faylın da səsi, kadrları, adı və dili montajdan əvvəl yoxlanır.
 function qisaSahne(dest,media) {
   if (media.duration<=Q.KINO_MAX_S) return true;
@@ -215,8 +215,8 @@ function qisaSahne(dest,media) {
   const {danisiq:y} = require("./kino-dil.cjs").yoxla(dest,{audio:media.audio,env:{...process.env,YAZI_SANIYE:"60"},yaz:require("./altyazi.cjs").yaz});
   if (!y) return false;
   const h = K.hisseler(y,media.duration);
-  const kes = K.shortsKesim(h,media.duration);
-  if (!kes?.s || !h.some(a=>a.s<=kes.s && a.s>=kes.s-0.51 && /[.!?…]["»”')]?$/u.test(a.m))) return false;
+  const kes = y.yalniz_dil ? K.fasileSec(y,media.duration,true) : K.shortsKesim(h,media.duration);
+  if (!kes?.s || (!y.yalniz_dil && !h.some(a=>a.s<=kes.s && a.s>=kes.s-0.51 && /[.!?…]["»”')]?$/u.test(a.m)))) return false;
   const qisa = dest+".qisa.mp4";
   if (K.sahneKes(dest,0,kes.s,qisa)) return false;
   const yeni = require("./media.cjs").probe(qisa);

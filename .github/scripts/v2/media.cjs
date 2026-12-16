@@ -51,6 +51,9 @@ async function endir(url, dest, f = globalThis.fetch, x) {
 function anlar(dur,montaj) {
   // Qısa giriş loqosu və sondakı kanal lövhəsi ortadakı kadrlarda görünməyə bilər.
   const son = Math.max(0, dur - Math.min(0.3, Math.max(0.08, 0.1 * dur)));
+  // Başlıq üçün hadisənin başlanğıcını və ilk baxışda görünməyən anları yoxla.
+  if (montaj === "basliq")
+    return [Math.min(2,dur*.05),Math.min(4,dur*.12),dur*.3,dur*.52,dur*.76,dur*.94].map(t=>Math.min(t,son).toFixed(2));
   // İlk və son kadrlar hər iki dəfə, aralıq kadrlar fərqli anlarda yoxlanır.
   const ara = montaj ? [.08,.27,.52,.76] : [.15,.4,.65,.85];
   return [0,...ara.map(v=>v*dur),son].map(t => Math.min(t, son).toFixed(2));

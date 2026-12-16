@@ -263,7 +263,7 @@ function sahibAday(it, now = Date.now()) {
   if (!tgfile && !kanal && !urlOlur(url)) return null;
   const link = tgfile ? "" : it.link || `https://x.com/${it.a || "i"}/status/${id}`;
   return { id, nov: "sahib", m: it.m || "xeber", sahib: true, sahibBot: 1,
-    title: String(it.c || it.title || "").slice(0, 300), text: String(it.c || it.src || "").slice(0, 600),
+    title: String(it.c || it.title || "").slice(0, 300), text: String(it.src || it.c || "").slice(0, 600),
     url: tgfile || kanal ? "" : url, link, sourceUrl: link, publishedAt: it.t || "", gelib: it.gelib || "",
     hesab: it.a || "", source: tgfile ? "Telegram" : it.n || "sahib",
     tecili: Boolean(it.tecili || (it.oncelik <= now && now - it.oncelik < 3600000)),

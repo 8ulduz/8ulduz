@@ -1039,7 +1039,7 @@ async function xElement(ctx, { a, id, r = null, arxiv = false, sahibMetni = "" }
   const hesab = clean(tw?.author?.screen_name) || a || r?.a || "";
   if (!/^[A-Za-z0-9_]{1,20}$/.test(hesab)) return { yox: "X hesabı oxunmadı" };
   const metn = t => clean(t).replace(/https?:\/\/\S+/gi, " ").replace(/\s+/g, " ").trim();
-  const c = clean(r?.c), src = metn(tw?.text) || metn(r?.src) || metn(sahibMetni), link = `https://x.com/${hesab}/status/${id}`;
+  const c = clean(r?.c), src = metn(tw?.text) || metn(r?.src) || (!c ? metn(sahibMetni) : ""), link = `https://x.com/${hesab}/status/${id}`;
   const n = clean(r?.n) || clean(tw?.author?.name) || hesab;
   // Qısa mətn rədd səbəbi deyil (sahib, 2026-12-10 — @tnglngx480156, çincə 13 simvol: «Tapılmadı … mətni çox qısadır»): sahibin videosunda
   // izahı sosial-video kadrdan və danışığın yazısından yazır (video-dunya.cjs gorunti: sahib). X mətni boşdursa Telegram izahı kadr təhlilinə ipucu verir.
@@ -1048,7 +1048,8 @@ async function xElement(ctx, { a, id, r = null, arxiv = false, sahibMetni = "" }
   if (yox) return { yox };
   const m = [r?.m, istiM(ctx, hesab)].find(x => M_IZINLI.has(String(x || ""))) || "maraqli";
   const ts = Number(tw?.created_timestamp) * 1000, t = Number.isFinite(ts) && ts > 0 ? new Date(ts).toISOString() : clean(r?.t) || new Date(ctx.now()).toISOString();
-  return { item: { id: String(id), a: hesab, n, u, t, v: Number(tw?.views ?? r?.v) || 0, m, ...(c ? { c } : { fx: 1, src: src.slice(0, 600) }), ...(dur ? { dur: Math.round(dur * 10) / 10 } : {}), link,
+  return { item: { id: String(id), a: hesab, n, u, t, v: Number(tw?.views ?? r?.v) || 0, m, ...(c ? { c } : { fx: 1 }),
+    ...(!c || (ctx.v2 && src) ? { src: src.slice(0, 600) } : {}), ...(dur ? { dur: Math.round(dur * 10) / 10 } : {}), link,
     gelib: new Date(ctx.now()).toISOString(), qeyd: `sahibin Telegram tapşırığı (bot)${tw?.possibly_sensitive ? "; X: possibly_sensitive" : ""}${c ? "" : "; izahı sosial-video yazır (X mətn sorğusu)"}` } };
 }
 
