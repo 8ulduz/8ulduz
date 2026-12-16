@@ -1,4 +1,3 @@
-v2 fetch: TG axtarışı 30001 ms, cavab 70/70, müddət 11284 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 51
 v2 fetch: IG sıra ok/795/8/4/2,ok/795/8/7/0,ok/795/8/4/1,ok/795/8/3/1,ok/795/8/7/5,ok/795/8/7/6,ok/796/8/6/4,ok/794/8/3/0,ok/794/8/6/6,ok/794/8/1/1,ok/794/8/2/2,ok/794/8/3/0,ok/794/8/8/8,ok/793/8/7/7,ok/824/8/8/8 X sıra 500/1,500/0,500/5,500/0,500/0,500/1,500/3,500/0,500/5,500/0,500/18,500/0,500/5
 v2 fetch: tg 70/70 kanal, video 106, ig 0/15 hesab, video 22, keş 15 (limit), ig ünvansız 11, x 34 (isti 13), 4 dəq 2, rss 898, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
@@ -38,3 +37,4 @@ v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Mura
 v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 30 AZ 1/6 digər 0/4, instagram son 60 dəq 1/4 AZ 4/6 digər 4/4, youtube son 60 dəq 2/5 AZ 2/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 4/4
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2133117564217663724 33dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2133087229153268176 153dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
