@@ -323,7 +323,10 @@ function render(o, run = spawnSync) {
       o.ortuk?.some(b=>b[2]*b[3]>.5))
     return { ok:false, sebeb:"mənbə örtüyünün ölçüsü məlum deyil" };
   o = { ...o, yazilar:qorunan(o.yazilar,o.danisiq), danisiq:[] };
-  const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, width, height });
+  // Şəxsi video da bir keçiddə yığılır. Xəbərin ilk dərc vaxtı və
+  // hesab bölgüsü burada dəyişmir. Bütün kadr və səs yoxlamaları qalır.
+  const birbasa = o.teze || o.sahib;
+  const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, width, height, teze:birbasa });
   if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
   try {
     for (const q of o.ortuk || []) menbePikseli(q,width,height,o.yazilar || []);
@@ -337,10 +340,10 @@ function render(o, run = spawnSync) {
     return son && son.dev===ilk.dev && son.ino===ilk.ino && son.size===ilk.size && son.ctimeMs===ilk.ctimeMs;
   };
   if (!eyni()) return xeta;
-  // Təzə xəbərdə bərpa edilmiş kadrı birbaşa son montaja ötür.
+  // Bərpa edilmiş kadrı birbaşa son montaja ötür.
   // Aralıq H.264 faylı yazılmır, səs birbaşa orijinaldan gəlir.
-  if (o.teze) {
-    const netice = yig({...o,width,height,duration,fps:olcu.fps || 30},alt,run);
+  if (birbasa) {
+    const netice = yig({...o,birbasa,width,height,duration,fps:olcu.fps || 30},alt,run);
     return eyni() ? netice : xeta;
   }
   const b = require("../video-berpa.cjs").berpa({...o,dir:path.dirname(o.out)},run);
@@ -363,8 +366,10 @@ function yig(o,alt,run) {
   const fonts = alt.fonts ? ":fontsdir=" + filterYol(alt.fonts) : "";
   // 30 kadr/s həddini böyütmə və yazılardan əvvəl tətbiq et. Tam kadrı hər dəfə
   // RGB-yə və geri çevirmək əvəzinə yalnız loqonu alfa kanallı YUV-a çevir.
-  const axin = o.teze && o.ortuk?.length;
-  const fps = o.teze && o.fps===25 ? 25 : 30;
+  const axin = o.birbasa && o.ortuk?.length;
+  const fps = o.birbasa && o.fps===25 ? 25 : 30;
+  const uzun = o.sahib && o.duration >= 60;
+  if (uzun) args[args.indexOf("-preset")+1] = "superfast";
   args[args.indexOf("-r")+1] = String(fps);
   const giris = axin ? "[2:v]format=yuv420p," : "[0:v]fps="+fps+":eof_action=pass,";
   const graph = chain.replace(/^\[0:v\]/, giris) +
@@ -380,10 +385,12 @@ function yig(o,alt,run) {
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
       input:JSON.stringify({ortuk:o.ortuk,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height}),
-      encoding:"utf8",timeout:185000,killSignal:"SIGKILL"
+      encoding:"utf8",timeout:uzun ? 210000 : 185000,killSignal:"SIGKILL"
     });
+    if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
     if (!/^OK [1-9]\d*/.test(r.stdout || "")) return {ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};
-  } else r = run("ffmpeg", args, { timeout: 120000, killSignal: "SIGKILL" });
+  } else r = run("ffmpeg", args, { timeout: uzun ? 210000 : 120000, killSignal: "SIGKILL" });
+  if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"FFmpeg vaxtı bitdi (timeout)"};
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
   if (!hazir) {
     const xeta = String(r.stderr || r.error || r.signal || "").replace(/\s+/g, " ").trim().slice(0, 160);
