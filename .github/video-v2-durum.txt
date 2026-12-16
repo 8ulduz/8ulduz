@@ -1,40 +1,40 @@
-v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1229 dəq əvvəl (hədd 180 dəq)
-v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
-v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
-v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 4/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
-v2 az: 2 namizəd (keçdi 2): tg-mediaaznews/218238 2dəq keçdi | 2133146114245488877 168dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1289 ms — gələn 105, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 1, az 0, dünya 88, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: sahib növbəsi 54
-v2 fetch: IG sıra ok/157/8/8/0,ok/126/8/3/2,ok/36/8/3/0,ok/216/8/6/4,ok/215/8/4/0,ok/215/8/7/4,ok/215/8/5/5,ok/215/8/6/6,ok/214/8/2/0,ok/214/8/4/4,ok/214/8/0/0,ok/214/8/2/2,ok/214/8/6/2,ok/214/8/8/8,ok/66/8/6/5,ok/213/8/8/6 X sıra 500/2,500/0,500/1,500/1,500/5,500/4,500/1,500/0,500/4,500/1,500/12,500/0,500/8
-v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 18, keş 16, ig ünvansız 19, x 50 (isti 13), 4 dəq 1, rss 854, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 8, uyğun 0
-v2 fetch: 105 namizəd (sahib 8, x 50, tg 76, ig 18, rss 854)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1229 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1231 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 4/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
-v2 az: 2 namizəd (keçdi 2): tg-mediaaznews/218238 2dəq keçdi | 2133146114245488877 168dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 816 ms — gələn 105, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 1, az 0, dünya 88, geniş 0, 4dəq-az 1, kvota-az 0
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 4/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
+v2 az: 1 namizəd (keçdi 1): 2133146114245488877 170dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2133097113907028228
+v2 secim: 868 ms — gələn 102, blok 5, köhnə 1, təkrar 1, sahib 1, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/302/8/8/0,kes/271/8/2/2,kes/180/8/3/0,kes/60/8/4/4,kes/360/8/4/0,kes/360/8/7/4,kes/120/8/5/5,ok/0/8/6/6,kes/90/8/2/0,kes/359/8/4/4,kes/359/8/0/0,kes/359/8/2/2,kes/359/8/5/2,kes/359/8/8/8,kes/210/8/5/5,kes/358/8/8/6, sorğu 1, saat 24/100
 v2 fetch: sahib növbəsi 54
-v2 fetch: IG sıra ok/158/8/8/0,ok/127/8/3/2,ok/36/8/3/0,ok/216/8/6/4,ok/216/8/4/0,ok/216/8/7/4,ok/216/8/5/5,ok/215/8/6/6,ok/215/8/2/0,ok/215/8/4/4,ok/215/8/0/0,ok/215/8/2/2,ok/215/8/6/2,ok/215/8/8/8,ok/66/8/6/5,ok/214/8/8/6 X sıra 500/2,500/0,500/1,500/1,500/5,500/4,500/1,500/0,500/4,500/1,500/12,500/0,500/8
-v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 18, keş 16, ig ünvansız 19, x 50 (isti 13), 4 dəq 1, rss 854, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 8, uyğun 0
-v2 fetch: 105 namizəd (sahib 8, x 50, tg 76, ig 18, rss 854)
+v2 fetch: IG sıra ok/302/8/8/0,ok/271/8/3/2,ok/181/8/3/0,ok/61/8/6/4,ok/360/8/4/0,ok/360/8/7/4,ok/121/8/5/5,ok/1/8/6/6,ok/91/8/2/0,ok/359/8/4/4,ok/359/8/0/0,ok/359/8/2/2,ok/359/8/6/2,ok/359/8/8/8,ok/211/8/6/5,ok/358/8/8/6 X sıra 500/2,404/0,404/1,500/1,404/5,500/4,404/1,500/0,500/4,500/1,500/12,500/0,500/8
+v2 fetch: tg 70/71 kanal, video 75, ig 1/16 hesab, video 17, keş 15, ig ünvansız 19, x 50 (isti 13), 4 dəq 0, rss 862, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 8, uyğun 0
+v2 fetch: 102 namizəd (sahib 8, x 50, tg 75, ig 17, rss 862)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1229 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1232 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
 v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
 v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 4/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
-v2 az: 2 namizəd (keçdi 2): tg-mediaaznews/218238 2dəq keçdi | 2133146114245488877 168dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 806 ms — gələn 105, blok 5, köhnə 1, təkrar 1, sahib 0, təcili 1, az 0, dünya 88, geniş 0, 4dəq-az 1, kvota-az 0
-v2 tesdiq: tg-cbctvaz/75234 — Cared Kuşner əsir mübadiləsi üçün Belarusda danışıqlar aparıb — mesaj 2735
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 4/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
+v2 az: 1 namizəd (keçdi 1): 2133146114245488877 170dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2133097113907028228
+v2 secim: 903 ms — gələn 102, blok 5, köhnə 1, təkrar 1, sahib 1, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 54
+v2 fetch: IG sıra ok/311/8/8/0,ok/280/8/3/2,ok/189/8/3/0,ok/69/8/6/4,ok/369/8/4/0,ok/369/8/7/4,ok/129/8/5/5,ok/9/8/6/6,ok/99/8/2/0,ok/368/8/4/4,ok/368/8/0/0,ok/368/8/2/2,ok/368/8/6/2,ok/367/8/8/8,ok/219/8/6/5,ok/367/8/8/6 X sıra 500/2,404/0,404/1,500/1,404/5,500/4,404/1,500/0,500/4,500/1,500/12,500/0,500/8
+v2 fetch: tg 71/71 kanal, video 76, ig 1/16 hesab, video 17, keş 15, ig ünvansız 19, x 50 (isti 13), 4 dəq 0, rss 862, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 8, uyğun 0
+v2 fetch: 103 namizəd (sahib 8, x 50, tg 76, ig 17, rss 862)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1232 dəq əvvəl (hədd 180 dəq)
+v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
+v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
+v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 gün AZ 11 digər 0 təsdiq 6 şəxsi 5, instagram son 60 dəq 4/4 gün AZ 7 digər 0 təsdiq 6 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 6 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
+v2 az: 1 namizəd (keçdi 1): 2133146114245488877 171dəq keçdi
