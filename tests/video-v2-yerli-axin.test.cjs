@@ -1,0 +1,126 @@
+"use strict";
+const test=require("node:test"), assert=require("node:assert/strict");
+const A=require("../.github/scripts/v2/yerli-axin.cjs");
+const M=require("../.github/scripts/v2/menbe.cjs");
+const Q=require("../.github/scripts/v2/qayda.cjs");
+const now=Date.parse("2026-12-16T05:05:00Z");
+const env={GITHUB_ACTIONS:"true",VIDEO_YERLI_AXIN:"1",VIDEO_V2_MONTAJ:"1",VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0"};
+const bos={kanallar:()=>[],meqaleler:()=>[],tesdiqli:()=>false};
+const iso=t=>new Date(t).toISOString();
+const title="Gəncədə yeni avtobus marşrutu istifadəyə verilib";
+const row={id:"bir",source:"AZƏRTAC",lang:"az",title,sourceUrl:"https://video.azertag.az/az/123",publishedAt:iso(now-20000),video:true};
+
+test("Əlavə kanalların hamısı oxunur, ünvanı dəyişmiş və söndürülmüş kanal girmir",()=>{
+  const root=require("node:path").resolve(__dirname,"..");
+  const list=M.telegramKanallar(root).filter(m=>m.aktiv!==false);
+  const hamisi=A.telegram(list);
+  assert.equal(hamisi.length,list.length+require("../.github/video-yerli-tg.json").telegram.length);
+  assert.equal(hamisi.length,new Set(hamisi.map(m=>m.kanal.toLowerCase())).size);
+  assert.ok(hamisi.some(m=>m.kanal==="aztv_resmi"));
+  const x=A.telegram([{kanal:"AZTV_RESMI",aktiv:false}]).filter(m=>m.kanal.toLowerCase()==="aztv_resmi");
+  assert.deepEqual(x,[{kanal:"AZTV_RESMI",aktiv:false}]);
+});
+
+test("Televiziya məqaləsi, sayt faylı, qısa keş və orijinal vaxt eyni boruda işləyir",async t=>{
+  let vaxt=now, count=0, oyandi=0;
+  const f=async u=>{
+    if(u.startsWith("https://raw.githubusercontent.com/"))return Response.json({articles:[]});
+    if(u===row.sourceUrl){
+      count++;
+      return new Response('<article><video><source src="/video/123.mp4" type="video/mp4"></video></article>');
+    }
+    throw Error("sorğu");
+  };
+  const tv={kanallar:()=>[{}],oxu:async(m,{hal})=>{hal("ok");return [{...row,publishedAt:iso(vaxt-20000)}];}};
+  const yerli=A.izle({f,env,tv,yt:bos,fb:bos,indi:()=>vaxt,oyat:()=>oyandi++});
+  const tgLent=M.tgIzle({yerli,f,env,indi:()=>vaxt});
+  t.after(()=>tgLent.dayan());
+  const run=()=>M.topla({root:__dirname,fetch:f,env,tgLent,now:vaxt,tgSay:0});
+  await yerli.yenile();
+  assert.equal(oyandi,1);
+  const [x]=(await run()).namized;
+  assert.equal(x.url,"https://video.azertag.az/video/123.mp4");
+  assert.ok(M.saytTesdiqli(x));
+  assert.ok(Q.azSayilir(x));
+  vaxt+=30000;
+  await yerli.yenile();
+  assert.equal((await run()).namized[0].publishedAt,row.publishedAt);
+  assert.equal(oyandi,1);
+  assert.equal(count,1);
+  vaxt=now+221000;
+  assert.deepEqual((await run()).namized,[]);
+  assert.equal(count,1);
+});
+
+test("YouTube növbəsi bütün kanalları əhatə edir, Facebook icazə xətasında dayanır, açar yayılmır",async()=>{
+  let vaxt=now, c=0, seen=[], hal=[];
+  const yt={...bos,kanallar:()=>Array.from({length:57},(_,i)=>({i})),
+    oxu:async(m,o)=>{seen.push([m.i,Object.keys(o.env).length]);o.hal("ok");return [];}};
+  const fb={...bos,kanallar:()=>[{},{}],oxu:async(m,o)=>{c++;o.hal("icaze");return [];}};
+  const lent=A.izle({env:{FB_PAGE_TOKEN:"test-token",GITHUB_TOKEN:"test-key"},tv:bos,yt,fb,indi:()=>vaxt,log:s=>hal.push(s)});
+  for(let i=0;i<4;i++){await lent.yenile();vaxt+=30000;}
+  assert.equal(c,1);
+  assert.equal(new Set(seen.map(r=>r[0])).size,57);
+  assert.ok(seen.every(r=>r[1]===0));
+  assert.ok(hal.every(s=>s.includes("Facebook icaze")&&!s.includes("test-")));
+  lent.dayan();
+  await lent.yenile();
+  assert.equal(seen.length,60);
+});
+
+test("30 saniyəlik axtarış yeni kanalı və Reportaj-ı yoxlayır, eyni postun vaxtı dəyişmir",async t=>{
+  t.mock.timers.enable({apis:["setInterval","setTimeout","Date"],now});
+  let tg=0, x=0, gun=0, ad="AzTV";
+  const f=async url=>{
+    if(url.startsWith("https://api.fxtwitter.com/")){x++;return Response.json({results:[]});}
+    tg++;
+    return new Response(`<div class="tgme_channel_info_header_title">${ad}</div>
+      <div class="tgme_channel_info_header_username">@aztv_resmi</div>
+      <div class="tgme_widget_message" data-post="aztv_resmi/11">
+      <div class="tgme_widget_message_text">${title}</div>
+      <video src="https://cdn4.telesco.pe/file/demo"></video><time datetime="${iso(now)}"></time></div>`);
+  };
+  const kanal=A.telegram([]).find(m=>m.kanal==="aztv_resmi");
+  const yerli={yenile:async()=>{gun++;},dayan(){}};
+  const lent=M.tgIzle({env:{...env,X_ISTI:"1"},f,yerli});
+  t.after(()=>lent.dayan());
+  const oxu=async ms=>{t.mock.timers.tick(ms);await new Promise(r=>setImmediate(r));return lent.oxu([kanal]).get(kanal.kanal);};
+  lent.oxu([kanal]);
+  assert.equal((await oxu(0))[0].at,now);
+  assert.equal((await oxu(30000))[0].at,now);
+  assert.deepEqual([tg,x,gun],[2,2,2]);
+  ad="başqa ad";
+  assert.deepEqual(await oxu(30000),[]);
+  lent.dayan();
+  t.mock.timers.tick(30000);
+  assert.deepEqual([tg,x,gun],[3,3,3]);
+});
+
+test("70 kanalda son qrup da öz 7 saniyəsini alır, təzə xəbər ilk cavabla görünür",async t=>{
+  t.mock.timers.enable({apis:["setTimeout","setInterval","Date"],now});
+  const list=A.telegram(M.telegramKanallar(require("node:path").resolve(__dirname,"..")).filter(m=>m.aktiv!==false));
+  let pending=0,max=0,say=0,oyat=0;
+  const f=async u=>{
+    const kanal=u.split("/").at(-1), m=list.find(r=>r.kanal===kanal);
+    max=Math.max(max,++pending);
+    say++;
+    await new Promise(r=>setTimeout(r,4500));
+    pending--;
+    return new Response(`<div class="tgme_channel_info_header_title">${m.basliq || m.ad}</div>
+      <div class="tgme_channel_info_header_username">@${kanal}</div>
+      <div class="tgme_widget_message" data-post="${kanal}/30">
+      <div class="tgme_widget_message_text">${title}</div>
+      <video src="https://cdn4.telesco.pe/file/demo"></video><time datetime="${iso(now)}"></time></div>`);
+  };
+  const lent=M.tgIzle({f,oyat:()=>oyat++});
+  t.after(()=>lent.dayan());
+  lent.oxu(list);
+  for(let i=0;i<3;i++) {
+    t.mock.timers.tick(4500);
+    await new Promise(r=>setImmediate(r));
+    assert.equal(lent.oxu(list).size,Math.min(list.length,24*(i+1)));
+    assert.equal(oyat,1);
+  }
+  assert.equal(say,list.length);
+  assert.equal(max,24);
+});

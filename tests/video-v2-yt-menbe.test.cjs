@@ -1,0 +1,126 @@
+"use strict";
+const test = require("node:test"), assert = require("node:assert/strict");
+const Y = require("../.github/scripts/v2/yt-menbe.cjs");
+const VK = require("../.github/scripts/video-kanal.cjs");
+const config = require("../.github/video-yerli-yt.json").kanallar;
+const rows = Y.kanallar(), report = rows.find(r=>r.ad==="Report"), ntv = rows.find(r=>r.ad==="Naxçıvan TV");
+const now = Date.parse("2026-12-16T04:40:00Z"), iso = ms=>new Date(now-ms).toISOString();
+const id = report.kanal, vid = "Abcd_eF-g12", title = "Bakıda yeni metro stansiyası istifadəyə verildi";
+const link = "https://report.az/infrastruktur/bakida-yeni-metro-stansiyasi/";
+const atom = (body,ch=id)=>'<feed><yt:channelId>'+ch+'</yt:channelId><title>Report.az</title>'+body+'</feed>';
+const entry = (o={})=>'<entry><yt:channelId>'+(o.ch||id)+'</yt:channelId><yt:videoId>'+(o.vid||vid)+
+  '</yt:videoId><title>'+(o.title||title)+'</title><published>'+(o.at??iso(80000))+'</published><updated>'+iso(0)+
+  '</updated><media:group><media:description>'+(o.desc??link)+'</media:description></media:group></entry>';
+const page = '<head><link type="application/rss+xml" href="https://www.youtube.com/feeds/videos.xml?channel_id='+id+'"></head>';
+function read(body, row=report) {
+  return Y.oxu(row,{now,f:async()=>new Response(body)});
+}
+
+test("yerli YouTube siyahısı yalnız təsdiqli saytları götürür, 8ULDUZ-un öz videolarını təkrarlamır",()=>{
+  assert.ok(rows.length>=40);
+  assert.equal(new Set(config.map(x=>x.kanal)).size,config.length);
+  for (const r of rows) {
+    assert.ok(VK.qayda().azSources[r.ad].includes(new URL(r.sayt).hostname));
+    assert.notEqual(r.ad,"8ULDUZ");
+    assert.equal(VK.muxalifet(r.ad),"");
+  }
+  for (const name of ["Baku TV","Naxçıvan TV","Gəncəxəbər","Yurd.Media","Cenub.az","AZƏRTAC","Report"])
+    assert.ok(rows.some(r=>r.ad===name));
+});
+
+test("Atom dərc vaxtını saxlayır, izləmə keçidini video faylına çevirmir",async()=>{
+  const h=[],urls=[];
+  const list=await Y.oxu(report,{now,hal:s=>h.push(s),f:async(u,o)=>{
+    urls.push(u); assert.equal(o.redirect,"manual"); assert.ok(o.signal);
+    return new Response(atom(entry({title:"&#66;akıda &quot;Metro&quot; açılışı"})+entry({at:iso(50000)})));
+  }});
+  assert.deepEqual(h,["ok"]);
+  assert.deepEqual(urls,["https://www.youtube.com/feeds/videos.xml?channel_id="+id]);
+  assert.equal(list.length,1);
+  assert.equal(list[0].title,'Bakıda "Metro" açılışı');
+  assert.equal(list[0].publishedAt,iso(80000));
+  assert.equal(list[0].link,"https://www.youtube.com/watch?v="+vid);
+  assert.equal(list[0].source,"Report");
+  assert.equal(list[0].url,undefined);
+  assert.equal(list[0].meqale,link);
+  assert.equal(Y.meqaleler(list)[0].sourceUrl,link);
+  assert.equal(Y.meqaleler(list)[0].url,undefined);
+});
+
+test("köhnə, gələcək, vaxtı bilinməyən və özgə kanaldakı video yenilənmə tarixi ilə keçmir",async()=>{
+  for (const at of [iso(240001),iso(-1),"","2026-12-16","2026-12-16T04:39:55","səhv"]) {
+    assert.deepEqual(await read(atom(entry({at}))),[]);
+  }
+  assert.equal((await read(atom(entry({at:iso(240000)})))).length,1);
+  const other = rows.find(r=>r.ad==="AZƏRTAC").kanal;
+  assert.deepEqual(await read(atom(entry(),other)),[]);
+  assert.deepEqual(await read(atom(entry({ch:other}))),[]);
+  assert.deepEqual(await read(atom(entry({vid:"qısa"}))),[]);
+  for (const t of ["Sabahın havası Bakıda necə olacaq?", "İstanbulda yeni körpü açıldı", "Bakıda xəbər yayıldı - Meydan TV"]) {
+    assert.deepEqual(await read(atom(entry({title:t}))),[]);
+  }
+});
+
+test("YouTube təsvirində yalnız mənbənin məqaləsi, RSS uyğun gəlirsə ilkin tarix saxlanılır",async()=>{
+  for (const desc of ["https://report.az/","https://report.az.test/article","https://report.az@x.test/article",
+    "https://report.az/video/123456.mp4",link+" "+link+"ikinci/","https://www.youtube.com/watch?v="+vid]) {
+    const list = await read(atom(entry({desc})));
+    assert.equal(list.length,1);
+    assert.equal(list[0].meqale,undefined);
+    assert.deepEqual(Y.meqaleler(list),[]);
+  }
+  const x = await read(atom(entry({desc:"Bizi izləyin"})));
+  const a = {id:"rss1",source:"Report",lang:"az",title,sourceUrl:link,publishedAt:iso(128000)};
+  assert.deepEqual(Y.meqaleler(x,[{...a,source:"APA"},{...a,sourceUrl:"https://apa.az/article/"}]),[]);
+  assert.deepEqual(Y.meqaleler(x,[a]),[{...a,video:true}]);
+  const linked = await read(atom(entry()));
+  for (const wrong of [{...a,category:"dunya"},{...a,title:"Şəkidə yeni məktəb açıldı"},{...a,publishedAt:""}])
+    assert.deepEqual(Y.meqaleler(linked,[wrong]),[]);
+  assert.deepEqual(Y.meqaleler([{...linked[0],sayt:"https://x.test/"}]),[]);
+  assert.deepEqual(Y.meqaleler([{...linked[0],url:link+"media.mp4"}]),[]);
+});
+
+test("regional TV-nin @hesabı yalnız öz RSS keçidindən həll olunur, ID keşdə qalır",async()=>{
+  const urls = [];
+  const f = async u=>{
+    urls.push(u);
+    return new Response(u.endsWith(ntv.kanal)?page:atom(entry({title:"Naxçıvanda yeni məktəb binası açıldı"})));
+  };
+  for (let i=0;i<2;i++) {
+    const [x]=await Y.oxu(ntv,{f,now:now+i*30000});
+    assert.equal(x.source,"Naxçıvan TV");
+    assert.equal(x.meqale,undefined);
+  }
+  assert.deepEqual(urls,["https://www.youtube.com/"+ntv.kanal,...Array(2).fill("https://www.youtube.com/feeds/videos.xml?channel_id="+id)]);
+  assert.deepEqual(await read('<body>"browseId":"'+id+'"</body>',ntv),[]);
+});
+
+test("giriş, limit, yad yönləndirmə, ölçü və ləğv halında başqa sorğu getmir",async()=>{
+  for (const [status,reason] of [[401,"icaze"],[403,"icaze"],[429,"limit"],[502,"xeta"],[302,"xeta"],[200,"xeta"]]) {
+    let n=0;
+    const h=[];
+    const f=async()=>{n++; return new Response("",{status,headers:{location:"https://example.org/@naxcivan","content-length":"4000000"}});};
+    assert.deepEqual(await Y.oxu(ntv,{now,f,hal:s=>h.push(s)}),[]);
+    assert.equal(n,1);
+    assert.deepEqual(h,[reason]);
+  }
+  let n=0;
+  const f=async()=>{n++;return new Response(atom(entry()));};
+  assert.deepEqual(await Y.oxu({...report,kanal:"@yad"},{now,f}),[]);
+  assert.deepEqual(await Y.oxu(report,{now,f,signal:AbortSignal.abort()}),[]);
+  assert.equal(n,0);
+});
+
+test("TV lenti 404 olanda yalnız həmin kanalın vaxtı təsdiqlənən kartı götürülür",async()=>{
+  const card = rel=>JSON.stringify({lockupViewModel:{
+    lockupMetadataViewModel:{title:{content:title}},accessibilityLabel:rel,contentId:vid,contentType:"LOCKUP_CONTENT_TYPE_VIDEO"
+  }});
+  const fetch = rel=>async url=>{
+    if (url.endsWith(ntv.kanal)) return new Response(page);
+    if (url.includes("/feeds/")) return new Response("",{status:404});
+    return new Response(page+card(rel),{headers:{date:new Date(now-5000).toUTCString()}});
+  };
+  const [x]=await Y.oxu(ntv,{now,f:fetch("2 minutes ago")});
+  assert.equal(x.publishedAt,iso(185000));
+  for (const rel of ["3 minutes ago","1 day ago",""]) assert.deepEqual(await Y.oxu(ntv,{now,f:fetch(rel)}),[]);
+});

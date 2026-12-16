@@ -18,7 +18,7 @@ const RED_METN = {
   siyasi: `Paylaşılmadı: video Azərbaycan və ya onun rəhbərliyi ilə bağlı həssas siyasi mövzudadır. ${ISTISNA}`,
   ai: `Paylaşılmadı: video süni intellektlə hazırlanıb və ya saxta görüntüdür. ${ISTISNA}`,
 };
-const xeberdir = x => Boolean(x) && !x.kino && (x.sahib ? x.m === "xeber" || x.nov === "xeber" : ["xeber", "kanal", "rss", "x", "qaynar", "tg"].includes(x.nov) && x.m !== "hesab" && x.m !== "maraqli");
+const xeberdir = x => Boolean(x) && !x.kino && (x.sahib ? x.m === "xeber" || x.nov === "xeber" : ["xeber", "kanal", "rss", "x", "qaynar", "tg", "fb"].includes(x.nov) && x.m !== "hesab" && x.m !== "maraqli");
 const BAKI_FERQ = 4 * 3600e3;
 const gunBasi = now => Math.floor((now + BAKI_FERQ) / 86400e3) * 86400e3 - BAKI_FERQ;
 function baku(now) {
@@ -386,7 +386,7 @@ const redmi = red => REDLER.has(red);
 // Sıra: sahib → təcili → təzə Azərbaycan → dünya/X/Telegram/Instagram → qalan. Kvota və kino həddi yalnız sıranı dəyişir.
 const MV = require("./movzu.cjs");
 const PILLE = ["sahib", "tecili", "az", "hava", "dunya", "genis"];
-const azMenbe = x => Boolean(x?.az) || x?.nov === "tg" || x?.nov === "rss" || (x?.nov === "ig" && x?.m !== "hesab");
+const azMenbe = x => Boolean(x?.az) || x?.nov === "fb" || x?.nov === "tg" || x?.nov === "rss" || (x?.nov === "ig" && x?.m !== "hesab");
 const herf = s => String(s || "").toLocaleLowerCase("az").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c");
 const AZ_YER = "baki gence semkir sumqayit naxcivan sirvan mingecevir lenkeran quba samaxi agdam xankendi susa yevlax berde zaqatala qax sabirabad salyan masalli astara imisli kurdemir goycay agsu ismayilli qusar xacmaz siyezen qobustan xezer qebele oguz balaken tovuz agstafa goranboy terter agcabedi beyleqan fizuli cebrail zengilan qubadli lacin kelbecer neftcala bilasuvar saatli hacigabul azerbaycan azerbaycanli qarabag masazir absheron abseron yasamal suraxani zabrat bilgeh pirallahi xirdalan sabuncu goygol goytepe agdere xocali xocavend zerdab samux gedebey xizi lerik yardimli sabran".split(" ");
 const XARICI_YER = "qazaxistan qazaxstan praqa prague miami mayami israil israel alman germaniya pasinyan pashinyan turkiye istanbul ankara moskva moscow paris london tehran tbilisi erevan yerevan kiyev kyiv berlin madrid pekin tokyo tokiyo afina roma varshava".split(" ");
@@ -406,6 +406,14 @@ function azHadise(x) {
   return null;
 }
 const havadir = x => x?.m === "hava" || x?.nov === "hava" || x?.tur === "hava";
+function proqnoz(x) {
+  if (!x || x.sahib || x.kino) return false;
+  if (havadir(x) || x.category === "hava") return true;
+  const t = linksiz([x.title,x.text || x.summary].filter(Boolean).join(" ")).toLocaleLowerCase("az");
+  return /(?<!\p{L})(?:hava(?:nın)? (?:proqnoz|necə olacaq)|gözlənilən hava|(?:sabahın|günün) havası|weather forecast|прогноз погоды|hava durumu)/u.test(t) ||
+    (/(?<!\p{L})(?:hava(?:nın)? (?:şərait|temperatur|yağıntılı|yağmursuz|dəyiş|sərinlə|soyuy)|yağış|leysan|sulu qar|qar yağ|yağıntı|külək(?! enerj)|dərəcə (?:isti|şaxta)|şaxta|duman)/u.test(t) &&
+    /gözlənilir|yağacaq|əsəcək|olacaq|dəyişəcək|keçəcək|soyuyacaq|xəbərdarlıq|proqnoz/u.test(t));
+}
 function havaKohne(x, now) {
   if (!havadir(x)) return "";
   const t = Date.parse(x?.publishedAt || "");
@@ -490,5 +498,5 @@ module.exports = {
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
+  bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };

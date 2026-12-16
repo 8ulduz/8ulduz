@@ -2,8 +2,8 @@
 // Yeganə avtomatik hava buraxılışı 8ulduz.az-ın sabah üçün öz proqnozudur.
 // Xarici namizədin özünü "hava" və ya "own" adlandırması icazə vermir.
 const Q = require("./qayda.cjs"), path = require("node:path");
-const oz = new WeakSet();
-const ozumuz = x => oz.has(x);
+const oz = new WeakMap();
+const ozumuz = x => oz.has(x) && oz.get(x)===x.hash && x.hash===x.temizIz;
 const sabah = now => Q.baku(now+86400e3).day;
 function basla(env,now) {
   const hhmm = /^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(env.HAVA_VAXT) ? env.HAVA_VAXT : "20:45";
@@ -11,34 +11,39 @@ function basla(env,now) {
   return Q.gunBasi(now)+(60*h+m)*60000;
 }
 const vaxt = (env,now) => env.HAVA_VIDEO !== "0" && now >= basla(env,now);
-function proqnoz(x) {
-  if (!x || x.sahib || x.kino) return false;
-  if (Q.havadir(x) || x.category === "hava") return true;
-  const t = Q.linksiz([x.title,x.text || x.summary].filter(Boolean).join(" ")).toLocaleLowerCase("az");
-  return /(?<!\p{L})(?:hava(?:nın)? (?:proqnoz|necə olacaq)|gözlənilən hava|(?:sabahın|günün) havası|weather forecast|прогноз погоды|hava durumu)/u.test(t) ||
-    (/(?<!\p{L})(?:hava(?:nın)? (?:şərait|temperatur|yağıntılı|yağmursuz|dəyiş|sərinlə|soyuy)|yağış|leysan|sulu qar|qar yağ|yağıntı|külək(?! enerj)|dərəcə (?:isti|şaxta)|şaxta|duman)/u.test(t) &&
-    /gözlənilir|yağacaq|əsəcək|olacaq|dəyişəcək|keçəcək|soyuyacaq|xəbərdarlıq|proqnoz/u.test(t));
+const proqnoz = Q.proqnoz;
+// İlk cəhd də daxil olmaqla hesaba ən çox üç göndəriş. Hər yeni
+// cəhddə bütün əvvəlki rezervlərin qəbzlərini birlikdə nəzərə al.
+// Yarımçıq, köhnə və ya başqa montaja aid qeydlə təkrar açılmır.
+function qalan(state,gun,now,env={},x={}) {
+  const evvel = state.posted.filter(p=>p.proqnoz===gun);
+  const hedef = require("./ritm.cjs").hedefler(env,x);
+  if (!evvel.length) return hedef;
+  if (evvel.some(p=>p.proses || p.id!=="hava-"+gun || p.nov!=="hava" || p.pay!=="az" ||
+      !p.hash || (x.hash && p.hash!==x.hash) || !Array.isArray(p.havaQalan) ||
+      !Array.isArray(p.hedefler) || !Array.isArray(p.nets) || !p.bitdi || now-p.bitdi<60000)) return [];
+  const aciq = hedef.filter(n=>evvel.every(p=>p.havaQalan.includes(n) && !p.nets.includes(n) &&
+    !Object.hasOwn(p.cehdVaxt||{},n)) && evvel.filter(p=>p.hedefler.includes(n)).length<3);
+  return aciq.some(n=>n!=="tiktok") ? aciq : [];
 }
-function tutulub(state,gun,now) {
-  return !!gun && state.posted.some(p => p.proqnoz === gun &&
-    (p.nets?.some(n=>["facebook","instagram","youtube"].includes(n)) ||
-     (p.proses && now-p.t*1000 < 900e3) || Object.keys(p.cehdVaxt||{}).some(n=>n!=="tiktok")));
+function tutulub(state,gun,now,env,x) {
+  return !!gun && !qalan(state,gun,now,env,x).length;
 }
 // FFmpeg və səs ayrıca prosesdədir. Sosial hesabların açarlarını almır.
 function buraxilis({fork = require("node:child_process").fork} = {}) {
   let is, hazir, sonra = 0;
   return ({state,env,now,dir,log,oyat}) => {
     const gun = sabah(now), start = basla(env,now);
-    if (env.HAVA_VIDEO !== "1" || now < start-15*60000 || tutulub(state,gun,now)) return null;
     if (hazir && hazir.sec.proqnoz !== gun) hazir = null;
+    if (env.HAVA_VIDEO !== "1" || now < start-15*60000 || tutulub(state,gun,now,env,hazir?.sec)) return null;
     if (hazir) {
       if (now < start || now < sonra) return null;
       if (!require("node:fs").existsSync(hazir.out) || !require("./son-kadr.cjs").temiz(hazir.sec,hazir.out)) hazir=null;
       else {
-        // İlk açıq dərc üçün vaxt mənbə xəbərindən asılı deyil.
-        // Qəbz və ya qeyri-müəyyən cavab alınanda tutulub() bağlayır.
+        // Bu, öz buraxılışımızdır. Yeni cəhd yalnız hələ göndərilməmiş
+        // hesaba gedir. Rezerv zamanı da imza, hesab və hədlər yoxlanır.
         const sec = {...hazir.sec,publishedAt:new Date(now).toISOString(),_derc:now};
-        oz.add(sec);
+        oz.set(sec,sec.hash);
         return {...hazir,sec,ilk:now,tEnd:now};
       }
     }
@@ -78,4 +83,4 @@ if (require.main===module) {
     .then(({sec})=>process.send(sec,()=>process.exit(0)))
     .catch(()=>{process.exitCode=1;});
 }
-module.exports = { proqnoz, tutulub, vaxt, basla, sabah, ozumuz, buraxilis, novbe:buraxilis() };
+module.exports = { proqnoz, tutulub, qalan, vaxt, basla, sabah, ozumuz, buraxilis, novbe:buraxilis() };

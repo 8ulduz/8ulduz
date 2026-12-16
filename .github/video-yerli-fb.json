@@ -1,0 +1,31 @@
+{
+  "yoxlanib": "2026-12-16",
+  "_izah": "Saytların ana səhifəsində göstərilən Facebook ünvanları. Oxunuş zamanı Meta səhifəni və videonun müəllifini təsdiqləməlidir. Saytın keçidi özlüyündə fayla giriş vermir.",
+  "facebook": [
+    {"ad":"AZƏRTAC","kanal":"AzerTAg","nomre":"384238411593446","sayt":"https://azertag.az/"},
+    {"ad":"APA","kanal":"apaxeber","sayt":"https://apa.az/"},
+    {"ad":"Oxu.az","kanal":"oxu.azz","sayt":"https://oxu.az/"},
+    {"ad":"Report","kanal":"www.report.az","sayt":"https://report.az/"},
+    {"ad":"Qafqazinfo","kanal":"qafqazinfo","sayt":"https://qafqazinfo.az/"},
+    {"ad":"Xezerxeber","kanal":"xezerxeberler","sayt":"https://xezerxeber.az/az"},
+    {"ad":"Lent.az","kanal":"lentazerbaijan","sayt":"https://lent.az/"},
+    {"ad":"Bizim.Media","kanal":"bizimmediaa","sayt":"https://bizim.media/"},
+    {"ad":"Media.az","kanal":"www.media.az","sayt":"https://media.az/"},
+    {"ad":"Patrul.az","kanal":"patrul.az","sayt":"https://patrulaz.az/"},
+    {"ad":"Baku.ws","kanal":"100090069260488","sayt":"https://baku.ws/"},
+    {"ad":"Publika.az","kanal":"61562742937742","sayt":"https://publika.az/"},
+    {"ad":"AzVision.az","kanal":"151469851671221","sayt":"https://azvision.az/"},
+    {"ad":"Bakupost","kanal":"bakupost","sayt":"https://www.bakupost.az/"},
+    {"ad":"Yenicag.az","kanal":"yenicagmedia","sayt":"https://yenicag.az/"},
+    {"ad":"Xalq qəzeti","kanal":"XQazeti","sayt":"https://xalqqazeti.az/az"},
+    {"ad":"Olke.az","kanal":"olkeaz","sayt":"https://olke.az/"},
+    {"ad":"Gəncəxəbər","kanal":"Gencexeber.az","sayt":"https://gencexeber.az/"},
+    {"ad":"Naxçıvan TV","kanal":"NaxcivanTeleviziyasi","sayt":"https://ntv.az/"},
+    {"ad":"Metbuat","kanal":"metbuat.az","sayt":"https://metbuat.az/"},
+    {"ad":"News24.az","kanal":"news24.az","sayt":"https://news24.az/"},
+    {"ad":"Modern.az","kanal":"modern.azgroup","sayt":"https://modern.az/"},
+    {"ad":"Anews.az","kanal":"anews.az1","sayt":"https://anews.az/"},
+    {"ad":"Yurd.Media","kanal":"61573144106571","sayt":"https://yurd.media/"},
+    {"ad":"Cross Media","kanal":"61566508529294","sayt":"https://crossmedia.az/az"}
+  ]
+}
