@@ -1,34 +1,4 @@
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/13/8/2/1,ok/133/8/3/0,ok/193/8/4/2,ok/283/8/2/1,ok/313/8/8/7,ok/103/8/7/6,ok/343/8/6/4,ok/943/8/4/0,ok/823/8/6/6,ok/733/8/1/1,ok/73/8/1/1,ok/763/8/3/0,ok/643/8/8/8,ok/523/8/7/7,ok/223/8/8/6 X sıra 500/0,500/0,500/4,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/0,500/0,500/1
-v2 fetch: tg 70/70 kanal, video 100, ig 1/15 hesab, video 17, keş 14, ig ünvansız 6, x 15 (isti 13), 4 dəq 1, rss 796, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 75 namizəd (sahib 7, x 15, tg 100, ig 17, rss 796)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
-v2 skip: tg-oxuaze/203662 — köhnə xəbər: ilk dərc 274 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (keçdi 1): 2133087229153268176 81dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 723 ms — gələn 75, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/20/8/2/1,ok/140/8/3/0,ok/200/8/4/2,ok/290/8/2/1,ok/320/8/8/7,ok/110/8/7/6,ok/350/8/6/4,ok/951/8/4/0,ok/830/8/6/6,ok/740/8/1/1,ok/80/8/1/1,ok/770/8/3/0,ok/650/8/8/8,ok/530/8/7/7,ok/230/8/8/6 X sıra 500/0,500/0,500/4,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/0,500/0,500/1
-v2 fetch: tg 70/70 kanal, video 100, ig 1/15 hesab, video 17, keş 14, ig ünvansız 6, x 15 (isti 13), 4 dəq 1, rss 796, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 75 namizəd (sahib 7, x 15, tg 100, ig 17, rss 796)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
-v2 skip: tg-oxuaze/203662 — köhnə xəbər: ilk dərc 275 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
-v2 az: 1 namizəd (keçdi 1): 2133087229153268176 81dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1106 ms — gələn 75, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/30/8/1/1,kes/150/8/3/0,kes/210/8/2/2,ok/0/8/1/1,kes/330/8/8/7,kes/120/8/6/6,kes/360/8/4/4,kes/961/8/2/0,kes/841/8/6/6,kes/750/8/1/1,kes/90/8/1/1,kes/781/8/1/0,kes/660/8/8/8,kes/540/8/7/7,kes/240/8/8/6, sorğu 1, saat 72/100
-v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/32/8/2/1,ok/152/8/3/0,ok/212/8/4/2,ok/1/8/2/1,ok/332/8/8/7,ok/122/8/7/6,ok/362/8/6/4,ok/962/8/4/0,ok/842/8/6/6,ok/752/8/1/1,ok/92/8/1/1,ok/782/8/3/0,ok/662/8/8/8,ok/542/8/7/7,ok/242/8/8/6 X sıra 500/0,500/0,500/4,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/0,500/0,500/1
-v2 fetch: tg 70/70 kanal, video 100, ig 1/15 hesab, video 17, keş 14, ig ünvansız 6, x 15 (isti 13), 4 dəq 1, rss 793, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: tg 70/70 kanal, video 100, ig 1/15 hesab, video 17, keş 14, ig ünvansız 6, x 15 (isti 13), 4 dəq 1, rss 793, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
 v2 fetch: 75 namizəd (sahib 7, x 15, tg 100, ig 17, rss 793)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
@@ -38,3 +8,33 @@ v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (keçdi 1): 2133087229153268176 82dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 747 ms — gələn 75, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 51
+v2 fetch: IG sıra ok/50/8/2/1,ok/170/8/3/0,ok/230/8/4/2,ok/20/8/2/1,ok/350/8/8/7,ok/140/8/7/6,ok/380/8/6/4,ok/981/8/4/0,ok/860/8/6/6,ok/770/8/1/1,ok/110/8/1/1,ok/800/8/3/0,ok/680/8/8/8,ok/560/8/7/7,ok/260/8/8/6 X sıra 500/0,500/0,500/4,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/0,500/0,500/1
+v2 fetch: tg 70/70 kanal, video 100, ig 1/15 hesab, video 17, keş 14, ig ünvansız 6, x 15 (isti 13), 4 dəq 1, rss 795, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 75 namizəd (sahib 7, x 15, tg 100, ig 17, rss 795)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
+v2 skip: tg-oxuaze/203662 — köhnə xəbər: ilk dərc 275 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
+v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (keçdi 1): 2133087229153268176 82dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1354 ms — gələn 75, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber cəhd 1
+v2 fetch: sahib növbəsi 51
+v2 fetch: IG sıra ok/63/8/2/1,ok/183/8/3/0,ok/243/8/4/2,ok/33/8/2/1,ok/364/8/8/7,ok/153/8/7/6,ok/394/8/6/4,ok/994/8/4/0,ok/874/8/6/6,ok/784/8/1/1,ok/123/8/1/1,ok/814/8/3/0,ok/694/8/8/8,ok/574/8/7/7,ok/273/8/8/6 X sıra 500/0,500/0,500/4,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/0,500/0,500/1
+v2 fetch: tg 70/70 kanal, video 100, ig 0/15 hesab, video 17, keş 15, ig ünvansız 6, x 15 (isti 13), 4 dəq 1, rss 793, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 75 namizəd (sahib 7, x 15, tg 100, ig 17, rss 793)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
+v2 skip: tg-oxuaze/203662 — köhnə xəbər: ilk dərc 275 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
+v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
+v2 az: 1 namizəd (keçdi 1): 2133087229153268176 82dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 804 ms — gələn 75, blok 3, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 70/70, müddət 10117 ms, yeni video yoxdur
+v2 post: tiktok — qaralama hələ təsdiqlənməyib
