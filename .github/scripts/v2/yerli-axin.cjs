@@ -15,10 +15,13 @@ function telegram(list) {
   return [...list,...TG.filter(m=>!varIdi.has(m.kanal.toLowerCase()))];
 }
 const teze = (x,now) => x?.id && Q.tezePenceresinde(now-Date.parse(x.publishedAt));
-function izle({f=globalThis.fetch,env,indi=Date.now,oyat=()=>{},log=()=>{},tv=TV,yt=YT,fb=FB}) {
+function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv=TV,yt=YT,fb=FB}) {
   const kes={tv:new Map(),yt:new Map(),fb:new Map()};
   const saytlar=tv.kanallar(), kanallar=yt.kanallar(), sehifeler=fb.kanallar();
   const sonra=new Map();
+  const ehtiyat=yt.ehtiyat?.({env:{YOUTUBE_CLIENT_ID:env.YOUTUBE_CLIENT_ID,
+    YOUTUBE_CLIENT_SECRET:env.YOUTUBE_CLIENT_SECRET,YOUTUBE_REFRESH_TOKEN:env.YOUTUBE_REFRESH_TOKEN},f});
+  let ytHal="—";
   let kanal=0,sehife=0,metaVaxt=0,metaHal="",gedir,dayandi=false;
   function temiz(now) {
     for (const m of Object.values(kes)) for (const [id,x] of m) if (!teze(x,now)) m.delete(id);
@@ -37,26 +40,35 @@ function izle({f=globalThis.fetch,env,indi=Date.now,oyat=()=>{},log=()=>{},tv=TV
     const now=indi(), ac=gedir=new AbortController(), timer=setTimeout(()=>ac.abort(),22500);
     timer.unref?.();
     const say={tv:0,yt:0,icaze:0,limit:0,xeta:0};
+    const alinmadi=[], saytXeta=[], ytXeta=new Map();
     let yeni=false;
     temiz(now);
+    function saxla(nov,items) {
+      for (const x of items) {
+        if (!teze(x,indi())) continue;
+        const old=kes[nov].get(x.id);
+        if (!old && !yeni) { yeni=true; queueMicrotask(()=>{if(!dayandi) oyat();}); }
+        kes[nov].set(x.id,old && Date.parse(old.publishedAt)<Date.parse(x.publishedAt) ? {...x,publishedAt:old.publishedAt} : x);
+      }
+    }
     async function sor(nov,mod,m) {
       if (dayandi || ac.signal.aborted) return;
-      let status="xeta";
+      let status="xeta", sebeb="";
       try {
         const items=await mod.oxu(m,{f,now,signal:ac.signal,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
-          hal:k=>{status=k;}});
+          hal:(k,s)=>{status=k; sebeb=s;}});
         if (dayandi || ac.signal.aborted) return;
-        for (const x of items) {
-          if (!teze(x,indi())) continue;
-          const old=kes[nov].get(x.id);
-          if (!old && !yeni) { yeni=true; queueMicrotask(()=>{if(!dayandi) oyat();}); }
-          kes[nov].set(x.id,old && old.publishedAt<x.publishedAt ? {...x,publishedAt:old.publishedAt} : x);
-        }
+        saxla(nov,items);
       } catch { status="xeta"; }
       if (nov==="fb") {
         if (status!=="gozle") metaHal=status;
       } else if (status==="ok") say[nov]++;
       else {
+        if (nov==="yt" && status==="xeta") {
+          alinmadi.push(m);
+          if (sebeb) ytXeta.set(sebeb,(ytXeta.get(sebeb)||0)+1);
+        }
+        if (nov==="tv") saytXeta.push(m.kanal+" "+status);
         say[status==="icaze"?"icaze":status==="limit"?"limit":"xeta"]++;
         if (status==="icaze" || status==="limit") sonra.set(m,now+(status==="limit"?15:30)*60e3);
       }
@@ -85,7 +97,13 @@ function izle({f=globalThis.fetch,env,indi=Date.now,oyat=()=>{},log=()=>{},tv=TV
         while(j<isler.length && !ac.signal.aborted) await isler[j++]();
       }));
       if (dayandi) return;
-      log(`v2 fetch: yerli sayt ${say.tv}/${tvSay}, YouTube ${say.yt}/${isler.length-ytSay} (${kanallar.length}), Facebook ${metaHal || "—"} (${sehifeler.length}), icazə ${say.icaze}, limit ${say.limit}, xəta ${say.xeta}, təzə sayt/yt/fb ${kes.tv.size}/${kes.yt.size}/${kes.fb.size}`);
+      if (ehtiyat && alinmadi.length && !ac.signal.aborted) {
+        const items=await ehtiyat(alinmadi,{now,signal:ac.signal,hal:k=>{ytHal=k;}});
+        if (dayandi) return;
+        if (!ac.signal.aborted) saxla("yt",items);
+      }
+      const sebebler=[...saytXeta,...Array.from(ytXeta,([s,n])=>s+" "+n)];
+      log(`v2 fetch: yerli sayt ${say.tv}/${tvSay}, YouTube ${say.yt}/${isler.length-ytSay} (${kanallar.length}), YT API ${ytHal}, Facebook ${metaHal || "—"} (${sehifeler.length}), icazə ${say.icaze}, limit ${say.limit}, xəta ${say.xeta}, təzə sayt/yt/fb ${kes.tv.size}/${kes.yt.size}/${kes.fb.size}${sebebler.length?", "+sebebler.join(", "):""}`);
     } finally { clearTimeout(timer); gedir=null; }
   }
   function dayan() { dayandi=true; gedir?.abort(); }

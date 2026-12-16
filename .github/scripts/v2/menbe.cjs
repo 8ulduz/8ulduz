@@ -451,12 +451,17 @@ function xSorular(hesablar, {env, now, f, qisa, say, elave}) {
         const oxu = ad => f(XI.FX(ad), {headers:{"user-agent":"Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)",accept:"application/json"},redirect:"error",signal});
         const reportaj = h.a===REPORTAJ, ad=h.a.toLowerCase();
         let r = await oxu(kes.ad || h.a);
-        // Eyni profil bəzən boş 404 verir. İkinci yazılış da saat həddindədir.
-        if (reportaj && r?.status===404 && !signal.aborted && k.vaxt.length<max && now>=k.sus) {
+        // Eyni profil bəzən boş 404 və ya 500 verir. İlk 500-də bir dəfə
+        // saytın da işlətdiyi ikinci yazılışı sına. Fasilə və saat həddi ortaqdır.
+        const alternativ=r?.status===404 || (r?.status===500 && kes.cehd===0);
+        if (reportaj && alternativ && !r.headers?.get?.("retry-after") &&
+            !signal.aborted && k.vaxt.length<max && now>=k.sus) {
           const diger = kes.ad===ad ? REPORTAJ : ad;
           k.vaxt.push(now);
           say.xSorgu++;
-          r = await oxu(diger);
+          const ikinci=await oxu(diger);
+          // İkinci 404 ilk server xətasından sonrakı fasiləni ləğv etmir.
+          if (r.status!==500 || ikinci?.status!==404) r=ikinci;
           if (r?.ok) kes.ad=diger;
         }
         if (reportaj) kes.hal=String(r?.status || "xəta");

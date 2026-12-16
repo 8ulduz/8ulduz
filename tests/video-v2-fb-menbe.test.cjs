@@ -110,3 +110,50 @@ test("Açarsız, kənar və ya dayandırılmış sorğu açılmır, eyni vaxtda 
   await run(f,{now:now+60000});
   assert.equal(n,2);
 });
+test("Graph 100 cavabından sonra yalnız növbəti dəqiqədə xəbər səhifəsi axtarılır",async()=>{
+  const hal=[],fields=[],meqale="https://apa.az/az/hadise/metro-310203";
+  const v={...clip,title:undefined,published:undefined,description:title+" "+meqale};
+  const f=async(url)=>{
+    fields.push(new URL(url).searchParams.get("fields"));
+    if (fields.length===1) return Response.json({error:{code:100,message:"Unknown field "+env.FB_PAGE_TOKEN}},{status:400});
+    return cavab([v,{...v,from:null},{...v,from:{id:"4444444"}},{...v,published:false},{...v,is_crosspost_video:true}]);
+  };
+  const get=dt=>run(f,{now:now+dt,hal:k=>hal.push(k)});
+  await get(0); await get(59999);
+  assert.equal(fields.length,1);
+  const items=await get(60000);
+  assert.deepEqual(hal,["graph_100","gozle","meta"]);
+  assert.equal(fields.length,2);
+  assert.match(fields[0],/,source}/);
+  assert.doesNotMatch(fields[1],/source|is_crosspost_video|published|title/);
+  assert.equal(items.length,1);
+  assert.equal(items[0].url,undefined);
+  assert.equal(FB.tesdiqli(items[0]),false);
+  assert.equal(FB.meqaleler(items)[0].sourceUrl,meqale);
+});
+test("İcazə, açar və Meta həddi xətası sadələşdirilmiş sorğuya keçmir",async()=>{
+  for (const [status,error,kod] of [[400,{code:190},"icaze"],[400,{code:100,error_subcode:33},"icaze"],
+    [400,{code:100,message:"Missing permission"},"icaze"],[403,{code:100},"icaze"],[429,{code:100},"limit"]]) {
+    const hal=[],fields=[];
+    const f=async url=>{fields.push(new URL(url).searchParams.get("fields"));return Response.json({error},{status});};
+    for (const dt of [0,60000,3600000]) await run(f,{now:now+dt,hal:k=>hal.push(k)});
+    assert.deepEqual(hal,[kod,"gozle",kod]);
+    assert.equal(fields.length,2);
+    assert.ok(fields.every(s=>s.includes(",source}")));
+  }
+});
+test("Xəta yalnız etibarlı Graph və HTTP kodu və ya növü ilə ölçülür",async()=>{
+  const secret=env.FB_PAGE_TOKEN;
+  for (const [f,kod] of [
+    [async()=>Response.json({error:{code:803,message:secret}},{status:400}),"graph_803"],
+    [async()=>Response.json({error:{code:secret,message:secret}},{status:400}),"http_400"],
+    [async()=>new Response(secret,{status:503}),"http_503"],
+    [async()=>new Response(secret),"format"],
+    [async()=>new Response(secret,{status:302}),"yon"],
+    [async()=>{throw Error(secret);},"sebeke"]
+  ]) {
+    const hal=[];
+    assert.deepEqual(await run(f,{hal:k=>hal.push(k)}),[]);
+    assert.deepEqual(hal,[kod]);
+  }
+});
