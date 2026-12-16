@@ -1,4 +1,3 @@
-v2 secim: 1082 ms — gələn 48, blok 0, köhnə 0, təkrar 1, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 48
 v2 fetch: tg 42/42 kanal, video 3, ig 15/15 hesab, video 2, sorğu 0, x 43 (isti 13), 4 dəq 0, rss 150
 v2 fetch: 48 namizəd (sahib 4, x 43, tg 3, ig 2, rss 150)
@@ -38,3 +37,4 @@ v2 fetch: 48 namizəd (sahib 4, x 43, tg 3, ig 2, rss 151)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 mix: facebook son 60 dəq 0/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 0/6 digər 0/4, instagram son 60 dəq 0/4 AZ 0/6 digər 0/4, youtube son 60 dəq 0/5 AZ 0/6 digər 0/4, tiktok son 60 dəq 0/5 (rezerv 1) AZ 0/6 digər 0/4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
