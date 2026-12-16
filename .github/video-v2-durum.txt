@@ -1,12 +1,3 @@
-v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 26 AZ 0/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 358 ms — gələn 45, blok 1, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30003 ms, cavab 42/42, müddət 1798 ms, yeni video var
-v2 fetch: sahib növbəsi 48
-v2 fetch: tg 42/42 kanal, video 18, ig 14/15 hesab, video 7, sorğu 0, ig ünvansız 1, x 29 (isti 13), 4 dəq 1, rss 326, sayt videosu 0, səhifə 0
-v2 fetch: 46 namizəd (sahib 4, x 29, tg 18, ig 7, rss 326)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 540 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +29,12 @@ v2 fetch: TG axtarışı 30002 ms, cavab 42/42, müddət 1261 ms, yeni video yox
 v2 post: tiktok — qaralama hələ təsdiqlənməyib
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 fetch: sahib növbəsi 48
+v2 fetch: TG axtarışı ilk, cavab 70/70, müddət 996 ms, yeni video var
+v2 fetch: tg 0/70 kanal, video 0, ig 15/15 hesab, video 9, sorğu 15, ig ünvansız 1, x 10 (isti 13), 4 dəq 2, rss 338, sayt videosu 0, səhifə 0, fb 0, Reportaj — video 0, uyğun 0
+v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
+v2 fetch: 20 namizəd (sahib 4, x 10, tg 0, ig 9, rss 338)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133033085423833150 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 26 AZ 0/6 digər 4/4, instagram son 60 dəq 4/4 AZ 0/6 digər 4/4, youtube son 60 dəq 4/5 AZ 0/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
+v2 az: 0 namizəd
