@@ -1,13 +1,18 @@
+v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
+v2 skip: tg-mediaaznews/218228 — təhlükəsizlik rəddi yapışıqdır (usaq: Psixoloji mərkəzdə uşağa qarşı zorakılıq ehtimalı araşdırılır.)
+v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/203685 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 3/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-fanat_az/32152 3dəq eyni video | 2133146114245488877 132dəq keçdi
+v2 az: 1 namizəd (keçdi 1): 2133146114245488877 136dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1606 ms — gələn 89, blok 5, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1705 ms — gələn 94, blok 5, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/29/8/8/0,ok/119/8/2/1,ok/178/8/4/0,ok/177/8/6/4,ok/178/8/3/0,ok/177/8/7/4,ok/177/8/5/5,ok/177/8/6/5,ok/177/8/2/0,ok/177/8/4/4,ok/176/8/0/0,ok/176/8/2/2,ok/176/8/6/2,ok/176/8/8/8,ok/89/8/6/5,ok/175/8/8/6 X sıra 404/0,404/0,404/0,500/0,404/0,500/4,404/0,500/0,500/5,404/0,500/12,500/0,500/6
-v2 fetch: tg 70/71 kanal, video 73, ig 1/16 hesab, video 20, keş 15, ig ünvansız 20, x 44 (isti 13), 4 dəq 3, rss 856, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 6, uyğun 0
-v2 fetch: 89 namizəd (sahib 6, x 44, tg 73, ig 20, rss 856)
+v2 fetch: IG sıra ok/213/8/8/0,ok/303/8/2/1,ok/183/8/4/0,ok/3/8/6/4,ok/63/8/3/0,ok/361/8/7/4,ok/360/8/5/5,ok/93/8/6/5,ok/360/8/2/0,ok/360/8/4/4,ok/360/8/0/0,ok/360/8/2/2,ok/359/8/6/2,ok/359/8/8/8,ok/273/8/6/5,ok/359/8/8/6 X sıra 200/2,200/0,200/3,500/0,200/4,500/4,200/1,500/0,500/5,500/1,500/12,500/0,500/6
+v2 fetch: tg 71/71 kanal, video 76, ig 1/16 hesab, video 20, keş 15, ig ünvansız 20, x 49 (isti 13), 4 dəq 1, rss 861, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 6, uyğun 0
+v2 fetch: 95 namizəd (sahib 6, x 49, tg 76, ig 20, rss 861)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-fanat_az/32152 — eyni video
 v2 skip: tg-xqazeti/42585 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
@@ -16,16 +21,14 @@ v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-oxuaze/203685 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 3/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-fanat_az/32152 3dəq eyni video | 2133146114245488877 133dəq keçdi
+v2 az: 2 namizəd (keçdi 2): tg-modern_azz/96631 1dəq keçdi | 2133146114245488877 136dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 767 ms — gələn 89, blok 5, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/31/8/8/0,kes/121/8/1/1,ok/1/8/4/0,kes/179/8/4/4,kes/179/8/3/0,kes/179/8/7/4,kes/178/8/5/5,kes/178/8/5/5,kes/178/8/2/0,kes/178/8/4/4,kes/178/8/0/0,kes/178/8/2/2,kes/177/8/5/2,kes/177/8/8/8,kes/91/8/5/5,kes/177/8/8/6, sorğu 1, saat 20/100
+v2 secim: 921 ms — gələn 95, blok 5, köhnə 0, təkrar 3, sahib 0, təcili 1, az 0, dünya 79, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/37/8/8/0,ok/127/8/2/1,ok/7/8/4/0,ok/185/8/6/4,ok/185/8/3/0,ok/185/8/7/4,ok/185/8/5/5,ok/184/8/6/5,ok/184/8/2/0,ok/184/8/4/4,ok/184/8/0/0,ok/184/8/2/2,ok/184/8/6/2,ok/183/8/8/8,ok/97/8/6/5,ok/183/8/8/6 X sıra 404/0,404/0,404/0,500/0,404/0,500/4,404/0,500/0,500/5,404/0,500/12,500/0,500/6
-v2 fetch: tg 71/71 kanal, video 76, ig 1/16 hesab, video 20, keş 15, ig ünvansız 20, x 44 (isti 13), 4 dəq 3, rss 857, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 6, uyğun 0
-v2 fetch: 91 namizəd (sahib 6, x 44, tg 76, ig 20, rss 857)
+v2 fetch: IG sıra ok/217/8/8/0,ok/307/8/2/1,ok/187/8/4/0,ok/7/8/6/4,ok/67/8/3/0,ok/365/8/7/4,ok/365/8/5/5,ok/97/8/6/5,ok/365/8/2/0,ok/365/8/4/4,ok/364/8/0/0,ok/364/8/2/2,ok/364/8/6/2,ok/364/8/8/8,ok/277/8/6/5,ok/363/8/8/6 X sıra 200/2,200/0,200/3,500/0,200/4,500/4,200/1,500/0,500/5,500/1,500/12,500/0,500/6
+v2 fetch: tg 71/71 kanal, video 76, ig 1/16 hesab, video 20, keş 15, ig ünvansız 20, x 49 (isti 13), 4 dəq 1, rss 861, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 6, uyğun 0
+v2 fetch: 95 namizəd (sahib 6, x 49, tg 76, ig 20, rss 861)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-fanat_az/32152 — eyni video
 v2 skip: tg-xqazeti/42585 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18130041103987995 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum Xalq artisti, professor Murad Adıgözəlzadə ilə vida mərasimi başa çatıb.)
@@ -34,7 +37,4 @@ v2 skip: 2133148383355572621 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-oxuaze/203685 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 3/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-fanat_az/32152 3dəq eyni video | 2133146114245488877 133dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2473 ms — gələn 91, blok 5, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 75, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
+v2 az: 2 namizəd (keçdi 2): tg-modern_azz/96631 1dəq keçdi | 2133146114245488877 136dəq keçdi
