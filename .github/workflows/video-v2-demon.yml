@@ -124,13 +124,17 @@ jobs:
       - name: faster-whisper
         continue-on-error: true
         run: python3 -c "import faster_whisper" 2>/dev/null || python3 -m pip install -q faster-whisper
+      - name: Hava proqnozunun səsi
+        continue-on-error: true
+        run: python3 -m pip install -q "edge-tts>=7,<8"
       - name: Dövrə
         env:
           VIDEO_V2_MONTAJ: "1"
           KINO_VIDEO: "1"
           KINO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
-          HAVA_VIDEO: ${{ vars.HAVA_VIDEO }}
-          HAVA_VAXT: ${{ vars.HAVA_VAXT }}
+          HAVA_VIDEO: "1"
+          HAVA_VAXT: "20:45"
+          OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
           VIDEO_V2_HAL: .video-v2/state.json
           VIDEO_V2_DIR: video-v2-out
           VIDEO_V2_OMUR_MS: "20700000"

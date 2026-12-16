@@ -19,18 +19,18 @@ async function dovr(t,list,opt={}) {
     siyaset:()=>"",eman:{istisnaVar:()=>false,blokSebebi:()=>""},tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""},
     endir:async()=>({ok:true}), probe:()=>({duration:20,audio:false}),hash:()=>"hash-"+list[0].id,
     kadrlar:()=>["a","b"],hereket:()=>false,render:({out})=>{fs.writeFileSync(out,"real");return {ok:true};},
-    sorgu:async prompt=>prompt.startsWith("Sən") ? {red:"",goruntu:opt.goruntu||"video",hava:true,azXeber:true,basliq:opt.basliq||x.title} : {uygun:true},
+    sorgu:async prompt=>prompt.startsWith("Sən") ? {red:"",goruntu:opt.goruntu||"video",hava:opt.hava??W.proqnoz(list[0]),azXeber:true,basliq:opt.basliq||list[0].title} : {uygun:true},
     sonYoxla:async()=>"",tesdiq:async()=>{bot.push(true);return null;},
     paylas:async(file,sec,{yalniz})=>{pay.push({sec,yalniz});return yalniz.filter(n=>n!=="tiktok").map(net=>({net}));}
   });
   return {h,state,pay,bot};
 }
-test("20:45-dən ilk açıq yerə real yerli proqnoz, AZ payı və birbaşa dərc", async t=>{
+test("20:45-də başqa proqnoz önbaxışa belə getmir, təzə AZ xəbəri birbaşa gedir", async t=>{
   assert.equal(W.vaxt({},now-1),false);
   assert.equal(W.vaxt({},now),true);
   assert.equal(W.vaxt({HAVA_VAXT:"21:30"},now),false);
   const {h,state,pay,bot}=await dovr(t,[az,x]);
-  assert.equal(h.secildi,x.id);
+  assert.equal(h.secildi,az.id);
   assert.deepEqual(bot,[]);
   assert.equal(pay.length,1);
   for(const net of ["facebook","instagram","youtube"]) {
@@ -38,13 +38,17 @@ test("20:45-dən ilk açıq yerə real yerli proqnoz, AZ payı və birbaşa dər
     assert.equal(R.hesab(state,net,now).az,1);
   }
   assert.ok(!pay[0].yalniz.includes("telegram"));
-  assert.equal(state.posted[0].proqnoz,"2026-12-16");
-  assert.equal(W.tutulub(state,"2026-12-16",now),true);
-  assert.equal(W.sabah({...x,publishedAt:vaxt(now+86400e3)}),"2026-12-17");
-  assert.equal((await dovr(t,[{...x,id:"tg-oxuaze/70",title:"Azərbaycanda sabah hava şəraiti dəyişəcək"}],{state})).pay.length,0);
+  assert.ok(!state.posted[0].proqnoz);
+  assert.equal(W.tutulub(state,"2026-12-16",now),false);
+  assert.equal(W.sabah(now+86400e3),"2026-12-17");
+  for(const [sec,opt] of [[x,{}],[{...x,id:"tg-oxuaze/70",title:"Azərbaycanda sabah hava şəraiti dəyişəcək"},{}],[az,{hava:true}]]) {
+    const r=await dovr(t,[sec],opt);
+    assert.deepEqual(r.pay,[]);
+    assert.deepEqual(r.bot,[]);
+  }
 });
 test("gün yalnız proqnoz qəbzi ilə bağlanır, paralel rezerv qorunur",async()=>{
-  const s=H.bos(), gun=W.sabah(x);
+  const s=H.bos(), gun=W.sabah(now);
   const e={...x,proqnoz:gun};
   const a=await H.rezerv(s,e,{env,now});
   assert.equal(a.ok,true);
@@ -65,7 +69,7 @@ test("köhnə, bağlı, kart və xarici xəbər AZ proqnozu ola bilmir", async t
     assert.equal(r.state.posted.length,0);
   }
   const s = {...x,sahib:true};
-  assert.equal(W.sirala([s,x],H.bos(),env,now)[0],s);
+  assert.equal(W.proqnoz(s),false);
   assert.equal(W.proqnoz({...x,title:"Bakıda açıq havada çay süfrəsi"}),false);
 });
 test("öz tərcüməsi kadrın vaxtı və yazıldığı yerlə tanınır, əlavə yad yazı keçmir",async t=>{
@@ -80,4 +84,25 @@ test("öz tərcüməsi kadrın vaxtı və yazıldığı yerlə tanınır, əlav�
     return JSON.stringify({blok:true,yad:true,qaliq:[{tip:"loqo",box_2d:[5,5,40,60]}]});
   }});
   assert.equal(Y.temizSon(cavab),false);
+});
+test("İki səhnənin yeri qorunur, sahibin göndərişinə və hazır təsdiqə toxunulmur",()=>{
+  const state=H.bos(), e={...env,KINO_VIDEO:"1",HAVA_VIDEO:"1"};
+  const elave=pay=>state.posted.push({pay,t:now/1000-7200,nets:["facebook","instagram","youtube"]});
+  elave("diger");
+  assert.equal(R.teklifYeri(state,now,e),true);
+  elave("diger");
+  assert.equal(R.teklifYeri(state,now,e),false);
+  assert.ok(R.plan(state,now,e,{tesdiqli:true}).diger.includes("instagram"));
+  assert.ok(R.plan(state,now,e,{sahib:true}).sahib.includes("facebook"));
+  state.kino=[{t:now/1000-7200}];
+  assert.equal(R.teklifYeri(state,now,e),true);
+  state.gozle=[{until:now+30000}];
+  assert.equal(R.teklifYeri(state,now,e),false);
+  for(let i=0;i<5;i++) elave("az");
+  assert.equal(R.plan(state,now,e).xeberYer,false);
+  const hava={id:"hava-"+W.sabah(now),m:"hava",publishedAt:vaxt(now)};
+  assert.ok(R.plan(state,now,e,hava).az.includes("instagram"));
+  elave("diger");
+  elave("diger");
+  assert.equal(R.plan(state,now,e).xeberYer,true);
 });

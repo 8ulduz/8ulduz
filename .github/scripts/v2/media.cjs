@@ -22,11 +22,25 @@ function hash(file) {
   h.update(fs.readFileSync(file));
   return h.digest("hex");
 }
-async function endir(url, dest, f = globalThis.fetch) {
-  if (!urlOlur(url)) return { ok: false, sebeb: "video ünvanı tanınmır" };
-  const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(40000), redirect: "follow" }).catch(e => ({ err: e }));
+async function endir(url, dest, f = globalThis.fetch, x) {
+  if (!urlOlur(url,x)) return { ok: false, sebeb: "video ünvanı tanınmır" };
+  const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(40000), redirect: x?.nov === "rss" ? "error" : "follow" }).catch(e => ({ err: e }));
   if (r?.err || !r?.ok) return { ok: false, sebeb: `fayl alınmadı (${r?.status || r?.err?.name || "şəbəkə"})` };
-  const buf = Buffer.from(await r.arrayBuffer());
+  const boyuk = {ok:false,sebeb:"fayl böyükdür"};
+  if (Number(r.headers?.get?.("content-length")) > MAX_BAYT) {
+    await r.body?.cancel?.();
+    return boyuk;
+  }
+  const hisseler = [];
+  let bayt = 0;
+  if (r.body?.[Symbol.asyncIterator]) {
+    for await (const hisse of r.body) {
+      bayt += hisse.length;
+      if (bayt > MAX_BAYT) return boyuk;
+      hisseler.push(hisse);
+    }
+  }
+  const buf = r.body?.[Symbol.asyncIterator] ? Buffer.concat(hisseler,bayt) : Buffer.from(await r.arrayBuffer());
   if (!buf.length) return { ok: false, sebeb: "fayl boşdur" };
   if (buf.length > MAX_BAYT) return { ok: false, sebeb: `fayl böyükdür (${Math.round(buf.length / 1e6)} MB)` };
   fs.writeFileSync(dest, buf);
@@ -239,7 +253,28 @@ function tercumeAlt(V,subs,width,height,yazilar,obyektler,tel) {
   }
   return {subBottom,subHeight};
 }
-function altBlok(title, duration, dest, { width, height, yazilar, obyektler = [], subs }) {
+// Libass başlığın arxasındakı 9 yarımşəffaf qatı hər kadrda yenidən
+// çəkir. Təzə xəbər üçün qonşu qatları qruplaşdırırıq. Üst-üstə düşən
+// n qatın buraxdığı işıq Tⁿ-dir. Mətn, loqo və gediş xətti dəyişmir.
+function yigisdir(ass, lf) {
+  if (lf.fadeLayers !== 9 || !/^&H[0-9A-F]{2}&$/i.test(lf.fadeAlpha)) return ass;
+  const alpha = "\\1a" + lf.fadeAlpha;
+  const rows = ass.split("\n");
+  const fon = s => s.startsWith("Dialogue: 0,") && s.includes(",Shape,") &&
+    s.includes("\\blur24") && s.includes(alpha);
+  if (rows.filter(fon).length !== lf.fadeLayers) return ass;
+  const t = parseInt(lf.fadeAlpha.slice(2,4),16) / 255;
+  const qat = [1,0,3,0,0,3,0,0,2];
+  let i = 0;
+  return rows.flatMap(s => {
+    if (!fon(s)) return [s];
+    const n = qat[i++];
+    if (!n) return [];
+    const a = Math.round(255 * t ** n).toString(16).toUpperCase().padStart(2,"0");
+    return [s.replace(alpha,"\\1a&H" + a + "&")];
+  }).join("\n");
+}
+function altBlok(title, duration, dest, { width, height, yazilar, obyektler = [], subs, teze }) {
   const V = require("../video-xeber.cjs");
   const { SABIT } = V;
   const head = V.sabitBasliq(title);
@@ -263,7 +298,8 @@ function altBlok(title, duration, dest, { width, height, yazilar, obyektler = []
   const d = Math.max(0.5, Number(duration) || 1);
   const tl = { duration: d, head: [0, 0.35], lead: 0.35, chunks: [], outro: [d, d], cumle: 0, voiceCut: null };
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, V.ass(p, tl));
+  const ass = V.ass(p, tl);
+  fs.writeFileSync(dest, teze ? yigisdir(ass, V.LF) : ass);
   const b = V.blok(p);
   return { ass: dest, logoY: b.logoY, band, panel, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fontDir) ? fontDir : "" };
 }

@@ -26,6 +26,14 @@ function baxisaAyir(state, now) {
 // Şəxsi videonun mətni, keçidi və modelin cavabı burada saxlanmır.
 const addimlar = new Set(["endirme","kadr","yoxlama","nitq","basliq","ffmpeg","son-kadr"]);
 function xetaKodu(s = "") {
+  if (/^kənar hava/.test(s)) return "hava";
+  if (/^səhnə təsdiqlənmədi/.test(s)) return "sehne";
+  if (/^əsər qadağandır/.test(s)) return "eser";
+  if (/^real görüntü deyil|^hərəkət yoxdur/.test(s)) return "sekil";
+  if (/^fayl böyükdür/.test(s)) return "olcu";
+  if (/^fayl alınmadı|^video oxunmadı/.test(s)) return "fayl";
+  if (/^texnologiya seçimi/.test(s)) return "movzu";
+  if (/^danışıq yazılmadı/.test(s)) return "nitq";
   if (/^Kadr rəddi/.test(s)) return "redd";
   if (/^Kadr cavabı natamam/.test(s)) return "natamam";
   if (/^Kadr emalı/.test(s)) return "emal";
@@ -48,15 +56,15 @@ function xetaKodu(s = "") {
   if (/4 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";
 }
-const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : x._havaNamized || Q.azSayilir(x) ? "xeber" : "baxis";
+const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
 function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
-  const teklif = T.yerVar(state,now);
+  const teklif = T.yerVar(state,now) && R.teklifYeri(state,now,env,pay);
   baxisaAyir(state,now);
   // Başlıqda şəhər yoxdursa, yerli kanalın təzə görüntüsünü kadrdan
   // yoxlaya bilərik. Nəticə yalnız emaldan sonra Azərbaycan xəbəri sayılır.
-  const namelum = x => nov(x) === "baxis" && ["tg","ig"].includes(x.nov) && x.m === "xeber" &&
+  const namelum = x => nov(x) === "baxis" && ["tg","ig","rss"].includes(x.nov) && x.m === "xeber" &&
     Q.azHadise(x) === null && Number.isFinite(Date.parse(x.publishedAt)) &&
     now >= Date.parse(x.publishedAt) && Q.montajQal(now - (x._derc || Date.parse(x.publishedAt))) > 0;
   const yoxlanacaq = pay.xeberYer && !list.some(Q.azSayilir) && list.find(x => namelum(x) &&
@@ -77,11 +85,11 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     const dolu = k === "xeber" && isler.get(ehtiyat)?.yer === path.join(dir,k);
     const yer = path.join(dir, dolu ? ehtiyat : k);
     fs.mkdirSync(yer, {recursive:true});
-    const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
+    const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
     const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
     isler.set(k,job);
     const iz = (state.montaj ||= {})[k] = { t:now, cehd:(state.cehd?.[job.id] || 0)+1, addim:"endirme" };
-    if (x._kataloq) require("./sahne.cjs").goturuldu(x);
+    if (x._kataloq) require("./sahne.cjs").goturuldu(x,state,now);
     const basla = item => {
       const xeber = k === "xeber";
       const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) : 300000;
@@ -194,7 +202,7 @@ if (require.main === module) process.once("message", async ({x,xeber,dir,filmDir
   try {
     const evvel = state.emn[x.id];
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:vaxt.sor, state,
-      dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, filmDir, bildir:async()=>false,
+      dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, xeber, filmDir, bildir:async()=>false,
         merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
     if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "4 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");

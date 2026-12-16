@@ -255,6 +255,9 @@ function bagliXeberler(x,state,now) {
   const eyni = [];
   for (const p of state.posted || []) {
     if (!p || (x.sahib && x._yeniden && kohneRezerv(p,x,x._yeniden))) continue;
+    // Başlığı eyni qalsa da ayrı tarixlərin proqnozu ayrı xəbərdir.
+    // Fayl, kadr, nitq və ID təkrarı bundan əvvəl ayrıca yoxlanılır.
+    if (p.proqnoz && x.proqnoz && p.proqnoz !== x.proqnoz) continue;
     const yas = sec - Number(p.t);
     const yaxin = yas <= TEKRAR_DEQ * 60;
     // Əvvəlki müqayisə montaj və rezerv arasında da qüvvədədir.
@@ -361,7 +364,7 @@ function kinoYeri(state, now, film, gun = 3) {
   return "";
 }
 function kinoBasliq(film) {
-  const s = String(film || "").replace(/\s+/g, " ").trim().replace(/^["'«„]+|["'»“]+$/g, "").trim();
+  const s = String(film || "").replace(/\s+/g, " ").trim().replace(/^["'«„“]+|["'»“”]+$/g, "").trim();
   return s ? s.slice(0, 80) : "";
 }
 // Siyasi mətn qapısı. Uşaq/qan/çılpaqlıq/süni görüntü kadr sorğusundadır, söz siyahısı ilə yox.

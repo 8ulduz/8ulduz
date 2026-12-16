@@ -48,6 +48,16 @@ class Restore:
             region(self.active,box)[:]=255
         self.active[self.protect!=0]=0
         self.clear=np.zeros_like(self.active)
+        # The logo coordinates do not change during the clip. Reuse masks
+        # across frames and donors. A protected caption is neither a motion
+        # reference nor a source of pixels to paste onto the subject.
+        self.masks=[]
+        for _,roi in self.boxes:
+            protected=region(self.protect,roi)
+            blocked=cv.bitwise_or(region(self.active,roi),protected)
+            self.masks.append((cv.bitwise_not(cv.dilate(blocked,None,iterations=3)),
+                               cv.bitwise_not(cv.dilate(blocked,None,iterations=4)),
+                               cv.bitwise_not(cv.dilate(protected,None,iterations=4))))
 
     def entry(self,im,i):
         return im,self.active if i/FPS < self.until else self.clear
@@ -57,7 +67,7 @@ class Restore:
         if mask is self.clear:
             return im
         result=im.copy()
-        for box,roi in self.boxes:
+        for (box,roi),(visible,known,after) in zip(self.boxes,self.masks):
             if not cv.countNonZero(region(mask,box)):
                 continue
             src=region(im,roi)
@@ -65,7 +75,6 @@ class Restore:
             # Track textured points on the visible scene only. Reject cuts,
             # foreground mismatches and any pixel behind a donor's own text.
             gray=cv.cvtColor(src,cv.COLOR_BGR2GRAY)
-            visible=cv.bitwise_not(cv.dilate(unknown,None,iterations=3))
             points=cv.goodFeaturesToTrack(gray,70,.012,6,mask=visible)
             fixed=src.copy()
             left=unknown.copy()
@@ -84,8 +93,16 @@ class Restore:
                     if mat is None or inliers.sum()<max(5,.55*good.sum()) or not (.90<mat[0,0]<1.11) or abs(mat[0,1])>.12:
                         continue
                     wh=gray.shape[::-1]
-                    known=cv.bitwise_not(cv.dilate(region(hidden,roi),None,iterations=4))
-                    valid=cv.warpAffine(known,mat,wh,flags=cv.WARP_INVERSE_MAP|cv.INTER_NEAREST)
+                    # Under four pixels of displacement the whole logo
+                    # stays behind the donor's four-pixel exclusion margin.
+                    # A frame after the graphic disappears is still usable.
+                    if hidden is mask:
+                        dx=abs(mat[0,0]-1)*wh[0]+abs(mat[0,1])*wh[1]+abs(mat[0,2])
+                        dy=abs(mat[1,0])*wh[0]+abs(mat[1,1]-1)*wh[1]+abs(mat[1,2])
+                        if max(dx,dy)<4:
+                            continue
+                    valid=cv.warpAffine(after if hidden is self.clear else known,mat,wh,
+                                        flags=cv.WARP_INVERSE_MAP|cv.INTER_NEAREST)
                     missing=cv.bitwise_and(left,valid)
                     if not cv.countNonZero(missing):
                         continue

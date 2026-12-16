@@ -94,8 +94,8 @@ const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
 const LENT_ARA = 30000;
 let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
-function gorunen(s) { return /v2 (canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino):/.test(s); }
-function vacibDurum(s) { return /v2 (post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
+function gorunen(s) { return /v2 (hava|canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino):/.test(s); }
+function vacibDurum(s) { return /v2 (hava|post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
 function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync(path.join(__dirname, "../../video-v2-rejim"), "utf8")) {
   if (env.VIDEO_V2_CANLI === "0") state.rejim = "quru";
   else if (env.GITHUB_ACTIONS === "true") {
@@ -132,7 +132,7 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
           ".github/scripts/v2/",".github/scripts/sahib-bot.cjs",".github/scripts/sahib-yeniden.cjs",".github/scripts/tiktok.cjs",
           ".github/scripts/video-ssenari.cjs",".github/workflows/video-v2-demon.yml",
           ".github/scripts/video-berpa.cjs",".github/scripts/video-berpa.py",".github/scripts/video-xeber.cjs",
-          ".github/scripts/video-kino.cjs",".github/scripts/video-yazi.cjs",".github/scripts/video_yazi.py",
+          ".github/scripts/video-hava.cjs",".github/scripts/video-kino.cjs",".github/scripts/video-yazi.cjs",".github/scripts/video_yazi.py",
           ".github/video-kino.json",".github/video-eserler.json",".github/video-kanal.json",
           ".github/video-tehlukesizlik.json",".github/video-v2-rejim");
         if (diff?.stdout?.trim()) yeniKod();
@@ -181,7 +181,7 @@ async function durumYaz(env, s, f = globalThis.fetch) {
 }
 function jurnal(env, s) {
   console.log(s);
-  if (env.GITHUB_ACTIONS === "true" && /v2 (post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum|kilid|merhele|tesdiq|mix):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
+  if (env.GITHUB_ACTIONS === "true" && /v2 (hava|post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum|kilid|merhele|tesdiq|mix):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
   return durumYaz(env, s);
 }
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
@@ -220,7 +220,9 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
       }
       const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
       const lentQal = siqnal && env.GITHUB_ACTIONS === "true" && !yenilenir ? sonLent + LENT_ARA - indi() : Infinity;
-      const fasilə = Math.max(0, Math.min(Q.POLL_MS - (indi() - bas), qalan, lentQal));
+      const buraxilis = env.HAVA_VIDEO === "1" ? require("./hava.cjs").basla(env,bas) : 0;
+      const havaQal = bas < buraxilis ? buraxilis - indi() : Infinity;
+      const fasilə = Math.max(0, Math.min(Q.POLL_MS - (indi() - bas), qalan, lentQal, havaQal));
       await (siqnal?.gozle || gozleFn)(fasilə);
     }
   } finally { tgLent?.dayan(); }
