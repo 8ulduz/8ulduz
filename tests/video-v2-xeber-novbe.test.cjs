@@ -305,3 +305,14 @@ test("Yüklənməyən ilk fayl başqa redaksiyanın eyni hadisədən təzə vide
     assert.deepEqual(sec(11000),[]);
   }
 });
+
+test("Yeri yalnız kadrda təsdiqlənmiş xəbər nişan qaldıqda başqa redaksiyaya keçir",t=>{
+  for (const yerli of [true,false]) {
+    const {poll,jobs,state}=sinaq(t);
+    poll([{...namelum,source:"APA"}]);
+    jobs[0].mesaj({addim:"son-kadr"});
+    jobs[0].mesaj({sebeb:"mənbənin loqosu və ya yazısı montajda qalıb",yerli,menbeHash:"a".repeat(64)});
+    poll([],30000);
+    assert.equal(state.menbeQaliq?.length||0,Number(yerli));
+  }
+});

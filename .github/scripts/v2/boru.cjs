@@ -237,7 +237,16 @@ async function boru(opts = {}) {
     const namizedler = sahibGozleyir ? sexsiNovbe() :
       MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
     const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok,oyat:opts.oyat });
-    if (!hazir) return hesabat;
+    if (!hazir) {
+      if (state.kinoNovbe) {
+        const id=await require("./kino-novbe.cjs").isle({state,env,dir,log,now:saatOf(opts,now)(),f,opts,
+          gozle:sahibGozleyir || kinoBlok || kecen.some(Q.azSayilir) || require("./montaj.cjs").xeberHazir(),
+          blokla:(x,file)=>VTK.silinibTekrar(x,silinib,now) || VB.blokSebebi(x,blok,now) ||
+            VE.blokSebebi(x,{env,state,fayl:file}) || siyaset(x)});
+        if (id) hesabat.secildi=id;
+      }
+      return hesabat;
+    }
     const x = hazir.sec;
     hesabat.secildi = x.id;
     const {icaze,emn} = Sahib.yoxlama(x,state,env);
@@ -526,6 +535,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     opts.merhele?.("son-kadr");
     let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
+      yenidenOlc:cehd===0 && Q.azSayilir(sec) && !montajOpts.ortuk.length && Q.montajQal(gec())>60000,
       redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
       menbe:emr && !subs && !trim && !montajOpts.ortuk.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
@@ -628,6 +638,10 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, state, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }) || []; }
     catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
     await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen, nets.tekrar);
+    if (sec.kino && !sec.sahib && env.VIDEO_V2_MONTAJ==="1") {
+      try { require("./kino-novbe.cjs").saxla(state,sec,fayl,{env,dir,log}); }
+      catch { setir(log,"montaj","səhnənin ikinci hesab üçün nüsxəsi saxlanmadı",env); }
+    }
     if (sec.sahib) {
       const r = N.sahibPaket(state,env,dir,fayl,sec,saat(),nets,rez.yalniz);
       await sahibNetice(sec,r,nets,{state,env,f,opts,log});
