@@ -1,8 +1,3 @@
-v2 skip: rss-a3630d57ca86cf337038 — eyni video
-v2 skip: tg-mediaaznews/218252 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin manevr qaydalarını pozaraq baş yola çıxması nəticəsində qəza baş verib.)
-v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
-v2 skip: 2133190152298123391 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 34 növbə 20:24:49 gün AZ 11 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 3/4 (rezerv 1) növbə 20:25:47 gün AZ 7 digər 0 təsdiq 7 şəxsi 12, youtube son 60 dəq 4/5 gün AZ 13 digər 1 təsdiq 7 şəxsi 12, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
 v2 az: 1 namizəd (eyni 1): rss-a3630d57ca86cf337038 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 701 ms — gələn 59, blok 2, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
@@ -38,3 +33,8 @@ v2 az: 1 namizəd (eyni 1): rss-a3630d57ca86cf337038 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1560 ms — gələn 59, blok 2, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: instagram — https://www.instagram.com/reel/DhBAHR-qemX/
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 13295 ms, yeni video yoxdur
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 11, emalda 0
+v2 post: rss-a3630d57ca86cf337038 — Kürdəxanının “Yeni massiv”i yenidən su altında qaldı: Sakinlər illərdir həllini gözləyən problemdən narazıdır — instagram, youtube
+v2 merhele: rss-a3630d57ca86cf337038 — aşkar 44 s, endirmə 1 s, tərcümə 16 s, montaj 45 s, yükləmə 69 s, cəmi 178 s
+v2 gecikme: rss-a3630d57ca86cf337038 — Kürdəxanının “Yeni massiv”i yenidən su altında qaldı: Sakinlər illərdir həllini gözləyən problemdən narazıdır — aşkar 44 s, endirmə 1 s, tərcümə 16 s, montaj 45 s, yükləmə 69 s, cəmi 178 s, təzə instagram=https://www.instagram.com/reel/DhBAHR-qemX/ youtube=https://youtu.be/_cQm5Zxld3E
