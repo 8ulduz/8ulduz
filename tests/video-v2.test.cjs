@@ -491,9 +491,9 @@ test("eyni hadisənin erkən mənbəsi qalır, 4 dəqiqəlik video köhnədən �
   assert.ok(s.some(x => x.id === "erk"));
 });
 
-test("42 aktiv Telegram kanalı, 15 aktiv Instagram hesabı və Reportaj paralel soruşulur", async () => {
+test("42 aktiv Telegram kanalı, 16 hesabdan ilk 15 Instagram hesabı və Reportaj paralel soruşulur", async () => {
   assert.equal(M.telegramKanallar(root).filter(m=>m.aktiv!==false).length, 42);
-  assert.equal(M.instagramKanallar(root).filter(m=>m.aktiv!==false).length, 15);
+  assert.equal(M.instagramKanallar(root).filter(m=>m.aktiv!==false).length, 16);
   assert.ok(M.xIstiler(root).some(h => h.a === "Reportaj_biz"));
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {
