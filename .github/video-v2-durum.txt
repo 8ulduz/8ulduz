@@ -1,40 +1,40 @@
+v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 40 (isti 13), 4 dəq 0, rss 694, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 76 namizəd (sahib 9, x 40, tg 41, ig 16, rss 694)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: 2133190152298123391 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 19:53:15 gün AZ 11 digər 0 təsdiq 7 şəxsi 11, instagram son 60 dəq 3/4 növbə 19:53:34 gün AZ 7 digər 0 təsdiq 7 şəxsi 11, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 7 şəxsi 12, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1014 ms — gələn 78, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 62/66, fasilə 4, müddət 11567 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt
+v2 secim: 818 ms — gələn 76, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 4
+v2 fetch: sahib növbəsi 59
+v2 fetch: IG sıra ok/1032/8/8/0,ok/8/8/3/2,ok/98/8/2/1,ok/912/8/4/2,ok/852/8/4/0,ok/640/8/7/4,ok/792/8/4/4,ok/700/8/6/6,ok/579/8/2/0,ok/429/8/6/5,ok/309/8/0/0,ok/218/8/1/1,ok/188/8/7/2,ok/399/8/8/8,ok/730/8/5/4,ok/68/8/8/6 X sıra 500/4,500/0,500/4,500/0,404/3,500/1,500/2,500/0,500/4,500/3,500/9,500/0,500/4
+v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 40 (isti 13), 4 dəq 0, rss 699, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 76 namizəd (sahib 9, x 40, tg 41, ig 16, rss 699)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
+v2 skip: 2133190152298123391 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 19:53:15 gün AZ 11 digər 0 təsdiq 7 şəxsi 11, instagram son 60 dəq 3/4 növbə 19:53:34 gün AZ 7 digər 0 təsdiq 7 şəxsi 11, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 7 şəxsi 12, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1048 ms — gələn 76, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 12049 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 7/1/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30002 ms, müddət 11778 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12144 ms, yeni video yoxdur
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/2/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30001 ms, müddət 12269 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30002 ms, cavab 70/71, müddət 12863 ms, yeni video yoxdur, əskik sportalaz
 v2 fetch: sahib növbəsi 59
-v2 fetch: IG sıra ok/923/8/8/0,ok/170/8/3/2,ok/19/8/2/1,ok/803/8/4/2,ok/743/8/4/0,ok/531/8/7/4,ok/683/8/4/4,ok/591/8/6/6,ok/470/8/2/0,ok/320/8/6/5,ok/200/8/0/0,ok/110/8/1/1,ok/79/8/7/2,ok/290/8/8/8,ok/621/8/5/4,ok/978/8/8/6 X sıra 500/4,500/0,500/4,500/0,500/3,500/1,500/2,500/0,500/4,500/3,500/9,500/0,500/4
-v2 fetch: tg 70/71 kanal, video 42, ig 1/16 hesab, video 17, keş 15, ig ünvansız 9, x 40 (isti 13), 4 dəq 2, rss 710, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 78 namizəd (sahib 9, x 40, tg 42, ig 17, rss 710)
+v2 fetch: IG sıra ok/1044/8/8/0,ok/20/8/3/2,ok/110/8/2/1,ok/923/8/4/2,ok/863/8/4/0,ok/652/8/7/4,ok/803/8/4/4,ok/712/8/6/6,ok/591/8/2/0,ok/441/8/6/5,ok/321/8/0/0,ok/230/8/1/1,ok/200/8/7/2,ok/411/8/8/8,ok/742/8/5/4,ok/80/8/8/6 X sıra 500/4,500/0,500/4,500/0,500/3,500/1,500/2,500/0,500/4,500/3,500/9,500/0,500/4
+v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 40 (isti 13), 4 dəq 0, rss 695, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 76 namizəd (sahib 9, x 40, tg 41, ig 16, rss 695)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: 2133190152298123391 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 19:53:15 gün AZ 11 digər 0 təsdiq 7 şəxsi 11, instagram son 60 dəq 3/4 növbə 19:53:34 gün AZ 7 digər 0 təsdiq 7 şəxsi 11, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 7 şəxsi 12, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 943 ms — gələn 78, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/935/8/8/0,kes/182/8/2/2,ok/1/8/2/1,kes/815/8/2/2,kes/755/8/3/0,kes/543/8/7/4,kes/695/8/4/4,kes/603/8/6/6,kes/482/8/2/0,kes/332/8/5/5,kes/212/8/0/0,kes/121/8/1/1,kes/91/8/5/2,kes/302/8/8/8,kes/633/8/4/4,kes/990/8/8/6, sorğu 1, saat 39/100
-v2 fetch: sahib növbəsi 59
-v2 fetch: IG sıra ok/935/8/8/0,ok/182/8/3/2,ok/1/8/2/1,ok/815/8/4/2,ok/755/8/4/0,ok/543/8/7/4,ok/695/8/4/4,ok/603/8/6/6,ok/482/8/2/0,ok/332/8/6/5,ok/212/8/0/0,ok/122/8/1/1,ok/91/8/7/2,ok/302/8/8/8,ok/633/8/5/4,ok/990/8/8/6 X sıra 500/4,500/0,500/4,500/0,500/3,500/1,500/2,500/0,500/4,500/3,500/9,500/0,500/4
-v2 fetch: tg 70/71 kanal, video 42, ig 1/16 hesab, video 17, keş 15, ig ünvansız 9, x 40 (isti 13), 4 dəq 2, rss 709, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 78 namizəd (sahib 9, x 40, tg 42, ig 17, rss 709)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
-v2 skip: 2133190152298123391 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 19:53:15 gün AZ 11 digər 0 təsdiq 7 şəxsi 11, instagram son 60 dəq 3/4 növbə 19:53:34 gün AZ 7 digər 0 təsdiq 7 şəxsi 11, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 7 şəxsi 12, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 979 ms — gələn 78, blok 2, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 12, emalda 0
