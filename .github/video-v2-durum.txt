@@ -1,5 +1,3 @@
-v2 skip: 2133141293161406657 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/203685 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 3/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
 v2 az: 2 namizəd (eyni 1, keçdi 1): tg-fanat_az/32152 3dəq eyni video | 2133146114245488877 132dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -38,3 +36,5 @@ v2 skip: tg-oxuaze/203685 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 33 AZ 5/6 digər 2/4, instagram son 60 dəq 4/4 AZ 1/6 digər 2/4, youtube son 60 dəq 3/5 AZ 5/6 digər 2/4, tiktok son 60 dəq 1/5 AZ 0/6 digər 4/4
 v2 az: 2 namizəd (eyni 1, keçdi 1): tg-fanat_az/32152 3dəq eyni video | 2133146114245488877 133dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2473 ms — gələn 91, blok 5, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 75, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
