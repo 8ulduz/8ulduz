@@ -7,7 +7,7 @@ const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 4, SAHIB_TEZE_DEQ = 120, TEKRAR_DEQ = 45, K
 // Saatlıq hədd hər hesaba ayrılıqda tətbiq edilir.
 const HEDD = Object.freeze({ facebook:4, instagram:4, youtube:5, tiktok:5, telegram:5 });
 const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
-// Redaksiya onluğunda 6 təzə yerli xəbər və 4 təsdiq. Sahibin birbaşa göndərişi ayrıdır.
+// Avtomatik onluqda ən azı 6 təzə yerli xəbər. Hər iki növ şəxsi tapşırıq ayrıdır.
 const AZ_ONLUQ = 10, AZ_SAY = 6, TESDIQ_XEBER_SAN = 30 * 60, TESDIQ_UZUN_SAN = 6 * 3600;
 const ISTISNA = "İstisna istəsəniz, bildirin.";
 const REDLER = new Set(["cilpaq", "usaq", "qan", "siyasi", "ai"]);
@@ -464,20 +464,27 @@ function azSayilir(x) {
   if (!xeberdir(x) && x.nov !== "ig") return false;
   return azHadise(x) !== false && (x._az === true || azHadise(x) === true);
 }
-function bolgu(state, now) {
+// Əvvəlki jurnallarda pay sahəsi olmaya və ya bot təsdiqi "diger" yazıla bilər.
+function payNovu(p) {
+  if (p.botTesdiq) return "tesdiq";
+  if (p.sahib || p.nov === "sahib" || p.pay === "sahib") return "sahib";
+  return p.pay ?? (p.az === true ? "az" : p.az === false ? "diger" : undefined);
+}
+const redaksiya = p => p && ["az","diger"].includes(payNovu(p));
+function bolgu(state, now, minimum = false) {
   const gun = baku(now).day;
-  const s = (state.posted || []).filter(p => p && (p.nets?.length || (p.proses && now/1000 - p.t < 900)) && ["az","diger"].includes(p.pay) && baku(p.t * 1000).day === gun);
+  const s = (state.posted || []).filter(p => redaksiya(p) && (p.nets?.length || (p.proses && now/1000 - p.t < 900)) && baku(p.t * 1000).day === gun);
   const blok = s.slice(s.length - s.length % AZ_ONLUQ);
-  const az = blok.filter(p => p.pay === "az").length, tesdiq = blok.length - az;
-  return { az, tesdiq, xeberYer: az < AZ_SAY, tesdiqYer: tesdiq < AZ_ONLUQ - AZ_SAY };
+  const az = blok.filter(p => payNovu(p) === "az").length, tesdiq = blok.length - az;
+  return { az, tesdiq, xeberYer: minimum || az < AZ_SAY, tesdiqYer: tesdiq < AZ_ONLUQ - AZ_SAY };
 }
 function tesdiqSan(x) {
   if (x?.kino || x?.m === "maraqli" || x?.nov === "maraqli" || x?.tur === "kino" || x?.tur === "maraqli") return TESDIQ_UZUN_SAN;
   return TESDIQ_XEBER_SAN;
 }
 function azPay(state) {
-  const son = (state?.posted || []).slice(-AZ_ONLUQ);
-  const az = son.filter(p => p && p.az === true).length;
+  const son = (state?.posted || []).filter(redaksiya).slice(-AZ_ONLUQ);
+  const az = son.filter(p => payNovu(p) === "az").length;
   return { n: son.length, az, lazim: az < AZ_SAY };
 }
 function pilleOf(x) {
@@ -527,6 +534,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
+  payNovu,
   menbeSetri,
   kinoAcar,
   berpa, berpaVaxti, menbe,

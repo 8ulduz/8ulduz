@@ -65,7 +65,13 @@ test("köhnə önbaxışda yeni imzalı qərar beş hesaba bir dəfə çatır, m
   await N.isle({...ctx,ustun:true});
   a.deepEqual(isler,[["facebook","instagram","youtube","tiktok","telegram"]]);
   a.equal(bildiris[0].tam,true);
-  a.equal(R.hesab(state,"instagram",now).tesdiq,5);
+  // Dörd digər yeri tutmuş redaksiya blokuna şəxsi təsdiq əlavə edilmir.
+  for (const net of ["instagram","facebook"]) {
+    const h=R.hesab(state,net,now);
+    a.equal(h.tesdiq,4);
+    a.equal(h.say,1);
+    a.deepEqual(h.gunluk,{az:0,diger:4,tesdiq:1,sahib:0});
+  }
   a.equal(state.gozle.length,0);
   await bas();
   await N.isle({...ctx,now:now+40000});
@@ -80,8 +86,13 @@ test("önbaxış yerindədirsə Telegram-dan fayl alınmır, dolu hesaba ayrıca
   a.equal(al.length,0);
   a.deepEqual(isler,[["instagram","youtube","tiktok","telegram"]]);
   a.deepEqual(state.gozle[0].tekrar,["facebook"]);
+  a.equal(R.hesab(state,"facebook",now).gunluk.tesdiq,0);
   await N.isle({...ctx,now:now+61000});
   a.deepEqual(isler[1],["facebook"]);
+  for(const net of ["facebook","instagram"]) {
+    const h=R.hesab(state,net,now+61000);
+    a.deepEqual([h.az,h.tesdiq,h.gunluk.tesdiq],[0,0,1]);
+  }
   a.equal(state.gozle.length,0);
 });
 test("keş boşdursa Telegram-dakı hazır video bərpa olunur, yenidən başlayanda ikinci dəfə getmir",async t=>{

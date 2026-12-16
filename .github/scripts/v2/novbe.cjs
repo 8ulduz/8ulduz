@@ -218,6 +218,8 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       const tekrar = g.yalnizTikTok;
       if (!tekrar) {
         x.tesdiqli = true;
+        // Köhnə imzalı önbaxış da sahibin qərarıdır. İcazələri dəyişmirik.
+        x.botTesdiq = true;
         if (x.kino && Q.kinoYeri(state, now)) continue;
         if (Q.tekrar(x, state, now)) { sil(); continue; }
         const rez = await (opts.rezerv || H.rezerv)(state, x, { env, fetch: f, now });
