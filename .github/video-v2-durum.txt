@@ -1,40 +1,40 @@
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-bakivaxti_media/62195 3dəq eyni video | 2133087229153268176 97dəq keçdi
+v2 fetch: əlavə lent 41/67, fasilə 3, müddət 16715 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, Reyting.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, S
+v2 fetch: yerli sayt 16/17, YouTube 51/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 9/2/0, gencexeber.az xeta, kanal_format 1, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30001 ms, müddət 16715 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 51
+v2 fetch: IG sıra ok/621/8/2/1,ok/711/8/4/0,ok/501/8/4/2,ok/471/8/2/1,ok/411/8/8/7,ok/261/8/7/6,ok/201/8/6/4,ok/591/8/4/0,ok/291/8/5/5,ok/171/8/1/1,ok/351/8/1/1,ok/141/8/3/0,ok/381/8/8/8,ok/81/8/7/7,ok/51/8/8/7 X sıra 500/4,500/0,500/5,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/16,500/0,500/3
+v2 fetch: tg 70/70 kanal, video 100, ig 0/15 hesab, video 18, keş 15, ig ünvansız 7, x 35 (isti 13), 4 dəq 3, rss 797, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 99 namizəd (sahib 6, x 35, tg 100, ig 18, rss 797)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-bakivaxti_media/62195 — eyni video
+v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
+v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
+v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
+v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 5/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
+v2 az: 2 namizəd (eyni 1, keçdi 1): tg-bakivaxti_media/62195 4dəq eyni video | 2133087229153268176 98dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1346 ms — gələn 98, blok 4, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 745 ms — gələn 99, blok 5, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: hesablarda uyğun yer yoxdur, növbə saxlanır
+v2 fetch: sahib növbəsi 51
+v2 fetch: IG sıra ok/622/8/2/1,ok/712/8/4/0,ok/502/8/4/2,ok/472/8/2/1,ok/412/8/8/7,ok/262/8/7/6,ok/202/8/6/4,ok/592/8/4/0,ok/292/8/5/5,ok/172/8/1/1,ok/352/8/1/1,ok/142/8/3/0,ok/382/8/8/8,ok/82/8/7/7,ok/52/8/8/7 X sıra 500/4,500/0,500/5,500/0,500/0,500/0,500/1,500/0,500/2,500/0,200/17,500/0,500/3
+v2 fetch: tg 70/70 kanal, video 100, ig 0/15 hesab, video 18, keş 15, ig ünvansız 7, x 36 (isti 13), 4 dəq 4, rss 797, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 100 namizəd (sahib 6, x 36, tg 100, ig 18, rss 797)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-bakivaxti_media/62195 — eyni video
+v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
+v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
+v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
+v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 5/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
+v2 az: 2 namizəd (eyni 1, keçdi 1): tg-bakivaxti_media/62195 4dəq eyni video | 2133087229153268176 98dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 767 ms — gələn 100, blok 5, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 87, geniş 0, 4dəq-az 0, kvota-az 0
 v2 sec: hesablarda uyğun yer yoxdur, növbə saxlanır
 v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 8, emalda 0
-v2 fetch: IG sıra kes/570/8/1/1,kes/660/8/4/0,kes/450/8/2/2,kes/420/8/1/1,kes/360/8/8/7,kes/210/8/6/6,kes/150/8/4/4,kes/540/8/2/0,kes/240/8/5/5,kes/120/8/1/1,kes/300/8/1/1,kes/90/8/1/0,kes/330/8/8/8,kes/30/8/7/7,ok/0/8/8/7, sorğu 1, saat 32/100
-v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/574/8/2/1,ok/664/8/4/0,ok/454/8/4/2,ok/424/8/2/1,ok/364/8/8/7,ok/214/8/7/6,ok/154/8/6/4,ok/544/8/4/0,ok/244/8/5/5,ok/124/8/1/1,ok/304/8/1/1,ok/94/8/3/0,ok/334/8/8/8,ok/34/8/7/7,ok/4/8/8/7 X sıra 500/4,500/0,500/5,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/16,500/0,500/3
-v2 fetch: tg 70/70 kanal, video 100, ig 1/15 hesab, video 18, keş 14, ig ünvansız 7, x 35 (isti 13), 4 dəq 3, rss 795, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 99 namizəd (sahib 6, x 35, tg 100, ig 18, rss 795)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-bakivaxti_media/62195 — eyni video
-v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
-v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
-v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 5/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-bakivaxti_media/62195 3dəq eyni video | 2133087229153268176 98dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 775 ms — gələn 99, blok 5, köhnə 1, təkrar 2, sahib 0, təcili 0, az 0, dünya 86, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: hesablarda uyğun yer yoxdur, növbə saxlanır
-v2 fetch: TG axtarışı 30003 ms, cavab 70/70, müddət 10358 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 51
-v2 fetch: IG sıra ok/584/8/2/1,ok/674/8/4/0,ok/464/8/4/2,ok/434/8/2/1,ok/374/8/8/7,ok/224/8/7/6,ok/164/8/6/4,ok/554/8/4/0,ok/254/8/5/5,ok/134/8/1/1,ok/314/8/1/1,ok/104/8/3/0,ok/344/8/8/8,ok/44/8/7/7,ok/14/8/8/7 X sıra 500/4,500/0,500/5,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/16,500/0,500/3
-v2 fetch: tg 70/70 kanal, video 100, ig 1/15 hesab, video 18, keş 14, ig ünvansız 7, x 35 (isti 13), 4 dəq 3, rss 794, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 99 namizəd (sahib 6, x 35, tg 100, ig 18, rss 794)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-bakivaxti_media/62195 — eyni video
-v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-axsamaz1/21334 — təhlükəsizlik rəddi yapışıqdır (qan: Murad Adıgözəlzədənin vəfatı ilə əlaqədar vidalaşma mərasimi keçirilir.)
-v2 skip: tg-minval_az/174201 — təhlükəsizlik rəddi yapışıqdır (ai: Görüntü süni intellekt vasitəsilə yaradılmış və ya saxtalaşdırılmış xarakter daşıyır.)
-v2 skip: tg-oxuaze/203666 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 4/4 Reels və naməlum format (24 saat, rezerv daxil) 28 AZ 5/6 digər 4/4, instagram son 60 dəq 4/4 AZ 3/6 digər 4/4, youtube son 60 dəq 5/5 AZ 1/6 digər 0/4, tiktok son 60 dəq 3/5 AZ 0/6 digər 2/4
-v2 az: 2 namizəd (eyni 1, keçdi 1): tg-bakivaxti_media/62195 3dəq eyni video | 2133087229153268176 98dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
