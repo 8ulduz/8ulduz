@@ -140,6 +140,15 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       await yekun();
       continue;
     }
+    // Qutu dolanda eyni videonu hər dövrədə açıb yeni cəhd yazma.
+    // Gecikmiş qəbz artıq gəlibsə, göndərişə qayıtmadan növbəni bağla.
+    if (g.sahib && g.tekrar.length === 1 && g.tekrar[0] === "tiktok") {
+      if (state.posted.some(p => p.id === g.id && p.t === g.rezT && p.nets.includes("tiktok"))) {
+        await yekun();
+        continue;
+      }
+      if (now < state.fasileSon?.tiktok) continue;
+    }
     if (!enc || !fs.existsSync(enc)) {
       // Əvvəlki versiyada başqa işin diskinə aid fayl adı qala bilər. Köhnə qərarı qəbul etmə.
       if (g.sahib) { await yekun(); continue; }
@@ -239,7 +248,8 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             g.cehd++;
             if (!g.tekrar.includes("tiktok")) g.until = Math.min(g.until,g.t + DERC_MS);
             g.icaze = sahibImza(g,env);
-            g.sonra = now + Math.min(300000, 60000 * 2 ** g.cehd);
+            g.sonra = now + (g.tekrar.length === 1 && g.tekrar[0] === "tiktok" ?
+              60000 : Math.min(300000, 60000 * 2 ** g.cehd));
             if (!g.tekrar.length) await yekun(x,nets);
             return;
           }

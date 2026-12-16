@@ -69,7 +69,7 @@ test("şəxsi videoya imzalı təsdiq, növbədə fasilə, sonra yalnız TikTok 
 function inbox(t,scope="video.upload") {
   const { file,dir } = temp(t), now = Date.now(), key = env.TIKTOK_CLIENT_SECRET;
   let state = { auth: TT.seal({ access: "secret-access", scope, accessUntil: now/1000+12000 }, key), posted: {} };
-  const say = { uploads:0, opens:0 }, logs=[];
+  const say = { uploads:0, opens:0, status:0 }, logs=[];
   const json = j => new Response(JSON.stringify(j), {status:200});
   const f = async (url, opt) => {
     if (url.endsWith("?ref=tiktok-veziyyet")) return json({sha:"test", content:Buffer.from(JSON.stringify(V.paket(state,key,"tiktok"))).toString("base64")});
@@ -78,14 +78,23 @@ function inbox(t,scope="video.upload") {
       state = V.ac(JSON.parse(Buffer.from(data.content,"base64")),key,"tiktok").state;
       return json({content:{sha:"next"}});
     }
-    if (url.endsWith("/inbox/video/init/")) { say.opens++; return json({data:{publish_id:"pid"+say.opens,upload_url:"https://upload.example/"}}); }
+    if (url.endsWith("/inbox/video/init/")) {
+      say.opens++;
+      if (say.redd) return json({error:{code:say.redd,message:"secret-access"}});
+      return json({data:{publish_id:"pid"+say.opens,upload_url:"https://upload.example/"}});
+    }
     if (url === "https://upload.example/") {
       assert.ok(Object.values(state.posted).some(v=>v.p==="pid"+say.opens && v.s==="init"));
       say.uploads++;
+      if (say.itdi) throw Error("cavab itdi");
       return new Response("{}",{status:say.xeta ? 500 : 200});
     }
     if (url.includes("/video/list/")) return json({data:{videos:say.list || []}});
-    if (url.endsWith("/status/fetch/")) return json({data:{status:"SEND_TO_USER_INBOX"}});
+    if (url.endsWith("/status/fetch/")) {
+      say.status++;
+      const id=JSON.parse(opt.body).publish_id;
+      return json({data:{status:say.hal?.[id] || "SEND_TO_USER_INBOX"}});
+    }
     throw Error("gözlənilməyən sorğu");
   };
   return {file,dir,now,logs,say,hal:()=>state,deps:{env:{...env},fetch:f,now,log:s=>logs.push(s)}};
@@ -161,4 +170,99 @@ test("ikinci yükləmənin uğursuzluğu əvvəlki başlıq və bayt izlərini s
   say.xeta=false;
   await TK.tiktok(file,{...x,id:"adi",sahib:true},deps);
   assert.equal(say.opens,2);
+});
+
+const sahib = {...x,sahib:true,sahibBot:1};
+const saat = 3600000;
+function kohne(d,n,pending=0,yas=2*saat) {
+  for (let i=0;i<n;i++) d.hal().posted["old"+i]={p:"q"+i,v:"inbox",t:Math.floor((d.now-yas)/1000)-i,
+    s:i<pending ? "SEND_TO_USER_INBOX" : "PUBLISH_COMPLETE"};
+}
+test("V2 köhnə onluq dolsa da qutudakı boş yeri sahibə verir, 5 gözləyəndə dayanır",async t=>{
+  const d=inbox(t),{file,deps,say,hal,now,logs}=d;
+  deps.state=H.bos();
+  kohne(d,10,5);
+  assert.equal(await TK.tiktok(file,sahib,deps),null);
+  assert.equal(say.opens,0);
+  assert.equal(say.status,5);
+  assert.match(logs.join("\n"),/qaralama həddi dolub/);
+  assert.equal(deps.state.fasileSon.tiktok,now+60000);
+  say.hal={q0:"PUBLISH_COMPLETE"};
+  await TK.tiktok(file,sahib,deps);
+  assert.equal(say.status,5);
+  assert.equal(say.opens,0);
+  assert.equal((await TK.tiktok(file,sahib,{...deps,now:now+61000})).net,"tiktok");
+  assert.equal(hal().posted.old0.s,"PUBLISH_COMPLETE");
+  assert.equal(say.uploads,1);
+  assert.equal(deps.state.tiktok.derc,6);
+  assert.equal(deps.state.tiktok.qutu,5);
+});
+test("5 həqiqi qəbz saatı bağlayır, uğursuz növbə yoxlamaları tutmur, xüsusi günlük hədd qorunur",async t=>{
+  const d=inbox(t),{file,deps,say,now}=d;
+  kohne(d,5,0,10000);
+  assert.equal(await TK.tiktok(file,sahib,deps),null);
+  assert.equal(say.opens,0);
+  deps.env.TIKTOK_MAX_DAY="5";
+  assert.equal(await TK.tiktok(file,sahib,{...deps,now:now+saat}),null);
+  assert.equal(say.opens,0);
+  delete deps.env.TIKTOK_MAX_DAY;
+  const hal=H.bos();
+  for (let i=0;i<5;i++) hal.posted.push({id:String(i),t:Math.floor(now/1000),nets:[],cehdVaxt:{tiktok:now}});
+  assert.equal(script("v2/ritm").hesab(hal,"tiktok",now).rezerv,0);
+  assert.ok(await TK.tiktok(file,sahib,{...deps,now:now+saat,state:hal}));
+  assert.equal(say.opens,1);
+});
+test("son PUT cavabı itəndə yeni işçi faylsız və ikinci yükləməsiz yalnız həmin rezervin qəbzini tapır", async t=>{
+  const d=inbox(t),{file,deps,say,now,hal,logs}=d;
+  const state=H.bos();
+  H.qeydPost(state,sahib,now,["facebook","instagram"]);
+  const p=state.posted[0], t0=p.t;
+  p.vaxt={facebook:now,instagram:now+1};
+  say.itdi=true;
+  assert.equal(await TK.tiktok(file,sahib,{...deps,state}),null);
+  assert.equal(hal().posted[x.id].s,"upload_unknown");
+  assert.equal(hal().posted[x.id].rezT,t0);
+  assert.equal(state.tiktok.emal,1);
+  fs.unlinkSync(file);
+  const yeni=H.birlesdir(H.bos(),structuredClone(state));
+  say.hal={pid1:"PROCESSING_UPLOAD"};
+  await TK.izle(yeni,{...deps,now:now+31000});
+  assert.equal(yeni.posted[0].nets.includes("tiktok"),false);
+  say.hal.pid1="SEND_TO_USER_INBOX";
+  await Promise.all([1,2].map(()=>TK.izle(yeni,{...deps,now:now+62000})));
+  assert.deepEqual(yeni.posted[0].nets,["facebook","instagram","tiktok"]);
+  assert.deepEqual(yeni.posted[0].vaxt,{facebook:now,instagram:now+1,tiktok:t0*1000});
+  assert.equal(say.status,2);
+  assert.equal(say.opens,1);
+  assert.equal(say.uploads,1);
+  assert.doesNotMatch(JSON.stringify(yeni)+logs.join(" "),/secret-access|pid1|upload\.example/);
+  p.t--;
+  const basqa=H.birlesdir(H.bos(),state);
+  await TK.izle(basqa,{...deps,now:now+122000});
+  assert.equal(basqa.posted[0].nets.includes("tiktok"),false);
+});
+test("24-cü saatdan sonra imzalı növbənin sonunadək yalnız açılmış yükləmənin statusu oxunur",async t=>{
+  const {deps,hal,say,now}=inbox(t), state=H.bos();
+  const vaxt=now-24*saat-1000;
+  H.qeydPost(state,sahib,vaxt,["youtube"]);
+  hal().posted[x.id]={t:state.posted[0].t,rezT:state.posted[0].t,s:"PROCESSING_UPLOAD",v:"inbox",p:"pid"};
+  await TK.izle(state,deps);
+  assert.deepEqual(state.posted[0].nets,["youtube","tiktok"]);
+  assert.equal(say.status,1);
+  assert.equal(say.opens,0);
+});
+test("TikTok-un öz fasiləsi, qəbzsiz imtina və sahibin sıra üstünlüyü qorunur",async t=>{
+  const {file,deps,say,now,logs}=inbox(t);
+  deps.state=H.bos();
+  deps.state.gozle=[{id:"sahib",sahib:true,tekrar:["tiktok"],until:now+saat}];
+  assert.equal(await TK.tiktok(file,x,{...deps,tesdiq:TK.iz(file)}),null);
+  assert.equal(say.opens,0);
+  say.redd="spam_risk_too_many_pending_share";
+  assert.equal(await TK.tiktok(file,sahib,deps),null);
+  assert.match(logs.join(" "),/spam_risk_too_many_pending_share/);
+  assert.doesNotMatch(logs.join(" "),/secret-access/);
+  assert.ok(deps.state.fasileSon.tiktok > now);
+  await TK.tiktok(file,sahib,{...deps,now:now+60000});
+  assert.equal(say.opens,1);
+  assert.equal(say.uploads,0);
 });

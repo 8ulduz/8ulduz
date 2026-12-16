@@ -30,7 +30,9 @@ function hesab(state, net, now) {
     // hədəfləri tutur. Qəti uğursuzluq başqa videonun yerini bağlamır.
     const gedir = p.proses && (!p.hedefler || p.hedefler.includes(net)) && now-t < 900e3;
     if (gedir && !catdi) gedirBuHesaba = true;
-    const cehd = p.cehdVaxt?.[net] || 0;
+    // Qaralama növbəsinə baxmaq yükləmə deyil. TikTok-da naməlum
+    // yükləmənin yerini ayrıca şifrəli publish_id jurnalı qoruyur.
+    const cehd = net === "tiktok" ? 0 : p.cehdVaxt?.[net] || 0;
     const vaxt = catdi ? p.vaxt?.[net] || p.bitdi || t : gedir ? t : cehd;
     // Köhnə jurnalda format yazılmayıb. Təkrar cəhd, rezerv və cavabı
     // itən dərc də qəbz gələnə qədər yalnız bir yer tutur.

@@ -190,8 +190,8 @@ async function access(f, env, state, now, ctx, force = false) {
   throw Object.assign(new Error(`${err.message}. TikTok yenidən qoşulmalıdır: docs/tiktok.md «Qoşulma»`), { code: err.code, auth: true });
 }
 
-async function api(f, token, p, body, method = "POST") {
-  const init = { method, headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" }, signal: AbortSignal.timeout(30000) };
+async function api(f, token, p, body, method = "POST", timeout = 30000) {
+  const init = { method, headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" }, signal: AbortSignal.timeout(timeout) };
   if (body !== undefined) init.body = JSON.stringify(body);
   // Şəbəkə xətası atılmır, kod kimi qayıdır: yenilənmiş token (state.auth) hər halda saxlanmalıdır.
   const r = await f(`${API}${p}`, init).catch(e => ({ ok: false, status: 0, text: async () => "", err: e }));
@@ -276,6 +276,22 @@ function prune(state, now) {
 }
 const live = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) => !/^[th]:/.test(k) && sec - v.t < 86400 && !String(v.s).startsWith("FAILED") && v.s !== "upload_failed");
 
+// V2-də yalnız init qəbzi olan göndəriş yer tutur. Tətbiqdə dərc edilmiş
+// video gözləyən qaralama deyil. Naməlum yükləmə isə yerini saxlayır.
+function inboxDurum(state, now, opt) {
+  const sec = Math.floor(now / 1000), hedd = require("./v2/qayda.cjs").HEDD.tiktok;
+  const inbox = live(state, sec).map(([,e]) => e).filter(e => e.p && e.v === "inbox");
+  const saat = inbox.filter(e => sec - e.t < 3600).sort((a,b) => b.t - a.t);
+  const derc = inbox.filter(e => e.s === "PUBLISH_COMPLETE").length;
+  const qutu = inbox.filter(e => e.s === INBOX_WAIT).length;
+  const emal = inbox.length - derc - qutu;
+  const fasilə = state.pause > sec ? state.pause * 1000 : 0;
+  const saatSon = saat.length >= hedd ? (saat[hedd-1].t + 3600) * 1000 : 0;
+  const dolu = emal + qutu >= opt.maxInbox;
+  return { derc, qutu, emal, dolu, saatSon, fasilə,
+    sonra: Math.max(fasilə, saatSon, dolu ? now + 60000 : 0) };
+}
+
 // Status sorğusu: son vəziyyəti state-ə yazır, jurnala bir sətir.
 async function checkStatus(f, token, key, entry, opt, ctx, wait) {
   let st = "", d = {}, raw = "";
@@ -285,8 +301,12 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
   for (let i = 0; i < (wait ? opt.polls : 1); i++) {
     if (i && Date.now() > until) break;
     if (i) await sleep(opt.pollMs);
-    const r = await api(f, token, "post/publish/status/fetch/", { publish_id: entry.p });
-    if (r.code !== "ok") { ctx.log(`tiktok: status alınmadı (${r.code}${r.message ? `: ${r.message}` : ""}) — ${entry.n}`); return entry.s; }
+    const r = await api(f, token, "post/publish/status/fetch/", { publish_id: entry.p }, "POST", opt.statusTimeout);
+    if (r.code !== "ok" || (opt.statusTimeout && (r.status < 200 || r.status >= 300 || !r.data.status))) {
+      ctx.statusXeta();
+      ctx.log(`tiktok: status alınmadı (${r.code}${r.message ? `: ${r.message}` : ""}) — ${entry.n}`);
+      return entry.s;
+    }
     d = r.data; st = d.status || ""; raw = r.raw;
     if (st && !PENDING.has(st)) break;
   }
@@ -308,9 +328,12 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
 async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
+  const v2Inbox = typeof v2Icaze === "function" && opt.mode === "inbox";
+  if (v2Inbox) opt.statusTimeout = 6000;
   const secrets = new Set([env.TIKTOK_CLIENT_SECRET, env.TIKTOK_CLIENT_KEY, env.TIKTOK_REFRESH_TOKEN].filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
   const ctx = { log: s => log(hide(s)), mask: t => { if (t && t.length > 6) { secrets.add(t); mask(t); } }, save: () => save(state) };
+  ctx.statusXeta = () => { res.statusXeta = true; };
   if (env.TIKTOK === "0") { ctx.log("tiktok: söndürülüb (Variables TIKTOK=0)"); return res; }
   if (!env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) { ctx.log("tiktok: açar yoxdur (TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET) — ötürülür. Qurulum: docs/tiktok.md"); return res; }
   prune(state, now);
@@ -354,7 +377,18 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
   list.sort((x, y) => (y.m.sinaq ? 1 : 0) - (x.m.sinaq ? 1 : 0) || y.at - x.at);
   // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 5 status sorğusu (24 saatın bütün qaralamaları —
   // dərc olunan qaralama sayğacdan çıxsın; əvvəl 3 idi).
-  const waiting = Object.entries(posted).filter(([k, v]) => !/^[th]:/.test(k) && (PENDING.has(v.s) || v.s === INBOX_WAIT) && v.p && sec - v.t < 86400)
+  // V2-nin ayrıca status dövrəsi var. Yükləməni köhnə beş qəbzə görə
+  // gözlətmə. Qutu dolanda dərci yenilə, eyni dəqiqədə təkrar sorma.
+  const dolu = v2Inbox && inboxDurum(state,now,opt).dolu;
+  const waiting = Object.entries(posted).filter(([k, v]) => {
+    if (/^[th]:/.test(k) || !v.p || !(PENDING.has(v.s) || v.s === INBOX_WAIT)) return false;
+    if (!v2Inbox) return sec - v.t < 86400;
+    if (v.v !== "inbox") return false;
+    if (v.s === INBOX_WAIT) return sec - v.t < 86400 && (!videos.length || dolu) &&
+      sec >= (state.pause || 0) && sec - (v.checked || 0) >= 60;
+    return sec - v.t < 25*3600 && (!videos.length || videos.some(a => a.meta.id === k)) &&
+      sec - (v.checked || 0) >= 30;
+  })
     .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || (x.checked || 0) - (y.checked || 0) || y.t - x.t).slice(0, 5);
   if (!list.length && !waiting.length) { ctx.log(`tiktok: paylaşılacaq yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
 
@@ -372,7 +406,9 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
   }
 
   if (!list.length) return res;
-  const gunPlan = env.GUNLUK_PLAN === "1" ? require("./gunluk-plan.cjs") : null;
+  // V2 artıq öz redaksiya bölgüsünü tətbiq edib. Köhnə 10/gün planı
+  // qutudan çıxmış videoları da ikinci dəfə sayıb göndərişi bağlayırdı.
+  const gunPlan = !v2Inbox && env.GUNLUK_PLAN === "1" ? require("./gunluk-plan.cjs") : null;
   const bolgu = gunPlan?.bolgu("tiktok", state, now);
   if (gunPlan) {
     gunPlan.sirala(list, bolgu);
@@ -401,8 +437,12 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
       return res;
     }
   }
-  if (day.length >= opt.maxDay) { ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
-  if ((!gunPlan || gunPlan.nov(v.m) !== "sahib") && !v.m.sinaq && !v.m.tecili && !son && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
+  if (v2Inbox && inboxDurum(state,now,opt).saatSon) { res.wait = "saatlıq hədd"; return res; }
+  if (!v2Inbox || env.TIKTOK_MAX_DAY) {
+    if (day.length >= opt.maxDay) { res.wait = "gündəlik hədd"; ctx.log(`tiktok: 24 saatda ${day.length} video getdi (hədd ${opt.maxDay}) — növbəti sonra`); await sonra("gündəlik hədd", 60); return res; }
+  }
+  if (v2Inbox && v.m.sahibBot) opt.minGapMin = 0;
+  if ((!gunPlan || gunPlan.nov(v.m) !== "sahib") && !v.m.sinaq && !v.m.tecili && !son && (!opt.el || opt.sonra) && lastAgo < opt.minGapMin) { res.wait = "göndərişlərarası fasilə"; ctx.log(`tiktok: son video ${lastAgo} dəq əvvəl, növbəti ${opt.minGapMin - lastAgo} dəq sonra`); await sonra("ara", opt.minGapMin - lastAgo); return res; }
   const scope = String(auth.scope), canPublish = scope.includes("video.publish"), canUpload = scope.includes("video.upload");
   if (opt.mode === "direct" && !canPublish) { ctx.log("tiktok: tokendə video.publish icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
   if (opt.mode === "inbox" && !canUpload) { ctx.log("tiktok: tokendə video.upload icazəsi yoxdur — yenidən qoşulun (docs/tiktok.md)"); res.failed.push([v.id, "scope"]); return res; }
@@ -536,6 +576,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
   if (init.code !== "ok" || !init.data.publish_id || !init.data.upload_url) { stop(init.code === "ok" ? { ...init, code: "cavab_natamam" } : init); return res; }
   ctx.mask(init.data.upload_url);   // yükləmə ünvanı açar kimidir (youtube.cjs sessiya ünvanı kimi)
   const entry = posted[v.id] = { t: sec, ...(gunPlan ? (v.m.sinaq ? { sinaq: true } : { pay: gunPlan.nov(v.m) }) : {}), s: "init", p: String(init.data.publish_id), n: v.name, v: mode === "inbox" ? "inbox" : privacy, a: (posted[v.id]?.a || 0) + 1 };
+  if (v2Inbox && Number.isSafeInteger(v.m.rezT)) entry.rezT = v.m.rezT;
   // Uğursuz ikinci yükləmə əvvəlki uğurlu videonun izlərini silməsin.
   const evvelkiIzler = [[v.h,posted[v.h]], [v.t,posted[v.t]]];
   const izleriQaytar = () => {
@@ -698,5 +739,5 @@ async function main() {
   if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;
 }
 
-module.exports = { VED, policyOf, options, authUrl, codeFrom, chunks, seal, unseal, access, caption, foreignReason, policyReason, readVideos, mp4Duration, run, connect, makeTestVideo, SCOPES, REDIRECT, PRIVACY };
+module.exports = { VED, policyOf, options, authUrl, codeFrom, chunks, seal, unseal, access, caption, foreignReason, policyReason, readVideos, mp4Duration, run, connect, makeTestVideo, inboxDurum, SCOPES, REDIRECT, PRIVACY };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });
