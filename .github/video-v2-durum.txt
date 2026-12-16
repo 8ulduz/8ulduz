@@ -1,10 +1,3 @@
-v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1351 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 6
-v2 az: 1 namizəd (başqa 1): tg-apa_az/132252 9dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 701 ms — gələn 85, blok 2, köhnə 2, təkrar 2, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: IG sıra kes/60/8/8/0,kes/211/8/1/1,kes/181/8/2/0,kes/301/8/2/2,kes/331/8/3/0,kes/90/8/7/4,ok/0/8/4/4,kes/692/8/6/6,kes/632/8/2/0,kes/602/8/3/3,kes/571/8/0/0,kes/120/8/1/1,kes/481/8/5/2,kes/421/8/8/8,kes/391/8/4/4,kes/271/8/8/6, sorğu 1, saat 41/100
 v2 fetch: sahib növbəsi 56
 v2 fetch: IG sıra ok/61/8/8/0,ok/212/8/3/1,ok/182/8/2/0,ok/302/8/5/2,ok/332/8/4/0,ok/91/8/7/4,ok/1/8/4/4,ok/693/8/6/6,ok/633/8/2/0,ok/603/8/4/3,ok/572/8/0/0,ok/121/8/1/1,ok/482/8/7/2,ok/422/8/8/8,ok/392/8/5/4,ok/272/8/8/6 X sıra 500/3,500/0,500/4,500/1,404/5,500/3,404/2,500/4,404/3,404/2,500/11,200/0,500/6
@@ -38,3 +31,10 @@ v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12068 ms, yeni video yo
 v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 11, emalda 0
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 fetch: sahib növbəsi 56
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,-
+v2 fetch: tg 0/71 kanal, video 0, ig 0/16 hesab, video 0, keş 0, x 12 (isti 13), 4 dəq 0, rss 738, sayt videosu 0, səhifə 0, fb 0, Reportaj — video 0, uyğun 0
+v2 fetch: 19 namizəd (sahib 7, x 12, tg 0, ig 0, rss 738)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 1/4 Reels və naməlum format (24 saat, rezerv daxil) 32 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 açıq gün AZ 7 digər 0 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 6
+v2 az: 0 namizəd
