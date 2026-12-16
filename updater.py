@@ -41,7 +41,7 @@ AZ_FEEDS = [
     ("APA Sport",    "https://apasport.az/rss", "İdman"),
     # «?»: sayt əsasən bu mövzudadır, amma hər xəbəri yox (categorize). Burada hava proqnozu, şou-biznes da var.
     ("Sportinfo",    "https://www.sportinfo.az/rss/", "İdman?"),
-    ("Qol.az",       "https://www.qol.az/rss/", "İdman"),
+    ("Qol.az",       "https://qol.az/rss/", "İdman"),
     ("Fanat.az",     "https://fanat.az/feed", "İdman"),
     ("Oxu.az",       "https://oxu.az/feed"),
     ("Publika.az",   "https://publika.az/rss/"),
@@ -4145,7 +4145,7 @@ _CARD_SITES = {
     "https://gencexeber.az/butun-xeberler": (r'(?=<div class="post__item" data-date=)', r'href="([^"]+/butun-xeberler/[^"]+)"', r'itemprop="headline">(.*?)</span>', r'data-date="([^"]+)"'),
     "https://yurd.media/": (r'(?=<a href="[^"]+" class="news__item)', r'href="([^"]+)"', r'class="news__title">(.*?)</div>', _CARD_DATE),
     "https://regionplus.az/allnews": (r'(?=<div class="nn_item[ "])', r'href="(/posts/view/\d+)"', r'class="article_title">\s*<a[^>]+>(.*?)</a>', _CARD_DATE),
-    "https://naxcivanxeberleri.az/": (r'(?=<li>\s*<div class="thumb">)', r'href="([^"]+/bloq/[^"]+)"', r'<h4>\s*<a[^>]+>(.*?)</a>', r'class="meta">\s*<span[^>]*>([^<]+)</span>'),
+    "https://naxcivanxeberleri.az/": (r'(?=<li>\s*<div class="thumb">)', r'href="(https://naxcivanxeberleri\.az/bloq/[a-z0-9-]+-\d+)"', r'<h4>\s*<a[^>]+>(.*?)</a>', r'class="meta">\s*<span[^>]*>([^<]+)</span>'),
 }
 
 _LIST_SITES = {
@@ -4158,6 +4158,69 @@ _LIST_SITES = {
     **{url: r"/xeber/[^/?#]+$" for name, url, *_ in AZ_FEEDS if url.endswith("-ih.gov.az/xeberler")},
 }
 
+
+def _yerli_kart(card, link, title, pub, source):
+    """Yalnız həmin xəbərin mətni, şəkli və tarixi. Sonrakı kartdan məlumat götürülmür."""
+    text = _clean_text(title)
+    if not 15 <= len(text) <= 500 or not content_policy.source_allowed(source, link):
+        return None
+    if pub > datetime.datetime.now(BAKU):
+        return None
+    image = re.search(r'<img\b[^>]*\ssrc="([^"]+)"', card)
+    photo = html.unescape(image[1]) if image else None
+    if photo and (not photo.startswith("https://") or not content_policy.source_allowed(source, photo)):
+        photo = None
+    return {"title": text, "link": link, "pubDate": _norm_iso(pub), "image": photo, "author": "", "description": ""}
+
+
+def parse_culfa(page):
+    # Culfa xəbərləri birbaşa kök ünvandadır. Tədbirin başlıqdakı gününü dərc tarixi ilə qarışdırma.
+    found = {}
+    for card in re.split(r'<div class="blog-post(?: [^"]*)?">', page)[1:]:
+        title = re.search(r'<h1 class="blog-post_title">([^<]+)</h1>', card)
+        date = re.search(r'<div class="blog-post_date">(.*?)</div>', card, re.S)
+        link = re.search(r'<a href="(https://culfa-ih\.gov\.az/(?:xeber/)?[a-z0-9]+(?:-[a-z0-9]+)+)" class="blog-post_cta">', card)
+        if not (title and date and link and title.start() < date.start() < link.start()):
+            continue
+        # Saat göstərilmir. Bu günün xəbərini hər dövrədə təzələməmək üçün Bakı gününün başlanğıcını götür.
+        try:
+            pub = datetime.datetime.strptime(_clean_text(date[1]), "%d.%m.%Y").replace(tzinfo=BAKU)
+        except ValueError:
+            continue
+        item = _yerli_kart(card[:link.end()], link[1], title[1], pub, "Culfa RİH")
+        if item and (link[1] not in found or item["pubDate"] < found[link[1]]["pubDate"]):
+            found[link[1]] = item
+    return list(found.values())[:20]
+
+
+def parse_naxcivan_xeberleri(page):
+    # Baş səhifədə eyni keçidlər menyuda və qaçan sətirdə də var. Yalnız tarixli xəbər lentini oxu.
+    base = "https://naxcivanxeberleri.az/"
+    if "data-feed-item" not in page:
+        return parse_cards(page, base, *_CARD_SITES[base])
+    found = {}
+    for card in re.split(r'<li\b', page)[1:]:
+        attrs, _, body = card.partition(">")
+        if not re.search(r'\sdata-feed-item(?:\s|$)', attrs):
+            continue
+        number = re.search(r'\sid="feed-(\d+)"', attrs)
+        body, end, _ = body.partition("</li>")
+        if not (number and end):
+            continue
+        title = re.search(r'<h3\b[^>]*>\s*<a\b[^>]*\shref="(https://naxcivanxeberleri\.az/bloq/[a-z0-9-]+-([0-9]+))"[^>]*>(.*?)</a>\s*</h3>', body, re.S)
+        date = re.search(r'<time\b[^>]*\sdatetime="(20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\+04:00)"', body)
+        if not (title and date and title[2] == number[1]):
+            continue
+        try:
+            pub = datetime.datetime.fromisoformat(date[1])
+        except ValueError:
+            continue
+        item = _yerli_kart(body, title[1], title[3], pub, "Naxçıvan Xəbərləri")
+        if item and (title[1] not in found or item["pubDate"] < found[title[1]]["pubDate"]):
+            found[title[1]] = item
+    return list(found.values())[:40]
+
+
 # Lent ünvanı RSS yox, HTML səhifədirsə, _load_direct bu oxuyucunu işlədir (mənbə sağlamlığı, ehtiyatlar və limitlər eynidir).
 PAGE_PARSERS = {
     CROSSMEDIA_URL: parse_crossmedia,
@@ -4165,6 +4228,8 @@ PAGE_PARSERS = {
     YENIAZERBAYCAN_URL: parse_yeniazerbaycan,
     **{url: (lambda page, url=url, rx=rx: parse_list_page(page, url, rx)) for url, rx in _LIST_SITES.items()},
     **{url: (lambda page, url=url, rule=rule: parse_cards(page, url, *rule)) for url, rule in _CARD_SITES.items()},
+    "https://culfa-ih.gov.az/xeberler": parse_culfa,
+    "https://naxcivanxeberleri.az/": parse_naxcivan_xeberleri,
 }
 
 def official_items(tries=1, timeout=12):
