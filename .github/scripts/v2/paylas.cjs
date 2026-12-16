@@ -68,11 +68,30 @@ function fbSorqu(f, state, log) {
     } };
   };
 }
+// Təzə xəbərin son vaxtı ayrıca yoxlanır. Şəxsi və uzun videolarda
+// Graph müştərisinin müddətə uyğun emal vaxtını 60 saniyəyə kəsmə.
+function metaEnv(env,x) {
+  const e = { ...env, VIDEO_XEBER_CANLI:"1" };
+  if (x.xeberSon && !e.VIDEO_IG_WAIT_S) e.VIDEO_IG_WAIT_S="60";
+  return e;
+}
+// Yalnız Meta-da dərc edilməmiş konteyner hazırla. Növbə və qəbz
+// dəyişmir. Əsl dərc yenə sahibCehd rezervindən sonra gedir.
+async function igHazirla(file,x,{env,fetch:f,log}) {
+  if (!x.sahib || !Son.temiz(x,file) || !require("../ig-url.cjs").cfgOf(env)) return null;
+  const buf=fs.readFileSync(file), iz=x.temizIz;
+  const n=require("../sosial-video.cjs").networks(metaEnv(env,x)).find(n=>n.name==="instagram");
+  if (!n || await n.prepare(f,log)===false) return null;
+  const r=await n.post(metaOf(x,{metaKredit:true}),buf,f,log,async()=>"yalnız hazırlıq",{konteynerYalniz:true});
+  if (!r?.ok || !r.konteyner || !r.cap) return null;
+  log("v2 post: instagram — növbə üçün konteyner hazırdır");
+  return {id:r.konteyner,cap:r.cap,t:Date.now(),iz,ig:n.ig};
+}
 async function fbIg(file, x, deps) {
   if (!temizMontaj(file,x,deps)) return [];
   const { env, fetch: f, log, qebz, yalniz, derc, state } = deps;
   const buf = fs.readFileSync(file), meta = metaOf(x,{metaKredit:true}), posted = [];
-  const envIg = { ...env, VIDEO_XEBER_CANLI:"1", VIDEO_IG_WAIT_S: String(env.VIDEO_IG_WAIT_S || 60) };
+  const envIg = metaEnv(env,x);
   const nets = require("../sosial-video.cjs").networks(envIg).filter(n => !yalniz || yalniz.includes(n.name));
   await Promise.all(nets.map(n => C.hesab(n.name,x,async () => {
     try {
@@ -84,11 +103,14 @@ async function fbIg(file, x, deps) {
       // Uzun Facebook videosu birbaşa dərc olunur. Reels və Instagram isə
       // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
       if (n.name === "facebook" && fbSehife(x)) derc?.(n.name);
+      const on = n.name==="instagram" && x.sahib && deps.igOn ? await deps.igOn : null;
+      const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
+        Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
       const r = await n.post({ ...meta }, buf, sor, log, async () => {
         if (vaxtBitdi(x)) return "4 dəqiqə həddi";
         derc?.(n.name);
         return "";
-      });
+      }, {onKonteyner});
       if (r?.ok && (r.id || r.link)) { posted.push({ net: n.name, id: r.id || "", link: r.link || "" }); await qebz?.(n.name); log(`v2 post: ${n.name} — ${r.link || r.id}`); }
       else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || "alınmadı", env).slice(0, 180)}`);
     } catch (e) { log(`v2 post: ${n.name} — ${gizle(e.message || e, env).slice(0, 160)}`); }
@@ -177,4 +199,4 @@ async function paylas(file, x, deps) {
   });
   return posted;
 }
-module.exports = { metaOf, paylas, fbIg, youtube, tiktok, hedefler };
+module.exports = { metaOf, paylas, fbIg, youtube, tiktok, hedefler, igHazirla };

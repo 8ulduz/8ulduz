@@ -262,3 +262,45 @@ test("ikinci cəhddə də yalnız dəqiq çatmayan hesab qalır", async t => {
   assert.deepEqual(netice[0].qeyriMueyyen,["youtube"]);
   assert.equal(state.posted.length,1);
 });
+
+test("imzalı şəxsi montaj üçün 15 dəqiqə tamam olmadan yalnız Instagram emalı başlayır",async t=>{
+  const {ctx,state}=qalan(t,["instagram"]);
+  ctx.env={...env,VIDEO_V2_CANLI:"1",VIDEO_V2_MONTAJ:"1"};
+  H.qeydPost(state,{id:"old",sahib:true},now-120000,["instagram"]);
+  let hazir=0,derc=0,igWait;
+  t.mock.method(script("ig-url"),"cfgOf",()=>({}));
+  t.mock.method(V,"networks",e=>{igWait=e.VIDEO_IG_WAIT_S;return [{
+    name:"instagram",ig:"hesab",prepare:async()=>true,
+    post:async(m,b,f,l,son,opt)=>{
+      if(opt.konteynerYalniz) {
+        hazir++;
+        return {ok:true,konteyner:"1234",cap:"Hesab"};
+      }
+      if (opt.onKonteyner?.id==="1234" && !await son()) derc++;
+      return {ok:true,id:"qebz"};
+    }
+  }];});
+  for(const ms of [61000,120000,720000]) {
+    await N.isle({...ctx,now:now+ms});
+    await C.bitir();
+    assert.deepEqual([hazir,derc],[1,0]);
+    assert.equal(state.posted.find(p=>p.id===x.id).sahibCehd,undefined);
+    assert.equal(JSON.stringify(state).includes('"cap":"Hesab"'),false);
+  }
+  await N.isle({...ctx,now:now+780000});
+  await C.bitir();
+  assert.deepEqual([hazir,derc],[1,1]);
+  assert.equal(igWait,undefined);
+  assert.equal(state.gozle.length,0);
+  assert.equal(state.posted.find(p=>p.id===x.id).nets.includes("instagram"),true);
+});
+
+test("Instagram emal vaxtı yalnız təzə xəbər üçün 60 saniyədir, hesabın öz ayarı qorunur",async t=>{
+  const {file,ctx}=is(t),s=[];
+  t.mock.method(V,"networks",e=>{s.push(e.VIDEO_IG_WAIT_S);return [];});
+  const d={env,fetch:ctx.f,log:ctx.log,yalniz:["instagram"]};
+  await P.fbIg(file,{...x,duration:160},d);
+  await P.fbIg(file,{...x,sahib:false,xeberSon:Date.now()+120000},d);
+  await P.fbIg(file,x,{...d,env:{...env,VIDEO_IG_WAIT_S:"240"}});
+  assert.deepEqual(s,[undefined,"60","240"]);
+});
