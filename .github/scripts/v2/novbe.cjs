@@ -1,5 +1,7 @@
 "use strict";
 const aktiv = new WeakSet();
+// Dərcsiz konteyner yalnız cari prosesdə və həmin imzalı paket üçün yaşayır.
+const igOn = new WeakMap();
 const sonQerar = new WeakMap();
 const C = require("./catdir.cjs");
 const R = require("./ritm.cjs");
@@ -181,10 +183,17 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
     if (netice || fasilə || now < g.sonra || (sahibGozleyir && !g.sahib)) continue;
     // Hazır şəxsi videonu hər dəqiqə diskdən açıb yenidən yoxlama.
     // Yeri açılan hesab ilk dövrədə imzalı növbədən eyni montajı alır.
+    let qabaqcadan=false, gozle=false;
     if (g.sahib && g.tekrar.some(n=>n==="facebook" || n==="instagram")) {
       const p = state.posted.findLast(p=>p.id===g.id && p.t===g.rezT);
       const qalan = g.tekrar.filter(n=>!p?.nets.includes(n));
-      if (p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] || R.hesab(state,n,now).yer)) continue;
+      if (p && qalan.includes("instagram") && !p.cehdVaxt?.instagram && !igOn.has(g) &&
+          env.VIDEO_V2_CANLI==="1" && env.VIDEO_V2_MONTAJ==="1" && env.VIDEO_INSTAGRAM!=="0" && env.INSTAGRAM!=="0") {
+        const h=R.hesab(state,"instagram",now);
+        qabaqcadan=h.fasileSon<=now && h.novbeti-now>=60000 && h.novbeti-now<=900000;
+      }
+      gozle=p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] || R.hesab(state,n,now).yer);
+      if (gozle && !qabaqcadan) continue;
     }
     const file = path.join(dir, g.iz + ".mp4");
     try {
@@ -231,6 +240,12 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         if (x.temizIz !== g.iz) { await yekun(); continue; }
       }
       const deps = { env, fetch: f, log, state, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
+      if (qabaqcadan) {
+        const is=P.igHazirla(file,x,deps).catch(()=>null);
+        igOn.set(g,is);
+        C.izle(is);
+        if (gozle) continue;
+      }
       const tekrar = g.yalnizTikTok;
       if (!tekrar) {
         x.tesdiqli = true;
@@ -256,7 +271,9 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             if (r.dayan || !r.yalniz.length) { await yekun(x,[],[]); return; }
             let nets = [];
             try {
-              nets = await (opts.paylas || P.paylas)(fayl,x,{...deps,yalniz:r.yalniz}) || [];
+              const on = r.yalniz.includes("instagram") && igOn.get(g);
+              if (on) igOn.delete(g);
+              nets = await (opts.paylas || P.paylas)(fayl,x,{...deps,yalniz:r.yalniz,igOn:on}) || [];
             } catch { log("v2 post: sahib — dərc cavabı alınmadı"); }
             for (const n of nets) if (r.yalniz.includes(n.net)) await deps.qebz(n.net);
             const qalan = sahibHal(state,g,nets,[...r.saxla, ...r.yalniz.filter(n => (nets.tekrar || ["tiktok"]).includes(n))]);

@@ -165,3 +165,15 @@ test("ig-on iş axını: fonda başlayır, yalnız təcili canlı main işində;
   const sv = fs.readFileSync(path.join(__dirname, "..", ".github/scripts/sosial-video.cjs"), "utf8");
   assert.match(sv, /if \(x\.tecili || j\.tecili\) output\("tecili", "1"\)/);
 });
+
+test("v2 Instagram növbəsi yaddaşdakı hazır konteyneri yalnız dərc qapısından sonra istifadə edir",async()=>{
+  const m=meta(), ig=SV.networks(IGENV,{...m.saat,igUrl}).find(n=>n.name==="instagram");
+  const buf=Buffer.alloc(1000), log=()=>{};
+  const r=await ig.post(xx,buf,m.f,log,async()=>"hazırlıq",{konteynerYalniz:true});
+  const opt={onKonteyner:{id:r.konteyner,cap:r.cap,t:Date.now()}};
+  await ig.post(xx,buf,m.f,log,async()=>"növbə çatmayıb",opt);
+  assert.equal(m.calls.filter(c=>/media_publish/.test(c.url)).length,0);
+  assert.ok((await ig.post(xx,buf,m.f,log,async()=>"",opt)).ok);
+  assert.equal(m.calls.filter(c=>/1784\/media$/.test(c.url)).length,1);
+  assert.equal(m.calls.filter(c=>/media_publish/.test(c.url)).length,1);
+});

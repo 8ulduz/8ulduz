@@ -1717,11 +1717,13 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       // Dərcdən əvvəlki bütün yoxlamalar (platforma siyahısı, kilid, qapılar) dəyişmir: konteyner dərc deyil, dərc olunmasa 24 saatda silinir.
       const onKonteyner = async () => {
         const fayl = env.VIDEO_IG_ON_FAYL;
-        if (!fayl || opt.konteynerYalniz) return null;
+        if (opt.konteynerYalniz || (!fayl && !opt.onKonteyner)) return null;
         const bitis = indi() + num(env.VIDEO_IG_ON_BEKLE_S, 75) * 1000;
-        while (!fs.existsSync(fayl) && fs.existsSync(`${fayl}.calisir`) && indi() < bitis) await wait(500);
-        let j = null;
-        try { j = JSON.parse(fs.readFileSync(fayl, "utf8")); } catch {}
+        let j = opt.onKonteyner;
+        if (!j) {
+          while (!fs.existsSync(fayl) && fs.existsSync(`${fayl}.calisir`) && indi() < bitis) await wait(500);
+          try { j = JSON.parse(fs.readFileSync(fayl, "utf8")); } catch {}
+        }
         if (!j?.id) { log(`instagram: ön konteyner yoxdur${fs.existsSync(`${fayl}.calisir`) ? " (hələ hazırlanır, gözləmə bitdi)" : ""} — adi yol`); return null; }
         if (j.cap !== igText(x)) { log("instagram: ön konteynerin mətni dəyişib — adi yol"); return null; }
         const id = encodeURIComponent(j.id), son = indi() + 30000;
