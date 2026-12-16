@@ -1,5 +1,9 @@
-v2 fetch: 90 namizəd (sahib 7, x 37, tg 83, ig 22, rss 877)
+v2 fetch: sahib növbəsi 52
+v2 fetch: IG sıra ok/1207/8/8/0,ok/1177/8/3/1,ok/186/8/7/0,ok/306/8/6/3,ok/156/8/4/1,ok/276/8/7/4,ok/817/8/5/5,ok/577/8/7/6,ok/36/8/3/0,ok/667/8/6/6,ok/517/8/1/1,ok/66/8/1/1,ok/607/8/4/1,ok/367/8/8/8,ok/245/8/7/6,ok/96/8/8/7 X sıra 200/1,500/0,500/6,404/0,500/0,500/1,500/2,500/0,500/9,500/1,500/15,500/0,200/4
+v2 fetch: tg 71/71 kanal, video 85, ig 0/16 hesab, video 21, keş 16, ig ünvansız 23, x 36 (isti 13), 4 dəq 2, rss 879, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
+v2 fetch: 89 namizəd (sahib 7, x 36, tg 85, ig 21, rss 879)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-xqazeti/42574 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
 v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -8,22 +12,22 @@ v2 skip: tg-xqazeti/42565 — eyni video
 v2 skip: 2133117564217663724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-modern_azz/96611 — eyni video
 v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-real süni intellekt tərəfindən yaradılmış videodur.)
-v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 3/6 digər 0/4, instagram son 60 dəq 2/4 AZ 5/6 digər 4/4, youtube son 60 dəq 2/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): 2133117564217663724 149dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-mediaaznews/218228 0dəq keçdi | 2133117564217663724 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 732 ms — gələn 90, blok 6, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10238 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11119 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 13/1/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30002 ms, müddət 11119 ms, sayt fasilə 2, YT fasilə 0
+v2 secim: 805 ms — gələn 89, blok 5, köhnə 2, təkrar 3, sahib 0, təcili 1, az 0, dünya 70, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11135 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 16/0/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30303 ms, müddət 11136 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30304 ms, cavab 70/71, müddət 11976 ms, yeni video var, əskik oxuaze
 v2 fetch: sahib növbəsi 52
-v2 fetch: IG sıra ok/1099/8/8/0,ok/1069/8/3/1,ok/77/8/7/0,ok/197/8/6/3,ok/47/8/4/1,ok/167/8/7/4,ok/709/8/5/5,ok/469/8/7/6,ok/679/8/3/0,ok/559/8/6/6,ok/409/8/1/1,ok/349/8/1/1,ok/499/8/4/1,ok/259/8/8/8,ok/137/8/7/6,ok/1156/8/8/7 X sıra 404/0,404/0,404/6,404/0,404/0,404/1,500/2,500/0,200/9,200/1,500/15,200/0,404/6
-v2 fetch: tg 71/71 kanal, video 83, ig 0/16 hesab, video 22, keş 16, ig ünvansız 23, x 37 (isti 13), 4 dəq 0, rss 869, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 4, uyğun 0
-v2 fetch: 90 namizəd (sahib 7, x 37, tg 83, ig 22, rss 869)
+v2 fetch: IG sıra ok/1223/8/8/0,ok/1193/8/3/1,ok/201/8/7/0,ok/321/8/6/3,ok/171/8/4/1,ok/291/8/7/4,ok/833/8/5/5,ok/593/8/7/6,ok/51/8/3/0,ok/683/8/6/6,ok/533/8/1/1,ok/81/8/1/1,ok/623/8/4/1,ok/383/8/8/8,ok/261/8/7/6,ok/111/8/8/7 X sıra 200/1,500/0,500/6,404/0,500/0,500/1,500/2,500/0,200/8,500/1,500/15,500/0,200/4
+v2 fetch: tg 70/71 kanal, video 80, ig 0/16 hesab, video 21, keş 16, ig ünvansız 23, x 36 (isti 13), 4 dəq 2, rss 874, sayt videosu 0, səhifə 2, fb 0, Reportaj 200 video 4, uyğun 0
+v2 fetch: 89 namizəd (sahib 7, x 36, tg 80, ig 21, rss 874)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-xqazeti/42574 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-xqazeti/42573 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62203 — təhlükəsizlik rəddi yapışıqdır (qan: Mərhum xalq sənətkarı ilə vida mərasimindən görüntülər paylaşılıb.)
 v2 skip: tg-vesti_az/101996 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -32,9 +36,5 @@ v2 skip: tg-xqazeti/42565 — eyni video
 v2 skip: 2133117564217663724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-modern_azz/96611 — eyni video
 v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-real süni intellekt tərəfindən yaradılmış videodur.)
-v2 skip: ig-17921817720540164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 32 AZ 3/6 digər 0/4, instagram son 60 dəq 2/4 AZ 5/6 digər 4/4, youtube son 60 dəq 2/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
-v2 az: 1 namizəd (başqa 1): 2133117564217663724 150dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 925 ms — gələn 90, blok 6, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-mediaaznews/218228 0dəq keçdi | 2133117564217663724 152dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
