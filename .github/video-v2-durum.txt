@@ -1,4 +1,3 @@
-v2 secim: 815 ms — gələn 91, blok 8, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 52
 v2 fetch: IG sıra ok/576/8/8/0,ok/34/8/1/1,ok/154/8/6/0,ok/334/8/6/4,ok/546/8/4/1,ok/244/8/7/4,ok/486/8/5/5,ok/214/8/6/5,ok/124/8/2/0,ok/723/8/6/6,ok/723/8/0/0,ok/723/8/2/2,ok/425/8/6/2,ok/723/8/8/8,ok/722/8/7/6,ok/722/8/8/7 X sıra 500/1,500/0,500/5,500/0,500/1,404/2,500/2,500/0,500/8,500/1,500/14,500/0,500/4
 v2 fetch: tg 71/71 kanal, video 80, ig 0/16 hesab, video 24, keş 16, ig ünvansız 22, x 37 (isti 13), 4 dəq 1, rss 887, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
@@ -38,3 +37,4 @@ v2 skip: tg-modern_azz/96611 — eyni video
 v2 skip: tg-vesti_az/101993 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-real süni intellekt tərəfindən yaradılmış videodur.)
 v2 mix: facebook son 60 dəq 2/4 Reels və naməlum format (24 saat, rezerv daxil) 31 AZ 3/6 digər 0/4, instagram son 60 dəq 2/4 AZ 5/6 digər 4/4, youtube son 60 dəq 2/5 AZ 4/6 digər 0/4, tiktok son 60 dəq 0/5 AZ 0/6 digər 4/4
 v2 az: 1 namizəd (başqa 1): 2133117564217663724 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
