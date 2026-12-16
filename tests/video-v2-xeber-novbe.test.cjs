@@ -248,3 +248,60 @@ test("Başqa kanaldan eyni fayl gəldikdə ikinci render və kadr sorğusu yoxdu
   assert.equal(r.ok,false);
   assert.match(r.sebeb,/eyni video/);
 });
+
+test("Şəxsi tapşırıqla paralel bir yerli xəbər və yalnız bir naməlum hadisə yoxlanır",t=>{
+  const {state,poll,jobs}=sinaq(t);
+  const emr={id:"emr",sahib:true};
+  const diger={...namelum,id:"tg-c/6",title:"İclasdan ilk görüntülər"};
+  const list=[emr,namelum,yerli,diger];
+  poll(list);
+  assert.deepEqual(jobs.map(j=>j.x.id),[emr.id,yerli.id,namelum.id]);
+  assert.equal(jobs[2].yalnizXeber,true);
+  assert.equal(jobs[2].xeber,true);
+  jobs[1].bitir(true);
+  assert.equal(poll(list,1000),null);
+  jobs[0].bitir(false);
+  assert.equal(poll(list,2000).sec.id,emr.id);
+  state.teklifler=[{t:now}];
+  assert.equal(poll([diger],3000).sec.id,yerli.id);
+  poll([diger],4000);
+  assert.equal(jobs.length,3);
+  jobs[2].mesaj({kod:"baxis"});
+  assert.equal(poll([diger],5000),null);
+  poll([namelum,diger],6000);
+  assert.equal(jobs[3].x.id,diger.id);
+  assert.equal(jobs[3].xeber,true);
+});
+
+test("Fasilədəki məqalə boş xəbər yerini bağlamır, iki təsdiqli yerli xəbər üstün qalır",t=>{
+  const a=sinaq(t);
+  a.state.baxildi={[yerli.id]:now+60000};
+  a.state.teklifler=[{t:now}];
+  a.poll([yerli,{...namelum,id:"gec",_derc:now-241000},namelum]);
+  assert.deepEqual(a.jobs.map(j=>[j.x.id,j.xeber]),[[namelum.id,true]]);
+  const b=sinaq(t);
+  b.state.teklifler=[{t:now}];
+  b.poll([namelum,yerli,{...yerli,id:"ikinci",title:"Şəkidə körpü açılıb"}]);
+  assert.deepEqual(b.jobs.map(j=>j.x.id),[yerli.id,"ikinci"]);
+});
+
+test("Yüklənməyən ilk fayl başqa redaksiyanın eyni hadisədən təzə videosunu bağlamır",t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  for(const sebeb of ["fayl alınmadı (404)","video oxunmadı","fayl böyükdür","fayl boşdur"]) {
+    const {state,poll,jobs}=sinaq(t);
+    const a={...yerli,source:"APA",url:"https://cdn4.telesco.pe/a",_derc:now-60000};
+    const b={...yerli,id:"tg-e/8",source:"Report",url:"https://cdn4.telesco.pe/b",publishedAt:new Date(now).toISOString()};
+    const sec=ms=>M.secSira([a,b],now+ms,4,state.menbeQaliq);
+    poll(sec(0));
+    jobs[0].xeta(sebeb);
+    poll([],5000);
+    const alt=sec(10000);
+    assert.equal(alt.length,1);
+    assert.equal(alt[0].id,b.id);
+    assert.equal(Date.parse(alt[0].publishedAt),a._derc);
+    assert.deepEqual(sec(180001),[]);
+    poll(alt,10000);
+    assert.equal(jobs[1].timeout,170000);
+    assert.deepEqual(sec(11000),[]);
+  }
+});

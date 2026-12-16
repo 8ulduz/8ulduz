@@ -5,8 +5,8 @@ const Q = require("./qayda.cjs");
 const T = require("./tesdiq.cjs");
 const R = require("./ritm.cjs");
 const isler = new Map();
-// İkinci yeri yalnız mətndə yerli hadisə görünəndə aç. İki ayrı
-// fayl hazırlana bilər, amma rezerv və paylaşım əsas prosesdə təkdir.
+// İki yerdən ən çox biri naməlum hadisəni kadrdan yoxlaya bilər.
+// Rezerv və paylaşım əsas prosesdə təkdir.
 const xeberler = ["xeber", "xeber2"];
 const sira = ["sahib", ...xeberler, "kino", "baxis"];
 // Xəbər kimi yoxlanıb təsdiq tələb edən nəticə ayrıca gözləyir.
@@ -34,7 +34,7 @@ function xetaKodu(s = "") {
   if (/^əsər qadağandır/.test(s)) return "eser";
   if (/^real görüntü deyil|^hərəkət yoxdur/.test(s)) return "sekil";
   if (/^fayl böyükdür/.test(s)) return "olcu";
-  if (/^fayl alınmadı|^video oxunmadı/.test(s)) return "fayl";
+  if (/^fayl alınmadı|^video oxunmadı|^fayl boşdur/.test(s)) return "fayl";
   if (/^texnologiya seçimi/.test(s)) return "movzu";
   if (/^danışıq yazılmadı/.test(s)) return "nitq";
   if (/^Kadr rəddi/.test(s)) return "redd";
@@ -61,6 +61,11 @@ function xetaKodu(s = "") {
   return "alinmadi";
 }
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
+function namelum(x,now) {
+  const at=Date.parse(x.publishedAt);
+  return !x.sahib && !x.kino && x._az == null && x.m==="xeber" && ["tg","ig","rss","fb"].includes(x.nov) &&
+    now>=at && Q.tezePenceresinde(now-(x._derc || at)) && Q.montajQal(now-(x._derc || at))>0 && Q.azHadise(x)===null;
+}
 function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
@@ -72,16 +77,20 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
   for (const [id,son] of Object.entries(baxis)) if (son <= now) delete baxis[id];
   // Başlıqda şəhər yoxdursa, yerli kanalın təzə görüntüsünü kadrdan
   // yoxlaya bilərik. Nəticə yalnız emaldan sonra Azərbaycan xəbəri sayılır.
-  const namelum = x => nov(x) === "baxis" && ["tg","ig","rss"].includes(x.nov) && x.m === "xeber" &&
-    Q.azHadise(x) === null && Number.isFinite(Date.parse(x.publishedAt)) &&
-    now >= Date.parse(x.publishedAt) && Q.montajQal(now - (x._derc || Date.parse(x.publishedAt))) > 0;
-  const yoxlanacaq = pay.xeberYer && !xeberler.some(k=>isler.has(k)) &&
-    !list.some(x=>Q.azSayilir(x) && !baxis[x.id]) && list.find(x => !baxis[x.id] && namelum(x) &&
-    !(state.baxildi?.[x.id] > now) && !T.gozleyen(state,now,x) && ![...isler.values()].some(v => T.eyni(v,x)));
-  for (const x of list) {
+  // Əvvəl real boş yerləri böl. Artıq işlənən və ya fasilədə olan
+  // bir yerli xəbər ikinci yeri bağlamasın. Sahib həmişə birincidir.
+  const ustun = [], diger = [];
+  for (const x of list) (x.sahib || (nov(x)==="xeber" && !baxis[x.id]) ? ustun : diger).push(x);
+  const sexsi = sahibGedir() || ustun.some(x=>x.sahib);
+  let yoxlanacaq;
+  const yoxlanir = xeberler.some(k=>isler.get(k)?.yoxlanir);
+  for (const x of [...ustun,...diger]) {
     if (state.baxildi?.[x.id] > now) continue;
-    let k = x === yoxlanacaq ? "xeber" : nov(x);
+    let k = nov(x);
     if (k === "xeber" && baxis[x.id]) k = "baxis";
+    const yoxla = k==="baxis" && pay.xeberYer && !baxis[x.id] && !yoxlanir && !yoxlanacaq &&
+      xeberler.some(ad=>!isler.has(ad) && !sec.has(ad)) && namelum(x,now);
+    if (yoxla) k="xeber";
     if (k === "xeber") {
       if (!pay.xeberYer) continue;
       k = xeberler.find(ad => !sec.has(ad) && !isler.has(ad));
@@ -89,8 +98,9 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     }
     if (sec.has(k) || isler.has(k)) continue;
     if (k === "kino" && (!pay.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
-    if (k === "baxis" && (!pay.tesdiqYer || !teklif || state.baxisSonra > now)) continue;
+    if (k === "baxis" && (sexsi || !pay.tesdiqYer || !teklif || state.baxisSonra > now)) continue;
     if (T.gozleyen(state,now,x) || [...isler.values(), ...sec.values()].some(v => T.eyni(v,x))) continue;
+    if (yoxla) yoxlanacaq=x;
     sec.set(k, x);
   }
   // Adi baxış və səhnə bir yeri bölüşür.
@@ -104,6 +114,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     fs.mkdirSync(yer, {recursive:true});
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
     const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
+    if (x===yoxlanacaq) job.yoxlanir=true;
     if (xeber && x._ehtiyat) {
       const ilk = state.menbeQaliq?.find(a=>a.id === x._ehtiyat);
       if (ilk) ilk.bagli = true;
@@ -129,7 +140,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       });
       child.once("error", () => bitir({ sebeb:"montaj işə düşmədi" }));
       child.once("exit", () => bitir({ sebeb:"montaj yarımçıq qaldı" }));
-      const yalnizXeber = xeber && (!teklif || !pay.tesdiqYer || isler.has(ehtiyat) || isler.has("baxis") || sec.has("baxis"));
+      const yalnizXeber = xeber && (sexsi || !teklif || !pay.tesdiqYer || isler.has(ehtiyat) || isler.has("baxis") || sec.has("baxis"));
       child.send({ x:item, xeber, yalnizXeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn,
         gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g)})) } });
     };
@@ -174,7 +185,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       if (k === "kino" && job.kataloq) require("./sahne.cjs").yeniden(state,now,job.id);
       const say = (state.cehd ||= {})[job.id] = (state.cehd[job.id] || 0) + 1;
       const iz = state.montaj[k];
-      iz.xeta = k === "kino" && ["nitq_yox","dil","xidmet"].includes(job.msg.kod) ? job.msg.kod : xetaKodu(sebeb);
+      iz.xeta = red || emn ? "redd" : k === "kino" && ["nitq_yox","dil","xidmet"].includes(job.msg.kod) ? job.msg.kod : xetaKodu(sebeb);
       if (job.msg.sorgular) iz.sorgular = job.msg.sorgular;
       // Xidmət yüklənəndə qeyri-təcili önbaxışları seyrəlt. Sahib və
       // təzə xəbərlər başqa montaj yerində gözləmədən davam edir.
@@ -185,7 +196,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       const tekrar = xeber && xidmet && say === 1 && Q.montajQal(now-job.ilk) >= 90000;
       const ara = k === "sahib" ? Math.min(30000 * say,300000) : tekrar ? Q.POLL_MS : 300000;
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : ara);
-      const basqaMenbe = job.menbe && iz.addim === "son-kadr" && iz.xeta === "menbe" &&
+      const faylYox = iz.addim === "endirme" && ["fayl","olcu"].includes(iz.xeta);
+      const basqaMenbe = job.menbe && (faylYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati && say === 1 || !job.msg.qati && say === 3)) {
@@ -268,4 +280,4 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
 const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
 const xeberHazir = () => xeberler.some(k=>Q.azSayilir(isler.get(k)?.msg?.hazir?.sec));
 const sahibGedir = () => isler.has("sahib");
-module.exports = { hazirla, nov, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
+module.exports = { hazirla, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };

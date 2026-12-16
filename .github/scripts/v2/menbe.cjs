@@ -113,6 +113,34 @@ async function saytSehife(url, f, signal) {
   const html = await r.text();
   return Buffer.byteLength(html) <= 3e6 ? html : "";
 }
+// APA-nın xəbər pleyerində iframe-in özü MP4 ola bilir. Səhifədəki
+// reklamları və başqa xəbərləri skan etmirik. RSS /incident/, JSON-LD
+// /hadise/ kimi müxtəlif bölmə adları ilə eyni məqaləni göstərə bilər.
+function apaVideo(html,x,now) {
+  const esas = html.replace(/<!--[\s\S]*?-->/g,"");
+  const articles=[];
+  for (const [,raw] of esas.matchAll(/<script\b[^>]*\stype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const a=JSON.parse(raw);
+      if (a?.["@type"]==="NewsArticle") articles.push(a);
+    } catch { /* Digər sxemlər xəbərin mənbəyi deyil. */ }
+  }
+  if (articles.length!==1) return;
+  const [a]=articles;
+  const ad=s=>String(s||"").normalize("NFC").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const slug=u=>new URL(u).pathname.split("/").pop();
+  if (!yerliSayt("APA",a.url) || !/-\d+$/.test(slug(x.sourceUrl)) || slug(a.url)!==slug(x.sourceUrl) ||
+      !ad(a.headline) || ad(a.headline)!==ad(x.title) || !/(?:Z|[+-]\d\d:\d\d)$/.test(a.datePublished)) return;
+  const at=Date.parse(a.datePublished);
+  if (!Q.tezePenceresinde(now-at)) return;
+  const body=esas.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
+  const tabs=body.split(/<div\b[^>]*\sid=["']video["'][^>]*>/i);
+  if (tabs.length!==2) return;
+  const block=tabs[1].match(/^\s*<div\s+class=["']video_block(?:\s[^"']*)?["']\s*>([\s\S]*?)<\/div>/i)?.[1];
+  const url=block?.match(/^\s*<iframe\s+src=["'](https:\/\/cdn\.apa\.az\/storage\/apa\.az\/video-cdn\/[\da-f]{32}\.mp4)["'][^>]*>\s*<\/iframe>\s*$/i)?.[1];
+  if (url && saytTesdiqli({...x,url}))
+    return {url,publishedAt:new Date(Math.min(at,Date.parse(x.publishedAt))).toISOString()};
+}
 async function saytFayli(x,f,signal,now,kanallar,isare) {
   const VM = require("../video-menbe.cjs");
   const sehife = u=>saytSehife(u,f,signal);
@@ -125,6 +153,10 @@ async function saytFayli(x,f,signal,now,kanallar,isare) {
   // alt hissəsi heç vaxt mənbə sayılmır.
   if (!isare && !govde) return;
   const html = x.source==="Oxu.az" || !isare ? govde || "" : esas;
+  if (x.source==="APA" && html.includes("cdn.apa.az/storage/apa.az/video-cdn/")) {
+    const video=apaVideo(html,x,now);
+    if (video) return video;
+  }
   if (x.source==="Oxu.az" && html.includes("https://baku.tv/embed/"))
     return require("./baku-tv.cjs").oxu(html,x,{now,sehife});
   if (html.includes("data-telegram-post") && kanallar.length) {
@@ -436,12 +468,7 @@ function sozAcar(s) {
 function eyniHadise(a, b) {
   const A = sozAcar(a?.title), B = sozAcar(b?.title);
   if (A.length < 3 || B.length < 3) return false;
-  const x = A.join(" "), y = B.join(" ");
-  if (x === y || x.startsWith(y.slice(0, 48)) || y.startsWith(x.slice(0, 48))) return !Q.ferqliHadise(a.title, b.title);
-  const S = new Set(B);
-  let k = 0;
-  for (const w of A) if (S.has(w)) k++;
-  return k / Math.min(A.length, B.length) >= 0.6 && !Q.ferqliHadise(a.title, b.title);
+  return Q.ortaqSozler(A,B) && !Q.ferqliHadise(a.title,b.title);
 }
 // Eyni xəbərin ən erkən mənbəsi qalır. Yeni məlumat ayrıca yoxlamaya keçir.
 function tekrarSil(list) {
@@ -465,7 +492,7 @@ function secSira(list, now = Date.now(), deq = 4, qaliq = []) {
   return [...teze.sort(by), ...qalan.sort(by)];
 }
 
-// Yalnız təmirdən sonra da nişan qalan orijinalı dəyiş. Bir hadisəyə
+// Faylı alınmayan və ya təmirdən sonra da nişan qalan orijinalı dəyiş. Bir hadisəyə
 // bir ehtiyat verilir. İlk kanal artıq lentdə olmasa da saat sıfırlanmır.
 function ehtiyatMenbe(list,now,qaliq) {
   const secim = [], qruplar = new Map();

@@ -196,6 +196,8 @@ async function boru(opts = {}) {
   // Növbə müvəqqəti oxunmasa belə gedən şəxsi montaj öz yerini saxlayır.
   const sahibGozleyir = sira.some(x => x.sahib) ||
     (canli && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").sahibGedir());
+  const sexsiNovbe = () => [...sira.filter(x=>x.sahib), ...kecen.filter(x=>!x.sahib &&
+    pay.xeberYer && (Q.azSayilir(x) || require("./montaj.cjs").namelum(x,now)))];
   if (canli) {
     const VB = require("../video-blok.cjs");
     blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now }) : VB.bos();
@@ -221,7 +223,7 @@ async function boru(opts = {}) {
     }
     if (fasilə || !(sahibGozleyir ? pay.sahib.length : pay.xeberYer || pay.tesdiqYer)) {
       if (!fasilə && env.VIDEO_V2_MONTAJ === "1") require("./montaj.cjs").hazirla(
-        sira.filter(x=>x.sahib), { state,dir,env,now,log,f,saxla:true,oyat:opts.oyat });
+        sexsiNovbe(), { state,dir,env,now,log,f,saxla:true,oyat:opts.oyat });
       setir(log, "sec", fasilə || "hesablarda uyğun yer yoxdur, növbə saxlanır", env);
       return hesabat;
     }
@@ -232,7 +234,7 @@ async function boru(opts = {}) {
     const kinoBlok = ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
     // Şəxsi video daima birinci çatdırılır. Onun montajı gedərkən
     // ayrıca xəbər işçisinin 4 dəqiqəlik pəncərəsi boş keçməsin.
-    const namizedler = sahibGozleyir ? [...sira.filter(x=>x.sahib), ...kecen.filter(Q.azSayilir)] :
+    const namizedler = sahibGozleyir ? sexsiNovbe() :
       MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
     const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok,oyat:opts.oyat });
     if (!hazir) return hesabat;

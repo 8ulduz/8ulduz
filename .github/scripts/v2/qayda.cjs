@@ -189,10 +189,17 @@ function tamHadise(a,b) {
     uzun.split(" ").length - qisa.split(" ").length <= 3 && reqemler(qisa) === reqemler(uzun);
 }
 function eyniBasliq(a, b) {
-  const A = sozler(a), B = new Set(sozler(b));
-  if (A.length < 3 || B.size < 3) return A.length >= 2 && A.join(" ") === sozler(b).join(" ") && !ferqliHadise(a,b);
-  const o = A.filter(w => B.has(w)).length;
-  return o / Math.min(A.length, B.size) >= 0.6 && !ferqliHadise(a,b);
+  const x=sozler(a), y=sozler(b);
+  return ortaqSozler(x,y) && !ferqliHadise(a,b);
+}
+// Məsələn, başlıqda Bakı üç dəfə yazılanda tək yer adı üç fakt
+// deyil. Müqayisənin istiqaməti ilk dərc vaxtını dəyişməməlidir.
+function ortaqSozler(x,y) {
+  const A=new Set(x), B=new Set(y);
+  if (A.size<3 || B.size<3) return x.length>=2 && x.join(" ")===y.join(" ");
+  let n=0;
+  for (const w of A) if (B.has(w)) n++;
+  return n/Math.min(A.size,B.size)>=0.6;
 }
 // Xəbər 180 dəqiqədən köhnədirsə getmir. Dərc vaxtı bilinmirsə ilk göründüyü vaxt sayılır və atılmır.
 function teze(x, now, goren, articles = []) {
@@ -540,5 +547,5 @@ module.exports = {
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  bolgu, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
+  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
 };
