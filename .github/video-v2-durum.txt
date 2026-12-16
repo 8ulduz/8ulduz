@@ -1,15 +1,3 @@
-v2 skip: 2133227336661184824 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxs barəsində çıxarılan həbs qərarı səbəbindən polisdən yayınmağa çalışıb.)
-v2 skip: tg-mediaaznews/218252 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin manevr qaydalarını pozaraq baş yola çıxması nəticəsində qəza baş verib.)
-v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 34 açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 3/4 açıq gün AZ 8 digər 0 təsdiq 7 şəxsi 12, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 7 şəxsi 12, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 634 ms — gələn 61, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 59
-v2 fetch: IG sıra ok/669/8/8/0,ok/579/8/5/4,ok/249/8/3/1,ok/489/8/3/1,ok/429/8/3/0,ok/219/8/7/4,ok/279/8/4/4,ok/159/8/6/6,ok/129/8/2/0,ok/39/8/6/5,ok/725/8/0/0,ok/639/8/1/1,ok/724/8/7/2,ok/339/8/8/8,ok/724/8/5/4,ok/69/8/8/6 X sıra 500/4,200/0,500/5,200/0,500/2,500/1,500/2,500/6,500/5,500/3,500/6,500/0,500/2
-v2 fetch: tg 71/71 kanal, video 32, ig 0/16 hesab, video 16, keş 16, ig ünvansız 5, x 33 (isti 13), 4 dəq 0, rss 630, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 61 namizəd (sahib 9, x 33, tg 32, ig 16, rss 630)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
 v2 skip: 2133227336661184824 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxs barəsində çıxarılan həbs qərarı səbəbindən polisdən yayınmağa çalışıb.)
 v2 skip: tg-mediaaznews/218252 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin manevr qaydalarını pozaraq baş yola çıxması nəticəsində qəza baş verib.)
@@ -17,17 +5,18 @@ v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 34 açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 3/4 açıq gün AZ 8 digər 0 təsdiq 7 şəxsi 12, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 7 şəxsi 12, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 640 ms — gələn 61, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10592 ms, yeni video yoxdur
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11292 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/1/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30001 ms, müddət 11293 ms, sayt fasilə 3, YT fasilə 0
+v2 secim: 555 ms — gələn 61, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10931 ms, yeni video yoxdur
+v2 fetch: əlavə lent 61/65, fasilə 5, müddət 11182 ms, Ağdaş RİH xeta, Qarabağ Media xeta, İki Sahil vaxt, Femida.az vaxt
+v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/1/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30002 ms, müddət 11182 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 11, emalda 0
 v2 fetch: sahib növbəsi 59
-v2 fetch: IG sıra ok/674/8/8/0,ok/584/8/5/4,ok/254/8/3/1,ok/494/8/3/1,ok/434/8/3/0,ok/224/8/7/4,ok/284/8/4/4,ok/164/8/6/6,ok/134/8/2/0,ok/44/8/6/5,ok/730/8/0/0,ok/644/8/1/1,ok/729/8/7/2,ok/344/8/8/8,ok/729/8/5/4,ok/74/8/8/6 X sıra 500/4,200/0,500/5,200/0,500/2,500/1,500/2,500/6,500/5,500/3,500/6,500/0,500/2
-v2 fetch: tg 71/71 kanal, video 32, ig 0/16 hesab, video 16, keş 16, ig ünvansız 5, x 33 (isti 13), 4 dəq 0, rss 630, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 61 namizəd (sahib 9, x 33, tg 32, ig 16, rss 630)
+v2 fetch: IG sıra ok/711/8/8/0,ok/621/8/5/4,ok/291/8/3/1,ok/531/8/3/1,ok/471/8/3/0,ok/261/8/7/4,ok/321/8/4/4,ok/201/8/6/6,ok/171/8/2/0,ok/81/8/6/5,ok/21/8/0/0,ok/681/8/1/1,ok/766/8/7/2,ok/381/8/8/8,ok/766/8/5/4,ok/111/8/8/6 X sıra 500/4,404/0,500/5,500/0,500/2,500/1,500/2,500/6,500/5,500/3,500/6,500/0,500/2
+v2 fetch: tg 71/71 kanal, video 32, ig 1/16 hesab, video 16, keş 15, ig ünvansız 5, x 33 (isti 13), 4 dəq 0, rss 628, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 61 namizəd (sahib 9, x 33, tg 32, ig 16, rss 628)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
 v2 skip: 2133227336661184824 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxs barəsində çıxarılan həbs qərarı səbəbindən polisdən yayınmağa çalışıb.)
@@ -36,5 +25,16 @@ v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 34 açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 3/4 açıq gün AZ 8 digər 0 təsdiq 7 şəxsi 12, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 7 şəxsi 12, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 645 ms — gələn 61, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133236970822271291 — Əl-Feyha matçı öncəsi təhlükəsizlik əməkdaşı ilə əl sıxan Ronaldo: "Balaca və kök." — mesaj 2770
+v2 secim: 574 ms — gələn 61, blok 3, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/721/8/8/0,kes/631/8/4/4,kes/301/8/2/1,kes/541/8/1/1,kes/481/8/2/0,kes/271/8/7/4,kes/331/8/4/4,kes/211/8/6/6,kes/181/8/2/0,kes/91/8/5/5,kes/31/8/0/0,kes/691/8/1/1,ok/1/8/3/1,kes/391/8/8/8,kes/776/8/4/4,kes/121/8/8/6, sorğu 1, saat 50/100
+v2 fetch: sahib növbəsi 59
+v2 fetch: IG sıra ok/723/8/8/0,ok/633/8/5/4,ok/303/8/3/1,ok/543/8/3/1,ok/483/8/3/0,ok/273/8/7/4,ok/333/8/4/4,ok/213/8/6/6,ok/183/8/2/0,ok/93/8/6/5,ok/33/8/0/0,ok/693/8/1/1,ok/3/8/6/1,ok/393/8/8/8,ok/778/8/5/4,ok/123/8/8/6 X sıra 500/4,404/0,500/5,500/0,500/2,500/1,500/2,500/6,500/5,500/3,500/6,500/0,500/2
+v2 fetch: tg 71/71 kanal, video 32, ig 1/16 hesab, video 16, keş 15, ig ünvansız 5, x 33 (isti 13), 4 dəq 0, rss 627, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 61 namizəd (sahib 9, x 33, tg 32, ig 16, rss 627)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-flash1news/115970 — təhlükəsizlik rəddi yapışıqdır (ai: Netanyahu hakimiyyət dəyişikliyi fonunda yeni kabinetlə mübarizə aparacağını bildirib.)
+v2 skip: 2133227336661184824 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxs barəsində çıxarılan həbs qərarı səbəbindən polisdən yayınmağa çalışıb.)
+v2 skip: tg-mediaaznews/218252 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin manevr qaydalarını pozaraq baş yola çıxması nəticəsində qəza baş verib.)
+v2 skip: ig-18096535178702065 — eyni hadisə barədə artıq iki xəbər var
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 34 açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 3/4 açıq gün AZ 8 digər 0 təsdiq 7 şəxsi 12, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 7 şəxsi 12, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 7
+v2 az: 0 namizəd
