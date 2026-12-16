@@ -74,9 +74,20 @@ function* xml(s, r) {
   }
 }
 
-function* siyahiOxu(s, r) {
+function* siyahiOxu(s, r, now) {
   const {nov} = r;
   if (nov === "rss" || nov === "sitemap") return yield* xml(s,r);
+  if (nov === "bakuws") {
+    // Kartdakı dəqiqə yalnız seçim siqnalıdır. Məqalənin və Baku TV-nin
+    // tam tarixləri ayrıca yoxlanmadan pleyerin faylı istifadə edilmir.
+    for (const kart of s.split(/<div class="post-item">/i).slice(1)) {
+      const vaxt = kart.match(/<span class="post-item-date-time">([01]\d|2[0-3]):([0-5]\d)<\/span>\s*<span class="post-item-date-day">Bu gün<\/span>/);
+      const bas = kart.match(/<h3 class="post-item-title">\s*<a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
+      if (!vaxt || !bas || !kart.includes('class="post-item-icon" title="VİDEO"')) continue;
+      const t = Q.gunBasi(now) + (Number(vaxt[1])*60+Number(vaxt[2]))*60000;
+      yield [bas[1],ac(bas[2]),new Date(t).toISOString()];
+    }
+  }
   if (nov === "azertac") {
     // Öndəki kartda tarix başlıqdan sonra, son videolarda isə əvvəldir.
     for (const kart of s.split(/<div class="sa-post\b/i).slice(1)) {
@@ -112,11 +123,11 @@ async function oxu(row,{f=fetch,now=Date.now(),signal,hal=()=>{}}={}) {
   let s;
   try { s = await sehife(r,f,stop,hal); } catch { hal("xeta"); return []; }
   if (s === null) return [];
-  const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/};
+  const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,bakuws:/class="post-item-date-time"/,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/};
   if (stop.aborted || !format[r.nov]?.test(s)) { hal("xeta"); return []; }
   hal("ok");
   const xeberler = new Map();
-  for (const [link,title,vaxt,metn,isare=true] of siyahiOxu(s,r)) {
+  for (const [link,title,vaxt,metn,isare=true] of siyahiOxu(s,r,now)) {
     if (!link || !title || title.length > 500 || !/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/i.test(vaxt)) continue;
     const t = Date.parse(vaxt);
     if (!Number.isFinite(t) || t > now) continue;

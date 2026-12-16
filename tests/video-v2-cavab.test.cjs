@@ -100,4 +100,11 @@ test("Qazaxıstan Qazax deyil, Azərbaycan rayonlarının hallanmış adları ta
   for (const title of ["Qazaxıstanda zəlzələ oldu","QAZAXISTANIN PAYTAXTINDA QAR YAĞIR"])
     assert.equal(Q.azHadise({title}),false,title);
   assert.equal(Q.azHadise({title:"Şəkillər yayıldı"}),null);
+  for (const title of ["Şahbuzda avtomobil aşıb, 4 nəfər xəsarət alıb","Şərurda bazar açılıb",
+    "Sədərəkdə səyyar qəbul keçirilib","Kəngərlidə yeni körpü açılıb","Ordubaddan görüntülər",
+    "Babək rayonunda yol bağlanıb","Culfada yük qatarı yola düşüb"]) {
+    assert.equal(Q.azSayilir({title,nov:"tg",m:"xeber"}),true,title);
+  }
+  for (const title of ["Babək yeni tamaşada rol aldı","İranın Culfa şəhərində yanğın olub"])
+    assert.notEqual(Q.azHadise({title}),true,title);
 });

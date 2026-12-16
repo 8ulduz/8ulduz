@@ -65,7 +65,7 @@ test("Telefonun döndürülmüş kadrı düzgün ölçülür, ilk və son anlar 
 });
 
 const ffmpegVar = ["ffmpeg","ffprobe"].every(cmd => spawnSync(cmd,["-version"]).status === 0);
-test("FFmpeg yalnız loqonu, su nişanını və kanalı təmizləyir, başlıq, altyazı və səs qalır", {skip:!ffmpegVar}, t => {
+for (const teze of [false,true]) test((teze?"Birbaşa":"Aralıq")+" montajda loqo silinir, başlıq, altyazı və səs qalır", {skip:!ffmpegVar}, t => {
   const dir = qovluq(t), file = path.join(dir,"in.mp4"), out = path.join(dir,"out.mp4");
   const ffmpeg = args => {
     const r = spawnSync("ffmpeg",["-nostdin","-v","error",...args],{timeout:30000});
@@ -80,14 +80,20 @@ test("FFmpeg yalnız loqonu, su nişanını və kanalı təmizləyir, başlıq, 
     const [x,y] = merkez(q);
     return "drawbox=x="+(x-20)+":y="+(y-3)+":w=40:h=6:color=white:t=fill";
   });
-  ffmpeg(["-f","lavfi","-i","color=c=0x556677:size=270x480:r=15:d=0.6,"+nisanlar.join(","),
+  ffmpeg(["-f","lavfi","-i","color=c=0x556677:size=270x480:r=25:d=0.6,"+nisanlar.join(","),
     "-f","lavfi","-i","sine=d=0.6","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",file]);
-  const r = MD.render({file,out,ortuk:nisan,yazilar,danisiq,title:"Bakıda yeni körpünün açılışı keçirildi"});
+  const opts={file,out,teze,trim:teze ? .4 : 0,ortuk:nisan,yazilar,danisiq,title:"Bakıda yeni körpünün açılışı keçirildi"};
+  assert.equal(MD.render({...opts,ortuk:[[0,0,1,.6]]}).ok,false);
+  const r = MD.render(opts);
   assert.equal(r.ok,true,r.sebeb);
   const probe = MD.probe(out);
   assert.equal(probe.audio,true);
   assert.equal(probe.width,1080);
   assert.equal(probe.height,1920);
+  if (teze) {
+    assert.equal(probe.fps,25);
+    assert.ok(Math.abs(probe.duration-.4)<.06);
+  }
   const oxu = src => ffmpeg(["-ss","0.2","-i",src,"-vf","scale=270:480","-frames:v","1","-f","rawvideo","-pix_fmt","gray","-"]);
   const once = oxu(file), sonra = oxu(out);
   for (const [i,q] of saheler.entries()) {

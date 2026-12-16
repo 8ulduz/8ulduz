@@ -21,6 +21,18 @@ test("TV mənbələri redaksiyanın təsdiqlədiyi müxtəlif rəsmi saytlardır
   }
 });
 
+test("Baku.ws ayrıca video bölməsindən yalnız bugünkü təzə video kartını oxuyur",async()=>{
+  const kart=(url,saat="08:53",gun="Bu gün",tip="VİDEO")=>'<div class="post-item">'+
+    '<span class="post-item-date-time">'+saat+'</span> <span class="post-item-date-day">'+gun+'</span>'+
+    '<span class="post-item-icon" title="'+tip+'"></span><h3 class="post-item-title">'+
+    '<a href="'+url+'" target="_blank"> Şahbuzda yol bağlanıb </a></h3></div>';
+  const list=await oxu("Baku.ws",kart("/social/a")+kart("/social/b","08:53","Dünən")+kart("/social/c","08:48")+
+    kart("/social/d","08:53","Bu gün","FOTO")+kart("/dunya/e")+kart("https://example.org/f"));
+  assert.equal(list.length,1);
+  assert.equal(list[0].sourceUrl,"https://baku.ws/social/a");
+  assert.equal(list[0].publishedAt,"2026-12-16T04:53:00.000Z");
+  assert.equal(list[0].video,true);
+});
 test("AZƏRTAC-ın iki kartı eyni video xəbərdir, önizləmənin ünvanı dəyişiklik yaratmır",async()=>{
   const bas = '<h2 class="entry-title"><a href="/video/354105">Ağdamda məktəb açıldı</a></h2>';
   const tarix = '<li>16.12.2026 [08:51]</li>';

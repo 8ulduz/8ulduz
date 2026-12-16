@@ -162,10 +162,15 @@ function elan(row, videoId, title, desc, date, now) {
 }
 // Bəzi Atom lentlərində identifikatorun əvvəlindəki UC yazılmır.
 const eyniId = (s,id) => ID.test(id) && (s===id || s===id.slice(2));
-function atom(s, row, id, now) {
+function atom(s, row, id, now, playlist) {
   const [head,...parts] = s.split(/<entry\b[^>]*>/i);
-  if (!/<feed\b/i.test(head) || !/<\/feed>/i.test(s) ||
-      !eyniId(xml(head,"yt:channelId")||xml(head,"id").replace(/^yt:channel:/,""),id) ||
+  const owner=xml(head,"yt:channelId"), feed=xml(head,"id");
+  const uploads="UU"+id.slice(2), pid=xml(head,"yt:playlistId");
+  const siyahi=playlist && (pid===uploads || feed==="yt:playlist:"+uploads);
+  if (!/<feed\b/i.test(head) || !/<\/feed>/i.test(s) || (pid && pid!==uploads) ||
+      (feed.startsWith("yt:playlist:") && feed!=="yt:playlist:"+uploads) ||
+      (feed.startsWith("yt:channel:") && !eyniId(feed.slice(11),id)) ||
+      (owner ? !eyniId(owner,id) : !siyahi && !eyniId(feed.replace(/^yt:channel:/,""),id)) ||
       VK.muxalifet(xml(head,"title"))) throw Error("xeta");
   const list = [];
   for (const part of parts.slice(0,20)) {
@@ -210,7 +215,7 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     const stop = signal ? AbortSignal.any([signal,limit]) : limit;
     const id = await idTap(m,f,now,stop);
     merhele="lent";
-    // 503 verən kanal növbəti planlı yoxlamada öz açıq yükləmələr
+    // 503 və TV-dən kənar 404 üçün növbəti planlı yoxlamada açıq yükləmələr
     // lentinə keçir. İkinci paralel sorğu yoxdur, müəllif yenə yoxlanır.
     if (!yuklemeler.has(f)) yuklemeler.set(f,new Set());
     const kecid=yuklemeler.get(f), playlist=kecid.has(id);
@@ -218,10 +223,10 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     try {
       const q=playlist ? "playlist_id=UU"+id.slice(2) : "channel_id="+id;
       list = await lent(state,playlist?"playlist":"feed",HOST+"/feeds/videos.xml?"+q,f,stop,600000,now,
-        ({s})=>atom(s,m,id,now));
+        ({s})=>atom(s,m,id,now,playlist));
     } catch(e) {
       if (playlist) { kecid.delete(id); throw e; }
-      if (e.message==="503") kecid.add(id);
+      if (e.message==="503" || (!m.tv && e.message==="404")) kecid.add(id);
       if (!m.tv || e.message!=="404") throw e;
       merhele="kart";
       list = await lent(state,"kart",HOST+"/channel/"+id+"/videos",f,stop,3200000,now,
