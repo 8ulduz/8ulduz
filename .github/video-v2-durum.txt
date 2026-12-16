@@ -1,8 +1,3 @@
-v2 skip: rss-9bafc17d48744c9c4a9d — eyni video
-v2 skip: tg-oxuaze/203662 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-mediaaznews/218194 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya qüvvələrinin Kiyevə hücumu.)
-v2 skip: 2133066939324915972 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 597 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 3/6 digər 4/4, instagram son 60 dəq 0/4 (rezerv 1) AZ 1/6 digər 4/4, youtube son 60 dəq 4/5 AZ 4/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (eyni 1): rss-9bafc17d48744c9c4a9d 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
@@ -38,3 +33,8 @@ v2 skip: tg-publika_az1/54429 — köhnə xəbər: ilk dərc 598 dəq əvvəl (h
 v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 24 AZ 3/6 digər 4/4, instagram son 60 dəq 1/4 AZ 1/6 digər 4/4, youtube son 60 dəq 4/5 AZ 4/6 digər 4/4, tiktok son 60 dəq 0/5 (rezerv 5) AZ 0/6 digər 0/4
 v2 az: 1 namizəd (eyni 1): rss-9bafc17d48744c9c4a9d 4dəq eyni video
 v2 sahib: 1 növbədə, təzə 1: 2132800730599981255
+v2 secim: 1675 ms — gələn 66, blok 2, köhnə 2, təkrar 2, sahib 1, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: sahib cəhd 1
+v2 post: rss-9bafc17d48744c9c4a9d — Yeni Ramanada iki Mercedes markalı avtomobil toqquşub — facebook, instagram, youtube
+v2 merhele: rss-9bafc17d48744c9c4a9d — aşkar 71 s, endirmə 1 s, tərcümə 15 s, montaj 16 s, yükləmə 111 s, cəmi 217 s
+v2 gecikme: rss-9bafc17d48744c9c4a9d — Yeni Ramanada iki Mercedes markalı avtomobil toqquşub — aşkar 71 s, endirmə 1 s, tərcümə 15 s, montaj 16 s, yükləmə 111 s, cəmi 217 s, təzə facebook=https://www.facebook.com/reel/2052231445443178 instagram=https://www.instagram.com/reel/Dg_8oudBc-y/ youtube=https://youtu.be/rBhVMwPgwq4
