@@ -1,40 +1,40 @@
+v2 fetch: 100 namizəd (sahib 8, x 53, tg 72, ig 15, rss 880)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1295 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 18:07:01 gün AZ 11 digər 0 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) növbə 18:16:36 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1297 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 18:07:01 gün AZ 11 digər 0 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) növbə 18:21:45 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 824 ms — gələn 102, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 29999 ms, cavab 71/71, müddət 12576 ms, yeni video yoxdur
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: digər mənbələr 10 dəqiqə sonra yoxlanacaq
-v2 kino: növbəti cəhd gözlənilir 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 16720 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/1/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 29999 ms, müddət 16896 ms, sayt fasilə 2, YT fasilə 0
+v2 secim: 822 ms — gələn 100, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 84, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11157 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 56
+v2 fetch: IG sıra ok/1490/8/8/0,ok/1279/8/5/4,ok/557/8/2/0,ok/1309/8/6/4,ok/859/8/4/0,ok/1369/8/7/4,ok/1039/8/4/4,ok/1159/8/6/6,ok/1099/8/2/0,ok/1069/8/4/4,ok/949/8/0/0,ok/799/8/1/1,ok/768/8/6/2,ok/738/8/8/8,ok/587/8/6/5,ok/647/8/8/6 X sıra 500/2,500/0,500/3,500/1,500/4,500/4,500/2,500/4,500/4,500/1,500/18,500/0,500/7
+v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 15, x 53 (isti 13), 4 dəq 0, rss 874, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 7, uyğun 0
+v2 fetch: 102 namizəd (sahib 8, x 53, tg 76, ig 15, rss 874)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1297 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 açıq gün AZ 11 digər 0 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) növbə 18:21:45 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 825 ms — gələn 102, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 16943 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API xeta, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/1/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30000 ms, müddət 16943 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 56
-v2 fetch: IG sıra ok/1404/8/8/0,ok/1194/8/5/4,ok/471/8/2/0,ok/1224/8/6/4,ok/773/8/4/0,ok/1284/8/7/4,ok/954/8/4/4,ok/1074/8/6/6,ok/1014/8/2/0,ok/984/8/4/4,ok/864/8/0/0,ok/713/8/1/1,ok/683/8/6/2,ok/653/8/8/8,ok/502/8/6/5,ok/562/8/8/6 X sıra 200/2,200/0,200/3,500/1,200/4,200/4,500/2,500/4,500/4,500/1,200/18,200/0,200/7
-v2 fetch: tg 71/71 kanal, video 78, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 15, x 53 (isti 13), 4 dəq 0, rss 866, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 7, uyğun 0
-v2 fetch: 102 namizəd (sahib 8, x 53, tg 78, ig 15, rss 866)
+v2 fetch: IG sıra ok/1505/8/8/0,ok/1294/8/5/4,ok/572/8/2/0,ok/1324/8/6/4,ok/874/8/4/0,ok/1384/8/7/4,ok/1054/8/4/4,ok/1174/8/6/6,ok/1114/8/2/0,ok/1084/8/4/4,ok/964/8/0/0,ok/814/8/1/1,ok/784/8/6/2,ok/754/8/8/8,ok/603/8/6/5,ok/663/8/8/6 X sıra 500/2,500/0,500/3,500/1,500/4,500/4,500/2,500/4,500/4,500/1,500/18,500/0,500/7
+v2 fetch: tg 71/71 kanal, video 76, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 15, x 53 (isti 13), 4 dəq 0, rss 873, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 7, uyğun 0
+v2 fetch: 102 namizəd (sahib 8, x 53, tg 76, ig 15, rss 873)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1296 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 18:07:01 gün AZ 11 digər 0 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) növbə 18:16:36 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
+v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1297 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 3/4 (rezerv 1) Reels və naməlum format (24 saat, rezerv daxil) 34 növbə 18:22:04 gün AZ 11 digər 0 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) növbə 18:21:45 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 805 ms — gələn 102, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 56
-v2 fetch: IG sıra ok/1416/8/8/0,ok/1206/8/5/4,ok/483/8/2/0,ok/1236/8/6/4,ok/785/8/4/0,ok/1296/8/7/4,ok/966/8/4/4,ok/1086/8/6/6,ok/1026/8/2/0,ok/996/8/4/4,ok/876/8/0/0,ok/725/8/1/1,ok/695/8/6/2,ok/665/8/8/8,ok/514/8/6/5,ok/574/8/8/6 X sıra 200/2,200/0,200/3,500/1,200/4,200/4,500/2,500/4,500/4,500/1,500/18,500/0,200/7
-v2 fetch: tg 71/71 kanal, video 78, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 15, x 53 (isti 13), 4 dəq 0, rss 866, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 7, uyğun 0
-v2 fetch: 102 namizəd (sahib 8, x 53, tg 78, ig 15, rss 866)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-globalinfo_az/52189 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakivaxti_media/62212 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72403 — köhnə xəbər: ilk dərc 1296 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 3/4 Reels və naməlum format (24 saat, rezerv daxil) 33 növbə 18:07:01 gün AZ 11 digər 0 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) növbə 18:16:36 gün AZ 7 digər 0 təsdiq 6 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 12 digər 0 təsdiq 6 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 5
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 secim: 857 ms — gələn 102, blok 2, köhnə 1, təkrar 1, sahib 0, təcili 0, az 0, dünya 85, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
