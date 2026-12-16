@@ -1,4 +1,3 @@
-v2 secim: 726 ms — gələn 85, blok 2, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 2
 v2 fetch: IG sıra xeta/721/8/8/0,xeta/993/8/2/2,kes/211/8/4/3,kes/691/8/0/0,kes/511/8/1/0,kes/31/8/7/4,kes/631/8/3/3,kes/541/8/5/5,kes/481/8/2/1,kes/451/8/6/6,kes/361/8/0/0,xeta/1083/8/2/1,xeta/1053/8/2/1,kes/151/8/8/8,kes/91/8/5/5,kes/121/8/8/5, sorğu 1, saat 99/100
 v2 fetch: sahib növbəsi 61
@@ -38,3 +37,4 @@ v2 skip: ig-18130791451993896 — eyni video
 v2 skip: 2133261752695398666 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2133261752695398666 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
