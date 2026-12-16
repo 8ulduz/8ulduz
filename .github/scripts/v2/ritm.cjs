@@ -4,7 +4,9 @@
 const Q = require("./qayda.cjs");
 const SAAT = 3600e3, GUN = 24 * SAAT;
 const META_ARA = 15 * 60000;
+const AZ_SAAT = 3;
 const metadir = n => n === "facebook" || n === "instagram";
+const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 // Yalnız dərc sorğusundan ƏVVƏL bitdiyi təsdiqlənmiş həmin cəhd.
 // Sonrakı yükləmə, cavabsız dərc və qəbz öz yerini saxlayır.
 const bosaldi = (p,n) => p.pay==="sahib" && metadir(n) && !!p.cehdVaxt?.[n] &&
@@ -25,12 +27,12 @@ function hedefler(env, x) {
 const payOf = x => x.sahib ? "sahib" : Q.azSayilir(x) && !x.tesdiqli ? "az" : "diger";
 // Yalnız montajı 90 saniyədən uzun olan video /videos ünvanına gedir.
 const fbSehife = x => Number(x?.duration) > Q.REELS_MAX_S;
-function hesab(state, net, now, minimum = false) {
+function hesab(state, net, now, minimum = false, ayrica = false) {
   const hedd = Q.HEDD[net], posted = [];
   const gunluk = { az:0, diger:0, tesdiq:0, sahib:0 };
   const fb = net === "facebook", meta = fb || net === "instagram", gun = Q.gunBasi(now);
-  const vaxtlar = [];
-  let say = 0, rezerv = 0, reels = 0;
+  const vaxtlar = [], xeberler = [], digerler = [];
+  let say = 0, rezerv = 0, reels = 0, elave = 0;
   for (const p of state.posted || []) {
     const catdi = p.nets?.includes(net);
     const t = p.t * 1000;
@@ -44,16 +46,19 @@ function hesab(state, net, now, minimum = false) {
     // Köhnə jurnalda format yazılmayıb. Təkrar cəhd, rezerv və cavabı
     // itən dərc də qəbz gələnə qədər yalnız bir yer tutur.
     if (fb && !p.fbSehife && vaxt && vaxt > now-GUN) reels++;
-    if (vaxt && vaxt > now-SAAT) {
+    const pay = Q.payNovu(p);
+    const kenar = ayrica && (pay==="sahib" || pay==="tesdiq" || p.proqnoz || p.nov==="hava");
+    if (vaxt && vaxt > now-SAAT && kenar) {
+      if (catdi) elave++;
+    } else if (vaxt && vaxt > now-SAAT) {
       if (catdi) say++;
       else rezerv++;
       vaxtlar.push(vaxt);
+      if (ayrica) (pay==="az" ? xeberler : digerler).push(vaxt);
     }
     if ((catdi && vaxt >= gun) || (gedir && !catdi)) {
       // Gecə yarısını keçən montaj hələ yoldadırsa, yeni günün yerini də tut.
-      // Saatlıq hədd hamıya aiddir. Günlük statistika yalnız qəbzləri,
-      // avtomatik seçim isə yalnız redaksiya qəbzlərini və rezervlərini sayır.
-      const pay = Q.payNovu(p);
+      // Hava 60%-ə daxildir. Təsdiq və şəxsi tapşırıq ayrıca sayılır.
       if (catdi && Object.hasOwn(gunluk,pay)) gunluk[pay]++;
       if (pay !== "az" && pay !== "diger") continue;
       posted.push({ t:Math.max(gun,vaxt) / 1000, pay, nets:p.nets, proses:p.proses });
@@ -63,13 +68,16 @@ function hesab(state, net, now, minimum = false) {
   posted.sort((a,b) => a.t - b.t);
   const pay = Q.bolgu({posted}, now, minimum);
   const fasileSon = state.fasileSon?.[net] || 0;
-  // Qəbzlər montaj sırasından fərqli gələ bilər. Gecə yarısı da daxil
-  // olmaqla bütün göndərişlər eyni hesabın son qəbzindən 15 dəqiqə gözləyir.
+  // Qəbzlər montaj sırasından fərqli gələ bilər. Əlavə göndərişlər
+  // redaksiyanın son qəbzini və sürüşən saatını irəli çəkmir.
   vaxtlar.sort((a,b) => b-a);
   const son = vaxtlar[0] || 0;
   const novbeti = Math.max(fasileSon, meta && son ? son+META_ARA : 0,
     vaxtlar.length >= hedd ? vaxtlar[hedd-1]+SAAT : 0);
   const yer = now >= novbeti;
+  xeberler.sort((a,b)=>b-a);
+  const xeberVaxt = Math.max(novbeti,xeberler.length>=AZ_SAAT ? xeberler[AZ_SAAT-1]+SAAT : 0);
+  const digerVaxt = Math.max(novbeti,...digerler.map(t=>t+SAAT));
   const ara = SAAT / hedd, kecen = now - gun;
   // Pəncərənin əvvəlində 60/40 bölgüsündən geri qalan növü gözlə.
   // Vaxtın ikinci yarısında onluğun hər iki boş yeri istifadə oluna bilər.
@@ -78,9 +86,13 @@ function hesab(state, net, now, minimum = false) {
   // Hazır kino varsa, əlavə 7,5 dəqiqəlik blok başlamasın.
   const sec = meta && (son ? now-son < META_ARA+120000 : kecen % ara < ara / 2);
   return { ...pay, gunluk, minimum, say, rezerv, hedd, yer, redaksiya:yer, azUstun, reels, fasileSon,
-    novbeti, son, vaxtlar,
+    novbeti, son, vaxtlar, ayrica, elave, xeberVaxt, digerVaxt, xeberSay:xeberler.length,
     xeberYer:pay.xeberYer && (!sec || azUstun),
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
+}
+// İmzalı paket ilk göndərişdə və bərpada eyni yer qaydasına tabedir.
+function sahibVaxti(state,n,now,env) {
+  return ayri(env,n) ? state.fasileSon?.[n] || 0 : hesab(state,n,now).novbeti;
 }
 // TikTok-un gələnlər qutusundakı qaralama açıq paylaşım deyil.
 // Artıq təsdiq edilmiş montajı ayrıca çatdıranda ictimai 60/40
@@ -92,7 +104,7 @@ function qaralamaYeri(state, now, env, x) {
 function plan(state, now, env, x = {}) {
   const adlar = hedefler(env, x._berpa ? x : {sahib:true, duration:x?.duration});
   const minimum = env.VIDEO_AZ_BOLGU === "minimum";
-  const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now, minimum)]));
+  const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now, minimum,ayri(env,n))]));
   // Hazır şəxsi montajın növbəsini sonrakı rezerv tutmasın. Başqa
   // hesaba çatmış qəbz və tək TikTok qaralaması bu hesabı saxlamır.
   const gozleyen = n => metadir(n) && state.gozle?.find(g => g.sahib &&
@@ -100,7 +112,8 @@ function plan(state, now, env, x = {}) {
     state.posted?.some(p=>p.id===g.id && p.t===g.rezT && !p.nets?.includes(n) &&
       !(bosaldi(p,n) && g.sonra>now)));
   const ilk = Object.fromEntries(adlar.map(n=>[n,gozleyen(n)]));
-  const aciq = adlar.filter(n => n !== "telegram" && !ilk[n] && hesablar[n].yer);
+  const aciq = adlar.filter(n => n !== "telegram" && (!ilk[n] || ayri(env,n)) && hesablar[n].yer);
+  const elave = adlar.filter(n=>ayri(env,n) && hesablar[n].fasileSon<=now);
   // Yalnız sabit 6/4 rejimində proqnoza altıncı yer lazımdır.
   // Saatlıq son yeri yalnız buraxılışdan əvvəlki 60 dəqiqədə qoru.
   const hava = env.HAVA_VIDEO === "1" && !Q.havadir(x);
@@ -109,6 +122,7 @@ function plan(state, now, env, x = {}) {
   const buraxilis = hava && require("./hava.cjs").basla(env,now);
   // Məsələn YouTube qəbzi gələndə Instagram üçün saxlanan yeri itirmə.
   const saxla = (n,teze) => {
+    if (ayri(env,n)) return false;
     if (!hava || kecmis.some(p=>p.nets?.includes(n) || p.cehdVaxt?.[n] || p.proses || !p.havaQalan?.includes(n)) ||
         kecmis.filter(p=>p.hedefler?.includes(n)).length>=3) return false;
     const h=hesablar[n];
@@ -128,23 +142,26 @@ function plan(state, now, env, x = {}) {
     const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => metadir(n) && hesablar[n][nov]);
     const sigir = h => teze ? minimum || h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
-    const nets = aciq.filter(n => !saxla(n,teze) &&
+    const nets = aciq.filter(n => now>=(teze ? hesablar[n].xeberVaxt : hesablar[n].digerVaxt) && !saxla(n,teze) &&
       (hesablar[n][nov] || (secilib && metadir(n) && sigir(hesablar[n]))));
+    if (teze ? Q.havadir(x) : x.tesdiqli && x.botTesdiq)
+      for (const n of elave) if (!nets.includes(n)) nets.push(n);
     return nets.some(n => n !== "tiktok") ? nets : [];
   };
   const az = redaksiya("xeberYer");
   const diger = redaksiya("tesdiqYer");
-  const sahib = adlar.filter(n => hesablar[n].yer && (!ilk[n] || ilk[n].id===String(x.id)) &&
+  const sahib = adlar.filter(n => (ayri(env,n) ? elave.includes(n) : hesablar[n].yer) && (!ilk[n] || ilk[n].id===String(x.id)) &&
     !(metadir(n) && now < buraxilis && saxla(n,false)));
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);
   // Açılışa qədər montajı qabaqcadan başlat. Hazır fayl üçün rezerv
   // yalnız növbə çatanda və ilk dərcin dörd dəqiqəsi bitməyibsə açılır.
-  const vaxtlar = adlar.filter(n => metadir(n) && !ilk[n] && !saxla(n,true) &&
+  const vaxtlar = adlar.filter(n => metadir(n) && (!ilk[n] || ayri(env,n)) && !saxla(n,true) &&
     hesablar[n].fasileSon<=now && (minimum || hesablar[n].az<Q.AZ_SAY))
-    .map(n => Math.max(now,hesablar[n].novbeti)).sort((a,b)=>a-b);
+    .map(n => Math.max(now,hesablar[n].xeberVaxt)).sort((a,b)=>a-b);
   const hazirla = env.VIDEO_V2_MONTAJ==="1" && vaxtlar[0]-now <= 3*60000;
   const xeberYer = !!az.length || (x.id == null && hazirla);
-  return { hesablar, az, diger, sahib, xeberYer, metaVaxt:vaxtlar, tesdiqYer:!!diger.length, ustun };
+  const tesdiqYer=!!diger.length || (x.id==null && elave.length>0);
+  return { hesablar, az, diger, sahib, xeberYer, metaVaxt:vaxtlar, tesdiqYer, ustun };
 }
 // Instagram və Facebook qəbzləri bir neçə saniyə fərqlənə bilər.
 // Dörd dəqiqənin son dəqiqəsini yükləməyə saxla. Vaxt azdırsa açıq
@@ -165,6 +182,8 @@ function kinoYeri(pay, now) {
 // Önbaxış sıxlığını qalan kino və tamaşa sayına görə tənzimlə. Əvvəldən verilmiş
 // təsdiq və sahibin birbaşa əmri bu süzgəcdən keçmir.
 function teklifYeri(state, now, env, pay = plan(state,now,env)) {
+  // Təsdiq ayrıca gedir, önbaxış kino üçün ayrılan yeri tutmur.
+  if (env.VIDEO_META_REDAKSIYA==="1") return true;
   if (env.KINO_VIDEO !== "1") return true;
   const gun = Q.gunBasi(now);
   const buGun = (state.kino || []).filter(k => k.t*1000 >= gun).length;
@@ -177,11 +196,13 @@ function teklifYeri(state, now, env, pay = plan(state,now,env)) {
 function hesabat(plan) {
   return Object.entries(plan.hesablar).filter(([ad]) => ad !== "telegram").map(([ad, h]) =>
     ad + " son 60 dəq " + h.say + "/" + h.hedd + (h.rezerv ? " (rezerv " + h.rezerv + ")" : "") +
+    (h.ayrica ? " redaksiya, xəbər " + h.xeberSay + "/" + AZ_SAAT + ", əlavə qəbz " + h.elave : "") +
     (ad === "facebook" ? " Reels və naməlum format (24 saat, rezerv daxil) " + h.reels : "") +
-    (metadir(ad) ? (h.yer ? " açıq" : " növbə " + new Date(h.novbeti+4*SAAT).toISOString().slice(11,19)) : "") +
+    (metadir(ad) ? (h.ayrica ? " xəbər" : "") +
+      (h.yer && h.xeberVaxt===h.novbeti ? " açıq" : " növbə " + new Date(h.xeberVaxt+4*SAAT).toISOString().slice(11,19)) : "") +
     (h.minimum ? " gün AZ " + h.gunluk.az + " digər " + h.gunluk.diger +
       " təsdiq " + h.gunluk.tesdiq + " şəxsi " + h.gunluk.sahib :
       " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY))
   ).join(", ");
 }
-module.exports = { hedefler, payOf, fbSehife, hesab, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin };
+module.exports = { hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin };

@@ -72,6 +72,9 @@ function fbSorqu(f, state, log) {
 // Graph müştərisinin müddətə uyğun emal vaxtını 60 saniyəyə kəsmə.
 function metaEnv(env,x) {
   const e = { ...env, VIDEO_XEBER_CANLI:"1" };
+  // Şəxsi əmrlər və imzalı təsdiqlər son boş API yerlərindən də
+  // istifadə edir. Hesabın öz 24 saatlıq həddi dərcdən qabaq yoxlanır.
+  if (env.VIDEO_META_REDAKSIYA==="1" && (x.sahib || x.botTesdiq)) e.IG_KVOTA_PAY="0";
   if (x.xeberSon && !e.VIDEO_IG_WAIT_S) e.VIDEO_IG_WAIT_S="60";
   return e;
 }
@@ -96,7 +99,7 @@ async function fbIg(file, x, deps) {
   await Promise.all(nets.map(n => C.hesab(n.name,x,async () => {
     try {
       // Rezervdən bəri əvvəlki göndəriş bu hesabı fasiləyə sala bilər.
-      if (n.name === "facebook" && state?.fasileSon?.facebook > Date.now()) return;
+      if (state?.fasileSon?.[n.name] > Date.now()) return;
       const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : f;
       if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
       if (vaxtBitdi(x)) return;

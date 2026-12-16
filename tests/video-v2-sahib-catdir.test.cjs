@@ -353,3 +353,36 @@ test("qəti yükləmə xətası yalnız eyni cəhdi açır, yeni rezerv və cava
   }
   assert.equal(state.gozle.length,0);
 });
+
+test("İmzalı montaj dörd xəbər yerinin dolmasını gözləmir və yalnız çatmayan hesaba bir dəfə gedir",async t=>{
+  const {ctx,state}=qalan(t,["instagram"]);
+  ctx.env={...env,VIDEO_META_REDAKSIYA:"1",VIDEO_AZ_BOLGU:"minimum"};
+  for(let i=0;i<4;i++) H.qeydPost(state,{id:"az"+i,nov:"tg",_az:true},now-60000-i*900000,["instagram"]);
+  const geden=[];
+  ctx.opts.paylas=async (file,x,d)=>{geden.push(d.yalniz);return [qebz("instagram")];};
+  for(const ms of [61000,125000]) {
+    await N.isle({...ctx,now:now+ms});
+    await C.bitir();
+  }
+  assert.deepEqual(geden,[["instagram"]]);
+});
+
+test("Instagram hesabın son boş yerini bota açır, Meta-nın faktiki həddində yükləmə dayandırılır",async t=>{
+  const {file}=is(t);
+  const e={...env,VIDEO_META_REDAKSIYA:"1",FB_PAGE_TOKEN:"test_token_private",FB_PAGE_ID:"1470",IG_USER_ID:"1784"};
+  for(const [sexsi,used,yukle] of [[false,36,false],[true,36,true],[true,37,false]]) {
+    const calls=[],logs=[];
+    const f=async u=>{
+      const p=new URL(u).pathname;
+      calls.push(p);
+      if(p.endsWith("/content_publishing_limit")) return Response.json({data:[{quota_usage:used,config:{quota_total:37}}]});
+      if(p.endsWith("/1470")) return Response.json({id:"1470",access_token:e.FB_PAGE_TOKEN,instagram_business_account:{id:"1784"}});
+      return Response.json({error:{message:"test"}},{status:400});
+    };
+    await P.fbIg(file,{...x,sahib:sexsi},{env:e,fetch:f,log:m=>logs.push(m),yalniz:["instagram"]});
+    assert.equal(calls.filter(p=>p.endsWith("/content_publishing_limit")).length,1);
+    assert.equal(calls.some(p=>p.endsWith("/media")),yukle);
+    assert.ok(logs.some(s=>s.includes(used+"/37")));
+    assert.ok(!logs.join("").includes(e.FB_PAGE_TOKEN));
+  }
+});

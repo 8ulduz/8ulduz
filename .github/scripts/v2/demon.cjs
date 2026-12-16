@@ -38,7 +38,7 @@ async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K
   } else await H.uzaqAl(state, env, f || globalThis.fetch);
   const canli = state.rejim === "canli";
   // Təsdiqlər bölgüyə daxil deyil. Altıncı xəbərdən sonra dörd təsdiq gözləmə.
-  const mühit = { ...env, VIDEO_AZ_BOLGU: "minimum", VIDEO_V2_CANLI: canli ? "1" : "0" };
+  const mühit = { ...env, VIDEO_AZ_BOLGU: "minimum", VIDEO_META_REDAKSIYA:"1", VIDEO_V2_CANLI: canli ? "1" : "0" };
   if (canli) require("./qaralama.cjs").izle(state, {env:mühit, fetch:f || globalThis.fetch, log, now:indi});
   let hesabat;
   try { hesabat = await boruFn({ state, env: mühit, log, dir, now, tgLent, oyat, fetch:f }); }

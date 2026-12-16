@@ -200,7 +200,10 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       // Yeri yalnız kadrlardan təsdiqlənən xəbər də eyni ehtiyat
       // qaydasına tabedir. Təsdiqsiz video əlavə mənbə açmır.
       const yerli = !job.yoxlanir || job.msg.yerli===true;
-      const basqaMenbe = yerli && job.menbe && (faylYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
+      // Qorunan altyazını kəsmə. Təkrar ölçü də yararsızdırsa, başqa
+      // redaksiyanın fərqli orijinalı bütün yoxlamalardan yenidən keçir.
+      const saheYox = iz.addim==="yoxlama" && ["sahe_kesisme","sahe_menbe","sahe_yazi","sahe_say","sahe_olcu"].includes(iz.xeta);
+      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati && say === 1 || !job.msg.qati && say === 3)) {
