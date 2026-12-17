@@ -1,40 +1,40 @@
-v2 fetch: tg 71/71 kanal, video 40, ig 1/16 hesab, video 17, keş 15, ig ünvansız 9, x 58 (isti 13), 4 dəq 1, rss 697, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 87 namizəd (sahib 9, x 58, tg 40, ig 17, rss 697)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: tg-modern_azz/96691 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 1/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 18 digər 0 təsdiq 24 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 16 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 1: 2132751115133296693
-v2 secim: 1707 ms — gələn 87, blok 1, köhnə 0, təkrar 4, sahib 1, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 1 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 secim: 1282 ms — gələn 90, blok 1, köhnə 0, təkrar 4, sahib 1, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/363/8/8/0,kes/92/8/2/2,ok/1/8/5/0,kes/543/8/2/2,kes/213/8/1/0,kes/182/8/6/0,kes/152/8/3/3,sebeke/1384/8/4/4,kes/333/8/0/0,kes/513/8/4/4,kes/273/8/0/0,kes/603/8/2/2,kes/31/8/4/3,kes/453/8/8/8,kes/663/8/5/5,kes/573/8/8/7, sorğu 1, saat 100/100
+v2 fetch: əlavə lent 56/66, fasilə 4, müddət 11536 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Ağdaş RİH xeta, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
+v2 fetch: yerli sayt 17/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 3/3/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30103 ms, müddət 11536 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30103 ms, cavab 67/71, müddət 12572 ms, yeni video var, əskik axaraz,idmanbiz,futbolpressaz,polisazerbaycan
 v2 fetch: sahib növbəsi 66
-v2 fetch: IG sıra ok/287/8/8/0,ok/17/8/4/2,ok/47/8/5/0,ok/467/8/3/2,ok/137/8/1/0,ok/107/8/6/0,ok/77/8/3/3,sebeke/1309/8/5/4,ok/257/8/2/0,ok/437/8/7/4,ok/197/8/1/0,ok/527/8/2/2,ok/227/8/7/3,ok/377/8/8/8,ok/587/8/7/5,ok/497/8/8/7 X sıra 500/8,500/1,500/5,500/0,404/3,404/6,500/2,500/4,404/6,500/3,404/11,500/3,500/3
-v2 fetch: tg 71/71 kanal, video 40, ig 1/16 hesab, video 17, keş 15, ig ünvansız 9, x 58 (isti 13), 4 dəq 1, rss 696, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 87 namizəd (sahib 9, x 58, tg 40, ig 17, rss 696)
+v2 fetch: IG sıra ok/366/8/8/0,ok/95/8/4/2,ok/4/8/5/0,ok/546/8/3/2,ok/216/8/1/0,ok/185/8/6/0,ok/155/8/3/3,sebeke/1388/8/5/4,ok/336/8/2/0,ok/516/8/7/4,ok/276/8/1/0,ok/606/8/2/2,ok/34/8/7/3,ok/456/8/8/8,ok/666/8/7/5,ok/576/8/8/7 X sıra 500/8,500/1,500/5,404/0,404/3,404/6,500/2,404/4,500/6,404/3,500/11,500/3,500/3
+v2 fetch: tg 67/71 kanal, video 35, ig 1/16 hesab, video 17, keş 15, ig ünvansız 9, x 62 (isti 13), 4 dəq 1, rss 700, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 91 namizəd (sahib 9, x 62, tg 35, ig 17, rss 700)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-sportalaz/37102 — eyni hadisə 88 dəq əvvəl
 v2 skip: tg-modern_azz/96691 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 1/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 18 digər 0 təsdiq 24 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 16 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 1: 2132751115133296693
-v2 secim: 794 ms — gələn 87, blok 1, köhnə 0, təkrar 4, sahib 1, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 1 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 secim: 1220 ms — gələn 91, blok 1, köhnə 0, təkrar 5, sahib 1, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: youtube — g6zPPRe58a8
 v2 fetch: sahib növbəsi 66
-v2 fetch: IG sıra ok/299/8/8/0,ok/29/8/4/2,ok/59/8/5/0,ok/479/8/3/2,ok/149/8/1/0,ok/119/8/6/0,ok/89/8/3/3,sebeke/1321/8/5/4,ok/269/8/2/0,ok/449/8/7/4,ok/209/8/1/0,ok/539/8/2/2,ok/239/8/7/3,ok/389/8/8/8,ok/599/8/7/5,ok/509/8/8/7 X sıra 500/8,500/1,500/5,500/0,404/3,404/6,500/2,500/4,404/6,500/3,404/11,500/3,500/3
-v2 fetch: tg 71/71 kanal, video 40, ig 1/16 hesab, video 17, keş 15, ig ünvansız 9, x 58 (isti 13), 4 dəq 1, rss 695, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 87 namizəd (sahib 9, x 58, tg 40, ig 17, rss 695)
+v2 fetch: IG sıra ok/374/8/8/0,ok/103/8/4/2,ok/12/8/5/0,ok/554/8/3/2,ok/224/8/1/0,ok/194/8/6/0,ok/163/8/3/3,sebeke/1396/8/5/4,ok/344/8/2/0,ok/524/8/7/4,ok/284/8/1/0,ok/614/8/2/2,ok/42/8/7/3,ok/464/8/8/8,ok/674/8/7/5,ok/584/8/8/7 X sıra 500/8,500/1,500/5,404/0,404/3,404/6,500/2,404/4,500/6,404/3,500/11,500/3,500/3
+v2 fetch: tg 67/71 kanal, video 35, ig 1/16 hesab, video 17, keş 15, ig ünvansız 9, x 62 (isti 13), 4 dəq 1, rss 700, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 91 namizəd (sahib 9, x 62, tg 35, ig 17, rss 700)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-sportalaz/37102 — eyni hadisə 88 dəq əvvəl
 v2 skip: tg-modern_azz/96691 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 3/5 gün AZ 18 digər 0 təsdiq 24 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 16 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 1: 2132751115133296693
-v2 secim: 830 ms — gələn 87, blok 1, köhnə 0, təkrar 4, sahib 1, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2026-12-18
