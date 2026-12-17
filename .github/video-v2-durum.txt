@@ -1,40 +1,40 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 725 ms — gələn 67, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: yerli dövrə 30001 ms, müddət 11207 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/379/8/8/0,ok/529/8/6/3,ok/19/8/5/0,ok/289/8/6/5,ok/169/8/0/0,ok/559/8/6/0,ok/49/8/5/3,ok/349/8/4/3,ok/259/8/3/0,ok/469/8/6/3,ok/439/8/0/0,ok/409/8/4/3,ok/229/8/7/2,ok/109/8/8/8,ok/79/8/7/6,ok/199/8/8/7 X sıra 500/4,500/3,500/5,404/0,500/1,500/6,500/5,500/1,500/7,500/0,500/13,404/2,500/0
-v2 fetch: tg 71/71 kanal, video 17, ig 1/16 hesab, video 9, keş 15, ig ünvansız 12, x 38 (isti 13), 4 dəq 0, rss 416, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 67 namizəd (sahib 10, x 38, tg 17, ig 9, rss 416)
+v2 fetch: IG sıra ok/520/8/8/0,ok/70/8/6/3,ok/160/8/5/0,ok/430/8/6/5,ok/310/8/0/0,ok/130/8/6/0,ok/190/8/5/3,ok/490/8/4/3,ok/400/8/3/0,ok/40/8/6/3,ok/10/8/0/0,ok/550/8/4/3,ok/370/8/7/2,ok/250/8/8/8,ok/220/8/7/6,ok/340/8/8/7 X sıra 500/4,500/3,404/5,404/0,500/1,500/6,500/5,500/1,500/7,500/0,500/13,404/2,500/0
+v2 fetch: tg 71/71 kanal, video 17, ig 1/16 hesab, video 9, keş 15, ig ünvansız 12, x 35 (isti 13), 4 dəq 0, rss 412, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 64 namizəd (sahib 10, x 35, tg 17, ig 9, rss 412)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 265 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 258 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 267 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 260 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72518 — eyni video
 v2 skip: tg-Axaraz/143928 — təhlükəsizlik rəddi yapışıqdır (siyasi: Kosova parlamentində dövlət büdcəsi ilə bağlı mübahisələr və müxalifətin hökuməti tənqid etməsi əlbəyaxa davaya səbəb olub.)
 v2 skip: ig-18104247395414759 — təhlükəsizlik rəddi yapışıqdır (qan: Qadının 4-cü mərtəbədən yıxılması nəticəsində ağır xəsarətlər alması)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 538 ms — gələn 67, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 465 ms — gələn 64, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/381/8/8/0,ok/531/8/6/3,ok/21/8/5/0,ok/291/8/6/5,ok/171/8/0/0,ok/561/8/6/0,ok/51/8/5/3,ok/351/8/4/3,ok/261/8/3/0,ok/471/8/6/3,ok/441/8/0/0,ok/411/8/4/3,ok/231/8/7/2,ok/111/8/8/8,ok/81/8/7/6,ok/201/8/8/7 X sıra 500/4,500/3,500/5,404/0,500/1,500/6,500/5,500/1,500/7,500/0,500/13,404/2,500/0
-v2 fetch: tg 71/71 kanal, video 17, ig 1/16 hesab, video 9, keş 15, ig ünvansız 12, x 38 (isti 13), 4 dəq 0, rss 416, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 67 namizəd (sahib 10, x 38, tg 17, ig 9, rss 416)
+v2 fetch: IG sıra ok/532/8/8/0,ok/82/8/6/3,ok/172/8/5/0,ok/442/8/6/5,ok/322/8/0/0,ok/142/8/6/0,ok/202/8/5/3,ok/502/8/4/3,ok/412/8/3/0,ok/52/8/6/3,ok/22/8/0/0,ok/562/8/4/3,ok/382/8/7/2,ok/262/8/8/8,ok/232/8/7/6,ok/352/8/8/7 X sıra 500/4,500/3,404/5,404/0,500/1,500/6,500/5,500/1,500/7,500/0,404/13,404/2,500/0
+v2 fetch: tg 71/71 kanal, video 17, ig 1/16 hesab, video 9, keş 15, ig ünvansız 12, x 35 (isti 13), 4 dəq 0, rss 412, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 64 namizəd (sahib 10, x 35, tg 17, ig 9, rss 412)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 265 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 258 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 268 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 261 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72518 — eyni video
 v2 skip: tg-Axaraz/143928 — təhlükəsizlik rəddi yapışıqdır (siyasi: Kosova parlamentində dövlət büdcəsi ilə bağlı mübahisələr və müxalifətin hökuməti tənqid etməsi əlbəyaxa davaya səbəb olub.)
 v2 skip: ig-18104247395414759 — təhlükəsizlik rəddi yapışıqdır (qan: Qadının 4-cü mərtəbədən yıxılması nəticəsində ağır xəsarətlər alması)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 538 ms — gələn 67, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-fanat_az/32211 — UEFA Konfrans Liqası, Liqa mərhələsi — "Srvena Zvezda" 2:1 "Trabzonspor" — mesaj 2996
+v2 secim: 456 ms — gələn 64, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
