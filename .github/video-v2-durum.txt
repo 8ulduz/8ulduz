@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 66
 v2 fetch: IG sıra ok/640/8/8/0,ok/280/8/5/2,ok/69/8/5/0,ok/670/8/3/2,ok/580/8/1/0,ok/760/8/6/0,ok/129/8/3/3,ok/520/8/5/4,ok/700/8/2/0,ok/39/8/7/5,ok/610/8/1/0,ok/400/8/1/1,ok/99/8/7/4,ok/340/8/8/8,ok/490/8/7/5,ok/159/8/8/7 X sıra 500/3,500/1,500/6,500/0,404/4,404/5,500/2,500/4,500/6,500/3,404/11,500/2,404/3
 v2 fetch: tg 70/71 kanal, video 35, ig 0/16 hesab, video 18, keş 16, ig ünvansız 14, x 50 (isti 13), 4 dəq 0, rss 756, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 3, uyğun 0
 v2 fetch: 80 namizəd (sahib 9, x 50, tg 35, ig 18, rss 756)
@@ -38,3 +37,4 @@ v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: tg-modern_azz/96691 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 3/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 1 növbədə, təzə 1: 2132751115133296693
