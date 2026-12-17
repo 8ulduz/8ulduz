@@ -1,40 +1,40 @@
-v2 fetch: IG sıra ok/273/8/8/1,ok/62/8/1/1,ok/123/8/5/1,ok/1745/8/1/0,ok/1805/8/2/0,ok/483/8/7/4,ok/1775/8/4/2,ok/1835/8/6/5,ok/423/8/1/1,ok/393/8/7/6,ok/303/8/0/0,ok/213/8/3/1,ok/92/8/5/1,ok/32/8/8/8,ok/543/8/6/6,ok/513/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,404/0,404/0,500/0,500/0,500/0,404/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 18, ig 0/16 hesab, video 1, keş 16, ig ünvansız 2, x 40 (isti 13), 4 dəq 3, rss 248, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 56 namizəd (sahib 6, x 40, tg 18, ig 1, rss 248)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 523 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər növbə 09:17:30 gün AZ 0 digər 0 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1050 ms — gələn 56, blok 2, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis basliq tekrar cəhd 1
+v2 secim: 805 ms — gələn 58, blok 2, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/277/8/8/1,ok/66/8/1/1,ok/127/8/5/1,ok/1749/8/1/0,ok/1809/8/2/0,ok/487/8/7/4,ok/1779/8/4/2,ok/1839/8/6/5,ok/427/8/1/1,ok/397/8/7/6,ok/307/8/0/0,ok/217/8/3/1,ok/96/8/5/1,ok/36/8/8/8,ok/547/8/6/6,ok/517/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,404/0,404/0,500/0,500/0,500/0,404/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 18, ig 0/16 hesab, video 1, keş 16, ig ünvansız 2, x 40 (isti 13), 4 dəq 3, rss 248, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 56 namizəd (sahib 6, x 40, tg 18, ig 1, rss 248)
+v2 fetch: IG sıra ok/367/8/8/1,ok/156/8/1/1,ok/66/8/5/1,ok/1839/8/1/0,ok/6/8/2/0,ok/577/8/7/4,ok/1869/8/4/2,ok/36/8/6/5,ok/517/8/1/1,ok/487/8/7/6,ok/397/8/0/0,ok/307/8/3/1,ok/186/8/5/1,ok/126/8/8/8,ok/637/8/6/6,ok/607/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/0,200/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 20, ig 1/16 hesab, video 2, keş 15, ig ünvansız 2, x 39 (isti 13), 4 dəq 3, rss 251, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 6, x 39, tg 20, ig 2, rss 251)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 523 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 525 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-cenublu_az/32377 — eyni video
+v2 skip: ig-18153894886563118 — eyni hadisə 606 dəq əvvəl
 v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər növbə 09:17:30 gün AZ 0 digər 0 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 9 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 700 ms — gələn 56, blok 2, köhnə 1, təkrar 3, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10705 ms, yeni video yoxdur
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11480 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 19/21, artım 2, sıra 4,5,6,7,10,13,16,22,25,29,31,33,36,38,42,46,47,56,57
-v2 post: instagram — https://www.instagram.com/reel/DhCYbgxP2dh/
-v2 fetch: yerli sayt 17/17, YouTube 33/57 (57), YT API ok #38, Facebook icaze (25), icazə 0, limit 0, xəta 24, təzə sayt/yt/fb 7/1/0, lent_503 20, kanal_404 3, lent_404 1, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 13381 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,l503,l503,l503,l503,ok,ok,l503,ok,ok,l503,ok,ok,l503,ok,ok,ok,ok,ok,l503,ok,ok,l503,ok,k404,ok,l503,ok,l503,ok,l503,ok,l404,l503,ok,l503,ok,ok,ok,l503,ok,ok,l503,l503,l503,k404,ok,ok,ok,ok,ok,k404,ok,l503,l503
+v2 secim: 880 ms — gələn 58, blok 2, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/368/8/8/1,ok/157/8/1/1,ok/67/8/5/1,ok/1840/8/1/0,ok/6/8/2/0,ok/578/8/7/4,ok/1870/8/4/2,ok/36/8/6/5,ok/518/8/1/1,ok/488/8/7/6,ok/398/8/0/0,ok/308/8/3/1,ok/187/8/5/1,ok/127/8/8/8,ok/638/8/6/6,ok/608/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/0,200/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 20, ig 1/16 hesab, video 2, keş 15, ig ünvansız 2, x 39 (isti 13), 4 dəq 3, rss 251, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 6, x 39, tg 20, ig 2, rss 251)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 525 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-cenublu_az/32377 — eyni video
+v2 skip: ig-18153894886563118 — eyni hadisə 606 dəq əvvəl
+v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 9 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 882 ms — gələn 58, blok 2, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 12137 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API format, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29999 ms, müddət 12209 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tg-cenublu_az/32377 — Astarada yağışlı hava müşahidə olunur — facebook, instagram
-v2 merhele: tg-cenublu_az/32377 — aşkar 90 s (ilk oxunuş 89 s, növbə 1 s), endirmə 1 s, tərcümə 18 s, montaj 21 s, yükləmə 53 s, cəmi 187 s
-v2 gecikme: tg-cenublu_az/32377 — Astarada yağışlı hava müşahidə olunur — aşkar 90 s (ilk oxunuş 89 s, növbə 1 s), endirmə 1 s, tərcümə 18 s, montaj 21 s, yükləmə 53 s, cəmi 187 s, təzə facebook=https://www.facebook.com/reel/2005748727476809 instagram=https://www.instagram.com/reel/DhCYbgxP2dh/
+v2 fetch: TG axtarışı 29999 ms, cavab 71/71, müddət 12550 ms, yeni video var
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
