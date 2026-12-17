@@ -1,31 +1,11 @@
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 26 (isti 13), 4 dəq 3, rss 1011, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 61 namizəd (sahib 4, x 26, tg 42, ig 20, rss 1011)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-futbolpressaz/58673 — eyni video
-v2 skip: tg-aztv_resmi/50475 — eyni video
-v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
-v2 skip: ig-18028593368952139 — eyni video
-v2 skip: tg-aztv_resmi/50474 — eyni video
-v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
-v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 15:37:30 gün AZ 9 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (eyni 1): tg-futbolpressaz/58673 3dəq eyni video
+v2 az: 1 namizəd (eyni 1): tg-futbolpressaz/58673 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 451 ms — gələn 61, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 19, emalda 0
-v2 fetch: TG axtarışı 30003 ms, cavab 71/71, müddət 11578 ms, yeni video var
-v2 fetch: əlavə lent 42/67, fasilə 3, müddət 16742 ms, Konkret.az format, İnterPress format, Yeni Azərbaycan format, Tia.az format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 7/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30003 ms, müddət 16911 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 450 ms — gələn 61, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/19/8/8/0,ok/230/8/5/3,ok/199/8/3/0,ok/169/8/4/3,ok/680/8/2/0,ok/139/8/6/1,ok/951/8/4/2,ok/49/8/6/6,ok/710/8/2/0,ok/771/8/1/1,ok/560/8/1/0,ok/500/8/3/2,ok/109/8/6/2,ok/530/8/8/8,ok/380/8/1/1,ok/290/8/8/7 X sıra 200/1,200/0,500/2,500/1,500/0,500/2,200/1,200/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 26 (isti 13), 4 dəq 3, rss 1010, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 61 namizəd (sahib 4, x 26, tg 42, ig 20, rss 1010)
+v2 fetch: IG sıra ok/61/8/8/0,ok/271/8/5/3,ok/241/8/3/0,ok/211/8/4/3,ok/722/8/2/0,ok/181/8/6/1,ok/31/8/3/2,ok/91/8/6/6,ok/752/8/2/0,ok/812/8/1/1,ok/602/8/1/0,ok/542/8/3/2,ok/151/8/6/2,ok/572/8/8/8,ok/421/8/1/1,ok/331/8/8/7 X sıra 500/1,500/0,500/2,500/1,500/0,500/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 20, keş 16, ig ünvansız 12, x 25 (isti 13), 4 dəq 3, rss 1011, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 60 namizəd (sahib 4, x 25, tg 41, ig 20, rss 1011)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58673 — eyni video
@@ -36,5 +16,25 @@ v2 skip: tg-aztv_resmi/50474 — eyni video
 v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
 v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 15:37:30 gün AZ 9 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (eyni 1): tg-futbolpressaz/58673 3dəq eyni video
+v2 az: 1 namizəd (eyni 1): tg-futbolpressaz/58673 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 464 ms — gələn 60, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/61/8/8/0,kes/272/8/4/3,kes/241/8/1/0,kes/211/8/3/3,kes/722/8/2/0,kes/181/8/6/1,kes/31/8/2/2,kes/91/8/6/6,kes/752/8/2/0,kes/812/8/1/1,kes/602/8/0/0,kes/542/8/2/2,ok/1/8/2/2,kes/572/8/8/8,kes/422/8/1/1,kes/332/8/8/7, sorğu 1, saat 100/100
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/67/8/8/0,ok/278/8/5/3,ok/247/8/3/0,ok/217/8/4/3,ok/728/8/2/0,ok/187/8/6/1,ok/37/8/3/2,ok/97/8/6/6,ok/758/8/2/0,ok/818/8/1/1,ok/608/8/1/0,ok/548/8/3/2,ok/7/8/6/2,ok/578/8/8/8,ok/428/8/1/1,ok/338/8/8/7 X sıra 500/1,500/0,500/2,500/1,500/0,500/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 20, keş 15, ig ünvansız 12, x 25 (isti 13), 4 dəq 3, rss 1015, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 60 namizəd (sahib 4, x 25, tg 41, ig 20, rss 1015)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-futbolpressaz/58673 — eyni video
+v2 skip: tg-aztv_resmi/50475 — eyni video
+v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
+v2 skip: ig-18028593368952139 — eyni video
+v2 skip: tg-aztv_resmi/50474 — eyni video
+v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
+v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 15:37:30 gün AZ 9 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 1 namizəd (eyni 1): tg-futbolpressaz/58673 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 458 ms — gələn 60, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
