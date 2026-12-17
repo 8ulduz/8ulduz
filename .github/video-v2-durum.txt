@@ -1,4 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
 v2 skip: ig-18028593368952139 — eyni video
@@ -6,25 +5,22 @@ v2 skip: tg-aztv_resmi/50474 — eyni video
 v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
 v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 9 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (keçdi 1): tg-futbolpressaz/58674 0dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 15:55:11 gün AZ 9 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 2 namizəd (eyni 1, başqa 1): tg-futbolpressaz/58674 2dəq eyni video | tg-idmanbiz/67363 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 544 ms — gələn 66, blok 4, köhnə 0, təkrar 5, sahib 0, təcili 1, az 0, dünya 42, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 19 s
-v2 montaj: baxis yoxlama sekil cəhd 3
-v2 fetch: TG axtarışı 30002 ms, cavab 70/71, müddət 11608 ms, yeni video var, əskik axaraz
-v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16713 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 11/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 16937 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 640 ms — gələn 68, blok 4, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/331/8/8/0,kes/61/8/4/3,kes/121/8/1/0,kes/481/8/3/3,ok/1/8/2/0,kes/451/8/6/1,kes/301/8/2/2,kes/151/8/6/6,kes/91/8/2/0,kes/181/8/1/1,kes/872/8/0/0,kes/812/8/2/2,kes/271/8/2/2,kes/842/8/8/8,kes/692/8/1/1,kes/602/8/8/7, sorğu 1, saat 100/100
+v2 montaj: baxis cəhd 5
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
+v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 19, emalda 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/262/8/8/0,ok/472/8/5/3,ok/52/8/3/0,ok/412/8/4/3,ok/923/8/2/0,ok/382/8/6/1,ok/232/8/3/2,ok/82/8/6/6,ok/22/8/2/0,ok/112/8/1/1,ok/803/8/1/0,ok/743/8/3/2,ok/202/8/6/2,ok/773/8/8/8,ok/623/8/1/1,ok/532/8/8/7 X sıra 500/1,200/0,500/2,200/1,500/0,500/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 70/71 kanal, video 42, ig 1/16 hesab, video 20, keş 15, ig ünvansız 12, x 31 (isti 13), 4 dəq 1, rss 953, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 66 namizəd (sahib 4, x 31, tg 42, ig 20, rss 953)
+v2 fetch: IG sıra ok/339/8/8/0,ok/69/8/5/3,ok/129/8/3/0,ok/489/8/4/3,ok/9/8/2/0,ok/459/8/6/1,ok/309/8/3/2,ok/159/8/6/6,ok/99/8/2/0,ok/189/8/1/1,ok/880/8/1/0,ok/820/8/3/2,ok/279/8/6/2,ok/850/8/8/8,ok/700/8/1/1,ok/609/8/8/7 X sıra 500/1,200/0,500/2,200/1,500/0,500/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 44, ig 1/16 hesab, video 19, keş 15, ig ünvansız 12, x 31 (isti 13), 4 dəq 3, rss 964, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 68 namizəd (sahib 4, x 31, tg 44, ig 19, rss 964)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-futbolpressaz/58674 — eyni video
+v2 skip: tg-idmanbiz/67363 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
 v2 skip: ig-18028593368952139 — eyni video
@@ -32,9 +28,13 @@ v2 skip: tg-aztv_resmi/50474 — eyni video
 v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
 v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 9 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (keçdi 1): tg-futbolpressaz/58674 1dəq keçdi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 15:55:41 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 2 namizəd (eyni 1, başqa 1): tg-futbolpressaz/58674 2dəq eyni video | tg-idmanbiz/67363 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 666 ms — gələn 66, blok 4, köhnə 0, təkrar 5, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: baxis cəhd 4
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
+v2 secim: 870 ms — gələn 68, blok 4, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama kohne cəhd 5
+v2 post: facebook — https://www.facebook.com/reel/1138646265834207
+v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 12124 ms, yeni video yoxdur, əskik apa_az
+v2 post: tg-futbolpressaz/58674 — Nvaçukvu da fərqləndi — facebook, youtube
+v2 merhele: tg-futbolpressaz/58674 — aşkar 20 s (ilk oxunuş 19 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 45 s, yükləmə 33 s, cəmi 111 s
+v2 gecikme: tg-futbolpressaz/58674 — Nvaçukvu da fərqləndi — aşkar 20 s (ilk oxunuş 19 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 45 s, yükləmə 33 s, cəmi 111 s, təzə facebook=https://www.facebook.com/reel/1138646265834207 youtube=https://youtu.be/wyWBRMOnnJA
