@@ -1,4 +1,3 @@
-v2 skip: tg-sumqayit24_az/24788 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
 v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
 v2 skip: tg-bakutvxeber/138447 — eyni video
@@ -38,3 +37,4 @@ v2 skip: tg-telegrafmedia/42343 — eyni video
 v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 17:13:26 gün AZ 13 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 15 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 1 namizəd (başqa 1): tg-sumqayit24_az/24788 99dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
