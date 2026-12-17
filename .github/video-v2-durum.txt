@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 833 ms — gələn 84, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
 v2 fetch: IG sıra ok/1383/8/8/0,ok/1142/8/5/3,ok/1263/8/5/0,ok/931/8/3/2,ok/1022/8/1/0,ok/1112/8/6/0,ok/961/8/3/3,ok/1443/8/5/4,ok/1533/8/2/0,ok/1293/8/6/3,ok/1202/8/0/0,ok/1503/8/2/2,ok/901/8/7/3,ok/992/8/8/8,ok/1172/8/7/6,ok/1353/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,500/2,500/7,500/2,500/11,500/5,500/0
@@ -38,3 +37,4 @@ v2 skip: tg-sia_az/14491 — eyni video
 v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
