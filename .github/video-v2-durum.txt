@@ -1,4 +1,3 @@
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
 v2 kino: yoxlanılır – Qəm pəncərəsi
 v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12638 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 61
@@ -38,3 +37,4 @@ v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 9 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:45:23 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
