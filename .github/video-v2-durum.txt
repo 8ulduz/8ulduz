@@ -1,26 +1,3 @@
-v2 skip: tg-Axaraz/143871 — köhnə xəbər: ilk dərc 682 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 703 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
-v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 643 dəq əvvəl
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 522 ms — gələn 50, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/360/8/8/1,kes/30/8/2/2,kes/150/8/6/1,kes/210/8/0/0,kes/690/8/0/0,kes/300/8/7/4,kes/660/8/2/2,kes/390/8/5/5,kes/90/8/2/1,kes/720/8/6/6,kes/630/8/0/0,kes/540/8/3/2,kes/450/8/2/1,kes/330/8/8/8,kes/180/8/6/6,ok/0/8/8/5, sorğu 1, saat 49/100
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/362/8/8/1,ok/32/8/3/2,ok/152/8/6/1,ok/212/8/2/0,ok/692/8/2/0,ok/302/8/7/4,ok/662/8/4/2,ok/392/8/6/5,ok/92/8/2/1,ok/722/8/7/6,ok/632/8/0/0,ok/542/8/4/2,ok/452/8/5/1,ok/332/8/8/8,ok/182/8/6/6,ok/2/8/8/5 X sıra 500/11,500/8,500/0,200/0,500/0,500/0,500/0,200/0,500/0,404/0,500/1,500/0,500/1
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 4, keş 15, ig ünvansız 4, x 26 (isti 13), 4 dəq 0, rss 386, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 50 namizəd (sahib 6, x 26, tg 42, ig 4, rss 386)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143871 — köhnə xəbər: ilk dərc 682 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 703 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
-v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 643 dəq əvvəl
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1104 ms — gələn 50, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 4dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 1
@@ -38,3 +15,26 @@ v2 skip: ig-18153894886563118 — eyni hadisə 643 dəq əvvəl
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 657 ms — gələn 50, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10188 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11252 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 11/0/0, kanal_404 3, lent_503 1, lent_404 1, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11252 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l503,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/375/8/8/1,ok/45/8/3/2,ok/165/8/6/1,ok/225/8/2/0,ok/705/8/2/0,ok/315/8/7/4,ok/675/8/4/2,ok/405/8/6/5,ok/105/8/2/1,ok/735/8/7/6,ok/645/8/0/0,ok/555/8/4/2,ok/465/8/5/1,ok/345/8/8/8,ok/195/8/6/6,ok/15/8/8/5 X sıra 500/11,500/8,500/0,500/0,500/0,500/0,500/0,500/0,500/0,404/0,500/1,500/0,500/1
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 4, keş 15, ig ünvansız 4, x 26 (isti 13), 4 dəq 0, rss 395, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 50 namizəd (sahib 6, x 26, tg 42, ig 4, rss 395)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-Axaraz/143871 — köhnə xəbər: ilk dərc 683 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 703 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
+v2 skip: tg-cenublu_az/32377 — eyni video
+v2 skip: ig-18153894886563118 — eyni hadisə 643 dəq əvvəl
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 1 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 870 ms — gələn 50, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 20, emalda 0
