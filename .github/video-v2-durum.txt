@@ -1,29 +1,15 @@
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 15:55:41 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32184 6dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4033 ms — gələn 69, blok 4, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/19/8/8/0,ok/559/8/5/3,ok/79/8/3/0,ok/139/8/4/3,ok/109/8/2/0,ok/49/8/6/0,ok/799/8/3/2,ok/199/8/6/6,ok/589/8/2/0,ok/679/8/1/1,ok/439/8/1/0,ok/319/8/3/2,ok/229/8/6/2,ok/409/8/8/8,ok/289/8/1/1,ok/259/8/8/7 X sıra 500/1,500/0,500/2,404/1,500/0,404/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 48, ig 1/16 hesab, video 19, keş 15, ig ünvansız 13, x 34 (isti 13), 4 dəq 1, rss 944, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 69 namizəd (sahib 4, x 34, tg 48, ig 19, rss 944)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-fanat_az/32184 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-aztv_resmi/50475 — eyni video
-v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
-v2 skip: ig-18028593368952139 — eyni video
 v2 skip: tg-aztv_resmi/50474 — eyni video
 v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
 v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 15:55:41 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32184 6dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32184 8dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 501 ms — gələn 69, blok 4, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 474 ms — gələn 70, blok 3, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 6
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/31/8/8/0,ok/571/8/5/3,ok/91/8/3/0,ok/151/8/4/3,ok/121/8/2/0,ok/61/8/6/0,ok/811/8/3/2,ok/211/8/6/6,ok/601/8/2/0,ok/691/8/1/1,ok/451/8/1/0,ok/331/8/3/2,ok/241/8/6/2,ok/421/8/8/8,ok/301/8/1/1,ok/271/8/8/7 X sıra 500/1,500/0,500/2,404/1,500/0,404/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 47, ig 0/16 hesab, video 19, keş 16, ig ünvansız 13, x 34 (isti 13), 4 dəq 1, rss 941, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 68 namizəd (sahib 4, x 34, tg 47, ig 19, rss 941)
+v2 fetch: IG sıra ok/132/8/8/0,ok/672/8/5/3,ok/72/8/2/0,ok/252/8/4/3,ok/222/8/2/0,ok/162/8/6/0,ok/42/8/3/2,ok/312/8/6/6,ok/702/8/2/0,ok/12/8/1/1,ok/552/8/1/0,ok/432/8/3/2,ok/342/8/6/2,ok/522/8/8/8,ok/402/8/1/1,ok/372/8/8/7 X sıra 500/1,200/0,500/2,500/1,500/0,500/2,200/1,200/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 48, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 34 (isti 13), 4 dəq 2, rss 962, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 70 namizəd (sahib 4, x 34, tg 48, ig 20, rss 962)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-fanat_az/32184 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -34,7 +20,21 @@ v2 skip: tg-aztv_resmi/50474 — eyni video
 v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
 v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 15:55:41 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32184 6dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32184 8dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 504 ms — gələn 68, blok 3, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
+v2 secim: 588 ms — gələn 70, blok 3, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/133/8/8/0,ok/673/8/5/3,ok/73/8/2/0,ok/253/8/4/3,ok/223/8/2/0,ok/163/8/6/0,ok/43/8/3/2,ok/313/8/6/6,ok/703/8/2/0,ok/13/8/1/1,ok/553/8/1/0,ok/433/8/3/2,ok/343/8/6/2,ok/523/8/8/8,ok/403/8/1/1,ok/373/8/8/7 X sıra 500/1,200/0,500/2,500/1,500/0,500/2,200/1,200/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 48, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 34 (isti 13), 4 dəq 2, rss 962, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 70 namizəd (sahib 4, x 34, tg 48, ig 20, rss 962)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-fanat_az/32184 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-aztv_resmi/50475 — eyni video
+v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
+v2 skip: ig-18028593368952139 — eyni video
+v2 skip: tg-aztv_resmi/50474 — eyni video
+v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
+v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 15:55:41 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32184 8dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
