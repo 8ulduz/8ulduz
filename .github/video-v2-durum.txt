@@ -1,11 +1,4 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 654 ms — gələn 82, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 17, emalda 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 17, emalda 0
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/445/8/8/0,ok/264/8/4/2,ok/625/8/5/0,ok/715/8/4/3,ok/84/8/1/0,ok/144/8/6/0,ok/745/8/4/3,ok/385/8/4/3,ok/535/8/2/0,ok/355/8/6/3,ok/234/8/0/0,ok/505/8/3/3,ok/204/8/7/3,ok/54/8/8/8,ok/174/8/7/6,ok/24/8/8/7 X sıra 500/8,500/1,404/3,404/0,404/3,404/4,404/4,500/1,500/7,404/1,500/11,404/4,500/0
-v2 fetch: tg 71/71 kanal, video 37, ig 1/16 hesab, video 19, keş 15, ig ünvansız 8, x 51 (isti 13), 4 dəq 0, rss 588, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 82 namizəd (sahib 10, x 51, tg 37, ig 19, rss 588)
+v2 fetch: 35 namizəd (sahib 10, x 11, tg 37, ig 0, rss 532)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -15,26 +8,33 @@ v2 skip: tg-minval_az/174368 — təhlükəsizlik rəddi yapışıqdır (ai: İr
 v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: Torpaq sürüşməsi)
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-unikal_az/102502 — eyni hadisə 187 dəq əvvəl
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
+v2 skip: tg-unikal_az/102502 — eyni hadisə 192 dəq əvvəl
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
+v2 secim: 307 ms — gələn 35, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 64/67, fasilə 3, müddət 11345 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook graph_100 (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 29999 ms, müddət 11345 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12354 ms, yeni video var
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,-
-v2 fetch: tg 0/71 kanal, video 0, ig 0/16 hesab, video 0, keş 0, x 11 (isti 13), 4 dəq 0, rss 495, sayt videosu 0, səhifə 0, fb 0, Reportaj — video 0, uyğun 0
-v2 fetch: 21 namizəd (sahib 10, x 11, tg 0, ig 0, rss 495)
+v2 fetch: IG sıra ok/44/8/8/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 500/0,404/0,500/0,404/0,404/0,404/0,500/0,500/0,500/0,404/0,404/0,404/0,500/0
+v2 fetch: tg 71/71 kanal, video 37, ig 0/16 hesab, video 0, keş 1, ig ünvansız 5, x 11 (isti 13), 4 dəq 0, rss 530, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 35 namizəd (sahib 10, x 11, tg 37, ig 0, rss 530)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-minval_az/174368 — təhlükəsizlik rəddi yapışıqdır (ai: İran rəhbərliyinin süni intellekt köməyi ilə Marvel qəhrəmanları obrazında təqdim olunması.)
+v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: Torpaq sürüşməsi)
+v2 skip: tg-fanat_az/32203 — eyni video
 v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-unikal_az/102502 — eyni hadisə 193 dəq əvvəl
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 435 ms — gələn 21, blok 2, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 fetch: IG sıra ok/1/8/8/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 1/100
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 17, emalda 0
+v2 secim: 253 ms — gələn 35, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2133607989395529886 — Sevimli ev heyvanının insanı təbəssüm etdirən şirin anları — mesaj 2971
