@@ -1,40 +1,40 @@
-v2 fetch: 90 namizəd (sahib 10, x 57, tg 23, ig 19, rss 556)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-18045974045845331 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18085891382375609 — eyni video
-v2 skip: tg-minval_az/174368 — təhlükəsizlik rəddi yapışıqdır (ai: İran rəhbərliyinin süni intellekt köməyi ilə Marvel qəhrəmanları obrazında təqdim olunması.)
-v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: Torpaq sürüşməsi)
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 19 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 20 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
-v2 az: 1 namizəd (başqa 1): ig-18045974045845331 237dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 804 ms — gələn 90, blok 3, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11225 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11225 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 15, emalda 0
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12003 ms, yeni video var
+v2 secim: 761 ms — gələn 89, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/451/8/8/0,kes/90/8/3/3,ok/0/8/4/0,kes/391/8/4/4,kes/331/8/0/0,kes/511/8/6/0,kes/180/8/3/3,kes/120/8/3/3,kes/150/8/0/0,kes/30/8/3/3,kes/541/8/0/0,kes/481/8/3/3,kes/270/8/4/2,kes/300/8/8/8,kes/210/8/6/6,kes/361/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/288/8/8/0,ok/558/8/4/3,ok/408/8/4/0,ok/228/8/5/4,ok/168/8/0/0,ok/348/8/6/0,ok/17/8/4/3,ok/588/8/4/3,ok/528/8/2/0,ok/468/8/6/3,ok/378/8/0/0,ok/318/8/4/3,ok/107/8/7/2,ok/137/8/8/8,ok/47/8/7/6,ok/198/8/8/7 X sıra 500/6,500/2,500/3,500/1,200/3,500/6,500/5,500/1,200/7,500/0,500/11,500/4,500/0
-v2 fetch: tg 71/71 kanal, video 23, ig 1/16 hesab, video 19, keş 15, ig ünvansız 7, x 57 (isti 13), 4 dəq 1, rss 555, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 90 namizəd (sahib 10, x 57, tg 23, ig 19, rss 555)
+v2 fetch: IG sıra ok/456/8/8/0,ok/95/8/5/3,ok/5/8/4/0,ok/396/8/5/4,ok/336/8/0/0,ok/516/8/6/0,ok/185/8/4/3,ok/125/8/4/3,ok/155/8/2/0,ok/35/8/6/3,ok/546/8/0/0,ok/486/8/4/3,ok/275/8/7/2,ok/305/8/8/8,ok/215/8/7/6,ok/366/8/8/7 X sıra 500/6,500/2,500/3,500/1,500/3,500/6,500/5,500/1,404/7,500/0,500/11,500/4,500/0
+v2 fetch: tg 71/71 kanal, video 23, ig 1/16 hesab, video 19, keş 15, ig ünvansız 8, x 57 (isti 13), 4 dəq 0, rss 542, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 89 namizəd (sahib 10, x 57, tg 23, ig 19, rss 542)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-18045974045845331 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18085891382375609 — eyni video
 v2 skip: tg-minval_az/174368 — təhlükəsizlik rəddi yapışıqdır (ai: İran rəhbərliyinin süni intellekt köməyi ilə Marvel qəhrəmanları obrazında təqdim olunması.)
 v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: Torpaq sürüşməsi)
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 19 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 20 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
-v2 az: 1 namizəd (başqa 1): ig-18045974045845331 237dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 783 ms — gələn 89, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11337 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook graph_100 (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/1/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30002 ms, müddət 11337 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 12011 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/468/8/8/0,ok/107/8/5/3,ok/17/8/4/0,ok/408/8/5/4,ok/348/8/0/0,ok/528/8/6/0,ok/197/8/4/3,ok/137/8/4/3,ok/167/8/2/0,ok/47/8/6/3,ok/558/8/0/0,ok/498/8/4/3,ok/287/8/7/2,ok/317/8/8/8,ok/227/8/7/6,ok/378/8/8/7 X sıra 500/6,500/2,500/3,500/1,404/3,500/6,500/5,500/1,500/7,500/0,500/11,500/4,500/0
+v2 fetch: tg 71/71 kanal, video 23, ig 1/16 hesab, video 19, keş 15, ig ünvansız 8, x 57 (isti 13), 4 dəq 0, rss 542, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 89 namizəd (sahib 10, x 57, tg 23, ig 19, rss 542)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: ig-18085891382375609 — eyni video
+v2 skip: tg-minval_az/174368 — təhlükəsizlik rəddi yapışıqdır (ai: İran rəhbərliyinin süni intellekt köməyi ilə Marvel qəhrəmanları obrazında təqdim olunması.)
