@@ -1,40 +1,40 @@
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 525 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 606 dəq əvvəl
-v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 9 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 896 ms — gələn 58, blok 2, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1080 ms — gələn 58, blok 3, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/388/8/8/1,ok/178/8/1/1,ok/87/8/5/1,ok/1860/8/1/0,ok/27/8/2/0,ok/598/8/7/4,ok/1891/8/4/2,ok/57/8/6/5,ok/538/8/1/1,ok/508/8/7/6,ok/418/8/0/0,ok/328/8/3/1,ok/208/8/5/1,ok/147/8/8/8,ok/658/8/6/6,ok/628/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,200/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 21, ig 1/16 hesab, video 2, keş 15, ig ünvansız 2, x 39 (isti 13), 4 dəq 3, rss 250, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 58 namizəd (sahib 6, x 39, tg 21, ig 2, rss 250)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143871 — köhnə xəbər: ilk dərc 646 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 525 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 606 dəq əvvəl
-v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 9 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 885 ms — gələn 58, blok 2, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/391/8/8/1,ok/180/8/1/1,ok/90/8/5/1,ok/1863/8/1/0,ok/29/8/2/0,ok/601/8/7/4,ok/1893/8/4/2,ok/59/8/6/5,ok/541/8/1/1,ok/511/8/7/6,ok/421/8/0/0,ok/331/8/3/1,ok/210/8/5/1,ok/150/8/8/8,ok/661/8/6/6,ok/631/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,200/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 21, ig 1/16 hesab, video 2, keş 15, ig ünvansız 2, x 39 (isti 13), 4 dəq 3, rss 251, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: IG sıra ok/470/8/8/1,ok/260/8/1/1,ok/169/8/5/1,ok/49/8/2/0,ok/109/8/2/0,ok/680/8/7/4,ok/79/8/4/2,ok/139/8/6/5,ok/620/8/1/1,ok/590/8/7/6,ok/500/8/0/0,ok/410/8/3/1,ok/290/8/5/1,ok/229/8/8/8,ok/741/8/6/6,ok/711/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 21, ig 0/16 hesab, video 2, keş 16 (limit), ig ünvansız 2, x 39 (isti 13), 4 dəq 2, rss 251, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 58 namizəd (sahib 6, x 39, tg 21, ig 2, rss 251)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/143871 — köhnə xəbər: ilk dərc 646 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 525 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/143871 — köhnə xəbər: ilk dərc 647 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 527 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 606 dəq əvvəl
+v2 skip: ig-18153894886563118 — eyni hadisə 608 dəq əvvəl
 v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 9 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1059 ms — gələn 58, blok 3, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/483/8/8/1,ok/272/8/1/1,ok/182/8/5/1,ok/61/8/2/0,ok/122/8/2/0,ok/693/8/7/4,ok/91/8/4/2,ok/152/8/6/5,ok/633/8/1/1,ok/603/8/7/6,ok/513/8/0/0,ok/423/8/3/1,ok/302/8/5/1,ok/242/8/8/8,ok/753/8/6/6,ok/723/8/8/5 X sıra 500/11,500/18,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 21, ig 0/16 hesab, video 2, keş 16 (limit), ig ünvansız 2, x 39 (isti 13), 4 dəq 2, rss 251, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 6, x 39, tg 21, ig 2, rss 251)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-Axaraz/143871 — köhnə xəbər: ilk dərc 647 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 527 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
+v2 skip: tg-cenublu_az/32377 — eyni video
+v2 skip: ig-18153894886563118 — eyni hadisə 608 dəq əvvəl
+v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 09:18:03 gün AZ 1 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 xəbər növbə 09:18:22 gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1883 ms — gələn 58, blok 3, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2133387769376391288 — təsdiq müddəti bitdi
