@@ -1,22 +1,3 @@
-v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
-v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
-v2 skip: tg-bakutvxeber/138447 — eyni video
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 19:35:29 gün AZ 15 digər 0 təsdiq 24 şəxsi 1, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 10 xəbər növbə 19:35:29 gün AZ 12 digər 0 təsdiq 24 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 14 şəxsi 2
-v2 az: 2 namizəd (keçdi 1, eyni 1): tg-fanat_az/32197 1dəq keçdi | tg-futbolpressaz/58679 2dəq eyni video
-v2 sahib: 1 növbədə, təzə 1: 2133513393629798716
-v2 secim: 939 ms — gələn 85, blok 3, köhnə 0, təkrar 6, sahib 1, təcili 1, az 0, dünya 51, geniş 0, 4dəq-az 1, kvota-az 0
-v2 merhele: instagram hazırlıq 34 s, növbə 0 s, qalıb 98 s
-v2 post: instagram — son 24 saatda API ilə 83/100
-v2 post: facebook — https://www.facebook.com/reel/1713294180323923
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12932 ms, yeni video var
-v2 fetch: sahib növbəsi 63
-v2 fetch: IG sıra ok/1539/8/8/0,ok/2143/8/3/0,ok/1449/8/5/0,ok/1630/8/3/2,ok/2022/8/2/0,ok/1660/8/6/0,ok/1871/8/3/3,ok/218/8/6/5,ok/1720/8/1/0,ok/1690/8/8/6,ok/1509/8/1/0,ok/1962/8/1/1,ok/248/8/7/4,ok/188/8/8/8,ok/158/8/6/5,ok/1901/8/8/7 X sıra 500/3,500/0,500/6,xəta/0,404/3,500/5,500/1,500/4,500/6,500/3,500/13,404/2,xəta/5
-v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 14, x 53 (isti 13), 4 dəq 4, rss 866, sayt videosu 0, səhifə 1, fb 0, Reportaj xəta video 4, uyğun 0
-v2 fetch: 86 namizəd (sahib 6, x 53, tg 33, ig 15, rss 866)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-idmanbiz/67391 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-futbolpressaz/58679 — eyni video
 v2 skip: tg-modern_azz/96691 — eyni video
@@ -38,3 +19,22 @@ v2 fetch: TV sıra ok,ok,xeta,ok,icaze,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok,ok,xeta,o
 v2 post: tg-futbolpressaz/58679 — "Kəpəz" hesabı açdı — facebook, instagram
 v2 merhele: tg-futbolpressaz/58679 — aşkar 54 s (ilk oxunuş 52 s, növbə 2 s), endirmə 1 s, tərcümə 23 s, montaj 25 s, yükləmə 46 s, cəmi 153 s
 v2 gecikme: tg-futbolpressaz/58679 — "Kəpəz" hesabı açdı — aşkar 54 s (ilk oxunuş 52 s, növbə 2 s), endirmə 1 s, tərcümə 23 s, montaj 25 s, yükləmə 46 s, cəmi 153 s, təzə facebook=https://www.facebook.com/reel/1713294180323923 instagram=https://www.instagram.com/reel/DhDfKz1tkUl/
+v2 fetch: sahib növbəsi 63
+v2 fetch: IG sıra ok/1551/8/8/0,ok/2154/8/3/0,ok/1461/8/5/0,ok/1641/8/3/2,ok/2034/8/2/0,ok/1672/8/6/0,ok/1883/8/3/3,ok/230/8/6/5,ok/1732/8/1/0,ok/1702/8/8/6,ok/1521/8/1/0,ok/1974/8/1/1,ok/260/8/7/4,ok/200/8/8/8,ok/170/8/6/5,ok/1913/8/8/7 X sıra 500/3,500/0,500/6,xəta/0,404/3,500/5,500/1,500/4,500/6,500/3,500/13,404/2,xəta/5
+v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 14, x 53 (isti 13), 4 dəq 4, rss 864, sayt videosu 0, səhifə 0, fb 0, Reportaj xəta video 4, uyğun 0
+v2 fetch: 86 namizəd (sahib 6, x 53, tg 33, ig 15, rss 864)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-idmanbiz/67391 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-futbolpressaz/58679 — eyni video
+v2 skip: tg-modern_azz/96691 — eyni video
+v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
+v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
+v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
+v2 skip: tg-bakutvxeber/138447 — eyni video
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 19:36:04 gün AZ 16 digər 0 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 xəbər növbə 19:36:13 gün AZ 13 digər 0 təsdiq 24 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 14 şəxsi 2
+v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): tg-idmanbiz/67391 124dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-fanat_az/32197 1dəq keçdi | tg-futbolpressaz/58679 3dəq eyni video
+v2 sahib: 1 növbədə, təzə 1: 2133513393629798716
+v2 secim: 671 ms — gələn 86, blok 3, köhnə 1, təkrar 6, sahib 1, təcili 1, az 0, dünya 52, geniş 0, 4dəq-az 1, kvota-az 0
+v2 tesdiq: 2133567381410918760 — təsdiq müddəti bitdi
