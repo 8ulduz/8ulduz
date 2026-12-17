@@ -1,28 +1,7 @@
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 306 ms — gələn 44, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/570/8/8/0,kes/420/8/1/1,kes/180/8/1/0,kes/30/8/3/3,ok/0/8/1/0,kes/240/8/6/1,kes/90/8/2/2,kes/210/8/6/6,kes/510/8/3/1,kes/690/8/1/1,kes/360/8/0/0,kes/270/8/1/1,kes/600/8/3/0,kes/330/8/8/8,kes/150/8/1/1,kes/60/8/8/7, sorğu 1, saat 100/100
+v2 secim: 303 ms — gələn 44, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/571/8/8/0,ok/421/8/1/1,ok/181/8/3/0,ok/31/8/5/3,ok/1/8/2/0,ok/241/8/6/1,ok/91/8/4/2,ok/211/8/7/6,ok/511/8/3/1,ok/691/8/1/1,ok/361/8/1/0,ok/271/8/1/1,ok/601/8/3/0,ok/331/8/8/8,ok/151/8/1/1,ok/61/8/8/7 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 12, keş 15, ig ünvansız 16, x 17 (isti 13), 4 dəq 1, rss 1022, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 44 namizəd (sahib 4, x 17, tg 34, ig 12, rss 1022)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
-v2 skip: ig-18028593368952139 — eyni video
-v2 skip: tg-aztv_resmi/50474 — eyni video
-v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
-v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
-v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
-v2 skip: tg-axsamaz1/21346 — eyni video
-v2 skip: tg-ikisahil/50956 — təhlükəsizlik rəddi yapışıqdır (usaq: Motosikletçinin dəmir yolu keçidində qatarın yaxınlaşmasına məhəl qoymaması.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 14:16:54 gün AZ 6 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 6 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 304 ms — gələn 44, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11155 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/583/8/8/0,ok/433/8/1/1,ok/193/8/3/0,ok/43/8/5/3,ok/13/8/2/0,ok/253/8/6/1,ok/103/8/4/2,ok/223/8/7/6,ok/523/8/3/1,ok/703/8/1/1,ok/373/8/1/0,ok/283/8/1/1,ok/613/8/3/0,ok/343/8/8/8,ok/163/8/1/1,ok/73/8/8/7 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: IG sıra ok/598/8/8/0,ok/448/8/1/1,ok/208/8/3/0,ok/58/8/5/3,ok/28/8/2/0,ok/268/8/6/1,ok/118/8/4/2,ok/238/8/7/6,ok/538/8/3/1,ok/718/8/1/1,ok/388/8/1/0,ok/298/8/1/1,ok/628/8/3/0,ok/358/8/8/8,ok/178/8/1/1,ok/88/8/8/7 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
 v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 12, keş 15, ig ünvansız 16, x 17 (isti 13), 4 dəq 1, rss 1023, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 44 namizəd (sahib 4, x 17, tg 34, ig 12, rss 1023)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -38,3 +17,24 @@ v2 skip: tg-ikisahil/50956 — təhlükəsizlik rəddi yapışıqdır (usaq: Mot
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 14:16:54 gün AZ 6 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 6 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 301 ms — gələn 44, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/601/8/8/0,ok/451/8/1/1,ok/211/8/3/0,ok/61/8/5/3,ok/31/8/2/0,ok/271/8/6/1,ok/121/8/4/2,ok/241/8/7/6,ok/541/8/3/1,ok/721/8/1/1,ok/391/8/1/0,ok/301/8/1/1,ok/631/8/3/0,ok/361/8/8/8,ok/181/8/1/1,ok/91/8/8/7 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 34, ig 0/16 hesab, video 12, keş 16, ig ünvansız 16, x 17 (isti 13), 4 dəq 0, rss 1024, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 44 namizəd (sahib 4, x 17, tg 34, ig 12, rss 1024)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
+v2 skip: ig-18028593368952139 — eyni video
+v2 skip: tg-aztv_resmi/50474 — eyni video
+v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
+v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
+v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
+v2 skip: tg-axsamaz1/21346 — eyni video
+v2 skip: tg-ikisahil/50956 — təhlükəsizlik rəddi yapışıqdır (usaq: Motosikletçinin dəmir yolu keçidində qatarın yaxınlaşmasına məhəl qoymaması.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 14:16:54 gün AZ 6 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 6 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 327 ms — gələn 44, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/601/8/8/0,ok/1/8/1/1,kes/211/8/1/0,kes/61/8/3/3,kes/31/8/1/0,kes/271/8/6/1,kes/121/8/2/2,kes/241/8/6/6,kes/541/8/3/1,kes/721/8/1/1,kes/391/8/0/0,kes/301/8/1/1,kes/631/8/3/0,kes/361/8/8/8,kes/181/8/1/1,kes/91/8/8/7, sorğu 1, saat 100/100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
