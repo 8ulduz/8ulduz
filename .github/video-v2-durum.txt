@@ -1,40 +1,40 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
-v2 skip: tg-modern_azz/96691 — eyni video
-v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
-v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 19:36:04 gün AZ 16 digər 0 təsdiq 24 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 11 xəbər növbə 19:36:13 gün AZ 13 digər 0 təsdiq 24 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 834 ms — gələn 80, blok 4, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: facebook — https://www.facebook.com/reel/2409753986440838
-v2 fetch: əlavə lent 56/66, fasilə 4, müddət 11316 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
-v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 3/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11316 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30000 ms, cavab 70/71, müddət 12074 ms, yeni video yoxdur, əskik apa_az
-v2 post: instagram — https://www.instagram.com/reel/DhDgqsaP8ME/
+v2 secim: 701 ms — gələn 81, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 65
-v2 fetch: IG sıra ok/2350/8/8/0,ok/2953/8/3/0,ok/2260/8/5/0,ok/2440/8/3/2,ok/2832/8/2/0,ok/2471/8/6/0,ok/2681/8/3/3,ok/1028/8/6/5,ok/2531/8/1/0,ok/2501/8/8/6,ok/2320/8/1/0,ok/2772/8/1/1,ok/1058/8/7/4,ok/998/8/8/8,ok/968/8/6/5,ok/2711/8/8/7 X sıra 500/3,500/0,200/5,500/0,500/3,200/4,404/1,500/4,500/6,500/3,404/12,404/2,500/4
-v2 fetch: tg 70/71 kanal, video 32, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 47 (isti 13), 4 dəq 0, rss 824, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 80 namizəd (sahib 8, x 47, tg 32, ig 14, rss 824)
+v2 fetch: IG sıra ok/2486/8/8/0,ok/3090/8/3/0,ok/2396/8/5/0,ok/2577/8/3/2,ok/2969/8/2/0,ok/2608/8/6/0,ok/2818/8/3/3,ok/1165/8/6/5,ok/2668/8/1/0,ok/2638/8/8/6,ok/2456/8/1/0,ok/2909/8/1/1,ok/1195/8/7/4,ok/1135/8/8/8,ok/1105/8/6/5,ok/2848/8/8/7 X sıra 500/3,500/0,500/5,500/0,500/3,500/4,500/2,404/4,500/6,404/3,500/11,404/2,500/4
+v2 fetch: tg 71/71 kanal, video 32, ig 0/16 hesab, video 13, keş 16 (limit), ig ünvansız 14, x 49 (isti 13), 4 dəq 1, rss 829, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 81 namizəd (sahib 8, x 49, tg 32, ig 13, rss 829)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-modern_azz/96691 — eyni video
 v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
 v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 19:36:04 gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 xəbər növbə 19:36:13 gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 939 ms — gələn 80, blok 4, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis basliq fakt cəhd 2
-v2 sahib: 2131637678278123758 natamam, nəticə çatdı
-v2 post: 2131637678278123758 — Evlilikdə xərclərdən və qiymətlərdən xəbərsiz olan həyat yoldaşına verilən suallar — facebook, instagram
-v2 merhele: 2131637678278123758 — aşkar 464540 s, endirmə 1 s, tərcümə 41 s, montaj 40 s, yükləmə 60 s, cəmi 464685 s
-v2 gecikme: 2131637678278123758 — Evlilikdə xərclərdən və qiymətlərdən xəbərsiz olan həyat yoldaşına verilən suallar — aşkar 464540 s, endirmə 1 s, tərcümə 41 s, montaj 40 s, yükləmə 60 s, cəmi 464685 s, təzə deyil facebook=https://www.facebook.com/reel/2409753986440838 instagram=https://www.instagram.com/reel/DhDgqsaP8ME/
+v2 secim: 1412 ms — gələn 81, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: digər mənbələr 10 dəqiqə sonra yoxlanacaq
+v2 kino: növbəti cəhd gözlənilir 0
+v2 fetch: əlavə lent 56/66, fasilə 4, müddət 11406 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 7/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30334 ms, müddət 11618 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 65
+v2 fetch: IG sıra ok/2498/8/8/0,ok/3101/8/3/0,ok/2408/8/5/0,ok/2588/8/3/2,ok/2981/8/2/0,ok/2619/8/6/0,ok/2829/8/3/3,ok/1177/8/6/5,ok/2679/8/1/0,ok/2649/8/8/6,ok/2468/8/1/0,ok/2921/8/1/1,ok/1207/8/7/4,ok/1147/8/8/8,ok/1117/8/6/5,ok/2859/8/8/7 X sıra 500/3,500/0,500/5,500/0,500/3,500/4,500/2,404/4,500/6,404/3,500/11,404/2,500/4
+v2 fetch: tg 71/71 kanal, video 32, ig 0/16 hesab, video 13, keş 16 (limit), ig ünvansız 14, x 49 (isti 13), 4 dəq 1, rss 827, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 81 namizəd (sahib 8, x 49, tg 32, ig 13, rss 827)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-modern_azz/96691 — eyni video
+v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
+v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
+v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 az: 0 namizəd
