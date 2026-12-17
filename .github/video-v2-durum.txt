@@ -1,40 +1,40 @@
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 14, emalda 0
-v2 fetch: TG axtarışı 30387 ms, cavab 71/71, müddət 10100 ms, yeni video yoxdur
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11626 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: IG sıra ok/285/8/8/1,ok/585/8/4/2,ok/195/8/6/3,ok/75/8/1/0,ok/105/8/2/0,ok/495/8/7/4,ok/465/8/4/2,ok/435/8/6/5,ok/405/8/1/1,ok/375/8/7/6,ok/315/8/0/0,ok/255/8/3/1,ok/225/8/5/1,ok/135/8/8/8,ok/45/8/6/6,ok/15/8/8/5 X sıra 500/10,404/19,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/8,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 4, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 2, rss 123, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 51 namizəd (sahib 6, x 41, tg 4, ig 0, rss 123)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-qaynarinfo/19920 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1626 ms — gələn 51, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/296/8/8/1,ok/596/8/4/2,ok/206/8/6/3,ok/86/8/1/0,ok/116/8/2/0,ok/506/8/7/4,ok/476/8/4/2,ok/446/8/6/5,ok/416/8/1/1,ok/386/8/7/6,ok/326/8/0/0,ok/266/8/3/1,ok/236/8/5/1,ok/146/8/8/8,ok/56/8/6/6,ok/26/8/8/5 X sıra 500/10,404/19,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/8,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 4, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 1, rss 123, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 51 namizəd (sahib 6, x 41, tg 4, ig 0, rss 123)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-qaynarinfo/19920 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 752 ms — gələn 51, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10315 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/308/8/8/1,ok/608/8/4/2,ok/218/8/6/3,ok/98/8/1/0,ok/128/8/2/0,ok/518/8/7/4,ok/488/8/4/2,ok/458/8/6/5,ok/428/8/1/1,ok/398/8/7/6,ok/338/8/0/0,ok/278/8/3/1,ok/248/8/5/1,ok/158/8/8/8,ok/68/8/6/6,ok/38/8/8/5 X sıra 500/10,404/19,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/8,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 4, ig 0/16 hesab, video 0, keş 16, ig ünvansız 2, x 40 (isti 13), 4 dəq 1, rss 123, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 50 namizəd (sahib 6, x 40, tg 4, ig 0, rss 123)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-qaynarinfo/19920 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 738 ms — gələn 50, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 1, az 0, dünya 40, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11723 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: YT say 0/2, artım 0, sıra 
 v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30387 ms, müddət 11790 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: yerli dövrə 30000 ms, müddət 11890 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/190/8/8/1,ok/490/8/4/2,ok/100/8/6/3,ok/580/8/1/0,ok/10/8/2/0,ok/400/8/7/4,ok/370/8/4/2,ok/340/8/6/5,ok/310/8/1/1,ok/280/8/7/6,ok/220/8/0/0,ok/160/8/3/1,ok/130/8/5/1,ok/40/8/8/8,ok/550/8/6/6,ok/520/8/8/5 X sıra 500/10,404/19,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/8,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 4, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 2, rss 122, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 51 namizəd (sahib 6, x 41, tg 4, ig 0, rss 122)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-qaynarinfo/19920 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1254 ms — gələn 51, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/194/8/8/1,ok/494/8/4/2,ok/104/8/6/3,ok/584/8/1/0,ok/14/8/2/0,ok/404/8/7/4,ok/374/8/4/2,ok/344/8/6/5,ok/314/8/1/1,ok/284/8/7/6,ok/224/8/0/0,ok/164/8/3/1,ok/134/8/5/1,ok/44/8/8/8,ok/554/8/6/6,ok/524/8/8/5 X sıra 500/10,404/19,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/8,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 4, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 2, rss 122, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 51 namizəd (sahib 6, x 41, tg 4, ig 0, rss 122)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-qaynarinfo/19920 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1166 ms — gələn 51, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/206/8/8/1,ok/506/8/4/2,ok/116/8/6/3,ok/596/8/1/0,ok/26/8/2/0,ok/416/8/7/4,ok/386/8/4/2,ok/356/8/6/5,ok/326/8/1/1,ok/296/8/7/6,ok/236/8/0/0,ok/176/8/3/1,ok/146/8/5/1,ok/56/8/8/8,ok/566/8/6/6,ok/536/8/8/5 X sıra 500/10,404/19,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/8,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 4, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 2, rss 122, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 51 namizəd (sahib 6, x 41, tg 4, ig 0, rss 122)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-qaynarinfo/19920 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 14, emalda 0
