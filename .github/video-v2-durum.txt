@@ -1,4 +1,3 @@
-v2 fetch: IG sıra ok/77/8/8/0,ok/47/8/4/3,ok/558/8/5/0,ok/17/8/5/4,ok/497/8/1/0,ok/437/8/6/0,ok/407/8/4/3,ok/377/8/4/3,ok/287/8/2/0,ok/257/8/6/3,ok/227/8/0/0,ok/137/8/4/3,ok/317/8/7/3,ok/107/8/8/8,ok/467/8/7/6,ok/197/8/8/7 X sıra 500/8,500/1,500/3,500/0,500/4,200/5,500/4,500/1,200/8,500/1,500/11,404/4,200/0
 v2 fetch: tg 71/71 kanal, video 38, ig 1/16 hesab, video 20, keş 15, ig ünvansız 8, x 56 (isti 13), 4 dəq 1, rss 530, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
 v2 fetch: 88 namizəd (sahib 10, x 56, tg 38, ig 20, rss 530)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-unikal_az/102502 — eyni hadisə 213 dəq əvvəl
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 23:00:42 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 23:00:57 gün AZ 16 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 20 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
