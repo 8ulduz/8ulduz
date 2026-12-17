@@ -1,18 +1,11 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
-v2 skip: tg-axsamaz1/21346 — eyni video
-v2 skip: tg-ikisahil/50956 — təhlükəsizlik rəddi yapışıqdır (usaq: Motosikletçinin dəmir yolu keçidində qatarın yaxınlaşmasına məhəl qoymaması.)
-v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 5 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1651 ms — gələn 57, blok 4, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 984 ms — gələn 56, blok 4, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/869/8/8/0,ok/779/8/0/0,ok/58/8/2/0,ok/298/8/6/3,ok/148/8/2/0,ok/809/8/7/1,ok/449/8/4/2,ok/268/8/6/5,ok/839/8/3/1,ok/208/8/1/1,ok/28/8/1/0,ok/599/8/2/2,ok/88/8/6/3,ok/749/8/8/8,ok/418/8/1/0,ok/388/8/8/6 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/3,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 69/71 kanal, video 43, ig 1/16 hesab, video 15, keş 15, ig ünvansız 18, x 29 (isti 13), 4 dəq 2, rss 1060, sayt videosu 1, səhifə 2, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 57 namizəd (sahib 4, x 29, tg 43, ig 15, rss 1060)
+v2 fetch: IG sıra ok/136/8/8/0,ok/946/8/0/0,ok/226/8/2/0,ok/106/8/5/3,ok/316/8/2/0,ok/976/8/7/1,ok/616/8/4/2,ok/16/8/6/5,ok/46/8/3/1,ok/376/8/1/1,ok/196/8/1/0,ok/766/8/2/2,ok/256/8/6/3,ok/916/8/8/8,ok/76/8/0/0,ok/556/8/8/6 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/3,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 70/71 kanal, video 45, ig 1/16 hesab, video 15, keş 15, ig ünvansız 18, x 29 (isti 13), 4 dəq 0, rss 1003, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 56 namizəd (sahib 4, x 29, tg 45, ig 15, rss 1003)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
@@ -23,11 +16,16 @@ v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 5 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 647 ms — gələn 57, blok 4, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 592 ms — gələn 56, blok 4, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16765 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 14/2/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16765 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/872/8/8/0,ok/782/8/0/0,ok/62/8/2/0,ok/302/8/6/3,ok/152/8/2/0,ok/812/8/7/1,ok/452/8/4/2,ok/272/8/6/5,ok/842/8/3/1,ok/212/8/1/1,ok/32/8/1/0,ok/602/8/2/2,ok/92/8/6/3,ok/752/8/8/8,ok/422/8/1/0,ok/392/8/8/6 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/3,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 70/71 kanal, video 45, ig 0/16 hesab, video 15, keş 16, ig ünvansız 18, x 29 (isti 13), 4 dəq 2, rss 1058, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 57 namizəd (sahib 4, x 29, tg 45, ig 15, rss 1058)
+v2 fetch: IG sıra ok/148/8/8/0,ok/959/8/0/0,ok/238/8/2/0,ok/118/8/5/3,ok/328/8/2/0,ok/989/8/7/1,ok/628/8/4/2,ok/28/8/6/5,ok/58/8/3/1,ok/388/8/1/1,ok/208/8/1/0,ok/778/8/2/2,ok/268/8/6/3,ok/928/8/8/8,ok/88/8/0/0,ok/568/8/8/6 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/3,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 70/71 kanal, video 45, ig 1/16 hesab, video 15, keş 15, ig ünvansız 18, x 29 (isti 13), 4 dəq 0, rss 1003, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 56 namizəd (sahib 4, x 29, tg 45, ig 15, rss 1003)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
@@ -38,3 +36,5 @@ v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 5 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 948 ms — gələn 56, blok 4, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
