@@ -1,40 +1,40 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-sia_az/14491 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 0 təsdiq 24 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 24 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 17 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 795 ms — gələn 83, blok 1, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12882 ms, yeni video yoxdur
-v2 tesdiq: 2133608404442546263 — Çinli gənclər oyunlardakı cansıxıcı işləri görmək üçün afrikalı işçilərdən istifadə etməyə başladılar. — mesaj 2960
 v2 fetch: sahib növbəsi 66
-v2 fetch: IG sıra ok/698/8/8/0,ok/397/8/4/2,ok/457/8/5/0,ok/277/8/3/2,ok/367/8/1/0,ok/578/8/6/0,ok/337/8/3/3,ok/7/8/5/4,ok/97/8/2/0,ok/547/8/6/3,ok/427/8/0/0,ok/37/8/2/2,ok/247/8/7/3,ok/67/8/8/8,ok/157/8/7/6,ok/638/8/8/7 X sıra 500/8,500/1,404/5,404/0,404/3,404/5,404/3,404/5,404/6,404/2,500/11,500/4,200/1
-v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 17, keş 15, ig ünvansız 8, x 54 (isti 13), 4 dəq 0, rss 662, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 1, uyğun 0
-v2 fetch: 83 namizəd (sahib 9, x 54, tg 41, ig 17, rss 662)
+v2 fetch: IG sıra ok/158/8/8/0,ok/578/8/4/2,ok/7/8/5/0,ok/458/8/3/2,ok/548/8/1/0,ok/67/8/6/0,ok/518/8/3/3,ok/188/8/5/4,ok/278/8/2/0,ok/37/8/6/3,ok/608/8/0/0,ok/218/8/2/2,ok/428/8/7/3,ok/248/8/8/8,ok/338/8/7/6,ok/97/8/8/7 X sıra 500/8,404/1,500/5,500/0,200/3,500/5,500/3,500/5,404/6,404/2,404/11,500/4,500/1
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 52 (isti 13), 4 dəq 0, rss 646, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 81 namizəd (sahib 9, x 52, tg 42, ig 16, rss 646)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: tg-sia_az/14491 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 0 təsdiq 24 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 24 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 17 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 0 təsdiq 25 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 0 təsdiq 25 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 761 ms — gələn 83, blok 1, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 4, dərc edilib 20, emalda 0
+v2 secim: 695 ms — gələn 81, blok 1, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 1
 v2 fetch: sahib növbəsi 66
-v2 fetch: IG sıra ok/712/8/8/0,ok/411/8/4/2,ok/471/8/5/0,ok/291/8/3/2,ok/381/8/1/0,ok/592/8/6/0,ok/351/8/3/3,ok/21/8/5/4,ok/111/8/2/0,ok/561/8/6/3,ok/441/8/0/0,ok/51/8/2/2,ok/261/8/7/3,ok/81/8/8/8,ok/171/8/7/6,ok/652/8/8/7 X sıra 500/8,500/1,404/5,404/0,404/3,404/5,404/3,404/5,404/6,404/2,500/11,500/4,200/1
-v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 17, keş 15, ig ünvansız 8, x 54 (isti 13), 4 dəq 0, rss 659, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 1, uyğun 0
-v2 fetch: 83 namizəd (sahib 9, x 54, tg 41, ig 17, rss 659)
+v2 fetch: IG sıra ok/159/8/8/0,ok/579/8/4/2,ok/8/8/5/0,ok/459/8/3/2,ok/549/8/1/0,ok/68/8/6/0,ok/519/8/3/3,ok/189/8/5/4,ok/279/8/2/0,ok/38/8/6/3,ok/609/8/0/0,ok/219/8/2/2,ok/429/8/7/3,ok/249/8/8/8,ok/339/8/7/6,ok/98/8/8/7 X sıra 500/8,404/1,500/5,500/0,200/3,500/5,500/3,500/5,404/6,404/2,404/11,500/4,500/1
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 52 (isti 13), 4 dəq 0, rss 648, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 81 namizəd (sahib 9, x 52, tg 42, ig 16, rss 648)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: tg-sia_az/14491 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 0 təsdiq 24 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 24 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 17 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 0 təsdiq 25 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 0 təsdiq 25 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 772 ms — gələn 81, blok 1, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 66
+v2 fetch: IG sıra ok/171/8/8/0,ok/591/8/4/2,ok/20/8/5/0,ok/471/8/3/2,ok/561/8/1/0,ok/80/8/6/0,ok/531/8/3/3,ok/201/8/5/4,ok/291/8/2/0,ok/50/8/6/3,ok/621/8/0/0,ok/231/8/2/2,ok/441/8/7/3,ok/261/8/8/8,ok/351/8/7/6,ok/110/8/8/7 X sıra 500/8,404/1,500/5,500/0,200/3,500/5,500/3,500/5,404/6,404/2,404/11,500/4,500/1
+v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 52 (isti 13), 4 dəq 0, rss 648, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 80 namizəd (sahib 9, x 52, tg 41, ig 16, rss 648)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-sia_az/14491 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 0 təsdiq 25 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 0 təsdiq 25 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
