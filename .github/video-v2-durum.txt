@@ -1,21 +1,4 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-telegrafmedia/42343 — eyni video
-v2 skip: ig-18004183938045752 — eyni video
-v2 skip: tg-aztv_resmi/50475 — eyni video
-v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
-v2 skip: ig-18028593368952139 — eyni video
-v2 skip: tg-aztv_resmi/50474 — eyni video
-v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
-v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 16:22:30 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 16:09:57 gün AZ 8 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 12 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 2 namizəd (keçdi 1, eyni 1): tg-fanat_az/32185 1dəq keçdi | ig-18004183938045752 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 590 ms — gələn 74, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhDHoWwB2ED/
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/435/8/8/0,ok/255/8/4/2,ok/375/8/2/0,ok/555/8/4/3,ok/525/8/2/0,ok/465/8/6/0,ok/345/8/3/2,ok/615/8/6/6,ok/285/8/2/0,ok/315/8/1/1,ok/195/8/1/0,ok/105/8/3/2,ok/165/8/6/2,ok/135/8/8/8,ok/75/8/1/1,ok/15/8/8/7 X sıra 500/1,200/0,500/2,500/1,500/0,500/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 52, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 34 (isti 13), 4 dəq 5, rss 995, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 74 namizəd (sahib 4, x 34, tg 52, ig 20, rss 995)
+v2 fetch: 73 namizəd (sahib 4, x 34, tg 52, ig 20, rss 994)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-telegrafmedia/42343 — eyni video
@@ -27,14 +10,31 @@ v2 skip: tg-aztv_resmi/50474 — eyni video
 v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
 v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 16:22:30 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 16:10:46 gün AZ 9 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 12 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 2 namizəd (keçdi 1, eyni 1): tg-fanat_az/32185 1dəq keçdi | ig-18004183938045752 4dəq eyni video
+v2 az: 1 namizəd (eyni 1): ig-18004183938045752 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 780 ms — gələn 74, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16725 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 2/2/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 16725 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: ig-18004183938045752 — Ucarda 59 yaşlı kişini avtomobil vurdu — instagram, youtube
-v2 merhele: ig-18004183938045752 — aşkar 83 s, endirmə 0 s, tərcümə 38 s, montaj 41 s, yükləmə 53 s, cəmi 219 s
-v2 gecikme: ig-18004183938045752 — Ucarda 59 yaşlı kişini avtomobil vurdu — aşkar 83 s, endirmə 0 s, tərcümə 38 s, montaj 41 s, yükləmə 53 s, cəmi 219 s, təzə deyil instagram=https://www.instagram.com/reel/DhDHoWwB2ED/ youtube=https://youtu.be/D8uRfwgbw4g
+v2 secim: 451 ms — gələn 73, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 2
+v2 fetch: IG sıra kes/451/8/8/0,kes/271/8/3/2,kes/391/8/1/0,kes/571/8/3/3,kes/541/8/2/0,kes/481/8/6/0,kes/361/8/2/2,ok/0/8/6/6,kes/301/8/2/0,kes/331/8/1/1,kes/211/8/0/0,kes/121/8/2/2,kes/181/8/2/2,kes/151/8/8/8,kes/91/8/1/1,kes/31/8/8/7, sorğu 1, saat 100/100
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/453/8/8/0,ok/273/8/4/2,ok/393/8/2/0,ok/573/8/4/3,ok/543/8/2/0,ok/483/8/6/0,ok/363/8/3/2,ok/2/8/6/6,ok/303/8/2/0,ok/333/8/1/1,ok/213/8/1/0,ok/123/8/3/2,ok/183/8/6/2,ok/153/8/8/8,ok/93/8/1/1,ok/33/8/8/7 X sıra 500/1,200/0,500/2,500/1,500/0,500/2,500/1,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 52, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 34 (isti 13), 4 dəq 4, rss 995, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 73 namizəd (sahib 4, x 34, tg 52, ig 20, rss 995)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-telegrafmedia/42343 — eyni video
+v2 skip: ig-18004183938045752 — eyni video
+v2 skip: tg-aztv_resmi/50475 — eyni video
+v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
+v2 skip: ig-18028593368952139 — eyni video
+v2 skip: tg-aztv_resmi/50474 — eyni video
+v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
+v2 skip: 2133491705785491541 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 16:22:30 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 16:10:46 gün AZ 9 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 12 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 1 namizəd (eyni 1): ig-18004183938045752 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 485 ms — gələn 73, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30408 ms, cavab 71/71, müddət 10834 ms, yeni video yoxdur
+v2 post: facebook — https://www.facebook.com/reel/1019597431227699
+v2 post: tg-telegrafmedia/42343 — "Şəhidlər ölməz, — facebook
+v2 merhele: tg-telegrafmedia/42343 — aşkar 45 s (ilk oxunuş 42 s, növbə 3 s), endirmə 2 s, tərcümə 10 s, montaj 36 s, yükləmə 34 s, cəmi 146 s
+v2 gecikme: tg-telegrafmedia/42343 — "Şəhidlər ölməz, — aşkar 45 s (ilk oxunuş 42 s, növbə 3 s), endirmə 2 s, tərcümə 10 s, montaj 36 s, yükləmə 34 s, cəmi 146 s, təzə facebook=https://www.facebook.com/reel/1019597431227699
