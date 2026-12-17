@@ -1,12 +1,11 @@
-v2 skip: ig-18085891382375609 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 449 ms — gələn 66, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 457 ms — gələn 66, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/222/8/8/0,ok/372/8/6/3,ok/522/8/5/0,ok/162/8/6/5,ok/12/8/0/0,ok/462/8/6/0,ok/402/8/5/3,ok/192/8/4/3,ok/132/8/2/0,ok/342/8/6/3,ok/312/8/0/0,ok/282/8/4/3,ok/102/8/7/2,ok/582/8/8/8,ok/492/8/7/6,ok/42/8/8/7 X sıra 500/4,500/2,404/4,500/1,404/1,500/6,500/3,500/1,500/7,404/0,200/11,500/2,404/0
-v2 fetch: tg 71/71 kanal, video 13, ig 1/16 hesab, video 12, keş 15, ig ünvansız 11, x 40 (isti 13), 4 dəq 0, rss 465, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 66 namizəd (sahib 10, x 40, tg 13, ig 12, rss 465)
+v2 fetch: IG sıra ok/262/8/8/0,ok/412/8/6/3,ok/562/8/5/0,ok/202/8/6/5,ok/52/8/0/0,ok/502/8/6/0,ok/442/8/5/3,ok/232/8/4/3,ok/172/8/2/0,ok/382/8/6/3,ok/352/8/0/0,ok/322/8/4/3,ok/142/8/7/2,ok/22/8/8/8,ok/532/8/7/6,ok/82/8/8/7 X sıra 500/4,500/2,404/4,500/1,404/1,500/6,500/3,500/1,500/7,404/0,404/11,500/2,404/0
+v2 fetch: tg 71/71 kanal, video 13, ig 1/16 hesab, video 12, keş 15, ig ünvansız 11, x 40 (isti 13), 4 dəq 0, rss 463, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 66 namizəd (sahib 10, x 40, tg 13, ig 12, rss 463)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -21,9 +20,9 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 444 ms — gələn 66, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/234/8/8/0,ok/384/8/6/3,ok/534/8/5/0,ok/174/8/6/5,ok/24/8/0/0,ok/474/8/6/0,ok/414/8/5/3,ok/204/8/4/3,ok/144/8/2/0,ok/354/8/6/3,ok/324/8/0/0,ok/294/8/4/3,ok/114/8/7/2,ok/594/8/8/8,ok/504/8/7/6,ok/54/8/8/7 X sıra 500/4,500/2,404/4,500/1,404/1,500/6,500/3,500/1,500/7,404/0,404/11,500/2,404/0
-v2 fetch: tg 71/71 kanal, video 13, ig 1/16 hesab, video 12, keş 15, ig ünvansız 11, x 40 (isti 13), 4 dəq 0, rss 464, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 66 namizəd (sahib 10, x 40, tg 13, ig 12, rss 464)
+v2 fetch: IG sıra ok/268/8/8/0,ok/418/8/6/3,ok/568/8/5/0,ok/208/8/6/5,ok/58/8/0/0,ok/508/8/6/0,ok/448/8/5/3,ok/238/8/4/3,ok/178/8/2/0,ok/388/8/6/3,ok/358/8/0/0,ok/328/8/4/3,ok/148/8/7/2,ok/28/8/8/8,ok/538/8/7/6,ok/88/8/8/7 X sıra 500/4,500/2,404/4,500/1,404/1,500/6,500/3,500/1,500/7,404/0,404/11,500/2,404/0
+v2 fetch: tg 71/71 kanal, video 13, ig 1/16 hesab, video 11, keş 15, ig ünvansız 11, x 40 (isti 13), 4 dəq 0, rss 463, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 65 namizəd (sahib 10, x 40, tg 13, ig 11, rss 463)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +35,6 @@ v2 skip: ig-18085891382375609 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 486 ms — gələn 66, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-vesti_az/102119 — təsdiq müddəti bitdi
+v2 secim: 453 ms — gələn 65, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/271/8/8/0,kes/421/8/3/3,ok/1/8/5/0,kes/211/8/5/5,kes/61/8/0/0,kes/511/8/6/0,kes/451/8/4/3,kes/241/8/3/3,kes/181/8/0/0,kes/391/8/3/3,kes/361/8/0/0,kes/331/8/3/3,kes/151/8/4/2,kes/31/8/8/8,kes/541/8/6/6,kes/91/8/8/7, sorğu 1, saat 99/100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
