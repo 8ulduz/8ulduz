@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 710 ms — gələn 84, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
 v2 fetch: IG sıra ok/265/8/8/0,ok/235/8/4/3,ok/446/8/4/0,ok/145/8/5/4,ok/85/8/1/0,ok/325/8/6/0,ok/686/8/4/3,ok/656/8/4/3,ok/626/8/2/0,ok/596/8/6/3,ok/476/8/0/0,ok/295/8/4/3,ok/806/8/7/3,ok/55/8/8/8,ok/776/8/7/6,ok/115/8/8/7 X sıra 500/6,200/1,500/3,500/1,500/4,200/5,500/4,500/1,500/8,200/0,500/10,500/4,500/0
@@ -38,3 +37,4 @@ v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: To
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 19 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 20 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
