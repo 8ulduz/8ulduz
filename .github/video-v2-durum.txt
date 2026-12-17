@@ -1,40 +1,40 @@
+v2 skip: tg-fanat_az/32203 — eyni video
+v2 skip: tg-sia_az/14491 — eyni video
+v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 21:53:12 gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər növbə 21:54:23 gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1183 ms — gələn 91, blok 2, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/698/8/8/0,ok/458/8/5/3,ok/578/8/5/0,ok/246/8/3/2,ok/337/8/1/0,ok/427/8/6/0,ok/276/8/3/3,ok/758/8/5/4,ok/848/8/2/0,ok/608/8/6/3,ok/518/8/0/0,ok/818/8/2/2,ok/216/8/7/3,ok/307/8/8/8,ok/488/8/7/6,ok/668/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,404/2,500/8,500/2,500/11,500/5,500/0
-v2 fetch: tg 70/71 kanal, video 43, ig 0/16 hesab, video 17, keş 16 (limit), ig ünvansız 7, x 61 (isti 13), 4 dəq 1, rss 626, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 91 namizəd (sahib 10, x 61, tg 43, ig 17, rss 626)
+v2 fetch: IG sıra ok/799/8/8/0,ok/558/8/5/3,ok/679/8/5/0,ok/347/8/3/2,ok/438/8/1/0,ok/528/8/6/0,ok/377/8/3/3,ok/859/8/5/4,ok/949/8/2/0,ok/709/8/6/3,ok/618/8/0/0,ok/919/8/2/2,ok/317/8/7/3,ok/408/8/8/8,ok/588/8/7/6,ok/769/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,500/2,500/8,500/2,500/11,500/5,500/0
+v2 fetch: tg 71/71 kanal, video 43, ig 0/16 hesab, video 17, keş 16 (limit), ig ünvansız 7, x 61 (isti 13), 4 dəq 1, rss 634, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 91 namizəd (sahib 10, x 61, tg 43, ig 17, rss 634)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 skip: tg-sia_az/14491 — eyni video
 v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 21:53:12 gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 21:54:23 gün AZ 15 digər 0 təsdiq 25 şəxsi 4, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 18 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 21:53:12 gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər növbə 21:54:23 gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 855 ms — gələn 91, blok 2, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı
+v2 secim: 1270 ms — gələn 91, blok 2, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/699/8/8/0,ok/459/8/5/3,ok/579/8/5/0,ok/247/8/3/2,ok/338/8/1/0,ok/428/8/6/0,ok/277/8/3/3,ok/759/8/5/4,ok/849/8/2/0,ok/609/8/6/3,ok/519/8/0/0,ok/819/8/2/2,ok/217/8/7/3,ok/308/8/8/8,ok/489/8/7/6,ok/669/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,404/2,500/8,500/2,500/11,500/5,500/0
-v2 fetch: tg 70/71 kanal, video 43, ig 0/16 hesab, video 17, keş 16 (limit), ig ünvansız 7, x 61 (isti 13), 4 dəq 1, rss 626, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 91 namizəd (sahib 10, x 61, tg 43, ig 17, rss 626)
+v2 fetch: IG sıra ok/807/8/8/0,ok/566/8/5/3,ok/687/8/5/0,ok/355/8/3/2,ok/446/8/1/0,ok/536/8/6/0,ok/385/8/3/3,ok/867/8/5/4,ok/957/8/2/0,ok/717/8/6/3,ok/626/8/0/0,ok/927/8/2/2,ok/325/8/7/3,ok/416/8/8/8,ok/596/8/7/6,ok/777/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,500/2,500/8,500/2,500/11,500/5,500/0
+v2 fetch: tg 71/71 kanal, video 43, ig 0/16 hesab, video 17, keş 16 (limit), ig ünvansız 7, x 61 (isti 13), 4 dəq 1, rss 633, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 91 namizəd (sahib 10, x 61, tg 43, ig 17, rss 633)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 skip: tg-sia_az/14491 — eyni video
 v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 21:53:12 gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 21:54:23 gün AZ 15 digər 0 təsdiq 25 şəxsi 4, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 18 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 21:53:12 gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər növbə 21:54:23 gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 855 ms — gələn 91, blok 2, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhDwT69pVEB/
-v2 sahib: 2133014683997090022 natamam, nəticə çatdı
-v2 post: 2133014683997090022 — Bizim də qarşımıza belə bir patron çıxsaydı, bəlkə işə deyil, insana olan inancımızı təzələrdik. — facebook, instagram, youtube, telegram
-v2 merhele: 2133014683997090022 — aşkar 144368 s, endirmə 1 s, tərcümə 35 s, montaj 54 s, yükləmə 128 s, cəmi 144591 s
-v2 gecikme: 2133014683997090022 — Bizim də qarşımıza belə bir patron çıxsaydı, bəlkə işə deyil, insana olan inancımızı təzələrdik. — aşkar 144368 s, endirmə 1 s, tərcümə 35 s, montaj 54 s, yükləmə 128 s, cəmi 144591 s, təzə deyil facebook=https://www.facebook.com/reel/1118212724596895 instagram=https://www.instagram.com/reel/DhDwT69pVEB/ youtube=https://youtu.be/_P8bfxOK6aI telegram=https://t.me/sekkizulduz_az/1661
+v2 secim: 779 ms — gələn 91, blok 2, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: ig-18131584141925131 — ABŞ-ın Texas ştatındakı petrokimya zavodunda yanğın baş verib. — mesaj 2968
