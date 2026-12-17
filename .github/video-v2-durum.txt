@@ -1,9 +1,7 @@
-v2 secim: 1070 ms — gələn 91, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/211/8/8/0,ok/512/8/5/3,ok/422/8/4/0,ok/181/8/5/4,ok/91/8/0/0,ok/271/8/6/0,ok/602/8/4/3,ok/542/8/4/3,ok/572/8/2/0,ok/452/8/6/3,ok/392/8/0/0,ok/241/8/4/3,ok/30/8/7/2,ok/60/8/8/8,ok/632/8/7/6,ok/151/8/8/7 X sıra 500/6,200/2,500/3,500/1,500/3,200/7,500/5,200/1,200/7,500/0,500/12,500/4,200/0
-v2 fetch: tg 71/71 kanal, video 20, ig 1/16 hesab, video 19, keş 15, ig ünvansız 10, x 59 (isti 13), 4 dəq 0, rss 556, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 91 namizəd (sahib 10, x 59, tg 20, ig 19, rss 556)
+v2 fetch: IG sıra ok/364/8/8/0,ok/2/8/6/3,ok/575/8/4/0,ok/334/8/5/4,ok/244/8/0/0,ok/424/8/6/0,ok/122/8/4/3,ok/32/8/4/3,ok/62/8/2/0,ok/605/8/6/3,ok/545/8/0/0,ok/394/8/4/3,ok/183/8/7/2,ok/213/8/8/8,ok/152/8/7/6,ok/304/8/8/7 X sıra 500/6,500/2,500/3,500/1,500/3,500/7,404/5,200/1,500/7,404/0,404/12,404/4,404/0
+v2 fetch: tg 71/71 kanal, video 20, ig 1/16 hesab, video 18, keş 15, ig ünvansız 10, x 57 (isti 13), 4 dəq 0, rss 554, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 88 namizəd (sahib 10, x 57, tg 20, ig 18, rss 554)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -17,12 +15,17 @@ v2 skip: tg-fanat_az/32203 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 19 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 20 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1131 ms — gələn 91, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/212/8/8/0,kes/513/8/3/3,kes/423/8/4/0,kes/182/8/4/4,kes/92/8/0/0,kes/272/8/6/0,kes/603/8/3/3,kes/543/8/3/3,kes/573/8/0/0,kes/453/8/3/3,kes/393/8/0/0,kes/242/8/3/3,kes/31/8/4/2,kes/61/8/8/8,ok/0/8/6/6,kes/152/8/8/7, sorğu 1, saat 100/100
+v2 secim: 718 ms — gələn 88, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11355 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11527 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11527 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/215/8/8/0,ok/516/8/5/3,ok/426/8/4/0,ok/185/8/5/4,ok/95/8/0/0,ok/275/8/6/0,ok/606/8/4/3,ok/546/8/4/3,ok/576/8/2/0,ok/456/8/6/3,ok/396/8/0/0,ok/245/8/4/3,ok/35/8/7/2,ok/65/8/8/8,ok/4/8/7/6,ok/155/8/8/7 X sıra 500/6,200/2,500/3,500/1,500/3,200/7,500/5,200/1,200/7,500/0,500/12,500/4,200/0
-v2 fetch: tg 71/71 kanal, video 20, ig 1/16 hesab, video 19, keş 15, ig ünvansız 10, x 59 (isti 13), 4 dəq 0, rss 554, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 91 namizəd (sahib 10, x 59, tg 20, ig 19, rss 554)
+v2 fetch: IG sıra ok/376/8/8/0,ok/14/8/6/3,ok/587/8/4/0,ok/346/8/5/4,ok/256/8/0/0,ok/436/8/6/0,ok/134/8/4/3,ok/44/8/4/3,ok/74/8/2/0,ok/617/8/6/3,ok/557/8/0/0,ok/406/8/4/3,ok/195/8/7/2,ok/225/8/8/8,ok/164/8/7/6,ok/316/8/8/7 X sıra 500/6,500/2,500/3,500/1,500/3,500/7,404/5,500/1,500/7,404/0,404/12,404/4,404/0
+v2 fetch: tg 71/71 kanal, video 20, ig 1/16 hesab, video 18, keş 15, ig ünvansız 10, x 57 (isti 13), 4 dəq 0, rss 553, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 88 namizəd (sahib 10, x 57, tg 20, ig 18, rss 553)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: To
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 19 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 20 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 770 ms — gələn 91, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133641629437509793 — Myka Lockwood rəqibini yerə sərir — mesaj 2977
