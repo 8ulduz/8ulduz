@@ -1,40 +1,40 @@
-v2 secim: 354 ms — gələn 61, blok 3, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10148 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/467/8/8/0,ok/797/8/2/1,ok/166/8/4/0,ok/76/8/4/1,ok/196/8/1/0,ok/16/8/7/3,ok/737/8/4/2,ok/647/8/6/5,ok/257/8/3/1,ok/557/8/6/5,ok/497/8/0/0,ok/437/8/3/1,ok/377/8/5/1,ok/317/8/8/8,ok/136/8/5/4,ok/106/8/8/5 X sıra 500/7,500/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
-v2 fetch: tg 71/71 kanal, video 64, ig 1/16 hesab, video 13, keş 15, ig ünvansız 12, x 27 (isti 13), 4 dəq 1, rss 764, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 61 namizəd (sahib 4, x 27, tg 64, ig 13, rss 764)
+v2 fetch: IG sıra ok/550/8/8/0,ok/10/8/1/1,ok/40/8/4/0,ok/160/8/4/1,ok/280/8/1/0,ok/100/8/7/3,ok/820/8/4/2,ok/730/8/6/5,ok/340/8/3/1,ok/640/8/6/5,ok/580/8/0/0,ok/520/8/3/1,ok/70/8/5/1,ok/400/8/8/8,ok/220/8/5/4,ok/190/8/8/5 X sıra 500/5,500/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
+v2 fetch: tg 71/71 kanal, video 64, ig 1/16 hesab, video 13, keş 15, ig ünvansız 12, x 27 (isti 13), 4 dəq 1, rss 774, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 61 namizəd (sahib 4, x 27, tg 64, ig 13, rss 774)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 284 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 286 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 747 dəq əvvəl
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 4 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
+v2 skip: ig-18153894886563118 — eyni hadisə 748 dəq əvvəl
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 4 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 344 ms — gələn 61, blok 3, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16738 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Qarabağ Media xeta, Cenub.az format, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/19, YouTube 50/57 (57), YT API format, Facebook icaze (25), icazə 0, limit 0, xəta 8, təzə sayt/yt/fb 7/0/0, gencexeber.az xeta, lent_503 3, kanal_404 3, lent_404 1, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 16738 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,l503,ok,k404,ok,ok,ok,ok,ok,ok,ok,l503,ok,ok,ok,ok,ok,ok,ok,l503,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 secim: 406 ms — gələn 61, blok 3, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10509 ms, yeni video yoxdur
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16751 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Qarabağ Media xeta, Femida.az vaxt, Cenub.az format, Aia.az format, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 1/3, artım 0, sıra 25
+v2 fetch: yerli sayt 18/19, YouTube 51/57 (57), YT API ok #25, Facebook icaze (25), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 6/0/0, gencexeber.az xeta, lent_503 2, kanal_404 3, lent_404 1, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16829 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,l503,ok,k404,ok,ok,ok,ok,ok,ok,ok,l503,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 montaj: baxis yoxlama sahe_kesisme cəhd 1
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/479/8/8/0,ok/809/8/2/1,ok/178/8/4/0,ok/88/8/4/1,ok/208/8/1/0,ok/28/8/7/3,ok/749/8/4/2,ok/659/8/6/5,ok/269/8/3/1,ok/569/8/6/5,ok/509/8/0/0,ok/449/8/3/1,ok/389/8/5/1,ok/329/8/8/8,ok/148/8/5/4,ok/118/8/8/5 X sıra 500/7,500/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
-v2 fetch: tg 71/71 kanal, video 64, ig 1/16 hesab, video 13, keş 15, ig ünvansız 12, x 27 (isti 13), 4 dəq 1, rss 763, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 61 namizəd (sahib 4, x 27, tg 64, ig 13, rss 763)
+v2 fetch: IG sıra ok/565/8/8/0,ok/25/8/1/1,ok/55/8/4/0,ok/175/8/4/1,ok/295/8/1/0,ok/115/8/7/3,ok/835/8/4/2,ok/745/8/6/5,ok/355/8/3/1,ok/655/8/6/5,ok/595/8/0/0,ok/535/8/3/1,ok/85/8/5/1,ok/415/8/8/8,ok/235/8/5/4,ok/205/8/8/5 X sıra 500/5,500/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
+v2 fetch: tg 71/71 kanal, video 64, ig 1/16 hesab, video 13, keş 15, ig ünvansız 12, x 27 (isti 13), 4 dəq 0, rss 774, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 61 namizəd (sahib 4, x 27, tg 64, ig 13, rss 774)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 285 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 286 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 747 dəq əvvəl
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 4 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
+v2 skip: ig-18153894886563118 — eyni hadisə 748 dəq əvvəl
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 4 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1706 ms — gələn 61, blok 3, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 23, emalda 0
