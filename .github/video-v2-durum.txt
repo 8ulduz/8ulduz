@@ -1,13 +1,8 @@
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: yoxlanılır – Ögey ana
-v2 kino: fayl ünvanı alınmadı
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: yoxlanılır – Qəm pəncərəsi
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12581 ms, yeni video var
+v2 fetch: IG sıra kes/481/8/8/0,kes/181/8/3/3,kes/90/8/1/0,kes/60/8/3/3,kes/30/8/2/0,kes/271/8/6/1,kes/361/8/2/2,kes/120/8/5/5,kes/451/8/2/0,kes/421/8/1/1,ok/0/8/0/0,kes/631/8/1/1,kes/601/8/4/1,kes/721/8/8/8,kes/571/8/1/1,kes/541/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/346/8/8/0,ok/46/8/3/3,ok/76/8/4/0,ok/256/8/4/3,ok/706/8/2/0,ok/136/8/6/1,ok/226/8/4/2,ok/766/8/6/5,ok/316/8/2/0,ok/286/8/1/1,ok/616/8/1/0,ok/496/8/2/1,ok/466/8/5/1,ok/586/8/8/8,ok/436/8/1/1,ok/406/8/8/7 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 27, ig 0/16 hesab, video 15, keş 16, ig ünvansız 16, x 23 (isti 13), 4 dəq 0, rss 991, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 49 namizəd (sahib 4, x 23, tg 27, ig 15, rss 991)
+v2 fetch: IG sıra ok/484/8/8/0,ok/184/8/3/3,ok/94/8/4/0,ok/64/8/4/3,ok/34/8/2/0,ok/274/8/6/1,ok/364/8/4/2,ok/124/8/6/5,ok/454/8/2/0,ok/424/8/1/1,ok/4/8/1/0,ok/634/8/2/1,ok/604/8/5/1,ok/724/8/8/8,ok/574/8/1/1,ok/544/8/8/7 X sıra 200/1,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 15, keş 15, ig ünvansız 17, x 23 (isti 13), 4 dəq 1, rss 1009, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 49 namizəd (sahib 4, x 23, tg 27, ig 15, rss 1009)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
@@ -18,23 +13,28 @@ v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: R
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 376 ms — gələn 49, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 41/66, fasilə 4, müddət 17017 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 9/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29998 ms, müddət 17017 ms, sayt fasilə 1, YT fasilə 0
+v2 secim: 277 ms — gələn 49, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama sahe_kesisme cəhd 1
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 11459 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/496/8/8/0,ok/196/8/3/3,ok/106/8/4/0,ok/76/8/4/3,ok/46/8/2/0,ok/286/8/6/1,ok/376/8/4/2,ok/136/8/6/5,ok/466/8/2/0,ok/436/8/1/1,ok/16/8/1/0,ok/646/8/2/1,ok/616/8/5/1,ok/736/8/8/8,ok/586/8/1/1,ok/556/8/8/7 X sıra 200/1,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 15, keş 15, ig ünvansız 17, x 23 (isti 13), 4 dəq 1, rss 1009, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 49 namizəd (sahib 4, x 23, tg 27, ig 15, rss 1009)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
+v2 skip: ig-18028593368952139 — eyni video
+v2 skip: tg-aztv_resmi/50474 — eyni video
+v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
+v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 256 ms — gələn 49, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 4
+v2 fetch: əlavə lent 40/66, fasilə 4, müddət 16727 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, AzVision.az vaxt, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, 
+v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 8/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16727 ms, sayt fasilə 1, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/358/8/8/0,ok/58/8/3/3,ok/88/8/4/0,ok/268/8/4/3,ok/718/8/2/0,ok/148/8/6/1,ok/238/8/4/2,ok/778/8/6/5,ok/328/8/2/0,ok/298/8/1/1,ok/628/8/1/0,ok/508/8/2/1,ok/478/8/5/1,ok/598/8/8/8,ok/448/8/1/1,ok/418/8/8/7 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/2,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 27, ig 0/16 hesab, video 15, keş 16, ig ünvansız 16, x 23 (isti 13), 4 dəq 0, rss 991, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 49 namizəd (sahib 4, x 23, tg 27, ig 15, rss 991)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
-v2 skip: ig-18028593368952139 — eyni video
-v2 skip: tg-aztv_resmi/50474 — eyni video
-v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
-v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
