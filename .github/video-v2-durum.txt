@@ -1,12 +1,34 @@
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10054 ms, yeni video yoxdur
-v2 fetch: əlavə lent 61/65, fasilə 5, müddət 11227 ms, Ağdaş RİH xeta, Qarabağ Media xeta, İki Sahil vaxt, Femida.az vaxt
+v2 fetch: IG sıra ok/137/8/8/1,ok/497/8/4/2,ok/107/8/6/3,ok/47/8/1/0,ok/467/8/2/0,ok/437/8/7/4,ok/407/8/4/2,ok/377/8/6/5,ok/317/8/1/1,ok/287/8/7/6,ok/257/8/0/0,ok/227/8/3/1,ok/197/8/5/1,ok/77/8/8/8,ok/17/8/6/6,ok/557/8/8/5 X sıra 500/11,404/19,500/0,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/8,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 0, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 0, rss 108, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 47 namizəd (sahib 6, x 41, tg 0, ig 0, rss 108)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133361793766756626 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 594 ms — gələn 47, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/149/8/8/1,ok/510/8/4/2,ok/119/8/6/3,ok/59/8/1/0,ok/480/8/2/0,ok/450/8/7/4,ok/420/8/4/2,ok/390/8/6/5,ok/329/8/1/1,ok/299/8/7/6,ok/269/8/0/0,ok/239/8/3/1,ok/209/8/5/1,ok/89/8/8/8,ok/29/8/6/6,ok/570/8/8/5 X sıra 500/11,404/19,500/0,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/8,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 0, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 0, rss 107, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 47 namizəd (sahib 6, x 41, tg 0, ig 0, rss 107)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133361793766756626 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 636 ms — gələn 47, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10034 ms, yeni video yoxdur
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11391 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
 v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11227 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: yerli dövrə 30001 ms, müddət 11638 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/581/8/8/1,ok/341/8/4/2,ok/521/8/6/3,ok/461/8/1/0,ok/311/8/2/0,ok/281/8/7/4,ok/251/8/4/2,ok/221/8/6/5,ok/160/8/1/1,ok/130/8/7/6,ok/100/8/0/0,ok/70/8/3/1,ok/40/8/5/1,ok/491/8/8/8,ok/431/8/6/6,ok/401/8/8/5 X sıra 404/11,500/19,500/0,500/0,200/0,500/0,500/0,200/0,200/0,500/0,500/8,200/0,500/0
-v2 fetch: tg 71/71 kanal, video 0, ig 0/16 hesab, video 0, keş 16, ig ünvansız 2, x 41 (isti 13), 4 dəq 1, rss 107, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: IG sıra ok/161/8/8/1,ok/521/8/4/2,ok/131/8/6/3,ok/71/8/1/0,ok/491/8/2/0,ok/461/8/7/4,ok/431/8/4/2,ok/401/8/6/5,ok/341/8/1/1,ok/311/8/7/6,ok/281/8/0/0,ok/251/8/3/1,ok/221/8/5/1,ok/101/8/8/8,ok/41/8/6/6,ok/581/8/8/5 X sıra 500/11,404/19,500/0,404/0,500/0,404/0,500/0,404/0,500/0,500/0,500/8,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 0, ig 0/16 hesab, video 0, keş 16, ig ünvansız 2, x 41 (isti 13), 4 dəq 0, rss 107, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 47 namizəd (sahib 6, x 41, tg 0, ig 0, rss 107)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -14,27 +36,5 @@ v2 skip: 2133361793766756626 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 699 ms — gələn 47, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133287573447430587 — təsdiq müddəti bitdi
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/591/8/8/1,ok/351/8/4/2,ok/531/8/6/3,ok/471/8/1/0,ok/321/8/2/0,ok/291/8/7/4,ok/261/8/4/2,ok/231/8/6/5,ok/170/8/1/1,ok/140/8/7/6,ok/110/8/0/0,ok/80/8/3/1,ok/50/8/5/1,ok/501/8/8/8,ok/441/8/6/6,ok/411/8/8/5 X sıra 404/11,500/19,500/0,500/0,200/0,500/0,500/0,200/0,500/0,500/0,500/8,200/0,500/0
-v2 fetch: tg 71/71 kanal, video 0, ig 0/16 hesab, video 0, keş 16, ig ünvansız 2, x 41 (isti 13), 4 dəq 1, rss 107, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 47 namizəd (sahib 6, x 41, tg 0, ig 0, rss 107)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133361793766756626 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 767 ms — gələn 47, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra ok/1/8/8/1,kes/361/8/2/2,kes/541/8/6/3,kes/481/8/0/0,kes/331/8/0/0,kes/301/8/7/4,kes/271/8/2/2,kes/241/8/5/5,kes/181/8/1/1,kes/151/8/6/6,kes/121/8/0/0,kes/91/8/2/1,kes/61/8/2/1,kes/511/8/8/8,kes/451/8/6/6,kes/421/8/8/5, sorğu 1, saat 100/100
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/2/8/8/1,ok/363/8/4/2,ok/543/8/6/3,ok/483/8/1/0,ok/333/8/2/0,ok/303/8/7/4,ok/273/8/4/2,ok/243/8/6/5,ok/182/8/1/1,ok/152/8/7/6,ok/122/8/0/0,ok/92/8/3/1,ok/62/8/5/1,ok/513/8/8/8,ok/453/8/6/6,ok/423/8/8/5 X sıra 404/11,500/19,500/0,500/0,200/0,500/0,500/0,200/0,500/0,500/0,500/8,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 0, ig 1/16 hesab, video 0, keş 15, ig ünvansız 2, x 41 (isti 13), 4 dəq 1, rss 107, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 47 namizəd (sahib 6, x 41, tg 0, ig 0, rss 107)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133361793766756626 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 secim: 590 ms — gələn 47, blok 1, köhnə 0, təkrar 2, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 14, emalda 0
