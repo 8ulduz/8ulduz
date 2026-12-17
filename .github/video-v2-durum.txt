@@ -1,15 +1,12 @@
-v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
-v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 9 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 4/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 599 ms — gələn 82, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 59 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
-v2 kino: növbəti cəhd gözlənilir null
+v2 secim: 628 ms — gələn 80, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 57 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
 v2 fetch: sahib növbəsi 65
-v2 fetch: IG sıra ok/260/8/8/0,ok/650/8/3/0,ok/80/8/6/0,ok/320/8/3/2,ok/200/8/2/0,ok/350/8/6/0,ok/410/8/3/3,ok/170/8/5/4,ok/590/8/1/0,ok/380/8/7/5,ok/230/8/1/0,ok/560/8/1/1,ok/140/8/7/4,ok/50/8/8/8,ok/20/8/7/5,ok/500/8/8/7 X sıra 500/3,500/0,500/5,500/0,500/3,404/4,500/2,500/4,500/6,500/3,500/11,500/2,500/4
-v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 15, keş 15, ig ünvansız 15, x 52 (isti 13), 4 dəq 0, rss 788, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 82 namizəd (sahib 8, x 52, tg 27, ig 15, rss 788)
+v2 fetch: IG sıra ok/352/8/8/0,ok/82/8/4/1,ok/172/8/6/0,ok/413/8/3/2,ok/292/8/2/0,ok/443/8/6/0,ok/503/8/3/3,ok/262/8/5/4,ok/52/8/1/0,ok/473/8/7/5,ok/322/8/1/0,ok/653/8/1/1,ok/232/8/7/4,ok/142/8/8/8,ok/112/8/7/5,ok/593/8/8/7 X sıra 500/3,500/0,500/5,500/0,500/3,404/4,500/2,500/4,500/6,500/3,500/11,500/2,500/4
+v2 fetch: tg 71/71 kanal, video 26, ig 0/16 hesab, video 16, keş 16, ig ünvansız 15, x 51 (isti 13), 4 dəq 0, rss 794, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 80 namizəd (sahib 8, x 51, tg 26, ig 16, rss 794)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -18,15 +15,15 @@ v2 skip: tg-modern_azz/96691 — eyni video
 v2 skip: 2133551941737161174 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 4/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 595 ms — gələn 82, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 59 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 secim: 640 ms — gələn 80, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 57 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
 v2 fetch: sahib növbəsi 65
-v2 fetch: IG sıra ok/266/8/8/0,ok/656/8/3/0,ok/86/8/6/0,ok/326/8/3/2,ok/206/8/2/0,ok/356/8/6/0,ok/416/8/3/3,ok/176/8/5/4,ok/596/8/1/0,ok/386/8/7/5,ok/236/8/1/0,ok/566/8/1/1,ok/146/8/7/4,ok/56/8/8/8,ok/26/8/7/5,ok/506/8/8/7 X sıra 500/3,500/0,500/5,500/0,500/3,404/4,500/2,500/4,500/6,500/3,500/11,500/2,500/4
-v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 15, keş 15, ig ünvansız 15, x 52 (isti 13), 4 dəq 0, rss 789, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 82 namizəd (sahib 8, x 52, tg 27, ig 15, rss 789)
+v2 fetch: IG sıra ok/356/8/8/0,ok/86/8/4/1,ok/176/8/6/0,ok/416/8/3/2,ok/296/8/2/0,ok/446/8/6/0,ok/506/8/3/3,ok/266/8/5/4,ok/56/8/1/0,ok/476/8/7/5,ok/326/8/1/0,ok/656/8/1/1,ok/236/8/7/4,ok/146/8/8/8,ok/116/8/7/5,ok/596/8/8/7 X sıra 500/3,500/0,500/5,500/0,500/3,404/4,500/2,500/4,500/6,500/3,500/11,500/2,500/4
+v2 fetch: tg 71/71 kanal, video 26, ig 0/16 hesab, video 16, keş 16, ig ünvansız 15, x 51 (isti 13), 4 dəq 0, rss 794, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 80 namizəd (sahib 8, x 51, tg 26, ig 16, rss 794)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +32,9 @@ v2 skip: tg-modern_azz/96691 — eyni video
 v2 skip: 2133551941737161174 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 4/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 656 ms — gələn 80, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 57 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 post: tiktok — son 24 saatda qutuda 3, dərc edilib 21, emalda 0
