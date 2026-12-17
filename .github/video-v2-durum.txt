@@ -1,11 +1,3 @@
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/292/8/8/0,ok/832/8/6/3,ok/22/8/0/0,ok/652/8/5/4,ok/442/8/2/0,ok/112/8/6/0,ok/232/8/4/4,ok/82/8/6/6,ok/262/8/1/0,ok/592/8/3/2,ok/562/8/1/0,ok/472/8/3/2,ok/202/8/6/2,ok/532/8/8/8,ok/412/8/2/2,ok/172/8/8/7 X sıra 500/2,500/0,500/2,500/1,500/0,500/2,500/0,200/0,500/6,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 62, ig 1/16 hesab, video 24, keş 15, ig ünvansız 12, x 33 (isti 13), 4 dəq 1, rss 938, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 76 namizəd (sahib 4, x 33, tg 62, ig 24, rss 938)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-bakutvxeber/138447 — eyni video
-v2 skip: ig-18048876470684918 — eyni hadisə 44 dəq əvvəl
 v2 skip: tg-telegrafmedia/42343 — eyni video
 v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
@@ -38,3 +30,11 @@ v2 fetch: əlavə lent 41/56, fasilə 4, müddət 15521 ms, natamam, Konkret.az 
 v2 kino: növbəti cəhd gözlənilir null
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,-
+v2 fetch: tg 0/71 kanal, video 0, ig 0/16 hesab, video 0, keş 0, x 22 (isti 13), 4 dəq 0, rss 840, sayt videosu 0, səhifə 0, fb 0, Reportaj — video 0, uyğun 0
+v2 fetch: 26 namizəd (sahib 4, x 22, tg 0, ig 0, rss 840)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 12 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 0 namizəd
