@@ -1,18 +1,3 @@
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11361 ms, yeni video yoxdur
-v2 post: facebook — https://www.facebook.com/reel/3042509129435056
-v2 post: tg-sia_az/14491 — heç bir şəbəkəyə getmədi
-v2 fetch: sahib növbəsi 66
-v2 fetch: IG sıra ok/219/8/8/0,ok/491/8/4/2,ok/250/8/5/0,ok/461/8/3/2,ok/641/8/1/0,ok/99/8/6/0,ok/38/8/3/3,ok/280/8/5/4,ok/340/8/2/0,ok/68/8/6/3,ok/671/8/0/0,ok/310/8/2/2,ok/431/8/7/3,ok/129/8/8/8,ok/401/8/7/6,ok/159/8/8/7 X sıra 500/8,500/1,500/5,500/0,500/3,500/5,500/3,200/5,500/6,500/2,500/12,404/4,500/2
-v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 18, keş 16, ig ünvansız 8, x 60 (isti 13), 4 dəq 1, rss 669, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 90 namizəd (sahib 9, x 60, tg 41, ig 18, rss 669)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-sia_az/14491 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 0 təsdiq 24 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 17 şəxsi 2
 v2 az: 0 namizəd
@@ -38,3 +23,18 @@ v2 sahib: 2132751115133296693 natamam, nəticə çatdı
 v2 post: 2132751115133296693 — Salam Əməliyyatınız Nə İdi ❓ Çölə Çıxın — facebook, instagram, telegram
 v2 merhele: 2132751115133296693 — aşkar 205245 s, endirmə 0 s, tərcümə 1 s, montaj 280 s, yükləmə 69 s, cəmi 205600 s
 v2 gecikme: 2132751115133296693 — Salam Əməliyyatınız Nə İdi ❓ Çölə Çıxın — aşkar 205245 s, endirmə 0 s, tərcümə 1 s, montaj 280 s, yükləmə 69 s, cəmi 205600 s, təzə deyil facebook=https://www.facebook.com/reel/3042509129435056 instagram=https://www.instagram.com/reel/DhDs0uCISB_/ telegram=https://t.me/sekkizulduz_az/1659
+v2 fetch: sahib növbəsi 66
+v2 fetch: IG sıra ok/236/8/8/0,ok/508/8/4/2,ok/267/8/5/0,ok/478/8/3/2,ok/658/8/1/0,ok/116/8/6/0,ok/55/8/3/3,ok/297/8/5/4,ok/357/8/2/0,ok/85/8/6/3,ok/688/8/0/0,ok/327/8/2/2,ok/448/8/7/3,ok/146/8/8/8,ok/418/8/7/6,ok/176/8/8/7 X sıra 500/8,500/1,500/5,500/0,500/3,500/5,500/3,500/5,500/6,500/2,500/12,404/4,500/2
+v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 18, keş 16, ig ünvansız 8, x 59 (isti 13), 4 dəq 1, rss 667, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 89 namizəd (sahib 9, x 59, tg 41, ig 18, rss 667)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-sia_az/14491 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 0 təsdiq 24 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 24 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 17 şəxsi 2
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 755 ms — gələn 89, blok 1, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2133609417652277401 — Cimmi Bullard Hull Siti-nin Mançester Siti ilə oyununda qol vurduqdan sonra komanda yoldaşlarına taktiki göstəriş verir. — mesaj 2959
