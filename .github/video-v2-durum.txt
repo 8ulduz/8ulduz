@@ -1,33 +1,3 @@
-v2 secim: 693 ms — gələn 85, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/629/8/8/0,ok/1233/8/3/0,ok/539/8/5/0,ok/720/8/3/2,ok/1112/8/2/0,ok/750/8/6/0,ok/961/8/3/3,ok/1323/8/6/5,ok/810/8/1/0,ok/780/8/8/6,ok/599/8/1/0,ok/1052/8/1/1,ok/1353/8/7/3,ok/1293/8/8/8,ok/1263/8/5/4,ok/991/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,500/6,500/0,500/3,200/6,500/2,500/13,500/2,404/6
-v2 fetch: tg 71/71 kanal, video 35, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 2, rss 894, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
-v2 fetch: 86 namizəd (sahib 4, x 56, tg 35, ig 15, rss 894)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-modern_azz/96691 — eyni video
-v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
-v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
-v2 skip: tg-bakutvxeber/138447 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 12 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 655 ms — gələn 86, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/633/8/8/0,ok/1236/8/3/0,ok/543/8/5/0,ok/723/8/3/2,ok/1116/8/2/0,ok/754/8/6/0,ok/965/8/3/3,ok/1326/8/6/5,ok/814/8/1/0,ok/784/8/8/6,ok/603/8/1/0,ok/1056/8/1/1,ok/1356/8/7/3,ok/1296/8/8/8,ok/1266/8/5/4,ok/995/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,500/6,500/0,500/3,200/6,500/2,500/13,500/2,404/6
-v2 fetch: tg 71/71 kanal, video 35, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 2, rss 894, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
-v2 fetch: 86 namizəd (sahib 4, x 56, tg 35, ig 15, rss 894)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-modern_azz/96691 — eyni video
-v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
-v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
-v2 skip: tg-bakutvxeber/138447 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 12 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 656 ms — gələn 86, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
@@ -38,3 +8,33 @@ v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,o
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12622 ms, yeni video var
 v2 tesdiq: 2133566636959654363 — Coop Dallasın qələbəsində karyerasında ikinci dəfə 35+ xal, 10+ ötürmə və 5+ ribaund qeydə alıb — mesaj 2920
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/645/8/8/0,ok/1248/8/3/0,ok/555/8/5/0,ok/735/8/3/2,ok/1128/8/2/0,ok/766/8/6/0,ok/977/8/3/3,ok/1338/8/6/5,ok/826/8/1/0,ok/796/8/8/6,ok/615/8/1/0,ok/1068/8/1/1,ok/1368/8/7/3,ok/1308/8/8/8,ok/1278/8/5/4,ok/1007/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,500/6,500/0,500/3,200/6,500/2,500/13,500/2,404/6
+v2 fetch: tg 71/71 kanal, video 35, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 1, rss 894, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
+v2 fetch: 86 namizəd (sahib 4, x 56, tg 35, ig 15, rss 894)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-modern_azz/96691 — eyni video
+v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
+v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
+v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
+v2 skip: tg-bakutvxeber/138447 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 12 şəxsi 2
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 608 ms — gələn 86, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/653/8/8/0,ok/1257/8/3/0,ok/563/8/5/0,ok/744/8/3/2,ok/1136/8/2/0,ok/774/8/6/0,ok/985/8/3/3,ok/1347/8/6/5,ok/834/8/1/0,ok/804/8/8/6,ok/623/8/1/0,ok/1076/8/1/1,ok/1377/8/7/3,ok/1317/8/8/8,ok/1287/8/5/4,ok/1015/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,500/6,500/0,500/3,200/6,500/2,500/13,500/2,404/6
+v2 fetch: tg 71/71 kanal, video 35, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 1, rss 895, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
+v2 fetch: 86 namizəd (sahib 4, x 56, tg 35, ig 15, rss 895)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-modern_azz/96691 — eyni video
+v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
+v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
+v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
+v2 skip: tg-bakutvxeber/138447 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 12 şəxsi 2
+v2 az: 0 namizəd
