@@ -1,4 +1,3 @@
-v2 az: 1 namizəd (keçdi 1): tg-apa_az/132303 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1045 ms — gələn 92, blok 2, köhnə 0, təkrar 5, sahib 0, təcili 1, az 0, dünya 65, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11713 ms, yeni video var
@@ -38,3 +37,4 @@ v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 12 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 1 namizəd (keçdi 1): tg-apa_az/132303 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
