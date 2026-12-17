@@ -1,10 +1,14 @@
+v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
+v2 skip: tg-bakutvxeber/138447 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 12 şəxsi 2
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1429 ms — gələn 84, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
+v2 secim: 666 ms — gələn 84, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 14225 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/827/8/8/0,ok/1430/8/3/0,ok/737/8/5/0,ok/918/8/3/2,ok/1310/8/2/0,ok/948/8/6/0,ok/1159/8/3/3,ok/1520/8/6/5,ok/1008/8/1/0,ok/978/8/8/6,ok/797/8/1/0,ok/1250/8/1/1,ok/1550/8/7/3,ok/1490/8/8/8,ok/1460/8/5/4,ok/1189/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,200/5,500/0,500/3,200/6,200/3,500/13,500/2,200/5
-v2 fetch: tg 71/71 kanal, video 34, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 0, rss 883, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 5, uyğun 0
-v2 fetch: 84 namizəd (sahib 4, x 56, tg 34, ig 14, rss 883)
+v2 fetch: IG sıra ok/856/8/8/0,ok/1460/8/3/0,ok/766/8/5/0,ok/947/8/3/2,ok/1339/8/2/0,ok/977/8/6/0,ok/1188/8/3/3,ok/1550/8/6/5,ok/1037/8/1/0,ok/1007/8/8/6,ok/826/8/1/0,ok/1279/8/1/1,ok/1580/8/7/3,ok/1520/8/8/8,ok/1490/8/5/4,ok/1218/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,200/5,500/0,500/3,200/6,500/3,500/13,500/2,200/5
+v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 0, rss 882, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 5, uyğun 0
+v2 fetch: 84 namizəd (sahib 4, x 56, tg 33, ig 14, rss 882)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -16,17 +20,11 @@ v2 skip: tg-bakutvxeber/138447 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 12 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 688 ms — gələn 84, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis endirme tekrar cəhd 1
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda qutuda 3, dərc edilib 19, emalda 2
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 3, dərc edilib 19, emalda 2
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 3, dərc edilib 19, emalda 2
-v2 post: tiktok — son 24 saatda qutuda 3, dərc edilib 19, emalda 2
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 3, dərc edilib 19, emalda 2
+v2 secim: 857 ms — gələn 84, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/839/8/8/0,ok/1442/8/3/0,ok/749/8/5/0,ok/929/8/3/2,ok/1322/8/2/0,ok/960/8/6/0,ok/1171/8/3/3,ok/1532/8/6/5,ok/1020/8/1/0,ok/990/8/8/6,ok/809/8/1/0,ok/1262/8/1/1,ok/1562/8/7/3,ok/1502/8/8/8,ok/1472/8/5/4,ok/1201/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,200/5,500/0,500/3,200/6,200/3,500/13,500/2,200/5
-v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 0, rss 883, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 5, uyğun 0
-v2 fetch: 84 namizəd (sahib 4, x 56, tg 33, ig 14, rss 883)
+v2 fetch: IG sıra ok/858/8/8/0,ok/1462/8/3/0,ok/768/8/5/0,ok/949/8/3/2,ok/1341/8/2/0,ok/979/8/6/0,ok/1190/8/3/3,ok/1552/8/6/5,ok/1039/8/1/0,ok/1009/8/8/6,ok/828/8/1/0,ok/1281/8/1/1,ok/1582/8/7/3,ok/1522/8/8/8,ok/1492/8/5/4,ok/1220/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,200/5,500/0,500/3,200/6,500/3,500/13,500/2,200/5
+v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 56 (isti 13), 4 dəq 0, rss 885, sayt videosu 0, səhifə 1, fb 0, Reportaj 200 video 5, uyğun 0
+v2 fetch: 84 namizəd (sahib 4, x 56, tg 33, ig 14, rss 885)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: tg-bakutvxeber/138447 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 12 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1666 ms — gələn 84, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
