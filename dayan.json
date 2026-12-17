@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1797450210,
+ "yenilendi": 1797521274,
  "qv": 2,
  "bloklar": [
   {
@@ -29,13 +29,59 @@
     "https://www.youtube.com/shorts/tA0In2FVcXs"
    ],
    "t": 1797450210
+  },
+  {
+   "acar": "iz:instagram:18029032271712068:18115346639621866",
+   "tip": "iz",
+   "bitir": 1797607503,
+   "iz": {
+    "ad": [
+     "yeni",
+     "abşer",
+     "kürdə",
+     "qəbəl",
+     "oğuz",
+     "ismay",
+     "şabra",
+     "göyça",
+     "beylə",
+     "imişl",
+     "sabir",
+     "hacıq",
+     "neftç",
+     "lənkə",
+     "astar"
+    ],
+    "b": [
+     "yeni"
+    ],
+    "z": [
+     [
+      "qəbəl",
+      "oğuz",
+      "ismay",
+      "şabra",
+      "göyça",
+      "beylə",
+      "imişl",
+      "kürdə",
+      "sabir",
+      "hacıq",
+      "neftç",
+      "lənkə",
+      "astar"
+     ]
+    ]
+   },
+   "sebeb": "instagram: eyni hadisə 1393 dəqiqə arayla (ortaq adlar: abşer, kürdə); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.instagram.com/reel/DhBAHR-qemX/",
+    "https://www.instagram.com/p/DhDfpoZpAB4/"
+   ],
+   "t": 1797521274
   }
  ],
  "gorulen": {
-  "iz:facebook:1442559037633571:2103498783684930": 1797246600,
-  "tezlik:facebook:4671949876465963": 1797248328,
-  "tezlik:youtube:2DmKbZ9yodk": 1797248916,
-  "tezlik:facebook:1656415129095903": 1797249789,
   "tezlik:facebook:3749951205170811": 1797264067,
   "tezlik:youtube:Kr_3MaEbgY0": 1797264067,
   "tezlik:facebook:1497579462342536": 1797264957,
@@ -90,6 +136,7 @@
   "tezlik:facebook:1818786642754928": 1797445248,
   "tezlik:instagram:18050094461831289": 1797446131,
   "tezlik:facebook:1169051066055333": 1797447669,
-  "iz:youtube:_cQm5Zxld3E:tA0In2FVcXs": 1797450210
+  "iz:youtube:_cQm5Zxld3E:tA0In2FVcXs": 1797450210,
+  "iz:instagram:18029032271712068:18115346639621866": 1797521274
  }
 }
