@@ -1,14 +1,3 @@
-v2 secim: 1855 ms — gələn 80, blok 1, köhnə 1, təkrar 4, sahib 1, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 18 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
-v2 fetch: sahib növbəsi 66
-v2 fetch: IG sıra ok/508/8/8/0,ok/88/8/5/2,ok/718/8/5/0,ok/118/8/3/2,ok/328/8/1/0,ok/298/8/6/0,ok/688/8/3/3,ok/268/8/5/4,ok/628/8/2/0,ok/58/8/7/5,ok/418/8/1/0,ok/178/8/2/2,ok/448/8/7/4,ok/478/8/8/8,ok/238/8/7/5,ok/148/8/8/7 X sıra 404/3,500/1,404/6,500/0,404/4,404/5,500/2,500/4,404/5,404/3,404/10,500/3,404/3
-v2 fetch: tg 71/71 kanal, video 35, ig 0/16 hesab, video 20, keş 16, ig ünvansız 14, x 50 (isti 13), 4 dəq 1, rss 733, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 3, uyğun 0
-v2 fetch: 80 namizəd (sahib 9, x 50, tg 35, ig 20, rss 733)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-fanat_az/32200 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-modern_azz/96691 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 3/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
 v2 az: 1 namizəd (başqa 1): tg-fanat_az/32200 192dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -38,3 +27,14 @@ v2 sahib: 1 növbədə, təzə 1: 2132751115133296693
 v2 secim: 699 ms — gələn 80, blok 1, köhnə 1, təkrar 4, sahib 1, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
 v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 18 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
 v2 fetch: sahib növbəsi 66
+v2 fetch: IG sıra ok/532/8/8/0,ok/112/8/5/2,ok/742/8/5/0,ok/142/8/3/2,ok/352/8/1/0,ok/322/8/6/0,ok/22/8/3/3,ok/292/8/5/4,ok/652/8/2/0,ok/82/8/7/5,ok/442/8/1/0,ok/202/8/2/2,ok/472/8/7/4,ok/502/8/8/8,ok/262/8/7/5,ok/172/8/8/7 X sıra 404/3,500/1,500/6,500/0,404/4,404/5,500/2,500/4,404/5,404/3,500/10,500/3,404/3
+v2 fetch: tg 71/71 kanal, video 35, ig 1/16 hesab, video 20, keş 15, ig ünvansız 14, x 50 (isti 13), 4 dəq 1, rss 733, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 3, uyğun 0
+v2 fetch: 80 namizəd (sahib 9, x 50, tg 35, ig 20, rss 733)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-fanat_az/32200 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-modern_azz/96691 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 3/5 gün AZ 18 digər 0 təsdiq 22 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32200 193dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
