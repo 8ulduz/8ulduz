@@ -1,8 +1,3 @@
-v2 fetch: IG sıra ok/1420/8/8/0,ok/2024/8/3/0,ok/1330/8/5/0,ok/1511/8/3/2,ok/1903/8/2/0,ok/1542/8/6/0,ok/1752/8/3/3,ok/99/8/6/5,ok/1602/8/1/0,ok/1572/8/8/6,ok/1390/8/1/0,ok/1843/8/1/1,ok/129/8/7/4,ok/69/8/8/8,ok/39/8/6/5,ok/1782/8/8/7 X sıra 500/3,500/0,500/6,500/0,500/3,500/5,404/0,500/4,500/6,500/3,500/13,500/2,xəta/5
-v2 fetch: tg 71/71 kanal, video 29, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 14, x 54 (isti 13), 4 dəq 0, rss 875, sayt videosu 0, səhifə 0, fb 0, Reportaj xəta video 5, uyğun 0
-v2 fetch: 83 namizəd (sahib 5, x 54, tg 29, ig 15, rss 875)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-modern_azz/96691 — eyni video
@@ -38,3 +33,8 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 708 ms — gələn 83, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: facebook — https://www.facebook.com/reel/3006677336378348
+v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 19, emalda 0
+v2 sahib: 2133260881769435221 natamam, nəticə çatdı
+v2 post: 2133260881769435221 — Kiçik bir uşağın kağız üzərindəki təsadüfi qaralamaları yaradıcı çertyojlara çevirməsi. — instagram, facebook
+v2 merhele: 2133260881769435221 — aşkar 76593 s, endirmə 1 s, tərcümə 10 s, montaj 76 s, yükləmə 78 s, cəmi 76762 s
+v2 gecikme: 2133260881769435221 — Kiçik bir uşağın kağız üzərindəki təsadüfi qaralamaları yaradıcı çertyojlara çevirməsi. — aşkar 76593 s, endirmə 1 s, tərcümə 10 s, montaj 76 s, yükləmə 78 s, cəmi 76762 s, təzə deyil instagram=https://www.instagram.com/reel/DhDe4bPt8SV/ facebook=https://www.facebook.com/reel/3006677336378348
