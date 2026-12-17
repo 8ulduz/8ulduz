@@ -1,4 +1,3 @@
-v2 secim: 739 ms — gələn 82, blok 4, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: IG sıra kes/1746/8/8/0,kes/1505/8/3/3,kes/1626/8/5/0,kes/1294/8/2/2,kes/1385/8/1/0,kes/1475/8/6/0,kes/1324/8/3/3,ok/0/8/4/4,kes/60/8/0/0,kes/1656/8/3/3,kes/1565/8/0/0,kes/30/8/3/3,kes/1264/8/4/3,kes/1355/8/8/8,kes/1535/8/6/6,kes/1716/8/8/7, sorğu 1, saat 68/100
 v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 13612 ms, yeni video yoxdur
 v2 fetch: əlavə lent 53/66, fasilə 4, müddət 19634 ms, Konkret.az format, Günün Səsi format, İnterPress format, Yeni Azərbaycan format, Ağdaş RİH xeta, Qarabağ Media xeta, Aia.az format, Anews.az vaxt, Femida.az vaxt, Cenub.az format, Tia.az format, Marja.az vaxt, Reyting.az vaxt
@@ -38,3 +37,4 @@ v2 skip: tg-fanat_az/32203 — eyni video
 v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
