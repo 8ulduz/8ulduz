@@ -1,4 +1,3 @@
-v2 fetch: tg 70/71 kanal, video 23, ig 1/16 hesab, video 19, keş 15, ig ünvansız 7, x 57 (isti 13), 4 dəq 1, rss 556, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 90 namizəd (sahib 10, x 57, tg 23, ig 19, rss 556)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: To
 v2 skip: tg-fanat_az/32203 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 19 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 20 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 1 namizəd (başqa 1): ig-18045974045845331 237dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
