@@ -1,40 +1,40 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:19:30 gün AZ 2 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:19:51 gün AZ 2 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 505 ms — gələn 50, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/957/8/8/1,ok/477/8/4/3,ok/267/8/6/1,ok/387/8/2/0,ok/26/8/2/0,ok/116/8/7/4,ok/567/8/3/1,ok/597/8/5/4,ok/56/8/3/1,ok/507/8/7/6,ok/297/8/0/0,ok/207/8/4/2,ok/86/8/5/1,ok/837/8/8/8,ok/627/8/6/6,ok/237/8/8/5 X sıra 500/11,500/5,500/0,500/0,500/0,500/0,404/0,500/0,404/0,500/0,404/2,500/0,500/1
-v2 fetch: tg 71/71 kanal, video 47, ig 1/16 hesab, video 6, keş 15, ig ünvansız 4, x 24 (isti 13), 4 dəq 0, rss 479, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 50 namizəd (sahib 6, x 24, tg 47, ig 6, rss 479)
+v2 fetch: IG sıra kes/61/8/8/1,kes/572/8/3/3,kes/31/8/6/1,kes/482/8/0/0,kes/121/8/0/0,kes/211/8/7/4,kes/662/8/1/1,kes/692/8/4/4,kes/151/8/3/1,kes/602/8/6/6,kes/392/8/0/0,kes/302/8/3/2,kes/181/8/2/1,ok/1/8/8/8,kes/722/8/6/6,kes/332/8/8/5, sorğu 1, saat 74/100
+v2 fetch: IG sıra ok/61/8/8/1,ok/572/8/4/3,ok/31/8/6/1,ok/482/8/2/0,ok/121/8/2/0,ok/211/8/7/4,ok/662/8/3/1,ok/692/8/5/4,ok/151/8/3/1,ok/602/8/7/6,ok/392/8/0/0,ok/302/8/4/2,ok/181/8/5/1,ok/1/8/8/8,ok/722/8/6/6,ok/332/8/8/5 X sıra 500/11,500/5,500/0,500/0,500/0,200/0,200/1,500/0,200/0,200/0,200/5,500/0,200/1
+v2 fetch: tg 71/71 kanal, video 47, ig 0/16 hesab, video 6, keş 16, ig ünvansız 4, x 27 (isti 13), 4 dəq 0, rss 479, sayt videosu 0, səhifə 2, fb 0, Reportaj 200 video 1, uyğun 0
+v2 fetch: 53 namizəd (sahib 6, x 27, tg 47, ig 6, rss 479)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 588 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 589 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 669 dəq əvvəl
+v2 skip: ig-18153894886563118 — eyni hadisə 670 dəq əvvəl
 v2 skip: 2133413004226289760 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133412079487083002 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:19:30 gün AZ 2 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:19:51 gün AZ 2 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 525 ms — gələn 50, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1477 ms — gələn 53, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10286 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11294 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 29/31, artım 3, sıra 1,3,4,5,6,7,8,10,11,12,14,17,18,23,25,28,29,31,36,38,39,41,43,47,49,51,52,53,57
+v2 fetch: yerli sayt 19/19, YouTube 23/57 (57), YT API ok #3, Facebook icaze (25), icazə 0, limit 0, xəta 34, təzə sayt/yt/fb 5/0/0, lent_503 31, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 14849 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra l503,ok,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,ok,l503,ok,ok,l503,l503,ok,ok,ok,ok,l503,ok,l503,ok,k404,l503,l503,ok,l503,ok,ok,ok,l503,l503,ok,l503,l503,ok,l503,ok,l503,ok,l503,ok,l503,k404,l503,ok,l503,l503,l503,k404,ok,ok,l503
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/961/8/8/1,ok/481/8/4/3,ok/271/8/6/1,ok/391/8/2/0,ok/30/8/2/0,ok/120/8/7/4,ok/571/8/3/1,ok/601/8/5/4,ok/60/8/3/1,ok/511/8/7/6,ok/301/8/0/0,ok/211/8/4/2,ok/90/8/5/1,ok/841/8/8/8,ok/631/8/6/6,ok/241/8/8/5 X sıra 500/11,500/5,500/0,500/0,500/0,500/0,404/0,500/0,404/0,500/0,404/2,500/0,500/1
-v2 fetch: tg 71/71 kanal, video 47, ig 0/16 hesab, video 6, keş 16, ig ünvansız 4, x 24 (isti 13), 4 dəq 0, rss 479, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 50 namizəd (sahib 6, x 24, tg 47, ig 6, rss 479)
+v2 fetch: IG sıra ok/72/8/8/1,ok/583/8/4/3,ok/42/8/6/1,ok/493/8/2/0,ok/132/8/2/0,ok/222/8/7/4,ok/673/8/3/1,ok/703/8/5/4,ok/162/8/3/1,ok/613/8/7/6,ok/403/8/0/0,ok/313/8/4/2,ok/192/8/5/1,ok/12/8/8/8,ok/733/8/6/6,ok/343/8/8/5 X sıra 500/11,500/5,500/0,500/0,500/0,500/0,500/1,500/0,200/0,200/0,200/5,500/0,200/1
+v2 fetch: tg 71/71 kanal, video 47, ig 1/16 hesab, video 6, keş 15, ig ünvansız 4, x 27 (isti 13), 4 dəq 0, rss 478, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 1, uyğun 0
+v2 fetch: 53 namizəd (sahib 6, x 27, tg 47, ig 6, rss 478)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 588 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 590 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 669 dəq əvvəl
+v2 skip: ig-18153894886563118 — eyni hadisə 671 dəq əvvəl
 v2 skip: 2133413004226289760 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133412079487083002 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:19:30 gün AZ 2 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:19:51 gün AZ 2 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 501 ms — gələn 50, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10208 ms, yeni video yoxdur
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 20, emalda 0
