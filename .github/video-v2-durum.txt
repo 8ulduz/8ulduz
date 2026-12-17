@@ -1,40 +1,40 @@
+v2 secim: 454 ms — gələn 63, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama kohne cəhd 4
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/63/8/8/0,ok/243/8/1/1,ok/393/8/4/0,ok/513/8/4/1,ok/633/8/1/0,ok/153/8/7/3,ok/333/8/4/2,ok/273/8/6/5,ok/693/8/3/1,ok/183/8/6/5,ok/93/8/1/0,ok/33/8/3/1,ok/213/8/5/1,ok/3/8/8/8,ok/573/8/5/4,ok/543/8/8/5 X sıra 404/5,500/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
-v2 fetch: tg 71/71 kanal, video 67, ig 1/16 hesab, video 13, keş 15, ig ünvansız 13, x 26 (isti 13), 4 dəq 2, rss 786, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 63 namizəd (sahib 4, x 26, tg 67, ig 13, rss 786)
+v2 fetch: IG sıra ok/124/8/8/0,ok/304/8/1/1,ok/454/8/4/0,ok/574/8/4/1,ok/694/8/1/0,ok/214/8/7/3,ok/394/8/4/2,ok/334/8/6/5,ok/754/8/3/1,ok/244/8/6/5,ok/154/8/1/0,ok/94/8/3/1,ok/34/8/5/1,ok/64/8/8/8,ok/634/8/5/4,ok/604/8/8/5 X sıra 404/5,404/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
+v2 fetch: tg 71/71 kanal, video 67, ig 0/16 hesab, video 13, keş 16, ig ünvansız 13, x 26 (isti 13), 4 dəq 2, rss 789, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 63 namizəd (sahib 4, x 26, tg 67, ig 13, rss 789)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-modern_azz/96665 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-axsamaz1/21346 — eyni video
 v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 292 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 293 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 754 dəq əvvəl
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 11:47:46 gün AZ 5 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 11:47:27 gün AZ 3 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
-v2 az: 1 namizəd (başqa 1): tg-modern_azz/96665 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 425 ms — gələn 63, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhCplkTz-sU/
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/68/8/8/0,ok/248/8/1/1,ok/398/8/4/0,ok/518/8/4/1,ok/638/8/1/0,ok/158/8/7/3,ok/338/8/4/2,ok/278/8/6/5,ok/698/8/3/1,ok/188/8/6/5,ok/98/8/1/0,ok/38/8/3/1,ok/218/8/5/1,ok/8/8/8/8,ok/578/8/5/4,ok/548/8/8/5 X sıra 404/5,500/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
-v2 fetch: tg 71/71 kanal, video 67, ig 1/16 hesab, video 13, keş 15, ig ünvansız 13, x 26 (isti 13), 4 dəq 2, rss 786, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 63 namizəd (sahib 4, x 26, tg 67, ig 13, rss 786)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-modern_azz/96665 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-axsamaz1/21346 — eyni video
-v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 292 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
-v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 754 dəq əvvəl
+v2 skip: ig-18153894886563118 — eyni hadisə 755 dəq əvvəl
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 11:47:46 gün AZ 5 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 11:48:01 gün AZ 4 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
-v2 az: 1 namizəd (başqa 1): tg-modern_azz/96665 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-modern_azz/96665 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 430 ms — gələn 63, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tg-axsamaz1/21346 — Qızını bu sözlərlə təbrik etdi — facebook, instagram, youtube
-v2 merhele: tg-axsamaz1/21346 — aşkar 28 s (ilk oxunuş 27 s, növbə 1 s), endirmə 2 s, tərcümə 18 s, montaj 28 s, yükləmə 39 s, cəmi 118 s
-v2 gecikme: tg-axsamaz1/21346 — Qızını bu sözlərlə təbrik etdi — aşkar 28 s (ilk oxunuş 27 s, növbə 1 s), endirmə 2 s, tərcümə 18 s, montaj 28 s, yükləmə 39 s, cəmi 118 s, təzə facebook=https://www.facebook.com/reel/1188835880264642 instagram=https://www.instagram.com/reel/DhCplkTz-sU/ youtube=https://youtu.be/5KacsD4D850
+v2 secim: 457 ms — gələn 63, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 5
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/125/8/8/0,ok/305/8/1/1,ok/455/8/4/0,ok/575/8/4/1,ok/695/8/1/0,ok/215/8/7/3,ok/395/8/4/2,ok/335/8/6/5,ok/756/8/3/1,ok/245/8/6/5,ok/155/8/1/0,ok/95/8/3/1,ok/35/8/5/1,ok/65/8/8/8,ok/635/8/5/4,ok/605/8/8/5 X sıra 404/5,404/0,500/1,500/0,500/0,500/0,500/3,500/0,500/2,500/0,500/11,500/0,500/2
+v2 fetch: tg 71/71 kanal, video 67, ig 0/16 hesab, video 13, keş 16, ig ünvansız 13, x 26 (isti 13), 4 dəq 2, rss 789, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 63 namizəd (sahib 4, x 26, tg 67, ig 13, rss 789)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-modern_azz/96665 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-axsamaz1/21346 — eyni video
+v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 293 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
+v2 skip: tg-cenublu_az/32377 — eyni video
+v2 skip: ig-18153894886563118 — eyni hadisə 755 dəq əvvəl
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 11:47:46 gün AZ 5 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 11:48:01 gün AZ 4 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
+v2 az: 1 namizəd (başqa 1): tg-modern_azz/96665 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 442 ms — gələn 63, blok 3, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 23, emalda 0
