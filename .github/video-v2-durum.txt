@@ -1,4 +1,3 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 305 dəq əvvəl (hədd 180 dəq)
@@ -6,35 +5,36 @@ v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 298 dəq əvvəl (həd
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 461 ms — gələn 65, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis endirme fayl cəhd 4
+v2 secim: 505 ms — gələn 65, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/432/8/8/0,ok/582/8/6/2,ok/72/8/5/0,ok/312/8/6/5,ok/222/8/0/0,ok/42/8/6/0,ok/102/8/5/3,ok/342/8/4/3,ok/282/8/3/0,ok/522/8/6/3,ok/492/8/0/0,ok/462/8/4/3,ok/402/8/7/2,ok/162/8/8/8,ok/132/8/7/6,ok/252/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,200/0,500/11,500/2,500/0
-v2 fetch: tg 71/71 kanal, video 16, ig 0/16 hesab, video 6, keş 16, ig ünvansız 8, x 38 (isti 13), 4 dəq 0, rss 386, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 65 namizəd (sahib 10, x 38, tg 16, ig 6, rss 386)
+v2 fetch: IG sıra ok/480/8/8/0,ok/630/8/6/2,ok/120/8/5/0,ok/360/8/6/5,ok/270/8/0/0,ok/90/8/6/0,ok/150/8/5/3,ok/390/8/4/3,ok/330/8/3/0,ok/570/8/6/3,ok/540/8/0/0,ok/510/8/4/3,ok/30/8/7/2,ok/210/8/8/8,ok/180/8/7/6,ok/300/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,200/0,500/11,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 16, ig 0/16 hesab, video 6, keş 16, ig ünvansız 8, x 38 (isti 13), 4 dəq 0, rss 383, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 65 namizəd (sahib 10, x 38, tg 16, ig 6, rss 383)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 305 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 298 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 299 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 449 ms — gələn 65, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
+v2 secim: 466 ms — gələn 65, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/444/8/8/0,ok/594/8/6/2,ok/84/8/5/0,ok/324/8/6/5,ok/234/8/0/0,ok/54/8/6/0,ok/114/8/5/3,ok/354/8/4/3,ok/294/8/3/0,ok/534/8/6/3,ok/504/8/0/0,ok/474/8/4/3,ok/414/8/7/2,ok/174/8/8/8,ok/144/8/7/6,ok/264/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,200/0,500/11,500/2,500/0
-v2 fetch: tg 71/71 kanal, video 16, ig 0/16 hesab, video 6, keş 16, ig ünvansız 8, x 38 (isti 13), 4 dəq 0, rss 384, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 65 namizəd (sahib 10, x 38, tg 16, ig 6, rss 384)
+v2 fetch: IG sıra ok/481/8/8/0,ok/631/8/6/2,ok/121/8/5/0,ok/361/8/6/5,ok/271/8/0/0,ok/91/8/6/0,ok/151/8/5/3,ok/391/8/4/3,ok/331/8/3/0,ok/571/8/6/3,ok/541/8/0/0,ok/511/8/4/3,ok/31/8/7/2,ok/211/8/8/8,ok/181/8/7/6,ok/301/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,200/0,500/11,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 16, ig 0/16 hesab, video 6, keş 16, ig ünvansız 8, x 38 (isti 13), 4 dəq 0, rss 383, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 65 namizəd (sahib 10, x 38, tg 16, ig 6, rss 383)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 305 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 298 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 299 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 421 ms — gələn 65, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/481/8/8/0,ok/1/8/2/2,kes/121/8/5/0,kes/361/8/5/5,kes/271/8/0/0,kes/91/8/6/0,kes/151/8/4/3,kes/391/8/3/3,kes/331/8/0/0,kes/571/8/3/3,kes/541/8/0/0,kes/511/8/3/3,kes/31/8/4/2,kes/211/8/8/8,kes/181/8/6/6,kes/301/8/8/7, sorğu 1, saat 100/100
+v2 tesdiq: 2133679119464329708 — Napoli qapıçısı Vanja Milinkovic-Savic-in daha əvvəl istifadə etdiyi başqa bir penalti: — mesaj 3000
