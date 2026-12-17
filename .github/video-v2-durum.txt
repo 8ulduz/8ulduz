@@ -1,11 +1,16 @@
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 324 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 317 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 502 ms — gələn 60, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 425 ms — gələn 60, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/356/8/8/0,ok/506/8/6/2,ok/26/8/5/0,ok/296/8/6/5,ok/176/8/0/0,ok/566/8/6/0,ok/86/8/5/3,ok/326/8/4/3,ok/266/8/3/0,ok/476/8/6/3,ok/446/8/0/0,ok/386/8/4/3,ok/536/8/7/2,ok/146/8/8/8,ok/116/8/7/6,ok/206/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,500/0,500/11,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 14, ig 1/16 hesab, video 5, keş 15, ig ünvansız 5, x 35 (isti 13), 4 dəq 0, rss 330, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 60 namizəd (sahib 10, x 35, tg 14, ig 5, rss 330)
+v2 fetch: IG sıra ok/386/8/8/0,ok/536/8/6/2,ok/56/8/5/0,ok/326/8/6/5,ok/206/8/0/0,ok/26/8/6/0,ok/116/8/5/3,ok/356/8/4/3,ok/296/8/3/0,ok/506/8/6/3,ok/476/8/0/0,ok/416/8/4/3,ok/566/8/7/2,ok/176/8/8/8,ok/146/8/7/6,ok/236/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,404/0,500/11,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 14, ig 1/16 hesab, video 5, keş 15, ig ünvansız 5, x 35 (isti 13), 4 dəq 0, rss 355, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 60 namizəd (sahib 10, x 35, tg 14, ig 5, rss 355)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -16,18 +21,11 @@ v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 317 dəq əvvəl (həd
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 497 ms — gələn 60, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/360/8/8/0,kes/510/8/2/2,kes/30/8/5/0,kes/300/8/5/5,kes/180/8/0/0,ok/0/8/6/0,kes/90/8/4/3,kes/330/8/3/3,kes/270/8/0/0,kes/480/8/3/3,kes/450/8/0/0,kes/390/8/3/3,kes/540/8/4/2,kes/150/8/8/8,kes/120/8/6/6,kes/210/8/8/7, sorğu 1, saat 100/100
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11236 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 11236 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12293 ms, yeni video yoxdur
+v2 secim: 419 ms — gələn 60, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/368/8/8/0,ok/518/8/6/2,ok/38/8/5/0,ok/308/8/6/5,ok/188/8/0/0,ok/8/8/6/0,ok/98/8/5/3,ok/338/8/4/3,ok/278/8/3/0,ok/488/8/6/3,ok/458/8/0/0,ok/398/8/4/3,ok/548/8/7/2,ok/158/8/8/8,ok/128/8/7/6,ok/218/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,500/0,500/11,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 14, ig 1/16 hesab, video 5, keş 15, ig ünvansız 5, x 35 (isti 13), 4 dəq 0, rss 330, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 60 namizəd (sahib 10, x 35, tg 14, ig 5, rss 330)
+v2 fetch: IG sıra ok/387/8/8/0,ok/537/8/6/2,ok/57/8/5/0,ok/327/8/6/5,ok/207/8/0/0,ok/27/8/6/0,ok/117/8/5/3,ok/357/8/4/3,ok/297/8/3/0,ok/507/8/6/3,ok/477/8/0/0,ok/417/8/4/3,ok/567/8/7/2,ok/177/8/8/8,ok/147/8/7/6,ok/237/8/8/7 X sıra 500/4,500/3,500/4,500/0,500/0,500/1,500/4,500/1,500/5,404/0,500/11,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 14, ig 1/16 hesab, video 5, keş 15, ig ünvansız 5, x 35 (isti 13), 4 dəq 0, rss 355, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 60 namizəd (sahib 10, x 35, tg 14, ig 5, rss 355)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 317 dəq əvvəl (həd
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 415 ms — gələn 60, blok 1, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2133671321133535735 — 1986-cı ildə Maykl Cordan və Patrik Yuinq duelindən tarixi anlar — mesaj 3002
