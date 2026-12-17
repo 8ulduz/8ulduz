@@ -1,8 +1,12 @@
-v2 secim: 830 ms — gələn 66, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 skip: ig-18153894886563118 — eyni hadisə 777 dəq əvvəl
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 5 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 522 ms — gələn 64, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/479/8/8/0,ok/539/8/2/2,ok/389/8/2/0,ok/509/8/5/1,ok/179/8/1/0,ok/89/8/7/3,ok/119/8/4/2,ok/29/8/6/5,ok/209/8/3/1,ok/870/8/6/5,ok/840/8/1/0,ok/719/8/3/2,ok/359/8/5/3,ok/629/8/8/8,ok/269/8/4/3,ok/149/8/8/5 X sıra 200/4,200/0,500/2,500/0,200/0,500/0,500/3,500/0,200/4,500/0,200/12,500/0,500/2
-v2 fetch: tg 70/71 kanal, video 70, ig 1/16 hesab, video 17, keş 15, ig ünvansız 14, x 30 (isti 13), 4 dəq 1, rss 887, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 66 namizəd (sahib 4, x 30, tg 70, ig 17, rss 887)
+v2 fetch: IG sıra ok/510/8/8/0,ok/570/8/2/2,ok/420/8/2/0,ok/540/8/5/1,ok/210/8/1/0,ok/120/8/7/3,ok/150/8/4/2,ok/60/8/6/5,ok/240/8/3/1,ok/30/8/5/4,ok/870/8/1/0,ok/750/8/3/2,ok/390/8/5/3,ok/660/8/8/8,ok/300/8/4/3,ok/180/8/8/5 X sıra 200/4,200/0,500/2,500/0,200/0,500/0,500/3,500/0,500/4,500/0,500/12,500/0,500/2
+v2 fetch: tg 70/71 kanal, video 69, ig 0/16 hesab, video 17, keş 16, ig ünvansız 14, x 30 (isti 13), 4 dəq 1, rss 884, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 64 namizəd (sahib 4, x 30, tg 69, ig 17, rss 884)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-axsamaz1/21346 — eyni video
@@ -12,16 +16,16 @@ v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2133429467100156071 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 777 dəq əvvəl
+v2 skip: ig-18153894886563118 — eyni hadisə 778 dəq əvvəl
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 5 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 560 ms — gələn 66, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/481/8/8/0,kes/541/8/2/2,kes/391/8/2/0,kes/511/8/1/1,kes/181/8/0/0,kes/91/8/7/3,kes/121/8/2/2,kes/31/8/5/5,kes/211/8/3/1,ok/1/8/4/4,kes/841/8/0/0,kes/721/8/3/2,kes/361/8/4/3,kes/631/8/8/8,kes/271/8/3/3,kes/151/8/8/5, sorğu 1, saat 100/100
+v2 secim: 590 ms — gələn 64, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/511/8/8/0,kes/571/8/2/2,kes/421/8/2/0,kes/541/8/1/1,kes/211/8/0/0,kes/121/8/7/3,kes/151/8/2/2,kes/61/8/5/5,kes/241/8/3/1,kes/31/8/4/4,ok/1/8/0/0,kes/751/8/3/2,kes/391/8/4/3,kes/661/8/8/8,kes/301/8/3/3,kes/181/8/8/5, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/486/8/8/0,ok/546/8/2/2,ok/396/8/2/0,ok/516/8/5/1,ok/186/8/1/0,ok/96/8/7/3,ok/126/8/4/2,ok/36/8/6/5,ok/216/8/3/1,ok/6/8/5/4,ok/846/8/1/0,ok/726/8/3/2,ok/366/8/5/3,ok/636/8/8/8,ok/276/8/4/3,ok/156/8/8/5 X sıra 200/4,200/0,500/2,500/0,200/0,500/0,500/3,500/0,200/4,500/0,200/12,500/0,500/2
-v2 fetch: tg 71/71 kanal, video 72, ig 1/16 hesab, video 17, keş 15, ig ünvansız 14, x 30 (isti 13), 4 dəq 1, rss 886, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 66 namizəd (sahib 4, x 30, tg 72, ig 17, rss 886)
+v2 fetch: IG sıra ok/516/8/8/0,ok/576/8/2/2,ok/426/8/2/0,ok/546/8/5/1,ok/216/8/1/0,ok/126/8/7/3,ok/156/8/4/2,ok/66/8/6/5,ok/246/8/3/1,ok/36/8/5/4,ok/6/8/1/0,ok/756/8/3/2,ok/396/8/5/3,ok/666/8/8/8,ok/306/8/4/3,ok/186/8/8/5 X sıra 200/4,500/0,500/2,500/0,200/0,500/0,500/3,500/0,500/4,500/0,500/12,500/0,500/2
+v2 fetch: tg 70/71 kanal, video 69, ig 1/16 hesab, video 17, keş 15, ig ünvansız 14, x 30 (isti 13), 4 dəq 1, rss 884, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 64 namizəd (sahib 4, x 30, tg 69, ig 17, rss 884)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-axsamaz1/21346 — eyni video
@@ -31,10 +35,6 @@ v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2133429467100156071 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 777 dəq əvvəl
+v2 skip: ig-18153894886563118 — eyni hadisə 778 dəq əvvəl
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 5 digər 0 təsdiq 13 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 13 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 13 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 592 ms — gələn 66, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30090 ms, cavab 70/71, müddət 10112 ms, yeni video yoxdur, əskik cbctvaz
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 23, emalda 0
