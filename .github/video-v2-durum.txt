@@ -1,25 +1,9 @@
-v2 fetch: 80 namizəd (sahib 10, x 50, tg 14, ig 16, rss 524)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-bakuplus/72518 — eyni video
-v2 skip: tg-Axaraz/143928 — təhlükəsizlik rəddi yapışıqdır (siyasi: Kosova parlamentində dövlət büdcəsi ilə bağlı mübahisələr və müxalifətin hökuməti tənqid etməsi əlbəyaxa davaya səbəb olub.)
-v2 skip: ig-18104247395414759 — təhlükəsizlik rəddi yapışıqdır (qan: Qadının 4-cü mərtəbədən yıxılması nəticəsində ağır xəsarətlər alması)
-v2 skip: ig-18085891382375609 — eyni video
-v2 skip: 2133623270125564317 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-minval_az/174368 — təhlükəsizlik rəddi yapışıqdır (ai: İran rəhbərliyinin süni intellekt köməyi ilə Marvel qəhrəmanları obrazında təqdim olunması.)
-v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: Torpaq sürüşməsi)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 621 ms — gələn 80, blok 6, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis yoxlama sekil cəhd 6
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/475/8/8/0,ok/85/8/6/3,ok/505/8/5/0,ok/385/8/6/5,ok/205/8/0/0,ok/265/8/6/0,ok/115/8/5/3,ok/445/8/4/3,ok/355/8/3/0,ok/25/8/6/3,ok/625/8/0/0,ok/565/8/4/3,ok/325/8/7/2,ok/175/8/8/8,ok/145/8/7/6,ok/295/8/8/7 X sıra 500/4,200/2,500/3,500/1,404/2,404/6,500/3,500/1,500/7,500/0,500/12,404/2,500/0
-v2 fetch: tg 71/71 kanal, video 14, ig 1/16 hesab, video 16, keş 15, ig ünvansız 12, x 50 (isti 13), 4 dəq 0, rss 524, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 80 namizəd (sahib 10, x 50, tg 14, ig 16, rss 524)
+v2 fetch: IG sıra ok/10/8/8/0,ok/190/8/6/3,ok/40/8/5/0,ok/490/8/6/5,ok/310/8/0/0,ok/370/8/6/0,ok/220/8/5/3,ok/550/8/4/3,ok/460/8/3/0,ok/130/8/6/3,ok/100/8/0/0,ok/70/8/4/3,ok/430/8/7/2,ok/280/8/8/8,ok/250/8/7/6,ok/400/8/8/7 X sıra 500/4,404/2,500/3,500/1,404/2,404/6,404/3,500/1,500/7,500/0,500/12,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 14, ig 1/16 hesab, video 16, keş 15, ig ünvansız 13, x 50 (isti 13), 4 dəq 0, rss 518, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 80 namizəd (sahib 10, x 50, tg 14, ig 16, rss 518)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +19,22 @@ v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: To
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 630 ms — gələn 80, blok 6, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
+v2 secim: 763 ms — gələn 80, blok 6, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/22/8/8/0,ok/202/8/6/3,ok/52/8/5/0,ok/502/8/6/5,ok/322/8/0/0,ok/382/8/6/0,ok/232/8/5/3,ok/562/8/4/3,ok/472/8/3/0,ok/142/8/6/3,ok/112/8/0/0,ok/82/8/4/3,ok/442/8/7/2,ok/292/8/8/8,ok/262/8/7/6,ok/412/8/8/7 X sıra 500/4,404/2,500/3,500/1,404/2,404/6,404/3,500/1,500/7,500/0,500/12,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 14, ig 1/16 hesab, video 16, keş 15, ig ünvansız 13, x 50 (isti 13), 4 dəq 0, rss 518, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 80 namizəd (sahib 10, x 50, tg 14, ig 16, rss 518)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-bakuplus/72518 — eyni video
+v2 skip: tg-Axaraz/143928 — təhlükəsizlik rəddi yapışıqdır (siyasi: Kosova parlamentində dövlət büdcəsi ilə bağlı mübahisələr və müxalifətin hökuməti tənqid etməsi əlbəyaxa davaya səbəb olub.)
+v2 skip: ig-18104247395414759 — təhlükəsizlik rəddi yapışıqdır (qan: Qadının 4-cü mərtəbədən yıxılması nəticəsində ağır xəsarətlər alması)
+v2 skip: ig-18085891382375609 — eyni video
+v2 skip: 2133623270125564317 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-minval_az/174368 — təhlükəsizlik rəddi yapışıqdır (ai: İran rəhbərliyinin süni intellekt köməyi ilə Marvel qəhrəmanları obrazında təqdim olunması.)
+v2 skip: tg-minval_az/174366 — təhlükəsizlik rəddi yapışıqdır (qan: Torpaq sürüşməsi)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
