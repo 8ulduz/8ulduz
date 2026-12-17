@@ -1,4 +1,14 @@
-v2 fetch: tg 71/71 kanal, video 60, ig 1/16 hesab, video 20, keş 15, ig ünvansız 10, x 41 (isti 13), 4 dəq 0, rss 1031, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 710 ms — gələn 82, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12078 ms, yeni video yoxdur
+v2 fetch: əlavə lent 56/66, fasilə 4, müddət 13929 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
+v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 7/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 13929 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/498/8/7/0,ok/711/8/3/2,ok/317/8/2/0,ok/104/8/3/3,ok/347/8/2/0,ok/14/8/6/0,ok/407/8/3/3,ok/135/8/6/5,ok/165/8/1/0,ok/618/8/5/4,ok/588/8/1/0,ok/287/8/1/1,ok/377/8/7/3,ok/558/8/8/8,ok/226/8/3/2,ok/196/8/8/7 X sıra 500/3,500/0,404/5,500/1,404/4,200/3,500/0,500/0,404/6,404/1,200/11,404/1,500/5
+v2 fetch: tg 71/71 kanal, video 60, ig 1/16 hesab, video 20, keş 15, ig ünvansız 10, x 41 (isti 13), 4 dəq 1, rss 1031, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
 v2 fetch: 82 namizəd (sahib 4, x 41, tg 60, ig 20, rss 1031)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -12,18 +22,11 @@ v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 18:04:40 gün AZ 15 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 18:04:42 gün AZ 12 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 17 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 698 ms — gələn 82, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 56/66, fasilə 4, müddət 11188 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 9/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29997 ms, müddət 11431 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 29998 ms, cavab 70/71, müddət 12278 ms, yeni video yoxdur, əskik oxuaze
+v2 secim: 682 ms — gələn 82, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/468/8/7/0,ok/681/8/3/2,ok/287/8/2/0,ok/74/8/3/3,ok/317/8/2/0,ok/14/8/6/0,ok/377/8/3/3,ok/105/8/6/5,ok/135/8/1/0,ok/588/8/5/4,ok/558/8/1/0,ok/257/8/1/1,ok/347/8/7/3,ok/528/8/8/8,ok/196/8/3/2,ok/166/8/8/7 X sıra 404/3,500/0,404/5,500/1,404/4,200/3,500/0,500/0,404/6,404/1,404/11,404/1,404/5
-v2 fetch: tg 70/71 kanal, video 58, ig 1/16 hesab, video 20, keş 15, ig ünvansız 10, x 40 (isti 13), 4 dəq 0, rss 1027, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
-v2 fetch: 81 namizəd (sahib 4, x 40, tg 58, ig 20, rss 1027)
+v2 fetch: IG sıra ok/510/8/7/0,ok/723/8/3/2,ok/329/8/2/0,ok/116/8/3/3,ok/359/8/2/0,ok/26/8/6/0,ok/419/8/3/3,ok/147/8/6/5,ok/177/8/1/0,ok/630/8/5/4,ok/600/8/1/0,ok/299/8/1/1,ok/389/8/7/3,ok/570/8/8/8,ok/238/8/3/2,ok/208/8/8/7 X sıra 500/3,500/0,404/5,500/1,404/4,200/3,500/0,500/0,404/6,404/1,200/11,404/1,500/5
+v2 fetch: tg 71/71 kanal, video 60, ig 1/16 hesab, video 20, keş 15, ig ünvansız 10, x 41 (isti 13), 4 dəq 1, rss 1030, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 82 namizəd (sahib 4, x 41, tg 60, ig 20, rss 1030)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: tg-telegrafmedia/42343 — eyni video
 v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 18:04:40 gün AZ 15 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 18:04:42 gün AZ 12 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 17 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 2
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 684 ms — gələn 81, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 4, dərc edilib 16, emalda 0
