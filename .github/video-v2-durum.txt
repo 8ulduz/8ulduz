@@ -1,40 +1,40 @@
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11216 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11216 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 skip: tg-Axaraz/143928 — təhlükəsizlik rəddi yapışıqdır (siyasi: Kosova parlamentində dövlət büdcəsi ilə bağlı mübahisələr və müxalifətin hökuməti tənqid etməsi əlbəyaxa davaya səbəb olub.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 652 ms — gələn 64, blok 2, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/370/8/8/0,ok/520/8/6/3,ok/10/8/5/0,ok/280/8/6/5,ok/160/8/0/0,ok/550/8/6/0,ok/70/8/5/3,ok/310/8/4/3,ok/250/8/3/0,ok/490/8/6/3,ok/460/8/0/0,ok/430/8/4/3,ok/340/8/7/2,ok/130/8/8/8,ok/100/8/7/6,ok/190/8/8/7 X sıra 500/4,500/3,500/5,404/0,404/1,404/1,500/4,500/1,500/7,404/0,500/11,500/2,500/0
-v2 fetch: tg 71/71 kanal, video 19, ig 1/16 hesab, video 7, keş 15, ig ünvansız 8, x 34 (isti 13), 4 dəq 2, rss 369, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 64 namizəd (sahib 10, x 34, tg 19, ig 7, rss 369)
+v2 fetch: IG sıra ok/436/8/8/0,ok/586/8/6/3,ok/46/8/5/0,ok/346/8/6/5,ok/226/8/0/0,ok/16/8/6/0,ok/136/8/5/3,ok/376/8/4/3,ok/316/8/3/0,ok/556/8/6/3,ok/526/8/0/0,ok/496/8/4/3,ok/406/8/7/2,ok/196/8/8/8,ok/166/8/7/6,ok/256/8/8/7 X sıra 500/4,500/3,500/5,200/0,200/0,200/1,500/4,500/1,500/7,200/0,500/11,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 19, ig 1/16 hesab, video 7, keş 15, ig ünvansız 8, x 34 (isti 13), 4 dəq 2, rss 395, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 64 namizəd (sahib 10, x 34, tg 19, ig 7, rss 395)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 284 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 285 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 278 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72518 — eyni video
 v2 skip: tg-Axaraz/143928 — təhlükəsizlik rəddi yapışıqdır (siyasi: Kosova parlamentində dövlət büdcəsi ilə bağlı mübahisələr və müxalifətin hökuməti tənqid etməsi əlbəyaxa davaya səbəb olub.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 436 ms — gələn 64, blok 2, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 688 ms — gələn 64, blok 2, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/376/8/8/0,ok/526/8/6/3,ok/16/8/5/0,ok/286/8/6/5,ok/166/8/0/0,ok/556/8/6/0,ok/76/8/5/3,ok/316/8/4/3,ok/256/8/3/0,ok/496/8/6/3,ok/466/8/0/0,ok/436/8/4/3,ok/346/8/7/2,ok/136/8/8/8,ok/106/8/7/6,ok/196/8/8/7 X sıra 500/4,500/3,500/5,404/0,404/1,404/1,500/4,500/1,500/7,404/0,500/11,500/2,500/0
-v2 fetch: tg 71/71 kanal, video 19, ig 1/16 hesab, video 7, keş 15, ig ünvansız 8, x 34 (isti 13), 4 dəq 2, rss 369, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 64 namizəd (sahib 10, x 34, tg 19, ig 7, rss 369)
+v2 fetch: IG sıra ok/444/8/8/0,ok/594/8/6/3,ok/54/8/5/0,ok/354/8/6/5,ok/234/8/0/0,ok/24/8/6/0,ok/144/8/5/3,ok/384/8/4/3,ok/324/8/3/0,ok/564/8/6/3,ok/534/8/0/0,ok/504/8/4/3,ok/414/8/7/2,ok/204/8/8/8,ok/174/8/7/6,ok/264/8/8/7 X sıra 500/4,500/3,500/5,200/0,200/0,200/1,500/4,500/1,500/7,200/0,500/11,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 19, ig 1/16 hesab, video 7, keş 15, ig ünvansız 8, x 34 (isti 13), 4 dəq 2, rss 395, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 64 namizəd (sahib 10, x 34, tg 19, ig 7, rss 395)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 284 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 286 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 279 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72518 — eyni video
 v2 skip: tg-Axaraz/143928 — təhlükəsizlik rəddi yapışıqdır (siyasi: Kosova parlamentində dövlət büdcəsi ilə bağlı mübahisələr və müxalifətin hökuməti tənqid etməsi əlbəyaxa davaya səbəb olub.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 463 ms — gələn 64, blok 2, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133677875664757198 — təsdiq müddəti bitdi
+v2 secim: 497 ms — gələn 64, blok 2, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2133682212839326139 — Liv Morgan və Dominik Misterio qələbə qazanıb. — mesaj 2998
