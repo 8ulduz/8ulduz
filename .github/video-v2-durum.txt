@@ -1,4 +1,3 @@
-v2 fetch: yerli sayt 17/17, YouTube 29/57 (57), YT API ok #37, Facebook icaze (25), icazə 0, limit 0, xəta 28, təzə sayt/yt/fb 1/0/0, lent_503 24, kanal_404 3, lent_404 1, FB graph_100
 v2 fetch: yerli dövrə 30002 ms, müddət 11509 ms, sayt fasilə 3, YT fasilə 0
 v2 fetch: YT sıra ok,ok,l503,l503,l503,l503,l503,ok,l503,ok,l503,ok,ok,l503,l503,ok,l503,ok,l503,l503,ok,l503,ok,ok,ok,ok,k404,l503,l503,ok,l503,ok,ok,ok,l503,ok,ok,ok,ok,ok,ok,ok,l503,ok,l404,l503,ok,k404,ok,l503,l503,l503,ok,k404,ok,l503,l503
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
@@ -38,3 +37,4 @@ v2 skip: 2133387429193351609 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133386893203325094 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 0 digər 0 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 0 digər 0 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
