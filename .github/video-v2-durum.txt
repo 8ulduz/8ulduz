@@ -1,4 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
 v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
 v2 skip: tg-axsamaz1/21346 — eyni video
@@ -38,3 +37,4 @@ v2 skip: tg-axsamaz1/21346 — eyni video
 v2 skip: tg-ikisahil/50956 — təhlükəsizlik rəddi yapışıqdır (usaq: Motosikletçinin dəmir yolu keçidində qatarın yaxınlaşmasına məhəl qoymaması.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 13:26:25 gün AZ 6 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:26:41 gün AZ 5 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
