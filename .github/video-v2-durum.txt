@@ -1,17 +1,3 @@
-v2 fetch: tg 71/71 kanal, video 30, ig 1/16 hesab, video 13, keş 15, ig ünvansız 14, x 55 (isti 13), 4 dəq 1, rss 826, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 87 namizəd (sahib 8, x 55, tg 30, ig 13, rss 826)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-modern_azz/96691 — eyni video
-v2 skip: 2133551941737161174 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
-v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
-v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 764 ms — gələn 87, blok 5, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 65
 v2 fetch: IG sıra ok/2671/8/8/0,ok/89/8/3/0,ok/2581/8/5/0,ok/2762/8/3/2,ok/59/8/2/0,ok/2792/8/6/0,ok/3003/8/3/3,ok/1350/8/6/5,ok/29/8/1/0,ok/2822/8/8/6,ok/2641/8/1/0,ok/3094/8/1/1,ok/1380/8/7/4,ok/1320/8/8/8,ok/1290/8/6/5,ok/3033/8/8/7 X sıra 500/3,500/0,500/5,200/0,500/3,500/4,500/2,500/4,500/6,500/3,500/11,200/2,500/4
@@ -38,3 +24,17 @@ v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,o
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12086 ms, yeni video var
 v2 fetch: sahib növbəsi 65
+v2 fetch: IG sıra ok/2685/8/8/0,ok/102/8/3/0,ok/2595/8/5/0,ok/2775/8/3/2,ok/72/8/2/0,ok/2806/8/6/0,ok/3017/8/3/3,ok/1364/8/6/5,ok/42/8/1/0,ok/2836/8/8/6,ok/2655/8/1/0,ok/12/8/1/1,ok/1394/8/7/4,ok/1334/8/8/8,ok/1304/8/6/5,ok/3047/8/8/7 X sıra 500/3,500/0,500/5,200/0,500/3,500/4,500/2,500/4,500/6,500/3,500/11,200/2,500/4
+v2 fetch: tg 71/71 kanal, video 30, ig 1/16 hesab, video 14, keş 15, ig ünvansız 14, x 54 (isti 13), 4 dəq 1, rss 822, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 86 namizəd (sahib 8, x 54, tg 30, ig 14, rss 822)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-modern_azz/96691 — eyni video
+v2 skip: 2133551941737161174 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
+v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
+v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 16 digər 0 təsdiq 24 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 12 xəbər açıq gün AZ 13 digər 0 təsdiq 24 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 15 şəxsi 2
+v2 az: 0 namizəd
