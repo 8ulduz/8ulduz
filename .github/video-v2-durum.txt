@@ -1,10 +1,15 @@
-v2 post: instagram — son 24 saatda API ilə 74/100
+v2 skip: tg-aztv_resmi/50475 — eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 17:43:53 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 17:44:44 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 16 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52242 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 844 ms — gələn 89, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/499/8/7/0,ok/379/8/3/2,ok/19/8/1/0,ok/439/8/4/3,ok/649/8/2/0,ok/109/8/6/0,ok/79/8/3/3,ok/409/8/6/5,ok/469/8/1/0,ok/259/8/3/2,ok/229/8/1/0,ok/139/8/2/1,ok/199/8/6/2,ok/49/8/8/8,ok/619/8/3/2,ok/559/8/8/7 X sıra 404/2,500/0,404/4,500/1,500/3,404/4,500/0,404/0,500/5,500/1,404/10,500/2,404/5
-v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 21, keş 15, ig ünvansız 10, x 48 (isti 13), 4 dəq 1, rss 915, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
-v2 fetch: 92 namizəd (sahib 4, x 48, tg 66, ig 21, rss 915)
+v2 fetch: IG sıra ok/567/8/7/0,ok/447/8/3/2,ok/87/8/1/0,ok/507/8/4/3,ok/27/8/2/0,ok/177/8/6/0,ok/147/8/3/3,ok/477/8/6/5,ok/537/8/1/0,ok/327/8/3/2,ok/297/8/1/0,ok/207/8/2/1,ok/267/8/6/2,ok/117/8/8/8,ok/687/8/3/2,ok/627/8/8/7 X sıra 404/2,500/0,404/4,500/1,500/3,404/4,500/0,404/0,500/5,500/1,404/10,500/2,404/5
+v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 21, keş 15, ig ünvansız 10, x 45 (isti 13), 4 dəq 1, rss 914, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
+v2 fetch: 89 namizəd (sahib 4, x 45, tg 66, ig 21, rss 914)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52242 — eyni video
 v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
@@ -12,17 +17,18 @@ v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qa
 v2 skip: tg-bakutvxeber/138447 — eyni video
 v2 skip: tg-telegrafmedia/42343 — eyni video
 v2 skip: tg-aztv_resmi/50475 — eyni video
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 17:43:53 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 17:43:09 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 16 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52242 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 17:43:53 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 17:44:44 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 16 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52242 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 758 ms — gələn 92, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 3
+v2 secim: 850 ms — gələn 89, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/571/8/7/0,kes/451/8/2/2,kes/91/8/1/0,kes/511/8/3/3,kes/31/8/2/0,kes/181/8/6/0,kes/151/8/3/3,kes/481/8/5/5,kes/541/8/0/0,kes/331/8/2/2,kes/301/8/0/0,kes/211/8/1/1,kes/271/8/2/2,kes/121/8/8/8,ok/1/8/2/2,kes/631/8/8/7, sorğu 1, saat 77/100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/505/8/7/0,ok/385/8/3/2,ok/25/8/1/0,ok/445/8/4/3,ok/655/8/2/0,ok/115/8/6/0,ok/85/8/3/3,ok/415/8/6/5,ok/475/8/1/0,ok/265/8/3/2,ok/235/8/1/0,ok/145/8/2/1,ok/205/8/6/2,ok/55/8/8/8,ok/625/8/3/2,ok/565/8/8/7 X sıra 404/2,500/0,404/4,500/1,500/3,404/4,500/0,404/0,500/5,500/1,404/10,500/2,404/5
-v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 21, keş 15, ig ünvansız 10, x 48 (isti 13), 4 dəq 1, rss 915, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
-v2 fetch: 92 namizəd (sahib 4, x 48, tg 66, ig 21, rss 915)
+v2 fetch: IG sıra ok/572/8/7/0,ok/452/8/3/2,ok/92/8/1/0,ok/512/8/4/3,ok/32/8/2/0,ok/182/8/6/0,ok/152/8/3/3,ok/482/8/6/5,ok/542/8/1/0,ok/332/8/3/2,ok/302/8/1/0,ok/212/8/2/1,ok/272/8/6/2,ok/122/8/8/8,ok/2/8/3/2,ok/632/8/8/7 X sıra 404/2,500/0,404/4,500/1,500/3,404/4,500/0,404/0,500/5,500/1,404/10,500/2,404/5
+v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 21, keş 15, ig ünvansız 10, x 45 (isti 13), 4 dəq 1, rss 915, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
+v2 fetch: 89 namizəd (sahib 4, x 45, tg 66, ig 21, rss 915)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52242 — eyni video
 v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
@@ -30,11 +36,5 @@ v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qa
 v2 skip: tg-bakutvxeber/138447 — eyni video
 v2 skip: tg-telegrafmedia/42343 — eyni video
 v2 skip: tg-aztv_resmi/50475 — eyni video
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 17:43:53 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 17:43:09 gün AZ 10 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 16 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52242 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 931 ms — gələn 92, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhDSXoRuaU0/
-v2 post: tg-globalinfo_az/52242 — Xankəndi şəhərində qış fəslinin yaratdığı füsunkar mənzərələr lentə alınıb. — facebook, instagram, youtube
-v2 merhele: tg-globalinfo_az/52242 — aşkar 28 s (ilk oxunuş 27 s, növbə 1 s), endirmə 2 s, tərcümə 7 s, montaj 33 s, yükləmə 96 s, cəmi 171 s
-v2 gecikme: tg-globalinfo_az/52242 — Xankəndi şəhərində qış fəslinin yaratdığı füsunkar mənzərələr lentə alınıb. — aşkar 28 s (ilk oxunuş 27 s, növbə 1 s), endirmə 2 s, tərcümə 7 s, montaj 33 s, yükləmə 96 s, cəmi 171 s, təzə facebook=https://www.facebook.com/reel/1137805762645646 instagram=https://www.instagram.com/reel/DhDSXoRuaU0/ youtube=https://youtu.be/HvhijQ8bF7Q
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 17:43:53 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 17:44:44 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 16 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52242 4dəq eyni video
