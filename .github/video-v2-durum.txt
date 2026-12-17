@@ -1,13 +1,6 @@
-v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 915 ms — gələn 88, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 45 s
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/1202/8/8/0,ok/962/8/5/3,ok/1082/8/5/0,ok/750/8/3/2,ok/841/8/1/0,ok/931/8/6/0,ok/780/8/3/3,ok/1262/8/5/4,ok/1352/8/2/0,ok/1112/8/6/3,ok/1022/8/0/0,ok/1322/8/2/2,ok/720/8/7/3,ok/811/8/8/8,ok/992/8/7/6,ok/1172/8/8/7 X sıra 500/8,500/1,500/4,500/0,404/2,500/3,500/4,500/2,500/7,500/2,500/11,500/5,200/0
-v2 fetch: tg 71/71 kanal, video 45, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 6, x 58 (isti 13), 4 dəq 1, rss 631, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 88 namizəd (sahib 10, x 58, tg 45, ig 15, rss 631)
+v2 fetch: IG sıra ok/1223/8/8/0,ok/982/8/5/3,ok/1103/8/5/0,ok/771/8/3/2,ok/862/8/1/0,ok/952/8/6/0,ok/801/8/3/3,ok/1283/8/5/4,ok/1373/8/2/0,ok/1133/8/6/3,ok/1042/8/0/0,ok/1343/8/2/2,ok/741/8/7/3,ok/832/8/8/8,ok/1012/8/7/6,ok/1193/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,500/2,500/7,500/2,500/11,500/5,200/0
+v2 fetch: tg 69/71 kanal, video 45, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 6, x 56 (isti 13), 4 dəq 1, rss 627, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
+v2 fetch: 86 namizəd (sahib 10, x 56, tg 45, ig 15, rss 627)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -20,12 +13,11 @@ v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 838 ms — gələn 88, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 69/71, müddət 12618 ms, yeni video var, əskik bakutvxeber,polisazerbaycan
+v2 secim: 850 ms — gələn 86, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/1206/8/8/0,ok/966/8/5/3,ok/1086/8/5/0,ok/754/8/3/2,ok/845/8/1/0,ok/935/8/6/0,ok/784/8/3/3,ok/1266/8/5/4,ok/1356/8/2/0,ok/1116/8/6/3,ok/1026/8/0/0,ok/1326/8/2/2,ok/724/8/7/3,ok/815/8/8/8,ok/996/8/7/6,ok/1176/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,500/2,500/7,500/2,500/11,500/5,200/0
-v2 fetch: tg 69/71 kanal, video 45, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 6, x 58 (isti 13), 4 dəq 1, rss 631, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 88 namizəd (sahib 10, x 58, tg 45, ig 15, rss 631)
+v2 fetch: IG sıra ok/1227/8/8/0,ok/987/8/5/3,ok/1107/8/5/0,ok/775/8/3/2,ok/866/8/1/0,ok/956/8/6/0,ok/805/8/3/3,ok/1287/8/5/4,ok/1377/8/2/0,ok/1137/8/6/3,ok/1047/8/0/0,ok/1347/8/2/2,ok/745/8/7/3,ok/836/8/8/8,ok/1017/8/7/6,ok/1197/8/8/7 X sıra 500/8,500/1,500/4,500/0,500/2,500/3,500/4,500/2,500/7,500/2,500/11,500/5,500/0
+v2 fetch: tg 70/71 kanal, video 45, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 6, x 56 (isti 13), 4 dəq 1, rss 629, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 86 namizəd (sahib 10, x 56, tg 45, ig 15, rss 629)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +30,11 @@ v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 18 digər 0 təsdiq 25 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 15 digər 0 təsdiq 25 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 19 digər 0 təsdiq 25 şəxsi 5, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 723 ms — gələn 86, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 56/66, fasilə 4, müddət 11305 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Ağdaş RİH xeta, Cenub.az format, Aia.az format, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API format, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 8/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11306 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30000 ms, cavab 70/71, müddət 13627 ms, yeni video yoxdur, əskik apa_az
+v2 tesdiq: 2133612339953803683 — İstanbul Boğazından Bakırköyə qədər kəsintisiz uzanan avtomobil hərəkəti: — sahibə getmədi
