@@ -1,16 +1,13 @@
-v2 skip: ig-18028593368952139 — eyni video
-v2 skip: tg-aztv_resmi/50474 — eyni video
-v2 skip: tg-mediaaznews/218328 — təhlükəsizlik rəddi yapışıqdır (qan: Beton qarışdıran maşın restoranın yanında dayanmış mikroavtobusa çırpılıb.)
 v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiya Müdafiə Nazirliyi Zaporojyedəki körpülərə zərbə endirildiyini açıqlayıb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 407 ms — gələn 60, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/661/8/8/0,kes/301/8/3/3,ok/1/8/1/0,kes/721/8/3/3,kes/511/8/2/0,kes/451/8/6/1,kes/481/8/2/2,kes/121/8/5/5,kes/601/8/2/0,kes/541/8/1/1,kes/361/8/0/0,kes/241/8/2/2,kes/61/8/4/2,kes/331/8/8/8,kes/181/8/1/1,kes/91/8/8/7, sorğu 1, saat 100/100
+v2 secim: 325 ms — gələn 61, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber yoxlama sekil cəhd 1
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/664/8/8/0,ok/304/8/3/3,ok/4/8/3/0,ok/724/8/4/3,ok/514/8/2/0,ok/454/8/6/1,ok/484/8/4/2,ok/124/8/6/5,ok/604/8/2/0,ok/544/8/1/1,ok/364/8/1/0,ok/244/8/3/2,ok/64/8/5/2,ok/334/8/8/8,ok/184/8/1/1,ok/94/8/8/7 X sıra 500/1,500/0,500/2,500/1,500/0,500/0,500/1,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 28, ig 1/16 hesab, video 19, keş 15, ig ünvansız 15, x 29 (isti 13), 4 dəq 2, rss 999, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 61 namizəd (sahib 4, x 29, tg 28, ig 19, rss 999)
+v2 fetch: IG sıra ok/689/8/8/0,ok/329/8/3/3,ok/29/8/3/0,ok/749/8/4/3,ok/539/8/2/0,ok/479/8/6/1,ok/509/8/4/2,ok/149/8/6/5,ok/629/8/2/0,ok/569/8/1/1,ok/389/8/1/0,ok/269/8/3/2,ok/89/8/5/2,ok/359/8/8/8,ok/209/8/1/1,ok/119/8/8/7 X sıra 500/1,500/0,500/2,500/1,500/0,500/0,500/1,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 70/71 kanal, video 28, ig 1/16 hesab, video 19, keş 15, ig ünvansız 15, x 29 (isti 13), 4 dəq 2, rss 991, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 61 namizəd (sahib 4, x 29, tg 28, ig 19, rss 991)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
@@ -21,13 +18,12 @@ v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: R
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 427 ms — gələn 61, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 83 s
-v2 fetch: TG axtarışı 30000 ms, cavab 70/71, müddət 11259 ms, yeni video var, əskik telegrafmedia
+v2 secim: 305 ms — gələn 61, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/691/8/8/0,kes/331/8/3/3,kes/31/8/1/0,ok/1/8/3/3,kes/541/8/2/0,kes/481/8/6/1,kes/511/8/2/2,kes/151/8/5/5,kes/631/8/2/0,kes/571/8/1/1,kes/391/8/0/0,kes/271/8/2/2,kes/91/8/4/2,kes/361/8/8/8,kes/211/8/1/1,kes/121/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/676/8/8/0,ok/316/8/3/3,ok/16/8/3/0,ok/736/8/4/3,ok/526/8/2/0,ok/466/8/6/1,ok/496/8/4/2,ok/136/8/6/5,ok/616/8/2/0,ok/556/8/1/1,ok/376/8/1/0,ok/256/8/3/2,ok/76/8/5/2,ok/346/8/8/8,ok/196/8/1/1,ok/106/8/8/7 X sıra 500/1,500/0,500/2,500/1,500/0,500/0,500/1,500/0,500/5,500/0,500/12,500/1,500/2
-v2 fetch: tg 70/71 kanal, video 28, ig 1/16 hesab, video 19, keş 15, ig ünvansız 15, x 29 (isti 13), 4 dəq 2, rss 999, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 61 namizəd (sahib 4, x 29, tg 28, ig 19, rss 999)
+v2 fetch: IG sıra ok/693/8/8/0,ok/333/8/3/3,ok/33/8/3/0,ok/3/8/4/3,ok/543/8/2/0,ok/483/8/6/1,ok/513/8/4/2,ok/153/8/6/5,ok/633/8/2/0,ok/573/8/1/1,ok/393/8/1/0,ok/273/8/3/2,ok/93/8/5/2,ok/363/8/8/8,ok/213/8/1/1,ok/123/8/8/7 X sıra 500/1,500/0,500/2,500/1,500/0,500/0,500/1,500/0,500/5,500/0,500/12,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 28, ig 1/16 hesab, video 19, keş 15, ig ünvansız 15, x 29 (isti 13), 4 dəq 2, rss 992, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 61 namizəd (sahib 4, x 29, tg 28, ig 19, rss 992)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54498 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail əsgərlərinin yeniyetməyə qarşı hərəkətləri müşahidə kameraları tərəfindən qeydə alınıb.)
@@ -38,3 +34,7 @@ v2 skip: tg-flash1news/115988 — təhlükəsizlik rəddi yapışıqdır (qan: R
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 8 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 345 ms — gələn 61, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 kino: yoxlanılır – Şir evdən getdi
+v2 kino: fayl ünvanı alınmadı
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
