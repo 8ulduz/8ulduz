@@ -1,24 +1,24 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-globalinfo_az/52243 — eyni video
 v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 1992-ci ilə aid videonun süni intellekt tətbiqi ilə dudak hərəkətləri üzərindən analiz edilməsi.)
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
 v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
 v2 skip: tg-bakutvxeber/138447 — eyni video
 v2 skip: tg-telegrafmedia/42343 — eyni video
 v2 skip: tg-aztv_resmi/50475 — eyni video
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 18:04:04 gün AZ 14 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 18:04:04 gün AZ 11 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 17 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52243 1dəq eyni video
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 18:04:40 gün AZ 15 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 18:04:42 gün AZ 12 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 17 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
+v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52243 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1051 ms — gələn 90, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 merhele: instagram hazırlıq 25 s, növbə 0 s, qalıb 149 s
-v2 post: instagram — son 24 saatda API ilə 73/100
-v2 post: facebook — https://www.facebook.com/reel/2096814167700708
+v2 secim: 1273 ms — gələn 89, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 29999 ms, cavab 70/71, müddət 11052 ms, yeni video yoxdur, əskik trendnewsagency
+v2 fetch: əlavə lent 56/66, fasilə 4, müddət 11463 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11666 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/596/8/7/0,ok/56/8/3/2,ok/326/8/2/0,ok/146/8/3/3,ok/386/8/2/0,ok/26/8/6/0,ok/446/8/3/3,ok/176/8/6/5,ok/206/8/1/0,ok/777/8/4/3,ok/686/8/1/0,ok/566/8/2/1,ok/86/8/6/2,ok/626/8/8/8,ok/356/8/3/2,ok/236/8/8/7 X sıra 404/3,500/0,404/5,500/1,500/4,500/4,200/0,500/0,500/6,500/1,200/11,200/1,404/5
-v2 fetch: tg 71/71 kanal, video 62, ig 1/16 hesab, video 20, keş 15, ig ünvansız 11, x 46 (isti 13), 4 dəq 2, rss 936, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
-v2 fetch: 90 namizəd (sahib 4, x 46, tg 62, ig 20, rss 936)
+v2 fetch: IG sıra ok/673/8/7/0,ok/73/8/3/2,ok/42/8/2/0,ok/223/8/3/3,ok/463/8/2/0,ok/103/8/6/0,ok/523/8/3/3,ok/253/8/6/5,ok/283/8/1/0,ok/853/8/4/3,ok/763/8/1/0,ok/643/8/2/1,ok/163/8/6/2,ok/703/8/8/8,ok/433/8/3/2,ok/313/8/8/7 X sıra 500/3,500/0,500/5,500/1,500/4,404/4,500/0,500/0,500/6,500/1,500/11,500/1,500/5
+v2 fetch: tg 70/71 kanal, video 61, ig 0/16 hesab, video 20, keş 16, ig ünvansız 11, x 46 (isti 13), 4 dəq 2, rss 948, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 89 namizəd (sahib 4, x 46, tg 61, ig 20, rss 948)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -30,11 +30,11 @@ v2 skip: tg-bakutvxeber/138447 — eyni video
 v2 skip: tg-telegrafmedia/42343 — eyni video
 v2 skip: tg-aztv_resmi/50475 — eyni video
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 18:04:40 gün AZ 15 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 18:04:42 gün AZ 12 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 17 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2
-v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52243 2dəq eyni video
+v2 az: 1 namizəd (eyni 1): tg-globalinfo_az/52243 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1061 ms — gələn 90, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhDUsJ2MIaP/
-v2 fetch: IG sıra kes/601/8/7/0,ok/1/8/2/2,kes/331/8/2/0,kes/151/8/3/3,kes/391/8/2/0,kes/31/8/6/0,kes/451/8/3/3,kes/181/8/5/5,kes/211/8/0/0,kes/781/8/3/3,kes/691/8/0/0,kes/571/8/1/1,kes/91/8/2/2,kes/631/8/8/8,kes/361/8/2/2,kes/241/8/8/7, sorğu 1, saat 100/100
-v2 post: tg-globalinfo_az/52243 — Azərbaycanda dövlət orqanlarında çalışan şəxslər avtomobillərini pulsuz park edə biləcəklər. — facebook, instagram, youtube
-v2 merhele: tg-globalinfo_az/52243 — aşkar 26 s (ilk oxunuş 24 s, növbə 2 s), endirmə 1 s, tərcümə 16 s, montaj 18 s, yükləmə 42 s, cəmi 107 s
-v2 gecikme: tg-globalinfo_az/52243 — Azərbaycanda dövlət orqanlarında çalışan şəxslər avtomobillərini pulsuz park edə biləcəklər. — aşkar 26 s (ilk oxunuş 24 s, növbə 2 s), endirmə 1 s, tərcümə 16 s, montaj 18 s, yükləmə 42 s, cəmi 107 s, təzə facebook=https://www.facebook.com/reel/2096814167700708 instagram=https://www.instagram.com/reel/DhDUsJ2MIaP/ youtube=https://youtu.be/J7TG-tv3e1s
+v2 secim: 1074 ms — gələn 89, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis son-kadr menbe cəhd 1
+v2 kino: son səhnədə Azərbaycan dili təsdiqlənmədi
+v2 kino: digər mənbələr 10 dəqiqə sonra yoxlanacaq
+v2 kino: növbəti cəhd gözlənilir 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 16, emalda 0
