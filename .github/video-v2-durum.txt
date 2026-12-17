@@ -1,8 +1,9 @@
-v2 secim: 662 ms — gələn 82, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 645 ms — gələn 81, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/1014/8/8/0,ok/1617/8/3/0,ok/924/8/5/0,ok/1104/8/3/2,ok/1497/8/2/0,ok/1135/8/6/0,ok/1345/8/3/3,ok/1707/8/6/5,ok/1195/8/1/0,ok/1165/8/8/6,ok/984/8/1/0,ok/1437/8/1/1,ok/1737/8/7/3,ok/1677/8/8/8,ok/1647/8/5/4,ok/1375/8/8/7 X sıra 500/3,500/0,404/6,404/0,500/3,500/5,404/0,500/3,500/6,404/3,404/13,404/2,404/5
-v2 fetch: tg 71/71 kanal, video 32, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 55 (isti 13), 4 dəq 0, rss 881, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
-v2 fetch: 82 namizəd (sahib 4, x 55, tg 32, ig 14, rss 881)
+v2 fetch: IG sıra ok/1042/8/8/0,ok/1645/8/3/0,ok/952/8/5/0,ok/1132/8/3/2,ok/1525/8/2/0,ok/1163/8/6/0,ok/1374/8/3/3,ok/1735/8/6/5,ok/1223/8/1/0,ok/1193/8/8/6,ok/1012/8/1/0,ok/1465/8/1/1,ok/1765/8/7/3,ok/1705/8/8/8,ok/1675/8/5/4,ok/1404/8/8/7 X sıra 500/3,500/0,404/6,404/0,500/3,404/5,404/0,500/3,500/6,404/3,404/13,500/2,404/5
+v2 fetch: tg 70/71 kanal, video 32, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 54 (isti 13), 4 dəq 0, rss 890, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 5, uyğun 0
+v2 fetch: 81 namizəd (sahib 4, x 54, tg 32, ig 14, rss 890)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -12,20 +13,14 @@ v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 199
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
 v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
 v2 skip: tg-bakutvxeber/138447 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 14 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 15 digər 0 təsdiq 23 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 14 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1015 ms — gələn 82, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 56/66, fasilə 4, müddət 11454 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Ağdaş RİH xeta, Günün Səsi format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
-v2 fetch: yerli sayt 18/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 6/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30003 ms, müddət 11454 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30003 ms, cavab 70/71, müddət 11704 ms, yeni video yoxdur, əskik qafqazinfo
+v2 secim: 1213 ms — gələn 81, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/1026/8/8/0,ok/1629/8/3/0,ok/936/8/5/0,ok/1116/8/3/2,ok/1509/8/2/0,ok/1147/8/6/0,ok/1358/8/3/3,ok/1719/8/6/5,ok/1207/8/1/0,ok/1177/8/8/6,ok/996/8/1/0,ok/1449/8/1/1,ok/1749/8/7/3,ok/1689/8/8/8,ok/1659/8/5/4,ok/1388/8/8/7 X sıra 500/3,500/0,404/6,404/0,500/3,500/5,404/0,500/3,500/6,404/3,404/13,404/2,404/5
-v2 fetch: tg 70/71 kanal, video 32, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 55 (isti 13), 4 dəq 0, rss 883, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 5, uyğun 0
-v2 fetch: 82 namizəd (sahib 4, x 55, tg 32, ig 14, rss 883)
+v2 fetch: IG sıra ok/1045/8/8/0,ok/1649/8/3/0,ok/955/8/5/0,ok/1136/8/3/2,ok/1528/8/2/0,ok/1166/8/6/0,ok/1377/8/3/3,ok/1739/8/6/5,ok/1226/8/1/0,ok/1196/8/8/6,ok/1015/8/1/0,ok/1468/8/1/1,ok/1769/8/7/3,ok/1709/8/8/8,ok/1679/8/5/4,ok/1407/8/8/7 X sıra 500/3,500/0,404/6,404/0,500/3,404/5,404/0,500/3,500/6,404/3,404/13,500/2,404/5
+v2 fetch: tg 70/71 kanal, video 32, ig 0/16 hesab, video 14, keş 16 (limit), ig ünvansız 14, x 54 (isti 13), 4 dəq 0, rss 890, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 5, uyğun 0
+v2 fetch: 81 namizəd (sahib 4, x 54, tg 32, ig 14, rss 890)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +30,11 @@ v2 skip: 2133549302010257664 — təhlükəsizlik rəddi yapışıqdır (ai: 199
 v2 skip: tg-mediaaznews/218343 — təhlükəsizlik rəddi yapışıqdır (qan: Yolun qarlı və buzlu olması səbəbindən sürücü idarəetməni itirib.)
 v2 skip: 2133544216689336500 — təhlükəsizlik rəddi yapışıqdır (qan: Qadın minibüsün altında qaldığı üçün xəsarət alıb.)
 v2 skip: tg-bakutvxeber/138447 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 15 digər 0 təsdiq 22 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 14 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 15 digər 0 təsdiq 23 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 12 digər 0 təsdiq 22 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 18 digər 0 təsdiq 20 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 14 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2599 ms — gələn 81, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: digər mənbələr 10 dəqiqə sonra yoxlanacaq
+v2 kino: növbəti cəhd gözlənilir 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 19, emalda 0
