@@ -1,16 +1,3 @@
-v2 skip: tg-axsamaz1/21346 — eyni video
-v2 skip: tg-ikisahil/50956 — təhlükəsizlik rəddi yapışıqdır (usaq: Motosikletçinin dəmir yolu keçidində qatarın yaxınlaşmasına məhəl qoymaması.)
-v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 5 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1557 ms — gələn 54, blok 4, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/87/8/8/0,ok/27/8/2/2,ok/237/8/2/0,ok/928/8/5/2,ok/448/8/1/0,ok/748/8/7/2,ok/1108/8/4/2,ok/147/8/6/5,ok/508/8/3/1,ok/628/8/5/4,ok/538/8/1/0,ok/57/8/2/2,ok/177/8/6/3,ok/328/8/8/8,ok/207/8/2/1,ok/688/8/8/6 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/3,500/0,500/4,500/0,500/12,200/1,500/2
-v2 fetch: tg 70/71 kanal, video 55, ig 1/16 hesab, video 17, keş 15, ig ünvansız 15, x 27 (isti 13), 4 dəq 0, rss 1018, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 54 namizəd (sahib 4, x 27, tg 55, ig 17, rss 1018)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
 v2 skip: tg-axsamaz1/21346 — eyni video
@@ -38,3 +25,16 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 625 ms — gələn 54, blok 4, köhnə 0, təkrar 3, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12791 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 61
+v2 fetch: IG sıra ok/104/8/8/0,ok/44/8/2/2,ok/254/8/2/0,ok/945/8/5/2,ok/465/8/1/0,ok/765/8/7/2,ok/14/8/4/2,ok/164/8/6/5,ok/525/8/3/1,ok/645/8/5/4,ok/555/8/1/0,ok/74/8/2/2,ok/194/8/6/3,ok/345/8/8/8,ok/224/8/2/1,ok/705/8/8/6 X sıra 500/4,500/0,500/2,500/0,500/0,500/0,500/3,500/0,500/4,500/0,500/12,200/1,500/2
+v2 fetch: tg 71/71 kanal, video 57, ig 1/16 hesab, video 17, keş 15, ig ünvansız 15, x 27 (isti 13), 4 dəq 0, rss 1017, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 54 namizəd (sahib 4, x 27, tg 57, ig 17, rss 1017)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469541518782957 — təhlükəsizlik rəddi yapışıqdır (qan: Tucker Carlson İsrailin Qəzzada uşaqları qəsdən öldürdüyünü bildirib.)
+v2 skip: tg-axsamaz1/21346 — eyni video
+v2 skip: tg-ikisahil/50956 — təhlükəsizlik rəddi yapışıqdır (usaq: Motosikletçinin dəmir yolu keçidində qatarın yaxınlaşmasına məhəl qoymaması.)
+v2 skip: 2133443164744691824 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 5 digər 0 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 15 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 2
+v2 az: 0 namizəd
