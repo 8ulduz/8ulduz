@@ -1,12 +1,5 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): rss-ca47e1ca03332e959fd2 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1683 ms — gələn 49, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 1, az 0, dünya 18, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber yoxlama redd cəhd 1
-v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/47/8/8/1,ok/527/8/4/3,ok/197/8/6/1,ok/347/8/3/1,ok/497/8/2/0,ok/167/8/7/4,ok/137/8/4/2,ok/647/8/5/4,ok/227/8/3/1,ok/557/8/7/6,ok/317/8/0/0,ok/467/8/4/2,ok/107/8/5/1,ok/17/8/8/8,ok/677/8/6/6,ok/287/8/8/5 X sıra 500/11,500/1,500/0,500/0,500/0,500/0,500/1,500/0,500/0,500/0,500/5,500/0,500/1
-v2 fetch: tg 70/71 kanal, video 49, ig 1/16 hesab, video 8, keş 15, ig ünvansız 5, x 22 (isti 13), 4 dəq 1, rss 510, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 49 namizəd (sahib 5, x 22, tg 49, ig 8, rss 510)
+v2 fetch: tg 71/71 kanal, video 49, ig 1/16 hesab, video 9, keş 15, ig ünvansız 5, x 22 (isti 13), 4 dəq 1, rss 511, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 49 namizəd (sahib 5, x 22, tg 49, ig 9, rss 511)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
@@ -19,22 +12,29 @@ v2 skip: 2133412079487083002 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 626 ms — gələn 49, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 488 ms — gələn 49, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10161 ms, yeni video var
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 16887 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 36/38, artım 0, sıra 1,2,3,4,5,7,12,13,14,15,17,18,19,21,23,24,26,28,29,30,33,34,36,37,38,39,41,42,49,50,51,52,53,55,56,57
+v2 fetch: yerli sayt 19/19, YouTube 16/57 (57), YT API ok #37, Facebook icaze (25), icazə 0, limit 0, xəta 41, təzə sayt/yt/fb 9/0/0, lent_503 38, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 17121 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra l503,l503,l503,l503,l503,ok,l503,ok,ok,ok,ok,l503,l503,l503,l503,ok,l503,l503,l503,ok,l503,ok,l503,l503,ok,l503,k404,l503,l503,l503,ok,ok,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,ok,ok,l503,ok,ok,k404,l503,l503,l503,l503,l503,k404,l503,l503,l503
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 61
-v2 fetch: IG sıra ok/49/8/8/1,ok/530/8/4/3,ok/199/8/6/1,ok/349/8/3/1,ok/500/8/2/0,ok/169/8/7/4,ok/139/8/4/2,ok/650/8/5/4,ok/229/8/3/1,ok/560/8/7/6,ok/319/8/0/0,ok/470/8/4/2,ok/109/8/5/1,ok/19/8/8/8,ok/680/8/6/6,ok/289/8/8/5 X sıra 500/11,500/1,500/0,500/0,500/0,500/0,500/1,500/0,500/0,500/0,500/5,500/0,500/1
-v2 fetch: tg 70/71 kanal, video 49, ig 1/16 hesab, video 8, keş 15, ig ünvansız 5, x 22 (isti 13), 4 dəq 1, rss 510, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 49 namizəd (sahib 5, x 22, tg 49, ig 8, rss 510)
+v2 fetch: IG sıra ok/73/8/8/1,ok/553/8/4/3,ok/223/8/6/1,ok/373/8/3/1,ok/523/8/2/0,ok/193/8/7/4,ok/163/8/4/2,ok/673/8/5/4,ok/253/8/3/1,ok/583/8/7/6,ok/343/8/0/0,ok/493/8/4/2,ok/133/8/5/1,ok/43/8/8/8,ok/13/8/7/7,ok/313/8/8/5 X sıra 500/11,500/1,500/0,500/0,500/0,500/0,500/1,500/0,500/0,500/0,500/5,500/0,500/1
+v2 fetch: tg 71/71 kanal, video 49, ig 1/16 hesab, video 9, keş 15, ig ünvansız 5, x 22 (isti 13), 4 dəq 1, rss 511, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 49 namizəd (sahib 5, x 22, tg 49, ig 9, rss 511)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-mediaaznews/218312 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel baş verib.)
-v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 601 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22455 — köhnə xəbər: ilk dərc 602 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/174295 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın Texas ştatında yerləşən neft-kimya kompleksində güclü partlayış və yanğın qeydə alınıb.)
 v2 skip: tg-cenublu_az/32377 — eyni video
-v2 skip: ig-18153894886563118 — eyni hadisə 682 dəq əvvəl
+v2 skip: ig-18153894886563118 — eyni hadisə 683 dəq əvvəl
 v2 skip: 2133413004226289760 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133412079487083002 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 498 ms — gələn 49, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133426969156968860 — Tuncelidə yaşayan 8 yaşlı Zeynep Öztürk 3 ildir ki, piggy bankında topladığı harçlıqlarını Qəzzadakı uşaqlara çatdırmaq üçün bağışladı. — mesaj 2865
+v2 secim: 475 ms — gələn 49, blok 4, köhnə 1, təkrar 4, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 21, emalda 0
