@@ -1,4 +1,3 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: tg-fanat_az/32203 — eyni video
@@ -38,3 +37,4 @@ v2 skip: tg-sia_az/14491 — eyni video
 v2 skip: 2133594066654728430 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 21:53:12 gün AZ 18 digər 0 təsdiq 25 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 21:54:23 gün AZ 15 digər 0 təsdiq 25 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 19 digər 0 təsdiq 24 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 18 şəxsi 2
 v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22460 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
