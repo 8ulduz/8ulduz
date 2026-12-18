@@ -1,3 +1,4 @@
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133871762626506763 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -7,14 +8,22 @@ v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 13dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2133871762626506763 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 545 ms — gələn 66, blok 6, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1262 ms — gələn 67, blok 6, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 46/66, fasilə 4, müddət 18606 ms, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 19084 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
+v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 7, emalda 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/185/8/8/0,ok/335/8/4/1,ok/95/8/4/0,ok/635/8/2/2,ok/275/8/3/0,ok/515/8/6/1,ok/785/8/4/2,ok/5/8/4/4,ok/65/8/3/0,ok/365/8/5/3,ok/245/8/0/0,ok/575/8/3/3,ok/35/8/3/3,ok/425/8/8/8,ok/695/8/7/6,ok/155/8/8/7 X sıra 500/0,200/0,500/7,500/0,500/0,500/0,404/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 17, keş 15, ig ünvansız 13, x 23 (isti 13), 4 dəq 1, rss 942, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 66 namizəd (sahib 10, x 23, tg 41, ig 17, rss 942)
+v2 fetch: IG sıra ok/320/8/8/0,ok/470/8/4/1,ok/230/8/4/0,ok/20/8/2/2,ok/410/8/3/0,ok/650/8/6/1,ok/110/8/4/2,ok/140/8/4/4,ok/200/8/3/0,ok/500/8/5/3,ok/380/8/0/0,ok/710/8/3/3,ok/170/8/3/3,ok/560/8/8/8,ok/50/8/7/6,ok/290/8/8/7 X sıra 500/0,500/0,404/7,500/0,500/0,500/0,404/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 17, keş 15, ig ünvansız 12, x 23 (isti 13), 4 dəq 2, rss 945, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 67 namizəd (sahib 10, x 23, tg 42, ig 17, rss 945)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,14 +36,5 @@ v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 13dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 599 ms — gələn 66, blok 6, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17476 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 17882 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2133871762626506763 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
