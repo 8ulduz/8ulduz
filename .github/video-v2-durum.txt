@@ -1,27 +1,3 @@
-v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2133162252400251344
-v2 secim: 887 ms — gələn 76, blok 3, köhnə 0, təkrar 7, sahib 1, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 69
-v2 fetch: IG sıra ok/440/8/8/0,ok/500/8/3/1,ok/350/8/5/0,ok/620/8/6/4,ok/110/8/3/0,ok/380/8/7/1,ok/260/8/4/4,ok/200/8/5/5,ok/560/8/4/0,ok/80/8/8/8,ok/890/8/0/0,ok/740/8/3/2,ok/19/8/6/4,ok/680/8/8/8,ok/530/8/7/7,ok/140/8/8/7 X sıra 500/3,200/0,200/1,500/1,500/3,200/3,500/1,500/0,200/4,500/3,500/6,500/0,200/3
-v2 fetch: tg 70/71 kanal, video 31, ig 1/16 hesab, video 23, keş 15, ig ünvansız 15, x 38 (isti 13), 4 dəq 0, rss 961, sayt videosu 0, səhifə 1, fb 0, Reportaj 200 video 3, uyğun 0
-v2 fetch: 76 namizəd (sahib 12, x 38, tg 31, ig 23, rss 961)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133810674631684520 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-unikal_az/102527 — eyni hadisə 229 dəq əvvəl
-v2 skip: ig-17971066073982303 — eyni video
-v2 skip: 2133888928482541792 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2133162252400251344
-v2 secim: 1244 ms — gələn 76, blok 3, köhnə 0, təkrar 7, sahib 1, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 4, dərc edilib 6, emalda 1
-v2 fetch: sahib növbəsi 69
-v2 fetch: IG sıra kes/451/8/8/0,kes/511/8/1/1,kes/361/8/4/0,kes/631/8/4/4,kes/121/8/0/0,kes/391/8/7/1,kes/271/8/4/4,kes/211/8/5/5,kes/571/8/1/0,kes/91/8/8/8,ok/1/8/0/0,kes/751/8/2/2,kes/31/8/6/4,kes/691/8/8/8,kes/541/8/7/7,kes/151/8/8/7, sorğu 1, saat 77/100
 v2 fetch: IG sıra ok/451/8/8/0,ok/511/8/3/1,ok/361/8/5/0,ok/631/8/6/4,ok/121/8/3/0,ok/391/8/7/1,ok/271/8/4/4,ok/211/8/5/5,ok/571/8/4/0,ok/91/8/8/8,ok/1/8/0/0,ok/751/8/3/2,ok/31/8/6/4,ok/691/8/8/8,ok/541/8/7/7,ok/151/8/8/7 X sıra 500/3,200/0,200/1,500/1,500/3,200/3,500/1,500/0,200/4,500/3,500/6,500/0,200/3
 v2 fetch: tg 70/71 kanal, video 31, ig 0/16 hesab, video 23, keş 16, ig ünvansız 15, x 38 (isti 13), 4 dəq 0, rss 962, sayt videosu 0, səhifə 1, fb 0, Reportaj 200 video 3, uyğun 0
 v2 fetch: 76 namizəd (sahib 12, x 38, tg 31, ig 23, rss 962)
@@ -38,3 +14,27 @@ v2 skip: 2133888928482541792 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 1: 2133162252400251344
+v2 secim: 1028 ms — gələn 76, blok 3, köhnə 0, təkrar 7, sahib 1, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 69
+v2 fetch: IG sıra ok/455/8/8/0,ok/515/8/3/1,ok/365/8/5/0,ok/635/8/6/4,ok/125/8/3/0,ok/395/8/7/1,ok/275/8/4/4,ok/215/8/5/5,ok/575/8/4/0,ok/95/8/8/8,ok/4/8/0/0,ok/755/8/3/2,ok/34/8/6/4,ok/695/8/8/8,ok/545/8/7/7,ok/155/8/8/7 X sıra 500/3,200/0,200/1,500/1,500/3,200/3,500/1,500/0,200/4,500/3,500/6,500/0,500/3
+v2 fetch: tg 71/71 kanal, video 31, ig 1/16 hesab, video 23, keş 15, ig ünvansız 15, x 38 (isti 13), 4 dəq 0, rss 957, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 76 namizəd (sahib 12, x 38, tg 31, ig 23, rss 957)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133810674631684520 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-unikal_az/102527 — eyni hadisə 229 dəq əvvəl
+v2 skip: ig-17971066073982303 — eyni video
+v2 skip: 2133888928482541792 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 1 növbədə, təzə 1: 2133162252400251344
+v2 secim: 601 ms — gələn 76, blok 3, köhnə 0, təkrar 7, sahib 1, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhF-aXVsaJN/
+v2 sahib: 2133810674631684520 natamam, nəticə çatdı
+v2 post: 2133810674631684520 — Cybertruck-da səyyar qəhvə hazırlanır — facebook, instagram, youtube, telegram
+v2 merhele: 2133810674631684520 — aşkar 29162 s, endirmə 0 s, tərcümə 32 s, montaj 47 s, yükləmə 62 s, cəmi 29307 s
+v2 gecikme: 2133810674631684520 — Cybertruck-da səyyar qəhvə hazırlanır — aşkar 29162 s, endirmə 0 s, tərcümə 32 s, montaj 47 s, yükləmə 62 s, cəmi 29307 s, təzə deyil facebook=https://www.facebook.com/reel/1859456305118846 instagram=https://www.instagram.com/reel/DhF-aXVsaJN/ youtube=https://youtu.be/VTBCKsAUmyc telegram=https://t.me/sekkizulduz_az/1684
