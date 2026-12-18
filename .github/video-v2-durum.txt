@@ -1,19 +1,23 @@
+v2 skip: tg-flash1news/116037 — eyni video
 v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
 v2 skip: 2133962845570076952 — mövzu seçimi bağlıdır
 v2 skip: 2133962792826765576 — təhlükəsizlik rəddi yapışıqdır (qan: Navanın miqrasiya əməliyyatı zamanı İCE əməkdaşına təpik vurması)
 v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
-v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 233 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 234 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133950574727151731 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1414 ms — gələn 108, blok 12, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1231 ms — gələn 109, blok 12, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 11
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 1, emalda 0
+v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 1, emalda 0
 v2 fetch: sahib növbəsi 73
-v2 fetch: IG sıra ok/626/8/8/0,ok/596/8/7/4,ok/21/8/6/0,ok/291/8/6/5,ok/566/8/4/0,ok/322/8/7/1,ok/446/8/4/3,vaxt/2287/8/4/4,ok/416/8/4/0,ok/383/8/8/8,ok/201/8/1/1,ok/111/8/3/2,ok/81/8/7/1,ok/141/8/8/8,ok/51/8/6/6,ok/656/8/8/7 X sıra 500/9,500/2,500/4,500/1,500/0,500/14,500/3,500/1,500/9,500/1,500/7,500/2,500/1
-v2 fetch: tg 71/71 kanal, video 39, ig 1/16 hesab, video 25, keş 15, ig ünvansız 12, x 67 (isti 13), 4 dəq 1, rss 574, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 108 namizəd (sahib 14, x 67, tg 39, ig 25, rss 574)
+v2 fetch: IG sıra ok/696/8/8/0,ok/666/8/7/4,ok/91/8/6/0,ok/361/8/6/5,ok/636/8/4/0,ok/392/8/7/1,ok/515/8/4/3,vaxt/2356/8/4/4,ok/485/8/4/0,ok/453/8/8/8,ok/271/8/1/1,ok/181/8/3/2,ok/151/8/7/1,ok/211/8/8/8,ok/121/8/6/6,ok/31/8/8/7 X sıra 500/9,500/2,500/4,404/1,500/0,500/14,500/3,500/1,500/9,500/1,500/7,500/2,500/1
+v2 fetch: tg 71/71 kanal, video 39, ig 0/16 hesab, video 26, keş 16, ig ünvansız 12, x 73 (isti 13), 4 dəq 1, rss 570, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 115 namizəd (sahib 14, x 73, tg 39, ig 26, rss 570)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -29,12 +33,8 @@ v2 skip: 2133962845570076952 — mövzu seçimi bağlıdır
 v2 skip: 2133962792826765576 — təhlükəsizlik rəddi yapışıqdır (qan: Navanın miqrasiya əməliyyatı zamanı İCE əməkdaşına təpik vurması)
 v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
-v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 233 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 234 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133950574727151731 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1444 ms — gələn 108, blok 12, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis ffmpeg vaxt cəhd 1
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 1, emalda 0
