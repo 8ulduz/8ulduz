@@ -1,5 +1,3 @@
-v2 skip: tg-xeberleroxu/181511 — mövzu seçimi bağlıdır
-v2 skip: 2133977650108432449 — mövzu seçimi bağlıdır
 v2 skip: 2133976804478120249 — mövzu seçimi bağlıdır
 v2 skip: 2133971805438345568 — mövzu seçimi bağlıdır
 v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
@@ -9,11 +7,13 @@ v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1633 ms — gələn 117, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 75, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1453 ms — gələn 117, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 75, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/241/8/7/0,kes/543/8/2/1,kes/452/8/5/0,kes/60/8/4/4,kes/30/8/1/0,ok/0/8/7/1,kes/210/8/3/2,kes/392/8/3/3,kes/633/8/0/0,kes/603/8/7/7,kes/513/8/1/1,kes/422/8/2/2,kes/271/8/4/1,kes/362/8/8/8,kes/90/8/5/5,kes/331/8/8/7, sorğu 1, saat 97/100
+v2 tesdiq: tg-cbctvaz/75375 — ABŞ-nin müdafiə katibi Pit Heqset Avropa ölkələrinin miqrasiya və müdafiə siyasətini tənqid edib. — mesaj 3151
 v2 fetch: sahib növbəsi 75
-v2 fetch: IG sıra ok/238/8/8/0,ok/540/8/7/1,ok/449/8/5/0,ok/57/8/5/4,ok/27/8/4/0,ok/690/8/7/1,ok/207/8/4/2,ok/389/8/3/3,ok/630/8/3/0,ok/600/8/7/7,ok/510/8/1/1,ok/419/8/2/2,ok/268/8/7/1,ok/359/8/8/8,ok/87/8/6/5,ok/328/8/8/7 X sıra 500/2,200/3,500/6,500/2,500/1,500/13,500/4,500/0,200/10,500/1,500/8,500/2,200/0
-v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 17, keş 15, ig ünvansız 11, x 74 (isti 13), 4 dəq 2, rss 490, sayt videosu 1, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 117 namizəd (sahib 13, x 74, tg 34, ig 17, rss 490)
+v2 fetch: IG sıra ok/242/8/8/0,ok/544/8/7/1,ok/453/8/5/0,ok/61/8/5/4,ok/31/8/4/0,ok/1/8/7/1,ok/211/8/4/2,ok/393/8/3/3,ok/634/8/3/0,ok/604/8/7/7,ok/514/8/1/1,ok/423/8/2/2,ok/272/8/7/1,ok/363/8/8/8,ok/91/8/6/5,ok/332/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/1,500/13,500/4,500/0,200/10,500/1,500/8,500/2,200/0
+v2 fetch: tg 71/71 kanal, video 35, ig 1/16 hesab, video 17, keş 15, ig ünvansız 11, x 74 (isti 13), 4 dəq 3, rss 490, sayt videosu 1, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
+v2 fetch: 118 namizəd (sahib 13, x 74, tg 35, ig 17, rss 490)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +33,8 @@ v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116037 — eyni video
 v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): tg-bakuplus/72629 0dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1453 ms — gələn 117, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 75, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/241/8/7/0,kes/543/8/2/1,kes/452/8/5/0,kes/60/8/4/4,kes/30/8/1/0,ok/0/8/7/1,kes/210/8/3/2,kes/392/8/3/3,kes/633/8/0/0,kes/603/8/7/7,kes/513/8/1/1,kes/422/8/2/2,kes/271/8/4/1,kes/362/8/8/8,kes/90/8/5/5,kes/331/8/8/7, sorğu 1, saat 97/100
-v2 tesdiq: tg-cbctvaz/75375 — ABŞ-nin müdafiə katibi Pit Heqset Avropa ölkələrinin miqrasiya və müdafiə siyasətini tənqid edib. — mesaj 3151
+v2 secim: 1332 ms — gələn 118, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 1, az 0, dünya 74, geniş 0, 4dəq-az 1, kvota-az 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 26 s
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 4, emalda 0
