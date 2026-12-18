@@ -1,5 +1,3 @@
-v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133829783502872971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133828814086017129 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
@@ -8,17 +6,14 @@ v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Ş
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:18:52 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:18:52 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-aztv_resmi/50486 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:19:31 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:18:52 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-aztv_resmi/50486 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 531 ms — gələn 58, blok 8, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 4
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 7, emalda 0
+v2 secim: 1014 ms — gələn 58, blok 8, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/120/8/8/0,ok/151/8/6/6,ok/211/8/4/0,ok/391/8/3/2,ok/511/8/2/0,ok/601/8/6/1,ok/59/8/4/2,ok/361/8/4/4,ok/181/8/3/0,ok/691/8/5/3,ok/481/8/0/0,ok/241/8/2/1,ok/301/8/3/3,ok/29/8/8/8,ok/421/8/8/7,ok/331/8/8/7 X sıra 500/0,200/0,500/4,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 60, ig 1/16 hesab, video 25, keş 15, ig ünvansız 16, x 17 (isti 13), 4 dəq 1, rss 989, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 58 namizəd (sahib 10, x 17, tg 60, ig 25, rss 989)
+v2 fetch: IG sıra ok/159/8/8/0,ok/190/8/6/6,ok/250/8/4/0,ok/430/8/3/2,ok/550/8/2/0,ok/640/8/6/1,ok/98/8/4/2,ok/400/8/4/4,ok/38/8/4/0,ok/8/8/5/3,ok/520/8/0/0,ok/280/8/2/1,ok/340/8/3/3,ok/68/8/8/8,ok/460/8/8/7,ok/370/8/8/7 X sıra 500/0,500/0,500/4,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 60, ig 1/16 hesab, video 25, keş 15, ig ünvansız 17, x 17 (isti 13), 4 dəq 1, rss 990, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 10, x 17, tg 60, ig 25, rss 990)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +30,11 @@ v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Ş
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:18:52 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:18:52 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-aztv_resmi/50486 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:19:31 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:18:52 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-aztv_resmi/50486 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 525 ms — gələn 58, blok 8, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhFY2TSuJlo/
+v2 post: tg-aztv_resmi/50486 — Ağdam Sənaye Parkında məhsul satışı artır — facebook, instagram, youtube
+v2 merhele: tg-aztv_resmi/50486 — aşkar 8 s (ilk oxunuş 7 s, növbə 1 s), endirmə 2 s, tərcümə 29 s, montaj 132 s, yükləmə 60 s, cəmi 234 s
+v2 gecikme: tg-aztv_resmi/50486 — Ağdam Sənaye Parkında məhsul satışı artır — aşkar 8 s (ilk oxunuş 7 s, növbə 1 s), endirmə 2 s, tərcümə 29 s, montaj 132 s, yükləmə 60 s, cəmi 234 s, təzə facebook=https://www.facebook.com/1470250006171917/videos/1903433830654832 instagram=https://www.instagram.com/reel/DhFY2TSuJlo/ youtube=https://youtu.be/6snWIvQCwsE
