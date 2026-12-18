@@ -1,4 +1,3 @@
-v2 secim: 156 ms — gələn 45, blok 3, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10047 ms, yeni video yoxdur
 v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11115 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: YT say 0/2, artım 0, sıra 
@@ -38,3 +37,4 @@ v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 413 dəq əvvəl (həd
 v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 406 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
