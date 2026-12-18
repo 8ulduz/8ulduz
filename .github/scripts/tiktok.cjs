@@ -502,7 +502,8 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
       const d=inboxDurum(state,now,opt);
       if (!d.emal && !d.statusXeta) return false;
     }
-    ctx.log(`tiktok: 24 saatda ${gozleyen} göndəriş üçün dərc təsdiqlənməyib (cəmi ${cemi})`);
+    if (v2Inbox) ctx.log(`tiktok: 24 saatda ${gozleyen} göndəriş üçün dərc təsdiqlənməyib (cəmi ${cemi})`);
+    else ctx.log(`tiktok: 24 saatda ${gozleyen} qaralama dərc gözləyir (TikTok-un həddi ${opt.maxInbox}; cəmi göndərilən ${cemi}) — tətbiqdə dərc edin, növbəti sonra`);
     return true;
   };
 
