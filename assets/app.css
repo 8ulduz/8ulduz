@@ -1164,3 +1164,6 @@ nav.main .nav-more>summary{padding:0 8px}
 /* Kənar blok çəkilmir (sürət 11-24) */#view>section,#view>.lazy-sec,#view>details,#footer,.grid>.card,.latest-grid>.card{content-visibility:auto;contain-intrinsic-block-size:auto 360px}#view>:has(details[open]),#view>#vlent,.card:has(details[open]){content-visibility:visible}
 [data-bolme]:not([data-bolme=iqtisadiyyat]) #markets{display:none}
 [data-bolme=sondeqiqe]{--sec:#be2323}[data-bolme=gundem]{--sec:#065da0}[data-bolme=siyaset]{--sec:#62368c}[data-bolme=iqtisadiyyat]{--sec:#566213}[data-bolme=idman]{--sec:#137738}[data-bolme=bolgeler]{--sec:#65452a}[data-bolme=sosial]{--sec:#19385f}[data-bolme=prezident]{--sec:#8e6300}[data-bolme=cemiyyet]{--sec:#006e64}[data-bolme=dunya]{--sec:#006f8c}[data-bolme=medeniyyet]{--sec:#8b2d72}[data-bolme=heyat]{--sec:#ad4a00}[data-bolme=tehsil]{--sec:#474698}[data-bolme=video]{--sec:#981c48}[data-bolme] #sitehead{background:var(--sec)}[data-bolme] nav.main>a{background:#0003;color:#fff}[data-bolme] nav.main a.on{background:#111;color:#fff}[data-bolme] .topbar{--muted:#fff}
+
+/* Yan slaydın ölçüsü məlumdur, mətn və şəkil yalnız yaxınlaşanda çəkilir. */
+@media(max-width:900px){.hero-row>.hero-main{aspect-ratio:16/9;content-visibility:auto}}

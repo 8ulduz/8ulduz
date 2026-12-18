@@ -490,7 +490,8 @@ export async function mount(sec, S, still = () => false, given = null) {
   }
   const tick = setInterval(() => { due = true; fresh(); swap(); }, FRESH);
   // Video siyahısı (S.video) zolaqdan gec gəlibsə: gələn kimi yoxlanır (ən çoxu 30 s gözlənir).
-  const wait = setInterval(() => { if (S?.video || ++waits > 30) { clearInterval(wait); if (S?.video) { due = true; fresh(); } } }, 1000);
+  // Siyahı ilk seçimə daxil olubsa bir saniyə sonra eyni videoları yenidən seçmək lazım deyil.
+  const wait = S?.video ? null : setInterval(() => { if (S?.video || ++waits > 30) { clearInterval(wait); if (S?.video) { due = true; fresh(); } } }, 1000);
   const end = () => { stop(); io.disconnect(); clearTimeout(hold); clearInterval(tick); clearInterval(wait); ac.abort(); if (drop === end) drop = null; };
   drop = end;
 }

@@ -386,3 +386,80 @@ test('speed 2026-11-29: the tool asks the image Worker once per picture per run 
   assert.match(wf, /name: Şəkil yaddaşını saxla\n\s+if: always\(\) && github\.event_name != 'pull_request'/, 'PR yaddaş yazmır (repo keşi dolmasın)');
   assert.ok(wf.includes('-mtime +2 -delete'), 'köhnə şəkil silinir');
 });
+
+test('search and region indexing yields, discards superseded archives and preserves matching and deduplication', async () => {
+  let yields = 0, time = 0;
+  const ctx = app({ scheduler: { yield: async () => { yields++; } }, performance: { now: () => ++time } });
+  const run = code => vm.runInContext(code, ctx);
+  ctx.live = [story(1, { title: 'Bakıda küçə yeniləndi' })];
+  ctx.historyRows = Array.from({length: 150}, (_, i) => story(i + 2));
+  run('S.data = {articles:live}; S.q = "bakı"; S.archive = {gundem:{rows:historyRows}}; S.arxV = 1;');
+  const first = run('prepareIndex()');
+  assert.equal(run('allNews()'), ctx.live, 'current feed remains available while indexing');
+  await run('S.arxV++; S.archive.gundem.rows = [...historyRows, live[0]]; prepareIndex()');
+  await first;
+  assert.ok(yields > 3);
+  assert.equal(run('S.allV'), 2);
+  assert.equal(run('S.all.length'), 151);
+  assert.equal(run('SEARCH_TEXT.size'), 151);
+  const rows = run('S.all');
+  await run('S.q = ""; prepareIndex()');
+  assert.equal(run('allNews()'), rows);
+  assert.equal(run('TOPIC_TEXT.has(S.all[0])'), true);
+  assert.deepEqual(Array.from(run('clubList("bolgeler", "Bakı")'), a => a.id), ['id1']);
+  const n = yields;
+  await run('prepareIndex()');
+  assert.equal(yields, n);
+});
+
+test('home defers distant cards, keeps the total and refreshes the key when visible content changes', () => {
+  const ctx = app({ IntersectionObserver: class {} });
+  const run = code => vm.runInContext(code, ctx);
+  ctx.rows = Array.from({length: 20}, (_, i) => story(i));
+  run('S.data = {articles:rows}; S.og = {}; globalThis.c = CATS.find(x => x.slug === "gundem")');
+  const first = run('lazySection(c, rows)');
+  const make = run('[...lazyHtml.values()][0]');
+  assert.equal(typeof make, 'function');
+  assert.equal(make(), run('catSection(c, rows)'));
+  assert.match(make(), />20 xəbər</);
+  assert.equal((make().match(/<article/g) || []).length, 12);
+  assert.notEqual(run('rows[0].title = "Dəyişən başlıq"; lazySection(c, rows)'), first);
+});
+
+test('phone home skips hidden duplicate presidential cards and restores the desktop block at the CSS breakpoint', () => {
+  const media = { matches: true };
+  const ctx = app({ matchMedia: q => q === '(max-width:600px)' ? media : { matches: false } });
+  ctx.rows = [story(1, { category: 'prezident', source: 'Prezident.az', title: 'Prezident İlham Əliyev qəbul edib' })];
+  const run = code => vm.runInContext(code, ctx);
+  run('S.data = {articles:rows}; S.partial = true; S.og = {}');
+  assert.doesNotMatch(run('homeView()'), /class="pcard/);
+  media.matches = false;
+  assert.match(run('homeView()'), /class="pcard/);
+});
+
+test('an early traffic visit can restore the server-rendered home before updating the feed', () => {
+  const tasks = [], ctx = app({ requestIdleCallback: f => tasks.push(f) });
+  const run = code => vm.runInContext(code, ctx);
+  const nodes = [{ hero: true }, { cards: true }];
+  ctx.document.createDocumentFragment = () => ({ append(...kids) { this.kids = kids; } });
+  ctx.box = { childNodes: nodes, replaceChildren(f) { this.restored = f.kids; } };
+  run('S.lang = "az"; S.sy = 80; S.homeKeep = homeFragment(box); S.data = { articles: [] };');
+  assert.equal(run('restoreHome(box)'), true);
+  assert.equal(ctx.box.restored[0], nodes[0]);
+  assert.equal(ctx.box.restored[1], nodes[1]);
+  assert.equal(run('S.keptY'), 80);
+  assert.equal(tasks.length, 1);
+  assert.equal(tasks[0], run('renderView'));
+  run('S.homeKeep = homeFragment(box); S.lang = "ru"');
+  assert.equal(run('restoreHome(box)'), false);
+});
+
+test('transfer menu reuses the exact sports section pool without merging unrelated sections again', () => {
+  const ctx = app(), run = code => vm.runInContext(code, ctx);
+  ctx.rows = [story(1), story(2, { category: 'idman', tp: [], title: 'Basketbol klubu transferi təkzib etdi' })];
+  ctx.archive = [story(3, {category: 'idman', tp: ['transfer'], title: 'Basketbol komandası yeni transferini təqdim etdi' })];
+  run('S.data={articles:rows}; S.archive={idman:{rows:archive, at:Date.now()}}; catPool("idman",rows.slice(1));');
+  run('withArchive=()=>{throw Error("unexpected second merge")}; S.sportTab="Transfer xəbərləri"');
+  assert.match(run('subNav("idman")'), /data-club="Basketbol transferləri"/);
+  assert.equal(run('clubMatches(rows[1],"Transfer xəbərləri")'), false);
+});
