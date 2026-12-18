@@ -1,14 +1,15 @@
-v2 skip: tg-bakutvxeber/138475 — köhnə xəbər: ilk dərc 220 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər növbə 21:55:17 gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 11 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1506 ms — gələn 114, blok 17, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 1, emalda 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 1, emalda 0
+v2 secim: 1072 ms — gələn 112, blok 17, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11221 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11221 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11271 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 73
-v2 fetch: IG sıra ok/1132/8/8/0,ok/1073/8/7/4,ok/1043/8/6/0,ok/1013/8/6/5,ok/983/8/4/0,ok/953/8/7/1,ok/893/8/4/3,ok/863/8/4/4,-,-,-,-,-,-,-,- X sıra 500/9,500/1,500/6,500/1,500/0,500/15,404/3,500/1,404/9,200/1,404/7,404/3,500/1
-v2 fetch: tg 71/71 kanal, video 39, ig 0/16 hesab, video 7, keş 8 (limit), ig ünvansız 12, x 81 (isti 13), 4 dəq 0, rss 587, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 114 namizəd (sahib 14, x 81, tg 39, ig 7, rss 587)
+v2 fetch: IG sıra ok/1193/8/8/0,ok/1134/8/7/4,ok/1104/8/6/0,ok/1074/8/6/5,ok/1044/8/4/0,ok/1014/8/7/1,ok/954/8/4/3,ok/924/8/4/4,-,-,-,-,-,-,-,- X sıra 500/9,500/1,500/6,500/1,404/0,500/15,404/3,500/1,500/9,500/1,404/7,404/3,500/1
+v2 fetch: tg 71/71 kanal, video 39, ig 0/16 hesab, video 7, keş 8 (limit), ig ünvansız 12, x 80 (isti 13), 4 dəq 0, rss 589, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 112 namizəd (sahib 14, x 80, tg 39, ig 7, rss 589)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -23,7 +24,7 @@ v2 skip: 2133962845570076952 — mövzu seçimi bağlıdır
 v2 skip: 2133962792826765576 — təhlükəsizlik rəddi yapışıqdır (qan: Navanın miqrasiya əməliyyatı zamanı İCE əməkdaşına təpik vurması)
 v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
-v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 210 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133950574727151731 — mövzu seçimi bağlıdır
 v2 skip: 2133940362825634205 — mövzu seçimi bağlıdır
@@ -32,9 +33,8 @@ v2 skip: 2133940361642815500 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133939895970447621 — mövzu seçimi bağlıdır
 v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
 v2 skip: 2133937954360086859 — mövzu seçimi bağlıdır
-v2 skip: tg-bakutvxeber/138475 — köhnə xəbər: ilk dərc 220 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər növbə 21:55:17 gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 11 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1267 ms — gələn 114, blok 17, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133976368979308747 — Mövsümün əvvəlində böyük qəza 😱 2026-cı il başlanğıcdan bəri saf dram təqdim edib - ən dramatik 28 anı indi YouTube-da izləyin — mesaj 3127
+v2 secim: 1088 ms — gələn 112, blok 17, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 1, emalda 0
