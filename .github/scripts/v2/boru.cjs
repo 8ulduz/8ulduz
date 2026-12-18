@@ -64,7 +64,7 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-kadr-1",Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.danisiq,o.obyektler,cues
+    "butov-basliq-2",Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -128,6 +128,7 @@ async function boru(opts = {}) {
       const tarix = x.gelib || x.id;
       if ((state.sahibEmr ||= {})[x.id] !== tarix) {
         if (state.baxildi) delete state.baxildi[x.id];
+        if (state.cehd) delete state.cehd[x.id];
         state.sahibEmr[x.id] = tarix;
       }
     }
@@ -522,7 +523,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     }
   }
   if (sec.tur === "tgfile") sec.text = "";
-  if (!title || (!sec.kino && !(ozBasliq ? Q.menaliBasliq(title) : Y.menaliBasliq(title)))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
+  if (ozBasliq && !require("../video-xeber.cjs").sabitBasliq(title))
+    return {ok:false,kod:"oz_basliq",sebeb:"Başlıq bütöv yerləşmir. Daha qısa başlıqla videonu yenidən göndərin."};
+  if (ozBasliq && !Q.menaliBasliq(title))
+    return {ok:false,kod:"oz_basliq",sebeb:"Göndərdiyiniz başlıq dil və məzmun yoxlamasından keçmədi. Başlığı dəqiqləşdirib video ilə birlikdə yenidən göndərin."};
+  if (!title || (!sec.kino && !ozBasliq && !Y.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
   if (idman || idmanVideo({title})) cues = [];
   else if (xarici && !hazirTercume) {
     try {
@@ -555,7 +560,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { ozBasliq:!!ozBasliq, file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
   for (let cehd=0; ; cehd++) {
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);

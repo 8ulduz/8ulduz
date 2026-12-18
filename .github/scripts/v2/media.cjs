@@ -287,10 +287,10 @@ function yigisdir(ass, lf) {
     return [s.replace(alpha,"\\1a&H" + a + "&")];
   }).join("\n");
 }
-function altBlok(title, duration, dest, { width, height, yazilar, obyektler = [], subs, teze, ozBasliq }) {
+function altBlok(title, duration, dest, { width, height, yazilar, obyektler = [], subs, teze }) {
   const V = require("../video-xeber.cjs");
   const { SABIT } = V;
-  const head = V.sabitBasliq(title,ozBasliq);
+  const head = V.sabitBasliq(title);
   if (!head) return null;
   const p = { footage:true, head, sabitBlok:SABIT, tur:"xeber", tercumeVaxt:Boolean(subs) };
   const fade = V.blok(p).fadeTop;

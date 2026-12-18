@@ -303,7 +303,7 @@ function prepare(a, opt = {}) {
   if (!title) throw new Error("başlıq yoxdur");
   const footage = Boolean(opt.footage), tur = a.tur === "maraqli" ? "maraqli" : "xeber";
   // Başlıq 2 sətirdir (BASLIQ) — görüntülü və görüntüsüz videoda; sığmırsa video hazırlanmır (kəsilmir, «…» yoxdur).
-  let head = iriBasliq(title, clean(a.qisa));
+  let head = opt.sabitBlok ? sabitBasliq(title) : iriBasliq(title, clean(a.qisa));
   if (!head) throw qapiXeta(basliqXeta(a));
   // Altyazı ekranda yoxdur (sahib, 2026-12-06): mətn yalnız səsə gedir (say); hissələrə bölünmə oxunuşun nəfəsi üçün qalır.
   const sentences = captionSentences(bodyText(a), footage ? CAPF : CAP), chunks = sentences.flat();
@@ -729,35 +729,32 @@ const SABIT = Object.freeze({ lineX:20, textX:60, right:908, logoY:1392 });
 const TERCUME = Object.freeze({ size:60, w:SABIT.right - SABIT.textX - 36, lines:2, outline:2.5 });
 const TERCUME_ALT = SABIT.logoY - 44;
 const TERCUME_UST = TERCUME_ALT - TERCUME.lines * 64 - 24;
-function sabitBasliq(title, tam=false) {
+// Əvvəl iki sətirə yerləşdir. Uzun başlığın xəbəri və istinadı çox vaxt
+// son sözlərdədir. Qalan mətni atmaq əvəzinə eyni blokda sətirləri artır.
+function sabitBasliq(title) {
+  const metn = clean(title);
+  if (!metn) return null;
   const en = SABIT.right - SABIT.textX - 24;
-  for (const size of [68,64,60,56,52,48,44]) {
+  for (const size of [68,64,60,56,52,48,44,42,40,38,36,34,32,30,28,26]) {
     const uzunluq = s => textWidth(s,size,"black");
-    const lines = wrap(title,size,"black",en);
-    if (!lines.length || lines.length > 2 || lines.some(s => uzunluq(s) > en)) continue;
-    // İkinci sətrə tək söz düşməsin deyə sətirlərin enini tarazla.
-    if (lines.length === 2) {
-      const sozler = lines[0].split(" ");
-      while (sozler.length > 1) {
-        const alt = sozler.pop() + " " + lines[1];
-        if (uzunluq(alt) >= uzunluq(lines[0])) break;
-        lines[0] = sozler.join(" ");
-        lines[1] = alt;
+    const lines = wrap(metn,size,"black",en);
+    if (!lines.length || lines.length * size > 136 || lines.some(s => uzunluq(s) > en)) continue;
+    // Son sətirdə tək söz qalanda yuxarıdakı sətirlərdən söz daşı.
+    // Yalnız iki qonşu sətrin en fərqini azaldan dəyişikliklərə icazə ver.
+    for (let n=1; n<lines.length; n++) {
+      for (let i=lines.length-1; i>0; i--) {
+        const sozler=lines[i-1].split(" ");
+        while (sozler.length>1) {
+          const alt=sozler.pop()+" "+lines[i];
+          if (uzunluq(alt)>=uzunluq(lines[i-1])) break;
+          lines[i-1]=sozler.join(" ");
+          lines[i]=alt;
+        }
       }
     }
-    return {size,lines};
+    if (lines.join(" ")===metn) return {size,lines};
   }
-  // Sahibin yazdığı başlığı ixtisar etmə. Eyni hündürlükdə bloka yerləşdir.
-  if (tam) {
-    for (const size of [42,40,38,36,34,32,30,28,26]) {
-      const lines=wrap(title,size,"black",en);
-      if (lines.length && lines.length*size<=136 && lines.every(s=>textWidth(s,size,"black")<=en) &&
-          lines.join(" ")===title) return {size,lines};
-    }
-    return null;
-  }
-  const qisa = basliqQisalt(title);
-  return qisa && qisa !== title ? sabitBasliq(qisa) : null;
+  return null;
 }
 const HEAD_LH = 1.04;
 const headStep = p => Math.round(p.head.size * HEAD_LH);
@@ -1870,7 +1867,7 @@ async function render(a, out, opt = {}) {
     for (const z of r.duzelis) { d[z.sahe] = r.obj[z.sahe]; log(`video: qrammatika (${z.yol}) — ${z.sahe}: «${z.evvel}» → «${z.sonra}»`); }
     if (Object.keys(d).length) a = { ...a, ...d };
   }
-  const p = prepare(a, { cats, footage: clips.length > 0 || sekiller.length > 0 });
+  const p = prepare(a, { cats, sabitBlok:!!mv, footage: clips.length > 0 || sekiller.length > 0 });
   if (mv) {
     p.sabitBlok = SABIT;
     p.head = sabitBasliq(p.head.lines.join(" "));

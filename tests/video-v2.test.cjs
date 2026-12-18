@@ -1147,3 +1147,41 @@ test("Instagram başlığı və mənbə izahındakı mövzular eyni kateqoriyaya
     assert.equal(V.istiqamet({text}),q);
   }
 });
+
+test("İmzalı futbol tapşırığı xüsusi hərfsiz başlıqla montaja və paylaşım mətninə keçir",async()=>{
+  const title="Dabanla vurulan qollar";
+  let hazir, meta;
+  const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},duration:92.067,
+    namized:[xeber({nov:"sahib",sahib:true,sahibBot:1,_sahibImzali:true,_tgBasliq:title,
+      hesab:"goaltimemedia",text:"When players score a fantastic goals",title:""})],
+    hokm:{red:"",sehneNovu:"futbol",idman:true,ortuk:[],basliq:"Futbolçular qol vurdu"},
+    yaz:()=>assert.fail("idmanda tərcümə olmur"),yoxla:()=>assert.fail("sahibin başlığı dəyişmir"),
+    render:o=>{hazir=o;fs.writeFileSync(o.out,"test");return {ok:true};},
+    paylas:async(file,x)=>{meta=require("../.github/scripts/v2/paylas.cjs").metaOf(x);return [{net:"facebook"}];}});
+  await a.hesabat;
+  assert.equal(hazir?.title,title,a.log.join("\n"));
+  assert.equal(hazir.trim,0);
+  assert.equal(hazir.subs,"");
+  assert.equal(Q.yazi(meta),title);
+  assert.equal(Q.yazi({title}),title);
+  for(const s of ["Qatar yolda qaldı","Yeni yol salınıb","Su basan yollar","Yeni oyun rekordu","Qatar yolda qalib"])
+    assert.equal(Q.menaliBasliq(s),true,s);
+  for(const s of ["When players score a fantastic goals","Just Nico Paz things","Football highlights","Goller ve aslanlar","Qatar yolda https://example.org"])
+    assert.equal(Q.menaliBasliq(s),false,s);
+});
+
+test("Uzun başlıqda nəticə, istinad və son söz həmişə blokda qalır",()=>{
+  const V=require("../.github/scripts/video-xeber.cjs");
+  const title="Yəmənin üsyançı hərəkatı Səudiyyə Ərəbistanındakı enerji infrastrukturu obyektlərinə zərbələr endirdiyini açıqlayıb.";
+  for(const s of [title,"Bu qərarın gələn il qüvvəyə minəcəyi barədə məlumatı nazirlik təkzib edib.", "Sınaq zamanı avtomobilin sürəti saatda 240 kilometrə çatıb."]) {
+    const head=V.sabitBasliq(s);
+    assert.equal(head.lines.join(" "),s);
+    assert.ok(head.lines.every(t=>V.textWidth(t,head.size,"black")<=V.SABIT.right-V.SABIT.textX-24));
+    const b=V.blok({head,sabitBlok:V.SABIT});
+    assert.ok(b.headTop>=b.logoY+V.LF.logoH);
+    assert.ok(b.headTop+(head.lines.length-1)*Math.round(head.size*V.HEAD_LH)+Math.round(1.17*head.size)<b.lineY);
+  }
+  const long=title+" Bu barədə digər tərəfin hələ açıqlama vermədiyi bildirilib.";
+  assert.equal(Y.tehlukesizlikOxu({red:"",ortuk:[],basliq:long}).basliq,"");
+  assert.equal(V.sabitBasliq(title.repeat(6)),null);
+});
