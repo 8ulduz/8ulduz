@@ -1,28 +1,24 @@
-v2 skip: tg-flash1news/116037 — eyni video
-v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
-v2 az: 1 namizəd (keçdi 1): tg-bakuplus/72629 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2269 ms — gələn 118, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 1, az 0, dünya 74, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11867 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 montaj: sahib cəhd 1
+v2 fetch: əlavə lent 62/69, fasilə 1, müddət 11232 ms, Report icaze, News.az icaze, Xalq qəzeti icaze, Ağdaş RİH xeta, Qarabağ Media xeta, İki Sahil vaxt, Femida.az vaxt
+v2 fetch: IG sıra kes/394/8/7/0,kes/696/8/2/1,kes/33/8/5/0,kes/213/8/4/4,kes/183/8/1/0,kes/153/8/7/1,kes/363/8/3/2,kes/545/8/3/3,kes/123/8/0/0,ok/1/8/7/7,kes/666/8/1/1,kes/575/8/2/2,kes/424/8/4/1,kes/515/8/8/8,kes/243/8/5/5,kes/484/8/8/7, sorğu 1, saat 100/100
 v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/2/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 12199 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: yerli sayt 18/20, YouTube 52/57 (57), YT API format, Facebook icaze (25), icazə 2, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, video.azertag.az icaze, azpolitika.info icaze, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29999 ms, müddət 11297 ms, sayt fasilə 0, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 13462 ms, yeni video yoxdur, əskik oxu24
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: digər mənbələr 10 dəqiqə sonra yoxlanacaq
-v2 kino: növbəti cəhd gözlənilir 0
-v2 fetch: sahib növbəsi 75
-v2 fetch: IG sıra ok/284/8/8/0,ok/586/8/7/1,ok/495/8/5/0,ok/103/8/5/4,ok/73/8/4/0,ok/43/8/7/1,ok/253/8/4/2,ok/435/8/3/3,ok/13/8/3/0,ok/646/8/7/7,ok/556/8/1/1,ok/465/8/2/2,ok/314/8/7/1,ok/405/8/8/8,ok/133/8/6/5,ok/374/8/8/7 X sıra 500/2,500/3,404/6,500/2,500/1,500/13,500/4,500/0,500/10,500/1,500/8,500/2,200/0
-v2 fetch: tg 70/71 kanal, video 35, ig 1/16 hesab, video 17, keş 15, ig ünvansız 11, x 74 (isti 13), 4 dəq 2, rss 494, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 117 namizəd (sahib 13, x 74, tg 35, ig 17, rss 494)
+v2 fetch: TG axtarışı 29999 ms, cavab 71/71, müddət 13301 ms, yeni video yoxdur
+v2 merhele: instagram hazırlıq 108 s, növbə 0 s, qalıb 55 s
+v2 post: instagram — son 24 saatda API ilə 66/100
+v2 fetch: sahib növbəsi 76
+v2 fetch: IG sıra ok/405/8/8/0,ok/706/8/7/1,ok/43/8/5/0,ok/224/8/5/4,ok/194/8/4/0,ok/164/8/7/1,ok/374/8/4/2,ok/555/8/3/3,ok/133/8/3/0,ok/11/8/7/7,ok/676/8/1/1,ok/585/8/2/2,ok/435/8/7/1,ok/525/8/8/8,ok/254/8/6/5,ok/495/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/1,500/13,500/4,500/0,500/10,500/1,500/8,404/2,500/0
+v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 17, keş 15, ig ünvansız 11, x 71 (isti 13), 4 dəq 1, rss 498, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 114 namizəd (sahib 14, x 71, tg 34, ig 17, rss 498)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-bakuplus/72629 — eyni video
 v2 skip: 2134000362562498888 — mövzu seçimi bağlıdır
 v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
 v2 skip: 2133990840666083611 — mövzu seçimi bağlıdır
@@ -34,7 +30,11 @@ v2 skip: 2133971805438345568 — mövzu seçimi bağlıdır
 v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
 v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116037 — eyni video
-v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
-v2 az: 1 namizəd (keçdi 1): tg-bakuplus/72629 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər növbə 23:49:35 gün AZ 17 digər 1 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər növbə 23:49:15 gün AZ 13 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 24 digər 1 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
+v2 az: 1 namizəd (eyni 1): tg-bakuplus/72629 3dəq eyni video
+v2 sahib: 1 növbədə, təzə 1: 2133941883596345572
+v2 secim: 1966 ms — gələn 114, blok 11, köhnə 0, təkrar 6, sahib 1, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhGhE68BP-8/
+v2 post: tg-bakuplus/72629 — Bakıda Azadlıq prospektində, Nəsimi bazarının yaxınlığında yerləşən binanın üç eyvanı Yeni il dekorasiyası ilə bəzədilib. — facebook, instagram, youtube
+v2 merhele: tg-bakuplus/72629 — aşkar 27 s (ilk oxunuş 23 s, növbə 4 s), endirmə 1 s, tərcümə 13 s, montaj 30 s, yükləmə 120 s, cəmi 196 s
+v2 gecikme: tg-bakuplus/72629 — Bakıda Azadlıq prospektində, Nəsimi bazarının yaxınlığında yerləşən binanın üç eyvanı Yeni il dekorasiyası ilə bəzədilib. — aşkar 27 s (ilk oxunuş 23 s, növbə 4 s), endirmə 1 s, tərcümə 13 s, montaj 30 s, yükləmə 120 s, cəmi 196 s, təzə facebook=https://www.facebook.com/reel/1193740950011265 instagram=https://www.instagram.com/reel/DhGhE68BP-8/ youtube=https://youtu.be/ndjG02TnEic
