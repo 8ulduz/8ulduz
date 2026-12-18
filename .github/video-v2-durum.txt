@@ -1,12 +1,17 @@
 v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 09:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2501 ms — gələn 46, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 390 ms — gələn 45, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 16800 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16800 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra xeta/2642/8/8/0,ok/1981/8/5/4,ok/1561/8/6/1,ok/1621/8/6/5,ok/180/8/0/0,ok/120/8/7/1,ok/1741/8/5/3,ok/90/8/4/3,ok/1591/8/3/0,ok/150/8/5/3,ok/1921/8/0/0,ok/1801/8/4/3,ok/1711/8/7/2,ok/1471/8/8/8,ok/1441/8/7/7,ok/1891/8/8/7 X sıra 500/13,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/0,500/0,500/1,404/0,404/0
-v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 6, keş 16, ig ünvansız 2, x 17 (isti 13), 4 dəq 0, rss 439, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 46 namizəd (sahib 10, x 17, tg 33, ig 6, rss 439)
+v2 fetch: IG sıra xeta/2751/8/8/0,xeta/2090/8/5/4,ok/1670/8/6/1,ok/108/8/5/4,ok/289/8/0/0,ok/229/8/7/1,ok/1850/8/5/3,ok/199/8/4/3,ok/1700/8/3/0,ok/259/8/5/3,ok/48/8/0/0,ok/1910/8/4/3,ok/1820/8/7/2,ok/1580/8/8/8,ok/1550/8/7/7,ok/18/8/8/7 X sıra 500/13,500/0,500/0,500/0,200/0,500/0,500/0,200/0,500/0,500/0,500/1,404/0,500/0
+v2 fetch: tg 71/71 kanal, video 33, ig 1/16 hesab, video 6, keş 15, ig ünvansız 2, x 16 (isti 13), 4 dəq 0, rss 437, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 45 namizəd (sahib 10, x 16, tg 33, ig 6, rss 437)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -15,16 +20,14 @@ v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
 v2 skip: tg-cenublu_az/32413 — eyni video
 v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 09:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 697 ms — gələn 46, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: kino nitq nitq_yox cəhd 3
-v2 fetch: IG sıra xeta/2643/8/8/0,kes/1982/8/4/4,kes/1562/8/5/1,ok/1/8/4/4,kes/181/8/0/0,kes/121/8/7/1,kes/1742/8/4/3,kes/91/8/3/3,kes/1592/8/0/0,kes/151/8/3/3,kes/1922/8/0/0,kes/1802/8/3/3,kes/1712/8/4/2,kes/1472/8/8/8,kes/1442/8/7/7,kes/1892/8/8/7, sorğu 1, saat 68/100
+v2 secim: 1000 ms — gələn 45, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra xeta/2646/8/8/0,ok/1986/8/5/4,ok/1566/8/6/1,ok/4/8/5/4,ok/184/8/0/0,ok/124/8/7/1,ok/1746/8/5/3,ok/94/8/4/3,ok/1596/8/3/0,ok/154/8/5/3,ok/1926/8/0/0,ok/1806/8/4/3,ok/1715/8/7/2,ok/1475/8/8/8,ok/1445/8/7/7,ok/1896/8/8/7 X sıra 500/13,500/0,500/0,500/0,404/0,500/0,500/0,500/0,500/0,500/0,500/1,404/0,404/0
-v2 fetch: tg 71/71 kanal, video 33, ig 1/16 hesab, video 6, keş 15, ig ünvansız 2, x 17 (isti 13), 4 dəq 0, rss 440, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 46 namizəd (sahib 10, x 17, tg 33, ig 6, rss 440)
+v2 fetch: IG sıra xeta/2763/8/8/0,xeta/2102/8/5/4,ok/1682/8/6/1,ok/120/8/5/4,ok/300/8/0/0,ok/240/8/7/1,ok/1862/8/5/3,ok/210/8/4/3,ok/1712/8/3/0,ok/270/8/5/3,ok/60/8/0/0,ok/1922/8/4/3,ok/1832/8/7/2,ok/1592/8/8/8,ok/1562/8/7/7,ok/30/8/8/7 X sıra 500/13,500/0,500/0,500/0,200/0,500/0,500/0,200/0,500/0,500/0,500/1,200/0,500/0
+v2 fetch: tg 71/71 kanal, video 33, ig 1/16 hesab, video 6, keş 15, ig ünvansız 2, x 16 (isti 13), 4 dəq 0, rss 437, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 45 namizəd (sahib 10, x 16, tg 33, ig 6, rss 437)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +36,5 @@ v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
 v2 skip: tg-cenublu_az/32413 — eyni video
 v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 09:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 441 ms — gələn 46, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 10, emalda 0
