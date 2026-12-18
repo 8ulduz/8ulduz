@@ -1,29 +1,18 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
-v2 skip: 2133939895970447621 — mövzu seçimi bağlıdır
-v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
-v2 skip: 2133932799312974288 — təhlükəsizlik rəddi yapışıqdır (qan: UFC döyüşçüsü Kinq Qrin il ərzində göstərdiyi performansla mükafata namizəd olub.)
-v2 skip: 2133931789689258474 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
-v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
-v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133913992120901776 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 30 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
-v2 az: 1 namizəd (keçdi 1): ig-18097992962678328 3dəq keçdi
+v2 az: 1 namizəd (keçdi 1): ig-18097992962678328 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 793 ms — gələn 81, blok 10, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 553 ms — gələn 82, blok 10, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: instagram — son 24 saatda API ilə 60/100
+v2 post: instagram — 4 dəqiqə həddi
 v2 fetch: sahib növbəsi 72
-v2 fetch: IG sıra ok/586/8/8/0,ok/168/8/5/0,ok/438/8/4/0,ok/348/8/6/4,ok/318/8/4/0,ok/498/8/7/1,ok/198/8/4/4,ok/138/8/4/4,ok/78/8/5/0,ok/18/8/8/8,-,-,ok/108/8/8/3,ok/378/8/8/8,-,- X sıra 200/10,500/0,500/0,500/0,200/1,200/5,200/1,500/0,200/4,200/2,200/10,200/2,200/4
-v2 fetch: tg 70/71 kanal, video 28, ig 1/16 hesab, video 9, keş 11, ig ünvansız 16, x 46 (isti 13), 4 dəq 4, rss 742, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
-v2 fetch: 81 namizəd (sahib 13, x 46, tg 28, ig 9, rss 742)
+v2 fetch: IG sıra ok/666/8/8/0,ok/248/8/5/0,ok/518/8/4/0,ok/428/8/6/4,ok/398/8/4/0,ok/578/8/7/1,ok/278/8/4/4,ok/218/8/4/4,ok/158/8/5/0,ok/98/8/8/8,ok/68/8/0/0,ok/38/8/2/2,ok/188/8/8/3,ok/458/8/8/8,ok/8/8/6/6,- X sıra 200/10,500/0,500/0,500/0,200/1,200/5,200/1,500/0,200/4,200/1,200/10,200/2,200/4
+v2 fetch: tg 71/71 kanal, video 30, ig 1/16 hesab, video 14, keş 14, ig ünvansız 16, x 44 (isti 13), 4 dəq 5, rss 729, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
+v2 fetch: 83 namizəd (sahib 13, x 44, tg 30, ig 14, rss 729)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: ig-18097992962678328 — eyni video
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133939895970447621 — mövzu seçimi bağlıdır
 v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
@@ -33,8 +22,19 @@ v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şi
 v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
 v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133913992120901776 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 30 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
-v2 az: 1 namizəd (keçdi 1): ig-18097992962678328 3dəq keçdi
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər növbə 20:18:12 gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 20:18:12 gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
+v2 az: 2 namizəd (keçdi 1, eyni 1): tg-xeberleroxu/181503 0dəq keçdi | ig-18097992962678328 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 743 ms — gələn 81, blok 10, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 2, emalda 0
+v2 secim: 571 ms — gələn 83, blok 10, köhnə 0, təkrar 5, sahib 0, təcili 1, az 0, dünya 48, geniş 0, 4dəq-az 1, kvota-az 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 5 s
+v2 post: youtube — l8K7Be0Cycc
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11101 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/6/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29998 ms, müddət 11102 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 29999 ms, cavab 70/71, müddət 12967 ms, yeni video var, əskik publika_az1
+v2 post: facebook — 4 dəqiqə həddi
+v2 post: ig-18097992962678328 — Suraxanı rayonu, Qaraçuxur qəsəbəsi, Zaur Şərifov küçəsində aparılan tikinti işləri ciddi suallar doğurur. — youtube
+v2 merhele: ig-18097992962678328 — aşkar 141 s, endirmə 0 s, tərcümə 21 s, montaj 69 s, yükləmə 12 s, cəmi 247 s
+v2 gecikme: ig-18097992962678328 — Suraxanı rayonu, Qaraçuxur qəsəbəsi, Zaur Şərifov küçəsində aparılan tikinti işləri ciddi suallar doğurur. — aşkar 141 s, endirmə 0 s, tərcümə 21 s, montaj 69 s, yükləmə 12 s, cəmi 247 s, təzə deyil youtube=https://youtu.be/l8K7Be0Cycc
