@@ -1,6 +1,3 @@
-v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
-v2 skip: tg-telegrafmedia/42350 — eyni video
-v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +35,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 639 ms — gələn 71, blok 7, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: instagram — https://www.instagram.com/reel/DhFRB4oByme/
 v2 tesdiq: 2133819564647473324 — Liverpul» futbolçusunun rəqibləri çaşdıran baxımlı fəndi və topla hərəkəti. — mesaj 3028
+v2 post: ig-18346035691272181 — Bitib-tükənməyən enerjisi, özünəməxsus səmimiyyəti və heç vaxt qəliblərə sığmayan xarakteri.... — facebook, instagram, youtube
+v2 merhele: ig-18346035691272181 — aşkar 37 s, endirmə 0 s, tərcümə 11 s, montaj 30 s, yükləmə 64 s, cəmi 146 s
+v2 gecikme: ig-18346035691272181 — Bitib-tükənməyən enerjisi, özünəməxsus səmimiyyəti və heç vaxt qəliblərə sığmayan xarakteri.... — aşkar 37 s, endirmə 0 s, tərcümə 11 s, montaj 30 s, yükləmə 64 s, cəmi 146 s, təzə deyil facebook=https://www.facebook.com/reel/1041436315705242 instagram=https://www.instagram.com/reel/DhFRB4oByme/ youtube=https://youtu.be/1DENq7OLEJU
