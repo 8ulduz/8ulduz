@@ -1,7 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -12,18 +8,20 @@ v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 14 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22463 1dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22463 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1008 ms — gələn 60, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 488 ms — gələn 60, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 26, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: youtube — 4rwNdScPbHs
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/112/8/8/0,ok/382/8/2/1,ok/653/8/4/0,ok/472/8/3/2,ok/82/8/2/0,ok/202/8/6/1,ok/442/8/4/2,ok/22/8/4/4,ok/292/8/4/0,ok/773/8/4/3,ok/743/8/0/0,ok/232/8/1/1,ok/172/8/3/3,ok/803/8/8/8,ok/532/8/8/7,ok/52/8/8/7 X sıra 500/0,200/0,500/4,500/0,500/0,500/0,200/3,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 51, ig 1/16 hesab, video 19, keş 15, ig ünvansız 16, x 18 (isti 13), 4 dəq 1, rss 986, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 60 namizəd (sahib 10, x 18, tg 51, ig 19, rss 986)
+v2 fetch: IG sıra ok/205/8/8/0,ok/475/8/2/1,ok/746/8/4/0,ok/565/8/3/2,ok/175/8/2/0,ok/295/8/6/1,ok/535/8/4/2,ok/115/8/4/4,ok/385/8/4/0,ok/866/8/4/3,ok/836/8/0/0,ok/325/8/1/1,ok/85/8/3/3,ok/25/8/8/8,ok/625/8/8/7,ok/145/8/8/7 X sıra 500/0,200/0,500/4,500/0,500/0,500/0,200/3,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 49, ig 1/16 hesab, video 19, keş 15, ig ünvansız 16, x 18 (isti 13), 4 dəq 1, rss 995, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 60 namizəd (sahib 10, x 18, tg 49, ig 19, rss 995)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-demokrataz/22463 — eyni video
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -33,8 +31,10 @@ v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ 
 v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 14 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22463 1dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-demokrataz/22463 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1799 ms — gələn 60, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
+v2 secim: 488 ms — gələn 60, blok 7, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tg-demokrataz/22463 — Gəncənin mərkəzi küçəsi Yeni il ab-havası — youtube
+v2 merhele: tg-demokrataz/22463 — aşkar 16 s (ilk oxunuş 15 s, növbə 1 s), endirmə 2 s, tərcümə 19 s, montaj 86 s, yükləmə 8 s, cəmi 135 s
+v2 gecikme: tg-demokrataz/22463 — Gəncənin mərkəzi küçəsi Yeni il ab-havası — aşkar 16 s (ilk oxunuş 15 s, növbə 1 s), endirmə 2 s, tərcümə 19 s, montaj 86 s, yükləmə 8 s, cəmi 135 s, təzə youtube=https://youtu.be/4rwNdScPbHs
