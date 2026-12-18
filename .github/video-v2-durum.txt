@@ -1,25 +1,3 @@
-v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
-v2 skip: tg-aztv_resmi/50484 — eyni video
-v2 skip: tg-unikal_az/102512 — eyni video
-v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
-v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-cenublu_az/32413 — eyni video
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 6 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 736 ms — gələn 70, blok 7, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis endirme tekrar cəhd 1
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/117/8/8/0,ok/327/8/4/4,ok/267/8/5/1,ok/87/8/2/1,ok/27/8/2/0,ok/507/8/6/1,ok/297/8/4/2,ok/657/8/4/4,ok/177/8/3/0,ok/537/8/5/3,ok/447/8/0/0,ok/387/8/3/2,ok/147/8/4/2,ok/717/8/8/8,ok/687/8/7/6,ok/207/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 74, ig 1/16 hesab, video 20, keş 15, ig ünvansız 17, x 23 (isti 13), 4 dəq 0, rss 947, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 70 namizəd (sahib 10, x 23, tg 74, ig 20, rss 947)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
 v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
@@ -30,11 +8,33 @@ v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
 v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-cenublu_az/32413 — eyni video
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 6 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 0 namizəd
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 12:10:50 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:10:20 gün AZ 5 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): ig-18346035691272181 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 703 ms — gələn 70, blok 7, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 2
-v2 fetch: IG sıra kes/121/8/8/0,ok/1/8/4/4,kes/271/8/4/1,kes/91/8/1/1,kes/31/8/2/0,kes/511/8/6/1,kes/301/8/3/2,kes/661/8/4/4,kes/181/8/0/0,kes/541/8/3/3,kes/451/8/0/0,kes/391/8/2/2,kes/151/8/4/2,kes/721/8/8/8,kes/691/8/6/6,kes/211/8/8/7, sorğu 1, saat 99/100
+v2 secim: 1739 ms — gələn 71, blok 7, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
+v2 fetch: IG sıra ok/227/8/8/0,ok/107/8/4/4,ok/377/8/5/1,ok/197/8/2/1,ok/137/8/2/0,ok/617/8/6/1,ok/407/8/4/2,ok/767/8/4/4,ok/17/8/3/0,ok/647/8/5/3,ok/557/8/0/0,ok/497/8/3/2,ok/257/8/4/2,ok/77/8/8/8,ok/797/8/7/6,ok/47/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,404/0,500/1,500/0,500/1,404/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 74, ig 1/16 hesab, video 20, keş 15, ig ünvansız 17, x 23 (isti 13), 4 dəq 1, rss 955, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 71 namizəd (sahib 10, x 23, tg 74, ig 20, rss 955)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: ig-18346035691272181 — eyni video
+v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
+v2 skip: tg-telegrafmedia/42350 — eyni video
+v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
+v2 skip: tg-aztv_resmi/50484 — eyni video
+v2 skip: tg-unikal_az/102512 — eyni video
+v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
+v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-cenublu_az/32413 — eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 12:10:50 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:10:20 gün AZ 5 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): ig-18346035691272181 2dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 639 ms — gələn 71, blok 7, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhFRB4oByme/
+v2 tesdiq: 2133819564647473324 — Liverpul» futbolçusunun rəqibləri çaşdıran baxımlı fəndi və topla hərəkəti. — mesaj 3028
