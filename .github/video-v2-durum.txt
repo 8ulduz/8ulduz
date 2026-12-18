@@ -1,3 +1,7 @@
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-sumqayit24_az/24830 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -11,10 +15,10 @@ v2 skip: 2133773183421649222 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 11:03:26 gün AZ 5 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (başqa 1): tg-sumqayit24_az/24830 122dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 746 ms — gələn 59, blok 8, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 713 ms — gələn 59, blok 8, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra xeta/2735/8/8/0,ok/241/8/3/3,xeta/361/8/5/1,ok/181/8/4/3,ok/571/8/1/0,ok/781/8/6/1,ok/31/8/4/2,ok/391/8/4/3,ok/421/8/3/0,-,ok/2105/8/0/0,xeta/2255/8/3/2,ok/271/8/6/1,-,ok/631/8/7/7,ok/61/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 70, ig 0/16 hesab, video 11, keş 14, ig ünvansız 11, x 15 (isti 13), 4 dəq 1, rss 710, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: IG sıra xeta/2763/8/8/0,ok/268/8/3/3,xeta/388/8/5/1,ok/208/8/4/3,ok/599/8/1/0,ok/809/8/6/1,ok/58/8/4/2,ok/418/8/4/3,ok/448/8/3/0,-,ok/28/8/0/0,xeta/2282/8/3/2,ok/298/8/6/1,-,ok/659/8/7/7,ok/88/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 70, ig 1/16 hesab, video 11, keş 13, ig ünvansız 11, x 15 (isti 13), 4 dəq 1, rss 710, sayt videosu 0, səhifə 5, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 59 namizəd (sahib 10, x 15, tg 70, ig 11, rss 710)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -34,7 +38,3 @@ v2 skip: 2133773282914554023 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133773183421649222 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 11:03:26 gün AZ 5 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (başqa 1): tg-sumqayit24_az/24830 122dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 755 ms — gələn 59, blok 8, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra xeta/2736/8/8/0,kes/241/8/3/3,xeta/361/8/4/1,kes/181/8/3/3,kes/572/8/1/0,kes/782/8/6/1,kes/31/8/3/2,kes/391/8/3/3,kes/421/8/0/0,xeta/-/0/0/0,ok/1/8/0/0,xeta/2255/8/2/2,kes/271/8/4/1,xeta/-/0/0/0,kes/632/8/7/7,kes/61/8/8/7, sorğu 1, saat 45/100
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
