@@ -32,14 +32,26 @@ function kalkadir(s) {
   if (/(^|[^a-z])just([^a-z]|$)/.test(t) && /(^|[^a-z])things?([^a-z]|$)/.test(t)) return true;
   return /(sadəcə|sadece|yalnız|yalniz)/.test(t) && /(şeyləri|şeylər|seyleri|seyler)/.test(t);
 }
+// Azərbaycan dilində tam başlıq yalnız adi latın hərflərindən də ibarət
+// ola bilər. Tək bir ada və ya təsadüfi şəkilçiyə əsaslanma.
+const AZ_KOK = new Set(("bu bir iki onun ilk son yeni uzun quru hava su yol ev top qol oyun xal qalib rekord " +
+  "olub edib edir olan sonra burada indi zaman vaxt an onlar futbol insan adam usta ana ata bala balaca " +
+  "daha bax qatar stadion tarix vur sal bas tut yaz yat qal al sat oyna at").split(" "));
+function sadeAzerbaycanca(w) {
+  if (w.length<2 || w.some(s=>!/^[a-z0-9]+$/.test(s))) return false;
+  const kok = s => AZ_KOK.has(s) || AZ_KOK.has(s.replace(/[ui]$/,"")) || AZ_KOK.has(s.replace(/(?:un|in|da|la|lar|dan|larin|lari|unu|an|ulan|ilan|du|di|ib|ub)$/,""));
+  const soz = new Set(w.filter(s=>kok(s) || /^[a-z]{3,}(?:lanan|lananlar|ilan|ulan|anlar|lar|lardan|larla|lara|dan|unda|inda|dilar|dular|ubdur|ibdir|acaq)$/.test(s)));
+  if (soz.size<2) return false;
+  return w.every(kok) || w.some(s=>/[qx]/.test(s) || /(?:ub|ib)$/.test(s)) ||
+    (w.some(kok) && w.some(s=>s.endsWith("lar")));
+}
 function azBasliq(s) {
   const raw = String(s || "").replace(/\s+/g, " ").trim();
   if (raw.length < 8 || kalkadir(raw)) return false;
   const az = /[əğıöüşç]/i.test(raw);
   const w = raw.toLocaleLowerCase("az").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(x => x.length >= 2);
   const en = w.filter(x => EN_SOZ.has(x)).length;
-  if (!az && en >= 1) return false;
-  return az;
+  return az || (en===0 && sadeAzerbaycanca(w));
 }
 // Kadrın sadə təsviri başlıq üçün yetərli deyil. Çıxışın mövzusu,
 // qərarı və ya nəticəsi olmalıdır. Əsər adları bu süzgəcdən keçmir.

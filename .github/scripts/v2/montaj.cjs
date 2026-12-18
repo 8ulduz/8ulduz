@@ -185,7 +185,9 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       if (k === "kino" && job.kataloq) require("./sahne.cjs").yeniden(state,now,job.id);
       const say = (state.cehd ||= {})[job.id] = (state.cehd[job.id] || 0) + 1;
       const iz = state.montaj[k];
-      iz.xeta = red || emn ? "redd" : k === "kino" && ["nitq_yox","dil","xidmet"].includes(job.msg.kod) ? job.msg.kod : xetaKodu(sebeb);
+      const kodVar = k === "sahib" && job.msg.kod==="oz_basliq" ||
+        k === "kino" && ["nitq_yox","dil","xidmet"].includes(job.msg.kod);
+      iz.xeta = red || emn ? "redd" : kodVar ? job.msg.kod : xetaKodu(sebeb);
       if (job.msg.sorgular) iz.sorgular = job.msg.sorgular;
       // Xidmət yüklənəndə qeyri-təcili önbaxışları seyrəlt. Sahib və
       // təzə xəbərlər başqa montaj yerində gözləmədən davam edir.
@@ -277,7 +279,7 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
     const menbeHash = xeber && xetaKodu(r.sebeb)==="menbe" ? x.hash : undefined;
-    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
+    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || r.kod==="oz_basliq" || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
     if (vaxt.bitdi()) process.send({sebeb:"4 dəqiqə həddi"}, () => process.exit(0));
     else { process.exitCode = 1; process.disconnect(); }
