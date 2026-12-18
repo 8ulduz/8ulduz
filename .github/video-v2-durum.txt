@@ -1,5 +1,3 @@
-v2 skip: tg-oxuaze/203887 — mövzu seçimi bağlıdır
-v2 skip: 2133988325946196164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133987915688730837 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
@@ -38,3 +36,5 @@ v2 skip: 2133987915688730837 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1330 ms — gələn 105, blok 20, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-minval_az/174475 — təsdiq müddəti bitdi
