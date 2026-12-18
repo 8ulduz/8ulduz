@@ -1,31 +1,12 @@
-v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
 v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 813 ms — gələn 79, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-cbctvaz/75346 — təsdiq müddəti bitdi
-v2 montaj: baxis cəhd 3
+v2 secim: 619 ms — gələn 79, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 72
-v2 fetch: IG sıra ok/569/8/8/0,ok/449/8/3/0,ok/419/8/4/0,ok/389/8/5/3,ok/329/8/3/0,ok/269/8/7/1,ok/239/8/4/4,ok/209/8/5/5,ok/539/8/5/0,ok/179/8/8/8,ok/89/8/0/0,ok/59/8/3/2,ok/359/8/6/3,ok/29/8/8/8,ok/509/8/6/6,ok/149/8/8/7 X sıra 500/7,500/0,500/2,500/1,500/3,500/1,500/1,500/2,500/5,500/2,500/7,500/1,500/4
-v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 18, keş 15, ig ünvansız 13, x 42 (isti 13), 4 dəq 2, rss 833, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 79 namizəd (sahib 13, x 42, tg 27, ig 18, rss 833)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
-v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1019 ms — gələn 79, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra ok/1/8/8/0,kes/451/8/0/0,kes/421/8/3/0,kes/391/8/3/3,kes/331/8/0/0,kes/271/8/7/1,kes/241/8/4/4,kes/211/8/5/5,kes/541/8/1/0,kes/181/8/8/8,kes/91/8/0/0,kes/61/8/2/2,kes/361/8/6/3,kes/31/8/8/8,kes/511/8/6/6,kes/151/8/8/7, sorğu 1, saat 34/100
-v2 fetch: sahib növbəsi 72
-v2 fetch: IG sıra ok/8/8/8/0,ok/458/8/3/0,ok/428/8/4/0,ok/398/8/5/3,ok/338/8/3/0,ok/278/8/7/1,ok/248/8/4/4,ok/218/8/5/5,ok/548/8/5/0,ok/188/8/8/8,ok/98/8/0/0,ok/68/8/3/2,ok/368/8/6/3,ok/38/8/8/8,ok/518/8/6/6,ok/158/8/8/7 X sıra 500/7,500/0,500/2,500/1,500/3,500/1,500/1,500/2,500/5,500/2,500/7,500/1,500/4
-v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 18, keş 15, ig ünvansız 13, x 42 (isti 13), 4 dəq 2, rss 833, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 79 namizəd (sahib 13, x 42, tg 27, ig 18, rss 833)
+v2 fetch: IG sıra ok/96/8/8/0,ok/546/8/3/0,ok/516/8/4/0,ok/486/8/5/3,ok/426/8/3/0,ok/366/8/7/1,ok/336/8/4/4,ok/306/8/5/5,ok/66/8/5/0,ok/276/8/8/8,ok/186/8/0/0,ok/156/8/3/2,ok/456/8/6/3,ok/126/8/8/8,ok/5/8/6/6,ok/246/8/8/7 X sıra 500/7,500/0,500/2,500/1,500/3,500/1,500/1,500/2,500/5,500/2,500/7,500/1,500/4
+v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 18, keş 15, ig ünvansız 13, x 42 (isti 13), 4 dəq 0, rss 823, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 79 namizəd (sahib 13, x 42, tg 27, ig 18, rss 823)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +17,24 @@ v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1321 ms — gələn 79, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 3, emalda 0
+v2 secim: 601 ms — gələn 79, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 11451 ms, yeni video yoxdur
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 16968 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16969 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 72
+v2 fetch: IG sıra ok/108/8/8/0,ok/558/8/3/0,ok/528/8/4/0,ok/498/8/5/3,ok/438/8/3/0,ok/378/8/7/1,ok/348/8/4/4,ok/318/8/5/5,ok/78/8/5/0,ok/288/8/8/8,ok/198/8/0/0,ok/168/8/3/2,ok/468/8/6/3,ok/138/8/8/8,ok/17/8/6/6,ok/258/8/8/7 X sıra 500/7,500/0,500/2,500/1,500/3,500/1,500/1,500/2,500/5,500/2,500/7,500/1,500/4
+v2 fetch: tg 71/71 kanal, video 27, ig 1/16 hesab, video 18, keş 15, ig ünvansız 13, x 47 (isti 13), 4 dəq 0, rss 800, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 84 namizəd (sahib 13, x 47, tg 27, ig 18, rss 800)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133931789689258474 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
+v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
+v2 az: 0 namizəd
