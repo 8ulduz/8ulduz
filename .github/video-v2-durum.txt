@@ -1,10 +1,3 @@
-v2 fetch: 64 namizəd (sahib 10, x 19, tg 43, ig 18, rss 973)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -16,11 +9,16 @@ v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 666 ms — gələn 64, blok 8, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 714 ms — gələn 63, blok 8, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17052 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 7/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30009 ms, müddət 17052 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/239/8/8/0,ok/629/8/2/0,ok/119/8/4/0,ok/329/8/2/2,ok/599/8/2/0,ok/359/8/6/1,ok/539/8/4/2,ok/299/8/4/4,ok/179/8/3/0,ok/59/8/5/3,ok/839/8/0/0,ok/149/8/3/3,ok/809/8/3/3,ok/89/8/8/8,ok/659/8/7/6,ok/479/8/8/7 X sıra 500/0,500/0,404/5,500/0,500/0,500/0,500/2,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 43, ig 0/16 hesab, video 18, keş 16, ig ünvansız 13, x 19 (isti 13), 4 dəq 1, rss 971, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 64 namizəd (sahib 10, x 19, tg 43, ig 18, rss 971)
+v2 fetch: IG sıra ok/44/8/8/0,ok/14/8/3/0,ok/254/8/4/0,ok/464/8/2/2,ok/735/8/2/0,ok/494/8/6/1,ok/674/8/4/2,ok/434/8/4/4,ok/314/8/3/0,ok/194/8/5/3,ok/134/8/0/0,ok/284/8/3/3,ok/104/8/3/3,ok/224/8/8/8,ok/74/8/7/6,ok/614/8/8/7 X sıra 404/0,500/0,404/5,500/0,500/0,500/0,404/2,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 18, keş 15, ig ünvansız 13, x 19 (isti 13), 4 dəq 0, rss 977, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 63 namizəd (sahib 10, x 19, tg 42, ig 18, rss 977)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1635 ms — gələn 63, blok 8, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
