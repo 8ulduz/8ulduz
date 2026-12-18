@@ -1,4 +1,3 @@
-v2 skip: 2133940361026482414 — mövzu seçimi bağlıdır
 v2 skip: 2133940361642815500 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133939895970447621 — mövzu seçimi bağlıdır
 v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
@@ -38,3 +37,4 @@ v2 skip: 2133929842009686351 — eyni video
 v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 15 digər 1 təsdiq 10 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 9 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 9 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
