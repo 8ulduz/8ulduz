@@ -1,9 +1,7 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134032056841617631 — mövzu seçimi bağlıdır
-v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 443 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 445 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72632 — eyni video
 v2 skip: 2134015845512974543 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181518 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -14,12 +12,12 @@ v2 skip: 2134008296415576567 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1163 ms — gələn 85, blok 8, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra xeta/1083/8/8/1,kes/573/8/4/4,kes/61/8/5/0,kes/31/8/4/4,kes/182/8/2/1,kes/122/8/7/1,kes/242/8/3/2,kes/422/8/3/3,kes/91/8/1/1,xeta/603/8/6/6,kes/543/8/1/1,kes/452/8/2/2,kes/392/8/4/1,kes/362/8/8/8,kes/212/8/5/5,kes/272/8/8/7, sorğu 1, saat 100/100
+v2 secim: 1297 ms — gələn 85, blok 8, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra xeta/1203/8/8/1,kes/61/8/4/4,kes/181/8/5/0,kes/151/8/4/4,kes/302/8/2/1,kes/242/8/7/1,kes/362/8/3/2,kes/542/8/3/3,kes/211/8/1/1,xeta/722/8/6/6,kes/31/8/1/1,kes/572/8/2/2,kes/512/8/4/1,kes/482/8/8/8,kes/332/8/5/5,kes/392/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra xeta/1090/8/8/1,ok/580/8/7/4,ok/68/8/5/0,ok/38/8/5/4,ok/189/8/4/1,ok/129/8/7/1,ok/249/8/4/2,ok/429/8/3/3,ok/98/8/4/1,xeta/610/8/6/6,ok/550/8/1/1,ok/459/8/3/2,ok/399/8/7/1,ok/369/8/8/8,ok/219/8/6/5,ok/279/8/8/7 X sıra 404/2,500/4,500/2,404/1,404/2,500/9,500/8,404/0,500/3,404/0,404/16,500/1,500/0
-v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 10, keş 16, ig ünvansız 7, x 52 (isti 13), 4 dəq 0, rss 336, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 85 namizəd (sahib 14, x 52, tg 33, ig 10, rss 336)
+v2 fetch: IG sıra xeta/1206/8/8/1,ok/64/8/7/4,ok/184/8/5/0,ok/154/8/5/4,ok/305/8/4/1,ok/245/8/7/1,ok/365/8/4/2,ok/545/8/3/3,ok/214/8/4/1,xeta/726/8/6/6,ok/34/8/1/1,ok/575/8/3/2,ok/515/8/7/1,ok/485/8/8/8,ok/335/8/6/5,ok/395/8/8/7 X sıra 404/2,500/4,500/2,404/1,404/2,500/9,500/8,404/0,500/3,500/0,404/16,500/1,500/0
+v2 fetch: tg 71/71 kanal, video 33, ig 0/16 hesab, video 10, keş 16, ig ünvansız 7, x 52 (isti 13), 4 dəq 0, rss 333, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 85 namizəd (sahib 14, x 52, tg 33, ig 10, rss 333)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,7 +25,7 @@ v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134032056841617631 — mövzu seçimi bağlıdır
-v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 444 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 446 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72632 — eyni video
 v2 skip: 2134015845512974543 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181518 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +36,5 @@ v2 skip: 2134008296415576567 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1207 ms — gələn 85, blok 8, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
