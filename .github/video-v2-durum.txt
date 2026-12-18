@@ -1,15 +1,18 @@
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 00:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 00:45:31 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1363 ms — gələn 109, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 31239 ms, cavab 71/71, müddət 10044 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11374 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 31239 ms, müddət 11374 ms, sayt fasilə 1, YT fasilə 0
+v2 secim: 1490 ms — gələn 109, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10052 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11316 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11494 ms, sayt fasilə 1, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/113/8/8/0,ok/173/8/7/2,ok/385/8/5/0,ok/355/8/5/4,ok/325/8/4/0,ok/295/8/7/1,ok/475/8/4/2,ok/22/8/3/3,ok/263/8/3/1,ok/203/8/6/6,ok/143/8/1/1,ok/83/8/2/2,ok/505/8/7/1,ok/566/8/8/8,ok/415/8/6/5,ok/536/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/2,500/13,500/6,404/0,500/5,500/1,500/14,500/1,500/0
-v2 fetch: tg 71/71 kanal, video 37, ig 1/16 hesab, video 14, keş 15, ig ünvansız 10, x 68 (isti 13), 4 dəq 0, rss 465, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 109 namizəd (sahib 14, x 68, tg 37, ig 14, rss 465)
+v2 fetch: IG sıra ok/207/8/8/0,ok/267/8/7/2,ok/478/8/5/0,ok/448/8/5/4,ok/418/8/4/0,ok/388/8/7/1,ok/569/8/4/2,ok/116/8/3/3,ok/357/8/3/1,ok/297/8/6/6,ok/237/8/1/1,ok/177/8/2/2,ok/26/8/7/1,ok/86/8/8/8,ok/508/8/6/5,ok/56/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/2,500/13,500/6,404/0,500/5,500/1,500/14,500/1,500/0
+v2 fetch: tg 71/71 kanal, video 37, ig 1/16 hesab, video 14, keş 15, ig ünvansız 10, x 68 (isti 13), 4 dəq 0, rss 462, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 109 namizəd (sahib 14, x 68, tg 37, ig 14, rss 462)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2133987915688730837 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-xeberleroxu/181511 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 00:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 00:45:31 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1307 ms — gələn 109, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
