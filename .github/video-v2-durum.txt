@@ -1,3 +1,4 @@
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: ig-17971066073982303 — eyni video
 v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
 v2 skip: ig-17868405453696639 — eyni video
@@ -6,19 +7,21 @@ v2 skip: 2133874673624514995 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-modern_azz/96728 — eyni hadisə 170 dəq əvvəl
+v2 skip: tg-modern_azz/96728 — eyni hadisə 172 dəq əvvəl
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 13 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 20 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 904 ms — gələn 80, blok 6, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
-v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 7, emalda 0
-v2 fetch: IG sıra kes/331/8/8/0,kes/211/8/2/2,kes/481/8/2/0,kes/181/8/2/2,kes/241/8/2/0,kes/31/8/7/1,kes/151/8/4/3,ok/1/8/4/4,kes/61/8/1/0,kes/601/8/4/4,kes/511/8/0/0,kes/421/8/3/3,kes/121/8/4/4,kes/571/8/8/8,kes/391/8/6/6,kes/361/8/8/7, sorğu 1, saat 33/100
+v2 secim: 954 ms — gələn 80, blok 6, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10181 ms, yeni video var
+v2 fetch: əlavə lent 63/67, fasilə 3, müddət 17646 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt, Gündəlik.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 12/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 17646 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/334/8/8/0,ok/214/8/5/2,ok/484/8/3/0,ok/184/8/3/2,ok/244/8/3/0,ok/34/8/7/1,ok/154/8/4/3,ok/4/8/4/4,ok/64/8/4/0,ok/604/8/6/4,ok/514/8/0/0,ok/424/8/4/3,ok/124/8/4/4,ok/574/8/8/8,ok/394/8/7/6,ok/364/8/8/7 X sıra 500/0,500/0,500/6,500/0,404/0,404/0,404/1,404/0,500/6,404/2,500/14,500/1,500/0
-v2 fetch: tg 71/71 kanal, video 43, ig 1/16 hesab, video 22, keş 15, ig ünvansız 11, x 41 (isti 13), 4 dəq 0, rss 907, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 80 namizəd (sahib 10, x 41, tg 43, ig 22, rss 907)
+v2 fetch: IG sıra ok/440/8/8/0,ok/320/8/5/2,ok/590/8/3/0,ok/290/8/3/2,ok/350/8/3/0,ok/140/8/7/1,ok/260/8/4/3,ok/110/8/4/4,ok/170/8/4/0,ok/80/8/6/4,ok/620/8/0/0,ok/530/8/4/3,ok/230/8/4/4,ok/680/8/8/8,ok/50/8/7/6,ok/470/8/8/7 X sıra 500/0,500/0,500/6,500/0,404/0,404/0,404/1,404/0,500/6,404/2,500/14,500/1,500/0
+v2 fetch: tg 71/71 kanal, video 43, ig 0/16 hesab, video 22, keş 16, ig ünvansız 11, x 41 (isti 13), 4 dəq 0, rss 908, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 80 namizəd (sahib 10, x 41, tg 43, ig 22, rss 908)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -32,9 +35,6 @@ v2 skip: 2133874673624514995 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-modern_azz/96728 — eyni hadisə 170 dəq əvvəl
+v2 skip: tg-modern_azz/96728 — eyni hadisə 172 dəq əvvəl
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 13 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 20 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1037 ms — gələn 80, blok 6, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-ikisahil/50975 — təsdiq müddəti bitdi
