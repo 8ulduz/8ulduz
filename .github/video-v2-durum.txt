@@ -1,3 +1,5 @@
+v2 skip: 2133940361026482414 — mövzu seçimi bağlıdır
+v2 skip: 2133940361642815500 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133939895970447621 — mövzu seçimi bağlıdır
 v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
 v2 skip: 2133932799312974288 — təhlükəsizlik rəddi yapışıqdır (qan: UFC döyüşçüsü Kinq Qrin il ərzində göstərdiyi performansla mükafata namizəd olub.)
@@ -5,14 +7,15 @@ v2 skip: 2133931789689258474 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
 v2 skip: 2133929842009686351 — eyni video
 v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 15 digər 1 təsdiq 9 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 8 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 9 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 15 digər 1 təsdiq 10 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 9 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 9 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 873 ms — gələn 98, blok 14, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 611 ms — gələn 98, blok 14, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama alinmadi cəhd 4
 v2 fetch: sahib növbəsi 72
-v2 fetch: IG sıra ok/647/8/8/0,ok/317/8/7/3,ok/617/8/5/0,ok/76/8/6/4,ok/557/8/4/0,ok/497/8/7/1,ok/527/8/4/4,ok/467/8/4/4,ok/287/8/5/0,ok/257/8/8/8,ok/197/8/1/1,ok/167/8/2/1,ok/347/8/7/1,ok/377/8/8/8,ok/136/8/6/6,ok/16/8/8/7 X sıra 500/10,500/0,500/2,404/0,500/1,500/9,404/0,500/3,500/7,500/1,500/10,500/2,500/4
-v2 fetch: tg 71/71 kanal, video 41, ig 1/16 hesab, video 18, keş 15, ig ünvansız 13, x 60 (isti 13), 4 dəq 0, rss 646, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 98 namizəd (sahib 13, x 60, tg 41, ig 18, rss 646)
+v2 fetch: IG sıra ok/31/8/8/0,ok/392/8/7/3,ok/692/8/5/0,ok/61/8/6/5,ok/632/8/4/0,ok/572/8/7/1,ok/602/8/4/4,ok/542/8/4/4,ok/362/8/5/0,ok/332/8/8/8,ok/272/8/1/1,ok/242/8/2/1,ok/422/8/7/1,ok/452/8/8/8,ok/211/8/6/6,ok/91/8/8/7 X sıra 500/10,500/0,500/2,404/0,500/1,500/9,404/0,500/3,500/7,500/1,500/10,500/2,500/4
+v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 19, keş 16, ig ünvansız 13, x 59 (isti 13), 4 dəq 0, rss 631, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 97 namizəd (sahib 13, x 59, tg 41, ig 19, rss 631)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +36,5 @@ v2 skip: 2133931789689258474 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
 v2 skip: 2133929842009686351 — eyni video
 v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 15 digər 1 təsdiq 9 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 8 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 9 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 15 digər 1 təsdiq 10 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 9 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 9 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 887 ms — gələn 98, blok 14, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhGPI8CvG7d/
