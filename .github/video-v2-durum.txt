@@ -1,3 +1,7 @@
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-aztv_resmi/50484 — eyni video
+v2 skip: tg-unikal_az/102512 — eyni video
+v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
 v2 skip: tg-cenublu_az/32413 — eyni video
@@ -5,21 +9,14 @@ v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133773317639414108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133773282914554023 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133773183421649222 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 10:41:10 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 10:41:24 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1028 ms — gələn 54, blok 8, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11255 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 37/39, artım 1, sıra 1,2,3,5,6,7,9,10,11,12,14,15,19,21,22,23,25,26,28,29,30,31,32,33,37,38,40,41,42,43,46,47,49,52,53,56,57
-v2 fetch: yerli sayt 19/19, YouTube 15/57 (57), YT API ok #33, Facebook icaze (25), icazə 0, limit 0, xəta 42, təzə sayt/yt/fb 5/3/0, lent_503 38, kanal_404 3, lent_404 1, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11434 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra l503,l503,l503,ok,l503,l503,l503,ok,l503,l503,l503,l503,ok,l503,l503,ok,ok,ok,l503,ok,l503,l503,l503,ok,l503,l503,k404,l503,l503,l503,l503,l503,l503,ok,l503,ok,l503,l503,ok,l503,l503,l503,l503,ok,l404,l503,l503,k404,l503,ok,ok,l503,l503,k404,ok,l503,l503
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 12175 ms, yeni video yoxdur
+v2 secim: 1445 ms — gələn 58, blok 8, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra xeta/2031/8/8/0,ok/1490/8/4/3,xeta/1370/8/5/1,ok/1821/8/5/3,ok/1731/8/0/0,ok/77/8/6/1,ok/1610/8/5/3,ok/1520/8/4/3,ok/1761/8/3/0,-,ok/1400/8/0/0,ok/1550/8/3/2,ok/1310/8/6/1,-,-,ok/1580/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,404/0,500/1,500/0,404/0,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 63, ig 0/16 hesab, video 6, keş 13, ig ünvansız 9, x 15 (isti 13), 4 dəq 0, rss 651, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 54 namizəd (sahib 10, x 15, tg 63, ig 6, rss 651)
+v2 fetch: IG sıra xeta/2163/8/8/0,ok/1623/8/4/3,ok/29/8/5/1,ok/1954/8/5/3,ok/1864/8/0/0,ok/210/8/6/1,ok/1743/8/5/3,ok/1653/8/4/3,ok/1894/8/3/0,-,ok/1533/8/0/0,ok/1683/8/3/2,ok/1443/8/6/1,-,ok/59/8/7/7,ok/1713/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,404/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 8, keş 13, ig ünvansız 10, x 16 (isti 13), 4 dəq 1, rss 651, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 10, x 16, tg 66, ig 8, rss 651)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +32,9 @@ v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133773317639414108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133773282914554023 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133773183421649222 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 10:41:10 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 10:41:24 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1192 ms — gələn 58, blok 8, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra xeta/2165/8/8/0,kes/1624/8/3/3,kes/30/8/4/1,kes/1955/8/3/3,ok/0/8/1/0,kes/211/8/6/1,kes/1744/8/4/3,kes/1654/8/3/3,kes/1895/8/0/0,xeta/-/0/0/0,kes/1534/8/0/0,kes/1684/8/2/2,kes/1444/8/4/1,xeta/-/0/0/0,kes/60/8/7/7,kes/1714/8/8/7, sorğu 1, saat 29/100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
