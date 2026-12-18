@@ -1,3 +1,9 @@
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-Axaraz/143982 — eyni video
+v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133829783502872971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133828814086017129 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -6,21 +12,13 @@ v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 14 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22463 0dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22463 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 645 ms — gələn 61, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 15 s
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10821 ms, yeni video var
-v2 fetch: IG sıra kes/90/8/8/0,kes/360/8/1/1,kes/632/8/4/0,kes/451/8/2/2,kes/60/8/2/0,kes/180/8/6/1,kes/421/8/3/2,ok/0/8/4/4,kes/270/8/1/0,kes/752/8/3/3,kes/721/8/0/0,kes/210/8/1/1,kes/150/8/3/3,kes/782/8/8/8,kes/511/8/7/7,kes/30/8/8/7, sorğu 1, saat 100/100
-v2 fetch: əlavə lent 46/66, fasilə 4, müddət 16986 ms, Qarabağ Media xeta, Oxu24.com xeta, Femida.az vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 16986 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 1008 ms — gələn 60, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/101/8/8/0,ok/371/8/2/1,ok/642/8/4/0,ok/461/8/3/2,ok/71/8/2/0,ok/191/8/6/1,ok/431/8/4/2,ok/11/8/4/4,ok/281/8/4/0,ok/762/8/4/3,ok/732/8/0/0,ok/221/8/1/1,ok/161/8/3/3,ok/792/8/8/8,ok/521/8/8/7,ok/41/8/8/7 X sıra 500/0,200/0,500/4,500/0,500/0,500/0,200/3,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 51, ig 1/16 hesab, video 19, keş 15, ig ünvansız 16, x 18 (isti 13), 4 dəq 1, rss 985, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 60 namizəd (sahib 10, x 18, tg 51, ig 19, rss 985)
+v2 fetch: IG sıra ok/112/8/8/0,ok/382/8/2/1,ok/653/8/4/0,ok/472/8/3/2,ok/82/8/2/0,ok/202/8/6/1,ok/442/8/4/2,ok/22/8/4/4,ok/292/8/4/0,ok/773/8/4/3,ok/743/8/0/0,ok/232/8/1/1,ok/172/8/3/3,ok/803/8/8/8,ok/532/8/8/7,ok/52/8/8/7 X sıra 500/0,200/0,500/4,500/0,500/0,500/0,200/3,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 51, ig 1/16 hesab, video 19, keş 15, ig ünvansız 16, x 18 (isti 13), 4 dəq 1, rss 986, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 60 namizəd (sahib 10, x 18, tg 51, ig 19, rss 986)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +34,7 @@ v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 14 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22463 0dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22463 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1799 ms — gələn 60, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
