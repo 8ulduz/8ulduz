@@ -280,7 +280,7 @@ test("təhlükəsizlik rəddi yapışıqdır və sahibə səbəb gedir", async (
 });
 
 test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
-  const qur = async (altyazi,dil="en") => {
+  const qur = async (altyazi,dil="en",idman=false) => {
     let subs,metn;
     const dir = tmp();
     const src = path.join(dir, "src.mp4");
@@ -288,7 +288,7 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
     const log = [];
     const h = await boru({
       state: H.bos(), dir, now: NOW, env: { VIDEO_V2_CANLI: "0", VIDEO_YAZI: "1" }, log: s => log.push(s),
-      topla: async () => ({ namized: [xeber()], rss: [], say: { sahib: 0, x: 1, tg: 0, ig: 0, rss: 0 } }),
+      topla: async () => ({ namized: [{...xeber(),...(idman==="kateqoriya" && {m:"idman"})}], rss: [], say: { sahib: 0, x: 1, tg: 0, ig: 0, rss: 0 } }),
       siyaset: () => "", eman: { istisnaVar: () => false, blokSebebi: () => "" }, tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
       endir: async (_u, dest) => { fs.copyFileSync(src, dest); return { ok: true }; },
       probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
@@ -297,7 +297,7 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
       hash: () => "hash-tr",
       yaz: () => ({ audio: true, dil, soz: 2, hisseler: [{ b: 0, s: 1, m: "Road collapsed" }] }),
       sorgu: async prompt => {
-        if (prompt.startsWith("Sən")) return {red:"",basliq:"Bakıda yol çöküb",ortuk:[]};
+        if (prompt.startsWith("Sən")) return {red:"",idman:idman===true,basliq:"Bakıda yol çöküb",ortuk:[]};
         metn=JSON.parse(prompt.slice(Y.YOXLA.length));
         return {uygun:true,altyazi};
       },
@@ -305,6 +305,13 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
     });
     return { h, log, subs, metn };
   };
+  for(const nov of [true,"kateqoriya"]) {
+    const r=await qur([{b:0,s:1,m:"Şərhçi danışır"}],"en",nov);
+    assert.equal(r.h.quru,true);
+    assert.equal(r.subs,"");
+    assert.equal(r.metn.tercume,false);
+    assert.equal(r.metn.nitq,"");
+  }
   const sus = await qur([]);
   assert.equal(sus.h.quru, false);
   assert.ok(sus.log.some(s => /altyazı alınmadı/.test(s)));
@@ -991,4 +998,13 @@ test("İlkin fərziyyə montaja keçmir, sahib və avtomatik xəbər eyni mənb�
     assert.equal(a.posts.length,1,a.log.join("\n"));
     assert.equal(a.state.posted[0].title,src);
   }
+});
+
+test("İdmanda kateqoriya, kadr hökmü və xarici mənbənin başlığı tanınır",()=>{
+  const {idmanVideo}=require("../.github/scripts/video-yazi.cjs");
+  for(const a of [{m:"idman"},{category:"Sports"},{ist:"yerli_idman"},{idman:true},
+    {text:"WWE müsahibəsi"},{title:"Qarabağ Çempionlar Liqasında"},{title:"Basketbol üzrə yarış"},
+    {title:"UEFA cup"},{title:"Футболисты на поле"}]) assert.ok(idmanVideo(a));
+  for(const title of ["Körpü istismara verildi","Stadionda konsert","Sənədə qol çəkdilər","Passport control"])
+    assert.equal(idmanVideo({title}),false);
 });

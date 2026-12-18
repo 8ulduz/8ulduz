@@ -515,7 +515,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
     let jpg = [];
     if (env.HESAB_KADR_BIR === "1") { try { jpg = ((deps.kadrlar || M.kadrlar)(yer) || []).slice(0, M.KADR_SAY); } catch { jpg = []; } }
     // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs). Danışıq yazılmayıbsa montaj qrup 2-ni (səs qrupu) tərcüməsiz hazırlamır.
-    const seqmentler = VY.xariciDanisiq(y, dil(), env) ? VY.seqmentler(y) : [];
+    const seqmentler = !VY.idmanVideo(c,c.m) && VY.xariciDanisiq(y, dil(), env) ? VY.seqmentler(y) : [];
     const s = await (deps.metnYaz || metnYaz)({ ...c, yazi, yaziDil: y?.dil || "", kadrlar: jpg, seqmentler, fayl: yer }, { env, fetch: f, policy, log });
     if (s.gec) { fs.rmSync(yer, { force: true }); log(`hesab videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
     if (s.yox) { if (s.maraq) maraqReddi(state, c.m.hesab, now); at(c, s.yox); continue; }

@@ -110,6 +110,20 @@ const TERCUME = { pencere_s: 180,   // video-xeber.cjs MAX_S (ümumi hədd 90 s,
   dil_p: 0.3 };
 // Azərbaycanca və türkcə danışıq orijinal səslə gedir. Yalnız dil kodu əsasdır, mənbənin ölkəsi deyil.
 const tercumesiz = dil => typeof dil === "string" && /^(?:az|aze|tr|tur)(?:[-_][a-z]{4})?(?:[-_](?:[a-z]{2}|\d{3}))?$/i.test(dil.trim());
+// Montaja gələn mövzu, mənbə mətni və kadr hökmü eyni qaydanı işlədir.
+// Ümumi "oyun", "top", "qol" və stadion adı təkbaşına idman sübutu deyil.
+function idmanVideo(...rows) {
+  for (const x of rows) {
+    if (!x || typeof x !== "object") continue;
+    if (x.idman === true || [x.m,x.category,x.movzu,x.ist,x.kind,x.tur,x.nov].some(v =>
+        typeof v==="string" && /^(?:idman|sports?|futbol|football|yerli_idman|xarici_futbol)(?:$|[ _/-])/i.test(v.trim().toLocaleLowerCase("az")))) return true;
+    const s = [x.title,x.basliq,x.text,x.metn,x.summary,x.c,x.src,x.menbeBasliq,x.tesvir]
+      .filter(v=>typeof v==="string").map(v=>v.slice(0,900)).join(" ").normalize("NFKC")
+      .toLowerCase().replace(/\u0307/g,"").replace(/https?:\/\/\S+/g," ");
+    if (/(?:^|[^\p{L}\p{N}])(?:futbol|basketbol|voleybol|həndbol|hentbol|boksçu|güləşçi|cüdo|gimnastika|atletika|üzgüçü|hokkey|tennis|şahmat|idmançı|futbolçu|çempionlar liqası|premyer liqa|penalti|qapıçı|qol vur|qol atdı|olimpiya oyunları|dünya çempionatı|formula [1١]|football|soccer|basketball|volleyball|wrestling|goalkeeper|champions league|premier league|футбол|теннис|хокке|баскетбол|спортсмен|(?:ufc|wwe|nba|fifa|uefa|mma|nhl|nfl|boxing|motogp|f1)(?![\p{L}\p{N}]))/u.test(s)) return true;
+  }
+  return false;
+}
 const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Boolean(y?.audio) && Boolean(y?.dil) && !tercumesiz(y.dil) && y.dil !== D?.lent?.dil
   && (y.soz || 0) >= TERCUME.soz && (y.dil_p || 0) >= TERCUME.dil_p && seqmentler(y).length > 0;
 // Klipin göstərilən pəncərəsindəki (video-menbe.cjs KADR_PENCERE_S, 59 s) hissələr: [{ b, s, m }].
@@ -474,6 +488,6 @@ const DIKTORSUZ = { ehate: 0.75 };
 // tercumeMena-nın nəticəsindən xeber.json «tercume»-nin əlavə sahələri (diktorsuz sətirlər) — bütün yollar eyni yazır.
 const diktorsuzEk = mn => (Array.isArray(mn?.diktorsuz) && mn.diktorsuz.length ? { diktorsuz: mn.diktorsuz.map(x => ({ b: x.b, s: x.s })), diktorsuz_pay: Number(mn.diktorsuz_pay) || 0 } : {});
 
-module.exports = { DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
+module.exports = { idmanVideo, DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
   IKINCI_REY, ikinciNitq, ikinciLazim, yazisiz, TERCUME, tercumesiz, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
   adLugeti, adYoxla, tercumeMena, DIKTORSUZ, diktorsuzEk, kontekstYad, TERROR, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };

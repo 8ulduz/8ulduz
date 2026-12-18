@@ -341,7 +341,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
   let tercume = null;
   if (env.VIDEO_YAZI !== "0" && env.TERCUME_TAM !== "0") {
     const y = (deps.yaz || VY.yaz)(path.join(dir, M.FAYL), { env, log });
-    if (VY.xariciDanisiq(y, dil(), env)) {
+    if (!VY.idmanVideo(c.a,s) && VY.xariciDanisiq(y, dil(), env)) {
       const at = sebeb => { fs.rmSync(path.join(dir, M.FAYL), { force: true }); (state.skip ||= {})[c.a.id] = t; log(`dünya videosu: ötürülür (${sebeb}) — ${c.a.source}: ${s.title}`); return null; };
       if (env.DUNYA_TERCUME === "0") return at(`xarici danışıq — ${y.dil}, ${y.soz} söz; DUNYA_TERCUME=0`);
       const seg = VY.seqmentler(y);
@@ -1375,7 +1375,7 @@ async function xHazirla({ now = Date.now(), state, env = process.env, fetch: f =
       if (erken) { fs.rmSync(yer, { force: true }); (state.skip ||= {})[c.id] = t; log(`X videosu: ötürülür (${erken}) — @${x.a}: ${xBasliq(c.c)}`); continue; }
       sorulan++;
       // Tam tərcümə: xarici danışığın hissələri (video-yazi.cjs); yazılmayıbsa montaj qrup 2-ni tərcüməsiz hazırlamır.
-      const seqmentler = VY.xariciDanisiq(y, D, env) ? VY.seqmentler(y, tam ? TAM_S : undefined) : [];
+      const seqmentler = !VY.idmanVideo(c,x,{text:esli}) && VY.xariciDanisiq(y, D, env) ? VY.seqmentler(y, tam ? TAM_S : undefined) : [];
       m = await (deps.xMetn || xMetn)(c, { env, fetch: f, policy, log, D, yazi, yaziDil: y?.dil || "", fayl: yer, esli, seqmentler, gorunti: !yazi && Boolean(yid || oxunussuz(c.id, env)), sahib: Boolean(sahib) });
       if (m.text && yazi) { m = { ...m, danisiq: y.dil || "?", danisiqYazi: yazi }; log(`X videosu: mətn paylaşım və danışıqdan (${y.dil || "?"}, ${y.soz || 0} söz)`); }
       else if (m.yox && !yazi && endirildi) m = { yox: `${m.yox}; danışıq yoxdur${y ? ` (${y.nitq_s || 0} s nitq, ${y.soz || 0} söz)` : " (yazı alınmadı)"}` };

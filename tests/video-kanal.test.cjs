@@ -727,9 +727,14 @@ test("kanal: foreign speech in the reel — the transcript segments go into the 
   const prompts = [], logs = [];
   // Tərcümənin mənası (video-yazi.cjs tercumeMena, 2026-12-03-dən kanal yolunda da): redaktor sorğusu hər sətrə «ok» deyir.
   const mena = (pis = []) => ({ basliq: { ok: true, sebeb: "" }, setirler: TR.map((_, i) => ({ n: i + 1, ok: !pis.includes(i + 1), sebeb: pis.includes(i + 1) ? "idiom hərfi tərcümə olunub" : "" })) });
-  const yazGem = p => { prompts.push(p); return /tərcümə redaktorusan/.test(p) ? mena() : /kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: BESIKTAS.basliq, qisa: "", text: BESIKTAS.text, etiket: [], tercume: TR }; };
+  const xeber = { basliq:"Parlamentin qarşısında etiraz aksiyası keçirilib", text:"Gürcüstanın paytaxtı Tbilisidə parlament binasının qarşısına toplaşan sakinlər etiraz aksiyası keçiriblər. Polis əməkdaşları şəhərin əsas meydanını bağlayıblar. Aksiya iştirakçıları tələblərini hökumətə çatdırıblar." };
+  const yazGem = p => { prompts.push(p); return /tərcümə redaktorusan/.test(p) ? mena() : /kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: xeber.basliq, qisa: "", text: xeber.text, etiket: [], tercume: TR }; };
   const env = { ...ENV, INSTAGRAM_VIDEO: "0", VIDEO_YAZI: "" };
-  const x = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({ yaz: yazGem }), policy, dir: tmp(), log: s => logs.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
+  // Eyni kanal və fayl. İdman kadrına altyazı gəlmir, xəbər üçün tam yoxlama qalır.
+  const idman = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({yaz:p=>/kadrı var/.test(p)?{yazi:false,qan:false}:BESIKTAS}), policy, dir: tmp(), log:l=>logs.push(l), file, deps:{indir:indir([]),kadrlar,yaz} });
+  assert.ok(idman && !idman.tercume,logs.join(" | "));
+  const s = { modern_azz: KANAL.replace(/<i class="emoji"><b>⚽.*?polis müdaxilə edib\./, xeber.text) };
+  const x = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({ s, yaz: yazGem }), policy, dir: tmp(), log: s => logs.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
   assert.ok(x, logs.join(" | "));
   assert.deepEqual(x.tercume, { dil: "en", ehate: 1, seqmentler: [{ b: 0, s: 6, az: TR[0] }, { b: 6, s: 12, az: TR[1] }] });
   assert.ok(prompts.some(p => /\[1\] 0\.0–6\.0: Today we are protesting/.test(p)), "hissələr mətn sorğusundadır");
@@ -739,13 +744,13 @@ test("kanal: foreign speech in the reel — the transcript segments go into the 
   // Mənası səhv (2-ci sətir iki dəfə keçmir): paylaşım götürülmür.
   const l3 = [];
   const sehv = p => (/tərcümə redaktorusan/.test(p) ? mena([2]) : /YENİDƏN tərcümə et/.test(p) ? { setirler: [{ n: 2, az: "Polis meydanı bağlayıb." }] } : yazGem(p));
-  const y3 = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({ yaz: sehv }), policy, dir: tmp(), log: s => l3.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
+  const y3 = await K.hazirla({ now: NOW, state: SV.readState("/yoxdur", NOW), env, fetch: net({ s, yaz: sehv }), policy, dir: tmp(), log: s => l3.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
   assert.ok(!y3 || !y3.tercume, "mənası yoxlamadan keçməyən tərcümə ilə video yoxdur");
   assert.ok(l3.some(s => /tərcümə ikinci dəfə də yoxlamadan keçmədi/.test(s)), l3.join(" | "));
   // Tərcümə yarımçıqdır (bir hissə boş): paylaşım götürülmür.
   const st2 = SV.readState("/yoxdur", NOW), l2 = [];
-  const yarim = p => (/kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: BESIKTAS.basliq, qisa: "", text: BESIKTAS.text, etiket: [], tercume: [TR[0], ""] });
-  const y2 = await K.hazirla({ now: NOW, state: st2, env, fetch: net({ yaz: yarim }), policy, dir: tmp(), log: s => l2.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
+  const yarim = p => (/kadrı var/.test(p) ? { yazi: false, qan: false } : { uygun: true, basliq: xeber.basliq, qisa: "", text: xeber.text, etiket: [], tercume: [TR[0], ""] });
+  const y2 = await K.hazirla({ now: NOW, state: st2, env, fetch: net({ s, yaz: yarim }), policy, dir: tmp(), log: s => l2.push(s), file, deps: { indir: indir([]), kadrlar, yaz } });
   assert.ok(!y2 || !y2.tercume, "yarımçıq tərcümə ilə video yoxdur");
   assert.ok(l2.some(s => /tərcümə danışığın 50%-ni əhatə edir/.test(s)), l2.join(" | "));
 });

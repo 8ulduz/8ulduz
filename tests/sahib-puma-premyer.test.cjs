@@ -55,9 +55,12 @@ test("Premier League item: commentary is not the event (danisiq: false) — no t
   await run(p);
   assert.deepEqual(got[0], { yazi: "", seq: 0, gorunti: true });
   assert.ok(logs.some(s => /səs şərhçinindir \(danisiq: false\)/.test(s)), logs.join(" | "));
-  // Bayraqsız element (Ms. Rachel kimi danışıq videosu) — əvvəlki kimi: danışığın yazısı və tərcümə.
+  // Sahib ayrıca göstəriş verməsə də idman şərhinə tərcümə yazılmır.
   got.length = 0;
   await run({ ...p, danisiq: undefined });
   assert.equal(got[0].yazi, serh.metn);
+  assert.equal(got[0].seq, 0);
+  got.length = 0;
+  await run({...p,danisiq:undefined,m:"xeber",c:"Müəllim uşaqlara ingilis əlifbasını öyrədir",src:"English lesson",a:"english"});
   assert.equal(got[0].seq, 2);
 });

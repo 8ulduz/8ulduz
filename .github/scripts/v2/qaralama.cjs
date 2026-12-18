@@ -90,12 +90,17 @@ function izle(hal, {env, fetch:f, log, now=Date.now()}) {
     log("v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq");
   }));
 }
-async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, now = Date.now() }) {
+async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, now = Date.now() }) {
   if (env.TIKTOK === "0" || !env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) return null;
   const razi = Boolean(tesdiq && tesdiq === iz(file));
   if (!razi && !Q.avtomatik(x)) return null;
   const meta = require("./paylas.cjs").metaOf(x);
   meta.rezT = hal?.posted?.findLast(p => p.id === String(x.id))?.t;
+  const saat = () => env.GITHUB_ACTIONS === "true" ? Date.now() : now;
+  const son = x.sahib ? Q.qaralamaSon(x,meta.rezT ? meta.rezT*1000 : now) : Infinity;
+  const muddet = Math.min(son, tikSon ?? Infinity);
+  const aktual = () => saat() < muddet;
+  if (!aktual()) { log("v2 post: tiktok — sahibin göndəriş müddəti keçib"); return null; }
   if (razi) meta.sahibBot = 1;
   const video = { meta, file };
   const v2Berpa = v => v === video && Q.berpa(x,env,false,now) && x._berpa.nets.includes("tiktok") &&
@@ -110,13 +115,13 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, now = Da
     return null;
   }
   // Təzə xəbər və ya önbaxış növbədəki birbaşa əmrin yerini tutmasın.
-  if (!x.sahib && !once && hal?.gozle?.some(g => g.sahib && g.until > now && g.tekrar?.includes("tiktok") &&
+  if (!x.sahib && !once && hal?.gozle?.some(g => g.sahib && g.until > now && now < (g.rezT*1000 || g.t || now) + Q.QARALAMA_MS && g.tekrar?.includes("tiktok") &&
       !state.posted?.[g.id]?.p && !hal.posted.some(p => p.id===g.id && p.t===g.rezT && p.nets.includes("tiktok")))) {
     log("v2 post: tiktok — sahibin qaralaması əvvəl göndərilir");
     return null;
   }
   // Yalnız borunun verdiyi bu konkret montaj. Artefakt göndərişində adi paket yoxlaması qalır.
-  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa,
+  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual,
     v2Icaze: v => v === video && (razi || Q.avtomatik(x)) });
   if (state.auth) await save();
   const e = state.posted?.[meta.id];

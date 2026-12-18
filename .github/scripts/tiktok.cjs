@@ -326,7 +326,7 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const v2Inbox = typeof v2Icaze === "function" && opt.mode === "inbox";
   if (v2Inbox) opt.statusTimeout = 6000;
@@ -565,6 +565,8 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
     source_info });
   const endpoint = m => (m === "inbox" ? "post/publish/inbox/video/init/" : "post/publish/video/init/");
   if (VTK.vaxtRedd(son)) { ctx.log("tiktok: " + VTK.vaxtRedd(son)); return res; }
+  // Status və token sorğusu vaxt aparıbsa yeni qaralamanı gecikmiş açma.
+  if (v2Inbox && v2Aktual && !v2Aktual()) { res.wait = "qaralama vaxtı bitdi"; return res; }
   let init = await api(f, auth.access, endpoint(mode), body(mode));
   // Hesab ictimaidir, tətbiq auditsizdir: birbaşa paylaşım alınmır — B yolu eyni dövrədə.
   if (mode === "direct" && init.code === "unaudited_client_can_only_post_to_private_accounts" && fallback) {
@@ -592,6 +594,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
   let finalPart = false;
   try {
     for (const [a, b] of plan.parts) {
+      if (v2Inbox && v2Aktual && !v2Aktual()) throw Error("qaralama vaxtı bitdi");
       const gec = VTK.vaxtRedd(son);
       if (gec) throw new Error(gec);
       finalPart = b === v.buf.length;

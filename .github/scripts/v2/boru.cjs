@@ -413,7 +413,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (canli && Q.azSayilir(sec) && Q.montajQal(gec()) <= 0) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, yükləməyə vaxt qalmayıb` };
   // Yalnız SHA-256 ilə tutuşdurulmuş orijinalın redaktə edilmiş
   // tərcüməsini qəbul et. Hər sətir həmin faylın vaxtına sığmalıdır.
-  const hazirMetn=info.audio && emr?.tercume;
+  const { idmanVideo } = require("../video-yazi.cjs");
+  const idman = idmanVideo(sec,hokm,emr);
+  const hazirMetn=!idman && info.audio && emr?.tercume;
   const setirler=hazirMetn?.setirler;
   if (sec.kino && !sec.sahib) {
     opts.merhele?.("nitq");
@@ -426,7 +428,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
         c.b>=(i?setirler[i-1].s:0) && c.s>c.b && c.s<=info.duration &&
         typeof c.m==="string" && c.m.trim() && c.m.length<=240)) {
     danisiq={audio:true,dil:hazirMetn.dil,soz:4, hisseler:setirler};
-  } else if (info.audio && env.VIDEO_YAZI !== "0") {
+  } else if (!idman && info.audio && env.VIDEO_YAZI !== "0") {
     opts.merhele?.("nitq");
     try { danisiq = (opts.yaz || A.yaz)(is, { env, log }); }
     catch (e) { if (!sec.sahib) return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
@@ -442,8 +444,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   danisiq = require("../video-yazi.cjs").yazisiz(danisiq);
   if (danisiq) sec.nitqIzi = MV.nitqIzi(danisiq.metn || A.hisseler(danisiq).map(h=>h.m).join(" "));
-  const xarici = A.lazim(danisiq);
-  setir(log, "ses", info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
+  const xarici = !idman && A.lazim(danisiq);
+  setir(log, "ses", info.audio && idman ? "idman, orijinal səs" : info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
   const menbe = Q.linksiz(sec.text || sec.title || "").slice(0,1500);
   const nitq = (A.hisseler(danisiq).map(h => h.m).join(" ") || danisiq?.metn || "").slice(0,2500);
   const forma = Y.menbeFormasi(menbe);
@@ -484,7 +486,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   let cues = xarici ? yox?.altyazi || [] : [];
   const uyusmur = () => !sec.sahib && !sec.kino && sec._az && Q.azHadise({title}) === false;
   const basliqLazim = !sec.kino && !secilmis && (!Y.menaliBasliq(title) || uyusmur());
-  const tercumeLazim = xarici && !cues.length;
+  const tercumeLazim = xarici && !idmanVideo({title}) && !cues.length;
   // Eyni montajı yenidən başlatmaq əvəzinə yalnız alınmayan mətni bir
   // dəfə düzəlt. Rədd edilmiş başlığı ikinci dəfə təsdiqlətmə.
   if (canli && (basliqLazim || tercumeLazim) &&
@@ -505,7 +507,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   if (sec.tur === "tgfile") sec.text = "";
   if (!title || (!sec.kino && !Y.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
-  if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
+  if (idman || idmanVideo({title})) cues = [];
+  else if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
   if (uyusmur())
     return {ok:false,sebeb:"başlıqdakı ölkə yerli xəbərlə uyğun gəlmir"};
   const tercume = saat() - tTr;
