@@ -1,4 +1,3 @@
-v2 skip: 2133996980858912834 — təhlükəsizlik rəddi yapışıqdır (ai: Sosial şəbəkələrdə səccadəni yandıran qadının görüntüləri paylaşılıb.)
 v2 skip: 2133996875376152707 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133996546974757061 — mövzu seçimi bağlıdır
 v2 skip: 2133994873556529159 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -7,13 +6,12 @@ v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər növbə 01:33:59 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 01:34:10 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 986 ms — gələn 96, blok 15, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
-v2 fetch: IG sıra kes/151/8/8/0,kes/241/8/4/4,kes/60/8/5/0,kes/301/8/4/4,kes/421/8/2/1,kes/361/8/7/1,kes/512/8/3/2,ok/0/8/3/3,kes/331/8/1/1,xeta/874/8/6/6,kes/181/8/1/1,kes/120/8/2/2,kes/542/8/4/1,kes/663/8/8/8,kes/482/8/5/5,kes/602/8/8/7, sorğu 1, saat 99/100
+v2 secim: 985 ms — gələn 96, blok 15, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/271/8/8/0,kes/361/8/4/4,kes/181/8/5/0,kes/421/8/4/4,kes/541/8/2/1,kes/481/8/7/1,kes/31/8/3/2,kes/121/8/3/3,kes/451/8/1/1,xeta/994/8/6/6,kes/301/8/1/1,kes/241/8/2/2,ok/1/8/4/1,kes/91/8/8/8,kes/602/8/5/5,kes/61/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/153/8/8/0,ok/243/8/7/4,ok/63/8/5/0,ok/303/8/5/4,ok/424/8/4/1,ok/363/8/7/1,ok/515/8/4/2,ok/3/8/3/3,ok/333/8/4/1,xeta/876/8/6/6,ok/183/8/1/1,ok/123/8/2/2,ok/545/8/7/1,ok/665/8/8/8,ok/485/8/6/5,ok/605/8/8/7 X sıra 500/2,500/2,500/6,500/2,500/3,500/13,500/7,500/0,500/5,500/0,500/16,500/1,404/0
-v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 11, keş 15, ig ünvansız 9, x 61 (isti 13), 4 dəq 1, rss 425, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 96 namizəd (sahib 14, x 61, tg 34, ig 11, rss 425)
+v2 fetch: IG sıra ok/273/8/8/0,ok/363/8/7/4,ok/183/8/5/0,ok/423/8/5/4,ok/544/8/4/1,ok/483/8/7/1,ok/33/8/4/2,ok/123/8/3/3,ok/453/8/4/1,xeta/996/8/6/6,ok/303/8/1/1,ok/243/8/2/2,ok/3/8/7/1,ok/93/8/8/8,ok/605/8/6/5,ok/63/8/8/7 X sıra 500/2,500/2,404/6,500/2,500/3,404/13,500/7,500/0,500/5,404/0,404/16,404/1,500/0
+v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 11, keş 15, ig ünvansız 9, x 61 (isti 13), 4 dəq 0, rss 423, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 96 namizəd (sahib 14, x 61, tg 34, ig 11, rss 423)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər növbə 01:33:59 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 01:34:10 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1001 ms — gələn 96, blok 15, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
