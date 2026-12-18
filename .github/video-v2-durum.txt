@@ -1,26 +1,32 @@
+v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133829783502872971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133828814086017129 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
 v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 13 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-kulis_az/17818 2dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 14 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-kulis_az/17818 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1978 ms — gələn 61, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 26, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17134 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Beyləqan RİH vaxt, İmişli RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 8/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30003 ms, müddət 17134 ms, sayt fasilə 1, YT fasilə 0
+v2 secim: 575 ms — gələn 61, blok 7, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10125 ms, yeni video yoxdur
+v2 fetch: IG sıra kes/722/8/8/0,kes/180/8/1/1,kes/451/8/4/0,kes/271/8/2/2,kes/211/8/2/0,ok/0/8/6/1,kes/241/8/3/2,kes/631/8/4/4,kes/90/8/1/0,kes/571/8/3/3,kes/541/8/0/0,kes/30/8/1/1,kes/391/8/3/3,kes/601/8/8/8,kes/331/8/7/7,kes/150/8/8/7, sorğu 1, saat 100/100
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17078 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 9/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 17332 ms, sayt fasilə 1, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/705/8/8/0,ok/163/8/2/1,ok/434/8/4/0,ok/253/8/3/2,ok/193/8/2/0,ok/43/8/6/1,ok/223/8/4/2,ok/614/8/4/4,ok/73/8/4/0,ok/554/8/4/3,ok/524/8/0/0,ok/13/8/1/1,ok/373/8/3/3,ok/584/8/8/8,ok/313/8/8/7,ok/133/8/8/7 X sıra 500/0,404/0,404/4,500/0,500/0,500/0,404/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 55, ig 1/16 hesab, video 19, keş 15, ig ünvansız 16, x 18 (isti 13), 4 dəq 1, rss 942, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 61 namizəd (sahib 10, x 18, tg 55, ig 19, rss 942)
+v2 fetch: IG sıra ok/731/8/8/0,ok/189/8/2/1,ok/460/8/4/0,ok/279/8/3/2,ok/219/8/2/0,ok/9/8/6/1,ok/249/8/4/2,ok/640/8/4/4,ok/99/8/4/0,ok/580/8/4/3,ok/550/8/0/0,ok/39/8/1/1,ok/399/8/3/3,ok/610/8/8/8,ok/339/8/8/7,ok/159/8/8/7 X sıra 500/0,404/0,404/4,500/0,500/0,500/0,404/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 55, ig 1/16 hesab, video 19, keş 15, ig ünvansız 16, x 18 (isti 13), 4 dəq 1, rss 943, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 61 namizəd (sahib 10, x 18, tg 55, ig 19, rss 943)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-kulis_az/17818 — eyni video
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -30,11 +36,5 @@ v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ 
 v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 13 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-kulis_az/17818 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1056 ms — gələn 61, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: youtube — 1xBVEqwylXs
-v2 post: tg-kulis_az/17818 — Bu gün görkəmli xanəndə Qulu Əsgərovun doğum günüdür. — youtube
-v2 merhele: tg-kulis_az/17818 — aşkar 48 s (ilk oxunuş 47 s, növbə 2 s), endirmə 2 s, tərcümə 36 s, montaj 40 s, yükləmə 7 s, cəmi 137 s
-v2 gecikme: tg-kulis_az/17818 — Bu gün görkəmli xanəndə Qulu Əsgərovun doğum günüdür. — aşkar 48 s (ilk oxunuş 47 s, növbə 2 s), endirmə 2 s, tərcümə 36 s, montaj 40 s, yükləmə 7 s, cəmi 137 s, təzə youtube=https://youtu.be/1xBVEqwylXs
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 13:37:53 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 13:37:53 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 14 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-kulis_az/17818 3dəq eyni video
