@@ -1,30 +1,8 @@
-v2 fetch: yerli dövrə 30000 ms, müddət 11137 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11492 ms, yeni video yoxdur
+v2 fetch: IG sıra kes/570/8/8/0,ok/1/8/1/1,kes/181/8/3/0,kes/481/8/3/3,kes/361/8/1/0,kes/331/8/7/1,kes/301/8/4/4,kes/271/8/5/5,kes/421/8/1/0,kes/241/8/7/7,kes/151/8/0/0,kes/121/8/2/2,kes/91/8/5/4,kes/61/8/8/8,-,-, sorğu 1, saat 16/100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/554/8/8/0,ok/435/8/4/1,ok/165/8/5/0,ok/465/8/5/3,ok/345/8/3/0,ok/315/8/7/1,ok/285/8/4/4,ok/255/8/5/5,ok/405/8/4/0,ok/225/8/7/7,ok/135/8/0/0,ok/105/8/4/2,ok/75/8/5/4,ok/45/8/8/8,-,- X sıra 500/3,404/0,500/1,404/1,500/3,404/3,404/1,404/0,404/5,404/3,404/5,404/1,404/5
-v2 fetch: tg 71/71 kanal, video 34, ig 0/16 hesab, video 19, keş 14, ig ünvansız 13, x 37 (isti 13), 4 dəq 1, rss 941, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
-v2 fetch: 73 namizəd (sahib 10, x 37, tg 34, ig 19, rss 941)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-unikal_az/102527 — eyni hadisə 192 dəq əvvəl
-v2 skip: ig-17971066073982303 — eyni video
-v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
-v2 skip: ig-17868405453696639 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): ig-18228940957339897 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 559 ms — gələn 73, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 1, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 35 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/567/8/8/0,ok/448/8/4/1,ok/178/8/5/0,ok/478/8/5/3,ok/358/8/3/0,ok/328/8/7/1,ok/298/8/4/4,ok/268/8/5/5,ok/418/8/4/0,ok/238/8/7/7,ok/148/8/0/0,ok/118/8/4/2,ok/88/8/5/4,ok/58/8/8/8,-,- X sıra 500/3,404/0,500/1,404/1,500/3,404/3,404/1,404/0,404/5,404/3,404/5,404/1,404/5
-v2 fetch: tg 71/71 kanal, video 34, ig 0/16 hesab, video 19, keş 14, ig ünvansız 13, x 37 (isti 13), 4 dəq 1, rss 941, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
-v2 fetch: 73 namizəd (sahib 10, x 37, tg 34, ig 19, rss 941)
+v2 fetch: IG sıra ok/570/8/8/0,ok/1/8/3/1,ok/181/8/5/0,ok/481/8/5/3,ok/361/8/3/0,ok/331/8/7/1,ok/301/8/4/4,ok/271/8/5/5,ok/421/8/4/0,ok/241/8/7/7,ok/151/8/0/0,ok/121/8/4/2,ok/91/8/5/4,ok/61/8/8/8,-,- X sıra 500/3,404/0,500/1,404/1,500/3,404/3,404/1,404/0,404/5,404/3,404/5,404/1,404/5
+v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 19, keş 13, ig ünvansız 13, x 37 (isti 13), 4 dəq 1, rss 940, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
+v2 fetch: 73 namizəd (sahib 10, x 37, tg 34, ig 19, rss 940)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +16,25 @@ v2 skip: ig-17868405453696639 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): ig-18228940957339897 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 532 ms — gələn 73, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 1, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 35 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/571/8/8/0,ok/2/8/3/1,ok/182/8/5/0,ok/482/8/5/3,ok/362/8/3/0,ok/332/8/7/1,ok/302/8/4/4,ok/272/8/5/5,ok/422/8/4/0,ok/242/8/7/7,ok/152/8/0/0,ok/122/8/4/2,ok/92/8/5/4,ok/62/8/8/8,-,- X sıra 500/3,404/0,500/1,404/1,500/3,404/3,404/1,404/0,404/5,404/3,404/5,404/1,404/5
+v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 19, keş 13, ig ünvansız 13, x 37 (isti 13), 4 dəq 1, rss 940, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 5, uyğun 0
+v2 fetch: 73 namizəd (sahib 10, x 37, tg 34, ig 19, rss 940)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-unikal_az/102527 — eyni hadisə 193 dəq əvvəl
+v2 skip: ig-17971066073982303 — eyni video
+v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
+v2 skip: ig-17868405453696639 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): ig-18228940957339897 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 534 ms — gələn 73, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 1, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 35 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
