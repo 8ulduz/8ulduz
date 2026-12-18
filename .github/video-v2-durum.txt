@@ -1,12 +1,15 @@
+v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
 v2 skip: 2133990840666083611 — mövzu seçimi bağlıdır
 v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203887 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1435 ms — gələn 101, blok 18, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1465 ms — gələn 101, blok 18, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134023646649663721 — təsdiq müddəti bitdi
+v2 post: instagram — https://www.instagram.com/reel/DhGsK38hz2b/
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/211/8/8/0,ok/271/8/7/3,ok/482/8/5/0,ok/362/8/5/4,ok/452/8/4/1,ok/422/8/7/1,ok/572/8/4/2,ok/121/8/3/3,ok/392/8/4/1,ok/302/8/6/6,ok/241/8/1/1,ok/181/8/2/2,sebeke/1295/8/7/1,ok/91/8/8/8,ok/542/8/6/5,ok/30/8/8/7 X sıra 500/2,500/2,500/6,404/2,500/3,500/13,500/7,500/0,500/5,404/0,500/15,500/1,404/0
+v2 fetch: IG sıra ok/219/8/8/0,ok/279/8/7/3,ok/490/8/5/0,ok/370/8/5/4,ok/460/8/4/1,ok/430/8/7/1,ok/580/8/4/2,ok/129/8/3/3,ok/400/8/4/1,ok/310/8/6/6,ok/249/8/1/1,ok/189/8/2/2,sebeke/1304/8/7/1,ok/99/8/8/8,ok/550/8/6/5,ok/38/8/8/7 X sıra 500/2,500/2,500/6,404/2,500/3,500/13,500/7,500/0,500/5,404/0,500/15,500/1,404/0
 v2 fetch: tg 71/71 kanal, video 36, ig 0/16 hesab, video 12, keş 16, ig ünvansız 10, x 64 (isti 13), 4 dəq 0, rss 413, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
 v2 fetch: 101 namizəd (sahib 14, x 64, tg 36, ig 12, rss 413)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -33,8 +36,5 @@ v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
 v2 skip: 2133990840666083611 — mövzu seçimi bağlıdır
 v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203887 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1465 ms — gələn 101, blok 18, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134023646649663721 — təsdiq müddəti bitdi
