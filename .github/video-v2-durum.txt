@@ -1,4 +1,3 @@
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 429 ms — gələn 44, blok 3, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: TG axtarışı 30002 ms, cavab 69/71, müddət 10105 ms, yeni video yoxdur, əskik trendnewsagency,oxuaze
@@ -38,3 +37,4 @@ v2 skip: tg-cenublu_az/32413 — eyni video
 v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 09:22:16 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 09:22:57 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
