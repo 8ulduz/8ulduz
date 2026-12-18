@@ -126,6 +126,9 @@ function birlesdir(local, remote) {
   // Köhnə uzaq qeydlər sonda əlavə olunsa da, 80-lik pəncərədən təzə yerli qəbz düşməsin.
   local.posted.sort((a, b) => a.t - b.t);
   local.kino.sort((a, b) => a.t - b.t);
+  if (Number.isSafeInteger(remote.basketbolSon) && remote.basketbolSon>(local.basketbolSon||0)) local.basketbolSon=remote.basketbolSon;
+  if (remote.igBaxisHal?.t>(local.igBaxisHal?.t||0)) local.igBaxisHal=remote.igBaxisHal;
+  if (remote.igBaxis?.t>(local.igBaxis?.t||0)) local.igBaxis=remote.igBaxis;
   if (remote.kilid) local.kilid = remote.kilid;
   const son = remote.fasileSon?.facebook;
   if (Number.isSafeInteger(son) && son > (local.fasileSon?.facebook || 0))
@@ -166,7 +169,7 @@ function slim(state) {
   }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,hedefler:proses || havaQalan ? hedefler : undefined}));
-  return { v: 1, evvel, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
+  return { v: 1, evvel, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
 async function uzaqOxu(env, f = globalThis.fetch) {

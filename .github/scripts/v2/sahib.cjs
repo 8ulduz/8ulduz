@@ -13,14 +13,16 @@ async function kanal(x, { env, f, VK = require("../video-kanal.cjs") }) {
   const end = AbortSignal.timeout(25000);
   const read = (url, init = {}) => f(url, { ...init, signal: init.signal ? AbortSignal.any([end,init.signal]) : end });
   if (y.platforma === "telegram") {
-    const m = list.telegram.find(a => a.kanal.toLowerCase() === y.kanal.toLowerCase());
+    const resmi = list.telegram.find(a => a.kanal.toLowerCase() === y.kanal.toLowerCase());
+    const m = resmi || (x._sahibImzali && x.sahibBot && x.sahib && {kanal:y.kanal});
     if (!m || x.id !== "tg-" + m.kanal.toLowerCase() + "-" + y.post) return null;
     const html = await VK.oxu("https://t.me/s/" + m.kanal + "?before=" + (Number(y.post)+1),read);
     if (!html) return null;
     const info = VK.tgKanal(html);
-    if (!VK.bizimdir(info,m)) return null;
+    if (resmi ? !VK.bizimdir(info,m) : !info.kanal || info.kanal.toLowerCase()!==m.kanal.toLowerCase()) return null;
     const p = info.postlar.find(z => z.post.toLowerCase() === m.kanal.toLowerCase()+"/"+y.post);
     if (!p || p.fwd) return null;
+    if (!resmi && (VK.muxalifet(m.kanal) || VK.muxalifetMetn([info.ad,p.text].join(" ")))) return null;
     return M.tgAday(p,m);
   }
   if (x.id !== "ig-" + y.kod || !env.FB_PAGE_TOKEN) return null;
@@ -55,12 +57,22 @@ async function hazirla(x, opts) {
     const { tgenc, ...sec } = x;
     return {ok:true,x:{...sec, text, _tgBasliq:text, _tgHash:q.hash}};
   }
-  const media = await kanal(x,opts);
+  if (x.tur==="aciq") return require("./aciq.cjs").al(x,opts);
+  const media = await kanal(x,opts).catch(()=>null);
+  if (!media?.url && x._sahibImzali && /^ig-/.test(Q.menbe(x).id))
+    return require("./aciq.cjs").al(x,opts);
   if (!media?.url || !M.urlOlur(media.url)) return {ok:false,sebeb:"kanal videosunun ünvanı alınmadı"};
   return {ok:true,x:{...x, url:media.url, title:media.title, text:media.text, sayt:media.sayt,
     source:media.source, publishedAt:media.publishedAt, kanal:media.kanal}};
 }
 function gotur(x,dir,dest) {
+  if (x._aciqHash) {
+    const file=path.join(dir,"aciq.mp4");
+    if(!x._sahibImzali || !x.sahib || !x.sahibBot || !fs.existsSync(file) ||
+        require("./media.cjs").hash(file)!==x._aciqHash) return {ok:false,sebeb:"Keçidin faylı dəyişib"};
+    fs.renameSync(file,dest);
+    return {ok:true};
+  }
   const file = path.join(dir,"telegram.mp4");
   if (!x.sahib || !fs.existsSync(file) || require("./media.cjs").hash(file) !== x._tgHash)
     return {ok:false,sebeb:"Telegram faylı uyğun gəlmir"};

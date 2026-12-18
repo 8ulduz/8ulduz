@@ -11,9 +11,8 @@
 // SAHIB_TELEGRAM boşdursa sahib rejimi bağlıdır: heç bir chat növbəyə və issue-ya yaza bilmir, mesajlar oxucu axını kimi işlənir.
 // Qapılar bot yolu ilə yumşalmır: element yalnız ağ siyahıdakı sahələri daşıyır (sahibIcaze, dayan, tekrar, danisiq kimi sahələr yoxdur),
 // qan qadağası, yad örtük, azyaşlı qapısı, 3 dəqiqə (176 s), Türkiyə payı, saatda 4 video, saytın qaydası (qırmızı xətt 2) qalır.
-// X faylı X yazıçısının yolu ilədir (api.fxtwitter.com, açarsız, girişsiz — x_yazici.py best_mp4). YouTube/TikTok/Facebook pleyerindən fayl
-// çıxarılmır; Instagram yalnız siyahıdakı hesablardan Business Discovery ilə (video-kanal.cjs). X-də girişsiz axtarış, CAPTCHA yoxdur.
-// Bot işi (Telegram tokeni olan izle.yml) repoya yazmır (2026-12-03 auditi): budağı yalnız oxuyur, elementi və issue-nu sirrsiz
+// X faylı X yazıçısının yolu ilədir (api.fxtwitter.com, açarsız, girişsiz — x_yazici.py best_mp4).
+// Şəxsi, imzalı V2 əmri ilə konkret açıq keçid yoxlanır. Avtomatik mənbə siyahısı dəyişmir.
 // .github/workflows/sahib-novbe.yml işinə dispatch edir; o iş elementi yenidən ağ siyahıdan keçirib budağa yazır və ya issue açır.
 // Chat nömrələri açıq repoya düşmür: növbə faylında və issue-da yoxdur (yalnız izle-nin şifrəli vəziyyətində və Variables-da).
 // Yalnız ortaq qayda və sorğu zamanı növbə oxuyucusu yüklənir (sosial-video.yml-in seyrək yükləməsi üçün yüngüldür): saytın qaydası çağırandan (izle.cjs loadApp) gəlir.
@@ -70,6 +69,30 @@ function ayir(u, env = process.env) {
 }
 
 // --- Linklər --------------------------------------------------------------------------------------------------------------------------
+// Yalnız konkret paylaşım ünvanı. İzləmə parametrləri növbəyə düşmür.
+function aciqLink(raw) {
+  let u;
+  try { u=new URL(raw); } catch { return null; }
+  if(u.protocol!=="https:" || u.username || u.password || u.port) return null;
+  const h=u.hostname.replace(/^(?:www|m)\./,""), p=u.pathname.replace(/\/$/,"");
+  let link, ad, code;
+  if(["youtube.com","youtu.be"].includes(h)) {
+    code=h==="youtu.be"?p.slice(1):p==="/watch"?u.searchParams.get("v"):/^\/(?:shorts|embed|live)\/([^/]+)$/.exec(p)?.[1];
+    if(!/^[\w-]{11}$/.test(code||""))return null;
+    link="https://www.youtube.com/watch?v="+code; ad="YouTube";
+  } else if(["tiktok.com","vm.tiktok.com","vt.tiktok.com"].includes(h)) {
+    if(h==="tiktok.com" ? !/^\/(?:@[\w.-]{1,40}\/video\/\d{6,25}|t\/[\w-]{4,60})$/.test(p) : !/^\/[\w-]{4,60}$/.test(p))return null;
+    ad="TikTok";link="https://"+(h==="tiktok.com"?"www.":"")+h+p;
+  } else if(h==="facebook.com" || h==="fb.watch") {
+    const id=u.searchParams.get("v");
+    if(h==="fb.watch" && /^\/[\w-]{4,60}$/.test(p))link="https://fb.watch"+p;
+    if(h==="facebook.com" && /^\/(?:watch|video\.php)$/.test(p) && /^\d{5,25}$/.test(id||""))link="https://www.facebook.com/watch/?v="+id;
+    if(h==="facebook.com" && /^\/(?:reel\/\d{5,25}|[\w.-]{1,80}\/videos\/\d{5,25}|share\/[rv]\/[\w-]{4,60})$/.test(p))link="https://www.facebook.com"+p+"/";
+    if(!link)return null;
+    ad="Facebook";
+  } else return null;
+  return {tur:"aciq",link,n:ad,id:"web-"+crypto.createHash("sha256").update(link).digest("hex").slice(0,32)};
+}
 function linkler(text) {
   const out = [], s = String(text || "");
   for (const m of s.matchAll(/(?<![\w.-])(?:https?:\/\/)?(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/([A-Za-z0-9_]{1,20})\/status(?:es)?\/(\d{5,25})\b/gi))
@@ -80,7 +103,10 @@ function linkler(text) {
     out.push(m[1].length === 16 ? { tur: "xeber", kod: m[1] } : { tur: "x", a: "", id: m[1] });
   for (const m of s.matchAll(/(?:https?:\/\/)?t\.me\/(?:s\/)?([A-Za-z][A-Za-z0-9_]{3,31})\/(\d{1,10})/gi)) out.push({ tur: "tg", kanal: m[1], post: m[2] });
   for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/(?:([A-Za-z0-9_.]{1,30})\/)?(?:reels?|p|tv)\/([A-Za-z0-9_-]{5,40})/gi)) out.push({ tur: "ig", hesab: m[1] || "", kod: m[2] });
-  for (const m of s.matchAll(/(?:https?:\/\/)?(?:www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com|vm\.tiktok\.com|facebook\.com|fb\.watch)\/\S+/gi)) out.push({ tur: "yox", host: m[1].toLowerCase() });
+  for (const m of s.matchAll(/(?<![\w.@/-])(?:https?:\/\/)?(?:www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com|facebook\.com|fb\.watch)\/\S+/gi)) {
+    const raw=m[0].replace(/[),.!\]]+$/g,"");
+    out.push(aciqLink(/^https?:/i.test(raw)?raw:"https://"+raw) || { tur:"yox",host:m[1].toLowerCase() });
+  }
   const seen = new Set();
   return out.filter(l => {
     const key = l.tur === "x" ? l.id : JSON.stringify(l);
@@ -96,7 +122,7 @@ function mesajLinkleri(msg) {
   const body = [msg.text, msg.caption].join("\n").replace(/(?=https?:\/\/)/gi, " ");
   const links = linkler([body, ...urls].join("\n"));
   if (links.length === 1 && !msg.forward_origin && !msg.forward_date) {
-    let note = ozSetri(body.replace(/https?:\/\/\S+|(?:^|\s)(?:www\.|mobile\.|m\.)?(?:(?:x|twitter|fxtwitter|vxtwitter|fixupx|instagram)\.com|8ulduz\.az|t\.me)\/\S+/gi, " "));
+    let note = ozSetri(body.replace(/https?:\/\/\S+|(?:^|\s)(?:www\.|mobile\.|m\.)?(?:(?:x|twitter|fxtwitter|vxtwitter|fixupx|instagram|youtube|(?:vm\.|vt\.)?tiktok|facebook)\.com|youtu\.be|fb\.watch|8ulduz\.az|t\.me)\/\S+/gi, " "));
     const cmd = TECILI_RX.exec(note.toLocaleLowerCase("az"));
     if (cmd) note = note.slice(cmd[0].length).replace(/^[\s:!,.–—-]+/u, "");
     if (/[\p{L}\p{N}]/u.test(note)) links[0].sahibMetni = note.slice(0, 600);
@@ -233,6 +259,11 @@ function adiElement(it) {
   if (Number.isSafeInteger(it.oncelik) && it.oncelik > 0) o.oncelik = it.oncelik;
   const x = /^\d{5,25}$/.test(String(o.id || "")) && !o.tur;
   const k = o.tur === "kanal" && /^(tg|ig)-[A-Za-z0-9_.-]{2,80}$/.test(String(o.id || "")) && /^https:\/\/(t\.me|www\.instagram\.com)\//.test(String(o.link || ""));
+  if(o.tur==="aciq"){
+    const a=aciqLink(o.link);
+    if(!a || a.id!==o.id || a.link!==o.link || a.n!==o.n || o.u || !Number.isFinite(Date.parse(o.gelib)))return null;
+    return o;
+  }
   return x || k ? o : null;
 }
 const bosNovbe = () => ({ qeyd: "Sahibin Telegram botu ilə verdiyi tapşırıqlar (sahib-bot.cjs). sosial-video .github/video-sahib.json ilə birləşdirib oxuyur; qapılar eynidir.", items: [] });
@@ -332,7 +363,7 @@ async function v2Oxu(ctx) {
 function botId(id) {
   const tg = /^tg-([a-z][a-z0-9_]{3,31})[/-](\d{1,10})$/i.exec(id);
   if (tg) return "tg-" + tg[1].toLowerCase() + "-" + tg[2];
-  return /^(?:\d{5,25}|berpa-[a-f0-9]{32}|(?:tg|ig|tgfile)-[\w.-]{2,80})$/.test(id) ? String(id) : "";
+  return /^(?:\d{5,25}|berpa-[a-f0-9]{32}|(?:tg|ig|tgfile|web)-[\w.-]{2,80})$/.test(id) ? String(id) : "";
 }
 function jurnalQeydleri(p) {
   const id = botId(p?.id), alias = botId(p?._avtoId);
@@ -1082,16 +1113,21 @@ async function xElement(ctx, { a, id, r = null, arxiv = false, sahibMetni = "" }
 
 // Kanal paylaşımı (video-kanal.cjs elIle): yalnız siyahıdakı mənbələrin öz kanalı/hesabı (qırmızı xətt 2).
 function kanalElement(ctx, l) {
+  if(l.tur==="aciq") {
+    if (!ctx.v2 || aciqLink(l.link)?.id!==l.id) return {yox:"Video keçidi təsdiqlənmədi."};
+    return {item:{...aciqLink(l.link),gelib:new Date(ctx.now()).toISOString()}};
+  }
   const j = readJson(path.join(ctx.root, ".github", "video-kanal.json")) || {}, mux = (j.muxalifet || []).map(katla).filter(Boolean);
   const gelib = new Date(ctx.now()).toISOString();
   if (l.tur === "tg") {
     const k = (j.telegram || []).find(x => x?.aktiv !== false && String(x.kanal).toLowerCase() === l.kanal.toLowerCase());
-    if (!k || mux.some(m => katla(l.kanal).includes(m))) return { yox: `t.me/${l.kanal} siyahıda yoxdur — yalnız siyahıdakı xəbər saytlarının öz kanalı götürülür (qırmızı xətt 2; yeni mənbə koordinator vasitəsilə əlavə olunur)` };
+    if ((!k && (!ctx.v2 || (j.telegram||[]).some(x=>String(x.kanal).toLowerCase()===l.kanal.toLowerCase()))) || mux.some(m => katla(l.kanal).includes(m))) return { yox: `t.me/${l.kanal} siyahıda yoxdur — yalnız siyahıdakı xəbər saytlarının öz kanalı götürülür (qırmızı xətt 2; yeni mənbə koordinator vasitəsilə əlavə olunur)` };
+    if(!k) return {item:{id:"tg-"+l.kanal.toLowerCase()+"-"+l.post,tur:"kanal",a:l.kanal,n:l.kanal,link:"https://t.me/"+l.kanal+"/"+l.post,gelib}};
     return { item: { id: `tg-${k.kanal.toLowerCase()}-${l.post}`, tur: "kanal", a: k.kanal, n: k.ad || k.kanal, link: `https://t.me/${k.kanal}/${l.post}`, gelib, qeyd: "sahibin Telegram tapşırığı (bot)" } };
   }
-  if (l.hesab && !(j.instagram || []).some(x => x?.aktiv !== false && String(x.hesab).toLowerCase() === l.hesab.toLowerCase()))
+  if (l.hesab && ((j.instagram||[]).some(x=>x.aktiv===false && String(x.hesab).toLowerCase()===l.hesab.toLowerCase()) || mux.some(m=>katla(l.hesab).includes(m)) || !ctx.v2 && !(j.instagram || []).some(x => x?.aktiv !== false && String(x.hesab).toLowerCase() === l.hesab.toLowerCase())))
     return { yox: `instagram.com/${l.hesab} siyahıda yoxdur — Instagram videosu yalnız siyahıdakı hesablardan Business Discovery ilə alınır (pleyerdən fayl çıxarılmır)` };
-  return { item: { id: `ig-${l.kod}`, tur: "kanal", ...(l.hesab ? { a: l.hesab } : {}), link: `https://www.instagram.com/reel/${l.kod}/`, gelib, qeyd: "sahibin Telegram tapşırığı (bot); Instagram — yalnız siyahıdakı hesablardan (Business Discovery)" } };
+  return { item: { id: `ig-${l.kod}`, tur: "kanal", ...(l.hesab ? { a: l.hesab } : {}), link: `https://www.instagram.com/reel/${l.kod}/`, gelib, qeyd: "sahibin Telegram tapşırığı (bot); Instagram videosu" } };
 }
 
 function novbeyeDusdu(r, it) {
@@ -1105,7 +1141,7 @@ function novbeyeDusdu(r, it) {
   const ad = it.tur === "kanal" || it.tur === "tgfile" || !(it.c || it.src) ? link : "@" + it.a + " — " + qisa(it.c || it.src, 120);
   return (r.v2 ? "✅ Tapşırığı qəbul etdim. " : "✅ Növbəyə düşdü" + yer + ": ") + ad +
     "\nYoxlamalardan keçsə, ikinci təsdiq istəmədən göndərəcəyəm. TikTok-a qaralama kimi gedir." + kesim +
-    (it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram videosu yalnız siyahıdakı hesablarda tapılsa hazırlanacaq." : "");
+    (r.v2 && ["aciq","kanal"].includes(it.tur) ? "\nVideo açıq və faylı əlçatan olmalıdır." : it.tur === "kanal" && /^ig-/.test(it.id) ? "\nInstagram videosu yalnız siyahıdakı hesablarda tapılsa hazırlanacaq." : "");
 }
 
 function eyniBerpa(x,it) {
@@ -1129,8 +1165,8 @@ function berpaOxu(msg,env) {
   if (video) return /^(?:,|\/)|https?:\/\//i.test(text) ? null : {nets,caption:text};
   if (!/^https:\/\/[a-z0-9.]+\/\S+$/i.test(text) || text.slice(8).includes("://")) return null;
   const links = linkler(text);
-  if (links.length !== 1 || links[0].tur === "yox" ||
-      !/^https:\/\/(?:(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/(?:\w+\/status(?:es)?\/|i\/web\/status\/)|t\.me\/|(?:www\.)?(?:instagram\.com|8ulduz\.az)\/)/i.test(text)) return null;
+  if (links.length !== 1 || links[0].tur === "yox" || (links[0].tur!=="aciq" &&
+      !/^https:\/\/(?:(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/(?:\w+\/status(?:es)?\/|i\/web\/status\/)|t\.me\/|(?:www\.)?(?:instagram\.com|8ulduz\.az)\/)/i.test(text))) return null;
   return {nets,link:links[0]};
 }
 async function berpaIsle(ctx,msg) {
@@ -1208,7 +1244,7 @@ async function linkIsle(ctx, l, chat) {
     l = await xeberLink(ctx, l.kod);
     if (!l) return "⚠️ 8ulduz xəbərində tək X video mənbəyini təsdiqləmək alınmadı. Orijinal X linkini göndərin.";
   }
-  if (l.tur === "yox") return LINK_YOX;
+  if (l.tur === "yox" || l.tur==="aciq" && !ctx.v2) return ctx.v2 ? "Açıq X, Instagram, Telegram, YouTube, TikTok və ya Facebook video linkini, yaxud faylı göndərin." : LINK_YOX;
   let e;
   try { e = l.tur === "x" ? await xLinkElement(ctx, l) : kanalElement(ctx, l); }
   catch (err) { return `⚠️ Linki yoxlamaq alınmadı (${qisa(err?.message || err, 80)})`; }
@@ -1477,6 +1513,6 @@ async function main(cmd, env = process.env) {
   } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|issue"); process.exitCode = 2; }
 }
 
-module.exports = { basliqAc, imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+module.exports = { aciqLink, basliqAc, imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
   baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xApiLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

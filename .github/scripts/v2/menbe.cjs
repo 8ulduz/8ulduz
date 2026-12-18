@@ -302,14 +302,15 @@ function sahibAday(it, now = Date.now()) {
   const id = String(it.id), url = String(it.v2u || it.u || it.url || "");
   const tgfile = it.tur === "tgfile" && /^tgfile-[a-f0-9]{32}$/.test(id) && !!it.tgenc;
   const kanal = it.tur === "kanal" && /^(tg|ig)-/.test(id) && !!it.link;
-  if (!tgfile && !kanal && !urlOlur(url)) return null;
+  const aciq = it.tur==="aciq" && require("../sahib-bot.cjs").aciqLink(it.link)?.id===id;
+  if (!tgfile && !kanal && !aciq && !urlOlur(url)) return null;
   const link = tgfile ? "" : it.link || `https://x.com/${it.a || "i"}/status/${id}`;
   return { id, nov: "sahib", m: it.m || "xeber", sahib: true, sahibBot: 1,
     title: String(it.c || it.title || "").slice(0, 300), text: String(it.src || it.c || "").slice(0, 600),
-    url: tgfile || kanal ? "" : url, link, sourceUrl: link, publishedAt: it.t || "", gelib: it.gelib || "",
+    url: tgfile || kanal || aciq ? "" : url, link, sourceUrl: link, publishedAt: it.t || "", gelib: it.gelib || "",
     hesab: it.a || "", source: tgfile ? "Telegram" : it.n || "sahib",
     tecili: Boolean(it.tecili || (it.oncelik <= now && now - it.oncelik < 3600000)),
-    tekrar: it.tekrar || "", ...(tgfile ? { tur:"tgfile", tgenc:it.tgenc } : kanal ? { tur:"kanal" } : {}) };
+    tekrar: it.tekrar || "", ...(tgfile ? { tur:"tgfile", tgenc:it.tgenc } : kanal ? { tur:"kanal" } : aciq ? {tur:"aciq"} : {}) };
 }
 function siradakilar(j) {
   if (!Array.isArray(j?.items)) return null;
@@ -794,6 +795,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     // İmza yalnız botun yazdığı budaqda yoxlanır. İmzalı əmrin mənbə
     // ünvanı da daxil olmaqla yalnız yoxlanmış sahələr namizədə keçir.
     const imzali = budaq && Object.hasOwn(it,"imza");
+    if (it.tur==="aciq" && !imzali) return;
     const berpa = Object.hasOwn(it,"berpa");
     if (berpa && (budaq ? !imzali : it.berpa!==true || !it.v2u || !it.link || it.u || it.url || it.t || it.tekrar)) return;
     if (imzali) {

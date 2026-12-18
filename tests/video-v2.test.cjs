@@ -1075,3 +1075,59 @@ test("Xarici nitq aralığı boşdursa yenidən dinlənir, yarımçıq yazı mon
     assert.equal(a.posts.length,duzeldi?1:0,a.log.join("\n"));
   }
 });
+
+test("təsdiq seçimində sahib ayrıdır, basketbol həddi uğurlu təklifdən yeddi gündür",()=>{
+  const V=require("../.github/scripts/v2/movzu.cjs"), H=require("../.github/scripts/v2/hal.cjs"), state=H.bos(), now=Date.now();
+  for(const x of [{title:"Pişik balası"},{text:"A funny kitten"},{title:"Ronaldo qol vurdu"},{sehneNovu:"futbol"},{sehneNovu:"pisik"}]){
+    assert.equal(V.uygun(x,state,now),false);
+    assert.equal(V.uygun({...x,sahib:true},state,now),true);
+  }
+  const x={title:"NBA highlight"};
+  assert.ok(V.uygun(x,state,now));
+  V.teklifler(state,x,now);
+  const remote=H.bos();
+  H.birlesdir(remote,state);
+  assert.equal(V.uygun({sehneNovu:"basketbol"},remote,now+7*86400000-1),false);
+  assert.equal(V.uygun(x,remote,now+7*86400000),true);
+  assert.equal(V.uygun({...x,sahib:true},remote,now),true);
+});
+
+test("Instagram seçimində öz Reels baxışları səhifə-səhifə yığılır, xəbər və sahib əvvəl qalır",async()=>{
+  const IG=require("../.github/scripts/v2/ig-baxis.cjs"), V=require("../.github/scripts/v2/movzu.cjs");
+  const state={},now=Date.now(),env={FB_PAGE_TOKEN:"test-key",FB_PAGE_ID:"123456"};
+  const fetch=async url=>{
+    if(!url.includes("/media?"))return Response.json({instagram_business_account:{id:"1234567"}});
+    const next=url.includes("after=");
+    const data=["Avtomobil","Ailə","Yemək","Futbol","Pişik"].map((caption,i)=>({
+      id:String(123456+i+(next?10:0)),media_product_type:"REELS",caption,
+      timestamp:new Date(now-86400000*3).toISOString(),insights:{data:[{name:"views",values:[{value:i?500:8000}]}]}
+    }));
+    return Response.json({data,paging:next?{}:{next:"page",cursors:{after:"two"}}});
+  };
+  await IG.yenile(state,{env,fetch,now});
+  await IG.yenile(state,{env,fetch,now:now+600000});
+  assert.equal(state.igBaxis.say,10);
+  assert.ok(state.igBaxis.bal.avtomobil>0);
+  assert.equal(state.igBaxis.bal.pisik,undefined);
+  assert.ok(!JSON.stringify(state).includes("test-key"));
+  const items=[{title:"Yemək"},{title:"Avtomobil"},{title:"Bakı",az:true},{title:"Sahib",sahib:true}];
+  assert.deepEqual(V.sira(items,state,now,x=>!!x.az).map(x=>x.title),["Sahib","Bakı","Avtomobil","Yemək"]);
+});
+
+test("Reels sahəsi alınmasa tək-tək oxuyur, Meta yükündə dayanır", async()=>{
+  const IG=require("../.github/scripts/v2/ig-baxis.cjs");
+  const now=Date.now(),state={},env={FB_PAGE_TOKEN:"test-key",FB_PAGE_ID:"123456"};
+  let call=0;
+  const fetch=async url=>{
+    call++;
+    if(url.includes("insights.metric"))return Response.json({error:{code:100}},{status:400});
+    if(url.includes("/insights?"))return Response.json({data:[{name:"views",values:[{value:222}]}]});
+    if(!url.includes("/media?"))return Response.json({instagram_business_account:{id:"1234567"}});
+    return Response.json({data:[{id:"200019",media_product_type:"REELS",caption:"Təbiət",timestamp:new Date(now-90000000).toISOString()}]});
+  };
+  await IG.yenile(state,{env,fetch,now});
+  assert.equal(call,4);
+  assert.equal(state.igBaxis.umum,222);
+  await IG.yenile({hu:{p:76,t:now/1000}},{env,fetch,now});
+  assert.equal(call,4);
+});

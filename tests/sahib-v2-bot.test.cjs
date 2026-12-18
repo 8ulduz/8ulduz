@@ -249,16 +249,16 @@ test("repo siyahısı canlı növbə deyil, sahibin yeni əmri köhnə qeydi akt
   assert.equal(b.sent.length,1);
 });
 
-test("hesab jurnalı cavab verməyəndə V2 köhnə işi başlatmır, alınmayan linkə cavab verir",async t=>{
+test("hesab jurnalı cavab verməyəndə V2 köhnə işi başlatmır, açıq kanalın konkret keçidini imzalayır",async t=>{
   const b=setup(t);
   const calls=[];
   b.ctx.fetch=async url=>{calls.push(url);throw Error("test");};
   b.ctx.oxu=async()=>assert.fail("köhnə işin jurnalı çağırılmamalıdır");
   const [r]=await b.send({text:"https://t.me/beklenmeyen_kanal/123"});
-  assert.match(r.text,/növbəyə yazılmadı.*siyahıda yoxdur/);
+  assert.match(r.text,/Tapşırığı qəbul etdim/);
   const [file]=await b.send({video:privateFile});
   assert.match(file.text,/Tapşırığı qəbul etdim/);
-  assert.equal(b.sent.length,1);
+  assert.equal(b.sent.length,2);
   assert.deepEqual(await SB.tesdiq(b.ctx),[]);
   assert.ok(calls.every(url=>url.includes("video-v2-hal.json")));
 });
@@ -454,4 +454,51 @@ test("Telegram-da faylla yazılan başlıq qorunur, yönləndirilmiş mətn sahi
     const r=await SB.telegramVideoAl(it,{env,fetch:f,file:b.file});
     assert.equal(r.caption,forward?"":"Mənim başlığım!");
   }
+});
+
+test("sahibin açıq video keçidi və öz başlığı imza ilə montaja çatır",async t=>{
+  const b=setup(t), M=require("../.github/scripts/v2/menbe.cjs"), S=require("../.github/scripts/v2/sahib.cjs");
+  const title="Suyun üstündə necə sürdü?";
+  const link="https://youtu.be/BaW_jenozKc?si=abc";
+  await b.send({text:title+"\n"+link});
+  const [it]=b.nv.oxu().data.items;
+  assert.equal(it.link,"https://www.youtube.com/watch?v=BaW_jenozKc");
+  assert.equal(SB.aciqLink("https://youtube.com/shorts/BaW_jenozKc").id,it.id);
+  assert.equal(SB.basliqAc(it,env),title);
+  assert.ok(!JSON.stringify(it).includes(title));
+  const run=async it=>(await M.topla({env:{...env,X_ISTI:"0"},root:b.ctx.root,now,tgSay:0,igSay:0,
+    fetch:async()=>Response.json({content:Buffer.from(JSON.stringify({items:[it]})).toString("base64")})})).namized;
+  assert.deepEqual(await run({...it,imza:"fake"}),[]);
+  assert.deepEqual(await run({...it,link:"https://evil.example/test"}),[]);
+  const [x]=await run(it);
+  const dir=b.ctx.root;
+  const opts={env,dir,icra:async(cmd,args,opt)=>{
+    assert.equal(cmd,"python3");
+    assert.equal(opt.env.TELEGRAM_BOT_TOKEN,undefined);
+    assert.equal(args[2],it.link);
+    fs.writeFileSync(path.join(opt.cwd,"clip.mp4"),"video");
+    return {stdout:JSON.stringify({ok:true,title:"Yeni körpü istifadəyə verildi",source:"test",account:"news"})};
+  }};
+  const res=await S.hazirla(x,opts);
+  assert.equal(res.ok,true,res.sebeb);
+  assert.equal(res.x._tgBasliq,title);
+  assert.equal(S.gotur(res.x,dir,b.file).ok,true);
+  fs.writeFileSync(path.join(dir,"aciq.mp4"),"altered");
+  assert.equal(S.gotur(res.x,dir,b.file).ok,false);
+  assert.equal((await S.hazirla({...x,_sahibImzali:false},opts)).ok,false);
+});
+
+test("açıq keçid yalnız konkret videodur, şəxsi keçid və saxta domen keçmir",async t=>{
+  for(const link of ["https://facebook.com/share/v/ABCD1234/?ref=123","https://fb.watch/ABCD123/",
+      "https://www.facebook.com/reel/12345678","https://vm.tiktok.com/ABC1234/",
+      "https://www.tiktok.com/@test/video/123456789","https://m.youtube.com/watch?v=BaW_jenozKc"]) {
+    const b=setup(t);
+    await b.send({text:link+"\nMənim başlığım"});
+    const [it]=b.nv.oxu().data.items;
+    assert.ok(it && SB.imzaliElement(it,env),link);
+    assert.equal(SB.basliqAc(it,env),"Mənim başlığım");
+  }
+  for(const link of ["http://youtu.be/BaW_jenozKc","https://www.youtube.com.evil.org/watch?v=BaW_jenozKc",
+    "https://user@youtu.be/BaW_jenozKc","https://facebook.com/","https://www.tiktok.com/@test","https://youtube.com/playlist?list=test"])
+    assert.equal(SB.aciqLink(link),null);
 });

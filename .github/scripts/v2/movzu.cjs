@@ -76,8 +76,34 @@ function limit(x,state,now) {
     return "Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir";
   return "";
 }
+// İdman növlərini ayır. Mənbənin mövzu etiketi və kadr yoxlaması
+// da nəzərə alınır. Sahibin əmrinə və kino proqramına aid deyil.
+function istiqamet(x) {
+  const t=metn(x)+" "+duz([x.m,x.category,x.movzu,x.hesab].join(" "));
+  if (x.sehneNovu==="basketbol" || /(?:^| )(?:basketbol|basketball|nba\b|wnba\b|euroleague|баскетбол|lebron james|stephen curry|dunk contest)/u.test(t)) return "basketbol";
+  if (x.sehneNovu==="futbol" || /(?:^| )(?:futbol|football|soccer|футбол|penalti|penalty kick|qapici|goalkeeper|qol vur|qol atdi|offside|uefa|fifa|champions league|premier league|premyer liqa|messi\b|ronaldo\b|real madrid\b|premierleague\b|brfootball\b|barc[aə] fc|fcbarcelona\b|laliga\b)/u.test(t)) return "futbol";
+  if (x.sehneNovu==="pisik" || /(?:^| )(?:pisik|kedi|кот(?:ик|ёнок|енок|ы|а|у|ов|ята)?(?: |$)|кошк|котят|(?:cat|cats|kitten|kittens|kitty|kitties|catsoftwitter|catsvideos)(?: |$))/u.test(t)) return "pisik";
+  for (const [q,re] of [
+    ["avtomobil",/\b(?:avtomobil|masin|motosik|tesla|car\b|cars\b|vehicle|motorcycle|racing|araba)/],
+    ["heyvan",/\b(?:itler|iti |itin |kopek|heyvan|qus |ayi |aslan|dog\b|dogs\b|animal|puppy|wildlife|lion\b)/],
+    ["aile",/\b(?:usaq|korp[eə]|ata |ana |aile|kiz |cocuk|baby|babies|father|mother|kids?\b|child|daughter|family)/],
+    ["yumor",/\b(?:gulmeli|zarafat|yumor|komik|funny|joke|prank|comedy)/],
+    ["tebiet",/\b(?:tebiet|dag |okean|deniz|me[şs]e|ocean|nature|mountain)/],
+    ["metbex",/\b(?:metbex|yemek|corek|hazirlanmasi|food|cook|recipe)/],
+    ["hadise",/\b(?:rescue|accident|collision|earthquake|explosion)/],
+    ["medeniyyet",/\b(?:concert|music|film|actor|singer|dance|reqs)/]
+  ]) if(re.test(t))return q;
+  return qrup(x);
+}
+function uygun(x,state,now,avto=false) {
+  if(x.sahib || x.kino || x.m==="kino" || x.m==="tamaşa" || x.m==="hava")return true;
+  const q=istiqamet(x);
+  if(q==="futbol" || q==="pisik") return false;
+  return q!=="basketbol" || avto || !state.basketbolSon || now-state.basketbolSon>=7*86400000;
+}
 function teklifler(state,x,now) {
   if (x.sahib || x.kino) return;
+  if(istiqamet(x)==="basketbol")state.basketbolSon=now;
   state.teklifler=[...(state.teklifler||[]),{menbe:menbe(x),bolme:qrup(x),t:now}].slice(-8);
 }
 // Təzə və uyğun namizədlərə üstünlük. Başqa seçim yoxdursa xəbər axını bağlı qalmır.
@@ -88,10 +114,11 @@ function sira(list,state,now,az) {
   const ceza = x => {
     const ad=menbe(x), bolme=qrup(x);
     const evvel=az(x)?sonlar:son;
+    const bonus=!az(x) && !x.kino && state.igBaxis?.t>now-14*86400000 ? state.igBaxis.bal?.[istiqamet(x)]||0 : 0;
     return evvel.reduce((n,p,i)=>n+((ad&&p.menbe===ad?3:0)+(bolme&&p.bolme===bolme?2:0))*
-      (i===0?4:i<3?2:1),0);
+      (i===0?4:i<3?2:1),0)-bonus;
   };
   return list.map((x,i)=>({x,i,c:x.sahib?0:ceza(x)})).sort((a,b)=>
-    Number(!!b.x.sahib)-Number(!!a.x.sahib) || a.c-b.c || a.i-b.i).map(e=>e.x);
+    Number(!!b.x.sahib)-Number(!!a.x.sahib) || Number(az(b.x))-Number(az(a.x)) || a.c-b.c || a.i-b.i).map(e=>e.x);
 }
-module.exports={ lider,qrup,menbe,qeyd,nitqIzi,eyniNitq,limit,teklifler,sira };
+module.exports={ istiqamet,uygun,lider,qrup,menbe,qeyd,nitqIzi,eyniNitq,limit,teklifler,sira };
