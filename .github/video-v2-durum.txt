@@ -1,4 +1,21 @@
-v2 fetch: 63 namizəd (sahib 10, x 25, tg 36, ig 23, rss 958)
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: ig-17971066073982303 — eyni video
+v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
+v2 skip: ig-17868405453696639 — eyni video
+v2 skip: tg-globalinfo_az/52274 — eyni video
+v2 skip: 2133874673624514995 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 497 ms — gələn 62, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 59 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 fetch: IG sıra ok/1/8/8/0,kes/61/8/1/1,kes/121/8/3/0,kes/301/8/3/3,kes/361/8/2/0,kes/151/8/7/1,kes/481/8/4/4,kes/271/8/5/5,kes/511/8/1/0,kes/331/8/6/6,kes/541/8/0/0,kes/661/8/2/2,kes/631/8/4/3,kes/91/8/8/8,kes/181/8/6/6,kes/421/8/8/7, sorğu 1, saat 100/100
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/9/8/8/0,ok/69/8/4/1,ok/128/8/5/0,ok/309/8/5/3,ok/369/8/4/0,ok/159/8/7/1,ok/489/8/4/4,ok/279/8/5/5,ok/519/8/4/0,ok/339/8/7/6,ok/549/8/0/0,ok/669/8/4/2,ok/639/8/4/3,ok/99/8/8/8,ok/189/8/7/6,ok/429/8/8/7 X sıra 500/0,200/0,500/2,500/0,200/3,200/4,500/0,200/0,500/6,500/2,500/14,500/1,500/6
+v2 fetch: tg 71/71 kanal, video 36, ig 1/16 hesab, video 23, keş 15, ig ünvansız 14, x 24 (isti 13), 4 dəq 1, rss 963, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 62 namizəd (sahib 10, x 24, tg 36, ig 23, rss 963)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -9,32 +26,15 @@ v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: �
 v2 skip: ig-17868405453696639 — eyni video
 v2 skip: tg-globalinfo_az/52274 — eyni video
 v2 skip: 2133874673624514995 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 564 ms — gələn 63, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 11091 ms, yeni video yoxdur, əskik qaynarinfo
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11292 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 9/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11591 ms, sayt fasilə 1, YT fasilə 0
+v2 secim: 501 ms — gələn 62, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 59 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
+v2 fetch: TG axtarışı 30000 ms, cavab 70/71, müddət 10206 ms, yeni video yoxdur, əskik axaraz
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 12322 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 8/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 12322 ms, sayt fasilə 1, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: tg-publika_az1/54554 — İsrailin xarici işlər naziri Yair Lapid vəzifəyə təyin olunduqdan sonra ilk xarici səfərini BƏƏ'yə edib. — mesaj 3058
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/712/8/8/0,ok/742/8/3/1,ok/52/8/5/0,ok/232/8/5/3,ok/292/8/4/0,ok/82/8/7/1,ok/412/8/4/4,ok/202/8/5/5,ok/442/8/4/0,ok/262/8/7/6,ok/472/8/0/0,ok/592/8/4/2,ok/562/8/4/3,ok/22/8/8/8,ok/112/8/7/6,ok/352/8/8/7 X sıra 500/0,200/0,500/2,500/0,200/3,200/4,500/0,200/0,500/6,500/2,500/14,500/1,500/6
-v2 fetch: tg 70/71 kanal, video 35, ig 1/16 hesab, video 23, keş 15, ig ünvansız 14, x 24 (isti 13), 4 dəq 1, rss 959, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 61 namizəd (sahib 10, x 24, tg 35, ig 23, rss 959)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-17971066073982303 — eyni video
-v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
-v2 skip: ig-17868405453696639 — eyni video
-v2 skip: tg-globalinfo_az/52274 — eyni video
-v2 skip: 2133874673624514995 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
