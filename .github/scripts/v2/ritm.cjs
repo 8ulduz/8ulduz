@@ -91,7 +91,18 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
 }
 // İmzalı paket ilk göndərişdə və bərpada eyni yer qaydasına tabedir.
+function sahibQutu(state,now,env) {
+  const d = state.tiktok;
+  if (!env.TIKTOK_MAX_DAY && d?.dolu && !d.emal && !d.statusXeta && !d.qutuFasilesi &&
+      !d.fasilə && !d.saatSon && d.sonra===state.fasileSon?.tiktok && d.sonra>now) {
+    // Yalnız qəbzlərə əsaslanan yerli gözləməni ayır. Saatlıq hədd,
+    // rezervlər və TikTok-un öz cavabı yenə yoxlanır.
+    return hesab({...state,fasileSon:{...state.fasileSon,tiktok:0}},"tiktok",now);
+  }
+  return hesab(state,"tiktok",now);
+}
 function sahibVaxti(state,n,now,env) {
+  if (n==="tiktok") return sahibQutu(state,now,env).novbeti;
   return ayri(env,n) ? state.fasileSon?.[n] || 0 : hesab(state,n,now).novbeti;
 }
 // TikTok-un gələnlər qutusundakı qaralama açıq paylaşım deyil.
@@ -150,7 +161,8 @@ function plan(state, now, env, x = {}) {
   };
   const az = redaksiya("xeberYer");
   const diger = redaksiya("tesdiqYer");
-  const sahib = adlar.filter(n => (ayri(env,n) ? elave.includes(n) : hesablar[n].yer) && (!ilk[n] || ilk[n].id===String(x.id)) &&
+  const sahib = adlar.filter(n => (n==="tiktok" && x.sahib ? sahibQutu(state,now,env).yer :
+    ayri(env,n) ? elave.includes(n) : hesablar[n].yer) && (!ilk[n] || ilk[n].id===String(x.id)) &&
     !(metadir(n) && now < buraxilis && saxla(n,false)));
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);
   // Açılışa qədər montajı qabaqcadan başlat. Hazır fayl üçün rezerv

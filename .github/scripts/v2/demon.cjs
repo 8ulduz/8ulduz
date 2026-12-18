@@ -40,7 +40,7 @@ async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K
   // Təsdiqlər bölgüyə daxil deyil. Altıncı xəbərdən sonra dörd təsdiq gözləmə.
   const mühit = { ...env, VIDEO_AZ_BOLGU: "minimum", VIDEO_META_REDAKSIYA:"1", VIDEO_V2_CANLI: canli ? "1" : "0" };
   if (canli && env.GITHUB_ACTIONS==="true") void require("./ig-baxis.cjs").yenile(state,{env,fetch:f||globalThis.fetch,now:indi,log});
-  if (canli) require("./qaralama.cjs").izle(state, {env:mühit, fetch:f || globalThis.fetch, log, now:indi});
+  if (canli) require("./qaralama.cjs").izle(state, {env:mühit, fetch:f || globalThis.fetch, log, now:indi, oyat});
   let hesabat;
   try { hesabat = await boruFn({ state, env: mühit, log, dir, now, tgLent, oyat, fetch:f }); }
   catch (e) { hesabat = { xeta: String(e.message || e).slice(0, 200), canli, geriye: canli }; }

@@ -444,3 +444,20 @@ test("Təzə xəbər gözləyəndə vaxt, fayl və hesab fasiləsi son anda yeni
     assert.deepEqual([hazir,derc],[1,0]);
   }
 });
+
+test("TikTok yeri açıldıqda eyni paketdə Instagram-ın vaxtı dəyişmir",async t=>{
+  const {ctx,state,netice}=qalan(t,["instagram","tiktok"]);
+  const g=state.gozle[0], vaxt=g.sonra, isler=[];
+  g.tikOyat=true;
+  ctx.opts.paylas=async(_,v,d)=>{
+    isler.push(d.yalniz);
+    return d.yalniz.map(qebz);
+  };
+  await N.isle({...ctx,now:now+30000});
+  assert.deepEqual(isler,[["tiktok"]]);
+  assert.equal(g.sonra,vaxt);
+  assert.deepEqual(g.tekrar,["instagram"]);
+  await N.isle({...ctx,now:vaxt});
+  assert.deepEqual(isler,[["tiktok"],["instagram"]]);
+  assert.equal(netice[0].tam,true);
+});

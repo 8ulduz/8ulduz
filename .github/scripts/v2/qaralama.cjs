@@ -34,20 +34,34 @@ async function anbar(env, f) {
 }
 const C = require("./catdir.cjs"), H = require("./hal.cjs");
 const sorgu = new WeakMap();
+const xetaSon = new WeakMap();
 const ayar = env => ({ ...env, TIKTOK_MODE:"inbox", VIDEO_SONRA:"0", GUNLUK_PLAN:"1",
   TIKTOK_POLLS:"3", TIKTOK_POLL_MS:"2000" });
 const catdi = e => Boolean(e?.p && e.v === "inbox" && ["SEND_TO_USER_INBOX","PUBLISH_COMPLETE"].includes(e.s));
-function yenile(hal, state, env, now) {
-  const d = TT.inboxDurum(state,now,TT.options(ayar(env)));
+const gozleyir = (g,now) => g.until > now && (g.sahib ? g.tekrar?.includes("tiktok") : g.yalnizTikTok && g.q) &&
+  now < (g.q?.t || g.rezT*1000 || g.t) + Q.QARALAMA_MS;
+function yenile(hal, state, env, now, oyat) {
+  const d = TT.inboxDurum(state,now,{...TT.options(ayar(env)),tezYoxla:env.TIKTOK_QUTU_TEZ==="1"});
   if (hal) {
+    const bosaldi = ((hal.tiktok?.dolu || hal.tiktok?.qutuFasilesi) && !d.sonra) ||
+      (hal.tiktok?.emal && !d.emal && !d.fasilə && !d.saatSon);
+    if (bosaldi) {
+      // Təkcə qaralama gözləyirsə, digər hesabın təkrar vaxtına toxunmadan oyat.
+      for (const g of hal.gozle || []) {
+        if (!gozleyir(g,now)) continue;
+        if (!g.sahib || g.tekrar.length===1) g.sonra = Math.min(g.sonra || now,now);
+        else g.tikOyat = true;
+      }
+    }
     // Açıq jurnala yalnız say və vaxt çıxır. TikTok açarları və
     // publish_id həmişə şifrəli vəziyyətdə qalır.
     hal.tiktok = {t:now, ...d};
     (hal.fasileSon ||= {}).tiktok = d.sonra;
+    if (bosaldi && hal.gozle?.some(g=>gozleyir(g,now))) oyat?.();
   }
   return d;
 }
-const saylar = d => "son 24 saatda qutuda " + d.qutu + ", dərc edilib " + d.derc + ", emalda " + d.emal;
+const saylar = d => "son 24 saatda qutu qəbzi " + d.qutu + ", dərc edilib " + d.derc + ", emalda " + d.emal;
 function sebeb(e, res, d, id) {
   const xeta = res.failed.find(([k])=>k===id || k==="token")?.[1];
   const kod = s => /^[a-z0-9_]{1,64}$/.test(s || "") ? s : "naməlum";
@@ -59,21 +73,25 @@ function sebeb(e, res, d, id) {
   if (res.skipped.length) return "göndəriş yoxlamadan keçmədi";
   if (d.fasilə) return "TikTok fasiləsi " + new Date(d.fasilə).toISOString();
   if (d.saatSon) return "saatlıq hədd " + new Date(d.saatSon).toISOString();
-  if (d.dolu) return "qaralama həddi dolub, video növbədədir";
+  if (d.dolu) return "yerli qaralama həddi dolub, video növbədədir";
   return res.wait || "yükləmə başlamadı";
 }
 // Yeni video gəlməsə və ya montajın keşi itmiş olsa belə, açılmış
 // yükləmənin statusunu eyni hesab kilidi altında oxu. Fayl göndərilmir.
-function izle(hal, {env, fetch:f, log, now=Date.now()}) {
+function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
+  const tez = hal.gozle?.some(g=>gozleyir(g,now));
+  const vaxt = sorgu.get(hal);
   if (env.TIKTOK === "0" || !env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET ||
-      !(env.GITHUB_TOKEN || env.VIDEO_V2_GH_TOKEN) || now < sorgu.get(hal)) return;
+      !(env.GITHUB_TOKEN || env.VIDEO_V2_GH_TOKEN) || vaxt===Infinity || now < xetaSon.get(hal) ||
+      (now < vaxt && !(tez && now >= hal.tiktok?.t + 30000))) return;
+  if (tez) env={...env,TIKTOK_QUTU_TEZ:"1"};
   sorgu.set(hal,Infinity);
   return C.izle(C.hesab("tiktok",{},async () => {
     const {state,save} = await anbar(env,f);
     const res = await TT.run({ videos:[], state, save, now, env:ayar(env), fetch:f, log:()=>{}, v2Icaze:()=>false });
     if (!state.auth || res.failed.some(([k])=>k==="token")) throw Error();
     await save();
-    const d = yenile(hal,state,env,now);
+    const d = yenile(hal,state,env,now,oyat);
     for (const [id,e] of Object.entries(state.posted || {})) {
       if (!catdi(e) || now - e.t*1000 >= 25*3600e3) continue;
       const p = hal.posted.findLast(p => p.id===id);
@@ -84,8 +102,10 @@ function izle(hal, {env, fetch:f, log, now=Date.now()}) {
     }
     if (res.statusXeta) hal.tiktok.statusXeta = true;
     log("v2 post: tiktok — " + (res.statusXeta ? "status natamamdır, " : "") + saylar(d));
-    sorgu.set(hal,now + (d.emal || res.statusXeta ? 30000 : d.dolu ? 60000 : 300000));
+    sorgu.set(hal,now + (tez || d.emal || res.statusXeta ? 30000 : d.dolu || d.qutuFasilesi ? 60000 : 300000));
   }).catch(() => {
+    if (hal.tiktok) hal.tiktok.statusXeta = true;
+    xetaSon.set(hal,now+60000);
     sorgu.set(hal,now+60000);
     log("v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq");
   }));
@@ -109,6 +129,7 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   if ((x._berpa || meta.id.startsWith("berpa-")) && !v2Berpa(video)) return null;
   const { state, save } = await anbar(env, f);
   const opt = ayar(env);
+  if (hal?.gozle?.some(g=>gozleyir(g,now))) opt.TIKTOK_QUTU_TEZ="1";
   const once = state.posted?.[meta.id];
   if (once && meta.rezT != null && (once.t < meta.rezT || (once.rezT != null && once.rezT !== meta.rezT))) {
     log("v2 post: tiktok — əvvəlki göndərişin qəbzi yeni rezervə yazılmadı");
@@ -121,11 +142,16 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
     return null;
   }
   // Yalnız borunun verdiyi bu konkret montaj. Artefakt göndərişində adi paket yoxlaması qalır.
-  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual,
+  const emr = Math.max(Date.parse(x.gelib)||0,Date.parse(x.tekrar)||0);
+  const v2QutuSor = x.sahib===true && x.sahibBot===1 && emr>0 && emr<=now+30000 && aktual() &&
+    hal?.posted?.some(p=>p.id===meta.id && p.t===meta.rezT && p.pay==="sahib" && !p.nets.includes("tiktok")) &&
+    require("./son-kadr.cjs").temiz(x,file);
+  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual, v2QutuSor,
     v2Icaze: v => v === video && (razi || Q.avtomatik(x)) });
   if (state.auth) await save();
   const e = state.posted?.[meta.id];
-  const d = yenile(hal,state,env,now);
+  const d = yenile(hal,state,opt,now);
+  if (hal && res.statusXeta) hal.tiktok.statusXeta = true;
   if (!catdi(e)) {
     if (hal && (e?.p || d.dolu) && sorgu.get(hal) !== Infinity)
       sorgu.set(hal, Math.min(sorgu.get(hal) || Infinity, now + (e?.p ? 30000 : 60000)));
@@ -157,4 +183,24 @@ if (require.main === module) yoxla(process.env, globalThis.fetch).catch(() => {
   console.error("TikTok bağlantısı yoxlanmadı");
   process.exitCode = 1;
 });
-module.exports = { anbar, tiktok, iz, izle };
+// Yalnız sahibin mövcud nəticə mesajına əlavə olunur. Qutunun ümumi
+// vəziyyəti konkret videonun çatdığını sübut etmir.
+function bildiris(state,x,r,nets,now=Date.now()) {
+  if (r.post.includes("tiktok")) return "TikTok qaralamanı qəbul etdi. Tətbiqdə gələnlər qutusunu yoxlayın.";
+  if (!r.tekrar.includes("tiktok") && !r.qeyriMueyyen.includes("tiktok")) return "";
+  const p=state.posted.findLast(p=>p.id===String(x.id));
+  const son=Q.qaralamaSon(x,p ? p.t*1000 : now);
+  const vaxt=t=>new Date(t+4*3600000).toISOString().slice(11,16);
+  const d=state.tiktok;
+  const sebeb=!d || d.statusXeta || now-d.t>300000 ? "TikTok-dan çatdırılma təsdiqi alınmayıb." :
+    d.qutuFasilesi ? "TikTok gözləyən qaralamaların limitinə görə yeni göndərişi saxlayıb." :
+    d.fasilə>now || d.saatSon>now ? "TikTok göndərişində fasilə var." :
+    d.dolu && d.emal ? "TikTok-da "+d.emal+" göndərişin emalı hələ bitməyib." :
+    "TikTok-dan çatdırılma təsdiqi alınmayıb.";
+  const link=nets.find(n=>n.net==="telegram" && /^https:\/\/t\.me\/sekkizulduz_az\/\d+$/i.test(n.link))?.link;
+  const gozle=r.gozleyir && r.tekrar.includes("tiktok") && now<son;
+  return [sebeb,gozle ? "Bot Bakı vaxtı ilə "+vaxt(son)+"-dək yenidən yoxlayacaq." :
+    now>=son ? "Qaralama üçün vaxt bitdi. Yeni yükləmə başlamayacaq." : "",
+    link ? "Hazır videonu Telegram-dan saxlaya bilərsiniz. "+link : ""].filter(Boolean).join("\n");
+}
+module.exports = { anbar, tiktok, iz, izle, bildiris };

@@ -292,3 +292,109 @@ test("TikTok vaxtı status yoxlamasında bitəndə yeni yükləmə açılmır",a
   assert.equal(say.opens,0);
   assert.equal(say.uploads,0);
 });
+
+test("Qutu boşalanda 30 saniyəlik yoxlama təzə sahib paketini oyadır, ikinci init getmir",async t=>{
+  const d=inbox(t),{deps,now,say,file}=d;
+  const hal=deps.state=H.bos();
+  kohne(d,5,5);
+  const g={id:sahib.id,sahib:true,tekrar:["tiktok"],t:now,until:now+saat,sonra:now+60000};
+  hal.gozle=[g];
+  await TK.izle(hal,deps);
+  assert.equal(say.status,5);
+  assert.equal(hal.fasileSon.tiktok,now+30000);
+  say.hal={q0:"PUBLISH_COMPLETE"};
+  await TK.izle(hal,{...deps,now:now+29000});
+  assert.equal(say.status,5);
+  await TK.izle(hal,{...deps,now:now+30000});
+  assert.equal(hal.fasileSon.tiktok,0);
+  assert.equal(g.sonra,now+30000);
+  assert.equal(say.opens,0);
+  for(let i=0;i<2;i++)assert.equal((await TK.tiktok(file,sahib,{...deps,now:now+31000})).net,"tiktok");
+  assert.equal(say.uploads,1);
+  assert.equal(say.opens,1);
+});
+
+test("Qutu xətasından sonra yalnız TikTok-un təsdiqlədiyi dərc fasiləni açır",async t=>{
+  for(const kod of ["spam_risk_too_many_pending_share","spam_risk_too_many_posts"]){
+    const d=inbox(t),{deps,now,file,say,hal}=d;
+    const state=deps.state=H.bos();
+    kohne(d,4,4);
+    say.redd=kod;
+    assert.equal(await TK.tiktok(file,sahib,deps),null);
+    const son=hal().pause;
+    assert.ok(son>now/1000);
+    await TK.izle(state,{...deps,now:now+60001});
+    assert.equal(hal().pause,son);
+    assert.equal(say.opens,1);
+    say.hal={q1:"PUBLISH_COMPLETE"};
+    say.redd="";
+    await TK.izle(state,{...deps,now:now+370000});
+    await TK.tiktok(file,sahib,{...deps,now:now+371000});
+    if(kod.endsWith("pending_share")){
+      assert.equal(hal().pause,undefined);
+      assert.equal(say.uploads,1);
+    }else{
+      assert.equal(hal().pause,son);
+      assert.equal(say.opens,1);
+      assert.equal(say.uploads,0);
+    }
+  }
+});
+
+test("Sahibə yalnız həqiqi qəbz çatdı sayılır, limitdə Bakı vaxtı və hazır fayl göstərilir",()=>{
+  const now=Date.parse("2026-12-17T17:00:00Z");
+  const s={posted:[],tiktok:{t:now,dolu:true,qutu:4,emal:1}};
+  const v={...sahib,gelib:new Date(now-600000).toISOString()};
+  const r={post:["telegram"],tekrar:["tiktok"],qeyriMueyyen:[],gozleyir:true};
+  const link="https://t.me/sekkizulduz_az/123";
+  const msg=TK.bildiris(s,v,r,[{net:"telegram",link}],now);
+  assert.match(msg,/1 göndərişin emalı.*\n.*21:50/);
+  assert.doesNotMatch(msg,/4 video|limit/i);
+  assert.ok(msg.includes(link));
+  assert.doesNotMatch(msg,/qəbul etdi/);
+  assert.match(TK.bildiris(s,v,r,[],now+saat),/vaxt bitdi/);
+  assert.match(TK.bildiris(s,v,{post:["tiktok"]},[],now),/qəbul etdi/);
+});
+
+test("Beş çatdırılma qəbzi telefonda beş qaralama demək deyil, yeni sahib əmrinə TikTok özü cavab verir",async t=>{
+  for(const hal of ["qəbul","rədd","emalda","xüsusi hədd","köhnə","qəbzsiz rezerv","saatlıq hədd","status xətası"]){
+    const d=inbox(t), {file,deps,say,now}=d;
+    const state=deps.state=H.bos();
+    const v={...sahib,nov:"sahib",gelib:new Date(now-(hal==="köhnə"?2*saat:5000)).toISOString()};
+    script("v2/son-kadr").qeyd(v,file);
+    if(hal!=="qəbzsiz rezerv") H.qeydPost(state,v,now,["telegram"]);
+    kohne(d,5,5,hal==="saatlıq hədd"?10000:2*saat);
+    if(hal==="rədd") say.redd="spam_risk_too_many_pending_share";
+    if(hal==="emalda") say.hal={q0:"PROCESSING_UPLOAD"};
+    if(hal==="xüsusi hədd") deps.env.TIKTOK_MAX_DAY="5";
+    if(hal==="status xətası") {
+      const f=deps.fetch;
+      deps.fetch=(url,o)=>url.endsWith("/status/fetch/") ? Promise.resolve(new Response("{}",{status:503})) : f(url,o);
+    }
+    await TK.izle(state,deps);
+    const R=script("v2/ritm");
+    assert.equal(say.opens,0);
+    if(hal==="qəbul" || hal==="rədd"){
+      assert.ok(R.plan(state,now,deps.env,v).sahib.includes("tiktok"));
+      assert.equal(R.sahibVaxti(state,"tiktok",now,deps.env),0);
+    }
+    if(hal==="status xətası") assert.ok(state.tiktok.statusXeta);
+    const a=await TK.tiktok(file,v,deps);
+    if(hal==="qəbul"){
+      assert.equal(a?.net,"tiktok");
+      assert.equal(say.uploads,1);
+      assert.equal(say.opens,1);
+      await TK.tiktok(file,v,deps);
+      assert.equal(say.opens,1);
+    }else{
+      assert.equal(a,null,hal);
+      assert.equal(say.uploads,0,hal);
+      if(hal==="rədd"){
+        assert.equal(state.tiktok.qutuFasilesi,true);
+        assert.ok(!R.plan(state,now,deps.env,v).sahib.includes("tiktok"));
+        await TK.tiktok(file,v,{...deps,now:now+61000});
+        assert.equal(say.opens,1);
+      }else assert.equal(say.opens,0,hal);
+    }
+  }
+});
