@@ -1,40 +1,40 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-kulis_az/17814 — eyni video
-v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
-v2 skip: tg-cenublu_az/32413 — eyni video
-v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər növbə 10:17:06 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:16:34 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-kulis_az/17814 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 443 ms — gələn 50, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra xeta/3755/8/8/0,kes/211/8/3/3,xeta/482/8/4/1,kes/241/8/4/4,kes/512/8/0/0,kes/782/8/7/1,ok/1/8/4/3,kes/301/8/3/3,kes/872/8/0/0,xeta/1263/8/3/3,kes/151/8/0/0,kes/31/8/3/3,xeta/962/8/4/2,kes/722/8/8/8,kes/602/8/7/7,kes/121/8/8/7, sorğu 1, saat 68/100
-v2 post: instagram — https://www.instagram.com/reel/DhFD-2syCVx/
-v2 fetch: TG axtarışı 29999 ms, cavab 71/71, müddət 10283 ms, yeni video yoxdur
-v2 post: tg-kulis_az/17814 — İfa: Kamran Ağabalayev — facebook, instagram, youtube
-v2 merhele: tg-kulis_az/17814 — aşkar 21 s (ilk oxunuş 17 s, növbə 4 s), endirmə 1 s, tərcümə 16 s, montaj 44 s, yükləmə 59 s, cəmi 146 s
-v2 gecikme: tg-kulis_az/17814 — İfa: Kamran Ağabalayev — aşkar 21 s (ilk oxunuş 17 s, növbə 4 s), endirmə 1 s, tərcümə 16 s, montaj 44 s, yükləmə 59 s, cəmi 146 s, təzə facebook=https://www.facebook.com/reel/1179888704495650 instagram=https://www.instagram.com/reel/DhFD-2syCVx/ youtube=https://youtu.be/diA6Joo_X6o
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
+v2 secim: 1534 ms — gələn 46, blok 7, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,-
-v2 fetch: tg 3/71 kanal, video 2, ig 0/16 hesab, video 0, keş 0, x 15 (isti 13), 4 dəq 0, rss 451, sayt videosu 0, səhifə 4, fb 0, Reportaj — video 0, uyğun 0
-v2 fetch: seçim vaxtı bitdi, gələn namizədlərlə davam
-v2 fetch: 27 namizəd (sahib 10, x 15, tg 2, ig 0, rss 451)
+v2 fetch: IG sıra ok/178/8/8/0,-,-,-,-,-,-,-,-,-,-,ok/88/8/4/3,-,-,-,- X sıra 404/0,500/0,404/0,404/0,500/0,200/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 39, ig 0/16 hesab, video 0, keş 2, ig ünvansız 5, x 14 (isti 13), 4 dəq 0, rss 508, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 46 namizəd (sahib 10, x 14, tg 39, ig 0, rss 508)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
+v2 skip: tg-cenublu_az/32413 — eyni video
 v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133773317639414108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133773282914554023 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133773183421649222 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 10:17:06 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:17:30 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 10:17:06 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 10:17:30 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1424 ms — gələn 27, blok 6, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra ok/1/8/8/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 1/100
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 10, emalda 0
+v2 secim: 608 ms — gələn 46, blok 7, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/182/8/8/0,-,-,-,-,-,-,-,-,-,-,ok/92/8/4/3,-,-,-,- X sıra 404/0,500/0,404/0,404/0,500/0,200/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 39, ig 0/16 hesab, video 0, keş 2, ig ünvansız 5, x 14 (isti 13), 4 dəq 0, rss 509, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 46 namizəd (sahib 10, x 14, tg 39, ig 0, rss 509)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
+v2 skip: tg-cenublu_az/32413 — eyni video
+v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133773317639414108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133773282914554023 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133773183421649222 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 10:17:06 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 10:17:30 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
