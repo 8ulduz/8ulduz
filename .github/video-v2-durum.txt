@@ -1,4 +1,3 @@
-v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133940362825634205 — mövzu seçimi bağlıdır
 v2 skip: 2133940361026482414 — mövzu seçimi bağlıdır
@@ -38,3 +37,4 @@ v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şi
 v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər növbə 20:57:27 gün AZ 14 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 20:57:43 gün AZ 12 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 2/5 gün AZ 22 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 1 namizəd (başqa 1): tg-aztv_resmi/50495 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 sahib: 0 növbədə, təzə 0
