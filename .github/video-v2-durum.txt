@@ -1,5 +1,3 @@
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133939895970447621 — mövzu seçimi bağlıdır
 v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
 v2 skip: 2133932799312974288 — təhlükəsizlik rəddi yapışıqdır (qan: UFC döyüşçüsü Kinq Qrin il ərzində göstərdiyi performansla mükafata namizəd olub.)
@@ -38,3 +36,5 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 782 ms — gələn 81, blok 11, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: 2133939090286694587 — təsdiq müddəti bitdi
+v2 fetch: sahib növbəsi 72
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 2, emalda 0
