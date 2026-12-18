@@ -1,4 +1,3 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2134000362562498888 — mövzu seçimi bağlıdır
 v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
 v2 skip: 2133990840666083611 — mövzu seçimi bağlıdır
@@ -38,3 +37,4 @@ v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
 v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 23:49:35 gün AZ 17 digər 1 təsdiq 12 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər növbə 23:51:13 gün AZ 14 digər 1 təsdiq 12 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 24 digər 1 təsdiq 12 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
