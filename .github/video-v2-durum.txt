@@ -1,3 +1,4 @@
+v2 skip: tg-bakuplus/72541 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -7,13 +8,20 @@ v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-cenublu_az/32413 — eyni video
 v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 5 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): tg-bakuplus/72541 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-bakuplus/72541 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1879 ms — gələn 58, blok 6, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1123 ms — gələn 58, blok 6, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11618 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 36/38, artım 2, sıra 1,3,5,6,9,10,11,12,15,16,17,19,21,22,23,24,25,26,29,31,32,33,34,38,39,40,41,42,43,44,46,47,49,55,56,57
+v2 fetch: yerli sayt 19/19, YouTube 16/57 (57), YT API ok #6, Facebook icaze (25), icazə 0, limit 0, xəta 41, təzə sayt/yt/fb 14/5/0, lent_503 36, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11898 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra l503,ok,l503,ok,l503,l503,ok,ok,l503,l503,l503,l503,ok,ok,l503,l503,l503,ok,l503,ok,l503,l503,l503,l503,l503,l503,k404,ok,l503,ok,l503,l503,l503,l503,l404,ok,ok,l503,l503,l503,l503,l503,l503,l503,l404,l503,l503,k404,l503,ok,ok,ok,ok,k404,l503,l503,l503
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12374 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/451/8/8/0,ok/59/8/3/3,ok/119/8/5/1,ok/89/8/3/2,ok/271/8/2/0,ok/631/8/6/1,ok/180/8/4/2,ok/240/8/4/3,ok/391/8/3/0,-,ok/751/8/0/0,ok/210/8/4/3,ok/29/8/6/1,ok/541/8/8/8,ok/361/8/7/7,ok/421/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,200/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 73, ig 1/16 hesab, video 12, keş 14, ig ünvansız 15, x 14 (isti 13), 4 dəq 1, rss 762, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 58 namizəd (sahib 10, x 14, tg 73, ig 12, rss 762)
+v2 fetch: IG sıra ok/471/8/8/0,ok/79/8/3/3,ok/140/8/5/1,ok/109/8/3/2,ok/291/8/2/0,ok/652/8/6/1,ok/200/8/4/2,ok/261/8/4/3,ok/411/8/3/0,ok/19/8/5/3,ok/772/8/0/0,ok/231/8/4/3,ok/49/8/6/1,ok/562/8/8/8,ok/381/8/7/7,ok/441/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,200/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 73, ig 1/16 hesab, video 13, keş 15, ig ünvansız 15, x 18 (isti 13), 4 dəq 1, rss 725, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 62 namizəd (sahib 10, x 18, tg 73, ig 13, rss 725)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -29,12 +37,4 @@ v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-cenublu_az/32413 — eyni video
 v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 5 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): tg-bakuplus/72541 48dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1140 ms — gələn 58, blok 6, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 kino: yoxlanılır – Romeo mənim qonşumdur
-v2 fetch: IG sıra kes/453/8/8/0,kes/61/8/3/3,kes/121/8/4/1,kes/91/8/2/2,kes/273/8/2/0,kes/633/8/6/1,kes/182/8/3/2,kes/242/8/3/3,kes/393/8/0/0,ok/1/8/3/3,kes/754/8/0/0,kes/212/8/3/3,kes/31/8/4/1,kes/543/8/8/8,kes/363/8/7/7,kes/423/8/8/7, sorğu 1, saat 66/100
-v2 kino: fayl ünvanı alınmadı
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: yoxlanılır – Səbuhi
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
+v2 az: 1 namizəd (başqa 1): tg-bakuplus/72541 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
