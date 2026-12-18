@@ -266,3 +266,29 @@ test("TikTok-un öz fasiləsi, qəbzsiz imtina və sahibin sıra üstünlüyü q
   assert.equal(say.opens,1);
   assert.equal(say.uploads,0);
 });
+
+test("TikTok üçün son vaxt əmrə bağlıdır, yenidən növbəyə düşməklə təzələnmir",async t=>{
+  const {file,deps,say,now}=inbox(t);
+  const kohne={...sahib,gelib:new Date(now-2*saat).toISOString()};
+  assert.equal(await TK.tiktok(file,kohne,deps),null);
+  assert.equal(say.opens,0);
+  assert.equal(say.uploads,0);
+  const yeni={...kohne,tekrar:new Date(now-2000).toISOString()};
+  assert.equal((await TK.tiktok(file,yeni,deps)).net,"tiktok");
+  assert.equal(say.uploads,1);
+});
+
+test("TikTok vaxtı status yoxlamasında bitəndə yeni yükləmə açılmır",async t=>{
+  const {file,deps,say,now}=inbox(t);
+  let saatIndi=now;
+  t.mock.method(Date,"now",()=>saatIndi);
+  const f=async (url,opt)=>{
+    const r=await deps.fetch(url,opt);
+    if (url.endsWith("?ref=tiktok-veziyyet")) saatIndi+=2000;
+    return r;
+  };
+  const son={...sahib,gelib:new Date(now-saat+1000).toISOString()};
+  assert.equal(await TK.tiktok(file,son,{...deps,fetch:f,env:{...deps.env,GITHUB_ACTIONS:"true"}}),null);
+  assert.equal(say.opens,0);
+  assert.equal(say.uploads,0);
+});

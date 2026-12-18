@@ -488,6 +488,13 @@ function bolgu(state, now, minimum = false) {
   const az = blok.filter(p => payNovu(p) === "az").length, tesdiq = blok.length - az;
   return { az, tesdiq, xeberYer: minimum || az < AZ_SAY, tesdiqYer: tesdiq < AZ_ONLUQ - AZ_SAY };
 }
+// Şəxsi video üçün başlanğıc sahibin son əmridir. Hazırlanma,
+// növbədən bərpa və digər hesablardakı dərc vaxtı bunu uzatmır.
+const QARALAMA_MS = 60 * 60000;
+function qaralamaSon(x, rezerv) {
+  const emr = Math.max(Date.parse(x?.gelib) || 0, Date.parse(x?.tekrar) || 0);
+  return Math.min(rezerv, emr || rezerv) + QARALAMA_MS;
+}
 function tesdiqSan(x) {
   if (x?.kino || x?.m === "maraqli" || x?.nov === "maraqli" || x?.tur === "kino" || x?.tur === "maraqli") return TESDIQ_UZUN_SAN;
   return TESDIQ_XEBER_SAN;
@@ -550,5 +557,5 @@ module.exports = {
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, azPay, pilleOf, siraQur,
+  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, azPay, pilleOf, siraQur,
 };

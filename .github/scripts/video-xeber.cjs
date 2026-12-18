@@ -43,7 +43,7 @@ const qapiXeta = m => Object.assign(new Error(m), { qapi: true });
 const FAYL_HEDEF_B = 68e6, AUDIO_BPS = 128e3;
 const maxrateOf = (D, k = 1) => { const bps = Math.min(8e6, Math.max(2.5e6, Math.floor(FAYL_HEDEF_B * 8 / Math.max(1, Number(D) || 1) - AUDIO_BPS))); return `${Math.round(bps * k / 1000)}k`; };
 const { dil, fmt } = require("./video-dil.cjs");
-const { tercumesiz } = require("./video-yazi.cjs");
+const { tercumesiz, idmanVideo } = require("./video-yazi.cjs");
 const SR = require("./video-serhed.cjs");
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -1892,9 +1892,10 @@ async function render(a, out, opt = {}) {
   // TERCUME_EHATE-dən azdırsa və ya danışıq göstərilən pəncərədən uzundursa video hazırlanmır. VIDEO_TERCUME=0 qapını söndürür.
   // Montajda ölçülmüş dil seçimdəki yazıdan üstündür. Köhnə tərcümə qrup 2 üçün dil sübutu ola bilməz.
   const ozDil = tercumesiz(a.ses_qrup?.dil || a.yazi_dil || a.esli?.yazi_dil);
-  const xarici = a.ses_qrup?.grup === 2 && !ozDil;
-  const tc = mv && !ozDil ? tercumeOxu(a.tercume) : null;
-  if (mv && ozDil && menbeSesli(a)) a = { ...a, orijinal_ses: true, ses: false, yalniz_basliq: true };
+  const altyazisiz = ozDil || idmanVideo(a,a.esli);
+  const xarici = a.ses_qrup?.grup === 2 && !altyazisiz;
+  const tc = mv && !altyazisiz ? tercumeOxu(a.tercume) : null;
+  if (mv && altyazisiz && menbeSesli(a)) a = { ...a, orijinal_ses: true, ses: false, yalniz_basliq: true };
   if (mv && xarici && process.env.VIDEO_TERCUME !== "0" && process.env.VIDEO_SES_QRUP !== "0") {
     if (!tc) throw qapiXeta(`xarici dildə danışıq (${a.ses_qrup.sebeb || a.ses_qrup.dil || "?"}) — tam tərcümə yoxdur: video hazırlanmır`);
     // Diktorsuz qalan sətirlər əhatəyə tərcümə kimi sayılmır, amma danışığın özü göstərilir: tərcümə + diktorsuz ≥ TERCUME_EHATE, tərcümənin

@@ -326,7 +326,8 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+  const baslaMs = Date.now();
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const v2Inbox = typeof v2Icaze === "function" && opt.mode === "inbox";
   if (v2Inbox) opt.statusTimeout = 6000;
@@ -372,7 +373,20 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
     if (emr && !berpa) { ctx.log("tiktok: yenidən paylaşma əmri təsdiqlənmədi"); continue; }
     if (!prev && !berpa && (posted[h] || (!m.sinaq && posted[t] && !(v2Icaze && m.sahib && m.sahibBot && m.title === "Sahibin göndərdiyi video")))) { ctx.log(`tiktok: bu video (və ya bu başlıq) artıq paylaşılıb — ${name}`); continue; }
     const secim = !v2Icaze && env.VIDEO_TESDIQ ? { ...m, sahibBot: 1 } : m;
-    list.push({ id, m: secim, buf, at, h, t, name });
+    // Köhnə video-yeniden avtomatik cəhddə də TIKTOK_EL verir.
+    // Yalnız ayrıca əl əmri köhnə fayla yeni icazə sayıla bilər.
+    let tikSon = Infinity;
+    if (!v2Inbox && !m.sinaq && opt.sonra) {
+      const giris = state.sg?.[VSN.acar(VSN.isOf(env),"tiktok")];
+      const vaxt = [giris?.t*1000, Date.parse(m.createdAt)].filter(t=>t>0 && t<=now);
+      if (!vaxt.length || (giris?.id && giris.id!==id)) {
+        res.skipped.push([id,"ilk göndəriş təsdiqlənmədi"]);
+        continue;
+      }
+      tikSon = require("./v2/qayda.cjs").qaralamaSon(m, Math.min(...vaxt));
+      if (now >= tikSon) { res.skipped.push([id,"qaralama vaxtı bitdi"]); continue; }
+    }
+    list.push({ id, m: secim, buf, at, h, t, name, tikSon });
   }
   list.sort((x, y) => (y.m.sinaq ? 1 : 0) - (x.m.sinaq ? 1 : 0) || y.at - x.at);
   // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 5 status sorğusu (24 saatın bütün qaralamaları —
@@ -420,9 +434,11 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
   // «Sonra göndər» (video-sonra.cjs): sahibin elementi (və sonra rejimi) fasilə/hədd/ara səbəbindən ötürüləndə növbəyə yazılır,
   // video-yeniden aranın boşalacağı vaxta planlanır.
   const son = VTK.xeberSon(list[0].m, env);
+  const aktual = () => now + (Date.now()-baslaMs) < list[0].tikSon && (!v2Inbox || !v2Aktual || v2Aktual());
   const sonra = (sebeb, gozle) => {
     if (son != null) return;
     const { m, id } = list[0];
+    if (now + gozle * 60000 >= list[0].tikSon) return;
     const planli = gunPlan && (sebeb === "ara" || sebeb.startsWith("gündəlik plan üzrə")) &&
       gunPlan.tekrarYer(bolgu, state, "tiktok", m, now, gozle);
     return VSN.planla(state, { run: VSN.isOf(env), net: "tiktok", m: { ...m, id, ...(planli ? { pay: gunPlan.nov(m) } : {}) },
@@ -565,12 +581,15 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
     source_info });
   const endpoint = m => (m === "inbox" ? "post/publish/inbox/video/init/" : "post/publish/video/init/");
   if (VTK.vaxtRedd(son)) { ctx.log("tiktok: " + VTK.vaxtRedd(son)); return res; }
+  // Status və token sorğusu vaxt aparıbsa yeni qaralamanı gecikmiş açma.
+  if (!aktual()) { res.wait = "qaralama vaxtı bitdi"; return res; }
   let init = await api(f, auth.access, endpoint(mode), body(mode));
   // Hesab ictimaidir, tətbiq auditsizdir: birbaşa paylaşım alınmır — B yolu eyni dövrədə.
   if (mode === "direct" && init.code === "unaudited_client_can_only_post_to_private_accounts" && fallback) {
     toInbox("tətbiq auditdən keçməyib, hesab ictimaidir");
     if (inboxFull()) return res;
     if (VTK.vaxtRedd(son)) { ctx.log("tiktok: " + VTK.vaxtRedd(son)); return res; }
+    if (!aktual()) { res.wait = "qaralama vaxtı bitdi"; return res; }
     init = await api(f, auth.access, endpoint(mode), body(mode));
   }
   if (init.code !== "ok" || !init.data.publish_id || !init.data.upload_url) { stop(init.code === "ok" ? { ...init, code: "cavab_natamam" } : init); return res; }
@@ -592,6 +611,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, env = process.
   let finalPart = false;
   try {
     for (const [a, b] of plan.parts) {
+      if (!aktual()) throw Error("qaralama vaxtı bitdi");
       const gec = VTK.vaxtRedd(son);
       if (gec) throw new Error(gec);
       finalPart = b === v.buf.length;

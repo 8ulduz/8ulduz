@@ -2746,7 +2746,7 @@ async function xeberSec({ articles, env, now, state, f, policy, cats, dir, log, 
     const tw = Date.now();
     if (realBu && got.mv?.file && env.VIDEO_YAZI !== "0" && env.TERCUME_TAM !== "0") {
       const y = VY.yaz(path.join(dir, got.mv.file), { env, log });
-      if (VY.xariciDanisiq(y, dil(), env)) { seqmentler = VY.seqmentler(y); yaziDil = y.dil; log(`video: mənbə klipində xarici danışıq (${y.dil}, ${y.soz} söz) — ${seqmentler.length} hissə tərcüməyə gedir`); }
+      if (!VY.idmanVideo(got.a) && VY.xariciDanisiq(y, dil(), env)) { seqmentler = VY.seqmentler(y); yaziDil = y.dil; log(`video: mənbə klipində xarici danışıq (${y.dil}, ${y.soz} söz) — ${seqmentler.length} hissə tərcüməyə gedir`); }
     }
     fazaYaz("whisper", tw);
     const ts = Date.now();

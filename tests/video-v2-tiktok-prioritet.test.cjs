@@ -42,18 +42,18 @@ test("ilk rezervdə TikTok yoxdursa təsdiqli fayl qalır, sahibin növbəsində
   assert.equal(state.gozle.length,1);
   await N.isle({...ctx,now:now+61000,sahibGozleyir:true});
   assert.equal(isler.length,1);
-  await N.isle({...ctx,now:now+24*saat+60000});
-  await N.isle({...ctx,now:now+24*saat+120000});
+  await N.isle({...ctx,now:now+120000});
+  await N.isle({...ctx,now:now+180000});
   assert.deepEqual(isler,[["facebook"],[true,true]]);
   assert.deepEqual(state.posted[0].nets,["facebook","tiktok"]);
   assert.deepEqual(state.gozle,[]);
 });
 test("TikTok saatlıq həddi dolanda gözləyir, yer açılan kimi təsdiqli faylı götürür",async t=>{
   const {state,ctx,isler} = await tesdiq(t);
-  for(let i=0;i<5;i++) H.qeydPost(state,{id:"s"+i,sahib:true},now,["tiktok"]);
+  for(let i=0;i<5;i++) H.qeydPost(state,{id:"s"+i,sahib:true},now-saat+120000,["tiktok"]);
   await N.isle({...ctx,now:now+61000});
   assert.equal(isler.length,1);
-  await N.isle({...ctx,now:now+saat+61000});
+  await N.isle({...ctx,now:now+150000});
   assert.deepEqual(isler,[["facebook"],[true,true]]);
 });
 test("qəbzsiz, dəyişdirilmiş, vaxtı bitmiş və ya artıq çatmış paket yeni qaralama yaratmır",async t=>{
@@ -95,7 +95,7 @@ test("hesab növbəsində son yer tutulsa, ayrıca qaralama həddi keçmir", asy
   await Promise.all([evvel,sonra]);
   assert.equal(say,0);
 });
-test("24 saatlıq TikTok fasiləsi sahibin imzalı qaralamasını silmir və Meta icazəsini uzatmır",async t=>{
+test("24 saatlıq fasilədən sonra nə köhnə qaralama göndərilir, nə də Meta icazəsi uzadılır",async t=>{
   const {file,dir,state,ctx,isler} = hazir(t);
   const sahib = {...x,sahib:true,sahibBot:1,nov:"sahib"};
   const nets = ["facebook","youtube","telegram"].map(net=>({net}));
@@ -104,6 +104,42 @@ test("24 saatlıq TikTok fasiləsi sahibin imzalı qaralamasını silmir və Met
   assert.ok(N.sahibPaket(state,env,dir,file,sahib,now,nets).gozleyir);
   ctx.opts.paylas = async (_,v,d)=>{isler.push(d.yalniz);return [{net:"tiktok"}];};
   await N.isle({...ctx,now:now+24*saat+60000});
-  assert.deepEqual(isler,[["tiktok"]]);
+  assert.deepEqual(isler,[]);
   assert.deepEqual(state.gozle,[]);
+});
+
+test("İmzalı təsdiqin müddəti ötəndə TikTok başqa hesabın qəbzini dəyişmir",async t=>{
+  const {state,ctx,isler,g} = await tesdiq(t);
+  assert.equal(g.until,now+saat);
+  await N.isle({...ctx,now:now+saat});
+  assert.deepEqual(isler,[["facebook"]]);
+  assert.deepEqual(state.posted[0].nets,["facebook"]);
+  assert.deepEqual(state.gozle,[]);
+});
+test("Əmrin vaxtı montajla yenilənmir, TikTok müddəti bitəndə Instagram davam edir",async t=>{
+  const {file,dir,state,ctx,isler} = hazir(t);
+  const sahib = {...x,sahib:true,sahibBot:1,nov:"sahib",gelib:new Date(now-saat+10000).toISOString()};
+  const nets = ["facebook","youtube","telegram"].map(net=>({net}));
+  nets.tekrar = ["instagram","tiktok"];
+  H.qeydPost(state,sahib,now,nets.map(n=>n.net));
+  assert.ok(N.sahibPaket(state,env,dir,file,sahib,now,nets).gozleyir);
+  ctx.opts.paylas = async (_,v,d)=>{isler.push(d.yalniz);return [{net:"instagram"}];};
+  await N.isle({...ctx,now:now+61000});
+  assert.deepEqual(isler,[["instagram"]]);
+  assert.deepEqual(state.gozle,[]);
+});
+test("Tək TikTok qaldıqda iki şəxsi əmrdən birinci yenisi gedir",async t=>{
+  const {file,dir,state,ctx,isler} = hazir(t);
+  const nets = ["facebook","youtube","telegram","instagram"].map(net=>({net}));
+  nets.tekrar = ["tiktok"];
+  for (const i of [0,1]) {
+    const sahib={...x,id:"s"+i,sahib:true,sahibBot:1,nov:"sahib"};
+    const vaxt=now+i*10000;
+    H.qeydPost(state,sahib,vaxt,nets.map(n=>n.net));
+    assert.ok(N.sahibPaket(state,env,dir,file,sahib,vaxt,nets).gozleyir);
+  }
+  ctx.opts.paylas=async (_,v,d)=>{isler.push([v.id,d.yalniz]);return [{net:"tiktok"}];};
+  await N.isle({...ctx,now:now+80000});
+  assert.deepEqual(isler,[["s1",["tiktok"]]]);
+  assert.equal(state.gozle.length,1);
 });

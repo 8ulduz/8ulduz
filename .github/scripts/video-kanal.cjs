@@ -621,7 +621,7 @@ async function hazirla({ now = Date.now(), state, env = process.env, fetch: f = 
       let seqmentler = [], yaziDil = "";
       if (env.VIDEO_YAZI !== "0" && env.TERCUME_TAM !== "0") {
         const y = (deps.yaz || VY.yaz)(path.join(dir, M.FAYL), { env, log });
-        if (VY.xariciDanisiq(y, dil(), env)) { seqmentler = VY.seqmentler(y); yaziDil = y.dil; log(`kanal videosu: xarici danışıq (${y.dil}, ${y.soz} söz) — ${seqmentler.length} hissə tərcüməyə gedir`); }
+        if (!VY.idmanVideo(c,c.m) && VY.xariciDanisiq(y, dil(), env)) { seqmentler = VY.seqmentler(y); yaziDil = y.dil; log(`kanal videosu: xarici danışıq (${y.dil}, ${y.soz} söz) — ${seqmentler.length} hissə tərcüməyə gedir`); }
       }
       const s = await (deps.metnYaz || metnYaz)({ ...c, seqmentler, yaziDil, fayl: path.join(dir, M.FAYL) }, { env, fetch: f, policy, log });
       if (s.gec) { fs.rmSync(path.join(dir, M.FAYL), { force: true }); log(`kanal videosu: indi yazılmır (${s.gec}) — növbəti dövrədə`); return null; }
