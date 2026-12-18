@@ -9,14 +9,16 @@ v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:13 gün AZ 6 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:56 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (eyni 1): rss-3e7668d19154658d823c 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1247 ms — gələn 69, blok 5, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1628 ms — gələn 69, blok 5, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: yoxlanılır – O qızı tapın
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/501/8/8/0,ok/471/8/4/4,ok/231/8/4/0,ok/200/8/2/1,ok/591/8/2/0,ok/351/8/6/1,ok/110/8/4/2,ok/291/8/4/4,ok/170/8/3/0,ok/20/8/5/3,ok/651/8/0/0,ok/531/8/3/2,ok/381/8/3/3,ok/711/8/8/8,ok/140/8/7/6,ok/50/8/8/7 X sıra 500/0,500/0,404/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 22 (isti 13), 4 dəq 1, rss 960, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 69 namizəd (sahib 10, x 22, tg 66, ig 21, rss 960)
+v2 fetch: IG sıra ok/540/8/8/0,ok/510/8/4/4,ok/270/8/4/0,ok/239/8/2/1,ok/630/8/2/0,ok/390/8/6/1,ok/29/8/4/2,ok/330/8/4/4,ok/209/8/3/0,ok/59/8/5/3,ok/690/8/0/0,ok/570/8/3/2,ok/420/8/3/3,ok/750/8/8/8,ok/179/8/7/6,ok/89/8/8/7 X sıra 500/0,500/0,404/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 22 (isti 13), 4 dəq 1, rss 958, sayt videosu 1, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 69 namizəd (sahib 10, x 22, tg 66, ig 21, rss 958)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -30,11 +32,9 @@ v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:13 gün AZ 6 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (eyni 1): rss-3e7668d19154658d823c 2dəq eyni video
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:56 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): rss-3e7668d19154658d823c 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1197 ms — gələn 69, blok 5, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhFS8JvItnf/
-v2 post: rss-3e7668d19154658d823c — Xırdalanda dərman növbəsində MÜBAHİSƏ - VİDEO — facebook, instagram, youtube
-v2 merhele: rss-3e7668d19154658d823c — aşkar 34 s, endirmə 1 s, tərcümə 10 s, montaj 26 s, yükləmə 43 s, cəmi 121 s
-v2 gecikme: rss-3e7668d19154658d823c — Xırdalanda dərman növbəsində MÜBAHİSƏ - VİDEO — aşkar 34 s, endirmə 1 s, tərcümə 10 s, montaj 26 s, yükləmə 43 s, cəmi 121 s, təzə facebook=https://www.facebook.com/reel/959084560506353 instagram=https://www.instagram.com/reel/DhFS8JvItnf/ youtube=https://youtu.be/hYr1h00jb0I
+v2 secim: 1213 ms — gələn 69, blok 5, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/541/8/8/0,kes/511/8/4/4,kes/271/8/4/0,kes/241/8/1/1,kes/632/8/2/0,kes/391/8/6/1,kes/31/8/3/2,kes/331/8/4/4,kes/211/8/0/0,kes/61/8/3/3,kes/692/8/0/0,kes/571/8/2/2,kes/421/8/3/3,ok/1/8/8/8,kes/181/8/6/6,kes/91/8/8/7, sorğu 1, saat 99/100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
