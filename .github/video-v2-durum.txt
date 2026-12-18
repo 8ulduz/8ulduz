@@ -1,23 +1,5 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
-v2 skip: tg-aztv_resmi/50484 — eyni video
-v2 skip: tg-unikal_az/102512 — eyni video
-v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
-v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-cenublu_az/32413 — eyni video
-v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 5 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1341 ms — gələn 64, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/663/8/8/0,ok/151/8/3/3,ok/603/8/6/1,ok/483/8/3/2,ok/61/8/2/0,ok/874/8/6/1,ok/212/8/4/2,ok/333/8/4/3,ok/754/8/3/0,ok/121/8/5/3,ok/31/8/0/0,ok/242/8/4/3,ok/91/8/6/1,ok/784/8/8/8,ok/453/8/7/7,ok/573/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,200/0,500/1,500/0,500/1,200/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 77, ig 0/16 hesab, video 13, keş 16, ig ünvansız 17, x 17 (isti 13), 4 dəq 0, rss 817, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 64 namizəd (sahib 10, x 17, tg 77, ig 13, rss 817)
+v2 fetch: tg 69/71 kanal, video 74, ig 1/16 hesab, video 13, keş 15, ig ünvansız 17, x 16 (isti 13), 4 dəq 2, rss 830, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 64 namizəd (sahib 10, x 16, tg 74, ig 13, rss 830)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -31,10 +13,28 @@ v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
 v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-cenublu_az/32413 — eyni video
-v2 skip: 2133779408192172489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 5 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): tg-ikisahil/50971 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 713 ms — gələn 64, blok 7, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 10176 ms, yeni video yoxdur, əskik bakuplus
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 8, emalda 0
+v2 secim: 1358 ms — gələn 64, blok 6, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 36, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: IG sıra kes/813/8/8/0,kes/301/8/3/3,ok/0/8/4/1,kes/633/8/2/2,kes/211/8/2/0,kes/60/8/6/1,kes/30/8/3/2,kes/121/8/3/3,kes/903/8/0/0,kes/271/8/3/3,kes/181/8/0/0,kes/91/8/3/3,kes/241/8/4/1,kes/933/8/8/8,kes/603/8/7/7,kes/723/8/8/7, sorğu 1, saat 76/100
+v2 fetch: TG axtarışı 30001 ms, cavab 69/71, müddət 10672 ms, yeni video yoxdur, əskik metbuat,milli_az
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/820/8/8/0,ok/308/8/3/3,ok/8/8/5/1,ok/640/8/3/2,ok/218/8/2/0,ok/68/8/6/1,ok/38/8/4/2,ok/128/8/4/3,ok/911/8/3/0,ok/278/8/5/3,ok/188/8/0/0,ok/98/8/4/3,ok/248/8/6/1,ok/941/8/8/8,ok/610/8/7/7,ok/730/8/8/7 X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 69/71 kanal, video 76, ig 1/16 hesab, video 13, keş 15, ig ünvansız 17, x 16 (isti 13), 4 dəq 2, rss 830, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 64 namizəd (sahib 10, x 16, tg 76, ig 13, rss 830)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
+v2 skip: tg-aztv_resmi/50484 — eyni video
+v2 skip: tg-unikal_az/102512 — eyni video
+v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-minval_az/174391 — təhlükəsizlik rəddi yapışıqdır (qan: Netanyahunun tərəfdarları yeni etiraz dalğası təşkil ediblər.)
+v2 skip: 2133791659532181962 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-cenublu_az/32413 — eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 5 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-ikisahil/50971 2dəq keçdi
