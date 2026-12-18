@@ -1,34 +1,17 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-18020153048972854 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsinin dəqiq səbəbi barədə rəsmi məlumat yoxdur.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 237 ms — gələn 38, blok 2, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/451/8/8/0,kes/421/8/2/2,kes/91/8/6/1,kes/391/8/5/5,kes/361/8/0/0,kes/301/8/6/0,kes/271/8/4/3,kes/241/8/3/3,sebeke/781/8/0/0,kes/181/8/3/3,kes/121/8/0/0,kes/61/8/3/3,kes/31/8/4/2,ok/1/8/8/8,kes/541/8/6/6,kes/481/8/8/7, sorğu 1, saat 100/100
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/453/8/8/0,ok/423/8/6/2,ok/93/8/6/1,ok/393/8/6/5,ok/363/8/0/0,ok/303/8/6/0,ok/273/8/5/3,ok/243/8/4/3,sebeke/783/8/3/0,ok/183/8/6/3,ok/123/8/0/0,ok/63/8/4/3,ok/33/8/7/2,ok/3/8/8/8,ok/543/8/7/6,ok/483/8/8/7 X sıra 500/9,500/2,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/4,500/0,404/0
-v2 fetch: tg 71/71 kanal, video 0, ig 1/16 hesab, video 5, keş 15, x 24 (isti 13), 4 dəq 0, rss 177, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 38 namizəd (sahib 10, x 24, tg 0, ig 5, rss 177)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-18020153048972854 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsinin dəqiq səbəbi barədə rəsmi məlumat yoxdur.)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 256 ms — gələn 38, blok 2, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30004 ms, cavab 71/71, müddət 10203 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11160 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 secim: 262 ms — gələn 38, blok 2, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10065 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11136 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30003 ms, müddət 11160 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: yerli dövrə 29999 ms, müddət 11136 ms, sayt fasilə 1, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/465/8/8/0,ok/435/8/6/2,ok/105/8/6/1,ok/405/8/6/5,ok/375/8/0/0,ok/315/8/6/0,ok/285/8/5/3,ok/255/8/4/3,sebeke/795/8/3/0,ok/195/8/6/3,ok/135/8/0/0,ok/75/8/4/3,ok/45/8/7/2,ok/15/8/8/8,ok/555/8/7/6,ok/495/8/8/7 X sıra 500/9,500/2,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/4,500/0,404/0
-v2 fetch: tg 71/71 kanal, video 0, ig 1/16 hesab, video 5, keş 15, x 24 (isti 13), 4 dəq 0, rss 176, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 38 namizəd (sahib 10, x 24, tg 0, ig 5, rss 176)
+v2 fetch: IG sıra ok/531/8/8/0,ok/501/8/6/2,ok/171/8/6/1,ok/471/8/6/5,ok/441/8/0/0,ok/381/8/6/0,ok/351/8/5/3,ok/321/8/4/3,sebeke/861/8/3/0,ok/261/8/6/3,ok/201/8/0/0,ok/141/8/4/3,ok/111/8/7/2,ok/81/8/8/8,ok/21/8/7/6,ok/561/8/8/7 X sıra 404/9,500/2,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,404/4,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 0, ig 1/16 hesab, video 5, keş 15, x 24 (isti 13), 4 dəq 0, rss 175, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 38 namizəd (sahib 10, x 24, tg 0, ig 5, rss 175)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +21,20 @@ v2 skip: ig-18020153048972854 — təhlükəsizlik rəddi yapışıqdır (qan: Y
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 243 ms — gələn 38, blok 2, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/542/8/8/0,kes/512/8/2/2,kes/182/8/6/1,kes/482/8/5/5,kes/452/8/0/0,kes/392/8/6/0,kes/362/8/4/3,kes/332/8/3/3,sebeke/872/8/0/0,kes/272/8/3/3,kes/212/8/0/0,kes/152/8/3/3,kes/122/8/4/2,kes/92/8/8/8,kes/32/8/6/6,ok/2/8/8/7, sorğu 1, saat 100/100
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/544/8/8/0,ok/514/8/6/2,ok/184/8/6/1,ok/484/8/6/5,ok/454/8/0/0,ok/394/8/6/0,ok/364/8/5/3,ok/334/8/4/3,sebeke/875/8/3/0,ok/274/8/6/3,ok/214/8/0/0,ok/154/8/4/3,ok/124/8/7/2,ok/94/8/8/8,ok/34/8/7/6,ok/4/8/8/7 X sıra 404/9,500/2,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,404/4,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 0, ig 1/16 hesab, video 5, keş 15, x 24 (isti 13), 4 dəq 0, rss 175, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 38 namizəd (sahib 10, x 24, tg 0, ig 5, rss 175)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: ig-18020153048972854 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsinin dəqiq səbəbi barədə rəsmi məlumat yoxdur.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 252 ms — gələn 38, blok 2, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
