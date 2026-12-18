@@ -1,6 +1,3 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
-v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
 v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
@@ -9,20 +6,12 @@ v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:56 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-oxuaze/203850 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1259 ms — gələn 70, blok 5, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 39, geniş 0, 4dəq-az 1, kvota-az 0
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: vaxt büdcəsi bitdi
-v2 kino: digər mənbələr 10 dəqiqə sonra yoxlanacaq
-v2 kino: növbəti cəhd gözlənilir 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17390 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 17390 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 724 ms — gələn 72, blok 5, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: IG sıra kes/662/8/8/0,kes/632/8/4/4,kes/392/8/4/0,kes/361/8/1/1,kes/752/8/2/0,kes/512/8/6/1,kes/151/8/3/2,kes/452/8/4/4,kes/331/8/0/0,kes/181/8/3/3,kes/91/8/0/0,kes/692/8/2/2,ok/1/8/3/3,kes/121/8/8/8,kes/31/8/6/6,kes/211/8/8/7, sorğu 1, saat 99/100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/650/8/8/0,ok/620/8/4/4,ok/380/8/4/0,ok/349/8/2/1,ok/740/8/2/0,ok/500/8/6/1,ok/139/8/4/2,ok/440/8/4/4,ok/319/8/3/0,ok/169/8/5/3,ok/79/8/0/0,ok/680/8/3/2,ok/530/8/3/3,ok/109/8/8/8,ok/19/8/7/6,ok/199/8/8/7 X sıra 500/0,500/0,404/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 70/71 kanal, video 67, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 21 (isti 13), 4 dəq 3, rss 994, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 70 namizəd (sahib 10, x 21, tg 67, ig 21, rss 994)
+v2 fetch: IG sıra ok/663/8/8/0,ok/633/8/4/4,ok/393/8/4/0,ok/362/8/2/1,ok/753/8/2/0,ok/513/8/6/1,ok/152/8/4/2,ok/453/8/4/4,ok/332/8/3/0,ok/182/8/5/3,ok/92/8/0/0,ok/693/8/3/2,ok/2/8/3/3,ok/122/8/8/8,ok/32/8/7/6,ok/212/8/8/7 X sıra 500/0,500/0,200/5,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 69, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 23 (isti 13), 4 dəq 4, rss 995, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 72 namizəd (sahib 10, x 23, tg 69, ig 21, rss 995)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +25,16 @@ v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:56 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-oxuaze/203850 1dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-oxuaze/203850 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 746 ms — gələn 72, blok 5, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10674 ms, yeni video yoxdur
+v2 post: youtube — CYhVMarj1XA
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17429 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, İmişli RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 8/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29997 ms, müddət 17429 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tg-oxuaze/203850 — Xırdalanda şəkər xəstələri dərman sırasında — youtube
+v2 merhele: tg-oxuaze/203850 — aşkar 54 s (ilk oxunuş 53 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 24 s, yükləmə 6 s, cəmi 100 s
+v2 gecikme: tg-oxuaze/203850 — Xırdalanda şəkər xəstələri dərman sırasında — aşkar 54 s (ilk oxunuş 53 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 24 s, yükləmə 6 s, cəmi 100 s, təzə youtube=https://youtu.be/CYhVMarj1XA
