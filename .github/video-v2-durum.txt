@@ -1,22 +1,11 @@
-v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
-v2 skip: 2133990840666083611 — mövzu seçimi bağlıdır
-v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
-v2 skip: 2133988325946196164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133987915688730837 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-xeberleroxu/181511 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-xeberleroxu/181520 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1137 ms — gələn 111, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 1, az 0, dünya 59, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/38/8/8/0,ok/100/8/7/2,ok/130/8/5/0,ok/400/8/5/4,ok/310/8/4/0,ok/250/8/7/1,ok/460/8/4/2,ok/641/8/3/3,ok/220/8/3/1,ok/190/8/6/6,ok/69/8/1/1,ok/8/8/2/2,ok/550/8/7/1,ok/611/8/8/8,ok/430/8/6/5,ok/581/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/2,500/13,500/6,500/0,404/6,500/1,404/13,404/2,500/0
-v2 fetch: tg 69/71 kanal, video 33, ig 1/16 hesab, video 15, keş 15, ig ünvansız 9, x 70 (isti 13), 4 dəq 1, rss 461, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 111 namizəd (sahib 14, x 70, tg 33, ig 15, rss 461)
+v2 fetch: tg 71/71 kanal, video 35, ig 0/16 hesab, video 14, keş 16, ig ünvansız 8, x 70 (isti 13), 4 dəq 2, rss 461, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 112 namizəd (sahib 14, x 70, tg 35, ig 14, rss 461)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-xeberleroxu/181520 — eyni video
 v2 skip: tg-xeberleroxu/181518 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134008296415576567 — mövzu seçimi bağlıdır
 v2 skip: 2134004351098114393 — mövzu seçimi bağlıdır
@@ -35,6 +24,17 @@ v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
 v2 skip: 2133988325946196164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133987915688730837 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-xeberleroxu/181511 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-xeberleroxu/181520 1dəq keçdi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 00:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 00:44:53 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-xeberleroxu/181520 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1290 ms — gələn 112, blok 19, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhGnW0Ivfi2/
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10067 ms, yeni video var
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11345 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/0/0, lent_404 2, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11345 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tg-xeberleroxu/181520 — Rumıniya sahillərində tankerə hücum: Heyət üzvləri arasında azərbaycanlı da var — facebook, instagram, youtube
+v2 merhele: tg-xeberleroxu/181520 — aşkar 24 s (ilk oxunuş 21 s, növbə 3 s), endirmə 1 s, tərcümə 10 s, montaj 38 s, yükləmə 38 s, cəmi 117 s
+v2 gecikme: tg-xeberleroxu/181520 — Rumıniya sahillərində tankerə hücum: Heyət üzvləri arasında azərbaycanlı da var — aşkar 24 s (ilk oxunuş 21 s, növbə 3 s), endirmə 1 s, tərcümə 10 s, montaj 38 s, yükləmə 38 s, cəmi 117 s, təzə facebook=https://www.facebook.com/reel/1882543456323739 instagram=https://www.instagram.com/reel/DhGnW0Ivfi2/ youtube=https://youtu.be/3GBeYvZg6lY
