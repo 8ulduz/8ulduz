@@ -1,11 +1,7 @@
-v2 fetch: IG sıra ok/447/8/8/0,ok/417/8/4/4,ok/177/8/4/0,ok/147/8/2/1,ok/538/8/2/0,ok/297/8/6/1,ok/57/8/4/2,ok/237/8/4/4,ok/117/8/3/0,ok/808/8/5/3,ok/598/8/0/0,ok/477/8/3/2,ok/327/8/3/3,ok/658/8/8/8,ok/87/8/7/6,ok/507/8/8/7 X sıra 500/0,500/0,404/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 67, ig 0/16 hesab, video 21, keş 16, ig ünvansız 15, x 19 (isti 13), 4 dəq 2, rss 988, sayt videosu 1, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 67 namizəd (sahib 10, x 19, tg 67, ig 21, rss 988)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: rss-3e7668d19154658d823c — eyni video
 v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
 v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
@@ -13,21 +9,20 @@ v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 7 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e7668d19154658d823c 1dəq keçdi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:13 gün AZ 6 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): rss-3e7668d19154658d823c 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2658 ms — gələn 67, blok 5, köhnə 0, təkrar 7, sahib 0, təcili 1, az 0, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/451/8/8/0,kes/421/8/4/4,kes/181/8/4/0,kes/150/8/1/1,kes/541/8/2/0,kes/301/8/6/1,kes/60/8/3/2,kes/241/8/4/4,kes/120/8/0/0,kes/811/8/3/3,kes/601/8/0/0,kes/481/8/2/2,kes/331/8/3/3,kes/661/8/8/8,kes/90/8/6/6,ok/0/8/8/7, sorğu 1, saat 99/100
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10474 ms, yeni video yoxdur
+v2 secim: 1247 ms — gələn 69, blok 5, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/458/8/8/0,ok/428/8/4/4,ok/188/8/4/0,ok/157/8/2/1,ok/548/8/2/0,ok/308/8/6/1,ok/67/8/4/2,ok/248/8/4/4,ok/127/8/3/0,ok/818/8/5/3,ok/608/8/0/0,ok/488/8/3/2,ok/338/8/3/3,ok/668/8/8/8,ok/97/8/7/6,ok/7/8/8/7 X sıra 500/0,500/0,404/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 67, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 19 (isti 13), 4 dəq 2, rss 989, sayt videosu 1, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 67 namizəd (sahib 10, x 19, tg 67, ig 21, rss 989)
+v2 fetch: IG sıra ok/501/8/8/0,ok/471/8/4/4,ok/231/8/4/0,ok/200/8/2/1,ok/591/8/2/0,ok/351/8/6/1,ok/110/8/4/2,ok/291/8/4/4,ok/170/8/3/0,ok/20/8/5/3,ok/651/8/0/0,ok/531/8/3/2,ok/381/8/3/3,ok/711/8/8/8,ok/140/8/7/6,ok/50/8/8/7 X sıra 500/0,500/0,404/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 22 (isti 13), 4 dəq 1, rss 960, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 69 namizəd (sahib 10, x 22, tg 66, ig 21, rss 960)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: rss-3e7668d19154658d823c — eyni video
 v2 skip: tg-xqazeti/42743 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ Silahlı Qüvvələrinin Cənub Komandanlığı tərəfindən gəmiyə zərbə endirilib.)
 v2 skip: tg-telegrafmedia/42350 — eyni video
 v2 skip: 2133813644333027772 — təhlükəsizlik rəddi yapışıqdır (qan: Şübhəlilər özlərini polis kimi təqdim edərək yeniyetməni qaçırmağa cəhd ediblər.)
@@ -35,6 +30,11 @@ v2 skip: tg-aztv_resmi/50484 — eyni video
 v2 skip: tg-unikal_az/102512 — eyni video
 v2 skip: tg-modern_azz/96714 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133794716106002525 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 7 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e7668d19154658d823c 1dəq keçdi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 12:27:46 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:27:13 gün AZ 6 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (eyni 1): rss-3e7668d19154658d823c 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1197 ms — gələn 69, blok 5, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhFS8JvItnf/
+v2 post: rss-3e7668d19154658d823c — Xırdalanda dərman növbəsində MÜBAHİSƏ - VİDEO — facebook, instagram, youtube
+v2 merhele: rss-3e7668d19154658d823c — aşkar 34 s, endirmə 1 s, tərcümə 10 s, montaj 26 s, yükləmə 43 s, cəmi 121 s
+v2 gecikme: rss-3e7668d19154658d823c — Xırdalanda dərman növbəsində MÜBAHİSƏ - VİDEO — aşkar 34 s, endirmə 1 s, tərcümə 10 s, montaj 26 s, yükləmə 43 s, cəmi 121 s, təzə facebook=https://www.facebook.com/reel/959084560506353 instagram=https://www.instagram.com/reel/DhFS8JvItnf/ youtube=https://youtu.be/hYr1h00jb0I
