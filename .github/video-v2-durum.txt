@@ -1,19 +1,7 @@
-v2 skip: 2134032056841617631 — mövzu seçimi bağlıdır
-v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 452 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72632 — eyni video
-v2 skip: 2134015845512974543 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/181518 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-unikal_az/102545 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134010972029190471 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1158 ms — gələn 80, blok 6, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10247 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra xeta/1612/8/8/1,ok/470/8/7/4,xeta/590/8/5/0,ok/560/8/5/4,ok/110/8/4/1,ok/80/8/7/1,ok/200/8/4/2,ok/350/8/3/3,ok/50/8/4/1,xeta/1132/8/6/6,ok/440/8/1/1,xeta/981/8/3/2,ok/290/8/7/1,ok/260/8/8/8,ok/170/8/6/5,ok/230/8/8/7 X sıra 404/2,404/4,500/2,500/1,404/1,500/9,500/8,500/0,500/3,500/0,500/16,500/1,500/0
-v2 fetch: tg 71/71 kanal, video 34, ig 0/16 hesab, video 8, keş 16, ig ünvansız 6, x 46 (isti 13), 4 dəq 1, rss 322, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 80 namizəd (sahib 14, x 46, tg 34, ig 8, rss 322)
+v2 fetch: IG sıra xeta/1624/8/8/1,ok/482/8/7/4,xeta/602/8/5/0,ok/2/8/5/4,ok/122/8/4/1,ok/92/8/7/1,ok/212/8/4/2,ok/362/8/3/3,ok/62/8/4/1,xeta/1144/8/6/6,ok/452/8/1/1,xeta/993/8/3/2,ok/302/8/7/1,ok/272/8/8/8,ok/182/8/6/5,ok/242/8/8/7 X sıra 404/2,404/4,500/2,500/1,404/1,500/9,500/8,500/0,500/3,500/0,500/16,500/1,500/0
+v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 8, keş 15, ig ünvansız 6, x 46 (isti 13), 4 dəq 1, rss 321, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 80 namizəd (sahib 14, x 46, tg 34, ig 8, rss 321)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -21,7 +9,7 @@ v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134032056841617631 — mövzu seçimi bağlıdır
-v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 452 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 453 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72632 — eyni video
 v2 skip: 2134015845512974543 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181518 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -30,11 +18,23 @@ v2 skip: 2134010972029190471 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 946 ms — gələn 80, blok 6, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/69, fasilə 1, müddət 12321 ms, Report icaze, News.az icaze, Xalq qəzeti icaze, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 19/20, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 1, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, video.azertag.az icaze, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 12509 ms, sayt fasilə 0, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: tg-xqazeti/42802 — 🇺🇸 Tramp gələn il Kim Çen Inlə görüşə biləcəyini bildirib — mesaj 3169
+v2 secim: 863 ms — gələn 80, blok 6, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 77
+v2 fetch: IG sıra xeta/1636/8/8/1,ok/494/8/7/4,xeta/614/8/5/0,ok/14/8/5/4,ok/134/8/4/1,ok/104/8/7/1,ok/224/8/4/2,ok/374/8/3/3,ok/74/8/4/1,xeta/1156/8/6/6,ok/464/8/1/1,xeta/1005/8/3/2,ok/314/8/7/1,ok/284/8/8/8,ok/194/8/6/5,ok/254/8/8/7 X sıra 404/2,404/4,500/2,500/1,404/1,500/9,500/8,500/0,500/3,500/0,500/16,500/1,500/0
+v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 8, keş 15, ig ünvansız 6, x 46 (isti 13), 4 dəq 1, rss 321, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 80 namizəd (sahib 14, x 46, tg 34, ig 8, rss 321)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134032056841617631 — mövzu seçimi bağlıdır
+v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 453 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72632 — eyni video
+v2 skip: 2134015845512974543 — mövzu seçimi bağlıdır
+v2 skip: tg-xeberleroxu/181518 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-unikal_az/102545 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2134010972029190471 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
