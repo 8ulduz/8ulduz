@@ -1,16 +1,18 @@
-v2 skip: tg-fanat_az/32232 — köhnə xəbər: ilk dərc 226 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 514 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134040401988227159 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2134038497371816405 — təhlükəsizlik rəddi yapışıqdır (qan: Tarixi taxta kilsədə güclü yanğın baş vermişdir.)
+v2 skip: 2134032056841617631 — mövzu seçimi bağlıdır
+v2 skip: tg-fanat_az/32232 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 517 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72632 — eyni video
-v2 skip: 2134025968260124764 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 629 ms — gələn 62, blok 7, köhnə 2, təkrar 6, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/90/8/8/1,xeta/721/8/4/4,kes/300/8/4/0,kes/240/8/4/4,kes/360/8/2/1,kes/330/8/7/1,kes/450/8/3/2,ok/0/8/3/3,kes/270/8/1/1,xeta/781/8/6/6,kes/120/8/1/1,kes/60/8/2/2,kes/540/8/4/1,kes/510/8/8/8,kes/420/8/5/5,kes/480/8/8/7, sorğu 1, saat 68/100
+v2 secim: 601 ms — gələn 61, blok 6, köhnə 2, təkrar 6, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/272/8/8/1,xeta/903/8/4/4,kes/482/8/4/0,kes/422/8/4/4,kes/542/8/2/1,kes/512/8/7/1,kes/62/8/3/2,kes/182/8/3/3,kes/452/8/1/1,xeta/963/8/6/6,kes/302/8/1/1,kes/242/8/2/2,kes/152/8/4/1,kes/122/8/8/8,ok/2/8/5/5,kes/92/8/8/7, sorğu 1, saat 72/100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/103/8/8/1,xeta/734/8/7/4,ok/313/8/4/0,ok/253/8/5/4,ok/373/8/4/1,ok/343/8/7/1,ok/463/8/4/2,ok/13/8/3/3,ok/283/8/4/1,xeta/794/8/6/6,ok/133/8/1/1,ok/73/8/3/2,ok/553/8/7/1,ok/523/8/8/8,ok/433/8/6/5,ok/493/8/8/7 X sıra 500/0,500/2,404/3,500/0,500/1,500/1,500/8,500/0,500/2,404/0,500/15,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 17, ig 1/16 hesab, video 5, keş 15, ig ünvansız 3, x 35 (isti 13), 4 dəq 0, rss 245, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 62 namizəd (sahib 14, x 35, tg 17, ig 5, rss 245)
+v2 fetch: IG sıra ok/276/8/8/1,xeta/907/8/7/4,ok/486/8/4/0,ok/426/8/5/4,ok/546/8/4/1,ok/516/8/7/1,ok/66/8/4/2,ok/186/8/3/3,ok/456/8/4/1,xeta/967/8/6/6,ok/306/8/1/1,ok/246/8/3/2,ok/156/8/7/1,ok/126/8/8/8,ok/6/8/6/5,ok/96/8/8/7 X sıra 500/0,404/2,404/3,500/0,404/1,500/1,500/8,500/0,404/2,500/0,500/15,404/0,500/0
+v2 fetch: tg 70/71 kanal, video 17, ig 1/16 hesab, video 5, keş 15, ig ünvansız 3, x 34 (isti 13), 4 dəq 0, rss 245, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 61 namizəd (sahib 14, x 34, tg 17, ig 5, rss 245)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -22,19 +24,17 @@ v2 skip: 2134055833986064487 — təhlükəsizlik rəddi yapışıqdır (qan: Ha
 v2 skip: 2134040401988227159 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134038497371816405 — təhlükəsizlik rəddi yapışıqdır (qan: Tarixi taxta kilsədə güclü yanğın baş vermişdir.)
 v2 skip: 2134032056841617631 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32232 — köhnə xəbər: ilk dərc 227 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 514 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32232 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134029547074969766 — köhnə xəbər: ilk dərc 517 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-bakuplus/72632 — eyni video
-v2 skip: 2134025968260124764 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 618 ms — gələn 62, blok 7, köhnə 2, təkrar 6, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10318 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11213 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11349 ms, sayt fasilə 2, YT fasilə 0
+v2 secim: 601 ms — gələn 61, blok 6, köhnə 2, təkrar 6, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10068 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11214 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11214 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 fetch: sahib növbəsi 77
