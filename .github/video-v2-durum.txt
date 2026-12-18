@@ -1,40 +1,40 @@
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 398 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 391 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 238 ms — gələn 38, blok 3, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis ffmpeg alinmadi cəhd 7
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/368/8/8/0,ok/309/8/6/2,ok/279/8/6/1,ok/249/8/6/5,ok/219/8/0/0,ok/159/8/6/0,ok/129/8/5/3,ok/99/8/4/3,ok/69/8/3/0,ok/39/8/6/3,-,-,-,-,-,- X sıra 404/0,500/0,404/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,404/0,500/0
-v2 fetch: tg 71/71 kanal, video 10, ig 0/16 hesab, video 2, keş 10, ig ünvansız 2, x 8 (isti 13), 4 dəq 0, rss 268, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 28 namizəd (sahib 10, x 8, tg 10, ig 2, rss 268)
+v2 fetch: IG sıra ok/537/8/8/0,ok/478/8/6/2,ok/448/8/6/1,ok/418/8/6/5,ok/388/8/0/0,ok/328/8/6/0,ok/298/8/5/3,ok/268/8/4/3,ok/238/8/3/0,ok/208/8/6/3,ok/148/8/0/0,ok/118/8/4/3,ok/88/8/7/2,ok/58/8/8/8,ok/28/8/7/6,- X sıra 404/0,404/0,404/0,404/0,500/0,404/0,404/0,404/0,500/0,404/0,404/0,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 10, ig 1/16 hesab, video 5, keş 14, ig ünvansız 2, x 16 (isti 13), 4 dəq 0, rss 249, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 38 namizəd (sahib 10, x 16, tg 10, ig 5, rss 249)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: ig-18020153048972854 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsinin dəqiq səbəbi barədə rəsmi məlumat yoxdur.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 395 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 388 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133684915015155807 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 398 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 391 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 132 ms — gələn 28, blok 2, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 4, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10014 ms, yeni video yoxdur
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11186 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11388 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 180 ms — gələn 38, blok 3, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 5
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/380/8/8/0,ok/321/8/6/2,ok/291/8/6/1,ok/261/8/6/5,ok/231/8/0/0,ok/171/8/6/0,ok/141/8/5/3,ok/111/8/4/3,ok/81/8/3/0,ok/51/8/6/3,-,-,-,-,-,- X sıra 404/0,500/0,404/0,500/0,404/0,500/0,500/0,500/0,500/0,500/0,500/0,404/0,500/0
-v2 fetch: tg 71/71 kanal, video 10, ig 0/16 hesab, video 2, keş 10, ig ünvansız 2, x 8 (isti 13), 4 dəq 0, rss 268, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 28 namizəd (sahib 10, x 8, tg 10, ig 2, rss 268)
+v2 fetch: IG sıra ok/549/8/8/0,ok/490/8/6/2,ok/460/8/6/1,ok/430/8/6/5,ok/400/8/0/0,ok/340/8/6/0,ok/310/8/5/3,ok/280/8/4/3,ok/250/8/3/0,ok/220/8/6/3,ok/160/8/0/0,ok/130/8/4/3,ok/100/8/7/2,ok/70/8/8/8,ok/40/8/7/6,- X sıra 404/0,404/0,404/0,404/0,500/0,404/0,404/0,404/0,500/0,404/0,404/0,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 10, ig 0/16 hesab, video 5, keş 15, ig ünvansız 2, x 16 (isti 13), 4 dəq 0, rss 249, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 38 namizəd (sahib 10, x 16, tg 10, ig 5, rss 249)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: ig-18020153048972854 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsinin dəqiq səbəbi barədə rəsmi məlumat yoxdur.)
-v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 395 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 388 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133684915015155807 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-bakuplus/72527 — köhnə xəbər: ilk dərc 398 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakuplus/72526 — köhnə xəbər: ilk dərc 391 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 124 ms — gələn 28, blok 2, köhnə 2, təkrar 4, sahib 0, təcili 0, az 0, dünya 4, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 15, emalda 0
