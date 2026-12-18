@@ -1,4 +1,3 @@
-v2 skip: 2133932799312974288 — təhlükəsizlik rəddi yapışıqdır (qan: UFC döyüşçüsü Kinq Qrin il ərzində göstərdiyi performansla mükafata namizəd olub.)
 v2 skip: 2133931789689258474 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 15 digər 1 təsdiq 12 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 10 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 0 namizəd
@@ -38,3 +37,4 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels v
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 1: 2133891589156041205
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
