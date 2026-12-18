@@ -1,10 +1,3 @@
-v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
-v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
-v2 skip: tg-flash1news/116037 — eyni video
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 23:49:35 gün AZ 17 digər 1 təsdiq 12 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər növbə 23:51:13 gün AZ 14 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 4/5 gün AZ 24 digər 1 təsdiq 12 şəxsi 9, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1264 ms — gələn 111, blok 11, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 7
 v2 fetch: sahib növbəsi 76
 v2 fetch: IG sıra ok/27/8/8/0,ok/87/8/7/1,ok/271/8/5/0,ok/451/8/5/4,ok/421/8/4/0,ok/391/8/7/1,ok/601/8/4/2,ok/783/8/3/3,ok/361/8/3/0,ok/239/8/7/7,ok/57/8/1/1,ok/813/8/2/2,ok/662/8/7/1,ok/753/8/8/8,ok/481/8/6/5,ok/722/8/8/7 X sıra 404/2,404/3,500/6,500/2,500/1,500/13,404/4,500/0,500/10,500/1,500/8,404/2,500/0
@@ -38,3 +31,10 @@ v2 fetch: yerli dövrə 30002 ms, müddət 11494 ms, sayt fasilə 2, YT fasilə 
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 5, emalda 0
+v2 fetch: IG sıra kes/31/8/7/0,kes/91/8/2/1,kes/275/8/5/0,kes/455/8/4/4,kes/425/8/1/0,kes/395/8/7/1,kes/605/8/3/2,kes/786/8/3/3,kes/365/8/0/0,kes/242/8/7/7,kes/61/8/1/1,ok/1/8/2/2,kes/666/8/4/1,kes/756/8/8/8,kes/485/8/5/5,kes/726/8/8/7, sorğu 1, saat 100/100
+v2 fetch: TG axtarışı 30002 ms, cavab 69/71, müddət 14685 ms, yeni video yoxdur, əskik yurdmediaxeber,xeberleroxu
+v2 post: instagram — https://www.instagram.com/reel/DhGhT0sNHu_/
+v2 sahib: 2133941883596345572 tam, nəticə çatdı
+v2 post: 2133941883596345572 — Çox yaxşı ya — facebook, instagram, youtube, telegram
+v2 merhele: 2133941883596345572 — aşkar 16192 s, endirmə 0 s, tərcümə 7 s, montaj 57 s, yükləmə 182 s, cəmi 16443 s
+v2 gecikme: 2133941883596345572 — Çox yaxşı ya — aşkar 16192 s, endirmə 0 s, tərcümə 7 s, montaj 57 s, yükləmə 182 s, cəmi 16443 s, təzə deyil facebook=https://www.facebook.com/reel/1115615068204047 instagram=https://www.instagram.com/reel/DhGhT0sNHu_/ youtube=https://youtu.be/jZzaBLVPHvE telegram=https://t.me/sekkizulduz_az/1701
