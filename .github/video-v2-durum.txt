@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 77
 v2 fetch: IG sıra xeta/1624/8/8/1,ok/482/8/7/4,xeta/602/8/5/0,ok/2/8/5/4,ok/122/8/4/1,ok/92/8/7/1,ok/212/8/4/2,ok/362/8/3/3,ok/62/8/4/1,xeta/1144/8/6/6,ok/452/8/1/1,xeta/993/8/3/2,ok/302/8/7/1,ok/272/8/8/8,ok/182/8/6/5,ok/242/8/8/7 X sıra 404/2,404/4,500/2,500/1,404/1,500/9,500/8,500/0,500/3,500/0,500/16,500/1,500/0
 v2 fetch: tg 71/71 kanal, video 34, ig 1/16 hesab, video 8, keş 15, ig ünvansız 6, x 46 (isti 13), 4 dəq 1, rss 321, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 80 namizəd (sahib 14, x 46, tg 34, ig 8, rss 321)
@@ -38,3 +37,4 @@ v2 skip: tg-unikal_az/102545 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134010972029190471 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
