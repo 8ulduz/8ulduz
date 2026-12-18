@@ -1,26 +1,18 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-18083225450735847 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
-v2 skip: ig-17868405453696639 — eyni video
-v2 skip: tg-globalinfo_az/52274 — eyni video
-v2 skip: 2133871762626506763 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:35:31 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:36:30 gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 4 namizəd (başqa 2, keçdi 2): ig-18083225450735847 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-ikisahil/50974 4dəq keçdi | ig-18152974930530554 4dəq keçdi | 2133871762626506763 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 3 namizəd (başqa 2, keçdi 1): ig-18083225450735847 91dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | rss-e56db01a7bc3d9609b99 3dəq keçdi | 2133871762626506763 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2101 ms — gələn 58, blok 5, köhnə 2, təkrar 7, sahib 0, təcili 1, az 0, dünya 28, geniş 0, 4dəq-az 2, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17176 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/1/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 17177 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 794 ms — gələn 56, blok 5, köhnə 2, təkrar 7, sahib 0, təcili 1, az 0, dünya 26, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 70/71, müddət 11238 ms, yeni video yoxdur, əskik apa_az
+v2 fetch: IG sıra kes/451/8/8/0,kes/121/8/4/4,kes/91/8/2/0,ok/1/8/3/3,kes/511/8/2/0,kes/271/8/7/1,kes/331/8/4/3,kes/391/8/4/4,kes/751/8/1/0,kes/151/8/3/3,kes/811/8/0/0,kes/31/8/3/3,kes/181/8/3/3,kes/361/8/8/8,kes/211/8/6/6,kes/841/8/8/8, sorğu 1, saat 100/100
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
+v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 7, emalda 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/403/8/8/0,ok/73/8/5/4,ok/43/8/3/0,ok/493/8/3/3,ok/463/8/3/0,ok/223/8/7/1,ok/283/8/5/3,ok/343/8/4/4,ok/703/8/4/0,ok/103/8/5/3,ok/763/8/0/0,ok/853/8/3/3,ok/133/8/3/3,ok/313/8/8/8,ok/163/8/7/6,ok/793/8/8/8 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 70/71 kanal, video 43, ig 0/16 hesab, video 24, keş 16, ig ünvansız 11, x 15 (isti 13), 4 dəq 3, rss 926, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 58 namizəd (sahib 10, x 15, tg 43, ig 24, rss 926)
+v2 fetch: IG sıra ok/455/8/8/0,ok/125/8/5/4,ok/95/8/3/0,ok/5/8/3/3,ok/515/8/3/0,ok/275/8/7/1,ok/335/8/5/3,ok/395/8/4/4,ok/756/8/4/0,ok/155/8/5/3,ok/816/8/0/0,ok/35/8/4/3,ok/185/8/3/3,ok/365/8/8/8,ok/215/8/7/6,ok/846/8/8/8 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 70/71 kanal, video 43, ig 1/16 hesab, video 24, keş 15, ig ünvansız 11, x 14 (isti 13), 4 dəq 2, rss 924, sayt videosu 1, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 56 namizəd (sahib 10, x 14, tg 43, ig 24, rss 924)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +28,13 @@ v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:35:31 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:36:30 gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 4 namizəd (başqa 2, keçdi 2): ig-18083225450735847 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-ikisahil/50974 4dəq keçdi | ig-18152974930530554 4dəq keçdi | 2133871762626506763 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 3 namizəd (başqa 2, keçdi 1): ig-18083225450735847 91dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | rss-e56db01a7bc3d9609b99 3dəq keçdi | 2133871762626506763 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1868 ms — gələn 56, blok 5, köhnə 2, təkrar 7, sahib 0, təcili 1, az 0, dünya 26, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 18508 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 10/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 18719 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: ig-18129983191702222 — İsraildə Baş nazir Qadi Ayzenkotun rəhbərlik etdiyi yeni hökumətə qarşı etiraz aksiyaları ölkənin bir sıra şəhərlərində gərginliklə müşayiət olunub. — mesaj 3045
