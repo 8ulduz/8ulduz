@@ -1,6 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: ig-17868405453696639 — eyni video
 v2 skip: tg-globalinfo_az/52274 — eyni video
@@ -10,18 +7,15 @@ v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:19:12 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:19:12 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:19:43 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:19:12 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2133871762626506763 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 887 ms — gələn 61, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/390/8/8/0,kes/150/8/4/4,kes/450/8/2/0,kes/750/8/2/2,kes/540/8/2/0,kes/210/8/6/1,kes/90/8/4/3,kes/330/8/4/4,ok/0/8/1/0,kes/180/8/2/2,kes/30/8/0/0,kes/510/8/3/3,kes/60/8/3/3,kes/270/8/8/8,kes/600/8/6/6,kes/900/8/8/7, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 10898 ms, yeni video yoxdur, əskik reportnewsaz
-v2 post: facebook — https://www.facebook.com/reel/1180999944342512
-v2 kino: arxivdə 0 yeni namizəd, cəmi 40
+v2 secim: 1635 ms — gələn 61, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhFmneAhoS8/
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/396/8/8/0,ok/156/8/6/4,ok/456/8/3/0,ok/756/8/2/2,ok/546/8/3/0,ok/216/8/6/1,ok/95/8/5/3,ok/336/8/4/4,ok/6/8/4/0,ok/186/8/4/2,ok/36/8/0/0,ok/516/8/3/3,ok/65/8/3/3,ok/276/8/8/8,ok/606/8/7/6,ok/906/8/8/7 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 70/71 kanal, video 42, ig 1/16 hesab, video 21, keş 15, ig ünvansız 9, x 21 (isti 13), 4 dəq 1, rss 940, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 61 namizəd (sahib 10, x 21, tg 42, ig 21, rss 940)
+v2 fetch: IG sıra ok/419/8/8/0,ok/179/8/6/4,ok/479/8/3/0,ok/779/8/2/2,ok/569/8/3/0,ok/239/8/6/1,ok/119/8/5/3,ok/359/8/4/4,ok/29/8/4/0,ok/209/8/4/2,ok/59/8/0/0,ok/539/8/3/3,ok/89/8/3/3,ok/299/8/8/8,ok/629/8/7/6,ok/929/8/8/7 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 21, keş 15, ig ünvansız 9, x 21 (isti 13), 4 dəq 1, rss 900, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 61 namizəd (sahib 10, x 21, tg 42, ig 21, rss 900)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +29,12 @@ v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:19:43 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:19:12 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 37dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:19:43 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:20:09 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2133871762626506763 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 675 ms — gələn 61, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/421/8/8/0,kes/181/8/4/4,kes/481/8/2/0,kes/781/8/2/2,kes/571/8/2/0,kes/241/8/6/1,ok/0/8/4/3,kes/361/8/4/4,kes/30/8/1/0,kes/211/8/2/2,kes/60/8/0/0,kes/541/8/3/3,kes/90/8/3/3,kes/301/8/8/8,kes/631/8/6/6,kes/931/8/8/7, sorğu 1, saat 100/100
+v2 fetch: TG axtarışı 30123 ms, cavab 70/71, müddət 11649 ms, yeni video var, əskik gununsesii
+v2 post: ig-17868405453696639 — "Sabah"dan ayrılır? - Özü aydınlıq gətirdi — facebook, instagram, youtube
+v2 merhele: ig-17868405453696639 — aşkar 81 s, endirmə 1 s, tərcümə 21 s, montaj 31 s, yükləmə 62 s, cəmi 200 s
+v2 gecikme: ig-17868405453696639 — "Sabah"dan ayrılır? - Özü aydınlıq gətirdi — aşkar 81 s, endirmə 1 s, tərcümə 21 s, montaj 31 s, yükləmə 62 s, cəmi 200 s, təzə deyil facebook=https://www.facebook.com/reel/1180999944342512 instagram=https://www.instagram.com/reel/DhFmneAhoS8/ youtube=https://youtu.be/-txkSrasO60
