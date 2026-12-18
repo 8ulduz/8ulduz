@@ -1,21 +1,17 @@
+v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
+v2 skip: tg-bakutvxeber/138475 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133932799312974288 — təhlükəsizlik rəddi yapışıqdır (qan: UFC döyüşçüsü Kinq Qrin il ərzində göstərdiyi performansla mükafata namizəd olub.)
 v2 skip: 2133931789689258474 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 15 digər 1 təsdiq 12 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 10 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 701 ms — gələn 93, blok 13, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/67, fasilə 3, müddət 11149 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11328 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12328 ms, yeni video yoxdur
+v2 secim: 544 ms — gələn 92, blok 13, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama kohne cəhd 5
 v2 fetch: sahib növbəsi 72
-v2 fetch: IG sıra ok/772/8/8/0,ok/1133/8/7/3,ok/742/8/5/0,ok/802/8/6/5,ok/1374/8/4/0,ok/1314/8/7/1,ok/1344/8/4/4,ok/1284/8/4/4,ok/1103/8/5/0,ok/1073/8/8/8,ok/1013/8/1/1,ok/983/8/2/1,ok/1163/8/7/1,ok/1194/8/8/8,ok/953/8/6/6,ok/832/8/8/7 X sıra 500/10,500/0,500/2,404/0,404/1,404/9,500/0,500/3,500/7,404/1,500/10,500/2,500/4
-v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 16, keş 16 (limit), ig ünvansız 11, x 56 (isti 13), 4 dəq 0, rss 635, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 93 namizəd (sahib 13, x 56, tg 41, ig 16, rss 635)
+v2 fetch: IG sıra ok/932/8/8/0,ok/1294/8/7/3,ok/902/8/5/0,ok/962/8/6/5,ok/1534/8/4/0,ok/1474/8/7/1,ok/1504/8/4/4,ok/1444/8/4/4,ok/1264/8/5/0,ok/1234/8/8/8,ok/1174/8/1/1,ok/1144/8/2/1,ok/1324/8/7/1,ok/1354/8/8/8,ok/1113/8/6/6,ok/992/8/8/7 X sıra 500/10,500/0,500/2,404/0,404/1,404/9,500/0,500/3,500/7,404/1,500/10,500/2,500/4
+v2 fetch: tg 71/71 kanal, video 42, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 11, x 55 (isti 13), 4 dəq 1, rss 639, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 92 namizəd (sahib 13, x 55, tg 42, ig 15, rss 639)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -25,16 +21,20 @@ v2 skip: tg-flash1news/116037 — eyni video
 v2 skip: 2133962792826765576 — təhlükəsizlik rəddi yapışıqdır (qan: Navanın miqrasiya əməliyyatı zamanı İCE əməkdaşına təpik vurması)
 v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
+v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133940362825634205 — mövzu seçimi bağlıdır
 v2 skip: 2133940361026482414 — mövzu seçimi bağlıdır
 v2 skip: 2133940361642815500 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133939895970447621 — mövzu seçimi bağlıdır
 v2 skip: 2133938116549620221 — mövzu seçimi bağlıdır
-v2 skip: tg-bakutvxeber/138475 — köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakutvxeber/138475 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133932799312974288 — təhlükəsizlik rəddi yapışıqdır (qan: UFC döyüşçüsü Kinq Qrin il ərzində göstərdiyi performansla mükafata namizəd olub.)
 v2 skip: 2133931789689258474 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 15 digər 1 təsdiq 12 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 10 şəxsi 4, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 0
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 569 ms — gələn 92, blok 13, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 9
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 1, emalda 0
