@@ -814,7 +814,13 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     const a = sahibAday(it, now);
     if (!a) { log("v2 sahib: tapşırıqda video ünvanı yoxdur"); return; }
     if (budaq) a._budaq = true;
-    if (imzali) a._sahibImzali = true;
+    if (imzali) {
+      a._sahibImzali = true;
+      if (it.basliqEnc) {
+        try { a._tgBasliq = require("../sahib-bot.cjs").basliqAc(it,env); }
+        catch { log("v2 sahib: başlıq açıla bilmədi"); return; }
+      }
+    }
     if (berpa) {
       const r = budaq ? {id:Y.acar(it,env),berpa:Y.yoxla(it,env)}
         : Y.operator(a,env,true,now);

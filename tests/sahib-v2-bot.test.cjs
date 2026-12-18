@@ -430,3 +430,28 @@ test("eyni anda gələn üç imzalı video yazılmasa eyni dəqiqədə bərpa ol
   assert.throws(()=>SB.novbeYaz(b.nv,{...one,imza:"zədə"},now),/imzası/);
   assert.equal(SB.novbeTemiz({items:[{...one,imza:"zədə"}]}).items[0].imza,"");
 });
+
+test("Tək linkin başlığı mənbədən ayrıdır və yalnız həmin imzalı tapşırıqdan açılır",async t=>{
+  const id="2131353501213282766", title="Bu necə baş verdi?";
+  const old=item(id,"thshaber",{src:"Original source",gelib:"2026-12-11T10:00:00Z",u:"https://video.twimg.com/"+id+".mp4"});
+  const b=setup(t,{items:[],arxiv:[old]});
+  const url="https://x.com/thshaber/status/"+id;
+  await b.send({text:title+"\n"+url});
+  const it=b.nv.oxu().data.items[0];
+  assert.equal(it.src,old.src);
+  assert.ok(!JSON.stringify(it).includes(title));
+  assert.equal(SB.basliqAc(SB.imzaliElement(it,env),env),title);
+  assert.equal(SB.imzaliElement({...it,basliqEnc:it.basliqEnc+"a"},env),null);
+  assert.throws(()=>SB.basliqAc({...it,id:"1234567890"},env));
+});
+
+test("Telegram-da faylla yazılan başlıq qorunur, yönləndirilmiş mətn sahibin adı ilə getmir",async t=>{
+  for(const forward of [false,true]) {
+    const b=setup(t);
+    await b.send({video:privateFile,caption:"Təcili: Mənim başlığım!\nƏlavə qeyd",...(forward?{forward_origin:{type:"channel"}}:{})});
+    const it=b.nv.oxu().data.items[0];
+    const f=async u=>u.includes("getFile")?Response.json({ok:true,result:{...privateFile,file_path:"videos/sample.mp4"}}):new Response(Buffer.from("12345678"));
+    const r=await SB.telegramVideoAl(it,{env,fetch:f,file:b.file});
+    assert.equal(r.caption,forward?"":"Mənim başlığım!");
+  }
+});

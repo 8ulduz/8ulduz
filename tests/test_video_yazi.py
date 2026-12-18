@@ -46,6 +46,16 @@ class Dil(unittest.TestCase):
         self.assertEqual(model.transcribe.call_args.args[0], range(48000,96000))
         self.assertEqual(y["hisseler"], [{"b": 3.5, "s": 5, "m": "Hello"}])
 
+    def test_son_xarici_hisse_bos_olanda_ayrica_bildirilir(self):
+        model = Mock()
+        model.detect_language.side_effect = [("en", .96, []), ("tr", .97, []), ("en", .95, [])]
+        model.transcribe.side_effect = [([SimpleNamespace(start=0, end=2, text="Hello", no_speech_prob=.1,
+                                                         avg_logprob=-.4, compression_ratio=1.1)], None), ([], None)]
+        with patch.object(Y, "nitq_aralari", return_value=[{"start": i, "end": i + 48000} for i in range(0,144000,48000)]):
+            y, _, _ = Y.nitqi_yaz(range(144000), model)
+        self.assertEqual(y["bos_xarici"], 1)
+        self.assertEqual(model.transcribe.call_count, 2)
+
     def test_kino_sessizlik_ve_bolunmus_dil_ehtimali(self):
         for cavab, yalniz, ara in [(("en", .94, []), True, True), (("fa", .3, [("az",.22),("tr",.18)]), False, True),
                                     (None, False, False)]:

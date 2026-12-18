@@ -37,7 +37,7 @@ test("diktor yalnız xəbərdə: non-news X clip with foreign speech gets timed 
   const dir = hazir();
   try {
     const x = { ...fixture, id: "dxal".padEnd(16, "0"), kind: "x", tur: "x", movzu: "maraqli", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
-      ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, tercume: { dil: "en", ehate: 0.97, seqmentler: SEG } };
+      ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, tercume: { dil: "en", ehate: 1, seqmentler: SEG } };
     const logs = [], ses = [];
     await assert.rejects(V.render(x, path.join(dir, "video.mp4"), opt(dir, logs, { dublajSes: s => { ses.push(s); return null; } })), e => e.qapi !== true);
     assert.equal(ses.length, 0, "diktorlu tərcümə çağırılmır");

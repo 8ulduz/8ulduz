@@ -120,6 +120,12 @@ def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=Fa
                 soz.extend((vaxt(w.start), vaxt(w.end), w.word.strip()) for w in sg.words or [] if vaxt(w.start) < vaxt(w.end))
     if xarici:
         his = temiz(xam)
+        # Yalnız xarici nitq kimi tanınan aralıqlar. Sükut və az/tr
+        # hissələri iki altyazı arasında boşluq yarada bilər.
+        olcu["bos_xarici"] = sum(
+            1 for b, s, *_ in xarici
+            if s - b >= 16000 and not any(h["b"] < s / 16000 and h["s"] > b / 16000 for h in his)
+        )
         olcu.update(yalniz_dil=False, nitq_s=round(sum(h["s"] - h["b"] for h in his), 1),
                     soz=sum(len(h["m"].split()) for h in his), metn=" ".join(h["m"] for h in his),
                     hisseler=his, atilan=len(xam) - len(his))

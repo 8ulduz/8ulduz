@@ -56,7 +56,7 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
 const YAZI_KES = { say: 400, saat: 48 };
 const yaziKes = new Map();
 function yaziAcar(file, env) {
-  try { return `v2|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
+  try { return `v3|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
 }
 function kesOxu(fayl) { try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return j && typeof j === "object" ? j : {}; } catch { return {}; } }
 function kesTap(fayl, acar) {
@@ -86,7 +86,7 @@ function yazBir(file, { env, log, run }) {
   if (!j || j.xeta) { log(`video: danışığın yazısı alınmadı — ${String(j?.xeta || r.stderr || r.error?.message || "cavab yoxdur").trim().slice(-160)}`); return null; }
   log(`video: danışığın yazısı — ${j.audio ? `dil ${j.dil || "?"} ${j.dil_p ?? ""}, nitq ${j.nitq_s ?? 0} s, ${j.soz ?? 0} söz${j.atilan ? `, ${j.atilan} hissə atıldı` : ""}` : "səs yoxdur"} (${Math.round((Date.now() - t0) / 100) / 10} s)`);
   j = yazisiz(j);
-  if (acar) kesYaz(kesF, acar, j);
+  if (acar && !j.bos_xarici) kesYaz(kesF, acar, j);
   return j;
 }
 const metn = y => String(y?.metn || "").replace(/\s+/g, " ").trim().slice(0, YAZI_MAX);
@@ -102,7 +102,7 @@ const danisiq = y => Boolean(y?.audio) && (y.soz || 0) >= DANISIQ.soz && (y.nitq
 // danışığın ən azı TERCUME.ehate-sini (90%) əhatə etməlidir — yoxsa video getmir. Montaj (video-xeber.cjs) xeber.json «tercume»-ni
 // danışığın vaxtına bağlı altyazı kimi göstərir. Söndürmək: TERCUME_TAM=0.
 const TERCUME = { pencere_s: 180,   // video-xeber.cjs MAX_S (ümumi hədd 90 s, 2026-12-06)
-  ehate: 0.9, max: 40, soz: 3,
+  ehate: 0.9, soz: 3,
   // dil_p: dilin əminliyinin aşağı həddi. 0,5 idi: qısa nitqdə (2,9 s, 6 söz) «small» modeli dili az əmin tapır (@Ronieutd 2128497642644885828:
   // «small» en 0,432, sonra səs qrupunun ikinci rəyi — large-v3-turbo — en 0,865). Seçimdə tərcümə hazırlanmırdı, montajın qrup 2 qapısı isə
   // tərcümə tələb edib «tam tərcümə yoxdur» ilə videonu 3 dəfə rədd etdi. Dilin əminliyi aşağıdırsa da (≥ 0,3) və dil az deyilsə, tərcümə
@@ -130,7 +130,7 @@ const xariciDanisiq = (y, D, env = process.env) => env.TERCUME_TAM !== "0" && Bo
 function seqmentler(y, pencere = TERCUME.pencere_s) {
   // Hərfsiz hissə («...», «♪»): danışıq deyil — altyazıda «...» kimi 8 saniyə qalırdı (koordinator, 2026-12-02, Ms. Rachel #11).
   return (Array.isArray(y?.hisseler) ? y.hisseler : []).map(h => ({ b: Number(h?.b), s: Math.min(Number(h?.s), pencere), m: String(h?.m || "").replace(/\s+/g, " ").trim() }))
-    .filter(h => /\p{L}/u.test(h.m) && Number.isFinite(h.b) && Number.isFinite(h.s) && h.b < pencere && h.s > h.b).slice(0, TERCUME.max);
+    .filter(h => /\p{L}/u.test(h.m) && Number.isFinite(h.b) && Number.isFinite(h.s) && h.b < pencere && h.s > h.b);
 }
 // Göstərişin parçası: qayda + nömrələnmiş hissələr. dil: lentin dili («Azərbaycan dilinə»).
 // Koordinator, 2026-12-02 (Ms. Rachel, iş 46897832219: «Zoranı xoşlayıb», «ona zəng etməzdin» — «call him names», «bir-birlərini adla

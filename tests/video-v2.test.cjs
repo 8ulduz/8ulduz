@@ -165,10 +165,10 @@ function boruOrtaq(dir, ust = {}) {
     eman: ust.eman || { istisnaVar: () => false, blokSebebi: () => "" },
     tekrar: { silinibOxu: () => [], silinibTekrar: () => "" },
     endir: async (_u, dest) => { fs.copyFileSync(mp4, dest); return { ok: true, bayt: 1000 }; },
-    probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
+    probe: () => ({ duration: ust.duration || 4, audio: true, width: 320, height: 240 }),
     kadrlar: () => [mp4],
     sonYoxla: ust.sonYoxla || (async () => ""),
-    render: ({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
+    render: ust.render || (({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; }),
     hash: () => ust.hash || "hash-1",
     yaz: ust.yaz || (() => ({ audio: true, dil: "az", dil_p: 0.9, soz: 2, metn: "", hisseler: [] })),
     sorgu: async prompt => {
@@ -1007,4 +1007,71 @@ test("İdmanda kateqoriya, kadr hökmü və xarici mənbənin başlığı tanın
     {title:"UEFA cup"},{title:"Футболисты на поле"}]) assert.ok(idmanVideo(a));
   for(const title of ["Körpü istismara verildi","Stadionda konsert","Sənədə qol çəkdilər","Passport control"])
     assert.equal(idmanVideo({title}),false);
+});
+
+test("İmzalı Telegram başlığı ilə 130 saniyəlik nitqin son sətri də montaja çatır",async()=>{
+  const title="O, suyun üstündə necə sürdü?", say=[], rows=Array.from({length:26},(_,i)=>({b:i*5,s:i*5+4.75,m:"Speech number "+i}));
+  let saniye, video, ass, meta;
+  const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1",YAZI_SANIYE:"60"},duration:130,
+    namized:[xeber({sahib:true,sahibBot:1,nov:"sahib",_sahibImzali:true,_tgBasliq:title})],
+    yaz:(_,{env})=>{saniye=env.YAZI_SANIYE;return {audio:true,dil:"en",soz:78,hisseler:rows};},
+    yoxla:m=>{
+      say.push(m.hisseler.length);
+      return {uygun:true,altyazi:m.hisseler.map(h=>({...h,m:"Danışıq "+h.b/5}))};
+    },
+    render:o=>{video=o.title;ass=fs.readFileSync(o.subs,"utf8");fs.writeFileSync(o.out,"test");return {ok:true};},
+    paylas:async(file,x)=>{meta=require("../.github/scripts/v2/paylas.cjs").metaOf(x);return [{net:"facebook"}];}});
+  await a.hesabat;
+  assert.equal(saniye,"130",a.log.join("\n"));
+  assert.deepEqual(say,[12,12,2]);
+  assert.equal(video,title);
+  assert.equal(meta?.title,title,a.log.join("\n"));
+  assert.equal(Q.yazi(meta),title);
+  assert.match(ass,/0:02:09\.75,Default.*Danışıq 25/);
+});
+
+test("Yarımçıq tərcümə tamamlanır, son sətir bərpa edilməsə montaj paylaşılmır",async()=>{
+  for (const tamam of [true,false]) {
+    const his=[{b:0,s:1,m:"It started"},{b:2,s:3.89,m:"It ended"}], say=[];
+    const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},
+      yaz:()=>({audio:true,dil:"en",soz:4,hisseler:his}),
+      yoxla:m=>{
+        if (!m.duzelt) return {uygun:true,altyazi:[{b:0,s:1,m:"Başladı."}]};
+        say.push(...m.hisseler);
+        return {uygun:true,altyazi:tamam?[{b:2,s:3.89,m:"Bitdi."}]:[]};
+      }});
+    await a.hesabat;
+    assert.deepEqual(say,[his[1]]);
+    assert.equal(a.posts.length,tamam?1:0,a.log.join("\n"));
+  }
+});
+
+test("Uzun nitqdə 40-cı hissədən sonra da sözlər və orijinal vaxt qorunur",async()=>{
+  const A=require("../.github/scripts/v2/altyazi.cjs"), V=require("../.github/scripts/video-yazi.cjs");
+  const his=Array.from({length:45},(_,i)=>({b:i*3,s:i*3+2,m:"Speech number "+i}));
+  assert.equal(V.seqmentler({hisseler:his}).length,45);
+  his[44].m="How are you today? ".repeat(20).trim();
+  const out=A.hisseler({hisseler:his});
+  assert.equal(out.slice(44).map(h=>h.m).join(" "),his[44].m);
+  assert.equal(out.at(-1).s,134);
+  assert.equal(A.metn({hisseler:his}).endsWith("today?"),true);
+  assert.equal(Y.basliqOxu({uygun:true,altyazi:his}).altyazi.at(-1).m,his[44].m);
+  const bad=await A.tamamla(his.slice(0,1),[],async()=>[{b:0,s:1,m:"Nəsə..."}]);
+  assert.deepEqual(bad,[]);
+  const title="Bakı şəhərində yeni açılan parkda uşaqlar üçün təşkil edilən ilk tədbirdə ailələr birlikdə iştirak ediblər";
+  const head=require("../.github/scripts/video-xeber.cjs").sabitBasliq(title,true);
+  assert.equal(head.lines.join(" "),title);
+});
+
+test("Xarici nitq aralığı boşdursa yenidən dinlənir, yarımçıq yazı montaja keçmir",async()=>{
+  for (const duzeldi of [true,false]) {
+    let n=0;
+    const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},
+      yaz:()=>({audio:true,dil:"en",soz:4,bos_xarici:++n===2 && duzeldi?0:1,
+        hisseler:[{b:0,s:1,m:"We started"},{b:2,s:3,m:"We finished"}]}),
+      yoxla:()=>({uygun:true,altyazi:[{b:0,s:1,m:"Başladıq."},{b:2,s:3,m:"Bitirdik."}]})});
+    await a.hesabat;
+    assert.equal(n,2);
+    assert.equal(a.posts.length,duzeldi?1:0,a.log.join("\n"));
+  }
 });
