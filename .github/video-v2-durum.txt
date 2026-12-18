@@ -1,21 +1,25 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-17868405453696639 — eyni video
-v2 skip: tg-globalinfo_az/52274 — eyni video
 v2 skip: 2133871762626506763 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:19:43 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:19:12 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:19:43 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:20:09 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2133871762626506763 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1635 ms — gələn 61, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhFmneAhoS8/
+v2 secim: 910 ms — gələn 62, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 33 s
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10454 ms, yeni video yoxdur
+v2 kino: fayl ünvanı alınmadı
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17357 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/3/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 17358 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/419/8/8/0,ok/179/8/6/4,ok/479/8/3/0,ok/779/8/2/2,ok/569/8/3/0,ok/239/8/6/1,ok/119/8/5/3,ok/359/8/4/4,ok/29/8/4/0,ok/209/8/4/2,ok/59/8/0/0,ok/539/8/3/3,ok/89/8/3/3,ok/299/8/8/8,ok/629/8/7/6,ok/929/8/8/7 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 21, keş 15, ig ünvansız 9, x 21 (isti 13), 4 dəq 1, rss 900, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 61 namizəd (sahib 10, x 21, tg 42, ig 21, rss 900)
+v2 fetch: IG sıra ok/458/8/8/0,ok/218/8/6/4,ok/518/8/3/0,ok/818/8/2/2,ok/608/8/3/0,ok/278/8/6/1,ok/38/8/5/3,ok/398/8/4/4,ok/68/8/4/0,ok/248/8/4/2,ok/98/8/0/0,ok/578/8/3/3,ok/128/8/3/3,ok/338/8/8/8,ok/668/8/7/6,ok/968/8/8/7 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 0/16 hesab, video 21, keş 16, ig ünvansız 9, x 21 (isti 13), 4 dəq 2, rss 902, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 62 namizəd (sahib 10, x 21, tg 42, ig 21, rss 902)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -32,9 +36,5 @@ v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 15:19:43 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:20:09 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 19 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2133871762626506763 38dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 675 ms — gələn 61, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/421/8/8/0,kes/181/8/4/4,kes/481/8/2/0,kes/781/8/2/2,kes/571/8/2/0,kes/241/8/6/1,ok/0/8/4/3,kes/361/8/4/4,kes/30/8/1/0,kes/211/8/2/2,kes/60/8/0/0,kes/541/8/3/3,kes/90/8/3/3,kes/301/8/8/8,kes/631/8/6/6,kes/931/8/8/7, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30123 ms, cavab 70/71, müddət 11649 ms, yeni video var, əskik gununsesii
-v2 post: ig-17868405453696639 — "Sabah"dan ayrılır? - Özü aydınlıq gətirdi — facebook, instagram, youtube
-v2 merhele: ig-17868405453696639 — aşkar 81 s, endirmə 1 s, tərcümə 21 s, montaj 31 s, yükləmə 62 s, cəmi 200 s
-v2 gecikme: ig-17868405453696639 — "Sabah"dan ayrılır? - Özü aydınlıq gətirdi — aşkar 81 s, endirmə 1 s, tərcümə 21 s, montaj 31 s, yükləmə 62 s, cəmi 200 s, təzə deyil facebook=https://www.facebook.com/reel/1180999944342512 instagram=https://www.instagram.com/reel/DhFmneAhoS8/ youtube=https://youtu.be/-txkSrasO60
+v2 secim: 546 ms — gələn 62, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-vesti_az/102149 — Uçan güclərdən fironlara qədər — mesaj 3043
