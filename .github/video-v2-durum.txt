@@ -1,20 +1,12 @@
-v2 skip: tg-bakivaxti_media/62309 — mövzu seçimi bağlıdır
-v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-xeberleroxu/181521 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1148 ms — gələn 99, blok 18, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 54, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/452/8/8/0,kes/512/8/3/3,kes/121/8/5/0,kes/603/8/4/4,kes/91/8/2/1,kes/30/8/7/1,kes/182/8/3/2,kes/362/8/3/3,ok/0/8/1/1,kes/543/8/6/6,kes/482/8/1/1,kes/422/8/2/2,kes/212/8/4/1,kes/332/8/8/8,kes/152/8/5/5,kes/272/8/8/7, sorğu 1, saat 99/100
-v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/459/8/8/0,ok/519/8/7/3,ok/127/8/5/0,ok/610/8/5/4,ok/97/8/4/1,ok/37/8/7/1,ok/188/8/4/2,ok/369/8/3/3,ok/7/8/4/1,ok/550/8/6/6,ok/489/8/1/1,ok/429/8/2/2,ok/218/8/7/1,ok/339/8/8/8,ok/158/8/6/5,ok/278/8/8/7 X sıra 500/2,500/2,500/6,200/2,500/3,500/13,500/7,200/0,500/5,200/0,200/16,500/1,500/0
-v2 fetch: tg 71/71 kanal, video 35, ig 1/16 hesab, video 11, keş 15, ig ünvansız 9, x 63 (isti 13), 4 dəq 1, rss 407, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 99 namizəd (sahib 14, x 63, tg 35, ig 11, rss 407)
+v2 fetch: tg 71/71 kanal, video 35, ig 0/16 hesab, video 12, keş 16, ig ünvansız 9, x 62 (isti 13), 4 dəq 1, rss 405, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 99 namizəd (sahib 14, x 62, tg 35, ig 12, rss 405)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-xeberleroxu/181521 — eyni video
 v2 skip: tg-bakuplus/72632 — eyni video
 v2 skip: 2134015845512974543 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181518 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -32,9 +24,17 @@ v2 skip: 2133993748660895826 — mövzu seçimi bağlıdır
 v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
 v2 skip: 2133990840666083611 — mövzu seçimi bağlıdır
 v2 skip: tg-bakivaxti_media/62309 — mövzu seçimi bağlıdır
-v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-xeberleroxu/181521 2dəq keçdi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər növbə 01:33:59 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 01:33:27 gün AZ 3 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-xeberleroxu/181521 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2231 ms — gələn 99, blok 18, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 54, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 secim: 1171 ms — gələn 99, blok 17, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhGs6NmhteK/
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10059 ms, yeni video var
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11286 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11286 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tg-xeberleroxu/181521 — Tovuz rayonunda minik avtomobili körpüdən çaya aşıb. — facebook, instagram, youtube
+v2 merhele: tg-xeberleroxu/181521 — aşkar 71 s (ilk oxunuş 69 s, növbə 2 s), endirmə 1 s, tərcümə 14 s, montaj 90 s, yükləmə 45 s, cəmi 225 s
+v2 gecikme: tg-xeberleroxu/181521 — Tovuz rayonunda minik avtomobili körpüdən çaya aşıb. — aşkar 71 s (ilk oxunuş 69 s, növbə 2 s), endirmə 1 s, tərcümə 14 s, montaj 90 s, yükləmə 45 s, cəmi 225 s, təzə facebook=https://www.facebook.com/reel/2534517040405559 instagram=https://www.instagram.com/reel/DhGs6NmhteK/ youtube=https://youtu.be/XUyH-r_5DDo
