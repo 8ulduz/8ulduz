@@ -1,7 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 473 ms — gələn 50, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
-v2 merhele: instagram hazırlıq 46 s, növbə 0 s, qalıb 107 s
-v2 post: instagram — son 24 saatda API ilə 67/100
 v2 fetch: sahib növbəsi 67
 v2 fetch: IG sıra xeta/3752/8/8/0,ok/208/8/3/3,xeta/479/8/5/1,ok/238/8/5/4,ok/509/8/0/0,ok/779/8/7/1,ok/899/8/5/3,ok/299/8/4/3,ok/869/8/3/0,xeta/1260/8/5/3,ok/148/8/0/0,ok/28/8/4/3,xeta/959/8/7/2,ok/719/8/8/8,ok/599/8/7/7,ok/118/8/8/7 X sıra 500/13,500/0,500/0,500/0,200/0,500/0,500/0,500/0,200/0,500/0,200/3,200/0,500/0
 v2 fetch: tg 71/71 kanal, video 39, ig 1/16 hesab, video 7, keş 15, ig ünvansız 2, x 14 (isti 13), 4 dəq 3, rss 496, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
@@ -38,3 +34,7 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 443 ms — gələn 50, blok 3, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: IG sıra xeta/3755/8/8/0,kes/211/8/3/3,xeta/482/8/4/1,kes/241/8/4/4,kes/512/8/0/0,kes/782/8/7/1,ok/1/8/4/3,kes/301/8/3/3,kes/872/8/0/0,xeta/1263/8/3/3,kes/151/8/0/0,kes/31/8/3/3,xeta/962/8/4/2,kes/722/8/8/8,kes/602/8/7/7,kes/121/8/8/7, sorğu 1, saat 68/100
 v2 post: instagram — https://www.instagram.com/reel/DhFD-2syCVx/
+v2 fetch: TG axtarışı 29999 ms, cavab 71/71, müddət 10283 ms, yeni video yoxdur
+v2 post: tg-kulis_az/17814 — İfa: Kamran Ağabalayev — facebook, instagram, youtube
+v2 merhele: tg-kulis_az/17814 — aşkar 21 s (ilk oxunuş 17 s, növbə 4 s), endirmə 1 s, tərcümə 16 s, montaj 44 s, yükləmə 59 s, cəmi 146 s
+v2 gecikme: tg-kulis_az/17814 — İfa: Kamran Ağabalayev — aşkar 21 s (ilk oxunuş 17 s, növbə 4 s), endirmə 1 s, tərcümə 16 s, montaj 44 s, yükləmə 59 s, cəmi 146 s, təzə facebook=https://www.facebook.com/reel/1179888704495650 instagram=https://www.instagram.com/reel/DhFD-2syCVx/ youtube=https://youtu.be/diA6Joo_X6o
