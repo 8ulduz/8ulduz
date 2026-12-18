@@ -1,24 +1,27 @@
+v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116037 — eyni video
 v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
 v2 skip: 2133962845570076952 — mövzu seçimi bağlıdır
 v2 skip: 2133961207036166330 — təhlükəsizlik rəddi yapışıqdır (ai: Oyunçu GTA video oyununda forklift ilə idman meydançasında tryuk göstərir.)
 v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
-v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 281 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 283 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 7, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 4
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 7, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 7, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2132460611149971751
-v2 secim: 2025 ms — gələn 124, blok 13, köhnə 1, təkrar 5, sahib 1, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1630 ms — gələn 131, blok 15, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 87, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 75
-v2 fetch: IG sıra ok/599/8/8/0,ok/476/8/6/2,ok/386/8/6/0,ok/356/8/5/4,ok/326/8/4/0,ok/296/8/7/1,ok/538/8/4/2,ok/26/8/4/4,ok/236/8/4/0,ok/206/8/8/8,ok/176/8/1/1,ok/146/8/3/2,ok/116/8/7/1,ok/56/8/8/8,ok/506/8/6/6,ok/659/8/8/7 X sıra 500/0,404/2,404/5,500/2,404/0,404/15,404/3,500/0,500/9,500/1,500/8,404/2,404/0
-v2 fetch: tg 71/71 kanal, video 45, ig 1/16 hesab, video 22, keş 15, ig ünvansız 13, x 77 (isti 13), 4 dəq 1, rss 504, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 124 namizəd (sahib 14, x 77, tg 45, ig 22, rss 504)
+v2 fetch: IG sıra ok/28/8/8/0,ok/568/8/6/2,ok/478/8/6/0,ok/448/8/5/4,ok/418/8/4/0,ok/388/8/7/1,ok/630/8/4/2,ok/118/8/4/4,ok/328/8/4/0,ok/298/8/8/8,ok/268/8/1/1,ok/238/8/3/2,ok/58/8/7/1,ok/148/8/8/8,ok/598/8/6/6,ok/88/8/8/7 X sıra 500/0,404/2,404/5,500/2,404/0,404/15,404/3,500/0,500/9,500/1,500/8,404/2,404/0
+v2 fetch: tg 71/71 kanal, video 45, ig 1/16 hesab, video 22, keş 15, ig ünvansız 14, x 84 (isti 13), 4 dəq 1, rss 507, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 131 namizəd (sahib 14, x 84, tg 45, ig 22, rss 507)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133993200667054527 — mövzu seçimi bağlıdır
+v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181511 — mövzu seçimi bağlıdır
 v2 skip: 2133977650108432449 — mövzu seçimi bağlıdır
 v2 skip: 2133976804478120249 — mövzu seçimi bağlıdır
@@ -31,10 +34,7 @@ v2 skip: 2133962845570076952 — mövzu seçimi bağlıdır
 v2 skip: 2133961207036166330 — təhlükəsizlik rəddi yapışıqdır (ai: Oyunçu GTA video oyununda forklift ilə idman meydançasında tryuk göstərir.)
 v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
-v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 282 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 283 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 7, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 4
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 7, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 7, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2132460611149971751
-v2 secim: 1720 ms — gələn 124, blok 13, köhnə 1, təkrar 5, sahib 1, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 4, emalda 0
