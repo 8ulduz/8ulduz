@@ -1,4 +1,3 @@
-v2 sahib: 1 növbədə, təzə 1: 2133810674631684520
 v2 secim: 1350 ms — gələn 74, blok 2, köhnə 0, təkrar 6, sahib 1, təcili 1, az 0, dünya 52, geniş 0, 4dəq-az 1, kvota-az 0
 v2 sec: nəzarətçi paylaşımı dayandırıb (fasilə, 8 dəqiqə): youtube: 60 dəqiqədə 6 video (hədd 5)
 v2 fetch: sahib növbəsi 68
@@ -38,3 +37,4 @@ v2 skip: tg-unikal_az/102527 — eyni hadisə 220 dəq əvvəl
 v2 skip: ig-17971066073982303 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-fanat_az/32226 2dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2133810674631684520
