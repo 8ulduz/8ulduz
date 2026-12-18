@@ -1,4 +1,3 @@
-v2 fetch: IG sıra ok/166/8/8/0,ok/437/8/6/2,ok/136/8/5/0,ok/76/8/6/4,ok/46/8/4/0,ok/617/8/7/1,ok/16/8/4/4,ok/587/8/4/4,ok/407/8/5/0,ok/377/8/8/8,ok/347/8/1/1,ok/317/8/1/1,ok/497/8/8/3,ok/256/8/8/8,ok/226/8/6/6,ok/196/8/8/7 X sıra 500/10,500/0,500/2,404/0,404/1,404/6,500/1,404/0,500/4,500/1,500/10,500/2,500/4
 v2 fetch: tg 71/71 kanal, video 37, ig 1/16 hesab, video 20, keş 15, ig ünvansız 16, x 42 (isti 13), 4 dəq 0, rss 699, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
 v2 fetch: 76 namizəd (sahib 13, x 42, tg 37, ig 20, rss 699)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 483 ms — gələn 75, blok 8, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2026-12-19
+v2 tesdiq: ig-17955571185054281 — təsdiq müddəti bitdi
