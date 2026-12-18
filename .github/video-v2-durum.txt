@@ -1,7 +1,3 @@
-v2 skip: tg-oxuaze/203887 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1465 ms — gələn 101, blok 18, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: 2134023646649663721 — təsdiq müddəti bitdi
 v2 post: instagram — https://www.instagram.com/reel/DhGsK38hz2b/
@@ -38,3 +34,7 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1197 ms — gələn 101, blok 18, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: 2133992440855949612 — Restoranda manqalın üstünə qoyulmuş qaz balonu təhlükə yaradır. — mesaj 3165
+v2 sahib: 2133217837170724930 natamam, nəticə çatdı
+v2 post: 2133217837170724930 — Yox, bu inanılmazdır!! Qol xəttində qapıçının superinsani xilaskarlığı. — facebook, instagram, youtube, telegram
+v2 merhele: 2133217837170724930 — aşkar 194452 s, endirmə 0 s, tərcümə 3 s, montaj 115 s, yükləmə 75 s, cəmi 194649 s
+v2 gecikme: 2133217837170724930 — Yox, bu inanılmazdır!! Qol xəttində qapıçının superinsani xilaskarlığı. — aşkar 194452 s, endirmə 0 s, tərcümə 3 s, montaj 115 s, yükləmə 75 s, cəmi 194649 s, təzə deyil facebook=https://www.facebook.com/reel/1871542937215742 instagram=https://www.instagram.com/reel/DhGsK38hz2b/ youtube=https://youtu.be/vta8mjawdvA telegram=https://t.me/sekkizulduz_az/1703
