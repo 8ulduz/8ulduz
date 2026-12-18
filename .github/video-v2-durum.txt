@@ -1,15 +1,9 @@
-v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
-v2 skip: 2133988325946196164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133987915688730837 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-xeberleroxu/181511 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 00:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 00:45:31 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1612 ms — gələn 110, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1178 ms — gələn 111, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 1, az 0, dünya 63, geniş 0, 4dəq-az 1, kvota-az 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 64 s
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/462/8/8/0,ok/523/8/7/2,ok/161/8/5/0,ok/130/8/5/4,ok/100/8/4/0,ok/70/8/7/1,ok/251/8/4/2,ok/372/8/3/3,ok/39/8/3/1,ok/613/8/6/6,ok/492/8/1/1,ok/432/8/2/2,ok/281/8/7/1,ok/342/8/8/8,ok/191/8/6/5,ok/312/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/2,500/13,404/6,500/0,500/5,500/1,500/14,500/1,500/0
-v2 fetch: tg 71/71 kanal, video 36, ig 0/16 hesab, video 14, keş 16, ig ünvansız 9, x 69 (isti 13), 4 dəq 0, rss 466, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 110 namizəd (sahib 14, x 69, tg 36, ig 14, rss 466)
+v2 fetch: IG sıra ok/499/8/8/0,ok/561/8/7/2,ok/198/8/5/0,ok/168/8/5/4,ok/138/8/4/0,ok/108/8/7/1,ok/288/8/4/2,ok/409/8/3/3,ok/76/8/3/1,ok/16/8/6/6,ok/530/8/1/1,ok/469/8/2/2,ok/318/8/7/1,ok/379/8/8/8,ok/228/8/6/5,ok/349/8/8/7 X sıra 500/2,404/3,500/6,500/2,500/2,500/13,404/6,500/0,500/5,500/1,500/14,500/1,500/0
+v2 fetch: tg 71/71 kanal, video 37, ig 1/16 hesab, video 14, keş 15, ig ünvansız 9, x 69 (isti 13), 4 dəq 1, rss 465, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 111 namizəd (sahib 14, x 69, tg 37, ig 14, rss 465)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +27,14 @@ v2 skip: 2133990031614198006 — mövzu seçimi bağlıdır
 v2 skip: 2133988325946196164 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133987915688730837 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-xeberleroxu/181511 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 00:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 00:45:31 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 00:45:24 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 00:45:31 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-mediaaznews/218473 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1312 ms — gələn 110, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-minval_az/174475 — Hizbullah tərəfdarları hökumətin qərarlarına etiraz olaraq Beyrut küçələrinə çıxdılar — mesaj 3163
+v2 secim: 1168 ms — gələn 111, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 1, az 0, dünya 63, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10434 ms, yeni video var
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11250 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 11250 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
