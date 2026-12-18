@@ -1123,11 +1123,27 @@ test("Reels sahəsi alınmasa tək-tək oxuyur, Meta yükündə dayanır", async
     if(url.includes("insights.metric"))return Response.json({error:{code:100}},{status:400});
     if(url.includes("/insights?"))return Response.json({data:[{name:"views",values:[{value:222}]}]});
     if(!url.includes("/media?"))return Response.json({instagram_business_account:{id:"1234567"}});
-    return Response.json({data:[{id:"200019",media_product_type:"REELS",caption:"Təbiət",timestamp:new Date(now-90000000).toISOString()}]});
+    return Response.json({data:[{id:"200019",media_product_type:"REELS",caption:"Bunu gördünüzmü?\nDağ mənzərəsi #Futbol",timestamp:new Date(now-90000000).toISOString()}]});
   };
   await IG.yenile(state,{env,fetch,now});
   assert.equal(call,4);
   assert.equal(state.igBaxis.umum,222);
+  assert.deepEqual(state.igBaxis.orta.tebiet,[1,222]);
   await IG.yenile({hu:{p:76,t:now/1000}},{env,fetch,now});
   assert.equal(call,4);
+});
+
+test("Instagram başlığı və mənbə izahındakı mövzular eyni kateqoriyaya düşür",()=>{
+  const V=require("../.github/scripts/v2/movzu.cjs");
+  for(const [q,title,text] of [
+    ["texnologiya","Dördayaqlı robot pilləkənə qalxdı","New technology"],
+    ["heyvan","Şahdağ Milli Parkında zubr görülüb","A wildlife encounter"],
+    ["aile","Qızına sürpriz etdi","Father surprises daughter"],
+    ["hadise","Küçəni su basdı","Flood near the city"],
+    ["basketbol","10 ötürmə və 5 ribaund","NBA highlights"],
+    ["futbol","Avropa Liqasında rabona fəndi","Champions League highlights"]
+  ]) {
+    assert.equal(V.istiqamet({title}),q);
+    assert.equal(V.istiqamet({text}),q);
+  }
 });
