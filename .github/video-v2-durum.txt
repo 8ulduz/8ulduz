@@ -1,40 +1,40 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 705 ms — gələn 76, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 71
-v2 fetch: IG sıra ok/1090/8/8/0,ok/910/8/2/0,ok/849/8/5/0,ok/1240/8/6/4,ok/819/8/3/0,ok/1030/8/7/1,ok/880/8/4/4,ok/1330/8/5/5,ok/1180/8/4/0,ok/789/8/8/8,ok/1421/8/0/0,ok/1390/8/3/2,ok/729/8/6/4,ok/1270/8/8/8,ok/1210/8/7/7,ok/970/8/8/7 X sıra 500/3,404/0,404/1,500/1,500/3,500/3,500/1,404/2,404/5,404/3,404/7,404/0,500/3
-v2 fetch: tg 71/71 kanal, video 28, ig 0/16 hesab, video 18, keş 16 (limit), ig ünvansız 15, x 41 (isti 13), 4 dəq 0, rss 905, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 76 namizəd (sahib 12, x 41, tg 28, ig 18, rss 905)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
 v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 600 ms — gələn 76, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10739 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11392 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11392 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 567 ms — gələn 76, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 71
-v2 fetch: IG sıra ok/1095/8/8/0,ok/915/8/2/0,ok/854/8/5/0,ok/1245/8/6/4,ok/824/8/3/0,ok/1035/8/7/1,ok/885/8/4/4,ok/1335/8/5/5,ok/1185/8/4/0,ok/794/8/8/8,ok/1426/8/0/0,ok/1395/8/3/2,ok/734/8/6/4,ok/1275/8/8/8,ok/1215/8/7/7,ok/975/8/8/7 X sıra 500/3,404/0,404/1,500/1,500/3,500/3,500/1,404/2,404/5,404/3,404/7,404/0,500/3
-v2 fetch: tg 71/71 kanal, video 28, ig 0/16 hesab, video 18, keş 16 (limit), ig ünvansız 15, x 41 (isti 13), 4 dəq 0, rss 905, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 76 namizəd (sahib 12, x 41, tg 28, ig 18, rss 905)
+v2 fetch: IG sıra ok/1138/8/8/0,ok/958/8/2/0,ok/898/8/5/0,ok/1289/8/6/4,ok/867/8/3/0,ok/1078/8/7/1,ok/928/8/4/4,ok/1379/8/5/5,ok/1229/8/4/0,ok/837/8/8/8,ok/1469/8/0/0,ok/1439/8/3/2,ok/777/8/6/4,ok/1319/8/8/8,ok/1259/8/7/7,ok/1018/8/8/7 X sıra 500/3,404/0,404/1,500/1,500/3,500/3,500/1,404/2,500/5,404/3,500/7,404/0,500/3
+v2 fetch: tg 71/71 kanal, video 28, ig 0/16 hesab, video 18, keş 16 (limit), ig ünvansız 15, x 41 (isti 13), 4 dəq 0, rss 904, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 76 namizəd (sahib 12, x 41, tg 28, ig 18, rss 904)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
 v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 592 ms — gələn 76, blok 3, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2133936195830681774 — Bir pişik, dünyanın ən yüksək səslə miyavlayan pişik rekordunu qıraraq Ginnesin Rekordlar Kitabına düşdü. 82.7 desibel. — mesaj 3097
+v2 secim: 588 ms — gələn 76, blok 4, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 71
+v2 fetch: IG sıra ok/1151/8/8/0,ok/971/8/2/0,ok/910/8/5/0,ok/1301/8/6/4,ok/880/8/3/0,ok/1091/8/7/1,ok/941/8/4/4,ok/1391/8/5/5,ok/1241/8/4/0,ok/850/8/8/8,ok/1481/8/0/0,ok/1451/8/3/2,ok/790/8/6/4,ok/1331/8/8/8,ok/1271/8/7/7,ok/1031/8/8/7 X sıra 500/3,404/0,404/1,500/1,500/3,500/3,500/1,404/2,500/5,404/3,500/7,404/0,500/3
+v2 fetch: tg 71/71 kanal, video 28, ig 0/16 hesab, video 18, keş 16 (limit), ig ünvansız 15, x 41 (isti 13), 4 dəq 0, rss 904, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 76 namizəd (sahib 12, x 41, tg 28, ig 18, rss 904)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-demokrataz/22467 — təhlükəsizlik rəddi yapışıqdır (ai: Şimal şəfəqləri atmosferdəki azotla qarşılıqlı təsirə girərək səmanı çəhrayı rəngə boyayıb.)
+v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
+v2 az: 0 namizəd
