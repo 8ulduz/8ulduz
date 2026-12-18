@@ -2,7 +2,7 @@
 // Mənbənin ID-si növbədə qalır. Yalnız xüsusi əmrə görə çatdırılma qeydi ayrıca açılır.
 const crypto = require("node:crypto");
 const hesablar = Object.freeze(["facebook","instagram","telegram","tiktok","youtube"]);
-const idRx = /^(?:\d{5,25}|tgfile-[a-f0-9]{32}|tg-[a-z][a-z0-9_]{3,31}-\d{1,10}|ig-[A-Za-z0-9_-]{5,40})$/;
+const idRx = /^(?:\d{5,25}|(?:web|tgfile)-[a-f0-9]{32}|tg-[a-z][a-z0-9_]{3,31}-\d{1,10}|ig-[A-Za-z0-9_-]{5,40})$/;
 function forma(item) {
   const b = item?.berpa;
   if (!b || b.v !== 1 || !Number.isSafeInteger(b.msg) || b.msg <= 0 ||

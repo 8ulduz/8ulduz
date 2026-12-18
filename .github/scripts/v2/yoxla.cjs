@@ -27,6 +27,7 @@ ${MENBE_QAYDASI}
 "coxMuhum" yalnız geniş ictimai əhəmiyyəti və ciddi nəticələri olan müstəsna xəbər hadisəsində true. Təkcə təzəlik, populyarlıq, mənbənin «təcili» yazması və ya tanınmış şəxs kifayət deyil.
 "yeniFakt" yalnız əvvəlki xəbərin başlığı ayrıca verilibsə və həmin hadisənin gedişini dəyişən yeni faktı həm mənbə, həm də yeni kadrlar təsdiq edirsə true. Başqa çəkiliş, şərh, eyni açıqlama və ya fərqli sözlər kifayət deyil. Şübhədə hər iki sahə false.
 "hava" yalnız Azərbaycan hava proqnozu və ya real yerli hava xəbəridirsə true.
+"sehneNovu" əsas mövzu basketbol, futbol və ya pişikdirsə müvafiq olaraq "basketbol", "futbol", "pisik", əks halda "diger" olmalıdır. Kadrdakı təsadüfi detalı mövzu hesab etmə.
 "idman" əsas mövzu idman, idmançı, məşq, yarış və ya idman müsahibəsidirsə true. Təkcə stadion, forma və ya idmançıya oxşarlıq kifayət deyil.
 "kino" film, serial, teatr və ya televiziya tamaşasından səhnədirsə true.
 "film" təsdiqlənmiş kino və ya tamaşa səhnəsinin adıdır. Kadrlar mənbədəki əsəri təsdiqləyirsə, mənbədən yalnız əsərin dəqiq adını götür, tərcümə və ya ixtisar etmə. Səhnə deyilsə və ya ad məlum deyilsə "" yaz. Təkcə mənbə mətninə görə səhnəni təsdiqləmə.
@@ -172,7 +173,7 @@ function tehlukesizlikOxu(j) {
   if (ortuk.length > 12) ortukXeta = "mənbə örtüklərinin sayı çoxdur";
   const goruntu = /^(kart|sekil|şəkil|slayd|stok|foto)$/i.test(String(j.goruntu || "")) ? "kart" : "video";
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
-    menbeHal: j.menbeHal, basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, obyektler, ortukXeta, goruntu };
+    menbeHal: j.menbeHal, basliq: String(j.basliq || "").replace(/\s+/g, " ").trim().slice(0, 160), hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(["basketbol","futbol","pisik"].includes(j.sehneNovu) && {sehneNovu:j.sehneNovu}), ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, obyektler, ortukXeta, goruntu };
 }
 function basliqOxu(j) {
   if (!j || typeof j !== "object" || typeof j.uygun !== "boolean") return null;
@@ -432,9 +433,9 @@ const DUZELIS_SXEM = {type:"OBJECT",required:["sira","duzelis","uygun","altyazi"
   sira:{type:"INTEGER",minimum:0},duzelis:metn,uygun:secim,altyazi
 }};
 const KADR_SXEM = {type:"OBJECT",required:["red","basliq","menbeHal","azXeber","coxMuhum","yeniFakt",
-  "hava","idman","kino","film","goruntu","ortuk","yazilar","obyektler"],properties:{
+  "hava","idman","sehneNovu","kino","film","goruntu","ortuk","yazilar","obyektler"],properties:{
   menbeHal:{type:"STRING",enum:["basliq","bos","zidd"]},red:metn,sebeb:metn,tesvir:metn,basliq:metn,azXeber:secim,coxMuhum:secim,yeniFakt:secim,
-  hava:secim,idman:secim,kino:secim,film:metn,goruntu:{type:"STRING",enum:["video","kart"]},
+  hava:secim,idman:secim,sehneNovu:{type:"STRING",enum:["basketbol","futbol","pisik","diger"]},kino:secim,film:metn,goruntu:{type:"STRING",enum:["video","kart"]},
   ortuk:{type:"ARRAY",maxItems:"12",items:{type:"OBJECT",required:["tip","box_2d"],properties:{
     tip:{type:"STRING",enum:[...MENBE]},box_2d:serhed
   }}},

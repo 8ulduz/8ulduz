@@ -148,6 +148,7 @@ async function boru(opts = {}) {
     else if (x._berpa && !Q.berpa(x,env,true,now)) { s="təkrar əmri təsdiqlənmədi"; nov="blok"; }
     else if (x._berpa && (s=VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
         VE.blokSebebi(Q.menbe(x),{env,state:{emn}}))) nov="blok";
+    else if (!MV.uygun(x,state,now,Q.avtomatik(x))) { s="mövzu seçimi bağlıdır"; nov="blok"; }
     else if (!x.sahib && (s = VTK.texnologiya?.(x))) nov = "blok";
     else if (emn[x.id] && !VE.istisnaVar(x, env)) { const e = emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
@@ -313,7 +314,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tEnd = saat();
   opts.merhele?.("endirme");
   const is = path.join(dir, "in.mp4");
-  const en = sec.tur === "tgfile" ? require("./sahib.cjs").gotur(sec,dir,is) : sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f, sec);
+  const en = sec.tur === "tgfile" || sec._aciqHash ? require("./sahib.cjs").gotur(sec,dir,is) : sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f, sec);
   const endirme = saat() - tEnd;
   if (!en.ok) return { ok: false, sebeb: en.sebeb };
   const info = (opts.probe || MD.probe)(is);
@@ -377,6 +378,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     }
     return { ok: false, sebeb: hokm.sebeb || hokm.red };
   }
+  if (hokm.sehneNovu) sec.sehneNovu=hokm.sehneNovu;
   const emr = Sahib.faylEmri(sec,env);
   // Mənbəyə əl ilə baxış yalnız imzaya uyğun orijinal faylın sahələrini
   // müəyyən edir. Modelin təhlükəsizlik hökmü və son yoxlama qüvvədədir.
@@ -405,6 +407,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (!sec.sahib && !sec._kataloq && !require("./sahne.cjs").uygunAd(sec.film,state.kino,now))
       return { ok:false, qati:true, sebeb:"əsər qadağandır və ya bu yaxınlarda verilib" };
   }
+  if (!MV.uygun({...sec,title:hokm.basliq,tesvir:hokm.tesvir},state,now,Q.avtomatik(sec))) return {ok:false,sebeb:"mövzu seçimi bağlıdır"};
   // Təsdiq növbəsi dolu olanda qeyri-yerli videonun nitqini və
   // montajını xəbər işçisində başlatma. Sahib və səhnə öz yolunda qalır.
   if (canli && opts.hazirla && opts.xeber && opts.yalnizXeber &&
@@ -586,6 +589,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   return catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat,rss});
 }
 async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,state,dir,opts,canli,hesabat,rss}) {
+  if (!MV.uygun(sec,state,now,Q.avtomatik(sec))) return {ok:false,sebeb:"mövzu seçimi bağlıdır"};
   const title = sec.title, saat = saatOf(opts, now), gec = () => Math.max(0, saat() - ilk);
   // Montajda dəqiqləşən başlığı və bu arada gələn xəbərləri də tutuşdur.
   // Vaxt yalnız əvvələ çəkilə bilər. Şəxsi əmr və hava ayrıca işləyir.

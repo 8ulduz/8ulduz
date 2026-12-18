@@ -141,13 +141,13 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       child.once("error", () => bitir({ sebeb:"montaj işə düşmədi" }));
       child.once("exit", () => bitir({ sebeb:"montaj yarımçıq qaldı" }));
       const yalnizXeber = xeber && (sexsi || !teklif || !pay.tesdiqYer || isler.has(ehtiyat) || isler.has("baxis") || sec.has("baxis"));
-      child.send({ x:item, xeber, yalnizXeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, emn:state.emn,
+      child.send({ x:item, xeber, yalnizXeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, basketbolSon:state.basketbolSon, emn:state.emn,
         gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g)})) } });
     };
-    if (x.sahib && ["tgfile","kanal"].includes(x.tur)) {
+    if (x.sahib && ["tgfile","kanal","aciq"].includes(x.tur)) {
       require("./sahib.cjs").hazirla(x,{env,dir:yer,f}).then(r=>{
         if (r.ok) basla(r.x);
-        else job.msg = {sebeb:r.sebeb, qati:r.qati};
+        else job.msg = {sebeb:r.sebeb, qati:r.qati, link:x.tur!=="tgfile"};
       }).catch(()=>{job.msg = {sebeb:"video mənbəyi cavab vermədi"};});
     } else basla(x);
     log("v2 montaj: " + k + " cəhd " + iz.cehd +
@@ -206,8 +206,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
-      if (k === "sahib" && !red && (job.msg.qati && say === 1 || !job.msg.qati && say === 3)) {
-        const metn = job.msg.qati ? "Video alınmadı. " + sebeb : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
+      if (k === "sahib" && !red && ((job.msg.qati || job.msg.link) ? say === 1 : say === 3)) {
+        const metn = job.msg.qati ? "Video alınmadı. " + sebeb : job.msg.link ? sebeb+" Yenidən yoxlayacağam." : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
       iz.novbeti = state.baxildi[job.id];
