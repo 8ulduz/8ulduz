@@ -1,25 +1,22 @@
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-globalinfo_az/52274 — eyni video
+v2 skip: 2133871762626506763 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 15 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 2 namizəd (keçdi 1, başqa 1): ig-18661025368050661 3dəq keçdi | 2133871762626506763 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 14:59:16 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 14:58:45 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 16 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 2 namizəd (keçdi 1, başqa 1): ig-18661025368050661 4dəq keçdi | 2133871762626506763 17dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 770 ms — gələn 68, blok 6, köhnə 1, təkrar 5, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: IG sıra ok/0/8/8/0,kes/512/8/1/1,kes/271/8/3/0,kes/61/8/2/2,kes/452/8/2/0,kes/692/8/6/1,kes/151/8/3/2,kes/181/8/4/4,kes/241/8/1/0,kes/542/8/3/3,kes/422/8/0/0,kes/31/8/4/4,kes/211/8/3/3,kes/602/8/8/8,kes/91/8/6/6,kes/331/8/8/7, sorğu 1, saat 100/100
-v2 post: instagram — son 24 saatda API ilə 65/100
-v2 post: youtube — ljF_0ARw_Nk
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17714 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, DSMF vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Ağdaş RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Oğuz RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/2/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30416 ms, müddət 17715 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 1104 ms — gələn 68, blok 6, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/8/8/8/0,ok/519/8/4/1,ok/278/8/4/0,ok/68/8/2/2,ok/459/8/3/0,ok/699/8/6/1,ok/158/8/4/2,ok/188/8/4/4,ok/248/8/3/0,ok/549/8/5/3,ok/429/8/0/0,ok/38/8/4/4,ok/218/8/3/3,ok/609/8/8/8,ok/98/8/7/6,ok/338/8/8/7 X sıra 500/0,404/0,404/7,500/0,500/0,500/0,404/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 18, keş 15, ig ünvansız 12, x 23 (isti 13), 4 dəq 2, rss 945, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 68 namizəd (sahib 10, x 23, tg 42, ig 18, rss 945)
+v2 fetch: IG sıra ok/50/8/8/0,ok/562/8/4/1,ok/321/8/4/0,ok/111/8/2/2,ok/502/8/3/0,ok/20/8/6/1,ok/201/8/4/2,ok/231/8/4/4,ok/291/8/3/0,ok/592/8/5/3,ok/472/8/0/0,ok/81/8/4/4,ok/261/8/3/3,ok/652/8/8/8,ok/141/8/7/6,ok/381/8/8/7 X sıra 500/0,404/0,404/7,500/0,500/0,500/0,404/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 18, keş 15, ig ünvansız 12, x 23 (isti 13), 4 dəq 2, rss 953, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 68 namizəd (sahib 10, x 23, tg 42, ig 18, rss 953)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +30,11 @@ v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-Axaraz/143982 — eyni video
 v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2133833086345359448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 14:58:45 gün AZ 10 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 14:58:45 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 16 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 2 namizəd (keçdi 1, başqa 1): ig-18661025368050661 3dəq keçdi | 2133871762626506763 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 14:59:16 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 14:58:45 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 16 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 2 namizəd (keçdi 1, başqa 1): ig-18661025368050661 4dəq keçdi | 2133871762626506763 17dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1360 ms — gələn 68, blok 6, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
+v2 secim: 1037 ms — gələn 68, blok 6, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhFkRwbA_Wn/
+v2 post: tg-globalinfo_az/52274 — Müğənni Ofelya Şabanova açıqlaması ilə müzakirə mövzusu olub. — facebook, instagram, youtube
+v2 merhele: tg-globalinfo_az/52274 — aşkar 26 s (ilk oxunuş 25 s, növbə 1 s), endirmə 2 s, tərcümə 22 s, montaj 67 s, yükləmə 55 s, cəmi 178 s
+v2 gecikme: tg-globalinfo_az/52274 — Müğənni Ofelya Şabanova açıqlaması ilə müzakirə mövzusu olub. — aşkar 26 s (ilk oxunuş 25 s, növbə 1 s), endirmə 2 s, tərcümə 22 s, montaj 67 s, yükləmə 55 s, cəmi 178 s, təzə facebook=https://www.facebook.com/reel/1160070183288657 instagram=https://www.instagram.com/reel/DhFkRwbA_Wn/ youtube=https://youtu.be/ljF_0ARw_Nk
