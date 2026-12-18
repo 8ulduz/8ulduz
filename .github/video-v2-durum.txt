@@ -1,5 +1,6 @@
-v2 fetch: tg 71/71 kanal, video 36, ig 1/16 hesab, video 17, keş 15, ig ünvansız 16, x 43 (isti 13), 4 dəq 0, rss 718, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 77 namizəd (sahib 13, x 43, tg 36, ig 17, rss 718)
+v2 fetch: IG sıra ok/313/8/8/0,ok/43/8/6/2,ok/283/8/4/0,ok/253/8/6/4,ok/223/8/4/0,ok/133/8/7/1,ok/193/8/4/4,ok/103/8/4/4,ok/673/8/5/0,ok/613/8/8/8,ok/583/8/1/1,ok/553/8/1/1,ok/13/8/8/3,ok/493/8/8/8,ok/463/8/5/5,ok/433/8/8/7 X sıra 500/10,500/0,500/2,500/0,500/1,500/6,404/1,500/0,404/4,500/1,404/10,404/2,500/4
+v2 fetch: tg 71/71 kanal, video 36, ig 1/16 hesab, video 18, keş 15, ig ünvansız 16, x 43 (isti 13), 4 dəq 0, rss 721, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 77 namizəd (sahib 13, x 43, tg 36, ig 18, rss 721)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -15,12 +16,11 @@ v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 30 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 1/5 gün AZ 21 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 609 ms — gələn 77, blok 8, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/301/8/8/0,kes/31/8/3/2,kes/271/8/3/0,kes/241/8/4/4,kes/211/8/1/0,kes/121/8/7/1,kes/181/8/4/4,kes/91/8/4/4,kes/661/8/1/0,kes/601/8/8/8,kes/571/8/1/1,kes/541/8/1/1,ok/1/8/7/3,kes/481/8/8/8,kes/451/8/5/5,kes/421/8/8/7, sorğu 1, saat 50/100
+v2 secim: 535 ms — gələn 77, blok 8, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 72
-v2 fetch: IG sıra ok/303/8/8/0,ok/33/8/6/2,ok/273/8/4/0,ok/243/8/6/4,ok/213/8/4/0,ok/123/8/7/1,ok/183/8/4/4,ok/93/8/4/4,ok/663/8/5/0,ok/603/8/8/8,ok/573/8/1/1,ok/543/8/1/1,ok/3/8/8/3,ok/483/8/8/8,ok/453/8/5/5,ok/423/8/8/7 X sıra 500/10,500/0,500/2,500/0,500/1,500/6,404/1,500/0,404/4,500/1,404/10,404/2,500/4
-v2 fetch: tg 71/71 kanal, video 36, ig 1/16 hesab, video 18, keş 15, ig ünvansız 16, x 43 (isti 13), 4 dəq 0, rss 717, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 77 namizəd (sahib 13, x 43, tg 36, ig 18, rss 717)
+v2 fetch: IG sıra ok/315/8/8/0,ok/45/8/6/2,ok/285/8/4/0,ok/255/8/6/4,ok/225/8/4/0,ok/135/8/7/1,ok/195/8/4/4,ok/105/8/4/4,ok/675/8/5/0,ok/615/8/8/8,ok/585/8/1/1,ok/555/8/1/1,ok/15/8/8/3,ok/495/8/8/8,ok/465/8/5/5,ok/435/8/8/7 X sıra 500/10,500/0,500/2,500/0,500/1,500/6,404/1,500/0,404/4,500/1,404/10,404/2,500/4
+v2 fetch: tg 71/71 kanal, video 36, ig 1/16 hesab, video 18, keş 15, ig ünvansız 16, x 43 (isti 13), 4 dəq 0, rss 721, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 77 namizəd (sahib 13, x 43, tg 36, ig 18, rss 721)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +36,5 @@ v2 skip: 2133925321082597453 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 30 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 1/5 gün AZ 21 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 706 ms — gələn 77, blok 8, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 2, emalda 0
+v2 secim: 537 ms — gələn 77, blok 8, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2133934503030899178 — İstanbulda motosiklet sürücüsü ilə iş yeri sahibi arasında parklanma üstündə mübahisə yaranıb. — mesaj 3111
