@@ -1,17 +1,14 @@
-v2 skip: 2133977650108432449 — mövzu seçimi bağlıdır
-v2 skip: 2133976804478120249 — mövzu seçimi bağlıdır
-v2 skip: 2133971805438345568 — mövzu seçimi bağlıdır
-v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
-v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 17 digər 1 təsdiq 13 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 13 şəxsi 9, youtube son 60 dəq 4/5 gün AZ 24 digər 1 təsdiq 13 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6
-v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2133217837170724930
-v2 secim: 2596 ms — gələn 117, blok 19, köhnə 0, təkrar 4, sahib 1, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 5, emalda 0
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 13593 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 kino: fayl ünvanı alınmadı
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: yoxlanılır – Səbuhi
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/221/8/8/0,ok/281/8/7/1,ok/582/8/5/0,ok/461/8/5/4,ok/431/8/4/0,ok/401/8/7/1,ok/522/8/4/2,ok/131/8/3/3,ok/341/8/3/0,ok/311/8/7/7,ok/251/8/1/1,ok/161/8/2/2,ok/41/8/7/1,ok/101/8/8/8,ok/492/8/6/5,ok/71/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/2,500/13,500/4,404/0,404/10,500/1,500/8,500/2,500/0
-v2 fetch: tg 71/71 kanal, video 26, ig 0/16 hesab, video 18, keş 16 (limit), ig ünvansız 11, x 76 (isti 13), 4 dəq 1, rss 503, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 117 namizəd (sahib 14, x 76, tg 26, ig 18, rss 503)
+v2 fetch: IG sıra ok/242/8/8/0,ok/303/8/7/1,ok/603/8/5/0,ok/483/8/5/4,ok/453/8/4/0,ok/423/8/7/1,ok/543/8/4/2,ok/152/8/3/3,ok/363/8/3/0,ok/333/8/7/7,ok/273/8/1/1,ok/182/8/2/2,ok/62/8/7/1,ok/122/8/8/8,ok/513/8/6/5,ok/92/8/8/7 X sıra 500/2,500/3,500/6,500/2,500/2,500/13,500/4,404/0,404/10,500/1,500/8,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 26, ig 0/16 hesab, video 18, keş 16 (limit), ig ünvansız 11, x 76 (isti 13), 4 dəq 1, rss 504, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 117 namizəd (sahib 14, x 76, tg 26, ig 18, rss 504)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -37,4 +34,7 @@ v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
 v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 17 digər 1 təsdiq 13 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 13 şəxsi 9, youtube son 60 dəq 4/5 gün AZ 24 digər 1 təsdiq 13 şəxsi 9, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2133217837170724930
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2572 ms — gələn 117, blok 19, köhnə 0, təkrar 4, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 70/71, müddət 18153 ms, yeni video yoxdur, əskik bancoaz
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 6, emalda 0
