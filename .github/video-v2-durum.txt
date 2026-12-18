@@ -1,8 +1,3 @@
-v2 skip: 2133976804478120249 — mövzu seçimi bağlıdır
-v2 skip: 2133971805438345568 — mövzu seçimi bağlıdır
-v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
-v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
-v2 skip: tg-flash1news/116037 — eyni video
 v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
 v2 skip: 2133962845570076952 — mövzu seçimi bağlıdır
 v2 skip: 2133961207036166330 — təhlükəsizlik rəddi yapışıqdır (ai: Oyunçu GTA video oyununda forklift ilə idman meydançasında tryuk göstərir.)
@@ -10,11 +5,19 @@ v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 8, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2229 ms — gələn 119, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1881 ms — gələn 119, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 4
+v2 fetch: IG sıra kes/91/8/7/0,kes/182/8/3/2,kes/486/8/6/0,kes/578/8/4/4,ok/1/8/1/0,kes/456/8/7/1,kes/61/8/3/2,kes/242/8/4/4,kes/426/8/0/0,kes/395/8/8/8,kes/364/8/1/1,kes/304/8/2/2,kes/152/8/4/1,kes/272/8/8/8,kes/31/8/6/6,kes/212/8/8/7, sorğu 1, saat 57/100
+v2 fetch: əlavə lent 62/66, fasilə 4, müddət 11435 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Reyting.az vaxt, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30003 ms, müddət 11435 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30003 ms, cavab 71/71, müddət 12201 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 75
-v2 fetch: IG sıra ok/634/8/8/0,ok/53/8/6/2,ok/357/8/6/0,ok/449/8/5/4,ok/419/8/4/0,ok/327/8/7/1,ok/574/8/4/2,ok/113/8/4/4,ok/297/8/3/0,ok/266/8/8/8,ok/235/8/1/1,ok/175/8/3/2,ok/23/8/7/1,ok/143/8/8/8,ok/544/8/6/6,ok/83/8/8/7 X sıra 500/0,500/2,500/5,500/2,500/1,500/13,500/4,500/0,404/9,500/1,500/8,500/2,500/0
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 75 (isti 13), 4 dəq 0, rss 506, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 119 namizəd (sahib 13, x 75, tg 42, ig 20, rss 506)
+v2 fetch: IG sıra ok/95/8/8/0,ok/187/8/6/2,ok/491/8/6/0,ok/583/8/5/4,ok/5/8/4/0,ok/461/8/7/1,ok/65/8/4/2,ok/247/8/4/4,ok/431/8/3/0,ok/399/8/8/8,ok/369/8/1/1,ok/308/8/3/2,ok/157/8/7/1,ok/277/8/8/8,ok/35/8/6/6,ok/217/8/8/7 X sıra 500/0,500/2,500/5,500/2,404/1,500/13,500/4,500/0,404/9,500/1,500/8,500/2,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 20, keş 15, ig ünvansız 13, x 74 (isti 13), 4 dəq 1, rss 502, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 119 namizəd (sahib 13, x 74, tg 42, ig 20, rss 502)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2133961207036166330 — təhlükəsizlik rəddi yapışıqdır (ai: Oyu
 v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 8, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 5
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2321 ms — gələn 119, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 4, emalda 0
