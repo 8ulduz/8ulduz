@@ -168,7 +168,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         await yekun();
         continue;
       }
-      if (sahibGozleyir || now < state.fasileSon?.tiktok) continue;
+      if (sahibGozleyir || now < R.sahibVaxti(state,"tiktok",now,env)) continue;
     }
     if (!enc || !fs.existsSync(enc)) {
       // Əvvəlki versiyada başqa işin diskinə aid fayl adı qala bilər. Köhnə qərarı qəbul etmə.
@@ -190,11 +190,15 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       // açılırsa, həmin faylı təkcə YouTube-a vermə. Müddəti ötürmə.
       if (g.until - now > 60000 && !R.kinoYeri(plan,now)) continue;
     }
-    if (netice || fasilə || now < g.sonra || (sahibGozleyir && !g.sahib)) continue;
+    // Qutuda yer açılıbsa, başqa hesabların fasiləsini pozmadan yalnız
+    // imzalı siyahıdakı TikTok göndərişini vaxtından əvvəl yoxla.
+    const tikErken = g.sahib && g.tikOyat && now < g.sonra && g.tekrar.includes("tiktok") &&
+      !sahibGozleyir && now < tikVaxt(g)+Q.QARALAMA_MS && R.sahibVaxti(state,"tiktok",now,env)<=now;
+    if (netice || fasilə || (now < g.sonra && !tikErken) || (sahibGozleyir && !g.sahib)) continue;
     // Hazır şəxsi videonu hər dəqiqə diskdən açıb yenidən yoxlama.
     // Yeri açılan hesab ilk dövrədə imzalı növbədən eyni montajı alır.
     let qabaqcadan=false, gozle=false;
-    if (g.sahib && g.tekrar.some(n=>n==="facebook" || n==="instagram")) {
+    if (g.sahib && !tikErken && g.tekrar.some(n=>n==="facebook" || n==="instagram")) {
       const p = state.posted.findLast(p=>p.id===g.id && p.t===g.rezT);
       const qalan = g.tekrar.filter(n=>!p?.nets.includes(n));
       if (p && qalan.includes("instagram") && !p.cehdVaxt?.instagram && !igOn.has(g) &&
@@ -220,6 +224,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         VTK.silinibTekrar(x, silinib, now) ||
         VE.blokSebebi(x, { env, state: { emn } }) || (!icaze && !VE.istisnaVar(x, env) && siyaset(x))) { await yekun(); continue; }
       const tikSon = g.sahib ? Q.qaralamaSon(x,tikVaxt(g)) : tikVaxt(g) + Q.QARALAMA_MS;
+      if (tikErken && now >= tikSon) { delete g.tikOyat; continue; }
       if (yalnizQutu(g) && now >= tikSon) { await yekun(x); continue; }
       if (g.yalnizTikTok && !g.sahib && g.q) {
         // Əvvəlki keşdə olan 6 saatlıq qaralamanın vaxtı uzadılmır.
@@ -274,13 +279,19 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         if (now >= tikSon) deps.yalniz = deps.yalniz.filter(n=>n!=="tiktok");
         g.icaze = qaralamaImza(g,env);
       }
-      g.sonra = now + 60000;
+      const evvelkiVaxt = g.sonra;
+      delete g.tikOyat;
+      if (!tikErken) g.sonra = now + 60000;
       async function gonder(fayl) {
         try {
           if (g.sahib) {
-            const icazeli = {...g,tekrar:g.tekrar.filter(n=>n==="tiktok" ? now < tikSon : now < g.t + DERC_MS)};
+            const icazeli = {...g,tekrar:g.tekrar.filter(n=>n==="tiktok" ? now < tikSon : !tikErken && now < g.t + DERC_MS)};
             const r = await H.sahibCehd(state,icazeli,x,{env,f,now});
-            if (!r) { g.sonra = now + 60000; return; }
+            if (!r) { if (!tikErken) g.sonra = now + 60000; return; }
+            if (tikErken && !r.dayan) {
+              if (!r.yalniz.length) return;
+              r.saxla.push(...g.tekrar.filter(n=>n!=="tiktok"));
+            }
             if (r.dayan || !r.yalniz.length) { await yekun(x,[],[]); return; }
             let nets = [];
             try {
@@ -309,6 +320,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             g.sonra = now + (g.tekrar.length === 1 && g.tekrar[0] === "tiktok" ?
               60000 : Math.min(300000, 60000 * 2 ** g.cehd));
             g.sonra = metaVaxti(state,r.saxla,now,g.sonra,env);
+            if (tikErken) g.sonra = evvelkiVaxt;
             if (bos.length) g.sonra = Math.max(g.sonra, (env.GITHUB_ACTIONS==="true" ? Date.now() : now) + 60000);
             if (!g.tekrar.length) await yekun(x,nets);
             return;

@@ -286,10 +286,15 @@ function inboxDurum(state, now, opt) {
   const qutu = inbox.filter(e => e.s === INBOX_WAIT).length;
   const emal = inbox.length - derc - qutu;
   const fasilə = state.pause > sec ? state.pause * 1000 : 0;
+  const qutuFasilesi = Boolean(fasilə && state.inboxPause === state.pause);
   const saatSon = saat.length >= hedd ? (saat[hedd-1].t + 3600) * 1000 : 0;
   const dolu = emal + qutu >= opt.maxInbox;
-  return { derc, qutu, emal, dolu, saatSon, fasilə,
-    sonra: Math.max(fasilə, saatSon, dolu ? now + 60000 : 0) };
+  const gozleyen = inbox.filter(e=>e.s!=="PUBLISH_COMPLETE").sort((a,b)=>b.t-a.t);
+  const sonuncu = gozleyen[Math.ceil(opt.maxInbox)-1];
+  const pencereSon = dolu && sonuncu ? (sonuncu.t+86400)*1000 : 0;
+  return { derc, qutu, emal, dolu, saatSon, fasilə, qutuFasilesi, pencereSon,
+    ...(inbox.some(e=>e.statusXeta) && {statusXeta:true}),
+    sonra: Math.max(fasilə, saatSon, dolu ? Math.min(now + (opt.tezYoxla ? 30000 : 60000),pencereSon || Infinity) : 0) };
 }
 
 // Status sorğusu: son vəziyyəti state-ə yazır, jurnala bir sətir.
@@ -303,10 +308,12 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
     if (i) await sleep(opt.pollMs);
     const r = await api(f, token, "post/publish/status/fetch/", { publish_id: entry.p }, "POST", opt.statusTimeout);
     if (r.code !== "ok" || (opt.statusTimeout && (r.status < 200 || r.status >= 300 || !r.data.status))) {
+      if (opt.statusTimeout) entry.statusXeta=true;
       ctx.statusXeta();
       ctx.log(`tiktok: status alınmadı (${r.code}${r.message ? `: ${r.message}` : ""}) — ${entry.n}`);
       return entry.s;
     }
+    delete entry.statusXeta;
     d = r.data; st = d.status || ""; raw = r.raw;
     if (st && !PENDING.has(st)) break;
   }
@@ -326,11 +333,14 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, v2QutuSor = false, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const baslaMs = Date.now();
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const v2Inbox = typeof v2Icaze === "function" && opt.mode === "inbox";
-  if (v2Inbox) opt.statusTimeout = 6000;
+  if (v2Inbox) {
+    opt.statusTimeout = 6000;
+    opt.tezYoxla = env.TIKTOK_QUTU_TEZ === "1";
+  }
   const secrets = new Set([env.TIKTOK_CLIENT_SECRET, env.TIKTOK_CLIENT_KEY, env.TIKTOK_REFRESH_TOKEN].filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
   const ctx = { log: s => log(hide(s)), mask: t => { if (t && t.length > 6) { secrets.add(t); mask(t); } }, save: () => save(state) };
@@ -394,12 +404,15 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
   // V2-nin ayrıca status dövrəsi var. Yükləməni köhnə beş qəbzə görə
   // gözlətmə. Qutu dolanda dərci yenilə, eyni dəqiqədə təkrar sorma.
   const dolu = v2Inbox && inboxDurum(state,now,opt).dolu;
+  // Qutu üçün qoyulan fasilə yalnız yeni yükləməyə aiddir. Hesabın
+  // digər qadağalarını və əvvəldən qalmış naməlum fasilələri saxla.
+  const qutuFasilesi = v2Inbox && state.pause > sec && state.inboxPause === state.pause;
   const waiting = Object.entries(posted).filter(([k, v]) => {
     if (/^[th]:/.test(k) || !v.p || !(PENDING.has(v.s) || v.s === INBOX_WAIT)) return false;
     if (!v2Inbox) return sec - v.t < 86400;
     if (v.v !== "inbox") return false;
-    if (v.s === INBOX_WAIT) return sec - v.t < 86400 && (!videos.length || dolu) &&
-      sec >= (state.pause || 0) && sec - (v.checked || 0) >= 60;
+    if (v.s === INBOX_WAIT) return sec - v.t < 86400 && (!videos.length || dolu || qutuFasilesi) &&
+      (qutuFasilesi || sec >= (state.pause || 0)) && sec - (v.checked || 0) >= (opt.tezYoxla ? 30 : 60);
     return sec - v.t < 25*3600 && (!videos.length || videos.some(a => a.meta.id === k)) &&
       sec - (v.checked || 0) >= 30;
   })
@@ -415,6 +428,10 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
   for (const [key, entry] of waiting) {
     entry.checked = sec;
     const st = await checkStatus(f, auth.access, key, entry, opt, ctx, false);
+    if (qutuFasilesi && st === "PUBLISH_COMPLETE" && entry.v === "inbox" && sec-entry.t < 86400) {
+      delete state.pause;
+      delete state.inboxPause;
+    }
     if (entry.run && (st === "PUBLISH_COMPLETE" || st === INBOX_WAIT)) VSN.bitdi(state, { run: entry.run, net: "tiktok", now });
     if (String(st).startsWith("FAILED:")) res.failed.push([key, st.slice(7)]);
   }
@@ -478,7 +495,15 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
       if (cemi >= opt.maxInbox) ctx.log(`tiktok: sınaq — 24 saatda ${cemi} qaralama göndərilib, ${cemi - gozleyen} dərc olunub, ${gozleyen} gözləyir: TikTok-un həddinin dərcdən sonra boşaldığı bu göndərişlə ölçülür`);
       return false;
     }
-    ctx.log(`tiktok: 24 saatda ${gozleyen} qaralama dərc gözləyir (TikTok-un həddi ${opt.maxInbox}; cəmi göndərilən ${cemi}) — tətbiqdə dərc edin, növbəti sonra`);
+    // SEND_TO_USER_INBOX çatdırılma qəbzidir. Tətbiqdə imtina edilən
+    // videonun qəbzi də qala bilər. Yalnız təzə, rezervli sahib əmri
+    // üçün real inbox/init cavabı həlledicidir. Sınaq yükləməsi yoxdur.
+    if (v2Inbox && v2QutuSor && v.m.sahibBot && v.m.sahib && !env.TIKTOK_MAX_DAY && !res.statusXeta) {
+      const d=inboxDurum(state,now,opt);
+      if (!d.emal && !d.statusXeta) return false;
+    }
+    if (v2Inbox) ctx.log(`tiktok: 24 saatda ${gozleyen} göndəriş üçün dərc təsdiqlənməyib (cəmi ${cemi})`);
+    else ctx.log(`tiktok: 24 saatda ${gozleyen} qaralama dərc gözləyir (TikTok-un həddi ${opt.maxInbox}; cəmi göndərilən ${cemi}) — tətbiqdə dərc edin, növbəti sonra`);
     return true;
   };
 
@@ -488,6 +513,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
     if (r.code === "spam_risk_too_many_posts") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: hesabın gündəlik API həddi dolub — ${PAUSE_H} saat fasilə`); }
     else if (r.code === "spam_risk_too_many_pending_share") {
       state.pause = sec + PAUSE_H * 3600;
+      if (v2Inbox) state.inboxPause = state.pause;
       const { cemi, gozleyen } = inboxSay();
       ctx.log(`tiktok: TikTok-da dərc gözləyən qaralama həddi (24 saatda 5) dolub — tətbiqdə dərc edin, ${PAUSE_H} saat fasilə${cemi > gozleyen ? ` (sınaq nəticəsi: 24 saatda ${cemi} göndərilib, ${cemi - gozleyen} dərc olunub, bizdə ${gozleyen} gözləyir — TikTok dərc olunanları da sayır)` : ""}`);
     }

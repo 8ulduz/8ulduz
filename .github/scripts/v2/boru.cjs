@@ -45,13 +45,14 @@ async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
   const adlar = {instagram:"Instagram",facebook:"Facebook",youtube:"YouTube",telegram:"Telegram",tiktok:"TikTok (qaralama)"};
   const siyahi = list => list.map(n => adlar[n] || n).join(", ");
   const derc = r.post.filter(n=>n!=="tiktok");
+  const tik = require("./qaralama.cjs").bildiris(state,x,r,nets);
   const metn = [
     (derc.length ? "Paylaşıldı: " : "Video: ") + (x.title || x.id),
     derc.length ? siyahi(derc) : "",
-    r.post.includes("tiktok") ? "TikTok qaralamanı qəbul etdi. Tətbiqdə gələnlər qutusunu yoxlayın." : "",
+    tik,
     r.tekrar.length ? (r.gozleyir ? "Yenidən yoxlanacaq: " : "Çatmadı: ") + siyahi(r.tekrar) : "",
     r.qeyriMueyyen.length ? "Qəbul təsdiqlənmədi: " + siyahi(r.qeyriMueyyen) : "",
-    ...nets.map(n=>n.link).filter(l=>/^https:\/\//.test(l || ""))
+    ...nets.map(n=>n.link).filter(l=>/^https:\/\//.test(l || "") && !tik.includes(l))
   ].filter(Boolean).join("\n");
   const ok = await (opts.bildir || bildir)(env,metn,f).catch(()=>false);
   setir(log,"sahib",x.id + (r.tam ? " tam" : " natamam") + (ok ? ", nəticə çatdı" : ", nəticə çatmadı"),env);
