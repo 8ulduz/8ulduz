@@ -80,20 +80,26 @@ function limit(x,state,now) {
 // da nəzərə alınır. Sahibin əmrinə və kino proqramına aid deyil.
 function istiqamet(x) {
   const t=metn(x)+" "+duz([x.m,x.category,x.movzu,x.hesab].join(" "));
-  if (x.sehneNovu==="basketbol" || /(?:^| )(?:basketbol|basketball|nba\b|wnba\b|euroleague|баскетбол|lebron james|stephen curry|dunk contest)/u.test(t)) return "basketbol";
-  if (x.sehneNovu==="futbol" || /(?:^| )(?:futbol|football|soccer|футбол|penalti|penalty kick|qapici|goalkeeper|qol vur|qol atdi|offside|uefa|fifa|champions league|premier league|premyer liqa|messi\b|ronaldo\b|real madrid\b|premierleague\b|brfootball\b|barc[aə] fc|fcbarcelona\b|laliga\b)/u.test(t)) return "futbol";
+  if (x.sehneNovu==="basketbol" || /(?:^| )(?:basketbol|basketball|ribaund|triple double|slam dunk|three pointer|nba\b|wnba\b|euroleague|баскетбол|lebron james|stephen curry|dunk contest)/u.test(t)) return "basketbol";
+  if (x.sehneNovu==="futbol" || /(?:^| )(?:futbol|football|soccer|футбол|penalti|penalty kick|qapici|goalkeeper|qol vur|qol atdi|offside|uefa|fifa|champions league|premier league|premyer liqa|avropa liqasi|rabona|het trik|serbest zerbe|kunc zerbesi|qol pasi|penaltiler|ballon d or|goal scorer|messi\b|ronaldo\b|real madrid\b|premierleague\b|brfootball\b|barc[aə] fc|fcbarcelona\b|laliga\b)/u.test(t)) return "futbol";
   if (x.sehneNovu==="pisik" || /(?:^| )(?:pisik|kedi|кот(?:ик|ёнок|енок|ы|а|у|ов|ята)?(?: |$)|кошк|котят|(?:cat|cats|kitten|kittens|kitty|kitties|catsoftwitter|catsvideos)(?: |$))/u.test(t)) return "pisik";
   for (const [q,re] of [
-    ["avtomobil",/\b(?:avtomobil|masin|motosik|tesla|car\b|cars\b|vehicle|motorcycle|racing|araba)/],
-    ["heyvan",/\b(?:itler|iti |itin |kopek|heyvan|qus |ayi |aslan|dog\b|dogs\b|animal|puppy|wildlife|lion\b)/],
-    ["aile",/\b(?:usaq|korp[eə]|ata |ana |aile|kiz |cocuk|baby|babies|father|mother|kids?\b|child|daughter|family)/],
+    ["hadise",/\b(?:cinayet|xilas|tehlukeli veziyyet|polis[e ]|saxlanil|yan(gin|di)|qezaya|qeza |toqqusdu|asib dasdi|su bas|avtomobil vur|daginti|sel bas|rescue|accident|collision|earthquake|explosion|firefighter|flood)/],
+    ["texnologiya",/\b(?:suni intellekt|texnolog|robot|dordayaqli|telefon|smartfon|komputer|kompyuter|pilotsuz|kosmos|cihaz|ixtira|iphone|smartphone|innovation|technology|gadget|invention|drone|spacecraft)/],
+    ["avtomobil",/\b(?:avtomobil|masin|motosik|tesla|car\b|cars\b|vehicle|motorcycle|racing|araba|sukan|volkswagen|mercedes|bmw\b|toyota|ferrari|hyundai|muherrik|elektromobil|yaris avtomobili|truck\b|supercar|driver\b)/],
+    ["heyvan",/\b(?:itler|iti |itin |kopek|heyvan|qus |ayi |aslan|panda|zubr|it balasi|bala it|ve[hx]si|delfin|fil |meymun|baliq|qartal|ceyran|maral|tulku|dovsan|dovshan|horse\b|parrot|elephant|monkey|bird\b|bear\b|dog\b|dogs\b|animal|puppy|wildlife|lion\b)/],
+    ["aile",/\b(?:usaq|korp[eə]|atasi|anasi|ata |ana |aile|evlili|ovlad|neve\b|nevesi|qizini|qizina|oglu|oglan|bacisi|qardasi|heyat yoldasi|toy merasim|yasli (usaq|qiz|oglan)|kiz |cocuk|baby|babies|father|mother|kids?\b|child|daughter|family|toddler|wedding|parents|dad |mom |grandpa|grandma)/],
     ["yumor",/\b(?:gulmeli|zarafat|yumor|komik|funny|joke|prank|comedy)/],
-    ["tebiet",/\b(?:tebiet|dag |okean|deniz|me[şs]e|ocean|nature|mountain)/],
-    ["metbex",/\b(?:metbex|yemek|corek|hazirlanmasi|food|cook|recipe)/],
-    ["hadise",/\b(?:rescue|accident|collision|earthquake|explosion)/],
-    ["medeniyyet",/\b(?:concert|music|film|actor|singer|dance|reqs)/]
+    ["tebiet",/\b(?:tebiet|dag |okean|deniz|mese |menzere|qis fesli|gun batimi|selale|sahil|milli park|landscape|sunset|waterfall|ocean|nature|mountain)/],
+    ["metbex",/\b(?:metbex|yemek|corek|tursulu as|plov|restoran|kabab|sirniyyat|xemir|resept|metbeyi|sup |dolma|tort |pizza|dessert|chef\b|food|cook|recipe)/],
+    ["sehiyye",/\b(?:xerceng|mualice|xestelik|huceyre|cerrah|emeliyyat masasi|tibb |saglamliq|health|surgeon|medical|doctor\b)/],
+    ["bacariq",/\b(?:meharet|senetkar|resm |ressam|yaradici|el isi|akrobat|rekord|maharet|istedad|tryuk|ustaliq|masterpiece|talent|skills?|craft|drawing|acrobat|artist\b|stunt|trick shot)/],
+    ["siyaset",/\b(?:g20\b|g 20\b|tramp\b|trump\b|putin|zelenski|pasinyan|prezident|sammit|savas|muharibe|terrorla|herbi |nato\b|muqavile imzala|nazir |dovlet basci|president|prime minister|summit|missile|military)/],
+    ["neqliyyat",/\b(?:tunel|prospekt|qatar|yolunda|korpusu|stansiya|teyyare|ucus|pilot |plane\b|airplane|airport|train\b|aircraft|traffic|railway)/],
+    ["idman",/\b(?:tennis|gules|gimnast|voleybol|boks|idman|boxing|wrestling|volleyball|gymnast|athlete|mma\b|ufc\b)/],
+    ["medeniyyet",/\b(?:concert|music|film|actor|singer|dance|reqs|televiziya|verilisi|aparici|ifasi|piano|mahni|sahnede|stand up)/]
   ]) if(re.test(t))return q;
-  return qrup(x);
+  return qrup(x) || ({texnika:"texnologiya",yemek:"metbex",idman:"idman"})[x.m] || "";
 }
 function uygun(x,state,now,avto=false) {
   if(x.sahib || x.kino || x.m==="kino" || x.m==="tamaşa" || x.m==="hava")return true;

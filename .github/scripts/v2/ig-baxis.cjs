@@ -4,15 +4,17 @@
 const MV=require("./movzu.cjs");
 const mesgul=new WeakSet(), gun=86400000;
 async function yenile(state,{env,fetch:f=globalThis.fetch,now=Date.now(),log=()=>{}}) {
-  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID || mesgul.has(state) || state.igSonra>now) return;
+  if (!env.FB_PAGE_TOKEN || !env.FB_PAGE_ID || mesgul.has(state) || state.igSonra>now && (state.igArxiv?.v===2 || state.igBaxisHal?.k==="xeta")) return;
   const VK=require("../video-kanal.cjs");
   if (VK.metaYuk(state,now)) return;
   mesgul.add(state);
+  let yuk=0;
   const ver=/^v\d{1,2}\.\d$/.test(env.FB_GRAPH_VERSION)?env.FB_GRAPH_VERSION:"v27.0";
   const get=async (path,q,key)=>{
     const r=await f("https://graph.facebook.com/"+ver+"/"+path+"?"+new URLSearchParams(q),{
       headers:{authorization:"Bearer "+key},redirect:"error",signal:AbortSignal.timeout(12000)});
-    if(VK.yukOf(r.headers?.get?.("x-app-usage"))>=VK.YUK_HEDD) throw Error("4");
+    yuk=Math.max(yuk,VK.yukOf(r.headers?.get?.("x-app-usage")));
+    if(yuk>=VK.YUK_HEDD) throw Error("4");
     const j=await r.json();
     if (!r.ok || j.error) throw Error(String(j.error?.code||r.status));
     return j;
@@ -23,6 +25,7 @@ async function yenile(state,{env,fetch:f=globalThis.fetch,now=Date.now(),log=()=
     if (!/^\d{5,25}$/.test(id)) throw Error("hesab");
     const key=p.access_token||env.FB_PAGE_TOKEN;
     const a=state.igArxiv ||= {rows:{}};
+    if(a.v!==2){a.v=2;delete a.after;}
     // Bir sorğu ilə 25 video. Hər dəfə bir səhifə, sonuncudan sonra
     // siyahı yenilənir. Cursor yalnız daxili keşdə qalır.
     const fields="id,media_product_type,caption,timestamp";
@@ -53,8 +56,11 @@ async function yenile(state,{env,fetch:f=globalThis.fetch,now=Date.now(),log=()=
       }
       if(!Number.isSafeInteger(views)||views<0)continue;
       tapildi++;
-      const title=m.caption.split(/\n|#/)[0];
-      const q=MV.istiqamet({title});
+      // Başlıqda mövzu yoxdursa təsviri də oxu. Reklam, kanal
+      // keçidləri və ümumi həştəqlər seçimə təsir etməsin.
+      const text=m.caption.replace(/(?:https?:\/\/|www\.|[@#])\S+/gi," ").trim().slice(0,800);
+      const title=text.split("\n")[0];
+      const q=MV.istiqamet({title}) || MV.istiqamet({text});
       a.rows[m.id]={q,v:views,t:now};
     }
     if (!a.ferdi && say && tapildi<=say && !j.data.some(m=>m.insights?.data?.length)) {a.ferdi=true;delete a.after;}
@@ -62,7 +68,9 @@ async function yenile(state,{env,fetch:f=globalThis.fetch,now=Date.now(),log=()=
     const icmal=topla(Object.values(a.rows));
     if (icmal.say && (tapildi || !state.igBaxis)) state.igBaxis={...icmal,t:now};
     state.igBaxisHal={t:now,k:icmal.say?"ok":"bos",ferdi:!!a.ferdi};
-    state.igSonra=now+(a.after || a.ferdi && say && j.data.length>4 ?(a.ferdi?300000:600000):6*3600000);
+    // İlk 100 nümunəni az yükdə tez topla. Sonra saatda altı səhifə.
+    const ara=a.ferdi?300000:icmal.say<100 && yuk<50?120000:600000;
+    state.igSonra=now+(a.after || a.ferdi && say && j.data.length>4 ?ara:6*3600000);
     log("v2 mix: Instagram Reels baxışları "+icmal.say+", mövzular "+Object.keys(icmal.bal).length);
   } catch(e) {
     if(e.message==="100")delete state.igArxiv?.after;
