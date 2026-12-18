@@ -1,13 +1,23 @@
+v2 skip: 2133971805438345568 — mövzu seçimi bağlıdır
+v2 skip: 2133970558576435510 — mövzu seçimi bağlıdır
+v2 skip: 2133970459238469919 — mövzu seçimi bağlıdır
+v2 skip: tg-flash1news/116037 — eyni video
+v2 skip: 2133964108533792910 — mövzu seçimi bağlıdır
+v2 skip: 2133962845570076952 — mövzu seçimi bağlıdır
+v2 skip: 2133962792826765576 — təhlükəsizlik rəddi yapışıqdır (qan: Navanın miqrasiya əməliyyatı zamanı İCE əməkdaşına təpik vurması)
+v2 skip: 2133958242841620625 — mövzu seçimi bağlıdır
+v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
+v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 243 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133950574727151731 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 1: 2132460611149971751
-v2 secim: 1791 ms — gələn 116, blok 12, köhnə 1, təkrar 5, sahib 1, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1786 ms — gələn 116, blok 12, köhnə 1, təkrar 5, sahib 1, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 74
-v2 fetch: IG sıra ok/520/8/8/0,ok/156/8/7/4,ok/610/8/6/0,ok/247/8/6/5,ok/458/8/4/0,ok/337/8/7/1,ok/397/8/4/2,ok/428/8/4/4,ok/96/8/4/0,ok/277/8/8/8,ok/126/8/1/1,vaxt/700/8/3/2,ok/670/8/7/1,ok/66/8/8/8,ok/640/8/6/6,ok/550/8/8/7 X sıra 500/9,500/2,500/4,500/1,200/0,500/14,500/3,500/1,500/9,200/1,200/7,200/2,500/1
-v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 27, keş 16, ig ünvansız 13, x 70 (isti 13), 4 dəq 2, rss 556, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 116 namizəd (sahib 15, x 70, tg 41, ig 27, rss 556)
+v2 fetch: IG sıra ok/552/8/8/0,ok/187/8/7/4,ok/642/8/6/0,ok/279/8/6/5,ok/489/8/4/0,ok/369/8/7/1,ok/429/8/4/2,ok/459/8/4/4,ok/127/8/4/0,ok/309/8/8/8,ok/157/8/1/1,vaxt/732/8/3/2,ok/6/8/7/1,ok/97/8/8/8,ok/672/8/6/6,ok/582/8/8/7 X sıra 500/9,500/2,500/4,500/1,200/0,500/14,500/3,500/1,500/9,200/1,200/6,200/2,500/1
+v2 fetch: tg 70/71 kanal, video 40, ig 1/16 hesab, video 26, keş 15, ig ünvansız 13, x 70 (isti 13), 4 dəq 2, rss 559, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 115 namizəd (sahib 14, x 70, tg 40, ig 26, rss 559)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -26,15 +36,5 @@ v2 skip: 2133956202543669466 — mövzu seçimi bağlıdır
 v2 skip: 2133954973633237248 — köhnə xəbər: ilk dərc 243 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2133954736755749344 — mövzu seçimi bağlıdır
 v2 skip: 2133950574727151731 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 1 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 12 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 3
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2132460611149971751
-v2 secim: 1887 ms — gələn 116, blok 12, köhnə 1, təkrar 5, sahib 1, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 14604 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 14679 ms, yeni video yoxdur
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 14839 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
