@@ -1,4 +1,3 @@
-v2 fetch: IG sıra ok/212/8/8/0,ok/32/8/2/0,ok/122/8/5/0,ok/362/8/6/4,ok/664/8/3/0,ok/152/8/7/1,ok/2/8/4/4,ok/452/8/5/5,ok/302/8/4/0,ok/633/8/8/8,ok/543/8/0/0,ok/512/8/3/2,ok/182/8/6/4,ok/392/8/8/8,ok/332/8/7/7,ok/92/8/8/7 X sıra 500/3,404/0,404/1,500/1,500/3,500/3,404/1,404/2,404/4,404/3,404/6,500/0,500/3
 v2 fetch: tg 71/71 kanal, video 30, ig 1/16 hesab, video 20, keş 15, ig ünvansız 15, x 40 (isti 13), 4 dəq 0, rss 945, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
 v2 fetch: 75 namizəd (sahib 12, x 40, tg 30, ig 20, rss 945)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: tg-unikal_az/102527 — eyni hadisə 238 dəq əvvəl
 v2 skip: ig-17971066073982303 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 13 digər 1 təsdiq 7 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 3, youtube son 60 dəq 4/5 gün AZ 20 digər 1 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
+v2 sahib: 1 növbədə, təzə 1: 2131283676805623985
