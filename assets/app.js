@@ -250,8 +250,8 @@ function ago(iso) {
 function fullDate(iso) { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
 function today() { const a = new Date(), r = `${DAYS[a.getDay()]}, ${a.getDate()} ${MONTHS[a.getMonth()]} ${a.getFullYear()}`; return r.charAt(0).toLocaleUpperCase("az") + r.slice(1); }
 const FRESH_MS = 15 * 60e3; // «Son dəqiqə» nişanı və bildiriş: son 15 dəqiqə (əvvəl 1 saat idi, hər kart nişan alırdı)
-const isFresh = a => { const age = Date.now() - new Date(a.publishedAt).getTime(); return age >= 0 && age < FRESH_MS; };
-const withinHour = a => { const age = Date.now() - new Date(a.publishedAt).getTime(); return age >= 0 && age < HOUR; };
+const isFresh = a => { const age = Date.now() - atOf(a); return age >= 0 && age < FRESH_MS; };
+const withinHour = a => { const age = Date.now() - atOf(a); return age >= 0 && age < HOUR; };
 // Mənbə yeni vərəqədə açılır.
 const TOUCH_UI = typeof matchMedia === "function" && matchMedia("(hover:none)").matches;
 const OUT = `target="_blank" rel="noopener noreferrer"`;
@@ -283,7 +283,7 @@ const FOREIGN_FL = /birinci xan[ıi]m(?:ı|ın|ına|ını|ında|ından|ının)(?
 const aboutOurLeaders = a => { const t = `${a.title || ""} ${a.summary || ""}`; return OUR_LEADERS.test(t) && !(FOREIGN_FL.test(t) && !AZ_CTX.test(t)); };
 function prezHome(list, all = list) {
   const now = Date.now();
-  const age = a => now - new Date(a.publishedAt).getTime();
+  const age = a => now - atOf(a);
   // Rəsmi mənbələr (STATE_SRC)
   const prez = list.filter(a => a.category === "prezident" && (OFFICIAL_SRC.has(a.source) || STATE_SRC.has(a.source)));
   // Rəsmi səhifələr limitsiz, digər mənbə ən çox 3 kart
@@ -371,7 +371,7 @@ function preferPrimary(a, b) {
 function clusterArticles(list) {
   if (!list?.length || list.some(a => a.alts?.length)) return list;
   const prepared = list.map(a => {
-    const dt = new Date(a.publishedAt).getTime();
+    const dt = atOf(a);
     const toks = titleTokens(a.title);
     return { dt: Number.isNaN(dt) ? null : dt, toks, sh: shingles(toks), a };
   }).sort((x, y) => (y.dt ?? 0) - (x.dt ?? 0));
@@ -1082,6 +1082,15 @@ function* newsSteps() {
     const alts = a.alts.slice(0, ALT_IMAGES), alt = alts.find(x => x.imageUrl) || alts.find(x => S.og?.[x.sourceUrl]);
     if (alt) a.imageUrl = alt.imageUrl || S.og?.[alt.sourceUrl];
   }
+  // Ana səhifədən erkən çıxanda ilk ekranın şəkil/saat və yol keşləri
+  // hələ boşdur. Qayıdışda bütün lenti eyni kadrda yoxlamamaq üçün
+  // mövcud emal dilimlərində hazırla. Heç bir şəkil sorğusu göndərilmir.
+  if (S.homeKeep) for (let i = 0; i < d.articles.length; i += 64) {
+    const part = d.articles.slice(i, i + 64);
+    part.forEach(imageCandidates);
+    roadItems(part);
+    yield;
+  }
   return d;
 }
 function commitNews(d) {
@@ -1432,7 +1441,11 @@ function shell() {
     S.langOpen = false; S.keepClub = false; S.shown = PAGE; S.lateDone = 0; S.svcOpen = false; if (!kept) { S.club = null; S.sportTab = null; S.clubUrl = ""; }
     // Geri düyməsi ilə saxlanmış ana səhifəyə qayıdanda oxucu qaldığı yerə düşür (sahib 2026-12-06: «geri də çox çətin qayıdır»); brauzerin
     // öz bərpası scrollTo(0, 0) ilə yarışırdı və Tıxacdan qayıdan oxucu bəzən ən yuxarıda qalırdı. Keçid (Əsas düyməsi) yenə yuxarıdan.
-    S.renderPending = false; S.pendingNew = 0; syncNewPill(); syncQuery(); render(); window.scrollTo(0, S.pop && S.keptY || 0); S.pop = S.keptY = 0; $("#view")?.focus({ preventScroll: true });
+    S.renderPending = false; S.pendingNew = 0; syncNewPill(); syncQuery(); render();
+    const y = S.pop && S.keptY || 0;
+    S.pop = S.keptY = 0;
+    if (y || S.sy) window.scrollTo(0, y);
+    afterFrame(() => { if (S.prevRoute === r && document.activeElement === document.body) $("#view")?.focus({ preventScroll: true }); });
     if ($("#navpop")) $("#navpop").hidden = true;
     if (kept) scrollToClub();
   };
@@ -1529,7 +1542,6 @@ function renderTopbar() {
 
 const NAV_PRIMARY = ["sondeqiqe", "gundem", "siyaset", "iqtisadiyyat", "idman", "bolgeler", "sosial"], NAV_PHONE = ["idman", "bolgeler"]; // sahib, 2026-11-10: Gündəm və Dünya ☰-də, yerinə «Ana ekrana» düyməsi; ana ekrandan açılanda (düymə yoxdur) Gündəm və Dünya qayıdır
 // Ölçmə bir dəfə, dəyişikliklərdən sonra.
-const afterPaint = fn => globalThis.requestAnimationFrame ? requestAnimationFrame(fn) : fn();
 // Kadr boyanandan sonra (rAF kadrdan əvvəldir): ölçü oxuyan kod brauzerin öz yerləşdirməsini işlədir, ikinci yerləşdirmə olmur.
 const afterFrame = fn => globalThis.requestAnimationFrame ? requestAnimationFrame(() => setTimeout(fn)) : fn();
 // Telefonda qısa ad.
@@ -1548,7 +1560,7 @@ function renderNav() {
     `<div class="nav-tg">${PREZ_BAR_GET()}</div>`; // sahib 2026-12-10: «Videolentə bax» sətrinin yerinə Zuğulba Xronikası — kartın öz zolağı, olduğu kimi
   if (h === S.navH) return;
   S.navH = $("#nav").innerHTML = h;
-  afterPaint(fitNav);
+  afterFrame(fitNav);
 }
 // Bölmə səhifəsində alt başlıqlar kartların düz üstündədir.
 const subNav = slug => SUB_TABS[slug] ? navRows(slug) : "";
@@ -1686,7 +1698,7 @@ function renderTicker() {
   S.tickAnchor = tickerAnchor();
   if (S.data) idle(() => storage.setItem(TICK_KEY, JSON.stringify({ at: Date.now(), lang, rows: list.map(({ title, summary, source, sourceUrl, category, publishedAt }) => ({ title, summary, source, sourceUrl, category, publishedAt })) })), 1500, 5000);
   $("#ticker").innerHTML = html;
-  afterPaint(startTicker);
+  afterFrame(startTicker);
 }
 const TICK_SPEED = 55, TICK_KEY = "8ulduz-ticker"; // px/s
 let tickAnim = null, tickT = 0, tickMoved = false, tickMap = null;
@@ -1887,21 +1899,22 @@ function setLang(v) {
 }
 // fold «й»-ni «и» edir, ona görə «ой/ей» burada «ои/еи» yazılır.
 // Bölgələr: 14 iqtisadi rayon və onların şəhər, rayonları.
+const place = name => ({ name, keys: [name.replace("İ", "i").toLowerCase()] });
 const REGION_TABS = [
   { name: "Bakı", keys: ["bakı", "baku", "баку"] },
-  { name: "Abşeron-Xızı", groups: [{ group: "", items: [{ name: "Sumqayıt", keys: ["sumqayıt", "сумгайыт", "сумгаит"] }, { name: "Abşeron", keys: ["abşeron"] }, { name: "Xırdalan", keys: ["xırdalan"] }, { name: "Xızı", keys: ["xızı"] }] }] },
-  { name: "Dağlıq Şirvan", groups: [{ group: "", items: [{ name: "Ağsu", keys: ["ağsu"] }, { name: "İsmayıllı", keys: ["ismayıllı"] }, { name: "Qobustan", keys: ["qobustan"], not: ["qobustan qoruğ"] }, { name: "Şamaxı", keys: ["şamaxı"] }] }] },
-  { name: "Gəncə-Daşkəsən", groups: [{ group: "", items: [{ name: "Gəncə", keys: ["gəncə", "гяндж"] }, { name: "Daşkəsən", keys: ["daşkəsən"] }, { name: "Goranboy", keys: ["goranboy"] }, { name: "Göygöl", keys: ["göygöl"] }, { name: "Naftalan", keys: ["naftalan"] }, { name: "Samux", keys: ["samux"] }] }] },
-  { name: "Qarabağ", groups: [{ group: "", items: [{ name: "Xankəndi", keys: ["xankəndi", "ханкенди"] }, { name: "Ağcabədi", keys: ["ağcabədi"] }, { name: "Ağdam", keys: ["ağdam"] }, { name: "Bərdə", keys: ["bərdə"] }, { name: "Füzuli", keys: ["füzuli"], not: ["məhəmməd füzuli", "füzuli adına", "füzuli poeziya"] }, { name: "Xocalı", keys: ["xocalı"] }, { name: "Xocavənd", keys: ["xocavənd"] }, { name: "Şuşa", keys: ["şuşa", "шуш"] }, { name: "Tərtər", keys: ["tərtər"] }] }] },
-  { name: "Qazax-Tovuz", groups: [{ group: "", items: [{ name: "Ağstafa", keys: ["ağstafa"] }, { name: "Gədəbəy", keys: ["gədəbəy"] }, { name: "Qazax", keys: ["qazax"], not: ["qazaxıstan"] }, { name: "Şəmkir", keys: ["şəmkir"] }, { name: "Tovuz", keys: ["tovuz"] }] }] },
-  { name: "Quba-Xaçmaz", groups: [{ group: "", items: [{ name: "Xaçmaz", keys: ["xaçmaz"] }, { name: "Quba", keys: ["quba"] }, { name: "Qusar", keys: ["qusar"] }, { name: "Siyəzən", keys: ["siyəzən"] }, { name: "Şabran", keys: ["şabran"] }] }] },
-  { name: "Lənkəran-Astara", groups: [{ group: "", items: [{ name: "Lənkəran", keys: ["lənkəran", "ленкоран", "лянкяран"] }, { name: "Astara", keys: ["astara"] }, { name: "Cəlilabad", keys: ["cəlilabad"] }, { name: "Lerik", keys: ["lerik"] }, { name: "Masallı", keys: ["masallı"] }, { name: "Yardımlı", keys: ["yardımlı"] }] }] },
-  { name: "Mərkəzi Aran", groups: [{ group: "", items: [{ name: "Mingəçevir", keys: ["mingəçevir", "мингячевир"] }, { name: "Yevlax", keys: ["yevlax", "евлах"] }, { name: "Ağdaş", keys: ["ağdaş"] }, { name: "Göyçay", keys: ["göyçay"] }, { name: "Kürdəmir", keys: ["kürdəmir"] }, { name: "Ucar", keys: ["ucar"] }, { name: "Zərdab", keys: ["zərdab"] }] }] },
-  { name: "Mil-Muğan", groups: [{ group: "", items: [{ name: "Beyləqan", keys: ["beyləqan"] }, { name: "İmişli", keys: ["imişli"] }, { name: "Saatlı", keys: ["saatlı"] }, { name: "Sabirabad", keys: ["sabirabad"] }] }] },
-  { name: "Naxçıvan MR", groups: [{ group: "", items: [{ name: "Naxçıvan", keys: ["naxçıvan", "нахчыван", "нахичеван"] }, { name: "Babək", keys: ["babək"], not: ["babək xürrəm", "babək qala"] }, { name: "Culfa", keys: ["culfa"] }, { name: "Kəngərli", keys: ["kəngərli"] }, { name: "Ordubad", keys: ["ordubad"] }, { name: "Sədərək", keys: ["sədərək"] }, { name: "Şahbuz", keys: ["şahbuz"] }, { name: "Şərur", keys: ["şərur"] }] }] },
-  { name: "Şəki-Zaqatala", groups: [{ group: "", items: [{ name: "Şəki", keys: ["şəki", "шеки"] }, { name: "Balakən", keys: ["balakən"] }, { name: "Qax", keys: ["qax"] }, { name: "Qəbələ", keys: ["qəbələ"] }, { name: "Oğuz", keys: ["oğuz"], not: ["oğuz xan", "oğuz türk", "oğuz el"] }, { name: "Zaqatala", keys: ["zaqatala"] }] }] },
-  { name: "Şərqi Zəngəzur", groups: [{ group: "", items: [{ name: "Cəbrayıl", keys: ["cəbrayıl"] }, { name: "Kəlbəcər", keys: ["kəlbəcər"] }, { name: "Qubadlı", keys: ["qubadlı"] }, { name: "Laçın", keys: ["laçın"] }, { name: "Zəngilan", keys: ["zəngilan"] }] }] },
-  { name: "Şirvan-Salyan", groups: [{ group: "", items: [{ name: "Şirvan", keys: ["şirvan"] }, { name: "Biləsuvar", keys: ["biləsuvar"] }, { name: "Hacıqabul", keys: ["hacıqabul"] }, { name: "Neftçala", keys: ["neftçala"] }, { name: "Salyan", keys: ["salyan"] }] }] },
+  { name: "Abşeron-Xızı", groups: [{ group: "", items: [{ name: "Sumqayıt", keys: ["sumqayıt", "сумгайыт", "сумгаит"] }, place("Abşeron"), place("Xırdalan"), place("Xızı")] }] },
+  { name: "Dağlıq Şirvan", groups: [{ group: "", items: [place("Ağsu"), place("İsmayıllı"), { name: "Qobustan", keys: ["qobustan"], not: ["qobustan qoruğ"] }, place("Şamaxı")] }] },
+  { name: "Gəncə-Daşkəsən", groups: [{ group: "", items: [{ name: "Gəncə", keys: ["gəncə", "гяндж"] }, place("Daşkəsən"), place("Goranboy"), place("Göygöl"), { name: "Naftalan", keys: ["naftalan"] }, place("Samux")] }] },
+  { name: "Qarabağ", groups: [{ group: "", items: [{ name: "Xankəndi", keys: ["xankəndi", "ханкенди"] }, place("Ağcabədi"), place("Ağdam"), place("Bərdə"), { name: "Füzuli", keys: ["füzuli"], not: ["məhəmməd füzuli", "füzuli adına", "füzuli poeziya"] }, place("Xocalı"), place("Xocavənd"), { name: "Şuşa", keys: ["şuşa", "шуш"] }, place("Tərtər")] }] },
+  { name: "Qazax-Tovuz", groups: [{ group: "", items: [place("Ağstafa"), place("Gədəbəy"), { name: "Qazax", keys: ["qazax"], not: ["qazaxıstan"] }, place("Şəmkir"), place("Tovuz")] }] },
+  { name: "Quba-Xaçmaz", groups: [{ group: "", items: [place("Xaçmaz"), place("Quba"), place("Qusar"), place("Siyəzən"), place("Şabran")] }] },
+  { name: "Lənkəran-Astara", groups: [{ group: "", items: [{ name: "Lənkəran", keys: ["lənkəran", "ленкоран", "лянкяран"] }, place("Astara"), place("Cəlilabad"), place("Lerik"), place("Masallı"), place("Yardımlı")] }] },
+  { name: "Mərkəzi Aran", groups: [{ group: "", items: [{ name: "Mingəçevir", keys: ["mingəçevir", "мингячевир"] }, { name: "Yevlax", keys: ["yevlax", "евлах"] }, place("Ağdaş"), place("Göyçay"), place("Kürdəmir"), place("Ucar"), place("Zərdab")] }] },
+  { name: "Mil-Muğan", groups: [{ group: "", items: [place("Beyləqan"), place("İmişli"), place("Saatlı"), place("Sabirabad")] }] },
+  { name: "Naxçıvan MR", groups: [{ group: "", items: [{ name: "Naxçıvan", keys: ["naxçıvan", "нахчыван", "нахичеван"] }, { name: "Babək", keys: ["babək"], not: ["babək xürrəm", "babək qala"] }, place("Culfa"), place("Kəngərli"), place("Ordubad"), place("Sədərək"), place("Şahbuz"), place("Şərur")] }] },
+  { name: "Şəki-Zaqatala", groups: [{ group: "", items: [{ name: "Şəki", keys: ["şəki", "шеки"] }, place("Balakən"), place("Qax"), place("Qəbələ"), { name: "Oğuz", keys: ["oğuz"], not: ["oğuz xan", "oğuz türk", "oğuz el"] }, place("Zaqatala")] }] },
+  { name: "Şərqi Zəngəzur", groups: [{ group: "", items: [place("Cəbrayıl"), place("Kəlbəcər"), place("Qubadlı"), place("Laçın"), place("Zəngilan")] }] },
+  { name: "Şirvan-Salyan", groups: [{ group: "", items: [{ name: "Şirvan", keys: ["şirvan"] }, place("Biləsuvar"), place("Hacıqabul"), place("Neftçala"), place("Salyan")] }] },
 ];
 // Alt başlığı olan bölmələr.
 const SUB_TABS = { idman: SPORT_TABS, bolgeler: REGION_TABS };
@@ -1924,22 +1937,28 @@ const TOPIC_TEXT = new WeakMap(), CLUB_HIT = {}; // CLUB_HIT: alt bölmə süzg�
 const hit = (a, c) => CLUB_HIT[a.id + a.title + c] ??= clubMatches(a, c);
 // Alt bölmənin siyahısı: Bölgələrdə yer bütün lent və arxivlərdə axtarılır («Qəbələ», «Sabah» həm də klubdur — idman çıxılır), idmanda bölmənin öz siyahısında.
 const clubList = (slug, c, list) => slug === "bolgeler" ? byDate(allNews().filter(a => a.category !== "idman" && hit(a, c))) : list.filter(a => hit(a, c));
-function clubMatches(a, club) {
-  const topic = sportTopic(club);
-  if (!topic || topic.skip?.includes(a.source)) return false;
-  if (topic.sources?.includes(a.source)) return true;
-  if (topic.tp) return !!a.tp?.includes(topic.tp); // bölmənin alt bölməsi: serverin etiketi (movzu.SECTION_TOPICS)
-  // Mətn bir dəfə hazırlanır.
+function topicText(a) {
   let seen = TOPIC_TEXT.get(a);
   if (!seen) {
     const raw = decode(a.title + ' ' + (a.summary || ''));
     TOPIC_TEXT.set(a, seen = {raw, text: ` ${topicKey(raw)} `});
   }
+  return seen;
+}
+function clubMatches(a, club) {
+  const topic = sportTopic(club);
+  if (!topic || topic.skip?.includes(a.source)) return false;
+  if (topic.sources?.includes(a.source)) return true;
+  if (topic.tp) return !!a.tp?.includes(topic.tp); // bölmənin alt bölməsi: serverin etiketi (movzu.SECTION_TOPICS)
+  // Server transferi istisna edibsə mətnin və bütün söz qruplarının yoxlanmasına ehtiyac yoxdur.
+  const transfer = a.tp && topic.stems?.[0] === "transfer";
+  if (transfer && !a.tp.includes("transfer")) return false;
+  const seen = topicText(a);
   // Mövzu sözləri bir dəfə normallaşır.
   if ((topic.notK ||= (topic.not || []).map(w => (w[0] == " " ? " " : "") + topicKey(w))).some(w => seen.text.includes(w))) return false;
   if (topic.must && !topic.mustSites.includes(a.source) && !(topic.mustK ||= topic.must.map(w => ` ${topicKey(w)}`)).some(w => seen.text.includes(w))) return false;
   // tp: serverin etiketi (movzu.py). Transferdə qərar onundur (petrol/bank transferi düşmür), komandada əlavə uyğunluqdur.
-  if (a.tp) { if (topic.stems?.[0] == "transfer") return a.tp.includes("transfer"); if (a.tp.includes(teamSlug(club))) return !0; }
+  if (transfer || a.tp?.includes(topic.slugKey ||= teamSlug(club))) return true;
   if (topic.quoted && (topic.quotedRx ||= new RegExp(`["«“'‘„]${topic.quoted}["»”'’]`, "iu")).test(seen.raw)) return true;
   // Word starts allow suffixes (Qarabağın).
   if (topicRx(topic).test(seen.text)) return true;
@@ -1971,7 +1990,7 @@ const leagueLink = (l, on) => l.href ? `<a class="pill" href="${l.href}">${LINE}
   : `<a class="pill${on ? " on" : ""}" href="#/komanda/${teamSlug(l.short)}" data-liga="${esc(l.short)}">${l.id ? `${LINE}${leagueLabel(l.id, l.label)}</span>` : `<span>${esc(l.label)}</span>${l.place ? `<small>${esc(l.place)}</small>` : ""}`}</a>`;
 function navGroups(tabs, open) {
   const groups = tabs.find(t => t.name === open)?.groups || [];
-  if (open === "Transfer xəbərləri") return groups.map(g => ({ ...g, items: g.items.filter(t => t.label !== "Basketbol" || withArchive("idman", S.data?.articles || []).some(a => a.category === "idman" && clubMatches(a, t.name))) }));
+  if (open === "Transfer xəbərləri") return groups.map(g => ({ ...g, items: g.items.filter(t => t.label !== "Basketbol" || S.data && catPool("idman", S.data.articles.filter(a => a.category === "idman")).some(a => a.category === "idman" && clubMatches(a, t.name))) }));
   // Məlumat çatana qədər klubların düymələri qalır.
   if (open === "Basketbol") return navLeagues("idman", open).length ? [] : groups;
   // Futbolda klub düymələri (köhnə görünüş) yoxdur: liqalar navLeagues-dədir. Sahib 2026-11-27: «futbol bölməsi niyə ən birinci hala
@@ -2096,7 +2115,7 @@ function alertStrip() {
 }
 function photoStrip(list) {
   const cut = Date.now() - 30 * HOUR;
-  const pics = byDate(list.filter(a => a.imageUrl && new Date(a.publishedAt).getTime() > cut)).slice(0, 14);
+  const pics = byDate(list.filter(a => a.imageUrl && atOf(a) > cut)).slice(0, 14);
   if (pics.length < 4) return "";
   return `<section><div class="sec-h"><h2>Foto qalereya</h2><span class="cnt">günün şəkilləri</span></div><div class="strip"><div class="phrow">${pics.map(a => `<a href="${safeHref(a.sourceUrl)}" ${OUT}>${img(a)}<span>${txt(a.title)}</span></a>`).join("")}</div></div></section>`;
 }
@@ -2161,10 +2180,10 @@ function videosView() {
   if (!items.length) return `${head}<p class="empty">Video lent hazırda açılmır. Bir az sonra yenidən baxın.</p>`;
   return `${head}<div class="ytgrid">${items.map(v => ytTile(v)).join("")}</div>`;
 }
-function catSection(c, list) {
+function catSection(c, list, count) {
   if (!list.length) return "";
-  list = picFirst(list);
-  return `<section><div class="sec-h"><h2>${esc(c.label)}</h2><span class="cnt">${list.length} xəbər</span><a class="more" href="/bolme/${c.slug}/">Bütün xəbərlər →</a></div><div class="strip category-strip"><div class="news-row">${list.slice(0, 12).map(card).join("")}</div></div></section>`;
+  if (!count) list = picFirst(list);
+  return `<section><div class="sec-h"><h2>${esc(c.label)}</h2><span class="cnt">${count || list.length} xəbər</span><a class="more" href="/bolme/${c.slug}/">Bütün xəbərlər →</a></div><div class="strip category-strip"><div class="news-row">${list.slice(0, 12).map(card).join("")}</div></div></section>`;
 }
 
 function skeleton(kind) {
@@ -2197,7 +2216,7 @@ function heroPick(list, need = 9) {
   const now = Date.now();
   for (const hours of [18, 48]) {
     const cut = now - hours * HOUR;
-    const pool = list.filter(a => { const t = new Date(a.publishedAt).getTime(); return t >= cut && t <= now + 5 * 60e3; });
+    const pool = list.filter(a => { const t = atOf(a); return t >= cut && t <= now + 5 * 60e3; });
     if (pool.length >= need) return diverse(rankBySources(pool), need);
   }
   return diverse(rankBySources(list), need);
@@ -2221,8 +2240,8 @@ function setupVlent() {
   const el = $("#vlent");
   if (!el || el._io) return;
   const go = () => import("./vlent.js").then(m => m.mount(el, S, motionOff)).catch(() => {});
-  if (!globalThis.IntersectionObserver) { go(); return; }
-  el._io = new IntersectionObserver(r => { if (r.some(e => e.isIntersecting)) { el._io.disconnect(); go(); } }, { rootMargin: "900px 0px" });
+  if (!IO) { go(); return; }
+  el._io = new IO(r => { if (r.some(e => e.isIntersecting)) { el._io.disconnect(); go(); } }, { rootMargin: "900px 0px" });
   el._io.observe(el);
 }
 function unifiedVideo(list) {
@@ -2235,18 +2254,22 @@ function homeArchive(slug) {
   (S.archiveHome ||= new Set()).add(slug); loadArchive(slug); // gələndə baş səhifə yenidən çəkilir
   return filtered(S.archive?.[slug]?.rows || []).slice(0, 12);
 }
+// Eni 600 px-ə qədər olan ekranda Zuğulba menyudadır. CSS-in gizlətdiyi
+// əlavə 44 kartı yaratmırıq. Telefon çevriləndə masaüstü lenti geri gəlir.
+const phoneHome = globalThis.matchMedia?.("(max-width:600px)");
+phoneHome?.addEventListener?.("change", () => { if (S.viewHome) renderView(); });
 function homeView() {
   const m = filtered(S.data.articles), hero = heroPick(m.filter(a => a.category !== "prezident" && imgUrl(a)), HERO_COUNT);
   const used = new Set(hero.slice(0, HERO_ONLY).map(a => a.id));
   const remaining = m.filter(a => !used.has(a.id) && a.category !== "prezident");
-  const top = `<h1 class="sr-only">8ulduz — Azərbaycan və dünyadan son xəbərlər</h1><div class="top2">${heroBlock(hero)}${prezBlock(prezHome(m, S.data.articles))}</div>` + optional(adHtml) + latestBlock(remaining) + (uiLang(S.lang) ? "" : VLENT);
+  const top = `<h1 class="sr-only">8ulduz — Azərbaycan və dünyadan son xəbərlər</h1><div class="top2">${heroBlock(hero)}${phoneHome?.matches ? "" : prezBlock(prezHome(m, S.data.articles))}</div>` + optional(adHtml) + latestBlock(remaining) + (uiLang(S.lang) ? "" : VLENT);
   if (S.partial) return top; // qalanı tam lentlə gəlir, görünən hissənin altında
   // Yuxarıda görünən xəbər təkrarlanmır.
-  const seen = new Set([...hero, ...picFirst(byDate(remaining)).slice(0, S.latestCount || 8)].map(a => a.id)), fresh = a => !seen.has(a.id);
+  const seen = new Set([...hero, ...S.homeLatest.ranked.slice(0, S.latestCount || 8)].map(a => a.id)), fresh = a => !seen.has(a.id);
   // Slayderdəki xəbər bölmədə də qalır; lentdə yoxdursa arxiv.
   const secs = homeCats().map(c => {
     const all = (c.slug === "idman" ? S.data.articles : remaining).filter(a => a.category === c.slug), own = all.filter(fresh);
-    return lazySection(catSection(c, byDate(own.length >= 4 ? own : all.length ? all : homeArchive(c.slug))));
+    return lazySection(c, byDate(own.length >= 4 ? own : all.length ? all : homeArchive(c.slug)));
   }).join("");
   return top + secs + optional(() => unifiedVideo(byDate(m.filter(a => a.video)))) + optional(() => photoStrip(m.filter(fresh))) + `<details class="service-panel" data-fb${S.svcOpen ? " open" : ""}><summary>İdman nəticələri və cədvəllər ▾</summary>${S.svcOpen || S.fbView ? optional(() => footballBlock(S.data.articles)) : ""}</details>` + `<details class="service-panel"><summary>Yol və hava ▾</summary>${optional(alertStrip)}</details>`;
 }
@@ -2407,11 +2430,53 @@ async function loadArchive(slug) {
     S.archive[slug].rows = d.articles.filter(a => !removedSource(a) && !policyViolation(a)).map(a => ({...a, alts: (a.alts || []).filter(alt => !altForbidden(a, alt))})); S.arxV = (S.arxV || 0) + 1;
     await warmKeys(S.archive[slug].rows); // çəkiliş (requestRender) açarlar hazır olandan sonra
     const r = route();
-    if ((r.name === "section" && (r.slug === slug || (r.slug === "bolgeler" && S.club))) || r.name === "search" || (r.name === "home" && S.archiveHome?.has(slug)) || (r.name === "team" && slug === "idman")) requestRender(false);
+    if (r.name === "search" || r.slug === "bolgeler" && S.club) return prepareIndex();
+    if ((r.name === "section" && r.slug === slug) || (r.name === "home" && S.archiveHome?.has(slug)) || (r.name === "team" && slug === "idman")) requestRender(false);
   } catch { cur.at -= 174e4; } // alınmadı: 30 dəqiqə yox, 1 dəqiqə sonra yenidən
 }
+function* indexSteps(data) {
+  const rows = [...data.articles];
+  for (const c of CATS) {
+    for (const a of S.archive?.[c.slug]?.rows || []) if (!removedArticle(a)) rows.push(a);
+    yield;
+  }
+  return rows.length === data.articles.length ? data.articles : yield* collapseSteps(rows);
+}
+// Bir neçə arxiv birlikdə gələndə yalnız son nüsxəni tamamla. Yazı və klik
+// zamanı cari lent dərhal görünür, tam nəticə hazır olanda əvəzlənir.
+let indexing;
+async function prepareIndex() {
+  const d = S.data, v = S.arxV, search = !!S.q;
+  if (!d || indexing?.d === d && indexing.v === v && indexing.search === search) return;
+  const job = indexing = { d, v, search };
+  let t = 0;
+  function* build() {
+    const rows = S.allD === d && S.allV === v ? S.all : yield* indexSteps(d);
+    for (const a of rows) {
+      if (search) searchText(a);
+      else if (a.category !== "idman") topicText(a);
+      yield;
+    }
+    return rows;
+  }
+  const it = build();
+  let r;
+  do {
+    if (nowMs() - t >= 10 || !t) {
+      await yieldMain();
+      if (indexing !== job || d !== S.data || v !== S.arxV) return;
+      t = nowMs();
+    }
+  } while (!(r = it.next()).done);
+  S.allD = d; S.allV = v; S.all = r.value;
+  const p = route();
+  if (p.name === "search" || p.slug === "bolgeler" && S.club) renderView();
+}
 function allNews() {
-  if (S.allD !== S.data || S.allV !== S.arxV) { S.allD = S.data; S.allV = S.arxV; S.all = collapseExact([...S.data.articles, ...CATS.flatMap(c => S.archive?.[c.slug]?.rows || []).filter(a => !removedArticle(a))]); }
+  if (S.allD !== S.data || S.allV !== S.arxV) {
+    if (indexing?.d === S.data && indexing.v === S.arxV) return S.data.articles;
+    S.all = drain(indexSteps(S.data)); S.allD = S.data; S.allV = S.arxV;
+  }
   return S.all;
 }
 const ARCHIVE_POOLS = new WeakMap();
@@ -2650,7 +2715,7 @@ function restoreAnchor(box, a) {
 function patchChildren(box, fresh, changed) {
   const old = [...box.children], keyed = !!box.matches?.(KEYED), pool = keyed && new Map(old.map(n => [n._src, n])), kept = new Set(), anchor = keyed && anchorOf(box);
   fresh.forEach((node, i) => {
-    rememberSrc(node);
+    if (node._src == null) rememberSrc(node);
     let was = old[i];
     if (keyed) {
       const hit = pool.get(node._src);
@@ -2706,12 +2771,12 @@ function moreLatest(was) {
   idle(renderView, 300, 2000);
   return true;
 }
-function wire(changed) {
+function wire(changed, restored) {
   if (!changed.length) return;
   const has = sel => changed.some(n => n.matches(sel) || n.querySelector(sel));
   if (has("[data-marquee]")) setupMarquees();
-  setupStrips(new Set(changed.flatMap(n => [n.closest(".strip"), ...n.querySelectorAll(".strip")]).filter(Boolean))); // içəridən yenilənən slayderin oxları da
-  if (has(".hero-strip") || has(".hero-main")) setupHeroImages();
+  if (!restored) setupStrips(new Set(changed.flatMap(n => [n.closest(".strip"), ...n.querySelectorAll(".strip")]).filter(n => n && !n.matches("#view>section>.strip")))); // içəridən yenilənən slayderin oxları da
+  if (!restored && (has(".hero-strip") || has(".hero-main"))) setupHeroImages();
   setupFeatureLents();
   setupLazySections();
   if (has("#vlent")) setupVlent();
@@ -2730,12 +2795,15 @@ const idle = (fn, ms = 200, max = 1500) => (globalThis.requestIdleCallback || (f
 // mütləq gəlmiş olurdu və DOM atılırdı (2026-12-06 ölçüsü: 3/3 dəfə, geri 0,7–1,4 s).
 const homeKey = () => [S.data, S.arxV, Date.now() / 6e4 | 0, S.og, S.video, S.football, S.sports, S.social, S.warn, S.ads, S.lang, S.latestCount, S.fbTab, S.fbLeague, S.dinOn, S.error, storage.getItem(SAVE_KEY), storage.getItem(SECT_KEY)];
 const keyDiff = (a, b) => a.reduce((d, x, i) => x === b[i] ? d : i < 10 ? d || 1 : 2, 0); // 0 eyni, 1 yumşaq, 2 atılır
+function homeFragment(v) {
+  const frag = document.createDocumentFragment();
+  frag.append(...v.childNodes);
+  return { frag, key: homeKey(), at: Date.now(), y: S.sy };
+}
 function keepHome(v) {
   S.homeKeep = null;
   if (!S.data || !S.viewPage || !v.firstChild) return;
-  const frag = document.createDocumentFragment();
-  frag.append(...v.childNodes);
-  S.homeKeep = { frag, page: S.viewPage, key: homeKey(), at: Date.now(), y: S.sy };
+  S.homeKeep = { ...homeFragment(v), page: S.viewPage, width: viewWidth() };
   S.viewPage = null;
 }
 function restoreHome(v) {
@@ -2744,12 +2812,14 @@ function restoreHome(v) {
   S.homeKeep = null;
   const d = S.data && Date.now() - k.at < NEWS_FULL_MS ? keyDiff(homeKey(), k.key) : 2;
   if (d === 2) return false;
+  if (!k.page && phoneHome?.matches) k.frag.querySelector(".top2 .prez")?.remove();
   v.replaceChildren(k.frag);
   S.viewPage = k.page; S.keptY = k.y;
+  if (!k.page) { idle(renderView); return true; }
   shut("details.altpop[open], details.social-details[open]" + (S.svcOpen ? "" : ", details.service-panel[open]")); // təzə qurulan səhifədəki kimi bağlı
   S.lateDone = v.querySelector("template[data-late]") ? 0 : lateKey(); // dolmuş siyahı yenidən şablona düşməsin
-  wire([...v.children]);
-  if (d) idle(renderView, 500, 2000); // lent və ya dəqiqə dəyişib: boş anda adi çəkiliş (eyni səhifədirsə DOM-a toxunmur)
+  wire([...v.children], k.width === viewWidth() && v.querySelector(".hero-strip[data-pages]"));
+  if (d || k.width !== viewWidth()) idle(renderView, 500, 2000); // lent və ya dəqiqə dəyişib: boş anda adi çəkiliş (eyni səhifədirsə DOM-a toxunmur)
   return true;
 }
 // Paylaşılmış video (lent.js shareLink): lent bir dəfə həmin videodan açılır; bağlayan ana səhifəyə düşür. X videosu (açarı uzun
@@ -2792,7 +2862,12 @@ function renderView() {
     if (waitForNews) { if (pre) return; S.viewPage = null; v.innerHTML = skeleton(r.name === "article" ? "article" : ""); return; }
     const err = !S.error ? "" : !S.data ? netErr("Xəbər lenti yüklənə bilmədi") : `<div class="err" role="status">Son yenilənmə alınmadı. Saxlanmış xəbərlər göstərilir. <button class="btn" data-act="retry">Yenidən yoxla</button></div>`;
     if (r.name === "section" && r.slug === "idman") preTeam();
+    if (S.q || r.slug === "bolgeler") prepareIndex();
     const home = r.name === "home" && !S.q;
+    // İlk lentdən qabaq keçid edilibsə serverin hazır ilk ekranını da qoru.
+    if (!S.viewHome && !home && S.lang === "az" && v.querySelector?.(":scope > .pre-skel[data-prerender] .hero-main")) {
+      S.homeKeep = homeFragment(v);
+    }
     if (S.viewHome && !home) keepHome(v); // ana səhifənin DOM-u kənara çıxanda saxlanır (restoreHome)
     if (!home || !restoreHome(v)) {
       const body = r.name === "rates" ? ratesView() : r.name === "league" ? leagueView() : r.name === "article" ? articleView(r.id) : r.name === "sources" ? sourcesView() : r.name === "about" ? aboutView() : r.name === "notfound" ? lost("Səhifə", "Belə ünvan yoxdur.") : r.name === "saved" ? savedView() : r.name === "sections" ? sectionsView() : r.name === "videos" ? videosView() : r.name === "traffic" ? trafficView() : r.name === "team" ? teamView(r) : S.q ? searchView() : r.name === "section" ? sectionView(r.slug) : homeView();
@@ -2849,6 +2924,7 @@ function warmList(slug, c) {
 function preClub(t) {
   const c = t?.dataset.club, slug = t && (t.closest(".nav-pop")?.dataset.slug || route().slug);
   if (!c || !S.data || S.partial || !SUB_TABS[slug]) return;
+  if (slug === "bolgeler") prepareIndex();
   warmList(slug, c);
 }
 const hashOf = a => a?.getAttribute("href")?.replace(/^\/(bolme\/(?!(?:namaz|hava|mezenne)\/)[^/?#]+).*/, "#/$1"); // namaz, hava, mezenne ayrıca səhifədir, bölmə deyil: arxivi əvvəlcədən istənmir
@@ -2986,7 +3062,7 @@ function jumpToLatest() {
   window.scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + scrollY - stuck - 8), behavior: "smooth" });
 }
 function scrollToClub() {
-  if (S.club && !SUB_TABS[route().slug]?.find(x => x.name === S.club)?.groups) $("#view")?.scrollIntoView({ block: "start" });
+  if (S.club && !SUB_TABS[route().slug]?.find(x => x.name === S.club)?.groups) afterFrame(() => { if (S.club) $("#view")?.scrollIntoView({ block: "start" }); });
 }
 const shut = sel => document.querySelectorAll(sel).forEach(d => { d.open = false; }); // açıq <details> bağlanır
 function onClick(e) {
@@ -3141,7 +3217,7 @@ function setPref(act) {
   applyPrefs();
   renderTopbar();
   setupMarquees();
-  afterPaint(fitNav);
+  afterFrame(fitNav);
 }
 let visitSent = "", gaOn = 0;
 const visitQueue = [], gaQ = [];
@@ -3340,38 +3416,45 @@ const lazyHtml = new Map();
 // testlərin vm mühitində 13 ms idi; Map ilə 0,1 ms (2026-11-09 ölçüsü).
 const KEYS = new Map(); let keyN = 0;
 const keyOf = h => { const k = KEYS.get(h) || String(++keyN); recent(KEYS, h, k, 200); return k; };
-function lazySection(html) {
-  if (!html) return "";
-  const k = keyOf(html);
-  recent(lazyHtml, k, html, 99);
+// Ekrana yaxınlaşmayan bölmənin kartları hazırlanmasın. Açar görünən 12 kartı,
+// şəkilləri, dili, seçilmişləri və vaxtı nəzərə alır. Yalnız bu 12 sətir saxlanır.
+function lazySection(c, list) {
+  const n = list.length;
+  if (!n) return "";
+  const rows = picFirst(list).slice(0, 12);
+  const k = keyOf(JSON.stringify([c.slug, n, S.lang, Date.now() / 6e4 | 0, rows, rows.map(imageCandidates), rows.map(a => isSaved(a.id))]));
+  const make = () => catSection(c, rows, n);
+  recent(lazyHtml, k, IO ? make : make(), 99);
   return `<div class="lazy-sec" data-lazy="${k}"></div>`;
 }
 function lazyFill(box) {
   const h = lazyHtml.get(box.dataset.lazy);
   if (box.firstChild || h == null) return false;
   const t = newEl("template");
-  t.innerHTML = h; S.tr?.(t.content); box.replaceChildren(t.content);
+  t.innerHTML = typeof h === "function" ? h() : h; S.tr?.(t.content); box.replaceChildren(t.content);
   return true;
 }
 function setupLazySections() {
   S.lazyIO?.disconnect();
   const show = box => {
+    if (box.matches(".strip")) return setupStrips([box]);
     if (!lazyFill(box)) return;
     setupStrips(box.querySelectorAll(".strip"));
     if (box.querySelector("[data-marquee]")) setupMarquees();
     if (eagerGo) EAGER.observe(box);   // dolan qutunun şəkilləri (ANCHOR qutunu artıq izləyir)
   };
-  const boxes = [...document.querySelectorAll(".lazy-sec")];
-  if (!globalThis.IntersectionObserver) { boxes.forEach(show); return; }
-  S.lazyIO = new IntersectionObserver(rows => rows.forEach(e => { if (e.isIntersecting) { S.lazyIO.unobserve(e.target); show(e.target); } }), { rootMargin: "900px 0px" });
+  const boxes = [...document.querySelectorAll(".lazy-sec,#view>section>.strip:not([data-pages])")];
+  if (!IO) { boxes.forEach(show); return; }
+  S.lazyIO = new IO(rows => rows.forEach(e => { if (e.isIntersecting) { S.lazyIO.unobserve(e.target); show(e.target); } }), { rootMargin: "900px 0px" });
   boxes.forEach(b => S.lazyIO.observe(b));
 }
 function setupStrips(list) {
   const strips = [...list];
   if (strips.length) requestAnimationFrame(() => setTimeout(() => {
     const on = strips.filter(s => s.isConnected), syncs = [];
+    const plans = on.map(stripPlan); // əvvəl hamısını ölç, sonra köhnə düymələri götür
     on.forEach(s => s.querySelectorAll(".st-btn,.st-dots").forEach(el => el.remove()));
-    on.map(stripPlan).forEach(put => { const sync = put?.(); if (sync) syncs.push(sync); });
+    plans.forEach(put => { const sync = put?.(); if (sync) syncs.push(sync); });
     if (syncs.length) requestAnimationFrame(() => syncs.forEach(f => f()));
   }));
 }
