@@ -1,3 +1,19 @@
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-unikal_az/102527 — eyni hadisə 236 dəq əvvəl
+v2 skip: ig-17971066073982303 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 3/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 630 ms — gələn 77, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11954 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 71
+v2 fetch: IG sıra ok/104/8/8/0,ok/164/8/2/0,ok/14/8/5/0,ok/254/8/6/4,ok/555/8/3/0,ok/44/8/7/1,ok/705/8/4/4,ok/344/8/5/5,ok/194/8/4/0,ok/525/8/8/8,ok/434/8/0/0,ok/404/8/3/2,ok/74/8/6/4,ok/284/8/8/8,ok/224/8/7/7,ok/585/8/8/7 X sıra 500/3,404/0,404/1,500/1,500/3,500/3,404/1,404/2,500/4,404/3,404/6,500/0,404/3
+v2 fetch: tg 71/71 kanal, video 30, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 41 (isti 13), 4 dəq 0, rss 937, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 2, uyğun 0
+v2 fetch: 77 namizəd (sahib 12, x 41, tg 30, ig 21, rss 937)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -8,33 +24,17 @@ v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-unikal_az/102527 — eyni hadisə 236 dəq əvvəl
 v2 skip: ig-17971066073982303 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 3/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 3/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2131283676805623985
-v2 secim: 681 ms — gələn 77, blok 3, köhnə 0, təkrar 7, sahib 1, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11832 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1148 ms — gələn 77, blok 3, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 62/66, fasilə 4, müddət 17723 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt, Mia.az vaxt
 v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30084 ms, müddət 11833 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: yerli dövrə 29999 ms, müddət 17723 ms, sayt fasilə 1, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30084 ms, cavab 71/71, müddət 11959 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 71
-v2 fetch: IG sıra ok/82/8/8/0,ok/142/8/2/0,ok/773/8/5/0,ok/232/8/6/4,ok/533/8/3/0,ok/22/8/7/1,ok/683/8/4/4,ok/322/8/5/5,ok/172/8/4/0,ok/503/8/8/8,ok/412/8/0/0,ok/382/8/3/2,ok/52/8/6/4,ok/262/8/8/8,ok/202/8/7/7,ok/563/8/8/7 X sıra 500/3,404/0,500/1,500/1,500/3,404/3,404/1,404/2,500/4,404/3,404/6,500/0,404/3
-v2 fetch: tg 71/71 kanal, video 31, ig 1/16 hesab, video 21, keş 15, ig ünvansız 15, x 41 (isti 13), 4 dəq 0, rss 938, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 3, uyğun 0
-v2 fetch: 77 namizəd (sahib 12, x 41, tg 31, ig 21, rss 938)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133914225919897980 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2133895073385566365 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-unikal_az/102527 — eyni hadisə 236 dəq əvvəl
-v2 skip: ig-17971066073982303 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 13 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 3/5 gün AZ 20 digər 1 təsdiq 6 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
-v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2131283676805623985
-v2 secim: 676 ms — gələn 77, blok 3, köhnə 0, təkrar 7, sahib 1, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: sahib basliq fakt cəhd 1
-v2 tesdiq: tg-flash1news/116029 — Putin Qafqaz adətlərini bütün Rusiya cəmiyyətinə tətbiq etməyə çağırdı — mesaj 3091
+v2 post: instagram — https://www.instagram.com/reel/DhF_Oq6lfKe/
+v2 sahib: 2133469376166674682 natamam, nəticə çatdı
+v2 post: 2133469376166674682 — Kassir və müştəri arasında yanacaq satışı ilə bağlı dialoq — facebook, instagram, youtube, telegram
+v2 merhele: 2133469376166674682 — aşkar 110936 s, endirmə 0 s, tərcümə 53 s, montaj 52 s, yükləmə 64 s, cəmi 111110 s
+v2 gecikme: 2133469376166674682 — Kassir və müştəri arasında yanacaq satışı ilə bağlı dialoq — aşkar 110936 s, endirmə 0 s, tərcümə 53 s, montaj 52 s, yükləmə 64 s, cəmi 111110 s, təzə deyil facebook=https://www.facebook.com/reel/993963083524224 instagram=https://www.instagram.com/reel/DhF_Oq6lfKe/ youtube=https://youtu.be/w3gdmGIlVg0 telegram=https://t.me/sekkizulduz_az/1686
