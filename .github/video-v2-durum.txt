@@ -1,27 +1,5 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: ig-17868405453696639 — eyni video
-v2 skip: tg-globalinfo_az/52274 — eyni video
-v2 skip: 2133871762626506763 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
-v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
-v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-Axaraz/143982 — eyni video
-v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 15:34:50 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 870 ms — gələn 59, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: facebook — https://www.facebook.com/reel/1197787482732320
-v2 montaj: səhnə saxlanıldı, növbədə instagram
-v2 post: 8b3528bc74a789c4 — Qaraca qız — facebook, youtube
-v2 merhele: 8b3528bc74a789c4 — aşkar 146 s, endirmə 0 s, tərcümə 26 s, montaj 92 s, yükləmə 43 s, cəmi 342 s
-v2 gecikme: 8b3528bc74a789c4 — Qaraca qız — aşkar 146 s, endirmə 0 s, tərcümə 26 s, montaj 92 s, yükləmə 43 s, cəmi 342 s, təzə deyil facebook=https://www.facebook.com/reel/1197787482732320 youtube=https://youtu.be/ol3TN29Slm4
-v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/626/8/8/0,ok/266/8/6/4,ok/416/8/3/0,ok/55/8/3/3,ok/776/8/3/0,ok/386/8/7/1,ok/506/8/5/3,ok/566/8/4/4,ok/145/8/4/0,ok/326/8/4/2,ok/205/8/0/0,ok/296/8/3/3,ok/746/8/3/3,ok/446/8/8/8,ok/25/8/7/6,ok/235/8/8/8 X sıra 500/0,200/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 46, ig 1/16 hesab, video 23, keş 15, ig ünvansız 11, x 16 (isti 13), 4 dəq 2, rss 942, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 59 namizəd (sahib 10, x 16, tg 46, ig 23, rss 942)
+v2 fetch: tg 71/71 kanal, video 46, ig 1/16 hesab, video 23, keş 15, ig ünvansız 11, x 15 (isti 13), 4 dəq 1, rss 943, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 10, x 15, tg 46, ig 23, rss 943)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -34,7 +12,29 @@ v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
-v2 skip: 2133840162501100006 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 15:35:31 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 15:35:31 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:36:30 gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2133871762626506763 55dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1080 ms — gələn 58, blok 4, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 67
+v2 fetch: IG sıra ok/719/8/8/0,ok/359/8/6/4,ok/509/8/3/0,ok/28/8/3/3,ok/869/8/3/0,ok/479/8/7/1,ok/599/8/5/3,ok/659/8/4/4,ok/239/8/4/0,ok/419/8/4/2,ok/299/8/0/0,ok/389/8/3/3,ok/58/8/3/3,ok/539/8/8/8,ok/119/8/7/6,ok/329/8/8/8 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 46, ig 1/16 hesab, video 23, keş 15, ig ünvansız 11, x 15 (isti 13), 4 dəq 1, rss 943, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 10, x 15, tg 46, ig 23, rss 943)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
+v2 skip: ig-17868405453696639 — eyni video
+v2 skip: tg-globalinfo_az/52274 — eyni video
+v2 skip: 2133871762626506763 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: Çində uşaqlara dərsdən sonra dron idarəetmə bacarıqları öyrədilir.)
+v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
+v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-Axaraz/143982 — eyni video
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 15:35:31 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 15:36:30 gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2133871762626506763 55dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 604 ms — gələn 58, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — qaralama həddi dolub, video növbədədir, son 24 saatda qutuda 5, dərc edilib 7, emalda 0
