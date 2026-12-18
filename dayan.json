@@ -1,35 +1,8 @@
 {
  "v": 1,
- "yenilendi": 1797528920,
+ "yenilendi": 1797600639,
  "qv": 2,
  "bloklar": [
-  {
-   "acar": "iz:youtube:_cQm5Zxld3E:tA0In2FVcXs",
-   "tip": "iz",
-   "bitir": 1797536582,
-   "iz": {
-    "ad": [
-     "yeni",
-     "kürdə",
-     "abşer"
-    ],
-    "b": [
-     "yeni"
-    ],
-    "z": [
-     [
-      "kürdə",
-      "yeni"
-     ]
-    ]
-   },
-   "sebeb": "youtube: eyni hadisə 212 dəqiqə arayla (ortaq adlar: yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.youtube.com/shorts/_cQm5Zxld3E",
-    "https://www.youtube.com/shorts/tA0In2FVcXs"
-   ],
-   "t": 1797450210
-  },
   {
    "acar": "iz:instagram:18029032271712068:18115346639621866",
    "tip": "iz",
@@ -79,45 +52,24 @@
     "https://www.instagram.com/p/DhDfpoZpAB4/"
    ],
    "t": 1797521274
+  },
+  {
+   "acar": "tezlik:youtube:mNkGLkbsgG4",
+   "tip": "fasile",
+   "bitir": 1797604239,
+   "sebeb": "youtube: 60 dəqiqədə 6 video (hədd 5)",
+   "postlar": [
+    "https://www.youtube.com/shorts/mNkGLkbsgG4",
+    "https://www.youtube.com/shorts/L3VX3JDDYmg",
+    "https://www.youtube.com/shorts/L6wKXTPCCTg",
+    "https://www.youtube.com/shorts/4HJMdjXkEh8",
+    "https://www.youtube.com/shorts/u8CpkOQuD8k",
+    "https://www.youtube.com/shorts/Wq0rYZZqcw8"
+   ],
+   "t": 1797600639
   }
  ],
  "gorulen": {
-  "iz:facebook:1470250006171917_122119198971542134:1470250006171917_122119368069542134": 1797272475,
-  "iz:facebook:1798592455601024:1691518409228735": 1797281303,
-  "iz:facebook:1582550200365245:1691518409228735": 1797281303,
-  "iz:youtube:fJlBnV_LT9I:faSwwB13p9I": 1797281303,
-  "iz:youtube:pcbS2RqcwjE:faSwwB13p9I": 1797281303,
-  "iz:facebook:1147194344827842:1870302200767336": 1797281569,
-  "tezlik:facebook:1801140907846946": 1797281569,
-  "tezlik:youtube:r2q9dQyVdjs": 1797281569,
-  "iz:youtube:vSvfKv-kW68:gGoaBqJ6vgg": 1797281860,
-  "iz:instagram:18138446062706088:18114629123223871": 1797281860,
-  "tezlik:instagram:17966193851996777": 1797281860,
-  "iz:facebook:1798592455601024:1113000635128593": 1797282153,
-  "iz:facebook:1691518409228735:1113000635128593": 1797282153,
-  "iz:facebook:1691518409228735:1551465403708538": 1797282153,
-  "iz:facebook:1113000635128593:1551465403708538": 1797282153,
-  "iz:youtube:fJlBnV_LT9I:4-DuFljjJFY": 1797282153,
-  "iz:youtube:faSwwB13p9I:4-DuFljjJFY": 1797282153,
-  "iz:youtube:faSwwB13p9I:81_ffFosaNQ": 1797282153,
-  "iz:youtube:4-DuFljjJFY:81_ffFosaNQ": 1797282153,
-  "iz:facebook:1798592455601024:2593869404357494": 1797282442,
-  "iz:facebook:1691518409228735:2593869404357494": 1797282442,
-  "iz:facebook:1113000635128593:2593869404357494": 1797282442,
-  "iz:facebook:1551465403708538:2593869404357494": 1797282442,
-  "iz:youtube:fJlBnV_LT9I:9TzL2SYz4Kg": 1797282442,
-  "iz:youtube:faSwwB13p9I:9TzL2SYz4Kg": 1797282442,
-  "iz:youtube:4-DuFljjJFY:9TzL2SYz4Kg": 1797282442,
-  "iz:youtube:81_ffFosaNQ:9TzL2SYz4Kg": 1797282442,
-  "iz:facebook:1798592455601024:2703054023478667": 1797309218,
-  "iz:facebook:1691518409228735:2703054023478667": 1797309218,
-  "iz:facebook:1113000635128593:2703054023478667": 1797309218,
-  "iz:facebook:1551465403708538:2703054023478667": 1797309218,
-  "iz:facebook:2593869404357494:2703054023478667": 1797309218,
-  "basliq:facebook:2703054023478667:2166084910690858": 1797313826,
-  "reels:facebook:1656415129095903": 1797333593,
-  "reels:facebook:3328680310653881": 1797333890,
-  "reels:facebook:2611017326065749": 1797334176,
   "tezlik:facebook:3090163104651568": 1797350491,
   "tezlik:youtube:SKrqxvcoJUI": 1797350491,
   "tezlik:facebook:1709483827633232": 1797351087,
@@ -131,6 +83,7 @@
   "iz:youtube:_cQm5Zxld3E:tA0In2FVcXs": 1797450210,
   "iz:instagram:18029032271712068:18115346639621866": 1797521274,
   "tezlik:youtube:m3mjsK_LBAA": 1797522453,
-  "tezlik:facebook:1674687244669838": 1797528920
+  "tezlik:facebook:1674687244669838": 1797528920,
+  "tezlik:youtube:mNkGLkbsgG4": 1797600639
  }
 }
