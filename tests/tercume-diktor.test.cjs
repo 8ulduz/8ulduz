@@ -97,7 +97,7 @@ test("diktor: render takes the translation path with the narrator (no caption), 
   try {
     fs.writeFileSync(path.join(dir, "klip-menbe.mp4"), "x");
     const x = { ...fixture, id: "dikt".padEnd(16, "0"), kind: "x", tur: "x", movzu: "xeber", qisa: "Komanda oyuna hazırdır", menbeVideo: { file: "klip-menbe.mp4", kredit: "@a (X)" },
-      ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, ses: false, orijinal_ses: true, tercume: { dil: "en", ehate: 0.97, seqmentler: SEG } };
+      ses_qrup: { grup: 2, qol: "altyazi", sebeb: "xarici dildə danışıq (en 0.99)", dil: "en" }, ses: false, orijinal_ses: true, tercume: { dil: "en", ehate: 1, seqmentler: SEG } };
     const logs = [], ses = [];
     const opt = spans => ({ policy: () => "", cats, log: s => logs.push(s), base: dir, voice: false, env: { VIDEO_SERHED: "0", VIDEO_SAHNE: "0" },
       menbeKlip: f => ({ file: f, w: 720, h: 1280, dur: 22 }), probe: () => ({ acodec: "aac" }),
@@ -124,7 +124,7 @@ test("diktor: the translation prompt asks for a version shorter than the speech 
 
 // Diktorsuz sətirlər (sahib, 2026-12-07, @Rainmaker1973 — video-yazi.cjs tercumeMena üçüncü cəhd): üç yoxlamadan keçməyən sətir dublajsız,
 // orijinal səslə qalır. Montajın əhatə qapısı: tərcümə + diktorsuz ≥ 90%, tərcümənin özü ≥ 75%; diktorsuz pay yoxdursa qayda əvvəlki kimi.
-test("diktor: the coverage gate counts no-voice lines (dubbed + no-voice ≥ 90%, dubbed ≥ 75%); without them the 90% rule is unchanged", async () => {
+test("Yazılı tərcümə tam olmalıdır, diktorsuz pay boş altyazını əvəz etmir", async () => {
   saat();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "diktorsuz-"));
   try {
@@ -139,8 +139,10 @@ test("diktor: the coverage gate counts no-voice lines (dubbed + no-voice ≥ 90%
     await assert.rejects(V.render(x({ ehate: 0.8 }), path.join(dir, "video.mp4"), opt), qapi, "diktorsuz pay yoxdur: 80% < 90%");
     await assert.rejects(V.render(x({ ehate: 0.7, diktorsuz_pay: 0.25 }), path.join(dir, "video.mp4"), opt), e => qapi(e) && /\(\+ diktorsuz 25%\)/.test(e.message), "tərcümənin özü 70% < 75%");
     logs.length = 0;
-    await assert.rejects(V.render(x({ ehate: 0.8, diktorsuz_pay: 0.15 }), path.join(dir, "video.mp4"), opt), e => e.qapi !== true, "qapıdan keçir (ffmpeg burada yoxdur)");
+    for (const tc of [{ehate:0.8,diktorsuz_pay:0.15},{ehate:0.97},{ehate:0.99}])
+      await assert.rejects(V.render(x(tc),path.join(dir,"video.mp4"),opt),e=>e.qapi && /bütün danışığı/.test(e.message));
+    await assert.rejects(V.render(x({ehate:1}),path.join(dir,"video.mp4"),opt),e=>e.qapi!==true);
     // Qlobal qayda (sahib, 2026-12-08): səsli klip — tərcümə altyazı ilə, diktor yoxdur.
-    assert.ok(logs.some(s => /tərcümə \(en\) altyazı ilə: 3 seqment.*əhatə 80%/.test(s)), logs.join("\n"));
+    assert.ok(logs.some(s => /tərcümə \(en\) altyazı ilə: 3 seqment.*əhatə 100%/.test(s)), logs.join("\n"));
   } finally { mock.timers.reset(); fs.rmSync(dir, { recursive: true, force: true }); }
 });

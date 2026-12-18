@@ -79,7 +79,7 @@ test("oxunuş: foreign speech never goes untranslated — a short clip with no r
   } finally { if (kohne == null) delete process.env.VIDEO_TERCUME; else process.env.VIDEO_TERCUME = kohne; }
   // Tərcümə var, amma danışıq göstərilə bilən hissədən (90 s-lik hədd, sonluqla 86,4 s) uzundur və həddən əvvəl cümlə sonu yoxdur — video
   // yoxdur (cümlənin ortasında kəsim olmur; cümlə sonu olanda klip orada kəsilir — tests/tam-90.test.cjs). Və ya əhatəsi azdır.
-  const tc = { dil: "en", ehate: 0.97, seqmentler: [{ b: 0.4, s: 5.2, az: "Biz bu oyunu qazanmaq üçün gəlmişik" }, { b: 6, s: 100, az: "Uzun nitq." }] };
+  const tc = { dil: "en", ehate: 1, seqmentler: [{ b: 0.4, s: 5.2, az: "Biz bu oyunu qazanmaq üçün gəlmişik" }, { b: 6, s: 100, az: "Uzun nitq." }] };
   // 3 dəqiqə qaydası (2026-12-06): 3 dəqiqəyə sığmayan klipdən video hazırlanmır — yarımçıq kəsilmir.
   await assert.rejects(V.render({ ...x, tercume: tc }, path.join(dir, "video.mp4"), opt(200)), /klip 200\.0 s — 3 dəqiqədən uzundur, yarımçıq kəsilmir/);
   await assert.rejects(V.render({ ...x, tercume: { ...tc, ehate: 0.6, seqmentler: tc.seqmentler.slice(0, 1) } }, path.join(dir, "video.mp4"), opt(15)), /tərcümə danışığın 60%-ni əhatə edir \(ən az 90%\)/);

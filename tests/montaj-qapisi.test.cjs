@@ -26,7 +26,7 @@ test("montaj qapısı: a deliberate rejection exits with 3 and leaves its reason
   const xeber = fs.readFileSync(path.join(root, ".github/scripts/video-xeber.cjs"), "utf8");
   assert.match(xeber, /throw qapiXeta\("8ulduz\.az başlığı bloka sığmır"\)/);
   assert.match(xeber, /throw qapiXeta\("mənbə yazısı ilə 8ulduz\.az başlığı üst-üstə düşür"\)/);
-  assert.equal((xeber.match(/throw qapiXeta\(/g) || []).length, 22);   // +4 görüntü yoxlaması (müddət, sahə, örtük, aydınlıq)   // diktorlu tərcümə (2026-12-06): +3 — klipin səsi yoxdur, diktor alınmadı, seqment sığmır (TERCUME_GOZLE çıxdı); 3 dəqiqə qaydası (2026-12-06): +2 «klip 3 dəqiqədən uzundur», «bütöv sığmır»; −1 tercumeKes; +1 real klip < 20 s (basliq-qisa); +1 başlıq 2 sətrə sığmır (sahib, 2026-12-06)
+  assert.equal((xeber.match(/throw qapiXeta\(/g) || []).length, 23);   // +1 yarımçıq yazılı tərcümə, +4 görüntü yoxlaması (müddət, sahə, örtük, aydınlıq)   // diktorlu tərcümə (2026-12-06): +3 — klipin səsi yoxdur, diktor alınmadı, seqment sığmır (TERCUME_GOZLE çıxdı); 3 dəqiqə qaydası (2026-12-06): +2 «klip 3 dəqiqədən uzundur», «bütöv sığmır»; −1 tercumeKes; +1 real klip < 20 s (basliq-qisa); +1 başlıq 2 sətrə sığmır (sahib, 2026-12-06)
   assert.equal((fs.readFileSync(path.join(root, ".github/scripts/video-hava.cjs"), "utf8").match(/throw V\.qapiXeta\(/g) || []).length, 2);
 });
 

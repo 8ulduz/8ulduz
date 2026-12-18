@@ -409,6 +409,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // montajını xəbər işçisində başlatma. Sahib və səhnə öz yolunda qalır.
   if (canli && opts.hazirla && opts.xeber && opts.yalnizXeber &&
       !sec.sahib && !sec.kino && !Q.azSayilir(sec)) return {ok:false,kod:"baxis"};
+  const trim = sec.kino && !sec.sahib && info.duration > Q.KINO_MAX_S ? Q.KINO_MAX_S :
+    sec.sahib && info.duration > 180 ? 90 : 0;
+  const sonS = trim || info.duration;
   let danisiq = null;
   if (canli && Q.azSayilir(sec) && Q.montajQal(gec()) <= 0) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, yükləməyə vaxt qalmayıb` };
   // Yalnız SHA-256 ilə tutuşdurulmuş orijinalın redaktə edilmiş
@@ -430,9 +433,22 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     danisiq={audio:true,dil:hazirMetn.dil,soz:4, hisseler:setirler};
   } else if (!idman && info.audio && env.VIDEO_YAZI !== "0") {
     opts.merhele?.("nitq");
-    try { danisiq = (opts.yaz || A.yaz)(is, { env, log }); }
+    const dinle = e => (opts.yaz || A.yaz)(is,{env:{...e,YAZI_SANIYE:String(Math.ceil(sonS))},log});
+    try {
+      danisiq=dinle(env);
+      // Dil üzrə ikinci rəy nitqin özünü daşımır. Xarici səsdirsə
+      // onu da dinlə. Boş hissəli nəticəni keşdən uğur kimi götürmə.
+      const bos = y => y?.bos_xarici>0 || (y?.yalniz_dil && y.ikinci && y.dil && !require("../video-yazi.cjs").tercumesiz(y.dil));
+      if (bos(danisiq)) {
+        const model=require("../video-yazi.cjs").IKINCI_REY.model;
+        const tekrar=dinle({...env,YAZI_IKINCI:"0",YAZI_YALNIZ_DIL:"0",YAZI_KES_FAYL:"",
+          ...(env.VIDEO_DINLE_QOVLUQ ? {YAZI_QOVLUQ:env.VIDEO_DINLE_QOVLUQ,YAZI_MODEL:model} : {})});
+        if (!tekrar || bos(tekrar) || !A.lazim(tekrar)) return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
+        danisiq=tekrar;
+      }
+    }
     catch (e) { if (!sec.sahib) return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
-    if (danisiq == null && !sec.sahib) return { ok: false, sebeb: "danışıq yazılmadı, xarici nitq ola bilər" };
+    if (danisiq == null) return { ok: false, sebeb: "danışıq yazılmadı, xarici nitq ola bilər" };
   }
   if (sec.kino && !sec.sahib) {
     sec.dil = "az";
@@ -444,13 +460,18 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   danisiq = require("../video-yazi.cjs").yazisiz(danisiq);
   if (danisiq) sec.nitqIzi = MV.nitqIzi(danisiq.metn || A.hisseler(danisiq).map(h=>h.m).join(" "));
+  const hisseler = A.hisseler(danisiq,sonS);
   const xarici = !idman && A.lazim(danisiq);
+  const hazirTercume = !!(xarici && setirler && danisiq.hisseler===setirler);
   setir(log, "ses", info.audio && idman ? "idman, orijinal səs" : info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
   const menbe = Q.linksiz(sec.text || sec.title || "").slice(0,1500);
   const nitq = (A.hisseler(danisiq).map(h => h.m).join(" ") || danisiq?.metn || "").slice(0,2500);
   const forma = Y.menbeFormasi(menbe);
   let yox = null;
-  const secilmis = emr?.basliq;
+  const ozBasliq = sec.sahib && sec.sahibBot && sec._sahibImzali && sec._tgBasliq &&
+    (sec.tur!=="tgfile" || Sahib.fayldir(sec)) ? sec._tgBasliq : "";
+  delete sec._tgBasliq;
+  const secilmis = ozBasliq || emr?.basliq;
   const eser = sec.sahib && hokm.kino && Q.kinoBasliq(hokm.film);
   // Qısa əsər adında Azərbaycan hərfi olmaya bilər. Sahibin öz
   // təsdiqli səhnəsi redaksiyanın iki yerindən istifadə etmir.
@@ -461,12 +482,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     return { ok:false, sebeb:"mənbə başlığı başqa hadisəyə aiddir" };
   const menbeEsas = !secilmis && !sec.kino && hokm.menbeHal!=="bos" &&
     forma.ilkSetir.length>=4 && /\p{L}/u.test(forma.ilkSetir);
-  const melumat = { basliq:hokm.basliq, menbe, ...forma, menbeEsas, nitq, tercume:xarici, vaxtlar:xarici ? A.metn(danisiq) : "" };
+  const vaxtlar = xarici && !hazirTercume && !secilmis && hisseler.length<=12 ? A.metn({hisseler}) : "";
+  const birge = !!vaxtlar && vaxtlar.length<=1500;
+  const melumat = { basliq:hokm.basliq, menbe, ...forma, menbeEsas, nitq, tercume:birge, vaxtlar:birge ? vaxtlar : "" };
   // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
   // Xarici nitq varsa tərcüməni yenə al.
   let basliqKadrlari = yollar;
-  if (xarici && setirler && danisiq.hisseler===setirler && secilmis) yox={altyazi:setirler};
-  else if (xarici || (!secilmis && !sec.kino)) try {
+  if (!secilmis && !sec.kino) try {
     opts.merhele?.("basliq");
     // Başlıq hazır mənbə mətnindən gəlirsə əlavə kadr çıxarma.
     // Mətn çatmırsa ilk saniyələri və aralıq anları ayrıca yoxla.
@@ -482,53 +504,55 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   } catch (e) {
     return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code === "KADR_REDD"};
   }
-  let title = sec.kino ? sec.film : secilmis || (Y.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq);
-  let cues = xarici ? yox?.altyazi || [] : [];
+  let title = ozBasliq || (sec.kino ? sec.film : secilmis || (Y.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq));
+  let cues = hazirTercume ? setirler : birge ? yox?.altyazi || [] : [];
   const uyusmur = () => !sec.sahib && !sec.kino && sec._az && Q.azHadise({title}) === false;
   const basliqLazim = !sec.kino && !secilmis && (!Y.menaliBasliq(title) || uyusmur());
-  const tercumeLazim = xarici && !idmanVideo({title}) && !cues.length;
-  // Eyni montajı yenidən başlatmaq əvəzinə yalnız alınmayan mətni bir
-  // dəfə düzəlt. Rədd edilmiş başlığı ikinci dəfə təsdiqlətmə.
-  if (canli && (basliqLazim || tercumeLazim) &&
-      (sec.sahib || (!sec.kino && !Q.azSayilir(sec) && basliqLazim) || (Q.azSayilir(sec) && Q.montajQal(gec()) > 20000))) {
-    const sor = { ...melumat, basliq:basliqLazim ? "" : title,
-      tercume:tercumeLazim, vaxtlar:tercumeLazim ? melumat.vaxtlar : "", duzelt:true };
-    // Başlıq hazırdırsa əvvəlki ümumi kadr sorğusunu təkrarlama.
-    // Sətirləri qısaldılmış, yuvarlaqlaşdırılmış mətndən çıxarmırıq.
-    if (tercumeLazim && !basliqLazim) sor.hisseler=A.hisseler(danisiq);
+  if (canli && basliqLazim && (sec.sahib || !Q.azSayilir(sec) || Q.montajQal(gec())>20000)) {
+    const sor = { ...melumat, basliq:"", tercume:false, vaxtlar:"", duzelt:true };
     try {
       const j = await sorgu(Y.YOXLA + JSON.stringify(sor), basliqKadrlari, { env, fetch:f, log, gemini:opts.gemini });
       const netice = Y.basliqOxu(j);
       if (netice && basliqLazim) title = Y.basliqSec("",netice,menbe,nitq);
-      if (netice && tercumeLazim) cues = netice.altyazi;
     } catch (e) {
       return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code === "KADR_REDD"};
     }
   }
   if (sec.tur === "tgfile") sec.text = "";
-  if (!title || (!sec.kino && !Y.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
+  if (!title || (!sec.kino && !(ozBasliq ? Q.menaliBasliq(title) : Y.menaliBasliq(title)))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
   if (idman || idmanVideo({title})) cues = [];
-  else if (xarici && !cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
+  else if (xarici && !hazirTercume) {
+    try {
+      cues=await A.tamamla(hisseler,cues,async rows=>{
+        const sor={basliq:title,duzelt:true,tercume:true,hisseler:rows};
+        const j=await sorgu(Y.YOXLA+JSON.stringify(sor),[],{env,fetch:f,log,gemini:opts.gemini});
+        return Y.basliqOxu(j)?.altyazi;
+      });
+    } catch(e) {
+      return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code==="KADR_REDD"};
+    }
+    if (!cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
+    setir(log,"tercume",cues.length+"/"+hisseler.length+" hissə, son nitq "+cues.at(-1).s.toFixed(2)+" s",env);
+  }
   if (uyusmur())
     return {ok:false,sebeb:"başlıqdakı ölkə yerli xəbərlə uyğun gəlmir"};
   const tercume = saat() - tTr;
   setir(log, "basliq", `${sec.id} — ${secilmis ? "sahib" : title === hokm.basliq || sec.kino ? "uyğun" : "düzəliş"}: ${title}`, env);
   if (!sec.sahib && require("../video-tekrar.cjs").texnologiya({ ...sec,title })) return {ok:false,sebeb:"texnologiya seçimi bağlıdır"};
   if (!sec.sahib) sec.text ||= sec.title;
+  if (ozBasliq) sec.text="";
   sec.title = title;
-  sec.tesvir = title === hokm.basliq && !forma.sual && Y.neticeEsasli(hokm.tesvir,menbe) ? hokm.tesvir || "" : "";
+  sec.tesvir = !ozBasliq && title === hokm.basliq && !forma.sual && Y.neticeEsasli(hokm.tesvir,menbe) ? hokm.tesvir || "" : "";
   const tt = Q.tekrar(sec, state, now,{env:icra});
   if (tt) return { ok: false, sebeb: tt };
   if (!sec.sahib && T.gozleyen(state,saat(),sec)) return {ok:false,sebeb:"eyni video təsdiq növbəsindədir"};
-  let trim = 0;
-  if (sec.kino && !sec.sahib && info.duration > Q.KINO_MAX_S) trim = Q.KINO_MAX_S;
-  else if (sec.sahib && info.duration > 180) trim = 90;
   const subs = cues.length ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
+  if (cues.length && !subs) return {ok:false,sebeb:"altyazı faylı boşdur"};
   const out = path.join(dir, "video.mp4");
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  const montajOpts = { ozBasliq:!!ozBasliq, file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
   for (let cehd=0; ; cehd++) {
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);

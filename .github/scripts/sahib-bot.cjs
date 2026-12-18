@@ -95,8 +95,8 @@ function mesajLinkleri(msg) {
   // Telegram-da izah birbaşa linkə bitişə bilər. Bir neçə videoya eyni izahı aid etmə.
   const body = [msg.text, msg.caption].join("\n").replace(/(?=https?:\/\/)/gi, " ");
   const links = linkler([body, ...urls].join("\n"));
-  if (links.length === 1 && links[0].tur === "x") {
-    let note = clean(body.replace(/https?:\/\/\S+|(?:^|\s)(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx|8ulduz)\.(?:com|az)\/\S+/gi, " "));
+  if (links.length === 1 && !msg.forward_origin && !msg.forward_date) {
+    let note = ozSetri(body.replace(/https?:\/\/\S+|(?:^|\s)(?:www\.|mobile\.|m\.)?(?:(?:x|twitter|fxtwitter|vxtwitter|fixupx|instagram)\.com|8ulduz\.az|t\.me)\/\S+/gi, " "));
     const cmd = TECILI_RX.exec(note.toLocaleLowerCase("az"));
     if (cmd) note = note.slice(cmd[0].length).replace(/^[\s:!,.–—-]+/u, "");
     if (/[\p{L}\p{N}]/u.test(note)) links[0].sahibMetni = note.slice(0, 600);
@@ -125,6 +125,32 @@ function videoAcar(env) {
   if (!sahibChat(env) || !env.TELEGRAM_BOT_TOKEN) throw Error("Telegram bağlantısı yoxdur");
   return crypto.hkdfSync("sha256", env.TELEGRAM_BOT_TOKEN, "8ulduz-tg-video-v1", sahibChat(env), 32);
 }
+// Yalnız bir video üçün sahibin öz yazdığı ilk mətn sətri.
+// Link, istifadəçi adı və bot əmri paylaşımın başlığı deyil.
+function ozSetri(text) {
+  const s=String(text || "").split(/\r?\n/).map(line=>{
+    const t=clean(line.replace(/(?:https?:\/\/|www\.|t\.me\/)\S+|\S*@\S+/giu," "));
+    const cmd=TECILI_RX.exec(t.toLocaleLowerCase("az"));
+    return cmd ? t.slice(cmd[0].length).replace(/^[\s:!,.–—-]+/u,"") : t;
+  }).find(t=>/[\p{L}\p{N}]/u.test(t) && !/^\//.test(t));
+  return s || "";
+}
+// Linkin mənbə mətni əvvəlki kimi ayrıca saxlanır. Şəxsi başlıq
+// növbəyə yalnız şifrəli, video ID-si ilə bağlanmış şəkildə yazılır.
+function basliqBagla(id,text,env) {
+  const iv=crypto.randomBytes(12), c=crypto.createCipheriv("aes-256-gcm",videoAcar(env),iv);
+  c.setAAD(Buffer.from("basliq|"+id));
+  const body=Buffer.concat([c.update(text,"utf8"),c.final()]);
+  return Buffer.concat([iv,c.getAuthTag(),body]).toString("base64url");
+}
+function basliqAc(it,env) {
+  if (!it.basliqEnc) return "";
+  const b=Buffer.from(it.basliqEnc,"base64url");
+  const d=crypto.createDecipheriv("aes-256-gcm",videoAcar(env),b.subarray(0,12));
+  d.setAAD(Buffer.from("basliq|"+it.id));
+  d.setAuthTag(b.subarray(12,28));
+  return Buffer.concat([d.update(b.subarray(28)),d.final()]).toString("utf8");
+}
 const videoId = (key, unique) => "tgfile-" + crypto.createHmac("sha256", key).update(String(unique)).digest("hex").slice(0, 32);
 function videoElement(ctx, msg) {
   const v = videoFayl(msg);
@@ -136,7 +162,7 @@ function videoElement(ctx, msg) {
     const key = videoAcar(ctx.env), id = videoId(key, v.file_unique_id);
     const iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", key, iv);
     c.setAAD(Buffer.from(id));
-    const caption = clean(msg.caption);
+    const caption = msg.forward_origin || msg.forward_date ? "" : ozSetri(msg.caption);
     const cut = TECILI_RX.exec(caption.toLocaleLowerCase("az"));
     const data = JSON.stringify({ file: v.file_id, caption: (cut ? caption.slice(cut[0].length).replace(/^[\s:!,.–—-]+/u, "") : caption).slice(0,600) });
     const sealed = Buffer.concat([c.update(data, "utf8"), c.final()]);
@@ -202,6 +228,7 @@ function adiElement(it) {
   }
   const o = {};
   for (const k of SAHELER) if (it[k] != null && it[k] !== "") o[k] = typeof it[k] === "string" ? String(it[k]).slice(0, k === "src" ? 600 : 420) : it[k];
+  if (typeof it.basliqEnc==="string" && /^[a-zA-Z0-9_-]{39,4096}$/.test(it.basliqEnc)) o.basliqEnc=it.basliqEnc;
   o.bot = 1;
   if (Number.isSafeInteger(it.oncelik) && it.oncelik > 0) o.oncelik = it.oncelik;
   const x = /^\d{5,25}$/.test(String(o.id || "")) && !o.tur;
@@ -1176,6 +1203,7 @@ async function xLinkElement(ctx, l) {
   return e;
 }
 async function linkIsle(ctx, l, chat) {
+  const basliq = ctx.v2 && l.sahibMetni;
   if (l.tur === "xeber") {
     l = await xeberLink(ctx, l.kod);
     if (!l) return "⚠️ 8ulduz xəbərində tək X video mənbəyini təsdiqləmək alınmadı. Orijinal X linkini göndərin.";
@@ -1185,6 +1213,11 @@ async function linkIsle(ctx, l, chat) {
   try { e = l.tur === "x" ? await xLinkElement(ctx, l) : kanalElement(ctx, l); }
   catch (err) { return `⚠️ Linki yoxlamaq alınmadı (${qisa(err?.message || err, 80)})`; }
   if (e.yox) return qebulXetasi(ctx,e.yox);
+  if (ctx.v2) {
+    e.item={...e.item};
+    delete e.item.basliqEnc;
+    if (basliq) e.item.basliqEnc=basliqBagla(e.item.id,basliq,ctx.env);
+  }
   const r = await elaveEt(ctx, e.item, chat, e.snapshot);
   if (r.sessiz) return qebulXetasi(ctx,"Bu videonu təcili əmrlə yenidən açmaq olmur. Vəziyyətinə /novbe ilə baxın.");
   return r.xeta ? `⚠️ ${r.xeta}` : novbeyeDusdu(r, e.item);
@@ -1444,6 +1477,6 @@ async function main(cmd, env = process.env) {
   } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|issue"); process.exitCode = 2; }
 }
 
-module.exports = { imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+module.exports = { basliqAc, imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
   baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xApiLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

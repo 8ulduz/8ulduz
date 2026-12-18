@@ -729,7 +729,7 @@ const SABIT = Object.freeze({ lineX:20, textX:60, right:908, logoY:1392 });
 const TERCUME = Object.freeze({ size:60, w:SABIT.right - SABIT.textX - 36, lines:2, outline:2.5 });
 const TERCUME_ALT = SABIT.logoY - 44;
 const TERCUME_UST = TERCUME_ALT - TERCUME.lines * 64 - 24;
-function sabitBasliq(title) {
+function sabitBasliq(title, tam=false) {
   const en = SABIT.right - SABIT.textX - 24;
   for (const size of [68,64,60,56,52,48,44]) {
     const uzunluq = s => textWidth(s,size,"black");
@@ -746,6 +746,15 @@ function sabitBasliq(title) {
       }
     }
     return {size,lines};
+  }
+  // Sahibin yazdığı başlığı ixtisar etmə. Eyni hündürlükdə bloka yerləşdir.
+  if (tam) {
+    for (const size of [42,40,38,36,34,32,30,28,26]) {
+      const lines=wrap(title,size,"black",en);
+      if (lines.length && lines.length*size<=136 && lines.every(s=>textWidth(s,size,"black")<=en) &&
+          lines.join(" ")===title) return {size,lines};
+    }
+    return null;
   }
   const qisa = basliqQisalt(title);
   return qisa && qisa !== title ? sabitBasliq(qisa) : null;
@@ -1916,6 +1925,8 @@ async function render(a, out, opt = {}) {
   const envD = opt.env || process.env, diktorsuz = Boolean(mv && p.klip_s > 0 && (!diktorluNov(a, envD) || (tc && !dublajNov(a, envD))));
   const novAd = menbeSesli(a) ? "klipin öz səsi var — qlobal qayda: diktor yoxdur" : `xəbər deyil (${a.tur || "xeber"}${a.movzu ? `, ${a.movzu}` : ""})`;
   if (diktorsuz && tc && !kinoMu(a)) {
+    if (tc.ehate!==1 || tc.diktorsuz_pay || tc.seqmentler.length!==a.tercume.seqmentler.length)
+      throw qapiXeta("yazılı tərcümə bütün danışığı əhatə etmir");
     const parca = tercumeParcala(tc.seqmentler, TERCUME);
     p.chunks = parca.map(x => x.az); p.say = [...p.chunks, p.say.at(-1)]; p.davam = p.say.map(() => false);
     p.tercumeVaxt = parca.map(x => [x.b, x.s]); p.klip_bas = 0;
