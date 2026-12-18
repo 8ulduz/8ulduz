@@ -2,6 +2,7 @@ v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: ig-18665116879059501 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
 v2 skip: ig-17868405453696639 — eyni video
 v2 skip: tg-globalinfo_az/52274 — eyni video
@@ -10,21 +11,20 @@ v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 2 namizəd (başqa 2): ig-18665116879059501 87dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2133871762626506763 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 477 ms — gələn 53, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 70/71, müddət 10198 ms, yeni video yoxdur, əskik telegrafmedia
-v2 fetch: IG sıra kes/300/8/8/0,kes/120/8/4/4,kes/180/8/1/0,kes/571/8/3/3,kes/330/8/2/0,kes/841/8/7/1,ok/0/8/4/3,kes/60/8/4/4,kes/481/8/1/0,kes/721/8/3/3,kes/390/8/0/0,kes/601/8/3/3,kes/421/8/3/3,kes/150/8/8/8,kes/781/8/6/6,kes/360/8/8/8, sorğu 1, saat 99/100
+v2 secim: 603 ms — gələn 54, blok 5, köhnə 2, təkrar 7, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 67
-v2 fetch: IG sıra ok/302/8/8/0,ok/122/8/5/4,ok/182/8/2/0,ok/572/8/3/3,ok/332/8/3/0,ok/842/8/7/1,ok/2/8/5/3,ok/62/8/4/4,ok/482/8/4/0,ok/722/8/5/3,ok/392/8/0/0,ok/602/8/4/3,ok/422/8/3/3,ok/152/8/8/8,ok/782/8/7/6,ok/362/8/8/8 X sıra 500/0,500/0,500/7,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
-v2 fetch: tg 70/71 kanal, video 41, ig 1/16 hesab, video 23, keş 15, ig ünvansız 11, x 14 (isti 13), 4 dəq 1, rss 944, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 52 namizəd (sahib 10, x 14, tg 41, ig 23, rss 944)
+v2 fetch: IG sıra ok/380/8/8/0,ok/200/8/5/4,ok/260/8/2/0,ok/650/8/3/3,ok/410/8/3/0,ok/920/8/7/1,ok/80/8/5/3,ok/20/8/4/4,ok/560/8/4/0,ok/800/8/5/3,ok/470/8/0/0,ok/680/8/4/3,ok/50/8/4/4,ok/230/8/8/8,ok/860/8/7/6,ok/440/8/8/8 X sıra 500/0,500/0,500/7,404/0,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 24, keş 15, ig ünvansız 11, x 14 (isti 13), 4 dəq 1, rss 940, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 54 namizəd (sahib 10, x 14, tg 42, ig 24, rss 940)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: ig-18665116879059501 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116023 — təhlükəsizlik rəddi yapışıqdır (qan: İranda cümə namazından sonra atışma olub.)
 v2 skip: ig-17868405453696639 — eyni video
 v2 skip: tg-globalinfo_az/52274 — eyni video
@@ -33,8 +33,8 @@ v2 skip: tg-qaynarinfo/19952 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: tg-caliber_az_official/72379 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna kol-mərkəzi İjevskdən olan 11 ortaq vasitəsilə rusiyalılardan pul vəsaitlərini dələduzluqla ələ keçirib.)
 v2 skip: 2133859825041723680 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/143982 — eyni video
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2133871762626506763 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 2 namizəd (başqa 2): ig-18665116879059501 88dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2133871762626506763 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 444 ms — gələn 52, blok 5, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: rss-d18a7ba67944263a — təsdiq müddəti bitdi
+v2 secim: 723 ms — gələn 54, blok 5, köhnə 2, təkrar 7, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutuda 5, dərc edilib 7, emalda 0
