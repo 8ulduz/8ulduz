@@ -698,3 +698,16 @@ test("TikTok planı dünya və maraqlı videoları köhnə düsturdan keçirir",
     assert.equal(state.posted.p1.pay, kind === "dunya" ? "dunya" : "maraqli");
   }
 });
+
+test("Avtomatik sonra əmri əl rejiminin yaş istisnasını almır",async()=>{
+  const env={TIKTOK_EL:"1",TIKTOK_SONRA:"1",SONRA_RUN:"123456",TIKTOK_MODE:"inbox",TIKTOK_REFRESH_TOKEN:SEED};
+  const dir=tmp();
+  video(dir,"g1",{sahib:true});
+  const tk=tiktok();
+  const state={sg:{"123456:tiktok":{id:"g1",t:NOW/1000-86400}}};
+  const r=await go(dir,tk,{env,state});
+  assert.deepEqual(r.res.skipped,[["g1","qaralama vaxtı bitdi"]]);
+  assert.equal(tk.calls.length,0);
+  const fresh=await go(dir,tiktok({scope:"video.upload"}),{env,state:{sg:{"123456:tiktok":{id:"g1",t:NOW/1000-60}}}});
+  assert.equal(fresh.res.posted.length,1);
+});
