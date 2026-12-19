@@ -89,13 +89,38 @@ function assYaz(cues, file) {
   const { SABIT, TERCUME, TERCUME_ALT } = V;
   // Tərcümə həmişə blokun üstündədir. Uzun replikanı öz vaxtı daxilində
   // böl, yazıya görə nə başlıq yuxarı qalxsın, nə də kadr kiçilsin.
-  const seq = (cues || []).map(c => ({b:Math.max(0,Number(c?.b)), s:Number(c?.s), az:assQac(c?.m)}))
-    .filter(c => c.az && Number.isFinite(c.s) && c.s > c.b && c.b < 180)
-    .map(c => ({...c,s:Math.min(c.s,180)}));
-  const setir = V.tercumeParcala(seq, TERCUME).map(c => {
-    const txt = V.wrap(c.az, TERCUME.size, "black", TERCUME.w).join("\\N");
-    return "Dialogue: 0," + assVaxt(c.b) + "," + assVaxt(c.s) + ",Default,,0,0,0,," + txt;
-  }).join("\n");
+  const dialoq=[];
+  let son=0;
+  for (const c of cues || []) {
+    const b=Math.round(c?.b*100), s=Math.round(c?.s*100), az=assQac(c?.m);
+    if (!az || !Number.isFinite(b) || !Number.isFinite(s) || b<son || s<=b || s>18000) return "";
+    son=s;
+    const lines=[];
+    let line="";
+    const sigir=t=>V.textWidth(t,TERCUME.size,"black")<=TERCUME.w;
+    for (const word of az.split(" ")) {
+      if (line && !sigir(line+" "+word)) { lines.push(line); line=""; }
+      if (line) line+=" ";
+      for (const ch of word) {
+        if (!sigir(line+ch)) { lines.push(line); line=""; }
+        line+=ch;
+      }
+    }
+    if (line) lines.push(line);
+    const parts=[];
+    for (let i=0;i<lines.length;i+=TERCUME.lines) parts.push(lines.slice(i,i+TERCUME.lines));
+    const n=parts.reduce((sum,part)=>sum+part.join("").length,0);
+    let t=b, say=0;
+    for (const part of parts) {
+      say+=part.join("").length;
+      // Yuvarlaqlaşdırma xətasını hissədən hissəyə ötürmə.
+      const end=b+Math.round((s-b)*say/n);
+      if (end<=t) return "";
+      dialoq.push("Dialogue: 0,"+assVaxt(t/100)+","+assVaxt(end/100)+",Default,,0,0,0,,"+part.join("\\N"));
+      t=end;
+    }
+  }
+  const setir=dialoq.join("\n");
   if (!setir) return "";
   const body = `[Script Info]
 ScriptType: v4.00+

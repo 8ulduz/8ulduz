@@ -16,6 +16,7 @@ ortası [b, s] aralığına düşən sözlər daxildir (qonşu hissənin sözlə
 Uydurma yazıdan qorunma (Whisper musiqidə və səs-küydə cümlə uydurur): VAD, əvvəlki mətnə söykənmə yoxdur, hissə atılır — nitq olmama
 ehtimalı > 0,6, orta log-ehtimal < −1,0 və ya sıxılma nisbəti > 2,4 (təkrarlanan söz). Qalan hissələrin mətni «metn»dir.
 """
+import functools
 import json
 import os
 import re
@@ -41,7 +42,7 @@ def temiz(hisseler, uzun=None):
             continue
         if (h.get("sessiz") or 0) > SESSIZ or (h.get("logp") if h.get("logp") is not None else 0) < LOGP_MIN or (h.get("sixilma") or 0) > SIXILMA_MAX:
             continue
-        if out and out[-1]["m"] == m:   # eyni cümlənin təkrarı — uydurmanın əlaməti
+        if out and out[-1]["m"] == m and float(h.get("b") or 0) <= out[-1]["s"] + .1:
             continue
         s = float(h.get("s") or 0)
         out.append({"b": round(float(h.get("b") or 0), 1), "s": round(min(s, uzun) if uzun is not None else s, 1), "m": m})
@@ -82,6 +83,12 @@ def dil_olc(audio, model, yalniz_dil=False):
     yerli = any(yerlidir(h[2]) for h in hisseler)
     xarici = [h for h in hisseler if not yerlidir(h[2]) and
               (h[3] >= .7 or ((h[1] - h[0]) >= 2 * 16000 and (not yerli or h[3] >= .5)))]
+    # Qısa cavabı yalnız qonşu aydın nitqlə dili üst-üstə düşəndə saxla.
+    guclu = [h for h in xarici if h[3] >= .8]
+    xarici = [h for i, h in enumerate(hisseler) if h in xarici or (
+        not yerlidir(h[2]) and h[3] >= .4 and h[4] + h[5] < .1 and
+        any(q in guclu and q[2] == h[2] and max(q[0]-h[1], h[0]-q[1]) <= 3*16000
+            for q in hisseler[max(0, i-1):i+2]))]
     secim = hisseler if yalniz_dil or not xarici else xarici
     cavab = {"yalniz_dil": True, "nitq_s": 0, "soz": 0, "metn": "", "hisseler": []}
     if not secim:
@@ -102,11 +109,93 @@ def dil_olc(audio, model, yalniz_dil=False):
     return cavab, xarici
 
 
+def natamam(b, s, his):
+    # VAD 1 s fasilədə nitqi bölür. Sərhəd payı və yuvarlaqlaşdırma
+    # nəzərə alınır. Bir söz bütün aralığı təsdiqləmir.
+    son = b
+    for h in his:
+        if h["s"] <= b or h["b"] >= s:
+            continue
+        if h["b"] - son > 1.25:
+            return True
+        son = max(son, h["s"])
+    return son == b or s - son > 1.25
+
+
+@functools.lru_cache(maxsize=1)
+def deqiq_model(qovluq):
+    # Yalnız xarici dil müəyyən edildikdən sonra. Adi montajda şəbəkədən
+    # model endirmə, işçinin artıq bərpa etdiyi ikinci modeldən istifadə et.
+    try:
+        from faster_whisper import WhisperModel
+        return WhisperModel("large-v3-turbo", device="cpu", compute_type="int8",
+                            download_root=qovluq, local_files_only=True)
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
+def birlikde_yaz(audio, model, xarici, beam_size):
+    """Eyni dildəki qısa replikaları kontekstdə dinlə. Yalnız seçilmiş
+    səs parçalarını birləşdir, hər sözü öz ilkin aralığına qaytar."""
+    import numpy as np
+    qruplar, uzun = [], 0
+    for b, s, dil, *_ in xarici:
+        if not qruplar or dil != qruplar[-1][-1][2] or b - qruplar[-1][-1][1] > 12*16000 or uzun + s-b > 22*16000:
+            qruplar.append([])
+            uzun = 0
+        qruplar[-1].append((b, s, dil, uzun))
+        uzun += s-b
+    netice = {}
+    for qrup in qruplar:
+        if len(qrup) < 2:
+            continue
+        ses = np.concatenate([audio[b:s] for b, s, *_ in qrup])
+        segs, _ = model.transcribe(ses, language=qrup[0][2], beam_size=beam_size, word_timestamps=True,
+                                   vad_filter=False, condition_on_previous_text=False)
+        rows = {b: [] for b, *_ in qrup}
+        i = 0
+        for sg in segs:
+            words = sg.words or []
+            if not words or "".join(w.word for w in words).strip() != sg.text.strip():
+                break
+            part = None
+            for w in words:
+                orta = (w.start + w.end) * 8000
+                while i+1 < len(qrup) and orta >= qrup[i+1][3]:
+                    i += 1
+                    part = None
+                b, s, _, offset = qrup[i]
+                if part is None:
+                    part = {"b": max(b/16000, w.start+(b-offset)/16000), "m": "",
+                            "sessiz": sg.no_speech_prob, "logp": sg.avg_logprob, "sixilma": sg.compression_ratio}
+                    rows[b].append(part)
+                part["m"] += w.word
+                part["s"] = min(s/16000, w.end+(b-offset)/16000)
+        else:
+            # Zəif, itmiş və ya vaxta sığmayan replikaları ayrıca dinlə.
+            for b, s, *_ in qrup:
+                his = temiz(rows[b])
+                if (len(his) == len(rows[b]) and all(h["s"] > h["b"] for h in his)
+                        and not natamam(b/16000, s/16000, his)):
+                    netice[b] = rows[b]
+    return netice
+
+
 def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=False):
     olcu, xarici = dil_olc(audio, model, yalniz_dil)
     xam, soz = [], []
+    qovluq = os.environ.get("YAZI_DEQIQ_QOVLUQ")
+    if xarici and qovluq and not word_timestamps:
+        deqiq = deqiq_model(qovluq)
+        if deqiq is not None:
+            model = deqiq
+            olcu["deqiq"] = True
+    birge = birlikde_yaz(audio, model, xarici, beam_size) if olcu.get("deqiq") and len(xarici)>1 else {}
     for b, s, dil, *_ in xarici:
-        segs, _ = model.transcribe(audio[b:s], language=dil, beam_size=beam_size, word_timestamps=word_timestamps,
+        if b in birge:
+            xam.extend(birge[b])
+            continue
+        segs, _ = model.transcribe(audio[b:s], language=dil, beam_size=beam_size, word_timestamps=word_timestamps or bool(qovluq),
                                    vad_filter=False, condition_on_previous_text=False)
         # Hər hissənin vaxtını orijinal videonun vaxtına qaytar.
         def vaxt(t):
@@ -119,13 +208,19 @@ def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=Fa
             if word_timestamps:
                 soz.extend((vaxt(w.start), vaxt(w.end), w.word.strip()) for w in sg.words or [] if vaxt(w.start) < vaxt(w.end))
     if xarici:
-        his = temiz(xam)
+        his = [h for h in temiz(xam) if h["s"] > h["b"] and any(c.isalnum() for c in h["m"])]
         # Yalnız xarici nitq kimi tanınan aralıqlar. Sükut və az/tr
         # hissələri iki altyazı arasında boşluq yarada bilər.
-        olcu["bos_xarici"] = sum(
-            1 for b, s, *_ in xarici
-            if s - b >= 16000 and not any(h["b"] < s / 16000 and h["s"] > b / 16000 for h in his)
-        )
+        aralar = [[round(b/16000, 2), round(s/16000, 2)] for b, s, *_ in xarici]
+        # Söz vaxtı bəzən bir heca qədərdir. Qısa tək cavabı
+        # öz nitq aralığında göstər, növbəti danışığa keçirmə.
+        for b, s in aralar:
+            if s-b <= 1:
+                qisa = [h for h in his if h["b"] < s and h["s"] > b]
+                if len(qisa) == 1 and qisa[0]["s"] - qisa[0]["b"] < .5:
+                    qisa[0].update(b=round(b, 1), s=round(s, 1))
+        olcu["xarici_aralar"] = aralar
+        olcu["bos_xarici"] = sum(natamam(b, s, his) for b, s in aralar)
         olcu.update(yalniz_dil=False, nitq_s=round(sum(h["s"] - h["b"] for h in his), 1),
                     soz=sum(len(h["m"].split()) for h in his), metn=" ".join(h["m"] for h in his),
                     hisseler=his, atilan=len(xam) - len(his))
@@ -136,6 +231,7 @@ def olc(fayl, model, saniye):
     def run(args):
         return subprocess.run(args, capture_output=True, text=True, timeout=180)
     pr = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "json", fayl])
+    pr.check_returncode()
     st = json.loads(pr.stdout or "{}").get("streams", [])
     o = {"fayl": fayl, "audio": any(s.get("codec_type") == "audio" for s in st)}
     if not o["audio"]:
@@ -145,11 +241,11 @@ def olc(fayl, model, saniye):
     o["db"] = float(m.group(1)) if m else None
     # Səs ffmpeg ilə birbaşa massivə (video_qrup.py ilə eyni səbəb: PyAV versiyası).
     pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", str(saniye), "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
-                         capture_output=True, timeout=180).stdout
+                         capture_output=True, timeout=180, check=True).stdout
     import numpy as np
     audio = np.frombuffer(pcm, dtype=np.float32)
     if not audio.size:
-        return o
+        raise ValueError("səs axını oxunmadı")
     o.update(nitqi_yaz(audio, model, yalniz_dil=os.environ.get("YAZI_YALNIZ_DIL") == "1")[0])
     return o
 
@@ -177,11 +273,15 @@ def dinle(fayl, b, s, dil, model):
     return {"metn": re.sub(r"\s+", " ", " ".join(x[2] for x in sozler)).strip(), "soz": sozler}
 
 
+def esas_model(ad):
+    from faster_whisper import WhisperModel
+    return WhisperModel(os.environ.get("YAZI_MODEL") or ad, device="cpu", compute_type="int8",
+                        download_root=os.environ.get("YAZI_QOVLUQ") or None)
+
+
 def main():
     if sys.argv[1:2] == ["dinle"]:
-        from faster_whisper import WhisperModel
-        model = WhisperModel(os.environ.get("YAZI_MODEL") or "large-v3-turbo", device="cpu", compute_type="int8",
-                             download_root=os.environ.get("YAZI_QOVLUQ") or None)
+        model = esas_model("large-v3-turbo")
         f, dil, ara = (sys.argv[2:] + ["", ""])[0], (sys.argv[2:] + ["", ""])[1], sys.argv[4:]
         for i in range(0, len(ara) - 1, 2):
             try:
@@ -195,10 +295,7 @@ def main():
     if not fayllar:
         print("işlədilmə: video_yazi.py <fayl> …", file=sys.stderr)
         return 2
-    from faster_whisper import WhisperModel
-    # YAZI_QOVLUQ: modelin keşi (ikinci rəy — large-v3-turbo geri dinləmənin keşindədir, video-yazi.cjs yaz); boşdursa Hugging Face keşi.
-    model = WhisperModel(os.environ.get("YAZI_MODEL") or "small", device="cpu", compute_type="int8",   # boş dəyişən (Actions vars) — «small»
-                         download_root=os.environ.get("YAZI_QOVLUQ") or None)
+    model = esas_model("small")
     saniye = int(os.environ.get("YAZI_SANIYE") or "60")
     for f in fayllar:
         try:

@@ -1,0 +1,144 @@
+"use strict";
+const test=require("node:test"), assert=require("node:assert/strict");
+const fs=require("node:fs"), path=require("node:path"), os=require("node:os");
+const A=require("../.github/scripts/v2/altyazi.cjs"), Y=require("../.github/scripts/v2/yoxla.cjs");
+const M=require("../.github/scripts/v2/media.cjs"), V=require("../.github/scripts/video-xeber.cjs");
+const src=["I did not call.","We waited for 3.5 hours.","Did he arrive?"].map((m,i)=>({b:i,s:i+1,m}));
+const az=["Zəng etmədim.","3,5 saat gözlədik.","O gəldimi?"].map((m,i)=>({...src[i],m}));
+
+test("itən sətir və yanlış rəqəm ayrıca bərpa olunur, sonrakı vaxt dəyişmir",async()=>{
+  for(const m of ["","Saatlarla gözlədik.","3 saat gözlədik.","3,5 saat...","Мы ждали 3,5 часа."]){
+    const cues=m?[az[0],{...az[1],m},az[2]]:[az[0],az[2]];
+    let n=0;
+    assert.deepEqual(await A.tamamla(src,cues,async(rows,ctx)=>{
+      n++;
+      assert.deepEqual(rows,[src[1]]);
+      assert.equal(ctx.evvel,src[0].m);
+      assert.equal(ctx.sonra,src[2].m);
+      return [az[1]];
+    }),az);
+    assert.equal(n,1);
+  }
+});
+
+test("ikidilli tutuşdurmada inkar bərpa olunur, model vaxtı dəyişə bilmir",async()=>{
+  const qaralama=[{...az[0],m:"Zəng etdim."},...az.slice(1)];
+  let n=0;
+  const got=await A.tamamla(src,qaralama,async(rows,ctx)=>{
+    const prompt=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq:"Başlıq",hisseler:rows,...ctx});
+    const j=await Y.sorgu(prompt,[],{gemini:async parts=>{
+      n++;
+      assert.match(parts[0].text,/I did not call/);
+      assert.match(parts[0].text,/Zəng etdim/);
+      assert.doesNotMatch(parts[0].text,/Başlıq/);
+      return JSON.stringify({setirler:az.map(c=>c.m),yoxlama:["1t","1c","3t"].map(x=>({menbe:x,ceviri:x,tam:true})),s:99});
+    }});
+    return j.altyazi;
+  },true);
+  assert.equal(n,1);
+  assert.deepEqual(got,az);
+  assert.deepEqual(await A.tamamla(src,qaralama,async()=>null,true),[]);
+});
+
+test("təkrar dinləmədə son replikası itən və ortası boş qalan nitq keçmir",()=>{
+  assert.equal(A.ehate([[0,3],[8,9]],az),false);
+  assert.equal(A.ehate([[0,3]],az),true);
+  assert.equal(A.ehate([[0,8]],az),false);
+  assert.equal(A.ehate([[0,8]],[az[0],{...az[2],b:6,s:8}]),false);
+});
+
+test("uzun sözlər ekrana sığır və son yüzdəbir saniyəyədək fasilə yoxdur",t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"tam-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const m="Sözlər ".repeat(19)+"M".repeat(46)+" sonuncu cümlə.";
+  const file=path.join(dir,"s.ass"), cue={b:121.25,s:137.96,m};
+  const rows=fs.readFileSync(M.assYaz([cue],file),"utf8").split("\n").filter(x=>x.startsWith("Dialogue:"));
+  let start="0:02:01.25", text="";
+  for(const row of rows){
+    const cols=row.split(",");
+    assert.equal(cols[1],start);
+    start=cols[2];
+    const lines=cols.slice(9).join(",").split("\\N");
+    assert.ok(lines.length<=2);
+    for(const line of lines) assert.ok(V.textWidth(line,V.TERCUME.size,"black")<=V.TERCUME.w);
+    text+=lines.join("");
+  }
+  assert.equal(start,"0:02:17.96");
+  assert.equal(text.replaceAll(" ",""),m.replaceAll(" ",""));
+  assert.equal(M.assYaz([cue,{b:138,s:138.001,m:"Son"}],file),"");
+});
+
+test("türkcə və azərbaycanca səsdən altyazı hazırlanmır, türkcə cavab qəbul edilmir",()=>{
+  for (const dil of ["az","az-Latn-AZ","tr","tr-TR","tur"]) {
+    assert.equal(A.lazim({audio:true,dil,soz:10,hisseler:src}),false);
+  }
+  assert.equal(Y.tercumeSetri("I love you.","Seni seviyorum."),"");
+  assert.equal(Y.tercumeSetri("I love you.","Səni sevirəm."),"Səni sevirəm.");
+});
+
+test("redaktədə bir sətir yarımçıq qalsa yalnız o sətir öz qaralaması ilə yenidən yoxlanır",async()=>{
+  let n=0;
+  const got=await A.tamamla(src,az,async(rows,ctx)=>{
+    if (!n++) return [az[0],az[2]];
+    assert.deepEqual(rows,[src[1]]);
+    assert.deepEqual(ctx.qaralama,[az[1].m]);
+    assert.ok(ctx.yeniden);
+    return [az[1]];
+  },true);
+  assert.deepEqual(got,az);
+  assert.equal(n,2);
+});
+
+test("rus dilində felin şəxsi və nəzakətli müraciət gələcək zamanda saxlanır",async()=>{
+  const numune=[
+    ["Войдёте","Girəcəksiniz","Girəcək"],
+    ["Вы войдёте.","Girəcəksiniz.","Girəcək."],
+    ["Войдете?","Girəcəksiniz?","Girəcək?"],
+    ["Вы не получите письмо.","Məktubu almayacaqsınız.","Məktubu almayacaq."],
+    ["Завтра вернётесь?","Sabah qayıdacaqsınız?","Sabah qayıdacaq?"],
+    ["Он войдёт.","O girəcək.","O girəcəksiniz."],
+    ["Ты войдёшь.","Girəcəksən.","Girəcək."],
+    ["Я пойду.","Gedəcəyəm.","Gedəcək."],
+    ["Мы увидим.","Görəcəyik.","Görəcəksiniz."],
+  ];
+  for (const [rus,az,sehv] of numune) {
+    assert.equal(Y.tercumeSetri(rus,az),az,rus);
+    assert.equal(Y.tercumeSetri(rus,sehv),"",sehv);
+  }
+  const [m,duz,sehv]=numune[0], h={b:2,s:4,m};
+  assert.deepEqual(await A.tamamla([h],[{...h,m:sehv}],async()=>[{...h,m:duz}]),[{...h,m:duz}]);
+  assert.ok(Y.tercumeSetri("Вы знаете, что он войдёт?","Bilirsiniz ki, o girəcək?"));
+  assert.ok(Y.tercumeSetri("На планете станет теплее.","Planetdə hava isinəcək."));
+});
+
+test("bütün dillərdə yoxlama məcburidir, şəxs, say və məna xətası keçmir",async()=>{
+  for(const [m,qaralama,menbe,ceviri,tam] of [
+    ["Entrerete","Girəcək","2c","3t",true],
+    ["¿Vendrás?","Gələcəksiniz?","2t","2c",true],
+    ["Je ne viendrai pas.","Gələcəyəm.","1t","1t",false],
+    ["We will arrive.","Gələcəyik.","1c","1c",true],
+    ["Will you come?","Gələcəksiniz?","2","2c",true],
+  ]) {
+    const p=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq:"Sınaq",hisseler:[{m,b:1,s:2}],qaralama:[qaralama]});
+    const al=yoxlama=>Y.sorgu(p,[],{gemini:()=>JSON.stringify({setirler:[qaralama],yoxlama})});
+    assert.equal(await al(),null);
+    const j=await al([{menbe,ceviri,tam}]);
+    assert.equal(j?.altyazi[0].m,["1c","2"].includes(menbe)?qaralama:undefined);
+  }
+});
+
+test("redaktorun sxemi hər tərcümə üçün ayrıca şəxs və məna yoxlaması istəyir",async()=>{
+  const p=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq:"Sınaq",hisseler:src,qaralama:az.map(c=>c.m)});
+  const fetch=async(url,opts)=>{
+    if(url.includes("models?")) return Response.json({models:[]});
+    const s=JSON.parse(opts.body).generationConfig.responseSchema;
+    assert.ok(s.required.includes("yoxlama"));
+    assert.equal(s.properties.yoxlama.minItems,"3");
+    assert.equal(s.properties.yoxlama.maxItems,"3");
+    const yoxlama=["1t","1c","3t"].map(x=>({menbe:x,ceviri:x,tam:true}));
+    const text=JSON.stringify({setirler:az.map(c=>c.m),yoxlama});
+    return Response.json({candidates:[{content:{parts:[{text}]}}]});
+  };
+  const j=await Y.sorgu(p,[],{env:{GEMINI_API_KEY:"test"},fetch});
+  assert.deepEqual(j.altyazi,az);
+});

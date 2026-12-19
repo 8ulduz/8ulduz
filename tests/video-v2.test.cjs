@@ -1185,3 +1185,27 @@ test("Uzun başlıqda nəticə, istinad və son söz həmişə blokda qalır",()
   assert.equal(Y.tehlukesizlikOxu({red:"",ortuk:[],basliq:long}).basliq,"");
   assert.equal(V.sabitBasliq(title.repeat(6)),null);
 });
+
+test("Sahibin videosunda ikinci dinləmə xətası və itən son söz montaja keçmir",async()=>{
+  for (const xeta of [true,false]) {
+    let n=0;
+    const a=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1",KINO_DINLE_QOVLUQ:"/model"},
+      namized:[xeber({sahib:true,sahibBot:1,nov:"sahib"})],
+      yaz:(_,{env})=>{
+        n++;
+        const y={audio:true,dil:"en",soz:5,hisseler:[{b:0,s:1,m:"Do not open the door."}]};
+        if (n===1) {
+          assert.equal(env.YAZI_DEQIQ_QOVLUQ,"/model");
+          return {...y,xarici_aralar:[[0,1],[3,4]],bos_xarici:1};
+        }
+        assert.equal(env.YAZI_MODEL,"large-v3-turbo");
+        if (xeta) throw Error("Səs oxunmadı");
+        return y;
+      },
+      yoxla:()=>({uygun:true,altyazi:[{b:0,s:1,m:"Qapını açmayın."}]})});
+    await a.hesabat;
+    assert.equal(n,2);
+    assert.equal(a.posts.length,0);
+    assert.equal(a.onizle.length,0);
+  }
+});

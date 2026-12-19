@@ -36,6 +36,7 @@ function xetaKodu(s = "") {
   if (/^fayl böyükdür/.test(s)) return "olcu";
   if (/^fayl alınmadı|^video oxunmadı|^fayl boşdur/.test(s)) return "fayl";
   if (/^texnologiya seçimi/.test(s)) return "movzu";
+  if (/^xarici nitqin yazısı yarımçıqdır/.test(s)) return "nitq_bos";
   if (/^danışıq yazılmadı/.test(s)) return "nitq";
   if (/^Kadr rəddi/.test(s)) return "redd";
   if (/^Kadr cavabı natamam/.test(s)) return "natamam";

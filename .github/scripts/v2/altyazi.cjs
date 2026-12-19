@@ -5,12 +5,27 @@ function lazim(y) {
   if (!y?.audio) return false;
   const soz = Number(y.soz) || 0, dil = String(y.dil || "");
   if (!dil || tercumesiz(dil)) return false;
-  return soz >= 4 || hisseler(y).some(h => /\p{L}/u.test(h.m));
+  return soz >= 4 || hisseler(y).length>0;
 }
 function yaz(file, { env = process.env, log = () => {}, fn = null } = {}) {
   if (env.VIDEO_YAZI === "0") return { audio: false, soz: 0, dil: "", metn: "", hisseler: [] };
   const f = fn || (p => require("../video-yazi.cjs").yaz(p, { env, log }));
   return f(file) || null;
+}
+// İkinci dinləmədə birinci modelin aşkar etdiyi nitq itməməlidir.
+// video_yazi.py natamam() ilə eyni VAD sərhədi.
+function ehate(aralar=[],his=[],son=180) {
+  return aralar.every(([b,s])=>{
+    if (b>=son) return true;
+    s=Math.min(s,son);
+    let t=b;
+    for (const h of his) {
+      if (h.s<=b || h.b>=s || !h.m?.trim()) continue;
+      if (h.b-t>1.25) return false;
+      t=Math.max(t,h.s);
+    }
+    return t>b && s-t<=1.25;
+  });
 }
 // Limit bir tərcümə sorğusuna aiddir. İlkin vaxtı və bütün sözləri saxla.
 function hisseler(y, son=180) {
@@ -43,25 +58,46 @@ function metn(y) { return hisseler(y).map(h => "["+h.b.toFixed(1)+"-"+h.s.toFixe
 // Ümumi başlıq cavabında vaxtlar onda bir saniyəyə yuvarlaqdır.
 // Yalnız uyğun sətiri qəbul et, montaja orijinal vaxtı qaytar.
 function uygun(h,c) {
-  return typeof c?.m==="string" && /[\p{L}\p{N}]/u.test(c.m) &&
-    Math.abs(c.b-h.b)<=.051 && Math.abs(c.s-h.s)<=.051 && c.s>c.b &&
-    !/(?:\.\.\.|…)\s*$/u.test(c.m) && !/https?:\/\/|www\./iu.test(c.m) &&
-    !(c.m.toLowerCase()===h.m.toLowerCase() && /\p{L}{3,}\s+\p{L}{3,}/u.test(h.m));
+  return Math.abs(c?.b-h.b)<=.051 && Math.abs(c?.s-h.s)<=.051 && c.s>c.b &&
+    require("./yoxla.cjs").tercumeSetri(h.m,c.m);
 }
-async function tamamla(src,cues,al) {
+// Qonşu cümlələri kontekst kimi ver. Vaxtı, başlığı və sıra nömrəsini model seçmir.
+async function tamamla(src,cues,al,redakte=false) {
   if (!src.length) return [];
-  const out=Array(src.length).fill(null), bos=[];
-  for (const [i,h] of src.entries()) {
-    const c=cues[i];
-    if (uygun(h,c)) out[i]={...h,m:c.m};
-    else bos.push(i);
+  const out=Array(src.length).fill(null);
+  function yerlesdir(ids,got) {
+    if (!Array.isArray(got)) return;
+    const qalan=got.slice();
+    for (const j of ids) {
+      const k=qalan.findIndex(c=>uygun(src[j],c));
+      if (k>=0) out[j]={...src[j],m:qalan.splice(k,1)[0].m.trim()};
+    }
   }
-  for (let i=0;i<bos.length;i+=12) {
-    const ids=bos.slice(i,i+12), rows=ids.map(j=>src[j]);
-    const got=await al(rows);
-    if (got?.length!==ids.length || !rows.every((h,k)=>uygun(h,got[k]))) return [];
-    ids.forEach((j,k)=>{out[j]={...src[j],m:got[k].m};});
+  const hamisi=src.map((_,i)=>i);
+  yerlesdir(hamisi,cues);
+  async function alVeYoxla(ids,qaralama,yeniden=false) {
+    const ctx={evvel:src[ids[0]-1]?.m,sonra:src[ids.at(-1)+1]?.m};
+    if (qaralama) ctx.qaralama=ids.map(i=>qaralama[i]);
+    if (yeniden) ctx.yeniden=true;
+    const got=await al(ids.map(i=>src[i]),ctx);
+    ids.forEach(i=>{out[i]=null;});
+    yerlesdir(ids,got);
+  }
+  for (const baxis of redakte?[false,true]:[false]) {
+    const qaralama=baxis ? out.map(c=>c.m) : null;
+    const ids=hamisi.filter(i=>baxis || !out[i]);
+    for (let i=0;i<ids.length;) {
+      const qrup=[ids[i++]];
+      while (qrup.length<12 && ids[i]===qrup.at(-1)+1) qrup.push(ids[i++]);
+      await alVeYoxla(qrup,qaralama);
+      // Ayrı-ayrı sətirlər boşdursa yalnız onları öz konteksti ilə bərpa et.
+      const bos=qrup.filter(j=>!out[j]);
+      if (bos.length && (bos.length<qrup.length || redakte)) {
+        await alVeYoxla(bos,qaralama,true);
+      }
+      if (qrup.some(j=>!out[j])) return [];
+    }
   }
   return out;
 }
-module.exports = { lazim, yaz, hisseler, metn, tamamla };
+module.exports = { lazim, yaz, hisseler, metn, tamamla, ehate };

@@ -437,26 +437,27 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   } else if (hazirMetn && Array.isArray(setirler) && setirler.length && setirler.length<=100 &&
       /^[a-z]{2}$/.test(hazirMetn.dil) && A.lazim({audio:true,dil:hazirMetn.dil,soz:4}) &&
       setirler.every((c,i)=>Number.isFinite(c?.b) && Number.isFinite(c?.s) &&
-        c.b>=(i?setirler[i-1].s:0) && c.s>c.b && c.s<=info.duration &&
+        c.b>=(i?setirler[i-1].s:0) && c.s>c.b && c.s<=sonS &&
         typeof c.m==="string" && c.m.trim() && c.m.length<=240)) {
     danisiq={audio:true,dil:hazirMetn.dil,soz:4, hisseler:setirler};
   } else if (!idman && info.audio && env.VIDEO_YAZI !== "0") {
     opts.merhele?.("nitq");
+    const qovluq=env.VIDEO_DINLE_QOVLUQ || env.KINO_DINLE_QOVLUQ;
     const dinle = e => (opts.yaz || A.yaz)(is,{env:{...e,YAZI_SANIYE:String(Math.ceil(sonS))},log});
     try {
-      danisiq=dinle(env);
+      danisiq=dinle({...env,VIDEO_DINLE_QOVLUQ:qovluq,YAZI_DEQIQ_QOVLUQ:qovluq});
       // Dil üzrə ikinci rəy nitqin özünü daşımır. Xarici səsdirsə
       // onu da dinlə. Boş hissəli nəticəni keşdən uğur kimi götürmə.
       const bos = y => y?.bos_xarici>0 || (y?.yalniz_dil && y.ikinci && y.dil && !require("../video-yazi.cjs").tercumesiz(y.dil));
       if (bos(danisiq)) {
         const model=require("../video-yazi.cjs").IKINCI_REY.model;
         const tekrar=dinle({...env,YAZI_IKINCI:"0",YAZI_YALNIZ_DIL:"0",YAZI_KES_FAYL:"",
-          ...(env.VIDEO_DINLE_QOVLUQ ? {YAZI_QOVLUQ:env.VIDEO_DINLE_QOVLUQ,YAZI_MODEL:model} : {})});
-        if (!tekrar || bos(tekrar) || !A.lazim(tekrar)) return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
+          ...(qovluq ? {YAZI_QOVLUQ:qovluq,YAZI_MODEL:model} : {})});
+        if (!tekrar || bos(tekrar) || !A.lazim(tekrar) || !A.ehate(danisiq.xarici_aralar,tekrar.hisseler)) return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
         danisiq=tekrar;
       }
     }
-    catch (e) { if (!sec.sahib) return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
+    catch (e) { return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
     if (danisiq == null) return { ok: false, sebeb: "danışıq yazılmadı, xarici nitq ola bilər" };
   }
   if (sec.kino && !sec.sahib) {
@@ -471,6 +472,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (danisiq) sec.nitqIzi = MV.nitqIzi(danisiq.metn || A.hisseler(danisiq).map(h=>h.m).join(" "));
   const hisseler = A.hisseler(danisiq,sonS);
   const xarici = !idman && A.lazim(danisiq);
+  if (xarici && !A.ehate(danisiq.xarici_aralar,hisseler,sonS))
+    return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
   const hazirTercume = !!(xarici && setirler && danisiq.hisseler===setirler);
   setir(log, "ses", info.audio && idman ? "idman, orijinal səs" : info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
   const menbe = Q.linksiz(sec.text || sec.title || "").slice(0,1500);
@@ -536,11 +539,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (idman || idmanVideo({title})) cues = [];
   else if (xarici && !hazirTercume) {
     try {
-      cues=await A.tamamla(hisseler,cues,async rows=>{
-        const sor={basliq:title,duzelt:true,tercume:true,hisseler:rows};
+      cues=await A.tamamla(hisseler,cues,async (rows,ctx)=>{
+        const sor={basliq:title,duzelt:true,tercume:true,hisseler:rows,qismen:true,...ctx};
         const j=await sorgu(Y.YOXLA+JSON.stringify(sor),[],{env,fetch:f,log,gemini:opts.gemini});
         return Y.basliqOxu(j)?.altyazi;
-      });
+      },sorgu===Y.sorgu);
     } catch(e) {
       return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code==="KADR_REDD"};
     }
