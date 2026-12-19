@@ -1,7 +1,3 @@
-v2 skip: 2134129017766736368 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 10:28:41 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:28:09 gün AZ 4 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 686 ms — gələn 52, blok 20, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 3, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: IG sıra kes/511/8/8/1,kes/391/8/3/3,kes/31/8/3/1,kes/211/8/4/4,kes/241/8/2/1,kes/181/8/7/1,kes/691/8/3/2,kes/121/8/3/3,kes/151/8/1/1,kes/61/8/6/6,kes/721/8/1/1,kes/601/8/2/2,kes/421/8/4/1,ok/1/8/8/8,kes/541/8/4/4,kes/361/8/8/7, sorğu 1, saat 100/100
 v2 post: instagram — https://www.instagram.com/reel/DhHqGn3wWPx/
@@ -38,3 +34,7 @@ v2 skip: 2134129017766736368 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 10:28:41 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:29:07 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 702 ms — gələn 52, blok 20, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 3, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tg-kulis_az/17823 — Vahid Əziz — facebook, instagram, youtube
+v2 merhele: tg-kulis_az/17823 — aşkar 74 s (ilk oxunuş 72 s, növbə 1 s), endirmə 1 s, tərcümə 15 s, montaj 43 s, yükləmə 63 s, cəmi 199 s
+v2 gecikme: tg-kulis_az/17823 — Vahid Əziz — aşkar 74 s (ilk oxunuş 72 s, növbə 1 s), endirmə 1 s, tərcümə 15 s, montaj 43 s, yükləmə 63 s, cəmi 199 s, təzə facebook=https://www.facebook.com/reel/2273331056580199 instagram=https://www.instagram.com/reel/DhHqGn3wWPx/ youtube=https://youtu.be/opoyecY3S-w
