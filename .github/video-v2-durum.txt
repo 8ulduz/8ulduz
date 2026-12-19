@@ -1,11 +1,7 @@
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11520 ms, yeni video yoxdur
-v2 post: facebook — https://www.facebook.com/reel/1559482926159346
-v2 fetch: yerli sayt 18/18, YouTube 8/57 (57), YT API ok #12, Facebook icaze (25), icazə 0, limit 0, xəta 49, təzə sayt/yt/fb 8/0/0, lent_503 45, kanal_404 3, lent_404 1, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 12837 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,l503,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,k404,ok,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l404,l503,l503,k404,ok,l503,l503,l503,l503,k404,l503,l503,l503
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 489 ms — gələn 58, blok 20, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 4, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhHs-cIQZju/
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/561/8/8/1,ok/81/8/4/3,ok/381/8/2/1,ok/20/8/6/4,ok/531/8/5/1,ok/471/8/7/1,ok/651/8/4/2,ok/411/8/3/3,ok/441/8/3/1,ok/201/8/6/6,ok/711/8/1/1,ok/111/8/4/2,ok/351/8/4/1,ok/50/8/8/8,ok/621/8/6/4,ok/741/8/8/7 X sıra 500/13,500/10,404/2,500/0,500/0,500/0,500/2,500/0,500/0,500/0,500/1,500/0,500/0
+v2 fetch: IG sıra ok/566/8/8/1,ok/86/8/4/3,ok/386/8/2/1,ok/26/8/6/4,ok/536/8/5/1,ok/476/8/7/1,ok/656/8/4/2,ok/416/8/3/3,ok/446/8/3/1,ok/206/8/6/6,ok/716/8/1/1,ok/116/8/4/2,ok/356/8/4/1,ok/55/8/8/8,ok/626/8/6/4,ok/746/8/8/7 X sıra 500/13,500/10,404/2,500/0,500/0,500/0,500/2,500/0,500/0,500/0,500/1,500/0,500/0
 v2 fetch: tg 71/71 kanal, video 16, ig 1/16 hesab, video 5, keş 15, ig ünvansız 5, x 29 (isti 13), 4 dəq 2, rss 423, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 58 namizəd (sahib 15, x 29, tg 16, ig 5, rss 423)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -35,6 +31,10 @@ v2 skip: tg-bakuplus/72644 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-
 v2 skip: 2134136644072509801 — mövzu seçimi bağlıdır
 v2 skip: 2134134880560624003 — mövzu seçimi bağlıdır
 v2 skip: 2134134612079337632 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 10:53:47 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 10:53:56 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 3 şəxsi 4
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 10:53:47 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 10:53:56 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (keçdi 1): ig-18663217393019512 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 476 ms — gələn 58, blok 20, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 4, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: tg-modern_azz/96765 — Bu gün, dekabrın 19-da dövlət məktəbəqədər təhsil müəssisələrində çalışan tərbiyəçi-müəllimlərin və metodistlərin ilk sertifikasiya imtahanına start verilir. — facebook, instagram, youtube
+v2 merhele: tg-modern_azz/96765 — aşkar 53 s (ilk oxunuş 52 s, növbə 1 s), endirmə 1 s, tərcümə 5 s, montaj 60 s, yükləmə 47 s, cəmi 169 s
+v2 gecikme: tg-modern_azz/96765 — Bu gün, dekabrın 19-da dövlət məktəbəqədər təhsil müəssisələrində çalışan tərbiyəçi-müəllimlərin və metodistlərin ilk sertifikasiya imtahanına start verilir. — aşkar 53 s (ilk oxunuş 52 s, növbə 1 s), endirmə 1 s, tərcümə 5 s, montaj 60 s, yükləmə 47 s, cəmi 169 s, təzə facebook=https://www.facebook.com/reel/1559482926159346 instagram=https://www.instagram.com/reel/DhHs-cIQZju/ youtube=https://youtu.be/_on41h_eMb4
