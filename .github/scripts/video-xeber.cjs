@@ -1155,7 +1155,10 @@ function sablonOf({file,w,h,dur,kadrlar},run=spawnSync) {
   const z=Tel.pencere(r.stdout,en,hund);
   if (!z) return null;
   // Cüt pikselə yalnız çölə doğru yuvarlaqlaşdır. Çəkilişin kənarı itməsin.
-  const y=2*Math.floor(z.a*h/hund/2), son=Math.min(h,2*Math.ceil(z.b*h/hund/2));
+  // Qara panelin keçidi JPEG nümunəsində iki sətirə yayıla bilər.
+  // Bir əlavə sətir saxla ki, görüntünün ilk və son sətri də qalsın.
+  const pay=z.qaraPanel ? 1 : 0;
+  const y=2*Math.floor((z.a-pay)*h/hund/2), son=Math.min(h,2*Math.ceil((z.b+pay)*h/hund/2));
   return {x:0,y,w,h:son-y,W0:w,H0:h,pay:Math.round(100*(son-y)/h),xett:z.xett};
 }
 

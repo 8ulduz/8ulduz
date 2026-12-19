@@ -94,7 +94,42 @@ function pencere(buf,w,h) {
     });
     return namized.sort((a,b)=>b.guc-a.guc)[0];
   }
+  // Qara şablonda loqo aşağıdan yuxarıya keçə bilər. Bir neçə
+  // sətirdəki hərəkətə görə bütün paneli çəkiliş sayma. Bu yol üçün
+  // hər nümunədə iki tam sərhəd, qara ara və ortada hərəkət lazımdır.
+  function qaraKenar(ust) {
+    const min=Math.max(12,Math.ceil(h*.1));
+    for (const e of [...xett].sort((a,b)=>b.guc-a.guc)) {
+      const y=e.y, l=ust ? 0 : y+2, r=ust ? y-2 : h;
+      if (e.minimum<.75 || e.guc<18 || r-l<min || r-l>h*.5 ||
+          orta(hereket,l,r)>.04 || orta(hamar,l,r)<.78) continue;
+      let ok=true;
+      for (let k=0;k<n && ok;k++) {
+        const o=k*size;
+        let qara=0, deyisen=0;
+        for (let i=o+l*w;i<o+r*w;i++) {
+          if (buf[i]<16) qara++;
+          if (k && Math.abs(buf[i]-buf[i-size])>12) deyisen++;
+        }
+        if (qara<.8*w*(r-l) || deyisen>.055*w*(r-l)) ok=false;
+        for (let j=ust?r-4:l;j<(ust?r:l+4) && ok;j++) {
+          let fon=0;
+          for(let i=o+j*w;i<o+(j+1)*w;i++) if (buf[i]<16) fon++;
+          if (fon<.94*w) ok=false;
+        }
+      }
+      if (ok) return e;
+    }
+  }
   const top=kenar(true), bottom=kenar(false);
+  if ((!top || !bottom) && n>=6 && h>w) {
+    const u=qaraKenar(true), d=qaraKenar(false);
+    if (u && d && d.y-u.y>=.24*h && orta(hereket,u.y,d.y)>.10 &&
+        orta(hereket,u.y+2,u.y+yaxin)>.05 && orta(hereket,d.y-yaxin,d.y-2)>.05 &&
+        (qrafika(0,u.y-2) || qrafika(d.y+2,h))) {
+      return {a:u.y,b:d.y,xett:Math.min(u.minimum,d.minimum),qaraPanel:true};
+    }
+  }
   if (!top && !bottom) return null;
   if (top && bottom && Math.max(top.minimum,bottom.minimum)<.70) return null;
   const a=top?.y ?? 0, b=bottom?.y ?? h;
