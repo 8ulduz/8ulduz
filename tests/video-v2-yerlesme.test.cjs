@@ -327,3 +327,30 @@ test("FFmpeg mənbə panelini həm fondan, həm ön plandan çıxarır, səs və
   const {width,height,audio}=MD.probe(out);
   assert.deepEqual([width,height,audio],[1080,1920,true]);
 });
+
+test("Qara panellər arasında yer dəyişən loqo çəkilişin sabit sərhədini pozmur",()=>{
+  const {pencere}=require("../.github/scripts/video-telefon.cjs");
+  const w=192,h=700,n=6,a=228,b=472;
+  const buf=numune(w,h,a,b,n);
+  for(let k=0;k<n;k++){
+    for(let y=0;y<h;y++) if(y<a || y>=b){
+      const start=(k*h+y)*w;
+      for(let i=start;i<start+w;i++) if(buf[i]===32) buf[i]=0;
+    }
+    const t=k%2 ? h-45 : 20;
+    for(let y=t;y<t+13;y++){
+      const j=(k*h+y)*w+23;
+      buf.fill(245,j,j+45);
+    }
+  }
+  const z=pencere(buf,w,h);
+  assert.deepEqual([z?.a,z?.b,z?.qaraPanel],[a,b,true]);
+  // Kamera başqa səhnəyə keçəndə tək bir bütöv kadr da kəsilməməlidir.
+  const tam=Buffer.from(buf);
+  numune(w,h,0,h,1,false).copy(tam,2*w*h);
+  assert.equal(pencere(tam,w,h),null);
+  // Eyni qara fonda ikinci çəkiliş və geniş hərəkət varsa ayırma.
+  const iki=Buffer.from(buf);
+  for(let k=0;k<n;k++) iki.fill(k%2?235:0,(k*h+5)*w,(k*h+40)*w);
+  assert.equal(pencere(iki,w,h),null);
+});
