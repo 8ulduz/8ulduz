@@ -1,15 +1,13 @@
-v2 skip: 2134252663290085745 — köhnə xəbər: ilk dərc 212 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134247883126063131 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/203933 — köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203933 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 12 digər 1 təsdiq 11 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 1 təsdiq 11 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 11 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1453 ms — gələn 104, blok 9, köhnə 2, təkrar 12, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/180/8/8/0,kes/122/8/3/3,kes/92/8/3/0,kes/62/8/3/3,kes/31/8/3/1,ok/1/8/7/1,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 6/100
+v2 secim: 1446 ms — gələn 103, blok 9, köhnə 2, təkrar 12, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
 v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra ok/183/8/8/0,ok/125/8/4/3,ok/95/8/3/0,ok/65/8/3/3,ok/33/8/3/1,ok/3/8/7/1,-,-,-,-,-,-,-,-,-,- X sıra 200/2,200/0,200/4,200/1,200/0,500/7,500/3,500/0,500/7,200/0,500/10,500/0,200/0
-v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 4, keş 5, ig ünvansız 7, x 49 (isti 13), 4 dəq 3, rss 530, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 0, uyğun 0
-v2 fetch: 104 namizəd (sahib 19, x 49, tg 66, ig 4, rss 530)
+v2 fetch: IG sıra ok/260/8/8/0,ok/202/8/4/3,ok/172/8/3/0,ok/142/8/3/3,ok/111/8/3/1,ok/81/8/7/1,ok/21/8/4/2,-,-,-,-,-,-,-,-,- X sıra 500/2,500/0,500/4,500/1,500/0,500/7,500/3,500/0,500/7,500/0,500/10,500/0,500/0
+v2 fetch: tg 70/71 kanal, video 64, ig 1/16 hesab, video 4, keş 6, ig ünvansız 7, x 49 (isti 13), 4 dəq 1, rss 525, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 103 namizəd (sahib 19, x 49, tg 64, ig 4, rss 525)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -30,11 +28,13 @@ v2 skip: 2134272541023965272 — mövzu seçimi bağlıdır
 v2 skip: tg-globalinfo_az/52302 — mövzu seçimi bağlıdır
 v2 skip: 2134271002733605259 — mövzu seçimi bağlıdır
 v2 skip: 2134257450039554123 — mövzu seçimi bağlıdır
-v2 skip: 2134252663290085745 — köhnə xəbər: ilk dərc 212 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134252663290085745 — köhnə xəbər: ilk dərc 213 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134247883126063131 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/203933 — köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203933 — köhnə xəbər: ilk dərc 195 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 12 digər 1 təsdiq 11 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 1 təsdiq 11 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 11 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1562 ms — gələn 104, blok 9, köhnə 2, təkrar 12, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
+v2 secim: 1301 ms — gələn 103, blok 9, köhnə 2, təkrar 12, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
+v2 post: tiktok — TikTok fasiləsi 2026-12-19T14:08:47.000Z, son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
+v2 kilid: kilid yazılmadı (409)
