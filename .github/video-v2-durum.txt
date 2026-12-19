@@ -1,4 +1,3 @@
-v2 fetch: 130 namizəd (sahib 19, x 68, tg 48, ig 12, rss 506)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2134266119691346007 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-azxeber1/66646 — köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 19:30:02 gün AZ 14 digər 1 təsdiq 14 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 19:30:35 gün AZ 12 digər 1 təsdiq 14 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 14 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2134299170877952127 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
