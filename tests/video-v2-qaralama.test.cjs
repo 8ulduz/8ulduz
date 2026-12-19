@@ -592,33 +592,19 @@ test("TikTok dəstək nömrəsi yalnız sahibə gedir, açıq jurnala düşmür 
   assert.ok(!TK.bildiris(s,sahib,r,[],now+601000).includes(id));
 });
 
-test("TikTok çatmayanda eyni montaj yalnız sahibin şəxsi nəticə mesajına bağlanır",async t=>{
-  const K=script("v2/kanal"),{file}=inbox(t);
-  const e={...env,SAHIB_TELEGRAM:"12345",TELEGRAM_CHAT:"@sekkizulduz_az"};
-  const r={post:["telegram"],tekrar:["tiktok"]};
-  const video="test-file-private";
-  const kanal=async()=>new Response(JSON.stringify({ok:true,result:{chat:{username:"sekkizulduz_az",type:"channel"},message_id:41,video:{file_id:video}}}));
-  const q=await K.gonder(file,sahib,{env:e,fetch:kanal});
-  assert.equal(q?.id,"41");
-  assert.ok(!JSON.stringify(q).includes(video));
-  const geden=[];
+test("TikTok qəbzi yalnız tətbiqdəki bildirişə yönəldir, şəxsi cavab üçün video faylı saxlanmır",async t=>{
+  const {file,now}=inbox(t);
+  const K=script("v2/kanal"),s=H.bos();
+  let say=0;
   const f=async(url,o)=>{
-    const j=JSON.parse(o.body);
-    geden.push([url.split("/").pop(),j.chat_id,j.video,j.caption]);
-    return new Response(JSON.stringify({ok:true,result:{chat:{id:12345,type:"private"},video:{file_id:video}}}));
+    say++;
+    assert.equal(o.body.get("chat_id"),"@sekkizulduz_az");
+    return new Response(JSON.stringify({ok:true,result:{message_id:41,chat:{type:"channel",username:"sekkizulduz_az"},video:{file_id:"channel-only"}}}));
   };
-  const at=(n,v=sahib,result=r,s=e)=>K.sahibVideosu(s,v,result,[n],"Nəticə",f);
-  assert.equal(await at({...q}),null);
-  assert.equal(await at(q,{...sahib,id:"başqa"}),null);
-  assert.equal(await at(q,sahib,r,{...e,SAHIB_TELEGRAM:"-12345"}),null);
-  assert.equal(await at(q,sahib,{...r,post:["telegram","tiktok"]}),null);
-  assert.equal(geden.length,0);
-  assert.equal(await at(q),true);
-  assert.equal(await at(q),null);
-  assert.equal(geden.length,1);
-  assert.deepEqual(geden[0].slice(0,3),["sendVideo","12345",video]);
-  assert.match(geden[0][3],/Nəticə.*\n.*TikTok/);
-  const tekrar=()=>K.gonder(file,sahib,{env:e,fetch:kanal});
-  assert.equal(await K.sahibVideosu(e,sahib,r,[await tekrar()],"Mətn",async()=>new Response('{"ok":false}',{status:400})),null);
-  assert.equal(await K.sahibVideosu(e,sahib,r,[await tekrar()],"Mətn",async()=>{throw Error("timeout")}),false);
+  const q=await K.gonder(file,sahib,{env:{...env,SAHIB_TELEGRAM:"12345"},fetch:f});
+  assert.deepEqual(q,{net:"telegram",id:"41",link:"https://t.me/sekkizulduz_az/41"});
+  const m=TK.bildiris(s,sahib,{post:["tiktok","telegram"]},[q],now);
+  assert.match(m,/Входящие → Уведомления системы → Платформа TikTok/);
+  assert.doesNotMatch(m,/Telegram|Черновики|channel-only/);
+  assert.equal(say,1);
 });
