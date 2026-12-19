@@ -325,8 +325,9 @@ function inboxDurum(state, now, opt) {
   const qutuFasilesi = Boolean(fasilə && state.inboxPause === state.pause);
   const saatSon = saat.length >= hedd ? (saat[hedd-1].t + 3600) * 1000 : 0;
   const dolu = emal + qutu >= opt.maxInbox;
-  // Son yerdə sahibin növbəsini yenidən yoxla. Emaldakı yükləmələr də sayılır.
-  const sahibYeri = opt.maxInbox === 5 && emal + qutu === 4;
+  // Beşinci boş yeri avtomatik lent tutmasın. Qəbzlər və emaldakı
+  // yükləmələr birlikdə sayılır. Dərc olunmuşlar yeri azad edir.
+  const sahibYeri = (opt.maxInbox === 5 && emal + qutu === 4) || saat.length === hedd - 1;
   const gozleyen = inbox.filter(e=>e.s!=="PUBLISH_COMPLETE").sort((a,b)=>b.t-a.t);
   const sonuncu = gozleyen[Math.ceil(opt.maxInbox)-1];
   const pencereSon = dolu && sonuncu ? (sonuncu.t+86400)*1000 : 0;
@@ -371,7 +372,7 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, v2QutuSor = false, v2SonYer = null, v2SahibGozleyir = false, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, v2QutuSor = false, v2SahibGozleyir = false, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const baslaMs = Date.now();
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const v2Inbox = typeof v2Icaze === "function" && opt.mode === "inbox";
@@ -542,8 +543,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
   const inboxFull = () => {
     const { cemi, gozleyen } = inboxSay();
     // Qəbz yenilənəndən sonra, hesabın kilidi altında son dəfə say.
-    if (v2Inbox && !v.m.sahibBot && inboxDurum(state,now,opt).sahibYeri &&
-        (res.statusXeta || inboxDurum(state,now,opt).statusXeta || !v2SonYer?.())) {
+    if (v2Inbox && !v.m.sahibBot && inboxDurum(state,now,opt).sahibYeri) {
       res.wait = "son qaralama yeri sahibin əmri və təsdiqi üçün saxlanıldı";
       return true;
     }
@@ -552,10 +552,9 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
       return false;
     }
     // SEND_TO_USER_INBOX çatdırılma qəbzidir. Tətbiqdə imtina edilən
-    // videonun qəbzi də qala bilər. Yalnız real, yoxlanmış təzə
-    // tapşırıq üçün inbox/init cavabı həlledicidir. Sınaq faylı yoxdur.
-    if (v2Inbox && !env.TIKTOK_MAX_DAY && !res.statusXeta &&
-        ((v2QutuSor && v.m.sahibBot && v.m.sahib) || v2SonYer?.())) {
+    // videonun qəbzi də qala bilər. Yalnız təzə, rezervli sahib əmri
+    // üçün real inbox/init cavabı həlledicidir. Sınaq yükləməsi yoxdur.
+    if (v2Inbox && v2QutuSor && v.m.sahibBot && v.m.sahib && !env.TIKTOK_MAX_DAY && !res.statusXeta) {
       const d=inboxDurum(state,now,opt);
       if (!d.emal && !d.statusXeta) return false;
     }
@@ -569,7 +568,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
     const why = `${r.code}${r.message ? `: ${r.message}` : ""}`;
     if (r.code === "spam_risk_too_many_posts") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: hesabın gündəlik API həddi dolub — ${PAUSE_H} saat fasilə`); }
     else if (r.code === "spam_risk_too_many_pending_share") {
-      if (v2Inbox) qutuGozle(state,sec,r,opt,v2QutuSor || v2SonYer?.());
+      if (v2Inbox) qutuGozle(state,sec,r,opt,v2QutuSor);
       else state.pause = sec + PAUSE_H * 3600;
       const { cemi, gozleyen } = inboxSay();
       if (v2Inbox) ctx.log("tiktok: gözləyən qaralama həddi, " + (state.pause-sec) + " s fasilə");

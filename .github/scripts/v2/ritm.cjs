@@ -108,12 +108,18 @@ function sahibVaxti(state,n,now,env) {
 // TikTok-un gələnlər qutusundakı qaralama açıq paylaşım deyil.
 // Artıq təsdiq edilmiş montajı ayrıca çatdıranda ictimai 60/40
 // bölgüsünü ikinci dəfə tətbiq etmirik. Hesabın fasiləsi və həddi qalır.
+function avtoQutuYeri(state,now,env) {
+  if (env.TIKTOK==="0" || state.tiktok?.dolu || state.tiktok?.sahibYeri ||
+      state.tiktok?.qutu + state.tiktok?.emal >= 4) return false;
+  const h=hesab(state,"tiktok",now);
+  return h.yer && h.say + h.rezerv < h.hedd-1;
+}
 function qaralamaYeri(state, now, env, x) {
   const hazir = state.posted?.findLast(p=>p.id===String(x?.id));
   const avto = x && Q.avtomatik(x) && hazir?.hash && hazir.hash===x.hash &&
     !hazir.nets.includes("tiktok") && hazir.nets.some(n=>["instagram","facebook","youtube"].includes(n));
-  return env.TIKTOK !== "0" && Boolean(x?.tesdiqli === true || x?.sahib === true || avto) &&
-    sahibQutu(state,now,env).yer;
+  if (x?.tesdiqli || x?.sahib) return env.TIKTOK !== "0" && sahibQutu(state,now,env).yer;
+  return Boolean(avto && avtoQutuYeri(state,now,env));
 }
 function plan(state, now, env, x = {}) {
   const adlar = hedefler(env, x._berpa ? x : {sahib:true, duration:x?.duration});
@@ -156,7 +162,7 @@ function plan(state, now, env, x = {}) {
     const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => metadir(n) && hesablar[n][nov]);
     const sigir = h => teze ? minimum || h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
-    const nets = aciq.filter(n => now>=(teze ? hesablar[n].xeberVaxt : hesablar[n].digerVaxt) && !saxla(n,teze) &&
+    const nets = aciq.filter(n => (n!=="tiktok" || hazir || avtoQutuYeri(state,now,env)) && now>=(teze ? hesablar[n].xeberVaxt : hesablar[n].digerVaxt) && !saxla(n,teze) &&
       (hesablar[n][nov] || (secilib && metadir(n) && sigir(hesablar[n]))));
     if (elave.length && (teze ? Q.havadir(x) : x.tesdiqli && x.botTesdiq))
       return adlar.filter(n=>elave.includes(n) || nets.includes(n));
@@ -224,4 +230,4 @@ function hesabat(plan) {
       " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY))
   ).join(", ");
 }
-module.exports = { hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin };
+module.exports = { avtoQutuYeri, hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin };
