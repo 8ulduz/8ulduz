@@ -1,3 +1,4 @@
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -35,6 +36,5 @@ v2 skip: tg-modern_azz/96797 — eyni hadisə 171 dəq əvvəl
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 21:19:09 gün AZ 16 digər 1 təsdiq 19 şəxsi 10, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 21:19:09 gün AZ 14 digər 1 təsdiq 19 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 20 digər 1 təsdiq 19 şəxsi 10, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 8 şəxsi 4
 v2 az: 2 namizəd (eyni 1, başqa 1): tg-cenublu_az/32503 1dəq eyni video | 2134299170877952127 139dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 777 ms — gələn 131, blok 23, köhnə 1, təkrar 16, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 26-ci saniyədə hazırdır
+v2 secim: 789 ms — gələn 131, blok 23, köhnə 1, təkrar 16, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
