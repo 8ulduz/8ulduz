@@ -1,4 +1,3 @@
-v2 fetch: YT say 50/52, artım 0, sıra 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,28,29,30,31,32,33,36,37,38,39,40,41,42,43,44,46,47,49,50,51,52,53,55,56,57
 v2 fetch: yerli sayt 18/18, YouTube 2/57 (57), YT API ok #3, Facebook icaze (25), icazə 0, limit 0, xəta 55, təzə sayt/yt/fb 4/1/0, lent_503 50, lent_404 2, kanal_404 3, FB graph_100
 v2 fetch: yerli dövrə 30002 ms, müddət 11393 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l404,l503,l503,k404,l503,l503,l503,l503,l503,l503,ok,l404,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,l503,l503,l503,l503,l503,k404,l503,l503,l503
@@ -38,3 +37,4 @@ v2 skip: 2134134880560624003 — mövzu seçimi bağlıdır
 v2 skip: 2134134612079337632 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 10:53:47 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 10:53:56 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
