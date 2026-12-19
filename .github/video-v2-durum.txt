@@ -1,18 +1,22 @@
+v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
+v2 skip: ig-18135768041492398 — mövzu seçimi bağlıdır
+v2 skip: 2134233931889135771 — mövzu seçimi bağlıdır
+v2 skip: 2134231012917805471 — mövzu seçimi bağlıdır
+v2 skip: tg-demokrataz/22475 — mövzu seçimi bağlıdır
 v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218537 — eyni video
 v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
 v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 skip: 2134215896243519544 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134215158436421672 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2925 ms — gələn 100, blok 14, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/305/8/8/0,kes/183/8/3/3,kes/93/8/2/0,kes/153/8/4/4,kes/578/8/3/1,kes/275/8/7/1,sebeke/1033/8/3/2,kes/367/8/3/3,kes/548/8/4/0,kes/61/8/4/4,kes/518/8/1/1,ok/1/8/2/1,kes/638/8/3/0,kes/335/8/8/8,kes/213/8/2/2,kes/123/8/8/7, sorğu 1, saat 99/100
+v2 secim: 1981 ms — gələn 99, blok 13, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/366/8/8/0,kes/244/8/3/3,kes/154/8/2/0,kes/214/8/4/4,kes/639/8/3/1,kes/336/8/7/1,sebeke/1094/8/3/2,kes/428/8/3/3,ok/1/8/4/0,kes/122/8/4/4,kes/579/8/1/1,kes/62/8/2/1,kes/31/8/3/0,kes/396/8/8/8,kes/274/8/2/2,kes/184/8/8/7, sorğu 1, saat 99/100
 v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/308/8/8/0,ok/186/8/4/3,ok/96/8/2/0,ok/156/8/4/4,ok/581/8/3/1,ok/278/8/7/1,sebeke/1035/8/4/2,ok/370/8/3/3,ok/551/8/5/0,ok/64/8/4/4,ok/521/8/1/1,ok/4/8/2/1,ok/641/8/4/0,ok/338/8/8/8,ok/216/8/5/2,ok/126/8/8/7 X sıra 500/1,500/0,404/3,404/0,500/1,404/5,404/1,404/0,404/5,404/0,500/11,500/1,500/4
-v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 11, keş 15, ig ünvansız 10, x 44 (isti 13), 4 dəq 0, rss 572, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 100 namizəd (sahib 18, x 44, tg 66, ig 11, rss 572)
+v2 fetch: IG sıra ok/367/8/8/0,ok/245/8/4/3,ok/155/8/2/0,ok/215/8/4/4,ok/640/8/3/1,ok/337/8/7/1,sebeke/1095/8/4/2,ok/429/8/3/3,ok/2/8/5/0,ok/123/8/4/4,ok/580/8/1/1,ok/63/8/2/1,ok/32/8/4/0,ok/397/8/8/8,ok/275/8/5/2,ok/185/8/8/7 X sıra 500/1,500/0,404/3,404/0,500/1,404/5,404/1,404/0,404/5,404/0,500/11,500/1,404/4
+v2 fetch: tg 71/71 kanal, video 65, ig 1/16 hesab, video 11, keş 15, ig ünvansız 10, x 43 (isti 13), 4 dəq 1, rss 573, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 3, uyğun 0
+v2 fetch: 100 namizəd (sahib 18, x 43, tg 65, ig 11, rss 573)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -32,9 +36,5 @@ v2 skip: tg-mediaaznews/218537 — eyni video
 v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
 v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 skip: 2134215896243519544 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134215158436421672 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2118 ms — gələn 100, blok 14, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
