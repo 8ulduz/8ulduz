@@ -56,7 +56,7 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
 const YAZI_KES = { say: 400, saat: 48 };
 const yaziKes = new Map();
 function yaziAcar(file, env) {
-  try { return `v3|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
+  try { return `v4|${env.YAZI_DEQIQ_QOVLUQ ? "deqiq" : "adi"}|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
 }
 function kesOxu(fayl) { try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return j && typeof j === "object" ? j : {}; } catch { return {}; } }
 function kesTap(fayl, acar) {
@@ -86,7 +86,7 @@ function yazBir(file, { env, log, run }) {
   if (!j || j.xeta) { log(`video: danışığın yazısı alınmadı — ${String(j?.xeta || r.stderr || r.error?.message || "cavab yoxdur").trim().slice(-160)}`); return null; }
   log(`video: danışığın yazısı — ${j.audio ? `dil ${j.dil || "?"} ${j.dil_p ?? ""}, nitq ${j.nitq_s ?? 0} s, ${j.soz ?? 0} söz${j.atilan ? `, ${j.atilan} hissə atıldı` : ""}` : "səs yoxdur"} (${Math.round((Date.now() - t0) / 100) / 10} s)`);
   j = yazisiz(j);
-  if (acar && !j.bos_xarici) kesYaz(kesF, acar, j);
+  if (acar && !j.bos_xarici && (!env.YAZI_DEQIQ_QOVLUQ || j.deqiq || !j.xarici_aralar?.length)) kesYaz(kesF, acar, j);
   return j;
 }
 const metn = y => String(y?.metn || "").replace(/\s+/g, " ").trim().slice(0, YAZI_MAX);

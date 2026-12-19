@@ -67,6 +67,41 @@ class Dil(unittest.TestCase):
             model.transcribe.assert_not_called()
 
 
+    def test_deqiq_model_yalniz_xarici_nitq_ucun(self):
+        ilk, ikinci = Mock(), Mock()
+        ilk.detect_language.side_effect = [("tr", .97, []), ("ru", .91, [])]
+        ikinci.transcribe.return_value = ([SimpleNamespace(start=0, end=1, text="Спасибо!", no_speech_prob=.05,
+                                                           avg_logprob=-.3, compression_ratio=1.1)], None)
+        with patch.dict(os.environ, {"YAZI_DEQIQ_QOVLUQ": "/model"}), patch.object(
+                Y, "nitq_aralari", return_value=[{"start": 0, "end": 16000}]), patch.object(
+                Y, "deqiq_model", return_value=ikinci) as sec:
+            Y.nitqi_yaz(range(16000), ilk)
+            sec.assert_not_called()
+            y, _, _ = Y.nitqi_yaz(range(16000), ilk)
+        ilk.transcribe.assert_not_called()
+        self.assertEqual(y["metn"], "Спасибо!")
+        self.assertTrue(ikinci.transcribe.call_args.kwargs["word_timestamps"])
+        self.assertTrue(y["deqiq"])
+
+    def test_bir_soz_uzun_danisiqi_tesdiqlemir(self):
+        for rows in [[h("Hi", 0, 1)], [h("Hi", 3, 6)], [h("A", 0, 2), h("B", 4, 6)], []]:
+            self.assertTrue(Y.natamam(0, 6, rows))
+        self.assertTrue(Y.natamam(0, .6, []))
+        self.assertFalse(Y.natamam(0, 6, [h("Yes", .2, 2), h("Yes", 3, 5.9)]))
+
+    def test_fasileden_sonra_eyni_cavab_ve_qisa_soz_itmir(self):
+        model = Mock()
+        model.detect_language.side_effect = [("en", .94, []), ("en", .52, []), ("az", .99, [])]
+        model.transcribe.return_value = ([SimpleNamespace(start=0, end=.7, text="Yes", no_speech_prob=.1,
+                                                         avg_logprob=-.4, compression_ratio=1.1)], None)
+        with patch.object(Y, "nitq_aralari", return_value=[{"start": i, "end": i + 11200} for i in (0, 32000, 64000)]):
+            y, _, _ = Y.nitqi_yaz(range(80000), model)
+        self.assertEqual(y["metn"], "Yes Yes")
+        self.assertEqual(y["xarici_aralar"], [[0, .7], [2, 2.7]])
+        self.assertEqual(y["bos_xarici"], 0)
+        self.assertEqual(model.transcribe.call_count, 2)
+
+
 class Temiz(unittest.TestCase):
     def test_reliable_segments_are_kept_in_order_with_rounded_times(self):
         out = Y.temiz([h(" Ребята, вот такой смартфон. ", 0.04, 2.36), h("Выпустила компания Huawei.", 2.36, 5.0)])

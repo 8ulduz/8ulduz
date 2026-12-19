@@ -16,6 +16,7 @@ ortası [b, s] aralığına düşən sözlər daxildir (qonşu hissənin sözlə
 Uydurma yazıdan qorunma (Whisper musiqidə və səs-küydə cümlə uydurur): VAD, əvvəlki mətnə söykənmə yoxdur, hissə atılır — nitq olmama
 ehtimalı > 0,6, orta log-ehtimal < −1,0 və ya sıxılma nisbəti > 2,4 (təkrarlanan söz). Qalan hissələrin mətni «metn»dir.
 """
+import functools
 import json
 import os
 import re
@@ -41,7 +42,7 @@ def temiz(hisseler, uzun=None):
             continue
         if (h.get("sessiz") or 0) > SESSIZ or (h.get("logp") if h.get("logp") is not None else 0) < LOGP_MIN or (h.get("sixilma") or 0) > SIXILMA_MAX:
             continue
-        if out and out[-1]["m"] == m:   # eyni cümlənin təkrarı — uydurmanın əlaməti
+        if out and out[-1]["m"] == m and float(h.get("b") or 0) <= out[-1]["s"] + .1:
             continue
         s = float(h.get("s") or 0)
         out.append({"b": round(float(h.get("b") or 0), 1), "s": round(min(s, uzun) if uzun is not None else s, 1), "m": m})
@@ -82,6 +83,12 @@ def dil_olc(audio, model, yalniz_dil=False):
     yerli = any(yerlidir(h[2]) for h in hisseler)
     xarici = [h for h in hisseler if not yerlidir(h[2]) and
               (h[3] >= .7 or ((h[1] - h[0]) >= 2 * 16000 and (not yerli or h[3] >= .5)))]
+    # Qısa cavabı yalnız qonşu aydın nitqlə dili üst-üstə düşəndə saxla.
+    guclu = [h for h in xarici if h[3] >= .8]
+    xarici = [h for i, h in enumerate(hisseler) if h in xarici or (
+        not yerlidir(h[2]) and h[3] >= .4 and h[4] + h[5] < .1 and
+        any(q in guclu and q[2] == h[2] and max(q[0]-h[1], h[0]-q[1]) <= 3*16000
+            for q in hisseler[max(0, i-1):i+2]))]
     secim = hisseler if yalniz_dil or not xarici else xarici
     cavab = {"yalniz_dil": True, "nitq_s": 0, "soz": 0, "metn": "", "hisseler": []}
     if not secim:
@@ -102,11 +109,42 @@ def dil_olc(audio, model, yalniz_dil=False):
     return cavab, xarici
 
 
+def natamam(b, s, his):
+    # VAD 1 s fasilədə nitqi bölür. Sərhəd payı və yuvarlaqlaşdırma
+    # nəzərə alınır. Bir söz bütün aralığı təsdiqləmir.
+    son = b
+    for h in his:
+        if h["s"] <= b or h["b"] >= s:
+            continue
+        if h["b"] - son > 1.25:
+            return True
+        son = max(son, h["s"])
+    return son == b or s - son > 1.25
+
+
+@functools.lru_cache(maxsize=1)
+def deqiq_model(qovluq):
+    # Yalnız xarici dil müəyyən edildikdən sonra. Adi montajda şəbəkədən
+    # model endirmə, işçinin artıq bərpa etdiyi ikinci modeldən istifadə et.
+    try:
+        from faster_whisper import WhisperModel
+        return WhisperModel("large-v3-turbo", device="cpu", compute_type="int8",
+                            download_root=qovluq, local_files_only=True)
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
 def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=False):
     olcu, xarici = dil_olc(audio, model, yalniz_dil)
     xam, soz = [], []
+    qovluq = os.environ.get("YAZI_DEQIQ_QOVLUQ")
+    if xarici and qovluq and not word_timestamps:
+        deqiq = deqiq_model(qovluq)
+        if deqiq is not None:
+            model = deqiq
+            olcu["deqiq"] = True
     for b, s, dil, *_ in xarici:
-        segs, _ = model.transcribe(audio[b:s], language=dil, beam_size=beam_size, word_timestamps=word_timestamps,
+        segs, _ = model.transcribe(audio[b:s], language=dil, beam_size=beam_size, word_timestamps=word_timestamps or bool(qovluq),
                                    vad_filter=False, condition_on_previous_text=False)
         # Hər hissənin vaxtını orijinal videonun vaxtına qaytar.
         def vaxt(t):
@@ -119,13 +157,12 @@ def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=Fa
             if word_timestamps:
                 soz.extend((vaxt(w.start), vaxt(w.end), w.word.strip()) for w in sg.words or [] if vaxt(w.start) < vaxt(w.end))
     if xarici:
-        his = temiz(xam)
+        his = [h for h in temiz(xam) if h["s"] > h["b"] and any(c.isalnum() for c in h["m"])]
         # Yalnız xarici nitq kimi tanınan aralıqlar. Sükut və az/tr
         # hissələri iki altyazı arasında boşluq yarada bilər.
-        olcu["bos_xarici"] = sum(
-            1 for b, s, *_ in xarici
-            if s - b >= 16000 and not any(h["b"] < s / 16000 and h["s"] > b / 16000 for h in his)
-        )
+        aralar = [[round(b/16000, 2), round(s/16000, 2)] for b, s, *_ in xarici]
+        olcu["xarici_aralar"] = aralar
+        olcu["bos_xarici"] = sum(natamam(b, s, his) for b, s in aralar)
         olcu.update(yalniz_dil=False, nitq_s=round(sum(h["s"] - h["b"] for h in his), 1),
                     soz=sum(len(h["m"].split()) for h in his), metn=" ".join(h["m"] for h in his),
                     hisseler=his, atilan=len(xam) - len(his))
@@ -136,6 +173,7 @@ def olc(fayl, model, saniye):
     def run(args):
         return subprocess.run(args, capture_output=True, text=True, timeout=180)
     pr = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "json", fayl])
+    pr.check_returncode()
     st = json.loads(pr.stdout or "{}").get("streams", [])
     o = {"fayl": fayl, "audio": any(s.get("codec_type") == "audio" for s in st)}
     if not o["audio"]:
@@ -145,11 +183,11 @@ def olc(fayl, model, saniye):
     o["db"] = float(m.group(1)) if m else None
     # Səs ffmpeg ilə birbaşa massivə (video_qrup.py ilə eyni səbəb: PyAV versiyası).
     pcm = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-t", str(saniye), "-i", fayl, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
-                         capture_output=True, timeout=180).stdout
+                         capture_output=True, timeout=180, check=True).stdout
     import numpy as np
     audio = np.frombuffer(pcm, dtype=np.float32)
     if not audio.size:
-        return o
+        raise ValueError("səs axını oxunmadı")
     o.update(nitqi_yaz(audio, model, yalniz_dil=os.environ.get("YAZI_YALNIZ_DIL") == "1")[0])
     return o
 
