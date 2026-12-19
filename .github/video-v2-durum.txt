@@ -1,4 +1,3 @@
-v2 skip: 2134109545114800621 — mövzu seçimi bağlıdır
 v2 skip: 2134108349218136508 — mövzu seçimi bağlıdır
 v2 skip: 2134106450754691384 — mövzu seçimi bağlıdır
 v2 skip: 2134106086403604673 — təhlükəsizlik rəddi yapışıqdır (qan: Gunter_AUT Fraxioma hücum edir.)
@@ -11,12 +10,11 @@ v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 460 ms — gələn 55, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134095117430485299 — Balaca koala anasının arxasına sarılaraq kürəyini qaşıyır. — mesaj 3198
+v2 secim: 448 ms — gələn 55, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 78
-v2 fetch: IG sıra ok/438/8/8/1,ok/498/8/7/4,ok/468/8/4/1,ok/48/8/5/4,ok/408/8/4/1,ok/288/8/7/1,ok/378/8/4/2,ok/318/8/3/3,ok/258/8/4/1,ok/228/8/6/6,ok/198/8/1/1,ok/138/8/4/2,ok/558/8/4/1,ok/108/8/8/8,ok/78/8/6/5,ok/18/8/8/7 X sıra 500/4,200/18,500/0,500/0,500/0,200/0,200/0,500/0,200/0,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 1, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 39 (isti 13), 4 dəq 0, rss 125, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 55 namizəd (sahib 15, x 39, tg 1, ig 1, rss 125)
+v2 fetch: IG sıra ok/565/8/8/1,ok/55/8/7/4,ok/25/8/4/1,ok/175/8/5/4,ok/535/8/4/1,ok/415/8/7/1,ok/505/8/4/2,ok/445/8/3/3,ok/385/8/4/1,ok/355/8/6/6,ok/325/8/1/1,ok/265/8/4/2,ok/85/8/4/1,ok/235/8/8/8,ok/205/8/6/5,ok/145/8/8/7 X sıra 500/4,200/18,500/0,500/0,500/0,200/0,200/0,500/0,200/0,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 1, ig 1/16 hesab, video 0, keş 15, ig ünvansız 3, x 39 (isti 13), 4 dəq 0, rss 134, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 55 namizəd (sahib 15, x 39, tg 1, ig 0, rss 134)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 435 ms — gələn 55, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda qutu qəbzi 4, dərc edilib 8, emalda 1
