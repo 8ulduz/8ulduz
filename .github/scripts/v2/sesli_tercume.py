@@ -41,6 +41,7 @@ def ton(audio):
 def frazalar(audio, cues):
     out = []
     voice = ASAGI
+    cavab = False
     for c in cues:
         b, s, m = c["b"], c["s"], c["m"].strip()
         if not (0 <= b < s <= len(audio)/SR+.05 and m) or (out and b < out[-1]["b"]):
@@ -51,6 +52,12 @@ def frazalar(audio, cues):
         davam = p and b-p["s"] <= .38 and not re.search(r'[.!?…][»”"]?$', p["m"])
         if f and (not davam or f < 135 or f > 213) and (f < 158 or f > 182):
             voice = ASAGI if f < 158 else YUXARI
+        # Sualdan cavaba keçəndə eyni registrli iki danışanı da
+        # fərqləndir. Cümlənin içində səsi və tempi dəyişmə.
+        kecid = bool(p and (voice != p["voice"] or
+                      (b-p["s"] >= .25 and re.search(r'[?؟？][»”"]?$', p["m"]))))
+        if kecid:
+            cavab = voice == p["voice"] and not cavab
         # Eyni replikanı bölən qısa pauzalarda intonasiya pozulmasın.
         if (p and voice == p["voice"] and b-p["s"] <= .38 and s-p["b"] <= 13
                 and (davam or (b-p["s"] <= .18 and len(p["m"]) < 55
@@ -58,7 +65,7 @@ def frazalar(audio, cues):
             p["m"] += " " + m
             p["s"] = max(p["s"], s)
         else:
-            out.append(dict(b=b, s=s, m=m, voice=voice))
+            out.append(dict(b=b, s=s, m=m, voice=voice, cavab=cavab, kecid=kecid))
     return out
 
 
@@ -75,9 +82,10 @@ async def sintez(groups):
                     words = []
                     # Sürətli nitqdə əvvəl səs mühərrikinin təbii tempini seç.
                     # Sözlərin arasından audio çıxarılmır.
-                    rate = min(10, max(0, round(100*(len(text.split())/(g["s"]-g["b"])/2.55-1))))
+                    rate = min(8, max(0, round(100*(len(text.split())/(g["s"]-g["b"])/2.55-1))))
+                    pitch = (4 if g["voice"] == ASAGI else -2) - (8 if g.get("cavab") else 0)
                     tts = edge_tts.Communicate(text, g["voice"], boundary="WordBoundary",
-                                               pitch="+5Hz" if g["voice"] == ASAGI else "+0Hz",
+                                               pitch=f"{pitch:+d}Hz",
                                                rate=f"+{rate}%", connect_timeout=4, receive_timeout=7)
                     async for part in tts.stream():
                         if part["type"] == "audio":
@@ -124,8 +132,10 @@ def plan(groups, tracks, duration):
         # İlk söz orijinalda eşidilsin. Vaxt dardırsa əvvəl gecikməni azalt.
         # Uzun müsahibənin girişində əvvəl orijinal eşidilir. Buna görə
         # nitqi sürətləndirmə və gecikməni növbəti cümləyə daşıma.
-        first = i == 0 or g["b"]-groups[i-1]["s"] > .65
+        first = i == 0 or g.get("kecid") or g["b"]-groups[i-1]["s"] > .65
         lead = min(2.8, .48 + .18*max(0, g["s"]-g["b"]-3)) if first else .14
+        if g.get("kecid"):
+            lead = min(1.1, lead)
         at = max(free, g["b"] + min(lead, max(0, stop-g["b"]-length)))
         room = stop-at
         if room <= 0 or at-g["b"] > max(.55, lead+.001) or length > room*1.22:
@@ -150,17 +160,24 @@ def qarisdir(audio, pieces):
         if j > len(audio):
             raise ValueError("son")
         a, b = max(0, i-int(.12*SR)), min(len(audio), j+int(.32*SR))
-        gain[a:i] = np.minimum(gain[a:i], np.linspace(1, .18, i-a))
+        # Yüksək fon diktorun sözlərini basdırmasın. Adi orijinal
+        # danışığı isə tam eşidilməz dərəcədə zəiflətmə.
+        bed = min(.18, .024/max(.001, np.sqrt(np.mean(audio[i:j]**2))))
+        gain[a:i] = np.minimum(gain[a:i], np.linspace(1, bed, i-a))
         # Qısa nəfəs fasilələrində fon səsi birdən qalxıb-enməsin.
         if last is not None and i-last < .5*SR:
-            gain[last:i] = .18
+            gain[last:i] = np.linspace(gain[last-1], bed, i-last)
         last = j
-        gain[i:j] = .18
-        gain[j:b] = np.minimum(gain[j:b], np.linspace(.18, 1, b-j))
+        gain[i:j] = bed
+        gain[j:b] = np.minimum(gain[j:b], np.linspace(bed, 1, b-j))
     audio *= gain[:, None]
     for i, x in pieces:
-        level = min(.125/np.sqrt(np.mean(x*x)), .77/np.max(np.abs(x)))
-        audio[i:i+len(x)] += (level*x)[:, None]
+        # Tək ucadan tələffüz edilən heca bütün cümləni zəiflətməsin.
+        # Yumşaq sıxma yalnız yüksələn piklərə toxunur.
+        x = x * (.125/np.sqrt(np.mean(x*x)))
+        x = np.sign(x) * np.where(np.abs(x) <= .42, np.abs(x),
+                                  .42 + .35*np.tanh((np.abs(x)-.42)/.35))
+        audio[i:i+len(x)] += x[:, None]
     return audio
 
 

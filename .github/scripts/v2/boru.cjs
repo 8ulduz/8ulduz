@@ -471,6 +471,21 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     }
   }
   danisiq = require("../video-yazi.cjs").yazisiz(danisiq);
+  if (!idman && sorgu===Y.sorgu && !opts.gemini && danisiq?.hisseler!==setirler && A.lazim(danisiq)) {
+    const rows=A.hisseler(danisiq,sonS);
+    if (rows.length===1 && rows[0].m.split(/\s+/u).length<=4) {
+      const h=rows[0];
+      // Qısa klipdə nitqin əvvəlini və sonunu da eşit. Başlığı və
+      // ilk tanımanın cavabını bu sorğuya göndərmə.
+      const ses=A.sesHissesi(is,[{b:Math.max(0,h.b-.25),s:Math.min(sonS,h.s+.35)}]);
+      let m;
+      try { m=await Y.qisaSes(ses,{env,fetch:f,log}); }
+      catch(e) { return {ok:false,sebeb:Y.kadrXetasi(e)}; }
+      if (m==null) return {ok:false,sebeb:"qısa nitq səsdə təsdiqlənmədi"};
+      danisiq={...danisiq,metn:m,soz:m?m.split(/\s+/u).length:0,hisseler:m?[{...h,m}]:[]};
+      if (!m) danisiq.dil="";
+    }
+  }
   if (danisiq) sec.nitqIzi = MV.nitqIzi(danisiq.metn || A.hisseler(danisiq).map(h=>h.m).join(" "));
   const hisseler = A.hisseler(danisiq,sonS);
   const xarici = !idman && A.lazim(danisiq);

@@ -55,8 +55,11 @@ function azBasliq(s) {
 }
 // Kadrın sadə təsviri başlıq üçün yetərli deyil. Çıxışın mövzusu,
 // qərarı və ya nəticəsi olmalıdır. Əsər adları bu süzgəcdən keçmir.
+function kecidYazisi(s) {
+  return /^(?:(?:daha )?ətraflı(?: məlumat)?(?: üçün)?(?: linkdə| saytda| aşağıda)?|davamı(?: linkdə| saytda)?|tam (?:mətn|video) linkdə|link in bio|read more|подробнее)$/u.test(basliqMetni(s));
+}
 function menaliBasliq(s) {
-  if (!azBasliq(s) || linksiz(s) !== s || s.includes("@")) return false;
+  if (!azBasliq(s) || kecidYazisi(s) || linksiz(s) !== s || s.includes("@")) return false;
   const t = basliqMetni(s);
   if (/^(?:sahibin göndərdiyi video|təcili xəbər|son dəqiqə|maraqlı (?:video|görüntülər)|günün videosu|videoda görünənlər)$/.test(t)) return false;
   if (/(?:^| )(?:görüntülər\p{L}*|kadrlar\p{L}*|video\p{L}*) (?:sosial (?:şəbəkələrdə|mediada) |internetdə )?(?:(?:böyük )?maraqla qarşılan|(?:böyük )?maraq doğur|diqqət çək|viral ol)\p{L}*$/u.test(t)) return false;
@@ -80,6 +83,7 @@ function linksiz(s) {
 // təkrar yoxlaması və montaj eyni mənbə başlığını görməlidir.
 function menbeSetri(metn) {
   const setirler = String(metn || "").normalize("NFC").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  while (setirler.length && kecidYazisi(setirler[0])) setirler.shift();
   const [ilk="", ikinci=""] = setirler;
   const sade = s=>s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"").trim();
   const ad = sade(ilk), fakt = sade(ikinci);

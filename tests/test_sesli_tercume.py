@@ -57,5 +57,22 @@ class SesliTercume(unittest.TestCase):
     def test_nefes(self):
         x = np.full((4*S.SR, 2), .25, dtype="f")
         y = S.qarisdir(x, [(0, dalga(135)), (int(S.SR*1.4), dalga(135))])
-        self.assertAlmostEqual(y[int(S.SR*1.2), 0], .25*.18, places=5)
+        self.assertAlmostEqual(y[int(S.SR*1.2), 0], .024, places=5)
         self.assertAlmostEqual(y[-1, 0], .25, places=5)
+
+    def test_sual_cavab(self):
+        x = dalga(125, 12)
+        g = S.frazalar(np.column_stack((x, x)), [
+            dict(b=0, s=4, m="Hansı addımı atdınız?"),
+            dict(b=4.4, s=8, m="Görüş keçirdik."),
+            dict(b=8.3, s=12, m="Razılığa gəldik.")])
+        self.assertEqual([q["cavab"] for q in g], [False, True, True])
+        self.assertEqual([q["kecid"] for q in g], [False, True, False])
+        self.assertTrue(all(q["voice"] == S.ASAGI for q in g))
+
+    def test_pik(self):
+        x = dalga(144)
+        x[222] = 1
+        y = S.qarisdir(np.full((S.SR,2), .7, dtype="f"), [(0,x)])
+        self.assertLess(np.abs(y).max(),1)
+        self.assertGreater(np.std(y), .1)

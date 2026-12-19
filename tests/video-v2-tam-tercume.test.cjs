@@ -168,3 +168,21 @@ test("xarici danışığın yalnız seçilmiş sətirləri dinlənir",async()=>{
     return JSON.stringify({setirler:az.map(c=>c.m),yoxlama:["1t","1c","3t"].map(x=>({menbe:x,ceviri:x,tam:true}))});
   }});
 });
+
+test("qısa xarici söz eşidilmədən nida inkar sayılmır",async()=>{
+  const ses={mime_type:"audio/mpeg",data:"YQ=="};
+  const oxu=(nov,metn="")=>Y.qisaSes(ses,{gemini:async parts=>{
+    assert.deepEqual(parts[0],{inline_data:ses});
+    assert.equal(parts.length,2);
+    assert.doesNotMatch(parts[1].text,/Yox|Зайдёте/);
+    return JSON.stringify({nov,metn});
+  }});
+  assert.equal(await oxu("reaksiya"),"");
+  assert.equal(await oxu("yerli"),"");
+  assert.equal(await oxu("reaksiya","Yox"),null);
+  assert.equal(await oxu("qeyri-müəyyən"),null);
+  assert.equal(await oxu("nitq"),null);
+  assert.equal(await oxu("nitq","Зайдёте?"),"Зайдёте?");
+  assert.equal(await oxu("nitq","No!"),"No!");
+  assert.equal(await Y.qisaSes(null,{}),null);
+});
