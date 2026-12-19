@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 87
 v2 fetch: IG sıra ok/381/8/8/0,ok/141/8/8/0,ok/111/8/8/0,ok/501/8/5/3,ok/171/8/6/1,ok/321/8/4/3,ok/201/8/1/0,ok/471/8/7/1,ok/622/8/4/0,ok/351/8/4/4,ok/291/8/3/0,ok/81/8/7/7,ok/21/8/2/2,ok/261/8/3/3,ok/652/8/6/1,ok/561/8/8/8,ok/531/8/6/4,ok/441/8/8/7 X sıra 500/0,500/0,500/2,500/2,500/4,500/1,404/8,404/3,500/7,500/0,404/9,500/0,500/11,500/4,500/0
 v2 fetch: tg 72/72 kanal, video 16, ig 1/18 hesab, video 4, keş 17, ig ünvansız 3, x 60 (isti 15), 4 dəq 0, rss 229, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 90 namizəd (sahib 20, x 60, tg 16, ig 4, rss 229)
@@ -38,3 +37,4 @@ v2 skip: 2134393335162761478 — mövzu seçimi bağlıdır
 v2 skip: 2134391725447680043 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2134391725447680043 179dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
