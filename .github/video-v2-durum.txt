@@ -1,8 +1,12 @@
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-mediaaznews/218587 — eyni video
+v2 skip: tg-futbolpressaz/58715 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58714 — mövzu seçimi bağlıdır
 v2 skip: ig-18112679429321337 — təhlükəsizlik rəddi yapışıqdır (usaq: Duyqu genetik otoinflamatuar və qan xəstəliyindən əziyyət çəkir.)
 v2 skip: tg-xeberleroxu/181596 — təhlükəsizlik rəddi yapışıqdır (qan: Qəza nəticəsində avtomobildə olan iki nəfər həlak olub.)
@@ -28,13 +32,9 @@ v2 skip: 2134320351580450849 — mövzu seçimi bağlıdır
 v2 skip: 2134319786276368805 — mövzu seçimi bağlıdır
 v2 skip: 2134317904263098611 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32247 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 22:59:37 gün AZ 20 digər 1 təsdiq 24 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 22:59:13 gün AZ 17 digər 1 təsdiq 24 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 24 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 4
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 22:59:37 gün AZ 20 digər 1 təsdiq 24 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 23:00:03 gün AZ 18 digər 1 təsdiq 24 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 24 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 863 ms — gələn 134, blok 25, köhnə 0, təkrar 16, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhJADcHhlM-/
+v2 secim: 862 ms — gələn 135, blok 26, köhnə 0, təkrar 15, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 69/71, müddət 13288 ms, yeni video var, əskik xeberleroxu,aztv_resmi
 v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 21, emalda 0
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-mediaaznews/218587 — Xırdalan şəhərində "Kristal Abşeron-1" yaşayış kompleksində yanğın baş verib. — facebook, instagram, youtube
-v2 merhele: tg-mediaaznews/218587 — aşkar 23 s (ilk oxunuş 22 s, növbə 1 s), endirmə 2 s, tərcümə 4 s, montaj 8 s, yükləmə 53 s, cəmi 94 s
-v2 gecikme: tg-mediaaznews/218587 — Xırdalan şəhərində "Kristal Abşeron-1" yaşayış kompleksində yanğın baş verib. — aşkar 23 s (ilk oxunuş 22 s, növbə 1 s), endirmə 2 s, tərcümə 4 s, montaj 8 s, yükləmə 53 s, cəmi 94 s, təzə facebook=https://www.facebook.com/reel/2370038320444137 instagram=https://www.instagram.com/reel/DhJADcHhlM-/ youtube=https://youtu.be/V2sMbgLkZ9M
