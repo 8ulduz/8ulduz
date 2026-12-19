@@ -27,17 +27,21 @@ function rssOxu(file) {
 // main-dəki news.json on dəqiqədən bir dəyişir. Dörd dəqiqəlik pəncərə üçün
 // saytın dəqiqəlik lentini də oxu. 45-ci saniyədən əvvəl həmin yol hələ 404 verə bilər.
 const sonLent = new WeakMap();
-async function canliRss(f, now, signal) {
-  const deq = Math.floor((now - 45000) / 60000);
+async function canliRss(f, now, signal, erkənToken) {
+  const deq = Math.floor((now - (erkənToken ? 0 : 45000)) / 60000);
   const kes = sonLent.get(f);
-  if (kes?.deq === deq) return kes.articles;
-  const url = `https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/${deq}/latest.az.json`;
+  if (kes?.deq >= deq) return kes.articles;
+  // Yaranmamış raw yoluna erkən sorğu sayt oxucuları üçün də 404-ü keşləyər.
+  // Cari dəqiqəni yalnız ayrıca Contents API-dən oxu, açarı yönləndirmə.
+  const yol = `m/${deq}/latest.az.json`;
   try {
-    const r = await f(url, { signal });
+    const r = erkənToken ? await f("https://api.github.com/repos/8ulduz/8ulduz/contents/"+yol+"?ref=live", {
+      signal, redirect:"error", headers:{authorization:"Bearer "+erkənToken, accept:"application/vnd.github.raw+json","user-agent":"8ulduz-video-v2"}
+    }) : await f("https://raw.githubusercontent.com/8ulduz/8ulduz/live/"+yol, { signal });
     const j = r?.ok && await r.json();
     if (Array.isArray(j?.articles) && j.articles.length && !signal.aborted) {
       const articles = j.articles.filter(a => a?.id && a.lang === "az" && a.title && a.sourceUrl);
-      sonLent.set(f, { deq, articles });
+      if (articles.length && !(sonLent.get(f)?.deq >= deq)) sonLent.set(f, { deq, articles });
       return articles;
     }
   } catch { /* Vaxtında cavab gəlməyəndə əsas lent və son sağlam nüsxə qalır. */ }
@@ -656,17 +660,31 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
   let kanallar = new Map(), kes = new Map(), timer, gedir, dayandi = false, evvelki;
   // Dəqiqəlik lent yalnız tutuşdurma və əlavə mənbədir. Cari nüsxə
   // hazır olana qədər son sağlam nüsxə ilə işlə, eyni sorğunu təkrarlama.
-  let lentGedir=false;
+  let lentGedir=false, erkənDeq=-1;
   function rssKes(now) {
     const deq=Math.floor((now-45000)/60000), son=sonLent.get(f);
-    if (!dayandi && !lentGedir && son?.deq!==deq) {
+    const cari=Math.floor(now/60000);
+    // 23–45-ci saniyələrdə ən çox bir əlavə oxunuş. Hazır deyilsə,
+    // 45-ci saniyədə adi yol yenə açılır. Köhnə nüsxə bu vaxt işləyir.
+    if (!dayandi && env.GITHUB_ACTIONS==="true" && env.GITHUB_TOKEN && env.QAYNAR_CANLI!=="0" &&
+        cari>deq && now%60000>=23000 && cari>erkənDeq && !(son?.deq>=cari)) {
+      erkənDeq=cari;
+      const stop=AbortSignal.any([dayandir.signal,AbortSignal.timeout(4000)]);
+      void canliRss(f,now,stop,env.GITHUB_TOKEN).then(()=>{
+        if (!dayandi && sonLent.get(f)?.deq===cari && indi() < cari*60000+45000) {
+          log("v2 fetch: dəqiqəlik lent "+Math.floor((indi()-cari*60000)/1000)+"-ci saniyədə hazırdır");
+          oyat();
+        }
+      });
+    }
+    if (!dayandi && !lentGedir && !(son?.deq>=deq)) {
       lentGedir=true;
       const stop=AbortSignal.any([dayandir.signal,AbortSignal.timeout(7000)]);
       void canliRss(f,now,stop).then(()=>{
         if (!dayandi && sonLent.get(f)?.deq===deq) oyat();
       }).finally(()=>{lentGedir=false;});
     }
-    return son && (son.deq===deq || son.deq===deq-1) ? son.articles : [];
+    return son && son.deq>=deq-1 && son.deq<=cari ? son.articles : [];
   }
   // Yalnız məqalə və pleyerin ünvanı qabaqcadan yoxlanır. Faylı endirən,
   // montaj edən və dərcə rezerv açan yenə əsas seçimdir. Eyni URL üçün

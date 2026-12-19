@@ -125,3 +125,52 @@ test("Qafqazinfo-nun vaxtı seçimdən sonra da qalır, eyni xəbərin sonrakı 
   assert.equal(oyandi,1);
   assert.deepEqual(ax.oxu(now+7200001,[]).tarix,[]);
 });
+
+test("cari dəqiqənin videosu əvvəlki sorğunun gec cavabını və 45-ci saniyəni gözləmir", async t=>{
+  let vaxt=now+22500, cavab, oyanis=0;
+  const calls=[];
+  const netice=id=>Response.json({articles:[{id,lang:"az",title:"Bakıda yol bağlandı",sourceUrl:"https://report.az/xeber",publishedAt:new Date(now-9000).toISOString()}]});
+  const f=async (u,opts)=>{
+    calls.push([u,opts]);
+    if (u.startsWith("https://api.github.com/")) return netice("ilk");
+    return new Promise(r=>{cavab=r;});
+  };
+  const lent=M.tgIzle({yerli:{dayan(){}},env:{...env,GITHUB_ACTIONS:"true",GITHUB_TOKEN:"test"},f,
+    indi:()=>vaxt,oyat:()=>oyanis++});
+  t.after(()=>lent.dayan());
+  assert.deepEqual(lent.rssKes(vaxt),[]);
+  vaxt=now+23000;
+  lent.rssKes(vaxt);
+  lent.rssKes(vaxt+3000);
+  await bitir();
+  assert.equal(oyanis,1);
+  assert.equal(calls[0][1].headers,undefined);
+  assert.equal(calls[1][0],"https://api.github.com/repos/8ulduz/8ulduz/contents/m/"+Math.floor(now/60000)+"/latest.az.json?ref=live");
+  assert.equal(calls[1][1].redirect,"error");
+  cavab(netice("kohne"));
+  await bitir();
+  for(const v of [26000,46000,62000]) assert.equal(lent.rssKes(now+v)[0].id,"ilk");
+  assert.equal(calls.length,2);
+});
+
+test("vaxtından əvvəl 404 saytın dəqiqə yolunu və son sağlam nüsxəni pozmur",async t=>{
+  let vaxt=now+24000;
+  const calls=[];
+  const f=async (u,opts)=>{
+    calls.push(u);
+    if (u.startsWith("https://api.github.com/")) return new Response("",{status:404});
+    assert.equal(opts.headers,undefined);
+    return Response.json({articles:[{id:u,lang:"az",title:"Xəbər",sourceUrl:"https://report.az/"}]});
+  };
+  const lent=M.tgIzle({yerli:{dayan(){}},env:{...env,GITHUB_ACTIONS:"true",GITHUB_TOKEN:"test"},f,indi:()=>vaxt});
+  t.after(()=>lent.dayan());
+  lent.rssKes(vaxt);
+  await bitir();
+  const ilk=lent.rssKes(now+44000)[0];
+  assert.equal(calls.length,2);
+  vaxt=now+45000;
+  assert.equal(lent.rssKes(vaxt)[0],ilk);
+  await bitir();
+  assert.equal(calls.length,3);
+  assert.equal(lent.rssKes(vaxt)[0].id,"https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/"+Math.floor(now/60000)+"/latest.az.json");
+});

@@ -1583,13 +1583,19 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       // bytes_transferred hələ 0-dırsa dərhal dayanılır — bu, emal deyil, yükləmə xətasıdır. Yükləmə cavabı uğurlu idisə video_status
       // yalnız 40 s-dən sonra soruşulur (kiçik video onsuz da tez hazır olur); bayt sayı bir dəfə görünəndən sonra soruşulmur.
       const tezS = num(env.VIDEO_IG_BAYT0_S, 40) * 1000;
+      // Hazır konteyneri son 5 saniyədə yoxlamadan atma. Qalan vaxtın
+      // 1,5 saniyəsini kvota, hesab növbəsi və dərc sorğusuna saxla.
+      const statusVaxti = async () => {
+        const ara = Math.min(igPoll, sonVaxt-indi()-1500);
+        if (ara < Math.min(1000,igPoll)) return false;
+        await gozle(ara);
+        return !bitdi();
+      };
       const emal = async (id, yukOk = false) => {
         let st = "", baytVar = false, vsYox = false;
         const yukBas = indi();
         for (let i = 0, n = Math.ceil(emalS * 1000 / Math.max(1, igPoll)); i < n; i++) {
-          if (bitdi(igPoll)) return {gec:true};
-          await gozle(igPoll);
-          if (bitdi()) return {gec:true};
+          if (!await statusVaxti()) return {gec:true};
           const s = await get(`${root}${id}?fields=status_code,status&${q}`);
           st = s?.status_code || "";
           if (st === "FINISHED") return { ok: true };
@@ -1768,9 +1774,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
           const id = encodeURIComponent(init.id), son = indi() + Math.min(emalS, num(env.VIDEO_IG_URL_WAIT_S, 420)) * 1000;
           let st = "", s = {};
           while (indi() < son) {
-            if (bitdi(igPoll)) return gec;
-            await gozle(igPoll);
-            if (bitdi()) return gec;
+            if (!await statusVaxti()) return gec;
             s = await get(`${root}${id}?fields=status_code,status&${q}`);
             st = s?.status_code || "";
             if (st === "FINISHED") { log(`instagram: ünvan yolu — Meta faylı özü çəkdi, konteyner hazırdır (${(video.length / 1e6).toFixed(1)} MB)`); return { hazir: true, init }; }
