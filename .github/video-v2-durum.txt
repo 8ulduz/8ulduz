@@ -1,7 +1,16 @@
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134400882091622861 — mövzu seçimi bağlıdır
 v2 skip: 2134400884280860752 — mövzu seçimi bağlıdır
 v2 skip: 2134398929680617667 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/203979 — təhlükəsizlik rəddi yapışıqdır (qan: Sürətlə hərəkət edən avtomobilin idarəetmədən çıxması)
 v2 skip: 2134393335162761478 — mövzu seçimi bağlıdır
 v2 skip: 2134391725447680043 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134389715281260814 — mövzu seçimi bağlıdır
@@ -17,24 +26,15 @@ v2 skip: 2134382631382892575 — mövzu seçimi bağlıdır
 v2 skip: 2134382008004702428 — mövzu seçimi bağlıdır
 v2 skip: 2134380923508428908 — mövzu seçimi bağlıdır
 v2 skip: 2134379371397800369 — mövzu seçimi bağlıdır
-v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 204 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134375657861681186 — mövzu seçimi bağlıdır
 v2 skip: 2134374458064540072 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32269 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218594 — mövzu seçimi bağlıdır
 v2 skip: 2134368698722927049 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-fanat_az/32265 — köhnə xəbər: ilk dərc 205 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 02:31:31 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 02:30:59 gün AZ 3 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (eyni 1, başqa 1): tg-bakuplus/72690 3dəq eyni video | 2134391725447680043 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-fanat_az/32265 — köhnə xəbər: ilk dərc 208 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 02:31:31 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 02:32:00 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2134391725447680043 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1304 ms — gələn 128, blok 24, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 post: instagram — https://www.instagram.com/reel/DhJYSkxhaKW/
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 secim: 1390 ms — gələn 125, blok 23, köhnə 3, təkrar 14, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
-v2 fetch: IG sıra kes/571/8/8/0,kes/391/8/8/0,kes/331/8/8/0,kes/30/8/3/3,kes/271/8/5/1,kes/511/8/4/3,kes/421/8/1/0,ok/0/8/7/1,kes/150/8/2/0,kes/541/8/4/4,kes/361/8/1/0,kes/241/8/7/7,kes/211/8/2/2,kes/451/8/3/3,kes/180/8/4/1,kes/120/8/8/8,kes/60/8/4/4,kes/601/8/8/7, sorğu 1, saat 100/100
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-bakuplus/72690 — Bakı metrosunda yaşlı musiqiçisinin canlı ifası marağa səbəb olub. — facebook, instagram, youtube
-v2 merhele: tg-bakuplus/72690 — aşkar 21 s (ilk oxunuş 19 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 64 s, yükləmə 67 s, cəmi 169 s
-v2 gecikme: tg-bakuplus/72690 — Bakı metrosunda yaşlı musiqiçisinin canlı ifası marağa səbəb olub. — aşkar 21 s (ilk oxunuş 19 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 64 s, yükləmə 67 s, cəmi 169 s, təzə facebook=https://www.facebook.com/reel/4731939850381925 instagram=https://www.instagram.com/reel/DhJYSkxhaKW/ youtube=https://youtu.be/yz35rou9EeI
