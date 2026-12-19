@@ -172,6 +172,10 @@ https://www.tiktok.com/v2/auth/authorize/?client_key=<CLIENT_KEY>&scope=user.inf
 
 Canlı Video v2 yalnız TikTok-un gələnlər qutusuna göndərir. Telegram-dan sahibin tapşırığı birincidir. Son 60 dəqiqədə ən çox 5 göndəriş, son 24 saatda ən çox 5 **dərc gözləyən** qaralama ola bilər. TikTok əlavə fasilə qoyarsa, növbə onu gözləyir. Tətbiqdə dərc edilmiş qaralamalar köhnə sistemin gündəlik 10 video həddi ilə v2-ni saxlamır.
 
+Dörd yükləmə hələ emaldadırsa və ya onlara dərc qəbzi gəlməyibsə, son yer Telegram-da verilən əmr və təsdiq üçün saxlanır. Avtomatik video üçün hesab kilidi altında status yenidən yoxlanılır. Yer açılarsa həmin dövrədə göndərilə bilər. Bu qayda digər hesablara təsir etmir.
+
+Kanalın qəbul etdiyi şəxsi videoya TikTok qəbzi gəlməyəndə sahibin nəticə mesajına həmin montaj əlavə olunur. Bot Telegram-ın fayl nömrəsini yalnız yaddaşda saxlayır. Əl ilə yükləsəniz, sonra gələn eyni qaralamanı yenidən dərc etməyin. TikTok-un imtina cavabında `log_id` varsa, qüvvədə olan qutu fasiləsi zamanı sahibin şəxsi mesajında dəstək üçün göstərilir. Bu nömrə açıq jurnala yazılmır.
+
 TikTok `spam_risk_too_many_pending_share` qaytaranda növbədə sahibin aktual Telegram tapşırığı varsa, v2 ilk rəddən 2 dəqiqə, sonrakı hər rəddən 4 dəqiqə sonra yenidən cəhd edə bilər. Adi növbədə fasilə 10, 20, 40 və ən çox 60 dəqiqədir. Qəbzin 24 saatlıq müddəti bitəndə və ya TikTok əvvəlki qaralamanın dərcini və ya uğursuzluğunu təsdiqləyəndə yerli fasilə daha tez bitə bilər. TikTok-un verdiyi `Retry-After` müddəti tam gözlənilir. Saatlıq və gündəlik hədlər qüvvədədir. Tapşırığın bir saatlıq müddəti bitəndən sonra köhnə videonun yeni yükləməsi başlamır.
 
 Növbədə aktual qaralama varsa, işçi statusu təxminən 30 saniyədən bir yoxlayır. Qutu doludursa və növbədə yeni tapşırıq yoxdursa, dərc statusu dəqiqədə bir yenilənir. Status sorğusu video yükləmir. Cavabı itmiş yükləmənin əvvəlki nömrəsi ilə status soruşulur. `SEND_TO_USER_INBOX` qutuya çatmağı, `PUBLISH_COMPLETE` dərc olunmağı bildirir. TikTok telefonda neçə qaralamanın göründüyünü bildirmir. Bildirişi silmək yeni yerin açılmasına zəmanət vermir.
