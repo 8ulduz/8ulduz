@@ -1,11 +1,9 @@
-v2 skip: 2134167743184400435 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 10 digər 1 təsdiq 7 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 545 ms — gələn 65, blok 19, köhnə 0, təkrar 10, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 605 ms — gələn 64, blok 18, köhnə 0, təkrar 10, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/1131/8/8/0,ok/1402/8/3/2,ok/1251/8/2/0,ok/1161/8/5/4,ok/1101/8/5/1,ok/1462/8/7/1,ok/950/8/4/2,ok/1281/8/3/3,ok/1311/8/5/1,ok/1041/8/5/5,ok/1071/8/1/1,ok/1221/8/2/1,ok/1341/8/4/0,ok/980/8/8/8,ok/1432/8/7/4,ok/920/8/8/7 X sıra 500/6,500/10,500/3,500/0,200/1,200/1,500/2,500/0,500/1,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 8, x 19 (isti 13), 4 dəq 1, rss 631, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: IG sıra ok/1208/8/8/0,ok/1480/8/3/2,ok/1328/8/2/0,ok/1238/8/5/4,ok/1178/8/5/1,ok/1540/8/7/1,ok/1028/8/4/2,ok/1358/8/3/3,ok/1388/8/5/1,ok/1118/8/5/5,ok/1148/8/1/1,ok/1298/8/2/1,ok/1418/8/4/0,ok/1058/8/8/8,ok/1510/8/7/4,ok/998/8/8/7 X sıra 500/6,500/10,500/3,500/0,500/1,500/1,500/2,500/0,500/1,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 41, ig 0/16 hesab, video 15, keş 16 (limit), ig ünvansız 8, x 19 (isti 13), 4 dəq 0, rss 631, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 64 namizəd (sahib 15, x 19, tg 41, ig 15, rss 631)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: 2134168362460524990 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 10 digər 1 təsdiq 7 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 632 ms — gələn 64, blok 18, köhnə 0, təkrar 10, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 14, emalda 0
