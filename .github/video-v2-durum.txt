@@ -1,3 +1,5 @@
+v2 fetch: tg 71/71 kanal, video 55, ig 1/16 hesab, video 13, keş 15, ig ünvansız 5, x 60 (isti 13), 4 dəq 0, rss 478, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 123 namizəd (sahib 19, x 60, tg 55, ig 13, rss 478)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -13,6 +15,7 @@ v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58709 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/218575 — eyni video
 v2 skip: tg-fanat_az/32247 — mövzu seçimi bağlıdır
 v2 skip: 2134311544276000882 — mövzu seçimi bağlıdır
 v2 skip: 2134310736637673579 — mövzu seçimi bağlıdır
@@ -32,9 +35,6 @@ v2 skip: 2134285119775277198 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134284641435853311 — mövzu seçimi bağlıdır
 v2 skip: 2134283686019252567 — mövzu seçimi bağlıdır
 v2 skip: 2134282777411424585 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 332 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 14 digər 1 təsdiq 18 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 18 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 18 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2134299170877952127 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 893 ms — gələn 124, blok 19, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-mediaaznews/218575 — Fransa paytaxtında polis mümkün iğtişaşlar səbəbindən yoldan keçənləri və nümayiş iştirakçılarını yoxlayır. — mesaj 3296
+v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 334 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 14 digər 1 təsdiq 19 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 12 digər 1 təsdiq 18 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 19 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2134299170877952127 98dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
