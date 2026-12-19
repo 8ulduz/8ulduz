@@ -1,18 +1,12 @@
-v2 skip: 2134108349218136508 — mövzu seçimi bağlıdır
-v2 skip: 2134106450754691384 — mövzu seçimi bağlıdır
-v2 skip: 2134106086403604673 — təhlükəsizlik rəddi yapışıqdır (qan: Gunter_AUT Fraxioma hücum edir.)
-v2 skip: 2134104150556258404 — mövzu seçimi bağlıdır
-v2 skip: 2134103581829505506 — mövzu seçimi bağlıdır
-v2 skip: 2134101104837238945 — mövzu seçimi bağlıdır
-v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
-v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
-v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 4 digər 0 təsdiq 4 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 444 ms — gələn 54, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 428 ms — gələn 54, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134125744066625591 — Trick Williams SmackDown səhnəsinə çıxır — mesaj 3192
+v2 fetch: IG sıra kes/181/8/8/1,kes/241/8/4/4,kes/211/8/4/1,kes/361/8/4/4,kes/151/8/2/1,kes/31/8/7/1,kes/121/8/3/2,kes/61/8/3/3,ok/1/8/1/1,kes/541/8/6/6,kes/511/8/1/1,kes/481/8/2/2,kes/301/8/4/1,kes/421/8/8/8,kes/391/8/5/5,kes/331/8/8/7, sorğu 1, saat 100/100
+v2 post: instagram — https://www.instagram.com/reel/DhHYrBxIUzD/
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10047 ms, yeni video yoxdur
+v2 post: instagram — son 24 saatda API ilə 75/100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/174/8/8/1,ok/234/8/7/4,ok/204/8/4/1,ok/354/8/5/4,ok/144/8/4/1,ok/24/8/7/1,ok/114/8/4/2,ok/54/8/3/3,ok/565/8/4/1,ok/535/8/6/6,ok/505/8/1/1,ok/475/8/4/2,ok/294/8/4/1,ok/415/8/8/8,ok/384/8/6/5,ok/324/8/8/7 X sıra 500/4,404/18,500/0,404/0,500/0,404/0,404/0,500/0,404/0,500/0,500/1,500/0,500/0
+v2 fetch: IG sıra ok/190/8/8/1,ok/250/8/7/4,ok/220/8/4/1,ok/370/8/5/4,ok/160/8/4/1,ok/40/8/7/1,ok/130/8/4/2,ok/70/8/3/3,ok/10/8/4/1,ok/550/8/6/6,ok/520/8/1/1,ok/490/8/4/2,ok/310/8/4/1,ok/430/8/8/8,ok/400/8/6/5,ok/340/8/8/7 X sıra 500/4,404/18,500/0,404/0,500/0,404/0,404/0,500/0,404/0,500/0,500/1,500/0,500/0
 v2 fetch: tg 71/71 kanal, video 1, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 39 (isti 13), 4 dəq 0, rss 128, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 54 namizəd (sahib 14, x 39, tg 1, ig 1, rss 128)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -33,8 +27,14 @@ v2 skip: 2134101104837238945 — mövzu seçimi bağlıdır
 v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
 v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
 v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 4 digər 0 təsdiq 4 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 0 təsdiq 5 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 428 ms — gələn 54, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134125744066625591 — Trick Williams SmackDown səhnəsinə çıxır — mesaj 3192
+v2 secim: 432 ms — gələn 54, blok 13, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 61/64, fasilə 6, müddət 11605 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11605 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 sahib: tg-minval_az/174475 natamam, nəticə çatdı
+v2 post: düymə əmri — facebook, instagram, youtube, telegram
