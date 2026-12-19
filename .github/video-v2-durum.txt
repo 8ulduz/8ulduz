@@ -1,3 +1,9 @@
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
@@ -25,16 +31,10 @@ v2 skip: 2134382631382892575 — mövzu seçimi bağlıdır
 v2 skip: 2134382008004702428 — mövzu seçimi bağlıdır
 v2 skip: 2134380923508428908 — mövzu seçimi bağlıdır
 v2 skip: 2134379371397800369 — mövzu seçimi bağlıdır
-v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 207 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 208 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134375657861681186 — mövzu seçimi bağlıdır
 v2 skip: 2134374458064540072 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32269 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218594 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 02:31:31 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 02:32:00 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2134391725447680043 89dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1069 ms — gələn 123, blok 24, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: IG sıra kes/271/8/8/0,ok/1/8/8/0,kes/662/8/8/0,kes/361/8/3/3,kes/211/8/6/1,kes/151/8/4/3,kes/31/8/1/0,kes/331/8/7/1,kes/481/8/2/0,kes/181/8/4/4,kes/692/8/1/0,kes/572/8/7/7,kes/542/8/2/2,kes/91/8/3/3,kes/511/8/4/1,kes/451/8/8/8,kes/391/8/4/4,kes/301/8/8/7, sorğu 1, saat 99/100
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
