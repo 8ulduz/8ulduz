@@ -1,3 +1,5 @@
+v2 fetch: 130 namizəd (sahib 19, x 70, tg 45, ig 13, rss 496)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -10,6 +12,7 @@ v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134306514970235042 — mövzu seçimi bağlıdır
+v2 skip: ig-18111163148528412 — mövzu seçimi bağlıdır
 v2 skip: 2134303014345457666 — mövzu seçimi bağlıdır
 v2 skip: 2134300454796562552 — mövzu seçimi bağlıdır
 v2 skip: 2134299170877952127 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -32,9 +35,6 @@ v2 skip: tg-globalinfo_az/52302 — mövzu seçimi bağlıdır
 v2 skip: 2134271002733605259 — mövzu seçimi bağlıdır
 v2 skip: 2134270275692683368 — mövzu seçimi bağlıdır
 v2 skip: 2134266119691346007 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-azxeber1/66646 — köhnə xəbər: ilk dərc 268 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-azxeber1/66646 — köhnə xəbər: ilk dərc 271 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 19:30:02 gün AZ 14 digər 1 təsdiq 13 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 19:30:35 gün AZ 12 digər 1 təsdiq 13 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 13 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2134299170877952127 33dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 802 ms — gələn 129, blok 21, köhnə 2, təkrar 13, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
+v2 az: 1 namizəd (başqa 1): 2134299170877952127 35dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
