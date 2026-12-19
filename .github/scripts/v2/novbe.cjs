@@ -19,20 +19,41 @@ const tikVaxt = g => g.q?.t ?? (g.rezT ? g.rezT * 1000 : g.t);
 const yalnizQutu = g => g.yalnizTikTok && (!g.sahib || (g.tekrar?.length === 1 && g.tekrar[0] === "tiktok"));
 
 // Keşdə yalnız şifrəli montaj. Hər videonun Telegram mesajı və baytları birlikdə yoxlanır.
-function paket(state, env, dir, file, x, mesaj, now, yalnizTikTok = false, sahib = false) {
+function paket(state, env, dir, file, x, mesaj, now, yalnizTikTok = false, sahib = false, avto = null) {
   if (!env.TELEGRAM_BOT_TOKEN || (!mesaj && !yalnizTikTok)) return;
   const token = T.tokenOf(x.id);
   const yer = env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir;
   fs.mkdirSync(yer, { recursive: true });
   const g = { token, mesaj, t: now, until: now + (yalnizTikTok ? 6 * 3600 : Q.tesdiqSan(x)) * 1000,
     id: String(x.id), ...T.izler(x), iz: iz(file), yalnizTikTok };
+  if (avto) Object.assign(g, { avto:true, rezT:avto.rezT, until:avto.until });
   if (x.temizIz && x.temizIz !== g.iz) throw Error("Yoxlanmış montaj dəyişib");
   const data = V.seal({ x, video: fs.readFileSync(file).toString("base64"),
-    ...(!yalnizTikTok && {tesdiq:{mesaj,t:now}}), ...(sahib && {sahib:true}) }, env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
+    ...(!yalnizTikTok && {tesdiq:{mesaj,t:now}}), ...(sahib && {sahib:true}), ...(avto && {avto}) }, env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
   fs.writeFileSync(path.join(yer, g.iz + ".enc"), data);
   if (!yalnizTikTok) Emr.yaddaSaxla(state,g,x,env);
   (state.gozle ||= []).push(g);
   return g;
+}
+// Artıq dərc edilmiş, redaksiya yoxlamasından keçmiş montajdır.
+// İlkin dərc vaxtı dəyişmir. Paket yalnız TikTok inbox üçün açılır.
+function avtoSon(p,x) {
+  if (!p || !p.hash || p.hash!==x.hash || p.pay==="sahib" || p.botTesdiq || p.proses ||
+      x.sahib || x._berpa || x.tesdiqli || !Q.avtomatik(x) || p.nets.includes("tiktok") ||
+      !p.nets.some(n=>["facebook","instagram","youtube"].includes(n))) return 0;
+  const t=p.t*1000;
+  if (x.kino) return t+Q.QARALAMA_MS;
+  if (!Number.isSafeInteger(x.xeberSon) || t>=x.xeberSon) return 0;
+  const ilk=x.xeberSon-Q.TEZE_MAX_SAN*1000;
+  return t>=ilk-1000 ? Math.min(t,ilk)+Q.QARALAMA_MS : 0;
+}
+function avtoPaket(state,env,dir,file,x,now) {
+  if (env.TIKTOK==="0" || !env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET || !env.TELEGRAM_BOT_TOKEN) return;
+  const p=state.posted.findLast(p=>p.id===String(x.id));
+  const until=avtoSon(p,x);
+  if (until<=now || !Son.temiz(x,file) ||
+      state.gozle?.some(g=>g.id===p.id || g.iz===x.temizIz)) return;
+  return paket(state,env,dir,file,x,0,now,true,false,{rezT:p.t,until});
 }
 // Eyni videoya aid, hələ cavablandırılmamış avtomatik önbaxış şəxsi sorğunu saxlamır.
 function sahibUstun(state, x, env, dir) {
@@ -127,7 +148,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
   if (!state.gozle?.length) return;
   const list = state.gozle;
   let netice;
-  const sıra = g => g.sahib ? (yalnizQutu(g) ? 1 : 0) : g.yalnizTikTok ? 3 : 2;
+  const sıra = g => g.sahib ? (yalnizQutu(g) ? 1 : 0) : g.avto ? 4 : g.yalnizTikTok ? 3 : 2;
   for (const g of [...list].sort((a,b) => sıra(a) - sıra(b) || (yalnizQutu(a) ? tikVaxt(b)-tikVaxt(a) : 0))) {
     if (aktiv.has(g)) continue;
     const yer = env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir;
@@ -169,6 +190,12 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         continue;
       }
       if (sahibGozleyir || now < R.sahibVaxti(state,"tiktok",now,env)) continue;
+    }
+    if (g.avto) {
+      const p=state.posted.findLast(p=>p.id===g.id);
+      if (!g.yalnizTikTok || g.sahib || g.q || env.TIKTOK==="0" ||
+          !p || p.t!==g.rezT || p.nets.includes("tiktok")) { sil(); continue; }
+      if (sahibGozleyir || R.sahibVaxti(state,"tiktok",now,env)>now || state.tiktok?.emal) continue;
     }
     if (!enc || !fs.existsSync(enc)) {
       // Əvvəlki versiyada başqa işin diskinə aid fayl adı qala bilər. Köhnə qərarı qəbul etmə.
@@ -215,6 +242,12 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
     try {
       const data = V.unseal(fs.readFileSync(enc, "utf8"), env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
       const x = data?.x;
+      if (data?.avto || g.avto) {
+        const p=state.posted.findLast(p=>p.id===g.id);
+        if (!x || !g.avto || !data?.avto || !g.yalnizTikTok || g.q || g.sahib ||
+            data.avto.rezT!==g.rezT || data.avto.until!==g.until || g.until!==avtoSon(p,x) ||
+            now>=g.until || x.temizIz!==g.iz) { sil(); continue; }
+      }
       if (x?.sahib && !sahibYenidir(x,env)) { sil(); continue; }
       const {icaze,emn} = x ? Sahib.yoxlama(x,state,env) : {};
       if (!x || String(x.id) !== g.id || T.tokenOf(x.id) !== g.token || (!g.q && !Q.avtomatik(x)) ||
@@ -328,9 +361,17 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
             return;
           }
           if (tekrar) {
-            if (g.q) deps.qaralamaSon = Math.min(g.until,tikSon);
-            const t = await (opts.tiktok || P.tiktok)(fayl, x, deps);
-            if (t) { await deps.qebz("tiktok"); sil(); }
+            if (g.q || g.avto) deps.qaralamaSon = deps.tikSon = Math.min(g.until,tikSon);
+            // Yalnız imzalı şəxsi qaralama mərhələsi. Dörd dəqiqəlik
+            // ictimai dərc artıq tamamlanıb və yenidən çağırılmır.
+            const v = g.avto ? {...x,xeberSon:undefined} : x;
+            const t = await (opts.tiktok || P.tiktok)(fayl, v, deps);
+            if (t?.net==="tiktok") {
+              if (g.avto) await H.qebz(state,x,env,f,{rezT:g.rezT})("tiktok");
+              else await deps.qebz("tiktok");
+              sil();
+              opts.oyat?.();
+            }
             return;
           }
           const nets = await (opts.paylas || P.paylas)(fayl, x, deps);
@@ -352,4 +393,4 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
   }
   return netice;
 }
-module.exports = { sahibUstun, paket, sahibPaket, yoxla, isle };
+module.exports = { sahibUstun, paket, avtoPaket, sahibPaket, yoxla, isle };
