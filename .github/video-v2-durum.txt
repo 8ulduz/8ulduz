@@ -1,8 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
@@ -12,14 +7,17 @@ v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-futbolpressaz/58713 — mövzu seçimi bağlıdır
 v2 skip: ig-18147663217614866 — eyni hadisə barədə artıq iki xəbər var
+v2 skip: tg-futbolpressaz/58712 — mövzu seçimi bağlıdır
 v2 skip: 2134340228571648186 — mövzu seçimi bağlıdır
 v2 skip: ig-18133612168890350 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisənin səbəbi rəsmi olaraq açıqlanmayıb.)
-v2 skip: tg-oxuaze/203961 — mövzu seçimi bağlıdır
 v2 skip: 2134328578896462276 — mövzu seçimi bağlıdır
+v2 skip: 2134326672069382316 — köhnə xəbər: ilk dərc 180 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134326643154157707 — mövzu seçimi bağlıdır
 v2 skip: 2134325172169499091 — mövzu seçimi bağlıdır
 v2 skip: 2134323045158559767 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-futbolpressaz/58709 — mövzu seçimi bağlıdır
 v2 skip: 2134320351580450849 — mövzu seçimi bağlıdır
 v2 skip: 2134319786276368805 — mövzu seçimi bağlıdır
 v2 skip: 2134317904263098611 — mövzu seçimi bağlıdır
@@ -28,13 +26,15 @@ v2 skip: 2134312805377655120 — mövzu seçimi bağlıdır
 v2 skip: 2134312637370364159 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134311544276000882 — mövzu seçimi bağlıdır
 v2 skip: 2134310736637673579 — mövzu seçimi bağlıdır
+v2 skip: tg-flash1news/116068 — təhlükəsizlik rəddi yapışıqdır (qan: Qadağan olunmuş partiyanın təşkil etdiyi aksiya zamanı yolların bağlanması və polislərin onları dağıtmağa cəhdi.)
 v2 skip: 2134306514970235042 — mövzu seçimi bağlıdır
 v2 skip: ig-18111163148528412 — mövzu seçimi bağlıdır
 v2 skip: 2134304682134675700 — təhlükəsizlik rəddi yapışıqdır (qan: Humanitar yardımın paylanılması zamanı yaranan növbə)
 v2 skip: 2134303014345457666 — mövzu seçimi bağlıdır
 v2 skip: 2134302746484383810 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 22:06:59 gün AZ 18 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 22:07:29 gün AZ 16 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 5/5 gün AZ 3 digər 0 təsdiq 12 şəxsi 4
+v2 skip: 2134302407555215591 — köhnə xəbər: ilk dərc 180 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 22:06:59 gün AZ 18 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 22:07:29 gün AZ 16 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 12 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 922 ms — gələn 127, blok 21, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 939 ms — gələn 144, blok 24, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
