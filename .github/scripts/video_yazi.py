@@ -134,6 +134,53 @@ def deqiq_model(qovluq):
         return None
 
 
+def birlikde_yaz(audio, model, xarici, beam_size):
+    """Eyni dildəki qısa replikaları kontekstdə dinlə. Yalnız seçilmiş
+    səs parçalarını birləşdir, hər sözü öz ilkin aralığına qaytar."""
+    import numpy as np
+    qruplar, uzun = [], 0
+    for b, s, dil, *_ in xarici:
+        if not qruplar or dil != qruplar[-1][-1][2] or b - qruplar[-1][-1][1] > 12*16000 or uzun + s-b > 22*16000:
+            qruplar.append([])
+            uzun = 0
+        qruplar[-1].append((b, s, dil, uzun))
+        uzun += s-b
+    netice = {}
+    for qrup in qruplar:
+        if len(qrup) < 2:
+            continue
+        ses = np.concatenate([audio[b:s] for b, s, *_ in qrup])
+        segs, _ = model.transcribe(ses, language=qrup[0][2], beam_size=beam_size, word_timestamps=True,
+                                   vad_filter=False, condition_on_previous_text=False)
+        rows = {b: [] for b, *_ in qrup}
+        i = 0
+        for sg in segs:
+            words = sg.words or []
+            if not words or "".join(w.word for w in words).strip() != sg.text.strip():
+                break
+            part = None
+            for w in words:
+                orta = (w.start + w.end) * 8000
+                while i+1 < len(qrup) and orta >= qrup[i+1][3]:
+                    i += 1
+                    part = None
+                b, s, _, offset = qrup[i]
+                if part is None:
+                    part = {"b": max(b/16000, w.start+(b-offset)/16000), "m": "",
+                            "sessiz": sg.no_speech_prob, "logp": sg.avg_logprob, "sixilma": sg.compression_ratio}
+                    rows[b].append(part)
+                part["m"] += w.word
+                part["s"] = min(s/16000, w.end+(b-offset)/16000)
+        else:
+            # Zəif, itmiş və ya vaxta sığmayan replikaları ayrıca dinlə.
+            for b, s, *_ in qrup:
+                his = temiz(rows[b])
+                if (len(his) == len(rows[b]) and all(h["s"] > h["b"] for h in his)
+                        and not natamam(b/16000, s/16000, his)):
+                    netice[b] = rows[b]
+    return netice
+
+
 def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=False):
     olcu, xarici = dil_olc(audio, model, yalniz_dil)
     xam, soz = [], []
@@ -143,7 +190,11 @@ def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=Fa
         if deqiq is not None:
             model = deqiq
             olcu["deqiq"] = True
+    birge = birlikde_yaz(audio, model, xarici, beam_size) if olcu.get("deqiq") and len(xarici)>1 else {}
     for b, s, dil, *_ in xarici:
+        if b in birge:
+            xam.extend(birge[b])
+            continue
         segs, _ = model.transcribe(audio[b:s], language=dil, beam_size=beam_size, word_timestamps=word_timestamps or bool(qovluq),
                                    vad_filter=False, condition_on_previous_text=False)
         # Hər hissənin vaxtını orijinal videonun vaxtına qaytar.
@@ -161,6 +212,13 @@ def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=Fa
         # Yalnız xarici nitq kimi tanınan aralıqlar. Sükut və az/tr
         # hissələri iki altyazı arasında boşluq yarada bilər.
         aralar = [[round(b/16000, 2), round(s/16000, 2)] for b, s, *_ in xarici]
+        # Söz vaxtı bəzən bir heca qədərdir. Qısa tək cavabı
+        # öz nitq aralığında göstər, növbəti danışığa keçirmə.
+        for b, s in aralar:
+            if s-b <= 1:
+                qisa = [h for h in his if h["b"] < s and h["s"] > b]
+                if len(qisa) == 1 and qisa[0]["s"] - qisa[0]["b"] < .5:
+                    qisa[0].update(b=round(b, 1), s=round(s, 1))
         olcu["xarici_aralar"] = aralar
         olcu["bos_xarici"] = sum(natamam(b, s, his) for b, s in aralar)
         olcu.update(yalniz_dil=False, nitq_s=round(sum(h["s"] - h["b"] for h in his), 1),
