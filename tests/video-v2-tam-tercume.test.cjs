@@ -31,7 +31,7 @@ test("ikidilli tutuşdurmada inkar bərpa olunur, model vaxtı dəyişə bilmir"
       assert.match(parts[0].text,/I did not call/);
       assert.match(parts[0].text,/Zəng etdim/);
       assert.doesNotMatch(parts[0].text,/Başlıq/);
-      return JSON.stringify({setirler:az.map(c=>c.m),s:99});
+      return JSON.stringify({setirler:az.map(c=>c.m),yoxlama:["1t","1c","3t"].map(x=>({menbe:x,ceviri:x,tam:true})),s:99});
     }});
     return j.altyazi;
   },true);
@@ -109,4 +109,36 @@ test("rus dilində felin şəxsi və nəzakətli müraciət gələcək zamanda s
   assert.deepEqual(await A.tamamla([h],[{...h,m:sehv}],async()=>[{...h,m:duz}]),[{...h,m:duz}]);
   assert.ok(Y.tercumeSetri("Вы знаете, что он войдёт?","Bilirsiniz ki, o girəcək?"));
   assert.ok(Y.tercumeSetri("На планете станет теплее.","Planetdə hava isinəcək."));
+});
+
+test("bütün dillərdə yoxlama məcburidir, şəxs, say və məna xətası keçmir",async()=>{
+  for(const [m,qaralama,menbe,ceviri,tam] of [
+    ["Entrerete","Girəcək","2c","3t",true],
+    ["¿Vendrás?","Gələcəksiniz?","2t","2c",true],
+    ["Je ne viendrai pas.","Gələcəyəm.","1t","1t",false],
+    ["We will arrive.","Gələcəyik.","1c","1c",true],
+    ["Will you come?","Gələcəksiniz?","2","2c",true],
+  ]) {
+    const p=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq:"Sınaq",hisseler:[{m,b:1,s:2}],qaralama:[qaralama]});
+    const al=yoxlama=>Y.sorgu(p,[],{gemini:()=>JSON.stringify({setirler:[qaralama],yoxlama})});
+    assert.equal(await al(),null);
+    const j=await al([{menbe,ceviri,tam}]);
+    assert.equal(j?.altyazi[0].m,["1c","2"].includes(menbe)?qaralama:undefined);
+  }
+});
+
+test("redaktorun sxemi hər tərcümə üçün ayrıca şəxs və məna yoxlaması istəyir",async()=>{
+  const p=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq:"Sınaq",hisseler:src,qaralama:az.map(c=>c.m)});
+  const fetch=async(url,opts)=>{
+    if(url.includes("models?")) return Response.json({models:[]});
+    const s=JSON.parse(opts.body).generationConfig.responseSchema;
+    assert.ok(s.required.includes("yoxlama"));
+    assert.equal(s.properties.yoxlama.minItems,"3");
+    assert.equal(s.properties.yoxlama.maxItems,"3");
+    const yoxlama=["1t","1c","3t"].map(x=>({menbe:x,ceviri:x,tam:true}));
+    const text=JSON.stringify({setirler:az.map(c=>c.m),yoxlama});
+    return Response.json({candidates:[{content:{parts:[{text}]}}]});
+  };
+  const j=await Y.sorgu(p,[],{env:{GEMINI_API_KEY:"test"},fetch});
+  assert.deepEqual(j.altyazi,az);
 });
