@@ -1,4 +1,8 @@
-v2 fetch: 63 namizəd (sahib 15, x 25, tg 32, ig 14, rss 633)
+v2 secim: 634 ms — gələn 63, blok 16, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 82
+v2 fetch: IG sıra ok/334/8/8/0,ok/64/8/4/2,ok/695/8/2/0,ok/364/8/6/5,ok/274/8/5/1,ok/34/8/7/1,ok/154/8/4/2,ok/575/8/3/3,ok/485/8/5/1,ok/124/8/6/6,ok/214/8/1/1,ok/515/8/2/1,ok/545/8/4/0,ok/94/8/8/8,ok/635/8/7/4,ok/304/8/8/7 X sıra 500/6,500/10,500/3,500/0,404/1,404/1,500/3,500/0,500/1,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 32, ig 0/16 hesab, video 14, keş 16, ig ünvansız 10, x 25 (isti 13), 4 dəq 1, rss 645, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 63 namizəd (sahib 15, x 25, tg 32, ig 14, rss 645)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -13,6 +17,7 @@ v2 skip: tg-mediaaznews/218512 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2134185286460662011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134181946137760105 — mövzu seçimi bağlıdır
 v2 skip: 2134178718343975213 — mövzu seçimi bağlıdır
+v2 skip: 2134176828273168487 — təhlükəsizlik rəddi yapışıqdır (qan: Səudiyyə Ərəbistanı Hərbi Hava Qüvvələri Sənadakı husi mövqelərinə hava zərbələri endirib.)
 v2 skip: tg-modern_azz/96765 — eyni video
 v2 skip: tg-oxuaze/203914 — təhlükəsizlik rəddi yapışıqdır (qan: Şirkət rəhbərinin qətlə yetirilməsi.)
 v2 skip: 2134174641589563819 — mövzu seçimi bağlıdır
@@ -23,18 +28,13 @@ v2 skip: 2134166764158423457 — mövzu seçimi bağlıdır
 v2 skip: 2134163994625650863 — mövzu seçimi bağlıdır
 v2 skip: 2134161670507233704 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174482 — təhlükəsizlik rəddi yapışıqdır (ai: Robotun akrobatik bacarıqlarının nümayiş etdirilməsi.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 12:38:29 gün AZ 8 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:37:57 gün AZ 7 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 8 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 4
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 12:38:29 gün AZ 8 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:39:24 gün AZ 8 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 8 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 610 ms — gələn 63, blok 15, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 11262 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11320 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/1/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11496 ms, sayt fasilə 2, YT fasilə 0
+v2 secim: 618 ms — gələn 63, blok 16, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11818 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 9/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11818 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: instagram — https://www.instagram.com/reel/DhH5BkRpnHL/
-v2 post: tg-mediaaznews/218518 — Zabrat-Məmmədli-Kürdəxanı avtomobil yolunun vəziyyəti sürücülərin narazılığına səbəb olub — facebook, instagram, youtube
-v2 merhele: tg-mediaaznews/218518 — aşkar 19 s (ilk oxunuş 17 s, növbə 1 s), endirmə 1 s, tərcümə 24 s, montaj 44 s, yükləmə 90 s, cəmi 182 s
-v2 gecikme: tg-mediaaznews/218518 — Zabrat-Məmmədli-Kürdəxanı avtomobil yolunun vəziyyəti sürücülərin narazılığına səbəb olub — aşkar 19 s (ilk oxunuş 17 s, növbə 1 s), endirmə 1 s, tərcümə 24 s, montaj 44 s, yükləmə 90 s, cəmi 182 s, təzə facebook=https://www.facebook.com/reel/1882175932806310 instagram=https://www.instagram.com/reel/DhH5BkRpnHL/ youtube=https://youtu.be/4s6m7CguomA
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 13, emalda 0
