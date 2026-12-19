@@ -1,5 +1,3 @@
-v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
-v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
 v2 skip: 2134084311326580858 — mövzu seçimi bağlıdır
 v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
@@ -7,10 +5,10 @@ v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol n
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 578 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 secim: 547 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/151/8/8/1,kes/421/8/4/4,kes/391/8/4/1,kes/541/8/4/4,kes/361/8/2/1,kes/211/8/7/1,kes/301/8/3/2,kes/241/8/3/3,kes/181/8/1/1,kes/121/8/6/6,kes/61/8/1/1,kes/31/8/2/2,kes/481/8/4/1,ok/1/8/8/8,kes/571/8/5/5,kes/511/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/146/8/8/1,ok/416/8/7/4,ok/386/8/4/1,ok/536/8/5/4,ok/356/8/4/1,ok/206/8/7/1,ok/296/8/4/2,ok/236/8/3/3,ok/176/8/4/1,ok/116/8/6/6,ok/56/8/1/1,ok/26/8/4/2,ok/476/8/4/1,ok/596/8/8/8,ok/566/8/6/5,ok/506/8/8/7 X sıra 500/4,500/19,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/0
+v2 fetch: IG sıra ok/158/8/8/1,ok/428/8/7/4,ok/398/8/4/1,ok/548/8/5/4,ok/368/8/4/1,ok/218/8/7/1,ok/308/8/4/2,ok/248/8/3/3,ok/188/8/4/1,ok/128/8/6/6,ok/68/8/1/1,ok/38/8/4/2,ok/488/8/4/1,ok/8/8/8/8,ok/578/8/6/5,ok/518/8/8/7 X sıra 500/4,500/19,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/0
 v2 fetch: tg 71/71 kanal, video 2, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 44 (isti 13), 4 dəq 1, rss 119, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 60 namizəd (sahib 14, x 44, tg 2, ig 1, rss 119)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol n
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 618 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134098064982028680 — təsdiq müddəti bitdi
