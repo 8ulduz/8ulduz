@@ -1,7 +1,10 @@
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1050 ms — gələn 108, blok 18, köhnə 1, təkrar 12, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra ok/187/8/8/0,ok/97/8/2/2,ok/67/8/2/0,ok/37/8/2/2,-,-,-,-,-,-,-,-,-,-,-,ok/127/8/8/7 X sıra 404/0,200/0,404/0,500/0,500/0,404/0,404/0,500/0,404/0,404/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 46, ig 0/16 hesab, video 6, keş 5, ig ünvansız 6, x 40 (isti 13), 4 dəq 0, rss 494, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 96 namizəd (sahib 19, x 40, tg 46, ig 6, rss 494)
+v2 fetch: IG sıra ok/366/8/8/0,ok/277/8/2/2,ok/37/8/2/0,ok/217/8/2/2,ok/157/8/3/1,ok/127/8/7/1,ok/97/8/4/2,ok/67/8/4/4,-,-,-,-,-,-,-,ok/307/8/8/7 X sıra 500/6,500/0,500/0,500/0,500/0,500/0,500/0,500/0,404/0,404/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 44, ig 0/16 hesab, video 7, keş 9, ig ünvansız 6, x 52 (isti 13), 4 dəq 0, rss 498, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 107 namizəd (sahib 19, x 52, tg 44, ig 7, rss 498)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -14,6 +17,11 @@ v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134303014345457666 — mövzu seçimi bağlıdır
+v2 skip: 2134300454796562552 — mövzu seçimi bağlıdır
+v2 skip: 2134297702946992266 — mövzu seçimi bağlıdır
+v2 skip: 2134294922945827105 — mövzu seçimi bağlıdır
+v2 skip: 2134291950014701796 — mövzu seçimi bağlıdır
 v2 skip: 2134291921782915465 — mövzu seçimi bağlıdır
 v2 skip: 2134291130439070081 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58707 — mövzu seçimi bağlıdır
@@ -23,18 +31,10 @@ v2 skip: 2134282777411424585 — mövzu seçimi bağlıdır
 v2 skip: 2134277800689279199 — mövzu seçimi bağlıdır
 v2 skip: 2134274665728114788 — mövzu seçimi bağlıdır
 v2 skip: tg-aztv_resmi/50503 — eyni video
+v2 skip: 2134272541023965272 — mövzu seçimi bağlıdır
 v2 skip: tg-globalinfo_az/52302 — mövzu seçimi bağlıdır
 v2 skip: 2134270275692683368 — mövzu seçimi bağlıdır
 v2 skip: 2134266119691346007 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-azxeber1/66646 — köhnə xəbər: ilk dərc 258 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-azxeber1/66646 — köhnə xəbər: ilk dərc 261 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 13 digər 1 təsdiq 13 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 13 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 13 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 962 ms — gələn 96, blok 12, köhnə 1, təkrar 12, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11162 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/1/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30005 ms, müddət 11162 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 11494 ms, yeni video yoxdur, əskik bakivaxti_media
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
