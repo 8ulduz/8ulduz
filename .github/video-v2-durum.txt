@@ -1,5 +1,3 @@
-v2 fetch: tg 71/71 kanal, video 54, ig 0/16 hesab, video 13, keş 16 (limit), ig ünvansız 5, x 59 (isti 13), 4 dəq 0, rss 487, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 122 namizəd (sahib 19, x 59, tg 54, ig 13, rss 487)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 340 dəq əvvəl (h
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 14 digər 1 təsdiq 19 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 19 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 19 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2134299170877952127 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1399 ms — gələn 122, blok 19, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2026-12-20
