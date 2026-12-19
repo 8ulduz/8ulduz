@@ -1,3 +1,7 @@
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
@@ -34,7 +38,3 @@ v2 skip: 2134386672175579167 — təhlükəsizlik rəddi yapışıqdır (usaq: Z
 v2 skip: 2134385485120200834 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2134391725447680043 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 766 ms — gələn 99, blok 25, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
-v2 tesdiq: 2134426844451443060 — Vanda zəlzələdən sonra evlərinə girə bilməyən vətəndaşlar küçədə tonqal qalayaraq soyuqdan qorunmağa çalışırlar. — mesaj 3351
