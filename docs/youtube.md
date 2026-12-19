@@ -16,6 +16,12 @@ Google-un video nəticələrinə ən real yol öz, orijinal videolarımızın Yo
 
 Açar yoxdursa iş axını heç nə göndərmir, sakitcə ötürür. Xəbər axınından ayrıdır: saytın sürətinə və dəqiqəlik yenilənməyə toxunmur, repoya yazmır.
 
+## Video v2-də videonu idarə etmək
+
+Hazırda Video v2 videonu açıq yayımlayır. Telegram-la verdiyiniz tapşırıq YouTube-a uğurla yüklənəndə botun cavabındakı **YouTube Studio-da idarə edin** keçidi həmin videonu açır. Kanalın idarəçi hesabı ilə daxil olun.
+
+Telefonda **YouTube Studio → Контент → Shorts** və ya **Видео** bölməsindən videonu seçin. Qələm işarəsinə toxunun. **Доступ** bölməsində yalnız özünüz görmək üçün **Ограниченный доступ**, hamının görməsi üçün **Открытый доступ** seçin və **Сохранить** düyməsinə toxunun. Əvvəldən açıq yayımlanmış videonu belə gizlətmək olar. İlk yayımdan əvvəl baxış üçün yükləmə rejimi ayrıca dəyişdirilməlidir.
+
 ## Qısa: sizin addımlarınız
 
 1. YouTube kanalı açın: «8ulduz.az» ([1](#1-kanal)).
