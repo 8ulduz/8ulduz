@@ -1,7 +1,4 @@
-v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,-
-v2 fetch: tg 0/71 kanal, video 0, ig 0/16 hesab, video 0, keş 0, x 26 (isti 13), 4 dəq 0, rss 517, sayt videosu 0, səhifə 1, fb 0, Reportaj — video 0, uyğun 0
-v2 fetch: 45 namizəd (sahib 19, x 26, tg 0, ig 0, rss 517)
+v2 fetch: 78 namizəd (sahib 19, x 26, tg 64, ig 0, rss 545)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -9,18 +6,20 @@ v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-aztv_resmi/50503 — eyni video
+v2 skip: tg-globalinfo_az/52302 — mövzu seçimi bağlıdır
 v2 skip: 2134242991279583342 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134242361156788354 — mövzu seçimi bağlıdır
+v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
 v2 skip: 2134240144911679624 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 12 digər 1 təsdiq 9 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 9 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 12 digər 1 təsdiq 9 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 10, youtube son 60 dəq 3/5 gün AZ 16 digər 1 təsdiq 9 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1079 ms — gələn 45, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1
+v2 secim: 859 ms — gələn 78, blok 6, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,-
-v2 fetch: tg 2/71 kanal, video 1, ig 0/16 hesab, video 0, keş 0, x 26 (isti 13), 4 dəq 0, rss 520, sayt videosu 0, səhifə 0, fb 0, Reportaj — video 0, uyğun 0
-v2 fetch: 46 namizəd (sahib 19, x 26, tg 1, ig 0, rss 520)
+v2 fetch: IG sıra ok/47/8/8/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 64, ig 0/16 hesab, video 0, keş 1, ig ünvansız 5, x 26 (isti 13), 4 dəq 0, rss 545, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 78 namizəd (sahib 19, x 26, tg 64, ig 0, rss 545)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -28,13 +27,14 @@ v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-aztv_resmi/50503 — eyni video
+v2 skip: tg-globalinfo_az/52302 — mövzu seçimi bağlıdır
 v2 skip: 2134242991279583342 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134242361156788354 — mövzu seçimi bağlıdır
+v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
 v2 skip: 2134240144911679624 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 12 digər 1 təsdiq 9 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 9 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 12 digər 1 təsdiq 9 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 10, youtube son 60 dəq 3/5 gün AZ 16 digər 1 təsdiq 9 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 371 ms — gələn 46, blok 4, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
-v2 mix: Instagram Reels baxışları 587, mövzular 17
-v2 fetch: IG sıra ok/1/8/8/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 1/100
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
+v2 secim: 861 ms — gələn 78, blok 6, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134257475431862337 — Səudiyyə Ərəbistanı Hərbi Hava Qüvvələrinin Sənaya hava zərbələri endirməsi. — mesaj 3272
