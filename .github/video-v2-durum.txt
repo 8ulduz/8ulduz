@@ -1,32 +1,15 @@
-v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan: Vətən müharibəsində yaralananların xəstəxanaya gətirilməsi)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-gencexeberaz/38493 2dəq keçdi | tg-futbolpressaz/58704 2dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3121 ms — gələn 99, blok 16, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 57, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11903 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 31962 ms, müddət 12105 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,sebeke,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 31962 ms, cavab 46/71, müddət 13298 ms, yeni video yoxdur, əskik trendnewsagency,reportnewsaz,apa_az,lent_az,bakupost,metbuat,milli_az,bakutvxeber,sia_az,kulis_az,modern_azz,news24azz,olkeaz,azvisionaz,moderatoraz,bizimmedia,mediaaznews,crossmediaaz,gencexeberaz,ikisahil,xezerxeberresmi,azertacnews,fanat_az,patrulazofficial,maraqli_tv
-v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/375/8/8/0,ok/103/8/4/3,ok/405/8/2/0,ok/73/8/4/4,ok/736/8/4/1,ok/193/8/7/1,sebeke/133/8/4/2,ok/556/8/4/4,ok/253/8/6/0,ok/766/8/4/4,ok/706/8/1/1,ok/616/8/1/0,ok/283/8/4/0,ok/435/8/8/8,ok/646/8/5/2,ok/43/8/8/6 X sıra 500/1,200/0,200/3,500/0,500/2,200/5,200/1,200/0,200/5,500/0,500/11,500/1,500/4
-v2 fetch: tg 46/71 kanal, video 39, ig 0/16 hesab, video 11, keş 16, ig ünvansız 10, x 43 (isti 13), 4 dəq 3, rss 592, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 88 namizəd (sahib 18, x 43, tg 39, ig 11, rss 592)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-futbolpressaz/58704 — mövzu seçimi bağlıdır
 v2 skip: 2134247883126063131 — mövzu seçimi bağlıdır
+v2 skip: 2134242361156788354 — mövzu seçimi bağlıdır
 v2 skip: 2134242359659331856 — mövzu seçimi bağlıdır
+v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
 v2 skip: ig-18135768041492398 — mövzu seçimi bağlıdır
+v2 skip: 2134233931889135771 — mövzu seçimi bağlıdır
+v2 skip: 2134231012917805471 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22475 — mövzu seçimi bağlıdır
 v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/218537 — eyni video
 v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
 v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 skip: 2134215896243519544 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -34,7 +17,24 @@ v2 skip: 2134215158436421672 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-minval_az/174501 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin partladılması nəticəsində ölən və yaralananlar olub.)
 v2 skip: 2134212153985167655 — mövzu seçimi bağlıdır
 v2 skip: 2134212141905584383 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan: Vətən müharibəsində yaralananların xəstəxanaya gətirilməsi)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 1 namizəd (başqa 1): tg-futbolpressaz/58704 2dəq mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2386 ms — gələn 107, blok 17, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 85
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11508 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 17/17, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 32308 ms, müddət 11508 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,sebeke,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra ok/557/8/8/0,ok/285/8/4/3,ok/135/8/2/0,ok/255/8/4/4,ok/11/8/3/1,ok/375/8/7/1,ok/44/8/4/2,ok/737/8/4/4,ok/435/8/6/0,ok/105/8/4/4,ok/887/8/1/1,ok/797/8/1/0,vaxt/465/8/4/0,ok/617/8/8/8,ok/827/8/5/2,ok/225/8/8/6 X sıra 500/1,404/0,404/3,404/0,500/2,500/5,500/1,404/0,500/5,500/0,500/11,500/1,404/4
+v2 fetch: tg 71/71 kanal, video 57, ig 1/16 hesab, video 10, keş 15, ig ünvansız 10, x 54 (isti 13), 4 dəq 1, rss 599, sayt videosu 1, səhifə 1, fb 0, Reportaj 404 video 4, uyğun 0
+v2 fetch: 108 namizəd (sahib 18, x 54, tg 57, ig 10, rss 599)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134247883126063131 — mövzu seçimi bağlıdır
+v2 skip: 2134242361156788354 — mövzu seçimi bağlıdır
