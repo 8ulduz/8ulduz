@@ -1,7 +1,3 @@
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
@@ -33,8 +29,12 @@ v2 skip: 2134365311176462658 — mövzu seçimi bağlıdır
 v2 skip: 2134364414379999697 — mövzu seçimi bağlıdır
 v2 skip: 2134364101715403059 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58716 — mövzu seçimi bağlıdır
+v2 skip: tg-unikal_az/102569 — köhnə xəbər: ilk dərc 226 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-fanat_az/32262 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/203968 — köhnə xəbər: ilk dərc 224 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 01:52:01 gün AZ 3 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 01:52:17 gün AZ 3 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2134391725447680043 52dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2134391725447680043 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1048 ms — gələn 125, blok 26, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
