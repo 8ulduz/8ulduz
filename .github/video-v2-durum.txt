@@ -1,3 +1,6 @@
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -31,10 +34,7 @@ v2 skip: 2134364414379999697 — mövzu seçimi bağlıdır
 v2 skip: 2134364101715403059 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58716 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32262 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/203968 — köhnə xəbər: ilk dərc 214 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203968 — köhnə xəbər: ilk dərc 215 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-futbolpressaz/58715 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 2 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2134391725447680043 42dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1071 ms — gələn 126, blok 25, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134400926442254814 — Ərzurumda qabağına dovşan çıxan xizəkçi müvazinətini itirərək yıxıldı. — mesaj 3341
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-mediaaznews/218605 1dəq keçdi | 2134391725447680043 43dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
