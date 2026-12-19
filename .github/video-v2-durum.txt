@@ -1,3 +1,12 @@
+v2 fetch: IG sıra ok/658/8/8/0,ok/447/8/2/2,ok/387/8/4/0,ok/598/8/2/2,ok/537/8/3/1,ok/507/8/7/1,ok/417/8/4/2,ok/326/8/4/4,ok/296/8/4/0,ok/266/8/5/5,ok/206/8/0/0,vaxt/838/8/2/2,ok/236/8/4/1,ok/116/8/8/8,ok/718/8/6/3,ok/688/8/8/7 X sıra 500/0,500/0,500/6,500/0,500/0,404/7,404/1,500/0,404/0,404/0,404/12,404/2,404/0
+v2 fetch: tg 71/71 kanal, video 56, ig 0/16 hesab, video 13, keş 16 (limit), ig ünvansız 5, x 60 (isti 13), 4 dəq 0, rss 488, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 124 namizəd (sahib 19, x 60, tg 56, ig 13, rss 488)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -26,15 +35,6 @@ v2 skip: 2134285119775277198 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134284641435853311 — mövzu seçimi bağlıdır
 v2 skip: 2134283686019252567 — mövzu seçimi bağlıdır
 v2 skip: 2134282777411424585 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 336 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 337 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 14 digər 1 təsdiq 19 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 19 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 19 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2134299170877952127 100dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 835 ms — gələn 124, blok 19, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11174 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/1/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 11174 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11449 ms, yeni video yoxdur
-v2 tesdiq: tg-minval_az/174530 — Animasiyalı şou zamanı işıq və köpük effekti nümayiş etdirildi — mesaj 3298
+v2 az: 1 namizəd (başqa 1): 2134299170877952127 101dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
