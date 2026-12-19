@@ -1,21 +1,13 @@
-v2 skip: 2134242991279583342 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134242361156788354 — mövzu seçimi bağlıdır
-v2 skip: 2134242359659331856 — mövzu seçimi bağlıdır
-v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
-v2 skip: 2134240144911679624 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18135768041492398 — mövzu seçimi bağlıdır
-v2 skip: 2134233931889135771 — mövzu seçimi bağlıdır
-v2 skip: 2134231012917805471 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22475 — mövzu seçimi bağlıdır
 v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 9, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 9, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1642 ms — gələn 104, blok 13, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1474 ms — gələn 104, blok 13, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/75/8/8/0,ok/167/8/3/2,ok/105/8/2/0,ok/227/8/4/4,ok/135/8/3/1,ok/45/8/7/1,ok/564/8/4/2,ok/289/8/3/3,ok/351/8/5/0,ok/594/8/4/4,ok/319/8/1/1,ok/534/8/2/1,ok/472/8/4/0,ok/259/8/8/8,ok/685/8/5/2,ok/715/8/8/7 X sıra 500/2,404/0,404/4,500/0,404/0,404/5,404/2,500/0,500/5,404/0,500/11,500/1,500/2
-v2 fetch: tg 71/71 kanal, video 60, ig 0/16 hesab, video 11, keş 16, ig ünvansız 9, x 50 (isti 13), 4 dəq 1, rss 596, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 104 namizəd (sahib 18, x 50, tg 60, ig 11, rss 596)
+v2 fetch: IG sıra ok/139/8/8/0,ok/231/8/3/2,ok/169/8/2/0,ok/291/8/4/4,ok/199/8/3/1,ok/109/8/7/1,ok/628/8/4/2,ok/353/8/3/3,ok/414/8/5/0,ok/658/8/4/4,ok/383/8/1/1,ok/598/8/2/1,ok/536/8/4/0,ok/323/8/8/8,ok/19/8/5/2,ok/49/8/8/7 X sıra 404/2,404/0,404/4,500/0,404/0,404/5,404/2,500/0,500/5,404/0,500/11,500/1,500/2
+v2 fetch: tg 71/71 kanal, video 60, ig 1/16 hesab, video 11, keş 15, ig ünvansız 9, x 50 (isti 13), 4 dəq 1, rss 591, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 104 namizəd (sahib 18, x 50, tg 60, ig 11, rss 591)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +30,11 @@ v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 9, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 9, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1491 ms — gələn 104, blok 13, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 61/71, müddət 11114 ms, yeni video yoxdur, əskik sumqayit24_az,bakuplus,operativmedia,globalinfo_az,bakivaxti_media,azxeber1,redaktoraaz,unikal_az,demokrataz,qaynarinfo
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11304 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11304 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
