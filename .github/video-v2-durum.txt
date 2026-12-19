@@ -1,31 +1,4 @@
-v2 skip: 2134109545114800621 — mövzu seçimi bağlıdır
-v2 skip: 2134108349218136508 — mövzu seçimi bağlıdır
-v2 skip: 2134106450754691384 — mövzu seçimi bağlıdır
-v2 skip: 2134106086403604673 — təhlükəsizlik rəddi yapışıqdır (qan: Gunter_AUT Fraxioma hücum edir.)
-v2 skip: 2134104150556258404 — mövzu seçimi bağlıdır
-v2 skip: 2134103581829505506 — mövzu seçimi bağlıdır
-v2 skip: 2134101104837238945 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2134009027025596491
-v2 secim: 365 ms — gələn 49, blok 11, köhnə 0, təkrar 5, sahib 1, təcili 0, az 0, dünya 8, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 16918 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 17099 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 81
-v2 fetch: IG sıra ok/2668/8/8/1,ok/2728/8/7/4,ok/2698/8/4/1,ok/2848/8/5/4,ok/2638/8/4/1,ok/2518/8/7/1,ok/2578/8/4/2,ok/2548/8/3/3,ok/2458/8/4/1,ok/2398/8/6/6,ok/2368/8/1/1,ok/1166/8/4/2,ok/2488/8/4/1,ok/2908/8/8/8,ok/2878/8/6/5,ok/2818/8/8/7 X sıra 500/4,500/18,200/0,200/0,500/0,200/0,200/0,200/0,500/0,200/0,500/0,200/0,500/0
-v2 fetch: tg 71/71 kanal, video 2, ig 0/16 hesab, video 0, keş 16 (limit), ig ünvansız 3, x 29 (isti 13), 4 dəq 0, rss 159, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 49 namizəd (sahib 18, x 29, tg 2, ig 0, rss 159)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-bakuplus/72644 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsi baş vermişdir.)
+v2 skip: 2134120596443164808 — mövzu seçimi bağlıdır
 v2 skip: 2134113260878151734 — mövzu seçimi bağlıdır
 v2 skip: 2134110546366812265 — mövzu seçimi bağlıdır
 v2 skip: 2134109545114800621 — mövzu seçimi bağlıdır
@@ -37,4 +10,31 @@ v2 skip: 2134103581829505506 — mövzu seçimi bağlıdır
 v2 skip: 2134101104837238945 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 1
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2134009027025596491
+v2 sahib: 1 növbədə, təzə 1: 2133602755709444179
+v2 secim: 295 ms — gələn 51, blok 12, köhnə 0, təkrar 5, sahib 1, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 82
+v2 fetch: IG sıra ok/2805/8/8/1,ok/2865/8/7/4,ok/2835/8/4/1,ok/42/8/5/4,ok/2775/8/4/1,ok/2655/8/7/1,ok/2715/8/4/2,ok/2685/8/3/3,ok/2595/8/4/1,ok/2535/8/6/6,ok/2505/8/1/1,ok/1304/8/4/2,ok/2625/8/4/1,ok/102/8/8/8,ok/72/8/6/5,ok/12/8/8/7 X sıra 500/4,500/18,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 2, ig 1/16 hesab, video 0, keş 15, ig ünvansız 3, x 30 (isti 13), 4 dəq 0, rss 171, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 51 namizəd (sahib 19, x 30, tg 2, ig 0, rss 171)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-bakuplus/72644 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsi baş vermişdir.)
+v2 skip: 2134120596443164808 — mövzu seçimi bağlıdır
+v2 skip: 2134113260878151734 — mövzu seçimi bağlıdır
+v2 skip: 2134110546366812265 — mövzu seçimi bağlıdır
+v2 skip: 2134109545114800621 — mövzu seçimi bağlıdır
+v2 skip: 2134108349218136508 — mövzu seçimi bağlıdır
+v2 skip: 2134106450754691384 — mövzu seçimi bağlıdır
+v2 skip: 2134106086403604673 — təhlükəsizlik rəddi yapışıqdır (qan: Gunter_AUT Fraxioma hücum edir.)
+v2 skip: 2134104150556258404 — mövzu seçimi bağlıdır
+v2 skip: 2134103581829505506 — mövzu seçimi bağlıdır
+v2 skip: 2134101104837238945 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 1 növbədə, təzə 1: 2133602755709444179
+v2 secim: 277 ms — gələn 51, blok 12, köhnə 0, təkrar 5, sahib 1, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 10, emalda 0
