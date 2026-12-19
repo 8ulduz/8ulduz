@@ -215,11 +215,15 @@ def dinle(fayl, b, s, dil, model):
     return {"metn": re.sub(r"\s+", " ", " ".join(x[2] for x in sozler)).strip(), "soz": sozler}
 
 
+def esas_model(ad):
+    from faster_whisper import WhisperModel
+    return WhisperModel(os.environ.get("YAZI_MODEL") or ad, device="cpu", compute_type="int8",
+                        download_root=os.environ.get("YAZI_QOVLUQ") or None)
+
+
 def main():
     if sys.argv[1:2] == ["dinle"]:
-        from faster_whisper import WhisperModel
-        model = WhisperModel(os.environ.get("YAZI_MODEL") or "large-v3-turbo", device="cpu", compute_type="int8",
-                             download_root=os.environ.get("YAZI_QOVLUQ") or None)
+        model = esas_model("large-v3-turbo")
         f, dil, ara = (sys.argv[2:] + ["", ""])[0], (sys.argv[2:] + ["", ""])[1], sys.argv[4:]
         for i in range(0, len(ara) - 1, 2):
             try:
@@ -233,10 +237,7 @@ def main():
     if not fayllar:
         print("işlədilmə: video_yazi.py <fayl> …", file=sys.stderr)
         return 2
-    from faster_whisper import WhisperModel
-    # YAZI_QOVLUQ: modelin keşi (ikinci rəy — large-v3-turbo geri dinləmənin keşindədir, video-yazi.cjs yaz); boşdursa Hugging Face keşi.
-    model = WhisperModel(os.environ.get("YAZI_MODEL") or "small", device="cpu", compute_type="int8",   # boş dəyişən (Actions vars) — «small»
-                         download_root=os.environ.get("YAZI_QOVLUQ") or None)
+    model = esas_model("small")
     saniye = int(os.environ.get("YAZI_SANIYE") or "60")
     for f in fayllar:
         try:

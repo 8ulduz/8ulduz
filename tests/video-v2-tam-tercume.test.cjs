@@ -88,3 +88,25 @@ test("redaktədə bir sətir yarımçıq qalsa yalnız o sətir öz qaralaması 
   assert.deepEqual(got,az);
   assert.equal(n,2);
 });
+
+test("rus dilində felin şəxsi və nəzakətli müraciət gələcək zamanda saxlanır",async()=>{
+  const numune=[
+    ["Войдёте","Girəcəksiniz","Girəcək"],
+    ["Вы войдёте.","Girəcəksiniz.","Girəcək."],
+    ["Войдете?","Girəcəksiniz?","Girəcək?"],
+    ["Вы не получите письмо.","Məktubu almayacaqsınız.","Məktubu almayacaq."],
+    ["Завтра вернётесь?","Sabah qayıdacaqsınız?","Sabah qayıdacaq?"],
+    ["Он войдёт.","O girəcək.","O girəcəksiniz."],
+    ["Ты войдёшь.","Girəcəksən.","Girəcək."],
+    ["Я пойду.","Gedəcəyəm.","Gedəcək."],
+    ["Мы увидим.","Görəcəyik.","Görəcəksiniz."],
+  ];
+  for (const [rus,az,sehv] of numune) {
+    assert.equal(Y.tercumeSetri(rus,az),az,rus);
+    assert.equal(Y.tercumeSetri(rus,sehv),"",sehv);
+  }
+  const [m,duz,sehv]=numune[0], h={b:2,s:4,m};
+  assert.deepEqual(await A.tamamla([h],[{...h,m:sehv}],async()=>[{...h,m:duz}]),[{...h,m:duz}]);
+  assert.ok(Y.tercumeSetri("Вы знаете, что он войдёт?","Bilirsiniz ki, o girəcək?"));
+  assert.ok(Y.tercumeSetri("На планете станет теплее.","Planetdə hava isinəcək."));
+});
