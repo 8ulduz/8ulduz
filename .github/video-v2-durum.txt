@@ -1,3 +1,5 @@
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
@@ -6,6 +8,7 @@ v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134409184183513274 — təhlükəsizlik rəddi yapışıqdır (usaq: Vanda 5,7 bal gücündə zəlzələ baş verdi.)
 v2 skip: 2134400882091622861 — mövzu seçimi bağlıdır
 v2 skip: 2134400884280860752 — mövzu seçimi bağlıdır
 v2 skip: 2134398929680617667 — mövzu seçimi bağlıdır
@@ -26,15 +29,12 @@ v2 skip: 2134382631382892575 — mövzu seçimi bağlıdır
 v2 skip: 2134382008004702428 — mövzu seçimi bağlıdır
 v2 skip: 2134380923508428908 — mövzu seçimi bağlıdır
 v2 skip: 2134379371397800369 — mövzu seçimi bağlıdır
-v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 211 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 214 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134375657861681186 — mövzu seçimi bağlıdır
 v2 skip: 2134374458064540072 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32269 — mövzu seçimi bağlıdır
-v2 skip: tg-flash1news/116080 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 02:31:31 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 02:32:00 gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2134391725447680043 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2134391725447680043 95dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1033 ms — gələn 119, blok 24, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: 2134398477140693057 — Qırmızı bülleten və 16 ayrı tutdurma qərarı ilə axtarılan cinayətkar təşkilat başçısı Lider Camgöz, Argentinadan Türkiyəyə gətirildi. — mesaj 3345
+v2 secim: 913 ms — gələn 117, blok 24, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
