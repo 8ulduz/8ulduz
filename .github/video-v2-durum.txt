@@ -1,5 +1,5 @@
-v2 fetch: tg 0/71 kanal, video 0, ig 1/16 hesab, video 16, keş 15, ig ünvansız 7, x 76 (isti 13), 4 dəq 0, rss 470, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 106 namizəd (sahib 19, x 76, tg 0, ig 16, rss 470)
+v2 fetch: tg 0/71 kanal, video 0, ig 1/16 hesab, video 16, keş 15, ig ünvansız 7, x 75 (isti 13), 4 dəq 0, rss 469, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 105 namizəd (sahib 19, x 75, tg 0, ig 16, rss 469)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +36,5 @@ v2 skip: 2134302746484383810 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 22:06:59 gün AZ 18 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 22:07:29 gün AZ 16 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 5/5 gün AZ 3 digər 0 təsdiq 12 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1194 ms — gələn 106, blok 19, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 686 ms — gələn 105, blok 19, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
