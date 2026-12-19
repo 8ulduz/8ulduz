@@ -1,8 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
 v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
@@ -14,9 +9,15 @@ v2 skip: 2134055833986064487 — təhlükəsizlik rəddi yapışıqdır (qan: Ha
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 358 ms — gələn 35, blok 8, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 8, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 335 ms — gələn 35, blok 8, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 8, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10051 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11302 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 11302 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/269/8/8/1,ok/239/8/7/4,ok/209/8/4/1,ok/179/8/5/4,ok/119/8/4/1,ok/89/8/7/1,ok/59/8/4/2,ok/29/8/3/3,ok/569/8/4/1,ok/539/8/6/6,ok/479/8/1/1,ok/449/8/4/2,ok/419/8/7/1,ok/389/8/8/8,ok/359/8/6/5,ok/299/8/8/7 X sıra 500/4,500/1,500/1,500/0,500/0,404/0,500/0,500/0,500/0,500/0,404/4,500/0,500/0
+v2 fetch: IG sıra ok/284/8/8/1,ok/254/8/7/4,ok/224/8/4/1,ok/194/8/5/4,ok/134/8/4/1,ok/104/8/7/1,ok/74/8/4/2,ok/44/8/3/3,ok/14/8/4/1,ok/554/8/6/6,ok/494/8/1/1,ok/464/8/4/2,ok/434/8/7/1,ok/404/8/8/8,ok/374/8/6/5,ok/314/8/8/7 X sıra 500/4,500/1,404/1,404/0,404/0,404/0,500/0,500/0,500/0,500/0,404/4,500/0,500/0
 v2 fetch: tg 71/71 kanal, video 3, ig 1/16 hesab, video 1, keş 15, ig ünvansız 1, x 18 (isti 13), 4 dəq 0, rss 135, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 35 namizəd (sahib 14, x 18, tg 3, ig 1, rss 135)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -35,6 +36,5 @@ v2 skip: 2134055833986064487 — təhlükəsizlik rəddi yapışıqdır (qan: Ha
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 356 ms — gələn 35, blok 8, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 8, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/271/8/8/1,kes/241/8/4/4,kes/211/8/4/1,kes/181/8/4/4,kes/121/8/2/1,kes/91/8/7/1,kes/61/8/3/2,kes/31/8/3/3,ok/1/8/1/1,kes/541/8/6/6,kes/481/8/1/1,kes/451/8/2/2,kes/421/8/4/1,kes/391/8/8/8,kes/361/8/5/5,kes/301/8/8/7, sorğu 1, saat 100/100
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 secim: 260 ms — gələn 35, blok 8, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 8, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134064918542336133 — Qış bayramının yaxınlaşmasına sevinən sevimli qəhrəmanın görüntüləri. — mesaj 3179
