@@ -155,3 +155,25 @@ test("Köhnə obyektlərin siyahısı ləngiyəndə yeni fayl dərhal yazılır"
   await Promise.all(fon);
   assert.ok((await is).url);
 });
+
+test("Instagram son beş saniyədə hazır olan xəbəri yalnız vaxtında və bir dəfə dərc edir",async()=>{
+  for(const url of [true,false]) for(const gec of [false,true]){
+    const m=meta();
+    const igUrl=async()=>url ? {url:"https://u/ig-tmp/a.mp4",sil:async()=>true} : null;
+    const ig=SV.networks(ENV,{...m.saat,igUrl}).find(n=>n.name==="instagram");
+    const f=async(u,o)=>{
+      const r=await m.f(u,o);
+      if(u.includes("fields=status_code") && m.saat.indi()<27000)
+        return res(200,{status_code:"IN_PROGRESS"});
+      return r;
+    };
+    const r=await ig.post(x,Buffer.alloc(80),f,()=>{},async()=>"",{
+      sonVaxt:30000,dercSira:async fn=>{ if(gec) await m.saat.gozle(1500); return fn(); }
+    });
+    if(gec) assert.match(r.skip,/4 dəqiqə/);
+    else assert.equal(r.ok,true);
+    assert.equal(m.calls.filter(c=>c.url.endsWith("/media")).length,1);
+    assert.equal(m.calls.filter(c=>c.url.endsWith("/media_publish")).length,gec?0:1);
+    assert.equal(m.saat.indi(),gec?30000:28500);
+  }
+});
