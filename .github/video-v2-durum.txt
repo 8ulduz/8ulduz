@@ -1,13 +1,13 @@
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11239 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 39/41, artım 0, sıra 1,2,4,5,6,7,8,9,10,11,12,13,16,17,18,19,20,21,26,28,29,31,32,34,36,37,38,39,40,41,42,43,44,46,47,51,53,56,57
-v2 fetch: yerli sayt 17/17, YouTube 13/57 (57), YT API ok #28, Facebook icaze (25), icazə 0, limit 0, xəta 44, təzə sayt/yt/fb 1/0/0, lent_503 40, kanal_404 3, lent_404 1, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11347 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,ok,l503,l503,l503,l503,l503,l503,ok,ok,ok,ok,l503,k404,l503,l503,ok,l503,l503,ok,l503,l404,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,ok,ok,l503,ok,l503,k404,ok,l503,l503
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11237 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 43/45, artım 0, sıra 1,3,4,5,6,7,8,10,11,12,13,14,16,17,18,19,20,21,22,23,25,26,28,29,31,32,33,34,37,38,39,40,41,42,43,47,49,50,51,52,53,55,56
+v2 fetch: yerli sayt 17/17, YouTube 9/57 (57), YT API ok #28, Facebook icaze (25), icazə 0, limit 0, xəta 48, təzə sayt/yt/fb 2/0/0, lent_503 45, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 11335 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra l503,ok,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,k404,l503,l503,ok,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,ok,l503,ok,l503,k404,l503,l503,l503,l503,l503,k404,l503,l503,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/380/8/8/1,ok/350/8/6/3,ok/170/8/4/1,ok/260/8/5/4,ok/200/8/4/1,ok/140/8/7/1,ok/110/8/4/2,ok/80/8/3/3,ok/560/8/3/1,ok/20/8/6/6,ok/680/8/1/1,ok/620/8/4/2,ok/530/8/4/1,ok/500/8/8/8,ok/470/8/6/5,ok/290/8/8/7 X sıra 404/14,500/10,404/0,404/0,404/0,500/0,404/1,500/0,404/0,500/0,500/1,500/0,404/0
-v2 fetch: tg 71/71 kanal, video 6, ig 1/16 hesab, video 0, keş 15, ig ünvansız 4, x 34 (isti 13), 4 dəq 1, rss 263, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 56 namizəd (sahib 17, x 34, tg 6, ig 0, rss 263)
+v2 fetch: IG sıra ok/436/8/8/1,ok/406/8/6/3,ok/226/8/4/1,ok/316/8/5/4,ok/256/8/4/1,ok/196/8/7/1,ok/166/8/4/2,ok/136/8/3/3,ok/616/8/3/1,ok/76/8/6/6,ok/46/8/1/1,ok/16/8/4/2,ok/586/8/4/1,ok/556/8/8/8,ok/526/8/6/5,ok/346/8/8/7 X sıra 404/14,500/10,404/0,404/0,500/0,500/0,404/1,500/0,404/0,500/0,500/1,500/0,404/0
+v2 fetch: tg 71/71 kanal, video 7, ig 1/16 hesab, video 0, keş 15, ig ünvansız 4, x 34 (isti 13), 4 dəq 1, rss 265, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 56 namizəd (sahib 17, x 34, tg 7, ig 0, rss 265)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +33,8 @@ v2 skip: 2134120596443164808 — mövzu seçimi bağlıdır
 v2 skip: 2134118755156271405 — mövzu seçimi bağlıdır
 v2 skip: 2134116743819747448 — mövzu seçimi bağlıdır
 v2 skip: 2134115256335012189 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 7 şəxsi 4, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 4
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 7 şəxsi 4, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 345 ms — gələn 56, blok 20, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 2, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 12, emalda 0
+v2 secim: 335 ms — gələn 56, blok 20, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 2, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-vesti_az/102185 — Ukrayna Rostov-na-Donunu bombaladı — mesaj 3233
