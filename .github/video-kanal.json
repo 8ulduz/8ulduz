@@ -4,6 +4,7 @@
   "muxalifet": ["azadliq", "radioazadliq", "rferl", "svoboda", "meydan", "abzas", "toplum", "mikroskop", "turan", "musavat", "occrp", "eurasianet", "jamnews"],
   "muxalifet_adlar": ["meydan tv", "meydan.tv", "azadlıq radiosu", "radio azadlıq", "azadliq radiosu", "radio azadliq", "radio free europe", "rfe/rl", "abzas media", "abzas.org", "toplum tv", "toplum.tv", "mikroskop media", "turan informasiya agentliyi", "turan.az", "musavat.com", "azadliq.info", "occrp", "eurasianet", "jam-news", "jamnews"],
   "telegram": [
+    {"ad":"AnewZ","kanal":"anewzazerbaijani","yoxlama":"2026-12-19 az.anewz.tv → t.me/anewzazerbaijani, AnewZ | SON XƏBƏRLƏR"},
     {"ad":"Trend","kanal":"TrendNewsAgency","yoxlama":"2026-12-15 trend.az → t.me/TrendNewsAgency, başlıq Trend News Agency, təsvir Trend, 4 video faylı oxundu"},
     {"ad":"Oxu.az","kanal":"oxuaze","yoxlama":"oxu.az → t.me/oxuaze; başlıq «Oxu.Az» (təsdiqli), təsvir: «Oxu.Az xəbər saytı»"},
     {"ad":"Report","kanal":"reportnewsaz","yoxlama":"report.az → t.me/reportnewsaz; təsvir: «website: https://report.az»"},
@@ -49,6 +50,8 @@
     {"ad":"Yurd.Media","kanal":"yurdmediaxeber","yoxlama":"2026-12-13 yurd.media → t.me/yurdmediaxeber və kanalın adı/təsviri təsdiqləndi"}
   ],
   "instagram": [
+    {"ad":"AnewZ","hesab":"anewzazerbaijani","fayl":null,"yoxlama":"2026-12-19 az.anewz.tv → instagram.com/anewzazerbaijani, DhFfHHPAJpw"},
+    {"ad":"AnewZ TV","hesab":"anewz.tv","fayl":null,"yoxlama":"2026-12-19 anewz.tv → instagram.com/anewz.tv"},
     {"ad":"AzTV","hesab":"aztvresmi","fayl":null,"yoxlama":"2026-12-16 aztv.az → instagram.com/aztvresmi; Business Discovery-də video faylı hələ yoxlanmayıb"},
     {"ad":"Baku.ws","hesab":"baku.ws_official","fayl":true,"yoxlama":"baku.ws → instagram.com/baku.ws_official; Business Discovery 2026-11-27: 5 Reels-in 5-də fayl"},
     {"ad":"Oxu.az","hesab":"oxuaz","fayl":true,"yoxlama":"oxu.az → instagram.com/oxuaz, Telegram kanalının (oxuaze) təsviri də; Business Discovery: 6 Reels-in 4-də fayl"},

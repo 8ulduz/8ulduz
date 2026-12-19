@@ -2,6 +2,8 @@
   "haqqinda": "İsti X hesabları (video-x-isti.cjs): isti seçim işi bunları api.fxtwitter.com-dan özü oxuyur. Seçim — data/reels.json-un main tarixçəsi 26.11–01.12: videosu ilk 3 saatda ≥ 25 000 baxış/saat sürətə çatan hesablar, ən çox belə video verən 12-si (x.qadagan siyahısındakı FoxNews çıxarılıb); 847 isti videonun ~75%-i. m — hesabın videolarının əsas mövzusu, isti — 6 gündə isti video sayı.",
   "tarix": "2026-12-01",
   "hesablar": [
+    {"a":"anewz_az","n":"AnewZ","m":"xeber","isti":0},
+    {"a":"Anewz_tv","n":"AnewZ TV","m":"xeber","isti":0},
     { "a": "NBA", "n": "NBA", "m": "idman", "isti": 127 },
     { "a": "WWE", "n": "WWE", "m": "idman", "isti": 78 },
     { "a": "bpthaber", "n": "BPT", "m": "xeber", "isti": 77 },

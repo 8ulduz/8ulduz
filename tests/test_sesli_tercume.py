@@ -42,3 +42,37 @@ class SesliTercume(unittest.TestCase):
         self.assertAlmostEqual(y[S.SR, 0], .13*.18, places=5)
         self.assertGreater(np.std(y[S.SR:2*S.SR, 0]), .1)
         self.assertLess(np.abs(y).max(), 1)
+
+    def test_musahibe(self):
+        x = np.concatenate((dalga(128, 5), dalga(191, 3)))
+        groups = S.frazalar(np.column_stack((x, x)), [
+            dict(b=0, s=5, m="Dedim ki,"),
+            dict(b=5, s=8, m="biz tələsmirik.")])
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["voice"], S.ASAGI)
+        p = S.plan(groups, [dalga(148, 6)], 8)
+        self.assertGreater(p[0][0], S.SR)
+        self.assertLess(p[0][0]+len(p[0][1]), 8*S.SR)
+
+    def test_nefes(self):
+        x = np.full((4*S.SR, 2), .25, dtype="f")
+        y = S.qarisdir(x, [(0, dalga(135)), (int(S.SR*1.4), dalga(135))])
+        self.assertAlmostEqual(y[int(S.SR*1.2), 0], .024, places=5)
+        self.assertAlmostEqual(y[-1, 0], .25, places=5)
+
+    def test_sual_cavab(self):
+        x = dalga(125, 12)
+        g = S.frazalar(np.column_stack((x, x)), [
+            dict(b=0, s=4, m="Hansı addımı atdınız?"),
+            dict(b=4.4, s=8, m="Görüş keçirdik."),
+            dict(b=8.3, s=12, m="Razılığa gəldik.")])
+        self.assertEqual([q["cavab"] for q in g], [False, True, True])
+        self.assertEqual([q["kecid"] for q in g], [False, True, False])
+        self.assertTrue(all(q["voice"] == S.ASAGI for q in g))
+
+    def test_pik(self):
+        x = dalga(144)
+        x[222] = 1
+        y = S.qarisdir(np.full((S.SR,2), .7, dtype="f"), [(0,x)])
+        self.assertLess(np.abs(y).max(),1)
+        self.assertGreater(np.std(y), .1)

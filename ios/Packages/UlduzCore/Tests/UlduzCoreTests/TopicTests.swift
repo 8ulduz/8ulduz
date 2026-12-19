@@ -11,14 +11,16 @@ final class TopicTests: XCTestCase {
 
     func testListsMatchTheSite() throws {
         let app = try String(contentsOf: RepoFiles.root.appendingPathComponent("assets/app.js"), encoding: .utf8)
+        let tabs = app.components(separatedBy: "const REGION_TABS = [").last?.components(separatedBy: "];").first ?? ""
         func check(_ topic: Topic) {
-            XCTAssertTrue(app.contains("name: \"\(topic.name)\""), "\(topic.name) saytda yoxdur")
+            let name = "name: \"\(topic.name)\""
+            let place = "place(\"\(topic.name)\")"
+            XCTAssertTrue(app.contains(name) || tabs.contains(place), "\(topic.name) saytda yoxdur")
             topic.groups.flatMap(\.items).forEach(check)
         }
         XCTAssertFalse(Topics.sportTabs.isEmpty)
         XCTAssertFalse(Topics.regionTabs.isEmpty)
         (Topics.sportTabs + Topics.regionTabs).forEach(check)
-        let tabs = app.components(separatedBy: "const REGION_TABS = [").last?.components(separatedBy: "];").first ?? ""
         XCTAssertEqual(tabs.components(separatedBy: "\n  { name: ").count - 1, Topics.regionTabs.count, "bölgə sayı saytla eyni deyil")
     }
 

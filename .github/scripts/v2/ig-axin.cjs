@@ -72,7 +72,8 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
     const qeyd=(ad,t,x,isare=false)=>{
       if (!(t<=now && Q.montajQal(now-t)>0) || havaYoxla(x) || Q.proqnoz(x)) return;
       const az=Q.azHadise(x);
-      if (az===false || (!isare && az!==true)) return;
+      // Beynəlxalq reportaj hesabın oxunuşunu tezləşdirir. Dərc qaydası ayrıca qalır.
+      if ((az===false && !Q.beynelxalqVideo(ad)) || (!isare && az!==true)) return;
       const set=isare ? video : yeni;
       // Dəqiqə ilə göstərilən tarix oxunuşdan 59 saniyə geridə qala bilər.
       const son=t+(x.nov==="rss" && t%60000===0 ? 59999 : 0);

@@ -20,10 +20,12 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   const tam=env.VIDEO_MENBE_30==="1";
   const fasilə=new Map(), tarix=new Map();
   const kes={tv:new Map(),yt:new Map(),fb:new Map()};
+  const anewz=tam && env.VIDEO_YERLI_AXIN==="1" && tv===TV ?
+    require("./anewz.cjs").izle({f,indi,log,oyat}) : null;
   const saytlar=tv.kanallar(), kanallar=yt.kanallar(), sehifeler=fb.kanallar();
   // Sosial elanın ünvanı və ya mətni fayl icazəsi vermir. Yalnız öz
   // siyahımızda təsdiqlənən redaksiyanın videosu növbəyə təsir edə bilər.
-  const elan=x=>x?.sahib===false && x.lang==="az" && x.title &&
+  const elan=x=>x?.sahib===false && (x.lang==="az" || (x.lang==="en" && x.source==="AnewZ TV")) && x.title &&
     (x.nov==="yt"?kanallar:x.nov==="fb"?sehifeler:[]).some(m=>
       m.aktiv!==false && m.ad===x.source && m.kanal===x.kanal && m.sayt===x.sayt);
   const sonra=new Map();
@@ -49,10 +51,12 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
     const lent=[...a,...rss];
     for (const x of lent) if (x?.source && x.lang==="az" && x.category!=="dunya" &&
         teze(x,now) && !Q.proqnoz(x) && Q.azHadise(x)===true) tezeMenbe.set(x.source,Date.parse(x.publishedAt));
+    const elanlar=anewz?.oxu(now) || [];
+    const sosial=[...y,...b].filter(x=>!x.url && elan(x));
     return {meqaleler:[...a,...yt.meqaleler(y,lent),...fb.meqaleler(b,lent)],
       ...(tam ? {
-        siqnallar:[...y,...b].filter(x=>!x.url && elan(x)).map(({source,title,publishedAt})=>({source,title,publishedAt})),
-        tarix:[...tarix.values()].filter(x=>x.sosial || now-Date.parse(x.publishedAt)>Q.TEZE_MAX_SAN*1000)
+        siqnallar:[...sosial,...elanlar].map(({source,title,publishedAt})=>({source,title,publishedAt})),
+        tarix:[...elanlar.map(({title,publishedAt})=>({title,publishedAt,sosial:true})),...tarix.values()].filter(x=>x.sosial || now-Date.parse(x.publishedAt)>Q.TEZE_MAX_SAN*1000)
           .map(({title,publishedAt})=>({title,publishedAt}))
       } : {}),
       fayllar:b.filter(fb.tesdiqli).map(x=>({...x}))};
@@ -168,7 +172,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         });
       }
       let j=0;
-      if(tam) await Promise.all([digerLentler(),...isler.map(is=>is())]);
+      if(tam) await Promise.all([digerLentler(),anewz?.yenile(ac.signal),...isler.map(is=>is())]);
       else await Promise.all(Array.from({length:Math.min(10,isler.length)},async()=>{
         while(j<isler.length && !ac.signal.aborted) await isler[j++]();
       }));

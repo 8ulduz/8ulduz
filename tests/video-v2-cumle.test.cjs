@@ -191,3 +191,12 @@ test("Mənbənin qiymətləndirməsi rəqəmlərin sırası, təkrarı və sıf�
     assert.equal(Y.menbeEsasdir(Y.menbeFormasi(s),"bos"),false,s);
   }
 });
+
+test("məlumat keçidi xəbər başlığı olmur, sonrakı əsas sətir qalır",()=>{
+  for (const s of ["Ətraflı :", "Daha ətraflı məlumat üçün", "Davamı linkdə","Read more","Подробнее"]) {
+    assert.equal(Y.menaliBasliq(s),false);
+    assert.equal(Y.menbeFormasi(s+" https://example.org/a").ilkSetir,"");
+    assert.equal(Y.menbeFormasi(s+"\n"+duzelis).ilkSetir,duzelis);
+  }
+  assert.equal(Y.menbeFormasi("Ətraflı hesabat parlamentə təqdim edildi").ilkSetir,"Ətraflı hesabat parlamentə təqdim edildi");
+});

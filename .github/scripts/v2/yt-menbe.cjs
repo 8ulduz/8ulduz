@@ -6,7 +6,7 @@ const VK = require("../video-kanal.cjs");
 const VM = require("../video-menbe.cjs");
 const HOST = "https://www.youtube.com";
 const ID = /^UC[\w-]{22}$/;
-const yol = /^(?:@|c\/|user\/)?[\w.-]{3,64}$/;
+const yol = /^(?:@|c\/|user\/)?[\p{L}\p{N}_.-]{3,64}$/u;
 const kes = new WeakMap();
 const yuklemeler = new WeakMap();
 // Hər oxuyucu və təsdiqli kanal üçün yalnız lent, yükləmələr və TV
@@ -145,13 +145,15 @@ function meqale(ad, url) {
   return "";
 }
 function elan(row, videoId, title, desc, date, now) {
+  const beynelxalq=Q.beynelxalqVideo(row.ad);
+  const lang=row.ad==="AnewZ TV"?"en":"az";
   title = title.replace(/\s+/g," ").trim();
   if (!/^[\w-]{11}$/.test(videoId) || !Q.tezePenceresinde(now-date) ||
-      !Q.azBasliq(title) || VK.muxalifetMetn(title+" "+desc)) return;
+      (lang==="az" ? !Q.azBasliq(title) : !/[a-z]{3,}/i.test(title)) || VK.muxalifetMetn(title+" "+desc)) return;
   const link = HOST+"/watch?v="+videoId;
-  const x = {id:"yt-"+videoId,videoId,nov:"yt",m:"xeber",sahib:false,source:row.ad,lang:"az",
+  const x = {id:"yt-"+videoId,videoId,nov:"yt",m:"xeber",sahib:false,source:row.ad,lang,
     title,text:title,summary:title,publishedAt:new Date(date).toISOString(),link,sourceUrl:link,kanal:row.kanal,sayt:row.sayt};
-  if (Q.proqnoz(x) || Q.azHadise(x)===false || VM.yayim(x)) return;
+  if (Q.proqnoz(x) || (!beynelxalq && Q.azHadise(x)===false) || VM.yayim(x)) return;
   // Standart sosial keçidlər, kanal reklamı və bir neçə xəbər keçidi
   // olan təsvir videonun hansı məqaləyə aid olduğunu sübut etmir.
   const links = new Set((desc.match(/https:\/\/[^\s<>"'…]+/g)||[]).map(l=>meqale(row.ad,l.replace(/[.,;)]+$/,""))).filter(Boolean));
