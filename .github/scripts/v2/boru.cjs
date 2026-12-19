@@ -476,7 +476,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
   const hazirTercume = !!(xarici && setirler && danisiq.hisseler===setirler);
   setir(log, "ses", info.audio && idman ? "idman, orijinal səs" : info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
-  const menbe = Q.linksiz(sec.text || sec.title || "").slice(0,1500);
+  const menbe = (Q.linksiz(sec.text) || Q.linksiz(sec.title)).slice(0,1500);
   const nitq = (A.hisseler(danisiq).map(h => h.m).join(" ") || danisiq?.metn || "").slice(0,2500);
   const forma = Y.menbeFormasi(menbe);
   let yox = null;
@@ -492,8 +492,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   if (!secilmis && !sec.kino && hokm.menbeHal==="zidd")
     return { ok:false, sebeb:"mənbə başlığı başqa hadisəyə aiddir" };
-  const menbeEsas = !secilmis && !sec.kino && hokm.menbeHal!=="bos" &&
-    forma.ilkSetir.length>=4 && /\p{L}/u.test(forma.ilkSetir);
+  const menbeEsas = !secilmis && !sec.kino && Y.menbeEsasdir(forma,hokm.menbeHal);
   const vaxtlar = xarici && !hazirTercume && !secilmis && hisseler.length<=12 ? A.metn({hisseler}) : "";
   const birge = !!vaxtlar && vaxtlar.length<=1500;
   const melumat = { basliq:hokm.basliq, menbe, ...forma, menbeEsas, nitq, tercume:birge, vaxtlar:birge ? vaxtlar : "" };
@@ -516,7 +515,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   } catch (e) {
     return {ok:false,sebeb:Y.kadrXetasi(e),qati:e?.code === "KADR_REDD"};
   }
-  let title = ozBasliq || (sec.kino ? sec.film : secilmis || (Y.menaliBasliq(eser) && eser) || Y.basliqSec(hokm.basliq,yox,menbe,nitq));
+  // Mənbə başlığı olan yerdə kadrın ehtimalı və filmin təxmin edilən adı onu əvəz etməsin.
+  const ilkin = menbeEsas && hokm.menbeHal ? "" : hokm.basliq;
+  let title = ozBasliq || (sec.kino ? sec.film : secilmis || (!menbeEsas && Y.menaliBasliq(eser) && eser) || Y.basliqSec(ilkin,yox,menbe,nitq));
   let cues = hazirTercume ? setirler : birge ? yox?.altyazi || [] : [];
   const uyusmur = () => !sec.sahib && !sec.kino && sec._az && Q.azHadise({title}) === false;
   const basliqLazim = !sec.kino && !secilmis && (!Y.menaliBasliq(title) || uyusmur());

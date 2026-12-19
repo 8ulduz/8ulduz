@@ -173,3 +173,21 @@ test("İtkinin inkarı təsdiqə çevrilmir, say itmir və ikinci adam sayı art
   const j=await Y.sorgu(metnle(src),[],{gemini:()=>JSON.stringify({dil:"digər",duzelis:"Qatar sərnişinləri daşıdı"})});
   assert.equal(Y.basliqSec("",Y.basliqOxu(j),src),"");
 });
+
+test("Mənbənin qiymətləndirməsi rəqəmlərin sırası, təkrarı və sıfırla birlikdə qalır",async()=>{
+  const src="10 attempts, 10 saves, 0 goals. #sport 💪";
+  const ad="10 cəhd, 10 qurtarış, 0 qol";
+  const forma=Y.menbeFormasi(src);
+  assert.equal(forma.ilkSetir,"10 attempts, 10 saves, 0 goals.");
+  assert.ok(Y.menbeEsasdir(forma,"bos"));
+  for (const v of ["10 cəhd, 0 qol","10 cəhd, 10 qurtarış","0 cəhd, 10 qurtarış, 10 qol","Oyun zamanı qapıçı topu tutdu"]) {
+    assert.equal(Y.basliqSec(v,{uygun:true},src),"");
+    const j=await Y.sorgu(metnle(src),[],{gemini:()=>JSON.stringify({dil:"digər",duzelis:v})});
+    assert.equal(Y.basliqSec(v,Y.basliqOxu(j),src),"");
+  }
+  assert.equal(Y.basliqSec(ad,{uygun:true},src),ad);
+  assert.ok(Y.menbeEsasdir(Y.menbeFormasi("All skill, no luck."),"bos"));
+  for (const s of ["Follow us","Son dəqiqə","Bizi izləyin","@source","💪","#sport"]) {
+    assert.equal(Y.menbeEsasdir(Y.menbeFormasi(s),"bos"),false,s);
+  }
+});
