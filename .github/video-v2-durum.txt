@@ -1,4 +1,3 @@
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
@@ -34,7 +33,8 @@ v2 skip: 2134335450966098400 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58710 — mövzu seçimi bağlıdır
 v2 skip: 2134332939269796301 — mövzu seçimi bağlıdır
 v2 skip: 2134332904620912869 — mövzu seçimi bağlıdır
-v2 skip: 2134328578896462276 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 20 digər 1 təsdiq 24 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 18 digər 1 təsdiq 24 şəxsi 10, youtube son 60 dəq 1/5 gün AZ 23 digər 1 təsdiq 24 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 4
 v2 az: 1 namizəd (keçdi 1): ig-18122124926012438 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2240 ms — gələn 137, blok 30, köhnə 1, təkrar 15, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 19, emalda 0
