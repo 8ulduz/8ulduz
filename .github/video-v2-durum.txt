@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1952 ms — gələn 106, blok 19, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: əlavə lent 63/66, fasilə 4, müddət 12187 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 12211 ms, yeni video var
@@ -38,3 +37,4 @@ v2 skip: tg-vesti_az/102199 — təhlükəsizlik rəddi yapışıqdır (qan: Kiy
 v2 skip: tg-redaktoraaz/17791 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsi nəticəsində avtomobil ortadan iki yerə bölünüb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 15:20:36 gün AZ 10 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 15:21:51 gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
