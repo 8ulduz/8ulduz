@@ -81,14 +81,33 @@ function sahibYenidir(x, env) {
 // Keşdən bərpa olunan hesab siyahısı son təsdiqli cəhddən sonra genişləndirilə bilməz.
 function sahibImza(g, env) {
   return createHmac("sha256",env.TELEGRAM_BOT_TOKEN).update(JSON.stringify([
-    "sahib-v2",g.id,g.iz,g.rezT,g.t,g.until,g.cehd,g.hedefler,g.tekrar
+    "sahib-v2",g.id,g.iz,g.rezT,g.t,g.until,g.cehd,g.hedefler,g.tekrar,...(g.qutuLimit ? ["qutu-limit"] : [])
   ])).digest("hex");
 }
 function qaralamaImza(g, env) {
   return createHmac("sha256",env.TELEGRAM_BOT_TOKEN).update(JSON.stringify([
-    "tesdiq-tiktok-v2",g.id,g.iz,g.rezT,g.t,g.until,g.q.imza
+    "tesdiq-tiktok-v2",g.id,g.iz,g.rezT,g.t,g.until,g.q.imza,...(g.qutuLimit ? ["qutu-limit"] : [])
   ])).digest("hex");
 }
+// Yalnız TikTok-un pending_share cavabı, hazırda qüvvədə olan imzalı
+// paket və sahibin öz əmri və ya Təsdiq. Telefonun görünən sayını təxmin etmirik.
+function qutuMuddeti(state,g,env,now,ilkSon) {
+  const d=state.tiktok;
+  if (!d?.qutuFasilesi || !(d.fasilə>now) || !(d.t<=now && now-d.t<=300000) ||
+      (!yalnizQutu(g) && !(now<ilkSon)) || g.qutuLimit || !g.yalnizTikTok || g.avto || !env.TELEGRAM_BOT_TOKEN ||
+      !Number.isSafeInteger(g.rezT) || !(g.until>now && now<tikVaxt(g)+Q.QARALAMA_MS)) return false;
+  if (g.sahib) {
+    if (g.q || !g.tekrar?.includes("tiktok") || g.icaze!==sahibImza(g,env)) return false;
+  } else if (g.q?.qerar!=="tesdiq" || !yoxla(g,g.q,env,now) || g.icaze!==qaralamaImza(g,env)) return false;
+  const p=state.posted.findLast(p=>p.id===g.id);
+  if (!p || p.t!==g.rezT || p.nets.includes("tiktok") || (g.sahib && p.pay!=="sahib")) return false;
+  g.qutuLimit=true;
+  // Bir neçə hesab gözləyirsə ictimai icazənin sonuna toxunma.
+  if (yalnizQutu(g)) g.until=Math.min(g.until+Q.QUTU_LIMIT_MS-Q.QARALAMA_MS,tikVaxt(g)+Q.QUTU_LIMIT_MS);
+  g.icaze=g.sahib ? sahibImza(g,env) : qaralamaImza(g,env);
+  return true;
+}
+const tikHedd = g => tikVaxt(g)+(g.qutuLimit && !g.avto ? Q.QUTU_LIMIT_MS : Q.QARALAMA_MS);
 // Vaxtı çatmayan hesab uğursuz cəhd deyil. Yalnız həmin hesab üçün
 // cəhdlərarası fasiləni növbənin açıldığı vaxta qədər qısalt.
 function metaVaxti(state, saxla, now, sonra, env) {
@@ -117,6 +136,7 @@ function sahibPaket(state, env, dir, file, x, now, nets, ayrilmis) {
     Object.assign(paketim, g, { tekrar:r.tekrar, sonra:metaVaxti(state,saxla,now,now+60000,env) });
     if (yalnizQutu(paketim)) paketim.until = son;
     paketim.icaze = sahibImza(paketim,env);
+    qutuMuddeti(state,paketim,env,now,son);
     r.gozleyir = true;
   } catch { /* natamam göndəriş sahibə bildiriləcək */ }
   return r;
@@ -171,8 +191,10 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       sil();
       continue;
     }
+    if (qutuMuddeti(state,g,env,now))
+      log("v2 post: tiktok — hesab limitinə görə imzalı montaj ilk tapşırıqdan "+Q.QUTU_LIMIT_MS/60000+" dəqiqəyədək növbədədir");
     // Köhnə 25 saatlıq imzalı keş də yeni həddə tabedir.
-    if (yalnizQutu(g) && now >= Math.min(g.until,tikVaxt(g)+Q.QARALAMA_MS)) {
+    if (yalnizQutu(g) && now >= Math.min(g.until,tikHedd(g))) {
       log("v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi");
       await yekun();
       continue;
@@ -220,7 +242,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
     // Qutuda yer açılıbsa, başqa hesabların fasiləsini pozmadan yalnız
     // imzalı siyahıdakı TikTok göndərişini vaxtından əvvəl yoxla.
     const tikErken = g.sahib && g.tikOyat && now < g.sonra && g.tekrar.includes("tiktok") &&
-      !sahibGozleyir && now < tikVaxt(g)+Q.QARALAMA_MS && R.sahibVaxti(state,"tiktok",now,env)<=now;
+      !sahibGozleyir && now < tikHedd(g) && R.sahibVaxti(state,"tiktok",now,env)<=now;
     if (netice || fasilə || (now < g.sonra && !tikErken) || (sahibGozleyir && !g.sahib)) continue;
     // Hazır şəxsi videonu hər dəqiqə diskdən açıb yenidən yoxlama.
     // Yeri açılan hesab ilk dövrədə imzalı növbədən eyni montajı alır.
@@ -258,7 +280,10 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
           VE.blokSebebi(Q.menbe(x),{env,state:{emn}}))) ||
         VTK.silinibTekrar(x, silinib, now) ||
         VE.blokSebebi(x, { env, state: { emn } }) || (!icaze && !VE.istisnaVar(x, env) && siyaset(x))) { await yekun(); continue; }
-      const tikSon = g.sahib ? Q.qaralamaSon(x,tikVaxt(g)) : tikVaxt(g) + Q.QARALAMA_MS;
+      // Qarışıq növbənin altı saatlıq sonu TikTok üçün əsas ola bilməz.
+      // İlk əmrin vaxtı yalnız yoxlanmış şifrəli paketdədir.
+      if (g.sahib && !yalnizQutu(g)) qutuMuddeti(state,g,env,now,Q.qaralamaSon(x,tikVaxt(g)));
+      const tikSon = g.sahib ? Q.qaralamaSon(x,tikVaxt(g),g.qutuLimit) : tikHedd(g);
       if (tikErken && now >= tikSon) { delete g.tikOyat; continue; }
       if (yalnizQutu(g) && now >= tikSon) { await yekun(x); continue; }
       if (g.yalnizTikTok && !g.sahib && g.q) {
@@ -291,7 +316,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         Son.qeyd(x,file);
         if (x.temizIz !== g.iz) { await yekun(); continue; }
       }
-      const deps = { env, fetch: f, log, state, tikSon, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
+      const deps = { env, fetch: f, log, state, tikSon, qutuLimit:g.qutuLimit, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
       if (qabaqcadan) {
         const is=P.igHazirla(file,x,deps).catch(()=>null);
         igOn.set(g,is);
