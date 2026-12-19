@@ -1,7 +1,3 @@
-v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra ok/284/8/8/0,ok/72/8/2/2,ok/12/8/4/0,ok/224/8/2/2,ok/163/8/3/1,ok/133/8/7/1,ok/42/8/4/2,ok/614/8/4/4,ok/584/8/4/0,ok/554/8/5/5,ok/494/8/0/0,ok/464/8/2/2,ok/434/8/4/1,ok/404/8/8/8,ok/344/8/6/3,ok/314/8/8/7 X sıra 404/0,404/0,500/6,404/0,500/0,500/7,500/1,500/0,500/0,500/0,500/12,500/2,500/0
-v2 fetch: tg 71/71 kanal, video 56, ig 1/16 hesab, video 13, keş 15, ig ünvansız 5, x 53 (isti 13), 4 dəq 2, rss 482, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 117 namizəd (sahib 19, x 53, tg 56, ig 13, rss 482)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -18,6 +14,8 @@ v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58709 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32247 — mövzu seçimi bağlıdır
+v2 skip: 2134311544276000882 — mövzu seçimi bağlıdır
+v2 skip: 2134310736637673579 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116068 — təhlükəsizlik rəddi yapışıqdır (qan: Qadağan olunmuş partiyanın təşkil etdiyi aksiya zamanı yolların bağlanması və polislərin onları dağıtmağa cəhdi.)
 v2 skip: ig-18111163148528412 — mövzu seçimi bağlıdır
 v2 skip: 2134300454796562552 — mövzu seçimi bağlıdır
@@ -31,10 +29,12 @@ v2 skip: 2134291130439070081 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58707 — mövzu seçimi bağlıdır
 v2 skip: tg-crossmediaaz/25819 — mövzu seçimi bağlıdır
 v2 skip: 2134285119775277198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2134284641435853311 — mövzu seçimi bağlıdır
 v2 skip: 2134283686019252567 — mövzu seçimi bağlıdır
 v2 skip: 2134282777411424585 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 330 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134277800689279199 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 14 digər 1 təsdiq 18 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 18 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 18 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2134299170877952127 95dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 331 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 14 digər 1 təsdiq 18 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 18 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 18 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2134299170877952127 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 910 ms — gələn 124, blok 19, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
