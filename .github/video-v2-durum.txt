@@ -1,6 +1,3 @@
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134374458064540072 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218594 — mövzu seçimi bağlıdır
 v2 skip: 2134366987883294971 — mövzu seçimi bağlıdır
 v2 skip: 2134366908371890605 — mövzu seçimi bağlıdır
@@ -28,7 +25,7 @@ v2 skip: 2134340228571648186 — mövzu seçimi bağlıdır
 v2 skip: ig-18133612168890350 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisənin səbəbi rəsmi olaraq açıqlanmayıb.)
 v2 skip: 2134338767133823087 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134337967863067116 — mövzu seçimi bağlıdır
-v2 skip: 2134337433777193169 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134337433777193169 — köhnə xəbər: ilk dərc 195 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134337218596729116 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134336710393913422 — mövzu seçimi bağlıdır
 v2 skip: 2134335450966098400 — mövzu seçimi bağlıdır
@@ -38,3 +35,6 @@ v2 skip: 2134332904620912869 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 24 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 18 digər 1 təsdiq 24 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 23 digər 1 təsdiq 24 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1300 ms — gələn 146, blok 34, köhnə 1, təkrar 15, sahib 0, təcili 0, az 0, dünya 76, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 12714 ms, yeni video yoxdur
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 19, emalda 0
