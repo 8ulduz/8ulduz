@@ -1,11 +1,14 @@
+v2 skip: 2134169507195224552 — mövzu seçimi bağlıdır
+v2 skip: 2134168362460524990 — mövzu seçimi bağlıdır
+v2 skip: 2134166764158423457 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:54:10 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:57:07 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 10 digər 1 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (keçdi 1): ig-18612806653070878 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 660 ms — gələn 67, blok 17, köhnə 0, təkrar 10, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 662 ms — gələn 67, blok 17, köhnə 0, təkrar 10, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/371/8/8/0,ok/643/8/3/2,ok/491/8/2/0,ok/401/8/5/4,ok/341/8/5/1,ok/703/8/7/1,ok/191/8/4/2,ok/521/8/3/3,ok/551/8/5/1,ok/281/8/5/5,ok/311/8/1/1,ok/461/8/2/1,ok/581/8/4/0,ok/221/8/8/8,ok/673/8/7/4,ok/161/8/8/7 X sıra 500/6,500/10,500/3,500/0,500/1,500/1,500/3,500/0,500/1,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 38, ig 0/16 hesab, video 16, keş 16 (limit), ig ünvansız 9, x 22 (isti 13), 4 dəq 1, rss 636, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 67 namizəd (sahib 15, x 22, tg 38, ig 16, rss 636)
+v2 fetch: IG sıra ok/390/8/8/0,ok/662/8/3/2,ok/510/8/2/0,ok/420/8/5/4,ok/360/8/5/1,ok/722/8/7/1,ok/210/8/4/2,ok/540/8/3/3,ok/570/8/5/1,ok/300/8/5/5,ok/330/8/1/1,ok/480/8/2/1,ok/600/8/4/0,ok/240/8/8/8,ok/692/8/7/4,ok/180/8/8/7 X sıra 500/6,500/10,500/3,500/0,500/1,500/1,500/3,500/0,500/1,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 39, ig 0/16 hesab, video 16, keş 16 (limit), ig ünvansız 9, x 22 (isti 13), 4 dəq 2, rss 635, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 68 namizəd (sahib 15, x 22, tg 39, ig 16, rss 635)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2134168362460524990 — mövzu seçimi bağlıdır
 v2 skip: 2134166764158423457 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:54:10 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:57:07 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 10 digər 1 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (keçdi 1): ig-18612806653070878 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 679 ms — gələn 67, blok 17, köhnə 0, təkrar 10, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 14, emalda 0
