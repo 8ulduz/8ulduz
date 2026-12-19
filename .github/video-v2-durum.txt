@@ -1,3 +1,4 @@
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -35,6 +36,5 @@ v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 341 dəq əvvəl (h
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 14 digər 1 təsdiq 19 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 19 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 19 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2134299170877952127 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1020 ms — gələn 122, blok 19, köhnə 2, təkrar 15, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 hava: hazırdır, proqnoz 2026-12-20
-v2 tesdiq: 2134310805734920651 — İstanbulda avtosalondan xərac istəyən şəxslər dörd avtomobili yandırıb. — mesaj 3299
+v2 secim: 809 ms — gələn 127, blok 19, köhnə 2, təkrar 15, sahib 0, təcili 0, az 0, dünya 74, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
