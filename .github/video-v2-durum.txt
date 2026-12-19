@@ -1,18 +1,15 @@
+v2 skip: 2134159336234418260 — mövzu seçimi bağlıdır
+v2 skip: 2134157560022495628 — mövzu seçimi bağlıdır
+v2 skip: 2134155515693330823 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar nəticəsində çadır düşərgəsini su basıb.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 488 ms — gələn 59, blok 15, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10144 ms, yeni video yoxdur
-v2 fetch: əlavə lent 64/67, fasilə 3, müddət 11311 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 40/42, artım 0, sıra 2,3,4,5,6,7,8,9,11,13,14,15,17,18,20,22,26,28,30,31,32,33,34,36,37,38,39,40,41,43,44,46,47,49,50,51,53,55,56,57
-v2 fetch: yerli sayt 18/18, YouTube 12/57 (57), YT API ok #37, Facebook icaze (25), icazə 0, limit 0, xəta 45, təzə sayt/yt/fb 4/1/0, lent_503 41, kanal_404 3, lent_404 1, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 11436 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,ok,l503,l503,l503,ok,l503,l503,ok,l503,ok,l503,ok,ok,ok,l503,k404,l503,ok,l503,l503,l503,l503,l503,l404,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,k404,l503,l503,l503,ok,l503,k404,l503,l503,l503
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 993 ms — gələn 58, blok 15, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 12, emalda 0
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/288/8/8/0,ok/17/8/2/1,ok/107/8/2/1,ok/588/8/6/5,ok/498/8/5/1,ok/738/8/7/1,ok/197/8/4/2,ok/47/8/3/3,ok/378/8/4/1,ok/648/8/6/6,ok/137/8/1/1,ok/528/8/3/2,ok/318/8/4/1,ok/167/8/8/8,ok/558/8/6/4,ok/227/8/8/7 X sıra 200/7,500/10,500/4,500/0,200/0,500/0,200/3,200/0,500/0,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 25, ig 1/16 hesab, video 12, keş 15, ig ünvansız 7, x 25 (isti 13), 4 dəq 0, rss 550, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 59 namizəd (sahib 15, x 25, tg 25, ig 12, rss 550)
+v2 fetch: IG sıra ok/357/8/8/0,ok/87/8/2/1,ok/177/8/2/1,ok/657/8/6/5,ok/567/8/5/1,ok/57/8/7/1,ok/267/8/4/2,ok/117/8/3/3,ok/447/8/4/1,ok/27/8/6/6,ok/207/8/1/1,ok/597/8/3/2,ok/387/8/4/1,ok/237/8/8/8,ok/627/8/6/4,ok/297/8/8/7 X sıra 200/7,500/10,500/4,500/0,200/0,500/0,200/3,200/0,500/0,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 24, ig 1/16 hesab, video 12, keş 15, ig ünvansız 7, x 26 (isti 13), 4 dəq 0, rss 561, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 59 namizəd (sahib 15, x 26, tg 24, ig 12, rss 561)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -20,6 +17,7 @@ v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-mediaaznews/218512 — təhlükəsizlik rəddi yapışıqdır (qan: Luici Mandjone Braiyan Tompsonun qətli işi üzrə məhkum edildi.)
+v2 skip: 2134185286460662011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134178718343975213 — mövzu seçimi bağlıdır
 v2 skip: tg-modern_azz/96765 — eyni video
 v2 skip: tg-oxuaze/203914 — təhlükəsizlik rəddi yapışıqdır (qan: Şirkət rəhbərinin qətlə yetirilməsi.)
@@ -38,3 +36,5 @@ v2 skip: 2134155515693330823 — təhlükəsizlik rəddi yapışıqdır (qan: Ş
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 461 ms — gələn 59, blok 16, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-flash1news/116044 — Rumıniyanın ərazi sularında üç ticarət gəmisi Rusiya pilotsuz uçuş aparatlarının zərbələrinə məruz qalıb, bir kapitan itkin düşüb, bir dənizçi yaralanıb. — mesaj 3241
