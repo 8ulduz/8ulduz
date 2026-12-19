@@ -1,4 +1,3 @@
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-oxuaze/203965 — Gəncədə sərnişin avtobusu minik avtomobili ilə toqquşdü - Hadisə anının görüntüsü — facebook, instagram
 v2 merhele: tg-oxuaze/203965 — aşkar 73 s (ilk oxunuş 71 s, növbə 2 s), endirmə 1 s, tərcümə 6 s, montaj 37 s, yükləmə 66 s, cəmi 189 s
 v2 gecikme: tg-oxuaze/203965 — Gəncədə sərnişin avtobusu minik avtomobili ilə toqquşdü - Hadisə anının görüntüsü — aşkar 73 s (ilk oxunuş 71 s, növbə 2 s), endirmə 1 s, tərcümə 6 s, montaj 37 s, yükləmə 66 s, cəmi 189 s, təzə facebook=https://www.facebook.com/reel/1641976817142114 instagram=https://www.instagram.com/reel/DhI6BQsxCtd/
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
