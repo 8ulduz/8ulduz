@@ -899,7 +899,7 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
   const state = H.bos();
   const bildir = [];
   const tesdiq = [];
-  const links = [{ net: "facebook", id: "1", link: "https://www.facebook.com/reel/1" }, { net: "youtube", id: "abc", link: "https://youtu.be/abc" }];
+  const links = [{ net: "facebook", id: "1", link: "https://www.facebook.com/reel/1" }, { net: "youtube", id: "abc123_X-89", link: "https://youtu.be/abc123_X-89" }];
   const h = await boru({
     state, dir: out, root: out, now: NOW, env: { VIDEO_V2_CANLI: "1", VIDEO_YAZI: "1" }, log() {},
     topla: async () => ({ namized: [t.namized[0]], rss: [], say: { sahib: 1, x: 0, tg: 0, ig: 0, rss: 0 } }),
@@ -920,6 +920,7 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
   assert.match(bildir[0], /Paylaşıldı: G20 liderləri ticarət qaydaları barədə razılığa gəldi/);
   assert.match(bildir[0], /https:\/\/www\.facebook\.com\/reel\/1/);
   assert.match(bildir[0], /https:\/\/youtu\.be\/abc/);
+  assert.ok(bildir[0].includes("https://studio.youtube.com/video/abc123_X-89/edit"));
   const iki = await boru({
     state, dir: out, now: NOW + 2 * 86400e3, env: { VIDEO_V2_CANLI: "1" }, log() {},
     topla: async () => ({ namized: [t.namized[0]], rss: [], say: { sahib: 1, x: 0, tg: 0, ig: 0, rss: 0 } }),

@@ -45,10 +45,16 @@ function yenile(hal, state, env, now, oyat) {
   if (hal) {
     const bosaldi = ((hal.tiktok?.dolu || hal.tiktok?.qutuFasilesi) && !d.sonra) ||
       (hal.tiktok?.emal && !d.emal && !d.fasilə && !d.saatSon);
-    if (bosaldi) {
+    // Beş köhnə qəbz qalanda da fasilə bitən kimi sahibin imzalı
+    // tapşırığına hesab üzrə növbəti real cəhdi yoxlamaq imkanı ver.
+    const sahibAcildi = hal.tiktok?.qutuFasilesi && !env.TIKTOK_MAX_DAY &&
+      !d.fasilə && !d.saatSon && !d.statusXeta && !d.emal;
+    let oyandi = false;
+    if (bosaldi || sahibAcildi) {
       // Təkcə qaralama gözləyirsə, digər hesabın təkrar vaxtına toxunmadan oyat.
       for (const g of hal.gozle || []) {
-        if (!gozleyir(g,now)) continue;
+        if (!gozleyir(g,now) || (!bosaldi && !g.sahib)) continue;
+        oyandi = true;
         if (!g.sahib || g.tekrar.length===1) g.sonra = Math.min(g.sonra || now,now);
         else g.tikOyat = true;
       }
@@ -57,7 +63,7 @@ function yenile(hal, state, env, now, oyat) {
     // publish_id həmişə şifrəli vəziyyətdə qalır.
     hal.tiktok = {t:now, ...d};
     (hal.fasileSon ||= {}).tiktok = d.sonra;
-    if (bosaldi && hal.gozle?.some(g=>gozleyir(g,now))) oyat?.();
+    if (oyandi) oyat?.();
   }
   return d;
 }
@@ -88,7 +94,8 @@ function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
   sorgu.set(hal,Infinity);
   return C.izle(C.hesab("tiktok",{},async () => {
     const {state,save} = await anbar(env,f);
-    const res = await TT.run({ videos:[], state, save, now, env:ayar(env), fetch:f, log:()=>{}, v2Icaze:()=>false });
+    const v2SahibGozleyir = hal.gozle?.some(g=>g.sahib && gozleyir(g,now));
+    const res = await TT.run({ videos:[], state, save, now, env:ayar(env), fetch:f, log:()=>{}, v2Icaze:()=>false, v2SahibGozleyir });
     if (!state.auth || res.failed.some(([k])=>k==="token")) throw Error();
     await save();
     const d = yenile(hal,state,env,now,oyat);

@@ -281,18 +281,33 @@ const live = (state, sec) => Object.entries(state.posted || {}).filter(([k, v]) 
 // pending_share dəqiq açılış vaxtı verməyə bilər. Təkcə bu konkret
 // cavaba görə qoyulmuş yerli fasiləni artır. Hesabın başqa həddi qalır.
 const QUTU_ARA = 600;
-function qutuGozle(state, sec, retryAfter) {
+const qutuAra = step => Math.min(3600,QUTU_ARA * 2**(step-1));
+// Taymeri son rəddən say. Hər status sorğusunda vaxt yenidən başlamasın.
+// Yalnız pending_share üçün yerli fasiləni qısalt. Retry-After üstün qalır.
+function qutuVaxti(state, sec, opt, sahib) {
+  if (!(state.pause > sec && state.pause === state.inboxPause && state.inboxStep)) return;
+  // Əvvəlki versiyada rədd vaxtı ayrıca saxlanmırdı.
+  const t = state.inboxRejectedAt ??= state.inboxPause - qutuAra(state.inboxStep);
+  const son = inboxDurum(state, t*1000, opt).pencereSon;
+  const tekrar = sahib ? t + (state.inboxStep === 1 ? 120 : 240) : Infinity;
+  state.pause = state.inboxPause = Math.max(state.inboxServer || 0,
+    Math.min(state.inboxPause, tekrar, son ? son/1000 : Infinity));
+}
+function qutuGozle(state, sec, retryAfter, opt, sahib) {
   const s = String(retryAfter || "").trim();
   const server = /^\d+$/.test(s) ? sec+Number(s) : Math.ceil(Date.parse(s)/1000);
   state.inboxServer = Number.isSafeInteger(server) && server > sec ? server : 0;
   const once = state.inboxPause && sec-state.inboxPause < 3600 ? state.inboxStep || 0 : 0;
   state.inboxStep = Math.min(4,once+1);
-  state.pause = state.inboxPause = Math.max(state.inboxServer,sec + Math.min(3600,QUTU_ARA * 2**(state.inboxStep-1)));
+  state.inboxRejectedAt = sec;
+  state.pause = state.inboxPause = Math.max(state.inboxServer,sec + qutuAra(state.inboxStep));
+  qutuVaxti(state,sec,opt,sahib);
 }
 function qutuAc(state) {
   if (state.pause === state.inboxPause) delete state.pause;
   delete state.inboxPause;
   delete state.inboxStep;
+  delete state.inboxRejectedAt;
   delete state.inboxServer;
 }
 function inboxDurum(state, now, opt) {
@@ -350,7 +365,7 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
 }
 
 // Bir dövrə: əvvəl gözləyənlərin statusu, sonra ən təzə, hələ getməmiş bir video.
-async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, v2QutuSor = false, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
+async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = null, v2QutuSor = false, v2SahibGozleyir = false, env = process.env, now = Date.now(), fetch: f = globalThis.fetch, state = {}, log = console.log, policy = () => false, reels = new Set(), mask = () => {}, save = () => {} }) {
   const baslaMs = Date.now();
   const opt = options(env), sec = Math.floor(now / 1000), res = { posted: [], failed: [], skipped: [] };
   const v2Inbox = typeof v2Icaze === "function" && opt.mode === "inbox";
@@ -363,6 +378,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
     }
     opt.statusTimeout = 6000;
     opt.tezYoxla = env.TIKTOK_QUTU_TEZ === "1";
+    qutuVaxti(state,sec,opt,v2SahibGozleyir || v2QutuSor);
   }
   const secrets = new Set([env.TIKTOK_CLIENT_SECRET, env.TIKTOK_CLIENT_KEY, env.TIKTOK_REFRESH_TOKEN].filter(x => x && x.length > 6));
   const hide = s => [...secrets].reduce((m, k) => m.split(k).join("***"), String(s?.message || s));
@@ -450,9 +466,12 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
 
   for (const [key, entry] of waiting) {
     entry.checked = sec;
+    const qebzVar = entry.s === INBOX_WAIT;
     const st = await checkStatus(f, auth.access, key, entry, opt, ctx, false);
-    if (qutuFasilesi && st === "PUBLISH_COMPLETE" && entry.v === "inbox" && sec-entry.t < 86400) {
-      if (!(state.inboxServer > sec)) qutuAc(state);
+    if (qutuFasilesi && (st === "PUBLISH_COMPLETE" || (qebzVar && String(st).startsWith("FAILED:"))) &&
+        entry.v === "inbox" && sec-entry.t < 86400) {
+      if (state.inboxServer > sec) state.pause = state.inboxPause = state.inboxServer;
+      else qutuAc(state);
     }
     if (entry.run && (st === "PUBLISH_COMPLETE" || st === INBOX_WAIT)) VSN.bitdi(state, { run: entry.run, net: "tiktok", now });
     if (String(st).startsWith("FAILED:")) res.failed.push([key, st.slice(7)]);
@@ -534,7 +553,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
     const why = `${r.code}${r.message ? `: ${r.message}` : ""}`;
     if (r.code === "spam_risk_too_many_posts") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: hesabın gündəlik API həddi dolub — ${PAUSE_H} saat fasilə`); }
     else if (r.code === "spam_risk_too_many_pending_share") {
-      if (v2Inbox) qutuGozle(state,sec,r.retryAfter);
+      if (v2Inbox) qutuGozle(state,sec,r.retryAfter,opt,v2QutuSor);
       else state.pause = sec + PAUSE_H * 3600;
       const { cemi, gozleyen } = inboxSay();
       if (v2Inbox) ctx.log("tiktok: gözləyən qaralama həddi, " + (state.pause-sec) + " s fasilə");
