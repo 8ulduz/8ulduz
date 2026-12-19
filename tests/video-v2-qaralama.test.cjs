@@ -542,3 +542,83 @@ test("qutu qəbzindən sonra TikTok FAILED qaytaranda yerli pending_share fasil�
   assert.equal(state.tiktok.qutuFasilesi,false);
   assert.equal(say.uploads,0);
 });
+
+test("dörd qəbz varsa avtomatik xəbər son yeri tutmur, sahib və imzalı təsdiq istifadə edə bilir",async t=>{
+  for(const tesdiq of [false,true]){
+    const d=inbox(t),{file,deps,now,say,logs}=d;
+    deps.state=H.bos();
+    kohne(d,4,4);
+    const az={...x,nov:"tg",m:"xeber",_az:true,title:"Bakıda metro stansiyası istifadəyə verilib",publishedAt:new Date(now-5000).toISOString()};
+    assert.equal(await TK.tiktok(file,az,deps),null);
+    assert.equal(say.opens,0);
+    assert.equal(say.status,4);
+    assert.equal(deps.state.tiktok.sahibYeri,true);
+    assert.match(logs.join(" "),/son qaralama yeri/);
+    if (tesdiq) deps.tesdiq=TK.iz(file);
+    assert.equal((await TK.tiktok(file,tesdiq?x:sahib,deps))?.net,"tiktok");
+    assert.equal(say.uploads,1);
+    assert.equal(deps.state.tiktok.qutu,5);
+  }
+});
+
+test("avtomatik xəbər üçün dördüncü qəbz də yenilənir, dərc təsdiqindən sonra eyni dövrədə göndərilir",async t=>{
+  const d=inbox(t),{file,deps,now,say}=d;
+  deps.state=H.bos();
+  kohne(d,4,4);
+  say.hal={q3:"PUBLISH_COMPLETE"};
+  const az={...x,nov:"tg",m:"xeber",_az:true,title:"Bakıda yeni avtobus marşrutu açılıb",publishedAt:new Date(now-5000).toISOString()};
+  assert.equal((await TK.tiktok(file,az,deps))?.net,"tiktok");
+  assert.equal(say.uploads,1);
+  assert.equal(deps.state.tiktok.derc,1);
+  assert.equal(deps.state.tiktok.qutu,4);
+});
+
+test("TikTok dəstək nömrəsi yalnız sahibə gedir, açıq jurnala düşmür və köhnə rədd yenidə qalmır",async t=>{
+  const d=inbox(t),{file,deps,now,logs,hal}=d;
+  const s=deps.state=H.bos();
+  const f=deps.fetch;
+  deps.env.SAHIB_TELEGRAM="12345";
+  const id="20261219183024ABCD901239";
+  deps.fetch=async(url,o)=>url.endsWith("/inbox/video/init/") ?
+    new Response(JSON.stringify({error:{code:"spam_risk_too_many_pending_share",log_id:id}}),{status:403}) : f(url,o);
+  await TK.tiktok(file,sahib,deps);
+  const r={post:["telegram"],tekrar:["tiktok"],qeyriMueyyen:[],gozleyir:true};
+  assert.ok(TK.bildiris(s,sahib,r,[],now).includes(id));
+  assert.ok(!(JSON.stringify(s)+logs.join(" ")).includes(id));
+  assert.ok(!TK.bildiris(s,sahib,r,[],now+saat).includes(id));
+  deps.fetch=f;
+  await TK.tiktok(file,sahib,{...deps,now:now+601000});
+  assert.equal(hal().inboxLog,undefined);
+  assert.ok(!TK.bildiris(s,sahib,r,[],now+601000).includes(id));
+});
+
+test("TikTok çatmayanda eyni montaj yalnız sahibin şəxsi nəticə mesajına bağlanır",async t=>{
+  const K=script("v2/kanal"),{file}=inbox(t);
+  const e={...env,SAHIB_TELEGRAM:"12345",TELEGRAM_CHAT:"@sekkizulduz_az"};
+  const r={post:["telegram"],tekrar:["tiktok"]};
+  const video="test-file-private";
+  const kanal=async()=>new Response(JSON.stringify({ok:true,result:{chat:{username:"sekkizulduz_az",type:"channel"},message_id:41,video:{file_id:video}}}));
+  const q=await K.gonder(file,sahib,{env:e,fetch:kanal});
+  assert.equal(q?.id,"41");
+  assert.ok(!JSON.stringify(q).includes(video));
+  const geden=[];
+  const f=async(url,o)=>{
+    const j=JSON.parse(o.body);
+    geden.push([url.split("/").pop(),j.chat_id,j.video,j.caption]);
+    return new Response(JSON.stringify({ok:true,result:{chat:{id:12345,type:"private"},video:{file_id:video}}}));
+  };
+  const at=(n,v=sahib,result=r,s=e)=>K.sahibVideosu(s,v,result,[n],"Nəticə",f);
+  assert.equal(await at({...q}),null);
+  assert.equal(await at(q,{...sahib,id:"başqa"}),null);
+  assert.equal(await at(q,sahib,r,{...e,SAHIB_TELEGRAM:"-12345"}),null);
+  assert.equal(await at(q,sahib,{...r,post:["telegram","tiktok"]}),null);
+  assert.equal(geden.length,0);
+  assert.equal(await at(q),true);
+  assert.equal(await at(q),null);
+  assert.equal(geden.length,1);
+  assert.deepEqual(geden[0].slice(0,3),["sendVideo","12345",video]);
+  assert.match(geden[0][3],/Nəticə.*\n.*TikTok/);
+  const tekrar=()=>K.gonder(file,sahib,{env:e,fetch:kanal});
+  assert.equal(await K.sahibVideosu(e,sahib,r,[await tekrar()],"Mətn",async()=>new Response('{"ok":false}',{status:400})),null);
+  assert.equal(await K.sahibVideosu(e,sahib,r,[await tekrar()],"Mətn",async()=>{throw Error("timeout")}),false);
+});

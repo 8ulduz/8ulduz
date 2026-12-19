@@ -200,7 +200,7 @@ async function api(f, token, p, body, method = "POST", timeout = 30000) {
   let j = {};
   try { j = JSON.parse(raw) || {}; } catch {}
   const code = j?.error?.code || (r.ok ? "ok" : `http_${r.status}`);
-  return { status: r.status, code, retryAfter:r.headers?.get?.("retry-after"), message: clean(j?.error?.message).slice(0, 200), data: j?.data || {}, raw };
+  return { status: r.status, code, logId:j?.error?.log_id, retryAfter:r.headers?.get?.("retry-after"), message: clean(j?.error?.message).slice(0, 200), data: j?.data || {}, raw };
 }
 
 // Abunə çağırışı (sahib, 2026-11-25: «baxanlar abunə olsunlar»): vəd videodakı ilə eynidir — eyni dil profili (video-dil.cjs,
@@ -293,13 +293,16 @@ function qutuVaxti(state, sec, opt, sahib) {
   state.pause = state.inboxPause = Math.max(state.inboxServer || 0,
     Math.min(state.inboxPause, tekrar, son ? son/1000 : Infinity));
 }
-function qutuGozle(state, sec, retryAfter, opt, sahib) {
+function qutuGozle(state, sec, {retryAfter, logId}, opt, sahib) {
   const s = String(retryAfter || "").trim();
   const server = /^\d+$/.test(s) ? sec+Number(s) : Math.ceil(Date.parse(s)/1000);
   state.inboxServer = Number.isSafeInteger(server) && server > sec ? server : 0;
   const once = state.inboxPause && sec-state.inboxPause < 3600 ? state.inboxStep || 0 : 0;
   state.inboxStep = Math.min(4,once+1);
   state.inboxRejectedAt = sec;
+  // TikTok dəstəyi üçün yalnız şifrəli jurnalda. Açıq vəziyyətə çıxmır.
+  if (typeof logId === "string" && /^[A-Za-z0-9_-]{12,96}$/.test(logId)) state.inboxLog = logId;
+  else delete state.inboxLog;
   state.pause = state.inboxPause = Math.max(state.inboxServer,sec + qutuAra(state.inboxStep));
   qutuVaxti(state,sec,opt,sahib);
 }
@@ -308,6 +311,7 @@ function qutuAc(state) {
   delete state.inboxPause;
   delete state.inboxStep;
   delete state.inboxRejectedAt;
+  delete state.inboxLog;
   delete state.inboxServer;
 }
 function inboxDurum(state, now, opt) {
@@ -321,10 +325,13 @@ function inboxDurum(state, now, opt) {
   const qutuFasilesi = Boolean(fasilə && state.inboxPause === state.pause);
   const saatSon = saat.length >= hedd ? (saat[hedd-1].t + 3600) * 1000 : 0;
   const dolu = emal + qutu >= opt.maxInbox;
+  // Beşinci boş yeri avtomatik lent tutmasın. Qəbzlər və emaldakı
+  // yükləmələr birlikdə sayılır. Dərc olunmuşlar yeri azad edir.
+  const sahibYeri = opt.maxInbox === 5 && emal + qutu === 4;
   const gozleyen = inbox.filter(e=>e.s!=="PUBLISH_COMPLETE").sort((a,b)=>b.t-a.t);
   const sonuncu = gozleyen[Math.ceil(opt.maxInbox)-1];
   const pencereSon = dolu && sonuncu ? (sonuncu.t+86400)*1000 : 0;
-  return { derc, qutu, emal, dolu, saatSon, fasilə, qutuFasilesi, pencereSon,
+  return { derc, qutu, emal, dolu, sahibYeri, saatSon, fasilə, qutuFasilesi, pencereSon,
     ...(inbox.some(e=>e.statusXeta) && {statusXeta:true}),
     sonra: Math.max(fasilə, saatSon, dolu ? Math.min(now + (opt.tezYoxla ? 30000 : 60000),pencereSon || Infinity) : 0) };
 }
@@ -442,7 +449,8 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
   // dərc olunan qaralama sayğacdan çıxsın; əvvəl 3 idi).
   // V2-nin ayrıca status dövrəsi var. Yükləməni köhnə beş qəbzə görə
   // gözlətmə. Qutu dolanda dərci yenilə, eyni dəqiqədə təkrar sorma.
-  const dolu = v2Inbox && inboxDurum(state,now,opt).dolu;
+  const qutuDurum = v2Inbox && inboxDurum(state,now,opt);
+  const dolu = qutuDurum.dolu || (qutuDurum.sahibYeri && !list[0]?.m.sahibBot);
   // Qutu üçün qoyulan fasilə yalnız yeni yükləməyə aiddir. Hesabın
   // digər qadağalarını və əvvəldən qalmış naməlum fasilələri saxla.
   const qutuFasilesi = v2Inbox && state.pause > sec && state.inboxPause === state.pause;
@@ -532,6 +540,11 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
   const inboxSay = () => { const q = live(state, sec).filter(([, e]) => e.v === "inbox"); return { cemi: q.length, gozleyen: q.filter(([, e]) => e.s !== "PUBLISH_COMPLETE").length }; };
   const inboxFull = () => {
     const { cemi, gozleyen } = inboxSay();
+    // Qəbz yenilənəndən sonra, hesabın kilidi altında son dəfə say.
+    if (v2Inbox && !v.m.sahibBot && inboxDurum(state,now,opt).sahibYeri) {
+      res.wait = "son qaralama yeri sahibin əmri və təsdiqi üçün saxlanıldı";
+      return true;
+    }
     if (gozleyen < opt.maxInbox) {
       if (cemi >= opt.maxInbox) ctx.log(`tiktok: sınaq — 24 saatda ${cemi} qaralama göndərilib, ${cemi - gozleyen} dərc olunub, ${gozleyen} gözləyir: TikTok-un həddinin dərcdən sonra boşaldığı bu göndərişlə ölçülür`);
       return false;
@@ -553,7 +566,7 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
     const why = `${r.code}${r.message ? `: ${r.message}` : ""}`;
     if (r.code === "spam_risk_too_many_posts") { state.pause = sec + PAUSE_H * 3600; ctx.log(`tiktok: hesabın gündəlik API həddi dolub — ${PAUSE_H} saat fasilə`); }
     else if (r.code === "spam_risk_too_many_pending_share") {
-      if (v2Inbox) qutuGozle(state,sec,r.retryAfter,opt,v2QutuSor);
+      if (v2Inbox) qutuGozle(state,sec,r,opt,v2QutuSor);
       else state.pause = sec + PAUSE_H * 3600;
       const { cemi, gozleyen } = inboxSay();
       if (v2Inbox) ctx.log("tiktok: gözləyən qaralama həddi, " + (state.pause-sec) + " s fasilə");

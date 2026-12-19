@@ -56,7 +56,8 @@ async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
     r.qeyriMueyyen.length ? "Qəbul təsdiqlənmədi: " + siyahi(r.qeyriMueyyen) : "",
     ...nets.map(n=>n.link).filter(l=>/^https:\/\//.test(l || "") && !tik.includes(l))
   ].filter(Boolean).join("\n");
-  const ok = await (opts.bildir || bildir)(env,metn,f).catch(()=>false);
+  const hazir = opts.bildir ? null : await require("./kanal.cjs").sahibVideosu(env,x,r,nets,metn,f);
+  const ok = hazir ?? await (opts.bildir || bildir)(env,metn,f).catch(()=>false);
   setir(log,"sahib",x.id + (r.tam ? " tam" : " natamam") + (ok ? ", nəticə çatdı" : ", nəticə çatmadı"),env);
 }
 const CEHD = 4;

@@ -35,6 +35,8 @@ async function anbar(env, f) {
 const C = require("./catdir.cjs"), H = require("./hal.cjs");
 const sorgu = new WeakMap();
 const xetaSon = new WeakMap();
+// Yalnız sahibin şəxsi nəticə mesajı üçündür. hal faylı ictimaidir.
+const destek = new WeakMap();
 const ayar = env => ({ ...env, TIKTOK_MODE:"inbox", VIDEO_SONRA:"0", GUNLUK_PLAN:"1",
   TIKTOK_POLLS:"3", TIKTOK_POLL_MS:"2000" });
 const catdi = e => Boolean(e?.p && e.v === "inbox" && ["SEND_TO_USER_INBOX","PUBLISH_COMPLETE"].includes(e.s));
@@ -62,6 +64,8 @@ function yenile(hal, state, env, now, oyat) {
     // Açıq jurnala yalnız say və vaxt çıxır. TikTok açarları və
     // publish_id həmişə şifrəli vəziyyətdə qalır.
     hal.tiktok = {t:now, ...d};
+    if (d.qutuFasilesi && state.inboxLog && /^[1-9]\d{2,19}$/.test(String(env.SAHIB_TELEGRAM || "").trim())) destek.set(hal,{t:state.inboxRejectedAt*1000,id:state.inboxLog});
+    else destek.delete(hal);
     (hal.fasileSon ||= {}).tiktok = d.sonra;
     if (oyandi) oyat?.();
   }
@@ -109,7 +113,8 @@ function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
     }
     if (res.statusXeta) hal.tiktok.statusXeta = true;
     log("v2 post: tiktok — " + (res.statusXeta ? "status natamamdır, " : "") + saylar(d));
-    sorgu.set(hal,now + (tez || d.emal || res.statusXeta ? 30000 : d.dolu || d.qutuFasilesi ? 60000 : 300000));
+    const ara = tez || d.emal || res.statusXeta ? 30000 : d.dolu || d.sahibYeri || d.qutuFasilesi ? 60000 : 300000;
+    sorgu.set(hal, Math.min(now+ara, d.sonra || Infinity));
   }).catch(() => {
     if (hal.tiktok) hal.tiktok.statusXeta = true;
     xetaSon.set(hal,now+60000);
@@ -160,7 +165,7 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   const d = yenile(hal,state,opt,now);
   if (hal && res.statusXeta) hal.tiktok.statusXeta = true;
   if (!catdi(e)) {
-    if (hal && (e?.p || d.dolu) && sorgu.get(hal) !== Infinity)
+    if (hal && (e?.p || d.dolu || d.sahibYeri) && sorgu.get(hal) !== Infinity)
       sorgu.set(hal, Math.min(sorgu.get(hal) || Infinity, now + (e?.p ? 30000 : 60000)));
     log("v2 post: tiktok — " + sebeb(e,res,d,meta.id) + ", " + saylar(d));
     return null;
@@ -193,14 +198,16 @@ if (require.main === module) yoxla(process.env, globalThis.fetch).catch(() => {
 // Yalnız sahibin mövcud nəticə mesajına əlavə olunur. Qutunun ümumi
 // vəziyyəti konkret videonun çatdığını sübut etmir.
 function bildiris(state,x,r,nets,now=Date.now()) {
-  if (r.post.includes("tiktok")) return "TikTok qaralamanı qəbul etdi. Tətbiqdə gələnlər qutusunu yoxlayın.";
+  if (r.post.includes("tiktok")) return "TikTok videonu qəbul etdi. Bildirişi Входящие → Уведомления системы bölməsində yoxlayın. Telefonda görünüb-görünmədiyi bota bildirilmir.";
   if (!r.tekrar.includes("tiktok") && !r.qeyriMueyyen.includes("tiktok")) return "";
   const p=state.posted.findLast(p=>p.id===String(x.id));
   const son=Q.qaralamaSon(x,p ? p.t*1000 : now);
   const vaxt=t=>new Date(t+4*3600000).toISOString().slice(11,16);
   const d=state.tiktok;
+  const sonRedd=destek.get(state);
+  const qutuBlok = d?.qutuFasilesi && d.fasilə>now && !d.statusXeta && now-d.t<=300000;
   const sebeb=!d || d.statusXeta || now-d.t>300000 ? "TikTok-dan çatdırılma təsdiqi alınmayıb." :
-    d.qutuFasilesi ? "TikTok gözləyən qaralamaların limitinə görə yeni göndərişi qəbul etmədi." +
+    qutuBlok ? "TikTok hesab üzrə yeni yükləməyə limit qoyub. Telefonda görünən qaralamaların sayını bildirmir." +
       (r.gozleyir && r.tekrar.includes("tiktok") && d.sonra>now && d.sonra<son ? " Növbəti göndəriş cəhdi Bakı vaxtı ilə "+vaxt(d.sonra)+" radələrindədir." : "") :
     d.fasilə>now || d.saatSon>now ? "TikTok göndərişində fasilə var." :
     d.dolu && d.emal ? "TikTok-da "+d.emal+" göndərişin emalı hələ bitməyib." :
@@ -209,6 +216,8 @@ function bildiris(state,x,r,nets,now=Date.now()) {
   const gozle=r.gozleyir && r.tekrar.includes("tiktok") && now<son;
   return [sebeb,gozle ? "Bot Bakı vaxtı ilə "+vaxt(son)+"-dək yenidən yoxlayacaq." :
     now>=son ? "Qaralama üçün vaxt bitdi. Yeni yükləmə başlamayacaq." : "",
+    qutuBlok && sonRedd && sonRedd.t<=now && sonRedd.t>now-86400000 ?
+      "TikTok dəstəyi üçün " + vaxt(sonRedd.t) + " (Bakı), spam_risk_too_many_pending_share, log_id "+sonRedd.id : "",
     link ? "Hazır videonu Telegram-dan saxlaya bilərsiniz. "+link : ""].filter(Boolean).join("\n");
 }
 module.exports = { anbar, tiktok, iz, izle, bildiris };
