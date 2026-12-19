@@ -1,4 +1,3 @@
-v2 skip: tg-oxuaze/203914 — təhlükəsizlik rəddi yapışıqdır (qan: Şirkət rəhbərinin qətlə yetirilməsi.)
 v2 skip: 2134174641589563819 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 10 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
 v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38487 3dəq keçdi
@@ -38,3 +37,4 @@ v2 skip: tg-oxuaze/203914 — təhlükəsizlik rəddi yapışıqdır (qan: Şirk
 v2 skip: 2134174641589563819 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 10 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
 v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38487 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
