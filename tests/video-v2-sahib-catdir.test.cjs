@@ -461,3 +461,56 @@ test("TikTok yeri açıldıqda eyni paketdə Instagram-ın vaxtı dəyişmir",as
   assert.deepEqual(isler,[["tiktok"],["instagram"]]);
   assert.equal(netice[0].tam,true);
 });
+
+test("beş qəbzdən sonra Telegram kanalı açıqdır, 429 yalnız bu kanalı saxlayır",async t=>{
+  const {state,file}=is(t),R=script("v2/ritm");
+  for(let i=0;i<5;i++) H.qeydPost(state,{id:"video"+i,sahib:true},now-i*20000,["telegram","youtube"]);
+  const aciq=t=>R.plan(state,t,env,{...x,sahibBot:1}).sahib;
+  assert.ok(aciq(now).includes("telegram"));
+  assert.ok(!R.plan(state,now,env,x).sahib.includes("telegram"));
+  assert.ok(!aciq(now).includes("youtube"));
+  let say=0;
+  const d={env,state,log:()=>{},yalniz:["telegram"],fetch:async()=>{
+    say++;
+    return Response.json({ok:false,error_code:429,parameters:{retry_after:185}},{status:429});
+  }};
+  assert.deepEqual((await P.paylas(file,x,d)).tekrar,["telegram"]);
+  assert.deepEqual((await P.paylas(file,x,d)).tekrar,["telegram"]);
+  assert.equal(say,1);
+  const son=state.fasileSon.telegram;
+  assert.ok(son>=now+185000);
+  assert.ok(!aciq(son-1).includes("telegram"));
+  assert.ok(aciq(son-1).includes("tiktok"));
+  assert.ok(aciq(son).includes("telegram"));
+  assert.equal(H.birlesdir(H.bos(),state).fasileSon.telegram,son);
+});
+
+test("alınmayan montajın təkrarı yeni Telegram tapşırığının önünə keçmir",()=>{
+  const q=script("v2/qayda"), a={...x,gelib:new Date(now-120000).toISOString()};
+  const b={...x,id:"yeni",gelib:new Date(now).toISOString()};
+  assert.deepEqual(q.secimHovuzu([a,b],now,[],{cehd:{[a.id]:4}}).list,[b,a]);
+});
+
+test("təkrar montaj imzalı əmri saxlamır, birinci montaj isə üstünlüyünü qoruyur",async t=>{
+  const {state,dir}=is(t),gordum=[];
+  t.mock.method(script("v2/montaj"),"sahibGedir",()=>true);
+  t.mock.method(N,"isle",async o=>{gordum.push(o.sahibGozleyir);return {secildi:"hazir"};});
+  for(const cehd of [1,2,5]){
+    state.montaj={sahib:{cehd}};
+    await script("v2/boru").boru({state,dir,now,log:()=>{},env:{...env,VIDEO_V2_CANLI:"1",
+      VIDEO_V2_MONTAJ:"1",VIDEO_SAHIB_BASLA:"2026-12-14T18:18:21Z"},
+      topla:async()=>({namized:[],rss:[]}),fetch:async()=>{throw Error("oflayn");}});
+  }
+  assert.deepEqual(gordum,[true,false,false]);
+});
+
+test("mənbə nişanı ölçüsüzdürsə əlavə ölçü yalnız loqonu götürür, rədd qüvvədə qalır",async()=>{
+  const q={tip:"loqo",box_2d:[2,50,75,122]};
+  let olcu=0,iz;
+  const opts={kadrlar:()=>Array(6).fill("k"),bloklarVar:()=>true,sorgu:async()=>({
+    yad:true,blok:true,qaliq:++olcu===1?[{tip:"loqo"}]:[q,{tip:"yazi",box_2d:q.box_2d}]})};
+  const s=await script("v2/son-kadr").yoxla("video.mp4",{env:{},opts,yenidenOlc:true,qaliq:v=>{iz=v;}});
+  assert.equal(olcu,2);
+  assert.deepEqual(iz,[q]);
+  assert.match(s,/mənbənin loqosu/);
+});

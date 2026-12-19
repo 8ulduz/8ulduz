@@ -132,7 +132,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
         if (job.msg) return;
         job.msg = msg;
         if (msg?.hazir) iz.addim = "hazir";
-        if (msg?.hazir || xeber) oyat?.();
+        if (msg?.hazir || xeber || x.sahib) oyat?.();
       };
       child.on("message", msg => {
         if (addimlar.has(msg?.addim)) { iz.addim = msg.addim; return; }
@@ -209,7 +209,9 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && ((job.msg.qati || job.msg.link) ? say === 1 : say === 3)) {
-        const metn = job.msg.qati ? "Video alınmadı. " + sebeb : job.msg.link ? sebeb+" Yenidən yoxlayacağam." : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
+        const metn = iz.xeta==="menbe" && !job.msg.qati ?
+          "Son yoxlamada videoda mənbə nişanı qalıb. Montajı yenidən yoxlayacağam. Digər tapşırıqlar davam edir." :
+          job.msg.qati ? "Video alınmadı. " + sebeb : job.msg.link ? sebeb+" Yenidən yoxlayacağam." : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
       iz.novbeti = state.baxildi[job.id];

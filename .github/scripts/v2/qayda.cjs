@@ -547,7 +547,9 @@ function pencereKenar(x, now, goren, articles) {
 }
 function secimHovuzu(list, now, rss = [], state = null, pay = bolgu(state || {}, now)) {
   const yas = x => now - (x._derc || ilkVaxt(x, now, x._ilk, rss));
+  // Alınmayan montaj yenidən hazır olanda yeni tapşırığı qabaqlamasın.
   const sahib = list.filter(x => x.sahib).sort((a,b) => Number(!!b.tecili) - Number(!!a.tecili) ||
+    Number(!!state?.cehd?.[a.id]) - Number(!!state?.cehd?.[b.id]) ||
     (Date.parse(a.gelib) || now) - (Date.parse(b.gelib) || now));
   const tezeAz = list.filter(x => azSayilir(x) && Number.isFinite(Date.parse(x.publishedAt)) && tezePenceresinde(yas(x))).sort((a,b) => yas(a) - yas(b));
   const sec = (list, ehtiyat = false) => ({ list, ehtiyat, tezeAz: tezeAz.length, kvotaAz: 0 });

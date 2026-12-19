@@ -193,7 +193,8 @@ function bildiris(state,x,r,nets,now=Date.now()) {
   const vaxt=t=>new Date(t+4*3600000).toISOString().slice(11,16);
   const d=state.tiktok;
   const sebeb=!d || d.statusXeta || now-d.t>300000 ? "TikTok-dan çatdırılma təsdiqi alınmayıb." :
-    d.qutuFasilesi ? "TikTok gözləyən qaralamaların limitinə görə yeni göndərişi saxlayıb." :
+    d.qutuFasilesi ? "TikTok gözləyən qaralamaların limitinə görə yeni göndərişi qəbul etmədi." +
+      (r.gozleyir && r.tekrar.includes("tiktok") && d.sonra>now && d.sonra<son ? " Növbəti göndəriş cəhdi Bakı vaxtı ilə "+vaxt(d.sonra)+" radələrindədir." : "") :
     d.fasilə>now || d.saatSon>now ? "TikTok göndərişində fasilə var." :
     d.dolu && d.emal ? "TikTok-da "+d.emal+" göndərişin emalı hələ bitməyib." :
     "TikTok-dan çatdırılma təsdiqi alınmayıb.";

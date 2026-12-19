@@ -171,7 +171,7 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
       let izler=Array.isArray(cavab.qaliq) ? cavab.qaliq.slice(0,12) : [];
       // İlk yoxlama nişan gördü, lakin koordinat vermədi. Əlavə ölçü
       // rəddi ləğv etmir. Yalnız yenidən montaj və yeni yoxlama kömək edə bilər.
-      if (yenidenOlc && cavab.yad===true && !izler.length) {
+      if (yenidenOlc && cavab.yad===true && !izler.some(e=>e && Y.nisan(e.tip) && Y.sahe(e))) {
         const prompt=Y.ORTUK_YOXLA+"\nƏvvəlki baxışda yad nişan şübhəsi var. Görünürsə yalnız həmin loqonun, kanal adının və ya su nişanının dəqiq yerini qaliq sahəsində göstər. Müəyyən edilmirsə boş saxla.";
         const olcu=await (opts.sorgu || Y.sorgu)(prompt,kadrlar,{env,fetch:f,log,gemini:opts.gemini,tercume,redaksiya});
         if (olcu?.yad===true && Array.isArray(olcu.qaliq))

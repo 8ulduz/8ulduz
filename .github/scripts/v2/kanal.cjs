@@ -4,11 +4,13 @@
 const fs = require("node:fs");
 const Q = require("./qayda.cjs");
 const KANAL = "@sekkizulduz_az";
-async function gonder(file, x, { env, fetch: f = globalThis.fetch }) {
+async function gonder(file, x, { env, fetch: f = globalThis.fetch, state, log }) {
   const chat = String(env.TELEGRAM_CHAT || KANAL).trim();
   if (!x?.sahib || x.sinaq || x.dayan || !env.TELEGRAM_BOT_TOKEN || !x.id ||
       chat === String(env.SAHIB_TELEGRAM || "").trim() ||
       !(chat.toLowerCase() === KANAL || /^-100\d{6,}$/.test(chat))) return null;
+  // Əvvəlki sorğu eyni hesabın növbəsində gözləyərkən də limit gələ bilər.
+  if (state?.fasileSon?.telegram > Date.now()) return null;
   const n = fs.statSync(file).size;
   if (!n || n > 49e6) return null;
   const caption = Q.yazi({ title:x.title, tesvir:x.tesvir, kino:x.kino, film:x.film, dil:x.dil });
@@ -22,6 +24,13 @@ async function gonder(file, x, { env, fetch: f = globalThis.fetch }) {
     method:"POST",body:form,redirect:"error",signal:AbortSignal.timeout(90000)
   });
   const j = await res.json();
+  if (state && (res.status === 429 || j?.error_code === 429)) {
+    const s = Number(j?.parameters?.retry_after);
+    const ara = Number.isSafeInteger(s) && s > 0 ? s : 60;
+    const fasilə = state.fasileSon ||= {};
+    fasilə.telegram = Math.max(fasilə.telegram || 0, Date.now() + ara*1000);
+    log?.("v2 post: telegram — kanalın sorğu həddi, " + ara + " s fasilə");
+  }
   if (j?.ok === false && res.status >= 400 && res.status < 500) return null;
   const r = j?.result;
   const ad = String(r?.chat?.username || "").toLowerCase();

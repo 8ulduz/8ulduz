@@ -215,7 +215,11 @@ async function boru(opts = {}) {
       !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
     const xeberHazir = env.VIDEO_V2_MONTAJ === "1" && pay.xeberYer && require("./montaj.cjs").xeberHazir();
     const ustun = sahibGozleyir || xeberHazir || kinoHazir || (sira.some(Q.azSayilir) && pay.ustun);
-    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə,
+    // Təkrar montajın öz yeri qalır. İlk cəhd gözləmirsə, imzalı
+    // qərar və hazır şəxsi qaralama montajın bitməsini gözləməsin.
+    const ilkEmr = sira.some(x=>x.sahib && !state.cehd?.[x.id]) ||
+      (env.VIDEO_V2_MONTAJ==="1" && require("./montaj.cjs").sahibGedir() && !(state.montaj?.sahib?.cehd>1));
+    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir:ilkEmr, fasilə,
       sahibNetice: (x,r,nets) => sahibNetice(x,r,nets,{state,env,f,opts,log}) });
     if (hazir) return Object.assign(hesabat, hazir);
     if (hava && !sahibGozleyir && Hava.ozumuz(hava.sec) && !VB.blokSebebi(hava.sec,blok,now) &&
@@ -571,7 +575,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     opts.merhele?.("son-kadr");
     let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
-      yenidenOlc:cehd===0 && Q.azSayilir(sec) && !montajOpts.ortuk.length && Q.montajQal(gec())>60000,
+      yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && !montajOpts.ortuk.length && Q.montajQal(gec())>60000)),
       redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
       menbe:emr && !subs && !trim && !montajOpts.ortuk.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
