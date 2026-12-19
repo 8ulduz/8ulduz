@@ -1,17 +1,21 @@
+v2 skip: tg-mediaaznews/218537 — eyni video
+v2 skip: tg-Axaraz/144047 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
+v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 1783 ms — gələn 98, blok 12, köhnə 1, təkrar 6, sahib 1, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: sahib cəhd 27
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10412 ms, yeni video var
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11497 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, lent_404 2, kanal_404 3, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11497 ms, sayt fasilə 2, YT fasilə 0
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2018 ms — gələn 98, blok 12, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/306/8/8/0,kes/154/8/3/3,kes/246/8/2/0,kes/123/8/4/4,kes/518/8/3/1,ok/3/8/7/1,kes/428/8/3/2,kes/368/8/3/3,kes/548/8/4/0,kes/669/8/4/4,kes/488/8/1/1,kes/609/8/2/1,kes/578/8/3/0,kes/337/8/8/8,kes/184/8/2/2,kes/33/8/8/7, sorğu 1, saat 99/100
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11546 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30819 ms, müddət 11547 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,sebeke,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30820 ms, cavab 69/71, müddət 12377 ms, yeni video yoxdur, əskik trendnewsagency,patrulazofficial
 v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/283/8/8/0,ok/131/8/4/3,ok/222/8/2/0,ok/100/8/4/4,ok/495/8/3/1,ok/191/8/7/1,ok/405/8/4/2,ok/345/8/3/3,ok/525/8/5/0,ok/646/8/4/4,ok/465/8/1/1,ok/586/8/2/1,ok/555/8/4/0,ok/314/8/8/8,ok/161/8/5/2,ok/10/8/8/7 X sıra 500/1,404/0,500/3,500/0,500/1,500/5,500/1,500/0,500/4,500/0,500/11,500/1,500/4
-v2 fetch: tg 71/71 kanal, video 63, ig 1/16 hesab, video 11, keş 15, ig ünvansız 10, x 42 (isti 13), 4 dəq 0, rss 588, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: IG sıra ok/316/8/8/0,ok/164/8/4/3,ok/256/8/2/0,ok/133/8/4/4,ok/528/8/3/1,ok/13/8/7/1,ok/438/8/4/2,ok/378/8/3/3,ok/558/8/5/0,ok/679/8/4/4,ok/498/8/1/1,ok/619/8/2/1,ok/588/8/4/0,ok/347/8/8/8,ok/194/8/5/2,ok/43/8/8/7 X sıra 500/1,404/0,500/3,500/0,500/1,500/5,500/1,404/0,500/4,500/0,500/11,500/1,500/4
+v2 fetch: tg 69/71 kanal, video 63, ig 1/16 hesab, video 11, keş 15, ig ünvansız 10, x 42 (isti 13), 4 dəq 0, rss 588, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
 v2 fetch: 98 namizəd (sahib 18, x 42, tg 63, ig 11, rss 588)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -29,12 +33,8 @@ v2 skip: 2134231012917805471 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22475 — mövzu seçimi bağlıdır
 v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218537 — eyni video
-v2 skip: tg-Axaraz/144047 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/144047 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
 v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 2062 ms — gələn 98, blok 12, köhnə 1, təkrar 6, sahib 1, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: sahib yoxlama sahe_kesisme cəhd 27
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
