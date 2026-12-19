@@ -1,4 +1,3 @@
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1215 ms — gələn 142, blok 28, köhnə 2, təkrar 15, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 21, emalda 0
