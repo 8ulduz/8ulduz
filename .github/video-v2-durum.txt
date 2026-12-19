@@ -1,5 +1,14 @@
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: ig-18173113945468164 — eyni video
 v2 skip: tg-oxuaze/203979 — təhlükəsizlik rəddi yapışıqdır (qan: Sürətlə hərəkət edən avtomobilin idarəetmədən çıxması)
 v2 skip: 2134393335162761478 — mövzu seçimi bağlıdır
 v2 skip: 2134391725447680043 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -25,16 +34,7 @@ v2 skip: 2134365311176462658 — mövzu seçimi bağlıdır
 v2 skip: 2134364414379999697 — mövzu seçimi bağlıdır
 v2 skip: 2134364101715403059 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58716 — mövzu seçimi bağlıdır
-v2 skip: tg-unikal_az/102569 — köhnə xəbər: ilk dərc 230 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-unikal_az/102569 — köhnə xəbər: ilk dərc 231 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-fanat_az/32262 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 01:52:01 gün AZ 3 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 01:52:17 gün AZ 3 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2134391725447680043 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1541 ms — gələn 128, blok 26, köhnə 2, təkrar 15, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
-v2 kino: arxivdə 0 yeni namizəd, cəmi 47
-v2 fetch: IG sıra kes/393/8/8/0,kes/183/8/8/0,kes/123/8/8/0,kes/514/8/3/3,kes/303/8/5/1,kes/333/8/4/3,kes/213/8/1/0,kes/483/8/7/1,kes/634/8/2/1,kes/363/8/4/4,kes/153/8/1/0,kes/93/8/7/7,kes/62/8/2/2,kes/273/8/3/3,ok/1/8/4/1,kes/574/8/8/8,kes/544/8/3/3,kes/453/8/8/7, sorğu 1, saat 99/100
-v2 post: youtube — drvmixe2m2A
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: ig-18173113945468164 — Pozitiv bəy. — youtube
-v2 merhele: ig-18173113945468164 — aşkar 111 s, endirmə 0 s, tərcümə 8 s, montaj 42 s, yükləmə 6 s, cəmi 175 s
-v2 gecikme: ig-18173113945468164 — Pozitiv bəy. — aşkar 111 s, endirmə 0 s, tərcümə 8 s, montaj 42 s, yükləmə 6 s, cəmi 175 s, təzə deyil youtube=https://youtu.be/drvmixe2m2A
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 3 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 01:52:17 gün AZ 3 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2134391725447680043 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
