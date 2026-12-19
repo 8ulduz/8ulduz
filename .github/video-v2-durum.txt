@@ -1,9 +1,9 @@
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 196 ms — gələn 26, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 6, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 231 ms — gələn 35, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,404/0
-v2 fetch: tg 5/71 kanal, video 0, ig 0/16 hesab, video 0, keş 0, x 12 (isti 13), 4 dəq 0, rss 200, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 26 namizəd (sahib 14, x 12, tg 0, ig 0, rss 200)
+v2 fetch: IG sıra ok/27/8/8/1,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 404/0,404/0,404/0,404/0,404/0,404/0,500/0,404/0,404/0,500/0,404/0,404/0,404/0
+v2 fetch: tg 71/71 kanal, video 11, ig 1/16 hesab, video 1, keş 0, x 12 (isti 13), 4 dəq 1, rss 208, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 35 namizəd (sahib 14, x 12, tg 11, ig 1, rss 208)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -17,12 +17,12 @@ v2 skip: 2134038497371816405 — təhlükəsizlik rəddi yapışıqdır (qan: Ta
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 174 ms — gələn 26, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 6, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra ok/1/8/8/1,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 1/100
+v2 secim: 277 ms — gələn 35, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 29997 ms, cavab 71/71, müddət 10062 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/3/8/8/1,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 404/0,-,-,-,-,-,-,-,-,-,-,-,404/0
-v2 fetch: tg 31/71 kanal, video 7, ig 1/16 hesab, video 1, keş 0, x 12 (isti 13), 4 dəq 1, rss 203, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 33 namizəd (sahib 14, x 12, tg 7, ig 1, rss 203)
+v2 fetch: IG sıra ok/39/8/8/1,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 404/0,404/0,404/0,404/0,404/0,404/0,500/0,404/0,404/0,500/0,404/0,404/0,404/0
+v2 fetch: tg 71/71 kanal, video 11, ig 0/16 hesab, video 1, keş 1, x 12 (isti 13), 4 dəq 1, rss 208, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 35 namizəd (sahib 14, x 12, tg 11, ig 1, rss 208)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +36,5 @@ v2 skip: 2134038497371816405 — təhlükəsizlik rəddi yapışıqdır (qan: Ta
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 226 ms — gələn 33, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 10, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 secim: 278 ms — gələn 35, blok 5, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134044692387963257 — təsdiq müddəti bitdi
