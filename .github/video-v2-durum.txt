@@ -1,23 +1,23 @@
+v2 skip: 2134215158436421672 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-minval_az/174501 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin partladılması nəticəsində ölən və yaralananlar olub.)
 v2 skip: 2134212153985167655 — mövzu seçimi bağlıdır
 v2 skip: 2134212141905584383 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan: Vətən müharibəsində yaralananların xəstəxanaya gətirilməsi)
-v2 skip: tg-azxeber1/66639 — təhlükəsizlik rəddi yapışıqdır (qan: Kiyevdə dörd nəfərin ölümü ilə nəticələnən partlayış baş verib.)
-v2 skip: 2134208432140157291 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 1 namizəd (keçdi 1): tg-oxuaze/203937 3dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-gencexeberaz/38493 2dəq keçdi | tg-futbolpressaz/58704 2dəq mövzu seçimi bağlıdır
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2113 ms — gələn 97, blok 17, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 54, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 2604 ms — gələn 99, blok 16, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 57, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/193/8/8/0,ok/343/8/4/3,ok/223/8/2/0,ok/162/8/4/4,ok/553/8/4/1,ok/10/8/7/1,ok/676/8/4/2,ok/373/8/4/4,ok/70/8/6/0,ok/583/8/4/4,ok/523/8/1/1,ok/433/8/1/0,ok/100/8/4/0,ok/253/8/8/8,ok/463/8/5/2,ok/613/8/8/6 X sıra 500/1,404/0,404/2,500/0,500/2,404/5,404/0,404/0,404/6,500/0,500/11,500/1,500/4
-v2 fetch: tg 71/71 kanal, video 55, ig 1/16 hesab, video 11, keş 15, ig ünvansız 11, x 44 (isti 13), 4 dəq 1, rss 597, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 97 namizəd (sahib 18, x 44, tg 55, ig 11, rss 597)
+v2 fetch: IG sıra ok/370/8/8/0,ok/98/8/4/3,ok/400/8/2/0,ok/68/8/4/4,ok/731/8/4/1,ok/188/8/7/1,sebeke/128/8/4/2,ok/550/8/4/4,ok/248/8/6/0,ok/761/8/4/4,ok/700/8/1/1,ok/610/8/1/0,ok/278/8/4/0,ok/430/8/8/8,ok/640/8/5/2,ok/38/8/8/6 X sıra 500/1,200/0,200/3,500/0,500/2,200/5,200/1,200/0,200/5,500/0,500/11,500/1,500/4
+v2 fetch: tg 71/71 kanal, video 56, ig 0/16 hesab, video 11, keş 16, ig ünvansız 10, x 43 (isti 13), 4 dəq 4, rss 596, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 99 namizəd (sahib 18, x 43, tg 56, ig 11, rss 596)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-futbolpressaz/58704 — mövzu seçimi bağlıdır
 v2 skip: 2134247883126063131 — mövzu seçimi bağlıdır
 v2 skip: 2134242359659331856 — mövzu seçimi bağlıdır
 v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
@@ -33,8 +33,8 @@ v2 skip: tg-minval_az/174501 — təhlükəsizlik rəddi yapışıqdır (qan: Av
 v2 skip: 2134212153985167655 — mövzu seçimi bağlıdır
 v2 skip: 2134212141905584383 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan: Vətən müharibəsində yaralananların xəstəxanaya gətirilməsi)
-v2 skip: tg-azxeber1/66639 — təhlükəsizlik rəddi yapışıqdır (qan: Kiyevdə dörd nəfərin ölümü ilə nəticələnən partlayış baş verib.)
-v2 skip: 2134208432140157291 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 1 namizəd (keçdi 1): tg-oxuaze/203937 3dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-gencexeberaz/38493 2dəq keçdi | tg-futbolpressaz/58704 2dəq mövzu seçimi bağlıdır
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3121 ms — gələn 99, blok 16, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 57, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
