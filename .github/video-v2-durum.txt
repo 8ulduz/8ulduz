@@ -1,17 +1,5 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2923 ms — gələn 105, blok 20, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/488/8/8/0,kes/97/8/4/4,kes/67/8/1/0,kes/398/8/4/4,kes/368/8/4/1,kes/278/8/7/1,kes/248/8/3/2,kes/308/8/4/4,kes/458/8/4/0,kes/218/8/4/4,kes/188/8/1/1,kes/37/8/1/0,kes/548/8/3/0,vaxt/639/8/8/8,kes/127/8/2/2,kes/428/8/8/6, sorğu 1, saat 52/100
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11589 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/1/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30004 ms, müddət 11589 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30005 ms, cavab 48/71, müddət 11919 ms, yeni video yoxdur, əskik trendnewsagency,oxuaze,publika_az1,lent_az,bakupost,metbuat,milli_az,bakutvxeber,sia_az,kulis_az,modern_azz,news24azz,olkeaz,azvisionaz,moderatoraz,bizimmedia,mediaaznews,crossmediaaz,gencexeberaz,ikisahil,xezerxeberresmi,azertacnews,fanat_az
-v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/498/8/8/0,ok/107/8/4/4,ok/76/8/1/0,ok/407/8/4/4,ok/377/8/4/1,ok/287/8/7/1,ok/257/8/4/2,ok/317/8/4/4,ok/468/8/6/0,ok/227/8/4/4,ok/197/8/1/1,ok/46/8/1/0,ok/558/8/4/0,vaxt/649/8/8/8,ok/137/8/5/2,ok/438/8/8/6 X sıra 404/1,500/0,500/3,500/0,500/2,500/5,500/1,500/0,500/6,500/0,404/11,500/1,500/5
-v2 fetch: tg 48/71 kanal, video 33, ig 0/16 hesab, video 13, keş 16, ig ünvansız 10, x 46 (isti 13), 4 dəq 2, rss 575, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 96 namizəd (sahib 18, x 46, tg 33, ig 13, rss 575)
+v2 fetch: tg 71/71 kanal, video 51, ig 1/16 hesab, video 13, keş 15, ig ünvansız 10, x 46 (isti 13), 4 dəq 3, rss 587, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 105 namizəd (sahib 18, x 46, tg 51, ig 13, rss 587)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -23,6 +11,7 @@ v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
 v2 skip: ig-18135768041492398 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22475 — mövzu seçimi bağlıdır
 v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/218537 — eyni video
 v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
 v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 skip: 2134215896243519544 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -33,8 +22,19 @@ v2 skip: 2134212141905584383 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan: Vətən müharibəsində yaralananların xəstəxanaya gətirilməsi)
 v2 skip: tg-azxeber1/66639 — təhlükəsizlik rəddi yapışıqdır (qan: Kiyevdə dörd nəfərin ölümü ilə nəticələnən partlayış baş verib.)
 v2 skip: 2134208432140157291 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-mediaaznews/218528 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin ağaca çırpılması nəticəsində qəza baş verib.)
+v2 skip: tg-modern_azz/96773 — eyni video
 v2 skip: tg-vesti_az/102199 — təhlükəsizlik rəddi yapışıqdır (qan: Kiyev mərkəzində terror aktının törədilməsi.)
 v2 skip: tg-redaktoraaz/17791 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsi nəticəsində avtomobil ortadan iki yerə bölünüb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 15:20:36 gün AZ 10 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 15:21:51 gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2614 ms — gələn 105, blok 19, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 13073 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: TG axtarışı 31693 ms, cavab 70/71, müddət 13634 ms, yeni video var, əskik apa_az
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 8/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 31692 ms, müddət 13716 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
