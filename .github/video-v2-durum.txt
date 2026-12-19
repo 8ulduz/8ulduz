@@ -1,21 +1,7 @@
-v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
-v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 401 ms — gələn 53, blok 13, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 14, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10108 ms, yeni video yoxdur
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 9, emalda 0
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 16809 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 16809 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: facebook — https://www.facebook.com/reel/2440439923361334
 v2 fetch: sahib növbəsi 79
-v2 fetch: IG sıra ok/800/8/8/1,ok/860/8/7/4,ok/830/8/4/1,ok/980/8/5/4,ok/770/8/4/1,ok/650/8/7/1,ok/710/8/4/2,ok/680/8/3/3,ok/590/8/4/1,ok/530/8/6/6,ok/500/8/1/1,ok/1070/8/4/2,ok/620/8/4/1,ok/1040/8/8/8,ok/1010/8/6/5,ok/950/8/8/7 X sıra 500/4,200/18,500/0,500/0,200/0,200/0,200/0,200/0,200/0,200/0,200/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 1, ig 0/16 hesab, video 0, keş 16 (limit), ig ünvansız 3, x 36 (isti 13), 4 dəq 0, rss 148, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 53 namizəd (sahib 16, x 36, tg 1, ig 0, rss 148)
+v2 fetch: IG sıra ok/816/8/8/1,ok/876/8/7/4,ok/846/8/4/1,ok/996/8/5/4,ok/786/8/4/1,ok/666/8/7/1,ok/726/8/4/2,ok/696/8/3/3,ok/606/8/4/1,ok/546/8/6/6,ok/516/8/1/1,ok/1086/8/4/2,ok/636/8/4/1,ok/1056/8/8/8,ok/1026/8/6/5,ok/966/8/8/7 X sıra 500/4,200/18,500/0,500/0,200/0,200/0,200/0,200/0,200/0,200/0,200/0,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 1, ig 0/16 hesab, video 0, keş 16 (limit), ig ünvansız 3, x 36 (isti 13), 4 dəq 0, rss 149, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 53 namizəd (sahib 16, x 36, tg 1, ig 0, rss 149)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +24,17 @@ v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 4 digər 0 təsdiq 5 şəxsi 1, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 407 ms — gələn 53, blok 13, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 14, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama alinmadi cəhd 6
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 10158 ms, yeni video yoxdur
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 9, emalda 0
+v2 fetch: əlavə lent 46/66, fasilə 4, müddət 16999 ms, Media.az icaze, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 16999 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: instagram — https://www.instagram.com/reel/DhHa5xgt5Oq/
+v2 sahib: 2133974093158641881 natamam, nəticə çatdı
+v2 post: 2133974093158641881 — Yaponiyada siqaret çəkmək.... — facebook, instagram
+v2 merhele: 2133974093158641881 — aşkar 38687 s, endirmə 1 s, tərcümə 6 s, montaj 76 s, yükləmə 98 s, cəmi 38872 s
+v2 gecikme: 2133974093158641881 — Yaponiyada siqaret çəkmək.... — aşkar 38687 s, endirmə 1 s, tərcümə 6 s, montaj 76 s, yükləmə 98 s, cəmi 38872 s, təzə deyil facebook=https://www.facebook.com/reel/2440439923361334 instagram=https://www.instagram.com/reel/DhHa5xgt5Oq/
