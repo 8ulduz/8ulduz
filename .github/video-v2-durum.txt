@@ -1,3 +1,7 @@
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
@@ -19,7 +23,7 @@ v2 skip: 2134335450966098400 — mövzu seçimi bağlıdır
 v2 skip: 2134332939269796301 — mövzu seçimi bağlıdır
 v2 skip: 2134332904620912869 — mövzu seçimi bağlıdır
 v2 skip: 2134328578896462276 — mövzu seçimi bağlıdır
-v2 skip: 2134326672069382316 — köhnə xəbər: ilk dərc 207 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134326672069382316 — köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134326643154157707 — mövzu seçimi bağlıdır
 v2 skip: 2134325172169499091 — mövzu seçimi bağlıdır
 v2 skip: 2134323045158559767 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -32,9 +36,5 @@ v2 skip: 2134312805377655120 — mövzu seçimi bağlıdır
 v2 skip: 2134312637370364159 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134311544276000882 — mövzu seçimi bağlıdır
 v2 skip: 2134310736637673579 — mövzu seçimi bağlıdır
-v2 skip: tg-flash1news/116068 — təhlükəsizlik rəddi yapışıqdır (qan: Qadağan olunmuş partiyanın təşkil etdiyi aksiya zamanı yolların bağlanması və polislərin onları dağıtmağa cəhdi.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 18 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 2/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 14 şəxsi 4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1414 ms — gələn 134, blok 27, köhnə 1, təkrar 15, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 20, emalda 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 18 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 1/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 14 şəxsi 4
+v2 az: 1 namizəd (keçdi 1): tg-axsamaz1/21373 1dəq keçdi
