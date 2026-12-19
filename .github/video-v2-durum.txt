@@ -1,4 +1,3 @@
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 10323 ms, Femida.az xeta, Ağdaş RİH xeta, Qarabağ Media xeta
 v2 fetch: YT say 0/2, artım 0, sıra 
 v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/1/0, kanal_404 3, lent_404 2, FB graph_100
 v2 fetch: yerli dövrə 30005 ms, müddət 10553 ms, sayt fasilə 1, YT fasilə 0
@@ -38,3 +37,4 @@ v2 skip: 2134257450039554123 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 18:39:17 gün AZ 13 digər 1 təsdiq 12 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 18:44:13 gün AZ 11 digər 1 təsdiq 12 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 18 digər 1 təsdiq 12 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 sec: demon başladı
