@@ -130,9 +130,11 @@ function birlesdir(local, remote) {
   if (remote.igBaxisHal?.t>(local.igBaxisHal?.t||0)) local.igBaxisHal=remote.igBaxisHal;
   if (remote.igBaxis?.t>(local.igBaxis?.t||0)) local.igBaxis=remote.igBaxis;
   if (remote.kilid) local.kilid = remote.kilid;
-  const son = remote.fasileSon?.facebook;
-  if (Number.isSafeInteger(son) && son > (local.fasileSon?.facebook || 0))
-    (local.fasileSon ||= {}).facebook = son;
+  for (const net of ["facebook","telegram"]) {
+    const son = remote.fasileSon?.[net];
+    if (Number.isSafeInteger(son) && son > (local.fasileSon?.[net] || 0))
+      (local.fasileSon ||= {})[net] = son;
+  }
   local.sahibBitdi = [...new Set([...(local.sahibBitdi || []), ...(remote.sahibBitdi || [])].map(String))];
   return local;
 }

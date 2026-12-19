@@ -172,6 +172,8 @@ https://www.tiktok.com/v2/auth/authorize/?client_key=<CLIENT_KEY>&scope=user.inf
 
 Canlı Video v2 yalnız TikTok-un gələnlər qutusuna göndərir. Telegram-dan sahibin tapşırığı birincidir. Son 60 dəqiqədə ən çox 5 göndəriş, son 24 saatda ən çox 5 **dərc gözləyən** qaralama ola bilər. TikTok əlavə fasilə qoyarsa, növbə onu gözləyir. Tətbiqdə dərc edilmiş qaralamalar köhnə sistemin gündəlik 10 video həddi ilə v2-ni saxlamır.
 
+TikTok `spam_risk_too_many_pending_share` qaytaranda v2 həmin hesabda ilk dəfə 10 dəqiqə gözləyir. Təkrar rədd olarsa fasilə 20, 40 və ən çox 60 dəqiqəyə artır. TikTok-un bildirdiyi `Retry-After` müddəti daha uzundursa o, tam gözlənilir. Həmin müddət bitmədən yeni yükləmə açılmır. Dərc qəbzi yerli fasiləni aça bilər. Bot yalnız aktual tapşırıq üçün göndərişə qayıdır. Status yoxlaması ayrıca video yükləmir. Hesabın gündəlik həddi ayrıca qalır.
+
 İşçi yeni video gəlməsə də emaldakı yükləməni təxminən 30 saniyədən bir yoxlayır. Qutu dolanda dərc statusunu dəqiqədə bir yeniləyir. Cavabı itmiş yükləmənin əvvəlki nömrəsi ilə status soruşulur. `SEND_TO_USER_INBOX` qutuya çatmağı, `PUBLISH_COMPLETE` dərc olunmağı bildirir. Telefonun bildirişi göstərib-göstərmədiyini API bildirmir.
 
 `video-v2-durum` budağındakı `.github/video-v2-hal.json` faylının `tiktok` bölməsində son 24 saatın sayları var. `qutu` dərc gözləyən, `derc` tətbiqdə dərc edilmiş, `emal` hələ qəbzi gəlməmiş videoları sayır. `statusXeta` varsa status tam yenilənməyib. Qəbz nömrələri şifrəli jurnaldadır.

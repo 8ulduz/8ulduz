@@ -398,3 +398,68 @@ test("Beş çatdırılma qəbzi telefonda beş qaralama demək deyil, yeni sahib
     }
   }
 });
+
+test("beş ayrı sahib videosu dalbadal beş qəbz alır, altıncı saatı gözləyir",async t=>{
+  const {file,deps,say,now,logs}=inbox(t);
+  deps.state=H.bos();
+  for(let i=0;i<6;i++){
+    fs.appendFileSync(file,"-"+i);
+    const v={...sahib,id:"sahib-"+i,title:"İtaliyada yeni körpü açıldı "+i};
+    const r=await TK.tiktok(file,v,{...deps,now:now+i*1000});
+    assert.equal(r?.id,i<5?"pid"+(i+1):undefined,logs.join("\n"));
+  }
+  assert.equal(say.opens,5);
+  assert.equal(say.uploads,5);
+  assert.equal(deps.state.tiktok.qutu,5);
+  assert.equal(deps.state.tiktok.emal,0);
+});
+
+test("pending_share fasiləsi hesab üzrə artır, təsdiqlənmiş yeni qəbul onu sıfırlayır",async t=>{
+  const {file,deps,say,hal,now}=inbox(t);
+  deps.state=H.bos();
+  say.redd="spam_risk_too_many_pending_share";
+  const at=min=>TK.tiktok(file,sahib,{...deps,now:now+min*60000});
+  await at(0);
+  await at(9);
+  assert.equal(say.opens,1);
+  await at(10);
+  await at(29);
+  assert.equal(say.opens,2);
+  assert.equal(say.uploads,0);
+  say.redd="";
+  assert.equal((await at(30))?.id,"pid3");
+  await at(31);
+  assert.equal(hal().inboxStep,undefined);
+  assert.equal(say.uploads,1);
+});
+
+test("əvvəlki altı saatlıq qutu fasiləsi digər hesab məhdudiyyətinə toxunmadan yenilənir",async t=>{
+  for (const qutu of [true,false]){
+    const {file,deps,say,hal,now}=inbox(t);
+    const state=deps.state=H.bos();
+    hal().pause=Math.floor(now/1000)+5*3600;
+    if(qutu) hal().inboxPause=hal().pause;
+    await TK.izle(state,deps);
+    assert.equal(say.opens,0);
+    assert.equal(state.fasileSon.tiktok>now,!qutu);
+    await TK.tiktok(file,sahib,deps);
+    assert.equal(say.uploads,qutu?1:0);
+  }
+});
+
+test("TikTok Retry-After müddəti dərc qəbzi gələndə də gözlənilir",async t=>{
+  const d=inbox(t),{file,deps,say,now}=d;
+  deps.state=H.bos();
+  kohne(d,1,1);
+  const f=deps.fetch;
+  let redd=true;
+  deps.fetch=async(url,o)=>redd && url.endsWith("/inbox/video/init/")?
+    new Response(JSON.stringify({error:{code:"spam_risk_too_many_pending_share"}}),{status:403,headers:{"Retry-After":"1300"}}):f(url,o);
+  await TK.tiktok(file,sahib,deps);
+  redd=false;
+  say.hal={q0:"PUBLISH_COMPLETE"};
+  await TK.izle(deps.state,{...deps,now:now+61000});
+  await TK.tiktok(file,sahib,{...deps,now:now+1200000});
+  assert.equal(say.opens,0);
+  assert.equal((await TK.tiktok(file,sahib,{...deps,now:now+1301000}))?.id,"pid1");
+});

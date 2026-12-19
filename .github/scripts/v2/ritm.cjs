@@ -161,7 +161,11 @@ function plan(state, now, env, x = {}) {
   };
   const az = redaksiya("xeberYer");
   const diger = redaksiya("tesdiqYer");
-  const sahib = adlar.filter(n => (n==="tiktok" && x.sahib ? sahibQutu(state,now,env).yer :
+  // Yalnız botun şəxsi əmri və imzalı düymə. Kanala bir-bir göndər,
+  // Telegram-ın öz fasiləsini gözlə. Adi rezervlərin həddi dəyişmir.
+  const bot = x.sahib === true && x.sahibBot === 1;
+  const sahib = adlar.filter(n => (n==="telegram" && bot ? hesablar[n].fasileSon<=now :
+    n==="tiktok" && x.sahib ? sahibQutu(state,now,env).yer :
     ayri(env,n) ? elave.includes(n) : hesablar[n].yer) && (!ilk[n] || ilk[n].id===String(x.id)) &&
     !(metadir(n) && now < buraxilis && saxla(n,false)));
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);

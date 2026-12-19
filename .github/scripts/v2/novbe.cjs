@@ -206,7 +206,9 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         const t=R.sahibVaxti(state,"instagram",now,env);
         qabaqcadan=!(state.fasileSon?.instagram>now) && t-now>=60000 && t-now<=900000;
       }
-      gozle=p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] || R.sahibVaxti(state,n,now,env)<=now);
+      // Kanalın dəqiq icazəsi imzalı paket açıldıqdan sonra sahibCehd-də yoxlanır.
+      gozle=p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] ||
+        (n==="telegram" ? !(state.fasileSon?.telegram>now) : R.sahibVaxti(state,n,now,env)<=now));
       if (gozle && !qabaqcadan) continue;
     }
     const file = path.join(dir, g.iz + ".mp4");
