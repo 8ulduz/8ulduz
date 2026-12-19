@@ -1,23 +1,23 @@
+v2 skip: 2134193154358431927 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134185286460662011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134181946137760105 — mövzu seçimi bağlıdır
 v2 skip: 2134178718343975213 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 1/5 gün AZ 10 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
-v2 az: 1 namizəd (keçdi 1): tg-unikal_az/102552 2dəq keçdi
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 14:01:33 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 14:01:33 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 11 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 4 şəxsi 4
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102552 3dəq eyni hadisə 1 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1714 ms — gələn 67, blok 15, köhnə 0, təkrar 8, sahib 0, təcili 1, az 0, dünya 25, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: instagram — son 24 saatda API ilə 80/100
-v2 post: youtube — 5zA_rRU5zzc
+v2 secim: 660 ms — gələn 66, blok 14, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: facebook — https://www.facebook.com/reel/2198900934332586
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/50/8/8/0,ok/230/8/4/3,ok/290/8/1/0,ok/561/8/4/4,ok/350/8/5/1,ok/621/8/7/1,ok/712/8/4/2,ok/531/8/3/3,ok/170/8/5/1,ok/200/8/4/4,ok/260/8/1/1,ok/441/8/1/1,ok/110/8/4/0,ok/80/8/8/8,ok/591/8/7/4,ok/20/8/8/6 X sıra 200/0,200/0,200/4,500/0,500/1,500/2,500/2,500/0,500/4,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 15, keş 15, ig ünvansız 9, x 22 (isti 13), 4 dəq 2, rss 630, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 67 namizəd (sahib 15, x 22, tg 42, ig 15, rss 630)
+v2 fetch: IG sıra ok/72/8/8/0,ok/252/8/4/3,ok/312/8/1/0,ok/583/8/4/4,ok/372/8/5/1,ok/643/8/7/1,ok/12/8/4/2,ok/553/8/3/3,ok/192/8/5/1,ok/222/8/4/4,ok/282/8/1/1,ok/463/8/1/1,ok/132/8/4/0,ok/102/8/8/8,ok/613/8/7/4,ok/42/8/8/6 X sıra 200/0,200/0,200/4,500/0,500/1,500/2,500/2,500/0,500/4,500/0,500/1,500/0,500/0
+v2 fetch: tg 65/71 kanal, video 41, ig 1/16 hesab, video 15, keş 15, ig ünvansız 9, x 22 (isti 13), 4 dəq 3, rss 631, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 66 namizəd (sahib 15, x 22, tg 41, ig 15, rss 631)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-unikal_az/102552 — eyni hadisə 0 dəq əvvəl
+v2 skip: tg-unikal_az/102552 — eyni hadisə 1 dəq əvvəl
 v2 skip: tg-minval_az/174501 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin partladılması nəticəsində ölən və yaralananlar olub.)
 v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan: Vətən müharibəsində yaralananların xəstəxanaya gətirilməsi)
 v2 skip: tg-azxeber1/66639 — təhlükəsizlik rəddi yapışıqdır (qan: Kiyevdə dörd nəfərin ölümü ilə nəticələnən partlayış baş verib.)
@@ -27,14 +27,14 @@ v2 skip: tg-vesti_az/102199 — təhlükəsizlik rəddi yapışıqdır (qan: Kiy
 v2 skip: tg-mediaaznews/218518 — eyni video
 v2 skip: tg-redaktoraaz/17791 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsi nəticəsində avtomobil ortadan iki yerə bölünüb.)
 v2 skip: 2134200628096254081 — mövzu seçimi bağlıdır
-v2 skip: tg-dostagentliyi/12278 — eyni video
 v2 skip: 2134197048195051812 — mövzu seçimi bağlıdır
 v2 skip: 2134197040137556145 — mövzu seçimi bağlıdır
 v2 skip: 2134193154358431927 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-mediaaznews/218512 — təhlükəsizlik rəddi yapışıqdır (qan: Luici Mandjone Braiyan Tompsonun qətli işi üzrə məhkum edildi.)
 v2 skip: 2134185286460662011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134181946137760105 — mövzu seçimi bağlıdır
 v2 skip: 2134178718343975213 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 14:01:33 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 14:01:33 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 11 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 4 şəxsi 4
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102552 3dəq eyni hadisə 0 dəq əvvəl
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 14:02:04 gün AZ 9 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 14:01:33 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 11 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 4 şəxsi 4
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102552 3dəq eyni hadisə 1 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 666 ms — gələn 66, blok 14, köhnə 0, təkrar 8, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: ig-18099092255168961 — Almaniyanın Vuppertal şəhərindəki asma dəmir yolu 1901-ci ildən fəaliyyət göstərir. — mesaj 3249
