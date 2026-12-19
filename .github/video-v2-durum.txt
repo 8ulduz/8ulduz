@@ -1,15 +1,18 @@
+v2 skip: 2134212153985167655 — mövzu seçimi bağlıdır
 v2 skip: 2134212141905584383 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan: Vətən müharibəsində yaralananların xəstəxanaya gətirilməsi)
 v2 skip: tg-azxeber1/66639 — təhlükəsizlik rəddi yapışıqdır (qan: Kiyevdə dörd nəfərin ölümü ilə nəticələnən partlayış baş verib.)
 v2 skip: 2134208432140157291 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24877 2dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24877 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2222 ms — gələn 102, blok 17, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 57, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 2250 ms — gələn 100, blok 17, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 55, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: IG sıra kes/308/8/8/0,kes/578/8/4/4,kes/91/8/2/0,kes/278/8/4/4,ok/0/8/4/1,kes/187/8/7/1,kes/123/8/3/2,kes/488/8/4/4,kes/217/8/4/0,kes/31/8/4/4,kes/728/8/1/1,kes/638/8/1/0,kes/608/8/3/0,kes/458/8/8/8,kes/668/8/2/2,kes/61/8/8/6, sorğu 1, saat 88/100
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
 v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/242/8/8/0,ok/512/8/4/4,ok/25/8/2/0,ok/212/8/4/4,ok/182/8/4/1,ok/121/8/7/1,ok/58/8/4/2,ok/422/8/4/4,ok/152/8/6/0,ok/693/8/4/4,ok/662/8/1/1,ok/572/8/1/0,ok/542/8/4/0,ok/392/8/8/8,ok/602/8/5/2,ok/272/8/8/6 X sıra 500/1,500/0,500/2,500/0,500/2,500/5,500/0,500/0,500/6,500/0,500/11,500/1,500/4
-v2 fetch: tg 71/71 kanal, video 55, ig 1/16 hesab, video 13, keş 15, ig ünvansız 11, x 46 (isti 13), 4 dəq 3, rss 587, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 102 namizəd (sahib 18, x 46, tg 55, ig 13, rss 587)
+v2 fetch: IG sıra ok/315/8/8/0,ok/585/8/4/4,ok/98/8/2/0,ok/285/8/4/4,ok/8/8/4/1,ok/194/8/7/1,ok/131/8/4/2,ok/495/8/4/4,ok/225/8/6/0,ok/38/8/4/4,ok/735/8/1/1,ok/645/8/1/0,ok/615/8/4/0,ok/465/8/8/8,ok/675/8/5/2,ok/68/8/8/6 X sıra 500/1,500/0,404/2,500/0,500/2,500/5,500/0,500/0,500/6,500/0,404/11,500/1,404/4
+v2 fetch: tg 71/71 kanal, video 54, ig 1/16 hesab, video 12, keş 15, ig ünvansız 11, x 46 (isti 13), 4 dəq 1, rss 592, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 4, uyğun 0
+v2 fetch: 100 namizəd (sahib 18, x 46, tg 54, ig 12, rss 592)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -34,7 +37,4 @@ v2 skip: tg-globalinfo_az/52296 — təhlükəsizlik rəddi yapışıqdır (qan:
 v2 skip: tg-azxeber1/66639 — təhlükəsizlik rəddi yapışıqdır (qan: Kiyevdə dörd nəfərin ölümü ilə nəticələnən partlayış baş verib.)
 v2 skip: 2134208432140157291 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24877 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1944 ms — gələn 102, blok 17, köhnə 0, təkrar 6, sahib 0, təcili 1, az 0, dünya 57, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
+v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24877 3dəq keçdi
