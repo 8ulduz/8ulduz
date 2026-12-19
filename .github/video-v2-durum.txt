@@ -1,15 +1,15 @@
-v2 fetch: IG sıra sebeke/1323/8/8/0,kes/121/8/1/1,kes/61/8/0/0,kes/511/8/5/5,kes/421/8/4/1,kes/151/8/7/1,kes/632/8/3/2,kes/271/8/3/3,kes/541/8/2/1,kes/241/8/6/6,kes/301/8/1/1,kes/722/8/1/1,ok/1/8/3/0,kes/331/8/8/8,kes/91/8/4/4,kes/361/8/8/7, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30002 ms, cavab 71/71, müddət 10118 ms, yeni video var
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11391 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 7/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11575 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 skip: tg-minval_az/174482 — təhlükəsizlik rəddi yapışıqdır (ai: Robotun akrobatik bacarıqlarının nümayiş etdirilməsi.)
+v2 skip: 2134157560022495628 — mövzu seçimi bağlıdır
+v2 skip: 2134155515693330823 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar nəticəsində çadır düşərgəsini su basıb.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
+v2 az: 1 namizəd (başqa 1): tg-demokrataz/22473 692dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 878 ms — gələn 58, blok 15, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 13065 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra sebeke/1328/8/8/0,ok/126/8/3/1,ok/66/8/1/0,ok/517/8/6/5,ok/426/8/5/1,ok/156/8/7/1,ok/637/8/4/2,ok/276/8/3/3,ok/547/8/4/1,ok/246/8/6/6,ok/306/8/1/1,ok/727/8/2/1,ok/6/8/4/0,ok/336/8/8/8,ok/96/8/7/4,ok/366/8/8/7 X sıra 500/6,500/10,500/3,500/0,500/1,500/0,500/4,500/0,500/1,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 29, ig 1/16 hesab, video 12, keş 15, ig ünvansız 8, x 22 (isti 13), 4 dəq 2, rss 595, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 58 namizəd (sahib 15, x 22, tg 29, ig 12, rss 595)
+v2 fetch: IG sıra sebeke/1367/8/8/0,ok/165/8/3/1,ok/105/8/1/0,ok/556/8/6/5,ok/465/8/5/1,ok/195/8/7/1,ok/676/8/4/2,ok/315/8/3/3,ok/586/8/4/1,ok/285/8/6/6,ok/345/8/1/1,ok/15/8/2/1,ok/45/8/4/0,ok/375/8/8/8,ok/135/8/7/4,ok/405/8/8/7 X sıra 500/6,500/10,500/3,500/0,500/1,500/0,500/4,500/0,500/1,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 29, ig 1/16 hesab, video 12, keş 15, ig ünvansız 8, x 22 (isti 13), 4 dəq 2, rss 600, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 58 namizəd (sahib 15, x 22, tg 29, ig 12, rss 600)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -34,7 +34,7 @@ v2 skip: tg-minval_az/174482 — təhlükəsizlik rəddi yapışıqdır (ai: Rob
 v2 skip: 2134157560022495628 — mövzu seçimi bağlıdır
 v2 skip: 2134155515693330823 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar nəticəsində çadır düşərgəsini su basıb.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
-v2 az: 1 namizəd (başqa 1): tg-demokrataz/22473 691dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-demokrataz/22473 692dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 624 ms — gələn 58, blok 15, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134196820074995858 — Eskişehirdə polisin saxla əmrinə tabe olmayan və avtomobilindən narkotik vasitə tapılan şəxs qardaşının şəxsiyyət vəsiqəsi ilə polisləri aldatmağa çalışıb. — mesaj 3242
+v2 secim: 538 ms — gələn 58, blok 15, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — son 24 saatda API ilə 78/100
