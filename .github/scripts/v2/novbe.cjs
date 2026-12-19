@@ -195,7 +195,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
       const p=state.posted.findLast(p=>p.id===g.id);
       if (!g.yalnizTikTok || g.sahib || g.q || env.TIKTOK==="0" ||
           !p || p.t!==g.rezT || p.nets.includes("tiktok")) { sil(); continue; }
-      if (sahibGozleyir || R.sahibVaxti(state,"tiktok",now,env)>now || state.tiktok?.emal) continue;
+      if (sahibGozleyir || !R.avtoQutuYeri(state,now,env) || state.tiktok?.emal) continue;
     }
     if (!enc || !fs.existsSync(enc)) {
       // Əvvəlki versiyada başqa işin diskinə aid fayl adı qala bilər. Köhnə qərarı qəbul etmə.

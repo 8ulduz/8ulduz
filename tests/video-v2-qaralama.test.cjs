@@ -632,16 +632,10 @@ test("hazır avtomatik videolar yer açılan kimi təzədən köhnəyə, ikinci 
   const b=elave("iki",now-600000);
   assert.ok(a && b);
   kohne(d,5,5);
-  say.redd="spam_risk_too_many_pending_share";
   await TK.izle(state,d.deps);
   await N.isle(ctx);
-  assert.equal(say.opens,1);
-  assert.equal(say.uploads,0);
-  assert.equal(state.tiktok.qutuFasilesi,true);
-  await N.isle({...ctx,now:now+25000});
-  assert.equal(say.opens,1);
-  say.redd="";
-  say.hal={q1:"PUBLISH_COMPLETE",q2:"PUBLISH_COMPLETE"};
+  assert.equal(say.opens,0);
+  say.hal={q1:"PUBLISH_COMPLETE",q2:"PUBLISH_COMPLETE",q3:"PUBLISH_COMPLETE"};
   let oyandi=0;
   const oyat=()=>oyandi++;
   ctx.opts.oyat=oyat;
@@ -656,17 +650,25 @@ test("hazır avtomatik videolar yer açılan kimi təzədən köhnəyə, ikinci 
   assert.equal(state.gozle.length,0);
   assert.deepEqual(state.posted.map(p=>p.nets),[["instagram","tiktok"],["facebook","tiktok"]]);
   await N.isle({...ctx,now:now+39000});
-  assert.equal(say.opens,3);
+  assert.equal(say.opens,2);
+  assert.equal(state.tiktok.qutu,4);
 });
 
-test("son boş yer sahibin tapşırığı gözləyirsə avtomatik montaja getmir",async t=>{
+test("son yer sahibin əmri gözləməyəndə də avtomatik montaja getmir",async t=>{
   const d=avtoHazir(t),{elave,state,ctx,say,now}=d;
   kohne(d,4,4);
   elave("nomre",now-180000);
   await N.isle({...ctx,sahibGozleyir:true});
   assert.equal(say.opens,0);
   await N.isle(ctx);
-  assert.equal(say.uploads,1,d.logs.join("\n"));
+  assert.equal(say.opens,0,d.logs.join("\n"));
+  assert.equal(state.gozle.length,1);
+  assert.equal(state.tiktok.sahibYeri,true);
+  assert.equal(script("v2/ritm").avtoQutuYeri(state,now,d.deps.env),false);
+  say.hal={q0:"PUBLISH_COMPLETE"};
+  await TK.izle(state,{...d.deps,now:now+61000});
+  await N.isle({...ctx,now:now+62000});
+  assert.equal(say.uploads,1);
   assert.equal(state.gozle.length,0);
 });
 
@@ -685,5 +687,29 @@ test("avtomatik TikTok paketinə yalnız təsdiqli açıq dərcdən sonra icazə
     await N.isle(ctx);
     assert.equal(say.opens,0,sebeb);
     assert.equal(say.uploads,0,sebeb);
+  }
+});
+
+test("son saatın beşinci yeri də sahib və imzalı təsdiq üçün qalır, saat keçəndə avtomatik növbə açılır",async t=>{
+  for (const hal of ["sahib","təsdiq","avtomatik"]) {
+    const d=avtoHazir(t),{elave,state,ctx,say,now,file,deps}=d;
+    kohne(d,4,0,saat-90000);
+    elave("son"+hal,now-120000);
+    await TK.izle(state,deps);
+    const R=script("v2/ritm");
+    assert.equal(state.tiktok.sahibYeri,true);
+    assert.ok(!R.plan(state,now,deps.env,{nov:"tg",m:"xeber",_az:true}).az.includes("tiktok"));
+    assert.ok(R.plan(state,now,deps.env,sahib).sahib.includes("tiktok"));
+    await N.isle(ctx);
+    assert.equal(say.opens,0);
+    if(hal==="avtomatik"){
+      t.mock.method(Date,"now",()=>now+96000);
+      await TK.izle(state,{...deps,now:now+95000});
+      await N.isle({...ctx,now:now+96000});
+    }else{
+      if(hal==="təsdiq") deps.tesdiq=TK.iz(file);
+      await TK.tiktok(file,hal==="sahib"?sahib:x,deps);
+    }
+    assert.equal(say.uploads,1,hal+" "+d.logs.join(" "));
   }
 });
