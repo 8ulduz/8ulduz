@@ -1,4 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 az: 1 namizəd (başqa 1): 2134299170877952127 105dəq 4 dəqiqə həddi və 
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1020 ms — gələn 122, blok 19, köhnə 2, təkrar 15, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: hazırdır, proqnoz 2026-12-20
+v2 tesdiq: 2134310805734920651 — İstanbulda avtosalondan xərac istəyən şəxslər dörd avtomobili yandırıb. — mesaj 3299
