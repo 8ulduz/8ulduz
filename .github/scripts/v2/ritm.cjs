@@ -109,8 +109,11 @@ function sahibVaxti(state,n,now,env) {
 // Artıq təsdiq edilmiş montajı ayrıca çatdıranda ictimai 60/40
 // bölgüsünü ikinci dəfə tətbiq etmirik. Hesabın fasiləsi və həddi qalır.
 function qaralamaYeri(state, now, env, x) {
-  return env.TIKTOK !== "0" && (x?.tesdiqli === true || x?.sahib === true) &&
-    hesab(state, "tiktok", now).yer;
+  const hazir = state.posted?.findLast(p=>p.id===String(x?.id));
+  const avto = x && Q.avtomatik(x) && hazir?.hash && hazir.hash===x.hash &&
+    !hazir.nets.includes("tiktok") && hazir.nets.some(n=>["instagram","facebook","youtube"].includes(n));
+  return env.TIKTOK !== "0" && Boolean(x?.tesdiqli === true || x?.sahib === true || avto) &&
+    sahibQutu(state,now,env).yer;
 }
 function plan(state, now, env, x = {}) {
   const adlar = hedefler(env, x._berpa ? x : {sahib:true, duration:x?.duration});

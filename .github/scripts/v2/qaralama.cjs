@@ -40,7 +40,7 @@ const destek = new WeakMap();
 const ayar = env => ({ ...env, TIKTOK_MODE:"inbox", VIDEO_SONRA:"0", GUNLUK_PLAN:"1",
   TIKTOK_POLLS:"3", TIKTOK_POLL_MS:"2000" });
 const catdi = e => Boolean(e?.p && e.v === "inbox" && ["SEND_TO_USER_INBOX","PUBLISH_COMPLETE"].includes(e.s));
-const gozleyir = (g,now) => g.until > now && (g.sahib ? g.tekrar?.includes("tiktok") : g.yalnizTikTok && g.q) &&
+const gozleyir = (g,now) => g.until > now && (g.sahib ? g.tekrar?.includes("tiktok") : g.yalnizTikTok && (g.q || g.avto)) &&
   now < (g.q?.t || g.rezT*1000 || g.t) + Q.QARALAMA_MS;
 function yenile(hal, state, env, now, oyat) {
   const d = TT.inboxDurum(state,now,{...TT.options(ayar(env)),tezYoxla:env.TIKTOK_QUTU_TEZ==="1"});
@@ -52,10 +52,11 @@ function yenile(hal, state, env, now, oyat) {
     const sahibAcildi = hal.tiktok?.qutuFasilesi && !env.TIKTOK_MAX_DAY &&
       !d.fasilə && !d.saatSon && !d.statusXeta && !d.emal;
     let oyandi = false;
-    if (bosaldi || sahibAcildi) {
+    const yerArtib = hal.tiktok?.sahibYeri && !d.sahibYeri && !d.sonra;
+    if (bosaldi || sahibAcildi || yerArtib) {
       // Təkcə qaralama gözləyirsə, digər hesabın təkrar vaxtına toxunmadan oyat.
       for (const g of hal.gozle || []) {
-        if (!gozleyir(g,now) || (!bosaldi && !g.sahib)) continue;
+        if (!gozleyir(g,now) || (!bosaldi && !yerArtib && !g.sahib && !g.avto)) continue;
         oyandi = true;
         if (!g.sahib || g.tekrar.length===1) g.sonra = Math.min(g.sonra || now,now);
         else g.tikOyat = true;
@@ -158,7 +159,19 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   const v2QutuSor = x.sahib===true && x.sahibBot===1 && emr>0 && emr<=now+30000 && aktual() &&
     hal?.posted?.some(p=>p.id===meta.id && p.t===meta.rezT && p.pay==="sahib" && !p.nets.includes("tiktok")) &&
     require("./son-kadr.cjs").temiz(x,file);
-  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual, v2QutuSor,
+  // Son yeri yalnız bu real rezerv və ya dərc olunmuş eyni montaj
+  // işlədə bilər. Status sorğuları gedərkən gələn yeni əmri də nəzərə al.
+  const v2SonYer = () => {
+    const indi = saat();
+    const p=hal?.posted?.findLast(p=>p.id===meta.id);
+    return !x.sahib && !!p && p.t===meta.rezT && p.hash && p.hash===x.hash && !p.nets.includes("tiktok") &&
+      ((p.proses && p.hedefler?.includes("tiktok")) || p.nets.some(n=>["instagram","facebook","youtube"].includes(n))) &&
+      indi<p.t*1000+Q.QARALAMA_MS && aktual() && !hal.gozle?.some(g=>g.id!==meta.id && !g.avto && gozleyir(g,indi)) &&
+      !hal.posted.some(q=>q.pay==="sahib" && q.proses && q.hedefler?.includes("tiktok") &&
+        !q.nets.includes("tiktok") && indi-q.t*1000<900000) &&
+      require("./son-kadr.cjs").temiz(x,file);
+  };
+  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual, v2QutuSor, v2SonYer,
     v2Icaze: v => v === video && (razi || Q.avtomatik(x)) });
   if (state.auth) await save();
   const e = state.posted?.[meta.id];

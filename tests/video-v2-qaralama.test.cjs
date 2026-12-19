@@ -608,3 +608,82 @@ test("TikTok qəbzi yalnız tətbiqdəki bildirişə yönəldir, şəxsi cavab �
   assert.doesNotMatch(m,/Telegram|Черновики|channel-only/);
   assert.equal(say,1);
 });
+
+function avtoHazir(t) {
+  const d=inbox(t), {file,dir,now,deps}=d, state=deps.state=H.bos();
+  deps.env.VIDEO_V2_CANLI="1";
+  const elave=(id,at,nets=["facebook"])=>{
+    fs.writeFileSync(file,"0000ftypvideo-8ulduz.az-"+id);
+    const v={...x,id,hash:"fayl-"+id,title:"Bakıda yeni avtobus marşrutu açılıb "+id,
+      _az:true,nov:"tg",m:"xeber",publishedAt:new Date(at-30000).toISOString(),xeberSon:at+210000};
+    script("v2/son-kadr").qeyd(v,file);
+    H.qeydPost(state,v,at,nets);
+    return N.avtoPaket(state,deps.env,dir,file,v,at+8000);
+  };
+  const ctx={state,dir,now,env:deps.env,log:deps.log,f:deps.fetch,
+    opts:{qerarAl:async()=>[],paylas:async()=>assert.fail("ictimai paylaşım təkrarlanmamalıdır")},
+    VE:{blokSebebi:()=>"",istisnaVar:()=>false},VTK:{silinibTekrar:()=>""},siyaset:()=>""};
+  return {...d,state,ctx,elave};
+}
+
+test("hazır avtomatik videolar yer açılan kimi təzədən köhnəyə, ikinci ictimai dərc olmadan gedir",async t=>{
+  const d=avtoHazir(t),{elave,state,say,ctx,now,hal,logs}=d;
+  const a=elave("bir",now-900000,["instagram"]);
+  const b=elave("iki",now-600000);
+  assert.ok(a && b);
+  kohne(d,5,5);
+  say.redd="spam_risk_too_many_pending_share";
+  await TK.izle(state,d.deps);
+  await N.isle(ctx);
+  assert.equal(say.opens,1);
+  assert.equal(say.uploads,0);
+  assert.equal(state.tiktok.qutuFasilesi,true);
+  await N.isle({...ctx,now:now+25000});
+  assert.equal(say.opens,1);
+  say.redd="";
+  say.hal={q1:"PUBLISH_COMPLETE",q2:"PUBLISH_COMPLETE"};
+  let oyandi=0;
+  const oyat=()=>oyandi++;
+  ctx.opts.oyat=oyat;
+  await TK.izle(state,{...d.deps,now:now+31000,oyat});
+  assert.equal(oyandi,1);
+  await N.isle({...ctx,now:now+32000});
+  assert.equal(say.uploads,1,logs.join("\n"));
+  assert.ok(hal().posted.iki?.p);
+  assert.ok(!hal().posted.bir);
+  await N.isle({...ctx,now:now+37000});
+  assert.equal(say.uploads,2,logs.join("\n"));
+  assert.equal(state.gozle.length,0);
+  assert.deepEqual(state.posted.map(p=>p.nets),[["instagram","tiktok"],["facebook","tiktok"]]);
+  await N.isle({...ctx,now:now+39000});
+  assert.equal(say.opens,3);
+});
+
+test("son boş yer sahibin tapşırığı gözləyirsə avtomatik montaja getmir",async t=>{
+  const d=avtoHazir(t),{elave,state,ctx,say,now}=d;
+  kohne(d,4,4);
+  elave("nomre",now-180000);
+  await N.isle({...ctx,sahibGozleyir:true});
+  assert.equal(say.opens,0);
+  await N.isle(ctx);
+  assert.equal(say.uploads,1,d.logs.join("\n"));
+  assert.equal(state.gozle.length,0);
+});
+
+test("avtomatik TikTok paketinə yalnız təsdiqli açıq dərcdən sonra icazə var, vaxt və fayl dəyişdirilmir",async t=>{
+  for(const sebeb of ["dərcsiz","qəbz","müddət","vaxtı keçib","dəyişib","başqa rezerv","siyasət","söndürülüb"]){
+    const {state,ctx,say,elave,now,dir}=avtoHazir(t);
+    const g=elave("qorunan",now-60000,sebeb==="dərcsiz"?[]:sebeb==="qəbz"?["youtube","tiktok"]:["youtube"]);
+    if(["dərcsiz","qəbz"].includes(sebeb)){ assert.equal(g,undefined); continue; }
+    assert.ok(g);
+    if(sebeb==="müddət") g.until+=saat;
+    if(sebeb==="vaxtı keçib") ctx.now=now+saat;
+    if(sebeb==="dəyişib") fs.writeFileSync(path.join(dir,g.iz+".enc"),"x");
+    if(sebeb==="başqa rezerv") state.posted[0].t++;
+    if(sebeb==="siyasət") ctx.siyaset=()=>"blok";
+    if(sebeb==="söndürülüb") ctx.env.TIKTOK="0";
+    await N.isle(ctx);
+    assert.equal(say.opens,0,sebeb);
+    assert.equal(say.uploads,0,sebeb);
+  }
+});

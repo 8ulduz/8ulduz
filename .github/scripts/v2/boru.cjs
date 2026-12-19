@@ -685,6 +685,12 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, state, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }) || []; }
     catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
     await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen, nets.tekrar);
+    if (!sec.sahib && nets.length && !nets.some(n=>n.net==="tiktok")) {
+      try {
+        if (N.avtoPaket(state,env,dir,fayl,sec,saat()))
+          setir(log,"post","tiktok — hazır montaj qaralama növbəsindədir",env);
+      } catch { setir(log,"post","tiktok — hazır montaj saxlanmadı",env); }
+    }
     if (sec.kino && !sec.sahib && env.VIDEO_V2_MONTAJ==="1") {
       try { require("./kino-novbe.cjs").saxla(state,sec,fayl,{env,dir,log}); }
       catch { setir(log,"montaj","səhnənin ikinci hesab üçün nüsxəsi saxlanmadı",env); }
