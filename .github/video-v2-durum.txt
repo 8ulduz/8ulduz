@@ -36,5 +36,5 @@ v2 skip: 2134297702946992266 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər açıq gün AZ 15 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 5/5 gün AZ 3 digər 0 təsdiq 12 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2134299170877952127 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1672 ms — gələn 141, blok 23, köhnə 1, təkrar 13, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 981 ms — gələn 141, blok 23, köhnə 1, təkrar 13, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
