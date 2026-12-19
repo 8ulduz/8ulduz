@@ -1,23 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134106086403604673 — təhlükəsizlik rəddi yapışıqdır (qan: Gunter_AUT Fraxioma hücum edir.)
-v2 skip: 2134101104837238945 — mövzu seçimi bağlıdır
-v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
-v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
-v2 skip: 2134084311326580858 — mövzu seçimi bağlıdır
-v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
-v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
-v2 skip: 2134076811298386161 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 357 ms — gələn 45, blok 9, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/453/8/8/1,ok/423/8/7/4,ok/393/8/4/1,ok/333/8/5/4,ok/303/8/4/1,ok/273/8/7/1,ok/243/8/4/2,ok/213/8/3/3,ok/153/8/4/1,ok/123/8/6/6,ok/93/8/1/1,ok/63/8/4/2,ok/483/8/7/1,ok/33/8/8/8,ok/573/8/6/5,ok/513/8/8/7 X sıra 500/4,200/13,500/0,500/0,500/0,200/0,200/0,500/0,500/0,500/0,500/2,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 1, ig 0/16 hesab, video 1, keş 16, ig ünvansız 1, x 30 (isti 13), 4 dəq 0, rss 119, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 45 namizəd (sahib 14, x 30, tg 1, ig 1, rss 119)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -38,3 +18,23 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 386 ms — gələn 45, blok 9, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 fetch: sahib növbəsi 77
+v2 fetch: IG sıra ok/460/8/8/1,ok/430/8/7/4,ok/400/8/4/1,ok/340/8/5/4,ok/310/8/4/1,ok/280/8/7/1,ok/250/8/4/2,ok/220/8/3/3,ok/160/8/4/1,ok/130/8/6/6,ok/100/8/1/1,ok/70/8/4/2,ok/490/8/7/1,ok/40/8/8/8,ok/580/8/6/5,ok/520/8/8/7 X sıra 500/4,200/13,500/0,500/0,500/0,200/0,200/0,500/0,500/0,500/0,500/2,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 1, ig 0/16 hesab, video 1, keş 16, ig ünvansız 1, x 30 (isti 13), 4 dəq 0, rss 119, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 45 namizəd (sahib 14, x 30, tg 1, ig 1, rss 119)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134106086403604673 — təhlükəsizlik rəddi yapışıqdır (qan: Gunter_AUT Fraxioma hücum edir.)
+v2 skip: 2134101104837238945 — mövzu seçimi bağlıdır
+v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
+v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
+v2 skip: 2134084311326580858 — mövzu seçimi bağlıdır
+v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
+v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
+v2 skip: 2134076811298386161 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
