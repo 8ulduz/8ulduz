@@ -1,14 +1,17 @@
+v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
+v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
+v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
+v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
+v2 skip: 2134084311326580858 — mövzu seçimi bağlıdır
+v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
+v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 570 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11361 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11361 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 578 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/134/8/8/1,ok/404/8/7/4,ok/374/8/4/1,ok/524/8/5/4,ok/344/8/4/1,ok/194/8/7/1,ok/284/8/4/2,ok/224/8/3/3,ok/164/8/4/1,ok/104/8/6/6,ok/44/8/1/1,ok/14/8/4/2,ok/464/8/4/1,ok/584/8/8/8,ok/554/8/6/5,ok/494/8/8/7 X sıra 500/4,500/19,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/0
+v2 fetch: IG sıra ok/146/8/8/1,ok/416/8/7/4,ok/386/8/4/1,ok/536/8/5/4,ok/356/8/4/1,ok/206/8/7/1,ok/296/8/4/2,ok/236/8/3/3,ok/176/8/4/1,ok/116/8/6/6,ok/56/8/1/1,ok/26/8/4/2,ok/476/8/4/1,ok/596/8/8/8,ok/566/8/6/5,ok/506/8/8/7 X sıra 500/4,500/19,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/0
 v2 fetch: tg 71/71 kanal, video 2, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 44 (isti 13), 4 dəq 1, rss 119, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 60 namizəd (sahib 14, x 44, tg 2, ig 1, rss 119)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
 v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 578 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
