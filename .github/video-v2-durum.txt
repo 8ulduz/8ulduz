@@ -1,27 +1,18 @@
-v2 skip: 2134242004020449444 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
-v2 skip: 2134240144911679624 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 12 digər 1 təsdiq 11 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 1 təsdiq 11 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 11 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2041 ms — gələn 98, blok 11, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/545/8/8/0,kes/486/8/3/3,kes/306/8/2/0,kes/426/8/4/4,kes/396/8/3/1,kes/276/8/7/1,kes/243/8/3/2,kes/213/8/3/3,kes/33/8/4/0,kes/93/8/4/4,kes/63/8/0/0,ok/3/8/2/2,-,-,-,kes/123/8/8/7, sorğu 1, saat 16/100
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11458 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11459 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30001 ms, cavab 70/71, müddət 12838 ms, yeni video yoxdur, əskik anews_az
+v2 fetch: IG sıra kes/32/8/8/0,ok/1/8/3/3,kes/487/8/2/0,kes/607/8/4/4,kes/577/8/3/1,kes/457/8/7/1,kes/425/8/3/2,kes/395/8/3/3,kes/215/8/4/0,kes/275/8/4/4,kes/245/8/0/0,kes/185/8/2/2,kes/122/8/2/0,kes/92/8/8/8,kes/62/8/2/2,kes/305/8/8/7, sorğu 1, saat 21/100
 v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra ok/554/8/8/0,ok/495/8/4/3,ok/315/8/2/0,ok/435/8/4/4,ok/405/8/3/1,ok/285/8/7/1,ok/252/8/4/2,ok/222/8/3/3,ok/42/8/5/0,ok/102/8/4/4,ok/72/8/0/0,ok/12/8/2/2,-,-,-,ok/132/8/8/7 X sıra 500/0,200/0,500/0,200/0,500/0,500/7,200/3,500/0,200/7,500/0,500/0,200/0,500/0
-v2 fetch: tg 70/71 kanal, video 66, ig 1/16 hesab, video 10, keş 12, ig ünvansız 7, x 42 (isti 13), 4 dəq 1, rss 543, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 100 namizəd (sahib 19, x 42, tg 66, ig 10, rss 543)
+v2 fetch: IG sıra ok/36/8/8/0,ok/5/8/4/3,ok/491/8/2/0,ok/611/8/4/4,ok/581/8/3/1,ok/461/8/7/1,ok/429/8/4/2,ok/399/8/3/3,ok/219/8/5/0,ok/279/8/4/4,ok/249/8/0/0,ok/189/8/2/2,ok/126/8/4/0,ok/96/8/8/8,ok/66/8/5/2,ok/309/8/8/7 X sıra 500/0,500/0,500/0,500/0,200/0,200/7,200/3,200/0,200/7,500/0,500/0,200/0,500/0
+v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 10, keş 15, ig ünvansız 7, x 42 (isti 13), 4 dəq 0, rss 546, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 100 namizəd (sahib 19, x 42, tg 66, ig 10, rss 546)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134283686019252567 — mövzu seçimi bağlıdır
@@ -38,3 +29,12 @@ v2 skip: 2134240144911679624 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 12 digər 1 təsdiq 11 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 1 təsdiq 11 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 11 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1934 ms — gələn 100, blok 11, köhnə 0, təkrar 12, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11471 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11809 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 11982 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 86
