@@ -1,15 +1,7 @@
-v2 secim: 1775 ms — gələn 118, blok 11, köhnə 2, təkrar 12, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11343 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11520 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 12522 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra ok/410/8/8/0,ok/138/8/4/3,ok/230/8/3/0,ok/380/8/3/3,ok/320/8/3/1,ok/290/8/7/1,ok/260/8/4/2,ok/200/8/4/4,ok/470/8/4/0,ok/108/8/3/3,ok/77/8/0/0,ok/47/8/2/2,ok/17/8/4/0,ok/560/8/8/8,ok/500/8/5/2,ok/440/8/8/7 X sıra 500/3,500/0,500/5,500/1,500/0,500/7,500/3,200/0,200/7,500/0,500/11,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 65, ig 1/16 hesab, video 9, keş 15, ig ünvansız 6, x 58 (isti 13), 4 dəq 3, rss 516, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 118 namizəd (sahib 19, x 58, tg 65, ig 9, rss 516)
+v2 fetch: IG sıra ok/460/8/8/0,ok/188/8/4/3,ok/280/8/3/0,ok/430/8/3/3,ok/370/8/3/1,ok/340/8/7/1,ok/310/8/4/2,ok/250/8/4/4,ok/520/8/4/0,ok/158/8/3/3,ok/127/8/0/0,ok/97/8/2/2,ok/67/8/4/0,ok/7/8/8/8,ok/550/8/5/2,ok/490/8/8/7 X sıra 500/3,500/0,500/5,500/1,500/0,500/7,500/3,500/0,500/7,500/0,500/11,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 66, ig 1/16 hesab, video 9, keş 15, ig ünvansız 6, x 58 (isti 13), 4 dəq 4, rss 515, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 119 namizəd (sahib 19, x 58, tg 66, ig 9, rss 515)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +30,11 @@ v2 skip: tg-Axaraz/144049 — köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 12 digər 1 təsdiq 12 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 1 təsdiq 12 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 12 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 1 namizəd (başqa 1): tg-globalinfo_az/52304 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1722 ms — gələn 119, blok 11, köhnə 2, təkrar 12, sahib 0, təcili 0, az 0, dünya 79, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/71, müddət 10432 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11359 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 19/19, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11359 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
