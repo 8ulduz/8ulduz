@@ -35,6 +35,6 @@ v2 skip: 2134302746484383810 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 22:06:59 gün AZ 18 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 22:06:26 gün AZ 15 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 5/5 gün AZ 3 digər 0 təsdiq 12 şəxsi 4
 v2 az: 1 namizəd (eyni 1): tg-oxuaze/203965 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1571 ms — gələn 146, blok 24, köhnə 0, təkrar 15, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
-v2 merhele: instagram hazırlıq 49 s, növbə 0 s, qalıb 68 s
+v2 secim: 1959 ms — gələn 146, blok 24, köhnə 0, təkrar 15, sahib 0, təcili 0, az 0, dünya 80, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 13839 ms, yeni video var
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
