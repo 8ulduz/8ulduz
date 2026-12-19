@@ -46,10 +46,12 @@ async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
   const siyahi = list => list.map(n => adlar[n] || n).join(", ");
   const derc = r.post.filter(n=>n!=="tiktok");
   const tik = require("./qaralama.cjs").bildiris(state,x,r,nets);
+  const yt = derc.includes("youtube") && nets.find(n=>n.net==="youtube" && /^[a-zA-Z0-9_-]{11}$/.test(n.id || ""));
   const metn = [
     (derc.length ? "Paylaşıldı: " : "Video: ") + (x.title || x.id),
     derc.length ? siyahi(derc) : "",
     tik,
+    yt ? "YouTube Studio-da idarə edin https://studio.youtube.com/video/"+yt.id+"/edit" : "",
     r.tekrar.length ? (r.gozleyir ? "Yenidən yoxlanacaq: " : "Çatmadı: ") + siyahi(r.tekrar) : "",
     r.qeyriMueyyen.length ? "Qəbul təsdiqlənmədi: " + siyahi(r.qeyriMueyyen) : "",
     ...nets.map(n=>n.link).filter(l=>/^https:\/\//.test(l || "") && !tik.includes(l))

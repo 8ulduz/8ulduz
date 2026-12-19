@@ -463,3 +463,82 @@ test("TikTok Retry-After müddəti dərc qəbzi gələndə də gözlənilir",asy
   assert.equal(say.opens,0);
   assert.equal((await TK.tiktok(file,sahib,{...deps,now:now+1301000}))?.id,"pid1");
 });
+
+test("sahibin yeni əmri üçün gözləmə 2, sonra 4 dəqiqədir, eyni fayl bir dəfə gedir", async t=>{
+  const d=inbox(t),{file,deps,say,now,hal}=d;
+  const state=deps.state=H.bos();
+  const v={...sahib,nov:"sahib",gelib:new Date(now-5000).toISOString()};
+  script("v2/son-kadr").qeyd(v,file);
+  H.qeydPost(state,v,now,["telegram"]);
+  kohne(d,5,5);
+  say.redd="spam_risk_too_many_pending_share";
+  const at=s=>TK.tiktok(file,v,{...deps,now:now+s*1000});
+  await at(0);
+  await at(61);
+  assert.equal(say.opens,1);
+  await at(120);
+  await at(359);
+  assert.equal(say.opens,2);
+  assert.equal(say.uploads,0);
+  say.redd="";
+  assert.equal((await at(360))?.net,"tiktok");
+  await at(361);
+  assert.equal(say.uploads,1);
+  assert.equal(hal().inboxRejectedAt,undefined);
+});
+
+test("köhnə 40 dəqiqəlik fasilə sahib üçün ilk rəddən hesablanır, beş qəbz növbəni yatızdırmır",async t=>{
+  const d=inbox(t),{deps,now,hal,say}=d;
+  const sec=Math.floor(now/1000);
+  const state=deps.state=H.bos();
+  kohne(d,5,5);
+  hal().pause=hal().inboxPause=sec+2400;
+  hal().inboxStep=3;
+  const g={sahib:true,t:now,rezT:sec,until:now+saat,sonra:now+2400000,tekrar:["tiktok"]};
+  const adi={t:now,until:g.until,sonra:g.sonra,q:{t:now},yalnizTikTok:true};
+  state.gozle=[g,adi];
+  let oyandi=0;
+  const at=s=>TK.izle(state,{...deps,now:now+s*1000,oyat:()=>oyandi++});
+  await at(30);
+  await at(120);
+  assert.equal(hal().pause,sec+240);
+  assert.equal(oyandi,0);
+  await at(241);
+  assert.equal(state.tiktok.dolu,true);
+  assert.equal(state.tiktok.qutuFasilesi,false);
+  assert.equal(oyandi,1);
+  assert.equal(g.sonra,now+241000);
+  assert.equal(adi.sonra,now+2400000);
+  assert.equal(say.opens,0);
+});
+
+test("qəbzin 24 saatı bitəndə yerli fasilə də bitir, TikTok-un Retry-After həddi isə qalır", async t=>{
+  for(const server of [0,1300]){
+    const d=inbox(t),{file,deps,now,hal}=d;
+    const state=deps.state=H.bos();
+    const v={...sahib,nov:"sahib",gelib:new Date(now-5000).toISOString()};
+    script("v2/son-kadr").qeyd(v,file);
+    H.qeydPost(state,v,now,["telegram"]);
+    kohne(d,5,5,24*saat-94000);
+    const f=deps.fetch;
+    deps.fetch=async(url,o)=>url.endsWith("/inbox/video/init/")?
+      new Response(JSON.stringify({error:{code:"spam_risk_too_many_pending_share"}}),{status:403,headers:{"Retry-After":String(server)}}):f(url,o);
+    await TK.tiktok(file,v,deps);
+    assert.equal(hal().pause,Math.floor(now/1000)+(server||90));
+    await TK.izle(state,{...deps,now:now+95000});
+    assert.equal(state.tiktok.qutuFasilesi,Boolean(server));
+  }
+});
+
+test("qutu qəbzindən sonra TikTok FAILED qaytaranda yerli pending_share fasiləsi bitir",async t=>{
+  const d=inbox(t),{file,deps,now,say}=d;
+  const state=deps.state=H.bos();
+  kohne(d,4,4);
+  say.redd="spam_risk_too_many_pending_share";
+  await TK.tiktok(file,sahib,deps);
+  say.hal={q0:"FAILED"};
+  await TK.izle(state,{...deps,now:now+61000});
+  assert.equal(state.tiktok.qutu,3);
+  assert.equal(state.tiktok.qutuFasilesi,false);
+  assert.equal(say.uploads,0);
+});
