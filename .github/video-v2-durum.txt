@@ -1,12 +1,7 @@
-v2 skip: 2134163994625650863 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:54:10 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:54:27 gün AZ 8 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 9 digər 1 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 4
-v2 az: 1 namizəd (keçdi 1): tg-gomrukaz/15959 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1385 ms — gələn 69, blok 18, köhnə 0, təkrar 10, sahib 0, təcili 1, az 0, dünya 24, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/468/8/8/0,ok/108/8/3/2,ok/648/8/2/0,ok/498/8/5/4,ok/408/8/5/1,ok/168/8/7/1,ok/228/8/4/2,ok/678/8/3/3,ok/17/8/5/1,vaxt/1098/8/6/6,ok/378/8/1/1,ok/528/8/2/1,ok/47/8/4/0,ok/318/8/8/8,ok/138/8/7/4,ok/198/8/8/7 X sıra 500/6,500/10,500/3,500/0,404/1,404/1,500/3,500/0,500/1,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 35, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 24 (isti 13), 4 dəq 3, rss 651, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 69 namizəd (sahib 15, x 24, tg 35, ig 16, rss 651)
+v2 fetch: IG sıra ok/528/8/8/0,ok/168/8/3/2,ok/17/8/2/0,ok/558/8/5/4,ok/468/8/5/1,ok/228/8/7/1,ok/288/8/4/2,ok/47/8/3/3,ok/77/8/5/1,vaxt/1158/8/6/6,ok/438/8/1/1,ok/588/8/2/1,ok/107/8/4/0,ok/378/8/8/8,ok/198/8/7/4,ok/258/8/8/7 X sıra 500/6,500/10,500/3,500/0,404/1,404/1,500/3,500/0,500/1,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 35, ig 1/16 hesab, video 16, keş 15, ig ünvansız 9, x 24 (isti 13), 4 dəq 2, rss 647, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 69 namizəd (sahib 15, x 24, tg 35, ig 16, rss 647)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +30,11 @@ v2 skip: 2134169507195224552 — mövzu seçimi bağlıdır
 v2 skip: 2134168362460524990 — mövzu seçimi bağlıdır
 v2 skip: 2134166764158423457 — mövzu seçimi bağlıdır
 v2 skip: 2134163994625650863 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:54:10 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:54:27 gün AZ 8 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 9 digər 1 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 4
-v2 az: 1 namizəd (keçdi 1): tg-gomrukaz/15959 1dəq keçdi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:54:10 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:57:07 gün AZ 8 digər 1 təsdiq 7 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 9 digər 1 təsdiq 7 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 4
+v2 az: 1 namizəd (keçdi 1): tg-gomrukaz/15959 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1018 ms — gələn 69, blok 18, köhnə 0, təkrar 10, sahib 0, təcili 1, az 0, dünya 23, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: youtube — 15pd6HWcr78
+v2 post: tg-gomrukaz/15959 — Sual: Tərkibində əqli mülkiyyət hüquqlarının obyektləri olan malların Dövlət Gömrük Komitəsi tərəfindən aparılan reyestri ilə necə tanış ola bilərəm? — youtube
+v2 merhele: tg-gomrukaz/15959 — aşkar 32 s (ilk oxunuş 29 s, növbə 3 s), endirmə 2 s, tərcümə 23 s, montaj 43 s, yükləmə 5 s, cəmi 110 s
+v2 gecikme: tg-gomrukaz/15959 — Sual: Tərkibində əqli mülkiyyət hüquqlarının obyektləri olan malların Dövlət Gömrük Komitəsi tərəfindən aparılan reyestri ilə necə tanış ola bilərəm? — aşkar 32 s (ilk oxunuş 29 s, növbə 3 s), endirmə 2 s, tərcümə 23 s, montaj 43 s, yükləmə 5 s, cəmi 110 s, təzə youtube=https://youtu.be/15pd6HWcr78
