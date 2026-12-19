@@ -1,4 +1,6 @@
-v2 fetch: 112 namizəd (sahib 19, x 57, tg 38, ig 13, rss 485)
+v2 fetch: IG sıra ok/252/8/8/0,ok/68/8/2/2,ok/100/8/3/0,ok/222/8/3/3,ok/192/8/3/1,ok/130/8/7/1,ok/37/8/4/2,ok/495/8/4/4,ok/7/8/4/0,ok/465/8/5/5,ok/435/8/0/0,ok/404/8/2/2,ok/344/8/4/1,ok/314/8/8/8,ok/284/8/6/3,ok/525/8/8/7 X sıra 500/0,404/0,500/0,500/0,500/0,500/9,404/2,500/0,404/10,500/0,404/10,404/0,500/0
+v2 fetch: tg 71/71 kanal, video 49, ig 1/16 hesab, video 13, keş 15, ig ünvansız 4, x 57 (isti 13), 4 dəq 2, rss 480, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 121 namizəd (sahib 19, x 57, tg 49, ig 13, rss 480)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -29,12 +31,10 @@ v2 skip: tg-crossmediaaz/25819 — mövzu seçimi bağlıdır
 v2 skip: 2134285119775277198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134283686019252567 — mövzu seçimi bağlıdır
 v2 skip: 2134282777411424585 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 308 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 310 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134277800689279199 — mövzu seçimi bağlıdır
 v2 skip: 2134275053575344365 — təhlükəsizlik rəddi yapışıqdır (qan: Rəssamın xüsusi texnika ilə kağız üzərində üçölçülü koridor çəkməsi)
 v2 skip: 2134274665728114788 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 14 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 12 digər 1 təsdiq 16 şəxsi 10, youtube son 60 dəq 3/5 gün AZ 19 digər 1 təsdiq 15 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2134299170877952127 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2769 ms — gələn 112, blok 18, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
+v2 skip: tg-aztv_resmi/50503 — eyni video
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 14 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 12 digər 1 təsdiq 16 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 16 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2134299170877952127 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
