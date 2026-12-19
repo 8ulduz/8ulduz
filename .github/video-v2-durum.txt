@@ -1,23 +1,3 @@
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
-v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
-v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
-v2 skip: 2134076811298386161 — mövzu seçimi bağlıdır
-v2 skip: 2134064919293141319 — təhlükəsizlik rəddi yapışıqdır (qan: Rus əsgərinin motosikletlə tank əleyhinə xəndəyi keçmək cəhdi uğursuzluqla nəticələnib.)
-v2 skip: 2134056696641151483 — mövzu seçimi bağlıdır
-v2 skip: 2134055833986064487 — təhlükəsizlik rəddi yapışıqdır (qan: Havai fişəyin təsiri ilə etirazçının montu partlamışdır.)
-v2 skip: tg-oxuaze/203899 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-mediaaznews/218480 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 229 ms — gələn 34, blok 8, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 3, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/260/8/8/1,ok/200/8/7/4,ok/170/8/4/1,ok/140/8/5/4,ok/110/8/4/1,ok/80/8/7/1,ok/20/8/4/2,ok/560/8/3/3,ok/530/8/4/1,ok/500/8/6/6,ok/470/8/1/1,ok/440/8/4/2,ok/380/8/7/1,ok/350/8/8/8,ok/320/8/6/5,ok/290/8/8/7 X sıra 500/4,500/1,500/1,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/5,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 5, ig 1/16 hesab, video 1, keş 15, ig ünvansız 1, x 15 (isti 13), 4 dəq 0, rss 140, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 34 namizəd (sahib 14, x 15, tg 5, ig 1, rss 140)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +16,25 @@ v2 skip: tg-mediaaznews/218480 — köhnə xəbər: ilk dərc 200 dəq əvvəl (
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 204 ms — gələn 34, blok 8, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 3, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 secim: 222 ms — gələn 34, blok 8, köhnə 2, təkrar 5, sahib 0, təcili 0, az 0, dünya 4, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 77
+v2 fetch: IG sıra ok/300/8/8/1,ok/240/8/7/4,ok/210/8/4/1,ok/180/8/5/4,ok/150/8/4/1,ok/120/8/7/1,ok/60/8/4/2,ok/30/8/3/3,ok/570/8/4/1,ok/540/8/6/6,ok/510/8/1/1,ok/480/8/4/2,ok/420/8/7/1,ok/390/8/8/8,ok/360/8/6/5,ok/330/8/8/7 X sıra 500/4,500/1,500/1,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/5,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 5, ig 1/16 hesab, video 1, keş 15, ig ünvansız 1, x 15 (isti 13), 4 dəq 0, rss 140, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 34 namizəd (sahib 14, x 15, tg 5, ig 1, rss 140)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
+v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
+v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
+v2 skip: 2134076811298386161 — mövzu seçimi bağlıdır
+v2 skip: 2134064919293141319 — təhlükəsizlik rəddi yapışıqdır (qan: Rus əsgərinin motosikletlə tank əleyhinə xəndəyi keçmək cəhdi uğursuzluqla nəticələnib.)
+v2 skip: 2134056696641151483 — mövzu seçimi bağlıdır
+v2 skip: 2134055833986064487 — təhlükəsizlik rəddi yapışıqdır (qan: Havai fişəyin təsiri ilə etirazçının montu partlamışdır.)
+v2 skip: tg-oxuaze/203899 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-mediaaznews/218480 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
