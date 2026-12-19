@@ -1,4 +1,3 @@
-v2 skip: tg-redaktoraaz/17791 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsi nəticəsində avtomobil ortadan iki yerə bölünüb.)
 v2 skip: 2134200628096254081 — mövzu seçimi bağlıdır
 v2 skip: tg-dostagentliyi/12278 — eyni video
 v2 skip: 2134197048195051812 — mövzu seçimi bağlıdır
@@ -38,3 +37,4 @@ v2 skip: 2134197040137556145 — mövzu seçimi bağlıdır
 v2 skip: 2134193154358431927 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 9 digər 1 təsdiq 9 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 9 digər 1 təsdiq 9 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 12 digər 1 təsdiq 9 şəxsi 7, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
+v2 sahib: 1 növbədə, təzə 1: 2133861699425821021
