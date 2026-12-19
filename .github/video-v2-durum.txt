@@ -1,14 +1,12 @@
-v2 skip: 2134176108027261029 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-modern_azz/96765 — eyni video
-v2 skip: tg-oxuaze/203914 — təhlükəsizlik rəddi yapışıqdır (qan: Şirkət rəhbərinin qətlə yetirilməsi.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 10 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 872 ms — gələn 65, blok 17, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/2/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 11577 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/743/8/8/0,ok/22/8/3/2,ok/142/8/1/0,ok/322/8/5/5,ok/202/8/5/1,ok/443/8/7/1,ok/52/8/4/2,ok/262/8/3/3,ok/623/8/5/1,ok/803/8/4/4,ok/82/8/1/1,ok/232/8/1/1,ok/773/8/4/0,ok/713/8/8/8,ok/413/8/7/4,ok/503/8/8/7 X sıra 500/6,200/0,200/4,500/0,500/1,500/2,500/2,500/0,200/4,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 42, ig 1/16 hesab, video 14, keş 15, ig ünvansız 9, x 21 (isti 13), 4 dəq 0, rss 649, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 65 namizəd (sahib 15, x 21, tg 42, ig 14, rss 649)
+v2 fetch: IG sıra ok/817/8/8/0,ok/96/8/3/2,ok/216/8/1/0,ok/396/8/5/5,ok/276/8/5/1,ok/517/8/7/1,ok/126/8/4/2,ok/336/8/3/3,ok/697/8/5/1,ok/66/8/4/4,ok/156/8/1/1,ok/306/8/1/1,ok/847/8/4/0,ok/36/8/8/8,ok/487/8/7/4,ok/577/8/8/7 X sıra 200/0,200/0,200/4,500/0,500/1,500/2,500/2,500/0,200/4,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 42, ig 0/16 hesab, video 14, keş 16, ig ünvansız 9, x 21 (isti 13), 4 dəq 0, rss 643, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 65 namizəd (sahib 15, x 21, tg 42, ig 14, rss 643)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +33,8 @@ v2 skip: 2134176828273168487 — təhlükəsizlik rəddi yapışıqdır (qan: S�
 v2 skip: 2134176108027261029 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-modern_azz/96765 — eyni video
 v2 skip: tg-oxuaze/203914 — təhlükəsizlik rəddi yapışıqdır (qan: Şirkət rəhbərinin qətlə yetirilməsi.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 10 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 8 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 10 digər 1 təsdiq 8 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 926 ms — gələn 65, blok 17, köhnə 0, təkrar 9, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-minval_az/174500 — təsdiq müddəti bitdi
