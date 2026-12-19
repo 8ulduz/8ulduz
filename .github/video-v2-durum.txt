@@ -1,7 +1,8 @@
+v2 secim: 1357 ms — gələn 113, blok 18, köhnə 1, təkrar 14, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 86
-v2 fetch: IG sıra ok/382/8/8/0,ok/292/8/2/2,ok/52/8/2/0,ok/232/8/2/2,ok/172/8/3/1,ok/142/8/7/1,ok/112/8/4/2,ok/82/8/4/4,-,-,-,-,-,-,-,ok/322/8/8/7 X sıra 500/6,500/0,500/0,500/0,404/0,500/0,500/0,500/0,404/0,404/0,500/0,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 44, ig 0/16 hesab, video 7, keş 9, ig ünvansız 6, x 52 (isti 13), 4 dəq 0, rss 499, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 107 namizəd (sahib 19, x 52, tg 44, ig 7, rss 499)
+v2 fetch: IG sıra ok/548/8/8/0,ok/458/8/2/2,ok/218/8/2/0,ok/398/8/2/2,ok/338/8/3/1,ok/308/8/7/1,ok/278/8/4/2,ok/248/8/4/4,ok/158/8/4/0,ok/128/8/4/4,ok/98/8/0/0,ok/68/8/2/2,ok/38/8/4/1,-,-,ok/489/8/8/7 X sıra 500/6,500/0,500/3,500/0,500/0,500/0,500/0,500/0,404/0,404/0,404/0,404/0,404/0
+v2 fetch: tg 70/71 kanal, video 44, ig 0/16 hesab, video 11, keş 14, ig ünvansız 6, x 53 (isti 13), 4 dəq 3, rss 500, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 113 namizəd (sahib 19, x 53, tg 44, ig 11, rss 500)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -14,10 +15,12 @@ v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-kulis_az/17830 — eyni video
 v2 skip: 2134303014345457666 — mövzu seçimi bağlıdır
 v2 skip: 2134300454796562552 — mövzu seçimi bağlıdır
 v2 skip: 2134297702946992266 — mövzu seçimi bağlıdır
 v2 skip: 2134294922945827105 — mövzu seçimi bağlıdır
+v2 skip: ig-18622773580065685 — eyni video
 v2 skip: 2134291950014701796 — mövzu seçimi bağlıdır
 v2 skip: 2134291921782915465 — mövzu seçimi bağlıdır
 v2 skip: 2134291130439070081 — mövzu seçimi bağlıdır
@@ -32,9 +35,6 @@ v2 skip: 2134272541023965272 — mövzu seçimi bağlıdır
 v2 skip: tg-globalinfo_az/52302 — mövzu seçimi bağlıdır
 v2 skip: 2134270275692683368 — mövzu seçimi bağlıdır
 v2 skip: 2134266119691346007 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-azxeber1/66646 — köhnə xəbər: ilk dərc 262 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 13 digər 1 təsdiq 13 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 11 digər 1 təsdiq 13 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 13 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1120 ms — gələn 107, blok 18, köhnə 1, təkrar 12, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
+v2 skip: tg-azxeber1/66646 — köhnə xəbər: ilk dərc 264 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 19:29:30 gün AZ 13 digər 1 təsdiq 13 şəxsi 10, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 19:29:30 gün AZ 11 digər 1 təsdiq 13 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 13 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
+v2 az: 1 namizəd (eyni 1): tg-kulis_az/17830 1dəq eyni video
