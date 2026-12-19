@@ -1,0 +1,168 @@
+"""Xarici nitqin yoxlanmış tərcüməsini orijinal səslə qarışdır."""
+import asyncio
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import wave
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ses-server"))
+from az_text import for_voice
+
+SR = 48000
+ASAGI = "az-AZ-BabekNeural"
+YUXARI = "az-AZ-BanuNeural"
+
+
+def oxu(args, data=None):
+    return subprocess.run(["ffmpeg", "-nostdin", "-v", "error", *args, "-ar", str(SR),
+                           "-f", "f32le", "-"], input=data, capture_output=True,
+                          check=True, timeout=12).stdout
+
+
+def ton(audio):
+    # Müxtəlif registrlər üçün iki standart səs. Tək pik və küy seçim etmir.
+    a = audio[::6].mean(axis=1)
+    hz = []
+    for i in range(0, len(a)-400, max(240, len(a)//75)):
+        x = a[i:i+400] - a[i:i+400].mean()
+        if np.mean(x*x) < 1e-6:
+            continue
+        r = np.correlate(x, x, "full")[399:]
+        k = np.argmax(r[24:101])+24
+        if r[k] > .48*r[0]:
+            hz.append(8000/k)
+    return float(np.median(hz)) if len(hz) >= 5 else None
+
+
+def frazalar(audio, cues):
+    out = []
+    voice = ASAGI
+    for c in cues:
+        b, s, m = c["b"], c["s"], c["m"].strip()
+        if not (0 <= b < s <= len(audio)/SR+.05 and m) or (out and b < out[-1]["b"]):
+            raise ValueError("vaxt")
+        f = ton(audio[round(b*SR):round(s*SR)])
+        if f and (f < 158 or f > 182):
+            voice = ASAGI if f < 158 else YUXARI
+        p = out[-1] if out else None
+        # Eyni replikanı bölən qısa pauzalarda intonasiya pozulmasın.
+        if (p and voice == p["voice"] and b-p["s"] <= .38 and s-p["b"] <= 10
+                and not re.search(r'[.!?…][»”"]?$', p["m"])):
+            p["m"] += " " + m
+            p["s"] = max(p["s"], s)
+        else:
+            out.append(dict(b=b, s=s, m=m, voice=voice))
+    return out
+
+
+async def sintez(groups):
+    import edge_tts
+    limit = asyncio.Semaphore(3)
+
+    async def bir(g):
+        text = for_voice(g["m"])
+        async with limit:
+            for attempt in range(2):
+                try:
+                    buf = bytearray()
+                    words = []
+                    tts = edge_tts.Communicate(text, g["voice"], boundary="WordBoundary",
+                                               connect_timeout=4, receive_timeout=7)
+                    async for part in tts.stream():
+                        if part["type"] == "audio":
+                            buf.extend(part["data"])
+                        elif part["type"] == "WordBoundary":
+                            words.append(part)
+                    # Kəsik şəbəkə cavabını tam oxunuş hesab etmə.
+                    if not words or len(words) < sum(bool(re.search(r"\w", w)) for w in text.split()):
+                        raise ValueError("söz")
+                    x = np.frombuffer(oxu(["-i", "-", "-ac", "1"], buf), "<f4")
+                    end = (words[-1]["offset"] + words[-1]["duration"])/1e7
+                    if len(x)/SR < end-.05:
+                        raise ValueError("son")
+                    active = np.flatnonzero(np.abs(x) > .002)
+                    return x[max(0, active[0]-2400):active[-1]+4800]
+                except Exception:
+                    if attempt:
+                        raise
+                    await asyncio.sleep(.3)
+    return await asyncio.gather(*(bir(g) for g in groups))
+
+
+def plan(groups, tracks, duration):
+    if not groups or len(groups) != len(tracks):
+        raise ValueError("natamam")
+    # Son replikadan geriyə hesabla. İlk fasilə növbəti cümlənin
+    # normal sürətlə oxuna biləcəyi vaxtı əlindən almasın.
+    ends = [duration-.04]*len(groups)
+    for i in reversed(range(len(groups))):
+        ends[i] = min(ends[i], groups[i]["s"]+.65)
+        if i:
+            start = max(groups[i]["b"], ends[i]-len(tracks[i])/SR)
+            ends[i-1] = min(start-.055, groups[i]["b"]+.4)
+    out = []
+    free = 0
+    for i, (g, x) in enumerate(zip(groups, tracks)):
+        stop = ends[i]
+        length = len(x)/SR
+        # İlk söz orijinalda eşidilsin. Vaxt dardırsa əvvəl gecikməni azalt.
+        lead = .48 if i == 0 or g["b"]-groups[i-1]["s"] > .65 else .14
+        at = max(free, g["b"] + min(lead, max(0, stop-g["b"]-length)))
+        room = stop-at
+        if room <= 0 or at-g["b"] > .55 or length > room*1.22:
+            raise ValueError("vaxt")
+        if length > room:
+            tempo = min(1.22, length/max(.01, room-.035))
+            x = np.frombuffer(oxu(["-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                                   "-af", f"atempo={tempo}"], x.tobytes()), "<f4")
+        if len(x) < .08*SR or len(x)/SR > room+.025 or not np.isfinite(x).all() or np.max(np.abs(x)) < .005:
+            raise ValueError("səs")
+        out.append((round(at*SR), x))
+        free = at + len(x)/SR + .055
+    return out
+
+
+def qarisdir(audio, pieces):
+    # Orijinal stereo qalır. Keçiddə səsi tədricən azaldıb pauzada geri qaytar.
+    gain = np.ones(len(audio), dtype=np.float32)
+    for i, x in pieces:
+        j = i+len(x)
+        if j > len(audio):
+            raise ValueError("son")
+        a, b = max(0, i-int(.12*SR)), min(len(audio), j+int(.32*SR))
+        gain[a:i] = np.minimum(gain[a:i], np.linspace(1, .18, i-a))
+        gain[i:j] = .18
+        gain[j:b] = np.minimum(gain[j:b], np.linspace(.18, 1, b-j))
+    audio *= gain[:, None]
+    for i, x in pieces:
+        level = min(.125/np.sqrt(np.mean(x*x)), .77/np.max(np.abs(x)))
+        audio[i:i+len(x)] += (level*x)[:, None]
+    return audio
+
+
+def hazirla(file, out, cues, duration):
+    if not (0 < duration <= 180 and 0 < len(cues) <= 120):
+        raise ValueError("müddət")
+    data = oxu(["-i", file, "-map", "0:a:0", "-t", str(duration), "-af",
+                "aresample=48000:first_pts=0", "-ac", "2"])
+    audio = np.frombuffer(data, "<f4").reshape(-1, 2).copy()
+    groups = frazalar(audio, cues)
+    tracks = asyncio.run(asyncio.wait_for(sintez(groups), timeout=23))
+    pieces = plan(groups, tracks, min(duration, len(audio)/SR))
+    mix = qarisdir(audio, pieces)
+    with wave.open(out, "wb") as wav:
+        wav.setparams((2, 2, SR, 0, "NONE", ""))
+        wav.writeframes((np.clip(mix, -1, 1)*32767).astype("<i2").tobytes())
+    return len(pieces)
+
+
+if __name__ == "__main__":
+    try:
+        print(hazirla(sys.argv[1], sys.argv[2], **json.load(sys.stdin)))
+    except Exception as e:
+        print(str(e) if type(e) is ValueError and str(e) in {"səs", "vaxt", "son", "söz"} else "sintez")
+        sys.exit(1)
