@@ -1,3 +1,8 @@
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
@@ -28,13 +33,8 @@ v2 skip: tg-futbolpressaz/58707 — mövzu seçimi bağlıdır
 v2 skip: tg-crossmediaaz/25819 — mövzu seçimi bağlıdır
 v2 skip: 2134285119775277198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134284641435853311 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 20:48:42 gün AZ 16 digər 1 təsdiq 19 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər növbə 20:49:47 gün AZ 13 digər 1 təsdiq 19 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 19 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2134299170877952127 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 20:48:42 gün AZ 16 digər 1 təsdiq 19 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 xəbər növbə 20:49:47 gün AZ 14 digər 1 təsdiq 19 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 19 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2134299170877952127 122dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 780 ms — gələn 127, blok 23, köhnə 1, təkrar 14, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/1803/8/8/0,kes/1592/8/2/2,kes/1532/8/3/0,kes/1743/8/2/2,kes/1682/8/3/1,kes/1652/8/7/1,ok/0/8/3/2,kes/1472/8/4/4,kes/1442/8/3/0,kes/1412/8/5/5,kes/1352/8/0/0,vaxt/1983/8/2/2,kes/1382/8/2/1,kes/1262/8/8/8,kes/60/8/3/3,kes/30/8/8/8, sorğu 1, saat 36/100
-v2 post: instagram — https://www.instagram.com/reel/DhIyad1nAt-/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: hava-2026-12-20 — Hava proqnozu, 20 dekabr: Bakıda qismən buludlu hava, 0°…+8° — facebook, instagram
-v2 merhele: hava-2026-12-20 — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 48 s, yükləmə 68 s, cəmi 71 s
-v2 gecikme: hava-2026-12-20 — Hava proqnozu, 20 dekabr: Bakıda qismən buludlu hava, 0°…+8° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 48 s, yükləmə 68 s, cəmi 71 s, təzə deyil facebook=https://www.facebook.com/reel/1063745120104124 instagram=https://www.instagram.com/reel/DhIyad1nAt-/
+v2 secim: 831 ms — gələn 128, blok 23, köhnə 1, təkrar 14, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
+v2 hava: eyni video artıq növbədədir
