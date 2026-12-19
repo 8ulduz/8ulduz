@@ -1,4 +1,3 @@
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 884 ms — gələn 140, blok 28, köhnə 2, təkrar 15, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
 v2 montaj: baxis ffmpeg alinmadi cəhd 6
 v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 21, emalda 0
+v2 sec: demon başladı
