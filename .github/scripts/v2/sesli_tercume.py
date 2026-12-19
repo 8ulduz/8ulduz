@@ -101,8 +101,13 @@ def plan(groups, tracks, duration):
     ends = [duration-.04]*len(groups)
     for i in reversed(range(len(groups))):
         ends[i] = min(ends[i], groups[i]["s"]+.65)
+        x = tracks[i]
+        if len(x) < .08*SR or not np.isfinite(x).all() or np.max(np.abs(x)) < .005:
+            raise ValueError("səs")
+        if len(x)/SR > (ends[i]-groups[i]["b"])*1.22:
+            raise ValueError("vaxt")
         if i:
-            start = max(groups[i]["b"], ends[i]-len(tracks[i])/SR)
+            start = max(groups[i]["b"], ends[i]-len(x)/SR)
             ends[i-1] = min(start-.055, groups[i]["b"]+.4)
     out = []
     free = 0
