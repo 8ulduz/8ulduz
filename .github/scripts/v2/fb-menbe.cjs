@@ -54,7 +54,7 @@ function meqale(m,s) {
     /[\p{L}\d][\p{L}\d_-]{4,}/u.test(u.pathname);
 }
 function video(x) {
-  return x?.nov === "fb" && x.sahib === false && x.lang === "az" &&
+  return x?.nov === "fb" && x.sahib === false && (x.lang === "az" || (x.lang==="en" && x.source==="AnewZ TV")) &&
     typeof x.id==="string" && /^fb-[1-9]\d{5,24}$/.test(x.id) &&
     x.link === "https://www.facebook.com/watch/?v="+x.id.slice(3) &&
     x.sourceUrl===x.link && !!tap(x.source,x.kanal,x.sayt);
@@ -65,15 +65,17 @@ function aday(v,p,m,now,token,meta) {
       (v.published!==true && !(meta && v.published===undefined)) ||
       !Q.tezePenceresinde(now-Date.parse(v.created_time))) return;
   const raw = [v.title,v.description].filter(t=>typeof t==="string").join("\n");
+  const beynelxalq=Q.beynelxalqVideo(m.ad);
+  const lang=m.ad==="AnewZ TV"?"en":"az";
   const text = VK.metnTemiz(raw);
   const muellif = VK.muellifOf(raw,[m.ad,m.kanal]);
-  if (raw.includes(token) || !Q.azBasliq(text) ||
+  if (raw.includes(token) || (lang==="az" ? !Q.azBasliq(text) : !/[a-z]{3,}/i.test(text)) ||
       VK.muxalifetMetn(raw) || VK.muxalifet(muellif)) return;
   const link = "https://www.facebook.com/watch/?v="+v.id;
-  const x = {id:"fb-"+v.id,nov:"fb",m:"xeber",sahib:false,source:m.ad,lang:"az",
+  const x = {id:"fb-"+v.id,nov:"fb",m:"xeber",sahib:false,source:m.ad,lang,
     title:Q.menbeSetri(text).basliq.slice(0,300),text,summary:text,publishedAt:new Date(v.created_time).toISOString(),
     link,sourceUrl:link,kanal:m.kanal,sayt:m.sayt,muellif};
-  if (Q.azHadise(x)===false || VM.yayim(x) || Q.proqnoz(x)) return;
+  if ((!beynelxalq && Q.azHadise(x)===false) || VM.yayim(x) || Q.proqnoz(x)) return;
   const urls = (raw.match(/https:\/\/[^\s<>"']+/gi) || []).map(u=>u.replace(/[).,;]+$/,""));
   const articles = [...new Set(urls.filter(u=>meqale(m,u)))];
   const article = articles.length===1 ? articles[0] : "";

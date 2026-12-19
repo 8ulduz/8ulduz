@@ -435,6 +435,9 @@ const redmi = red => REDLER.has(red);
 // Sıra: sahib → təcili → təzə Azərbaycan → dünya/X/Telegram/Instagram → qalan. Kvota və kino həddi yalnız sıranı dəyişir.
 const MV = require("./movzu.cjs");
 const PILLE = ["sahib", "tecili", "az", "hava", "dunya", "genis"];
+// Bu redaksiyaların beynəlxalq xəbərləri təsdiq üçün seçilə bilər.
+// Kanalın adı mövzunu Azərbaycan xəbəri etmir.
+const beynelxalqVideo = ad => ad==="AnewZ" || ad==="AnewZ TV";
 const azMenbe = x => Boolean(x?.az) || x?.nov === "fb" || x?.nov === "tg" || x?.nov === "rss" || (x?.nov === "ig" && x?.m !== "hesab");
 const herf = s => String(s || "").toLocaleLowerCase("az").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c");
 const AZ_YER = "baki gence semkir sumqayit naxcivan sirvan mingecevir lenkeran quba samaxi agdam xankendi susa yevlax berde zaqatala qax sabirabad salyan masalli astara imisli kurdemir goycay agsu ismayilli qusar xacmaz siyezen qobustan xezer qebele oguz balaken tovuz agstafa goranboy terter agcabedi beyleqan fizuli cebrail zengilan qubadli lacin kelbecer neftcala bilasuvar saatli hacigabul azerbaycan azerbaycanli qarabag masazir absheron abseron yasamal suraxani zabrat bilgeh pirallahi xirdalan sabuncu goygol goytepe agdere xocali xocavend zerdab samux gedebey xizi lerik yardimli sabran".split(" ");
@@ -574,5 +577,5 @@ module.exports = {
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
-  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
+  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
 };

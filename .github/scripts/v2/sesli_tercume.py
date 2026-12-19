@@ -46,12 +46,15 @@ def frazalar(audio, cues):
         if not (0 <= b < s <= len(audio)/SR+.05 and m) or (out and b < out[-1]["b"]):
             raise ValueError("vaxt")
         f = ton(audio[round(b*SR):round(s*SR)])
-        if f and (f < 158 or f > 182):
-            voice = ASAGI if f < 158 else YUXARI
         p = out[-1] if out else None
+        # Bir cümlənin içində tək vurğunun tonu dəyişməsi diktoru dəyişməsin.
+        davam = p and b-p["s"] <= .38 and not re.search(r'[.!?…][»”"]?$', p["m"])
+        if f and (not davam or f < 135 or f > 213) and (f < 158 or f > 182):
+            voice = ASAGI if f < 158 else YUXARI
         # Eyni replikanı bölən qısa pauzalarda intonasiya pozulmasın.
-        if (p and voice == p["voice"] and b-p["s"] <= .38 and s-p["b"] <= 10
-                and not re.search(r'[.!?…][»”"]?$', p["m"])):
+        if (p and voice == p["voice"] and b-p["s"] <= .38 and s-p["b"] <= 13
+                and (davam or (b-p["s"] <= .18 and len(p["m"]) < 55
+                               and not re.search(r'[?!][»”"]?$', p["m"])))):
             p["m"] += " " + m
             p["s"] = max(p["s"], s)
         else:
@@ -70,8 +73,12 @@ async def sintez(groups):
                 try:
                     buf = bytearray()
                     words = []
+                    # Sürətli nitqdə əvvəl səs mühərrikinin təbii tempini seç.
+                    # Sözlərin arasından audio çıxarılmır.
+                    rate = min(10, max(0, round(100*(len(text.split())/(g["s"]-g["b"])/2.55-1))))
                     tts = edge_tts.Communicate(text, g["voice"], boundary="WordBoundary",
-                                               connect_timeout=4, receive_timeout=7)
+                                               pitch="+5Hz" if g["voice"] == ASAGI else "+0Hz",
+                                               rate=f"+{rate}%", connect_timeout=4, receive_timeout=7)
                     async for part in tts.stream():
                         if part["type"] == "audio":
                             buf.extend(part["data"])
@@ -115,10 +122,13 @@ def plan(groups, tracks, duration):
         stop = ends[i]
         length = len(x)/SR
         # İlk söz orijinalda eşidilsin. Vaxt dardırsa əvvəl gecikməni azalt.
-        lead = .48 if i == 0 or g["b"]-groups[i-1]["s"] > .65 else .14
+        # Uzun müsahibənin girişində əvvəl orijinal eşidilir. Buna görə
+        # nitqi sürətləndirmə və gecikməni növbəti cümləyə daşıma.
+        first = i == 0 or g["b"]-groups[i-1]["s"] > .65
+        lead = min(2.8, .48 + .18*max(0, g["s"]-g["b"]-3)) if first else .14
         at = max(free, g["b"] + min(lead, max(0, stop-g["b"]-length)))
         room = stop-at
-        if room <= 0 or at-g["b"] > .55 or length > room*1.22:
+        if room <= 0 or at-g["b"] > max(.55, lead+.001) or length > room*1.22:
             raise ValueError("vaxt")
         if length > room:
             tempo = min(1.22, length/max(.01, room-.035))
@@ -134,12 +144,17 @@ def plan(groups, tracks, duration):
 def qarisdir(audio, pieces):
     # Orijinal stereo qalır. Keçiddə səsi tədricən azaldıb pauzada geri qaytar.
     gain = np.ones(len(audio), dtype=np.float32)
+    last = None
     for i, x in pieces:
         j = i+len(x)
         if j > len(audio):
             raise ValueError("son")
         a, b = max(0, i-int(.12*SR)), min(len(audio), j+int(.32*SR))
         gain[a:i] = np.minimum(gain[a:i], np.linspace(1, .18, i-a))
+        # Qısa nəfəs fasilələrində fon səsi birdən qalxıb-enməsin.
+        if last is not None and i-last < .5*SR:
+            gain[last:i] = .18
+        last = j
         gain[i:j] = .18
         gain[j:b] = np.minimum(gain[j:b], np.linspace(.18, 1, b-j))
     audio *= gain[:, None]

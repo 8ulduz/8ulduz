@@ -93,11 +93,30 @@ async function tamamla(src,cues,al,redakte=false) {
       // Ayrı-ayrı sətirlər boşdursa yalnız onları öz konteksti ilə bərpa et.
       const bos=qrup.filter(j=>!out[j]);
       if (bos.length && (bos.length<qrup.length || redakte)) {
-        await alVeYoxla(bos,qaralama,true);
+        // Bir-birindən uzaq iki itki eyni söhbətin qonşu sətirləri deyil.
+        for (let j=0;j<bos.length;) {
+          const start=j++;
+          while (j<bos.length && bos[j]===bos[j-1]+1) j++;
+          await alVeYoxla(bos.slice(start,j),qaralama,true);
+        }
       }
       if (qrup.some(j=>!out[j])) return [];
     }
   }
   return out;
 }
-module.exports = { lazim, yaz, hisseler, metn, tamamla, ehate };
+// Yalnız həmin xarici replikaların səsini redaktə sorğusuna əlavə et.
+// Texniki səbəbdən səs açılmasa mətn üzrə ikinci yoxlama qüvvədədir.
+function sesHissesi(file, rows, run=require("node:child_process").spawnSync) {
+  if (!rows?.length || rows.length>12 || !rows.every(({b,s})=>Number.isFinite(b) &&
+      Number.isFinite(s) && b>=0 && s>b && s<=180)) return null;
+  const end=rows.at(-1).s, start=rows[0].b;
+  if (end<=start) return null;
+  const select=rows.map(({b,s})=>"between(t,"+(b-start).toFixed(3)+","+(s-start).toFixed(3)+")").join("+");
+  const r=run("ffmpeg",["-nostdin","-v","error","-ss",String(start),"-t",String(end-start),"-i",file,
+    "-map","0:a:0","-af","aselect='"+select+"',asetpts=N/SR/TB","-ac","1","-ar","16000",
+    "-b:a","48k","-f","mp3","pipe:1"],{maxBuffer:1500000,timeout:5000,killSignal:"SIGKILL"});
+  if(r.status!==0 || !r.stdout?.length) return null;
+  return {mime_type:"audio/mpeg",data:r.stdout.toString("base64")};
+}
+module.exports = { sesHissesi, lazim, yaz, hisseler, metn, tamamla, ehate };

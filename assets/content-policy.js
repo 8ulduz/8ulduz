@@ -6,7 +6,7 @@ window.CONTENT_POLICY = {
     "Sportinfo": ["sportinfo.az"], "Qol.az": ["qol.az"], "Fanat.az": ["fanat.az"], "Oxu.az": ["oxu.az"], "Publika.az": ["publika.az"], "Lent.az": ["lent.az"],
     "Axar.az": ["axar.az"], "Olke.az": ["olke.az"], "Yenicag.az": ["yenicag.az"], "AzVision.az": ["azvision.az"],
     "Moderator.az": ["moderator.az"], "Bizim.Media": ["bizim.media"], "Reyting.az": ["reyting.az"],
-    "News24.az": ["news24.az"], "Anews.az": ["anews.az"], "Aznews.az": ["aznews.az"], "Zim.az": ["zim.az"],
+    "News24.az": ["news24.az"], "Anews.az": ["anews.az"], "AnewZ": ["az.anewz.tv"], "AnewZ TV": ["anewz.tv"], "Aznews.az": ["aznews.az"], "Zim.az": ["zim.az"],
     "Konkret.az": ["konkret.az"], "525.az": ["525.az"], "İki Sahil": ["ikisahil.az"], "Femida.az": ["femida.az"],
     "Ordu.az": ["ordu.az"], "Azpolitika.info": ["azpolitika.info"], "Marja.az": ["marja.az"], "Banco.az": ["banco.az"],
     "Media.az": ["media.az"], "Report": ["report.az"], "Trend": ["trend.az"], "Trend RU": ["trend.az"],

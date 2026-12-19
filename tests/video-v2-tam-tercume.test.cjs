@@ -142,3 +142,29 @@ test("redaktorun sxemi hər tərcümə üçün ayrıca şəxs və məna yoxlamas
   const j=await Y.sorgu(p,[],{env:{GEMINI_API_KEY:"test"},fetch});
   assert.deepEqual(j.altyazi,az);
 });
+
+test("sual, farsca rəqəm, ayrı-ayrı itmiş replikaların öz konteksti",async()=>{
+  assert.equal(Y.tercumeSetri("Вы придёте?","Gələcəksiniz."),"");
+  assert.equal(Y.tercumeSetri("چند روز؟ ۱۲","Neçə gün? 12"),"Neçə gün? 12");
+  assert.equal(Y.tercumeSetri("۱۲ نفر","13 nəfər"),"");
+  const again=[];
+  const result=await A.tamamla(src,az,async(rows,ctx)=>{
+    if(!ctx.yeniden)return [az[1]];
+    again.push([ctx.evvel,ctx.sonra]);
+    return [az[rows[0].b]];
+  },true);
+  assert.deepEqual(again,[[undefined,src[1].m],[src[1].m,undefined]]);
+  assert.deepEqual(result,az);
+});
+test("xarici danışığın yalnız seçilmiş sətirləri dinlənir",async()=>{
+  const ses=A.sesHissesi("src.mp4",[src[0],src[2]],(cmd,args)=>{
+    assert.ok(args.includes("aselect='between(t,0.000,1.000)+between(t,2.000,3.000)',asetpts=N/SR/TB"));
+    return {status:0,stdout:Buffer.from("test")};
+  });
+  const p=Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,basliq:"Başlıq",hisseler:src,qaralama:az.map(c=>c.m)});
+  await Y.sorgu(p,[],{ses,gemini:async parts=>{
+    assert.deepEqual(parts[0].inline_data,ses);
+    assert.ok(parts.at(-1).text.includes("I did not call."));
+    return JSON.stringify({setirler:az.map(c=>c.m),yoxlama:["1t","1c","3t"].map(x=>({menbe:x,ceviri:x,tam:true}))});
+  }});
+});

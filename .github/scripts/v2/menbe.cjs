@@ -882,7 +882,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   const qisa = () => { const u = AbortSignal.timeout(tgTimeoutMs); return signal ? AbortSignal.any([signal, u]) : u; };
   const isler = [];
   const aktivIlk = (a,b) => Number(a.aktiv === false) - Number(b.aktiv === false);
-  tgSay ??= tgLent?.tam ? Infinity : 42;
+  tgSay ??= tgLent?.tam ? Infinity : 43;
   igSay ??= tgLent?.tam ? Infinity : 15;
   const esas = telegramKanallar(root).filter(m=>!tgLent?.tam || m.aktiv!==false).sort(aktivIlk).slice(0, tgSay);
   const tgKanallar = tgLent?.yerli && tgSay>0 ? tgLent.yerli.telegram(esas) : esas;

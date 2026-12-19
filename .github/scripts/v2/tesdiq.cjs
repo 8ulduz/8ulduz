@@ -18,6 +18,7 @@ function basliqIzi(title) {
 }
 function izler(x) {
   const iz = {};
+  if (["ses","yazi"].includes(x.tercumeNovu)) iz.tercumeNovu=x.tercumeNovu;
   for (const k of ["hash","goruntuIzi","nitqIzi","_avtoId"])
     if (typeof x[k] === "string" && x[k]) iz[k] = x[k];
   const ad = /^[a-f0-9]{64}$/.test(x.basliqIzi) ? x.basliqIzi : basliqIzi(x.title);

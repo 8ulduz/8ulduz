@@ -537,9 +537,9 @@ test("eyni hadisənin erkən mənbəsi qalır, 4 dəqiqəlik video köhnədən �
   assert.ok(s.some(x => x.id === "erk"));
 });
 
-test("42 aktiv Telegram kanalı, 16 hesabdan ilk 15 Instagram hesabı və Reportaj paralel soruşulur", async () => {
-  assert.equal(M.telegramKanallar(root).filter(m=>m.aktiv!==false).length, 42);
-  assert.equal(M.instagramKanallar(root).filter(m=>m.aktiv!==false).length, 16);
+test("43 aktiv Telegram kanalı, 18 hesabdan ilk 15 Instagram hesabı və Reportaj paralel soruşulur", async () => {
+  assert.equal(M.telegramKanallar(root).filter(m=>m.aktiv!==false).length, 43);
+  assert.equal(M.instagramKanallar(root).filter(m=>m.aktiv!==false).length, 18);
   assert.ok(M.xIstiler(root).some(h => h.a === "Reportaj_biz"));
   const urls = [];
   const f = (url, opts = {}) => new Promise((_, rej) => {
@@ -551,7 +551,8 @@ test("42 aktiv Telegram kanalı, 16 hesabdan ilk 15 Instagram hesabı və Report
   await M.topla({ root, env: { FB_PAGE_TOKEN: "token", FB_PAGE_ID: "1", IG_USER_ID: "123456" }, fetch: f, now: Date.now(), budceMs: 600, log() {} });
   assert.ok(Date.now() - t0 < 2000, Date.now() - t0);
   const tg = urls.filter(u => u.startsWith("https://t.me/s/"));
-  assert.equal(new Set(tg).size, 42);
+  assert.equal(new Set(tg).size, 43);
+  assert.ok(tg.includes("https://t.me/s/anewzazerbaijani"));
   assert.ok(tg.includes("https://t.me/s/TrendNewsAgency"));
   assert.ok(urls.some(u => u.includes("/Reportaj_biz")));
   assert.equal(urls.filter(u => u.includes("graph.facebook.com")).length, 15);

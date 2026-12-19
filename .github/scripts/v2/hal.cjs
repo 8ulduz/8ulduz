@@ -54,6 +54,7 @@ function qeydPost(state, x, now, nets, yeniHava = false) {
   const varOlan = !yeniHava && (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
+  if (["ses","yazi"].includes(x.tercumeNovu)) xususiyyet.tercumeNovu=x.tercumeNovu;
   if (x._rezerv && x.kino && !x.sahib && x.temizIz) xususiyyet.kinoIz=x.temizIz;
   if (x.proqnoz && Q.azSayilir(x)) xususiyyet.proqnoz = x.proqnoz;
   if (R.fbSehife(x)) xususiyyet.fbSehife = true;

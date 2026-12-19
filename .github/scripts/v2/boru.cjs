@@ -544,7 +544,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     try {
       cues=await A.tamamla(hisseler,cues,async (rows,ctx)=>{
         const sor={basliq:title,duzelt:true,tercume:true,hisseler:rows,qismen:true,...ctx};
-        const j=await sorgu(Y.YOXLA+JSON.stringify(sor),[],{env,fetch:f,log,gemini:opts.gemini});
+        const ses=ctx.qaralama && sorgu===Y.sorgu && !opts.gemini ? A.sesHissesi(is,rows) : null;
+        const j=await sorgu(Y.YOXLA+JSON.stringify(sor),[],{env,fetch:f,log,gemini:opts.gemini,ses});
         return Y.basliqOxu(j)?.altyazi;
       },sorgu===Y.sorgu);
     } catch(e) {
@@ -573,6 +574,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     wav=ses.wav || "";
     setir(log,"ses",wav ? "səsli tərcümə, "+ses.say+" replika" : "tam altyazı, səs alınmadı ("+ses.sebeb+")",env);
   }
+  if (cues.length && xarici) sec.tercumeNovu=wav ? "ses" : "yazi";
+  else delete sec.tercumeNovu;
   const yazili=cues.length && !wav;
   const subs = yazili ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
   if (yazili && !subs) return {ok:false,sebeb:"altyazı faylı boşdur"};

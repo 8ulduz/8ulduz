@@ -1,6 +1,8 @@
 {
   "_izah": "Yalnız açıq YouTube elanları. kanal — redaksiyanın rəsmi saytında göstərilən YouTube yolu və ya kanalın daimi ID-si. menbe — başqa yoxlama yeri. İlk altı ID updater.py YT_NEWS siyahısındandır. Sayt icazəsi olmayan redaksiya oxunmur. Fayl yalnız redaksiyanın öz məqaləsindəki təsdiqli video ola bilər.",
   "kanallar": [
+    {"ad":"AnewZ","kanal":"@ANEWZAZƏRBAYCANCA","tv":true,"menbe":"https://az.anewz.tv/"},
+    {"ad":"AnewZ TV","kanal":"@AnewZ_TV","tv":true,"menbe":"https://anewz.tv/"},
     {"ad":"İctimai TV","kanal":"UCDVpJfSc-RCGSCfGE2MFGAg","tv":true,"menbe":"YT_NEWS"},
     {"ad":"Xezer TV","kanal":"UCUsYwCUHsMQcuEm8cOCAuFQ","tv":true,"menbe":"YT_NEWS"},
     {"ad":"ARB 24","kanal":"UC44ToFclJwakpqw1Wh6iW-A","tv":true,"menbe":"YT_NEWS"},
