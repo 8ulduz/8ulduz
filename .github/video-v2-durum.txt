@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 86
 v2 fetch: IG sıra ok/87/8/8/0,ok/117/8/2/2,ok/57/8/2/0,ok/628/8/2/2,ok/598/8/3/1,ok/27/8/7/1,ok/507/8/4/2,ok/477/8/4/4,ok/447/8/4/0,ok/417/8/3/3,ok/387/8/0/0,ok/327/8/2/2,ok/297/8/4/1,ok/267/8/8/8,ok/237/8/5/2,ok/207/8/8/7 X sıra 404/5,404/0,404/4,404/1,500/0,404/7,404/2,404/0,404/9,404/0,404/11,404/0,404/0
 v2 fetch: tg 71/71 kanal, video 55, ig 1/16 hesab, video 11, keş 15, ig ünvansız 6, x 67 (isti 13), 4 dəq 1, rss 481, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
 v2 fetch: 130 namizəd (sahib 19, x 67, tg 55, ig 11, rss 481)
@@ -38,3 +37,4 @@ v2 skip: tg-Axaraz/144055 — köhnə xəbər: ilk dərc 242 dəq əvvəl (hədd
 v2 skip: 2134257450039554123 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 13 digər 1 təsdiq 13 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 1 təsdiq 12 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 13 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2134299170877952127 7dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
