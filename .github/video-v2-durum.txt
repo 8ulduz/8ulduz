@@ -6,14 +6,16 @@ v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
 v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
 v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 2 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 478 ms — gələn 55, blok 14, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 591 ms — gələn 55, blok 14, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 fetch: IG sıra kes/451/8/8/1,kes/541/8/4/4,kes/481/8/4/1,kes/61/8/4/4,kes/421/8/2/1,kes/301/8/7/1,kes/391/8/3/2,kes/361/8/3/3,kes/271/8/1/1,kes/241/8/6/6,kes/211/8/1/1,kes/181/8/2/2,ok/1/8/4/1,kes/121/8/8/8,kes/91/8/5/5,kes/31/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/381/8/8/1,ok/471/8/7/4,ok/411/8/4/1,ok/561/8/5/4,ok/351/8/4/1,ok/230/8/7/1,ok/320/8/4/2,ok/290/8/3/3,ok/200/8/4/1,ok/170/8/6/6,ok/140/8/1/1,ok/110/8/4/2,ok/501/8/4/1,ok/50/8/8/8,ok/20/8/6/5,ok/531/8/8/7 X sıra 500/4,500/18,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 1, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 40 (isti 13), 4 dəq 0, rss 124, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 55 namizəd (sahib 14, x 40, tg 1, ig 1, rss 124)
+v2 fetch: IG sıra ok/453/8/8/1,ok/543/8/7/4,ok/483/8/4/1,ok/62/8/5/4,ok/423/8/4/1,ok/302/8/7/1,ok/392/8/4/2,ok/362/8/3/3,ok/272/8/4/1,ok/242/8/6/6,ok/212/8/1/1,ok/182/8/4/2,ok/2/8/4/1,ok/122/8/8/8,ok/92/8/6/5,ok/32/8/8/7 X sıra 500/4,500/18,500/0,500/0,500/0,500/0,404/0,500/0,500/0,500/0,404/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 1, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 40 (isti 13), 4 dəq 0, rss 131, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 55 namizəd (sahib 14, x 40, tg 1, ig 1, rss 131)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -21,6 +23,7 @@ v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134113260878151734 — mövzu seçimi bağlıdır
+v2 skip: 2134111261897998555 — eyni video
 v2 skip: 2134110546366812265 — mövzu seçimi bağlıdır
 v2 skip: 2134109545114800621 — mövzu seçimi bağlıdır
 v2 skip: 2134108349218136508 — mövzu seçimi bağlıdır
@@ -33,8 +36,5 @@ v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
 v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
 v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 2 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 469 ms — gələn 55, blok 14, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
