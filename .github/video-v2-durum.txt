@@ -4,18 +4,18 @@ v2 skip: 2134155515693330823 — təhlükəsizlik rəddi yapışıqdır (qan: Ş
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 993 ms — gələn 58, blok 15, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 12, emalda 0
+v2 secim: 459 ms — gələn 59, blok 16, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 82
-v2 fetch: IG sıra ok/357/8/8/0,ok/87/8/2/1,ok/177/8/2/1,ok/657/8/6/5,ok/567/8/5/1,ok/57/8/7/1,ok/267/8/4/2,ok/117/8/3/3,ok/447/8/4/1,ok/27/8/6/6,ok/207/8/1/1,ok/597/8/3/2,ok/387/8/4/1,ok/237/8/8/8,ok/627/8/6/4,ok/297/8/8/7 X sıra 200/7,500/10,500/4,500/0,200/0,500/0,200/3,200/0,500/0,500/0,500/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 24, ig 1/16 hesab, video 12, keş 15, ig ünvansız 7, x 26 (isti 13), 4 dəq 0, rss 561, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 59 namizəd (sahib 15, x 26, tg 24, ig 12, rss 561)
+v2 fetch: IG sıra ok/417/8/8/0,ok/147/8/2/1,ok/237/8/2/1,ok/57/8/6/5,ok/627/8/5/1,ok/117/8/7/1,ok/327/8/4/2,ok/177/8/3/3,ok/507/8/4/1,ok/87/8/6/6,ok/267/8/1/1,ok/657/8/3/2,ok/447/8/4/1,ok/297/8/8/8,ok/687/8/6/4,ok/357/8/8/7 X sıra 500/7,500/10,500/4,500/0,500/0,500/0,500/3,500/0,500/0,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 25, ig 0/16 hesab, video 12, keş 16, ig ünvansız 7, x 26 (isti 13), 4 dəq 1, rss 565, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 60 namizəd (sahib 15, x 26, tg 25, ig 12, rss 565)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-oxuaze/203920 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/218512 — təhlükəsizlik rəddi yapışıqdır (qan: Luici Mandjone Braiyan Tompsonun qətli işi üzrə məhkum edildi.)
 v2 skip: 2134185286460662011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134178718343975213 — mövzu seçimi bağlıdır
@@ -34,7 +34,7 @@ v2 skip: 2134159336234418260 — mövzu seçimi bağlıdır
 v2 skip: 2134157560022495628 — mövzu seçimi bağlıdır
 v2 skip: 2134155515693330823 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar nəticəsində çadır düşərgəsini su basıb.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 7 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (başqa 1): tg-oxuaze/203920 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 461 ms — gələn 59, blok 16, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-flash1news/116044 — Rumıniyanın ərazi sularında üç ticarət gəmisi Rusiya pilotsuz uçuş aparatlarının zərbələrinə məruz qalıb, bir kapitan itkin düşüb, bir dənizçi yaralanıb. — mesaj 3241
+v2 secim: 769 ms — gələn 60, blok 16, köhnə 1, təkrar 7, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 12, emalda 0
