@@ -713,3 +713,40 @@ test("son saatın beşinci yeri də sahib və imzalı təsdiq üçün qalır, sa
     assert.equal(say.uploads,1,hal+" "+d.logs.join(" "));
   }
 });
+
+test("TikTok həddi bir saatdan gec açılanda imzalı montaj yenidən başladıqdan sonra bir dəfə inbox-a gedir",async t=>{
+  for(const tesdiq of [true,false]){
+    const d=inbox(t),{dir,file,now,say,deps}=d, state=deps.state=H.bos();
+    const v={...sahib,nov:"sahib",botTesdiq:tesdiq,gelib:new Date(now-5000).toISOString()};
+    script("v2/son-kadr").qeyd(v,file);
+    const nets=["facebook","instagram","youtube","telegram"].map(net=>({net}));
+    nets.tekrar=["tiktok"];
+    H.qeydPost(state,v,now,nets.map(n=>n.net));
+    kohne(d,5,5,24*saat-95*60000);
+    // Əvvəlki versiyada açılmış bir saatlıq növbə.
+    assert.ok(N.sahibPaket(state,env,dir,file,v,now,nets).gozleyir);
+    const [g]=state.gozle;
+    const ilk=now-5000;
+    assert.equal(g.until,ilk+saat);
+    say.redd="spam_risk_too_many_pending_share";
+    assert.equal(await TK.tiktok(file,v,deps),null);
+    assert.equal(state.tiktok.qutuFasilesi,true);
+    const ctx={dir,state,env,now:now+10000,opts:{qerarAl:async()=>[]},log:deps.log,f:deps.fetch,
+      VE:{blokSebebi:()=>"",istisnaVar:()=>false},VTK:{silinibTekrar:()=>""},siyaset:()=>""};
+    await N.isle(ctx);
+    assert.equal(g.until,ilk+2*saat);
+    assert.equal(say.uploads,0);
+    const disk=path.join(dir,"hal.json");
+    H.yaz(disk,state);
+    ctx.state=H.oxu(disk);
+    ctx.now=now+95*60000+1000;
+    say.redd="";
+    await TK.izle(ctx.state,{...deps,now:ctx.now});
+    await N.isle(ctx);
+    assert.equal(say.uploads,1,JSON.stringify(d.logs));
+    assert.deepEqual(ctx.state.gozle,[]);
+    assert.deepEqual(ctx.state.posted[0].nets.sort(),["facebook","instagram","telegram","tiktok","youtube"]);
+    await N.isle({...ctx,now:ctx.now+60000});
+    assert.equal(say.uploads,1);
+  }
+});

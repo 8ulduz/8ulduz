@@ -143,3 +143,19 @@ test("Tək TikTok qaldıqda iki şəxsi əmrdən birinci yenisi gedir",async t=>
   assert.deepEqual(isler,[["s1",["tiktok"]]]);
   assert.equal(state.gozle.length,1);
 });
+
+test("yalnız qüvvədə olan imzalı təsdiq pending_share vaxtında əlavə gözləyir",async t=>{
+  for (const hal of ["açılır","bitir","vaxtı keçib","imza","saxta","digər limit","sayğac"]) {
+    const {ctx,state,g,isler}=await tesdiq(t);
+    state.tiktok={t:now+1000,qutuFasilesi:!["digər limit","sayğac"].includes(hal),
+      dolu:true,fasilə:now+90000};
+    if(hal==="imza")g.icaze="yanlış";
+    if(hal==="saxta"){g.qutuLimit=true;g.until+=saat;}
+    await N.isle({...ctx,now:hal==="vaxtı keçib"?now+saat:now+10000});
+    if(["açılır","bitir"].includes(hal)) assert.equal(g.until,now+2*saat);
+    state.tiktok={};
+    await N.isle({...ctx,now:now+(hal==="bitir"?2*saat:95*60000)});
+    assert.equal(isler.length,hal==="açılır"?2:1,hal);
+    assert.deepEqual(state.gozle,[],hal);
+  }
+});

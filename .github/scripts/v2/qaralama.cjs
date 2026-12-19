@@ -41,7 +41,7 @@ const ayar = env => ({ ...env, TIKTOK_MODE:"inbox", VIDEO_SONRA:"0", GUNLUK_PLAN
   TIKTOK_POLLS:"3", TIKTOK_POLL_MS:"2000" });
 const catdi = e => Boolean(e?.p && e.v === "inbox" && ["SEND_TO_USER_INBOX","PUBLISH_COMPLETE"].includes(e.s));
 const gozleyir = (g,now) => g.until > now && (g.sahib ? g.tekrar?.includes("tiktok") : g.yalnizTikTok && (g.q || g.avto)) &&
-  now < (g.q?.t || g.rezT*1000 || g.t) + Q.QARALAMA_MS;
+  now < (g.q?.t || g.rezT*1000 || g.t || now) + (g.qutuLimit && !g.avto ? Q.QUTU_LIMIT_MS : Q.QARALAMA_MS);
 function yenile(hal, state, env, now, oyat) {
   const d = TT.inboxDurum(state,now,{...TT.options(ayar(env)),tezYoxla:env.TIKTOK_QUTU_TEZ==="1"});
   if (hal) {
@@ -123,14 +123,14 @@ function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
     log("v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq");
   }));
 }
-async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, now = Date.now() }) {
+async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, qutuLimit, now = Date.now() }) {
   if (env.TIKTOK === "0" || !env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) return null;
   const razi = Boolean(tesdiq && tesdiq === iz(file));
   if (!razi && !Q.avtomatik(x)) return null;
   const meta = require("./paylas.cjs").metaOf(x);
   meta.rezT = hal?.posted?.findLast(p => p.id === String(x.id))?.t;
   const saat = () => env.GITHUB_ACTIONS === "true" ? Date.now() : now;
-  const son = x.sahib ? Q.qaralamaSon(x,meta.rezT ? meta.rezT*1000 : now) : Infinity;
+  const son = x.sahib ? Q.qaralamaSon(x,meta.rezT ? meta.rezT*1000 : now,qutuLimit && Number.isFinite(tikSon)) : Infinity;
   const muddet = Math.min(son, tikSon ?? Infinity);
   const aktual = () => saat() < muddet;
   if (!aktual()) { log("v2 post: tiktok — sahibin göndəriş müddəti keçib"); return null; }
@@ -149,7 +149,7 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
     return null;
   }
   // Təzə xəbər və ya önbaxış növbədəki birbaşa əmrin yerini tutmasın.
-  if (!x.sahib && !once && hal?.gozle?.some(g => g.sahib && g.until > now && now < (g.rezT*1000 || g.t || now) + Q.QARALAMA_MS && g.tekrar?.includes("tiktok") &&
+  if (!x.sahib && !once && hal?.gozle?.some(g => g.sahib && gozleyir(g,now) &&
       !state.posted?.[g.id]?.p && !hal.posted.some(p => p.id===g.id && p.t===g.rezT && p.nets.includes("tiktok")))) {
     log("v2 post: tiktok — sahibin qaralaması əvvəl göndərilir");
     return null;
@@ -202,7 +202,8 @@ function bildiris(state,x,r,nets,now=Date.now()) {
   if (r.post.includes("tiktok")) return "TikTok videonu qəbul etdi. TikTok-da Входящие → Уведомления системы → Платформа TikTok bölməsində 8ulduz bildirişini açın. Telefonda görünüb-görünmədiyi bota bildirilmir.";
   if (!r.tekrar.includes("tiktok") && !r.qeyriMueyyen.includes("tiktok")) return "";
   const p=state.posted.findLast(p=>p.id===String(x.id));
-  const son=Q.qaralamaSon(x,p ? p.t*1000 : now);
+  const limit=p && state.gozle?.some(g=>g.sahib && g.id===p.id && g.rezT===p.t && g.qutuLimit);
+  const son=Q.qaralamaSon(x,p ? p.t*1000 : now,limit);
   const vaxt=t=>new Date(t+4*3600000).toISOString().slice(11,16);
   const d=state.tiktok;
   const sonRedd=destek.get(state);
