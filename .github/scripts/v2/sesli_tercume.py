@@ -69,6 +69,14 @@ def frazalar(audio, cues):
     return out
 
 
+def ses_tonu(g):
+    # Qadın və kişi səsinin başlanğıc tonları fərqlidir. Cavabda
+    # ton bir qədər enir. Kişi səsini yalnız sualda daha yuxarı qaldır.
+    if g["voice"] == YUXARI:
+        return 2 if g.get("cavab") else 10
+    return 24 if re.search(r'[?؟？][»”"]?$', g["m"].strip()) else 6
+
+
 async def sintez(groups):
     import edge_tts
     limit = asyncio.Semaphore(3)
@@ -83,7 +91,7 @@ async def sintez(groups):
                     # Sürətli nitqdə əvvəl səs mühərrikinin təbii tempini seç.
                     # Sözlərin arasından audio çıxarılmır.
                     rate = min(8, max(0, round(100*(len(text.split())/(g["s"]-g["b"])/2.55-1))))
-                    pitch = (4 if g["voice"] == ASAGI else -2) - (8 if g.get("cavab") else 0)
+                    pitch = ses_tonu(g)
                     tts = edge_tts.Communicate(text, g["voice"], boundary="WordBoundary",
                                                pitch=f"{pitch:+d}Hz",
                                                rate=f"+{rate}%", connect_timeout=4, receive_timeout=7)

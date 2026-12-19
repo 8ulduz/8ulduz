@@ -76,3 +76,9 @@ class SesliTercume(unittest.TestCase):
         y = S.qarisdir(np.full((S.SR,2), .7, dtype="f"), [(0,x)])
         self.assertLess(np.abs(y).max(),1)
         self.assertGreater(np.std(y), .1)
+
+    def test_ton(self):
+        for v, q, a in [(S.ASAGI,24,6),(S.YUXARI,10,2)]:
+            self.assertEqual(S.ses_tonu(dict(voice=v, m="«Davam edəcəksiniz?»")), q)
+            self.assertEqual(S.ses_tonu(dict(voice=v, m="Bəli.", cavab=True)), a)
+        self.assertEqual(S.ses_tonu(dict(voice=S.ASAGI, m="Bu gün görüşdük.")),6)
