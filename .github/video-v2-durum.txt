@@ -1,4 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 az: 1 namizəd (başqa 1): 2134299170877952127 157dəq 4 dəqiqə həddi və 
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1518 ms — gələn 135, blok 21, köhnə 1, təkrar 14, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
+v2 tesdiq: tg-minval_az/174534 — Çinli T800 robotu dünyada ilk dəfə yerdən hərəkət etmədən önə və arxaya üçqat salto yerinə yetirib, EngineAI bildirib və video yayımlayıb. — mesaj 3316
