@@ -1,4 +1,3 @@
-v2 skip: 2134215158436421672 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-minval_az/174501 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin partladılması nəticəsində ölən və yaralananlar olub.)
 v2 skip: 2134212153985167655 — mövzu seçimi bağlıdır
 v2 skip: 2134212141905584383 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -38,3 +37,4 @@ v2 skip: tg-azxeber1/66639 — təhlükəsizlik rəddi yapışıqdır (qan: Kiye
 v2 skip: 2134208432140157291 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 15:51:36 gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 1 namizəd (keçdi 1): tg-oxuaze/203937 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
