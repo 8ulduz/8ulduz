@@ -1,4 +1,3 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 secim: 987 ms — gələn 150, blok 25, köhnə 0, təkrar 14, sahib 0, təci
 v2 kino: yoxlanılır – Məhəbbət oyunu
 v2 fetch: TG axtarışı 30000 ms, cavab 71/71, müddət 11838 ms, yeni video var
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 20, emalda 0
