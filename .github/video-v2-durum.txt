@@ -1,4 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1370 ms — gələn 130, blok 19, köhnə 2, təkrar 13, sahib 0, təcili 0, az 0, dünya 81, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: instagram — https://www.instagram.com/reel/DhIleJxzmzA/
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
