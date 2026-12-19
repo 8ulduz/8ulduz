@@ -1,4 +1,3 @@
-v2 fetch: 126 namizəd (sahib 19, x 63, tg 51, ig 12, rss 485)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: tg-aztv_resmi/50503 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 14 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 12 digər 1 təsdiq 16 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 16 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
 v2 az: 2 namizəd (başqa 2): tg-oxuaze/203956 480dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134299170877952127 77dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 sec: demon başladı
