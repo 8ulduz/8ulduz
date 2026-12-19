@@ -1,3 +1,9 @@
+v2 fetch: IG sıra ok/165/8/8/0,ok/555/8/3/3,ok/135/8/4/0,ok/105/8/2/2,ok/45/8/3/1,ok/15/8/7/1,ok/525/8/4/2,ok/495/8/4/4,ok/465/8/4/0,ok/435/8/5/5,ok/375/8/0/0,ok/345/8/2/2,ok/315/8/4/1,ok/285/8/8/8,ok/225/8/6/3,ok/195/8/8/7 X sıra 500/0,500/0,500/6,500/0,500/0,500/7,500/1,200/0,500/0,500/0,500/12,500/2,200/0
+v2 fetch: tg 71/71 kanal, video 53, ig 1/16 hesab, video 13, keş 15, ig ünvansız 6, x 54 (isti 13), 4 dəq 0, rss 473, sayt videosu 0, səhifə 1, fb 0, Reportaj 200 video 0, uyğun 0
+v2 fetch: 116 namizəd (sahib 19, x 54, tg 53, ig 13, rss 473)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
@@ -25,16 +31,10 @@ v2 skip: tg-crossmediaaz/25819 — mövzu seçimi bağlıdır
 v2 skip: 2134285119775277198 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134283686019252567 — mövzu seçimi bağlıdır
 v2 skip: 2134282777411424585 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 327 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 328 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134277800689279199 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 14 digər 1 təsdiq 18 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 18 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 19 digər 1 təsdiq 18 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2134299170877952127 92dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2134299170877952127 93dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1340 ms — gələn 116, blok 16, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11083 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 52/57 (57), YT API http_404, Facebook icaze (25), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11279 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: 2134320477506093502 — İspaniyalı bədən quruluşçu Andoni yayımçı rəqibini 20 saniyədə nakavt etdi. — mesaj 3295
+v2 secim: 1501 ms — gələn 116, blok 16, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
