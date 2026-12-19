@@ -32,9 +32,9 @@ v2 skip: 2134285119775277198 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134284641435853311 — mövzu seçimi bağlıdır
 v2 skip: 2134283686019252567 — mövzu seçimi bağlıdır
 v2 skip: 2134282777411424585 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 331 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54566 — köhnə xəbər: ilk dərc 332 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 14 digər 1 təsdiq 18 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 1 təsdiq 18 şəxsi 10, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 18 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 7 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2134299170877952127 96dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 910 ms — gələn 124, blok 19, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 16, emalda 0
+v2 secim: 893 ms — gələn 124, blok 19, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-mediaaznews/218575 — Fransa paytaxtında polis mümkün iğtişaşlar səbəbindən yoldan keçənləri və nümayiş iştirakçılarını yoxlayır. — mesaj 3296
