@@ -1,8 +1,3 @@
-v2 skip: 2134134880560624003 — mövzu seçimi bağlıdır
-v2 skip: 2134134612079337632 — mövzu seçimi bağlıdır
-v2 skip: 2134129091712598067 — mövzu seçimi bağlıdır
-v2 skip: 2134124881180529071 — mövzu seçimi bağlıdır
-v2 skip: 2134121553558376740 — mövzu seçimi bağlıdır
 v2 skip: 2134120596443164808 — mövzu seçimi bağlıdır
 v2 skip: 2134118755156271405 — mövzu seçimi bağlıdır
 v2 skip: 2134113260878151734 — mövzu seçimi bağlıdır
@@ -38,3 +33,8 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 263 ms — gələn 41, blok 12, köhnə 0, təkrar 6, sahib 0, təcili 0, az 0, dünya 4, geniş 0, 4dəq-az 0, kvota-az 0
 v2 post: instagram — https://www.instagram.com/reel/DhHjFhawfYV/
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 12, emalda 0
+v2 sahib: 2134009027025596491 natamam, nəticə çatdı
+v2 post: 2134009027025596491 — Kredit: şirin başlayan, acı bitən borc. — facebook, instagram, telegram
+v2 merhele: 2134009027025596491 — aşkar 34601 s, endirmə 0 s, tərcümə 1 s, montaj 80 s, yükləmə 111 s, cəmi 34798 s
+v2 gecikme: 2134009027025596491 — Kredit: şirin başlayan, acı bitən borc. — aşkar 34601 s, endirmə 0 s, tərcümə 1 s, montaj 80 s, yükləmə 111 s, cəmi 34798 s, təzə deyil facebook=https://www.facebook.com/reel/1481936460095837 instagram=https://www.instagram.com/reel/DhHjFhawfYV/ telegram=https://t.me/sekkizulduz_az/1718
