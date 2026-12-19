@@ -1,3 +1,5 @@
+v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134374458064540072 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218594 — mövzu seçimi bağlıdır
 v2 skip: 2134366987883294971 — mövzu seçimi bağlıdır
 v2 skip: 2134366908371890605 — mövzu seçimi bağlıdır
@@ -24,7 +26,7 @@ v2 skip: 2134340485065929132 — mövzu seçimi bağlıdır
 v2 skip: 2134340228571648186 — mövzu seçimi bağlıdır
 v2 skip: 2134338767133823087 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134337967863067116 — mövzu seçimi bağlıdır
-v2 skip: 2134337433777193169 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134337433777193169 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134337218596729116 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134336710393913422 — mövzu seçimi bağlıdır
 v2 skip: 2134335450966098400 — mövzu seçimi bağlıdır
@@ -34,7 +36,5 @@ v2 skip: 2134332904620912869 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 24 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 18 digər 1 təsdiq 24 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 23 digər 1 təsdiq 24 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 15 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1344 ms — gələn 146, blok 33, köhnə 1, təkrar 15, sahib 0, təcili 0, az 0, dünya 75, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/634/8/8/0,kes/364/8/8/0,kes/272/8/8/0,ok/1/8/3/3,kes/514/8/4/0,kes/604/8/4/3,kes/454/8/1/0,kes/484/8/7/1,kes/122/8/2/1,kes/334/8/4/4,kes/304/8/1/0,kes/242/8/7/7,kes/182/8/1/1,kes/544/8/2/2,kes/152/8/3/1,kes/92/8/8/8,kes/61/8/3/3,kes/694/8/8/7, sorğu 1, saat 98/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 tesdiq: 2134374762826617113 — Anası və atası eşitmə qüsurlu olan aktrisa Ceren Ayrukun fərqində olmadan işarə dili ilə danışdığı anlar: — mesaj 3331
+v2 secim: 1265 ms — gələn 146, blok 33, köhnə 1, təkrar 15, sahib 0, təcili 0, az 0, dünya 75, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 18, emalda 0
