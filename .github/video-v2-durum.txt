@@ -1,4 +1,3 @@
-v2 secim: 772 ms — gələn 72, blok 14, köhnə 0, təkrar 9, sahib 1, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
 v2 montaj: sahib nitq vaxt cəhd 4
 v2 montaj: xeber ffmpeg kohne cəhd 1
 v2 montaj: baxis ffmpeg vaxt cəhd 4
@@ -38,3 +37,4 @@ v2 skip: 2134193154358431927 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134185286460662011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 14:02:04 gün AZ 9 digər 1 təsdiq 9 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər növbə 14:02:33 gün AZ 9 digər 1 təsdiq 9 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 12 digər 1 təsdiq 9 şəxsi 7, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
