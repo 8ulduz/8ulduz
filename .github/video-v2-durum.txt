@@ -1,4 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2134302746484383810 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134300454796562552 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 1 təsdiq 23 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 15 digər 1 təsdiq 23 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 20 digər 1 təsdiq 23 şəxsi 10, tiktok son 60 dəq 5/5 gün AZ 3 digər 0 təsdiq 12 şəxsi 4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
