@@ -195,3 +195,12 @@ test("V2 mətnsiz uzun X videosunu qəbul edir, ünvanı yeniləyir, mənbə vax
   assert.equal(b.sent.length,2);
   assert.match((await SB.xElement({...b.ctx,v2:false},{id:x.id,a:"Source"})).yox,/3 dəqiqə/);
 });
+
+test("X linkindən gələn başlıq növbədə sonrakı izahdan ayrı qalır",async t=>{
+  const b=bot(t);
+  b.ctx.fetch=async()=>Response.json({tweet:{id:"123456",text:"İlk 3 cəhd uğursuz oldu.  🔥\n\n4-cü cəhddə qalib gəldi. https://t.co/abc",
+    author:{screen_name:"Source"},media:{videos:[{url:"https://video.twimg.com/a.mp4",duration:20}]}}});
+  const r=await SB.xElement({...b.ctx,v2:true},{a:"Source",id:"123456"});
+  assert.equal(r.item?.src,"İlk 3 cəhd uğursuz oldu. 🔥\n4-cü cəhddə qalib gəldi.");
+  assert.equal(require("../.github/scripts/v2/yoxla.cjs").menbeFormasi(r.item.src).ilkSetir,"İlk 3 cəhd uğursuz oldu.");
+});

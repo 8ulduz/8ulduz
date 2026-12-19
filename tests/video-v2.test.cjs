@@ -1209,3 +1209,44 @@ test("Sahibin videosunda ikinci dinləmə xətası və itən son söz montaja ke
     assert.equal(a.onizle.length,0);
   }
 });
+
+test("Mənbənin qısa müqayisəsini kadr modeli boş saysa da, Telegram və avtomatik seçimdə başlıq itmir",async()=>{
+  const src="99 Dribbling, 0 Finishing Moments in Football. 💀";
+  const duz="Futbolda driblinq — 99, son zərbə — 0";
+  const sehv="Futbol oyunlarında driblinq və qol epizodlarından görüntülər";
+  for (const [sahib,text,title] of [[true,src,duz],[false,"Bakıda keçirilən sınaqda 5 cəhddən 0 uğurlu nəticə","Bakıda keçirilən sınaqda 5 cəhddən 0 uğurlu nəticə"]]) {
+    const msg=[], render=[];
+    const x=sahib ? M.sahibAday({id:"912345678",a:"Source",u:"https://video.twimg.com/a.mp4",src:text,gelib:new Date(NOW).toISOString()})
+      : xeber({text,title:text});
+    const r=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},namized:[x],
+      hokm:{red:"",basliq:sahib?sehv:"Bakıda yeni yarış keçirildi",menbeHal:"bos",azXeber:true,ortuk:[]},
+      yoxla:m=>{
+        msg.push(m);
+        assert.equal(m.menbeEsas,true);
+        return Y.sorgu(Y.YOXLA+JSON.stringify(m),["olmayan.jpg"],{gemini:async parts=>{
+          assert.equal(parts.length,1);
+          assert.ok(!parts[0].text.includes(sehv));
+          const data=JSON.parse(parts[0].text.split("\n").at(-1));
+          assert.equal(data.metn,text.replace(" 💀",""));
+          return JSON.stringify({dil:sahib?"digər":"az",duzelis:msg.length===1?sehv:duz,altyazi:[]});
+        }});
+      },
+      render:o=>{render.push(o.title);fs.writeFileSync(o.out,Buffer.alloc(64));return {ok:true};}});
+    await r.hesabat;
+    assert.equal(msg.length,sahib?2:1,r.log.join("\n"));
+    assert.deepEqual(render,[title],r.log.join("\n"));
+    assert.equal(r.state.posted[0]?.title,title);
+  }
+});
+
+test("Kadr fərziyyəsi mənbəni əvəz etmir, mənbə ziddiyyəti qüvvədədir",async()=>{
+  for (const hal of ["bos","zidd"]) {
+    const r=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},
+      namized:[xeber({sahib:true,nov:"sahib",text:"All skill, no luck."})],
+      hokm:{red:"",menbeHal:hal,basliq:"Oyun zamanı maraqlı hadisə baş verib",ortuk:[]},
+      yoxla:()=>({uygun:true})});
+    await r.hesabat;
+    assert.equal(r.posts.length,0);
+    assert.equal(r.onizle.length,0);
+  }
+});

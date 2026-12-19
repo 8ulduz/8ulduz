@@ -1096,7 +1096,9 @@ async function xElement(ctx, { a, id, r = null, arxiv = false, sahibMetni = "" }
   if (!ctx.v2 && dur > MAX_S) return { yox: `klip ${Math.round(dur)} s-dir — 3 dəqiqə qaydası (bütöv, ${MAX_S} s-dək; yarımçıq kəsilmir) — növbəyə düşmür` };
   const hesab = clean(tw?.author?.screen_name) || a || r?.a || "";
   if (!/^[A-Za-z0-9_]{1,20}$/.test(hesab)) return { yox: "X hesabı oxunmadı" };
-  const metn = t => clean(t).replace(/https?:\/\/\S+/gi, " ").replace(/\s+/g, " ").trim();
+  // Başlıqla təsviri bir sətrə yığma. İlk sətri montaj ayrıca oxuyur.
+  const metn = t => String(t ?? "").replace(/https?:\/\/\S+/gi," ").split(/\r?\n/)
+    .map(clean).filter(Boolean).join(ctx.v2 ? "\n" : " ");
   const c = clean(r?.c), src = metn(tw?.text) || metn(r?.src) || (!c ? metn(sahibMetni) : ""), link = `https://x.com/${hesab}/status/${id}`;
   const n = clean(r?.n) || clean(tw?.author?.name) || hesab;
   // Qısa mətn rədd səbəbi deyil (sahib, 2026-12-10 — @tnglngx480156, çincə 13 simvol: «Tapılmadı … mətni çox qısadır»): sahibin videosunda
