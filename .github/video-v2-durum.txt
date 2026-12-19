@@ -1,3 +1,4 @@
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -15,6 +16,7 @@ v2 skip: tg-oxuaze/203979 — təhlükəsizlik rəddi yapışıqdır (qan: Sür�
 v2 skip: 2134393437268881603 — təhlükəsizlik rəddi yapışıqdır (qan: Şəxsin lomla hücuma məruz qalması)
 v2 skip: 2134393335162761478 — mövzu seçimi bağlıdır
 v2 skip: 2134391725447680043 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-oxuaze/203976 — mövzu seçimi bağlıdır
 v2 skip: 2134389715281260814 — mövzu seçimi bağlıdır
 v2 skip: 2134389551942558087 — mövzu seçimi bağlıdır
 v2 skip: 2134388562166755496 — mövzu seçimi bağlıdır
@@ -28,13 +30,11 @@ v2 skip: 2134382631382892575 — mövzu seçimi bağlıdır
 v2 skip: 2134382008004702428 — mövzu seçimi bağlıdır
 v2 skip: 2134380923508428908 — mövzu seçimi bağlıdır
 v2 skip: 2134379371397800369 — mövzu seçimi bağlıdır
-v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 217 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134376219533512755 — köhnə xəbər: ilk dərc 220 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134375657861681186 — mövzu seçimi bağlıdır
 v2 skip: 2134374458064540072 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32269 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (başqa 1): 2134391725447680043 99dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2134391725447680043 102dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 933 ms — gələn 116, blok 24, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 mix: Instagram Reels baxışları 623, mövzular 17
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
+v2 secim: 931 ms — gələn 118, blok 24, köhnə 2, təkrar 14, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 87
