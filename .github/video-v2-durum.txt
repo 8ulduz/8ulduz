@@ -1,11 +1,10 @@
-v2 fetch: yerli dövrə 30634 ms, müddət 11483 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30634 ms, cavab 71/71, müddət 13867 ms, yeni video yoxdur
+v2 az: 1 namizəd (keçdi 1): ig-17961160239282773 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1065 ms — gələn 104, blok 20, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/352/8/8/0,ok/595/8/3/3,ok/443/8/1/0,ok/262/8/4/4,ok/232/8/4/1,ok/142/8/7/1,ok/112/8/4/2,ok/172/8/4/4,ok/322/8/6/0,ok/82/8/4/4,ok/52/8/1/1,sebeke/1231/8/1/0,ok/412/8/4/0,ok/503/8/8/8,ok/473/8/5/2,ok/292/8/8/6 X sıra 404/1,500/0,500/3,500/0,500/2,404/5,500/1,500/0,500/6,500/0,404/11,500/1,500/5
-v2 fetch: tg 71/71 kanal, video 48, ig 0/16 hesab, video 13, keş 16, ig ünvansız 10, x 48 (isti 13), 4 dəq 1, rss 579, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 104 namizəd (sahib 18, x 48, tg 48, ig 13, rss 579)
+v2 fetch: IG sıra ok/398/8/8/0,ok/7/8/4/4,ok/489/8/1/0,ok/307/8/4/4,ok/277/8/4/1,ok/187/8/7/1,ok/157/8/4/2,ok/217/8/4/4,ok/368/8/6/0,ok/127/8/4/4,ok/97/8/1/1,sebeke/1277/8/1/0,ok/458/8/4/0,ok/549/8/8/8,ok/37/8/5/2,ok/338/8/8/6 X sıra 404/1,500/0,500/3,500/0,500/2,404/5,500/1,500/0,500/6,500/0,404/11,500/1,500/5
+v2 fetch: tg 71/71 kanal, video 49, ig 1/16 hesab, video 14, keş 15, ig ünvansız 10, x 47 (isti 13), 4 dəq 3, rss 579, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 105 namizəd (sahib 18, x 47, tg 49, ig 14, rss 579)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -34,7 +33,8 @@ v2 skip: tg-vesti_az/102199 — təhlükəsizlik rəddi yapışıqdır (qan: Kiy
 v2 skip: tg-redaktoraaz/17791 — təhlükəsizlik rəddi yapışıqdır (qan: Yol-nəqliyyat hadisəsi nəticəsində avtomobil ortadan iki yerə bölünüb.)
 v2 skip: 2134200628096254081 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 15:20:36 gün AZ 10 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 15:21:51 gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 13 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): ig-17961160239282773 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1035 ms — gələn 104, blok 20, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134113991681343794 — təsdiq müddəti bitdi
+v2 secim: 1532 ms — gələn 105, blok 20, köhnə 0, təkrar 7, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 1, kvota-az 0
+v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 39 s
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
