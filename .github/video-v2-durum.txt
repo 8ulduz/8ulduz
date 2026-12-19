@@ -1,16 +1,20 @@
+v2 skip: tg-apa_az/132396 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
+v2 skip: ig-18135768041492398 — mövzu seçimi bağlıdır
+v2 skip: 2134233931889135771 — mövzu seçimi bağlıdır
 v2 skip: 2134231012917805471 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22475 — mövzu seçimi bağlıdır
 v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218537 — eyni video
-v2 skip: tg-Axaraz/144047 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/144047 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
 v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1691 ms — gələn 97, blok 12, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1887 ms — gələn 97, blok 12, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/123/8/8/0,kes/608/8/3/3,kes/62/8/2/0,kes/578/8/4/4,kes/335/8/3/1,kes/31/8/7/1,kes/245/8/3/2,kes/185/8/3/3,kes/365/8/4/0,kes/486/8/4/4,kes/305/8/1/1,kes/426/8/2/1,kes/395/8/3/0,kes/153/8/8/8,ok/1/8/2/2,kes/548/8/8/7, sorğu 1, saat 99/100
 v2 fetch: sahib növbəsi 85
-v2 fetch: IG sıra ok/89/8/8/0,ok/575/8/4/3,ok/29/8/2/0,ok/545/8/4/4,ok/302/8/3/1,ok/667/8/7/1,ok/212/8/4/2,ok/152/8/3/3,ok/332/8/5/0,ok/453/8/4/4,ok/272/8/1/1,ok/393/8/2/1,ok/362/8/4/0,ok/120/8/8/8,ok/605/8/5/2,ok/515/8/8/7 X sıra 500/1,500/0,200/3,500/0,200/1,200/5,200/1,200/0,200/4,500/0,500/11,500/1,500/4
+v2 fetch: IG sıra ok/127/8/8/0,ok/612/8/4/3,ok/67/8/2/0,ok/582/8/4/4,ok/339/8/3/1,ok/35/8/7/1,ok/249/8/4/2,ok/189/8/3/3,ok/369/8/5/0,ok/490/8/4/4,ok/309/8/1/1,ok/430/8/2/1,ok/399/8/4/0,ok/158/8/8/8,ok/5/8/5/2,ok/552/8/8/7 X sıra 500/1,500/0,500/3,500/0,200/1,200/5,200/1,200/0,200/4,500/0,500/11,500/1,500/4
 v2 fetch: tg 71/71 kanal, video 63, ig 1/16 hesab, video 11, keş 15, ig ünvansız 10, x 41 (isti 13), 4 dəq 0, rss 582, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
 v2 fetch: 97 namizəd (sahib 18, x 41, tg 63, ig 11, rss 582)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -29,12 +33,8 @@ v2 skip: 2134231012917805471 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22475 — mövzu seçimi bağlıdır
 v2 skip: 2134227255005966656 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218537 — eyni video
-v2 skip: tg-Axaraz/144047 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/144047 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134219692696842552 — mövzu seçimi bağlıdır
 v2 skip: 2134219690217992361 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 11 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 9 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 9 şəxsi 8, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2245 ms — gələn 97, blok 12, köhnə 1, təkrar 6, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/92/8/8/0,kes/578/8/3/3,kes/32/8/2/0,kes/548/8/4/4,kes/304/8/3/1,ok/1/8/7/1,kes/214/8/3/2,kes/154/8/3/3,kes/334/8/4/0,kes/456/8/4/4,kes/274/8/1/1,kes/396/8/2/1,kes/364/8/3/0,kes/123/8/8/8,kes/608/8/2/2,kes/518/8/8/7, sorğu 1, saat 99/100
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 15, emalda 0
