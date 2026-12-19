@@ -1,16 +1,17 @@
+v2 skip: 2134099176833114592 — mövzu seçimi bağlıdır
+v2 skip: 2134095788548460652 — mövzu seçimi bağlıdır
+v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
 v2 skip: 2134084311326580858 — mövzu seçimi bağlıdır
 v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
-v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 606 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/331/8/8/1,ok/1/8/4/4,kes/541/8/4/1,kes/91/8/4/4,kes/511/8/2/1,kes/391/8/7/1,kes/451/8/3/2,kes/421/8/3/3,kes/361/8/1/1,kes/271/8/6/6,kes/241/8/1/1,kes/211/8/2/2,kes/31/8/4/1,kes/181/8/8/8,kes/151/8/5/5,kes/61/8/8/7, sorğu 1, saat 100/100
+v2 secim: 585 ms — gələn 59, blok 16, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 77
-v2 fetch: IG sıra ok/334/8/8/1,ok/4/8/7/4,ok/544/8/4/1,ok/94/8/5/4,ok/514/8/4/1,ok/394/8/7/1,ok/454/8/4/2,ok/424/8/3/3,ok/364/8/4/1,ok/274/8/6/6,ok/244/8/1/1,ok/214/8/4/2,ok/34/8/4/1,ok/184/8/8/8,ok/154/8/6/5,ok/64/8/8/7 X sıra 500/4,200/18,500/0,500/0,500/0,200/0,200/0,500/0,200/0,500/0,200/1,500/0,500/0
-v2 fetch: tg 71/71 kanal, video 2, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 44 (isti 13), 4 dəq 1, rss 121, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 60 namizəd (sahib 14, x 44, tg 2, ig 1, rss 121)
+v2 fetch: IG sıra ok/443/8/8/1,ok/113/8/7/4,ok/83/8/4/1,ok/203/8/5/4,ok/23/8/4/1,ok/503/8/7/1,ok/563/8/4/2,ok/533/8/3/3,ok/473/8/4/1,ok/383/8/6/6,ok/353/8/1/1,ok/323/8/4/2,ok/143/8/4/1,ok/293/8/8/8,ok/263/8/6/5,ok/173/8/8/7 X sıra 500/4,500/18,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/0
+v2 fetch: tg 71/71 kanal, video 1, ig 1/16 hesab, video 1, keş 15, ig ünvansız 3, x 44 (isti 13), 4 dəq 1, rss 121, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 59 namizəd (sahib 14, x 44, tg 1, ig 1, rss 121)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -32,9 +33,8 @@ v2 skip: 2134092198140383588 — mövzu seçimi bağlıdır
 v2 skip: 2134086509443596775 — mövzu seçimi bağlıdır
 v2 skip: 2134084311326580858 — mövzu seçimi bağlıdır
 v2 skip: 2134083062711603664 — mövzu seçimi bağlıdır
-v2 skip: tg-baku_es/77300 — təhlükəsizlik rəddi yapışıqdır (qan: Yol nəqliyyat hadisəsi baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 579 ms — gələn 60, blok 17, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 6, emalda 0
+v2 secim: 469 ms — gələn 59, blok 16, köhnə 0, təkrar 5, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134110217030050036 — Məktəbin Milad tədbirində balaca qız utanan və ağlayan sinif yoldaşına dəstək olur. — mesaj 3186
