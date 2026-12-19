@@ -198,7 +198,7 @@ if (require.main === module) yoxla(process.env, globalThis.fetch).catch(() => {
 // Yalnız sahibin mövcud nəticə mesajına əlavə olunur. Qutunun ümumi
 // vəziyyəti konkret videonun çatdığını sübut etmir.
 function bildiris(state,x,r,nets,now=Date.now()) {
-  if (r.post.includes("tiktok")) return "TikTok videonu qəbul etdi. Bildirişi Входящие → Уведомления системы bölməsində yoxlayın. Telefonda görünüb-görünmədiyi bota bildirilmir.";
+  if (r.post.includes("tiktok")) return "TikTok videonu qəbul etdi. TikTok-da Входящие → Уведомления системы → Платформа TikTok bölməsində 8ulduz bildirişini açın. Telefonda görünüb-görünmədiyi bota bildirilmir.";
   if (!r.tekrar.includes("tiktok") && !r.qeyriMueyyen.includes("tiktok")) return "";
   const p=state.posted.findLast(p=>p.id===String(x.id));
   const son=Q.qaralamaSon(x,p ? p.t*1000 : now);
