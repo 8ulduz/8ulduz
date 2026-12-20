@@ -1,12 +1,9 @@
-v2 secim: 699 ms — gələn 92, blok 9, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda qutu qəbzi 5, dərc edilib 33, emalda 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 33, emalda 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 696 ms — gələn 90, blok 8, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 92
-v2 fetch: IG sıra ok/596/8/5/0,ok/566/8/5/0,ok/235/8/8/0,ok/145/8/3/3,ok/355/8/6/0,ok/25/8/4/2,ok/325/8/2/1,ok/445/8/7/1,ok/175/8/6/0,ok/55/8/4/3,ok/205/8/3/1,ok/626/8/5/5,ok/536/8/1/1,ok/505/8/5/4,ok/265/8/4/1,ok/385/8/8/8,ok/415/8/6/6,ok/85/8/8/7 X sıra 404/3,404/2,404/2,500/0,500/4,500/1,500/2,404/8,404/4,404/1,500/8,500/0,500/13,500/2,500/6
-v2 fetch: tg 72/72 kanal, video 42, ig 1/18 hesab, video 6, keş 17, ig ünvansız 18, x 53 (isti 15), 4 dəq 0, rss 488, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 92 namizəd (sahib 22, x 53, tg 42, ig 6, rss 488)
+v2 fetch: IG sıra ok/625/8/5/0,ok/595/8/5/0,ok/264/8/8/0,ok/174/8/3/3,ok/384/8/6/0,ok/54/8/4/2,ok/354/8/2/1,ok/474/8/7/1,ok/204/8/6/0,ok/84/8/4/3,ok/234/8/3/1,ok/24/8/5/5,ok/565/8/1/1,ok/534/8/5/4,ok/294/8/4/1,ok/414/8/8/8,ok/444/8/6/6,ok/114/8/8/7 X sıra 404/3,404/2,404/2,500/0,500/4,500/1,500/2,404/8,404/4,404/1,500/8,500/0,500/13,500/2,500/6
+v2 fetch: tg 72/72 kanal, video 42, ig 1/18 hesab, video 6, keş 17, ig ünvansız 18, x 51 (isti 15), 4 dəq 0, rss 484, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 90 namizəd (sahib 22, x 51, tg 42, ig 6, rss 484)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -34,7 +31,10 @@ v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2134628080861978869 — mövzu seçimi bağlıdır
 v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
 v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hava hücumları nəticəsində Qəzzanın Nuseirat bölgəsində dağıntılar baş verib.)
-v2 skip: 2134619839989981638 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 122dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 90dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 123dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 686 ms — gələn 90, blok 8, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 33, emalda 0
