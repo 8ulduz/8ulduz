@@ -1,15 +1,6 @@
-v2 az: 1 namizəd (eyni 1): tg-minval_az/174572 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 579 ms — gələn 71, blok 5, köhnə 4, təkrar 16, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — son 24 saatda API ilə 79/100
-v2 post: youtube — cg0WMKE3bPk
-v2 fetch: IG sıra kes/570/8/8/0,kes/150/8/6/0,kes/420/8/8/0,kes/540/8/4/4,kes/30/8/6/1,kes/510/8/5/4,kes/330/8/1/0,kes/600/8/7/1,kes/240/8/2/0,kes/720/8/3/3,kes/690/8/3/1,kes/480/8/6/6,kes/360/8/2/2,kes/300/8/4/4,kes/210/8/4/2,kes/390/8/8/8,kes/180/8/4/4,ok/0/8/8/7, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 10329 ms, yeni video yoxdur
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda qutu qəbzi 4, dərc edilib 22, emalda 1
-v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/582/8/8/0,ok/162/8/6/0,ok/432/8/8/0,ok/552/8/4/4,ok/42/8/6/1,ok/522/8/6/4,ok/342/8/1/0,ok/612/8/7/1,ok/252/8/4/0,ok/732/8/3/3,ok/702/8/6/1,ok/492/8/6/6,ok/372/8/2/2,ok/312/8/4/4,ok/222/8/6/2,ok/402/8/8/8,ok/192/8/5/4,ok/12/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
-v2 fetch: tg 72/72 kanal, video 51, ig 1/18 hesab, video 12, keş 17, ig ünvansız 13, x 24 (isti 15), 4 dəq 1, rss 454, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 71 namizəd (sahib 20, x 24, tg 51, ig 12, rss 454)
+v2 fetch: IG sıra ok/634/8/8/0,ok/214/8/6/0,ok/484/8/8/0,ok/604/8/4/4,ok/34/8/6/1,ok/574/8/6/4,ok/394/8/1/0,ok/664/8/7/1,ok/304/8/4/0,ok/4/8/3/3,ok/754/8/6/1,ok/544/8/6/6,ok/424/8/2/2,ok/364/8/4/4,ok/274/8/6/2,ok/454/8/8/8,ok/244/8/5/4,ok/64/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
+v2 fetch: tg 72/72 kanal, video 51, ig 1/18 hesab, video 13, keş 17, ig ünvansız 13, x 24 (isti 15), 4 dəq 1, rss 456, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 71 namizəd (sahib 20, x 24, tg 51, ig 13, rss 456)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -26,15 +17,24 @@ v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-minval_az/174572 — eyni video
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
 v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 560 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
+v2 skip: 2134541811146240275 — eyni video
 v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 660 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 632 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 12:52:42 gün AZ 10 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 12:53:02 gün AZ 10 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 13 digər 0 təsdiq 12 şəxsi 1, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 9 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-minval_az/174572 3dəq eyni video
+v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 633 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 342 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 12:52:42 gün AZ 10 digər 0 təsdiq 13 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 12:53:02 gün AZ 10 digər 0 təsdiq 12 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 13 digər 0 təsdiq 13 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 10 şəxsi 0
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 556 ms — gələn 71, blok 5, köhnə 4, təkrar 16, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 10376 ms, yeni video yoxdur
+v2 fetch: əlavə lent 41/62, fasilə 8, müddət 16760 ms, Cenub.az icaze, Qarabağ Media xeta, Femida.az vaxt, Yeni Azərbaycan vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 17/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16973 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: instagram — https://www.instagram.com/reel/DhKfs3ONNFZ/
