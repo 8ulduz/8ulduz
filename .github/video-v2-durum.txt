@@ -1,11 +1,3 @@
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
@@ -14,6 +6,7 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-futbolpressaz/58737 — mövzu seçimi bağlıdır
 v2 skip: 2134685596006105366 — mövzu seçimi bağlıdır
 v2 skip: 2134685472106729753 — mövzu seçimi bağlıdır
 v2 skip: 2134685237452173726 — mövzu seçimi bağlıdır
@@ -22,19 +15,26 @@ v2 skip: 2134682824506781708 — mövzu seçimi bağlıdır
 v2 skip: 2134680232854696291 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181652 — təhlükəsizlik rəddi yapışıqdır (qan: Beyrutda baş tutan mitinqdən sonra toqquşmalar qeydə alınıb.)
 v2 skip: 2134678139603243510 — təhlükəsizlik rəddi yapışıqdır (qan: Hizbullah tərəfdarlarının Livanın paytaxtında etiraz aksiyası keçirməsi.)
+v2 skip: 2134678005830074394 — eyni video
 v2 skip: 2134677616305344854 — mövzu seçimi bağlıdır
-v2 skip: 2134675866168729967 — eyni video
+v2 skip: 2134675866168729967 — köhnə xəbər: ilk dərc 506 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-flash1news/116105 — təhlükəsizlik rəddi yapışıqdır (qan: Sevgililər arasında mübahisə düşüb.)
 v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
 v2 skip: 2134662585727492425 — mövzu seçimi bağlıdır
+v2 skip: 2134662152929603719 — mövzu seçimi bağlıdır
 v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Yataqda olan insanlar və pişiklər gecə vaxtı otaqda hərəkət edirlər.)
 v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 20:46:34 gün AZ 17 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 20:46:46 gün AZ 17 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 21 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:46:34 gün AZ 17 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 20:46:46 gün AZ 17 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 6, tiktok son 60 dəq 1/5 (rezerv 2) gün AZ 7 digər 1 təsdiq 20 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1344 ms — gələn 134, blok 22, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 1
+v2 fetch: IG sıra kes/301/8/5/0,kes/693/8/6/0,kes/663/8/8/0,kes/633/8/4/4,kes/603/8/3/0,kes/60/8/2/2,kes/513/8/2/1,kes/392/8/5/0,kes/453/8/4/0,kes/362/8/3/3,kes/331/8/0/0,kes/271/8/5/5,kes/241/8/1/1,kes/181/8/2/2,kes/151/8/3/1,kes/723/8/8/8,kes/121/8/5/5,ok/0/8/8/7, sorğu 1, saat 22/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 36, emalda 0
