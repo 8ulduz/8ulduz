@@ -1,3 +1,5 @@
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
@@ -20,21 +22,19 @@ v2 skip: tg-bakupost/28686 — eyni video
 v2 skip: 2134616053560807611 — mövzu seçimi bağlıdır
 v2 skip: 2134613812040937834 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134613610152288617 — mövzu seçimi bağlıdır
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 270 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 271 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134609759232045476 — təhlükəsizlik rəddi yapışıqdır (qan: Keçi yuxudan oyanıb sürünün getdiyini görüb.)
 v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
 v2 skip: 2134607242553139673 — mövzu seçimi bağlıdır
 v2 skip: 2134606243713233399 — təhlükəsizlik rəddi yapışıqdır (usaq: Məktəblilər əlil vətəndaşa kömək etmək istəyiblər.)
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 528 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 529 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
-v2 skip: tg-xqazeti/42871 — köhnə xəbər: ilk dərc 230 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/42871 — köhnə xəbər: ilk dərc 231 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
-v2 skip: 2134592243365290197 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 17 şəxsi 0
-v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134634225873617073 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 101dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 17 şəxsi 1
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134634225873617073 14dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 95dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 102dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 996 ms — gələn 108, blok 15, köhnə 4, təkrar 18, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 24-ci saniyədə hazırdır
-v2 tesdiq: ig-18084546491397288 — təsdiq müddəti bitdi
+v2 secim: 966 ms — gələn 107, blok 14, köhnə 4, təkrar 18, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 32, emalda 0
