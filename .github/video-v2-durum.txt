@@ -1,13 +1,16 @@
+v2 skip: 2134553392999813555 — təhlükəsizlik rəddi yapışıqdır (ai: Yapay zeka vasitəsilə köhnə illərə aid internet kafeləri və oyun abu-havasını canlandırmaq üçün yaradılıb.)
+v2 skip: 2134546032377651212 — təhlükəsizlik rəddi yapışıqdır (usaq: Restoranda baş verən zəlzələ zamanı müştərilərin panikaya düşməsi)
+v2 skip: tg-bakuplus/72693 — eyni hadisə 191 dəq əvvəl
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 11 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 399 ms — gələn 73, blok 8, köhnə 1, təkrar 16, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 secim: 398 ms — gələn 73, blok 8, köhnə 1, təkrar 16, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 24, emalda 0
+v2 fetch: TG axtarışı 30000 ms, cavab 70/72, müddət 10200 ms, yeni video yoxdur, əskik anewzazerbaijani,axaraz
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/327/8/7/0,ok/27/8/5/0,ok/207/8/8/0,ok/297/8/5/4,ok/147/8/5/1,ok/567/8/6/4,ok/237/8/1/0,ok/57/8/7/1,ok/117/8/4/0,ok/628/8/3/3,ok/447/8/5/1,ok/507/8/6/6,ok/387/8/2/2,ok/267/8/5/4,ok/477/8/5/2,ok/417/8/8/8,ok/87/8/4/4,ok/658/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,404/2,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
-v2 fetch: tg 72/72 kanal, video 43, ig 1/18 hesab, video 12, keş 17, ig ünvansız 13, x 26 (isti 15), 4 dəq 0, rss 491, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 73 namizəd (sahib 20, x 26, tg 43, ig 12, rss 491)
+v2 fetch: IG sıra ok/339/8/7/0,ok/39/8/5/0,ok/219/8/8/0,ok/309/8/5/4,ok/159/8/5/1,ok/579/8/6/4,ok/249/8/1/0,ok/69/8/7/1,ok/129/8/4/0,ok/640/8/3/3,ok/459/8/5/1,ok/519/8/6/6,ok/399/8/2/2,ok/279/8/5/4,ok/489/8/5/2,ok/429/8/8/8,ok/99/8/4/4,ok/670/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,404/2,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
+v2 fetch: tg 70/72 kanal, video 41, ig 0/18 hesab, video 12, keş 18, ig ünvansız 13, x 26 (isti 15), 4 dəq 0, rss 487, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 72 namizəd (sahib 20, x 26, tg 41, ig 12, rss 487)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -32,9 +35,6 @@ v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
 v2 skip: 2134553392999813555 — təhlükəsizlik rəddi yapışıqdır (ai: Yapay zeka vasitəsilə köhnə illərə aid internet kafeləri və oyun abu-havasını canlandırmaq üçün yaradılıb.)
 v2 skip: 2134546032377651212 — təhlükəsizlik rəddi yapışıqdır (usaq: Restoranda baş verən zəlzələ zamanı müştərilərin panikaya düşməsi)
-v2 skip: tg-bakuplus/72693 — eyni hadisə 191 dəq əvvəl
+v2 skip: tg-bakuplus/72693 — eyni hadisə 192 dəq əvvəl
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 11 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 398 ms — gələn 73, blok 8, köhnə 1, təkrar 16, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 24, emalda 0
