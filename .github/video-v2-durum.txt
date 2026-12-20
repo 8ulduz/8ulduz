@@ -1,16 +1,10 @@
-v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
-v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 683 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
-v2 skip: 2134557536384843816 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 13 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-publika_az1/54575 4dəq keçdi
+v2 az: 1 namizəd (eyni 1): tg-baku_es/77322 3dəq eyni hadisə 5 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 725 ms — gələn 57, blok 6, köhnə 1, təkrar 15, sahib 0, təcili 1, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 742 ms — gələn 77, blok 8, köhnə 2, təkrar 17, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/2/8/7/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 404/0,-,-,-,-,-,-,-,-,-,-,-,-,-,404/0
-v2 fetch: tg 20/72 kanal, video 12, ig 1/18 hesab, video 0, keş 0, ig ünvansız 2, x 33 (isti 15), 4 dəq 2, rss 449, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 59 namizəd (sahib 20, x 33, tg 12, ig 0, rss 449)
+v2 fetch: IG sıra ok/50/8/7/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 404/0,404/0,500/0,500/0,404/0,500/0,500/0,404/0,404/0,500/0,404/0,500/0,500/0,500/0,404/0
+v2 fetch: tg 72/72 kanal, video 46, ig 0/18 hesab, video 0, keş 1, ig ünvansız 2, x 32 (isti 15), 4 dəq 1, rss 459, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 76 namizəd (sahib 20, x 32, tg 46, ig 0, rss 459)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,14 +21,20 @@ v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-baku_es/77322 — eyni hadisə 6 dəq əvvəl
 v2 skip: 2134589625964323203 — mövzu seçimi bağlıdır
 v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
+v2 skip: tg-vesti_az/102260 — eyni video
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 683 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 684 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: 2134557536384843816 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
+v2 skip: tg-xeberleroxu/181621 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 13 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-publika_az1/54575 4dəq keçdi
+v2 az: 1 namizəd (eyni 1): tg-baku_es/77322 3dəq eyni hadisə 6 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 392 ms — gələn 59, blok 6, köhnə 1, təkrar 15, sahib 0, təcili 1, az 0, dünya 29, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 2, dərc edilib 27, emalda 0
+v2 secim: 603 ms — gələn 76, blok 8, köhnə 2, təkrar 17, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: kino cəhd 6
+v2 tesdiq: 2134574527850094937 — Qeyri-adi və maraqlı bitki yetişdirmə texnikası təqdim olunur. — mesaj 3415
