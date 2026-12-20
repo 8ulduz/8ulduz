@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".github/scripts/v2"))
@@ -92,7 +93,16 @@ class Replika(unittest.TestCase):
         g = S.frazalar(np.column_stack((x, x)), cues)
         self.assertEqual([a["voice"] for a in g], [S.ASAGI]*3)
         self.assertEqual([a["ferq"] for a in g], [0, -14, 0])
-        p = S.plan(g, [dalga(145), dalga(130), dalga(145, 3.4)], 8)
+        # CI-də ffmpeg yoxdur. Burada planın verdiyi tempi və vaxtı
+        # yoxla, nümunənin uzunluğunu həmin tempə görə hesabla.
+        def suret(args, data):
+            tempo = float(args[-1].split("=")[1])
+            self.assertGreater(tempo, 1)
+            self.assertLessEqual(tempo, 1.22)
+            return dalga(145, len(data)/4/S.SR/tempo).tobytes()
+        with patch.object(S, "oxu", side_effect=suret) as cevir:
+            p = S.plan(g, [dalga(145), dalga(130), dalga(145, 3.4)], 8)
+            cevir.assert_called_once()
         self.assertGreaterEqual(p[-1][0], 4*S.SR)
         self.assertLessEqual(p[-1][0]+len(p[-1][1]), 7.16*S.SR)
         with self.assertRaises(ValueError):
