@@ -1,4 +1,3 @@
-v2 fetch: 115 namizəd (sahib 21, x 69, tg 38, ig 12, rss 485)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2134642477336281547 — mövzu seçimi bağlıdır
 v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:24:59 gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 20:25:16 gün AZ 16 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
 v2 az: 1 namizəd (başqa 1): 2134642402145046724 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
