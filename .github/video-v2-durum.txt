@@ -1,9 +1,3 @@
-v2 fetch: sahib növbəsi 92
-v2 fetch: IG sıra ok/161/8/5/0,ok/461/8/6/0,ok/521/8/8/0,ok/431/8/3/2,ok/671/8/4/0,ok/191/8/4/2,ok/611/8/2/1,ok/731/8/7/1,ok/491/8/6/0,ok/341/8/4/3,ok/131/8/2/1,ok/281/8/6/6,ok/71/8/1/1,ok/11/8/5/4,ok/551/8/4/1,ok/641/8/8/8,ok/251/8/6/6,ok/101/8/8/7 X sıra 500/4,404/2,404/5,500/0,500/4,500/1,500/2,404/11,404/4,404/1,500/8,500/0,500/13,404/1,500/6
-v2 fetch: tg 72/72 kanal, video 38, ig 1/18 hesab, video 7, keş 17, ig ünvansız 15, x 50 (isti 15), 4 dəq 0, rss 488, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 88 namizəd (sahib 21, x 50, tg 38, ig 7, rss 488)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -33,8 +27,14 @@ v2 skip: 2134634935398850865 — mövzu seçimi bağlıdır
 v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134628080861978869 — mövzu seçimi bağlıdır
 v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 21 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 19:35:31 gün AZ 15 digər 1 təsdiq 21 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 21 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 119dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 151dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 21 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 19:35:31 gün AZ 15 digər 1 təsdiq 21 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 21 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 153dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 615 ms — gələn 88, blok 12, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134650486364184717 — Portugaliyada səmada təsadüfən lentə alınan möhtəşəm meteor görüntüsü. — mesaj 3454
+v2 secim: 618 ms — gələn 87, blok 12, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17331 ms, Qarabağ Media xeta, Femida.az vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, DSMF vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Beyləqan RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Oğuz RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17555 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 35, emalda 1
