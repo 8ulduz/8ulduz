@@ -1,10 +1,11 @@
-v2 az: 1 namizəd (eyni 1): tg-baku_es/77322 3dəq eyni hadisə 5 dəq əvvəl
+v2 az: 2 namizəd (təhlükəsizlik 2): 2134586473798066187 59dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134573824448549080 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 742 ms — gələn 77, blok 8, köhnə 2, təkrar 17, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 809 ms — gələn 93, blok 12, köhnə 1, təkrar 16, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: facebook — https://www.facebook.com/reel/1871852754016978
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/50/8/7/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 404/0,404/0,500/0,500/0,404/0,500/0,500/0,404/0,404/0,500/0,404/0,500/0,500/0,500/0,404/0
-v2 fetch: tg 72/72 kanal, video 46, ig 0/18 hesab, video 0, keş 1, ig ünvansız 2, x 32 (isti 15), 4 dəq 1, rss 459, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 76 namizəd (sahib 20, x 32, tg 46, ig 0, rss 459)
+v2 fetch: IG sıra ok/178/8/7/0,ok/60/8/5/0,-,-,-,ok/30/8/6/4,-,ok/120/8/7/1,-,-,-,-,-,-,-,-,-,ok/90/8/8/7 X sıra 200/2,200/2,200/0,200/0,200/5,200/1,200/4,200/4,200/2,500/0,200/11,200/0,200/17,200/1,200/4
+v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 1, keş 4, ig ünvansız 4, x 65 (isti 15), 4 dəq 1, rss 457, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
+v2 fetch: 106 namizəd (sahib 20, x 65, tg 44, ig 1, rss 457)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -21,20 +22,19 @@ v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-baku_es/77322 — eyni hadisə 6 dəq əvvəl
+v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
+v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134589625964323203 — mövzu seçimi bağlıdır
+v2 skip: 2134586473798066187 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2134583413222916098 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
+v2 skip: 2134577043673162052 — mövzu seçimi bağlıdır
 v2 skip: tg-vesti_az/102260 — eyni video
+v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 684 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 686 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: 2134557536384843816 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
-v2 skip: tg-xeberleroxu/181621 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 13 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-baku_es/77322 3dəq eyni hadisə 6 dəq əvvəl
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 603 ms — gələn 76, blok 8, köhnə 2, təkrar 17, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: kino cəhd 6
-v2 tesdiq: 2134574527850094937 — Qeyri-adi və maraqlı bitki yetişdirmə texnikası təqdim olunur. — mesaj 3415
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 15:01:08 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər növbə 15:00:38 gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 14 digər 1 təsdiq 15 şəxsi 1, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 5 digər 0 təsdiq 13 şəxsi 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 59dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
