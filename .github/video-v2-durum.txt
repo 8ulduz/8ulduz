@@ -1,8 +1,9 @@
-v2 secim: 378 ms — gələn 49, blok 15, köhnə 0, təkrar 15, sahib 0, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 34-ci saniyədə hazırdır
-v2 post: facebook — https://www.facebook.com/reel/4186025888356479
+v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 51dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 398 ms — gələn 49, blok 15, köhnə 0, təkrar 15, sahib 0, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 1
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/172/8/8/0,ok/112/8/8/0,ok/82/8/8/0,ok/52/8/5/3,ok/592/8/6/1,ok/22/8/4/3,ok/622/8/1/0,ok/562/8/7/1,ok/472/8/4/0,ok/442/8/4/4,ok/412/8/3/0,ok/382/8/7/7,ok/352/8/2/2,ok/532/8/3/3,ok/292/8/6/1,ok/262/8/8/8,ok/232/8/6/4,ok/202/8/8/7 X sıra 500/0,500/1,404/10,404/7,404/0,500/0,500/0,500/0,500/0,500/6,500/0,500/0,500/10,500/2,500/0
+v2 fetch: IG sıra ok/179/8/8/0,ok/119/8/8/0,ok/89/8/8/0,ok/59/8/5/3,ok/599/8/6/1,ok/29/8/4/3,ok/629/8/1/0,ok/569/8/7/1,ok/479/8/4/0,ok/449/8/4/4,ok/419/8/3/0,ok/389/8/7/7,ok/359/8/2/2,ok/539/8/3/3,ok/299/8/6/1,ok/269/8/8/8,ok/239/8/6/4,ok/209/8/8/7 X sıra 500/0,500/1,404/10,404/7,404/0,500/0,500/0,500/0,500/0,500/6,500/0,500/0,500/10,500/2,500/0
 v2 fetch: tg 72/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 3, x 29 (isti 15), 4 dəq 0, rss 123, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 49 namizəd (sahib 20, x 29, tg 0, ig 0, rss 123)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
@@ -37,4 +38,3 @@ v2 skip: 2134456566023856526 — mövzu seçimi bağlıdır
 v2 skip: 2134451194202403236 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 4 digər 0 təsdiq 4 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 6 digər 0 təsdiq 6 şəxsi 1, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 51dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
