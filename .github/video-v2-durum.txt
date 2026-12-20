@@ -1,3 +1,4 @@
+v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
@@ -26,7 +27,7 @@ v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670156513370313 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-adi və fərqli quş növlərinin xüsusi görünüşünün nümayiş etdirilməsi.)
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 218 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 219 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
 v2 skip: 2134662585727492425 — mövzu seçimi bağlıdır
@@ -35,6 +36,5 @@ v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 18 digər 2 təsdiq 24 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 24 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 21 digər 1 təsdiq 24 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 21 şəxsi 5
 v2 az: 1 namizəd (keçdi 1): rss-ab6be044db8800e7 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2252 ms — gələn 141, blok 29, köhnə 2, təkrar 19, sahib 0, təcili 1, az 0, dünya 70, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 1421 ms — gələn 141, blok 29, köhnə 2, təkrar 19, sahib 0, təcili 1, az 0, dünya 70, geniş 0, 4dəq-az 1, kvota-az 0
 v2 hava: eyni video artıq növbədədir
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 34, emalda 0
