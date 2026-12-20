@@ -1,9 +1,6 @@
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/362/8/7/0,ok/244/8/5/0,ok/183/8/8/0,ok/123/8/6/5,ok/93/8/5/0,ok/214/8/6/4,ok/63/8/1/0,ok/304/8/7/1,ok/33/8/4/0,ok/3/8/4/3,-,-,-,-,-,-,-,ok/274/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/5,500/1,500/4,500/4,500/2,500/0,500/11,500/0,500/17,500/1,200/4
-v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 8, keş 10, ig ünvansız 15, x 65 (isti 15), 4 dəq 0, rss 450, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
-v2 fetch: 111 namizəd (sahib 20, x 65, tg 44, ig 8, rss 450)
+v2 fetch: IG sıra ok/453/8/7/0,ok/334/8/5/0,ok/273/8/8/0,ok/213/8/6/5,ok/183/8/5/0,ok/304/8/6/4,ok/153/8/1/0,ok/394/8/7/1,ok/123/8/4/0,ok/93/8/4/3,ok/33/8/4/1,ok/3/8/5/5,-,-,-,-,-,ok/364/8/8/7 X sıra 404/2,500/2,500/0,500/0,500/5,500/1,500/4,500/4,500/2,500/0,500/11,500/0,500/17,500/1,500/4
+v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 10, keş 12, ig ünvansız 15, x 66 (isti 15), 4 dəq 0, rss 450, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 113 namizəd (sahib 20, x 66, tg 44, ig 10, rss 450)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -21,6 +18,7 @@ v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
+v2 skip: ig-18046364771903997 — eyni video
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134589625964323203 — mövzu seçimi bağlıdır
 v2 skip: 2134586473798066187 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -31,10 +29,12 @@ v2 skip: tg-vesti_az/102260 — eyni video
 v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 689 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-xqazeti/42860 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 691 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/42860 — köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: 2134557536384843816 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 15:01:08 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər növbə 15:02:33 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 14 digər 1 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 13 şəxsi 0
-v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 62dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 74dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 63dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 76dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 114dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1159 ms — gələn 113, blok 12, köhnə 3, təkrar 17, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134597493107138865 — Ukraynanın qanadlı raketi Kerç körpüsünün dəmiryol xəttinə zərbə endirib — mesaj 3416
