@@ -1,4 +1,9 @@
-v2 fetch: tg 72/72 kanal, video 42, ig 1/18 hesab, video 4, keş 4, ig ünvansız 10, x 65 (isti 15), 4 dəq 2, rss 466, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: sahib növbəsi 87
+v2 fetch: dəqiqəlik lent 31-ci saniyədə hazırdır
+v2 fetch: IG sıra ok/128/8/7/0,ok/98/8/5/0,ok/68/8/8/0,ok/38/8/5/4,-,-,-,ok/187/8/7/1,-,-,-,-,-,-,-,-,-,- X sıra 500/2,500/2,500/0,200/0,200/6,200/1,200/3,200/4,200/2,200/0,200/11,200/0,200/18,200/1,500/4
+v2 fetch: tg 72/72 kanal, video 42, ig 0/18 hesab, video 4, keş 5, ig ünvansız 10, x 65 (isti 15), 4 dəq 2, rss 466, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
 v2 fetch: 112 namizəd (sahib 20, x 65, tg 42, ig 4, rss 466)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -27,14 +32,9 @@ v2 skip: tg-vesti_az/102260 — eyni video
 v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 673 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 674 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
 v2 skip: 2134553392999813555 — təhlükəsizlik rəddi yapışıqdır (ai: Yapay zeka vasitəsilə köhnə illərə aid internet kafeləri və oyun abu-havasını canlandırmaq üçün yaradılıb.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 13 şəxsi 0
 v2 az: 4 namizəd (başqa 2, təhlükəsizlik 2): tg-lent_az/84878 10dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134586473798066187 46dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 96dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 817 ms — gələn 112, blok 12, köhnə 3, təkrar 16, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: sahib növbəsi 87
