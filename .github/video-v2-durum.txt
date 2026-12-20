@@ -1,6 +1,8 @@
-v2 fetch: IG sıra ok/12/8/7/0,ok/642/8/4/0,ok/222/8/8/0,ok/612/8/6/5,ok/42/8/5/0,ok/342/8/6/4,ok/522/8/1/0,ok/702/8/7/1,ok/492/8/4/0,ok/192/8/4/3,ok/462/8/5/1,ok/402/8/5/5,ok/372/8/1/1,ok/312/8/4/3,ok/282/8/5/1,ok/162/8/8/8,ok/132/8/5/5,ok/672/8/8/7 X sıra 500/2,404/2,500/1,500/0,404/6,404/1,500/4,500/4,404/2,404/0,404/11,404/0,500/16,404/0,500/2
-v2 fetch: tg 72/72 kanal, video 39, ig 1/18 hesab, video 12, keş 17, ig ünvansız 14, x 59 (isti 15), 4 dəq 0, rss 447, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 107 namizəd (sahib 20, x 59, tg 39, ig 12, rss 447)
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 87
+v2 fetch: IG sıra ok/166/8/7/0,ok/76/8/5/0,ok/376/8/8/0,ok/16/8/6/5,ok/196/8/5/0,ok/496/8/6/4,ok/676/8/1/0,ok/136/8/7/1,ok/646/8/4/0,ok/346/8/4/3,ok/616/8/5/1,ok/556/8/5/5,ok/526/8/1/1,ok/466/8/4/3,ok/436/8/5/1,ok/316/8/8/8,ok/286/8/5/5,ok/106/8/8/7 X sıra 500/2,200/3,500/1,500/0,200/8,200/1,500/4,500/4,200/3,200/0,200/12,200/0,500/16,200/0,500/2
+v2 fetch: tg 72/72 kanal, video 41, ig 1/18 hesab, video 12, keş 17, ig ünvansız 15, x 66 (isti 15), 4 dəq 6, rss 453, sayt videosu 2, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 118 namizəd (sahib 20, x 66, tg 41, ig 12, rss 453)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -19,8 +21,9 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 730 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 733 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134589625964323203 — mövzu seçimi bağlıdır
@@ -34,7 +37,4 @@ v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2134572358925238737 — eyni video
 v2 skip: tg-xeberleroxu/181629 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil dirəyə çırpılıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 6 digər 1 təsdiq 15 şəxsi 0
-v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 103dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 153dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1023 ms — gələn 107, blok 10, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: ig-18082660529429085 — təsdiq müddəti bitdi
+v2 az: 4 namizəd (təhlükəsizlik 3, başqa 1): 2134612050395516998 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 155dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
