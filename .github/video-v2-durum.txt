@@ -1,4 +1,3 @@
-v2 secim: 330 ms — gələn 54, blok 14, köhnə 1, təkrar 15, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: tg-mediaaznews/218617 — Sabahınız xeyir — mesaj 3389
 v2 fetch: AnewZ RSS 6/6, TikTok fasilə
 v2 fetch: IG sıra kes/150/8/7/0,kes/90/8/7/0,kes/451/8/8/0,kes/210/8/4/4,kes/180/8/5/1,kes/601/8/5/4,kes/60/8/1/0,kes/30/8/7/1,kes/541/8/2/0,ok/0/8/4/4,kes/270/8/2/0,kes/571/8/7/7,kes/511/8/2/2,kes/421/8/4/4,kes/391/8/4/1,kes/360/8/8/8,kes/330/8/4/4,kes/240/8/8/7, sorğu 1, saat 100/100
@@ -38,3 +37,4 @@ v2 skip: 2134487807028523049 — mövzu seçimi bağlıdır
 v2 skip: 2134483939028840632 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 6 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 8 digər 0 təsdiq 11 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
