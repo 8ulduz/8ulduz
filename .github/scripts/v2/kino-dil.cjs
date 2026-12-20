@@ -27,10 +27,8 @@ function yaz(file, { env = process.env, log = () => {}, yaz: oxu = VY.yaz } = {}
   }
 }
 
-function yoxla(file, opts = {}) {
+function netice(y) {
   const yox = { ok: false, qati: true, kod: "nitq_yox", sebeb: "səhnədə danışıq yoxdur" };
-  if (opts.audio === false) return yox;
-  const y = yaz(file, opts);
   if (y?.audio === false || (y?.soz === 0 && !(y.yalniz_dil === true && y.nitq_s > 0))) return yox;
   if (y?.audio !== true || !Number.isInteger(y.soz) || y.soz < 0 || !y.dil ||
       !Number.isFinite(y.dil_p) || y.dil_p < 0 || y.dil_p > 1)
@@ -40,4 +38,35 @@ function yoxla(file, opts = {}) {
   return { ok: true, danisiq: y };
 }
 
-module.exports = { yaz, yoxla };
+function yoxla(file, opts = {}) {
+  return netice(opts.audio === false ? {audio:false} : yaz(file, opts));
+}
+
+// Arxivdə qısa dialoqlarda az/tr ehtimalları parçalanır. Bu siqnal
+// yalnız ayrıca dinləməyə əsasdır, dilin təsdiqi deyil.
+function qeyriMueyyen(y) {
+  return y?.audio === true && y.yalniz_dil === true && y.soz === 0 &&
+    Number.isFinite(y.nitq_s) && y.nitq_s>=8 && ["az","tr"].includes(y.dil) &&
+    Number.isFinite(y.dil_p) && y.dil_p>=0 && y.dil_p<VY.IKINCI_REY.dil_p;
+}
+
+// Kəsimdən əvvəl yalnız namizəd seçilir. Montajda məhz kəsilmiş
+// faylın bütün dialoqu yoxlanmadan dil qərarı verilmir.
+function namized(file, opts) {
+  const y = yaz(file,{...opts,env:{...opts.env,YAZI_IKINCI:"0"}});
+  return netice(y).ok || qeyriMueyyen(y) ? y : null;
+}
+
+async function arxiv(file, opts) {
+  if (opts.audio === false || (!opts.env?.GEMINI_API_KEY && !opts.gemini)) return yoxla(file,opts);
+  const y = yaz(file,{...opts,env:{...opts.env,YAZI_IKINCI:"0"}});
+  if (!qeyriMueyyen(y)) return netice(y);
+  // Başlıq, kanal və ilkin modelin rəyi dinləyənə verilmir. Bir
+  // sorğu yalnız qeyri-müəyyən, kadrları təsdiqlənmiş səhnəyə gedir.
+  const ses = require("./altyazi.cjs").sesHissesi(file,[{b:0,s:opts.duration}]);
+  const dil = await require("./yoxla.cjs").kinoSes(ses,opts).catch(()=>null);
+  if (!dil) return netice(null);
+  if (dil!=="az") return netice(y);
+  return {ok:true,danisiq:{...y,dil,ilkinDil:y.dil,ilkinEhtimal:y.dil_p,dil_p:undefined,sesTesdiqi:true}};
+}
+module.exports = { yaz, yoxla, arxiv, namized };

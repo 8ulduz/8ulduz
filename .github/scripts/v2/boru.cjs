@@ -433,7 +433,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const setirler=hazirMetn?.setirler;
   if (sec.kino && !sec.sahib) {
     opts.merhele?.("nitq");
-    const r = require("./kino-dil.cjs").yoxla(is,{audio:info.audio,env,log,yaz:opts.yaz || A.yaz});
+    const D = require("./kino-dil.cjs");
+    const dinle = {audio:info.audio,env,log,yaz:opts.yaz || A.yaz};
+    const r = sec._kataloq && sec._tgSahne && info.duration<=Q.KINO_MAX_S
+      ? await D.arxiv(is,{...dinle,duration:info.duration,fetch:f,gemini:opts.gemini}) : D.yoxla(is,dinle);
     if (!r.ok) return r;
     danisiq = r.danisiq;
   } else if (hazirMetn && Array.isArray(setirler) && setirler.length && setirler.length<=100 &&

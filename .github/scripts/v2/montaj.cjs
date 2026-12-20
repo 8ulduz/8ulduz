@@ -125,7 +125,11 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     }
     isler.set(k,job);
     const iz = (state.montaj ||= {})[k] = { t:now, cehd:(state.cehd?.[job.id] || 0)+1, addim:"endirme" };
-    if (x._kataloq) require("./sahne.cjs").goturuldu(x,state,now);
+    if (x._kataloq) {
+      iz.nov=x.tamasa ? "tamasa" : "film";
+      iz.eser=Q.kinoBasliq(x.film);
+      require("./sahne.cjs").goturuldu(x,state,now);
+    }
     const basla = item => {
       const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) : 300000;
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });

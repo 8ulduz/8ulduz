@@ -374,3 +374,26 @@ test("23:00-dan sonra dolu onluq arxiv axtarışını saxlamır, paylaşım isə
   assert.equal(say,1);
   assert.equal(state.kino.length,1);
 });
+
+test("Fasiləsi bitən tamaşa yeni filmlərdən qabaqdır, qalan mənbə varsa yarım saat gözlənilmir",async t=>{
+  const dir=qovluq(t), state={arxiv:{"tg-kulis_az/17629":now-86400e3}};
+  const k={...kat,sehneler:[...kat.sehneler,...Array.from({length:6},(_,i)=>({kanal:"kulis_az",post:String(i+1),ad:"Film "+i}))]};
+  const iz=[],urls=[];
+  await S.arxiv({state,kino:[],dir,kat:k,now,hesabat:x=>iz.push(x),f:async url=>{urls.push(url);return cavab("");}});
+  assert.match(urls[0],/before=17630$/);
+  assert.equal(urls.length,3);
+  assert.deepEqual(iz,[{uygun:7,tamasa:1},{davam:true}]);
+});
+
+test("Uzun arxivdə sakit girişdən sonra dialoq iki təbii fasilənin arasından götürülür",async t=>{
+  const dir=qovluq(t);
+  t.mock.method(MD,"probe",file=>({...video,duration:file.endsWith(".qisa.mp4")?35.8:158}));
+  t.mock.method(require("../.github/scripts/v2/altyazi.cjs"),"yaz",(_file,{env})=>{
+    assert.equal(env.YAZI_SANIYE,"120");
+    return {audio:true,dil:"az",dil_p:.94,soz:0,nitq_s:37,yalniz_dil:true,olculen_s:120,nitq_vaxtlari:[[0,2],[65,80],[80,95],[95,100]]};
+  });
+  t.mock.method(K,"sahneKes",(src,b,s,dest)=>{assert.equal(b,64.6);assert.equal(s,100.4);fs.copyFileSync(src,dest);return "";});
+  const x=await S.arxiv({state:{},kino:[],dir,kat,now,f:async()=>cavab(tg({dur:"2:38"}))});
+  assert.equal(x.tamasa,true);
+  assert.equal(x.dil,undefined);
+});
