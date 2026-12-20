@@ -1,10 +1,9 @@
-v2 montaj: baxis cəhd 9
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 32, emalda 0
-v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 10085 ms, yeni video yoxdur
+v2 fetch: IG sıra kes/151/8/5/0,kes/632/8/5/0,kes/692/8/8/0,ok/1/8/3/2,kes/452/8/4/0,kes/482/8/2/2,kes/241/8/1/1,kes/181/8/5/0,kes/301/8/4/0,kes/332/8/2/2,kes/362/8/1/1,kes/91/8/6/6,kes/61/8/0/0,kes/271/8/2/2,kes/662/8/1/1,kes/121/8/8/8,kes/422/8/4/4,kes/602/8/8/7, sorğu 1, saat 100/100
+v2 fetch: dəqiqəlik lent 25-ci saniyədə hazırdır
 v2 fetch: sahib növbəsi 93
-v2 fetch: IG sıra ok/132/8/5/0,ok/613/8/5/0,ok/673/8/8/0,ok/703/8/4/2,ok/432/8/5/0,ok/462/8/2/2,ok/222/8/1/1,ok/162/8/6/0,ok/282/8/6/0,ok/312/8/3/2,ok/342/8/2/1,ok/72/8/6/6,ok/42/8/0/0,ok/252/8/2/2,ok/643/8/4/1,ok/102/8/8/8,ok/402/8/4/4,ok/583/8/8/7 X sıra 500/2,500/0,500/8,500/1,500/7,500/0,500/1,500/15,200/1,500/3,500/9,500/0,500/13,200/0,500/2
-v2 fetch: tg 72/72 kanal, video 23, ig 0/18 hesab, video 11, keş 18, ig ünvansız 9, x 29 (isti 15), 4 dəq 0, rss 382, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 76 namizəd (sahib 21, x 29, tg 23, ig 11, rss 382)
+v2 fetch: IG sıra ok/151/8/5/0,ok/632/8/5/0,ok/692/8/8/0,ok/1/8/4/2,ok/452/8/5/0,ok/482/8/2/2,ok/241/8/1/1,ok/181/8/6/0,ok/302/8/6/0,ok/332/8/3/2,ok/362/8/2/1,ok/91/8/6/6,ok/61/8/0/0,ok/271/8/2/2,ok/662/8/4/1,ok/121/8/8/8,ok/422/8/4/4,ok/602/8/8/7 X sıra 500/2,500/0,500/8,500/1,500/7,500/0,500/1,500/15,200/1,500/3,500/9,500/0,500/13,200/0,500/2
+v2 fetch: tg 72/72 kanal, video 23, ig 1/18 hesab, video 11, keş 17, ig ünvansız 9, x 28 (isti 15), 4 dəq 0, rss 386, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 75 namizəd (sahib 21, x 28, tg 23, ig 11, rss 386)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -30,11 +29,12 @@ v2 skip: 2134727658076614987 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32295 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204032 — köhnə xəbər: ilk dərc 290 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134716088487158161 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32294 — köhnə xəbər: ilk dərc 289 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32294 — köhnə xəbər: ilk dərc 290 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134712596947464363 — mövzu seçimi bağlıdır
 v2 skip: 2134711876999409925 — mövzu seçimi bağlıdır
 v2 skip: 2134711849387966816 — mövzu seçimi bağlıdır
-v2 skip: 2134710778846450025 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 528 ms — gələn 75, blok 9, köhnə 2, təkrar 18, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 32, emalda 0
