@@ -1,3 +1,12 @@
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
@@ -7,7 +16,6 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134404283361571182 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58730 — mövzu seçimi bağlıdır
 v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hava hücumları nəticəsində Qəzzanın Nuseirat bölgəsində dağıntılar baş verib.)
 v2 skip: 2134619839989981638 — mövzu seçimi bağlıdır
@@ -28,13 +36,5 @@ v2 skip: tg-xqazeti/42871 — köhnə xəbər: ilk dərc 219 dəq əvvəl (hədd
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134592243365290197 — mövzu seçimi bağlıdır
 v2 skip: 2134589625964323203 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 2, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 17 şəxsi 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 2, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 17 şəxsi 0
 v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): tg-futbolpressaz/58730 82dəq mövzu seçimi bağlıdır | 2134613812040937834 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 90dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 1 növbədə, təzə 1: 2134453419528319453
-v2 secim: 1007 ms — gələn 105, blok 16, köhnə 4, təkrar 19, sahib 1, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 29999 ms, cavab 72/72, müddət 11603 ms, yeni video var
-v2 post: instagram — https://www.instagram.com/reel/DhK9QJFhH0Q/
-v2 sahib: 2134404283361571182 natamam, nəticə çatdı
-v2 post: 2134404283361571182 — Ən pis qapıçı səhvi — facebook, instagram, youtube, telegram
-v2 merhele: 2134404283361571182 — aşkar 54716 s, endirmə 1 s, tərcümə 1 s, montaj 161 s, yükləmə 60 s, cəmi 54941 s
-v2 gecikme: 2134404283361571182 — Ən pis qapıçı səhvi — aşkar 54716 s, endirmə 1 s, tərcümə 1 s, montaj 161 s, yükləmə 60 s, cəmi 54941 s, təzə deyil facebook=https://www.facebook.com/reel/1016983634358865 instagram=https://www.instagram.com/reel/DhK9QJFhH0Q/ youtube=https://youtu.be/SccQ3cyUDjc telegram=https://t.me/sekkizulduz_az/1784
