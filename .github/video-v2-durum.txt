@@ -1,3 +1,8 @@
+v2 fetch: IG sıra ok/236/8/5/0,ok/687/8/5/0,ok/86/8/8/0,ok/26/8/3/3,ok/537/8/6/0,ok/777/8/5/3,ok/326/8/2/1,ok/567/8/7/1,ok/146/8/6/0,ok/807/8/4/3,ok/206/8/3/1,ok/717/8/5/5,ok/627/8/1/1,ok/447/8/4/3,ok/266/8/4/1,ok/386/8/8/8,ok/416/8/5/5,ok/867/8/8/7 X sıra 500/1,500/3,500/3,500/0,404/5,500/1,500/2,500/7,500/4,404/1,500/8,500/0,404/13,404/2,500/4
+v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 8, keş 17, ig ünvansız 20, x 56 (isti 15), 4 dəq 2, rss 488, sayt videosu 1, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 94 namizəd (sahib 22, x 56, tg 44, ig 8, rss 488)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -28,13 +33,8 @@ v2 skip: tg-bakupost/28686 — eyni video
 v2 skip: 2134616053560807611 — mövzu seçimi bağlıdır
 v2 skip: 2134613812040937834 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134613610152288617 — mövzu seçimi bağlıdır
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 340 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 343 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612277034672295 — mövzu seçimi bağlıdır
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 1/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 4, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 7 digər 1 təsdiq 18 şəxsi 2
-v2 az: 4 namizəd (başqa 2, təhlükəsizlik 2): 2134642402145046724 51dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 83dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 164dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 171dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 678 ms — gələn 94, blok 12, köhnə 3, təkrar 20, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 13
-v2 fetch: TG axtarışı 29999 ms, cavab 72/72, müddət 14256 ms, yeni video yoxdur
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda qutu qəbzi 4, dərc edilib 35, emalda 1
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 1/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 4, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 3
+v2 az: 4 namizəd (başqa 2, təhlükəsizlik 2): 2134642402145046724 53dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 174dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
