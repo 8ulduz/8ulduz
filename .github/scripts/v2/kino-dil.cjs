@@ -81,4 +81,14 @@ function kohneRey(file, env=process.env) {
   return qeyriMueyyen(son) || (son?.yalniz_dil===true && son.audio===true &&
     son.nitq_s>=8 && son.dil==="tr" && son.dil_p>=VY.IKINCI_REY.dil_p && son.dil_p<=1);
 }
-module.exports = { yaz, yoxla, arxiv, namized, kohneRey };
+// İşçi dəyişəndə hər iki ölçü keşdə qalmaya bilər. Hazırkı
+// fayldan nitqi yenidən ölç, aydın dil hökmünü ləğv etmə.
+function yenidenOlc(file,env=process.env) {
+  if (env.VIDEO_YAZI==="0" || !env.YAZI_KES_FAYL || !env.GEMINI_API_KEY) return false;
+  const son=VY.kesTap(env.YAZI_KES_FAYL,VY.yaziAcar(file,
+    {...env,YAZI_YALNIZ_DIL:"1",YAZI_MODEL:VY.IKINCI_REY.model}));
+  if (son && !["az","tr"].includes(son.dil)) return false;
+  if (son && K.dilHokmu(son).dil==="az") return false;
+  return qeyriMueyyen(yaz(file,{env:{...env,YAZI_IKINCI:"0"}}));
+}
+module.exports = { yaz, yoxla, arxiv, namized, kohneRey, yenidenOlc };

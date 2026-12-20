@@ -43,12 +43,12 @@ function namized(state, now, dir, env, log) {
   }
   const yenile = !(now < state.arxivSonra);
   const ehtiyat = arxivId(state.kinoEhtiyat);
-  const yeniRey = env.YAZI_KES_FAYL && !state.sesSirasi && state.montaj?.arxiv?.uygun===0;
+  const yeniRey = env.YAZI_KES_FAYL && state.sesSirasi!==2 && state.montaj?.arxiv?.uygun!=null;
   const sec = (yer || qabaq) && !hazir && (ehtiyat || yeniRey || !(now < state.kinoSonra)) && !require("./montaj.cjs").kinoHazir();
   if (is || !(sec || yenile)) return null;
   const dinle = sec && env.YAZI_KES_FAYL ? dinlemeSirasi(state,now) : {};
   if (sec) {
-    if (env.YAZI_KES_FAYL) state.sesSirasi=true;
+    if (env.YAZI_KES_FAYL) state.sesSirasi=2;
     state.kinoSonra = now + (yer ? 30 : 5)*60e3;
     delete state.kinoEhtiyat;
   }
@@ -61,6 +61,11 @@ function namized(state, now, dir, env, log) {
     if (Number.isSafeInteger(x?.uygun) && Number.isSafeInteger(x.tamasa)) {
       iz.uygun=x.uygun;
       iz.tamasa=x.tamasa;
+    }
+    if (x?.arxivQal) state.kinoSonra = Math.min(state.kinoSonra,now+120000);
+    if (["post","fayl","media","dil","yeniden"].includes(x?.yoxlama)) {
+      const say = iz.yoxlama ||= {};
+      say[x.yoxlama]=(say[x.yoxlama] || 0)+1;
     }
     if (x?.film && x._kataloq) iz.addim = x.tamasa ? "tamasa" : "film";
     if (x?.jurnal) log("v2 kino: " + x.jurnal);
@@ -268,7 +273,7 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
     // posta aiddir. Kanal, post, ad, fayl və səs yenə yoxlanır.
     const berpa = id(s) === arxivId(ehtiyat);
     const bagli = now - (iz[id(s)] || 0) < 86400e3;
-    const sesRey = !berpa && bagli && iz[id(s)]>0 && dinle[id(s)]>now && !state.sesRey?.[id(s)];
+    const sesRey = !berpa && bagli && iz[id(s)]>0 && dinle[id(s)]>now && state.sesRey?.[id(s)]!==2;
     if (fasilə[id(s)]>now || iz[id(s)]===-1 || (!berpa && bagli && !sesRey) || qadagan.has(Q.kinoAcar(s.ad))) continue;
     const m = list.find(x=>x.kanal===s.kanal);
     if (!m || !/^[1-9]\d{0,9}$/.test(s.post)) continue;
@@ -289,26 +294,39 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
     // sonra yenilə. Hələ sınanmamış digər səhnələr öndə qalır.
     fasilə[id(s)] = now + 15*60e3;
     saxla();
+    hesabat({yoxlama:"post"});
     const p = (await sehife(m,endir,"?before="+(Number(s.post)+1))).find(x=>x.id===String(s.post));
     if (!postUygun(p,now) || !(" "+K.normal(p.text)+" ").includes(" "+K.normal(s.ad)+" ")) continue;
     const x = eser(p.text,kat.eserler);
     if ((!x && !kat.sehneler.some(z=>id(z)===id(s))) || (x && K.normal(x.ad)!==K.normal(s.ad))) continue;
     const dest = fayl(dir);
     fs.mkdirSync(path.dirname(dest),{recursive:true});
+    hesabat({yoxlama:"fayl"});
     if (!(await MD.endir(p.video,dest,endir).catch(()=>null))?.ok) continue;
     delete fasilə[id(s)];
-    (state.sesRey ||= {})[id(s)]=true;
+    const baxilib = state.sesRey?.[id(s)] === true;
+    (state.sesRey ||= {})[id(s)]=2;
+    hesabat({yoxlama:"media"});
     if (!sesRey) iz[id(s)] = now;
     saxla();
     const media = MD.probe(dest);
     if (!media?.audio || !media.width || media.height < K.options().minH || media.duration < K.MIN_S ||
         media.duration > MAX_MENBE_S || Math.abs(p.dur-media.duration)>2 || !qisaSahne(dest,media)) continue;
-    if (sesRey && !require("./kino-dil.cjs").kohneRey(dest)) continue;
+    if (sesRey) {
+      const D=require("./kino-dil.cjs");
+      hesabat({yoxlama:"dil"});
+      if (D.kohneRey(dest)) {
+        if (baxilib) continue;
+      } else {
+        hesabat({yoxlama:"yeniden"});
+        if (!D.yenidenOlc(dest)) continue;
+      }
+    }
     return {id:id(s),...(sesRey && {_sesRey:true}),kino:true,film:s.ad,tamasa:Boolean(s.tamasa),nov:"tg",m:"kino",kanal:m.kanal,source:m.ad,sayt:m.sayt,
       title:s.ad,text:p.text.slice(0,600),link:p.link,sourceUrl:p.link,publishedAt:new Date(p.at).toISOString(),
       _kataloq:require("./qaralama.cjs").iz(dest),_tgSahne:true};
   }
-  if (cehd<sira.length) hesabat({davam:true});
+  if (cehd<sira.length) hesabat({davam:true,arxivQal:true});
   return null;
 }
 async function hazirla(dir, mesaj, rejim, yenile, ehtiyat) {
@@ -330,8 +348,12 @@ async function hazirla(dir, mesaj, rejim, yenile, ehtiyat) {
   let qalan = 0;
   const kat = K.siyahi();
   kat.eserler = repertuar(kat);
+  let arxivQal=false;
   const kanal = async () => {
-    const x = await arxiv({state,kino,dir,kat,saxla,ehtiyat,dinle,hesabat:x=>process.send(x)});
+    const x = await arxiv({state,kino,dir,kat,saxla,ehtiyat,dinle,hesabat:x=>{
+      if (x.arxivQal) arxivQal=true;
+      process.send(x);
+    }});
     if (x) {
       process.send({jurnal:"yoxlamaya göndərilir "+x.id+" — "+x.film});
       process.send(x);
@@ -350,6 +372,13 @@ async function hazirla(dir, mesaj, rejim, yenile, ehtiyat) {
     const gun = Q.baku(basla).day;
     const kanalIlk = arxivId(ehtiyat) || tamasaLazim({state,kino,kat,now:basla}) || state.filmCehdi === gun;
     if (kanalIlk && await kanal()) return;
+    // Ayrı arxiv namizədləri qaldıqda hər üçlükdən sonra uzun
+    // film yükləməsi ilə növbəni saxlama. Tam filmlərə də yol saxla.
+    if (arxivQal && (state.arxivSeriya || 0)<2) {
+      state.arxivSeriya=(state.arxivSeriya || 0)+1;
+      return;
+    }
+    state.arxivSeriya=0;
     state.filmCehdi = gun;
     saxla();
     const x = await K.hazirla({ state, dir:path.join(dir,"sahne"), policy: a => app.xariciPozur(a), log,
