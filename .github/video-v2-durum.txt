@@ -1,4 +1,3 @@
-v2 fetch: IG sıra kes/632/8/5/0,kes/211/8/6/0,kes/271/8/8/0,kes/181/8/2/2,kes/421/8/4/0,kes/61/8/2/2,kes/361/8/2/1,kes/481/8/6/1,kes/241/8/5/0,kes/91/8/3/3,kes/602/8/1/1,kes/31/8/6/6,kes/571/8/1/1,kes/541/8/4/4,kes/301/8/3/1,kes/391/8/8/8,ok/1/8/6/6,kes/121/8/8/7, sorğu 1, saat 100/100
 v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 34, emalda 0
 v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 12653 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 92
@@ -38,3 +37,4 @@ v2 skip: 2134628080861978869 — mövzu seçimi bağlıdır
 v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 21 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 19:35:31 gün AZ 15 digər 1 təsdiq 21 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 18 digər 1 təsdiq 21 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 147dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
