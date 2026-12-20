@@ -1,15 +1,9 @@
-v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Yataqda olan insanlar və pişiklər gecə vaxtı otaqda hərəkət edirlər.)
-v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 20 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 601 ms — gələn 50, blok 4, köhnə 0, təkrar 18, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 215 s
-v2 fetch: ilk mənbə Bizim.Media, video 116 s
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 92
-v2 fetch: IG sıra ok/3/8/5/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 404/0,-,-,-,-,-,-,-,-,-,-,-,-,-,404/0
-v2 fetch: tg 15/72 kanal, video 10, ig 1/18 hesab, video 0, keş 0, ig ünvansız 4, x 23 (isti 15), 4 dəq 2, rss 428, sayt videosu 1, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 51 namizəd (sahib 21, x 23, tg 10, ig 0, rss 428)
+v2 fetch: IG sıra ok/41/8/5/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra 200/4,500/0,500/0,500/0,500/0,500/0,404/0,404/0,500/0,404/0,404/0,200/0,200/13,200/0,200/3
+v2 fetch: tg 72/72 kanal, video 37, ig 0/18 hesab, video 0, keş 1, ig ünvansız 4, x 39 (isti 15), 4 dəq 1, rss 442, sayt videosu 1, səhifə 0, fb 0, Reportaj 200 video 3, uyğun 0
+v2 fetch: 81 namizəd (sahib 21, x 39, tg 37, ig 0, rss 442)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -29,12 +23,18 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-globalinfo_az/52340 — təhlükəsizlik rəddi yapışıqdır (qan: Şəhidin xatirəsini yad etmək məqsədilə arxiv görüntüləri paylaşılib.)
+v2 skip: tg-xeberleroxu/181652 — təhlükəsizlik rəddi yapışıqdır (qan: Beyrutda baş tutan mitinqdən sonra toqquşmalar qeydə alınıb.)
+v2 skip: 2134678139603243510 — təhlükəsizlik rəddi yapışıqdır (qan: Hizbullah tərəfdarlarının Livanın paytaxtında etiraz aksiyası keçirməsi.)
+v2 skip: 2134675866168729967 — eyni video
+v2 skip: tg-flash1news/116105 — təhlükəsizlik rəddi yapışıqdır (qan: Sevgililər arasında mübahisə düşüb.)
+v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Yataqda olan insanlar və pişiklər gecə vaxtı otaqda hərəkət edirlər.)
 v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 20 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
-v2 az: 1 namizəd (keçdi 1): rss-3392d42ab45029dc8142 2dəq keçdi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 20 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
+v2 az: 1 namizəd (keçdi 1): rss-3392d42ab45029dc8142 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 866 ms — gələn 51, blok 4, köhnə 0, təkrar 18, sahib 0, təcili 1, az 0, dünya 22, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 117 s
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 36, emalda 0
+v2 secim: 1090 ms — gələn 81, blok 9, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 42, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 14128 ms, yeni video yoxdur
+v2 tesdiq: 2134678005830074394 — Rəssamın heyrətamiz yaradıcılıqla hazırladığı maraqlı əl işi. — mesaj 3463
