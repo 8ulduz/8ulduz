@@ -1,3 +1,7 @@
+v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134711876999409925 — mövzu seçimi bağlıdır
+v2 skip: tg-xqazeti/42895 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-oxuaze/204030 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134703607505428852 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204025 — təhlükəsizlik rəddi yapışıqdır (qan: Mitinqdən qayıdan nümayişçilərə qarşı baş verən silahlı insident.)
@@ -16,7 +20,7 @@ v2 skip: 2134691572679917912 — mövzu seçimi bağlıdır
 v2 skip: 2134691017219514390 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58737 — mövzu seçimi bağlıdır
 v2 skip: 2134689534201766384 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 276 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 278 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134685596006105366 — mövzu seçimi bağlıdır
 v2 skip: 2134685472106729753 — mövzu seçimi bağlıdır
 v2 skip: 2134685237452173726 — mövzu seçimi bağlıdır
@@ -32,9 +36,5 @@ v2 skip: 2134676941655752742 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134675866168729967 — eyni video
 v2 skip: 2134675211064856821 — mövzu seçimi bağlıdır
 v2 skip: 2134675191032647706 — eyni video
-v2 skip: 2134674854121017528 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 7, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 6
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 2/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 7, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 6
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1043 ms — gələn 132, blok 35, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 33, emalda 0
