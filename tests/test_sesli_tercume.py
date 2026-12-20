@@ -82,3 +82,18 @@ class SesliTercume(unittest.TestCase):
             self.assertEqual(S.ses_tonu(dict(voice=v, m="«Davam edəcəksiniz?»")), q)
             self.assertEqual(S.ses_tonu(dict(voice=v, m="Bəli.", cavab=True)), a)
         self.assertEqual(S.ses_tonu(dict(voice=S.ASAGI, m="Bu gün görüşdük.")),6)
+
+
+class Replika(unittest.TestCase):
+    def test_qayidan_danisan_ve_son_fasile(self):
+        x = np.concatenate((dalga(130, 2), dalga(200, 2), dalga(210, 4)))
+        cues = [dict(b=b, s=b+2, m="Davam edin.", danisan=kim, registr="aşağı")
+                for b, kim in [(0, "A"), (2, "B"), (4, "A")]]
+        g = S.frazalar(np.column_stack((x, x)), cues)
+        self.assertEqual([a["voice"] for a in g], [S.ASAGI]*3)
+        self.assertEqual([a["ferq"] for a in g], [0, -14, 0])
+        p = S.plan(g, [dalga(145), dalga(130), dalga(145, 3.4)], 8)
+        self.assertGreaterEqual(p[-1][0], 4*S.SR)
+        self.assertLessEqual(p[-1][0]+len(p[-1][1]), 7.16*S.SR)
+        with self.assertRaises(ValueError):
+            S.plan(g, [dalga(145), dalga(130), dalga(145, 3.4)], 6)

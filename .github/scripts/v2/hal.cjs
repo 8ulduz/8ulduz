@@ -55,6 +55,7 @@ function qeydPost(state, x, now, nets, yeniHava = false) {
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
   if (["ses","yazi"].includes(x.tercumeNovu)) xususiyyet.tercumeNovu=x.tercumeNovu;
+  if (x.tercumeNovu==="yazi" && ["vaxt","səs","söz","son","sintez"].includes(x.sesSebeb)) xususiyyet.sesSebeb=x.sesSebeb;
   if (x._rezerv && x.kino && !x.sahib && x.temizIz) xususiyyet.kinoIz=x.temizIz;
   if (x.proqnoz && Q.azSayilir(x)) xususiyyet.proqnoz = x.proqnoz;
   if (R.fbSehife(x)) xususiyyet.fbSehife = true;
@@ -65,6 +66,7 @@ function qeydPost(state, x, now, nets, yeniHava = false) {
   if (varOlan) {
     qebzVaxtiniSaxla(varOlan);
     Object.assign(varOlan,xususiyyet);
+    if (varOlan.tercumeNovu==="ses") delete varOlan.sesSebeb;
     if (nets?.length) varOlan.pay = R.payOf(x);
     varOlan.nets = [...new Set([...(varOlan.nets || []), ...(nets || [])])];
     if (!varOlan.hash && x.hash) varOlan.hash = String(x.hash);

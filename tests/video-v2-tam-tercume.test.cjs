@@ -186,3 +186,41 @@ test("qısa xarici söz eşidilmədən nida inkar sayılmır",async()=>{
   assert.equal(await oxu("nitq","No!"),"No!");
   assert.equal(await Y.qisaSes(null,{}),null);
 });
+
+test("dil dəyişəndə buraxılmış cavab və qabağa çəkilmiş son söz keçmir",async()=>{
+  const R=require("../.github/scripts/v2/replika.cjs");
+  const vaxt=[[14.84,15.56],[15.87,18.5],[19.07,21.38],[21.63,23.81]];
+  const s=["Suci!","Nisam ratni zločinac.","S prijezirom odbacujem vašu presudu.","Stop, please. Please sit down."];
+  const setirler=s.map((m,i)=>({sira:i+1,b:vaxt[i][0]-14.84,m,dil:i===3?"en":"hr",danisan:i===3?1:2,registr:"aşağı"}));
+  const oxu=rows=>R.oxu({tam:true,setirler:rows},vaxt,0);
+  assert.equal(oxu([setirler[3]]),null);
+  assert.equal(oxu(setirler.filter((_,i)=>i!==1)),null);
+  for(const x of [{b:0},{dil:"tr"},{dil:"az"},{m:""},{sira:2},{b:null}]) {
+    assert.equal(oxu([...setirler.slice(0,3),{...setirler[3],...x}]),null);
+  }
+  const rows=A.hisseler({hisseler:oxu(setirler)});
+  const az=["Hakimlər!","Mən hərbi cinayətkar deyiləm.","Hökmünüzü ikrahla rədd edirəm.","Dayanın, lütfən. Lütfən, əyləşin."];
+  const cues=await A.tamamla(rows,[],async src=>src.map((h,i)=>({...h,m:az[i]})),true);
+  assert.deepEqual(cues.map(c=>[c.b,c.s]),vaxt);
+  assert.deepEqual(cues.map(c=>c.danisan),["0:2","0:2","0:2","0:1"]);
+  assert.deepEqual(cues.map(c=>c.m),az);
+});
+test("maddənin bəndi itmir və fasilələr səsdən kəsilmir",()=>{
+  assert.equal(Y.tercumeSetri("Under Rule 101(C)","101-ci qaydaya əsasən"),"");
+  assert.ok(Y.tercumeSetri("Under Rule 101C","101-ci qaydanın C bəndinə əsasən"));
+  assert.ok(Y.tercumeSetri("In 2020 I came.","2020-ci ildə gəldim."));
+  A.sesHissesi("src.mp4",[src[0],src[2]],(cmd,args)=>{
+    assert.match(args[args.indexOf("-af")+1],/^volume=0:enable='not\(between/);
+    return {status:0,stdout:Buffer.from("test")};
+  },true);
+});
+test("altyazının səbəbi yayım tarixçəsində qalır, şəxsi mətn yazılmır",()=>{
+  const H=require("../.github/scripts/v2/hal.cjs"), h=H.bos(), now=Date.now();
+  const x={id:"sub",tercumeNovu:"yazi",sesSebeb:"vaxt"};
+  H.qeydPost(h,x,now,["telegram"]);
+  assert.equal(h.posted[0].sesSebeb,"vaxt");
+  H.qeydPost(h,{...x,tercumeNovu:"ses"},now+50,["youtube"]);
+  assert.equal(h.posted[0].sesSebeb,undefined);
+  H.qeydPost(h,{...x,id:"sub2",sesSebeb:"məxfi mətn"},now+100,["telegram"]);
+  assert.equal(h.posted[1].sesSebeb,undefined);
+});
