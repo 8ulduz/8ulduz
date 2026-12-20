@@ -1,4 +1,7 @@
-v2 fetch: tg 72/72 kanal, video 46, ig 1/18 hesab, video 13, keş 17, ig ünvansız 14, x 60 (isti 15), 4 dəq 1, rss 439, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 11267 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 87
+v2 fetch: IG sıra ok/609/8/7/0,ok/549/8/4/0,ok/760/8/8/0,ok/519/8/6/5,ok/39/8/5/0,ok/189/8/5/3,ok/459/8/1/0,ok/579/8/7/1,ok/369/8/4/0,ok/729/8/4/3,ok/339/8/5/1,ok/309/8/5/5,ok/219/8/1/1,ok/99/8/4/3,ok/9/8/4/1,ok/699/8/8/8,ok/669/8/5/5,ok/399/8/8/7 X sıra 500/0,500/3,500/1,500/0,500/6,500/1,500/5,200/8,500/3,200/0,500/12,500/0,500/16,500/0,500/3
+v2 fetch: tg 72/72 kanal, video 46, ig 1/18 hesab, video 13, keş 17, ig ünvansız 14, x 60 (isti 15), 4 dəq 1, rss 439, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 3, uyğun 0
 v2 fetch: 108 namizəd (sahib 20, x 60, tg 46, ig 13, rss 439)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -20,11 +23,11 @@ v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134619839989981638 — mövzu seçimi bağlıdır
 v2 skip: tg-bakupost/28686 — eyni video
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 204 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 763 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 764 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134592243365290197 — mövzu seçimi bağlıdır
@@ -33,8 +36,5 @@ v2 skip: 2134586473798066187 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2134583413222916098 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
 v2 skip: 2134577043673162052 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 16:10:07 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 16:10:44 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
-v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134612050395516998 34dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 839 ms — gələn 108, blok 12, köhnə 3, təkrar 18, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/601/8/7/0,kes/541/8/4/0,kes/752/8/8/0,kes/511/8/5/5,kes/31/8/5/0,kes/181/8/3/3,kes/451/8/1/0,kes/571/8/6/1,kes/361/8/2/0,kes/721/8/3/3,kes/331/8/2/1,kes/301/8/5/5,kes/211/8/1/1,kes/91/8/3/3,ok/1/8/3/1,kes/691/8/8/8,kes/661/8/5/5,kes/391/8/8/7, sorğu 1, saat 99/100
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 16:10:07 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 16:10:44 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134612050395516998 35dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 148dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
