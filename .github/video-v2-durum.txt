@@ -1,4 +1,3 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1322 ms — gələn 70, blok 5, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
@@ -38,3 +37,4 @@ v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 681 dəq əvvəl (h�
 v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 654 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
