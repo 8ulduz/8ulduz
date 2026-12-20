@@ -1,13 +1,3 @@
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: IG sıra ok/386/8/5/0,ok/116/8/6/0,ok/836/8/8/0,ok/506/8/4/3,ok/446/8/3/0,ok/206/8/2/2,ok/896/8/2/1,ok/146/8/6/0,ok/656/8/6/0,ok/26/8/4/3,ok/716/8/2/1,ok/86/8/5/5,ok/536/8/1/1,ok/266/8/5/3,ok/476/8/4/1,ok/746/8/8/8,ok/866/8/5/5,ok/626/8/8/7 X sıra 500/4,500/1,404/7,500/0,404/5,404/1,500/0,404/14,404/3,500/2,500/8,404/0,404/13,404/1,500/6
-v2 fetch: tg 72/72 kanal, video 38, ig 1/18 hesab, video 8, keş 17, ig ünvansız 11, x 64 (isti 15), 4 dəq 0, rss 487, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 105 namizəd (sahib 21, x 64, tg 38, ig 8, rss 487)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -21,8 +11,10 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-mediaaznews/218658 — eyni video
 v2 skip: tg-xeberleroxu/181652 — təhlükəsizlik rəddi yapışıqdır (qan: Beyrutda baş tutan mitinqdən sonra toqquşmalar qeydə alınıb.)
 v2 skip: 2134677616305344854 — mövzu seçimi bağlıdır
+v2 skip: 2134675866168729967 — eyni video
 v2 skip: tg-flash1news/116105 — təhlükəsizlik rəddi yapışıqdır (qan: Sevgililər arasında mübahisə düşüb.)
 v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
@@ -35,6 +27,14 @@ v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq:
 v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
 v2 skip: 2134642477336281547 — mövzu seçimi bağlıdır
 v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 15 digər 1 təsdiq 21 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 1 təsdiq 21 şəxsi 6, youtube son 60 dəq 2/5 gün AZ 18 digər 1 təsdiq 21 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 19 şəxsi 5
-v2 az: 1 namizəd (başqa 1): 2134642402145046724 158dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 20:24:05 gün AZ 15 digər 1 təsdiq 21 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 20:24:05 gün AZ 15 digər 1 təsdiq 21 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 7 digər 1 təsdiq 19 şəxsi 5
+v2 az: 1 namizəd (başqa 1): 2134642402145046724 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 895 ms — gələn 106, blok 14, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 11611 ms, yeni video yoxdur
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 16906 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 17/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29997 ms, müddət 16907 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: facebook — https://www.facebook.com/reel/4215010115465767
