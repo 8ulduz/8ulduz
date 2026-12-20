@@ -26,7 +26,7 @@ v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670156513370313 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-adi və fərqli quş növlərinin xüsusi görünüşünün nümayiş etdirilməsi.)
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
 v2 skip: 2134662585727492425 — mövzu seçimi bağlıdır
@@ -34,7 +34,7 @@ v2 skip: 2134662152929603719 — mövzu seçimi bağlıdır
 v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Yataqda olan insanlar və pişiklər gecə vaxtı otaqda hərəkət edirlər.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 18 digər 1 təsdiq 24 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 18 digər 1 təsdiq 24 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 21 şəxsi 5
-v2 az: 1 namizəd (keçdi 1): tg-aztv_resmi/50516 3dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-aztv_resmi/50516 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1414 ms — gələn 139, blok 25, köhnə 2, təkrar 18, sahib 0, təcili 1, az 0, dünya 71, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 1456 ms — gələn 139, blok 25, köhnə 2, təkrar 18, sahib 0, təcili 1, az 0, dünya 72, geniş 0, 4dəq-az 1, kvota-az 0
 v2 hava: eyni video artıq növbədədir
