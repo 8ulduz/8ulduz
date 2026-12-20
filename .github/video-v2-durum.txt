@@ -1,3 +1,7 @@
+v2 fetch: sahib növbəsi 87
+v2 fetch: IG sıra ok/357/8/7/0,ok/267/8/5/0,ok/567/8/8/0,ok/207/8/6/5,ok/387/8/5/0,ok/687/8/6/4,ok/177/8/1/0,ok/327/8/7/1,ok/147/8/4/0,ok/537/8/4/3,ok/117/8/5/1,ok/87/8/5/5,ok/27/8/1/1,ok/657/8/4/3,ok/627/8/5/1,ok/507/8/8/8,ok/477/8/5/5,ok/297/8/8/7 X sıra 500/2,500/3,404/1,500/0,500/7,500/1,500/4,500/4,500/3,500/0,500/12,404/0,500/16,500/0,404/2
+v2 fetch: tg 72/72 kanal, video 41, ig 1/18 hesab, video 12, keş 17, ig ünvansız 15, x 64 (isti 15), 4 dəq 2, rss 451, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 2, uyğun 0
+v2 fetch: 115 namizəd (sahib 20, x 64, tg 41, ig 12, rss 451)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -16,10 +20,11 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-idmanbiz/67581 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58725 — mövzu seçimi bağlıdır
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 734 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 736 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134589625964323203 — mövzu seçimi bağlıdır
@@ -31,10 +36,5 @@ v2 skip: 2134574527850094937 — eyni video
 v2 skip: tg-vesti_az/102260 — eyni video
 v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134572358925238737 — eyni video
-v2 skip: tg-xeberleroxu/181629 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil dirəyə çırpılıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 6 digər 1 təsdiq 15 şəxsi 0
-v2 az: 5 namizəd (başqa 2, təhlükəsizlik 3): tg-futbolpressaz/58725 3dəq mövzu seçimi bağlıdır | 2134612050395516998 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 118dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 156dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1119 ms — gələn 119, blok 12, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 13390 ms, yeni video yoxdur
-v2 tesdiq: 2134610543256150097 — YouTube-un 2006-cı ildəki interfeysi: — mesaj 3421
+v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): tg-idmanbiz/67581 342dəq mövzu seçimi bağlıdır | tg-futbolpressaz/58725 5dəq mövzu seçimi bağlıdır | 2134612050395516998 7dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 159dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
