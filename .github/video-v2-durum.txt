@@ -26,7 +26,7 @@ v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670156513370313 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-adi və fərqli quş növlərinin xüsusi görünüşünün nümayiş etdirilməsi.)
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 222 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 223 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665504036106374 — təhlükəsizlik rəddi yapışıqdır (usaq: Restoranda baş verən zəlzələ zamanı insanların reaksiyası)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
@@ -36,5 +36,5 @@ v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 21:34:57 gün AZ 19 digər 2 təsdiq 24 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 21:35:12 gün AZ 19 digər 2 təsdiq 24 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 22 digər 1 təsdiq 24 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 21 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1243 ms — gələn 142, blok 31, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 73, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1289 ms — gələn 142, blok 31, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 74, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
