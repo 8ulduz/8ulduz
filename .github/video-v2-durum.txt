@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 87
 v2 fetch: IG sıra ok/323/8/7/0,ok/233/8/4/0,ok/473/8/8/0,ok/203/8/6/5,ok/143/8/5/0,ok/595/8/6/4,ok/113/8/1/0,ok/293/8/7/1,ok/83/8/4/0,ok/443/8/4/3,ok/53/8/5/1,ok/655/8/5/5,ok/625/8/1/1,ok/533/8/4/3,ok/503/8/5/1,ok/413/8/8/8,ok/383/8/5/5,ok/263/8/8/7 X sıra 500/2,404/2,404/1,500/0,404/6,500/1,500/4,500/4,500/2,404/0,500/11,404/0,500/16,404/0,404/2
 v2 fetch: tg 72/72 kanal, video 41, ig 0/18 hesab, video 12, keş 18, ig ünvansız 14, x 63 (isti 15), 4 dəq 1, rss 450, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 2, uyğun 0
 v2 fetch: 112 namizəd (sahib 20, x 63, tg 41, ig 12, rss 450)
@@ -38,3 +37,4 @@ v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 6 digər 1 təsdiq 15 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 96dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 108dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 146dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
