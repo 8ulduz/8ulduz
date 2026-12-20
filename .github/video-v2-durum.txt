@@ -1,4 +1,3 @@
-v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
 v2 fetch: yerli dövrə 30073 ms, müddət 11123 ms, sayt fasilə 2, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
@@ -38,3 +37,4 @@ v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ 
 v2 skip: 2134553392999813555 — təhlükəsizlik rəddi yapışıqdır (ai: Yapay zeka vasitəsilə köhnə illərə aid internet kafeləri və oyun abu-havasını canlandırmaq üçün yaradılıb.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 13 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 35dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 47dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 86dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
