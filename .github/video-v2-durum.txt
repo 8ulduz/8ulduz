@@ -1,10 +1,4 @@
-v2 secim: 394 ms — gələn 61, blok 12, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/420/8/7/0,ok/30/8/7/0,ok/210/8/8/0,ok/60/8/5/4,ok/630/8/6/1,ok/600/8/5/4,ok/750/8/1/0,ok/720/8/7/1,ok/300/8/4/0,ok/540/8/3/3,ok/240/8/5/0,ok/570/8/7/7,ok/480/8/2/2,ok/450/8/4/4,ok/390/8/6/1,ok/360/8/8/8,ok/270/8/6/4,ok/180/8/8/7 X sıra 500/2,500/1,500/12,500/5,500/1,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/1,500/0,500/1
-v2 fetch: tg 72/72 kanal, video 29, ig 1/18 hesab, video 7, keş 17, ig ünvansız 7, x 21 (isti 15), 4 dəq 1, rss 311, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 61 namizəd (sahib 20, x 21, tg 29, ig 7, rss 311)
+v2 fetch: 61 namizəd (sahib 20, x 21, tg 30, ig 7, rss 319)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -21,9 +15,9 @@ v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 536 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 218 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51001 — köhnə xəbər: ilk dərc 646 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 538 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 219 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51001 — köhnə xəbər: ilk dərc 647 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134517215638835667 — mövzu seçimi bağlıdır
 v2 skip: 2134516399326323139 — mövzu seçimi bağlıdır
 v2 skip: 2134514227079770529 — mövzu seçimi bağlıdır
@@ -36,5 +30,11 @@ v2 skip: 2134505000814489998 — mövzu seçimi bağlıdır
 v2 skip: 2134504286566465751 — mövzu seçimi bağlıdır
 v2 skip: 2134495770795741601 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 10:42:51 gün AZ 8 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:48:50 gün AZ 8 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 11 digər 0 təsdiq 11 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): ig-18119902364134363 3dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-demokrataz/22480 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 397 ms — gələn 61, blok 12, köhnə 3, təkrar 15, sahib 0, təcili 1, az 0, dünya 17, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: IG sıra kes/541/8/7/0,kes/151/8/7/0,kes/331/8/8/0,kes/181/8/4/4,kes/31/8/6/1,ok/1/8/4/3,kes/121/8/1/0,kes/61/8/7/1,kes/421/8/2/0,kes/661/8/3/3,kes/361/8/2/0,kes/691/8/7/7,kes/601/8/2/2,kes/571/8/4/4,kes/511/8/4/1,kes/481/8/8/8,kes/391/8/4/4,kes/301/8/8/7, sorğu 1, saat 100/100
+v2 fetch: sahib növbəsi 87
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 19, emalda 0
