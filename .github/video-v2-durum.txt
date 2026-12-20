@@ -1,4 +1,3 @@
-v2 fetch: IG sıra kes/453/8/5/0,kes/31/8/6/0,kes/91/8/8/0,ok/1/8/2/2,kes/242/8/4/0,kes/603/8/2/2,kes/182/8/2/1,kes/302/8/6/1,kes/61/8/5/0,kes/633/8/3/3,kes/422/8/1/1,kes/573/8/6/6,kes/392/8/1/1,kes/362/8/4/4,kes/121/8/3/1,kes/212/8/8/8,kes/483/8/6/6,kes/723/8/8/7, sorğu 1, saat 100/100
 v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 12800 ms, yeni video var
 v2 fetch: sahib növbəsi 92
 v2 fetch: IG sıra ok/459/8/5/0,ok/38/8/6/0,ok/98/8/8/0,ok/8/8/3/2,ok/249/8/4/0,ok/609/8/4/2,ok/189/8/2/1,ok/309/8/7/1,ok/68/8/6/0,ok/639/8/4/3,ok/429/8/2/1,ok/579/8/6/6,ok/399/8/1/1,ok/369/8/5/4,ok/128/8/4/1,ok/219/8/8/8,ok/489/8/6/6,ok/729/8/8/7 X sıra 404/4,500/2,500/5,500/0,500/4,500/1,500/2,500/11,404/4,500/1,500/8,500/0,500/13,500/1,500/6
@@ -38,3 +37,4 @@ v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
 v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hava hücumları nəticəsində Qəzzanın Nuseirat bölgəsində dağıntılar baş verib.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 19:35:31 gün AZ 15 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
 v2 az: 3 namizəd (keçdi 1, başqa 1, təhlükəsizlik 1): tg-kulis_az/17842 1dəq keçdi | 2134642402145046724 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 144dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
