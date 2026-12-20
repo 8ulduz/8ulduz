@@ -47,7 +47,7 @@ function hisseler(y, son=180) {
     for (const [i,text] of parts.entries()) {
       n+=text.length;
       const end=i===parts.length-1?s:b+(s-b)*n/m.length;
-      out.push({b:t,s:end,m:text});
+      out.push({b:t,s:end,m:text,...(h.danisan ? {danisan:h.danisan,registr:h.registr} : {})});
       t=end;
       n++;
     }
@@ -107,14 +107,17 @@ async function tamamla(src,cues,al,redakte=false) {
 }
 // Yalnız həmin xarici replikaların səsini redaktə sorğusuna əlavə et.
 // Texniki səbəbdən səs açılmasa mətn üzrə ikinci yoxlama qüvvədədir.
-function sesHissesi(file, rows, run=require("node:child_process").spawnSync) {
+function sesHissesi(file, rows, run=require("node:child_process").spawnSync, vaxtiSaxla=false) {
   if (!rows?.length || rows.length>12 || !rows.every(({b,s})=>Number.isFinite(b) &&
       Number.isFinite(s) && b>=0 && s>b && s<=180)) return null;
   const end=rows.at(-1).s, start=rows[0].b;
   if (end<=start) return null;
   const select=rows.map(({b,s})=>"between(t,"+(b-start).toFixed(3)+","+(s-start).toFixed(3)+")").join("+");
+  // Replikaları axtaranda aradakı vaxt yerində qalsın. Seçilməyən səs
+  // (o cümlədən yerli danışıq) dinləmə xidmətinə verilməsin.
+  const filter=vaxtiSaxla ? "volume=0:enable='not("+select+")'" : "aselect='"+select+"',asetpts=N/SR/TB";
   const r=run("ffmpeg",["-nostdin","-v","error","-ss",String(start),"-t",String(end-start),"-i",file,
-    "-map","0:a:0","-af","aselect='"+select+"',asetpts=N/SR/TB","-ac","1","-ar","16000",
+    "-map","0:a:0","-af",filter,"-ac","1","-ar","16000",
     "-b:a","48k","-f","mp3","pipe:1"],{maxBuffer:1500000,timeout:5000,killSignal:"SIGKILL"});
   if(r.status!==0 || !r.stdout?.length) return null;
   return {mime_type:"audio/mpeg",data:r.stdout.toString("base64")};

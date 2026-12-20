@@ -53,10 +53,26 @@ def yerlidir(dil):
     return re.split("[-_]", (dil or "").strip().lower())[0] in ("az", "aze", "tr", "tur")
 
 
-def nitq_aralari(audio):
+def nitq_aralari(audio, fasile=1000):
     from faster_whisper.vad import VadOptions, get_speech_timestamps
-    return get_speech_timestamps(audio, VadOptions(min_speech_duration_ms=250, min_silence_duration_ms=1000,
+    return get_speech_timestamps(audio, VadOptions(min_speech_duration_ms=250, min_silence_duration_ms=fasile,
                                                    max_speech_duration_s=15, speech_pad_ms=100))
+
+
+def replika_aralari(audio, aralar):
+    """Dili məlum xarici aralığın daxilində qısa fasilələri də ayır.
+    İkinci VAD birincinin sərhədindən kənara çıxmır, söz qısaltmır."""
+    qisa = nitq_aralari(audio, 350)
+    netice = []
+    for b, s in aralar:
+        son = b
+        for sol, sag in zip(qisa, qisa[1:]):
+            a, z = round(sol["end"]/16000, 2), round(sag["start"]/16000, 2)
+            if a-son >= .25 and s-z >= .25 and z-a >= .1:
+                netice.append([son, a])
+                son = z
+        netice.append([son, s])
+    return netice
 
 
 def dil_olc(audio, model, yalniz_dil=False):
@@ -220,6 +236,8 @@ def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=Fa
                 if len(qisa) == 1 and qisa[0]["s"] - qisa[0]["b"] < .5:
                     qisa[0].update(b=round(b, 1), s=round(s, 1))
         olcu["xarici_aralar"] = aralar
+        if not word_timestamps and any(s-b >= 4 for b, s in aralar):
+            olcu["replika_aralari"] = replika_aralari(audio, aralar)
         olcu["bos_xarici"] = sum(natamam(b, s, his) for b, s in aralar)
         olcu.update(yalniz_dil=False, nitq_s=round(sum(h["s"] - h["b"] for h in his), 1),
                     soz=sum(len(h["m"].split()) for h in his), metn=" ".join(h["m"] for h in his),

@@ -42,6 +42,7 @@ def frazalar(audio, cues):
     out = []
     voice = ASAGI
     cavab = False
+    sesler, tonlar = {}, {}
     for c in cues:
         b, s, m = c["b"], c["s"], c["m"].strip()
         if not (0 <= b < s <= len(audio)/SR+.05 and m) or (out and b < out[-1]["b"]):
@@ -50,22 +51,33 @@ def frazalar(audio, cues):
         p = out[-1] if out else None
         # Bir cümlənin içində tək vurğunun tonu dəyişməsi diktoru dəyişməsin.
         davam = p and b-p["s"] <= .38 and not re.search(r'[.!?…][»”"]?$', p["m"])
-        if f and (not davam or f < 135 or f > 213) and (f < 158 or f > 182):
+        kim = c.get("danisan")
+        ferqli = bool(p and kim and p.get("danisan") and kim != p["danisan"])
+        if kim and kim in sesler:
+            voice = sesler[kim]
+        elif kim and c.get("registr") in ("aşağı", "yuxarı"):
+            voice = ASAGI if c["registr"] == "aşağı" else YUXARI
+        elif f and (not davam or f < 135 or f > 213) and (f < 158 or f > 182):
             voice = ASAGI if f < 158 else YUXARI
         # Sualdan cavaba keçəndə eyni registrli iki danışanı da
         # fərqləndir. Cümlənin içində səsi və tempi dəyişmə.
-        kecid = bool(p and (voice != p["voice"] or
+        if kim:
+            if kim not in sesler:
+                tonlar[kim] = -14 if voice in sesler.values() else 0
+                sesler[kim] = voice
+        kecid = bool(p and (ferqli or voice != p["voice"] or
                       (b-p["s"] >= .25 and re.search(r'[?؟？][»”"]?$', p["m"]))))
         if kecid:
             cavab = voice == p["voice"] and not cavab
         # Eyni replikanı bölən qısa pauzalarda intonasiya pozulmasın.
-        if (p and voice == p["voice"] and b-p["s"] <= .38 and s-p["b"] <= 13
-                and (davam or (b-p["s"] <= .18 and len(p["m"]) < 55
+        if (p and not ferqli and voice == p["voice"] and b-p["s"] <= .38 and s-p["b"] <= 13
+                and (davam or (kim and kim == p.get("danisan") and p["s"]-p["b"] <= 1)
+                     or (b-p["s"] <= .18 and len(p["m"]) < 55
                                and not re.search(r'[?!][»”"]?$', p["m"])))):
             p["m"] += " " + m
             p["s"] = max(p["s"], s)
         else:
-            out.append(dict(b=b, s=s, m=m, voice=voice, cavab=cavab, kecid=kecid))
+            out.append(dict(b=b, s=s, m=m, voice=voice, cavab=cavab, kecid=kecid, danisan=kim, ferq=tonlar.get(kim, 0)))
     return out
 
 
@@ -91,7 +103,7 @@ async def sintez(groups):
                     # Sürətli nitqdə əvvəl səs mühərrikinin təbii tempini seç.
                     # Sözlərin arasından audio çıxarılmır.
                     rate = min(8, max(0, round(100*(len(text.split())/(g["s"]-g["b"])/2.55-1))))
-                    pitch = ses_tonu(g)
+                    pitch = ses_tonu(g) + g.get("ferq", 0)
                     tts = edge_tts.Communicate(text, g["voice"], boundary="WordBoundary",
                                                pitch=f"{pitch:+d}Hz",
                                                rate=f"+{rate}%", connect_timeout=4, receive_timeout=7)
@@ -123,7 +135,10 @@ def plan(groups, tracks, duration):
     # normal sürətlə oxuna biləcəyi vaxtı əlindən almasın.
     ends = [duration-.04]*len(groups)
     for i in reversed(range(len(groups))):
-        ends[i] = min(ends[i], groups[i]["s"]+.65)
+        # Son nitqdən sonra kadr davam edirsə, yalnız lazım gələn
+        # qədər sükutdan istifadə et. Növbəti danışanın üstünə keçmə.
+        extra = 1.15 if i == len(groups)-1 else .65
+        ends[i] = min(ends[i], groups[i]["s"]+extra)
         x = tracks[i]
         if len(x) < .08*SR or not np.isfinite(x).all() or np.max(np.abs(x)) < .005:
             raise ValueError("səs")
@@ -135,8 +150,8 @@ def plan(groups, tracks, duration):
     out = []
     free = 0
     for i, (g, x) in enumerate(zip(groups, tracks)):
-        stop = ends[i]
         length = len(x)/SR
+        stop = min(ends[i], max(g["s"]+.65, g["b"]+length+.04))
         # İlk söz orijinalda eşidilsin. Vaxt dardırsa əvvəl gecikməni azalt.
         # Uzun müsahibənin girişində əvvəl orijinal eşidilir. Buna görə
         # nitqi sürətləndirmə və gecikməni növbəti cümləyə daşıma.

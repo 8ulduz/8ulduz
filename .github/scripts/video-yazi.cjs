@@ -56,7 +56,7 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
 const YAZI_KES = { say: 400, saat: 48 };
 const yaziKes = new Map();
 function yaziAcar(file, env) {
-  try { return `v4|${env.YAZI_DEQIQ_QOVLUQ ? "deqiq" : "adi"}|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
+  try { return `v5|${env.YAZI_DEQIQ_QOVLUQ ? "deqiq" : "adi"}|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
 }
 function kesOxu(fayl) { try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return j && typeof j === "object" ? j : {}; } catch { return {}; } }
 function kesTap(fayl, acar) {

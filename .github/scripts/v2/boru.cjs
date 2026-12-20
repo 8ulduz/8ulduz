@@ -67,7 +67,7 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-basliq-2",o.wav ? "sesli-1" : "orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.danisiq,o.obyektler,cues
+    "butov-basliq-2",o.wav ? "sesli-2" : "orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -451,7 +451,14 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       // Dil üzrə ikinci rəy nitqin özünü daşımır. Xarici səsdirsə
       // onu da dinlə. Boş hissəli nəticəni keşdən uğur kimi götürmə.
       const bos = y => y?.bos_xarici>0 || (y?.yalniz_dil && y.ikinci && y.dil && !require("../video-yazi.cjs").tercumesiz(y.dil));
-      if (bos(danisiq)) {
+      // Eyni dildə məcburi ikinci tanıma fərqli dildəki bütöv cavabı
+      // qonşu natiqin son sözləri ilə əvəz edə bilər.
+      if (sorgu===Y.sorgu && !opts.gemini && danisiq?.audio && !danisiq.yalniz_dil &&
+          !require("../video-yazi.cjs").tercumesiz(danisiq.dil) && danisiq.xarici_aralar?.length &&
+          (danisiq.replika_aralari?.length || danisiq.xarici_aralar.length>1 || danisiq.bos_xarici)) {
+        danisiq=await require("./replika.cjs").dinle(is,danisiq,sonS,{env,fetch:f,log});
+        if (!danisiq) return {ok:false,sebeb:"xarici replikalar səslə tutuşmadı"};
+      } else if (bos(danisiq)) {
         const model=require("../video-yazi.cjs").IKINCI_REY.model;
         const tekrar=dinle({...env,YAZI_IKINCI:"0",YAZI_YALNIZ_DIL:"0",YAZI_KES_FAYL:"",
           ...(qovluq ? {YAZI_QOVLUQ:qovluq,YAZI_MODEL:model} : {})});
@@ -459,7 +466,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
         danisiq=tekrar;
       }
     }
-    catch (e) { return { ok: false, sebeb: `danışıq yazılmadı (${String(e.message || e).slice(0, 80)})` }; }
+    catch (e) {
+      if (e?.code==="KADR_REDD") return {ok:false,sebeb:Y.kadrXetasi(e),qati:true};
+      return { ok: false, sebeb: "danışıq yazılmadı və ya təkrar dinləmə alınmadı" };
+    }
     if (danisiq == null) return { ok: false, sebeb: "danışıq yazılmadı, xarici nitq ola bilər" };
   }
   if (sec.kino && !sec.sahib) {
@@ -582,11 +592,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (tt) return { ok: false, sebeb: tt };
   if (!sec.sahib && T.gozleyen(state,saat(),sec)) return {ok:false,sebeb:"eyni video təsdiq növbəsindədir"};
   let wav="";
+  delete sec.sesSebeb;
   if (xarici && cues.length && info.audio && env.VIDEO_SESLI_TERCUME!=="0" && (canli || opts.sesliTercume)) {
     const timeout=canli && !sec.sahib && Q.azSayilir(sec)
       ? Math.min(30000,Q.montajQal(gec())-45000) : 30000;
     const ses=(opts.sesliTercume || MD.sesliTercume)({file:is,dir,cues,duration:sonS,timeout});
     wav=ses.wav || "";
+    if (!wav) sec.sesSebeb=ses.sebeb;
     setir(log,"ses",wav ? "səsli tərcümə, "+ses.say+" replika" : "tam altyazı, səs alınmadı ("+ses.sebeb+")",env);
   }
   if (cues.length && xarici) sec.tercumeNovu=wav ? "ses" : "yazi";

@@ -158,5 +158,14 @@ class Temiz(unittest.TestCase):
         self.assertEqual(Y.temiz([{"m": "Salam"}]), [{"b": 0.0, "s": 0.0, "m": "Salam"}])
 
 
+class Replikalar(unittest.TestCase):
+    def test_qisa_fasile_dil_deyismesi_ve_yerli_serhed(self):
+        qisa = [{"start": round(b*16000), "end": round(s*16000)}
+                for b, s in [(0, 3), (8, 8.7), (9, 12), (12.5, 15), (15.3, 18), (20, 21)]]
+        with patch.object(Y, "nitq_aralari", return_value=qisa):
+            self.assertEqual(Y.replika_aralari([], [[8,18]]),
+                             [[8,8.7], [9,12], [12.5,15], [15.3,18]])
+
+
 if __name__ == "__main__":
     unittest.main()
