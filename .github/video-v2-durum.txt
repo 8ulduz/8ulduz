@@ -1,3 +1,15 @@
+v2 fetch: sahib növbəsi 92
+v2 fetch: IG sıra ok/566/8/5/0,ok/296/8/6/0,ok/116/8/8/0,ok/686/8/4/3,ok/626/8/3/0,ok/386/8/2/2,ok/176/8/2/1,ok/326/8/6/0,ok/836/8/6/0,ok/206/8/4/3,ok/26/8/1/0,ok/266/8/5/5,ok/716/8/1/1,ok/446/8/5/3,ok/656/8/4/1,ok/86/8/8/8,ok/146/8/5/5,ok/806/8/8/7 X sıra 404/4,500/1,404/7,500/0,404/5,404/1,404/0,404/14,404/3,500/2,500/8,404/0,404/13,404/1,500/6
+v2 fetch: tg 72/72 kanal, video 38, ig 1/18 hesab, video 8, keş 17, ig ünvansız 11, x 64 (isti 15), 4 dəq 1, rss 483, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 106 namizəd (sahib 21, x 64, tg 38, ig 8, rss 483)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
@@ -9,7 +21,6 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-mediaaznews/218658 — eyni video
 v2 skip: tg-xeberleroxu/181652 — təhlükəsizlik rəddi yapışıqdır (qan: Beyrutda baş tutan mitinqdən sonra toqquşmalar qeydə alınıb.)
 v2 skip: 2134677616305344854 — mövzu seçimi bağlıdır
 v2 skip: 2134675866168729967 — eyni video
@@ -25,16 +36,5 @@ v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq:
 v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
 v2 skip: 2134642477336281547 — mövzu seçimi bağlıdır
 v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 20:24:59 gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 20:24:05 gün AZ 15 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
-v2 az: 1 namizəd (başqa 1): 2134642402145046724 160dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 871 ms — gələn 106, blok 14, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 36, emalda 0
-v2 post: instagram — https://www.instagram.com/reel/DhLTGMiO6Jx/
-v2 fetch: IG sıra kes/540/8/5/0,kes/270/8/6/0,kes/90/8/8/0,kes/661/8/3/3,kes/601/8/3/0,kes/360/8/2/2,kes/150/8/2/1,kes/300/8/5/0,kes/811/8/4/0,kes/180/8/3/3,ok/0/8/0/0,kes/240/8/5/5,kes/691/8/1/1,kes/420/8/3/3,kes/631/8/3/1,kes/60/8/8/8,kes/120/8/5/5,kes/780/8/8/7, sorğu 1, saat 100/100
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-mediaaznews/218658 — Bakının Xəzər rayonunda, "Nasosnı" kimi tanınan ərazidə ağır yol-nəqliyyat hadisəsi baş verib. — facebook, instagram, youtube
-v2 merhele: tg-mediaaznews/218658 — aşkar 11 s (ilk oxunuş 9 s, növbə 1 s), endirmə 1 s, tərcümə 7 s, montaj 22 s, yükləmə 72 s, cəmi 132 s
-v2 gecikme: tg-mediaaznews/218658 — Bakının Xəzər rayonunda, "Nasosnı" kimi tanınan ərazidə ağır yol-nəqliyyat hadisəsi baş verib. — aşkar 11 s (ilk oxunuş 9 s, növbə 1 s), endirmə 1 s, tərcümə 7 s, montaj 22 s, yükləmə 72 s, cəmi 132 s, təzə facebook=https://www.facebook.com/reel/1182538524234479 instagram=https://www.instagram.com/reel/DhLTGMiO6Jx/ youtube=https://youtu.be/sGtuoHu_IsI
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 20:24:59 gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 20:25:16 gün AZ 16 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
+v2 az: 1 namizəd (başqa 1): 2134642402145046724 161dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
