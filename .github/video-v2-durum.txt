@@ -1,4 +1,3 @@
-v2 fetch: IG sıra kes/691/8/7/0,kes/601/8/4/0,kes/181/8/8/0,kes/571/8/5/5,ok/1/8/5/0,kes/301/8/4/4,kes/481/8/1/0,kes/661/8/6/1,kes/451/8/2/0,kes/151/8/3/3,kes/421/8/2/1,kes/361/8/5/5,kes/331/8/1/1,kes/271/8/3/3,kes/241/8/4/1,kes/121/8/8/8,kes/91/8/5/5,kes/631/8/8/7, sorğu 1, saat 77/100
 v2 fetch: sahib növbəsi 87
 v2 fetch: IG sıra ok/695/8/7/0,ok/605/8/4/0,ok/184/8/8/0,ok/575/8/6/5,ok/4/8/5/0,ok/304/8/6/4,ok/485/8/1/0,ok/665/8/7/1,ok/455/8/4/0,ok/154/8/4/3,ok/425/8/5/1,ok/364/8/5/5,ok/334/8/1/1,ok/274/8/4/3,ok/244/8/5/1,ok/124/8/8/8,ok/94/8/5/5,ok/635/8/8/7 X sıra 500/2,404/2,500/1,500/0,404/6,404/1,500/4,500/4,404/2,404/0,404/11,404/0,500/16,404/0,500/2
 v2 fetch: tg 72/72 kanal, video 39, ig 1/18 hesab, video 12, keş 17, ig ünvansız 14, x 62 (isti 15), 4 dəq 0, rss 449, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
@@ -38,3 +37,4 @@ v2 skip: tg-xeberleroxu/181629 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 6 digər 1 təsdiq 15 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 102dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 114dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 152dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
