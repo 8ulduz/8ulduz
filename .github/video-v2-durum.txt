@@ -1,6 +1,3 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
@@ -22,7 +19,7 @@ v2 skip: tg-xeberleroxu/181652 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2134678139603243510 — təhlükəsizlik rəddi yapışıqdır (qan: Hizbullah tərəfdarlarının Livanın paytaxtında etiraz aksiyası keçirməsi.)
 v2 skip: 2134678005830074394 — eyni video
 v2 skip: 2134677616305344854 — mövzu seçimi bağlıdır
-v2 skip: 2134675866168729967 — köhnə xəbər: ilk dərc 508 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134675866168729967 — köhnə xəbər: ilk dərc 509 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-flash1news/116105 — təhlükəsizlik rəddi yapışıqdır (qan: Sevgililər arasında mübahisə düşüb.)
 v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
@@ -35,6 +32,9 @@ v2 skip: 2134662152929603719 — mövzu seçimi bağlıdır
 v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Yataqda olan insanlar və pişiklər gecə vaxtı otaqda hərəkət edirlər.)
 v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 20:46:34 gün AZ 17 digər 1 təsdiq 24 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 20:46:46 gün AZ 17 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 6, tiktok son 60 dəq 1/5 (rezerv 2) gün AZ 7 digər 1 təsdiq 20 şəxsi 5
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:46:34 gün AZ 18 digər 1 təsdiq 24 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 20:46:46 gün AZ 17 digər 1 təsdiq 23 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 6, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 7 digər 1 təsdiq 20 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1219 ms — gələn 133, blok 22, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: kino cəhd 1
+v2 tesdiq: 2134675191032647706 — Paskal qanununun hidravlikada necə işlədiyinin əyani nümayişi. — mesaj 3466
