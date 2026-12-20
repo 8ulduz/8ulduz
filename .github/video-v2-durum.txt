@@ -1,16 +1,9 @@
-v2 skip: 2134700904700063781 — mövzu seçimi bağlıdır
-v2 skip: 2134700554215391322 — mövzu seçimi bağlıdır
-v2 skip: 2134700307049578576 — mövzu seçimi bağlıdır
-v2 skip: 2134699927662174540 — mövzu seçimi bağlıdır
-v2 skip: 2134697666596733225 — mövzu seçimi bağlıdır
-v2 skip: tg-futbolpressaz/58738 — mövzu seçimi bağlıdır
-v2 skip: ig-18459324373135318 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134695337038434586 — mövzu seçimi bağlıdır
 v2 skip: 2134695333175361685 — mövzu seçimi bağlıdır
 v2 skip: 2134693498355908623 — mövzu seçimi bağlıdır
 v2 skip: 2134691572679917912 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58737 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 241 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 242 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134685596006105366 — mövzu seçimi bağlıdır
 v2 skip: 2134685472106729753 — mövzu seçimi bağlıdır
 v2 skip: 2134685237452173726 — mövzu seçimi bağlıdır
@@ -33,8 +26,15 @@ v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670156513370313 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-adi və fərqli quş növlərinin xüsusi görünüşünün nümayiş etdirilməsi.)
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 262 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 20 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 20 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 6
-v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24891 2dəq keçdi
+v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 263 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 22:19:57 gün AZ 21 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:20:12 gün AZ 20 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 6
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24891 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1055 ms — gələn 139, blok 36, köhnə 2, təkrar 21, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: instagram — https://www.instagram.com/reel/DhLgHH3uijh/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-sumqayit24_az/24891 — Sumqayıtlılar, səs verin! — facebook, instagram
+v2 merhele: tg-sumqayit24_az/24891 — aşkar 61 s (ilk oxunuş 59 s, növbə 1 s), endirmə 2 s, tərcümə 10 s, montaj 47 s, yükləmə 51 s, cəmi 176 s
+v2 gecikme: tg-sumqayit24_az/24891 — Sumqayıtlılar, səs verin! — aşkar 61 s (ilk oxunuş 59 s, növbə 1 s), endirmə 2 s, tərcümə 10 s, montaj 47 s, yükləmə 51 s, cəmi 176 s, təzə facebook=https://www.facebook.com/reel/1117099374711760 instagram=https://www.instagram.com/reel/DhLgHH3uijh/
