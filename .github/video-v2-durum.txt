@@ -1,4 +1,3 @@
-v2 fetch: 117 namizəd (sahib 20, x 66, tg 45, ig 11, rss 468)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 secim: 1626 ms — gələn 117, blok 12, köhnə 3, təkrar 17, sahib 0, təc
 v2 kino: yoxlanılır – Ögey ana
 v2 post: tiktok — son 24 saatda qutu qəbzi 2, dərc edilib 27, emalda 0
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
