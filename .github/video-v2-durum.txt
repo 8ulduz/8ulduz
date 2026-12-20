@@ -35,6 +35,6 @@ v2 skip: tg-vesti_az/102260 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 16:10:07 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 16:10:44 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134612050395516998 29dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 131dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 143dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 834 ms — gələn 110, blok 11, köhnə 3, təkrar 20, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 25-ci saniyədə hazırdır
-v2 tesdiq: 2134584382296113354 — Xarici işlər naziri Hakan Fidan Rusiya və Ukrayna ilə dialoqu sürdۈrdüklərini bildirib. — mesaj 3424
+v2 secim: 762 ms — gələn 110, blok 11, köhnə 3, təkrar 20, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/301/8/7/0,kes/241/8/4/0,kes/452/8/8/0,kes/211/8/5/5,kes/542/8/5/0,kes/632/8/4/4,kes/151/8/1/0,kes/271/8/6/1,kes/61/8/2/0,kes/421/8/3/3,kes/31/8/2/1,ok/1/8/5/5,kes/662/8/1/1,kes/602/8/3/3,kes/482/8/3/1,kes/391/8/8/8,kes/361/8/5/5,kes/91/8/8/7, sorğu 1, saat 99/100
+v2 post: tiktok — son 24 saatda qutu qəbzi 3, dərc edilib 31, emalda 0
