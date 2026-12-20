@@ -1,5 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 759 ms — gələn 104, blok 12, köhnə 3, təkrar 18, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: AnewZ RSS 6/6, TikTok fasilə
 v2 fetch: sahib növbəsi 87
 v2 fetch: IG sıra ok/415/8/7/0,ok/325/8/4/0,ok/145/8/8/0,ok/25/8/6/6,ok/205/8/5/0,ok/745/8/5/3,ok/175/8/1/0,ok/355/8/7/1,ok/925/8/4/0,ok/505/8/4/3,ok/895/8/5/1,ok/865/8/5/5,ok/775/8/1/1,ok/655/8/4/3,ok/565/8/4/1,ok/475/8/8/8,ok/385/8/5/5,ok/115/8/8/7 X sıra 404/0,404/3,500/1,500/0,404/6,404/1,500/5,404/8,500/3,404/0,500/12,404/0,500/16,500/0,404/3
@@ -38,3 +36,5 @@ v2 skip: 2134589625964323203 — mövzu seçimi bağlıdır
 v2 skip: 2134586473798066187 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134583413222916098 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134612050395516998 44dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 145dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 158dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
