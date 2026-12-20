@@ -1,5 +1,8 @@
-v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 1, keş 4, ig ünvansız 4, x 65 (isti 15), 4 dəq 1, rss 457, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
-v2 fetch: 106 namizəd (sahib 20, x 65, tg 44, ig 1, rss 457)
+v2 fetch: TG axtarışı 30735 ms, cavab 72/72, müddət 10126 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 87
+v2 fetch: IG sıra ok/220/8/7/0,ok/102/8/5/0,ok/40/8/8/0,-,-,ok/72/8/6/4,-,ok/162/8/7/1,-,-,-,-,-,-,-,-,-,ok/132/8/8/7 X sıra 200/2,200/2,200/0,200/0,200/5,200/1,200/4,200/4,200/2,200/0,200/11,200/0,200/17,200/1,200/4
+v2 fetch: tg 72/72 kanal, video 44, ig 0/18 hesab, video 1, keş 6, ig ünvansız 11, x 65 (isti 15), 4 dəq 1, rss 458, sayt videosu 0, səhifə 0, fb 0, Reportaj 200 video 4, uyğun 0
+v2 fetch: 106 namizəd (sahib 20, x 65, tg 44, ig 1, rss 458)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,14 +30,11 @@ v2 skip: tg-vesti_az/102260 — eyni video
 v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 686 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 687 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: 2134557536384843816 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 15:01:08 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər növbə 15:00:38 gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 14 digər 1 təsdiq 15 şəxsi 1, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 5 digər 0 təsdiq 13 şəxsi 0
-v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 59dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 15:01:08 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər növbə 15:00:38 gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 14 digər 1 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 13 şəxsi 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 59dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 110dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1035 ms — gələn 106, blok 12, köhnə 2, təkrar 16, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/180/8/7/0,kes/62/8/5/0,ok/1/8/8/0,-,-,kes/32/8/4/4,-,kes/122/8/6/1,-,-,-,-,-,-,-,-,-,kes/92/8/8/7, sorğu 1, saat 6/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
+v2 secim: 1024 ms — gələn 106, blok 12, köhnə 2, təkrar 16, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134575282099036354 — təsdiq müddəti bitdi
