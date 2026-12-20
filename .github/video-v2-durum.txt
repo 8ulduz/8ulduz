@@ -1,11 +1,14 @@
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11166 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11167 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 skip: 2134433704306970909 — mövzu seçimi bağlıdır
+v2 skip: 2134431083848483082 — mövzu seçimi bağlıdır
+v2 skip: 2134426081276858594 — mövzu seçimi bağlıdır
+v2 skip: 2134423531417227316 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 550 ms — gələn 55, blok 12, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/19/8/8/0,ok/619/8/8/0,ok/589/8/8/0,ok/559/8/5/3,ok/439/8/6/1,ok/499/8/4/3,ok/469/8/1/0,ok/409/8/7/1,ok/379/8/4/0,ok/319/8/4/4,ok/289/8/3/0,ok/259/8/7/7,ok/229/8/2/2,ok/199/8/3/3,ok/139/8/6/1,ok/109/8/8/8,ok/79/8/6/4,ok/49/8/8/7 X sıra 500/0,500/0,500/5,500/1,500/0,500/0,500/7,500/0,500/1,500/3,500/3,500/0,500/10,404/2,404/0
-v2 fetch: tg 72/72 kanal, video 1, ig 1/18 hesab, video 0, keş 17, x 34 (isti 15), 4 dəq 0, rss 126, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: IG sıra ok/145/8/8/0,ok/85/8/8/0,ok/55/8/8/0,ok/25/8/5/3,ok/565/8/6/1,ok/625/8/4/3,ok/595/8/1/0,ok/535/8/7/1,ok/505/8/4/0,ok/445/8/4/4,ok/415/8/3/0,ok/385/8/7/7,ok/355/8/2/2,ok/325/8/3/3,ok/265/8/6/1,ok/235/8/8/8,ok/205/8/6/4,ok/175/8/8/7 X sıra 500/0,500/0,500/5,500/1,500/0,500/0,500/7,500/0,500/1,500/3,500/3,500/0,500/10,500/2,500/0
+v2 fetch: tg 72/72 kanal, video 1, ig 1/18 hesab, video 0, keş 17, x 34 (isti 15), 4 dəq 0, rss 126, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 55 namizəd (sahib 20, x 34, tg 1, ig 0, rss 126)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2134426081276858594 — mövzu seçimi bağlıdır
 v2 skip: 2134423531417227316 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 477 ms — gələn 55, blok 12, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-mediaaznews/218610 — təsdiq müddəti bitdi
