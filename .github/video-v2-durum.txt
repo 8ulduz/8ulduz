@@ -1,4 +1,8 @@
-v2 fetch: 86 namizəd (sahib 21, x 49, tg 47, ig 9, rss 490)
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 89
+v2 fetch: IG sıra ok/197/8/5/0,ok/137/8/5/0,ok/407/8/8/0,ok/347/8/3/3,ok/737/8/6/0,ok/227/8/5/3,ok/707/8/2/1,ok/17/8/7/1,ok/377/8/5/0,ok/257/8/4/3,ok/437/8/3/1,ok/167/8/5/5,ok/77/8/1/1,ok/677/8/4/3,ok/557/8/4/1,ok/587/8/8/8,ok/617/8/5/5,ok/317/8/8/7 X sıra 500/1,404/3,500/3,500/0,500/5,500/1,500/2,404/8,404/6,404/1,404/9,404/0,500/13,404/2,404/4
+v2 fetch: tg 72/72 kanal, video 46, ig 1/18 hesab, video 9, keş 17, ig ünvansız 18, x 48 (isti 15), 4 dəq 0, rss 488, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 4, uyğun 0
+v2 fetch: 84 namizəd (sahib 21, x 48, tg 46, ig 9, rss 488)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -17,6 +21,7 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134642477336281547 — mövzu seçimi bağlıdır
 v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -27,14 +32,9 @@ v2 skip: tg-bakupost/28686 — eyni video
 v2 skip: 2134616053560807611 — mövzu seçimi bağlıdır
 v2 skip: 2134613812040937834 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134613610152288617 — mövzu seçimi bağlıdır
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 331 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 333 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134609759232045476 — təhlükəsizlik rəddi yapışıqdır (qan: Keçi yuxudan oyanıb sürünün getdiyini görüb.)
 v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 2
-v2 az: 4 namizəd (başqa 2, təhlükəsizlik 2): 2134642402145046724 41dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 73dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 154dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 161dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 665 ms — gələn 86, blok 11, köhnə 3, təkrar 18, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 34, emalda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 2
+v2 az: 4 namizəd (başqa 2, təhlükəsizlik 2): 2134642402145046724 44dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 157dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 164dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
