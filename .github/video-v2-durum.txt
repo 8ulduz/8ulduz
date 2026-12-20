@@ -36,5 +36,5 @@ v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq:
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 18 digər 1 təsdiq 24 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 18 digər 1 təsdiq 24 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 21 şəxsi 5
 v2 az: 1 namizəd (keçdi 1): tg-aztv_resmi/50516 0dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1204 ms — gələn 138, blok 25, köhnə 2, təkrar 18, sahib 0, təcili 1, az 0, dünya 69, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 1273 ms — gələn 138, blok 25, köhnə 2, təkrar 18, sahib 0, təcili 1, az 0, dünya 68, geniş 0, 4dəq-az 1, kvota-az 0
 v2 hava: eyni video artıq növbədədir
