@@ -1,3 +1,5 @@
+v2 fetch: 93 namizəd (sahib 22, x 57, tg 43, ig 8, rss 489)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -16,7 +18,6 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-mediaaznews/218650 — eyni video
 v2 skip: 2134642477336281547 — mövzu seçimi bağlıdır
 v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134634935398850865 — mövzu seçimi bağlıdır
@@ -29,12 +30,11 @@ v2 skip: tg-bakupost/28686 — eyni video
 v2 skip: 2134616053560807611 — mövzu seçimi bağlıdır
 v2 skip: 2134613812040937834 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134613610152288617 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 18:46:42 gün AZ 14 digər 1 təsdiq 20 şəxsi 4, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər növbə 18:46:12 gün AZ 13 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 5, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 3
-v2 az: 4 namizəd (eyni 1, başqa 2, təhlükəsizlik 1): tg-mediaaznews/218650 2dəq eyni video | 2134642402145046724 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 95dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 176dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 18:46:42 gün AZ 14 digər 1 təsdiq 20 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər növbə 18:46:58 gün AZ 14 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 3/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 5, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 3
+v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2134642402145046724 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 96dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 177dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1135 ms — gələn 92, blok 10, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhLH5gLg4Lq/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-mediaaznews/218650 — Bakı Kristal Zalında azərbaycanlı əsilli Rusiya müğənnisi JONY-nin konserti zamanı dava düşüb. — facebook, instagram, youtube
-v2 merhele: tg-mediaaznews/218650 — aşkar 22 s (ilk oxunuş 21 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 23 s, yükləmə 48 s, cəmi 107 s
-v2 gecikme: tg-mediaaznews/218650 — Bakı Kristal Zalında azərbaycanlı əsilli Rusiya müğənnisi JONY-nin konserti zamanı dava düşüb. — aşkar 22 s (ilk oxunuş 21 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 23 s, yükləmə 48 s, cəmi 107 s, təzə facebook=https://www.facebook.com/reel/1579328781923674 instagram=https://www.instagram.com/reel/DhLH5gLg4Lq/ youtube=https://youtu.be/D_lRdKWs0gA
+v2 secim: 861 ms — gələn 93, blok 10, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 9 s
+v2 montaj: baxis cəhd 7
+v2 fetch: IG sıra kes/60/8/5/0,kes/481/8/5/0,kes/721/8/8/0,kes/661/8/3/3,kes/211/8/6/0,kes/571/8/3/3,kes/121/8/2/1,kes/301/8/6/1,ok/0/8/5/0,kes/601/8/3/3,kes/30/8/1/1,kes/541/8/5/5,kes/451/8/1/1,kes/361/8/3/3,kes/91/8/3/1,kes/181/8/8/8,kes/241/8/6/6,kes/631/8/8/7, sorğu 1, saat 100/100
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 35, emalda 0
