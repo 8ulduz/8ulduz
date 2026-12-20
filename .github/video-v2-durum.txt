@@ -1,17 +1,9 @@
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1322 ms — gələn 70, blok 5, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis nitq alinmadi cəhd 11
-v2 fetch: TG axtarışı 30001 ms, cavab 71/72, müddət 10673 ms, yeni video yoxdur, əskik oxuaze
-v2 fetch: əlavə lent 41/61, fasilə 9, müddət 16743 ms, Qarabağ Media xeta, Femida.az vaxt, Yeni Azərbaycan vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 17/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 6/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 16743 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 536 ms — gələn 71, blok 5, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/105/8/8/0,ok/705/8/5/0,ok/255/8/8/0,ok/15/8/3/3,ok/555/8/6/1,ok/345/8/6/4,ok/75/8/1/0,ok/405/8/7/1,ok/795/8/4/0,ok/525/8/3/3,ok/435/8/6/1,ok/285/8/6/6,ok/165/8/2/2,ok/45/8/5/4,ok/765/8/5/2,ok/225/8/8/8,ok/735/8/5/4,ok/585/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
-v2 fetch: tg 71/72 kanal, video 43, ig 1/18 hesab, video 11, keş 17, ig ünvansız 14, x 25 (isti 15), 4 dəq 1, rss 471, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 70 namizəd (sahib 20, x 25, tg 43, ig 11, rss 471)
+v2 fetch: IG sıra ok/216/8/8/0,ok/816/8/5/0,ok/5/8/8/0,ok/126/8/3/3,ok/95/8/6/1,ok/456/8/6/4,ok/186/8/1/0,ok/516/8/7/1,ok/35/8/4/0,ok/636/8/3/3,ok/546/8/6/1,ok/396/8/6/6,ok/276/8/2/2,ok/156/8/5/4,ok/876/8/5/2,ok/336/8/8/8,ok/846/8/5/4,ok/696/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
+v2 fetch: tg 72/72 kanal, video 47, ig 1/18 hesab, video 11, keş 17, ig ünvansız 14, x 26 (isti 15), 4 dəq 1, rss 474, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 71 namizəd (sahib 20, x 26, tg 47, ig 11, rss 474)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -28,13 +20,21 @@ v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-xeberleroxu/181629 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil dirəyə çırpılıb.)
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 581 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 583 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
-v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 681 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 654 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 683 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 656 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 532 ms — gələn 71, blok 5, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 11013 ms, yeni video yoxdur
+v2 fetch: əlavə lent 41/61, fasilə 9, müddət 16816 ms, Qarabağ Media xeta, Femida.az vaxt, Yeni Azərbaycan vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 17/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/3/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16817 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: tg-flash1news/116090 — Təl-Əvivdə Netanyahu tərəfdarları ilə polis əməkdaşları arasında toqquşmalar baş verib. — sahibə getmədi
