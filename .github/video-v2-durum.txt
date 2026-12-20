@@ -1,3 +1,9 @@
+v2 fetch: tg 72/72 kanal, video 52, ig 1/18 hesab, video 10, keş 17, ig ünvansız 15, x 56 (isti 15), 4 dəq 2, rss 475, sayt videosu 0, səhifə 1, fb 0, Reportaj 200 video 4, uyğun 0
+v2 fetch: 98 namizəd (sahib 21, x 56, tg 52, ig 10, rss 475)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
@@ -21,20 +27,14 @@ v2 skip: tg-bakupost/28686 — eyni video
 v2 skip: 2134616053560807611 — mövzu seçimi bağlıdır
 v2 skip: 2134613812040937834 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134613610152288617 — mövzu seçimi bağlıdır
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 291 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 293 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134609759232045476 — təhlükəsizlik rəddi yapışıqdır (qan: Keçi yuxudan oyanıb sürünün getdiyini görüb.)
 v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
 v2 skip: 2134607242553139673 — mövzu seçimi bağlıdır
 v2 skip: 2134606243713233399 — təhlükəsizlik rəddi yapışıqdır (usaq: Məktəblilər əlil vətəndaşa kömək etmək istəyiblər.)
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 549 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 551 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
-v2 skip: tg-xqazeti/42871 — köhnə xəbər: ilk dərc 251 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 17 şəxsi 2
-v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134634225873617073 34dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 115dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 122dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 777 ms — gələn 100, blok 15, köhnə 4, təkrar 18, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 33, emalda 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134634225873617073 36dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 124dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
