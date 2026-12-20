@@ -1,3 +1,17 @@
+v2 fetch: IG sıra kes/453/8/5/0,kes/31/8/6/0,kes/91/8/8/0,ok/1/8/2/2,kes/242/8/4/0,kes/603/8/2/2,kes/182/8/2/1,kes/302/8/6/1,kes/61/8/5/0,kes/633/8/3/3,kes/422/8/1/1,kes/573/8/6/6,kes/392/8/1/1,kes/362/8/4/4,kes/121/8/3/1,kes/212/8/8/8,kes/483/8/6/6,kes/723/8/8/7, sorğu 1, saat 100/100
+v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 12800 ms, yeni video var
+v2 fetch: sahib növbəsi 92
+v2 fetch: IG sıra ok/459/8/5/0,ok/38/8/6/0,ok/98/8/8/0,ok/8/8/3/2,ok/249/8/4/0,ok/609/8/4/2,ok/189/8/2/1,ok/309/8/7/1,ok/68/8/6/0,ok/639/8/4/3,ok/429/8/2/1,ok/579/8/6/6,ok/399/8/1/1,ok/369/8/5/4,ok/128/8/4/1,ok/219/8/8/8,ok/489/8/6/6,ok/729/8/8/7 X sıra 404/4,500/2,500/5,500/0,500/4,500/1,500/2,500/11,404/4,500/1,500/8,500/0,500/13,500/1,500/6
+v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 8, keş 17, ig ünvansız 17, x 54 (isti 15), 4 dəq 1, rss 486, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 95 namizəd (sahib 21, x 54, tg 44, ig 8, rss 486)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
@@ -9,7 +23,6 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-kulis_az/17841 — eyni video
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
@@ -23,18 +36,5 @@ v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2134628080861978869 — mövzu seçimi bağlıdır
 v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
 v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hava hücumları nəticəsində Qəzzanın Nuseirat bölgəsində dağıntılar baş verib.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 19:34:02 gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
-v2 az: 3 namizəd (eyni 1, başqa 1, təhlükəsizlik 1): tg-kulis_az/17841 2dəq eyni video | 2134642402145046724 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 143dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 747 ms — gələn 95, blok 13, köhnə 1, təkrar 19, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 47/67, fasilə 3, müddət 16803 ms, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
-v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 16803 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 34, emalda 0
-v2 post: instagram — https://www.instagram.com/reel/DhLNcUOun1d/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-kulis_az/17841 — Flora Kərimova – “Bu qatarın dalınca baxma” — facebook, instagram, youtube
-v2 merhele: tg-kulis_az/17841 — aşkar 19 s (ilk oxunuş 17 s, növbə 3 s), endirmə 2 s, tərcümə 12 s, montaj 32 s, yükləmə 91 s, cəmi 159 s
-v2 gecikme: tg-kulis_az/17841 — Flora Kərimova – “Bu qatarın dalınca baxma” — aşkar 19 s (ilk oxunuş 17 s, növbə 3 s), endirmə 2 s, tərcümə 12 s, montaj 32 s, yükləmə 91 s, cəmi 159 s, təzə facebook=https://www.facebook.com/reel/1473256361631673 instagram=https://www.instagram.com/reel/DhLNcUOun1d/ youtube=https://youtu.be/SBA_OHD7N0w
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 19:35:31 gün AZ 15 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
+v2 az: 3 namizəd (keçdi 1, başqa 1, təhlükəsizlik 1): tg-kulis_az/17842 1dəq keçdi | 2134642402145046724 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 144dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
