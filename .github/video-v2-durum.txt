@@ -1,4 +1,3 @@
-v2 fetch: 109 namizəd (sahib 20, x 62, tg 49, ig 13, rss 470)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 skip: 2134588115872550959 — eyni video
 v2 skip: 2134586473798066187 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 13 digər 1 təsdiq 19 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 19 şəxsi 1, youtube son 60 dəq 3/5 (rezerv 1) gün AZ 16 digər 1 təsdiq 19 şəxsi 1, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 7 digər 1 təsdiq 17 şəxsi 0
 v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): 2134613812040937834 71dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 78dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 180dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
