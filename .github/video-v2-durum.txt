@@ -1,15 +1,7 @@
-v2 skip: tg-oxuaze/204030 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-oxuaze/204025 — təhlükəsizlik rəddi yapışıqdır (qan: Mitinqdən qayıdan nümayişçilərə qarşı baş verən silahlı insident.)
-v2 skip: 2134700554215391322 — mövzu seçimi bağlıdır
-v2 skip: 2134700307049578576 — mövzu seçimi bağlıdır
-v2 skip: 2134699927662174540 — mövzu seçimi bağlıdır
-v2 skip: tg-futbolpressaz/58738 — mövzu seçimi bağlıdır
-v2 skip: ig-18459324373135318 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134695337038434586 — mövzu seçimi bağlıdır
-v2 skip: 2134695333175361685 — mövzu seçimi bağlıdır
+v2 skip: 2134693498355908623 — mövzu seçimi bağlıdır
 v2 skip: 2134691572679917912 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58737 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 230 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134685596006105366 — mövzu seçimi bağlıdır
 v2 skip: 2134685472106729753 — mövzu seçimi bağlıdır
 v2 skip: 2134685237452173726 — mövzu seçimi bağlıdır
@@ -23,18 +15,26 @@ v2 skip: 2134678139603243510 — təhlükəsizlik rəddi yapışıqdır (qan: Hi
 v2 skip: 2134677616305344854 — mövzu seçimi bağlıdır
 v2 skip: 2134676941655752742 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134675866168729967 — eyni video
+v2 skip: 2134675211064856821 — mövzu seçimi bağlıdır
 v2 skip: 2134675191032647706 — eyni video
 v2 skip: 2134674854121017528 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116105 — təhlükəsizlik rəddi yapışıqdır (qan: Sevgililər arasında mübahisə düşüb.)
+v2 skip: 2134672752510370142 — mövzu seçimi bağlıdır
 v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670156513370313 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-adi və fərqli quş növlərinin xüsusi görünüşünün nümayiş etdirilməsi.)
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 250 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
-v2 skip: 2134665504036106374 — təhlükəsizlik rəddi yapışıqdır (usaq: Restoranda baş verən zəlzələ zamanı insanların reaksiyası)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
-v2 skip: 2134662865231716672 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 21:53:24 gün AZ 20 digər 2 təsdiq 26 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 21:53:43 gün AZ 20 digər 2 təsdiq 26 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 6, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 7 digər 1 təsdiq 23 şəxsi 5
-v2 az: 1 namizəd (başqa 1): 2134468830793765205 950dəq sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 21:53:24 gün AZ 20 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 21:53:43 gün AZ 20 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 5
+v2 az: 1 namizəd (başqa 1): 2134468830793765205 951dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1363 ms — gələn 144, blok 37, köhnə 2, təkrar 21, sahib 0, təcili 0, az 0, dünya 65, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı
+v2 fetch: IG sıra kes/301/8/5/0,kes/601/8/6/0,kes/421/8/8/0,kes/211/8/5/5,kes/121/8/3/0,kes/631/8/1/1,kes/541/8/2/1,kes/451/8/5/0,kes/481/8/4/0,kes/391/8/3/3,kes/361/8/0/0,kes/271/8/5/5,kes/181/8/0/0,kes/571/8/2/2,kes/61/8/3/1,ok/1/8/8/8,kes/31/8/4/4,kes/91/8/8/7, sorğu 1, saat 69/100
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 sahib: 2134468830793765205 natamam, nəticə çatdı
+v2 post: 2134468830793765205 — Təmir etdikləri evdə pianinoda ifa — facebook, instagram, telegram
+v2 merhele: 2134468830793765205 — aşkar 56939 s, endirmə 1 s, tərcümə 6 s, montaj 49 s, yükləmə 65 s, cəmi 57065 s
+v2 gecikme: 2134468830793765205 — Təmir etdikləri evdə pianinoda ifa — aşkar 56939 s, endirmə 1 s, tərcümə 6 s, montaj 49 s, yükləmə 65 s, cəmi 57065 s, təzə deyil facebook=https://www.facebook.com/reel/1191005460177874 instagram=https://www.instagram.com/reel/DhLepbXB6Kf/ telegram=https://t.me/sekkizulduz_az/1801
