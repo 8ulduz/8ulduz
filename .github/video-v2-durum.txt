@@ -1,4 +1,3 @@
-v2 skip: tg-bakupost/28686 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 3
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 113dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -38,3 +37,4 @@ v2 skip: 2134619839989981638 — mövzu seçimi bağlıdır
 v2 skip: tg-bakupost/28686 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 3
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 81dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 113dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
