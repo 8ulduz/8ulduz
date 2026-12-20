@@ -1,4 +1,3 @@
-v2 skip: 2134553392999813555 — təhlükəsizlik rəddi yapışıqdır (ai: Yapay zeka vasitəsilə köhnə illərə aid internet kafeləri və oyun abu-havasını canlandırmaq üçün yaradılıb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 15 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 14 digər 0 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 13 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -38,3 +37,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 552 ms — gələn 77, blok 7, köhnə 1, təkrar 16, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 tesdiq: tg-xqazeti/42870 — 🇺🇦 Ukrayna kanalları Krım körpüsünə “Flaminqo” raketi ilə zərbə endirildiyini əks etdirən görüntülər yayıb. — mesaj 3412
+v2 sec: demon başladı
