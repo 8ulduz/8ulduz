@@ -1,3 +1,12 @@
+v2 fetch: IG sıra ok/48/8/5/0,ok/678/8/5/0,ok/318/8/8/0,ok/288/8/4/4,ok/18/8/6/0,ok/168/8/5/3,ok/588/8/2/1,ok/378/8/7/1,ok/408/8/5/0,ok/198/8/4/3,ok/348/8/4/1,ok/708/8/5/5,ok/648/8/1/1,ok/558/8/4/3,ok/468/8/4/1,ok/528/8/8/8,ok/498/8/5/5,ok/228/8/8/7 X sıra 404/1,500/3,500/3,500/0,404/6,500/1,500/2,404/8,404/5,404/1,404/9,404/0,500/13,404/2,500/4
+v2 fetch: tg 72/72 kanal, video 47, ig 1/18 hesab, video 9, keş 17, ig ünvansız 17, x 54 (isti 15), 4 dəq 0, rss 490, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 91 namizəd (sahib 21, x 54, tg 47, ig 9, rss 490)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -29,12 +38,3 @@ v2 skip: 2134606243713233399 — təhlükəsizlik rəddi yapışıqdır (usaq: M
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 17 şəxsi 2
 v2 az: 4 namizəd (başqa 2, təhlükəsizlik 2): 2134642402145046724 28dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 61dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 142dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 149dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 830 ms — gələn 91, blok 14, köhnə 3, təkrar 18, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17245 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Naftalan ŞİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 17444 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 89
