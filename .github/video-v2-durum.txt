@@ -1,3 +1,11 @@
+v2 skip: tg-oxuaze/204030 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2134703607505428852 — mövzu seçimi bağlıdır
+v2 skip: tg-oxuaze/204025 — təhlükəsizlik rəddi yapışıqdır (qan: Mitinqdən qayıdan nümayişçilərə qarşı baş verən silahlı insident.)
+v2 skip: 2134700904700063781 — mövzu seçimi bağlıdır
+v2 skip: 2134700554215391322 — mövzu seçimi bağlıdır
+v2 skip: 2134700307049578576 — mövzu seçimi bağlıdır
+v2 skip: 2134699927662174540 — mövzu seçimi bağlıdır
+v2 skip: 2134699852017648035 — mövzu seçimi bağlıdır
 v2 skip: 2134697666596733225 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58738 — mövzu seçimi bağlıdır
 v2 skip: ig-18459324373135318 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -8,7 +16,7 @@ v2 skip: 2134691572679917912 — mövzu seçimi bağlıdır
 v2 skip: 2134691017219514390 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58737 — mövzu seçimi bağlıdır
 v2 skip: 2134689534201766384 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 267 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 269 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134685596006105366 — mövzu seçimi bağlıdır
 v2 skip: 2134685472106729753 — mövzu seçimi bağlıdır
 v2 skip: 2134685237452173726 — mövzu seçimi bağlıdır
@@ -28,13 +36,5 @@ v2 skip: 2134674854121017528 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116105 — təhlükəsizlik rəddi yapışıqdır (qan: Sevgililər arasında mübahisə düşüb.)
 v2 skip: 2134672752510370142 — mövzu seçimi bağlıdır
 v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 7, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 6
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 7, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 6
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1213 ms — gələn 135, blok 38, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 18053 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Xocavənd RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, İmişli RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 17/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 31108 ms, müddət 18053 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 34, emalda 0
