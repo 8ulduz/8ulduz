@@ -1,8 +1,13 @@
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 13721 ms, yeni video yoxdur
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 33, emalda 0
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17225 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, İmişli RİH vaxt, Gəncə ŞİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Xocavənd RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Sədərək RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt
+v2 fetch: yerli sayt 17/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17225 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 92
-v2 fetch: IG sıra ok/212/8/5/0,ok/182/8/5/0,ok/422/8/8/0,ok/392/8/3/3,ok/603/8/6/0,ok/302/8/5/3,ok/573/8/2/1,ok/61/8/7/1,ok/482/8/6/0,ok/332/8/4/3,ok/512/8/3/1,ok/242/8/5/5,ok/152/8/1/1,ok/121/8/5/4,ok/542/8/4/1,ok/663/8/8/8,ok/30/8/6/6,ok/362/8/8/7 X sıra 404/3,500/2,404/2,500/0,500/4,500/1,500/2,500/8,404/4,404/1,500/8,404/0,500/13,404/2,500/6
-v2 fetch: tg 72/72 kanal, video 44, ig 0/18 hesab, video 8, keş 18, ig ünvansız 18, x 46 (isti 15), 4 dəq 1, rss 491, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: IG sıra ok/224/8/5/0,ok/194/8/5/0,ok/434/8/8/0,ok/404/8/3/3,ok/615/8/6/0,ok/314/8/5/3,ok/585/8/2/1,ok/73/8/7/1,ok/494/8/6/0,ok/344/8/4/3,ok/524/8/3/1,ok/254/8/5/5,ok/164/8/1/1,ok/133/8/5/4,ok/554/8/4/1,ok/12/8/8/8,ok/42/8/6/6,ok/374/8/8/7 X sıra 404/3,500/2,404/2,500/0,500/4,500/1,500/2,500/8,404/4,404/1,500/8,404/0,500/13,404/2,500/6
+v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 8, keş 17, ig ünvansız 18, x 46 (isti 15), 4 dəq 1, rss 491, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
 v2 fetch: 86 namizəd (sahib 22, x 46, tg 44, ig 8, rss 491)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -33,8 +38,3 @@ v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İ
 v2 skip: 2134619839989981638 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 116dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1079 ms — gələn 86, blok 8, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/213/8/5/0,kes/183/8/5/0,kes/423/8/8/0,kes/393/8/3/3,kes/604/8/6/0,kes/303/8/3/3,kes/574/8/2/1,kes/62/8/6/1,kes/483/8/5/0,kes/333/8/3/3,kes/513/8/1/1,kes/243/8/5/5,kes/153/8/1/1,kes/122/8/4/4,kes/543/8/3/1,ok/2/8/8/8,kes/32/8/6/6,kes/363/8/8/7, sorğu 1, saat 99/100
-v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 13721 ms, yeni video yoxdur
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 33, emalda 0
