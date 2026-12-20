@@ -69,4 +69,16 @@ async function arxiv(file, opts) {
   if (dil!=="az") return netice(y);
   return {ok:true,danisiq:{...y,dil,ilkinDil:y.dil,ilkinEhtimal:y.dil_p,dil_p:undefined,sesTesdiqi:true}};
 }
-module.exports = { yaz, yoxla, arxiv, namized };
+// Eyni faylın köhnə iki dil rəyi zəif və ya zidd olubsa yeni
+// yoxlamaya namizəddir. Bu qərar dərc üçün dil təsdiqi vermir.
+function kohneRey(file, env=process.env) {
+  if (!env.YAZI_KES_FAYL) return false;
+  const tap = model => VY.kesTap(env.YAZI_KES_FAYL,VY.yaziAcar(file,
+    {...env,YAZI_YALNIZ_DIL:"1",YAZI_MODEL:model}));
+  const ilk=tap(env.YAZI_MODEL);
+  if (!qeyriMueyyen(ilk)) return false;
+  const son=tap(VY.IKINCI_REY.model);
+  return qeyriMueyyen(son) || (son?.yalniz_dil===true && son.audio===true &&
+    son.nitq_s>=8 && son.dil==="tr" && son.dil_p>=VY.IKINCI_REY.dil_p && son.dil_p<=1);
+}
+module.exports = { yaz, yoxla, arxiv, namized, kohneRey };

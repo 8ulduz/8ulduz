@@ -488,6 +488,6 @@ const DIKTORSUZ = { ehate: 0.75 };
 // tercumeMena-nın nəticəsindən xeber.json «tercume»-nin əlavə sahələri (diktorsuz sətirlər) — bütün yollar eyni yazır.
 const diktorsuzEk = mn => (Array.isArray(mn?.diktorsuz) && mn.diktorsuz.length ? { diktorsuz: mn.diktorsuz.map(x => ({ b: x.b, s: x.s })), diktorsuz_pay: Number(mn.diktorsuz_pay) || 0 } : {});
 
-module.exports = { idmanVideo, DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz,
+module.exports = { idmanVideo, DANISIQ, YAZI_MAX, qur, yaz, metn, danisiq, _sifirla: () => { hazir = null; yaziKes.clear(); }, YAZI_KES, yaziAcar, kesYaz, kesTap,
   IKINCI_REY, ikinciNitq, ikinciLazim, yazisiz, TERCUME, tercumesiz, xariciDanisiq, seqmentler, tercumeQayda, tercumeBlok, tercumeJson, tercumeYoxla,
   adLugeti, adYoxla, tercumeMena, DIKTORSUZ, diktorsuzEk, kontekstYad, TERROR, DINLE, dinleOf, sozNormal, kenarKes, MENA_PROMPT, YENIDEN_PROMPT, menaPromptOf };
