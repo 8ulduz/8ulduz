@@ -1,8 +1,11 @@
-v2 secim: 609 ms — gələn 68, blok 16, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 0/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 11557 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/417/8/8/0,ok/357/8/8/0,ok/327/8/8/0,ok/297/8/5/3,ok/267/8/6/1,ok/237/8/4/3,ok/177/8/1/0,ok/147/8/7/1,ok/117/8/4/0,ok/87/8/4/4,ok/57/8/3/0,ok/658/8/7/7,ok/628/8/2/2,ok/598/8/3/3,ok/537/8/6/1,ok/507/8/8/8,ok/477/8/6/4,ok/447/8/8/7 X sıra 500/0,500/0,500/5,404/1,404/3,500/0,500/7,404/0,500/4,500/3,404/6,500/0,500/10,500/2,500/0
-v2 fetch: tg 72/72 kanal, video 2, ig 0/18 hesab, video 1, keş 18, ig ünvansız 1, x 48 (isti 15), 4 dəq 0, rss 132, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 68 namizəd (sahib 20, x 48, tg 2, ig 1, rss 132)
+v2 fetch: IG sıra ok/466/8/8/0,ok/405/8/8/0,ok/375/8/8/0,ok/345/8/5/3,ok/315/8/6/1,ok/285/8/4/3,ok/225/8/1/0,ok/195/8/7/1,ok/165/8/4/0,ok/135/8/4/4,ok/105/8/3/0,ok/45/8/7/7,ok/15/8/2/2,ok/646/8/3/3,ok/586/8/6/1,ok/556/8/8/8,ok/526/8/6/4,ok/496/8/8/7 X sıra 500/0,500/0,500/5,404/1,404/3,500/0,500/7,404/0,500/4,500/3,404/6,500/0,500/10,500/2,500/0
+v2 fetch: tg 72/72 kanal, video 2, ig 1/18 hesab, video 1, keş 17, ig ünvansız 1, x 48 (isti 15), 4 dəq 0, rss 130, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 68 namizəd (sahib 20, x 48, tg 2, ig 1, rss 130)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2134416332628099554 — mövzu seçimi bağlıdır
 v2 skip: 2134415983578124767 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 612 ms — gələn 68, blok 16, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 18, emalda 0
