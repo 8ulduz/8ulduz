@@ -1,14 +1,17 @@
-v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 355 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
+v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 356 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 525 ms — gələn 72, blok 5, köhnə 4, təkrar 15, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 secim: 475 ms — gələn 72, blok 5, köhnə 4, təkrar 15, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 3
+v2 fetch: AnewZ RSS 7/7, TikTok bağlı
+v2 fetch: AnewZ TV RSS 11/11, TikTok bağlı
+v2 fetch: IG sıra ok/0/8/8/0,kes/330/8/5/0,kes/571/8/8/0,kes/270/8/3/3,kes/180/8/6/1,kes/631/8/5/4,kes/90/8/1/0,kes/30/8/7/1,kes/421/8/2/0,kes/150/8/3/3,kes/60/8/3/1,kes/601/8/6/6,kes/511/8/2/2,kes/451/8/4/4,kes/390/8/4/2,kes/541/8/8/8,kes/360/8/4/4,kes/210/8/8/7, sorğu 1, saat 100/100
+v2 fetch: TG axtarışı 30499 ms, cavab 72/72, müddət 10135 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/629/8/8/0,ok/268/8/5/0,ok/509/8/8/0,ok/208/8/3/3,ok/118/8/6/1,ok/569/8/6/4,ok/28/8/1/0,sebeke/1470/8/7/1,ok/359/8/4/0,ok/88/8/3/3,ok/690/8/6/1,ok/539/8/6/6,ok/449/8/2/2,ok/389/8/4/4,ok/328/8/5/2,ok/479/8/8/8,ok/298/8/5/4,ok/148/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
-v2 fetch: tg 72/72 kanal, video 46, ig 1/18 hesab, video 11, keş 17, ig ünvansız 14, x 27 (isti 15), 4 dəq 0, rss 475, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 72 namizəd (sahib 20, x 27, tg 46, ig 11, rss 475)
+v2 fetch: IG sıra ok/7/8/8/0,ok/337/8/5/0,ok/577/8/8/0,ok/277/8/3/3,ok/187/8/6/1,ok/637/8/6/4,ok/97/8/1/0,ok/37/8/7/1,ok/427/8/4/0,ok/157/8/3/3,ok/67/8/6/1,ok/607/8/6/6,ok/517/8/2/2,ok/457/8/4/4,ok/397/8/5/2,ok/547/8/8/8,ok/367/8/5/4,ok/217/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
+v2 fetch: tg 72/72 kanal, video 46, ig 1/18 hesab, video 11, keş 17, ig ünvansız 14, x 27 (isti 15), 4 dəq 0, rss 473, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 72 namizəd (sahib 20, x 27, tg 46, ig 11, rss 473)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,14 +30,11 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 574 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 575 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
-v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 674 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 646 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 355 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
+v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 675 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 648 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 356 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 521 ms — gələn 72, blok 5, köhnə 4, təkrar 15, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 24, emalda 0
