@@ -1,4 +1,3 @@
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1601 ms — gələn 135, blok 25, köhnə 3, təkrar 18, sahib 0, təcili 0, az 0, dünya 72, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: 2134683968046059666 — təsdiq müddəti bitdi
+v2 hava: eyni video artıq növbədədir
