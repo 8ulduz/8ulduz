@@ -1,7 +1,5 @@
-v2 fetch: sahib növbəsi 92
-v2 fetch: IG sıra ok/665/8/5/0,ok/965/8/6/0,ok/154/8/8/0,ok/305/8/3/2,ok/335/8/4/0,ok/244/8/3/2,ok/395/8/2/1,ok/124/8/7/1,ok/64/8/7/0,ok/845/8/4/3,ok/635/8/2/1,ok/785/8/6/6,ok/575/8/1/1,ok/215/8/5/4,ok/275/8/4/1,ok/34/8/8/8,ok/755/8/6/6,ok/605/8/8/7 X sıra 404/4,500/1,500/6,500/0,500/4,500/1,500/2,500/11,500/3,404/2,404/8,200/0,500/13,500/1,500/6
-v2 fetch: tg 72/72 kanal, video 41, ig 0/18 hesab, video 7, keş 18, ig ünvansız 15, x 47 (isti 15), 4 dəq 3, rss 487, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 88 namizəd (sahib 21, x 47, tg 41, ig 7, rss 487)
+v2 fetch: tg 72/72 kanal, video 40, ig 1/18 hesab, video 7, keş 17, ig ünvansız 15, x 54 (isti 15), 4 dəq 0, rss 482, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 94 namizəd (sahib 21, x 54, tg 40, ig 7, rss 482)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,6 +25,7 @@ v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
 v2 skip: 2134662585727492425 — mövzu seçimi bağlıdır
+v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Yataqda olan insanlar və pişiklər gecə vaxtı otaqda hərəkət edirlər.)
 v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
 v2 skip: 2134642477336281547 — mövzu seçimi bağlıdır
@@ -34,7 +33,8 @@ v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: 2134634935398850865 — mövzu seçimi bağlıdır
 v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 15 digər 1 təsdiq 21 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 15 digər 1 təsdiq 21 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 18 digər 1 təsdiq 21 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 19 şəxsi 5
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 127dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 160dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 130dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 163dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 646 ms — gələn 88, blok 12, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 36, emalda 0
+v2 secim: 1539 ms — gələn 94, blok 13, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30003 ms, cavab 72/72, müddət 10101 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 92
