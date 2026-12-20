@@ -1,12 +1,19 @@
-v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 667 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 596 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
+v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
+v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 696 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 569 ms — gələn 69, blok 5, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 432 ms — gələn 69, blok 5, köhnə 2, təkrar 15, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/242/8/8/0,ok/542/8/5/0,ok/92/8/8/0,ok/32/8/3/3,ok/152/8/5/1,ok/392/8/6/4,ok/212/8/1/0,ok/452/8/7/1,ok/122/8/4/0,ok/482/8/3/3,ok/632/8/5/1,ok/362/8/6/6,ok/302/8/2/2,ok/182/8/5/4,ok/2/8/5/2,ok/332/8/8/8,ok/572/8/5/4,ok/512/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
-v2 fetch: tg 72/72 kanal, video 47, ig 1/18 hesab, video 11, keş 17, ig ünvansız 14, x 24 (isti 15), 4 dəq 0, rss 477, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 69 namizəd (sahib 20, x 24, tg 47, ig 11, rss 477)
+v2 fetch: dəqiqəlik lent 23-ci saniyədə hazırdır
+v2 fetch: IG sıra ok/328/8/8/0,ok/628/8/5/0,ok/178/8/8/0,ok/118/8/3/3,ok/58/8/5/1,ok/478/8/6/4,ok/298/8/1/0,ok/538/8/7/1,ok/208/8/4/0,ok/568/8/3/3,ok/28/8/5/1,ok/448/8/6/6,ok/388/8/2/2,ok/268/8/5/4,ok/88/8/5/2,ok/418/8/8/8,ok/658/8/5/4,ok/598/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
+v2 fetch: tg 72/72 kanal, video 48, ig 1/18 hesab, video 11, keş 17, ig ünvansız 13, x 23 (isti 15), 4 dəq 1, rss 475, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 69 namizəd (sahib 20, x 23, tg 48, ig 11, rss 475)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -25,16 +32,9 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 595 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 596 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
-v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 695 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 667 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 696 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 0 təsdiq 14 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 13 digər 0 təsdiq 14 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 12 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 543 ms — gələn 69, blok 5, köhnə 3, təkrar 15, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: yoxlanılır – Şir evdən getdi
-v2 kino: fayl ünvanı alınmadı
-v2 tesdiq: tg-flash1news/116090 — Təl-Əvivdə Netanyahu tərəfdarları ilə polis əməkdaşları arasında toqquşmalar baş verib. — mesaj 3405
