@@ -1,3 +1,14 @@
+v2 fetch: 111 namizəd (sahib 22, x 64, tg 51, ig 13, rss 464)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
@@ -6,7 +17,6 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hava hücumları nəticəsində Qəzzanın Nuseirat bölgəsində dağıntılar baş verib.)
 v2 skip: 2134619839989981638 — mövzu seçimi bağlıdır
@@ -21,20 +31,10 @@ v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
 v2 skip: 2134607242553139673 — mövzu seçimi bağlıdır
 v2 skip: 2134606243713233399 — təhlükəsizlik rəddi yapışıqdır (usaq: Məktəblilər əlil vətəndaşa kömək etmək istəyiblər.)
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 519 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 520 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42871 — köhnə xəbər: ilk dərc 222 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134592243365290197 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 7 digər 1 təsdiq 17 şəxsi 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 13 digər 1 təsdiq 20 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 16 digər 1 təsdiq 20 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 17 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134634225873617073 5dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134613812040937834 86dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 93dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1094 ms — gələn 111, blok 15, köhnə 4, təkrar 19, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 16
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: instagram — https://www.instagram.com/reel/DhK9jUlhR5O/
-v2 sahib: 2134453419528319453 natamam, nəticə çatdı
-v2 post: 2134453419528319453 — Kingsman: Başlanğıc — instagram, youtube, telegram
-v2 merhele: 2134453419528319453 — aşkar 43179 s, endirmə 1 s, tərcümə 21 s, montaj 92 s, yükləmə 98 s, cəmi 43398 s
-v2 gecikme: 2134453419528319453 — Kingsman: Başlanğıc — aşkar 43179 s, endirmə 1 s, tərcümə 21 s, montaj 92 s, yükləmə 98 s, cəmi 43398 s, təzə deyil instagram=https://www.instagram.com/reel/DhK9jUlhR5O/ youtube=https://youtu.be/XhBb6vnnJrs telegram=https://t.me/sekkizulduz_az/1785
