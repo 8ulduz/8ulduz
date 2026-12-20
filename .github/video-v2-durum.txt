@@ -1,5 +1,4 @@
-v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 12, keş 17, ig ünvansız 14, x 64 (isti 15), 4 dəq 0, rss 432, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 112 namizəd (sahib 20, x 64, tg 44, ig 12, rss 432)
+v2 fetch: 111 namizəd (sahib 20, x 63, tg 45, ig 12, rss 433)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -18,11 +17,11 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 751 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 752 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134592243365290197 — mövzu seçimi bağlıdır
@@ -34,7 +33,8 @@ v2 skip: 2134577043673162052 — mövzu seçimi bağlıdır
 v2 skip: 2134574527850094937 — eyni video
 v2 skip: tg-vesti_az/102260 — eyni video
 v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2134572358925238737 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 12 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 3/5 gün AZ 15 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 3/5 gün AZ 6 digər 1 təsdiq 15 şəxsi 0
-v2 az: 4 namizəd (təhlükəsizlik 3, başqa 1): 2134612050395516998 22dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 124dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 136dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 174dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 4 namizəd (təhlükəsizlik 3, başqa 1): 2134612050395516998 23dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 175dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1005 ms — gələn 111, blok 12, köhnə 3, təkrar 19, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-minval_az/174578 — Ukrayna Silahlı Qüvvələri Krım körpüsünə hücum edib. — mesaj 3423
