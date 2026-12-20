@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 93
 v2 fetch: IG sıra ok/279/8/5/0,ok/579/8/5/0,ok/99/8/8/1,ok/129/8/4/2,ok/9/8/5/0,ok/519/8/2/2,ok/339/8/1/1,ok/309/8/6/0,ok/489/8/6/0,ok/639/8/3/2,ok/399/8/2/1,ok/189/8/6/6,ok/159/8/0/0,ok/369/8/2/2,ok/39/8/4/1,ok/219/8/8/8,ok/459/8/4/4,ok/549/8/8/7 X sıra 500/2,500/0,500/8,500/1,500/7,500/0,500/1,500/15,500/2,500/3,500/9,500/0,500/13,404/0,500/2
 v2 fetch: tg 72/72 kanal, video 16, ig 1/18 hesab, video 4, keş 17, ig ünvansız 9, x 19 (isti 15), 4 dəq 0, rss 318, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 56 namizəd (sahib 21, x 19, tg 16, ig 4, rss 318)
@@ -38,3 +37,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 336 ms — gələn 56, blok 11, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 4dəq-az 0, kvota-az 0
 v2 montaj: baxis yoxlama sekil cəhd 1
 v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 32, emalda 0
+v2 sec: demon başladı
