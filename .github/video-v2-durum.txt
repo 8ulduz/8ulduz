@@ -1,3 +1,10 @@
+v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134695337038434586 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58737 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
@@ -19,7 +26,7 @@ v2 skip: 2134672674253049899 — mövzu seçimi bağlıdır
 v2 skip: 2134670156513370313 — təhlükəsizlik rəddi yapışıqdır (ai: Qeyri-adi və fərqli quş növlərinin xüsusi görünüşünün nümayiş etdirilməsi.)
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32291 — köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
 v2 skip: 2134662585727492425 — mövzu seçimi bağlıdır
@@ -29,12 +36,5 @@ v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq:
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 21:14:45 gün AZ 18 digər 2 təsdiq 24 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 21:15:57 gün AZ 18 digər 2 təsdiq 24 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 21 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1428 ms — gələn 136, blok 26, köhnə 3, təkrar 18, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1322 ms — gələn 136, blok 26, köhnə 3, təkrar 18, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
-v2 montaj: baxis endirme fayl cəhd 1
-v2 fetch: əlavə lent 48/67, fasilə 3, müddət 17181 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Qəbələ RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 17181 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 37, emalda 0
