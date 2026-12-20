@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 87
 v2 fetch: IG sıra ok/455/8/7/0,ok/335/8/4/0,ok/575/8/8/0,ok/305/8/6/5,ok/275/8/5/0,ok/35/8/6/4,ok/245/8/1/0,ok/425/8/7/1,ok/215/8/4/0,ok/155/8/4/3,ok/125/8/5/1,ok/95/8/5/5,ok/65/8/1/1,ok/636/8/4/3,ok/605/8/5/1,ok/515/8/8/8,ok/485/8/5/5,ok/395/8/8/7 X sıra 500/2,404/2,404/1,500/0,500/6,500/1,500/4,500/4,500/2,404/0,500/11,404/0,500/16,404/1,404/4
 v2 fetch: tg 72/72 kanal, video 39, ig 0/18 hesab, video 11, keş 18, ig ünvansız 14, x 69 (isti 15), 4 dəq 1, rss 451, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 2, uyğun 0
 v2 fetch: 117 namizəd (sahib 20, x 69, tg 39, ig 11, rss 451)
@@ -38,3 +37,4 @@ v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtom
 v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 714 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 15:18:28 gün AZ 12 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 15:18:36 gün AZ 12 digər 1 təsdiq 16 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 15 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 6 digər 1 təsdiq 14 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 86dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 99dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
