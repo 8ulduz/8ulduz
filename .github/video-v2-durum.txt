@@ -1,7 +1,4 @@
-v2 fetch: dəqiqəlik lent 32-ci saniyədə hazırdır
-v2 fetch: IG sıra ok/257/8/7/0,ok/136/8/5/0,ok/76/8/8/0,ok/46/8/6/5,ok/15/8/5/0,ok/106/8/6/4,ok/617/8/1/0,ok/227/8/7/1,ok/587/8/4/0,ok/557/8/4/3,ok/497/8/4/1,ok/467/8/5/5,ok/437/8/1/1,ok/407/8/4/3,ok/377/8/5/1,ok/317/8/8/8,ok/287/8/5/5,ok/167/8/8/7 X sıra 500/2,404/2,404/0,404/0,404/5,500/1,500/4,500/4,500/2,500/0,500/11,500/0,404/17,500/1,500/4
-v2 fetch: tg 71/72 kanal, video 45, ig 1/18 hesab, video 13, keş 17, ig ünvansız 16, x 63 (isti 15), 4 dəq 0, rss 440, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 112 namizəd (sahib 20, x 63, tg 45, ig 13, rss 440)
+v2 fetch: 112 namizəd (sahib 20, x 63, tg 45, ig 13, rss 434)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -28,13 +25,16 @@ v2 skip: 2134586473798066187 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2134583413222916098 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
 v2 skip: 2134577043673162052 — mövzu seçimi bağlıdır
+v2 skip: 2134574527850094937 — eyni video
 v2 skip: tg-vesti_az/102260 — eyni video
 v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134566978450772145 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/203999 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin dirəyə çırpılması nəticəsində qəza baş verib.)
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 699 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-xqazeti/42860 — köhnə xəbər: ilk dərc 211 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 700 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/42860 — köhnə xəbər: ilk dərc 212 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 15:01:08 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər növbə 15:02:33 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 14 digər 1 təsdiq 15 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 13 şəxsi 0
-v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 71dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 83dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 121dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 15:01:08 gün AZ 11 digər 1 təsdiq 16 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər növbə 15:02:33 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 14 digər 1 təsdiq 16 şəxsi 1, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 13 şəxsi 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 72dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 84dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 122dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1212 ms — gələn 112, blok 11, köhnə 3, təkrar 20, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
