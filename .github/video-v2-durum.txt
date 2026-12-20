@@ -1,16 +1,13 @@
-v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 615 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 324 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51001 — köhnə xəbər: ilk dərc 752 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 9 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 12 digər 0 təsdiq 11 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 765 ms — gələn 68, blok 2, köhnə 5, təkrar 15, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 secim: 531 ms — gələn 68, blok 2, köhnə 5, təkrar 15, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 41/61, fasilə 9, müddət 16801 ms, Qarabağ Media xeta, Femida.az vaxt, Yeni Azərbaycan vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 16/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16801 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/300/8/8/0,ok/630/8/6/0,ok/390/8/8/0,ok/270/8/4/4,ok/210/8/6/1,ok/240/8/6/4,ok/59/8/1/0,ok/330/8/7/1,ok/720/8/4/0,ok/480/8/3/3,ok/420/8/6/1,ok/149/8/6/6,ok/89/8/2/2,ok/29/8/4/4,ok/690/8/6/2,ok/119/8/8/8,ok/660/8/5/4,ok/570/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/0,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
-v2 fetch: tg 72/72 kanal, video 47, ig 1/18 hesab, video 12, keş 17, ig ünvansız 12, x 21 (isti 15), 4 dəq 0, rss 461, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 68 namizəd (sahib 20, x 21, tg 47, ig 12, rss 461)
+v2 fetch: IG sıra ok/344/8/8/0,ok/674/8/6/0,ok/434/8/8/0,ok/314/8/4/4,ok/13/8/6/1,ok/284/8/6/4,ok/103/8/1/0,ok/374/8/7/1,ok/764/8/4/0,ok/524/8/3/3,ok/464/8/6/1,ok/194/8/6/6,ok/133/8/2/2,ok/73/8/4/4,ok/734/8/6/2,ok/163/8/8/8,ok/704/8/5/4,ok/614/8/8/7 X sıra 500/2,500/2,500/0,500/0,500/1,500/0,500/0,500/0,500/0,500/0,500/6,500/0,500/1,500/0,500/1
+v2 fetch: tg 72/72 kanal, video 47, ig 1/18 hesab, video 12, keş 17, ig ünvansız 12, x 21 (isti 15), 4 dəq 0, rss 462, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 68 namizəd (sahib 20, x 21, tg 47, ig 12, rss 462)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,14 +24,17 @@ v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 543 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-publika_az1/54572 — köhnə xəbər: ilk dərc 544 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-xqazeti/42858 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik daşıyan katerə zərbə endiriblər.)
-v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 643 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 615 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 324 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51001 — köhnə xəbər: ilk dərc 752 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 9 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 12 digər 0 təsdiq 11 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 0
+v2 skip: 2134536317795029402 — köhnə xəbər: ilk dərc 644 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134533035387437260 — köhnə xəbər: ilk dərc 616 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51002 — köhnə xəbər: ilk dərc 325 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51001 — köhnə xəbər: ilk dərc 753 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 9 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 12 digər 0 təsdiq 11 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 855 ms — gələn 68, blok 2, köhnə 5, təkrar 15, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 3, dərc edilib 22, emalda 0
+v2 secim: 533 ms — gələn 68, blok 2, köhnə 5, təkrar 15, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: IG sıra kes/361/8/8/0,kes/691/8/6/0,kes/451/8/8/0,kes/331/8/4/4,kes/30/8/6/1,kes/301/8/5/4,kes/120/8/1/0,kes/391/8/7/1,ok/0/8/1/0,kes/541/8/3/3,kes/481/8/3/1,kes/211/8/6/6,kes/150/8/2/2,kes/90/8/4/4,kes/751/8/4/2,kes/180/8/8/8,kes/721/8/4/4,kes/631/8/8/7, sorğu 1, saat 100/100
+v2 tesdiq: tg-xqazeti/42861 — 🇮🇱 İsraildə etiraz aksiyası zamanı sabiq nazir yerə yıxılıb — sahibə getmədi
