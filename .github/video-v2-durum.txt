@@ -19,14 +19,14 @@ v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İ
 v2 skip: 2134619839989981638 — mövzu seçimi bağlıdır
 v2 skip: tg-bakupost/28686 — eyni video
 v2 skip: 2134613812040937834 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 240 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 241 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134609759232045476 — təhlükəsizlik rəddi yapışıqdır (qan: Keçi yuxudan oyanıb sürünün getdiyini görüb.)
 v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
 v2 skip: 2134607242553139673 — mövzu seçimi bağlıdır
 v2 skip: 2134606243713233399 — təhlükəsizlik rəddi yapışıqdır (usaq: Məktəblilər əlil vətəndaşa kömək etmək istəyiblər.)
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 581 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 582 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42871 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
@@ -36,5 +36,5 @@ v2 skip: 2134586473798066187 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
 v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): 2134613812040937834 64dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134612050395516998 71dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 173dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 921 ms — gələn 108, blok 14, köhnə 4, təkrar 18, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: ig-18084546491397288 — İsrailin sabiq milli təhlükəsizlik naziri İtamar Ben-Qvir hökumətə qarşı keçirilən etiraz aksiyası zamanı yerə yıxılıb. — mesaj 3428
+v2 secim: 2381 ms — gələn 108, blok 14, köhnə 4, təkrar 18, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 3, dərc edilib 31, emalda 0
