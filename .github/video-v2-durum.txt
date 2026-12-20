@@ -1,4 +1,3 @@
-v2 fetch: 115 namizəd (sahib 20, x 66, tg 42, ig 10, rss 476)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
 v2 kino: yoxlanılır – Böyük dayaq
 v2 kino: növbəti cəhd gözlənilir null
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
