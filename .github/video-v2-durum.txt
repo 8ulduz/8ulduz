@@ -1,3 +1,6 @@
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-xqazeti/42895 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-oxuaze/204030 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-oxuaze/204025 — təhlükəsizlik rəddi yapışıqdır (qan: Mitinqdən qayıdan nümayişçilərə qarşı baş verən silahlı insident.)
 v2 skip: 2134700904700063781 — mövzu seçimi bağlıdır
 v2 skip: 2134700554215391322 — mövzu seçimi bağlıdır
@@ -35,6 +38,3 @@ v2 skip: 2134670156513370313 — təhlükəsizlik rəddi yapışıqdır (ai: Qey
 v2 skip: 2134670157096054860 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 22:19:57 gün AZ 21 digər 2 təsdiq 26 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:20:12 gün AZ 21 digər 2 təsdiq 26 şəxsi 7, youtube son 60 dəq 5/5 gün AZ 23 digər 1 təsdiq 26 şəxsi 7, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 23 şəxsi 6
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1414 ms — gələn 136, blok 35, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 60, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/183/8/6/0,kes/424/8/6/0,kes/244/8/8/0,kes/153/8/5/5,kes/31/8/3/0,kes/454/8/1/1,kes/364/8/1/1,kes/274/8/5/0,kes/334/8/4/0,kes/214/8/3/3,kes/544/8/1/1,kes/123/8/5/5,kes/61/8/0/0,kes/394/8/2/2,kes/605/8/3/1,kes/514/8/8/8,kes/575/8/4/4,ok/1/8/8/7, sorğu 1, saat 86/100
