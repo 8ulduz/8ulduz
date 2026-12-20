@@ -1,4 +1,3 @@
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 93
 v2 fetch: IG sıra ok/258/8/5/0,ok/588/8/5/0,ok/48/8/8/0,ok/18/8/4/2,ok/168/8/5/0,ok/528/8/2/2,ok/288/8/1/1,ok/198/8/6/0,ok/378/8/6/0,ok/408/8/3/2,ok/438/8/2/1,ok/108/8/6/6,ok/78/8/0/0,ok/348/8/3/2,ok/618/8/4/1,ok/228/8/8/8,ok/468/8/4/4,ok/558/8/8/7 X sıra 404/2,404/0,500/8,500/1,500/7,500/0,500/1,500/15,500/5,500/3,500/9,500/0,500/13,404/0,500/2
@@ -38,3 +37,4 @@ v2 skip: 2134703607505428852 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204025 — təhlükəsizlik rəddi yapışıqdır (qan: Mitinqdən qayıdan nümayişçilərə qarşı baş verən silahlı insident.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
