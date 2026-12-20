@@ -1,9 +1,3 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
@@ -15,6 +9,7 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: ig-17939802243416685 — eyni video
 v2 skip: 2134682824506781708 — mövzu seçimi bağlıdır
 v2 skip: 2134680232854696291 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181652 — təhlükəsizlik rəddi yapışıqdır (qan: Beyrutda baş tutan mitinqdən sonra toqquşmalar qeydə alınıb.)
@@ -33,8 +28,13 @@ v2 skip: 2134650873494286837 — təhlükəsizlik rəddi yapışıqdır (cilpaq:
 v2 skip: 2134646755715101084 — mövzu seçimi bağlıdır
 v2 skip: 2134642477336281547 — mövzu seçimi bağlıdır
 v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:24:59 gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 20:25:16 gün AZ 16 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 19 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
-v2 az: 1 namizəd (başqa 1): 2134642402145046724 167dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:24:59 gün AZ 16 digər 1 təsdiq 22 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 20:25:16 gün AZ 16 digər 1 təsdiq 22 şəxsi 6, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 19 digər 1 təsdiq 22 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 20 şəxsi 5
+v2 az: 2 namizəd (eyni 1, başqa 1): ig-17939802243416685 3dəq eyni video | 2134642402145046724 169dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 990 ms — gələn 115, blok 17, köhnə 1, təkrar 19, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134682706818814045 — İstambulda canlı yayımda hədiyyə qarşılığında qadınları narahat edən şəxs saxlanılıb. — mesaj 3462
+v2 secim: 953 ms — gələn 117, blok 17, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: youtube — xaYdis9DTPw
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 11468 ms, yeni video var
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: ig-17939802243416685 — Vətəndaş yolda hərəkət edərkən bir qrup köhnə VHS videokaset aşkarlayıb. — youtube
+v2 merhele: ig-17939802243416685 — aşkar 91 s, endirmə 0 s, tərcümə 43 s, montaj 42 s, yükləmə 6 s, cəmi 186 s
+v2 gecikme: ig-17939802243416685 — Vətəndaş yolda hərəkət edərkən bir qrup köhnə VHS videokaset aşkarlayıb. — aşkar 91 s, endirmə 0 s, tərcümə 43 s, montaj 42 s, yükləmə 6 s, cəmi 186 s, təzə deyil youtube=https://youtu.be/xaYdis9DTPw
