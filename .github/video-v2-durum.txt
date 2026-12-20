@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 87
 v2 fetch: IG sıra ok/551/8/7/0,ok/433/8/5/0,ok/372/8/8/0,ok/312/8/6/5,ok/282/8/5/0,ok/403/8/6/4,ok/252/8/1/0,ok/493/8/7/1,ok/222/8/4/0,ok/192/8/4/3,ok/132/8/4/1,ok/102/8/5/5,ok/72/8/1/1,ok/42/8/4/3,ok/12/8/5/1,-,-,ok/463/8/8/7 X sıra 404/2,404/2,404/0,404/0,404/5,404/1,404/4,404/4,404/2,404/0,404/11,404/0,404/17,404/1,404/4
 v2 fetch: tg 71/72 kanal, video 44, ig 1/18 hesab, video 12, keş 15, ig ünvansız 16, x 66 (isti 15), 4 dəq 0, rss 445, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 3, uyğun 0
 v2 fetch: 113 namizəd (sahib 20, x 66, tg 44, ig 12, rss 445)
@@ -38,3 +37,4 @@ v2 skip: 2134559438644359172 — mövzu seçimi bağlıdır
 v2 skip: 2134557536384843816 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 15:01:08 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər növbə 15:02:33 gün AZ 11 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 14 digər 1 təsdiq 15 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 13 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134586473798066187 65dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 77dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
