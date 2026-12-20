@@ -1,8 +1,5 @@
-v2 fetch: sahib növbəsi 87
-v2 fetch: dəqiqəlik lent 24-ci saniyədə hazırdır
-v2 fetch: IG sıra ok/670/8/7/0,ok/610/8/7/0,ok/310/8/8/0,ok/9/8/5/4,ok/250/8/5/1,ok/580/8/4/3,ok/550/8/1/0,ok/520/8/7/1,ok/370/8/4/0,ok/490/8/4/4,ok/69/8/4/0,ok/430/8/7/7,ok/340/8/2/2,ok/219/8/4/4,ok/189/8/6/1,ok/159/8/8/8,ok/129/8/6/4,ok/39/8/8/7 X sıra 500/1,500/1,500/12,500/5,500/1,404/0,500/0,500/0,500/0,500/0,500/0,500/0,500/1,500/0,500/0
-v2 fetch: tg 72/72 kanal, video 14, ig 1/18 hesab, video 4, keş 17, ig ünvansız 5, x 25 (isti 15), 4 dəq 2, rss 239, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 55 namizəd (sahib 20, x 25, tg 14, ig 4, rss 239)
+v2 fetch: tg 72/72 kanal, video 14, ig 1/18 hesab, video 4, keş 17, ig ünvansız 5, x 25 (isti 15), 4 dəq 2, rss 240, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 55 namizəd (sahib 20, x 25, tg 14, ig 4, rss 240)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 skip: 2134481937280758188 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 09:57:51 gün AZ 6 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 09:57:58 gün AZ 6 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 11 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 0
 v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 172dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 374 ms — gələn 55, blok 16, köhnə 1, təkrar 15, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 71/72, müddət 10839 ms, yeni video var, əskik qafqazinfo
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 19, emalda 0
