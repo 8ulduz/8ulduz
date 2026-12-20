@@ -1,8 +1,12 @@
-v2 secim: 544 ms — gələn 51, blok 16, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11189 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 17/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11189 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/408/8/8/0,ok/378/8/8/0,ok/348/8/8/0,ok/288/8/5/3,ok/198/8/6/1,ok/258/8/4/3,ok/228/8/1/0,ok/168/8/7/1,ok/107/8/4/0,ok/77/8/4/4,ok/47/8/3/0,ok/17/8/7/7,ok/618/8/2/2,ok/588/8/3/3,ok/558/8/6/1,ok/528/8/8/8,ok/468/8/6/4,ok/438/8/8/7 X sıra 500/0,200/1,200/9,200/5,200/0,500/0,500/1,500/0,200/0,500/6,500/2,500/0,500/10,500/2,500/0
-v2 fetch: tg 72/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 2, x 31 (isti 15), 4 dəq 2, rss 114, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 51 namizəd (sahib 20, x 31, tg 0, ig 0, rss 114)
+v2 fetch: IG sıra ok/524/8/8/0,ok/494/8/8/0,ok/464/8/8/0,ok/404/8/5/3,ok/314/8/6/1,ok/374/8/4/3,ok/344/8/1/0,ok/284/8/7/1,ok/224/8/4/0,ok/194/8/4/4,ok/164/8/3/0,ok/134/8/7/7,ok/104/8/2/2,ok/44/8/3/3,ok/14/8/6/1,ok/644/8/8/8,ok/584/8/6/4,ok/554/8/8/7 X sıra 500/0,500/1,500/9,500/5,500/0,500/0,500/1,404/0,500/0,500/6,500/2,500/0,500/10,500/2,500/0
+v2 fetch: tg 72/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 2, x 30 (isti 15), 4 dəq 0, rss 116, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 50 namizəd (sahib 20, x 30, tg 0, ig 0, rss 116)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -32,9 +36,5 @@ v2 skip: 2134460860252725339 — mövzu seçimi bağlıdır
 v2 skip: 2134456566023856526 — mövzu seçimi bağlıdır
 v2 skip: 2134451194202403236 — mövzu seçimi bağlıdır
 v2 skip: 2134441896806125878 — mövzu seçimi bağlıdır
-v2 skip: 2134439889928085851 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 11dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 416 ms — gələn 51, blok 16, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2134469915453141035 — Luici Manqione Brayan Tompsonun qətlində federal ittihamlar üzrə 35 ildən çox azadlıqdan məhrum edilib. — mesaj 3361
+v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
