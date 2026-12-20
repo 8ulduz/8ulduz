@@ -1,3 +1,4 @@
+v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134699927662174540 — mövzu seçimi bağlıdır
@@ -33,8 +34,7 @@ v2 skip: 2134662585727492425 — mövzu seçimi bağlıdır
 v2 skip: 2134662152929603719 — mövzu seçimi bağlıdır
 v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 21:34:17 gün AZ 18 digər 2 təsdiq 24 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 21:34:17 gün AZ 18 digər 2 təsdiq 24 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 22 digər 1 təsdiq 24 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 7 digər 1 təsdiq 21 şəxsi 5
-v2 az: 1 namizəd (eyni 1): rss-ab6be044db8800e7 2dəq eyni video
+v2 az: 1 namizəd (eyni 1): rss-ab6be044db8800e7 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1507 ms — gələn 142, blok 29, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 31-ci saniyədə hazırdır
+v2 secim: 1587 ms — gələn 142, blok 29, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
