@@ -1,4 +1,3 @@
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 87
 v2 fetch: IG sıra ok/46/8/7/0,ok/736/8/4/0,ok/166/8/8/0,ok/706/8/6/5,ok/226/8/5/0,ok/376/8/5/3,ok/646/8/1/0,ok/766/8/7/1,ok/556/8/4/0,ok/136/8/4/3,ok/526/8/5/1,ok/496/8/5/5,ok/406/8/1/1,ok/286/8/4/3,ok/196/8/4/1,ok/106/8/8/8,ok/16/8/5/5,ok/586/8/8/7 X sıra 500/0,404/3,500/1,500/0,404/6,500/1,500/5,500/8,500/3,500/0,500/12,500/0,500/16,500/0,500/3
 v2 fetch: tg 72/72 kanal, video 45, ig 1/18 hesab, video 13, keş 17, ig ünvansız 16, x 58 (isti 15), 4 dəq 0, rss 440, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
@@ -38,3 +37,4 @@ v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
 v2 skip: 2134577043673162052 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 16:10:07 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 16:10:44 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 2/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
 v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134612050395516998 38dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 139dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 151dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
