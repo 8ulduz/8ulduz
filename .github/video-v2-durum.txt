@@ -1,3 +1,6 @@
+v2 fetch: 85 namizəd (sahib 21, x 47, tg 38, ig 7, rss 484)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -26,15 +29,12 @@ v2 skip: 2134642402145046724 — 4 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: 2134634935398850865 — mövzu seçimi bağlıdır
 v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134628080861978869 — mövzu seçimi bağlıdır
-v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 21 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 19:35:31 gün AZ 15 digər 1 təsdiq 21 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 1 təsdiq 21 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 120dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 153dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 121dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 153dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 618 ms — gələn 87, blok 12, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17331 ms, Qarabağ Media xeta, Femida.az vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, DSMF vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Beyləqan RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Oğuz RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 17555 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 35, emalda 1
+v2 secim: 604 ms — gələn 85, blok 11, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
+v2 post: tiktok — qəbul edildi (SEND_TO_USER_INBOX)
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 35, emalda 0
+v2 post: sahib 2134631500893094267 — tam, qəbz youtube, telegram, facebook, instagram, tiktok
+v2 sahib: 2134631500893094267 tam, nəticə çatdı
