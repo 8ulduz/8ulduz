@@ -397,3 +397,51 @@ test("Uzun arxivdə sakit girişdən sonra dialoq iki təbii fasilənin arasınd
   assert.equal(x.tamasa,true);
   assert.equal(x.dil,undefined);
 });
+
+test("Yalnız eyni faylın köhnə qeyri-müəyyən dil rəyi bir dəfə yenidən yoxlanır", async t=>{
+  const dir=qovluq(t), V=require("../.github/scripts/video-yazi.cjs"), D=require("../.github/scripts/v2/kino-dil.cjs");
+  const kes=path.join(dir,"rey.json"), file=path.join(dir,"ilk.mp4"), id="tg-kulis_az/17629";
+  fs.writeFileSync(file,"original");
+  const e={YAZI_KES_FAYL:kes,YAZI_YALNIZ_DIL:"1",YAZI_MODEL:"small",YAZI_SANIYE:"60"};
+  const ilk={audio:true,soz:0,yalniz_dil:true,nitq_s:27,dil:"az",dil_p:.183};
+  const iki=V.yaziAcar(file,{...e,YAZI_MODEL:V.IKINCI_REY.model});
+  V.kesYaz(kes,V.yaziAcar(file,e),ilk);
+  t.after(()=>V._sifirla());
+  assert.equal(D.kohneRey(file,e),false);
+  for(const dil of ["ru","az","tr"]){
+    V.kesYaz(kes,iki,{...ilk,dil,dil_p:.928});
+    assert.equal(D.kohneRey(file,e),dil==="tr");
+  }
+  const oxu=D.kohneRey;
+  t.mock.method(D,"kohneRey",p=>oxu(p,e));
+  t.mock.method(MD,"probe",()=>video);
+  const state={arxiv:{[id]:now-600000}};
+  const sec=dinle=>S.arxiv({state,kino:[],dir,kat,now,f:async()=>cavab(tg()),dinle});
+  assert.equal(await sec({}),null);
+  assert.equal((await sec({[id]:now+600000}))._sesRey,true);
+  assert.equal(await sec({[id]:now+600000}),null);
+  fs.writeFileSync(file,"deyisib");
+  assert.equal(D.kohneRey(file,e),false);
+});
+
+test("Səs yoxlaması təhlükəsizlik rəddini, dərci və daha yeni qərarı açmır",t=>{
+  const dir=qovluq(t), state=H.bos(), id="tg-kulis_az/17629", red="tg-kulis_az/5", gedib="tg-kulis_az/8";
+  state.baxildi={[id]:now+600000,[red]:now+600000,[gedib]:now+600000};
+  state.emn[red]={red:"blok"};
+  state.cehd={[id]:1,[red]:1,[gedib]:1};
+  state.posted=[{id:gedib}];
+  state.kinoSonra=now+600000;
+  state.montaj={arxiv:{uygun:0}};
+  const is=new EventEmitter();
+  is.send=x=>assert.deepEqual(x.dinle,{[id]:now+600000});
+  t.mock.method(require("node:child_process"),"fork",()=>is);
+  S.namized(state,now,dir,{...env,YAZI_KES_FAYL:"rey.json"},()=>{});
+  const x={id,film:"Metronpaj",_kataloq:"iz",_sesRey:true,_tgSahne:true};
+  t.after(()=>S.goturuldu(x));
+  state.baxildi[id]++;
+  is.emit("message",x);
+  is.emit("exit",0);
+  assert.equal(state.baxildi[id],now+600001);
+  assert.equal(state.baxildi[red],now+600000);
+  assert.equal(state.baxildi[gedib],now+600000);
+});
