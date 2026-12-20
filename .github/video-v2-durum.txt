@@ -1,11 +1,8 @@
-v2 post: facebook — https://www.facebook.com/reel/1494934495513754
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: IG sıra kes/360/8/8/0,kes/300/8/8/0,kes/270/8/8/0,kes/240/8/3/3,kes/120/8/6/1,kes/210/8/4/3,kes/180/8/1/0,kes/90/8/7/1,kes/30/8/2/0,ok/0/8/4/4,kes/600/8/1/0,kes/570/8/7/7,kes/540/8/2/2,kes/60/8/3/3,kes/480/8/4/1,kes/450/8/8/8,kes/420/8/4/4,kes/390/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/363/8/8/0,ok/303/8/8/0,ok/273/8/8/0,ok/243/8/5/3,ok/123/8/6/1,ok/213/8/4/3,ok/183/8/1/0,ok/93/8/7/1,ok/33/8/4/0,ok/3/8/4/4,ok/603/8/3/0,ok/573/8/7/7,ok/543/8/2/2,ok/63/8/3/3,ok/483/8/6/1,ok/453/8/8/8,ok/423/8/6/4,ok/393/8/8/7 X sıra 500/0,500/1,404/10,404/7,404/0,500/0,500/0,500/0,500/0,500/6,500/0,500/0,500/10,500/2,500/0
-v2 fetch: tg 72/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 3, x 28 (isti 15), 4 dəq 0, rss 121, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 48 namizəd (sahib 20, x 28, tg 0, ig 0, rss 121)
+v2 fetch: IG sıra ok/482/8/8/0,ok/422/8/8/0,ok/392/8/8/0,ok/362/8/5/3,ok/242/8/6/1,ok/332/8/4/3,ok/302/8/1/0,ok/212/8/7/1,ok/152/8/4/0,ok/122/8/4/4,ok/62/8/3/0,ok/32/8/7/7,ok/662/8/2/2,ok/182/8/3/3,ok/602/8/6/1,ok/572/8/8/8,ok/542/8/6/4,ok/512/8/8/7 X sıra 500/0,500/1,200/10,200/7,200/0,500/0,500/0,500/0,500/0,500/6,500/0,500/0,500/10,500/2,500/0
+v2 fetch: tg 72/72 kanal, video 0, ig 0/18 hesab, video 0, keş 18 (limit), ig ünvansız 3, x 28 (isti 15), 4 dəq 0, rss 122, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 48 namizəd (sahib 20, x 28, tg 0, ig 0, rss 122)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +32,9 @@ v2 skip: 2134468749818257852 — mövzu seçimi bağlıdır
 v2 skip: 2134460860252725339 — mövzu seçimi bağlıdır
 v2 skip: 2134456566023856526 — mövzu seçimi bağlıdır
 v2 skip: 2134451194202403236 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 0 təsdiq 6 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 6 digər 0 təsdiq 6 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 54dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 4 digər 0 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 6 digər 0 təsdiq 6 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 56dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 374 ms — gələn 48, blok 15, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 5
+v2 post: instagram — https://www.instagram.com/reel/DhJ-F1_BP01/
