@@ -1,8 +1,4 @@
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: sahib növbəsi 92
-v2 fetch: IG sıra ok/267/8/5/0,ok/597/8/6/0,ok/717/8/8/0,ok/567/8/3/2,ok/56/8/4/0,ok/417/8/4/2,ok/777/8/2/1,ok/116/8/7/1,ok/627/8/6/0,ok/447/8/4/3,ok/237/8/2/1,ok/387/8/6/6,ok/207/8/1/1,ok/176/8/5/4,ok/747/8/4/1,ok/26/8/8/8,ok/297/8/6/6,ok/537/8/8/7 X sıra 200/4,200/2,200/5,500/0,500/4,500/1,500/2,200/11,200/4,200/1,500/8,500/0,500/13,200/1,500/6
-v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 7, keş 17, ig ünvansız 17, x 55 (isti 15), 4 dəq 2, rss 493, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 96 namizəd (sahib 21, x 55, tg 44, ig 7, rss 493)
+v2 fetch: 96 namizəd (sahib 21, x 55, tg 44, ig 7, rss 494)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -22,6 +18,7 @@ v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-kulis_az/17841 — eyni video
 v2 skip: 2134667640006414733 — mövzu seçimi bağlıdır
 v2 skip: tg-cbctvaz/75502 — təhlükəsizlik rəddi yapışıqdır (qan: Naməlum şəxslər "Hizbullah" mitinqinin yaxınlığında atışma törədiblər.)
 v2 skip: 2134665129450938785 — mövzu seçimi bağlıdır
@@ -35,6 +32,9 @@ v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2134628080861978869 — mövzu seçimi bağlıdır
 v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
 v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hava hücumları nəticəsində Qəzzanın Nuseirat bölgəsində dağıntılar baş verib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
-v2 az: 3 namizəd (keçdi 1, başqa 1, təhlükəsizlik 1): tg-kulis_az/17841 0dəq keçdi | 2134642402145046724 108dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 141dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 19:34:34 gün AZ 15 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 19:34:02 gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 18 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
+v2 az: 3 namizəd (eyni 1, başqa 1, təhlükəsizlik 1): tg-kulis_az/17841 2dəq eyni video | 2134642402145046724 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 143dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1017 ms — gələn 96, blok 13, köhnə 1, təkrar 19, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 48/67, fasilə 3, müddət 17149 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt, Culfa RİH vaxt
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 34, emalda 0
