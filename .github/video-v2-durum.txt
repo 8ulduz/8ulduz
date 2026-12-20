@@ -8,7 +8,7 @@ v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134695337038434586 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58737 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 187 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32293 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134685596006105366 — mövzu seçimi bağlıdır
 v2 skip: 2134685472106729753 — mövzu seçimi bağlıdır
 v2 skip: 2134685237452173726 — mövzu seçimi bağlıdır
@@ -36,5 +36,5 @@ v2 skip: 2134657306755256710 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 21:14:45 gün AZ 18 digər 2 təsdiq 24 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 21:15:57 gün AZ 18 digər 2 təsdiq 24 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 21 digər 1 təsdiq 23 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 7 digər 1 təsdiq 21 şəxsi 5
 v2 az: 1 namizəd (keçdi 1): tg-globalinfo_az/52341 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1278 ms — gələn 136, blok 25, köhnə 3, təkrar 18, sahib 0, təcili 1, az 0, dünya 70, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 1288 ms — gələn 136, blok 25, köhnə 3, təkrar 18, sahib 0, təcili 1, az 0, dünya 70, geniş 0, 4dəq-az 1, kvota-az 0
 v2 hava: eyni video artıq növbədədir
