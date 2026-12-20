@@ -382,7 +382,7 @@ test("Fasiləsi bitən tamaşa yeni filmlərdən qabaqdır, qalan mənbə varsa 
   await S.arxiv({state,kino:[],dir,kat:k,now,hesabat:x=>iz.push(x),f:async url=>{urls.push(url);return cavab("");}});
   assert.match(urls[0],/before=17630$/);
   assert.equal(urls.length,3);
-  assert.deepEqual(iz,[{uygun:7,tamasa:1},{davam:true}]);
+  assert.deepEqual(iz,[{uygun:7,tamasa:1},{yoxlama:"post"},{yoxlama:"post"},{yoxlama:"post"},{davam:true,arxivQal:true}]);
 });
 
 test("Uzun arxivdə sakit girişdən sonra dialoq iki təbii fasilənin arasından götürülür",async t=>{
@@ -444,4 +444,32 @@ test("Səs yoxlaması təhlükəsizlik rəddini, dərci və daha yeni qərarı a
   assert.equal(state.baxildi[id],now+600001);
   assert.equal(state.baxildi[red],now+600000);
   assert.equal(state.baxildi[gedib],now+600000);
+});
+
+test("İkinci ölçü keşdə qalmayıbsa yalnız qeyri-müəyyən orijinal nitq təkrar yoxlanır",async t=>{
+  const dir=qovluq(t), D=require("../.github/scripts/v2/kino-dil.cjs"), V=require("../.github/scripts/video-yazi.cjs");
+  const id="tg-kulis_az/17629", file=path.join(dir,"original.mp4");
+  fs.writeFileSync(file,"original");
+  const env={YAZI_KES_FAYL:path.join(dir,"rey.json"),GEMINI_API_KEY:"test",YAZI_MODEL:"small"};
+  let dil="tr",dil_p=.99;
+  t.mock.method(V,"yaz",(_file,{env:e})=>{
+    assert.equal(e.YAZI_IKINCI,"0");
+    assert.equal(e.YAZI_YALNIZ_DIL,"1");
+    return {audio:true,soz:0,nitq_s:38.8,yalniz_dil:true,dil,dil_p};
+  });
+  assert.equal(D.yenidenOlc(file,env),false);
+  dil_p=.615;
+  assert.equal(D.yenidenOlc(file,env),true);
+  dil="ru";
+  assert.equal(D.yenidenOlc(file,env),false);
+  dil="tr";
+  const olc=D.yenidenOlc;
+  t.mock.method(D,"yenidenOlc",p=>olc(p,env));
+  t.mock.method(MD,"probe",()=>video);
+  const state={arxiv:{[id]:now-600000},sesRey:{[id]:true}};
+  const sec=()=>S.arxiv({state,kino:[],dir,kat,now,f:async()=>cavab(tg()),dinle:{[id]:now+60000}});
+  const x=await sec();
+  assert.equal(x._sesRey,true);
+  assert.equal(x.dil,undefined);
+  assert.equal(await sec(),null);
 });
