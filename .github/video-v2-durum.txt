@@ -1,5 +1,12 @@
-v2 fetch: tg 72/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 3, x 29 (isti 15), 4 dəq 0, rss 121, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 49 namizəd (sahib 20, x 29, tg 0, ig 0, rss 121)
+v2 skip: 2134441896806125878 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 20dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 473 ms — gələn 49, blok 15, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 87
+v2 fetch: IG sıra ok/234/8/8/0,ok/204/8/8/0,ok/174/8/8/0,ok/144/8/5/3,ok/24/8/6/1,ok/114/8/4/3,ok/54/8/1/0,ok/655/8/7/1,ok/595/8/4/0,ok/565/8/4/4,ok/535/8/3/0,ok/505/8/7/7,ok/475/8/2/2,ok/415/8/3/3,ok/385/8/6/1,ok/354/8/8/8,ok/324/8/6/4,ok/294/8/8/7 X sıra 500/0,404/1,404/9,404/5,404/0,404/0,404/1,500/0,404/0,500/6,404/2,500/0,500/10,500/2,500/0
+v2 fetch: tg 72/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 3, x 29 (isti 15), 4 dəq 0, rss 119, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 49 namizəd (sahib 20, x 29, tg 0, ig 0, rss 119)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -30,11 +37,4 @@ v2 skip: 2134456566023856526 — mövzu seçimi bağlıdır
 v2 skip: 2134451194202403236 — mövzu seçimi bağlıdır
 v2 skip: 2134441896806125878 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 0 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 1 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 17dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 376 ms — gələn 49, blok 15, köhnə 0, təkrar 14, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: yerli sayt 17/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 2, lent_404 2, kanal_500 1, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 12596 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k500,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 19, emalda 0
+v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 20dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
