@@ -86,3 +86,44 @@ test("kino: xidmət xətası təkrar yoxlanır, səssiz klip ayrıca tanınır",
     assert.equal(r.qati,true);
   }
 });
+
+test("Arxiv dialoqunda az/tr qeyri-müəyyəndirsə yalnız səs ayrıca yoxlanır, mətn yaradılmır",async t=>{
+  const A=require("../.github/scripts/v2/altyazi.cjs");
+  const ses={mime_type:"audio/mpeg",data:"abc"};
+  t.mock.method(A,"sesHissesi",(file,rows)=>{
+    assert.equal(file,"arxiv.mp4");
+    assert.deepEqual(rows,[{b:0,s:35}]);
+    return ses;
+  });
+  let say=0;
+  const yoxla=async (data, cavab)=>D.arxiv("arxiv.mp4",{
+    env:{},audio:true,duration:35,
+    yaz:(_file,{env})=>{
+      assert.equal(env.YAZI_YALNIZ_DIL,"1");
+      assert.equal(env.YAZI_IKINCI,"0");
+      return data;
+    },
+    gemini:async parts=>{
+      say++;
+      assert.equal(parts.length,2);
+      assert.deepEqual(parts[0],{inline_data:ses});
+      assert.ok(!parts[1].text.includes("arxiv.mp4"));
+      return JSON.stringify(cavab);
+    }
+  });
+  const y={audio:true,soz:0,nitq_s:27.4,yalniz_dil:true,dil:"az",dil_p:.183};
+  for(const dil of ["az","tr"]){
+    const r=await yoxla({...y,dil},{dil:"az"});
+    assert.equal(r.ok,true);
+    assert.equal(r.danisiq.sesTesdiqi,true);
+    assert.equal(r.danisiq.dil,"az");
+    assert.equal(r.danisiq.soz,0);
+  }
+  for(const dil of ["tr","digər","bilinmir"]) assert.equal((await yoxla(y,{dil})).kod,"dil");
+  for(const x of [null,{dil:"az",metn:"yox"},{dil:"AZ"}]) assert.equal((await yoxla(y,x)).kod,"xidmet");
+  assert.equal(say,8);
+  for(const x of [{dil:"ru"},{dil:"tr",dil_p:.94},{nitq_s:7.9},{nitq_s:0},{audio:false}])
+    assert.equal((await yoxla({...y,...x},{dil:"az"})).ok,false);
+  assert.equal((await yoxla({...y,dil_p:.98})).ok,true);
+  assert.equal(say,8);
+});
