@@ -1,8 +1,11 @@
+v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17216 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 92
-v2 fetch: IG sıra ok/762/8/5/0,ok/282/8/6/0,ok/402/8/8/0,ok/252/8/3/2,ok/162/8/4/0,ok/102/8/4/2,ok/462/8/2/1,ok/612/8/7/1,ok/312/8/6/0,ok/132/8/4/3,ok/342/8/2/1,ok/72/8/6/6,ok/672/8/1/1,ok/642/8/5/4,ok/432/8/4/1,ok/522/8/8/8,ok/42/8/6/6,ok/222/8/8/7 X sıra 404/4,404/2,404/4,500/0,500/4,500/1,500/2,404/9,404/4,404/1,500/8,500/0,500/13,404/2,500/6
-v2 fetch: tg 72/72 kanal, video 45, ig 0/18 hesab, video 7, keş 18, ig ünvansız 17, x 51 (isti 15), 4 dəq 0, rss 506, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 4, uyğun 0
-v2 fetch: 92 namizəd (sahib 21, x 51, tg 45, ig 7, rss 506)
+v2 fetch: IG sıra ok/78/8/5/0,ok/408/8/6/0,ok/528/8/8/0,ok/378/8/3/2,ok/288/8/4/0,ok/228/8/4/2,ok/588/8/2/1,ok/738/8/7/1,ok/438/8/6/0,ok/258/8/4/3,ok/48/8/2/1,ok/198/8/6/6,ok/17/8/1/1,ok/768/8/5/4,ok/558/8/4/1,ok/648/8/8/8,ok/108/8/6/6,ok/348/8/8/7 X sıra 404/4,404/2,404/4,500/0,500/4,500/1,500/2,404/9,404/4,404/1,500/8,500/0,500/13,404/2,500/6
+v2 fetch: tg 72/72 kanal, video 43, ig 1/18 hesab, video 7, keş 17, ig ünvansız 17, x 49 (isti 15), 4 dəq 0, rss 509, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 4, uyğun 0
+v2 fetch: 89 namizəd (sahib 21, x 49, tg 43, ig 7, rss 509)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +36,5 @@ v2 skip: 2134634225873617073 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2134628080861978869 — mövzu seçimi bağlıdır
 v2 skip: 2134627376008941662 — mövzu seçimi bağlıdır
 v2 skip: 2134625463394029617 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hava hücumları nəticəsində Qəzzanın Nuseirat bölgəsində dağıntılar baş verib.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1333 ms — gələn 92, blok 11, köhnə 1, təkrar 18, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 34, emalda 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 1 təsdiq 20 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 7 digər 1 təsdiq 18 şəxsi 5
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2134642402145046724 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134634225873617073 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
