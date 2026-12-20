@@ -1,7 +1,8 @@
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
 v2 fetch: sahib növbəsi 87
-v2 fetch: IG sıra ok/2387/8/8/0,ok/2327/8/8/0,ok/2297/8/8/0,ok/2267/8/5/3,ok/2147/8/6/1,ok/2237/8/4/3,ok/2207/8/1/0,ok/2117/8/7/1,ok/2057/8/4/0,ok/2027/8/4/4,ok/1967/8/3/0,ok/1937/8/7/7,ok/2567/8/2/2,ok/2087/8/3/3,ok/2507/8/6/1,ok/2477/8/8/8,ok/2447/8/6/4,ok/2417/8/8/7 X sıra 500/0,500/1,500/10,500/6,500/0,500/0,500/0,500/0,500/0,500/6,500/0,500/0,500/10,500/2,500/0
-v2 fetch: tg 72/72 kanal, video 2, ig 0/18 hesab, video 0, keş 18 (limit), ig ünvansız 3, x 27 (isti 15), 4 dəq 0, rss 140, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 48 namizəd (sahib 20, x 27, tg 2, ig 0, rss 140)
+v2 fetch: IG sıra ok/2413/8/8/0,ok/2353/8/8/0,ok/2323/8/8/0,ok/2293/8/5/3,ok/2173/8/6/1,ok/2263/8/4/3,ok/2233/8/1/0,ok/2143/8/7/1,ok/2083/8/4/0,ok/2053/8/4/4,ok/1993/8/3/0,ok/1963/8/7/7,ok/2593/8/2/2,ok/2113/8/3/3,ok/2533/8/6/1,ok/2503/8/8/8,ok/2473/8/6/4,ok/2443/8/8/7 X sıra 500/0,500/1,500/10,500/6,500/0,500/0,500/0,500/0,500/0,500/6,500/0,500/0,500/10,500/2,500/0
+v2 fetch: tg 70/72 kanal, video 2, ig 0/18 hesab, video 0, keş 18 (limit), ig ünvansız 3, x 27 (isti 15), 4 dəq 0, rss 139, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 48 namizəd (sahib 20, x 27, tg 2, ig 0, rss 139)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +37,4 @@ v2 skip: 2134465532586041495 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134465065005031893 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134460860252725339 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 5 digər 0 təsdiq 11 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 xəbər açıq gün AZ 5 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 6 digər 0 təsdiq 6 şəxsi 1, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
-v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 87dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
+v2 az: 1 namizəd (təhlükəsizlik 1): 2134481937280758188 88dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
