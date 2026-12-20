@@ -1,3 +1,12 @@
+v2 fetch: sahib növbəsi 87
+v2 fetch: IG sıra ok/237/8/7/0,ok/177/8/4/0,ok/388/8/8/0,ok/147/8/6/5,ok/478/8/5/0,ok/568/8/6/4,ok/87/8/1/0,ok/207/8/7/1,ok/718/8/4/0,ok/357/8/4/3,ok/688/8/5/1,ok/658/8/5/5,ok/598/8/1/1,ok/538/8/4/3,ok/418/8/4/1,ok/327/8/8/8,ok/297/8/5/5,ok/27/8/8/7 X sıra 500/2,404/3,500/1,500/0,500/6,404/1,404/4,404/4,500/3,404/0,500/12,500/0,500/16,500/0,404/2
+v2 fetch: tg 72/72 kanal, video 50, ig 1/18 hesab, video 13, keş 17, ig ünvansız 14, x 60 (isti 15), 4 dəq 1, rss 443, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 1, uyğun 0
+v2 fetch: 110 namizəd (sahib 20, x 60, tg 50, ig 13, rss 443)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
@@ -11,13 +20,12 @@ v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-futbolpressaz/58726 — mövzu seçimi bağlıdır
 v2 skip: tg-bakupost/28686 — eyni video
-v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 196 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-lent_az/84879 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134612050395516998 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2134608500353298885 — mövzu seçimi bağlıdır
 v2 skip: 2134604728990396456 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 756 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-demokrataz/22483 — köhnə xəbər: ilk dərc 757 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134598588931903722 — mövzu seçimi bağlıdır
 v2 skip: 2134593421033472091 — mövzu seçimi bağlıdır
 v2 skip: 2134592243365290197 — mövzu seçimi bağlıdır
@@ -28,13 +36,5 @@ v2 skip: 2134578302341824989 — mövzu seçimi bağlıdır
 v2 skip: 2134577043673162052 — mövzu seçimi bağlıdır
 v2 skip: 2134574527850094937 — eyni video
 v2 skip: tg-vesti_az/102260 — eyni video
-v2 skip: 2134573824448549080 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 16:10:07 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 16:09:37 gün AZ 12 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
-v2 az: 5 namizəd (başqa 2, təhlükəsizlik 3): tg-futbolpressaz/58726 19dəq mövzu seçimi bağlıdır | 2134612050395516998 27dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 128dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 140dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2134573824448549080 179dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 961 ms — gələn 112, blok 13, köhnə 3, təkrar 20, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis nitq alinmadi cəhd 14
-v2 post: instagram — https://www.instagram.com/reel/DhK2An4wrJq/
-v2 post: tg-bakupost/28686 — Rəqsanənin geyimi gündəm oldu — facebook, instagram, youtube
-v2 merhele: tg-bakupost/28686 — aşkar 10 s (ilk oxunuş 8 s, növbə 1 s), endirmə 2 s, tərcümə 57 s, montaj 43 s, yükləmə 68 s, cəmi 183 s
-v2 gecikme: tg-bakupost/28686 — Rəqsanənin geyimi gündəm oldu — aşkar 10 s (ilk oxunuş 8 s, növbə 1 s), endirmə 2 s, tərcümə 57 s, montaj 43 s, yükləmə 68 s, cəmi 183 s, təzə facebook=https://www.facebook.com/reel/1850673202832698 instagram=https://www.instagram.com/reel/DhK2An4wrJq/ youtube=https://youtu.be/Jk4fYneKGMs
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 16:10:07 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 16:10:44 gün AZ 13 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 4/5 gün AZ 16 digər 1 təsdiq 17 şəxsi 1, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 15 şəxsi 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2134612050395516998 28dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134586473798066187 130dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2134583413222916098 142dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
