@@ -1,9 +1,3 @@
-v2 fetch: tg 71/72 kanal, video 77, ig 1/18 hesab, video 15, keş 17, ig ünvansız 20, x 40 (isti 15), 4 dəq 0, rss 965, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 3, uyğun 0
-v2 fetch: 97 namizəd (sahib 24, x 40, tg 77, ig 15, rss 965)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
@@ -29,12 +23,18 @@ v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181708 — mövzu seçimi bağlıdır
 v2 skip: 2134973910202585272 — eyni video
-v2 skip: tg-unikal_az/102611 — eyni hadisə 260 dəq əvvəl
+v2 skip: tg-unikal_az/102611 — eyni hadisə 262 dəq əvvəl
 v2 skip: 2134968946549993673 — mövzu seçimi bağlıdır
 v2 skip: 2134967115312775444 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58751 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 17:52:29 gün AZ 14 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 17:52:46 gün AZ 12 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 16 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 17:52:29 gün AZ 14 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 17:52:46 gün AZ 12 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 1/5 gün AZ 16 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-flash1news/116167 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 767 ms — gələn 97, blok 11, köhnə 0, təkrar 22, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, yerli sayğac dolub
+v2 secim: 471 ms — gələn 97, blok 11, köhnə 0, təkrar 22, sahib 0, təcili 1, az 0, dünya 47, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17174 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 19/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 8/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17492 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: tg-flash1news/116167 — Jean-Claude Van Damme Dзюдо turniri üçün Düşənbəyə gəldi, amma ağlı sanki Bakıda idi — mesaj 3555
