@@ -1,4 +1,9 @@
-v2 fetch: 96 namizəd (sahib 24, x 40, tg 74, ig 17, rss 951)
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: IG sıra kes/31/8/2/0,kes/301/8/3/0,kes/151/8/8/0,kes/693/8/1/1,kes/392/8/4/0,kes/121/8/2/2,kes/512/8/4/0,ok/1/8/6/0,kes/362/8/5/5,kes/482/8/5/5,kes/181/8/1/0,kes/542/8/5/5,kes/662/8/0/0,kes/241/8/1/1,kes/61/8/4/0,kes/723/8/8/8,kes/783/8/3/3,kes/332/8/8/7, sorğu 1, saat 67/100
+v2 fetch: sahib növbəsi 96
+v2 fetch: IG sıra ok/36/8/2/0,ok/307/8/3/0,ok/156/8/8/0,ok/699/8/3/1,ok/397/8/4/0,ok/126/8/2/2,ok/517/8/5/0,ok/6/8/7/0,ok/367/8/5/5,ok/487/8/6/5,ok/186/8/1/0,ok/548/8/5/5,ok/668/8/0/0,ok/246/8/1/1,ok/66/8/7/0,ok/729/8/8/8,ok/789/8/4/3,ok/337/8/8/7 X sıra 500/2,500/2,500/2,500/0,500/4,500/0,500/3,500/6,404/4,500/2,500/4,500/1,500/10,500/0,500/4
+v2 fetch: tg 72/72 kanal, video 69, ig 1/18 hesab, video 16, keş 17, ig ünvansız 22, x 40 (isti 15), 4 dəq 0, rss 951, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 1, uyğun 0
+v2 fetch: 94 namizəd (sahib 24, x 40, tg 69, ig 16, rss 951)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -28,13 +33,8 @@ v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181708 — mövzu seçimi bağlıdır
 v2 skip: 2134973910202585272 — eyni video
-v2 skip: tg-unikal_az/102611 — eyni hadisə 277 dəq əvvəl
+v2 skip: tg-unikal_az/102611 — eyni hadisə 278 dəq əvvəl
 v2 skip: 2134968946549993673 — mövzu seçimi bağlıdır
 v2 skip: 2134967115312775444 — mövzu seçimi bağlıdır
-v2 skip: tg-futbolpressaz/58751 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 14 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 1/5 gün AZ 16 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1486 ms — gələn 96, blok 11, köhnə 0, təkrar 22, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis nitq alinmadi cəhd 2
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, yerli sayğac dolub
