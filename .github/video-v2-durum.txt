@@ -1,3 +1,14 @@
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: sahib növbəsi 98
+v2 fetch: IG sıra ok/1926/8/3/0,ok/1746/8/5/0,ok/1654/8/8/0,ok/1896/8/2/1,ok/239/8/4/1,ok/1593/8/3/3,ok/1623/8/5/0,ok/269/8/7/0,ok/59/8/3/3,ok/1715/8/6/6,ok/1563/8/2/0,ok/1472/8/5/5,ok/209/8/0/0,ok/179/8/1/1,ok/1806/8/6/0,ok/119/8/8/8,ok/29/8/4/4,ok/1776/8/8/7 X sıra 500/1,200/3,500/3,500/0,200/4,500/1,200/3,200/5,200/4,500/5,200/3,200/1,200/11,500/0,500/5
+v2 fetch: tg 72/72 kanal, video 46, ig 1/18 hesab, video 12, keş 17, ig ünvansız 17, x 48 (isti 15), 4 dəq 3, rss 773, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 98 namizəd (sahib 26, x 48, tg 46, ig 12, rss 773)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -25,16 +36,5 @@ v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Z�
 v2 skip: 2135004869501288836 — mövzu seçimi bağlıdır
 v2 skip: 2135004865885863958 — mövzu seçimi bağlıdır
 v2 skip: 2135004801578815599 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 2 təsdiq 12 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 18 digər 2 təsdiq 12 şəxsi 6, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (keçdi 1): tg-bakuplus/72768 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1442 ms — gələn 98, blok 13, köhnə 0, təkrar 20, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: xeber son-kadr xidmet cəhd 1
-v2 fetch: IG sıra kes/1899/8/3/0,kes/1718/8/5/0,kes/1627/8/8/0,kes/1869/8/1/1,kes/211/8/4/1,kes/1566/8/3/3,kes/1596/8/4/0,kes/241/8/6/0,kes/31/8/3/3,kes/1688/8/6/6,kes/1536/8/2/0,kes/1444/8/5/5,kes/181/8/0/0,kes/151/8/1/1,kes/1779/8/3/0,kes/91/8/8/8,ok/1/8/4/4,kes/1748/8/8/7, sorğu 1, saat 68/100
-v2 fetch: TG axtarışı 29999 ms, cavab 72/72, müddət 11004 ms, yeni video yoxdur
-v2 fetch: əlavə lent 61/65, fasilə 5, müddət 11365 ms, Ağdaş RİH xeta, Qarabağ Media xeta, İki Sahil vaxt, Femida.az vaxt
-v2 fetch: yerli sayt 18/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 11365 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 1, son saatda 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 2 təsdiq 12 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 18 digər 2 təsdiq 12 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 3
+v2 az: 0 namizəd
