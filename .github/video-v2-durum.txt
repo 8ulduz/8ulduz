@@ -1,3 +1,11 @@
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
@@ -9,19 +17,19 @@ v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-idmanbiz/67667 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2729 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2732 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18188128159437448 — təhlükəsizlik rəddi yapışıqdır (qan: Ailə münaqişəsi zəminində baş verən hadisə)
 v2 skip: 2135087920553873524 — mövzu seçimi bağlıdır
-v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 252 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 252 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 254 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 254 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135080360950329512 — mövzu seçimi bağlıdır
 v2 skip: 2135076976432214029 — mövzu seçimi bağlıdır
 v2 skip: tg-bakivaxti_media/62413 — eyni video
-v2 skip: 2135071658134376531 — köhnə xəbər: ilk dərc 252 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-anewzazerbaijani/4586 — köhnə xəbər: ilk dərc 252 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51049 — köhnə xəbər: ilk dərc 252 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135071658134376531 — köhnə xəbər: ilk dərc 254 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-anewzazerbaijani/4586 — köhnə xəbər: ilk dərc 254 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51049 — köhnə xəbər: ilk dərc 254 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135071291098984647 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyətdə olması)
-v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2729 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2732 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135068568177746243 — mövzu seçimi bağlıdır
 v2 skip: 2135065264131551479 — mövzu seçimi bağlıdır
 v2 skip: 2135061391602020863 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -30,11 +38,3 @@ v2 skip: 2135057710156566697 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20041 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 25 digər 2 təsdiq 14 şəxsi 10, tiktok son 60 dəq 0/5 AZ 6/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1553 ms — gələn 119, blok 13, köhnə 7, təkrar 22, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 18083 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 17/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 2/0/0, news24.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 18083 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,xeta,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
