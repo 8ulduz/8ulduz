@@ -1,7 +1,4 @@
-v2 fetch: sahib növbəsi 96
-v2 fetch: IG sıra ok/695/8/2/0,ok/124/8/3/0,ok/935/8/8/0,ok/515/8/3/1,ok/214/8/4/0,ok/395/8/2/2,ok/334/8/5/0,ok/33/8/7/0,ok/184/8/5/5,ok/304/8/6/5,ok/3/8/1/0,ok/365/8/5/5,ok/485/8/0/0,ok/63/8/1/1,ok/244/8/6/0,ok/545/8/8/8,ok/605/8/4/3,ok/154/8/8/7 X sıra 404/2,500/2,500/2,500/0,500/4,500/0,500/3,500/6,500/4,500/2,500/4,500/1,500/10,500/0,500/4
-v2 fetch: tg 72/72 kanal, video 74, ig 1/18 hesab, video 17, keş 17, ig ünvansız 21, x 40 (isti 15), 4 dəq 0, rss 946, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 1, uyğun 0
-v2 fetch: 96 namizəd (sahib 24, x 40, tg 74, ig 17, rss 946)
+v2 fetch: 96 namizəd (sahib 24, x 40, tg 74, ig 17, rss 951)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -31,10 +28,13 @@ v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181708 — mövzu seçimi bağlıdır
 v2 skip: 2134973910202585272 — eyni video
-v2 skip: tg-unikal_az/102611 — eyni hadisə 275 dəq əvvəl
+v2 skip: tg-unikal_az/102611 — eyni hadisə 277 dəq əvvəl
 v2 skip: 2134968946549993673 — mövzu seçimi bağlıdır
 v2 skip: 2134967115312775444 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58751 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 14 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 1/5 gün AZ 16 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1486 ms — gələn 96, blok 11, köhnə 0, təkrar 22, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis nitq alinmadi cəhd 2
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, yerli sayğac dolub
