@@ -1,9 +1,14 @@
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 10445 ms, yeni video yoxdur
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda qutu qəbzi 5, dərc edilib 24, emalda 0
+v2 fetch: əlavə lent 40/65, fasilə 5, müddət 16710 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 18/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 7/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29999 ms, müddət 16710 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/480/8/4/0,ok/330/8/5/0,ok/360/8/8/0,ok/752/8/5/5,ok/90/8/4/0,ok/29/8/4/3,ok/450/8/2/1,ok/120/8/6/0,ok/150/8/4/3,ok/722/8/4/2,ok/390/8/2/1,ok/270/8/5/5,ok/812/8/0/0,ok/692/8/3/2,ok/511/8/4/1,ok/210/8/8/8,ok/902/8/5/4,ok/572/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,404/0,500/6,500/0,500/2
-v2 fetch: tg 72/72 kanal, video 75, ig 1/18 hesab, video 17, keş 17, ig ünvansız 12, x 16 (isti 15), 4 dəq 0, rss 891, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 79 namizəd (sahib 23, x 16, tg 75, ig 17, rss 891)
+v2 fetch: IG sıra ok/494/8/4/0,ok/344/8/5/0,ok/374/8/8/0,ok/766/8/5/5,ok/104/8/4/0,ok/43/8/4/3,ok/464/8/2/1,ok/134/8/6/0,ok/164/8/4/3,ok/736/8/4/2,ok/404/8/2/1,ok/284/8/5/5,ok/826/8/0/0,ok/706/8/3/2,ok/525/8/4/1,ok/224/8/8/8,ok/13/8/5/4,ok/586/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,404/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 75, ig 1/18 hesab, video 17, keş 17, ig ünvansız 12, x 16 (isti 15), 4 dəq 0, rss 892, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 79 namizəd (sahib 23, x 16, tg 75, ig 17, rss 892)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -33,8 +38,3 @@ v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Ak
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 6 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 484 ms — gələn 79, blok 8, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/481/8/4/0,kes/331/8/4/0,kes/361/8/8/0,kes/753/8/5/5,kes/91/8/4/0,kes/30/8/3/3,kes/451/8/2/1,kes/121/8/5/0,kes/151/8/3/3,kes/723/8/2/2,kes/391/8/1/1,kes/271/8/5/5,kes/813/8/0/0,kes/693/8/2/2,kes/512/8/2/1,kes/211/8/8/8,ok/0/8/4/4,kes/573/8/8/8, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 10445 ms, yeni video yoxdur
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda qutu qəbzi 5, dərc edilib 24, emalda 0
