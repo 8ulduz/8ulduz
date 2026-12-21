@@ -24,14 +24,36 @@ function hash(file) {
   h.update(fs.readFileSync(file));
   return h.digest("hex");
 }
-async function endir(url, dest, f = globalThis.fetch, x) {
+async function endir(url, dest, f = globalThis.fetch, x, xeber = false) {
   if (!urlOlur(url,x)) return { ok: false, sebeb: "video ünvanı tanınmır" };
   const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(40000), redirect: ["rss","fb"].includes(x?.nov) ? "error" : "follow" }).catch(e => ({ err: e }));
   if (r?.err || !r?.ok) return { ok: false, sebeb: `fayl alınmadı (${r?.status || r?.err?.name || "şəbəkə"})` };
   const boyuk = {ok:false,sebeb:"fayl böyükdür"};
-  if (Number(r.headers?.get?.("content-length")) > MAX_BAYT) {
+  // Orijinal yüksək bitreytli ola bilər. Yalnız vaxtı məhdud xəbər
+  // işçisində, axınla diskə yazanda giriş büdcəsini genişləndir.
+  const axin = xeber && !x?.sahib && r.body?.[Symbol.asyncIterator];
+  const limit = axin ? 96_000_000 : MAX_BAYT;
+  if (Number(r.headers?.get?.("content-length")) > limit) {
     await r.body?.cancel?.();
     return boyuk;
+  }
+  if (axin) {
+    const tmp = dest + "." + crypto.randomUUID() + ".part";
+    let bayt = 0;
+    try {
+      const fd = fs.openSync(tmp,"wx",0o600);
+      try {
+        for await (const hisse of r.body) {
+          bayt += hisse.length;
+          if (bayt > limit) return boyuk;
+          fs.writeFileSync(fd,hisse);
+        }
+      } finally { fs.closeSync(fd); }
+      if (!bayt) return {ok:false,sebeb:"fayl boşdur"};
+      fs.renameSync(tmp,dest);
+      return {ok:true,bayt};
+    } catch { return {ok:false,sebeb:"fayl alınmadı (axın)"}; }
+    finally { fs.rmSync(tmp,{force:true}); }
   }
   const hisseler = [];
   let bayt = 0;
@@ -429,7 +451,7 @@ function yig(o,alt,run) {
   const axin = o.birbasa && o.ortuk?.length;
   const fps = o.birbasa && o.fps===25 ? 25 : 30;
   const uzun = o.sahib && o.duration >= 60;
-  if (uzun) args[args.indexOf("-preset")+1] = "superfast";
+  if (uzun || (o.teze && (axin || o.duration>=45))) args[args.indexOf("-preset")+1] = "superfast";
   args[args.indexOf("-r")+1] = String(fps);
   const giris = axin ? "[2:v]format=yuv420p," : "[0:v]fps="+fps+":eof_action=pass,";
   const graph = chain.replace(/^\[0:v\]/, giris) +
@@ -449,7 +471,7 @@ function yig(o,alt,run) {
     args.splice(args.indexOf(alt.logo)+1,0,"-f","rawvideo","-pix_fmt","bgr24",
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
-      input:JSON.stringify({ortuk:o.ortuk,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height}),
+      input:JSON.stringify({ortuk:o.ortuk,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze}),
       encoding:"utf8",timeout:uzun ? 210000 : 185000,killSignal:"SIGKILL"
     });
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};

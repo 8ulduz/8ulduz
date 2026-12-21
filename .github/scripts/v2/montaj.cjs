@@ -133,6 +133,12 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     const basla = item => {
       const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) : 300000;
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
+      // Arxa plandakı önbaxış xəbər və sahibin montajı ilə yarışmasın.
+      if (k==="baxis" && process.platform==="linux" && Number.isInteger(child.pid) && child.pid>1) {
+        try { require("node:os").setPriority(child.pid,5); }
+        catch { log("v2 montaj: önbaxış prioriteti dəyişmədi"); }
+      }
+      const start = performance.now();
       const bitir = msg => {
         if (job.msg) return;
         job.msg = msg;
@@ -140,7 +146,11 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
         if (msg?.hazir || xeber || x.sahib) oyat?.();
       };
       child.on("message", msg => {
-        if (addimlar.has(msg?.addim)) { iz.addim = msg.addim; return; }
+        if (addimlar.has(msg?.addim)) {
+          iz.addim = msg.addim;
+          if (xeber) log("v2 mərhələ: "+k+" "+iz.addim+" +"+Math.round(performance.now()-start)+" ms");
+          return;
+        }
         bitir(msg);
       });
       child.once("error", () => bitir({ sebeb:"montaj işə düşmədi" }));
@@ -268,6 +278,7 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
   };
   const MD = require("./media.cjs");
   return {bitdi, sor, sorgular, opts:{
+    endir:(url,dest,fetch,item) => MD.endir(url,dest,fetch,item,xeber),
     probe:file => MD.probe(file,icra),
     goruntuIzi:file => require("./goruntu-izi.cjs").iz(file,{run:icra}),
     kadrlar:(file,dir,_,montaj) => MD.kadrlar(file,dir,icra,montaj),
