@@ -1,5 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -25,16 +23,18 @@ v2 skip: 2135099738022084874 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2135097608804958349 — təhlükəsizlik rəddi yapışıqdır (ai: Donald Tramp çıxış edərkən uşaqların səsinə reaksiya verib.)
 v2 skip: tg-idmanbiz/67667 — mövzu seçimi bağlıdır
 v2 skip: 2135092942679199756 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2796 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2797 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135091685935956127 — mövzu seçimi bağlıdır
-v2 skip: tg-bakupost/28715 — köhnə xəbər: ilk dərc 292 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28715 — köhnə xəbər: ilk dərc 294 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135087920553873524 — mövzu seçimi bağlıdır
 v2 skip: 2135087913964580887 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 318 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 318 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 320 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 320 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135080360950329512 — mövzu seçimi bağlıdır
 v2 skip: 2135076976432214029 — mövzu seçimi bağlıdır
 v2 skip: tg-bakivaxti_media/62413 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 01:02:08 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 01:02:26 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 0
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1443 ms — gələn 120, blok 11, köhnə 4, təkrar 22, sahib 0, təcili 0, az 0, dünya 71, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
