@@ -1,7 +1,6 @@
-v2 fetch: sahib növbəsi 96
-v2 fetch: IG sıra ok/79/8/2/0,ok/18/8/4/0,ok/710/8/8/0,ok/169/8/1/0,ok/349/8/4/0,ok/620/8/2/1,ok/48/8/5/0,ok/590/8/7/0,ok/530/8/5/5,ok/500/8/6/6,ok/470/8/2/0,ok/439/8/5/5,ok/319/8/0/0,ok/259/8/1/1,ok/289/8/7/0,ok/229/8/8/8,ok/139/8/4/3,ok/109/8/8/7 X sıra 404/1,500/1,500/2,500/0,500/5,500/1,500/4,500/4,500/5,404/4,500/3,500/0,500/9,500/0,500/5
-v2 fetch: tg 72/72 kanal, video 45, ig 1/18 hesab, video 10, keş 17, ig ünvansız 20, x 51 (isti 15), 4 dəq 1, rss 879, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 98 namizəd (sahib 26, x 51, tg 45, ig 10, rss 879)
+v2 fetch: IG sıra ok/156/8/2/0,ok/95/8/4/0,ok/4/8/8/0,ok/246/8/1/0,ok/426/8/4/0,ok/697/8/2/1,ok/125/8/5/0,ok/667/8/7/0,ok/34/8/5/5,ok/577/8/6/6,ok/547/8/2/0,ok/516/8/5/5,ok/396/8/0/0,ok/336/8/1/1,ok/366/8/7/0,ok/306/8/8/8,ok/216/8/4/3,ok/186/8/8/7 X sıra 404/1,404/1,404/2,500/0,500/5,500/1,500/4,500/4,500/5,404/4,500/3,500/0,500/9,404/0,500/5
+v2 fetch: tg 72/72 kanal, video 44, ig 1/18 hesab, video 10, keş 17, ig ünvansız 20, x 51 (isti 15), 4 dəq 1, rss 882, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 97 namizəd (sahib 26, x 51, tg 44, ig 10, rss 882)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -34,7 +33,8 @@ v2 skip: 2134983741453836502 — mövzu seçimi bağlıdır
 v2 skip: 2134982216056991805 — mövzu seçimi bağlıdır
 v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/181708 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 14 digər 2 təsdiq 12 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 12 digər 2 təsdiq 12 şəxsi 4, youtube son 60 dəq 3/5 gün AZ 16 digər 2 təsdiq 12 şəxsi 4, tiktok son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-lent_az/84936 92dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 1: 2134874572600095165
+v2 az: 1 namizəd (başqa 1): tg-lent_az/84936 94dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 1: 2134961828430053628
+v2 secim: 1855 ms — gələn 97, blok 11, köhnə 1, təkrar 20, sahib 1, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 14, emalda 0, saatın son yeri sahib üçündür
