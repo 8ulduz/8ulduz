@@ -1,9 +1,13 @@
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: IG sıra kes/511/8/4/0,kes/361/8/4/0,kes/181/8/8/1,kes/31/8/0/0,kes/271/8/3/0,kes/91/8/2/2,kes/661/8/2/1,kes/211/8/5/0,kes/121/8/2/1,kes/331/8/2/2,kes/301/8/1/1,kes/902/8/5/5,kes/722/8/0/0,kes/692/8/3/3,kes/151/8/2/1,ok/1/8/8/8,kes/842/8/4/4,kes/541/8/8/7, sorğu 1, saat 100/100
+v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 635 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 1 namizəd (başqa 1): tg-globalinfo_az/52359 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1504 ms — gələn 77, blok 6, köhnə 3, təkrar 19, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (tam, əl ilə açılana qədər): instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/514/8/4/0,ok/364/8/5/0,ok/184/8/8/1,ok/34/8/3/0,ok/274/8/3/0,ok/94/8/2/2,ok/664/8/2/1,ok/214/8/6/0,ok/124/8/4/1,ok/334/8/4/2,ok/304/8/2/1,ok/905/8/5/5,ok/725/8/0/0,ok/695/8/3/3,ok/154/8/4/1,ok/4/8/8/8,ok/845/8/4/4,ok/544/8/8/7 X sıra 404/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 72/72 kanal, video 64, ig 1/18 hesab, video 5, keş 17, ig ünvansız 8, x 18 (isti 15), 4 dəq 2, rss 714, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 78 namizəd (sahib 23, x 18, tg 64, ig 5, rss 714)
+v2 fetch: IG sıra ok/568/8/4/0,ok/418/8/5/0,ok/237/8/8/1,ok/87/8/3/0,ok/328/8/3/0,ok/147/8/2/2,ok/718/8/2/1,ok/267/8/6/0,ok/177/8/4/1,ok/388/8/4/2,ok/358/8/2/1,ok/27/8/5/5,ok/778/8/0/0,ok/748/8/3/3,ok/207/8/4/1,ok/57/8/8/8,ok/899/8/4/4,ok/598/8/8/7 X sıra 404/3,500/1,500/1,500/0,500/1,500/0,404/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 64, ig 1/18 hesab, video 5, keş 17, ig ünvansız 8, x 18 (isti 15), 4 dəq 1, rss 713, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 77 namizəd (sahib 23, x 18, tg 64, ig 5, rss 713)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,14 +31,10 @@ v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52359 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
-v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 635 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 636 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/19999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 635 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 636 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 2 namizəd (başqa 1, keçdi 1): tg-globalinfo_az/52359 116dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-shimalnews/27136 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1033 ms — gələn 78, blok 6, köhnə 3, təkrar 19, sahib 0, təcili 1, az 0, dünya 38, geniş 0, 4dəq-az 1, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (tam, əl ilə açılana qədər): instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 25, emalda 0
+v2 az: 1 namizəd (başqa 1): tg-globalinfo_az/52359 117dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
