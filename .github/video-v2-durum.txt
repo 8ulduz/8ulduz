@@ -1,4 +1,3 @@
-v2 secim: 603 ms — gələn 81, blok 8, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
 v2 mix: Instagram Reels baxışları 673, mövzular 17
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 fetch: IG sıra kes/301/8/4/0,kes/151/8/4/0,kes/181/8/8/0,kes/572/8/5/5,ok/1/8/4/0,kes/121/8/3/3,kes/271/8/2/1,kes/812/8/5/0,kes/452/8/2/2,kes/542/8/2/2,kes/211/8/1/1,kes/91/8/5/5,kes/632/8/0/0,kes/512/8/2/2,kes/331/8/2/1,kes/31/8/8/8,kes/722/8/4/4,kes/392/8/8/8, sorğu 1, saat 100/100
@@ -38,3 +37,4 @@ v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Ak
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 12:28:26 gün AZ 6 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 12:28:47 gün AZ 6 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 1 namizəd (başqa 1): ig-17980715628175211 62dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
