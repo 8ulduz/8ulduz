@@ -1,3 +1,9 @@
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
@@ -10,7 +16,7 @@ v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-qaynarinfo/19999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 621 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 623 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134863734363549886 — mövzu seçimi bağlıdır
 v2 skip: 2134861002835710116 — mövzu seçimi bağlıdır
 v2 skip: 2134859071824253360 — mövzu seçimi bağlıdır
@@ -30,11 +36,5 @@ v2 skip: 2134830295735996754 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 552 ms — gələn 55, blok 18, köhnə 1, təkrar 19, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11811 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 33/35, artım 0, sıra 1,2,4,10,11,12,13,14,15,16,17,18,19,20,21,23,26,27,28,31,32,33,40,41,44,45,46,48,49,51,54,57,58
-v2 fetch: yerli sayt 18/18, YouTube 21/59 (59), YT API ok #39, Facebook icaze (27), icazə 0, limit 0, xəta 38, təzə sayt/yt/fb 3/0/0, lent_503 35, kanal_404 3, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11948 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra l503,l503,ok,l503,ok,ok,ok,ok,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,ok,ok,l503,l503,l503,k404,ok,l503,l503,l503,ok,ok,ok,l503,ok,ok,l503,l503,ok,ok,l503,l503,l503,l503,l503,l503,k404,l503,ok,ok,l503,ok,k404,l503,l503,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: tg-minval_az/174625 — İspanlar Antarktikada Lenin büstü tapıblar — mesaj 3502
+v2 secim: 1266 ms — gələn 55, blok 18, köhnə 1, təkrar 19, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 26, emalda 0
