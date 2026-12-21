@@ -1,30 +1,24 @@
 {
  "v": 1,
- "yenilendi": 1797741690,
+ "yenilendi": 1797836280,
  "qv": 2,
  "bloklar": [
   {
-   "acar": "tezlik:youtube:5cfJHWBtsGE",
-   "tip": "fasile",
-   "bitir": 1797745290,
-   "sebeb": "youtube: 60 dəqiqədə 6 video (hədd 5)",
+   "acar": "video:instagram:17921217957506522:18119482277171641",
+   "tip": "tam",
+   "bitir": null,
+   "sebeb": "instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)",
    "postlar": [
-    "https://www.youtube.com/shorts/5cfJHWBtsGE",
-    "https://www.youtube.com/shorts/r0APYNTuIts",
-    "https://www.youtube.com/shorts/PBDGpvhxVLc",
-    "https://www.youtube.com/shorts/jYCwEopacwA",
-    "https://www.youtube.com/shorts/1AU3vusz9Kc",
-    "https://www.youtube.com/shorts/Ox7tl4qf4kw"
+    "https://www.instagram.com/reel/DhMv_8vhTbP/",
+    "https://www.instagram.com/reel/DhM4B3vQn9K/"
    ],
-   "t": 1797741690
+   "t": 1797836280
   }
  ],
  "gorulen": {
-  "iz:instagram:18029032271712068:18115346639621866": 1797521274,
-  "tezlik:youtube:m3mjsK_LBAA": 1797522453,
-  "tezlik:facebook:1674687244669838": 1797528920,
   "tezlik:youtube:mNkGLkbsgG4": 1797600639,
   "tezlik:youtube:5cfJHWBtsGE": 1797741690,
-  "tezlik:youtube:jYCwEopacwA": 1797741690
+  "tezlik:youtube:jYCwEopacwA": 1797741690,
+  "video:instagram:17921217957506522:18119482277171641": 1797836280
  }
 }
