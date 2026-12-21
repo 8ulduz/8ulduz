@@ -1,3 +1,7 @@
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
@@ -14,7 +18,7 @@ v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/204090 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-oxuaze/204099 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-aztv_resmi/50526 — təhlükəsizlik rəddi yapışıqdır (qan: Hərbi təlim və ya döyüş səhnəsi zamanı baş verən əlbəyaxa döyüş)
 v2 skip: tg-mediaaznews/218735 — mövzu seçimi bağlıdır
 v2 skip: 2134982216056991805 — mövzu seçimi bağlıdır
@@ -22,7 +26,7 @@ v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181708 — mövzu seçimi bağlıdır
 v2 skip: 2134973910202585272 — eyni video
-v2 skip: tg-unikal_az/102611 — eyni hadisə 206 dəq əvvəl
+v2 skip: tg-unikal_az/102611 — eyni hadisə 208 dəq əvvəl
 v2 skip: 2134968946549993673 — mövzu seçimi bağlıdır
 v2 skip: 2134967115312775444 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58751 — mövzu seçimi bağlıdır
@@ -32,9 +36,5 @@ v2 skip: ig-18070795499538333 — təhlükəsizlik rəddi yapışıqdır (qan: H
 v2 skip: 2134953252613693649 — mövzu seçimi bağlıdır
 v2 skip: 2134952016342364622 — mövzu seçimi bağlıdır
 v2 skip: 2134950503641686503 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 16:54:48 gün AZ 13 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 16:57:37 gün AZ 11 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 15 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 1 namizəd (başqa 1): tg-oxuaze/204090 109dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1283 ms — gələn 105, blok 16, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 5
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 16:54:48 gün AZ 13 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 16:57:37 gün AZ 11 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 15 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
+v2 az: 1 namizəd (başqa 1): tg-oxuaze/204099 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
