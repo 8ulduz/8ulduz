@@ -1,3 +1,5 @@
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
@@ -15,26 +17,24 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-globalinfo_az/52407 — eyni video
 v2 skip: 2135103015929757767 — mövzu seçimi bağlıdır
 v2 skip: 2135097608804958349 — təhlükəsizlik rəddi yapışıqdır (ai: Donald Tramp çıxış edərkən uşaqların səsinə reaksiya verib.)
 v2 skip: tg-idmanbiz/67667 — mövzu seçimi bağlıdır
 v2 skip: 2135092942679199756 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2781 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2783 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135091685935956127 — mövzu seçimi bağlıdır
 v2 skip: 2135087920553873524 — mövzu seçimi bağlıdır
 v2 skip: 2135087913964580887 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 304 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 304 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135080360950329512 — mövzu seçimi bağlıdır
 v2 skip: 2135076976432214029 — mövzu seçimi bağlıdır
 v2 skip: tg-bakivaxti_media/62413 — eyni video
-v2 skip: 2135071658134376531 — köhnə xəbər: ilk dərc 304 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-anewzazerbaijani/4586 — köhnə xəbər: ilk dərc 304 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-ikisahil/51049 — köhnə xəbər: ilk dərc 304 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135071658134376531 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-anewzazerbaijani/4586 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51049 — köhnə xəbər: ilk dərc 306 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135071291098984647 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyətdə olması)
-v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2781 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-oxuaze/204129 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2510 ms — gələn 122, blok 11, köhnə 7, təkrar 22, sahib 0, təcili 1, az 0, dünya 70, geniş 0, 4dəq-az 1, kvota-az 0
-v2 tesdiq: tg-minval_az/174708 — təsdiq müddəti bitdi
+v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2783 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 01:01:46 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 01:01:46 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 0 namizəd
