@@ -29,11 +29,12 @@ const HEDD = {
   // Meta-da dərc vaxtı emaldan asılıdır. Göndərici 4-də saxlayır, nəzarətçi
   // 6-cı videoda xəbərdarlıq edir. Facebook Instagram-ı dayandırmır.
   saatda: { ...RITM, instagram: RITM.instagram + 1, facebook: RITM.facebook + 1 },
-  // Eyni video: 3 kadrın hamısı o biri videonun hansısa kadrından ≤ 8 bit fərqlidir. Ölçü (8 gün, 210 Instagram videosu, 21 945 fərqli cüt):
+  // Eyni video: eyni mövqedəki kadrların hər cütü ≤ 8 bit fərqlidir. Ölçü (8 gün, 210 Instagram videosu, 21 945 fərqli cüt):
   // fərqli videoların ən yaxın cütü 12/12/16 bitdir — 3 kadrın ən uzağı heç vaxt 16-dan az deyil (iki qat ehtiyat). «3-dən 2-si ≤ 10» isə
   // Lənkəran və Bakı qəzalarını (1/9/17) eyni sayırdı. Hava videoları gündən-günə 2/7/7 qədər oxşardır — onlar kadrla müqayisə olunmur.
   hashBit: 8,
   hashKadr: 3,
+  bozFerq: 36,           // 9×8 kadrda orta mütləq parlaqlıq fərqi (0–255)
   basliqJ: 0.8,          // başlıqların söz köklərinin Jaccard oxşarlığı
   basliqMinSoz: 3,       // daha qısa başlıq müqayisə olunmur
   kadrlar: [0.25, 0.5, 0.75],
@@ -195,35 +196,57 @@ function kadrIzi(url, { spawn = cp.spawnSync, hedd = HEDD } = {}) {
   const dur = Number(String(pr.stdout || "").trim());
   if (!(dur > 0)) return null;
   const { y0, y1 } = hedd.sahe, vf = `crop=iw:ih*${(y1 - y0).toFixed(3)}:0:ih*${y0.toFixed(3)},scale=9:8:flags=area,format=gray`;
+  const boz = [];
   const h = hedd.kadrlar.map(p => {
     const r = spawn("ffmpeg", ["-v", "error", "-ss", (dur * p).toFixed(2), "-i", url, "-frames:v", "1", "-vf", vf, "-f", "rawvideo", "-"], { timeout: 90000, maxBuffer: 1 << 20 });
+    if (!r.stdout || r.stdout.length !== 72) return "";
+    boz.push(r.stdout.toString("base64"));
     return dhash(r.stdout);
   });
-  return h.every(Boolean) ? { dur: Math.round(dur * 10) / 10, h } : null;
+  return h.every(Boolean) ? { dur: Math.round(dur * 10) / 10, h, boz } : null;
 }
 // Keşdə olmayan Instagram videolarının izi (keş: media nömrəsi → iz). Ən çox `max` yeni video bir işdə.
 // ffmpeg yoxdursa (quraşdırma alınmadı) izlər bu işdə ölçülmür — mətn qaydaları işləyir, izlər növbəti işdə.
 function izleriTap(postlar, kes = {}, { max = 40, log = console.log, iz = kadrIzi, ffmpeg = () => cp.spawnSync("ffmpeg", ["-version"]).status === 0 } = {}) {
-  let n = 0;
-  if (iz === kadrIzi && postlar.some(p => p.net === "instagram" && !kes[p.id] && p.video) && !ffmpeg()) {
-    log("::warning::nəzarətçi: ffmpeg yoxdur — yeni Instagram videolarının kadr izi bu işdə ölçülmür");
-    max = 0;
-  }
-  for (const p of postlar) {
-    if (p.net !== "instagram") continue;
-    if (kes[p.id]) { p.iz = kes[p.id]; continue; }
-    if (!p.video || n >= max) continue;
+  const ig = postlar.filter(p => p.net === "instagram");
+  let n = 0, hazir;
+  function olc(p) {
+    if (!p.video || n >= max) return;
+    if (hazir === undefined) {
+      hazir = iz !== kadrIzi || ffmpeg();
+      if (!hazir) log("::warning::nəzarətçi: ffmpeg yoxdur — yeni Instagram videolarının kadr izi bu işdə ölçülmür");
+    }
+    if (!hazir) return;
     n++;
     const r = iz(p.video);
     if (r) { kes[p.id] = r; p.iz = r; } else log(`nəzarətçi: ${p.link} — kadr izi alınmadı`);
   }
+  const kohne = [];
+  for (const p of ig) {
+    if (!kes[p.id]) { olc(p); continue; }
+    p.iz = kes[p.id];
+    if (!p.iz.boz) kohne.push(p);
+  }
+  // Əvvəl yeni videolar. Köhnə keşi yalnız mümkün təkrarda, eyni limit daxilində yenilə.
+  for (const p of kohne) {
+    if (ig.some(q => p.id !== q.id && eyniVideo(p.iz, q.iz))) olc(p);
+  }
   return kes;
 }
 
-// Eyni video: b-nin 3 kadrından ən azı hashKadr-ı a-nın hansısa kadrı ilə ≤ hashBit fərqlidir.
+// dHash yalnız qonşu piksellərin sırasını saxlayır. Qaranlıq və işıqlı
+// səhnələrdə sıra eyni ola bilər. 25/50/75%-lik kadrları yerbəyer tutuşdur.
 function eyniVideo(a, b, hedd = HEDD) {
   if (!a?.h?.length || !b?.h?.length) return 0;
-  const n = b.h.filter(x => a.h.some(y => hamming(x, y) <= hedd.hashBit)).length;
+  const n = b.h.filter((x, i) => {
+    if (hamming(x, a.h[i]) > hedd.hashBit) return false;
+    if (!a.boz?.[i] || !b.boz?.[i]) return true; // köhnə keş
+    const u = Buffer.from(a.boz[i], "base64"), v = Buffer.from(b.boz[i], "base64");
+    if (u.length !== 72 || v.length !== 72) return true;
+    let ferq = 0;
+    for (let j = 0; j < u.length; j++) ferq += Math.abs(u[j] - v[j]);
+    return ferq <= (hedd.bozFerq ?? HEDD.bozFerq) * u.length;
+  }).length;
   return n >= hedd.hashKadr ? n : 0;
 }
 
