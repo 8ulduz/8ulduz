@@ -109,9 +109,12 @@ function sahibVaxti(state,n,now,env) {
 // Artıq təsdiq edilmiş montajı ayrıca çatdıranda ictimai 60/40
 // bölgüsünü ikinci dəfə tətbiq etmirik. Hesabın fasiləsi və həddi qalır.
 function avtoQutuYeri(state,now,env) {
-  if (env.TIKTOK==="0" || state.tiktok?.dolu || state.tiktok?.sahibYeri ||
-      state.tiktok?.qutu + state.tiktok?.emal >= 4) return false;
-  const h=hesab(state,"tiktok",now);
+  const d=state.tiktok;
+  if (env.TIKTOK==="0" || d?.emal || d?.statusXeta || d?.sahibYeri ||
+      d?.saatSay>=Q.HEDD.tiktok-1 || d?.fasilə>now || d?.saatSon>now) return false;
+  // Köhnə işçinin natamam halında əvvəlcə şifrəli jurnalı yenilə.
+  if ((d?.dolu || d?.qutu>=4) && (env.TIKTOK_MAX_DAY || !Number.isInteger(d.saatSay))) return false;
+  const h=sahibQutu(state,now,env);
   return h.yer && h.say + h.rezerv < h.hedd-1;
 }
 function qaralamaYeri(state, now, env, x) {
@@ -125,6 +128,7 @@ function plan(state, now, env, x = {}) {
   const adlar = hedefler(env, x._berpa ? x : {sahib:true, duration:x?.duration});
   const minimum = env.VIDEO_AZ_BOLGU === "minimum";
   const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now, minimum,ayri(env,n))]));
+  if (hesablar.tiktok && avtoQutuYeri(state,now,env)) hesablar.tiktok=sahibQutu(state,now,env);
   // Hazır şəxsi montajın növbəsini sonrakı rezerv tutmasın. Başqa
   // hesaba çatmış qəbz və tək TikTok qaralaması bu hesabı saxlamır.
   const gozleyen = n => metadir(n) && state.gozle?.find(g => g.sahib &&

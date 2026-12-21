@@ -78,11 +78,14 @@ function yenile(hal, state, env, now, oyat) {
     const sahibAcildi = hal.tiktok?.qutuFasilesi && !env.TIKTOK_MAX_DAY &&
       !d.fasilə && !d.saatSon && !d.statusXeta && !d.emal;
     let oyandi = false;
-    const yerArtib = hal.tiktok?.sahibYeri && !d.sahibYeri && !d.sonra;
+    const avtoAciq = !d.emal && !d.statusXeta && !d.fasilə && !d.saatSon &&
+      !d.sahibYeri && (!env.TIKTOK_MAX_DAY || d.qutu<4);
+    const yerArtib = avtoAciq && (hal.tiktok?.sahibYeri || hal.tiktok?.saatSon || hal.tiktok?.statusXeta);
     if (bosaldi || sahibAcildi || yerArtib) {
       // Təkcə qaralama gözləyirsə, digər hesabın təkrar vaxtına toxunmadan oyat.
       for (const g of hal.gozle || []) {
-        if (!gozleyir(g,now) || (!bosaldi && !yerArtib && !g.sahib && !imzali(g,hal,env,now)) || (g.avto && (d.sahibYeri || d.dolu))) continue;
+        if (!gozleyir(g,now) || (g.avto ? !avtoAciq :
+            !bosaldi && !yerArtib && !g.sahib && !imzali(g,hal,env,now))) continue;
         oyandi = true;
         if (!g.sahib || g.tekrar.length===1) g.sonra = Math.min(g.sonra || now,now);
         else g.tikOyat = true;
@@ -101,7 +104,7 @@ function yenile(hal, state, env, now, oyat) {
   return d;
 }
 const saylar = d => "son 24 saatda dərc gözləyən bildiriş " + d.qutu + ", dərc edilib " + d.derc + ", emalda " + d.emal +
-  (d.qutuFasilesi ? ", TikTok pending_share fasiləsi" : d.dolu ? ", yerli sayğac dolub" : d.sahibYeri ? ", son yer sahib üçündür" : "");
+  (d.qutuFasilesi ? ", TikTok pending_share fasiləsi" : d.sahibYeri ? ", saatın son yeri sahib üçündür" : ", son saatda " + d.saatSay);
 function sebeb(e, res, d, id) {
   const xeta = res.failed.find(([k])=>k===id || k==="token")?.[1];
   const kod = s => /^[a-z0-9_]{1,64}$/.test(s || "") ? s : "naməlum";
@@ -113,7 +116,7 @@ function sebeb(e, res, d, id) {
   if (res.skipped.length) return "göndəriş yoxlamadan keçmədi";
   if (d.fasilə) return "TikTok fasiləsi " + new Date(d.fasilə).toISOString();
   if (d.saatSon) return "saatlıq hədd " + new Date(d.saatSon).toISOString();
-  if (d.dolu) return "yerli qaralama həddi dolub, video növbədədir";
+  if (d.dolu && !res.wait) return "yerli qaralama həddi dolub, video növbədədir";
   return res.wait || "yükləmə başlamadı";
 }
 // Yeni video gəlməsə və ya montajın keşi itmiş olsa belə, açılmış
@@ -144,7 +147,7 @@ function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
     }
     if (res.statusXeta) hal.tiktok.statusXeta = true;
     log("v2 post: tiktok — " + (res.statusXeta ? "status natamamdır, " : "") + saylar(d));
-    const ara = tez || d.emal || res.statusXeta ? 30000 : d.dolu || d.sahibYeri || d.qutuFasilesi ? 60000 : 300000;
+    const ara = tez || d.emal || res.statusXeta ? 30000 : d.qutu>=4 || d.dolu || d.sahibYeri || d.qutuFasilesi ? 60000 : 300000;
     sorgu.set(hal, Math.min(now+ara, d.sonra || Infinity));
   }).catch(() => {
     if (hal.tiktok) hal.tiktok.statusXeta = true;
@@ -191,7 +194,14 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   const tesdiqli = razi && x.tesdiqli && !x.sahib && Number.isFinite(tikSon) &&
     hal?.gozle?.some(g=>g.id===meta.id && g.iz===tesdiq && g.rezT===meta.rezT && imzali(g,hal,env,saat()));
   const v2QutuSor = Boolean((birbasa || tesdiqli) && aktual() && require("./son-kadr.cjs").temiz(x,file));
-  const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual, v2QutuSor,
+  const v2AvtoSor = Boolean(!razi && !x.sahib && !x.tesdiqli && !x._berpa && x.hash &&
+    Q.avtomatik(x) && aktual() && meta.rezT*1000+Q.QARALAMA_MS>saat() &&
+    hal?.posted?.some(p=>p.id===meta.id && p.t===meta.rezT && p.hash===x.hash &&
+      p.pay!=="sahib" && !p.botTesdiq && !p.nets.includes("tiktok") &&
+      ((p.proses && p.hedefler?.includes("tiktok")) ||
+       (Number.isFinite(tikSon) && p.nets.some(n=>["instagram","facebook","youtube"].includes(n))))) &&
+    require("./son-kadr.cjs").temiz(x,file));
+  const res = await TT.run({ videos: [video], v2AvtoSor, state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual, v2QutuSor,
     v2Icaze: v => v === video && (razi || Q.avtomatik(x)) });
   if (state.auth) await save();
   const e = state.posted?.[meta.id];

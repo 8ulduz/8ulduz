@@ -543,11 +543,11 @@ test("qutu qəbzindən sonra TikTok FAILED qaytaranda yerli pending_share fasil�
   assert.equal(say.uploads,0);
 });
 
-test("dörd qəbz varsa avtomatik xəbər son yeri tutmur, sahib və imzalı təsdiq istifadə edə bilir",async t=>{
+test("son saatda dörd qəbz varsa avtomatik xəbər son yeri tutmur, sahib və imzalı təsdiq istifadə edə bilir",async t=>{
   for(const tesdiq of [false,true]){
     const d=inbox(t),{file,deps,now,say,logs}=d;
     deps.state=H.bos();
-    kohne(d,4,4);
+    kohne(d,4,4,120000);
     const az={...x,nov:"tg",m:"xeber",_az:true,title:"Bakıda metro stansiyası istifadəyə verilib",publishedAt:new Date(now-5000).toISOString()};
     assert.equal(await TK.tiktok(file,az,deps),null);
     assert.equal(say.opens,0);
@@ -632,6 +632,9 @@ test("hazır avtomatik videolar yer açılan kimi təzədən köhnəyə, ikinci 
   const b=elave("iki",now-600000);
   assert.ok(a && b);
   kohne(d,5,5);
+  // İlk cəhdi server dayandırıb. Dərc təsdiqi gələndə növbə oyanır.
+  hal().pause=hal().inboxPause=Math.floor(now/1000)+600;
+  hal().inboxStep=1;
   await TK.izle(state,d.deps);
   await N.isle(ctx);
   assert.equal(say.opens,0);
@@ -656,7 +659,7 @@ test("hazır avtomatik videolar yer açılan kimi təzədən köhnəyə, ikinci 
 
 test("son yer sahibin əmri gözləməyəndə də avtomatik montaja getmir",async t=>{
   const d=avtoHazir(t),{elave,state,ctx,say,now}=d;
-  kohne(d,4,4);
+  kohne(d,4,4,saat-50000);
   elave("nomre",now-180000);
   await N.isle({...ctx,sahibGozleyir:true});
   assert.equal(say.opens,0);
@@ -665,6 +668,7 @@ test("son yer sahibin əmri gözləməyəndə də avtomatik montaja getmir",asyn
   assert.equal(state.gozle.length,1);
   assert.equal(state.tiktok.sahibYeri,true);
   assert.equal(script("v2/ritm").avtoQutuYeri(state,now,d.deps.env),false);
+  t.mock.method(Date,"now",()=>now+62000);
   say.hal={q0:"PUBLISH_COMPLETE"};
   await TK.izle(state,{...d.deps,now:now+61000});
   await N.isle({...ctx,now:now+62000});
@@ -811,7 +815,8 @@ test("Gözləyən siyahı yalnız açıq videonun yoxlanmış vaxtıdır, şəxs
 
 test("Eyni yükləmənin təsdiqli ictimai post nömrəsi köhnə bildirişin yerini açır, beşinci yer qalır", async t=>{
   const d=avtoHazir(t), {state,ctx,now,elave,say,hal}=d;
-  kohne(d,4,4);
+  kohne(d,4,4,120000);
+  hal().posted.old2.t=Math.floor((now-saat+50000)/1000);
   elave("ilk",now-900000);
   elave("yeni",now-600000);
   await TK.izle(state,d.deps);
@@ -828,6 +833,7 @@ test("Eyni yükləmənin təsdiqli ictimai post nömrəsi köhnə bildirişin ye
   assert.equal(state.tiktok.qutu,4);
   assert.equal(oyandi,0);
   id="7891234567891234567";
+  t.mock.method(Date,"now",()=>now+63000);
   await izle(62);
   assert.equal(state.tiktok.qutu,3);
   assert.equal(state.tiktok.derc,1);
@@ -870,4 +876,88 @@ test("Hesab yoxlaması profil adı ilə istifadəçi adını ayırır, məxfi m�
   user.open_id="ferqli";
   assert.equal(await yoxla(),"baglanti_ferqli");
   assert.equal(await TT.hesabUyumu(async()=>{throw Error("şəbəkə")},profil),"yoxlanmadi");
+});
+
+test("4 və daha çox köhnə bildiriş təzə xəbər üçün inbox sorğusunu saxlamır",async t=>{
+  for (const n of [4,5,7]) {
+    const d=avtoHazir(t), {state,say,ctx,elave,now,hal}=d;
+    kohne(d,n,n);
+    elave("xeber"+n,now-90000);
+    await TK.izle(state,d.deps);
+    assert.equal(state.tiktok.qutu,n);
+    assert.equal(state.tiktok.saatSay,0);
+    const R=script("v2/ritm");
+    assert.ok(R.avtoQutuYeri(state,now,d.deps.env));
+    assert.ok(R.plan(state,now,d.deps.env,{nov:"tg",m:"xeber",_az:true}).az.includes("tiktok"));
+    await N.isle(ctx);
+    await N.isle(ctx);
+    assert.equal(say.opens,1,d.logs.join(" "));
+    assert.equal(say.uploads,1);
+    assert.equal(hal().posted["xeber"+n].v,"inbox");
+    assert.equal(state.tiktok.saatSay,1);
+    assert.deepEqual(state.posted.at(-1).nets,["facebook","tiktok"]);
+  }
+});
+
+test("Köhnə bildirişlərlə belə sürüşən saatda dörd avtomatik montajdan sonra beşinci yer sahibindir",async t=>{
+  const d=avtoHazir(t), {state,say,ctx,elave,now,file,deps}=d;
+  kohne(d,5,5);
+  for(let i=0;i<5;i++) elave("avto"+i,now-90000-i*1000);
+  await TK.izle(state,deps);
+  for(let i=0;i<5;i++) await N.isle(ctx);
+  assert.equal(say.opens,4,d.logs.join(" "));
+  assert.equal(state.tiktok.sahibYeri,true);
+  assert.equal(state.gozle.length,1);
+  assert.equal(state.gozle[0].id,"avto4");
+  const v={...sahib,hash:"sahib-hash",gelib:new Date(now-5000).toISOString()};
+  fs.writeFileSync(file,"0000ftypvideo-8ulduz.az-sahib");
+  script("v2/son-kadr").qeyd(v,file);
+  H.qeydPost(state,v,now,["instagram"]);
+  assert.equal((await TK.tiktok(file,v,deps))?.net,"tiktok",d.logs.join(" "));
+  assert.equal(say.uploads,5);
+  assert.ok(state.tiktok.saatSon>now);
+  await N.isle(ctx);
+  assert.equal(say.opens,5);
+});
+
+test("TikTok real imtinadan sonra növbəni saxlayır, vaxtında yalnız ən təzə montajla davam edir",async t=>{
+  const d=avtoHazir(t), {state,say,ctx,elave,now,hal,deps}=d;
+  kohne(d,5,5);
+  elave("evvel",now-90000);
+  say.redd="spam_risk_too_many_pending_share";
+  await TK.izle(state,deps);
+  await N.isle(ctx);
+  assert.equal(say.opens,1);
+  assert.equal(say.uploads,0);
+  assert.ok(state.tiktok.qutuFasilesi);
+  const son=state.tiktok.fasilə;
+  elave("sonra",now-60000);
+  await N.isle({...ctx,now:son-1000});
+  assert.equal(say.opens,1);
+  t.mock.method(Date,"now",()=>son+2000);
+  say.redd="";
+  await TK.izle(state,{...deps,now:son+1000});
+  await N.isle({...ctx,now:son+2000});
+  assert.equal(say.opens,2,d.logs.join(" "));
+  assert.equal(say.uploads,1);
+  assert.ok(hal().posted.sonra?.p);
+  assert.ok(!hal().posted.evvel?.p);
+});
+
+test("Avtomatik qutuda emal, status xətası və xüsusi hədd hələ də qorunur",async t=>{
+  for(const sebeb of ["emal","status","hedd"]){
+    const d=avtoHazir(t),{state,say,ctx,elave,now,deps}=d;
+    kohne(d,5,5);
+    elave("hazir",now-90000);
+    if(sebeb==="emal")say.hal={q0:"PROCESSING_UPLOAD"};
+    if(sebeb==="hedd")deps.env.TIKTOK_MAX_DAY="5";
+    if(sebeb==="status"){
+      const f=deps.fetch;
+      ctx.f=deps.fetch=(u,o)=>u.includes("/status/fetch/") ? new Response("{}",{status:503}) : f(u,o);
+    }
+    await TK.izle(state,deps);
+    await N.isle(ctx);
+    assert.equal(say.opens,0,sebeb);
+    assert.equal(state.gozle.length,1);
+  }
 });
