@@ -1,7 +1,15 @@
+v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
+v2 skip: 2134891616053956748 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Aksarayda evlənmək istədiyi qızın ailəsi razılıq verməyib.)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1153 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/891/8/4/0,ok/741/8/5/0,ok/771/8/8/0,ok/198/8/5/5,ok/168/8/4/0,ok/259/8/4/3,ok/861/8/2/1,ok/530/8/6/0,ok/560/8/4/3,ok/138/8/4/2,ok/801/8/2/1,ok/681/8/5/5,ok/320/8/0/0,ok/17/8/3/2,ok/78/8/4/1,ok/621/8/8/8,ok/410/8/5/4,ok/982/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 72/72 kanal, video 79, ig 1/18 hesab, video 18, keş 17, ig ünvansız 12, x 14 (isti 15), 4 dəq 5, rss 931, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 83 namizəd (sahib 23, x 14, tg 79, ig 18, rss 931)
+v2 fetch: IG sıra ok/1036/8/4/0,ok/886/8/5/0,ok/916/8/8/0,ok/344/8/5/5,ok/43/8/4/0,ok/405/8/4/3,ok/1006/8/2/1,ok/676/8/6/0,ok/706/8/4/3,ok/283/8/4/2,ok/946/8/2/1,ok/826/8/5/5,ok/465/8/0/0,ok/163/8/3/2,ok/223/8/4/1,ok/766/8/8/8,ok/555/8/5/4,ok/73/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,404/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 82, ig 0/18 hesab, video 19, keş 18, ig ünvansız 12, x 14 (isti 15), 4 dəq 5, rss 927, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 86 namizəd (sahib 23, x 14, tg 82, ig 19, rss 927)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -28,13 +36,5 @@ v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə daya
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
 v2 skip: 2134891616053956748 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Aksarayda evlənmək istədiyi qızın ailəsi razılıq verməyib.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 4/5 gün AZ 6 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 531 ms — gələn 83, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: youtube — wXgQuRvwoSs
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-crossmediaaz/25822 — Azərbaycanın birinci xanımı Mehriban Əliyevanın zərifliyi diqqət çəkib. — youtube
-v2 merhele: tg-crossmediaaz/25822 — aşkar 43 s (ilk oxunuş 28 s, növbə 15 s), endirmə 2 s, tərcümə 15 s, montaj 17 s, yükləmə 5 s, cəmi 85 s
-v2 gecikme: tg-crossmediaaz/25822 — Azərbaycanın birinci xanımı Mehriban Əliyevanın zərifliyi diqqət çəkib. — aşkar 43 s (ilk oxunuş 28 s, növbə 15 s), endirmə 2 s, tərcümə 15 s, montaj 17 s, yükləmə 5 s, cəmi 85 s, təzə youtube=https://youtu.be/wXgQuRvwoSs
