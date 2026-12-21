@@ -1,6 +1,10 @@
-v2 fetch: IG sıra ok/616/8/4/0,ok/436/8/5/0,ok/406/8/8/1,ok/166/8/3/2,ok/526/8/3/0,ok/256/8/2/2,ok/136/8/2/1,ok/496/8/6/0,ok/976/8/6/1,ok/76/8/3/1,ok/286/8/2/1,ok/226/8/6/6,ok/46/8/0/0,ok/946/8/4/4,ok/346/8/4/1,ok/826/8/8/8,ok/106/8/4/4,ok/886/8/8/7 X sıra 500/3,500/1,500/6,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/0
-v2 fetch: tg 72/72 kanal, video 50, ig 0/18 hesab, video 6, keş 18, ig ünvansız 8, x 21 (isti 15), 4 dəq 1, rss 547, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 69 namizəd (sahib 21, x 21, tg 50, ig 6, rss 547)
+v2 secim: 515 ms — gələn 70, blok 9, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 1, kvota-az 0
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 37 s
+v2 fetch: TG axtarışı 30001 ms, cavab 70/72, müddət 10223 ms, yeni video var, əskik reportnewsaz,cbctvaz
+v2 fetch: sahib növbəsi 93
+v2 fetch: IG sıra ok/646/8/4/0,ok/466/8/5/0,ok/436/8/8/1,ok/196/8/3/2,ok/556/8/3/0,ok/286/8/2/2,ok/166/8/2/1,ok/526/8/6/0,ok/16/8/5/1,ok/106/8/3/1,ok/316/8/2/1,ok/256/8/6/6,ok/76/8/0/0,ok/977/8/4/4,ok/376/8/4/1,ok/856/8/8/8,ok/136/8/4/4,ok/917/8/8/7 X sıra 500/3,500/1,500/6,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/0
+v2 fetch: tg 70/72 kanal, video 51, ig 1/18 hesab, video 6, keş 17, ig ünvansız 8, x 21 (isti 15), 4 dəq 2, rss 538, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 70 namizəd (sahib 21, x 21, tg 51, ig 6, rss 538)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -23,18 +27,14 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-17919346704560356 — eyni hadisə 16 dəq əvvəl
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
-v2 skip: tg-kulis_az/17845 — eyni video
-v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 728 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 729 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/19999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 728 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 729 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134861002835710116 — mövzu seçimi bağlıdır
 v2 skip: 2134859071824253360 — mövzu seçimi bağlıdır
 v2 skip: 2134858685591499093 — mövzu seçimi bağlıdır
 v2 skip: 2134856809802543283 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:46:39 gün AZ 4 digər 1 təsdiq 4 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 10:47:53 gün AZ 4 digər 1 təsdiq 4 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:46:39 gün AZ 4 digər 1 təsdiq 5 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 10:47:53 gün AZ 4 digər 1 təsdiq 5 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): ig-17876946999643747 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1324 ms — gələn 69, blok 9, köhnə 2, təkrar 21, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 1, kvota-az 0
-v2 tesdiq: tg-flash1news/116123 — təsdiq müddəti bitdi
