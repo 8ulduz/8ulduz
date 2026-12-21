@@ -1,8 +1,13 @@
-v2 fetch: IG sıra kes/631/8/4/0,kes/511/8/4/0,kes/571/8/8/1,ok/1/8/5/5,kes/91/8/3/0,kes/181/8/2/2,kes/151/8/2/1,kes/331/8/5/0,kes/721/8/1/1,kes/541/8/2/2,kes/661/8/1/1,kes/391/8/5/5,kes/31/8/0/0,kes/991/8/2/2,kes/271/8/2/1,kes/361/8/8/8,kes/301/8/4/4,kes/751/8/8/7, sorğu 1, saat 100/100
+v2 secim: 462 ms — gələn 75, blok 8, köhnə 1, təkrar 19, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (tam, əl ilə açılana qədər): instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 24, emalda 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: IG sıra kes/781/8/4/0,kes/661/8/4/0,kes/721/8/8/1,kes/151/8/5/5,kes/121/8/3/0,kes/331/8/2/2,kes/301/8/2/1,kes/481/8/5/0,ok/1/8/2/2,kes/691/8/2/2,kes/811/8/1/1,kes/541/8/5/5,kes/181/8/0/0,kes/91/8/2/2,kes/421/8/2/1,kes/511/8/8/8,kes/451/8/4/4,kes/61/8/8/7, sorğu 1, saat 100/100
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/632/8/4/0,ok/511/8/5/0,ok/572/8/8/1,ok/1/8/5/5,ok/91/8/3/0,ok/181/8/3/2,ok/151/8/2/1,ok/331/8/6/0,ok/722/8/3/1,ok/542/8/4/2,ok/662/8/2/1,ok/391/8/5/5,ok/31/8/0/0,ok/992/8/3/2,ok/271/8/4/1,ok/361/8/8/8,ok/301/8/5/4,ok/752/8/8/7 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 72/72 kanal, video 68, ig 1/18 hesab, video 11, keş 17, ig ünvansız 9, x 16 (isti 15), 4 dəq 2, rss 882, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 75 namizəd (sahib 23, x 16, tg 68, ig 11, rss 882)
+v2 fetch: IG sıra ok/782/8/4/0,ok/662/8/5/0,ok/722/8/8/1,ok/152/8/5/5,ok/122/8/3/0,ok/332/8/3/2,ok/302/8/2/1,ok/482/8/6/0,ok/2/8/3/2,ok/692/8/4/2,ok/812/8/2/1,ok/542/8/5/5,ok/182/8/0/0,ok/92/8/3/2,ok/422/8/4/1,ok/512/8/8/8,ok/452/8/5/4,ok/62/8/8/7 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 67, ig 1/18 hesab, video 12, keş 17, ig ünvansız 9, x 16 (isti 15), 4 dəq 1, rss 878, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 75 namizəd (sahib 23, x 16, tg 67, ig 12, rss 878)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -27,14 +32,9 @@ v2 skip: tg-xeberleroxu/181698 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174643 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
-v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 511 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 514 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134891616053956748 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): ig-18000380480843675 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 575 ms — gələn 75, blok 8, köhnə 1, təkrar 19, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (tam, əl ilə açılana qədər): instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)
-v2 fetch: TG axtarışı 30001 ms, cavab 70/72, müddət 10230 ms, yeni video yoxdur, əskik oxuaze,reportnewsaz
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 24, emalda 0
+v2 az: 1 namizəd (keçdi 1): ig-18000380480843675 3dəq keçdi
