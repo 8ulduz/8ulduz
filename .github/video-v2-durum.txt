@@ -1,9 +1,6 @@
-v2 fetch: YT sıra ok,ok,ok,ok,ok,l503,ok,ok,ok,l503,ok,ok,ok,ok,l503,l503,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,l503,ok,l503,l503,ok,ok,ok,l503,l503,l503,ok,ok,ok,l503,ok,ok,k404,ok,l503,l503,ok,ok,k404,l503,ok,l503
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 94
-v2 fetch: IG sıra ok/829/8/4/0,ok/649/8/5/0,ok/619/8/8/1,ok/379/8/3/2,ok/169/8/3/0,ok/79/8/2/2,ok/349/8/2/1,ok/139/8/6/0,ok/199/8/5/1,ok/289/8/3/1,ok/499/8/2/1,ok/439/8/6/6,ok/259/8/0/0,ok/109/8/3/3,ok/559/8/4/1,ok/1039/8/8/8,ok/319/8/4/4,ok/18/8/8/7 X sıra 500/3,500/1,500/6,500/0,500/1,500/0,500/0,500/0,500/1,404/0,500/2,500/0,500/6,404/0,500/0
-v2 fetch: tg 72/72 kanal, video 52, ig 1/18 hesab, video 6, keş 17, ig ünvansız 8, x 20 (isti 15), 4 dəq 2, rss 555, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 70 namizəd (sahib 22, x 20, tg 52, ig 6, rss 555)
+v2 fetch: IG sıra ok/6/8/4/0,ok/697/8/5/0,ok/667/8/8/1,ok/427/8/3/2,ok/217/8/3/0,ok/127/8/2/2,ok/397/8/2/1,ok/187/8/6/0,ok/247/8/5/1,ok/337/8/3/1,ok/547/8/2/1,ok/487/8/6/6,ok/307/8/0/0,ok/157/8/3/3,ok/607/8/4/1,ok/36/8/8/8,ok/367/8/4/4,ok/67/8/8/7 X sıra 500/3,500/1,500/6,500/0,500/1,500/0,500/0,500/0,500/1,404/0,500/2,500/0,500/6,404/0,500/0
+v2 fetch: tg 72/72 kanal, video 52, ig 1/18 hesab, video 6, keş 17, ig ünvansız 8, x 20 (isti 15), 4 dəq 0, rss 563, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 69 namizəd (sahib 22, x 20, tg 52, ig 6, rss 563)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -25,7 +22,7 @@ v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
-v2 skip: ig-17919346704560356 — eyni hadisə 19 dəq əvvəl
+v2 skip: ig-17919346704560356 — eyni hadisə 20 dəq əvvəl
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
 v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 732 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
@@ -38,3 +35,6 @@ v2 skip: 2134858685591499093 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:46:39 gün AZ 4 digər 1 təsdiq 5 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 10:47:53 gün AZ 4 digər 1 təsdiq 5 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 662 ms — gələn 69, blok 8, köhnə 2, təkrar 21, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 10108 ms, yeni video yoxdur
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 27, emalda 0
