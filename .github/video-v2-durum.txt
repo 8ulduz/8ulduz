@@ -1,9 +1,6 @@
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 10187 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 93
-v2 fetch: IG sıra ok/373/8/4/0,ok/43/8/4/0,ok/644/8/8/1,ok/13/8/4/2,ok/103/8/5/0,ok/614/8/2/2,ok/403/8/1/1,ok/554/8/6/0,ok/493/8/6/0,ok/463/8/3/2,ok/433/8/2/1,ok/313/8/6/6,ok/283/8/0/0,ok/253/8/3/3,ok/223/8/4/1,ok/193/8/8/8,ok/133/8/4/4,ok/73/8/8/7 X sıra 500/1,500/2,500/10,500/1,500/0,500/0,500/4,500/6,500/2,500/0,500/4,500/0,500/0,500/0,500/0
-v2 fetch: tg 72/72 kanal, video 1, ig 1/18 hesab, video 1, keş 17, ig ünvansız 5, x 16 (isti 15), 4 dəq 0, rss 127, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 38 namizəd (sahib 21, x 16, tg 1, ig 1, rss 127)
+v2 fetch: IG sıra ok/448/8/4/0,ok/118/8/4/0,ok/28/8/8/1,ok/88/8/4/2,ok/178/8/5/0,ok/688/8/2/2,ok/478/8/1/1,ok/628/8/6/0,ok/568/8/6/0,ok/538/8/3/2,ok/508/8/2/1,ok/388/8/6/6,ok/358/8/0/0,ok/328/8/3/3,ok/298/8/4/1,ok/268/8/8/8,ok/208/8/4/4,ok/148/8/8/7 X sıra 500/1,500/2,500/10,500/1,500/0,500/0,500/4,500/6,500/2,500/0,500/4,500/0,500/0,500/0,500/0
+v2 fetch: tg 72/72 kanal, video 1, ig 1/18 hesab, video 1, keş 17, ig ünvansız 5, x 16 (isti 15), 4 dəq 0, rss 126, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 38 namizəd (sahib 21, x 16, tg 1, ig 1, rss 126)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +35,6 @@ v2 skip: 2134814892712669566 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 107 ms — gələn 38, blok 12, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 0, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/450/8/4/0,kes/120/8/4/0,kes/30/8/8/1,kes/90/8/3/2,kes/180/8/4/0,ok/0/8/2/2,kes/480/8/1/1,kes/631/8/5/0,kes/570/8/4/0,kes/540/8/2/2,kes/510/8/1/1,kes/390/8/6/6,kes/360/8/0/0,kes/330/8/3/3,kes/300/8/2/1,kes/270/8/8/8,kes/210/8/4/4,kes/150/8/8/7, sorğu 1, saat 100/100
+v2 post: tiktok — son 24 saatda qutu qəbzi 4, dərc edilib 30, emalda 0
