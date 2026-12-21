@@ -1,13 +1,11 @@
-v2 skip: tg-xqazeti/42927 — eyni hadisə 197 dəq əvvəl
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 13:17:30 gün AZ 8 digər 1 təsdiq 7 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 13:18:09 gün AZ 8 digər 1 təsdiq 7 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): ig-18140094079887321 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 577 ms — gələn 83, blok 7, köhnə 0, təkrar 20, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: dəqiqəlik lent 27-ci saniyədə hazırdır
+v2 fetch: yerli sayt 18/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/3/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29999 ms, müddət 16761 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/435/8/4/0,ok/345/8/3/0,ok/134/8/8/0,ok/14/8/4/3,ok/254/8/5/0,ok/74/8/5/3,ok/314/8/2/1,ok/616/8/6/0,ok/916/8/4/3,ok/736/8/4/2,ok/104/8/2/1,ok/194/8/5/5,ok/676/8/0/0,ok/646/8/3/2,ok/525/8/4/1,ok/886/8/8/8,ok/164/8/5/4,ok/465/8/8/7 X sıra 500/3,200/0,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 72/72 kanal, video 81, ig 1/18 hesab, video 18, keş 17, ig ünvansız 16, x 9 (isti 15), 4 dəq 3, rss 936, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 83 namizəd (sahib 23, x 9, tg 81, ig 18, rss 936)
+v2 fetch: IG sıra ok/583/8/4/0,ok/493/8/3/0,ok/283/8/8/0,ok/163/8/4/3,ok/403/8/5/0,ok/223/8/5/3,ok/463/8/2/1,ok/764/8/6/0,ok/133/8/4/4,ok/73/8/4/2,ok/253/8/2/1,ok/343/8/5/5,ok/43/8/0/0,ok/794/8/3/2,ok/674/8/4/1,ok/103/8/8/8,ok/313/8/5/4,ok/613/8/8/7 X sıra 500/3,500/0,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
+v2 fetch: tg 70/72 kanal, video 74, ig 0/18 hesab, video 19, keş 18, ig ünvansız 16, x 9 (isti 15), 4 dəq 2, rss 933, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 80 namizəd (sahib 23, x 9, tg 74, ig 19, rss 933)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -34,7 +32,9 @@ v2 skip: tg-xeberleroxu/181698 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174643 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
-v2 skip: tg-xqazeti/42927 — eyni hadisə 197 dəq əvvəl
+v2 skip: tg-xqazeti/42927 — eyni hadisə 200 dəq əvvəl
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 13:17:30 gün AZ 8 digər 1 təsdiq 7 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 13:18:09 gün AZ 8 digər 1 təsdiq 7 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): ig-18140094079887321 1dəq keçdi
+v2 az: 1 namizəd (keçdi 1): ig-18140094079887321 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 553 ms — gələn 80, blok 7, köhnə 0, təkrar 20, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
+v2 tesdiq: tg-minval_az/174646 — Paşinyan Putinlə gərgin danışıqlardan sonra baraban çalaraq diplomatik stres atıb — mesaj 3532
