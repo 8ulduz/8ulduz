@@ -1,3 +1,6 @@
+v2 fetch: tg 71/72 kanal, video 81, ig 0/18 hesab, video 19, keş 18, ig ünvansız 16, x 9 (isti 15), 4 dəq 3, rss 926, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 83 namizəd (sahib 23, x 9, tg 81, ig 19, rss 926)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -26,15 +29,12 @@ v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə daya
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42927 — eyni hadisə 197 dəq əvvəl
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 13:17:30 gün AZ 8 digər 1 təsdiq 7 şəxsi 2, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 13:16:57 gün AZ 7 digər 1 təsdiq 7 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102598 3dəq eyni video
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102598 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 536 ms — gələn 84, blok 7, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis nitq alinmadi cəhd 1
-v2 fetch: əlavə lent 40/65, fasilə 5, müddət 16720 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 18/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/3/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 16963 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 merhele: instagram hazırlıq 60 s, növbə 0 s, qalıb 32 s
-v2 post: instagram — son 24 saatda API ilə 75/100
+v2 secim: 565 ms — gələn 83, blok 7, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: instagram — https://www.instagram.com/reel/DhNHD_9hNMT/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-unikal_az/102598 — Əsl həyat yoldaşı dəstəyi belə olar! — facebook, instagram
+v2 merhele: tg-unikal_az/102598 — aşkar 58 s (ilk oxunuş 41 s, növbə 16 s), endirmə 2 s, tərcümə 53 s, montaj 32 s, yükləmə 74 s, cəmi 222 s
+v2 gecikme: tg-unikal_az/102598 — Əsl həyat yoldaşı dəstəyi belə olar! — aşkar 58 s (ilk oxunuş 41 s, növbə 16 s), endirmə 2 s, tərcümə 53 s, montaj 32 s, yükləmə 74 s, cəmi 222 s, təzə facebook=https://www.facebook.com/reel/2264065657825522 instagram=https://www.instagram.com/reel/DhNHD_9hNMT/
