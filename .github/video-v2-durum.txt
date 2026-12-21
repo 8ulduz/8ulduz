@@ -1,5 +1,3 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
@@ -36,5 +34,7 @@ v2 skip: 2134950503641686503 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 16:54:48 gün AZ 13 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 16:57:37 gün AZ 11 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 15 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 776 ms — gələn 104, blok 16, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: ig-18060229217610086 — İndoneziyanın Cənubi Papua bölgəsində Trigana Air aviaşirkətinə məxsus sərnişin təyyarəsi məcburi eniş zamanı uçuş-enmə zolağından çıxıb. — mesaj 3554
+v2 secim: 1023 ms — gələn 103, blok 16, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, yerli sayğac dolub
