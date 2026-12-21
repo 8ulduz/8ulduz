@@ -1,7 +1,3 @@
-v2 fetch: tg 72/72 kanal, video 54, ig 1/18 hesab, video 18, keş 17, ig ünvansız 18, x 55 (isti 15), 4 dəq 1, rss 720, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 106 namizəd (sahib 27, x 55, tg 54, ig 18, rss 720)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -21,6 +17,7 @@ v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134959564462371218 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135039760452235281 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58764 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42991 — mövzu seçimi bağlıdır
@@ -34,7 +31,10 @@ v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Z�
 v2 skip: 2135004869501288836 — mövzu seçimi bağlıdır
 v2 skip: 2135004865885863958 — mövzu seçimi bağlıdır
 v2 skip: 2135004801578815599 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-Axaraz/144175 — köhnə xəbər: ilk dərc 209 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 2 təsdiq 13 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 18 digər 2 təsdiq 13 şəxsi 6, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 3
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 2 təsdiq 13 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 18 digər 2 təsdiq 13 şəxsi 7, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 3 digər 0 təsdiq 9 şəxsi 3
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 sahib: 2 növbədə, təzə 2: 2134961828430053628 2134990537484624341
+v2 secim: 998 ms — gələn 107, blok 14, köhnə 0, təkrar 21, sahib 2, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: sahib basliq fakt cəhd 25
+v2 fetch: TG axtarışı 30001 ms, cavab 67/72, müddət 13143 ms, yeni video yoxdur, əskik banker_az,xqazeti,dostagentliyi,bancoaz,nocommentaz
+v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 15, emalda 1, saatın son yeri sahib üçündür
