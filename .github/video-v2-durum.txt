@@ -1,3 +1,6 @@
+v2 fetch: 112 namizəd (sahib 27, x 58, tg 56, ig 19, rss 683)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -34,7 +37,4 @@ v2 skip: 2135021784609218859 — mövzu seçimi bağlıdır
 v2 skip: 2135019967703589019 — mövzu seçimi bağlıdır
 v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Zəlzələdən sonra küçələrdə yaranan panik)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 16 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 14 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 4/5 gün AZ 19 digər 2 təsdiq 13 şəxsi 8, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 5
-v2 az: 1 namizəd (başqa 1): tg-Axaraz/144190 77dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 1: 2134990537484624341
-v2 secim: 1411 ms — gələn 113, blok 16, köhnə 1, təkrar 20, sahib 1, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 17, emalda 0, saatın son yeri sahib üçündür
+v2 az: 1 namizəd (başqa 1): tg-Axaraz/144190 79dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
