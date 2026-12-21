@@ -1,4 +1,3 @@
-v2 fetch: YT sıra l503,ok,l503,l503,ok,ok,l503,ok,ok,l503,ok,ok,l503,ok,ok,l503,l503,ok,ok,l503,ok,l503,ok,l503,l503,l503,ok,ok,k404,l503,ok,l503,l503,ok,l503,ok,l404,l503,ok,ok,ok,ok,ok,ok,ok,ok,l503,ok,l503,k404,ok,ok,l503,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 93
 v2 fetch: IG sıra ok/206/8/4/0,ok/356/8/4/0,ok/266/8/8/1,ok/296/8/4/2,ok/446/8/5/0,ok/236/8/2/2,ok/26/8/1/1,ok/176/8/6/0,ok/116/8/6/0,ok/86/8/3/2,ok/56/8/2/1,ok/716/8/6/6,ok/656/8/0/0,ok/626/8/3/3,ok/596/8/4/1,ok/566/8/8/8,ok/536/8/4/4,ok/416/8/8/7 X sıra 500/1,500/2,500/10,500/1,500/0,500/0,500/4,500/6,500/2,500/0,500/4,500/0,500/0,500/0,500/0
@@ -38,3 +37,4 @@ v2 skip: 2134814892712669566 — mövzu seçimi bağlıdır
 v2 skip: 2134812422967832949 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
