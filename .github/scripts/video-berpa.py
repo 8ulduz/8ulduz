@@ -32,6 +32,7 @@ class Restore:
     def __init__(self,w,h,opt):
         self.w,self.h=w,h
         self.size=min(w,h)
+        self.fresh=bool(opt.get('teze'))
         self.fps=opt.get('fps',FPS)
         self.until=opt.get('ortukSon') or math.inf
         self.protect=np.zeros((h,w),np.uint8)
@@ -41,7 +42,7 @@ class Restore:
         for box in opt['ortuk']:
             pad=max(2,round(.005*self.size))
             l,t,r,b=rect(box,w,h,pad)
-            margin=max(24,min(205,round(self.size*.32)))
+            margin=max(24,min(84 if self.fresh else 205,round(self.size*.32)))
             roi=(max(0,l-margin),max(0,t-margin),min(w,r+margin),min(h,b+margin))
             self.boxes.append(((l,t,r,b),roi))
         self.active=np.zeros((h,w),np.uint8)
@@ -73,10 +74,18 @@ class Restore:
                 continue
             src=region(im,roi)
             unknown=region(mask,roi)
+            # Other graphics in this tracking window remain masked from
+            # donors but have their own restoration pass and motion model.
+            if self.fresh and len(self.boxes)>1:
+                l,t,r,b=box
+                x,y=roi[:2]
+                own=np.zeros_like(unknown)
+                own[t-y:b-y,l-x:r-x]=region(mask,box)
+                unknown=own
             # Track textured points on the visible scene only. Reject cuts,
             # foreground mismatches and any pixel behind a donor's own text.
             gray=cv.cvtColor(src,cv.COLOR_BGR2GRAY)
-            points=cv.goodFeaturesToTrack(gray,70,.012,6,mask=visible)
+            points=cv.goodFeaturesToTrack(gray,48 if self.fresh else 70,.012,6,mask=visible)
             fixed=src.copy()
             left=unknown.copy()
             if points is not None and len(points)>=5:
@@ -85,7 +94,7 @@ class Restore:
                         break
                     other=region(image,roi)
                     target=cv.cvtColor(other,cv.COLOR_BGR2GRAY)
-                    q,ok,err=cv.calcOpticalFlowPyrLK(gray,target,points,None,winSize=(17,17),maxLevel=3,
+                    q,ok,err=cv.calcOpticalFlowPyrLK(gray,target,points,None,winSize=(17,17),maxLevel=2 if self.fresh else 3,
                         criteria=(cv.TERM_CRITERIA_COUNT | cv.TERM_CRITERIA_EPS,14,.05))
                     good=((ok==1)&(err<17)).ravel()
                     if good.sum()<5:
@@ -136,7 +145,8 @@ class Restore:
                         fixed[yy,xx]=fixed[u,xx]*(1-k)+fixed[v,xx]*k
                         left[yy,xx]=0
                 if cv.countNonZero(left):
-                    fixed=cv.inpaint(fixed,left,max(2,min(6,round(self.size*.006))),cv.INPAINT_TELEA)
+                    radius=max(2,min(3 if self.fresh else 6,round(self.size*.006)))
+                    fixed=cv.inpaint(fixed,left,radius,cv.INPAINT_TELEA)
             # Exact mask: a surrounding rectangular area is never pasted.
             cv.copyTo(fixed,unknown,region(result,roi))
         return result
@@ -181,12 +191,15 @@ def main(file,out,config,montage=()):
                 break
             cur=future.popleft()
             refs=[]
-            for hop in (2*step,step,4*step,5*step,6*step):
+            # Keep both time directions and a distant donor for slow pans.
+            # Timed marks need every candidate after the graphic disappears.
+            fast=restore.fresh and math.isinf(restore.until)
+            for hop in ((2*step,6*step) if fast else (2*step,step,4*step,5*step,6*step)):
                 if len(future)>=hop:
                     refs.append((hop,*future[hop-1]))
                 if len(past)>=hop:
                     refs.append((hop,*past[-hop]))
-            if 2*step<len(past)<4*step:
+            if not fast and 2*step<len(past)<4*step:
                 refs.append((len(past),*past[0]))
             enc.stdin.write(memoryview(restore.fix(cur,refs)))
             past.append(cur)

@@ -356,11 +356,16 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (!hokm?.ok && /cavab oxunmadı|cavab vermədi|timeout|aborted|abort/i.test(`${hokm?.sebeb || ""}`)) {
     setir(log, "yoxla", `${sec.id} — xidmət cavab vermədi, bir də`, env);
     hokm = await yoxlaBir();
-  } else if (canli && !sec.sahib && hokm?.ok && !hokm.red && hokm.goruntu !== "kart" && hokm.ortukXeta &&
+  }
+  if (canli && !sec.sahib && hokm?.ok && !hokm.red && hokm.goruntu !== "kart" && hokm.ortukXeta &&
       (sec._kataloq || ((Q.azSayilir(sec) || opts.xeber) && Q.montajQal(gec()) > 30000))) {
     // Yalnız texniki qutu xətasını eyni altı kadrdan bir dəfə yenidən ölç.
     // İlkin rədd dəyişmir. Yeni ölçü səhvdirsə, sonrakı qapını keçmir.
-    const olcu = await yoxlaBir(Y.ORTUK_DUZELT);
+    const qorunan = hokm.yazilar.slice(0,24).map(([x,y,w,h])=>
+      [y,x,y+h,x+w].map(v=>Math.round(v*1000)));
+    const qeyd = qorunan.length ? "\nƏvvəl ölçülmüş qorunan yazılar (box_2d) " + JSON.stringify(qorunan) +
+      ". Nişanı ayrıca ölç. Yazını daraltma, nişanı buraxma.\n" : "";
+    const olcu = await yoxlaBir(qeyd + Y.ORTUK_DUZELT);
     if (olcu?.ok && !olcu.red && olcu.goruntu !== "kart" && !olcu.ortukXeta) {
       const {ortuk,ortukXeta} = olcu;
       if (!ortuk.some(b => hokm.yazilar.some(y => Y.kesisir(y,b))))
@@ -623,7 +628,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     opts.merhele?.("son-kadr");
     let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
-      yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && !montajOpts.ortuk.length && Q.montajQal(gec())>60000)),
+      yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec())>60000)),
       redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
       menbe:emr && !subs && !wav && !trim && !montajOpts.ortuk.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
