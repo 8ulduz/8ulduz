@@ -1,4 +1,3 @@
-v2 secim: 1398 ms — gələn 92, blok 11, köhnə 0, təkrar 20, sahib 0, təcili 1, az 0, dünya 42, geniş 0, 4dəq-az 1, kvota-az 0
 v2 montaj: baxis cəhd 3
 v2 fetch: sahib növbəsi 98
 v2 fetch: IG sıra ok/1179/8/3/0,ok/998/8/5/0,ok/907/8/8/0,ok/1149/8/2/1,ok/1451/8/4/1,ok/845/8/3/3,ok/875/8/5/0,ok/785/8/7/0,ok/1269/8/4/4,ok/968/8/6/6,ok/815/8/2/0,ok/724/8/5/5,ok/1421/8/0/0,ok/1300/8/1/1,ok/1059/8/6/0,ok/1239/8/8/8,ok/1209/8/4/4,ok/1028/8/8/7 X sıra 500/1,200/3,500/3,500/0,500/5,500/1,200/4,500/4,500/5,500/5,500/3,200/1,500/9,200/0,500/5
@@ -38,3 +37,4 @@ v2 skip: 2135004801578815599 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2134993880579801426 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 2 təsdiq 12 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 3
 v2 az: 1 namizəd (keçdi 1): tg-unikal_az/102627 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
