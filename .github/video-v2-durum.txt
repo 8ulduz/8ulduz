@@ -1,11 +1,3 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
@@ -25,7 +17,7 @@ v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181708 — mövzu seçimi bağlıdır
 v2 skip: 2134973910202585272 — eyni video
-v2 skip: tg-unikal_az/102611 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-unikal_az/102611 — köhnə xəbər: ilk dərc 202 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134968946549993673 — mövzu seçimi bağlıdır
 v2 skip: 2134967115312775444 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58751 — mövzu seçimi bağlıdır
@@ -36,5 +28,13 @@ v2 skip: 2134953252613693649 — mövzu seçimi bağlıdır
 v2 skip: 2134952016342364622 — mövzu seçimi bağlıdır
 v2 skip: 2134950503641686503 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 16:54:48 gün AZ 13 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 16:55:48 gün AZ 10 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 15 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): tg-oxuaze/204086 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18098616935185896 1dəq keçdi | ig-18440983339144971 2dəq eyni video
+v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): tg-oxuaze/204086 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18098616935185896 3dəq keçdi | ig-18440983339144971 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1304 ms — gələn 99, blok 16, köhnə 2, təkrar 21, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 1, kvota-az 0
+v2 montaj: baxis cəhd 10
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
+v2 post: instagram — https://www.instagram.com/reel/DhNgEJGoD71/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: ig-18440983339144971 — 🇦🇿🥀 Uşaq yaşlarında valideynlərini itirən Səbuhi Əhmədov qardaşı Sənanla birlikdə SOS Uşaq evində böyüyüb. — instagram, youtube
+v2 merhele: ig-18440983339144971 — aşkar 12 s, endirmə 1 s, tərcümə 10 s, montaj 39 s, yükləmə 110 s, cəmi 176 s
+v2 gecikme: ig-18440983339144971 — 🇦🇿🥀 Uşaq yaşlarında valideynlərini itirən Səbuhi Əhmədov qardaşı Sənanla birlikdə SOS Uşaq evində böyüyüb. — aşkar 12 s, endirmə 1 s, tərcümə 10 s, montaj 39 s, yükləmə 110 s, cəmi 176 s, təzə deyil instagram=https://www.instagram.com/reel/DhNgEJGoD71/ youtube=https://youtu.be/8TPMVgEnY_U
