@@ -1,14 +1,12 @@
 v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Aksarayda evlənmək istədiyi qızın ailəsi razılıq verməyib.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-minval_az/174648 2dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-minval_az/174648 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 882 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 44, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda qutu qəbzi 5, dərc edilib 22, emalda 0
-v2 post: tiktok — TikTok fasiləsi 2026-12-21T08:45:46.000Z, son 24 saatda qutu qəbzi 5, dərc edilib 22, emalda 0
+v2 secim: 1567 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 44, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/135/8/4/0,ok/1068/8/5/0,ok/105/8/8/0,ok/526/8/5/5,ok/75/8/4/0,ok/587/8/4/3,ok/45/8/2/1,ok/165/8/6/0,ok/888/8/4/3,ok/465/8/4/2,ok/1128/8/2/1,ok/1008/8/5/5,ok/647/8/0/0,ok/345/8/3/2,ok/405/8/4/1,ok/948/8/8/8,ok/737/8/5/4,ok/255/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 71/72 kanal, video 84, ig 0/18 hesab, video 19, keş 18, ig ünvansız 13, x 13 (isti 15), 4 dəq 1, rss 919, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 86 namizəd (sahib 23, x 13, tg 84, ig 19, rss 919)
+v2 fetch: IG sıra ok/168/8/4/0,ok/1102/8/5/0,ok/138/8/8/0,ok/559/8/5/5,ok/108/8/4/0,ok/620/8/4/3,ok/78/8/2/1,ok/198/8/6/0,ok/18/8/4/3,ok/499/8/4/2,ok/1162/8/2/1,ok/1042/8/5/5,ok/681/8/0/0,ok/378/8/3/2,ok/439/8/4/1,ok/982/8/8/8,ok/771/8/5/4,ok/288/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 84, ig 1/18 hesab, video 19, keş 17, ig ünvansız 13, x 13 (isti 15), 4 dəq 1, rss 948, sayt videosu 0, səhifə 4, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 86 namizəd (sahib 23, x 13, tg 84, ig 19, rss 948)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +34,7 @@ v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
 v2 skip: 2134891616053956748 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Aksarayda evlənmək istədiyi qızın ailəsi razılıq verməyib.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-minval_az/174648 2dəq keçdi
+v2 az: 1 namizəd (keçdi 1): tg-minval_az/174648 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1664 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 44, geniş 0, 4dəq-az 1, kvota-az 0
+v2 tesdiq: tg-news24azz/10157 — Paltar mağazasında oğurluq edən şəxs kameraya düşüb — mesaj 3527
