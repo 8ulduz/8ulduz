@@ -1,8 +1,4 @@
-v2 fetch: TG axtarışı 30002 ms, cavab 71/72, müddət 12239 ms, yeni video var, əskik telegrafmedia
-v2 fetch: sahib növbəsi 97
-v2 fetch: IG sıra ok/265/8/2/0,ok/204/8/4/0,ok/113/8/8/0,ok/355/8/1/0,ok/535/8/4/0,ok/83/8/2/2,ok/235/8/5/0,ok/53/8/7/0,ok/143/8/5/5,ok/23/8/6/6,ok/656/8/2/0,ok/625/8/5/5,ok/505/8/0/0,ok/445/8/1/1,ok/475/8/7/0,ok/415/8/8/8,ok/325/8/4/3,ok/295/8/8/7 X sıra 404/1,404/1,404/2,500/0,500/5,500/1,500/4,500/4,500/5,404/4,500/3,500/0,500/9,500/0,500/5
-v2 fetch: tg 71/72 kanal, video 45, ig 1/18 hesab, video 10, keş 17, ig ünvansız 20, x 56 (isti 15), 4 dəq 1, rss 869, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 103 namizəd (sahib 27, x 56, tg 45, ig 10, rss 869)
+v2 fetch: 103 namizəd (sahib 27, x 55, tg 47, ig 11, rss 876)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -24,6 +20,7 @@ v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134721984680370599 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58762 — mövzu seçimi bağlıdır
 v2 skip: 2135019967703589019 — mövzu seçimi bağlıdır
 v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Zəlzələdən sonra küçələrdə yaranan panik)
@@ -35,6 +32,9 @@ v2 skip: 2134983741453836502 — mövzu seçimi bağlıdır
 v2 skip: 2134982216056991805 — mövzu seçimi bağlıdır
 v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 14 digər 2 təsdiq 12 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 12 digər 2 təsdiq 12 şəxsi 4, youtube son 60 dəq 3/5 gün AZ 16 digər 2 təsdiq 12 şəxsi 4, tiktok son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-futbolpressaz/58762 1dəq mövzu seçimi bağlıdır
-v2 sahib: 1 növbədə, təzə 1: 2134721984680370599
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 14 digər 2 təsdiq 12 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 12 digər 2 təsdiq 12 şəxsi 4, youtube son 60 dəq 4/5 gün AZ 16 digər 2 təsdiq 12 şəxsi 5, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-futbolpressaz/58762 3dəq mövzu seçimi bağlıdır
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1578 ms — gələn 103, blok 12, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 10
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
