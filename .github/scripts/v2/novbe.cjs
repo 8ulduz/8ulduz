@@ -157,6 +157,15 @@ function yoxla(g, q, env, now) {
   return !!(env.TELEGRAM_BOT_TOKEN && q && q.token === g.token && q.mesaj === g.mesaj && q.mesaj > 0 &&
     q.t >= g.t - 30000 && q.t <= now + 30000 && q.t < g.until && q.imza === imza(env.TELEGRAM_BOT_TOKEN, q));
 }
+// Təkcə faylın izi və ya tesdiqli işarəsi sahibin qərarı deyil.
+// Düymənin imzası, montajın imzası və cari rezerv birlikdə yoxlanır.
+function qutuTesdiqi(g,state,env,now) {
+  if (g.sahib || g.avto || !g.yalnizTikTok || g.q?.qerar!=="tesdiq" ||
+      !Number.isSafeInteger(g.rezT) || !yoxla(g,g.q,env,now) ||
+      !(now<Math.min(g.until,tikHedd(g))) || g.icaze!==qaralamaImza(g,env)) return false;
+  const p=state.posted?.findLast(p=>p.id===g.id);
+  return p?.botTesdiq===true && p.t===g.rezT && !p.nets.includes("tiktok");
+}
 async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə, sahibNetice }) {
   const qerarlar = await qerarOxu(state,env,f,opts,now);
   // Botun yeni əmri hətta əvvəlki işçinin önbaxış keşi bitəndə də oxunur.
@@ -418,4 +427,4 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
   }
   return netice;
 }
-module.exports = { sahibUstun, paket, avtoPaket, sahibPaket, yoxla, isle };
+module.exports = { qutuTesdiqi, sahibUstun, paket, avtoPaket, sahibPaket, yoxla, isle };

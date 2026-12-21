@@ -42,6 +42,24 @@ const ayar = env => ({ ...env, TIKTOK_MODE:"inbox", VIDEO_SONRA:"0", GUNLUK_PLAN
 const catdi = e => Boolean(e?.p && e.v === "inbox" && ["SEND_TO_USER_INBOX","PUBLISH_COMPLETE"].includes(e.s));
 const gozleyir = (g,now) => g.until > now && (g.sahib ? g.tekrar?.includes("tiktok") : g.yalnizTikTok && (g.q || g.avto)) &&
   now < (g.q?.t || g.rezT*1000 || g.t || now) + (g.qutuLimit && !g.avto ? Q.QUTU_LIMIT_MS : Q.QARALAMA_MS);
+const imzali = (g,hal,env,now) => !!g.q && require("./novbe.cjs").qutuTesdiqi(g,hal,env,now);
+// Yalnız artıq açıq jurnalda olan dərc vaxtlarını tutuşdur. API-nin
+// bildiriş statusu telefonda görünməni sübut etmir. Yad rezerv, özəl
+// video, köhnə və alınmayan status siyahıya düşmür.
+function gozleyenVaxtlar(hal,state,now) {
+  const vaxtlar=[];
+  for (const p of hal.posted || []) {
+    const t=p.vaxt?.tiktok, e=state.posted?.[p.id];
+    if (!Number.isSafeInteger(t) || !p.nets?.includes("tiktok") ||
+        !p.nets.some(n=>["instagram","facebook","youtube"].includes(n)) ||
+        !e?.p || e.v!=="inbox" || e.s!=="SEND_TO_USER_INBOX" || e.statusXeta ||
+        !Number.isSafeInteger(e.checked) || e.checked*1000>now || now-e.checked*1000>120000 ||
+        !Number.isSafeInteger(e.t) || e.t<p.t || now-e.t*1000>=86400000 ||
+        (e.rezT!=null ? e.rezT!==p.t : Math.abs(t-e.t*1000)>120000)) continue;
+    vaxtlar.push(t);
+  }
+  return vaxtlar.sort((a,b)=>a-b);
+}
 function yenile(hal, state, env, now, oyat) {
   const d = TT.inboxDurum(state,now,{...TT.options(ayar(env)),tezYoxla:env.TIKTOK_QUTU_TEZ==="1"});
   if (hal) {
@@ -56,7 +74,7 @@ function yenile(hal, state, env, now, oyat) {
     if (bosaldi || sahibAcildi || yerArtib) {
       // Təkcə qaralama gözləyirsə, digər hesabın təkrar vaxtına toxunmadan oyat.
       for (const g of hal.gozle || []) {
-        if (!gozleyir(g,now) || (!bosaldi && !yerArtib && !g.sahib) || (g.avto && (d.sahibYeri || d.dolu))) continue;
+        if (!gozleyir(g,now) || (!bosaldi && !yerArtib && !g.sahib && !imzali(g,hal,env,now)) || (g.avto && (d.sahibYeri || d.dolu))) continue;
         oyandi = true;
         if (!g.sahib || g.tekrar.length===1) g.sonra = Math.min(g.sonra || now,now);
         else g.tikOyat = true;
@@ -64,7 +82,7 @@ function yenile(hal, state, env, now, oyat) {
     }
     // Açıq jurnala yalnız say və vaxt çıxır. TikTok açarları və
     // publish_id həmişə şifrəli vəziyyətdə qalır.
-    hal.tiktok = {t:now, ...d};
+    hal.tiktok = {t:now, ...d, gozleyenVaxtlar:gozleyenVaxtlar(hal,state,now)};
     if (d.qutuFasilesi && state.inboxLog && /^[1-9]\d{2,19}$/.test(String(env.SAHIB_TELEGRAM || "").trim())) destek.set(hal,{t:state.inboxRejectedAt*1000,id:state.inboxLog});
     else destek.delete(hal);
     (hal.fasileSon ||= {}).tiktok = d.sonra;
@@ -72,7 +90,8 @@ function yenile(hal, state, env, now, oyat) {
   }
   return d;
 }
-const saylar = d => "son 24 saatda qutu qəbzi " + d.qutu + ", dərc edilib " + d.derc + ", emalda " + d.emal;
+const saylar = d => "son 24 saatda dərc gözləyən bildiriş " + d.qutu + ", dərc edilib " + d.derc + ", emalda " + d.emal +
+  (d.qutuFasilesi ? ", TikTok pending_share fasiləsi" : d.dolu ? ", yerli sayğac dolub" : d.sahibYeri ? ", son yer sahib üçündür" : "");
 function sebeb(e, res, d, id) {
   const xeta = res.failed.find(([k])=>k===id || k==="token")?.[1];
   const kod = s => /^[a-z0-9_]{1,64}$/.test(s || "") ? s : "naməlum";
@@ -99,7 +118,7 @@ function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
   sorgu.set(hal,Infinity);
   return C.izle(C.hesab("tiktok",{},async () => {
     const {state,save} = await anbar(env,f);
-    const v2SahibGozleyir = hal.gozle?.some(g=>g.sahib && gozleyir(g,now));
+    const v2SahibGozleyir = hal.gozle?.some(g=>gozleyir(g,now) && (g.sahib || imzali(g,hal,env,now)));
     const res = await TT.run({ videos:[], state, save, now, env:ayar(env), fetch:f, log:()=>{}, v2Icaze:()=>false, v2SahibGozleyir });
     if (!state.auth || res.failed.some(([k])=>k==="token")) throw Error();
     await save();
@@ -156,9 +175,11 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   }
   // Yalnız borunun verdiyi bu konkret montaj. Artefakt göndərişində adi paket yoxlaması qalır.
   const emr = Math.max(Date.parse(x.gelib)||0,Date.parse(x.tekrar)||0);
-  const v2QutuSor = x.sahib===true && x.sahibBot===1 && emr>0 && emr<=now+30000 && aktual() &&
-    hal?.posted?.some(p=>p.id===meta.id && p.t===meta.rezT && p.pay==="sahib" && !p.nets.includes("tiktok")) &&
-    require("./son-kadr.cjs").temiz(x,file);
+  const birbasa = x.sahib===true && x.sahibBot===1 && emr>0 && emr<=now+30000 &&
+    hal?.posted?.some(p=>p.id===meta.id && p.t===meta.rezT && p.pay==="sahib" && !p.nets.includes("tiktok"));
+  const tesdiqli = razi && x.tesdiqli && !x.sahib && Number.isFinite(tikSon) &&
+    hal?.gozle?.some(g=>g.id===meta.id && g.iz===tesdiq && g.rezT===meta.rezT && imzali(g,hal,env,saat()));
+  const v2QutuSor = Boolean((birbasa || tesdiqli) && aktual() && require("./son-kadr.cjs").temiz(x,file));
   const res = await TT.run({ videos: [video], state, save, now, env: opt, fetch: f, log:()=>{}, v2Berpa, v2Aktual:aktual, v2QutuSor,
     v2Icaze: v => v === video && (razi || Q.avtomatik(x)) });
   if (state.auth) await save();
