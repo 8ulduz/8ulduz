@@ -2,11 +2,11 @@ v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Ak
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-minval_az/174648 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1567 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 44, geniş 0, 4dəq-az 1, kvota-az 0
+v2 secim: 824 ms — gələn 87, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 45, geniş 0, 4dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/168/8/4/0,ok/1102/8/5/0,ok/138/8/8/0,ok/559/8/5/5,ok/108/8/4/0,ok/620/8/4/3,ok/78/8/2/1,ok/198/8/6/0,ok/18/8/4/3,ok/499/8/4/2,ok/1162/8/2/1,ok/1042/8/5/5,ok/681/8/0/0,ok/378/8/3/2,ok/439/8/4/1,ok/982/8/8/8,ok/771/8/5/4,ok/288/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 72/72 kanal, video 84, ig 1/18 hesab, video 19, keş 17, ig ünvansız 13, x 13 (isti 15), 4 dəq 1, rss 948, sayt videosu 0, səhifə 4, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 86 namizəd (sahib 23, x 13, tg 84, ig 19, rss 948)
+v2 fetch: IG sıra ok/197/8/4/0,ok/1130/8/5/0,ok/167/8/8/0,ok/588/8/5/5,ok/17/8/4/0,ok/649/8/4/3,ok/107/8/2/1,ok/227/8/6/0,ok/47/8/4/3,ok/527/8/4/2,ok/1190/8/2/1,ok/1070/8/5/5,ok/709/8/0/0,ok/407/8/3/2,ok/467/8/4/1,ok/1010/8/8/8,ok/799/8/5/4,ok/317/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 85, ig 1/18 hesab, video 19, keş 17, ig ünvansız 13, x 13 (isti 15), 4 dəq 2, rss 948, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 87 namizəd (sahib 23, x 13, tg 85, ig 19, rss 948)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +36,5 @@ v2 skip: 2134887524325601518 — təhlükəsizlik rəddi yapışıqdır (qan: Ak
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-minval_az/174648 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1664 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 44, geniş 0, 4dəq-az 1, kvota-az 0
-v2 tesdiq: tg-news24azz/10157 — Paltar mağazasında oğurluq edən şəxs kameraya düşüb — mesaj 3527
+v2 secim: 571 ms — gələn 87, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 1, az 0, dünya 45, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 22, emalda 0
