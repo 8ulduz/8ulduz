@@ -1,4 +1,3 @@
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 fetch: TG axtarışı 29999 ms, cavab 72/72, müddət 10340 ms, yeni video yoxdur
 v2 fetch: sahib növbəsi 93
 v2 fetch: IG sıra ok/673/8/5/0,ok/643/8/5/0,ok/523/8/8/1,ok/553/8/4/2,ok/313/8/5/0,ok/493/8/2/2,ok/283/8/1/1,ok/463/8/6/0,ok/433/8/6/0,ok/373/8/3/2,ok/343/8/2/1,ok/253/8/6/6,ok/193/8/0/0,ok/163/8/3/3,ok/133/8/4/1,ok/103/8/8/8,ok/73/8/4/4,ok/13/8/8/7 X sıra 500/1,500/2,500/10,500/1,500/0,500/0,500/4,500/6,500/2,500/0,500/4,500/0,500/1,500/0,500/0
@@ -38,3 +37,4 @@ v2 skip: 2134797352208646174 — mövzu seçimi bağlıdır
 v2 skip: 2134797243873947767 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
