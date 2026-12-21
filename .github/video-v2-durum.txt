@@ -1,9 +1,3 @@
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
@@ -13,14 +7,14 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-oxuaze/204131 — köhnə xəbər: ilk dərc 277 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-oxuaze/204131 — köhnə xəbər: ilk dərc 279 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/174714 — təhlükəsizlik rəddi yapışıqdır (usaq: Polis aksiya zamanı uşağı yerə atıb.)
 v2 skip: tg-apa_az/132545 — təhlükəsizlik rəddi yapışıqdır (qan: Binanın çök səbəbi hələlik məlum deyil.)
 v2 skip: tg-globalinfo_az/52408 — mövzu seçimi bağlıdır
 v2 skip: 2135118114534613348 — mövzu seçimi bağlıdır
 v2 skip: 2135115213124882797 — mövzu seçimi bağlıdır
 v2 skip: 2135111840996970688 — mövzu seçimi bağlıdır
-v2 skip: tg-sportalaz/37149 — köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-sportalaz/37149 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135103015929757767 — mövzu seçimi bağlıdır
 v2 skip: 2135099738022084874 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135099485403443422 — mövzu seçimi bağlıdır
@@ -28,13 +22,19 @@ v2 skip: 2135097608804958349 — təhlükəsizlik rəddi yapışıqdır (ai: Don
 v2 skip: tg-idmanbiz/67667 — mövzu seçimi bağlıdır
 v2 skip: 2135094654026834381 — mövzu seçimi bağlıdır
 v2 skip: 2135092942679199756 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2836 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2838 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135091685935956127 — mövzu seçimi bağlıdır
-v2 skip: tg-bakupost/28715 — köhnə xəbər: ilk dərc 332 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-bakupost/28715 — köhnə xəbər: ilk dərc 334 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135087920553873524 — mövzu seçimi bağlıdır
 v2 skip: 2135087913964580887 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 358 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 358 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 360 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 360 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1114 ms — gələn 109, blok 17, köhnə 6, təkrar 21, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 1
+v2 fetch: IG sıra kes/330/8/6/0,kes/270/8/7/0,kes/240/8/8/0,kes/210/8/3/3,kes/90/8/3/3,kes/180/8/6/6,kes/30/8/2/1,kes/60/8/6/0,ok/0/8/2/2,kes/690/8/5/5,kes/540/8/3/0,kes/630/8/6/6,kes/570/8/0/0,kes/600/8/4/4,kes/390/8/3/0,kes/450/8/8/8,kes/420/8/6/6,kes/360/8/8/8, sorğu 1, saat 99/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
