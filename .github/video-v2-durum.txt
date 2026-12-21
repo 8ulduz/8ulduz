@@ -1,8 +1,12 @@
-v2 fetch: YT sıra ok,l503,l503,l503,l503,ok,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,ok,l503,ok,l503,l503,l503,l503,k404,l503,l503,ok,l503,ok,ok,l503,l503,ok,ok,l503,l503,l503,l503,l503,l503,l503,l503,ok,ok,k404,l503,ok,l503,l503,ok,k404,ok,l503,l503
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: IG sıra ok/75/8/4/0,ok/1066/8/5/0,ok/15/8/8/1,ok/285/8/4/4,ok/345/8/2/0,ok/675/8/2/2,ok/525/8/2/1,ok/555/8/6/0,ok/165/8/3/1,ok/645/8/4/2,ok/105/8/2/1,ok/825/8/5/5,ok/495/8/0/0,ok/435/8/3/2,ok/255/8/4/1,ok/135/8/8/8,ok/705/8/5/5,ok/195/8/8/7 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 72/72 kanal, video 67, ig 1/18 hesab, video 9, keş 17, ig ünvansız 7, x 19 (isti 15), 4 dəq 1, rss 853, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 78 namizəd (sahib 23, x 19, tg 67, ig 9, rss 853)
+v2 secim: 554 ms — gələn 78, blok 8, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sec: nəzarətçi paylaşımı dayandırıb (tam, əl ilə açılana qədər): instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 24, emalda 0
+v2 fetch: AnewZ RSS 7/7, TikTok bağlı
+v2 fetch: sahib növbəsi 95
+v2 fetch: AnewZ TV RSS 11/11, TikTok bağlı
+v2 fetch: IG sıra ok/210/8/4/0,ok/90/8/5/0,ok/150/8/8/1,ok/420/8/4/4,ok/30/8/2/0,ok/810/8/2/2,ok/660/8/2/1,ok/690/8/6/0,ok/300/8/3/1,ok/120/8/4/2,ok/240/8/2/1,ok/960/8/5/5,ok/630/8/0/0,ok/570/8/3/2,ok/390/8/4/1,ok/270/8/8/8,ok/840/8/5/5,ok/330/8/8/7 X sıra 500/3,404/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 69, ig 1/18 hesab, video 9, keş 17, ig ünvansız 7, x 19 (isti 15), 4 dəq 1, rss 856, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 78 namizəd (sahib 23, x 19, tg 69, ig 9, rss 856)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -28,13 +32,9 @@ v2 skip: tg-xeberleroxu/181698 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174643 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
-v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 502 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 504 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134891616053956748 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (başqa 1): tg-modern_azz/96860 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1491 ms — gələn 78, blok 8, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (tam, əl ilə açılana qədər): instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 24, emalda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 1 namizəd (başqa 1): tg-modern_azz/96860 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
