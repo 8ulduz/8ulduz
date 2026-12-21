@@ -1,3 +1,4 @@
+v2 fetch: 94 namizəd (sahib 24, x 38, tg 80, ig 4, rss 866)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +36,5 @@ v2 skip: 2134950503641686503 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 16:34:56 gün AZ 12 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər növbə 16:35:15 gün AZ 10 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 3/5 gün AZ 13 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 793 ms — gələn 94, blok 13, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 24-ci saniyədə hazırdır
-v2 tesdiq: tg-cbctvaz/75550 — İndoneziyada Semeru vulkanının üç dəfə püskürməsi qeydə alınıb. — mesaj 3551
+v2 secim: 776 ms — gələn 94, blok 13, köhnə 1, təkrar 20, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
