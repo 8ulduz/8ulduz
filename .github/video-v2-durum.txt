@@ -1,3 +1,8 @@
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
@@ -24,7 +29,7 @@ v2 skip: 2135097608804958349 — təhlükəsizlik rəddi yapışıqdır (ai: Don
 v2 skip: tg-idmanbiz/67667 — mövzu seçimi bağlıdır
 v2 skip: 2135094654026834381 — mövzu seçimi bağlıdır
 v2 skip: 2135092942679199756 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2829 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2830 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135091685935956127 — mövzu seçimi bağlıdır
 v2 skip: tg-bakupost/28715 — köhnə xəbər: ilk dərc 326 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135087920553873524 — mövzu seçimi bağlıdır
@@ -33,8 +38,3 @@ v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 352 dəq əvvəl (h�
 v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 352 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1311 ms — gələn 113, blok 17, köhnə 6, təkrar 21, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
-v2 fetch: IG sıra kes/572/8/6/0,kes/542/8/7/0,kes/482/8/8/0,kes/452/8/3/3,kes/212/8/3/3,kes/392/8/6/6,kes/302/8/2/1,kes/362/8/6/0,kes/272/8/2/2,kes/182/8/5/5,kes/32/8/3/0,kes/122/8/6/6,kes/62/8/0/0,kes/92/8/4/4,ok/2/8/3/0,kes/662/8/8/8,kes/632/8/6/6,kes/602/8/8/8, sorğu 1, saat 100/100
-v2 tesdiq: tg-demokrataz/22502 — təsdiq müddəti bitdi
