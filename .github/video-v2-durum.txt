@@ -31,10 +31,10 @@ v2 skip: tg-mediaaznews/218758 — mövzu seçimi bağlıdır
 v2 skip: 2135021784609218859 — mövzu seçimi bağlıdır
 v2 skip: 2135019967703589019 — mövzu seçimi bağlıdır
 v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Zəlzələdən sonra küçələrdə yaranan panik)
-v2 skip: tg-publika_az1/54610 — köhnə xəbər: ilk dərc 224 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 13 şəxsi 7, youtube son 60 dəq 2/5 gün AZ 18 digər 2 təsdiq 13 şəxsi 7, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 4
-v2 az: 1 namizəd (başqa 1): tg-unikal_az/102630 237dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1431 ms — gələn 108, blok 12, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 14037 ms, yeni video var
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 16, emalda 0, saatın son yeri sahib üçündür
+v2 az: 1 namizəd (başqa 1): tg-unikal_az/102630 239dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 2 növbədə, təzə 2: 2134990537484624341 2134821963298140268
+v2 secim: 1058 ms — gələn 109, blok 12, köhnə 1, təkrar 20, sahib 2, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: sahib nitq alinmadi cəhd 9
+v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı
+v2 tesdiq: 2135040094096830795 — Putin Sankt-Peterburq Nüvə Fizikası İnstitutunu ziyarət etdi. — mesaj 3598
