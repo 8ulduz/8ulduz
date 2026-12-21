@@ -1,14 +1,11 @@
-v2 skip: tg-xeberleroxu/181684 — eyni hadisə 182 dəq əvvəl
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 665 ms — gələn 87, blok 7, köhnə 0, təkrar 20, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 secim: 628 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 95
-v2 fetch: IG sıra ok/505/8/4/0,ok/175/8/5/0,ok/475/8/8/0,ok/896/8/5/5,ok/115/8/4/0,ok/957/8/4/3,ok/145/8/2/1,ok/535/8/6/0,ok/355/8/4/3,ok/836/8/4/2,ok/55/8/2/1,ok/85/8/5/5,ok/1018/8/0/0,ok/716/8/3/2,ok/235/8/4/1,ok/1319/8/8/8,ok/1108/8/5/4,ok/626/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/2
-v2 fetch: tg 71/72 kanal, video 83, ig 0/18 hesab, video 19, keş 18, ig ünvansız 13, x 13 (isti 15), 4 dəq 1, rss 943, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 86 namizəd (sahib 23, x 13, tg 83, ig 19, rss 943)
+v2 fetch: IG sıra ok/601/8/4/0,ok/271/8/5/0,ok/571/8/8/0,ok/30/8/5/4,ok/211/8/4/0,ok/1053/8/4/3,ok/241/8/2/1,ok/631/8/6/0,ok/91/8/4/3,ok/932/8/4/2,ok/151/8/2/1,ok/181/8/5/5,ok/1114/8/0/0,ok/812/8/3/2,ok/331/8/4/1,ok/61/8/8/8,ok/1204/8/5/4,ok/722/8/8/8 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,200/0,500/6,500/0,500/2
+v2 fetch: tg 72/72 kanal, video 84, ig 0/18 hesab, video 18, keş 18, ig ünvansız 13, x 13 (isti 15), 4 dəq 1, rss 956, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 86 namizəd (sahib 23, x 13, tg 84, ig 18, rss 956)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +32,9 @@ v2 skip: tg-minval_az/174643 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
 v2 skip: 2134891616053956748 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 12:48:23 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:48:46 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 7 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 588 ms — gələn 86, blok 7, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/602/8/4/0,kes/272/8/4/0,kes/572/8/8/0,kes/31/8/4/4,ok/1/8/5/0,kes/1054/8/3/3,kes/242/8/2/1,kes/632/8/5/0,kes/92/8/3/3,kes/933/8/2/2,kes/152/8/1/1,kes/182/8/5/5,kes/1115/8/0/0,kes/813/8/2/2,kes/332/8/2/1,kes/62/8/8/8,kes/1205/8/4/4,kes/723/8/8/8, sorğu 1, saat 100/100
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 20, emalda 0
