@@ -1,6 +1,13 @@
-v2 fetch: IG sıra ok/506/8/4/0,ok/476/8/5/0,ok/806/8/8/1,ok/206/8/4/3,ok/266/8/2/0,ok/86/8/2/2,ok/416/8/2/1,ok/446/8/6/0,ok/386/8/3/1,ok/56/8/4/2,ok/596/8/2/1,ok/236/8/5/5,ok/956/8/0/0,ok/836/8/3/2,ok/146/8/4/1,ok/26/8/8/8,ok/116/8/5/5,ok/626/8/8/7 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,404/0,500/2
-v2 fetch: tg 71/72 kanal, video 64, ig 1/18 hesab, video 8, keş 17, ig ünvansız 7, x 20 (isti 15), 4 dəq 2, rss 820, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 2, uyğun 0
-v2 fetch: 81 namizəd (sahib 23, x 20, tg 64, ig 8, rss 820)
+v2 fetch: əlavə lent 40/65, fasilə 5, müddət 16808 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
+v2 fetch: YT say 39/41, artım 0, sıra 2,3,5,6,8,9,10,11,13,15,16,18,19,20,21,23,26,27,28,30,31,33,34,35,36,38,41,42,43,44,45,46,48,49,51,52,54,55,57
+v2 fetch: yerli sayt 18/19, YouTube 15/59 (59), YT API ok #18, Facebook icaze (27), icazə 0, limit 0, xəta 45, təzə sayt/yt/fb 5/0/0, gencexeber.az xeta, lent_503 40, kanal_404 3, lent_404 1, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 16886 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,l503,l503,ok,l503,l503,ok,l503,l503,l503,l503,ok,l503,ok,l503,l503,ok,l503,l503,l503,l503,ok,l503,ok,ok,l503,l503,l503,k404,l503,l503,ok,l503,l503,l503,l503,l503,l503,ok,ok,l503,l503,l503,l503,l503,l503,l404,l503,l503,k404,l503,l503,ok,l503,l503,k404,l503,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 95
+v2 fetch: IG sıra ok/680/8/4/0,ok/650/8/5/0,ok/980/8/8/1,ok/379/8/4/3,ok/439/8/2/0,ok/259/8/2/2,ok/109/8/2/1,ok/139/8/6/0,ok/559/8/3/1,ok/229/8/4/2,ok/770/8/2/1,ok/409/8/5/5,ok/79/8/0/0,ok/19/8/3/2,ok/49/8/4/1,ok/199/8/8/8,ok/289/8/5/5,ok/800/8/8/7 X sıra 500/3,500/1,500/1,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,200/0,500/2
+v2 fetch: tg 72/72 kanal, video 66, ig 1/18 hesab, video 8, keş 17, ig ünvansız 7, x 19 (isti 15), 4 dəq 1, rss 823, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 2, uyğun 0
+v2 fetch: 78 namizəd (sahib 23, x 19, tg 66, ig 8, rss 823)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -21,20 +28,13 @@ v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-Axaraz/144132 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-minval_az/174643 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54593 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
-v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 495 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134891616053956748 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-xeberleroxu/181684 — eyni hadisə 117 dəq əvvəl
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/19999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 3/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 2 namizəd (başqa 1, keçdi 1): tg-Axaraz/144132 8dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18059042453615484 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 894 ms — gələn 81, blok 8, köhnə 3, təkrar 20, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 1, kvota-az 0
-v2 sec: nəzarətçi paylaşımı dayandırıb (tam, əl ilə açılana qədər): instagram: eyni video 70 dəqiqə arayla (3/3 kadr eyni)
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 24, emalda 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-vesti_az/102306 2dəq keçdi
