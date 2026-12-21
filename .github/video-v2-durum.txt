@@ -1,11 +1,3 @@
-v2 fetch: dəqiqəlik lent 27-ci saniyədə hazırdır
-v2 fetch: IG sıra ok/1809/8/2/0,ok/1869/8/3/0,ok/1689/8/8/0,ok/218/8/4/1,sebeke/338/8/4/0,ok/188/8/2/2,ok/1659/8/4/0,ok/368/8/7/0,ok/2019/8/5/5,ok/2109/8/6/5,ok/1839/8/1/0,ok/38/8/5/5,ok/308/8/0/0,ok/1959/8/2/2,ok/128/8/6/0,ok/8/8/8/8,ok/98/8/4/3,ok/1929/8/8/7 X sıra 500/2,500/2,500/2,500/0,500/4,500/0,500/3,500/6,500/3,500/0,500/4,500/1,500/10,500/0,500/4
-v2 fetch: tg 72/72 kanal, video 78, ig 1/18 hesab, video 15, keş 17, ig ünvansız 20, x 40 (isti 15), 4 dəq 1, rss 956, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 98 namizəd (sahib 24, x 40, tg 78, ig 15, rss 956)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
@@ -23,6 +15,7 @@ v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-sumqayit24_az/24925 — eyni video
 v2 skip: tg-aztv_resmi/50526 — təhlükəsizlik rəddi yapışıqdır (qan: Hərbi təlim və ya döyüş səhnəsi zamanı baş verən əlbəyaxa döyüş)
 v2 skip: 2134983741453836502 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218735 — mövzu seçimi bağlıdır
@@ -31,10 +24,17 @@ v2 skip: 2134979808744402982 — mövzu seçimi bağlıdır
 v2 skip: 2134979320313442378 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/181708 — mövzu seçimi bağlıdır
 v2 skip: 2134973910202585272 — eyni video
-v2 skip: tg-unikal_az/102611 — eyni hadisə 257 dəq əvvəl
+v2 skip: tg-unikal_az/102611 — eyni hadisə 258 dəq əvvəl
 v2 skip: 2134968946549993673 — mövzu seçimi bağlıdır
 v2 skip: 2134967115312775444 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58751 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 15 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24925 1dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 17:52:29 gün AZ 14 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 17:51:58 gün AZ 11 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 3/5 gün AZ 16 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24925 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 545 ms — gələn 98, blok 11, köhnə 0, təkrar 23, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 8
+v2 post: instagram — https://www.instagram.com/reel/DhNmfJAhzAq/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-sumqayit24_az/24925 — Novxanı yolunda 3 maşın toqquşdu — facebook, instagram, youtube
+v2 merhele: tg-sumqayit24_az/24925 — aşkar 64 s (ilk oxunuş 61 s, növbə 3 s), endirmə 2 s, tərcümə 10 s, montaj 13 s, yükləmə 50 s, cəmi 144 s
+v2 gecikme: tg-sumqayit24_az/24925 — Novxanı yolunda 3 maşın toqquşdu — aşkar 64 s (ilk oxunuş 61 s, növbə 3 s), endirmə 2 s, tərcümə 10 s, montaj 13 s, yükləmə 50 s, cəmi 144 s, təzə facebook=https://www.facebook.com/reel/4826085374384435 instagram=https://www.instagram.com/reel/DhNmfJAhzAq/ youtube=https://youtu.be/k6WtwJPBfQY
