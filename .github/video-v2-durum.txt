@@ -1,5 +1,3 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
@@ -14,16 +12,16 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2707 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/181731 — köhnə xəbər: ilk dərc 2709 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18188128159437448 — təhlükəsizlik rəddi yapışıqdır (qan: Ailə münaqişəsi zəminində baş verən hadisə)
-v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135086393529630968 — köhnə xəbər: ilk dərc 232 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135084603014877295 — köhnə xəbər: ilk dərc 232 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135080360950329512 — mövzu seçimi bağlıdır
 v2 skip: 2135076976432214029 — mövzu seçimi bağlıdır
 v2 skip: tg-bakivaxti_media/62413 — eyni video
-v2 skip: 2135071658134376531 — köhnə xəbər: ilk dərc 229 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135071658134376531 — köhnə xəbər: ilk dərc 232 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135071291098984647 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyətdə olması)
-v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2707 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2709 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135068568177746243 — mövzu seçimi bağlıdır
 v2 skip: 2135065264131551479 — mövzu seçimi bağlıdır
 v2 skip: 2135061391602020863 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -31,10 +29,12 @@ v2 skip: 2135057878864036242 — təhlükəsizlik rəddi yapışıqdır (usaq: A
 v2 skip: 2135057710156566697 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20041 — mövzu seçimi bağlıdır
 v2 skip: 2135055193683435743 — mövzu seçimi bağlıdır
-v2 skip: tg-qafqazinfo/52014 — köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-qafqazinfo/52014 — köhnə xəbər: ilk dərc 206 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135053427117842580 — mövzu seçimi bağlıdır
 v2 skip: tg-vesti_az/102352 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilə dron zərbəsi endirilib.)
-v2 skip: 2135050596617167153 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 10, youtube son 60 dəq 2/5 gün AZ 25 digər 2 təsdiq 14 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 10 şəxsi 6
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1253 ms — gələn 120, blok 14, köhnə 6, təkrar 22, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis nitq alinmadi cəhd 12
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
