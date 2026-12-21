@@ -1,5 +1,3 @@
-v2 fetch: 102 namizəd (sahib 26, x 56, tg 50, ig 13, rss 764)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -36,5 +34,7 @@ v2 skip: 2135004865885863958 — mövzu seçimi bağlıdır
 v2 skip: 2135004801578815599 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-Axaraz/144175 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 2 təsdiq 13 şəxsi 6, youtube son 60 dəq 3/5 gün AZ 18 digər 2 təsdiq 13 şəxsi 6, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 8 şəxsi 3
-v2 az: 1 namizəd (başqa 1): tg-futbolpressaz/58767 2dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
+v2 az: 1 namizəd (başqa 1): tg-futbolpressaz/58767 3dəq mövzu seçimi bağlıdır
+v2 sahib: 1 növbədə, təzə 1: 2134990537484624341
+v2 secim: 2657 ms — gələn 103, blok 15, köhnə 1, təkrar 20, sahib 1, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-unikal_az/102627 — təsdiq müddəti bitdi
