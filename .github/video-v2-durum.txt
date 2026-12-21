@@ -1,6 +1,3 @@
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
@@ -33,8 +30,11 @@ v2 skip: tg-mediaaznews/218758 — mövzu seçimi bağlıdır
 v2 skip: 2135021784609218859 — mövzu seçimi bağlıdır
 v2 skip: 2135019967703589019 — mövzu seçimi bağlıdır
 v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Zəlzələdən sonra küçələrdə yaranan panik)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 16 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 14 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 19 digər 2 təsdiq 13 şəxsi 9, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 3 digər 0 təsdiq 9 şəxsi 5
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 16 digər 2 təsdiq 13 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 14 digər 2 təsdiq 13 şəxsi 9, youtube son 60 dəq 5/5 gün AZ 19 digər 2 təsdiq 13 şəxsi 9, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2291 ms — gələn 110, blok 16, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 16, emalda 0, saatın son yeri sahib üçündür
+v2 secim: 2844 ms — gələn 109, blok 16, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sahib: 2134961828430053628 natamam, nəticə çatdı
+v2 post: 2134961828430053628 — ÖLÜ TAKLİDİ EDƏN TANK: RUS ƏSGƏRLƏRİ TƏLƏYƏ SALINDI — facebook, instagram, youtube, telegram
+v2 merhele: 2134961828430053628 — aşkar 22111 s, endirmə 0 s, tərcümə 26 s, montaj 78 s, yükləmə 78 s, cəmi 22298 s
+v2 gecikme: 2134961828430053628 — ÖLÜ TAKLİDİ EDƏN TANK: RUS ƏSGƏRLƏRİ TƏLƏYƏ SALINDI — aşkar 22111 s, endirmə 0 s, tərcümə 26 s, montaj 78 s, yükləmə 78 s, cəmi 22298 s, təzə deyil facebook=https://www.facebook.com/reel/1730470738445398 instagram=https://www.instagram.com/reel/DhN8f3uHsOY/ youtube=https://youtu.be/k2-_NebFO0c telegram=https://t.me/sekkizulduz_az/1839
