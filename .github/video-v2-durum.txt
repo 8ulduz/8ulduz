@@ -1,8 +1,3 @@
-v2 fetch: 110 namizəd (sahib 28, x 55, tg 54, ig 19, rss 698)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
@@ -21,7 +16,6 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134821963298140268 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-unikal_az/102630 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-xeberleroxu/181726 — təhlükəsizlik rəddi yapışıqdır (qan: Məktəbə bıçaqlı hücum edilməsi.)
 v2 skip: 2135039760452235281 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58764 — mövzu seçimi bağlıdır
@@ -33,8 +27,14 @@ v2 skip: tg-mediaaznews/218758 — mövzu seçimi bağlıdır
 v2 skip: 2135021784609218859 — mövzu seçimi bağlıdır
 v2 skip: 2135019967703589019 — mövzu seçimi bağlıdır
 v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Zəlzələdən sonra küçələrdə yaranan panik)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 13 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 18 digər 2 təsdiq 13 şəxsi 8, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 3 digər 0 təsdiq 9 şəxsi 4
-v2 az: 1 namizəd (başqa 1): tg-unikal_az/102630 241dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 1119 ms — gələn 110, blok 12, köhnə 1, təkrar 21, sahib 2, təcili 0, az 0, dünya 57, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 16, emalda 1, son saatda 5
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 13 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 18 digər 2 təsdiq 13 şəxsi 8, tiktok son 60 dəq 5/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 5
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1084 ms — gələn 108, blok 12, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/450/8/4/0,kes/540/8/5/0,kes/962/8/8/0,kes/360/8/2/2,kes/60/8/4/1,kes/994/8/3/3,kes/812/8/3/0,kes/180/8/6/0,kes/120/8/3/3,kes/842/8/5/5,ok/0/8/3/0,kes/872/8/5/5,kes/782/8/0/0,kes/330/8/1/1,kes/662/8/3/0,kes/270/8/8/8,kes/632/8/4/4,kes/240/8/8/8, sorğu 1, saat 93/100
+v2 post: instagram — https://www.instagram.com/reel/DhN7GSaSH4i/
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 12049 ms, yeni video yoxdur
+v2 sahib: 2134821963298140268 tam, nəticə çatdı
+v2 post: 2134821963298140268 — Əlavə qeydiyyatdan keçmiş baqaj üçün pul ödəmədikdə — facebook, instagram, youtube, telegram
+v2 merhele: 2134821963298140268 — aşkar 54710 s, endirmə 0 s, tərcümə 51 s, montaj 21 s, yükləmə 94 s, cəmi 54883 s
+v2 gecikme: 2134821963298140268 — Əlavə qeydiyyatdan keçmiş baqaj üçün pul ödəmədikdə — aşkar 54710 s, endirmə 0 s, tərcümə 51 s, montaj 21 s, yükləmə 94 s, cəmi 54883 s, təzə deyil facebook=https://www.facebook.com/reel/1226400069815621 instagram=https://www.instagram.com/reel/DhN7GSaSH4i/ youtube=https://youtu.be/geqygjenqf8 telegram=https://t.me/sekkizulduz_az/1837
