@@ -1,4 +1,3 @@
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2026-12-22
 v2 fetch: sahib növbəsi 100
 v2 fetch: IG sıra ok/782/8/4/0,ok/88/8/5/0,ok/511/8/8/0,ok/150/8/3/2,ok/632/8/4/1,ok/542/8/3/3,ok/360/8/4/0,ok/270/8/7/0,ok/602/8/3/3,ok/390/8/5/5,ok/572/8/3/0,ok/420/8/5/5,ok/330/8/0/0,ok/752/8/1/1,ok/210/8/6/0,ok/28/8/8/8,ok/180/8/4/4,ok/722/8/8/8 X sıra 500/2,404/3,500/2,500/0,404/3,500/1,404/3,500/7,404/2,500/8,500/4,500/1,404/10,500/0,500/5
 v2 fetch: tg 72/72 kanal, video 53, ig 1/18 hesab, video 19, keş 17, ig ünvansız 13, x 50 (isti 15), 4 dəq 0, rss 702, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 1, uyğun 0
@@ -38,3 +37,4 @@ v2 skip: 2135012590774333692 — təhlükəsizlik rəddi yapışıqdır (qan: Z�
 v2 skip: tg-publika_az1/54610 — köhnə xəbər: ilk dərc 221 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 13 şəxsi 7, youtube son 60 dəq 2/5 gün AZ 18 digər 2 təsdiq 13 şəxsi 7, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 9 şəxsi 4
 v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
