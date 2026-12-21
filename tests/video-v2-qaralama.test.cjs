@@ -808,3 +808,66 @@ test("Gözləyən siyahı yalnız açıq videonun yoxlanmış vaxtıdır, şəxs
   await TK.izle(state,{...deps,now:now+61000});
   assert.deepEqual(state.tiktok.gozleyenVaxtlar,[times[0]]);
 });
+
+test("Eyni yükləmənin təsdiqli ictimai post nömrəsi köhnə bildirişin yerini açır, beşinci yer qalır", async t=>{
+  const d=avtoHazir(t), {state,ctx,now,elave,say,hal}=d;
+  kohne(d,4,4);
+  elave("ilk",now-900000);
+  elave("yeni",now-600000);
+  await TK.izle(state,d.deps);
+  assert.equal(state.tiktok.qutu,4);
+  const normal=d.deps.fetch;
+  let id="0", oyandi=0;
+  const f=async(url,opt)=>{
+    if(url.endsWith("/status/fetch/") && JSON.parse(opt.body).publish_id==="q2")
+      return new Response('{"data":{"status":"SEND_TO_USER_INBOX","publicaly_available_post_id":['+id+']}}');
+    return normal(url,opt);
+  };
+  const izle=s=>TK.izle(state,{...d.deps,fetch:f,now:now+s*1000,oyat:()=>oyandi++});
+  await izle(31);
+  assert.equal(state.tiktok.qutu,4);
+  assert.equal(oyandi,0);
+  id="7891234567891234567";
+  await izle(62);
+  assert.equal(state.tiktok.qutu,3);
+  assert.equal(state.tiktok.derc,1);
+  assert.equal(hal().posted.old2.id,id);
+  assert.equal(oyandi,1);
+  await N.isle({...ctx,f,now:now+63000});
+  await N.isle({...ctx,f,now:now+64000});
+  assert.equal(say.uploads,1);
+  assert.ok(hal().posted.yeni?.p);
+  assert.equal(state.tiktok.sahibYeri,true);
+  assert.ok(!JSON.stringify(state.tiktok).includes(id));
+});
+
+test("Hesab yoxlaması profil adı ilə istifadəçi adını ayırır, məxfi məlumatı çıxarmır",async t=>{
+  const d=inbox(t,"user.info.basic,video.upload"), state=H.bos();
+  kohne(d,4,4);
+  let calls=0;
+  const user={open_id:"private-account-id",display_name:"8ULDUZ"};
+  const f=async(url,opt)=>{
+    if (!url.includes("/user/info/")) return d.deps.fetch(url,opt);
+    calls++;
+    assert.equal(opt.method,"GET");
+    assert.equal(url,"https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name");
+    return new Response(JSON.stringify({data:{user}}));
+  };
+  for (const s of [0,61,122]) await TK.izle(state,{...d.deps,fetch:f,now:d.now+s*1000});
+  assert.equal(calls,1);
+  assert.equal(state.tiktok.hesab,"ad_uygun");
+  assert.doesNotMatch(JSON.stringify(state.tiktok),/private-account-id|8ULDUZ|secret-access/);
+  assert.equal(d.say.opens,0);
+  const profil={access:"test",scope:"user.info.basic,user.info.profile",openId:user.open_id};
+  const yoxla=()=>TT.hesabUyumu(async(url)=>{
+    assert.ok(url.endsWith("display_name,username"));
+    return new Response(JSON.stringify({data:{user}}));
+  },profil);
+  user.username="ferqli";
+  assert.equal(await yoxla(),"istifadeci_ferqli");
+  user.username="8ulduz.az";
+  assert.equal(await yoxla(),"istifadeci_uygun");
+  user.open_id="ferqli";
+  assert.equal(await yoxla(),"baglanti_ferqli");
+  assert.equal(await TT.hesabUyumu(async()=>{throw Error("şəbəkə")},profil),"yoxlanmadi");
+});

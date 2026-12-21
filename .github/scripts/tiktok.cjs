@@ -203,6 +203,21 @@ async function api(f, token, p, body, method = "POST", timeout = 30000) {
   return { status: r.status, code, logId:j?.error?.log_id, retryAfter:r.headers?.get?.("retry-after"), message: clean(j?.error?.message).slice(0, 200), data: j?.data || {}, raw };
 }
 
+// Diaqnostika üçün yalnız mövcud icazələrdən istifadə olunur. Hesabın
+// adı unikal istifadəçi adını əvəz etmir. Xam profil jurnala yazılmır.
+async function hesabUyumu(f, auth) {
+  const scopes = new Set(String(auth?.scope || "").split(/[,\s]+/));
+  if (!auth?.access || !scopes.has("user.info.basic")) return "icaze_yoxdur";
+  const fields = "open_id,display_name" + (scopes.has("user.info.profile") ? ",username" : "");
+  const r = await api(f,auth.access,"user/info/?fields="+fields,undefined,"GET",4000);
+  const u = r.data?.user;
+  if (r.status!==200 || r.code!=="ok" || !u?.open_id) return "yoxlanmadi";
+  if (auth.openId && auth.openId!==u.open_id) return "baglanti_ferqli";
+  if (u.username) return String(u.username).toLowerCase()==="8ulduz.az" ? "istifadeci_uygun" : "istifadeci_ferqli";
+  if (!u.display_name) return "yoxlanmadi";
+  return /^@?8ulduz(?:\.az)?$/i.test(String(u.display_name).replace(/\s+/g,"")) ? "ad_uygun" : "ad_ferqli";
+}
+
 // Abunə çağırışı (sahib, 2026-11-25: «baxanlar abunə olsunlar»): vəd videodakı ilə eynidir — eyni dil profili (video-dil.cjs,
 // 2026-11-26): videonun dili video.json «lang»-dır (profili yoxdursa az), mətnlər .github/video-dil/<dil>.json «tiktok» və «abune»
 // bölmələrindədir. VED — az profilininki.
@@ -357,10 +372,17 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
     if (st && !PENDING.has(st)) break;
   }
   const reason = d.fail_reason || "";
+  // TikTok yalnız artıq ictimai dərc olunmuş videonun nömrəsini qaytarır.
+  // Həmin publish_id üçün cari, uğurlu cavabın data hissəsini yoxla.
+  // int64 nömrəni JS Number-a çevirmədən oxu.
+  const ids = d.publicaly_available_post_id;
+  const m = Array.isArray(ids) && ids.length && String(raw).match(/"publicaly_available_post_id"\s*:\s*\[\s*(?:"([1-9]\d{0,18})"|([1-9]\d{0,18}))\s*(?=,|\])/);
+  const id = m && (m[1] || m[2]);
+  if (id && (ids[0]===id || ids[0]===Number(id)) && BigInt(id)<=9223372036854775807n) {
+    entry.id = id;
+    if (entry.v==="inbox" && st===INBOX_WAIT && !reason) st="PUBLISH_COMPLETE";
+  }
   entry.s = st === "FAILED" ? `FAILED:${reason || "?"}` : st || entry.s;
-  // Post nömrəsi int64-dür (19 rəqəm): JSON.parse onu yuvarlaqlaşdırır, ona görə xam cavabdan oxunur. Sahə adı TikTok-da belədir (sic).
-  const id = (String(raw).match(/"publicaly_available_post_id"\s*:\s*\[\s*"?(\d+)/) || [])[1];
-  if (id) entry.id = id;
   // Sonrakı dövrələrdə dərc olunmamış qaralama üçün eyni sətir hər dəfə yazılmır.
   if (!wait && st === old && st === INBOX_WAIT) return entry.s;
   // publish_id jurnalda (koordinator, 2026-12-01: hər paylaşımın platforma nömrəsi görünsün — silmə və yoxlama üçün).
@@ -843,5 +865,5 @@ async function main() {
   if ((res.failed.length && !res.posted.length) || oxu.dayan) process.exitCode = 1;
 }
 
-module.exports = { VED, policyOf, options, authUrl, codeFrom, chunks, seal, unseal, access, caption, foreignReason, policyReason, readVideos, mp4Duration, run, connect, makeTestVideo, inboxDurum, SCOPES, REDIRECT, PRIVACY };
+module.exports = { hesabUyumu, VED, policyOf, options, authUrl, codeFrom, chunks, seal, unseal, access, caption, foreignReason, policyReason, readVideos, mp4Duration, run, connect, makeTestVideo, inboxDurum, SCOPES, REDIRECT, PRIVACY };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e).slice(0, 300)); process.exitCode = 1; });

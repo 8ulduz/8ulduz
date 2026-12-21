@@ -34,6 +34,14 @@ async function anbar(env, f) {
 }
 const C = require("./catdir.cjs"), H = require("./hal.cjs");
 const sorgu = new WeakMap();
+const hesabKes = new WeakMap();
+async function hesabiYoxla(hal,state,env,f,now) {
+  const kes=hesabKes.get(hal);
+  if (kes && kes.bagli===state.auth && now<kes.son) return;
+  const auth=TT.unseal(state.auth,env.TIKTOK_CLIENT_SECRET);
+  const netice=await TT.hesabUyumu(f,auth).catch(()=>"yoxlanmadi");
+  hesabKes.set(hal,{bagli:state.auth,son:now+(netice==="yoxlanmadi"?300000:1800000),netice});
+}
 const xetaSon = new WeakMap();
 // Yalnız sahibin şəxsi nəticə mesajı üçündür. hal faylı ictimaidir.
 const destek = new WeakMap();
@@ -82,7 +90,9 @@ function yenile(hal, state, env, now, oyat) {
     }
     // Açıq jurnala yalnız say və vaxt çıxır. TikTok açarları və
     // publish_id həmişə şifrəli vəziyyətdə qalır.
-    hal.tiktok = {t:now, ...d, gozleyenVaxtlar:gozleyenVaxtlar(hal,state,now)};
+    const kes=hesabKes.get(hal);
+    hal.tiktok = {t:now, ...d, gozleyenVaxtlar:gozleyenVaxtlar(hal,state,now),
+      ...(kes && kes.bagli===state.auth && now<kes.son && {hesab:kes.netice})};
     if (d.qutuFasilesi && state.inboxLog && /^[1-9]\d{2,19}$/.test(String(env.SAHIB_TELEGRAM || "").trim())) destek.set(hal,{t:state.inboxRejectedAt*1000,id:state.inboxLog});
     else destek.delete(hal);
     (hal.fasileSon ||= {}).tiktok = d.sonra;
@@ -122,6 +132,7 @@ function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
     const res = await TT.run({ videos:[], state, save, now, env:ayar(env), fetch:f, log:()=>{}, v2Icaze:()=>false, v2SahibGozleyir });
     if (!state.auth || res.failed.some(([k])=>k==="token")) throw Error();
     await save();
+    if (hal.tiktok?.qutu && !res.statusXeta) await hesabiYoxla(hal,state,env,f,now);
     const d = yenile(hal,state,env,now,oyat);
     for (const [id,e] of Object.entries(state.posted || {})) {
       if (!catdi(e) || now - e.t*1000 >= 25*3600e3) continue;
