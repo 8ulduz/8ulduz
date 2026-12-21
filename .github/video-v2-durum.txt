@@ -1,3 +1,8 @@
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
@@ -14,7 +19,7 @@ v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-bakivaxti_media/62413 — eyni video
-v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2629 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2630 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135068568177746243 — mövzu seçimi bağlıdır
 v2 skip: 2135061391602020863 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135057878864036242 — təhlükəsizlik rəddi yapışıqdır (usaq: Atanın övladını qorumaq üçün etdiyi hərəkət.)
@@ -33,8 +38,3 @@ v2 skip: tg-futbolpressaz/58764 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42991 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 22:34:54 gün AZ 19 digər 2 təsdiq 14 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 22:25:30 gün AZ 16 digər 2 təsdiq 14 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 23 digər 2 təsdiq 14 şəxsi 10, tiktok son 60 dəq 4/5 gün AZ 6 digər 0 təsdiq 10 şəxsi 6
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 1466 ms — gələn 126, blok 17, köhnə 1, təkrar 22, sahib 2, təcili 0, az 0, dünya 64, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, saatın son yeri sahib üçündür
