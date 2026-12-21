@@ -1,8 +1,6 @@
-v2 secim: 130 ms — gələn 42, blok 13, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 0, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 93
-v2 fetch: IG sıra ok/179/8/5/0,ok/149/8/5/0,ok/119/8/8/1,ok/59/8/4/2,ok/479/8/5/0,ok/29/8/2/2,ok/659/8/1/1,ok/599/8/6/0,ok/569/8/6/0,ok/539/8/3/2,ok/509/8/2/1,ok/419/8/6/6,ok/389/8/0/0,ok/359/8/3/3,ok/329/8/4/1,ok/299/8/8/8,ok/239/8/4/4,ok/209/8/8/7 X sıra 500/1,404/1,500/10,500/1,500/4,404/0,500/4,500/6,500/2,500/0,500/4,404/0,500/6,500/0,404/0
-v2 fetch: tg 71/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 3, x 21 (isti 15), 4 dəq 0, rss 146, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 42 namizəd (sahib 21, x 21, tg 0, ig 0, rss 146)
+v2 fetch: IG sıra ok/323/8/5/0,ok/293/8/5/0,ok/263/8/8/1,ok/203/8/4/2,ok/623/8/5/0,ok/173/8/2/2,ok/143/8/1/1,ok/113/8/6/0,ok/83/8/6/0,ok/23/8/3/2,ok/653/8/2/1,ok/563/8/6/6,ok/533/8/0/0,ok/503/8/3/3,ok/473/8/4/1,ok/443/8/8/8,ok/383/8/4/4,ok/353/8/8/7 X sıra 500/1,404/1,500/10,404/1,500/4,500/0,500/4,500/6,500/2,500/0,500/4,500/0,500/6,500/0,500/0
+v2 fetch: tg 72/72 kanal, video 0, ig 1/18 hesab, video 0, keş 17, ig ünvansız 3, x 21 (isti 15), 4 dəq 0, rss 142, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 42 namizəd (sahib 21, x 21, tg 0, ig 0, rss 142)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: 2134778370361851994 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 142 ms — gələn 42, blok 13, köhnə 0, təkrar 19, sahib 0, təcili 0, az 0, dünya 1, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2134787685571330380 — təsdiq müddəti bitdi
