@@ -1,4 +1,3 @@
-v2 fetch: tg 70/72 kanal, video 87, ig 1/18 hesab, video 28, keş 17, ig ünvansız 23, x 14 (isti 15), 4 dəq 1, rss 824, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 85 namizəd (sahib 24, x 14, tg 87, ig 28, rss 824)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 secim: 574 ms — gələn 85, blok 11, köhnə 0, təkrar 20, sahib 0, təcil
 v2 montaj: baxis nitq alinmadi cəhd 9
 v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 14, emalda 0
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
