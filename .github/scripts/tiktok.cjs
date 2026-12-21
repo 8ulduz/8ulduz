@@ -553,8 +553,8 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
     }
     // SEND_TO_USER_INBOX çatdırılma qəbzidir. Tətbiqdə imtina edilən
     // videonun qəbzi də qala bilər. Yalnız təzə, rezervli sahib əmri
-    // üçün real inbox/init cavabı həlledicidir. Sınaq yükləməsi yoxdur.
-    if (v2Inbox && v2QutuSor && v.m.sahibBot && v.m.sahib && !env.TIKTOK_MAX_DAY && !res.statusXeta) {
+    // və ya imzalı Təsdiq üçün real inbox/init cavabı həlledicidir.
+    if (v2Inbox && v2QutuSor && v.m.sahibBot && !env.TIKTOK_MAX_DAY && !res.statusXeta) {
       const d=inboxDurum(state,now,opt);
       if (!d.emal && !d.statusXeta) return false;
     }

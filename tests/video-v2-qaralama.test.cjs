@@ -750,3 +750,61 @@ test("TikTok həddi bir saatdan gec açılanda imzalı montaj yenidən başladı
     assert.equal(say.uploads,1);
   }
 });
+
+test("Beş köhnə bildiriş zamanı həqiqi Təsdiq üçün qərarı TikTok verir, eyni yükləmə təkrarlanmır", async t=>{
+  const d=inbox(t),{file,dir,deps,say,now,logs}=d;
+  const state=deps.state=H.bos();
+  kohne(d,5,5);
+  const v={...x,hash:"ilk-montaj"};
+  script("v2/son-kadr").qeyd(v,file);
+  const g=N.paket(state,env,dir,file,v,42,now);
+  const q={token:g.token,mesaj:42,t:now,qerar:"tesdiq"};
+  q.imza=D.imza(env.TELEGRAM_BOT_TOKEN,q);
+  const opts={qerarAl:async()=>[q],rezerv:async()=>({ok:true,yalniz:["facebook"]}),
+    paylas:async()=>[{net:"facebook"}],tiktok:TK.tiktok};
+  const at=ms=>N.isle({state,dir,env,now:now+ms,opts,log:s=>logs.push(s),f:deps.fetch,
+    VE:{blokSebebi:()=>"",istisnaVar:()=>false},VTK:{silinibTekrar:()=>""},siyaset:()=>""});
+  await at(0);
+  assert.equal(state.posted[0].botTesdiq,true);
+  const y={...v,tesdiqli:true,botTesdiq:true};
+  const call={...deps,tesdiq:g.iz,tikSon:now+saat,now:now+61000};
+  const imza=g.icaze;
+  g.icaze="saxta";
+  assert.equal(await TK.tiktok(file,y,call),null);
+  assert.equal(say.opens,0);
+  g.icaze=imza;
+  say.redd="spam_risk_too_many_pending_share";
+  await at(62000);
+  assert.equal(say.opens,1,logs.join(" "));
+  assert.equal(say.uploads,0);
+  assert.equal(state.tiktok.qutuFasilesi,true);
+  await at(125000);
+  assert.equal(say.opens,1);
+  say.redd="";
+  await at(190000);
+  await at(260000);
+  assert.equal(say.uploads,1,logs.join(" "));
+  assert.deepEqual(state.posted[0].nets.sort(),["facebook","tiktok"]);
+  assert.equal(state.gozle.length,0);
+});
+
+test("Gözləyən siyahı yalnız açıq videonun yoxlanmış vaxtıdır, şəxsi məlumat və köhnə rezerv çıxmır",async t=>{
+  const d=inbox(t),{deps,now,say,hal}=d;
+  const state=H.bos();
+  kohne(d,5,5);
+  const times=[];
+  for(let i=0;i<5;i++){
+    const id="old"+i, e=hal().posted[id], t=e.t*1000;
+    times.push(t);
+    e.rezT=e.t-10;
+    state.posted.push({id,t:e.rezT,nets:i===1?["tiktok"]:["instagram","tiktok"],vaxt:{tiktok:t}});
+  }
+  hal().posted.old2.rezT--;
+  say.hal={q3:"PUBLISH_COMPLETE"};
+  await TK.izle(state,deps);
+  assert.deepEqual(state.tiktok.gozleyenVaxtlar,[times[4],times[0]]);
+  assert.doesNotMatch(JSON.stringify(state.tiktok),/old[0-4]|q[0-4]|secret-access/);
+  say.hal.q4="PUBLISH_COMPLETE";
+  await TK.izle(state,{...deps,now:now+61000});
+  assert.deepEqual(state.tiktok.gozleyenVaxtlar,[times[0]]);
+});
