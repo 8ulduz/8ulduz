@@ -1,4 +1,7 @@
-v2 fetch: 54 namizəd (sahib 21, x 24, tg 12, ig 5, rss 276)
+v2 fetch: sahib növbəsi 93
+v2 fetch: IG sıra ok/786/8/5/0,ok/907/8/5/0,ok/64/8/8/1,ok/214/8/5/4,ok/486/8/5/0,ok/877/8/2/2,ok/424/8/1/1,ok/726/8/6/0,ok/546/8/6/0,ok/756/8/3/2,ok/696/8/1/1,ok/516/8/7/7,ok/394/8/0/0,ok/304/8/3/3,ok/184/8/4/1,ok/154/8/8/8,ok/34/8/4/4,ok/4/8/8/7 X sıra 500/3,500/0,500/12,404/0,500/0,500/0,200/0,500/0,404/0,404/0,404/0,404/0,404/0,500/0,500/0
+v2 fetch: tg 72/72 kanal, video 12, ig 1/18 hesab, video 5, keş 17, ig ünvansız 6, x 24 (isti 15), 4 dəq 1, rss 277, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 54 namizəd (sahib 21, x 24, tg 12, ig 5, rss 277)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2134845130448462149 — mövzu seçimi bağlıdır
 v2 skip: 2134844292053000436 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-globalinfo_az/52353 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 908 ms — gələn 54, blok 14, köhnə 1, təkrar 19, sahib 0, təcili 1, az 0, dünya 13, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
