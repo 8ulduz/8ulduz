@@ -1,11 +1,8 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1089 ms — gələn 70, blok 6, köhnə 3, təkrar 20, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30211 ms, cavab 69/72, müddət 10167 ms, yeni video yoxdur, əskik anewzazerbaijani,trendnewsagency,apa_az
-v2 fetch: sahib növbəsi 94
-v2 fetch: IG sıra ok/707/8/4/0,ok/677/8/5/0,ok/557/8/8/1,ok/107/8/7/3,ok/227/8/2/0,ok/827/8/2/2,ok/347/8/2/1,ok/137/8/6/0,ok/317/8/4/1,ok/587/8/4/2,ok/407/8/2/1,ok/377/8/6/6,ok/167/8/0/0,ok/16/8/3/3,ok/46/8/4/1,ok/497/8/8/8,ok/287/8/4/4,ok/767/8/8/7 X sıra 500/3,500/1,500/3,404/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/0
-v2 fetch: tg 69/72 kanal, video 56, ig 1/18 hesab, video 8, keş 17, ig ünvansız 8, x 17 (isti 15), 4 dəq 1, rss 615, sayt videosu 0, səhifə 3, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 70 namizəd (sahib 22, x 17, tg 56, ig 8, rss 615)
+v2 fetch: sahib növbəsi 95
+v2 fetch: IG sıra ok/756/8/4/0,ok/726/8/5/0,ok/606/8/8/1,ok/156/8/7/3,ok/36/8/2/0,ok/877/8/2/2,ok/396/8/2/1,ok/6/8/6/0,ok/366/8/4/1,ok/636/8/4/2,ok/456/8/2/1,ok/426/8/6/6,ok/216/8/0/0,ok/66/8/3/3,ok/96/8/4/1,ok/546/8/8/8,ok/336/8/4/4,ok/816/8/8/7 X sıra 500/3,404/1,500/3,404/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,500/0
+v2 fetch: tg 72/72 kanal, video 57, ig 1/18 hesab, video 8, keş 17, ig ünvansız 8, x 17 (isti 15), 4 dəq 1, rss 613, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 71 namizəd (sahib 23, x 17, tg 57, ig 8, rss 613)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -26,15 +23,18 @@ v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52358 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17919346704560356 — eyni hadisə 32 dəq əvvəl
 v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
-v2 skip: tg-Axaraz/144115 — köhnə xəbər: ilk dərc 463 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 464 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134885418269135157 — təhlükəsizlik rəddi yapışıqdır (qan: Qızın alnında sarğı görünür.)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/19999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 689 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134861002835710116 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər növbə 11:07:27 gün AZ 5 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 11:07:30 gün AZ 5 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (başqa 1): tg-globalinfo_az/52358 39dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 11:07:27 gün AZ 5 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 11:07:30 gün AZ 5 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 3 digər 1 təsdiq 6 şəxsi 1, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 1 namizəd (başqa 1): tg-globalinfo_az/52358 40dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 556 ms — gələn 71, blok 6, köhnə 3, təkrar 21, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 27, emalda 0
