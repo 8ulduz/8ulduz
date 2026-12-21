@@ -1,5 +1,7 @@
-v2 fetch: tg 72/72 kanal, video 38, ig 0/18 hesab, video 2, keş 14, ig ünvansız 7, x 26 (isti 15), 4 dəq 0, rss 436, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 67 namizəd (sahib 21, x 26, tg 38, ig 2, rss 436)
+v2 fetch: sahib növbəsi 93
+v2 fetch: IG sıra ok/965/8/4/0,ok/846/8/4/0,ok/726/8/8/1,ok/576/8/2/1,ok/366/8/5/0,ok/186/8/2/2,ok/306/8/2/1,ok/486/8/6/0,ok/156/8/6/0,ok/6/8/3/1,ok/336/8/2/1,ok/216/8/6/6,ok/126/8/0/0,ok/36/8/4/4,ok/96/8/4/1,-,-,- X sıra 404/3,500/1,500/8,500/0,500/1,404/0,404/0,500/0,500/1,500/1,404/1,500/0,500/2,404/0,500/0
+v2 fetch: tg 72/72 kanal, video 39, ig 1/18 hesab, video 3, keş 14, ig ünvansız 7, x 25 (isti 15), 4 dəq 0, rss 437, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 66 namizəd (sahib 21, x 25, tg 39, ig 3, rss 437)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -20,10 +22,10 @@ v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 698 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 699 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/19999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 698 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 699 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134861002835710116 — mövzu seçimi bağlıdır
 v2 skip: 2134859071824253360 — mövzu seçimi bağlıdır
 v2 skip: 2134858685591499093 — mövzu seçimi bağlıdır
@@ -31,10 +33,8 @@ v2 skip: 2134856809802543283 — mövzu seçimi bağlıdır
 v2 skip: 2134855761620615624 — mövzu seçimi bağlıdır
 v2 skip: 2134853823747281314 — mövzu seçimi bağlıdır
 v2 skip: 2134852860093608345 — mövzu seçimi bağlıdır
-v2 skip: 2134849212533596513 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:22:27 gün AZ 3 digər 1 təsdiq 4 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 10:22:30 gün AZ 3 digər 1 təsdiq 4 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 1 digər 1 təsdiq 4 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 570 ms — gələn 67, blok 11, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 29999 ms, cavab 70/72, müddət 10153 ms, yeni video yoxdur, əskik anewzazerbaijani,trendnewsagency
-v2 tesdiq: tg-flash1news/116123 — Braziliya prezidenti G20 sammitində Trampın qarşısında niyə ayağa qalxmadığını izah etdi — mesaj 3510
+v2 secim: 1148 ms — gələn 66, blok 10, köhnə 2, təkrar 19, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 25, emalda 0
