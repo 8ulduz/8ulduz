@@ -1,9 +1,7 @@
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: IG sıra kes/604/8/2/0,kes/482/8/5/0,kes/422/8/8/0,kes/694/8/1/1,kes/152/8/4/1,kes/302/8/3/3,kes/362/8/4/0,kes/332/8/6/0,kes/62/8/4/4,kes/452/8/6/6,kes/272/8/2/0,kes/242/8/5/5,kes/122/8/0/0,ok/1/8/1/1,kes/182/8/3/0,kes/724/8/8/8,kes/634/8/4/4,kes/664/8/8/7, sorğu 1, saat 82/100
-v2 fetch: sahib növbəsi 98
-v2 fetch: IG sıra ok/607/8/2/0,ok/485/8/5/0,ok/425/8/8/0,ok/697/8/2/1,ok/155/8/4/1,ok/305/8/3/3,ok/365/8/5/0,ok/335/8/7/0,ok/65/8/4/4,ok/455/8/6/6,ok/275/8/2/0,ok/245/8/5/5,ok/125/8/0/0,ok/4/8/1/1,ok/185/8/6/0,ok/727/8/8/8,ok/637/8/4/4,ok/667/8/8/7 X sıra 500/1,500/3,500/3,404/0,500/5,404/1,500/4,500/4,404/5,500/5,404/3,404/0,500/9,404/0,500/5
-v2 fetch: tg 72/72 kanal, video 41, ig 1/18 hesab, video 13, keş 17, ig ünvansız 20, x 50 (isti 15), 4 dəq 0, rss 848, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 98 namizəd (sahib 27, x 50, tg 41, ig 13, rss 848)
+v2 fetch: IG sıra kes/634/8/2/0,kes/513/8/5/0,kes/453/8/8/0,kes/725/8/1/1,kes/182/8/4/1,kes/333/8/3/3,kes/393/8/4/0,kes/363/8/6/0,ok/1/8/4/4,kes/483/8/6/6,kes/303/8/2/0,kes/273/8/5/5,kes/152/8/0/0,kes/32/8/1/1,kes/212/8/3/0,kes/755/8/8/8,kes/665/8/4/4,kes/695/8/8/7, sorğu 1, saat 83/100
+v2 fetch: IG sıra ok/635/8/2/0,ok/514/8/5/0,ok/454/8/8/0,ok/725/8/2/1,ok/183/8/4/1,ok/334/8/3/3,ok/394/8/5/0,ok/364/8/7/0,ok/1/8/4/4,ok/484/8/6/6,ok/304/8/2/0,ok/274/8/5/5,ok/153/8/0/0,ok/32/8/1/1,ok/213/8/6/0,ok/755/8/8/8,ok/665/8/4/4,ok/695/8/8/7 X sıra 500/1,500/3,500/3,404/0,500/5,500/1,500/4,500/4,404/5,500/5,404/3,404/0,500/9,404/0,500/5
+v2 fetch: tg 71/72 kanal, video 41, ig 0/18 hesab, video 13, keş 18, ig ünvansız 19, x 50 (isti 15), 4 dəq 0, rss 854, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 98 namizəd (sahib 27, x 50, tg 41, ig 13, rss 854)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: tg-aztv_resmi/50526 — təhlükəsizlik rəddi yapışıqdır (qan: H�
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 14 digər 2 təsdiq 12 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 12 digər 2 təsdiq 12 şəxsi 6, youtube son 60 dəq 5/5 gün AZ 16 digər 2 təsdiq 12 şəxsi 6, tiktok son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 2
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1758 ms — gələn 98, blok 11, köhnə 0, təkrar 20, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 0, son saatda 5
