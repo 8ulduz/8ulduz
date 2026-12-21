@@ -1,10 +1,6 @@
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30002 ms, cavab 71/72, müddət 10121 ms, yeni video yoxdur, əskik apa_az
-v2 fetch: sahib növbəsi 93
-v2 fetch: IG sıra ok/463/8/4/0,ok/283/8/5/0,ok/253/8/8/1,ok/13/8/3/2,ok/373/8/3/0,ok/103/8/2/2,ok/883/8/2/1,ok/343/8/6/0,ok/823/8/6/1,ok/493/8/3/1,ok/133/8/2/1,ok/73/8/6/6,ok/853/8/0/0,ok/793/8/4/4,ok/193/8/4/1,ok/673/8/8/8,ok/553/8/4/4,ok/733/8/8/7 X sıra 500/3,500/1,500/6,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,404/0,500/6,500/0,404/0
-v2 fetch: tg 71/72 kanal, video 49, ig 1/18 hesab, video 6, keş 17, ig ünvansız 8, x 22 (isti 15), 4 dəq 1, rss 530, sayt videosu 0, səhifə 3, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 70 namizəd (sahib 21, x 22, tg 49, ig 6, rss 530)
+v2 fetch: IG sıra ok/479/8/4/0,ok/299/8/5/0,ok/269/8/8/1,ok/29/8/3/2,ok/389/8/3/0,ok/119/8/2/2,ok/900/8/2/1,ok/359/8/6/0,ok/840/8/6/1,ok/509/8/3/1,ok/149/8/2/1,ok/89/8/6/6,ok/870/8/0/0,ok/810/8/4/4,ok/209/8/4/1,ok/689/8/8/8,ok/569/8/4/4,ok/750/8/8/7 X sıra 500/3,500/1,500/6,500/0,500/1,500/0,500/0,500/0,500/1,500/0,500/2,500/0,500/6,500/0,404/0
+v2 fetch: tg 71/72 kanal, video 49, ig 1/18 hesab, video 6, keş 17, ig ünvansız 8, x 22 (isti 15), 4 dəq 1, rss 532, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 70 namizəd (sahib 21, x 22, tg 49, ig 6, rss 532)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +32,9 @@ v2 skip: 2134859071824253360 — mövzu seçimi bağlıdır
 v2 skip: 2134858685591499093 — mövzu seçimi bağlıdır
 v2 skip: 2134856809802543283 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:46:39 gün AZ 4 digər 1 təsdiq 4 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 10:47:53 gün AZ 4 digər 1 təsdiq 4 şəxsi 0, youtube son 60 dəq 4/5 gün AZ 2 digər 1 təsdiq 4 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): ig-17876946999643747 0dəq keçdi
+v2 az: 1 namizəd (keçdi 1): ig-17876946999643747 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 930 ms — gələn 70, blok 8, köhnə 2, təkrar 20, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: IG sıra kes/480/8/4/0,kes/300/8/4/0,kes/270/8/8/1,kes/30/8/3/2,kes/390/8/3/0,kes/120/8/2/2,ok/0/8/2/1,kes/360/8/5/0,kes/841/8/4/1,kes/510/8/1/1,kes/150/8/1/1,kes/90/8/6/6,kes/871/8/0/0,kes/811/8/4/4,kes/210/8/2/1,kes/691/8/8/8,kes/570/8/4/4,kes/751/8/8/7, sorğu 1, saat 72/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 27, emalda 0
