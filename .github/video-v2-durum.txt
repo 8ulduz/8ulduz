@@ -1,3 +1,8 @@
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: sahib növbəsi 93
+v2 fetch: IG sıra ok/723/8/4/0,ok/604/8/4/0,ok/484/8/8/1,ok/334/8/2/1,ok/124/8/5/0,ok/34/8/2/2,ok/64/8/2/1,ok/244/8/6/0,ok/424/8/6/0,ok/214/8/3/1,ok/94/8/2/1,-,-,-,ok/274/8/4/1,-,-,- X sıra 500/3,500/1,500/8,500/0,404/1,500/0,500/0,404/0,404/1,500/1,500/1,500/0,500/2,404/0,500/0
+v2 fetch: tg 72/72 kanal, video 36, ig 0/18 hesab, video 1, keş 12, ig ünvansız 7, x 26 (isti 15), 4 dəq 5, rss 425, sayt videosu 1, səhifə 3, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 69 namizəd (sahib 21, x 26, tg 36, ig 1, rss 425)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -18,11 +23,11 @@ v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-modern_azz/96846 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 692 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-baku_es/77327 — eyni video
+v2 skip: tg-apa_az/132485 — köhnə xəbər: ilk dərc 695 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134879505583899127 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/19999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 692 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2134872935433437643 — köhnə xəbər: ilk dərc 695 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2134861002835710116 — mövzu seçimi bağlıdır
 v2 skip: 2134859071824253360 — mövzu seçimi bağlıdır
 v2 skip: 2134858685591499093 — mövzu seçimi bağlıdır
@@ -31,10 +36,5 @@ v2 skip: 2134855761620615624 — mövzu seçimi bağlıdır
 v2 skip: 2134853823747281314 — mövzu seçimi bağlıdır
 v2 skip: 2134852860093608345 — mövzu seçimi bağlıdır
 v2 skip: 2134849212533596513 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 2 digər 1 təsdiq 4 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 2 digər 1 təsdiq 4 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 1 digər 1 təsdiq 4 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-aztv_resmi/50520 1dəq keçdi | tg-modern_azz/96846 26dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 821 ms — gələn 66, blok 11, köhnə 3, təkrar 19, sahib 0, təcili 1, az 0, dünya 23, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda qutu qəbzi 5, dərc edilib 25, emalda 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:22:27 gün AZ 3 digər 1 təsdiq 4 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 10:22:30 gün AZ 3 digər 1 təsdiq 4 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 1 digər 1 təsdiq 4 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 3 namizəd (eyni 1, keçdi 2): tg-baku_es/77327 2dəq eyni video | rss-cc43792ed6b69c8c0129 3dəq keçdi | tg-aztv_resmi/50520 4dəq keçdi
