@@ -1,9 +1,3 @@
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: sahib növbəsi 98
-v2 fetch: IG sıra ok/634/8/3/0,ok/453/8/5/0,ok/362/8/8/0,ok/604/8/2/1,ok/906/8/4/1,ok/300/8/3/3,ok/330/8/5/0,ok/240/8/7/0,ok/724/8/4/4,ok/423/8/6/6,ok/270/8/2/0,ok/179/8/5/5,ok/876/8/0/0,ok/755/8/1/1,ok/514/8/6/0,ok/694/8/8/8,ok/664/8/4/4,ok/483/8/8/7 X sıra 404/1,404/3,404/3,500/0,500/5,500/1,500/4,500/4,500/5,500/5,500/3,404/1,500/9,404/0,500/5
-v2 fetch: tg 72/72 kanal, video 41, ig 0/18 hesab, video 14, keş 18 (limit), ig ünvansız 19, x 46 (isti 15), 4 dəq 1, rss 799, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 93 namizəd (sahib 26, x 46, tg 41, ig 14, rss 799)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -38,3 +32,9 @@ v2 skip: tg-aztv_resmi/50526 — təhlükəsizlik rəddi yapışıqdır (qan: H�
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 19:34:05 gün AZ 15 digər 2 təsdiq 12 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 19:34:20 gün AZ 13 digər 2 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 17 digər 2 təsdiq 12 şəxsi 6, tiktok son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 3
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1125 ms — gələn 93, blok 11, köhnə 0, təkrar 20, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: youtube — -Hle6FNzpMs
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-aztv_resmi/50528 — "Yeni missiya" - 24 dekabr saat 21:00-da AzTV 1-də! — youtube
+v2 merhele: tg-aztv_resmi/50528 — aşkar 10 s (ilk oxunuş 7 s, növbə 3 s), endirmə 2 s, tərcümə 92 s, montaj 97 s, yükləmə 7 s, cəmi 212 s
+v2 gecikme: tg-aztv_resmi/50528 — "Yeni missiya" - 24 dekabr saat 21:00-da AzTV 1-də! — aşkar 10 s (ilk oxunuş 7 s, növbə 3 s), endirmə 2 s, tərcümə 92 s, montaj 97 s, yükləmə 7 s, cəmi 212 s, təzə youtube=https://youtu.be/-Hle6FNzpMs
