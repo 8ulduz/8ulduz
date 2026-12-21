@@ -1,7 +1,5 @@
-v2 fetch: sahib növbəsi 98
-v2 fetch: IG sıra ok/1370/8/3/0,ok/1190/8/5/0,ok/1098/8/8/0,ok/1340/8/2/1,ok/1642/8/4/1,ok/1037/8/3/3,ok/1067/8/5/0,ok/977/8/7/0,ok/1460/8/4/4,ok/1159/8/6/6,ok/1007/8/2/0,ok/916/8/5/5,ok/1612/8/0/0,ok/1491/8/1/1,ok/1250/8/6/0,ok/1430/8/8/8,ok/1400/8/4/4,ok/1220/8/8/7 X sıra 500/1,500/3,500/3,500/0,500/5,500/1,500/4,500/4,500/4,500/5,500/3,500/1,500/9,500/0,500/5
-v2 fetch: tg 72/72 kanal, video 45, ig 0/18 hesab, video 14, keş 18 (limit), ig ünvansız 18, x 42 (isti 15), 4 dəq 1, rss 787, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 5, uyğun 0
-v2 fetch: 91 namizəd (sahib 26, x 42, tg 45, ig 14, rss 787)
+v2 fetch: tg 72/72 kanal, video 45, ig 0/18 hesab, video 12, keş 18 (limit), ig ünvansız 18, x 41 (isti 15), 4 dəq 0, rss 778, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 5, uyğun 0
+v2 fetch: 89 namizəd (sahib 26, x 41, tg 45, ig 12, rss 778)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -23,7 +21,6 @@ v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-fanat_az/32333 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-futbolpressaz/58764 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42991 — mövzu seçimi bağlıdır
 v2 skip: 2135027532084711526 — mövzu seçimi bağlıdır
@@ -36,5 +33,8 @@ v2 skip: 2135004865885863958 — mövzu seçimi bağlıdır
 v2 skip: 2135004801578815599 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2134993880579801426 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 12 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 18 digər 2 təsdiq 12 şəxsi 6, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 3
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32333 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 1: 2134961828430053628
+v2 az: 0 namizəd
+v2 sahib: 1 növbədə, təzə 1: 2134874572600095165
+v2 secim: 1847 ms — gələn 89, blok 12, köhnə 0, təkrar 20, sahib 1, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: sahib cəhd 19
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
