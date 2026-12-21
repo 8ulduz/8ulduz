@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 96
 v2 fetch: dəqiqəlik lent 27-ci saniyədə hazırdır
 v2 fetch: IG sıra ok/1809/8/2/0,ok/1869/8/3/0,ok/1689/8/8/0,ok/218/8/4/1,sebeke/338/8/4/0,ok/188/8/2/2,ok/1659/8/4/0,ok/368/8/7/0,ok/2019/8/5/5,ok/2109/8/6/5,ok/1839/8/1/0,ok/38/8/5/5,ok/308/8/0/0,ok/1959/8/2/2,ok/128/8/6/0,ok/8/8/8/8,ok/98/8/4/3,ok/1929/8/8/7 X sıra 500/2,500/2,500/2,500/0,500/4,500/0,500/3,500/6,500/3,500/0,500/4,500/1,500/10,500/0,500/4
 v2 fetch: tg 72/72 kanal, video 78, ig 1/18 hesab, video 15, keş 17, ig ünvansız 20, x 40 (isti 15), 4 dəq 1, rss 956, sayt videosu 0, səhifə 1, fb 0, Reportaj 500 video 3, uyğun 0
@@ -38,3 +37,4 @@ v2 skip: 2134967115312775444 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58751 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 2 təsdiq 10 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 15 digər 2 təsdiq 10 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24925 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
