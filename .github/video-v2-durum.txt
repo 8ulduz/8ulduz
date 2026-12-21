@@ -1,9 +1,3 @@
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
@@ -14,8 +8,9 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135080360950329512 — mövzu seçimi bağlıdır
 v2 skip: tg-bakivaxti_media/62413 — eyni video
-v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2646 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2648 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135068568177746243 — mövzu seçimi bağlıdır
 v2 skip: 2135061391602020863 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135057878864036242 — təhlükəsizlik rəddi yapışıqdır (usaq: Atanın övladını qorumaq üçün etdiyi hərəkət.)
@@ -31,10 +26,15 @@ v2 skip: 2135045281624276993 — mövzu seçimi bağlıdır
 v2 skip: 2135045247407415617 — mövzu seçimi bağlıdır
 v2 skip: 2135039760452235281 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58764 — mövzu seçimi bağlıdır
-v2 skip: tg-xqazeti/42991 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 22:34:54 gün AZ 19 digər 2 təsdiq 14 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 22:52:39 gün AZ 17 digər 2 təsdiq 14 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 23 digər 2 təsdiq 14 şəxsi 10, tiktok son 60 dəq 4/5 gün AZ 6 digər 0 təsdiq 10 şəxsi 6
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1195 ms — gələn 122, blok 17, köhnə 1, təkrar 22, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 6
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, saatın son yeri sahib üçündür
+v2 sahib: 2 növbədə, təzə 0
+v2 secim: 1142 ms — gələn 123, blok 17, köhnə 1, təkrar 22, sahib 2, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: sahib nitq alinmadi cəhd 28
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17791 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Beyləqan RİH vaxt, Qəbələ RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt, Babək RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 19/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29996 ms, müddət 18009 ms, sayt fasilə 1, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: tg-cbctvaz/75572 — Rusiya Prezidenti Vladimir Putin Sankt-Peterburqda Ermənistanın Baş naziri Nikol Paşinyanı qarşılayıb — mesaj 3619
