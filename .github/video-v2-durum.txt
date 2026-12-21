@@ -1,8 +1,3 @@
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
@@ -22,7 +17,7 @@ v2 skip: tg-bakivaxti_media/62413 — eyni video
 v2 skip: 2135071658134376531 — köhnə xəbər: ilk dərc 211 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-anewzazerbaijani/4586 — köhnə xəbər: ilk dərc 211 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135071291098984647 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın təhlükəli vəziyyətdə olması)
-v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2688 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132535 — köhnə xəbər: ilk dərc 2689 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135068568177746243 — mövzu seçimi bağlıdır
 v2 skip: 2135065264131551479 — mövzu seçimi bağlıdır
 v2 skip: 2135061391602020863 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -34,7 +29,12 @@ v2 skip: 2135053427117842580 — mövzu seçimi bağlıdır
 v2 skip: tg-vesti_az/102352 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilə dron zərbəsi endirilib.)
 v2 skip: 2135050596617167153 — mövzu seçimi bağlıdır
 v2 skip: 2135049514083840489 — təhlükəsizlik rəddi yapışıqdır (ai: 2027-ci ilə az vaxt qaldığını göstərən simvolik animasiya təqdim olunub.)
+v2 skip: tg-xqazeti/42996 — köhnə xəbər: ilk dərc 185 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-xeberleroxu/181726 — təhlükəsizlik rəddi yapışıqdır (qan: Məktəbə bıçaqlı hücum edilməsi.)
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 10, youtube son 60 dəq 2/5 gün AZ 25 digər 2 təsdiq 14 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 6 digər 0 təsdiq 10 şəxsi 6
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 1987 ms — gələn 119, blok 15, köhnə 6, təkrar 22, sahib 1, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/453/8/6/0,kes/543/8/7/0,kes/181/8/8/0,kes/61/8/2/2,kes/211/8/4/2,kes/513/8/6/6,kes/573/8/3/1,ok/0/8/6/0,kes/302/8/2/2,kes/633/8/5/5,kes/422/8/3/0,kes/121/8/6/6,kes/603/8/0/0,kes/151/8/2/2,kes/362/8/3/0,kes/242/8/8/8,kes/332/8/6/6,kes/31/8/8/8, sorğu 1, saat 99/100
+v2 fetch: TG axtarışı 30002 ms, cavab 72/72, müddət 13495 ms, yeni video yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
