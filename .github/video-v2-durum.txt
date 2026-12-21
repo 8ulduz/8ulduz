@@ -1,4 +1,3 @@
-v2 secim: 769 ms — gələn 88, blok 6, köhnə 0, təkrar 20, sahib 0, təcili 3, az 0, dünya 44, geniş 0, 4dəq-az 3, kvota-az 0
 v2 fetch: IG sıra kes/242/8/4/0,kes/152/8/2/0,kes/182/8/8/0,kes/303/8/4/4,kes/62/8/5/0,kes/363/8/3/3,kes/122/8/2/1,kes/423/8/5/0,kes/724/8/3/3,kes/543/8/2/2,kes/784/8/1/1,ok/2/8/5/5,kes/483/8/0/0,kes/453/8/2/2,kes/333/8/2/1,kes/694/8/8/8,kes/604/8/4/4,kes/273/8/8/7, sorğu 1, saat 99/100
 v2 fetch: TG axtarışı 30000 ms, cavab 66/72, müddət 11324 ms, yeni video var, əskik idmanbiz,futbolpressaz,sportalaz,bakumetro,azerbaycandemiryollari,polisazerbaycan
 v2 fetch: əlavə lent 40/65, fasilə 5, müddət 16809 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
@@ -38,3 +37,4 @@ v2 skip: tg-publika_az1/54589 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/42927 — eyni hadisə 194 dəq əvvəl
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 7 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 1 təsdiq 7 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 7 digər 1 təsdiq 6 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 3 namizəd (keçdi 3): tg-unikal_az/102598 1dəq keçdi | tg-bakivaxti_media/62373 1dəq keçdi | tg-modern_azz/96868 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
