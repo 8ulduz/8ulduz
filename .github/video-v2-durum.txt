@@ -1,3 +1,7 @@
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
@@ -23,7 +27,7 @@ v2 skip: 2135222953788817825 — mövzu seçimi bağlıdır
 v2 skip: 2135221364613402855 — mövzu seçimi bağlıdır
 v2 skip: 2135220471406956840 — mövzu seçimi bağlıdır
 v2 skip: 2135218138681872633 — mövzu seçimi bağlıdır
-v2 skip: 2135217341185347934 — köhnə xəbər: ilk dərc 588 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135217341185347934 — köhnə xəbər: ilk dərc 590 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135214286624653681 — mövzu seçimi bağlıdır
 v2 skip: 2135213852874903769 — mövzu seçimi bağlıdır
 v2 skip: 2135212576799592652 — mövzu seçimi bağlıdır
@@ -34,7 +38,3 @@ v2 skip: 2135206086504497381 — mövzu seçimi bağlıdır
 v2 skip: 2135201159346340238 — təhlükəsizlik rəddi yapışıqdır (qan: Heyvanın mədəsində plastik və kəndir parçaları aşkar edilib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 2 digər 0 təsdiq 6 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 541 ms — gələn 69, blok 17, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: 2135223815663673470 — Uşaqlar üçün keçirilən Milad tədbirində oyuncaq növbəsində duran iki qadın arasında dava düşüb. — mesaj 3647
