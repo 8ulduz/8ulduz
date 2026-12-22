@@ -1,5 +1,3 @@
-v2 fetch: tg 72/72 kanal, video 63, ig 1/18 hesab, video 20, keş 17, ig ünvansız 13, x 24 (isti 15), 4 dəq 1, rss 1057, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
-v2 fetch: 94 namizəd (sahib 31, x 24, tg 63, ig 20, rss 1057)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -36,5 +34,7 @@ v2 skip: 2135263787183927734 — mövzu seçimi bağlıdır
 v2 skip: 2135263746540880304 — mövzu seçimi bağlıdır
 v2 skip: 2135261637292765582 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 2 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 2/5 gün AZ 2 digər 1 təsdiq 6 şəxsi 4, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): ig-18216475042364781 58dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): ig-18216475042364781 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
+v2 secim: 762 ms — gələn 94, blok 9, köhnə 1, təkrar 25, sahib 1, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 19, emalda 0, son saatda 2
