@@ -1,3 +1,7 @@
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
@@ -8,6 +12,7 @@ v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135278859478007855 — mövzu seçimi bağlıdır
 v2 skip: 2135274312063930586 — mövzu seçimi bağlıdır
 v2 skip: 2135272288740085825 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -31,10 +36,5 @@ v2 skip: 2135246882154680699 — mövzu seçimi bağlıdır
 v2 skip: 2135245018218869087 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174735 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın İsmayıl Qaaninin olduğu avtomobilə zərbə endirməsi iddia olunur.)
 v2 skip: 2135243520894021780 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 1/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 2, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-kulis_az/17857 1dəq keçdi | 2135272288740085825 61dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 3328 ms — gələn 111, blok 23, köhnə 1, təkrar 22, sahib 1, təcili 1, az 0, dünya 53, geniş 0, 4dəq-az 1, kvota-az 0
-v2 montaj: sahib cəhd 32
-v2 fetch: sahib növbəsi 103
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 17, emalda 0, son saatda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 3, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135272288740085825 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
