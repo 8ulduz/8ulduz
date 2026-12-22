@@ -1,17 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
-v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
@@ -24,6 +10,8 @@ v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134282255509917762 — sahibin videosu artıq paylaşılıb
+v2 skip: ig-17986684380134136 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2135311438319104091 — mövzu seçimi bağlıdır
 v2 skip: ig-17871133320677374 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-xeberleroxu/181779 — təhlükəsizlik rəddi yapışıqdır (usaq: Dağıntılar altında qalan uşaq xilasedicilər tərəfindən çıxarıldı.)
@@ -36,5 +24,17 @@ v2 skip: ig-18138429568705152 — eyni video
 v2 skip: 2135287108310819014 — mövzu seçimi bağlıdır
 v2 skip: 2135284215646216504 — mövzu seçimi bağlıdır
 v2 skip: 2135278859478007855 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 2 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 0 namizəd
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 4, youtube son 60 dəq 1/5 gün AZ 2 digər 1 təsdiq 7 şəxsi 5, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): ig-17986684380134136 136dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 384 ms — gələn 89, blok 12, köhnə 1, təkrar 27, sahib 1, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: sahib cəhd 185
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 21, emalda 0, son saatda 1
+v2 post: instagram — https://www.instagram.com/reel/DhP2fR4uG_S/
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: sahib növbəsi 107
+v2 sahib: 2134282255509917762 tam, nəticə çatdı
+v2 post: 2134282255509917762 — Mən Bears azarkeşlərini sevirəm, amma HighMark-da hökmranlıq edən Coşua Patrik Allendir. — facebook, instagram, youtube, telegram
+v2 merhele: 2134282255509917762 — aşkar 248139 s, endirmə 0 s, tərcümə 8 s, montaj 14 s, yükləmə 105 s, cəmi 248270 s
+v2 gecikme: 2134282255509917762 — Mən Bears azarkeşlərini sevirəm, amma HighMark-da hökmranlıq edən Coşua Patrik Allendir. — aşkar 248139 s, endirmə 0 s, tərcümə 8 s, montaj 14 s, yükləmə 105 s, cəmi 248270 s, təzə deyil facebook=https://www.facebook.com/reel/1731780525337672 instagram=https://www.instagram.com/reel/DhP2fR4uG_S/ youtube=https://youtu.be/Ab2cIQFoH-U telegram=https://t.me/sekkizulduz_az/1865
