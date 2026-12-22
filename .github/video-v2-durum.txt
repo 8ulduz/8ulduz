@@ -1,8 +1,3 @@
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
@@ -10,6 +5,7 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135278859478007855 — mövzu seçimi bağlıdır
 v2 skip: 2135274312063930586 — mövzu seçimi bağlıdır
 v2 skip: 2135272288740085825 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -33,8 +29,12 @@ v2 skip: 2135246882154680699 — mövzu seçimi bağlıdır
 v2 skip: 2135245018218869087 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174735 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın İsmayıl Qaaninin olduğu avtomobilə zərbə endirməsi iddia olunur.)
 v2 skip: 2135243520894021780 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): 2135272288740085825 55dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 622 ms — gələn 109, blok 23, köhnə 1, təkrar 21, sahib 2, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — sahibin göndəriş müddəti keçib
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 2, youtube son 60 dəq 1/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 2, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135272288740085825 56dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1874 ms — gələn 109, blok 23, köhnə 1, təkrar 22, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama kohne cəhd 21
+v2 sahib: 2135069068101308870 natamam, nəticə çatdı
+v2 post: 2135069068101308870 — Çində insanabənzər robotlar "öz-özlərini" istehsal etməyə başladı — facebook, instagram, youtube, telegram
+v2 merhele: 2135069068101308870 — aşkar 51667 s, endirmə 0 s, tərcümə 63 s, montaj 17 s, yükləmə 67 s, cəmi 51818 s
+v2 gecikme: 2135069068101308870 — Çində insanabənzər robotlar "öz-özlərini" istehsal etməyə başladı — aşkar 51667 s, endirmə 0 s, tərcümə 63 s, montaj 17 s, yükləmə 67 s, cəmi 51818 s, təzə deyil facebook=https://www.facebook.com/reel/29838605812436177 instagram=https://www.instagram.com/reel/DhPllqJhpfB/ youtube=https://youtu.be/_uSRPFztZp4 telegram=https://t.me/sekkizulduz_az/1860
