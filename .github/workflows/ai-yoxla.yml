@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: "blob:none" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; }
@@ -23,7 +24,7 @@ jobs:
         with: { path: ~/.cache/dil-asr, key: dil-asr-large-v3-turbo-v1 }
       - run: python3 -m pip install -q faster-whisper || python3 -m pip install -q --break-system-packages faster-whisper
       - env:
-          VIDEOLAR: '[["O_Kras","https://video.twimg.com/amplify_video/2134874410616012800/vid/avc1/480x852/Eo34UK9nBaO4D_ly.mp4?tag=29",46],["daily_romania","https://video.twimg.com/amplify_video/2134990422590009344/vid/avc1/480x360/IzoCYvm_uWg_7ELc.mp4?tag=29",126]]'
+          VIDEOLAR: '[["O_Kras","https://video.twimg.com/amplify_video/2134874410616012800/vid/avc1/480x852/Eo34UK9nBaO4D_ly.mp4?tag=29",46],["GlobalNews","https://video.twimg.com/amplify_video/2135217930216595456/vid/avc1/480x852/qW99xru_1ZSkat_L.mp4?tag=29",79],["daily_romania","https://video.twimg.com/amplify_video/2134990422590009344/vid/avc1/480x360/IzoCYvm_uWg_7ELc.mp4?tag=29",126]]'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}   # üçüncü açar (istəyə bağlı): açar 2 kimi
