@@ -1,3 +1,15 @@
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
+v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/54630 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2135263787183927734 — mövzu seçimi bağlıdır
 v2 skip: 2135263746540880304 — mövzu seçimi bağlıdır
@@ -26,15 +38,3 @@ v2 skip: 2135236860297564587 — mövzu seçimi bağlıdır
 v2 skip: 2135236545997127743 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-publika_az1/54630 1296dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1024 ms — gələn 106, blok 26, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 10542 ms, yeni video var
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11285 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 46/48, artım 1, sıra 2,3,4,5,6,7,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,30,31,32,33,34,35,36,39,40,41,42,43,44,45,46,48,49,51,53,54,57,59
-v2 fetch: yerli sayt 15/17, YouTube 8/59 (59), YT API ok #18, Facebook icaze (27), icazə 1, limit 0, xəta 52, təzə sayt/yt/fb 9/3/0, azertag.az icaze, olke.az xeta, lent_503 48, kanal_404 3, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11598 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,l503,l503,l503,l503,l503,l503,ok,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,k404,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,l503,ok,l503,l503,ok,k404,l503,ok,l503
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: IG sıra kes/421/8/7/0,sebeke/1593/8/6/0,kes/722/8/8/0,kes/121/8/3/3,kes/271/8/4/0,kes/241/8/3/3,kes/61/8/2/1,kes/481/8/5/0,kes/31/8/2/2,kes/181/8/4/4,kes/301/8/1/0,ok/1/8/4/4,kes/752/8/0/0,kes/963/8/4/4,kes/211/8/1/0,kes/91/8/8/8,kes/842/8/5/5,kes/933/8/8/8, sorğu 1, saat 100/100
-v2 fetch: sahib növbəsi 103
-v2 fetch: IG sıra ok/429/8/7/0,sebeke/1601/8/6/0,ok/729/8/8/0,ok/129/8/4/3,ok/279/8/5/0,ok/249/8/5/3,ok/68/8/2/1,ok/489/8/6/0,ok/38/8/3/2,ok/189/8/5/4,ok/309/8/5/0,ok/8/8/4/4,ok/759/8/0/0,ok/970/8/4/4,ok/219/8/5/0,ok/98/8/8/8,ok/850/8/6/5,ok/940/8/8/8 X sıra 404/1,404/2,500/10,404/0,500/4,500/0,404/0,500/0,500/0,500/0,500/4,500/0,500/7,500/0,500/1
