@@ -1,9 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
@@ -24,7 +18,6 @@ v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-futbolpressaz/58783 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
 v2 skip: 2135400851548303862 — eyni video
@@ -36,5 +29,12 @@ v2 skip: 2135377947028812044 — mövzu seçimi bağlıdır
 v2 skip: 2135375788731941088 — mövzu seçimi bağlıdır
 v2 skip: 2135374800373878791 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər növbə 20:51:31 gün AZ 7 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 20:53:12 gün AZ 5 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 10 digər 2 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 8 şəxsi 4
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-sportalaz/37157 3dəq keçdi | tg-futbolpressaz/58783 4dəq mövzu seçimi bağlıdır
+v2 az: 2 namizəd (keçdi 2): ig-17984618487140568 3dəq keçdi | tg-sportalaz/37157 4dəq keçdi
 v2 sahib: 1 növbədə, təzə 1: 2135299321792741471
+v2 secim: 972 ms — gələn 105, blok 10, köhnə 0, təkrar 27, sahib 1, təcili 1, az 0, dünya 54, geniş 0, 4dəq-az 2, kvota-az 0
+v2 fetch: TG axtarışı 30296 ms, cavab 72/72, müddət 10770 ms, yeni video var
+v2 post: instagram — https://www.instagram.com/reel/DhQg9c4tH6j/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: hava-2026-12-23 — Hava proqnozu, 23 dekabr: Bakıda buludlu hava, +4°…+9° — facebook, instagram, youtube
+v2 merhele: hava-2026-12-23 — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 57 s, yükləmə 94 s, cəmi 97 s
+v2 gecikme: hava-2026-12-23 — Hava proqnozu, 23 dekabr: Bakıda buludlu hava, +4°…+9° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 57 s, yükləmə 94 s, cəmi 97 s, təzə deyil facebook=https://www.facebook.com/reel/1430031312542055 instagram=https://www.instagram.com/reel/DhQg9c4tH6j/ youtube=https://youtu.be/ZoPu2w3VTQM
