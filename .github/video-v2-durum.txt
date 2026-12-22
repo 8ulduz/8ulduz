@@ -1,3 +1,6 @@
+v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
@@ -34,7 +37,4 @@ v2 skip: 2135222953788817825 — mövzu seçimi bağlıdır
 v2 skip: 2135221364613402855 — mövzu seçimi bağlıdır
 v2 skip: 2135220471406956840 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): tg-azxeber1/66729 1dəq keçdi
-v2 sahib: 2 növbədə, təzə 1: 2135069068101308870
-v2 secim: 1822 ms — gələn 102, blok 31, köhnə 0, təkrar 21, sahib 2, təcili 1, az 0, dünya 30, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, TikTok pending_share fasiləsi
+v2 az: 0 namizəd
