@@ -234,3 +234,13 @@ test("Replika sxemində Gemini-nin 400 ilə rədd etdiyi uzun massiv həddi yoxd
   assert.equal(S.oxu({tam:true,setirler:rows(50)},cox(50),0).length,50);
   assert.equal(S.oxu({tam:true,setirler:rows(51)},cox(51),0),null);
 });
+
+test("Sahibin videosunda dəqiq modelin bir dildə boşluqsuz yazısı ehtiyatdır, qarışıq və yarımçıq nitq keçmir",()=>{
+  const {ehtiyat}=require("../.github/scripts/v2/replika.cjs");
+  const y={audio:true,deqiq:true,yalniz_dil:false,dil:"ru",dil_p:.997,soz:8,bos_xarici:0,xarici_aralar:[[0.06,11.5],[11.5,21.3]],
+    hisseler:[{b:0.1,s:11.4,m:"Мой дед всегда высыпал соль"},{b:11.6,s:21.2,m:"Вода поднимала пепел"}]};
+  assert.equal(ehtiyat(y,46),y);
+  for(const x of [{deqiq:undefined},{dil_p:.189},{bos_xarici:1},{yalniz_dil:true},{dil:"tr"},{hisseler:y.hisseler.slice(0,1)},{xarici_aralar:[]}])
+    assert.equal(ehtiyat({...y,...x},46),null,JSON.stringify(x));
+  assert.equal(ehtiyat(null,46),null);
+});

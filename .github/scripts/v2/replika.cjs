@@ -67,4 +67,12 @@ async function dinle(file,y,son,{env,fetch,log,al}={}) {
   const metn=rows.map(r=>r.m).join(" ");
   return {...y,metn,hisseler:rows,soz:metn.split(/\s+/u).length,bos_xarici:0};
 }
-module.exports={dinle,oxu,sxem};
+// Lite modellər eyni aydın nitqi hərdən latın hərfləri ilə yazır və ya sətri itirir.
+// Dəqiq model bütün nitqi bir dildə, boşluqsuz yazıbsa, onun mətni ehtiyatdır.
+// Qarışıq dildə və ya bir aralıq boş qalanda ehtiyat yoxdur.
+function ehtiyat(y,son) {
+  const ok=y?.audio && y.deqiq===true && y.yalniz_dil!==true && y.bos_xarici===0 && y.dil_p>=.95 && y.xarici_aralar?.length &&
+    A.lazim(y) && A.ehate(y.xarici_aralar,A.hisseler(y,son),son);
+  return ok ? y : null;
+}
+module.exports={dinle,oxu,sxem,ehtiyat};
