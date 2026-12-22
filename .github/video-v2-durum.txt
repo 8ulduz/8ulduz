@@ -1,3 +1,4 @@
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -36,5 +37,4 @@ v2 skip: 2135287108310819014 — mövzu seçimi bağlıdır
 v2 skip: 2135284215646216504 — mövzu seçimi bağlıdır
 v2 skip: 2135278859478007855 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 2 digər 1 təsdiq 7 şəxsi 5, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): ig-17986684380134136 137dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
+v2 az: 1 namizəd (başqa 1): ig-17986684380134136 138dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
