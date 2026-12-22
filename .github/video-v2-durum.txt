@@ -1,5 +1,3 @@
-v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 fetch: AnewZ RSS 7/7, TikTok fasilə
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 sahib: 2133824514630795731 natamam, nəticə çatdı
 v2 post: 2133824514630795731 — Zidan-2020 Avropa çempionatı — facebook, instagram, youtube
+v2 merhele: 2133824514630795731 — aşkar 380986 s, endirmə 1 s, tərcümə 14 s, montaj 61 s, yükləmə 185 s, cəmi 381251 s
+v2 gecikme: 2133824514630795731 — Zidan-2020 Avropa çempionatı — aşkar 380986 s, endirmə 1 s, tərcümə 14 s, montaj 61 s, yükləmə 185 s, cəmi 381251 s, təzə deyil facebook=https://www.facebook.com/reel/1179277021572257 instagram=https://www.instagram.com/reel/DhQj146P2-Y/ youtube=https://youtu.be/Tw18lS_FuCg
