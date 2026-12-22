@@ -1,7 +1,3 @@
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
@@ -19,11 +15,11 @@ v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58784 — mövzu seçimi bağlıdır
-v2 skip: ig-18141123979638549 — eyni hadisə 1383 dəq əvvəl
+v2 skip: ig-18141123979638549 — eyni hadisə 1384 dəq əvvəl
 v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
 v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
-v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135410031701209230 — mövzu seçimi bağlıdır
 v2 skip: 2135404984485204021 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
@@ -34,7 +30,11 @@ v2 skip: 2135390424084643901 — mövzu seçimi bağlıdır
 v2 skip: 2135389910815088953 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18153374950562898 — təhlükəsizlik rəddi yapışıqdır (qan: Xəstəxanada reanimasiya olunan pasiyentin ürək fəaliyyətinin dayanması və həkimlərin uzunmüddətli mübarizəsi.)
 v2 skip: 2135378886015713726 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135377947028812044 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 7 digər 2 təsdiq 13 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 6 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 10 digər 2 təsdiq 12 şəxsi 9, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 4
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 7 digər 2 təsdiq 13 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 2 təsdiq 13 şəxsi 9, youtube son 60 dəq 5/5 gün AZ 10 digər 2 təsdiq 12 şəxsi 9, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 4
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 1: 2135299321792741471
+v2 secim: 1060 ms — gələn 115, blok 14, köhnə 1, təkrar 29, sahib 1, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 sahib: 2133824514630795731 natamam, nəticə çatdı
+v2 post: 2133824514630795731 — Zidan-2020 Avropa çempionatı — facebook, instagram, youtube
