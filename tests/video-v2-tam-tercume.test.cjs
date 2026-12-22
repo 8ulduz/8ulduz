@@ -224,3 +224,13 @@ test("altyazının səbəbi yayım tarixçəsində qalır, şəxsi mətn yazılm
   H.qeydPost(h,{...x,id:"sub2",sesSebeb:"məxfi mətn"},now+100,["telegram"]);
   assert.equal(h.posted[1].sesSebeb,undefined);
 });
+
+test("Replika sxemində Gemini-nin 400 ilə rədd etdiyi uzun massiv həddi yoxdur, 50 sətir həddi yerli qalır",()=>{
+  const S=require("../.github/scripts/v2/replika.cjs");
+  assert.equal(S.sxem.properties.setirler.maxItems,undefined);
+  const setir={b:0,dil:"en",m:"Yes",danisan:1,registr:"aşağı"};
+  const cox=n=>Array.from({length:n},(_,i)=>[i,i+1]);
+  const rows=n=>cox(n).map(([b],i)=>({...setir,sira:i+1,b}));
+  assert.equal(S.oxu({tam:true,setirler:rows(50)},cox(50),0).length,50);
+  assert.equal(S.oxu({tam:true,setirler:rows(51)},cox(51),0),null);
+});

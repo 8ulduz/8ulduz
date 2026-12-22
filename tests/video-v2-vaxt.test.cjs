@@ -133,3 +133,18 @@ test("Hazır xəbəri 15-ci dəqiqədən əvvəl tək YouTube-a sərf etmir, iki
   assert.deepEqual(R.plan(state,vaxt,env,a).az.slice(0,2),["facebook","instagram"]);
   assert.equal(R.xeberGozlesin(R.plan(state,now,env),now,now-160000),false);
 });
+
+test("Sahibin alınmayan videosu 10-cu cəhddən 15 dəqiqədən bir yoxlanır, rədd kodu qeydə düşür",async t=>{
+  const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-cehd-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const s={id:"sahib-1",sahib:true,m:"xeber"},state=H.bos();
+  const v=M.xeberVaxti(s,()=>now,async()=>({status:400}));
+  await v.sor("test:generateContent");
+  assert.deepEqual(v.sorgular,{limit:0,server:0,diger:1,cavab:0,kod:400});
+  const baslat=()=>{const c=new (require("node:events").EventEmitter)();c.send=()=>c.emit("message",{sebeb:"xarici replikalar səslə tutuşmadı",sorgular:v.sorgular});return c;};
+  for(const [evvel,ara] of [[0,30000],[8,270000],[9,900000],[180,900000]]){
+    state.cehd={[s.id]:evvel};state.baxildi={};
+    M.hazirla([s],{state,dir,env:{},now,log(){},baslat});
+    assert.equal(state.baxildi[s.id],now+ara);
+  }
+});
