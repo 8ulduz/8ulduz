@@ -1,19 +1,14 @@
-v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135278859478007855 — mövzu seçimi bağlıdır
+v2 skip: 2135274312063930586 — mövzu seçimi bağlıdır
+v2 skip: 2135272288740085825 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2135263787183927734 — mövzu seçimi bağlıdır
 v2 skip: 2135263746540880304 — mövzu seçimi bağlıdır
+v2 skip: 2135261637292765582 — mövzu seçimi bağlıdır
+v2 skip: 2135258326808355095 — mövzu seçimi bağlıdır
 v2 skip: 2135257147416220012 — mövzu seçimi bağlıdır
 v2 skip: 2135257002808840368 — mövzu seçimi bağlıdır
 v2 skip: 2135256173255516437 — mövzu seçimi bağlıdır
@@ -23,18 +18,23 @@ v2 skip: 2135251841541906494 — mövzu seçimi bağlıdır
 v2 skip: 2135251082268057842 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218801 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil yolu keçən qadını vurub.)
 v2 skip: 2135248228710809624 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-vesti_az/102376 — təhlükəsizlik rəddi yapışıqdır (qan: Binanın qismən uçması nəticəsində dağıntılar yaranıb.)
 v2 skip: 2135247325023162714 — mövzu seçimi bağlıdır
 v2 skip: 2135246882154680699 — mövzu seçimi bağlıdır
 v2 skip: 2135245018218869087 — mövzu seçimi bağlıdır
+v2 skip: tg-minval_az/174735 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın İsmayıl Qaaninin olduğu avtomobilə zərbə endirməsi iddia olunur.)
 v2 skip: 2135243520894021780 — mövzu seçimi bağlıdır
 v2 skip: 2135240652887609710 — mövzu seçimi bağlıdır
+v2 skip: tg-vesti_az/102375 — mövzu seçimi bağlıdır
 v2 skip: 2135239646338760845 — mövzu seçimi bağlıdır
 v2 skip: 2135238265225482357 — mövzu seçimi bağlıdır
+v2 skip: tg-globalinfo_az/52410 — təhlükəsizlik rəddi yapışıqdır (qan: Bina qəzalı vəziyyətdə olduğu üçün çöküb.)
 v2 skip: 2135236937447530681 — mövzu seçimi bağlıdır
 v2 skip: 2135236860297564587 — mövzu seçimi bağlıdır
-v2 skip: 2135236545997127743 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 4 növbədə, təzə 0
-v2 secim: 1723 ms — gələn 71, blok 22, köhnə 0, təkrar 21, sahib 4, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 17, emalda 0, son saatda 0
+v2 az: 1 namizəd (başqa 1): 2135272288740085825 39dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 675 ms — gələn 111, blok 29, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 30002 ms, cavab 72/72, müddət 10236 ms, yeni video yoxdur
