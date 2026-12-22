@@ -1,8 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -35,6 +30,11 @@ v2 skip: 2135295527562465505 — mövzu seçimi bağlıdır
 v2 skip: 2135295049441198534 — mövzu seçimi bağlıdır
 v2 skip: 2135287108310819014 — mövzu seçimi bağlıdır
 v2 skip: 2135284215646216504 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər növbə 15:10:31 gün AZ 2 digər 1 təsdiq 8 şəxsi 5, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 15:10:31 gün AZ 2 digər 1 təsdiq 8 şəxsi 5, youtube son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 7 şəxsi 5, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 3 şəxsi 3
-v2 az: 1 namizəd (başqa 1): tg-telegrafmedia/42444 125dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər növbə 15:11:02 gün AZ 3 digər 1 təsdiq 8 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 15:11:35 gün AZ 3 digər 1 təsdiq 8 şəxsi 5, youtube son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 7 şəxsi 5, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-telegrafmedia/42444 126dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1522 ms — gələn 80, blok 11, köhnə 1, təkrar 26, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı
+v2 post: rss-43d40122917c0724 — Avtomobil yolu ilə gedən piyadanı maşın belə vurdu – Video — facebook, instagram, youtube
+v2 merhele: rss-43d40122917c0724 — aşkar 32 s, endirmə 1 s, tərcümə 11 s, montaj 13 s, yükləmə 68 s, cəmi 129 s
+v2 gecikme: rss-43d40122917c0724 — Avtomobil yolu ilə gedən piyadanı maşın belə vurdu – Video — aşkar 32 s, endirmə 1 s, tərcümə 11 s, montaj 13 s, yükləmə 68 s, cəmi 129 s, təzə facebook=https://www.facebook.com/reel/2271180640276041 instagram=https://www.instagram.com/reel/DhP4zgBCRgZ/ youtube=https://youtu.be/iaOkOcz7Ikw
