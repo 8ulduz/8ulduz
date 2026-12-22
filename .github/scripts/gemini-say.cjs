@@ -75,11 +75,15 @@ function meqsedOf(kim) {
 
 const bos = gun => ({ gun, n: {}, m: {}, bitib: {}, alinmadi: 0 });
 let yaddas = null, addim = { n: 0, m: {}, eh: {}, sebeb: "", acar: {} }, yazildi = false;
+const faylIzi = env => { try { const s = fs.statSync(faylOf(env)); return s.mtimeMs + ":" + s.size; } catch { return ""; } };
 // Dəftər: { gun, n: {model: say}, m: {məqsəd: say}, bitib: {model: limit}, alinmadi, kecmis: {gün: {cem, m}}, limit: {model: say} }.
 function oxu(env = process.env, now = saat()) {
   const gun = gunOf(now);
-  if (yaddas && yaddas._fayl === faylOf(env) && yaddas.gun === gun) return yaddas;
+  // Montaj işçiləri ayrı proseslərdir. Dəftəri başqası yeniləyibsə yaddaşdakı
+  // köhnə nüsxə onun sayını və «bitib» qeydini silməsin.
+  if (yaddas && yaddas._fayl === faylOf(env) && yaddas.gun === gun && yaddas._iz === faylIzi(env)) return yaddas;
   let d = null;
+  const iz = faylIzi(env);
   try { d = JSON.parse(fs.readFileSync(faylOf(env), "utf8")); } catch {}
   if (!d || typeof d !== "object") d = bos(gun);
   if (d.gun !== gun) {   // yeni kvota günü: dünənki cəm keçmişə
@@ -89,10 +93,11 @@ function oxu(env = process.env, now = saat()) {
   }
   for (const k of ["n", "m", "bitib"]) if (!d[k] || typeof d[k] !== "object") d[k] = {};
   Object.defineProperty(d, "_fayl", { value: faylOf(env), enumerable: false, writable: true });
+  Object.defineProperty(d, "_iz", { value: iz, enumerable: false, writable: true });
   return (yaddas = d);
 }
 function yaz(d, env = process.env) {
-  try { fs.mkdirSync(path.dirname(faylOf(env)), { recursive: true }); fs.writeFileSync(faylOf(env), JSON.stringify(d)); } catch {}
+  try { fs.mkdirSync(path.dirname(faylOf(env)), { recursive: true }); fs.writeFileSync(faylOf(env), JSON.stringify(d)); d._iz = faylIzi(env); } catch {}
 }
 // Cəm (effektiv): günlük limiti bitən model (bu kvota günü 429 PerDay — bitib) limitinə bərabər sayılır, dəftərdə az görünsə də
 // (koordinator, 2026-12-03: 02.12-də dəftər 340 göstərirdi, Google 3.5-flash-lite-ın 500-ünü bitmiş sayırdı — sonrakı işlər də bilsin).
@@ -172,6 +177,18 @@ function qeyriVacibAcar(modeller, { env = process.env, now = saat() } = {}) {
   }
   return { yox: sebeb.length === 1 ? s1 : sebeb.join("; ") };
 }
+// Dəftərdə görünən «lite» modellər (açar şəkilçisi olmadan).
+const liteler = d => [...new Set([...Object.keys(d?.n || {}), ...Object.keys(d?.bitib || {})].map(m => m.replace(/ \(açar \d+\)$/, "")).filter(m => /lite/.test(m)))];
+// Önbaxışın payı bitibmi: səbəb və ya "". Qalan pay kvota günü sıfırlanana qədər təzə xəbər və sahibin videosu üçündür.
+function onbaxisDolu({ env = process.env, now = saat() } = {}) {
+  if (!env.GEMINI_SAY_FAYL) return "";
+  return qeyriVacibAcar(liteler(oxu(env, now)), { env, now }).yox || "";
+}
+// Jurnal üçün bir sətir: model və açar üzrə say. Sorğunun və cavabın mətni yoxdur.
+function qisa({ env = process.env, now = saat() } = {}) {
+  const d = oxu(env, now), bit = Object.keys(d.bitib || {});
+  return "kvota günü " + d.gun + ", " + (sirala(d.n) || "sorğu yoxdur") + (bit.length ? ", bitən " + bit.join(", ") : "") + (d.alinmadi ? ", cavabsız " + d.alinmadi : "");
+}
 // Köhnə imza: səbəb və ya "" (keçir).
 function doludur(modeller, o = {}) { return qeyriVacibAcar(modeller, o).yox || ""; }
 const sirala = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ");
@@ -236,4 +253,4 @@ function ferqTetbiq(f, { env = process.env, now = saat() } = {}) {
   return f.gun === d.gun;
 }
 
-module.exports = { yoxdur, bitibGun, ACAR2, acarAdi, acarlar, gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, acarXeta, tutum, doludur, qeyriVacibAcar, QEYRI_ACAR2_PAY, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };
+module.exports = { yoxdur, bitibGun, ACAR2, acarAdi, acarlar, gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, acarXeta, tutum, doludur, qeyriVacibAcar, onbaxisDolu, qisa, QEYRI_ACAR2_PAY, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };
