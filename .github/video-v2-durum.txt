@@ -1,9 +1,3 @@
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -38,3 +32,9 @@ v2 skip: 2135374800373878791 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər növbə 20:51:31 gün AZ 6 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 20:53:12 gün AZ 5 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 4/5 gün AZ 9 digər 2 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 4
 v2 az: 1 namizəd (eyni 1): tg-baku_es/77367 3dəq eyni hadisə 1 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 772 ms — gələn 105, blok 9, köhnə 0, təkrar 28, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/271/8/5/0,kes/121/8/4/0,kes/421/8/6/0,kes/181/8/2/2,kes/631/8/3/2,kes/661/8/3/3,kes/511/8/2/0,kes/811/8/4/0,ok/1/8/6/5,kes/541/8/6/6,kes/61/8/0/0,kes/301/8/3/3,kes/781/8/3/3,kes/241/8/2/2,kes/151/8/5/3,kes/331/8/8/8,kes/361/8/6/6,kes/91/8/8/8, sorğu 1, saat 99/100
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-lent_az/84986 — Prezident İlham Əliyev: “Ancaq bu bölgənin balını yeyirəm” — instagram, youtube
+v2 merhele: tg-lent_az/84986 — aşkar 54 s (ilk oxunuş 52 s, növbə 2 s), endirmə 2 s, tərcümə 15 s, montaj 33 s, yükləmə 67 s, cəmi 176 s
+v2 gecikme: tg-lent_az/84986 — Prezident İlham Əliyev: “Ancaq bu bölgənin balını yeyirəm” — aşkar 54 s (ilk oxunuş 52 s, növbə 2 s), endirmə 2 s, tərcümə 15 s, montaj 33 s, yükləmə 67 s, cəmi 176 s, təzə instagram=https://www.instagram.com/reel/DhQf6kuBsWp/ youtube=https://youtu.be/0RXs76Wqp7Q
