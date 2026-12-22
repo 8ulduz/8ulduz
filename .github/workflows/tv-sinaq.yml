@@ -1,0 +1,35 @@
+name: TV buraxılış sınağı
+# Yalnız feat/tv-buraxilis budağında: aparıcılı video buraxılışın GitHub maşınında neçə saniyəyə hazırlandığını ölçür. Heç nə paylaşılmır və yazılmır.
+on:
+  push:
+    branches: [feat/tv-buraxilis]
+permissions:
+  contents: read
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout: |
+            .github
+            reader_content.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Mühit
+        run: |
+          pip install -q opencv-python-headless numpy pillow edge-tts
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          nproc
+          mkdir -p is/r/.github && cp -r .github/scripts .github/ses-server .github/video-dil is/r/.github/ && cp .github/tv/* .github/scripts/fonts/*.ttf reader_content.py is/
+      - name: Buraxılışlar
+        working-directory: is
+        run: |
+          python numune.py | grep -E "səs|məqalə|hissə"
+          for a in xeber tixac idman; do python muherrik.py $a.json $a.mp4; done
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: tv-buraxilis
+          path: is/*.mp4
+          retention-days: 3
