@@ -1,17 +1,3 @@
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: Instagram Reels baxışları 741, mövzular 17
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 23dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
@@ -34,22 +20,36 @@ v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
 v2 post: sahib 2135299321792741471 — natamam, qəbz youtube, telegram, facebook, instagram
 v2 sahib: 2135299321792741471 natamam, nəticə çatdı
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: ig-18039864332912616 — Bacı-qardaş duetindən günün ən şirin ifası — sahibə getmədi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 11
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama kohne cəhd 11
+v2 skip: tg-futbolpressaz/58784 — mövzu seçimi bağlıdır
+v2 skip: ig-18141123979638549 — eyni hadisə 1473 dəq əvvəl
+v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
+v2 skip: 2135417626352406612 — təhlükəsizlik rəddi yapışıqdır (qan: Qəzzada havaların kəskin soyuması nəticəsində körpə hipotermiyadan vəfat edib.)
+v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
+v2 skip: 2135416324410966133 — mövzu seçimi bağlıdır
+v2 skip: 2135415961528463678 — mövzu seçimi bağlıdır
+v2 skip: 2135413333356646504 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
+v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 282 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135410031701209230 — mövzu seçimi bağlıdır
 v2 skip: 2135407515118834108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135404984485204021 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
 v2 skip: 2135400851548303862 — eyni video
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 24dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1087 ms — gələn 121, blok 25, köhnə 2, təkrar 29, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/31/8/4/0,ok/1/8/3/0,kes/603/8/6/0,kes/573/8/3/3,kes/543/8/3/2,kes/481/8/4/4,kes/451/8/2/1,kes/421/8/4/0,kes/391/8/5/3,kes/361/8/6/6,kes/331/8/0/0,kes/271/8/3/3,kes/241/8/3/3,kes/211/8/2/2,kes/181/8/5/2,kes/151/8/8/8,kes/91/8/5/5,kes/61/8/8/8, sorğu 1, saat 20/100
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11294 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 15/16, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 1/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11295 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30002 ms, cavab 72/72, müddət 14275 ms, yeni video yoxdur
-v2 tesdiq: ig-18039864332912616 — Bacı-qardaş duetindən günün ən şirin ifası — sahibə getmədi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 25dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
