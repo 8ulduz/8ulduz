@@ -142,6 +142,27 @@ function nisanlariTopla(qutular, yazilar) {
   }
   return netice;
 }
+// Ölçülən nişan qutusu qonşu yazıya az girirsə, yalnız nişanı daralt.
+// Yazının sahəsi dəyişmir. Qutunun 60%-dən azı qalırsa, bu, bitişik nişan
+// deyil və rədd qüvvədə qalır. Kəsilən hissədə iz qalsa, hazır videonun
+// son kadr yoxlaması onu buraxmır.
+function nisaniAyir(nisanlar, yazilar) {
+  const out = [];
+  for (const ilk of nisanlar) {
+    let b = ilk;
+    for (const y of yazilar) {
+      if (!kesisir(b,y)) continue;
+      const [l,t,w,h] = b, r = l+w, a = t+h, yr = y[0]+y[2], ya = y[1]+y[3];
+      b = [[l,t,y[0]-l,h],[yr,t,r-yr,h],[l,t,w,y[1]-t],[l,ya,w,a-ya]]
+        .filter(q => q[2] >= .004 && q[3] >= .004).sort((p,q) => q[2]*q[3]-p[2]*p[3])[0];
+      if (!b || b[2]*b[3] < .6*ilk[2]*ilk[3]) return null;
+    }
+    if (yazilar.some(y => kesisir(b,y))) return null;
+    out.push(b);
+  }
+  const son = nisanlariTopla(out,yazilar);
+  return son.length && son.length <= 12 ? son : null;
+}
 function tehlukesizlikOxu(j) {
   if (!j || typeof j !== "object") return { ok: false, sebeb: "cavab oxunmadı" };
   const red = String(j.red || "");
@@ -168,6 +189,8 @@ function tehlukesizlikOxu(j) {
   }
   // Mənbənin altyazısını, başlığını və səhnənin öz yazılarını qoru.
   const uygun = menbe.filter(b => !yazilar.some(a => kesisir(a, b)));
+  // Yararsız koordinat varsa nişan daraldılmır.
+  const nisanlar = !ortukXeta && uygun.length !== menbe.length ? menbe : undefined;
   if (uygun.length !== menbe.length) ortukXeta = "mənbə örtüyü qorunan yazı ilə kəsişir";
   const ortuk = nisanlariTopla(uygun,yazilar);
   if (ortuk.length > 12) ortukXeta = "mənbə örtüklərinin sayı çoxdur";
@@ -176,7 +199,7 @@ function tehlukesizlikOxu(j) {
   // variantı seçmək üçün mənbə və düzəliş mərhələsi işləyir.
   const basliq=String(j.basliq || "").replace(/\s+/g," ").trim();
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
-    menbeHal: j.menbeHal, basliq: basliq.length<=160 ? basliq : "", hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(["basketbol","futbol","pisik"].includes(j.sehneNovu) && {sehneNovu:j.sehneNovu}), ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, obyektler, ortukXeta, goruntu };
+    menbeHal: j.menbeHal, basliq: basliq.length<=160 ? basliq : "", hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(["basketbol","futbol","pisik"].includes(j.sehneNovu) && {sehneNovu:j.sehneNovu}), ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, obyektler, ortukXeta, goruntu, ...(nisanlar && ortukXeta.endsWith("kəsişir") && {nisanlar}) };
 }
 function basliqOxu(j) {
   if (!j || typeof j !== "object" || typeof j.uygun !== "boolean") return null;
@@ -562,4 +585,4 @@ async function defaultGemini(parts, env, f, log) {
     canliKadr:true, kes:true, natamam:raw => natamam(prompt,raw), kesQebul:raw => kesQebul(prompt,raw)
   });
 }
-module.exports = { kinoSes, qisaSes, menbeEsasdir, tercumeSetri, neticeEsasli, menbeFormasi, menaliBasliq, nisan:tip=>MENBE.has(tip), temizSon, sahe, kesisir, kadrXetasi, PROMPT, ORTUK_DUZELT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };
+module.exports = { nisaniAyir, kinoSes, qisaSes, menbeEsasdir, tercumeSetri, neticeEsasli, menbeFormasi, menaliBasliq, nisan:tip=>MENBE.has(tip), temizSon, sahe, kesisir, kadrXetasi, PROMPT, ORTUK_DUZELT, YOXLA, ORTUK_YOXLA, jsonOxu, kadrHissesi, tehlukesizlikOxu, basliqOxu, basliqSec, sorgu, defaultGemini, yoxlaMuhit };

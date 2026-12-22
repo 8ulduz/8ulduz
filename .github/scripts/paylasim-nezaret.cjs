@@ -367,14 +367,14 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD, qebzler = []) {
       gorulen.add(w[0].id);
       const son = w[w.length - 1].t;
       out.push({ qayda: "tezlik", acar: `tezlik:${net}:${w[0].id}`, net, postlar: w.map(qisa), sebeb: `60 dəqiqədə ${w.length} video (hədd ${saatda})`,
-        blok: net !== "facebook" && son + 3600 > sec ? { tip: "fasile", bitir: sec + 3600 } : null });
+        blok: net !== "facebook" && son + 3600 > sec ? { tip: "fasile", sebeke: net, bitir: sec + 3600 } : null });
     }
   }
   return out;
 }
 
 // --- Bloklar (dayan.json) -----------------------------------------------------------------------------------------------------------
-// Yeni pozuntuları bloklara əlavə edir. Eyni tip/gün (hava, turkiye) və ya eyni açar bir blokdur; tam və fasilə bir blokdur.
+// Yeni pozuntuları bloklara əlavə edir. Eyni tip/gün (hava, turkiye) və ya eyni açar bir blokdur; tam bir blokdur, fasilə hər hesab üçün ayrıdır.
 function bloklaraYaz(d, yeni, now = Date.now()) {
   const sec = Math.floor(now / 1000);
   d.bloklar = VB.aktiv(d, now);
@@ -382,7 +382,7 @@ function bloklaraYaz(d, yeni, now = Date.now()) {
     d.gorulen[p.acar] = sec;
     if (!p.blok) continue;
     const b = { acar: p.acar, ...p.blok, sebeb: `${p.net}: ${p.sebeb}`, postlar: p.postlar.map(x => x.link).filter(Boolean).slice(0, 10), t: sec };
-    const eyni = d.bloklar.find(x => x.tip === b.tip && (["tam", "fasile"].includes(b.tip) || (b.gun && x.gun === b.gun) || x.acar === b.acar));
+    const eyni = d.bloklar.find(x => x.tip === b.tip && (b.tip === "tam" || (b.tip === "fasile" && x.sebeke === b.sebeke) || (b.gun && x.gun === b.gun) || x.acar === b.acar));
     if (eyni) {
       if (b.tip === "fasile") eyni.bitir = Math.max(Number(eyni.bitir) || 0, b.bitir);
       if (["hava", "turkiye"].includes(b.tip) || b.tip === "tam") eyni.sebeb = `${eyni.sebeb}; ${b.sebeb}`.slice(0, 600);
@@ -397,7 +397,7 @@ function bloklaraYaz(d, yeni, now = Date.now()) {
 }
 const SAAT = t => new Date(t * 1000 + 4 * 3600e3).toISOString().slice(11, 16);
 const BLOK_AD = { hava: "hava videosu bu Bakı günü getmir", turkiye: "Türkiyə videosu bu Bakı günü getmir", iz: "bu hadisənin/başlığın videosu 24 saat getmir",
-  fasile: "bütün paylaşım 60 dəqiqə dayanır", kino: "kino videosu bu şəbəkədə dayanır — yalnız sahibin qərarı ilə açılır (ac=true)", tam: "bütün paylaşım dayanır — yalnız əl ilə açılır (Actions → Paylaşım nəzarətçisi → ac=true)" };
+  fasile: "bu hesabda paylaşım 60 dəqiqə dayanır, digər hesablar davam edir", kino: "kino videosu bu şəbəkədə dayanır — yalnız sahibin qərarı ilə açılır (ac=true)", tam: "bütün paylaşım dayanır — yalnız əl ilə açılır (Actions → Paylaşım nəzarətçisi → ac=true)" };
 const QAYDA_AD = { hava: "hava gündə birdən çox", turkiye: "Türkiyə gündə ikidən çox", iz: "eyni hadisə 3 saatda", basliq: "eyni başlıq", video: "eyni video", tezlik: "şəbəkənin saatlıq video həddi aşılıb", kino: "kino: platformanın hüquq siqnalı" };
 function xeberdarliq(yeni) {
   const basliq = `[nəzarətçi] ${yeni.length} pozuntu: ${[...new Set(yeni.map(p => QAYDA_AD[p.qayda] || p.qayda))].join(", ")}`;

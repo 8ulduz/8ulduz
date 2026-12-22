@@ -97,7 +97,7 @@ const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
 const LENT_ARA = 30000;
 let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
-function gorunen(s) { return /v2 (hava|canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino):/.test(s); }
+function gorunen(s) { return /v2 (hava|canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino|kvota):/.test(s); }
 function vacibDurum(s) { return /v2 (hava|post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
 function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync(path.join(__dirname, "../../video-v2-rejim"), "utf8")) {
   if (env.VIDEO_V2_CANLI === "0") state.rejim = "quru";

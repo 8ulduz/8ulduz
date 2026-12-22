@@ -5,7 +5,8 @@
 //   tip   hava    — həmin Bakı günü (gun) hava videosu getmir; bitir — günün sonu
 //         turkiye — həmin Bakı günü Türkiyə videosu getmir
 //         iz      — bu hadisə izinə (iz: { ad, b }, sosial-video hadiseIzi) və ya başlığa (soz — söz kökləri) uyğun video 24 saat getmir
-//         fasile  — heç bir video getmir (60 dəqiqə)
+//         fasile  — heç bir video getmir (60 dəqiqə). sebeke varsa yalnız o hesabda: AGENTS.md qayda 3, «Bir hesabın məhdudiyyəti
+//                   digərlərini saxlamır». Hesabları ayırmayan köhnə sosial-video belə blokda əvvəlki kimi tam gözləyir.
 //         tam     — heç bir video getmir; bitir: null — yalnız əl ilə açılır (paylasim-nezaret.yml, ac=true)
 //         kino    — kino videosu (video-kino.cjs) bu şəbəkədə (sebeke: facebook, instagram, youtube, tiktok) getmir — hüquq xəbərdarlığı
 //                   (koordinator, 2026-12-06); bitir: null — yalnız sahibin qərarı ilə açılır
@@ -38,12 +39,19 @@ function jaccard(a, b) {
   return n / (A.size + B.size - n);
 }
 
-// Ümumi dayanma (tam, fasilə): səbəb və ya "".
-function umumiBlok(d, now = Date.now()) {
-  const b = aktiv(d, now).find(x => x.tip === "tam") || aktiv(d, now).find(x => x.tip === "fasile");
+// Ümumi dayanma (tam, fasilə): səbəb və ya "". ayri — çağıran hesab fasilələrini (fasileler) özü tətbiq edir.
+function umumiBlok(d, now = Date.now(), ayri = false) {
+  const b = aktiv(d, now).find(x => x.tip === "tam") || aktiv(d, now).find(x => x.tip === "fasile" && !(ayri && x.sebeke));
   if (!b) return "";
   const nece = b.bitir == null ? "əl ilə açılana qədər" : `${Math.max(1, Math.ceil((Number(b.bitir) - now / 1000) / 60))} dəqiqə`;
   return `nəzarətçi paylaşımı dayandırıb (${b.tip === "tam" ? "tam" : "fasilə"}, ${nece}): ${String(b.sebeb || "").slice(0, 200)}`;
+}
+// Hesabların ayrıca fasilələri → { youtube: bitmə vaxtı (ms) }.
+function fasileler(d, now = Date.now()) {
+  const out = {};
+  for (const b of aktiv(d, now)) if (b.tip === "fasile" && b.sebeke && Number(b.bitir) > 0)
+    out[b.sebeke] = Math.max(out[b.sebeke] || 0, Number(b.bitir) * 1000);
+  return out;
 }
 // Kino bu şəbəkədə dayandırılıbmı → səbəb və ya "" (video-kino.cjs; paylaşımda hər şəbəkə üçün ayrıca).
 function kinoBlok(d, sebeke, now = Date.now()) {
@@ -51,8 +59,8 @@ function kinoBlok(d, sebeke, now = Date.now()) {
   return b ? `nəzarətçi: kino ${sebeke}-da dayandırılıb — ${String(b.sebeb || "").slice(0, 160)}` : "";
 }
 // Bu video bloklanıbmı → səbəb və ya "". x: namizəd (tur, title); o.tr — Türkiyə videosudur; o.iz — hadiseIzi(x); o.basliqJ — başlıq həddi.
-function blokSebebi(x, d, now = Date.now(), { tr = false, iz = null, basliqJ = 0.8 } = {}) {
-  const u = umumiBlok(d, now);
+function blokSebebi(x, d, now = Date.now(), { tr = false, iz = null, basliqJ = 0.8, ayri = false } = {}) {
+  const u = umumiBlok(d, now, ayri);
   if (u) return u;
   if (!x) return "";
   const gun = bakuGun(now);
@@ -107,5 +115,5 @@ async function yaz(env, d, sha, mesaj, f = globalThis.fetch) {
   await req(`/contents/${FAYL}`, "PUT", { message: mesaj, content, branch: BUDAQ, ...(sha ? { sha } : {}) });
 }
 
-module.exports = { BUDAQ, FAYL, bakuGun, bakuGunSonu, bos, normal, aktiv, izEyni, sozler, jaccard, umumiBlok, blokSebebi, kinoBlok, oxuXam, oxu, oxuTez, yaz,
+module.exports = { BUDAQ, FAYL, bakuGun, bakuGunSonu, bos, normal, aktiv, izEyni, sozler, jaccard, umumiBlok, fasileler, blokSebebi, kinoBlok, oxuXam, oxu, oxuTez, yaz,
   _sifirla: () => { yaddas = null; } };

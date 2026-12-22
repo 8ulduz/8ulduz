@@ -31,6 +31,11 @@ const addimlar = new Set(["endirme","kadr","yoxlama","nitq","basliq","ffmpeg","s
 function xetaKodu(s = "") {
   if (/^kənar hava/.test(s)) return "hava";
   if (/^səhnə təsdiqlənmədi/.test(s)) return "sehne";
+  if (/^kino\b/.test(s)) return "kino";
+  if (/^siyasi hökm/.test(s)) return "siyasi";
+  if (/^xarici replikalar/.test(s)) return "replika";
+  if (/^qısa nitq/.test(s)) return "qisa_nitq";
+  if (/^Prezident mövzusundan/.test(s)) return "novbe";
   if (/^əsər qadağandır/.test(s)) return "eser";
   if (/^real görüntü deyil|^hərəkət yoxdur/.test(s)) return "sekil";
   if (/^fayl böyükdür/.test(s)) return "olcu";
@@ -75,6 +80,14 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
   // Kadrda yerli hadisə təsdiqlənmədisə, eyni video yalnız adi
   // baxış növbəsinə qayıdır. Bu qeyd dərc icazəsi vermir.
   const baxis = state.yalnizBaxis ||= {};
+  const G = require("../gemini-say.cjs");
+  // 22 dekabrda Bakı vaxtı ilə 10:00-dan kvota sıfırlanana (12:00) qədər
+  // 68 xəbər cəhdinin hamısı cavabsız qaldı. Son pay xəbər üçün saxlanır.
+  const kvotaDolu = G.onbaxisDolu({env});
+  if (env.GEMINI_SAY_FAYL && !(now-state.kvotaYazildi < 1800000)) {
+    state.kvotaYazildi = now;
+    log("v2 kvota: "+G.qisa({env})+(kvotaDolu ? ", önbaxış dayanıb" : ""));
+  }
   for (const [id,son] of Object.entries(baxis)) if (son <= now) delete baxis[id];
   // Başlıqda şəhər yoxdursa, yerli kanalın təzə görüntüsünü kadrdan
   // yoxlaya bilərik. Nəticə yalnız emaldan sonra Azərbaycan xəbəri sayılır.
@@ -99,7 +112,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     }
     if (sec.has(k) || isler.has(k)) continue;
     if (k === "kino" && (!pay.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
-    if (k === "baxis" && (sexsi || !pay.tesdiqYer || !teklif || state.baxisSonra > now)) continue;
+    if (k === "baxis" && (sexsi || !pay.tesdiqYer || !teklif || kvotaDolu || state.baxisSonra > now)) continue;
     if (T.gozleyen(state,now,x) || [...isler.values(), ...sec.values()].some(v => T.eyni(v,x))) continue;
     if (yoxla) yoxlanacaq=x;
     sec.set(k, x);
@@ -114,6 +127,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       .find(yol=>![...isler.values()].some(v=>v.yer===yol));
     fs.mkdirSync(yer, {recursive:true});
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
+    // Önbaxış kvotanın yalnız qeyri-vacib payını işlədir (gemini-say.cjs).
+    if (k === "baxis") e.GEMINI_QEYRI_VACIB = "1";
     const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
     if (x===yoxlanacaq) job.yoxlanir=true;
     if (xeber && x._ehtiyat) {

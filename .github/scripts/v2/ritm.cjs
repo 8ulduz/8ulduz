@@ -4,6 +4,9 @@
 const Q = require("./qayda.cjs");
 const SAAT = 3600e3, GUN = 24 * SAAT;
 const META_ARA = 15 * 60000;
+// YouTube dərc vaxtını bizim qəbzdən bir neçə saniyə fərqli yazır. Dolu
+// saatın ilk yeri dərhal açılanda nəzarətçi 60 dəqiqədə altı video görürdü.
+const YT_PAY = 2 * 60000;
 const AZ_SAAT = 3;
 const metadir = n => n === "facebook" || n === "instagram";
 const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
@@ -32,6 +35,7 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
   const gunluk = { az:0, diger:0, tesdiq:0, sahib:0 };
   const fb = net === "facebook", meta = fb || net === "instagram", gun = Q.gunBasi(now);
   const vaxtlar = [], xeberler = [], digerler = [];
+  const pencere = SAAT + (net === "youtube" ? YT_PAY : 0);
   let say = 0, rezerv = 0, reels = 0, elave = 0;
   for (const p of state.posted || []) {
     const catdi = p.nets?.includes(net);
@@ -48,9 +52,9 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
     if (fb && !p.fbSehife && vaxt && vaxt > now-GUN) reels++;
     const pay = Q.payNovu(p);
     const kenar = ayrica && Q.elavePaylasim(p, pay);
-    if (vaxt && vaxt > now-SAAT && kenar) {
+    if (vaxt && vaxt > now-pencere && kenar) {
       if (catdi) elave++;
-    } else if (vaxt && vaxt > now-SAAT) {
+    } else if (vaxt && vaxt > now-pencere) {
       if (catdi) say++;
       else rezerv++;
       vaxtlar.push(vaxt);
@@ -73,7 +77,7 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
   vaxtlar.sort((a,b) => b-a);
   const son = vaxtlar[0] || 0;
   const novbeti = Math.max(fasileSon, meta && son ? son+META_ARA : 0,
-    vaxtlar.length >= hedd ? vaxtlar[hedd-1]+SAAT : 0);
+    vaxtlar.length >= hedd ? vaxtlar[hedd-1]+pencere : 0);
   const yer = now >= novbeti;
   xeberler.sort((a,b)=>b-a);
   const xeberVaxt = Math.max(novbeti,xeberler.length>=AZ_SAAT ? xeberler[AZ_SAAT-1]+SAAT : 0);
