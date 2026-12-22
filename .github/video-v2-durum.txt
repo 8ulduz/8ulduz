@@ -1,5 +1,3 @@
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
@@ -38,3 +36,5 @@ v2 skip: 2135299309700575234 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər növbə 15:58:01 gün AZ 3 digər 2 təsdiq 9 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər növbə 15:58:22 gün AZ 3 digər 2 təsdiq 9 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 5 digər 2 təsdiq 8 şəxsi 5, tiktok son 60 dəq 3/5 gün AZ 2 digər 1 təsdiq 4 şəxsi 3
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 768 ms — gələn 106, blok 15, köhnə 0, təkrar 26, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2135322585453764756 — təsdiq müddəti bitdi
