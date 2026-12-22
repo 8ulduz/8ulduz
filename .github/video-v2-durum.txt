@@ -1,7 +1,3 @@
-v2 fetch: IG sıra ok/800/8/4/0,ok/649/8/4/0,ok/49/8/6/0,ok/619/8/3/2,ok/259/8/3/2,ok/289/8/6/3,ok/139/8/3/0,ok/439/8/7/0,ok/469/8/6/5,ok/169/8/6/6,ok/499/8/1/0,ok/830/8/3/3,ok/409/8/3/3,ok/710/8/2/2,ok/680/8/8/3,ok/79/8/8/8,ok/229/8/6/6,ok/589/8/8/8 X sıra 500/1,500/0,500/3,500/0,500/3,500/0,500/1,200/4,500/1,200/10,500/4,500/0,500/11,500/0,500/7
-v2 fetch: tg 72/72 kanal, video 37, ig 0/18 hesab, video 17, keş 18, ig ünvansız 7, x 42 (isti 15), 4 dəq 0, rss 681, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 100 namizəd (sahib 31, x 42, tg 37, ig 17, rss 681)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -37,4 +33,8 @@ v2 skip: ig-18153374950562898 — təhlükəsizlik rəddi yapışıqdır (qan: X
 v2 skip: 2135375788731941088 — mövzu seçimi bağlıdır
 v2 skip: 2135374800373878791 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 5 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 4 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 7 digər 2 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (keçdi 1): tg-unikal_az/102689 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1216 ms — gələn 103, blok 8, köhnə 0, təkrar 27, sahib 0, təcili 1, az 0, dünya 55, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 11731 ms, yeni video var
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 2
