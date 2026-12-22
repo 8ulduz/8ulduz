@@ -146,6 +146,12 @@ test("Sahibin alınmayan videosu 10-cu cəhddən 15 dəqiqədən bir yoxlanır, 
     state.cehd={[s.id]:evvel};state.baxildi={};
     M.hazirla([s],{state,dir,env:{},now,log(){},baslat});
     assert.equal(state.baxildi[s.id],now+ara);
+    // Keçici 5xx uzun fasilə yaratmır.
+    if (evvel===180) {
+      v.sorgular.server=1;state.cehd={[s.id]:evvel};state.baxildi={};
+      M.hazirla([s],{state,dir,env:{},now,log(){},baslat});
+      assert.equal(state.baxildi[s.id],now+120000);
+    }
   }
 });
 

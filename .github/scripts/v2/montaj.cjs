@@ -211,7 +211,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       // 5 dəqiqəlik fasilə bu xəbərin dörd dəqiqəsini tam itirirdi.
       // Başqa namizəd də seçilə bilər. Yalnız qısa texniki xətada bir dəfə qayıt.
       const tekrar = xeber && xidmet && say === 1 && Q.montajQal(now-job.ilk) >= 90000;
-      const ara = k === "sahib" ? (say < 10 ? Math.min(30000 * say,300000) : 900000) : tekrar ? Q.POLL_MS : 300000;
+      const ara = k === "sahib" ? (say < 10 ? Math.min(30000 * say,300000) : job.msg.sorgular?.server ? 120000 : 900000) : tekrar ? Q.POLL_MS : 300000;
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : ara);
       const faylYox = iz.addim === "endirme" && ["fayl","olcu"].includes(iz.xeta);
       // Yeri yalnız kadrlardan təsdiqlənən xəbər də eyni ehtiyat
