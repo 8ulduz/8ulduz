@@ -1,3 +1,13 @@
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
@@ -14,7 +24,6 @@ v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-unikal_az/102689 — eyni video
 v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
 v2 skip: 2135400851548303862 — eyni video
@@ -24,17 +33,8 @@ v2 skip: ig-18153374950562898 — təhlükəsizlik rəddi yapışıqdır (qan: X
 v2 skip: 2135377947028812044 — mövzu seçimi bağlıdır
 v2 skip: 2135375788731941088 — mövzu seçimi bağlıdır
 v2 skip: 2135374800373878791 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər növbə 20:50:43 gün AZ 5 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər növbə 20:50:43 gün AZ 4 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 8 şəxsi 4
-v2 az: 2 namizəd (keçdi 1, eyni 1): tg-lent_az/84986 1dəq keçdi | tg-unikal_az/102689 4dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər növbə 20:51:31 gün AZ 6 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 4 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 4
+v2 az: 1 namizəd (keçdi 1): tg-baku_es/77367 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 756 ms — gələn 107, blok 9, köhnə 0, təkrar 28, sahib 0, təcili 1, az 0, dünya 56, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 38/66, fasilə 4, müddət 17786 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Qarabağ Media xeta, Femida.az vaxt, Cross Media vaxt, Banker.az vaxt, Azərbaycan qəzeti vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək Rİ
-v2 fetch: yerli sayt 15/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 3/1/0, olke.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 17786 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: facebook — https://www.facebook.com/reel/1698006388672465
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-unikal_az/102689 — Masallı və Lənkəranda müəllim işləyən Leyla Qarazadə yaxşı oxuyan şagirdi Həsənin evinə gedərək uşaqlarla birlikdə şam ağacı bəzəyib. — facebook, youtube
-v2 merhele: tg-unikal_az/102689 — aşkar 50 s (ilk oxunuş 49 s, növbə 1 s), endirmə 2 s, tərcümə 56 s, montaj 82 s, yükləmə 51 s, cəmi 245 s
-v2 gecikme: tg-unikal_az/102689 — Masallı və Lənkəranda müəllim işləyən Leyla Qarazadə yaxşı oxuyan şagirdi Həsənin evinə gedərək uşaqlarla birlikdə şam ağacı bəzəyib. — aşkar 50 s (ilk oxunuş 49 s, növbə 1 s), endirmə 2 s, tərcümə 56 s, montaj 82 s, yükləmə 51 s, cəmi 245 s, təzə deyil facebook=https://www.facebook.com/reel/1698006388672465 youtube=https://youtu.be/4r0zAoQSH5w
+v2 secim: 817 ms — gələn 106, blok 9, köhnə 0, təkrar 27, sahib 0, təcili 1, az 0, dünya 56, geniş 0, 4dəq-az 1, kvota-az 0
+v2 post: instagram — son 24 saatda API ilə 60/100
