@@ -1,18 +1,5 @@
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 110dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 24 s
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -34,6 +21,22 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-Axaraz/144276 — Əgər Minsk İrəvana qarşı yersiz ifadələr işlədibsə, buna görə üzr istəyirik. — mesaj 3759
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135439579557630288 — mövzu seçimi bağlıdır
+v2 skip: 2135439567180190182 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2135438972407202085 — mövzu seçimi bağlıdır
 v2 skip: tg-cbctvaz/75681 — təhlükəsizlik rəddi yapışıqdır (qan: Güclü leysan yağışları nəticəsində sel fəlakəti baş vermişdir.)
 v2 skip: 2135431423951605927 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218856 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar və sel fəlakəti bölgədə dağıntılara səbəb olub.)
@@ -41,15 +44,12 @@ v2 skip: 2135425131753144398 — mövzu seçimi bağlıdır
 v2 skip: 2135420115412025446 — mövzu seçimi bağlıdır
 v2 skip: 2135420111540613444 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58784 — mövzu seçimi bağlıdır
-v2 skip: ig-18141123979638549 — eyni hadisə 1529 dəq əvvəl
+v2 skip: ig-18141123979638549 — eyni hadisə 1530 dəq əvvəl
 v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
 v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
 v2 skip: 2135415961528463678 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 111dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 112dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 678 ms — gələn 102, blok 19, köhnə 1, təkrar 27, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: IG sıra kes/482/8/3/0,kes/422/8/3/0,sebeke/1143/8/7/0,kes/573/8/3/3,kes/452/8/3/2,kes/331/8/5/5,kes/301/8/2/1,kes/211/8/4/0,kes/121/8/5/3,kes/633/8/7/7,kes/91/8/0/0,kes/61/8/3/3,kes/241/8/4/4,kes/31/8/3/3,ok/1/8/5/2,kes/723/8/8/8,kes/181/8/5/5,kes/663/8/8/8, sorğu 1, saat 100/100
-v2 tesdiq: tg-Axaraz/144276 — Əgər Minsk İrəvana qarşı yersiz ifadələr işlədibsə, buna görə üzr istəyirik. — mesaj 3759
+v2 secim: 624 ms — gələn 103, blok 19, köhnə 1, təkrar 27, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
