@@ -36,5 +36,5 @@ v2 skip: 2135344603972710685 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 4 digər 2 təsdiq 12 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 2 təsdiq 12 şəxsi 7, youtube son 60 dəq 1/5 gün AZ 6 digər 2 təsdiq 11 şəxsi 7, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 588 ms — gələn 88, blok 11, köhnə 1, təkrar 26, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2135363680045064620 — Nvidia-nın baş direktoru Jensen Huang həyatında dərin şəxsi səhvlər etdiyini və ailəsini incitdiyini etiraf edib. — mesaj 3724
+v2 secim: 476 ms — gələn 88, blok 11, köhnə 1, təkrar 26, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-cbctvaz/75650 — təsdiq müddəti bitdi
