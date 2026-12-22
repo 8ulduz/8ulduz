@@ -1,7 +1,3 @@
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
@@ -38,3 +34,7 @@ v2 skip: 2135201159346340238 — təhlükəsizlik rəddi yapışıqdır (qan: He
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 6 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 2 digər 0 təsdiq 6 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 1 növbədə, təzə 0
+v2 secim: 780 ms — gələn 66, blok 16, köhnə 1, təkrar 21, sahib 1, təcili 0, az 0, dünya 15, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/91/8/7/0,kes/31/8/7/0,kes/331/8/8/0,kes/271/8/2/2,kes/391/8/2/2,ok/1/8/6/6,kes/661/8/2/1,sebeke/871/8/6/0,kes/211/8/2/2,kes/541/8/5/5,kes/631/8/2/0,kes/511/8/5/5,kes/481/8/0/0,kes/451/8/4/4,kes/301/8/2/0,kes/361/8/8/8,kes/181/8/6/6,kes/121/8/8/8, sorğu 1, saat 100/100
+v2 fetch: TG axtarışı 30000 ms, cavab 71/72, müddət 10033 ms, yeni video var, əskik redaktoraaz
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
