@@ -1,12 +1,110 @@
 {
  "v": 1,
- "yenilendi": 1797840540,
+ "yenilendi": 1797913365,
  "qv": 2,
- "bloklar": [],
+ "bloklar": [
+  {
+   "acar": "iz:instagram:18082357922448924:18182822530454513",
+   "tip": "iz",
+   "bitir": 1797999605,
+   "iz": {
+    "ad": [
+     "küvey",
+     "əli",
+     "salim"
+    ],
+    "b": [
+     "küvey",
+     "əli",
+     "salim"
+    ],
+    "z": [
+     [
+      "küvey",
+      "əli"
+     ]
+    ]
+   },
+   "sebeb": "instagram: eyni hadisə 1 dəqiqə arayla (ortaq adlar: əli, salim, küvey); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.instagram.com/reel/DhPLXuyTmkp/",
+    "https://www.instagram.com/reel/DhPLfBWxCXv/"
+   ],
+   "t": 1797913365
+  },
+  {
+   "acar": "iz:facebook:1291993506570530:1163187206607100",
+   "tip": "iz",
+   "bitir": 1797999574,
+   "iz": {
+    "ad": [
+     "küvey",
+     "əli",
+     "salim"
+    ],
+    "b": [
+     "küvey",
+     "əli",
+     "salim"
+    ],
+    "z": [
+     [
+      "küvey",
+      "əli"
+     ],
+     [
+      "küvey",
+      "əli"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 1 dəqiqə arayla (ortaq adlar: əli, salim, küvey); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1291993506570530/",
+    "https://www.facebook.com/reel/1163187206607100/"
+   ],
+   "t": 1797913365
+  },
+  {
+   "acar": "iz:youtube:BrxTsg7uHiQ:vdm_w4biuOU",
+   "tip": "iz",
+   "bitir": 1797999601,
+   "iz": {
+    "ad": [
+     "küvey",
+     "əli",
+     "salim"
+    ],
+    "b": [
+     "küvey",
+     "əli",
+     "salim"
+    ],
+    "z": [
+     [
+      "küvey",
+      "əli"
+     ],
+     [
+      "küvey",
+      "əli"
+     ]
+    ]
+   },
+   "sebeb": "youtube: eyni hadisə 1 dəqiqə arayla (ortaq adlar: əli, salim, küvey); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.youtube.com/shorts/BrxTsg7uHiQ",
+    "https://www.youtube.com/shorts/vdm_w4biuOU"
+   ],
+   "t": 1797913365
+  }
+ ],
  "gorulen": {
-  "tezlik:youtube:mNkGLkbsgG4": 1797600639,
   "tezlik:youtube:5cfJHWBtsGE": 1797741690,
   "tezlik:youtube:jYCwEopacwA": 1797741690,
-  "video:instagram:17921217957506522:18119482277171641": 1797836280
+  "video:instagram:17921217957506522:18119482277171641": 1797836280,
+  "iz:instagram:18082357922448924:18182822530454513": 1797913365,
+  "iz:facebook:1291993506570530:1163187206607100": 1797913365,
+  "iz:youtube:BrxTsg7uHiQ:vdm_w4biuOU": 1797913365
  }
 }
