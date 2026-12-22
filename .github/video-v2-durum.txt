@@ -1,8 +1,3 @@
-v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
@@ -38,3 +33,8 @@ v2 skip: 2135246882154680699 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 3, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135272288740085825 76dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1631 ms — gələn 112, blok 22, köhnə 1, təkrar 23, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis nitq alinmadi cəhd 12
+v2 fetch: IG sıra kes/542/8/6/0,kes/512/8/5/0,kes/782/8/8/0,kes/61/8/2/2,kes/332/8/4/0,kes/752/8/4/4,kes/121/8/2/1,kes/242/8/5/0,kes/181/8/2/2,kes/872/8/3/3,kes/151/8/0/0,xeta/902/8/4/4,kes/842/8/1/1,kes/211/8/3/3,ok/1/8/3/0,kes/662/8/8/8,kes/572/8/4/4,kes/302/8/8/8, sorğu 1, saat 68/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 17, emalda 0, son saatda 0
