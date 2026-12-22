@@ -148,20 +148,39 @@ async function fbIg(file, x, deps) {
   }));
   return posted;
 }
+// Kanalın gündəlik yükləmə həddi 24 saatlıq pəncərədir, ən köhnə yükləmə
+// çıxanda yer açılır (docs/youtube.md). Həddin dəqiq vaxtı məlum olmadığı
+// üçün ən gec iki saatdan bir yoxlanır. Digər hesablar gözləmir.
+function ytFasile(state, sebeb, YT, log, now = Date.now()) {
+  if (!state || !["uploadLimitExceeded","quotaExceeded"].includes(sebeb)) return;
+  const gun = 86400e3, vaxtlar = [...(state.evvel || []),...(state.posted || [])]
+    .map(p => p.nets?.includes("youtube") ? p.vaxt?.youtube || 0 : 0).filter(t => t > now-gun);
+  const son = sebeb === "quotaExceeded" ? YT.quotaReset(now)
+    : Math.max(now+1800e3, Math.min(now+7200e3, vaxtlar.length ? Math.min(...vaxtlar)+gun+300e3 : 0));
+  (state.fasileSon ||= {}).youtube = Math.max(state.fasileSon.youtube || 0, son);
+  log(`v2 post: youtube — gündəlik yükləmə həddi, 24 saatda ${vaxtlar.length} video, ${Math.ceil((state.fasileSon.youtube-now)/60000)} dəq fasilə`);
+}
 async function youtube(file, x, deps) {
   if (!temizMontaj(file,x,deps)) return null;
-  const { env, fetch: f, log, derc } = deps;
+  const { env, fetch: f, log, derc, state } = deps;
+  if (state?.fasileSon?.youtube > Date.now()) return null;
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) { log("v2 post: youtube — açar yoxdur"); return null; }
   const YT = require("../youtube.cjs"), buf = fs.readFileSync(file);
   const opt = { ...YT.options(env), xeberSon: x.xeberSon || null, retryMs: 1000, notify: false };
   const tok = await YT.token(f, env);
   if (x.xeberSon && Date.now() >= x.xeberSon) return null;
   const session = await YT.startUpload(f, tok.access, YT.resourceOf(metaOf(x), opt), buf.length, opt);
-  if (!session?.session) { log(`v2 post: youtube — sessiya yoxdur (${session?.reason || "?"})`); return null; }
+  if (!session?.session) { ytFasile(state,session?.reason,YT,log); log(`v2 post: youtube — sessiya yoxdur (${session?.reason || "?"})`); return null; }
   if (vaxtBitdi(x)) return null;
   derc?.("youtube");
   const sent = await YT.sendFile(f, session.session, buf, opt);
-  if (!sent?.ok) { log(`v2 post: youtube — ${sent?.reason || "yüklənmədi"}`); return null; }
+  if (!sent?.ok) {
+    // Hədd rəddi qətidir, video dərc olunmayıb və sonra yenidən gedə bilər.
+    if (["uploadLimitExceeded","quotaExceeded"].includes(sent?.reason)) deps.dercYox?.("youtube");
+    ytFasile(state,sent?.reason,YT,log);
+    log(`v2 post: youtube — ${gizle([sent?.reason || "yüklənmədi",sent?.message].filter(Boolean).join(": "),env).slice(0,180)}`);
+    return null;
+  }
   const id = sent.video?.id || "", status = sent.video?.status || {};
   if (!id || ["rejected","failed","deleted"].includes(status.uploadStatus) ||
       (status.privacyStatus && status.privacyStatus !== "public")) {
@@ -197,7 +216,7 @@ async function paylas(file, x, deps) {
   // Dərc sorğusunun cavabı itəndə ikinci ictimai paylaşım təhlükəlidir.
   // Qaralama isə əvvəlcədən saxlanmış publish_id ilə yenidən yoxlanır.
   const sorusuldu = new Set();
-  const d = { ...deps, yalniz, derc: n => sorusuldu.add(n) };
+  const d = { ...deps, yalniz, derc: n => sorusuldu.add(n), dercYox: n => sorusuldu.delete(n) };
   const catdi = async r => {
     if (r?.net) {
       try { await deps.qebz?.(r.net); }

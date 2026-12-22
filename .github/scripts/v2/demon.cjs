@@ -146,6 +146,12 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
   })().catch(()=>{}).finally(()=>{yenilenir=null;});
   return yenilenir;
 }
+// Bir dövrədə onlarla «skip» sətri olur. Onlar paylaşımın xətasını,
+// montajın nəticəsini və kvota sayını jurnaldan sıxışdırmasın.
+function durumKes(metn) {
+  const adi = l => /^v2 (skip|secim|fetch):/.test(l), qalan = [15,40];
+  return metn.split("\n").filter(Boolean).reverse().filter(l => qalan[adi(l) ? 0 : 1]-- > 0).reverse().join("\n") + "\n";
+}
 async function durumYaz(env, s, f = globalThis.fetch) {
   if (env.GITHUB_ACTIONS !== "true") return;
   const vacib = vacibDurum(s), iz = gorunen(s) || /v2 (secim|sec|skip|fetch):/.test(s);
@@ -153,7 +159,7 @@ async function durumYaz(env, s, f = globalThis.fetch) {
   const ara = Number(env.VIDEO_V2_DURUM_ARA_MS);
   const gozle = Number.isFinite(ara) && ara >= 0 ? ara : DURUM_ARA;
   const setr = String(s).replace(/\s+/g, " ").slice(0, /v2 az:/.test(s) ? 1500 : 500);
-  durumMetn = `${durumMetn}${setr}\n`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
+  durumMetn = durumKes(`${durumMetn}${setr}\n`);
   const qrup = /^v2 (az|sahib|kilid|post):/.exec(setr)?.[1];
   const indi = Date.now();
   if ((!vacib && sonDurum && indi - sonDurum < gozle) ||
@@ -172,7 +178,7 @@ async function durumYaz(env, s, f = globalThis.fetch) {
       const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
       let kohne = "";
       if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
-      if (kohne) durumMetn = `${kohne}${durumMetn}`.split("\n").filter(Boolean).slice(-40).join("\n") + "\n";
+      if (kohne) durumMetn = durumKes(`${kohne}${durumMetn}`);
       durumYuklendi = true;
     }
     const r = await K.metnYaz(f, token, repo, DURUM, durumMetn, "Video v2 vəziyyəti", { yalnizBudaq: true });
@@ -274,4 +280,4 @@ async function main() {
   await dovrler({ env: process.env, fayl, dir, dayan: () => dayanBay });
 }
 if (require.main === module) main().catch(e => { console.error(`v2: ${String(e.message || e).slice(0, 300)}`); process.exitCode = 1; });
-module.exports = { bildiris, baslangicRejimi, lentYenile, birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, kohneBitene, SERI, OMUR_MS };
+module.exports = { bildiris, baslangicRejimi, lentYenile, birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, durumKes, kohneBitene, SERI, OMUR_MS };

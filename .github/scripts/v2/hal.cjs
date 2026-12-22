@@ -133,7 +133,7 @@ function birlesdir(local, remote) {
   if (remote.igBaxisHal?.t>(local.igBaxisHal?.t||0)) local.igBaxisHal=remote.igBaxisHal;
   if (remote.igBaxis?.t>(local.igBaxis?.t||0)) local.igBaxis=remote.igBaxis;
   if (remote.kilid) local.kilid = remote.kilid;
-  for (const net of ["facebook","telegram"]) {
+  for (const net of ["facebook","telegram","youtube"]) {
     const son = remote.fasileSon?.[net];
     if (Number.isSafeInteger(son) && son > (local.fasileSon?.[net] || 0))
       (local.fasileSon ||= {})[net] = son;
