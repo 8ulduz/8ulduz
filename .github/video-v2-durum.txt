@@ -1,12 +1,3 @@
-v2 fetch: sahib növbəsi 107
-v2 fetch: IG sıra ok/263/8/4/0,ok/413/8/4/0,ok/623/8/5/0,ok/323/8/3/2,ok/53/8/3/1,ok/773/8/5/2,ok/653/8/3/0,ok/143/8/7/0,ok/203/8/6/5,ok/683/8/6/6,ok/83/8/1/0,ok/593/8/3/3,ok/113/8/3/3,ok/503/8/2/2,ok/473/8/8/3,ok/23/8/8/8,ok/743/8/6/6,ok/293/8/8/8 X sıra 404/0,500/0,500/3,500/0,500/3,500/0,500/1,404/4,500/1,500/0,500/4,404/0,500/11,500/0,500/7
-v2 fetch: tg 71/72 kanal, video 34, ig 1/18 hesab, video 13, keş 17, ig ünvansız 7, x 34 (isti 15), 4 dəq 0, rss 741, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 90 namizəd (sahib 31, x 34, tg 34, ig 13, rss 741)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
@@ -38,3 +29,12 @@ v2 skip: 2135374800373878791 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər növbə 20:23:51 gün AZ 5 digər 2 təsdiq 12 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 20:25:09 gün AZ 4 digər 2 təsdiq 12 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 7 digər 2 təsdiq 11 şəxsi 8, tiktok son 60 dəq 1/5 AZ 5/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 653 ms — gələn 90, blok 7, köhnə 0, təkrar 26, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16757 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 15/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 9/0/0, olke.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 16757 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 tesdiq: 2135380834861408262 — Joel Strasser saqqalına sancılmış 3 kiloqramdan çox viscum bitkisi ilə rekord vurub. — sahibə getmədi
