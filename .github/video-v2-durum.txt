@@ -1,3 +1,5 @@
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
@@ -29,12 +31,10 @@ v2 skip: 2135247325023162714 — mövzu seçimi bağlıdır
 v2 skip: 2135246882154680699 — mövzu seçimi bağlıdır
 v2 skip: 2135245018218869087 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174735 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın İsmayıl Qaaninin olduğu avtomobilə zərbə endirməsi iddia olunur.)
-v2 skip: 2135243520894021780 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 3, youtube son 60 dəq 2/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 3, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): 2135272288740085825 63dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 587 ms — gələn 110, blok 23, köhnə 1, təkrar 23, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 sahib: 2135004816510484740 natamam, nəticə çatdı
-v2 post: 2135004816510484740 — Dünya badminton çempionu Şi Yuqi, Çində süni intellekt dəstəkli badminton robotu ilə qarşı-qarşıya gəldi. — facebook, instagram, youtube, telegram
-v2 merhele: 2135004816510484740 — aşkar 67427 s, endirmə 0 s, tərcümə 1 s, montaj 34 s, yükləmə 113 s, cəmi 67579 s
-v2 gecikme: 2135004816510484740 — Dünya badminton çempionu Şi Yuqi, Çində süni intellekt dəstəkli badminton robotu ilə qarşı-qarşıya gəldi. — aşkar 67427 s, endirmə 0 s, tərcümə 1 s, montaj 34 s, yükləmə 113 s, cəmi 67579 s, təzə deyil facebook=https://www.facebook.com/reel/1521880143128548 instagram=https://www.instagram.com/reel/DhPmc9FRt8F/ youtube=https://youtu.be/4RyQOiHLE2k telegram=https://t.me/sekkizulduz_az/1861
+v2 az: 1 namizəd (başqa 1): 2135272288740085825 66dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 528 ms — gələn 109, blok 22, köhnə 1, təkrar 23, sahib 1, təcili 0, az 0, dünya 51, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: sahib nitq alinmadi cəhd 161
+v2 fetch: dəqiqəlik lent 29-ci saniyədə hazırdır
+v2 tesdiq: 2135255721239269492 — ABŞ Kuba əleyhinə təzyiq kampaniyası çərçivəsində yüzlərlə dəniz piyadasını Quantanamoya göndərəcək. - ABC News — mesaj 3668
