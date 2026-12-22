@@ -1,3 +1,5 @@
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -29,12 +31,10 @@ v2 skip: tg-minval_az/174775 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: ig-18113598854373276 — mövzu seçimi bağlıdır
 v2 skip: 2135314409702785105 — mövzu seçimi bağlıdır
 v2 skip: 2135311438319104091 — mövzu seçimi bağlıdır
+v2 skip: ig-17871133320677374 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-xeberleroxu/181779 — təhlükəsizlik rəddi yapışıqdır (usaq: Dağıntılar altında qalan uşaq xilasedicilər tərəfindən çıxarıldı.)
 v2 skip: 2135302322095816963 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq yeməyini küçə iti ilə paylaşır.)
 v2 skip: 2135299309700575234 — mövzu seçimi bağlıdır
 v2 skip: 2135295527562465505 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər növbə 15:58:01 gün AZ 3 digər 2 təsdiq 9 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 15:58:22 gün AZ 3 digər 2 təsdiq 9 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 4 digər 2 təsdiq 8 şəxsi 5, tiktok son 60 dəq 4/5 gün AZ 2 digər 1 təsdiq 4 şəxsi 3
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 795 ms — gələn 75, blok 10, köhnə 0, təkrar 27, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-vesti_az/102411 — BƏƏ-də "İttifaq Qalası - 11" miqyaslı hərbi təlimləri keçirildi — mesaj 3705
