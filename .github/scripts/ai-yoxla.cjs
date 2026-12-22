@@ -1,34 +1,20 @@
-// SI qapısının (video-ai.cjs) canlı kalibrovkası: real Gemini, heç nə yazılmır, heç kimə mesaj getmir.
-//   node ai-yoxla.cjs x:<status nömrəsi> art:<iş nömrəsi>:<fayl> url:<mp4 ünvanı> …
-// x: — FxTwitter ilə X videosu (mətn, icma qeydi də); art: — video işinin artefaktından hazır video (gh run download); url: — birbaşa mp4.
+// Müvəqqəti diaqnostika (bu budaqda): nitq mərhələsi hansı yoxlamada dayanır. Heç nə yazılmır və paylaşılmır.
 "use strict";
-const fs = require("fs"), os = require("os"), path = require("path"), { execFileSync } = require("child_process");
-const VAI = require("./video-ai.cjs");
-(async () => {
-  const items = process.argv.slice(2);
-  const out = [];
-  for (const it of items) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ai-")), x = { id: it, tur: "x", menbeVideo: { file: "klip.mp4" } };
-    try {
-      if (it.startsWith("x:")) {
-        const id = it.slice(2), j = await (await fetch(`https://api.fxtwitter.com/i/status/${id}`)).json(), t = j.tweet;
-        const v = (t.media?.all || []).find(m => m.type === "video" || m.type === "gif"); if (!v) throw new Error("video yoxdur");
-        const best = (v.formats || []).filter(f => f.container === "mp4").sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0]?.url || v.url;
-        fs.writeFileSync(path.join(dir, "klip.mp4"), Buffer.from(await (await fetch(best)).arrayBuffer()));
-        Object.assign(x, { sourceUrl: t.url, source: `${t.author.name} (X)`, baxis: t.views, publishedAt: new Date(t.created_timestamp * 1000).toISOString(), sahibMetn: t.text });
-      } else if (it.startsWith("art:")) {
-        const [, run, file] = it.split(":");
-        execFileSync("gh", ["run", "download", run, "-R", "8ulduz/8ulduz", "-D", dir + "/a"], { stdio: "inherit" });
-        const f = execFileSync("find", [dir + "/a", "-name", file]).toString().trim().split("\n")[0];
-        fs.copyFileSync(f, path.join(dir, "klip.mp4")); x.tur = "xeber"; x.source = `art ${run}`;
-      } else if (it.startsWith("url:")) {
-        fs.writeFileSync(path.join(dir, "klip.mp4"), Buffer.from(await (await fetch(it.slice(4))).arrayBuffer()));
-      }
-      const t0 = Date.now();
-      const r = await VAI.yoxla(x, { dir, env: { ...process.env, VIDEO_DOGRULA: "1" }, log: l => console.log(`  ${l}`) });
-      const k = r.redd ? "REDD" : r.saxla ? "SAXLA" : r.gozle ? "GÖZLƏ" : "KEÇDİ";
-      console.log(`SONUC ${k.padEnd(6)} ${it} — ${r.verdikt || ""} ${r.etibar ?? ""} ${r.redd || r.saxla || r.gozle || r.yol || ""} (${Date.now() - t0} ms)`);
-      out.push({ it, k, r });
-    } catch (e) { console.log(`SONUC XETA ${it}: ${String(e?.message || e).slice(0, 200)}`); }
-  }
-})();
+const fs=require("fs"),R=require("./v2/replika.cjs"),A=require("./v2/altyazi.cjs"),Y=require("./v2/yoxla.cjs"),VS=require("./video-ssenari.cjs");
+const D=process.env.HOME+"/.cache/dil-asr",log=s=>console.log("  LOG",String(s).slice(0,220));
+const niye=(j,v)=>{ if(!j)return "JSON yox"; if(j.tam!==true)return "tam="+j.tam; let i=0;const r=j.setirler||[];
+  for(const x of v){ if(r[i]?.sira!==x.sira) return `sira ${x.sira} yerində ${r[i]?.sira}`; let st=x.b;
+    do{const c=r[i++],n=r[i],e=n?.sira===x.sira?n.b:x.s; const p=[]; if(Math.abs(c.b-st)>.45)p.push(`vaxt ${c.b}/${st}`); if(!(e>st&&e<=x.s))p.push(`son ${e}/${x.s}`);
+      if(!/^[a-z]{2,3}$/.test(c.dil)||/^(az|tr|aze|tur|und)$/.test(c.dil))p.push("dil "+c.dil); if(!c.m?.trim())p.push("boş"); if(e-st>3&&(c.m||"").replace(/\s/g,"").length<e-st)p.push("qısa mətn");
+      if(p.length)return `sira ${x.sira}: ${p.join(", ")}`; st=e;}while(r[i]?.sira===x.sira);} return i===r.length?"KEÇDİ":"artıq sətir"; };
+(async()=>{ for(const [id,u,san] of JSON.parse(process.env.VIDEOLAR)){
+  console.log("VIDEO",id); fs.writeFileSync("k.mp4",Buffer.from(await (await fetch(u)).arrayBuffer()));
+  const env={...process.env,YAZI_MODEL:"small",YAZI_SANIYE:String(san),VIDEO_DINLE_QOVLUQ:D,YAZI_DEQIQ_QOVLUQ:D};
+  const t=Date.now(),y=A.yaz("k.mp4",{env,log}); console.log("YAZI",Date.now()-t,"ms",y&&JSON.stringify({...y,metn:(y.metn||"").slice(0,200),hisseler:y.hisseler?.length}));
+  if(!y?.xarici_aralar?.length) continue;
+  for(let k=0;k<2;k++) try{ const r=await R.dinle("k.mp4",y,san,{env,log,al:async parts=>{
+    const v=JSON.parse(parts[1].text.slice(parts[1].text.lastIndexOf("[{")));
+    let son=""; for(let c=0;c<3;c++){ const info={kadrSchema:R.sxem,canliKadr:true}; const raw=await VS.gemini(parts,env.GEMINI_API_KEY,fetch,log,Y.yoxlaMuhit(env),info);
+      const q=niye(Y.jsonOxu(raw),v); console.log("CAVAB",info.model,q,"aralıq",JSON.stringify(v),q==="KEÇDİ"?"":String(raw).replace(/\s+/g," ").slice(0,900)); son=raw; if(q==="KEÇDİ")break; }
+    return son; }}); console.log("NƏTİCƏ",!!r,r&&r.hisseler.length); }catch(e){console.log("XƏTA",e.code,e.message);}
+}})();
