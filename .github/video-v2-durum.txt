@@ -1,10 +1,11 @@
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 kvota: kvota günü 2026-12-22, gemini-3.5-flash-lite (açar 2) 242, gemini-3.1-flash-lite 215, gemini-3.5-flash-lite 170, gemini-3.5-flash-lite (açar 3) 56, bitən gemini-3.7-flash, gemini-3.8-flash, gemini-3.8-flash (açar 2), gemini-3.7-flash (açar 2), gemini-3.8-flash (açar 3), gemini-3.7-flash (açar 3), gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash (açar 3), gemini-3.6-flash (açar 2), gemini-3.6-flash (açar 3), gemini-3.5-flash (açar 2), gemini-3.5-flash-lite, cavabsız 162
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 3
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -21,25 +22,28 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis nitq replika cəhd 3
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 11
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama sekil cəhd 11
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135472578408206549 — təhlükəsizlik rəddi yapışıqdır (usaq: Şəxs küçüyə qarşı zorakılıq etdiyi üçün saxlanılıb.)
-v2 skip: tg-fanat_az/32369 — köhnə xəbər: ilk dərc 339 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-fanat_az/32369 — köhnə xəbər: ilk dərc 341 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-xeberleroxu/181823 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar və sel nəticəsində yolların dağılması.)
 v2 skip: tg-futbolpressaz/58790 — mövzu seçimi bağlıdır
 v2 skip: 2135455330192838845 — mövzu seçimi bağlıdır
+v2 skip: tg-bakuplus/72855 — köhnə xəbər: ilk dərc 290 dəq əvvəl (hədd 180 dəq)
 v2 skip: ig-18112799960576095 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq genetik otoinflamatuar və tsiklik neytropeniya xəstəliklərindən əziyyət çəkir.)
 v2 skip: 2135450307404398648 — mövzu seçimi bağlıdır
 v2 skip: 2135446052455227517 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -47,9 +51,5 @@ v2 skip: 2135445819083886835 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58787 — mövzu seçimi bağlıdır
 v2 skip: 2135442751470932232 — mövzu seçimi bağlıdır
 v2 skip: 2135442753026982102 — mövzu seçimi bağlıdır
-v2 skip: 2135439734545506719 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 693 ms — gələn 108, blok 13, köhnə 1, təkrar 26, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
