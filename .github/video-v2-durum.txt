@@ -1,12 +1,15 @@
+v2 skip: 2135140315128635788 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2135139958427922776 — təhlükəsizlik rəddi yapışıqdır (ai: Süni intellekt modeli tərəfindən yaradılmış simulyasiya görüntüsüdür.)
+v2 skip: 2135133208488628716 — köhnə xəbər: ilk dərc 399 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135131746450432459 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 609 ms — gələn 60, blok 4, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 507 ms — gələn 59, blok 4, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 4dəq-az 0, kvota-az 0
 v2 fetch: sahib növbəsi 100
-v2 fetch: IG sıra ok/442/8/6/0,ok/562/8/8/0,ok/532/8/8/0,ok/472/8/3/3,ok/232/8/2/2,ok/412/8/6/6,ok/22/8/3/1,ok/592/8/7/0,ok/382/8/3/2,ok/352/8/5/5,ok/172/8/5/0,ok/292/8/5/5,ok/202/8/0/0,ok/262/8/4/4,ok/52/8/7/0,ok/112/8/8/8,ok/82/8/6/6,ok/622/8/8/8 X sıra 500/1,404/3,500/4,500/2,500/3,500/0,500/0,500/1,500/6,500/5,500/6,500/0,500/19,500/0,500/0
-v2 fetch: tg 72/72 kanal, video 16, ig 1/18 hesab, video 0, keş 17, ig ünvansız 4, x 19 (isti 15), 4 dəq 1, rss 192, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 60 namizəd (sahib 27, x 19, tg 16, ig 0, rss 192)
+v2 fetch: IG sıra ok/500/8/6/0,ok/620/8/8/0,ok/590/8/8/0,ok/530/8/3/3,ok/290/8/2/2,ok/470/8/6/6,ok/79/8/3/1,ok/650/8/7/0,ok/440/8/3/2,ok/410/8/5/5,ok/230/8/5/0,ok/350/8/5/5,ok/260/8/0/0,ok/320/8/4/4,ok/109/8/7/0,ok/170/8/8/8,ok/139/8/6/6,ok/49/8/8/8 X sıra 500/1,500/3,500/4,500/2,500/3,500/0,500/0,500/1,500/6,500/5,500/6,500/0,500/19,500/0,500/0
+v2 fetch: tg 72/72 kanal, video 16, ig 0/18 hesab, video 0, keş 18, ig ünvansız 4, x 18 (isti 15), 4 dəq 1, rss 190, sayt videosu 1, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 59 namizəd (sahib 27, x 18, tg 16, ig 0, rss 190)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -31,10 +34,7 @@ v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135140315128635788 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135139958427922776 — təhlükəsizlik rəddi yapışıqdır (ai: Süni intellekt modeli tərəfindən yaradılmış simulyasiya görüntüsüdür.)
-v2 skip: 2135133208488628716 — köhnə xəbər: ilk dərc 398 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135133208488628716 — köhnə xəbər: ilk dərc 399 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135131746450432459 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 528 ms — gələn 60, blok 4, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2135167457333506158 — Necə bir BAŞLANĞIC!! 🤌 Və əlavə olaraq kiçik bir Penta Strut! — mesaj 3632
