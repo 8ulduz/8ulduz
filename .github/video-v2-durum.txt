@@ -1,3 +1,9 @@
+v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
+v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
@@ -31,10 +37,4 @@ v2 skip: 2135257002808840368 — mövzu seçimi bağlıdır
 v2 skip: 2135256173255516437 — mövzu seçimi bağlıdır
 v2 skip: 2135255826281750754 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 2 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 4/5 gün AZ 2 digər 1 təsdiq 6 şəxsi 4, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): tg-demokrataz/22507 168dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-metbuat/36117 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 728 ms — gələn 103, blok 15, köhnə 1, təkrar 25, sahib 0, təcili 1, az 0, dünya 51, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/1654/8/6/0,kes/1564/8/5/0,kes/31/8/8/0,kes/1594/8/1/1,ok/1/8/3/0,kes/1834/8/4/4,kes/151/8/2/1,kes/211/8/5/0,kes/121/8/1/1,kes/1474/8/3/3,kes/271/8/0/0,kes/181/8/4/4,kes/1984/8/1/1,kes/1624/8/1/1,kes/61/8/2/1,kes/1774/8/8/8,kes/2045/8/4/4,kes/241/8/8/8, sorğu 1, saat 68/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: tg-telegrafmedia/42423 — Amerikalı reper Kanye West həyat yoldaşı Byanka Sensori ilə nikah andlarını yeniləyib. — mesaj 3680
+v2 az: 2 namizəd (başqa 1, keçdi 1): tg-demokrataz/22507 169dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-metbuat/36117 2dəq keçdi
