@@ -17,7 +17,8 @@ while True:
     ok,f=c.read()
     if not ok: break
     fr.append(f)
-N=len(fr); X0,Y0,X1,Y1=252,364,331,466   # istinad kadrında üz çərçivəsi; ortası burun, altı çənə
+N=min(len(fr),212)   # 212-dən sonra baş aşağı əyilir, model ağzı əyri çəkir
+X0,Y0,X1,Y1=252,364,331,466   # istinad kadrında üz çərçivəsi; ortası burun, altı çənə
 S=np.array([[(X1-X0)/256,0,X0],[0,(Y1-Y0)/256,Y0],[0,0,1.]])
 q=np.array([(257,417),(327,417),(325,436),(316,449),(303,458),(290,460),(277,458),(264,449),(256,436)],np.float32); q=((q-[X0,Y0])/[(X1-X0)/256,(Y1-Y0)/256]).astype(np.int32)
 ms=np.zeros((256,256),np.float32); cv2.fillPoly(ms,[q],1); ms=cv2.GaussianBlur(ms,(0,0),9)

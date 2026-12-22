@@ -6,23 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  ses:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with: { sparse-checkout: .github/tv, persist-credentials: false }
-      - run: pip install -q numpy && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null
-      - working-directory: .github/tv
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-        run: python gses.py
-      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
-        with: { name: ses, path: .github/tv/ses, retention-days: 3 }
   dodaq:
-    needs: ses
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -30,10 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with: { sparse-checkout: .github/tv, persist-credentials: false }
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
-        with: { name: ses, path: .github/tv/ses }
       - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers==0.35.1 transformers==4.56.2 opencv-python-headless librosa huggingface_hub
       - working-directory: .github/tv
-        run: mkdir -p kadr && python muse.py ses/Algieba.wav ${{ matrix.k }} 8 kadr
+        run: mkdir -p kadr && python muse.py alg.wav ${{ matrix.k }} 8 kadr
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with: { name: "kadr-${{ matrix.k }}", path: .github/tv/kadr, retention-days: 3 }
