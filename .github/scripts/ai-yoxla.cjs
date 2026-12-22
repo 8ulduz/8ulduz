@@ -1,34 +1,33 @@
-// SI qapısının (video-ai.cjs) canlı kalibrovkası: real Gemini, heç nə yazılmır, heç kimə mesaj getmir.
-//   node ai-yoxla.cjs x:<status nömrəsi> art:<iş nömrəsi>:<fayl> url:<mp4 ünvanı> …
-// x: — FxTwitter ilə X videosu (mətn, icma qeydi də); art: — video işinin artefaktından hazır video (gh run download); url: — birbaşa mp4.
+// Müvəqqəti diaqnostika (bu budaqda): nitq sorğusunun HTTP statusu və xəta mətni. Heç nə yazılmır və paylaşılmır.
 "use strict";
-const fs = require("fs"), os = require("os"), path = require("path"), { execFileSync } = require("child_process");
-const VAI = require("./video-ai.cjs");
-(async () => {
-  const items = process.argv.slice(2);
-  const out = [];
-  for (const it of items) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ai-")), x = { id: it, tur: "x", menbeVideo: { file: "klip.mp4" } };
-    try {
-      if (it.startsWith("x:")) {
-        const id = it.slice(2), j = await (await fetch(`https://api.fxtwitter.com/i/status/${id}`)).json(), t = j.tweet;
-        const v = (t.media?.all || []).find(m => m.type === "video" || m.type === "gif"); if (!v) throw new Error("video yoxdur");
-        const best = (v.formats || []).filter(f => f.container === "mp4").sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0]?.url || v.url;
-        fs.writeFileSync(path.join(dir, "klip.mp4"), Buffer.from(await (await fetch(best)).arrayBuffer()));
-        Object.assign(x, { sourceUrl: t.url, source: `${t.author.name} (X)`, baxis: t.views, publishedAt: new Date(t.created_timestamp * 1000).toISOString(), sahibMetn: t.text });
-      } else if (it.startsWith("art:")) {
-        const [, run, file] = it.split(":");
-        execFileSync("gh", ["run", "download", run, "-R", "8ulduz/8ulduz", "-D", dir + "/a"], { stdio: "inherit" });
-        const f = execFileSync("find", [dir + "/a", "-name", file]).toString().trim().split("\n")[0];
-        fs.copyFileSync(f, path.join(dir, "klip.mp4")); x.tur = "xeber"; x.source = `art ${run}`;
-      } else if (it.startsWith("url:")) {
-        fs.writeFileSync(path.join(dir, "klip.mp4"), Buffer.from(await (await fetch(it.slice(4))).arrayBuffer()));
-      }
-      const t0 = Date.now();
-      const r = await VAI.yoxla(x, { dir, env: { ...process.env, VIDEO_DOGRULA: "1" }, log: l => console.log(`  ${l}`) });
-      const k = r.redd ? "REDD" : r.saxla ? "SAXLA" : r.gozle ? "GÖZLƏ" : "KEÇDİ";
-      console.log(`SONUC ${k.padEnd(6)} ${it} — ${r.verdikt || ""} ${r.etibar ?? ""} ${r.redd || r.saxla || r.gozle || r.yol || ""} (${Date.now() - t0} ms)`);
-      out.push({ it, k, r });
-    } catch (e) { console.log(`SONUC XETA ${it}: ${String(e?.message || e).slice(0, 200)}`); }
+const fs=require("fs"),R=require("./v2/replika.cjs"),A=require("./v2/altyazi.cjs"),Y=require("./v2/yoxla.cjs");
+const VS=require("./video-ssenari.cjs");
+const U="https://generativelanguage.googleapis.com/v1beta/models";
+const key=process.env.GEMINI_API_KEY;
+const src=fs.readFileSync(require.resolve("./v2/replika.cjs"),"utf8");
+const qayda=eval(src.match(/const qayda = (`[\s\S]*?`);/)[1]), sxem=eval("("+src.match(/const sxem=(\{[\s\S]*?\n\}\});/)[1]+")");
+(async()=>{
+  const ms=await (await fetch(U+"?pageSize=200",{headers:{"x-goog-api-key":key}})).json();
+  const names=ms.models.map(m=>m.name.split("/").pop()).filter(n=>/flash/.test(n));
+  console.log("MODELLER",names.join(" "));
+  const b=await (await fetch(process.argv[2])).arrayBuffer(); fs.writeFileSync("k.mp4",Buffer.from(b));
+  const rows=[{b:0.5,s:8},{b:8.4,s:16},{b:16.4,s:24}];
+  const ses=A.sesHissesi("k.mp4",rows,undefined,true); console.log("SES",ses?.data?.length);
+  const vaxt=rows.map((r,k)=>({sira:k+1,b:+(r.b-.5).toFixed(2),s:+(r.s-.5).toFixed(2)}));
+  const parts=[{inline_data:ses},{text:qayda+JSON.stringify(vaxt)}];
+  const kopya=f=>{const s=JSON.parse(JSON.stringify(sxem));f(s.properties.setirler);return s;};
+  const V={cari:sxem,sxemsiz:null,maxsiz:kopya(s=>{delete s.maxItems}),max12:kopya(s=>{s.maxItems="12"})};
+  const lite=names.filter(n=>/^gemini-\d.*flash-lite$/.test(n)).slice(-2), flash=names.filter(n=>/^gemini-\d+(\.\d+)?-flash$/.test(n)).slice(-1);
+  for(const model of [...lite,...flash]) for(const [ad,s] of Object.entries(V)) {
+    if(flash.includes(model)&&!["cari","sxemsiz"].includes(ad)) continue;
+    const t=Date.now();
+    try{
+      const r=await fetch(`${U}/${model}:generateContent`,{method:"POST",signal:AbortSignal.timeout(60000),headers:{"x-goog-api-key":key,"content-type":"application/json"},
+        body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{temperature:.3,maxOutputTokens:8000,responseMimeType:"application/json",...(s?{responseSchema:s}:{})}})});
+      const j=await r.json();
+      const m=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text).join("");
+      console.log("SONUC",model,ad,r.status,(Date.now()-t)+"ms",r.ok?`${j.candidates?.[0]?.finishReason} ${m.length} simvol, oxundu=${!!R.oxu(Y.jsonOxu(m),rows.map(x=>[x.b,x.s]),0)} ${m.replace(/\s+/g," ").slice(0,500)}`:JSON.stringify(j.error).slice(0,600));
+    }catch(e){console.log("SONUC",model,ad,e.name,(Date.now()-t)+"ms");}
+    await new Promise(r=>setTimeout(r,4500));
   }
 })();

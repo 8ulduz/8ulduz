@@ -23,4 +23,4 @@ jobs:
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}   # üçüncü açar (istəyə bağlı): açar 2 kimi
           GH_TOKEN: ${{ github.token }}
           ELEMENTLER: ${{ inputs.elementler }}
-        run: node .github/scripts/ai-yoxla.cjs ${ELEMENTLER:-x:2130210785561600008 x:2128497642644885828 x:2129984296559460591 art:48257815073:video.mp4 art:48256242888:video.mp4 art:48253107207:video.mp4}
+        run: node .github/scripts/ai-yoxla.cjs "https://video.twimg.com/amplify_video/2135217930216595456/vid/avc1/480x852/qW99xru_1ZSkat_L.mp4?tag=29"
