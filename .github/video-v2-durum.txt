@@ -1,6 +1,3 @@
-v2 fetch: 74 namizəd (sahib 32, x 19, tg 42, ig 9, rss 974)
-v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
@@ -25,6 +22,7 @@ v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-telegrafmedia/42444 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-minval_az/174775 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135314409702785105 — mövzu seçimi bağlıdır
 v2 skip: 2135311438319104091 — mövzu seçimi bağlıdır
@@ -36,5 +34,7 @@ v2 skip: 2135295049441198534 — mövzu seçimi bağlıdır
 v2 skip: 2135287108310819014 — mövzu seçimi bağlıdır
 v2 skip: 2135284215646216504 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 5, youtube son 60 dəq 1/5 gün AZ 2 digər 1 təsdiq 7 şəxsi 5, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (başqa 1): tg-telegrafmedia/42444 124dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 354 ms — gələn 77, blok 11, köhnə 1, təkrar 25, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-telegrafmedia/42443 — Burak Özçivit "Bahar" mahnısından təsirləndi — mesaj 3700
