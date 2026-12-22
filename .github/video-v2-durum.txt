@@ -1,23 +1,3 @@
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis yoxlama sahe_kesisme cəhd 1
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 14dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 1
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis yoxlama movzu cəhd 1
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 1
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
@@ -34,6 +14,26 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 1dəq keçdi | 2135439567180190182 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 1dəq keçdi | 2135439567180190182 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 1dəq keçdi | 2135439567180190182 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 2dəq keçdi | 2135439567180190182 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 2dəq keçdi | 2135439567180190182 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 2dəq keçdi | 2135439567180190182 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 2dəq keçdi | 2135439567180190182 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
 v2 skip: 2135417626352406612 — təhlükəsizlik rəddi yapışıqdır (qan: Qəzzada havaların kəskin soyuması nəticəsində körpə hipotermiyadan vəfat edib.)
 v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
@@ -41,15 +41,15 @@ v2 skip: 2135416324410966133 — mövzu seçimi bağlıdır
 v2 skip: 2135415961528463678 — mövzu seçimi bağlıdır
 v2 skip: 2135413333356646504 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
-v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 273 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 274 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135410031701209230 — mövzu seçimi bağlıdır
 v2 skip: 2135407515118834108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135404984485204021 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
 v2 skip: 2135400851548303862 — eyni video
 v2 skip: 2135399003206324540 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 1dəq keçdi | 2135439567180190182 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (keçdi 1, başqa 1): tg-lent_az/84988 2dəq keçdi | 2135439567180190182 16dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1230 ms — gələn 114, blok 25, köhnə 2, təkrar 28, sahib 0, təcili 1, az 0, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 1046 ms — gələn 115, blok 25, köhnə 2, təkrar 28, sahib 0, təcili 1, az 0, dünya 38, geniş 0, 4dəq-az 1, kvota-az 0
+v2 tesdiq: 2135440230832648206 — İndoneziyanın Boqor şəhərində partlayış baş verib. — mesaj 3753
