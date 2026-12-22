@@ -1,3 +1,15 @@
+v2 sahib: 2 növbədə, təzə 0
+v2 secim: 674 ms — gələn 58, blok 15, köhnə 0, təkrar 21, sahib 2, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
+v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
+v2 fetch: sahib növbəsi 100
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,- X sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+v2 fetch: tg 0/72 kanal, video 0, ig 0/18 hesab, video 0, keş 0, x 22 (isti 15), 4 dəq 0, rss 117, sayt videosu 0, səhifə 0, fb 0, Reportaj — video 0, uyğun 0
+v2 fetch: 49 namizəd (sahib 27, x 22, tg 0, ig 0, rss 117)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133260881769435221 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
@@ -17,13 +29,6 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135190266734592452 — mövzu seçimi bağlıdır
-v2 skip: 2135186869260349558 — mövzu seçimi bağlıdır
-v2 skip: 2135185512193233199 — mövzu seçimi bağlıdır
-v2 skip: 2135180502218788913 — mövzu seçimi bağlıdır
-v2 skip: 2135179475482530269 — mövzu seçimi bağlıdır
-v2 skip: 2135178306832286041 — mövzu seçimi bağlıdır
-v2 skip: 2135175314103791683 — mövzu seçimi bağlıdır
 v2 skip: 2135173724600975697 — mövzu seçimi bağlıdır
 v2 skip: 2135172606940615097 — mövzu seçimi bağlıdır
 v2 skip: 2135170161741045800 — mövzu seçimi bağlıdır
@@ -33,8 +38,3 @@ v2 skip: 2135163658627850541 — mövzu seçimi bağlıdır
 v2 skip: 2135158041628545439 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Aktrisa oyunun məxfiliyi ilə bağlı təəssüratlarını bölüşür.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 674 ms — gələn 58, blok 15, köhnə 0, təkrar 21, sahib 2, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
