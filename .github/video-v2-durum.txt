@@ -1,3 +1,6 @@
+v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
 v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
@@ -17,11 +20,11 @@ v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-fanat_az/32355 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-gencexeberaz/38657 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58784 — mövzu seçimi bağlıdır
-v2 skip: ig-18141123979638549 — eyni hadisə 1375 dəq əvvəl
+v2 skip: ig-18141123979638549 — eyni hadisə 1376 dəq əvvəl
 v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
 v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
-v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 186 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135410031701209230 — mövzu seçimi bağlıdır
 v2 skip: 2135404984485204021 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
@@ -34,7 +37,4 @@ v2 skip: ig-18153374950562898 — təhlükəsizlik rəddi yapışıqdır (qan: X
 v2 skip: 2135378886015713726 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135377947028812044 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 7 digər 2 təsdiq 13 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 6 digər 2 təsdiq 13 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 10 digər 2 təsdiq 12 şəxsi 8, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 4
-v2 az: 2 namizəd (başqa 2): tg-fanat_az/32355 49dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-gencexeberaz/38657 192dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 808 ms — gələn 117, blok 16, köhnə 2, təkrar 28, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 az: 2 namizəd (başqa 2): tg-fanat_az/32355 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-gencexeberaz/38657 194dəq mövzu seçimi bağlıdır
