@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 14
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 103dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -53,3 +52,4 @@ v2 skip: 2135415961528463678 — mövzu seçimi bağlıdır
 v2 skip: 2135413333356646504 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
