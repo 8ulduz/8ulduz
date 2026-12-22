@@ -1,10 +1,4 @@
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 127dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 127dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 127dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -34,22 +28,28 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2135446032632721588 — Türkiyədə ilk dəfə keçirilən Pokemon hərracında bir kart 122 min lirəyə satıldı. — sahibə getmədi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 10
+v2 skip: tg-futbolpressaz/58790 — mövzu seçimi bağlıdır
+v2 skip: ig-18112799960576095 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq genetik otoinflamatuar və tsiklik neytropeniya xəstəliklərindən əziyyət çəkir.)
+v2 skip: 2135445819083886835 — mövzu seçimi bağlıdır
+v2 skip: tg-futbolpressaz/58787 — mövzu seçimi bağlıdır
+v2 skip: 2135442753026982102 — mövzu seçimi bağlıdır
+v2 skip: 2135439734545506719 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2135439579557630288 — mövzu seçimi bağlıdır
+v2 skip: 2135439567180190182 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2135438972407202085 — mövzu seçimi bağlıdır
+v2 skip: tg-cbctvaz/75681 — təhlükəsizlik rəddi yapışıqdır (qan: Güclü leysan yağışları nəticəsində sel fəlakəti baş vermişdir.)
+v2 skip: 2135431423951605927 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218856 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar və sel fəlakəti bölgədə dağıntılara səbəb olub.)
 v2 skip: 2135425131753144398 — mövzu seçimi bağlıdır
 v2 skip: 2135420115412025446 — mövzu seçimi bağlıdır
 v2 skip: 2135420111540613444 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 128dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 775 ms — gələn 105, blok 16, köhnə 1, təkrar 26, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: IG sıra kes/121/8/3/0,kes/61/8/3/0,kes/31/8/7/0,kes/181/8/2/2,kes/151/8/3/2,ok/1/8/5/5,kes/664/8/2/1,kes/573/8/4/0,kes/512/8/5/3,kes/211/8/7/7,kes/482/8/0/0,kes/392/8/3/3,kes/603/8/4/4,kes/362/8/3/3,kes/331/8/6/2,kes/301/8/8/8,kes/422/8/5/5,kes/241/8/8/8, sorğu 1, saat 100/100
-v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 11610 ms, yeni video yoxdur
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17132 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt, Babək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 15/16, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 0/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 17357 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: 2135446032632721588 — Türkiyədə ilk dəfə keçirilən Pokemon hərracında bir kart 122 min lirəyə satıldı. — sahibə getmədi
+v2 az: 1 namizəd (başqa 1): 2135439567180190182 129dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
