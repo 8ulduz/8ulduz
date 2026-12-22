@@ -1,4 +1,3 @@
-v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134874572600095165 — sahibin videosu artıq paylaşılıb
@@ -38,3 +37,4 @@ v2 sahib: 2134874572600095165 natamam, nəticə çatdı
 v2 post: 2134874572600095165 — Kabab bişirmək qaydası — facebook, instagram, telegram
 v2 merhele: 2134874572600095165 — aşkar 112498 s, endirmə 0 s, tərcümə 10 s, montaj 48 s, yükləmə 112 s, cəmi 112676 s
 v2 gecikme: 2134874572600095165 — Kabab bişirmək qaydası — aşkar 112498 s, endirmə 0 s, tərcümə 10 s, montaj 48 s, yükləmə 112 s, cəmi 112676 s, təzə deyil facebook=https://www.facebook.com/reel/2699530193851863 instagram=https://www.instagram.com/reel/DhQBMwFsJ-r/ telegram=https://t.me/sekkizulduz_az/1870
+v2 sec: demon başladı
