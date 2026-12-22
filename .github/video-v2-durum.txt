@@ -1,20 +1,22 @@
-v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
-v2 skip: 2135417626352406612 — təhlükəsizlik rəddi yapışıqdır (qan: Qəzzada havaların kəskin soyuması nəticəsində körpə hipotermiyadan vəfat edib.)
-v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
-v2 skip: 2135416324410966133 — mövzu seçimi bağlıdır
-v2 skip: 2135415961528463678 — mövzu seçimi bağlıdır
-v2 skip: 2135413333356646504 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
-v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 266 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2135410031701209230 — mövzu seçimi bağlıdır
-v2 skip: 2135407515118834108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135404984485204021 — mövzu seçimi bağlıdır
-v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
-v2 skip: 2135400851548303862 — eyni video
-v2 skip: 2135399003206324540 — mövzu seçimi bağlıdır
-v2 skip: 2135397135923499465 — təhlükəsizlik rəddi yapışıqdır (usaq: Qəzzada su qıtlığı uşaqları ağır şəraitdə su daşımağa məcbur edir.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 3/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135425131753144398 — mövzu seçimi bağlıdır
+v2 skip: 2135420115412025446 — mövzu seçimi bağlıdır
+v2 skip: 2135420111540613444 — mövzu seçimi bağlıdır
+v2 skip: 2135410031701209230 — mövzu seçimi bağlıdır
+v2 skip: 2135407515118834108 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2135404984485204021 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
+v2 az: 0 namizəd
