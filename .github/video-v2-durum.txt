@@ -1,14 +1,7 @@
-v2 secim: 361 ms — gələn 47, blok 5, köhnə 0, təkrar 21, sahib 1, təcili 0, az 0, dünya 11, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: sahib cəhd 96
-v2 fetch: əlavə lent 62/65, fasilə 5, müddət 11539 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 17/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 1/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11539 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 fetch: sahib növbəsi 100
-v2 fetch: IG sıra ok/316/8/6/0,ok/406/8/8/0,ok/376/8/8/0,ok/346/8/3/3,ok/106/8/2/2,ok/286/8/6/6,ok/526/8/3/1,ok/466/8/7/0,ok/226/8/3/2,ok/196/8/5/5,ok/16/8/5/0,ok/166/8/5/5,ok/46/8/0/0,ok/136/8/4/4,ok/556/8/5/0,ok/646/8/8/8,ok/586/8/6/6,ok/496/8/8/8 X sıra 500/0,500/3,500/4,500/2,500/3,500/0,500/0,500/1,500/6,500/5,500/3,500/0,500/19,500/0,500/0
-v2 fetch: tg 72/72 kanal, video 3, ig 1/18 hesab, video 0, keş 17, ig ünvansız 2, x 17 (isti 15), 4 dəq 0, rss 149, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
-v2 fetch: 47 namizəd (sahib 27, x 17, tg 3, ig 0, rss 149)
+v2 fetch: IG sıra ok/480/8/6/0,ok/570/8/8/0,ok/540/8/8/0,ok/510/8/3/3,ok/270/8/2/2,ok/450/8/6/6,ok/30/8/3/1,ok/630/8/7/0,ok/390/8/3/2,ok/360/8/5/5,ok/180/8/5/0,ok/330/8/5/5,ok/210/8/0/0,ok/300/8/4/4,ok/90/8/5/0,ok/150/8/8/8,ok/120/8/6/6,ok/660/8/8/8 X sıra 500/0,500/3,500/4,500/2,500/3,500/0,500/0,500/1,500/6,500/5,404/3,500/0,500/19,500/0,500/0
+v2 fetch: tg 72/72 kanal, video 3, ig 1/18 hesab, video 0, keş 17, ig ünvansız 2, x 23 (isti 15), 4 dəq 0, rss 153, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
+v2 fetch: 53 namizəd (sahib 27, x 23, tg 3, ig 0, rss 153)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -31,10 +24,17 @@ v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135173724600975697 — mövzu seçimi bağlıdır
+v2 skip: 2135172606940615097 — mövzu seçimi bağlıdır
 v2 skip: 2135170161741045800 — mövzu seçimi bağlıdır
+v2 skip: 2135169396398030858 — mövzu seçimi bağlıdır
 v2 skip: 2135168691469730094 — mövzu seçimi bağlıdır
 v2 skip: 2135163658627850541 — mövzu seçimi bağlıdır
 v2 skip: 2135158041628545439 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Aktrisa oyunun məxfiliyi ilə bağlı təəssüratlarını bölüşür.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 0
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 295 ms — gələn 53, blok 8, köhnə 0, təkrar 21, sahib 0, təcili 0, az 0, dünya 9, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 2
+v2 fetch: IG sıra kes/481/8/6/0,kes/571/8/8/0,kes/541/8/8/0,kes/511/8/3/3,kes/271/8/2/2,kes/451/8/6/6,kes/31/8/2/1,kes/631/8/6/0,kes/391/8/2/2,kes/361/8/5/5,kes/181/8/3/0,kes/331/8/5/5,kes/211/8/0/0,kes/301/8/4/4,kes/91/8/2/0,kes/151/8/8/8,kes/121/8/6/6,ok/1/8/8/8, sorğu 1, saat 100/100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
