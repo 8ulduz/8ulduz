@@ -1,11 +1,14 @@
-v2 fetch: yerli sayt 16/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 1, limit 0, xəta 6, təzə sayt/yt/fb 0/0/0, baku.ws icaze, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11521 ms, sayt fasilə 2, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 skip: tg-xeberleroxu/181738 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 523 ms — gələn 61, blok 5, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
 v2 fetch: sahib növbəsi 100
-v2 fetch: IG sıra ok/100/8/6/0,ok/190/8/8/0,ok/160/8/8/0,ok/130/8/3/3,ok/521/8/2/2,ok/40/8/6/6,ok/310/8/3/1,ok/220/8/7/0,ok/10/8/3/2,ok/641/8/5/5,ok/461/8/5/0,ok/581/8/5/5,ok/491/8/0/0,ok/551/8/4/4,ok/340/8/7/0,ok/401/8/8/8,ok/370/8/6/6,ok/280/8/8/8 X sıra 500/1,500/3,500/4,500/2,500/3,500/0,500/0,500/1,500/6,500/5,500/6,500/0,500/19,500/0,404/0
-v2 fetch: tg 72/72 kanal, video 15, ig 1/18 hesab, video 0, keş 17, ig ünvansız 4, x 24 (isti 15), 4 dəq 0, rss 190, sayt videosu 0, səhifə 0, fb 0, Reportaj 404 video 0, uyğun 0
-v2 fetch: 63 namizəd (sahib 27, x 24, tg 15, ig 0, rss 190)
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: IG sıra ok/235/8/6/0,ok/325/8/8/0,ok/295/8/8/0,ok/265/8/3/3,ok/656/8/2/2,ok/175/8/6/6,ok/445/8/3/1,ok/355/8/7/0,ok/145/8/3/2,ok/115/8/5/5,ok/596/8/5/0,ok/85/8/5/5,ok/626/8/0/0,ok/55/8/4/4,ok/475/8/7/0,ok/536/8/8/8,ok/505/8/6/6,ok/415/8/8/8 X sıra 500/1,500/3,500/4,500/2,500/3,500/0,500/0,500/1,500/6,500/5,500/6,500/0,500/19,500/0,404/0
+v2 fetch: tg 72/72 kanal, video 13, ig 0/18 hesab, video 0, keş 18, ig ünvansız 4, x 23 (isti 15), 4 dəq 0, rss 183, sayt videosu 0, səhifə 1, fb 0, Reportaj 404 video 0, uyğun 0
+v2 fetch: 61 namizəd (sahib 27, x 23, tg 13, ig 0, rss 183)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -32,9 +35,6 @@ v2 skip: 2135168691469730094 — mövzu seçimi bağlıdır
 v2 skip: 2135163658627850541 — mövzu seçimi bağlıdır
 v2 skip: 2135140315128635788 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135139958427922776 — təhlükəsizlik rəddi yapışıqdır (ai: Süni intellekt modeli tərəfindən yaradılmış simulyasiya görüntüsüdür.)
-v2 skip: 2135133208488628716 — köhnə xəbər: ilk dərc 403 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/181738 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 862 ms — gələn 63, blok 5, köhnə 1, təkrar 21, sahib 1, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
