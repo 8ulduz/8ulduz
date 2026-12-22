@@ -1,33 +1,33 @@
-// Müvəqqəti diaqnostika (bu budaqda): nitq sorğusunun HTTP statusu və xəta mətni. Heç nə yazılmır və paylaşılmır.
+// Müvəqqəti diaqnostika (bu budaqda): canlı sxemlərin hər modeldə HTTP statusu. Heç nə yazılmır və paylaşılmır.
 "use strict";
-const fs=require("fs"),R=require("./v2/replika.cjs"),A=require("./v2/altyazi.cjs"),Y=require("./v2/yoxla.cjs");
-const VS=require("./video-ssenari.cjs");
-const U="https://generativelanguage.googleapis.com/v1beta/models";
-const key=process.env.GEMINI_API_KEY;
-const src=fs.readFileSync(require.resolve("./v2/replika.cjs"),"utf8");
-const qayda=eval(src.match(/const qayda = (`[\s\S]*?`);/)[1]), sxem=eval("("+src.match(/const sxem=(\{[\s\S]*?\n\}\});/)[1]+")");
+const fs=require("fs"),{execFileSync}=require("child_process"),VS=require("./video-ssenari.cjs"),Y=require("./v2/yoxla.cjs");
+const U="https://generativelanguage.googleapis.com/v1beta/models",key=process.env.GEMINI_API_KEY;
 (async()=>{
-  const ms=await (await fetch(U+"?pageSize=200",{headers:{"x-goog-api-key":key}})).json();
-  const names=ms.models.map(m=>m.name.split("/").pop()).filter(n=>/flash/.test(n));
-  console.log("MODELLER",names.join(" "));
   const b=await (await fetch(process.argv[2])).arrayBuffer(); fs.writeFileSync("k.mp4",Buffer.from(b));
-  const rows=[{b:0.5,s:8},{b:8.4,s:16},{b:16.4,s:24}];
-  const ses=A.sesHissesi("k.mp4",rows,undefined,true); console.log("SES",ses?.data?.length);
-  const vaxt=rows.map((r,k)=>({sira:k+1,b:+(r.b-.5).toFixed(2),s:+(r.s-.5).toFixed(2)}));
-  const parts=[{inline_data:ses},{text:qayda+JSON.stringify(vaxt)}];
-  const kopya=f=>{const s=JSON.parse(JSON.stringify(sxem));f(s.properties.setirler);return s;};
-  const V={cari:sxem,sxemsiz:null,maxsiz:kopya(s=>{delete s.maxItems}),max12:kopya(s=>{s.maxItems="12"})};
-  const lite=names.filter(n=>/^gemini-\d.*flash-lite$/.test(n)).slice(-2), flash=names.filter(n=>/^gemini-\d+(\.\d+)?-flash$/.test(n)).slice(-1);
-  for(const model of [...lite,...flash]) for(const [ad,s] of Object.entries(V)) {
-    if(flash.includes(model)&&!["cari","sxemsiz"].includes(ad)) continue;
-    const t=Date.now();
-    try{
-      const r=await fetch(`${U}/${model}:generateContent`,{method:"POST",signal:AbortSignal.timeout(60000),headers:{"x-goog-api-key":key,"content-type":"application/json"},
-        body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{temperature:.3,maxOutputTokens:8000,responseMimeType:"application/json",...(s?{responseSchema:s}:{})}})});
-      const j=await r.json();
-      const m=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text).join("");
-      console.log("SONUC",model,ad,r.status,(Date.now()-t)+"ms",r.ok?`${j.candidates?.[0]?.finishReason} ${m.length} simvol, oxundu=${!!R.oxu(Y.jsonOxu(m),rows.map(x=>[x.b,x.s]),0)} ${m.replace(/\s+/g," ").slice(0,500)}`:JSON.stringify(j.error).slice(0,600));
-    }catch(e){console.log("SONUC",model,ad,e.name,(Date.now()-t)+"ms");}
-    await new Promise(r=>setTimeout(r,4500));
+  execFileSync("ffmpeg",["-y","-v","error","-ss","5","-i","k.mp4","-frames:v","1","-vf","scale=360:-2","k.jpg"]);
+  const img={inline_data:{mime_type:"image/jpeg",data:fs.readFileSync("k.jpg").toString("base64")}};
+  const sira=[];
+  const saxta=async(u,o)=>{ if(!/generateContent/.test(u)) return fetch(u,o); sira.push(u.match(/models\/([^:]+)/)[1]); return new Response("{}",{status:500}); };
+  const S={},asl=VS.gemini;
+  await asl([img,{text:"x"}],key,saxta,()=>{},{...process.env,GEMINI_API_KEY_2:"",GEMINI_API_KEY_3:""},{canliKadr:true});
+  console.log("SIRA",sira.join(" "));
+  VS.gemini=async(p,k,f,l,e,i)=>{S.son=i.kadrSchema;return null;};
+  for(const [ad,t] of [["kadr",Y.PROMPT],["basliq",Y.YOXLA],["sonkadr",Y.ORTUK_YOXLA]]){await Y.defaultGemini([img,{text:t}],process.env,fetch,()=>{});S[ad]=S.son;}
+  delete S.son;
+  const m={type:"STRING"},sx={type:"STRING",enum:["1t","2t","3t","1c","2c","3c","0"]};
+  for(const n of [12,25,40]){const N=String(n);
+    S["tercume"+n]={type:"OBJECT",required:["setirler"],properties:{setirler:{type:"ARRAY",minItems:N,maxItems:N,items:m}}};
+    S["yoxlama"+n]={type:"OBJECT",required:["setirler","yoxlama"],properties:{setirler:{type:"ARRAY",minItems:N,maxItems:N,items:m},yoxlama:{type:"ARRAY",minItems:N,maxItems:N,items:{type:"OBJECT",required:["menbe","ceviri","tam"],properties:{menbe:sx,ceviri:sx,tam:{type:"BOOLEAN"}}}}}};
+  }
+  for(const model of [...new Set(sira)]) for(const [ad,s] of Object.entries(S)){
+    if(!/lite/.test(model)&&!["kadr","yoxlama12"].includes(ad)) continue;
+    const n=+(ad.match(/\d+/)||[0])[0],t=Date.now();
+    const parts=n?[{text:`${n} qısa cümləni Azərbaycan dilinə çevir, JSON ver: `+JSON.stringify(Array.from({length:n},(_,i)=>`Line ${i+1} is ready.`))}]:[img,{text:"Kadrı təsvir et, JSON ver."}];
+    let q="";
+    try{const r=await fetch(`${U}/${model}:generateContent`,{method:"POST",signal:AbortSignal.timeout(45000),headers:{"x-goog-api-key":key,"content-type":"application/json"},
+      body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{temperature:.3,maxOutputTokens:8000,responseMimeType:"application/json",responseSchema:s}})});
+      const j=await r.json();q=r.status+" "+(r.ok?j.candidates?.[0]?.finishReason:JSON.stringify(j.error?.message).slice(0,170));}catch(e){q=e.name;}
+    console.log("SONUC",model,ad,(Date.now()-t)+"ms",q);
+    await new Promise(r=>setTimeout(r,4300));
   }
 })();
