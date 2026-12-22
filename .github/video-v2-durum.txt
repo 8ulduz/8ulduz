@@ -1,4 +1,3 @@
-v2 fetch: sahib növbəsi 107
 v2 fetch: IG sıra ok/444/8/4/0,ok/594/8/4/0,ok/804/8/5/0,ok/504/8/3/2,ok/114/8/3/1,ok/144/8/6/3,ok/834/8/3/0,ok/324/8/7/0,ok/384/8/6/5,sebeke/864/8/6/6,ok/264/8/1/0,ok/774/8/3/3,ok/294/8/3/3,ok/684/8/2/2,ok/654/8/8/3,ok/84/8/8/8,ok/54/8/6/6,ok/474/8/8/8 X sıra 200/1,500/0,500/3,500/0,500/3,500/0,500/1,200/4,500/1,500/0,500/4,200/0,500/11,500/0,500/7
 v2 fetch: tg 72/72 kanal, video 36, ig 0/18 hesab, video 14, keş 18, ig ünvansız 7, x 34 (isti 15), 4 dəq 3, rss 735, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 0, uyğun 0
 v2 fetch: 92 namizəd (sahib 31, x 34, tg 36, ig 14, rss 735)
@@ -38,3 +37,4 @@ v2 skip: 2135375788731941088 — mövzu seçimi bağlıdır
 v2 skip: 2135374800373878791 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər növbə 20:23:51 gün AZ 5 digər 2 təsdiq 12 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 20:25:09 gün AZ 4 digər 2 təsdiq 12 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 7 digər 2 təsdiq 11 şəxsi 8, tiktok son 60 dəq 1/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (keçdi 1, başqa 1): tg-sportalaz/37156 1dəq keçdi | tg-idmanbiz/67714 145dəq mövzu seçimi bağlıdır
+v2 sahib: 0 növbədə, təzə 0
