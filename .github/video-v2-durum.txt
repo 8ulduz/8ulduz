@@ -1,3 +1,7 @@
+v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
@@ -16,7 +20,7 @@ v2 skip: 2135420115412025446 — mövzu seçimi bağlıdır
 v2 skip: 2135420111540613444 — mövzu seçimi bağlıdır
 v2 skip: 2135420107560042551 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58784 — mövzu seçimi bağlıdır
-v2 skip: ig-18141123979638549 — eyni hadisə 1437 dəq əvvəl
+v2 skip: ig-18141123979638549 — eyni hadisə 1438 dəq əvvəl
 v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
 v2 skip: 2135417626352406612 — təhlükəsizlik rəddi yapışıqdır (qan: Qəzzada havaların kəskin soyuması nəticəsində körpə hipotermiyadan vəfat edib.)
 v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
@@ -34,7 +38,3 @@ v2 skip: 2135399003206324540 — mövzu seçimi bağlıdır
 v2 skip: 2135397135923499465 — təhlükəsizlik rəddi yapışıqdır (usaq: Qəzzada su qıtlığı uşaqları ağır şəraitdə su daşımağa məcbur edir.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:09:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 6 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 3/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 6
 v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24972 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 907 ms — gələn 126, blok 21, köhnə 1, təkrar 29, sahib 0, təcili 1, az 0, dünya 51, geniş 0, 4dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
-v2 tesdiq: 2135317421560844438 — təsdiq müddəti bitdi
