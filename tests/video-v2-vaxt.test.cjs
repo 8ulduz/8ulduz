@@ -148,3 +148,17 @@ test("Sahibin alınmayan videosu 10-cu cəhddən 15 dəqiqədən bir yoxlanır, 
     assert.equal(state.baxildi[s.id],now+ara);
   }
 });
+
+test("Sahib qəti rəddi neçənci cəhddə olursa olsun öyrənir",t=>{
+  const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-redd-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const bildir=t.mock.method(require("../.github/scripts/sahib-bot.cjs"),"bildir",async()=>{});
+  const s={id:"sahib-2",sahib:true,m:"xeber"},state=H.bos();
+  const baslat=()=>{const c=new (require("node:events").EventEmitter)();c.send=()=>c.emit("message",{qati:true,kod:"oz_basliq",sebeb:"Başlıq bütöv yerləşmir."});return c;};
+  for(const evvel of [0,14,186]){
+    state.cehd={[s.id]:evvel};state.baxildi={};
+    M.hazirla([s],{state,dir,env:{},now,log(){},baslat});
+  }
+  assert.equal(bildir.mock.callCount(),3);
+  assert.match(bildir.mock.calls[2].arguments[1],/^Video alınmadı\. Başlıq bütöv yerləşmir/);
+});

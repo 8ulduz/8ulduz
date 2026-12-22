@@ -223,7 +223,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
-      if (k === "sahib" && !red && ((job.msg.qati || job.msg.link) ? say === 1 : say === 3)) {
+      if (k === "sahib" && !red && (job.msg.qati || say === (job.msg.link ? 1 : 3))) {
         const metn = iz.xeta==="menbe" && !job.msg.qati ?
           "Son yoxlamada videoda mənbə nişanı qalıb. Montajı yenidən yoxlayacağam. Digər tapşırıqlar davam edir." :
           job.msg.qati ? "Video alınmadı. " + sebeb : job.msg.link ? sebeb+" Yenidən yoxlayacağam." : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
