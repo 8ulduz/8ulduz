@@ -17,14 +17,15 @@ while True:
     ok,f=c.read()
     if not ok: break
     fr.append(f)
-N=len(fr); X0,Y0,X1,Y1=253,369,330,461   # istinad kadrında üz çərçivəsi; ortası burun, altı çənə
+N=len(fr); X0,Y0,X1,Y1=252,364,331,466   # istinad kadrında üz çərçivəsi; ortası burun, altı çənə
 S=np.array([[(X1-X0)/256,0,X0],[0,(Y1-Y0)/256,Y0],[0,0,1.]])
 q=np.array([(257,417),(327,417),(325,436),(316,449),(303,458),(290,460),(277,458),(264,449),(256,436)],np.float32); q=((q-[X0,Y0])/[(X1-X0)/256,(Y1-Y0)/256]).astype(np.int32)
 ms=np.zeros((256,256),np.float32); cv2.fillPoly(ms,[q],1); ms=cv2.GaussianBlur(ms,(0,0),9)
 nrm=lambda im:torch.from_numpy(im[...,::-1].copy()).permute(2,0,1)[None].float()/127.5-1
 enc=lambda t:vae.encode(t).latent_dist.mode()*sf
 a,b=T*k//n,T*(k+1)//n; t0=time.time()
-with torch.autocast("cpu",dtype=torch.bfloat16):
+bf="avx512_bf16" in open("/proc/cpuinfo").read(); print("bf16",bf)
+with torch.autocast("cpu",dtype=torch.bfloat16,enabled=bf):
     for i in range(a,b):
         z=i%(2*N-2); z=z if z<N else 2*N-2-z; W=np.vstack([M[z],[0,0,1]])@S
         f=fr[z].copy(); cr=cv2.warpAffine(f,W[:2],(256,256),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP); r=nrm(cr); m=r.clone(); m[:,:,128:]=-1

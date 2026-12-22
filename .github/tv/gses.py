@@ -3,7 +3,7 @@ import base64,json,os,urllib.request,urllib.error,wave
 from olcu import *
 K=[os.environ.get(k) for k in("GEMINI_API_KEY","GEMINI_API_KEY_2","GEMINI_API_KEY_3")]; K=[k for k in K if k]
 MD=["gemini-3.8-flash-tts","gemini-3.8-flash-lite-tts","gemini-3.1-flash-tts-preview"]
-U="Azərbaycan televiziyasının təcrübəli xəbər aparıcısı kimi oxu: canlı, təbii, inamlı, danışıq ritmində. Yalnız bu mətni oxu: "
+U=""   # tapşırıq yazılmır: model onu da ucadan oxuyur (2026-12-22 sınağı)
 XEBER="Hörmətli izləyicilər, dekabrın iyirmi dördündə son doqquz ilin ən parlaq Ayı müşahidə olunacaq. Buna səbəb Ayın planetimizə son illərlə müqayisədə daha yaxın məsafədən keçməsidir. Alimlərin sözlərinə görə, həmin gün Ayın parlaqlığı adi vaxtdan təxminən on beş faiz çox olacaq."
 def de(t,v,f):
     for m in MD:
@@ -21,10 +21,7 @@ def de(t,v,f):
                 with wave.open(f,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(a)
             print(v,m,"açar",n,d.get("mimeType"),len(a)); return m
 os.makedirs("ses",exist_ok=True); subprocess.run("ffmpeg -v error -y -i aparici.mp4 -ac 1 -ar 16000 ses/numune.wav".split())
-r=kes(pcm("ses/numune.wav")); R=mel(r)[::2]; o=[]
-for v in ("Charon","Iapetus","Orus","Sadaltager","Rasalgethi","Algieba"):
-    f=f"ses/{v}.wav"
-    if de(T,v,f): x=kes(pcm(f)); q=f0(x); d=dtw(R,mel(x)[::2]); o.append((d,v)); print(f"{v} {len(x)/16000:.2f} s F0",np.percentile(q[q>0],[10,50,90]).round(),"fərq %.3f"%d)
-v=sorted(o)[0][1] if o else None
-if v: print("seçildi",v); de(XEBER,v,"ses/xeber.wav")
-if not os.path.exists("ses/xeber.wav"): raise SystemExit("Gemini səsi alınmadı")
+for v in ("Algieba","Sadaltager","Charon"):
+    de(XEBER,v,f"ses/{v}.wav")
+    if os.path.exists(f"ses/{v}.wav"): x=kes(pcm(f"ses/{v}.wav")); q=f0(x); print(v,round(len(x)/16000,2),"s F0",np.percentile(q[q>0],[10,50,90]).round())
+if not os.path.exists("ses/Algieba.wav"): raise SystemExit("Algieba alınmadı")
