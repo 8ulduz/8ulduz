@@ -1,3 +1,6 @@
+v2 fetch: IG sıra ok/77/8/6/0,ok/738/8/5/0,ok/558/8/8/0,ok/648/8/1/1,ok/107/8/7/0,ok/618/8/7/5,ok/47/8/2/1,ok/467/8/7/0,ok/197/8/3/2,ok/768/8/4/3,ok/287/8/4/0,ok/437/8/3/3,ok/257/8/2/2,ok/918/8/2/1,ok/407/8/2/1,ok/227/8/8/8,ok/377/8/5/4,ok/17/8/8/8 X sıra 500/1,500/1,500/15,404/0,500/6,500/0,500/0,500/0,500/1,500/0,500/4,500/0,500/9,500/0,500/4
+v2 fetch: tg 72/72 kanal, video 58, ig 1/18 hesab, video 21, keş 17, ig ünvansız 10, x 22 (isti 15), 4 dəq 1, rss 1054, sayt videosu 0, səhifə 0, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 90 namizəd (sahib 31, x 22, tg 58, ig 21, rss 1054)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -35,6 +38,3 @@ v2 skip: 2135274312063930586 — mövzu seçimi bağlıdır
 v2 skip: 2135272288740085825 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 1 təsdiq 8 şəxsi 4, youtube son 60 dəq 2/5 gün AZ 2 digər 1 təsdiq 7 şəxsi 4, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 536 ms — gələn 90, blok 9, köhnə 0, təkrar 26, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 2
