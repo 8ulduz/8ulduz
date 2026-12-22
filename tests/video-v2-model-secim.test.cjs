@@ -66,3 +66,15 @@ test("kadr sxemi yalnız canlı kadr üçündür, rədd və natamam cavab fərql
   for (const [j,code] of [[{promptFeedback:{blockReason:"SAFETY"}},"KADR_REDD"],[{},"KADR_NATAMAM"]])
     await assert.rejects(sina([flash[0]],()=>Response.json(j)).sor(),{code});
 });
+test("bağlanmış model (404) həmin kvota günü ehtiyat yerini tutmur və limit sayılmır", async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),"v2-baglanmis-"));
+  t.after(()=>{GS._sifirla();fs.rmSync(dir,{recursive:true,force:true});});
+  GS._sifirla();
+  const s = sina([...flash,...lite],m=>m===lite[2]||flash.slice(0,2).includes(m)?Response.json({error:{code:404}},{status:404}):m===flash[2]?normal():xeta(),
+    {GEMINI_SAY_FAYL:path.join(dir,"gemini.json")});
+  assert.equal(await s.sor(),null);
+  s.calls.length = 0;
+  assert.ok((await s.sor()).blok);
+  assert.deepEqual(s.calls,[lite[0],lite[1],flash[2]]);
+  assert.deepEqual(GS.oxu(s.env).bitib,{});
+});

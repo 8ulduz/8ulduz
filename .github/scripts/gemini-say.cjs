@@ -127,8 +127,11 @@ function bitdi(model, limit, { env = process.env, now = saat() } = {}) {
 const YOXLA_DEQ = 60;
 // Təcili yol (2026-12-09): kvota günü ərzində 429 PerDay verən model/açar bir də soruşulmur (60 dəqiqəlik təkrar sınaq yoxdur) — kvota günü dəftərdə
 // özü sıfırlanır (oxu).
-const bitibGun = (model, { env = process.env, now = saat() } = {}) => Number(oxu(env, now).bitib[model]) > 0;
-const bitib = (model, { env = process.env, now = saat() } = {}) => { const t = Number(oxu(env, now).bitib[model]) || 0; return t > 0 && now / 1000 - t < YOXLA_DEQ * 60; };
+// Google-un bağladığı model (404) limit deyil: cəmə qatılmır, yalnız bu kvota günü bir də soruşulmur.
+function yoxdur(model, { env = process.env, now = saat() } = {}) { const d = oxu(env, now); (d.yox ||= {})[model] = Math.floor(now / 1000); yaz(d, env); }
+const yoxMu = (model, env, now) => Number(oxu(env, now).yox?.[model]) > 0;
+const bitibGun = (model, { env = process.env, now = saat() } = {}) => yoxMu(model, env, now) || Number(oxu(env, now).bitib[model]) > 0;
+const bitib = (model, { env = process.env, now = saat() } = {}) => { if (yoxMu(model, env, now)) return true; const t = Number(oxu(env, now).bitib[model]) || 0; return t > 0 && now / 1000 - t < YOXLA_DEQ * 60; };
 // Açar işləmir (video-ssenari.cjs acarXetasi: etibarsız, müddəti bitib, API söndürülüb): addımın xülasəsində və jurnalda görünür.
 function acarXeta(n, sebeb, { env = process.env } = {}) { addim.acar[n] = String(sebeb).slice(0, 80); xulaseQur(env); }
 function alinmadi({ env = process.env, now = saat() } = {}) { const d = oxu(env, now); d.alinmadi = (d.alinmadi || 0) + 1; yaz(d, env); xulaseQur(env); }
@@ -233,4 +236,4 @@ function ferqTetbiq(f, { env = process.env, now = saat() } = {}) {
   return f.gun === d.gun;
 }
 
-module.exports = { bitibGun, ACAR2, acarAdi, acarlar, gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, acarXeta, tutum, doludur, qeyriVacibAcar, QEYRI_ACAR2_PAY, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };
+module.exports = { yoxdur, bitibGun, ACAR2, acarAdi, acarlar, gunOf, faylOf, cagiran, meqsedOf, MEQSED, oxu, qeyd, bitdi, bitib, alinmadi, acarXeta, tutum, doludur, qeyriVacibAcar, QEYRI_ACAR2_PAY, cemi, xulase, hesabat, ferqOf, ferqTetbiq, VACIB_PAY, LIMIT, _sifirla, _saat };

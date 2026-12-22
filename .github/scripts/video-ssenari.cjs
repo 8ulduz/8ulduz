@@ -230,7 +230,10 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
           tried.push(`${ad}: açar işləmir (${ax})`);
           log(`::error::Gemini açarı ${nAcar} işləmir (${ax}) — bu işdə o açarla sorğu yoxdur${nAcar === 1 && env.GEMINI_API_KEY_2 ? ", açar 2 işlənir" : ""}; açarı yeniləyin (GEMINI_API_KEY${nAcar === 2 ? "_2" : ""})`);
           if (say) GS.acarXeta?.(nAcar, ax, { env });
-        } else tried.push(`${ad}: ${r.status}`);
+        } else {
+          tried.push(`${ad}: ${r.status}`);
+          if (r.status === 404 && say) GS.yoxdur(ad, { env });   // bağlanmış model ehtiyat yerini tutmasın
+        }
         break;
       }
       const j = await r.json().catch(() => ({}));

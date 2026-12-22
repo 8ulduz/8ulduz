@@ -35,7 +35,7 @@ function xetaKodu(s = "") {
   if (/^real görüntü deyil|^hərəkət yoxdur/.test(s)) return "sekil";
   if (/^fayl böyükdür/.test(s)) return "olcu";
   if (/^fayl alınmadı|^video oxunmadı|^fayl boşdur/.test(s)) return "fayl";
-  if (/^texnologiya seçimi/.test(s)) return "movzu";
+  if (/^(texnologiya|mövzu) seçimi/.test(s)) return "movzu";
   if (/^xarici nitqin yazısı yarımçıqdır/.test(s)) return "nitq_bos";
   if (/^danışıq yazılmadı/.test(s)) return "nitq";
   if (/^Kadr rəddi/.test(s)) return "redd";
@@ -211,7 +211,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       // 5 dəqiqəlik fasilə bu xəbərin dörd dəqiqəsini tam itirirdi.
       // Başqa namizəd də seçilə bilər. Yalnız qısa texniki xətada bir dəfə qayıt.
       const tekrar = xeber && xidmet && say === 1 && Q.montajQal(now-job.ilk) >= 90000;
-      const ara = k === "sahib" ? Math.min(30000 * say,300000) : tekrar ? Q.POLL_MS : 300000;
+      const ara = k === "sahib" ? (say < 10 ? Math.min(30000 * say,300000) : 900000) : tekrar ? Q.POLL_MS : 300000;
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : ara);
       const faylYox = iz.addim === "endirme" && ["fayl","olcu"].includes(iz.xeta);
       // Yeri yalnız kadrlardan təsdiqlənən xəbər də eyni ehtiyat
@@ -229,6 +229,9 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
           job.msg.qati ? "Video alınmadı. " + sebeb : job.msg.link ? sebeb+" Yenidən yoxlayacağam." : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
+      // Uzun uğursuzluq gizli qalmasın və fasiləsiz cəhd kvotanı yeməsin.
+      if (k === "sahib" && !red && !job.msg.qati && say === 10)
+        require("../sahib-bot.cjs").bildir(env,"Göndərdiyin videonu 10 cəhddə hazırlaya bilmədim. İndi 15 dəqiqədən bir yoxlayacağam.",f).catch(()=>{});
       iz.novbeti = state.baxildi[job.id];
       log("v2 montaj: " + k + " " + iz.addim + " " + iz.xeta + " cəhd " + say);
       // Yeni tapşırıq seçiləndə bu yer hələ dolu idi. Digər yerli xəbər
@@ -269,6 +272,7 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
     try {
       const r = await f(url,init);
       sorgular[r.status === 429 ? "limit" : r.status >= 500 ? "server" : r.ok ? "cavab" : "diger"]++;
+      if (!r.ok && r.status !== 429 && r.status < 500) sorgular.kod = r.status;   // 400 və 404 qeyddə görünsün
       return r;
     } catch(e) { sorgular.diger++; throw e; }
   };
