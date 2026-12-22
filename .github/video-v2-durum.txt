@@ -1,4 +1,3 @@
-v2 az: 1 namizəd (başqa 1): 2135439567180190182 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 20dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -53,3 +52,4 @@ v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
 v2 skip: 2135400851548303862 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:50:18 gün AZ 9 digər 2 təsdiq 14 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 22:50:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135439567180190182 22dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
