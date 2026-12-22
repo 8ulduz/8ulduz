@@ -1,3 +1,5 @@
+v2 fetch: tg 72/72 kanal, video 62, ig 1/18 hesab, video 19, keş 17, ig ünvansız 11, x 29 (isti 15), 4 dəq 0, rss 1022, sayt videosu 0, səhifə 2, fb 0, Reportaj 500 video 3, uyğun 0
+v2 fetch: 96 namizəd (sahib 31, x 29, tg 62, ig 19, rss 1022)
 v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
@@ -24,8 +26,9 @@ v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
-v2 skip: ig-18216475042364781 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2135296499399737558 — təhlükəsizlik rəddi yapışıqdır (qan: 14 yaşlı şəxsin saxlanılması zamanı çəkilmiş kadrlar.)
+v2 skip: 2135295527562465505 — mövzu seçimi bağlıdır
+v2 skip: 2135287108310819014 — mövzu seçimi bağlıdır
 v2 skip: 2135284215646216504 — mövzu seçimi bağlıdır
 v2 skip: 2135278859478007855 — mövzu seçimi bağlıdır
 v2 skip: 2135274312063930586 — mövzu seçimi bağlıdır
@@ -34,7 +37,4 @@ v2 skip: 2135263787183927734 — mövzu seçimi bağlıdır
 v2 skip: 2135263746540880304 — mövzu seçimi bağlıdır
 v2 skip: 2135261637292765582 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 2 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 1 təsdiq 7 şəxsi 4, youtube son 60 dəq 2/5 gün AZ 2 digər 1 təsdiq 6 şəxsi 4, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): ig-18216475042364781 59dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 762 ms — gələn 94, blok 9, köhnə 1, təkrar 25, sahib 1, təcili 0, az 0, dünya 44, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 19, emalda 0, son saatda 2
+v2 az: 0 namizəd
