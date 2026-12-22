@@ -22,15 +22,18 @@ X0,Y0,X1,Y1=252,364,331,466   # istinad kadrında üz çərçivəsi; ortası bur
 S=np.array([[(X1-X0)/256,0,X0],[0,(Y1-Y0)/256,Y0],[0,0,1.]])
 q=np.array([(257,417),(327,417),(325,436),(316,449),(303,458),(290,460),(277,458),(264,449),(256,436)],np.float32); q=((q-[X0,Y0])/[(X1-X0)/256,(Y1-Y0)/256]).astype(np.int32)
 ms=np.zeros((256,256),np.float32); cv2.fillPoly(ms,[q],1); ms=cv2.GaussianBlur(ms,(0,0),9)
+# Nümunə üz hər kadrda eynidir və ağzı bağlıdır: kadrın öz üzü verilsə, köhnə sözün ağzı sızır, fasilədə ağız açıq qalır.
+REF=126; IR=1   # IR: səs bir kadr qabaq verilir, ağız gecikməsin
 nrm=lambda im:torch.from_numpy(im[...,::-1].copy()).permute(2,0,1)[None].float()/127.5-1
 enc=lambda t:vae.encode(t).latent_dist.mode()*sf
 a,b=T*k//n,T*(k+1)//n; t0=time.time()
 bf="avx512_bf16" in open("/proc/cpuinfo").read(); print("bf16",bf)
 with torch.autocast("cpu",dtype=torch.bfloat16,enabled=bf):
+    er=enc(nrm(cv2.warpAffine(fr[REF],(np.vstack([M[REF],[0,0,1]])@S)[:2],(256,256),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP)))
     for i in range(a,b):
         z=i%(2*N-2); z=z if z<N else 2*N-2-z; W=np.vstack([M[z],[0,0,1]])@S
-        f=fr[z].copy(); cr=cv2.warpAffine(f,W[:2],(256,256),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP); r=nrm(cr); m=r.clone(); m[:,:,128:]=-1
-        l=torch.cat([enc(m),enc(r)],1); g=vae.decode(un(l,torch.tensor([0]),encoder_hidden_states=A[i:i+1]).sample/sf).sample
+        f=fr[z].copy(); cr=cv2.warpAffine(f,W[:2],(256,256),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP); m=nrm(cr); m[:,:,128:]=-1
+        l=torch.cat([enc(m),er],1); g=vae.decode(un(l,torch.tensor([0]),encoder_hidden_states=A[min(i+IR,T-1)][None]).sample/sf).sample
         g=((g[0].float()/2+.5).clamp(0,1)*255).permute(1,2,0).numpy()[...,::-1].copy()
         w=(608,1080); G=cv2.warpAffine(g,W[:2],w,flags=cv2.INTER_AREA); mm=cv2.warpAffine(ms,W[:2],w)[...,None]
         cv2.imwrite(f"{out}/{i:05d}.png",np.clip(f*(1-mm)+G*mm,0,255).astype(np.uint8)); cv2.imwrite(f"{out}/uz-{i:05d}.jpg",g)
