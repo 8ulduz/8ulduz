@@ -1,5 +1,3 @@
-v2 skip: 2133513393629798716 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133557861145850348 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin dərs zamanı əli cibində durması müəllim tərəfindən hörmətsizlik kimi qiymətləndirilib.)
 v2 skip: 2131637678278123758 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132751115133296693 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133014683997090022 — sahibin videosu artıq paylaşılıb
@@ -21,11 +19,11 @@ v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58784 — mövzu seçimi bağlıdır
-v2 skip: ig-18141123979638549 — eyni hadisə 1389 dəq əvvəl
+v2 skip: ig-18141123979638549 — eyni hadisə 1391 dəq əvvəl
 v2 skip: tg-sportalaz/37159 — mövzu seçimi bağlıdır
 v2 skip: tg-sportalaz/37158 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218851 — mövzu seçimi bağlıdır
-v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 198 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135410229756244060 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135410031701209230 — mövzu seçimi bağlıdır
 v2 skip: 2135404984485204021 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32353 — mövzu seçimi bağlıdır
@@ -37,4 +35,6 @@ v2 skip: 2135389910815088953 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: ig-18153374950562898 — təhlükəsizlik rəddi yapışıqdır (qan: Xəstəxanada reanimasiya olunan pasiyentin ürək fəaliyyətinin dayanması və həkimlərin uzunmüddətli mübarizəsi.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 7 digər 2 təsdiq 13 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 2 təsdiq 13 şəxsi 9, youtube son 60 dəq 5/5 gün AZ 10 digər 2 təsdiq 12 şəxsi 9, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
+v2 sahib: 1 növbədə, təzə 1: 2135299321792741471
+v2 secim: 1199 ms — gələn 110, blok 13, köhnə 1, təkrar 28, sahib 1, təcili 0, az 0, dünya 54, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
