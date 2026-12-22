@@ -1,3 +1,5 @@
+v2 fetch: 77 namizəd (sahib 31, x 20, tg 50, ig 16, rss 815)
+v2 skip: 2129876562246042016 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132810812888899881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2132774508230844647 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133097113907028228 — sahibin videosu artıq paylaşılıb
@@ -24,7 +26,7 @@ v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-idmanbiz/67709 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-idmanbiz/67710 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2135390424084643901 — mövzu seçimi bağlıdır
 v2 skip: ig-18153374950562898 — təhlükəsizlik rəddi yapışıqdır (qan: Xəstəxanada reanimasiya olunan pasiyentin ürək fəaliyyətinin dayanması və həkimlərin uzunmüddətli mübarizəsi.)
 v2 skip: 2135374800373878791 — mövzu seçimi bağlıdır
@@ -32,9 +34,7 @@ v2 skip: 2135359700254277818 — mövzu seçimi bağlıdır
 v2 skip: 2135356036714299824 — təhlükəsizlik rəddi yapışıqdır (ai: Opus süni intellekt modellərinin inkişafı və performanslarının müqayisə edilməsi)
 v2 skip: 2135355191616762040 — mövzu seçimi bağlıdır
 v2 skip: 2135351419737616885 — mövzu seçimi bağlıdır
-v2 skip: tg-aztv_resmi/50546 — köhnə xəbər: ilk dərc 256 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-aztv_resmi/50546 — köhnə xəbər: ilk dərc 258 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-azertacnews/57429 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 4 digər 2 təsdiq 12 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 3 digər 2 təsdiq 12 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 6 digər 2 təsdiq 11 şəxsi 8, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): tg-idmanbiz/67709 15dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1063 ms — gələn 75, blok 8, köhnə 2, təkrar 26, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2135368508284588156 — Mini qırov içində boyanın qarışdırılması prosesi nümayiş etdirilib. — mesaj 3731
+v2 az: 1 namizəd (başqa 1): tg-idmanbiz/67710 80dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
