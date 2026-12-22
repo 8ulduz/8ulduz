@@ -1,4 +1,12 @@
-v2 skip: tg-aztv_resmi/50552 — eyni video
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135431423951605927 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218856 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar və sel fəlakəti bölgədə dağıntılara səbəb olub.)
 v2 skip: 2135425131753144398 — mövzu seçimi bağlıdır
@@ -27,14 +35,6 @@ v2 skip: 2135389910815088953 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər növbə 22:09:35 gün AZ 8 digər 2 təsdiq 14 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 2 təsdiq 14 şəxsi 10, youtube son 60 dəq 3/5 gün AZ 10 digər 2 təsdiq 13 şəxsi 10, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 8 şəxsi 5
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 921 ms — gələn 126, blok 24, köhnə 1, təkrar 28, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
-v2 montaj: baxis yoxlama kino cəhd 5
-v2 fetch: əlavə lent 43/68, fasilə 2, müddət 16720 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 14/16, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 2/0/0, gencexeber.az xeta, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 16720 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-aztv_resmi/50552 — Qaz xətti var, qaz yox: sakinlər çətin vəziyyətdə — facebook
-v2 merhele: tg-aztv_resmi/50552 — aşkar 53 s (ilk oxunuş 47 s, növbə 6 s), endirmə 1 s, tərcümə 72 s, montaj 101 s, yükləmə 66 s, cəmi 297 s
-v2 gecikme: tg-aztv_resmi/50552 — Qaz xətti var, qaz yox: sakinlər çətin vəziyyətdə — aşkar 53 s (ilk oxunuş 47 s, növbə 6 s), endirmə 1 s, tərcümə 72 s, montaj 101 s, yükləmə 66 s, cəmi 297 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/4636348233276171
+v2 secim: 922 ms — gələn 127, blok 24, köhnə 1, təkrar 27, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: baxis yoxlama kohne cəhd 2
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
