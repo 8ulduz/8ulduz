@@ -1,12 +1,3 @@
-v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135256173255516437 — mövzu seçimi bağlıdır
-v2 skip: 2135255826281750754 — mövzu seçimi bağlıdır
-v2 skip: 2135253863896940755 — mövzu seçimi bağlıdır
 v2 skip: 2135251841541906494 — mövzu seçimi bağlıdır
 v2 skip: 2135251082268057842 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218801 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobil yolu keçən qadını vurub.)
@@ -34,7 +25,16 @@ v2 skip: 2135223447827730564 — mövzu seçimi bağlıdır
 v2 skip: 2135222953788817825 — mövzu seçimi bağlıdır
 v2 skip: 2135221364613402855 — mövzu seçimi bağlıdır
 v2 skip: 2135220471406956840 — mövzu seçimi bağlıdır
-v2 skip: 2135218138681872633 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 1/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 1: 2135069068101308870
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 1
+v2 az: 1 namizəd (başqa 1): ig-17945537766402509 50dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 836 ms — gələn 104, blok 31, köhnə 1, təkrar 21, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 72/72, müddət 10658 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11252 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 39/41, artım 0, sıra 1,3,5,6,8,9,10,12,16,18,19,20,22,23,24,25,26,28,30,31,33,35,36,38,39,40,41,42,43,44,45,46,48,49,51,52,53,57,59
+v2 fetch: yerli sayt 15/16, YouTube 15/59 (59), YT API ok #57, Facebook icaze (27), icazə 0, limit 0, xəta 45, təzə sayt/yt/fb 5/0/0, olke.az xeta, lent_503 40, lent_404 1, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11353 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra l503,ok,l503,ok,l503,l503,ok,l503,l503,l503,ok,l503,ok,ok,ok,l503,ok,l503,l503,l503,ok,l503,l503,l503,l503,l404,ok,l503,k404,l503,l503,ok,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,l503,l503,l503,ok,ok,k404,l503,ok,l503
+v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra kes/421/8/7/0,kes/632/8/6/0,kes/241/8/8/0,kes/211/8/2/2,kes/331/8/3/0,kes/181/8/4/4,kes/151/8/3/1,kes/91/8/5/0,kes/541/8/2/2,kes/511/8/5/5,ok/1/8/1/0,kes/722/8/3/3,kes/602/8/0/0,kes/61/8/5/5,kes/271/8/1/0,kes/31/8/8/8,kes/391/8/5/5,kes/902/8/8/8, sorğu 1, saat 100/100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, TikTok pending_share fasiləsi
