@@ -1,7 +1,3 @@
-v2 skip: 2133469376166674682 — sahibin videosu artıq paylaşılıb
-v2 skip: 2131283676805623985 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132711277550096402 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133217837170724930 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
@@ -34,7 +30,11 @@ v2 skip: 2135245018218869087 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174735 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın İsmayıl Qaaninin olduğu avtomobilə zərbə endirməsi iddia olunur.)
 v2 skip: 2135243520894021780 — mövzu seçimi bağlıdır
 v2 skip: 2135240652887609710 — mövzu seçimi bağlıdır
-v2 skip: tg-vesti_az/102375 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 6 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 2 digər 1 təsdiq 5 şəxsi 1, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): 2135272288740085825 51dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 0
+v2 az: 1 namizəd (başqa 1): 2135272288740085825 54dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 2 növbədə, təzə 0
+v2 secim: 602 ms — gələn 110, blok 24, köhnə 1, təkrar 21, sahib 2, təcili 0, az 0, dünya 52, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/121/8/7/0,kes/91/8/6/0,kes/872/8/8/0,kes/962/8/3/3,kes/331/8/5/0,kes/601/8/3/3,kes/61/8/2/1,kes/241/8/5/0,ok/1/8/1/1,kes/451/8/3/3,kes/631/8/1/0,kes/511/8/4/4,kes/421/8/0/0,kes/301/8/3/3,kes/211/8/1/0,kes/271/8/8/8,kes/151/8/4/4,kes/361/8/8/8, sorğu 1, saat 31/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: sahib növbəsi 103
