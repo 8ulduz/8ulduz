@@ -1,7 +1,3 @@
-v2 post: instagram — https://www.instagram.com/reel/DhTFufVFuDR/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: hava-2026-12-24 — Hava proqnozu, 24 dekabr: Bakıda buludlu hava, +3°…+8° — facebook, instagram
-v2 merhele: hava-2026-12-24 — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 77 s, yükləmə 97 s, cəmi 103 s
 v2 gecikme: hava-2026-12-24 — Hava proqnozu, 24 dekabr: Bakıda buludlu hava, +3°…+8° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 77 s, yükləmə 97 s, cəmi 103 s, təzə deyil facebook=https://www.facebook.com/reel/2463366714200967 instagram=https://www.instagram.com/reel/DhTFufVFuDR/
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 28 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 28 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 62dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 113dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -34,6 +30,10 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 28 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 28 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 63dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 113dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 28 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 28 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 63dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 114dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2135753735645139290 — təhlükəsizlik rəddi yapışıqdır (qan: Ölkə El Nino iqlim hadisəsinin təsiri altındadır.)
 v2 skip: 2135752316489744882 — mövzu seçimi bağlıdır
 v2 skip: 2135751238155461055 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -49,7 +49,7 @@ v2 skip: 2135739504460005628 — təhlükəsizlik rəddi yapışıqdır (qan: Pa
 v2 skip: 2135737206874525748 — mövzu seçimi bağlıdır
 v2 skip: 2135737199979286809 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 28 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 28 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 63dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 114dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 64dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 114dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1962 ms — gələn 125, blok 23, köhnə 0, təkrar 29, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 secim: 1026 ms — gələn 125, blok 23, köhnə 0, təkrar 29, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
