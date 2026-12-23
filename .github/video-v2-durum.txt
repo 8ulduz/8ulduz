@@ -1,13 +1,6 @@
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: Instagram Reels baxışları 762, mövzular 17
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 3dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -34,6 +27,13 @@ v2 montaj: kino cəhd 4
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-cenublu_az/32603 — Sabahınız xeyir — mesaj 3794
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
@@ -46,10 +46,10 @@ v2 skip: 2135562874932080820 — mövzu seçimi bağlıdır
 v2 skip: 2135559634090148292 — mövzu seçimi bağlıdır
 v2 skip: 2135558943657046082 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 10 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 1 namizəd (təhlükəsizlik 1): 2135601151223697685 5dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1849 ms — gələn 73, blok 9, köhnə 0, təkrar 26, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 71/72, müddət 10074 ms, yeni video yoxdur, əskik maraqli_tv
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11372 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 38/40, artım 2, sıra 1,2,4,5,7,8,9,10,11,12,15,16,18,19,20,21,22,23,25,27,30,32,33,34,35,38,39,40,41,42,48,49,52,53,54,55,57,59
-v2 tesdiq: tg-cenublu_az/32603 — Sabahınız xeyir — mesaj 3794
+v2 secim: 1110 ms — gələn 73, blok 9, köhnə 0, təkrar 26, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/62/8/4/0,ok/2/8/6/0,kes/693/8/8/0,kes/152/8/3/3,kes/662/8/5/2,kes/32/8/6/6,kes/572/8/2/1,kes/542/8/4/1,kes/512/8/4/2,kes/482/8/7/7,kes/422/8/0/0,kes/392/8/3/3,kes/362/8/4/4,kes/332/8/3/3,kes/302/8/6/1,kes/242/8/8/8,kes/212/8/6/6,kes/122/8/8/8, sorğu 1, saat 23/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 20, emalda 0, saatın son yeri sahib üçündür
