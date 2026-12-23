@@ -1,4 +1,3 @@
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 214 s
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:45:01 gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
@@ -53,3 +52,4 @@ v2 secim: 482 ms — gələn 100, blok 9, köhnə 1, təkrar 27, sahib 0, təcil
 v2 fetch: TG axtarışı 31474 ms, cavab 67/72, müddət 13174 ms, yeni video yoxdur, əskik idmanbiz,bakumetro,azerbaycandemiryollari,polisazerbaycan,gomrukaz
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
