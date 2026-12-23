@@ -220,6 +220,10 @@ class Erase:
         ring[inner]=False
         if ring.sum()<20:
             ring[:]=True
+        if not strong:
+            strip=self.band(crops,inner,ring,round(.05*size/k),(self.top-T)//k,(self.bottom-T)//k)
+            if strip:
+                return self.cover(strip,L,T,protect)
         found=None
         for limit in limits:
             for tone in (0,1):
@@ -254,6 +258,9 @@ class Erase:
                 score=apart*min(1,wide/.7)**2*(1 if part<.4 else .6)*(1+.25*(limit>=limits[1]))
                 if found is None or score>found[0]:
                     found=score,seen,shown,look,around,limit,tone
+        if not strong and self.changing(both,inner,ring,found,size/k):
+            rows,cols=inner
+            return self.cover((cols.start,rows.start,cols.stop,rows.stop),L,T,protect)
         if found is None:
             return None
         _,seen,shown,look,around,limit,tone=found
@@ -291,6 +298,10 @@ class Erase:
                 mask[self.small(protect[T:B,L:R],cv.INTER_NEAREST)!=0]=0
             alpha=cv.resize(cv.GaussianBlur(mask,(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR)
             return ('text',(L,T,R,B),mask,alpha.astype(np.float32)[:,:,None]/255)
+        return self.cover(panel,L,T,protect)
+
+    def cover(self,panel,L,T,protect):
+        k,size=self.k,self.size
         x,y,u,v=panel
         area=(L+x*k,T+y*k,min(self.w,L+u*k+k),min(self.h,T+v*k+k))
         x,y,u,v=area
@@ -303,6 +314,63 @@ class Erase:
         if protect is not None:
             alpha[protect[Y:V,X:U]!=0]=0
         return ('panel',(X,Y,U,V),(x,y,u,v),alpha[:,:,None])
+
+    @staticmethod
+    def band(crops,inner,ring,reach,first,last):
+        """Caption strip whose text changes: its borders stay in the same rows
+        while the scene around it moves."""
+        rows,cols=inner
+        h,w=crops[0].shape[:2]
+        t,b,l,r=rows.start,min(rows.stop,h),cols.start,min(cols.stop,w)
+        lines=[]
+        for c in crops:
+            grad=np.zeros((h,w),np.uint8)
+            grad[1:-1]=np.abs(c[2:].astype(np.int16)-c[:-2]).max(axis=2)>16
+            edge=cv.dilate(grad,np.ones((3,1),np.uint8))[:,l:r]
+            # A row of letters is broken by gaps, the edge of a strip is not.
+            long=cv.morphologyEx(edge,cv.MORPH_OPEN,np.ones((1,max(8,round(.3*(r-l)))),np.uint8))
+            lines.append((edge.mean(axis=1)>.7)&(long.mean(axis=1)>.5))
+        lines=np.stack(lines)
+        often=lines.mean(axis=0)
+        near=max(2,round(.3*(b-t)))
+        def border(start,stop,outer):
+            ok=[y for y in range(max(0,start),min(h,stop)) if often[y]>=.4 and lines[:,y].sum()>2]
+            return (min(ok) if outer<0 else max(ok)) if ok else None
+        top=border(t-reach,t+near,-1)
+        low=border(b-near,b+reach,1)
+        if top is None and low is None:
+            return None
+        mark=lines[:,low if top is None else top]
+        # A strip at the very edge of the footage has one border only.
+        if top is None and t-first<=reach:
+            top=max(0,first)
+        if low is None and last-b<=reach:
+            low=min(h,last)
+        if top is None or low is None or low-top<=.4*(b-t):
+            return None
+        chosen=np.stack([c for c,ok in zip(crops,mark) if ok]).astype(np.int16)
+        drift=np.median(np.abs(chosen-np.median(chosen,axis=0)).max(axis=3),axis=0)
+        # Straight lines of a still scene are not a caption.
+        return None if (drift[ring]<20).mean()>=.4 else (l,top,r,low)
+
+    @staticmethod
+    def changing(both,inner,ring,found,size):
+        """Captions replace each other, so no single set of letters is enough:
+        in many frames strong strokes lie outside the letters found."""
+        # Strong strokes of the same tone only, so texture does not count.
+        seen=found[1] if found else None
+        marks=[(b[found[6]] if found else np.maximum(*b))>84 for b in both]
+        if len(marks)<5:
+            return False
+        # What stays in place belongs to one caption or to a still scene.
+        left=np.mean(marks,axis=0)<.6
+        if seen is not None:
+            side=max(3,round(.015*size))|1
+            left&=cv.dilate(seen,np.ones((side,side),np.uint8))==0
+        def missed(m):
+            loose=(m&left)[inner].mean()
+            return loose>max(.03,.25*m[inner].mean()) and loose>2*m[ring].mean()
+        return np.mean([missed(m) for m in marks])>=.35
 
     @staticmethod
     def solid(look,still,around,seen,ring,frame,size):

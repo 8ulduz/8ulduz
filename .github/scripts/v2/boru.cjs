@@ -429,6 +429,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     hokm = {...hokm,ortuk,yazilar,danisiq,sehne,zolaqlar,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
   }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
+  // Bütöv qrafik montajda yazını silmək görüntünü dağıdır (tg-redaktoraaz/17819).
+  if (hokm.qrafika && hokm.zolaqlar?.length && !sec.sahib) return {ok:false,sebeb:"mənbənin qrafik montajıdır, yazısı təmiz silinmir"};
   setir(log, "yoxla", `${sec.id} — ${hokm.red && istisna ? `istisna, ${hokm.red} tətbiq olunmur` : "keçdi"}`, env);
   if (!sec.sahib && !sec._kataloq) {
     sec.coxMuhum = hokm.coxMuhum;

@@ -75,6 +75,33 @@ class Silinme(unittest.TestCase):
         son = e.apply(kadrlar[8])
         self.assertLess(int((son[600:720].min(axis=2) > 225).sum()), 60)
 
+    def test_yazisi_deyisen_zolaq_butov_silinir(self):
+        def zolaqli(i):
+            im = self.temiz(i)
+            cv.rectangle(im, (60, 850), (W, H), (30, 30, 215), -1)
+            cv.putText(im, ["DEMIR YUMRUQ", "NE VAXT", "BILIREM", "NECE ETMEK"][i % 4], (80 + 30 * (i % 4), 925),
+                       cv.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 5, cv.LINE_AA)
+            return im
+        kadrlar = [zolaqli(i) for i in range(12)]
+        e = self.m.Erase(W, H, [[.09, .885, .91, .115]], kadrlar)
+        self.assertEqual([j[0] for j in e.jobs], ["panel"])
+        for i in (2, 7):
+            son = e.apply(kadrlar[i]).astype(int)
+            self.assertLess(int((son[850:].min(axis=2) > 215).sum()), 40)
+            self.assertLess(int(((son[850:, :, 2] - son[850:, :, 1]) > 120).sum()), 60)
+
+    def test_fonsuz_deyisen_yazi_qalmir(self):
+        def yazili(i):
+            im = self.temiz(i)
+            cv.putText(im, ["BIR IKI UC", "DORD BES", "ALTI YEDDI", "SEKKIZ ON"][i % 4], (50 + 25 * (i % 4), 640),
+                       cv.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 7, cv.LINE_AA)
+            return im
+        kadrlar = [yazili(i) for i in range(12)]
+        e = self.m.Erase(W, H, [[.08, .61, .85, .065]], kadrlar)
+        for i in (2, 7):
+            son = e.apply(kadrlar[i])
+            self.assertLess(int((son[580:660].min(axis=2) > 235).sum()), 60)
+
     def test_emoji_de_silinir(self):
         def emojili(i):
             im = self.yazi(self.temiz(i))
