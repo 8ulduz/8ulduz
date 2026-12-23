@@ -1,19 +1,3 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — https://www.instagram.com/reel/DhSUR8kBQeG/
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 2
-v2 mix: Instagram Reels baxışları 762, mövzular 17
-v2 sahib: 2135464077946503340 natamam, nəticə çatdı
-v2 post: 2135464077946503340 — Elə mənalıdır ki... — instagram, telegram
-v2 merhele: 2135464077946503340 — aşkar 49075 s, endirmə 0 s, tərcümə 14 s, montaj 19 s, yükləmə 106 s, cəmi 49218 s
-v2 gecikme: 2135464077946503340 — Elə mənalıdır ki... — aşkar 49075 s, endirmə 0 s, tərcümə 14 s, montaj 19 s, yükləmə 106 s, cəmi 49218 s, təzə deyil instagram=https://www.instagram.com/reel/DhSUR8kBQeG/ telegram=https://t.me/sekkizulduz_az/1906
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 3
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis nitq qisa_nitq cəhd 2
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
@@ -35,21 +19,37 @@ v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: tg-apa_az/132647 — 🇵🇰🇦🇫 Pakistan Əfqanıstana hava zərbələri endirib Pakistanın hava hücumları nəticəsində azı 12 nəfər ölüb, 20 nəfər yaralanıb. — mesaj 3820
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
-v2 skip: 2133974093158641881 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133861699425821021 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 3
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 5 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — son 24 saatda API ilə 68/100
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, TikTok pending_share fasiləsi
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 234 s
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 5 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 3
+v2 montaj: xeber endirme kohne cəhd 1
 v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-apa_az/132647 — eyni video
+v2 skip: tg-xqazeti/43149 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik qaçaqmalçılığı ilə əlaqəli sürətli qayığa zərbə endirib.)
+v2 skip: tg-mediaaznews/218897 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusda baş verən yanğın nəticəsində insan tələfatı və xəsarətlər qeydə alınıb.)
+v2 skip: tg-Axaraz/144311 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
 v2 skip: 2135631496572473856 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 1/6 digər 0/4
+v2 skip: tg-mediaaznews/218890 — təhlükəsizlik rəddi yapışıqdır (qan: Məşhur türk aktyorun səhhətində problem yaranıb.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 5 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 394 ms — gələn 74, blok 6, köhnə 0, təkrar 28, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 tesdiq: tg-Axaraz/144276 — mənbənin loqosu və ya yazısı montajda qalıb
