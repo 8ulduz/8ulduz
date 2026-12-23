@@ -1,23 +1,12 @@
-v2 az: 0 namizəd
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
+v2 kvota: kvota günü 2026-12-23, gemini-3.5-flash-lite 156, gemini-3.1-flash-lite 45, cavabsız 8
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 1
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2426 dəq əvvəl
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2426 dəq əvvəl
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
@@ -27,29 +16,40 @@ v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əv
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 1
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 3dəq eyni hadisə 2427 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 3dəq eyni hadisə 2427 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
+v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 1, son saatda 2
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 5 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 3dəq eyni hadisə 2428 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 5 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 3dəq eyni hadisə 2428 dəq əvvəl
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 5 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 3dəq eyni hadisə 2428 dəq əvvəl
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-unikal_az/102711 — eyni hadisə 2427 dəq əvvəl
+v2 skip: tg-unikal_az/102711 — eyni hadisə 2428 dəq əvvəl
 v2 skip: ig-17877258240647393 — eyni video
 v2 skip: 2135663200289059076 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135661711998746866 — mövzu seçimi bağlıdır
+v2 skip: tg-publika_az1/54675 — təhlükəsizlik rəddi yapışıqdır (qan: Məşhur aktyorun küçədə qəribə və aqressiv davranışlar sərgiləməsi.)
 v2 skip: tg-xqazeti/43149 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik qaçaqmalçılığı ilə əlaqəli sürətli qayığa zərbə endirib.)
+v2 skip: tg-mediaaznews/218897 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusda baş verən yanğın nəticəsində insan tələfatı və xəsarətlər qeydə alınıb.)
 v2 skip: 2135655650298577325 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-modern_azz/96972 — köhnə xəbər: ilk dərc 190 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135654144409297250 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135649701814780192 — təhlükəsizlik rəddi yapışıqdır (usaq: Körpənin beynində maye yığılması və bölgədəki tibbi imkanların məhdudluğu.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 2dəq eyni hadisə 2427 dəq əvvəl
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:27:15 gün AZ 7 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 5 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-unikal_az/102711 3dəq eyni hadisə 2428 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 696 ms — gələn 105, blok 9, köhnə 1, təkrar 29, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 31500 ms, cavab 71/72, müddət 12816 ms, yeni video var, əskik axaraz
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 2
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, TikTok pending_share fasiləsi
+v2 kilid: kilid yazılmadı (409)
