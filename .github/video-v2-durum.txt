@@ -1,9 +1,3 @@
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis yoxlama kino cəhd 8
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
@@ -34,6 +28,13 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels v
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib nitq tercume cəhd 30
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 127dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 montaj: baxis cəhd 2
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
+v2 skip: tg-qaynarinfo/20122 — mövzu seçimi bağlıdır
 v2 skip: 2135758485912690702 — mövzu seçimi bağlıdır
 v2 skip: 2135753735645139290 — təhlükəsizlik rəddi yapışıqdır (qan: Ölkə El Nino iqlim hadisəsinin təsiri altındadır.)
 v2 skip: 2135752316489744882 — mövzu seçimi bağlıdır
@@ -48,8 +49,7 @@ v2 skip: 2135741728510660826 — mövzu seçimi bağlıdır
 v2 skip: 2135739704721248717 — mövzu seçimi bağlıdır
 v2 skip: 2135739504460005628 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistan ordusu “Reko Diq” mis-qızıl mədəninə hücumda Əfqanıstanın iştirakını iddia edib.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 127dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 77dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 127dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1063 ms — gələn 119, blok 21, köhnə 0, təkrar 29, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/699/8/6/0,kes/64/8/7/0,kes/184/8/7/0,kes/244/8/4/4,ok/3/8/0/0,kes/519/8/3/3,vaxt/1462/8/0/0,kes/274/8/3/1,kes/669/8/4/4,kes/34/8/5/5,kes/367/8/2/0,kes/337/8/4/4,kes/304/8/3/3,kes/94/8/1/1,kes/609/8/5/1,kes/639/8/8/8,kes/427/8/6/6,kes/124/8/8/7, sorğu 1, saat 100/100
+v2 secim: 1080 ms — gələn 119, blok 21, köhnə 0, təkrar 29, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 4dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
