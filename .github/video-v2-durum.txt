@@ -1,4 +1,3 @@
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, son saatda 2
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -53,3 +52,4 @@ v2 skip: 2135752316489744882 — mövzu seçimi bağlıdır
 v2 skip: 2135752293962142052 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
+v2 sahib: 1 növbədə, təzə 1: 2135737208216723460
