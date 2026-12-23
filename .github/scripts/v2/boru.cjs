@@ -16,6 +16,7 @@ const Son = require("./son-kadr.cjs");
 const Sahib = require("./sahib.cjs");
 const Hava = require("./hava.cjs");
 const { setir } = require("./log.cjs");
+const Z = require("./zolaq.cjs");
 const kohneYazildi = new Set();
 
 function yerliKanal(x) { return (x?.nov === "fb" && M.urlOlur(x.url,x)) || M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab") || (x?.nov === "rss" && M.saytTesdiqli(x)); }
@@ -68,7 +69,7 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-basliq-2",o.wav ? "sesli-2" : "orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.danisiq,o.obyektler,cues
+    "butov-basliq-2",o.wav ? "sesli-2" : "orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -387,7 +388,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (olcu?.ok && !olcu.red && olcu.goruntu !== "kart" && !olcu.ortukXeta) {
       const {ortuk,ortukXeta} = olcu;
       if (!ortuk.some(b => hokm.yazilar.some(y => Y.kesisir(y,b))))
-        hokm = {...hokm,ortuk,ortukXeta,yazilar:hokm.yazilar.concat(olcu.yazilar),
+        hokm = {...hokm,ortuk,ortukXeta,zolaqlar:Z.birlesdir([...(hokm.zolaqlar||[]),...(olcu.zolaqlar||[])]),yazilar:hokm.yazilar.concat(olcu.yazilar),
           danisiq:hokm.danisiq.concat(olcu.danisiq),sehne:hokm.sehne.concat(olcu.sehne)};
     } else {
       hokm = olcu;
@@ -422,10 +423,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // Mənbəyə əl ilə baxış yalnız imzaya uyğun orijinal faylın sahələrini
   // müəyyən edir. Modelin təhlükəsizlik hökmü və son yoxlama qüvvədədir.
   if (emr?.saheler && Array.isArray(emr.saheler.ortuk) && Array.isArray(emr.saheler.yazilar)) {
-    const {ortuk,yazilar,danisiq,sehne,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar});
+    const {ortuk,yazilar,danisiq,sehne,zolaqlar,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar,zolaqlar:emr.saheler.zolaqlar});
     if (ortukXeta) return {ok:false,sebeb:ortukXeta};
     const {obyektler}=Y.tehlukesizlikOxu({obyektler:emr.saheler.obyektler});
-    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
+    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,zolaqlar,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
   }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
   setir(log, "yoxla", `${sec.id} — ${hokm.red && istisna ? `istisna, ${hokm.red} tətbiq olunmur` : "keçdi"}`, env);
@@ -650,11 +651,12 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, wav, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  const montajOpts = { file:is, out, subs, wav, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:hokm.zolaqlar || [], danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
   for (let cehd=0; ; cehd++) {
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
+    if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "örtüldü")+", sahə "+montajOpts.zolaqlar.length,env);
     if (rend.ic) setir(log,"render",sec.id+" — şablondan ayrılan çəkiliş "+rend.ic.w+"×"+rend.ic.h+", y="+rend.ic.y,env);
     if (!canli) break;
     opts.merhele?.("son-kadr");
@@ -663,7 +665,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec())>60000)),
       redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
-      menbe:emr && !subs && !wav && !trim && !montajOpts.ortuk.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
+      menbe:emr && !subs && !wav && !trim && !montajOpts.ortuk.length && !montajOpts.zolaqlar.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
     if (!sebeb) { Son.qeyd(sec,out); break; }
     if (!qaliq) return {ok:false,sebeb,qati:sebeb === "Kadr rəddi"};
     // Təsdiqə və paylaşım növbəsinə yalnız son təmiz fayl gedir.

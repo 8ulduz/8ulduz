@@ -58,6 +58,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 | 31 | Stok video əvəzinə kart və real görüntü | 2026-11-29 | tətbiq olunub |
 | 32 | Qara/donmuş ekran getmir | 2026-12-01 | tətbiq olunub |
 | 33 | Saytın video zolağı «gözqırpımı» | 2026-11-25 | tətbiq olunub (açılış vaxtı ölçülmür) |
+| 36 | Mənbənin başlığı və xəbər lövhəsi: kəs və ya ört, bütün videolarda | 2026-12-23 | tətbiq olunub |
 
 ## Qaydalar
 
@@ -355,6 +356,11 @@ Sahibin 1–2 dekabr və 16 dekabr 2026 göstərişləri avtomatik, təsdiqlənm
 ### 35. Danışıq videosunun başlığı danışıqdan — tətbiq olunub
 
 Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzəştindən danışırdı, kadrda yemək bişirirdi; başlıq «Gil qabda yemək» yazıldı. Videoda danışıq varsa mövzu danışığın özüdür: arxadan gələn səs, danışanın kadrda başqa iş görməsi və ya görünməməsi «kadrda görünmür» səbəbi deyil. Başlıq və mətn kadrdan yox, danışığın yazısından yazılır (`video-dunya.cjs` `X_KADR_DANISIQ`, `KADR_TEMIR_DANISIQ`); kadrdakı iş başlığa yazılmır, faktlar yalnız danışıqdan.
+
+### 36. Mənbənin başlığı və xəbər lövhəsi — tətbiq olunub
+- **Sahib, 2026-12-23:** «Belə xəbərlərdə mənbə yazısını ya silin, ya örtün», «Qayda ümumi olsun».
+- **Kod:** `v2/yoxla.cjs` lövhəni fonu ilə birlikdə ölçür (`zolaqlar`), `v2/zolaq.cjs` kənardakını kəsir, içəridəkini tünd göy lövhə ilə örtür, `v2/son-kadr.cjs` hazır videoda qalığı tapıb montajı təkrarlayır. Danışıq altyazısı və səhnənin real yazıları qalır.
+- **Test:** `tests/video-v2-zolaq.test.cjs`, `tests/video-v2-ortuk.test.cjs`.
 
 ## Açıq boşluqlar və plan
 

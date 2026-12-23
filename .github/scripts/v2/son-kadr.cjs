@@ -2,7 +2,7 @@
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os");
 const { randomUUID } = require("node:crypto");
 const { spawnSync } = require("node:child_process");
-const MD = require("./media.cjs"), Y = require("./yoxla.cjs");
+const MD = require("./media.cjs"), Y = require("./yoxla.cjs"), Z = require("./zolaq.cjs");
 
 // 540×960-a gətirilmiş kadrda y=690…799. Loqo y=696-da başlayır,
 // gediş xətti y=807-dədir və ağ başlıq üçün sübut sayılmır.
@@ -70,7 +70,7 @@ function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
 }
 
 // Təsdiq həmin montajın baytlarına aiddir. Köhnə iki bayraq kifayət etmir.
-const VERSIYA = "loqo-5";
+const VERSIYA = "loqo-6";
 function qeyd(x,file) {
   Object.assign(x,{ortukYoxlanib:true,blokYoxlanib:true,yoxlamaVersiyasi:VERSIYA,temizIz:MD.hash(file)});
 }
@@ -82,7 +82,7 @@ function temiz(x,file) {
 // Fon, boş zolaq və brend ayrıca giriş deyil. Hər düzəliş orijinalda
 // tətbiq olunur, loqo və tərcüməmiz bundan sonra bir dəfə əlavə edilir.
 function duzelt(o, xerite, qaliq, cehd) {
-  const yeni = [];
+  const yeni = [], basliq = [];
   const {sx,sy,dx,dy} = xerite || {};
   function elave(b) {
     if (!b) return;
@@ -97,13 +97,22 @@ function duzelt(o, xerite, qaliq, cehd) {
   if ([sx,sy,dx,dy].every(Number.isFinite) && sx>0 && sy>0) {
     for (const e of qaliq) {
       const b=Y.sahe(e);
-      if (!b || !Y.nisan(e.tip)) continue;
+      const lovhe = Y.menbeBasligi(e.tip) && Array.isArray(o.zolaqlar);
+      if (!b || !(lovhe || Y.nisan(e.tip))) continue;
       const [x,y,w,h]=b;
       const [sol,ust,sag,alt]=xerite.sahe || [0,0,1080,1920];
       const l=Math.max(0,(Math.max(sol,1080*x)-dx)/sx), t=Math.max(0,(Math.max(ust,1920*y)-dy)/sy);
       const r=Math.min(1,(Math.min(sag,1080*(x+w))-dx)/sx), a=Math.min(1,(Math.min(alt,1920*(y+h))-dy)/sy);
-      if (l<r && t<a) elave([l,t,r-l,a-t]);
+      if (!(l<r && t<a)) continue;
+      const q=[l,t,r-l,a-t];
+      if (!lovhe) elave(q);
+      // Danışıq altyazısı başlıq kimi göstərilibsə, onu örtmə.
+      else if (q[2]*q[3]<=.45 && !(o.danisiq || []).some(p=>Z.ortulur(p,[q])>.5)) basliq.push(q);
     }
+  }
+  if (basliq.length) {
+    o.zolaqlar=Z.birlesdir([...o.zolaqlar,...basliq]);
+    if (!yeni.length) return true;
   }
   // Əvvəlki cavabdan yazı və ya altyazı gəlsə, onu silmə.
   if (!qaliq.length) for (const b of o.ortuk) elave(b);
@@ -168,14 +177,15 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
     const cavab = await (opts.sorgu || Y.sorgu)(Y.ORTUK_YOXLA, kadrlar, { env, fetch:f, log, gemini:opts.gemini, tercume, redaksiya });
     if (Y.temizSon(cavab)) return "";
     if (cavab?.yad === true || (Array.isArray(cavab?.qaliq) && cavab.qaliq.length)) {
+      const iz=e=>e && (Y.nisan(e.tip) || Y.menbeBasligi(e.tip)) && Y.sahe(e);
       let izler=Array.isArray(cavab.qaliq) ? cavab.qaliq.slice(0,12) : [];
       // İlk yoxlama nişan gördü, lakin koordinat vermədi. Əlavə ölçü
       // rəddi ləğv etmir. Yalnız yenidən montaj və yeni yoxlama kömək edə bilər.
-      if (yenidenOlc && cavab.yad===true && !izler.some(e=>e && Y.nisan(e.tip) && Y.sahe(e))) {
-        const prompt=Y.ORTUK_YOXLA+"\nƏvvəlki baxışda yad nişan şübhəsi var. Görünürsə yalnız həmin loqonun, kanal adının və ya su nişanının dəqiq yerini qaliq sahəsində göstər. Müəyyən edilmirsə boş saxla.";
+      if (yenidenOlc && cavab.yad===true && !izler.some(iz)) {
+        const prompt=Y.ORTUK_YOXLA+"\nƏvvəlki baxışda yad nişan şübhəsi var. Görünürsə yalnız həmin loqonun, kanal adının, su nişanının və ya mənbə başlığının dəqiq yerini qaliq sahəsində göstər. Müəyyən edilmirsə boş saxla.";
         const olcu=await (opts.sorgu || Y.sorgu)(prompt,kadrlar,{env,fetch:f,log,gemini:opts.gemini,tercume,redaksiya});
         if (olcu?.yad===true && Array.isArray(olcu.qaliq))
-          izler=olcu.qaliq.slice(0,12).filter(e=>e && Y.nisan(e.tip) && Y.sahe(e));
+          izler=olcu.qaliq.slice(0,12).filter(iz);
       }
       qaliq?.(izler);
       return "mənbənin loqosu və ya yazısı montajda qalıb";
