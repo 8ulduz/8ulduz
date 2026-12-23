@@ -1,4 +1,3 @@
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 14 digər 2 təsdiq 28 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 11 digər 2 təsdiq 28 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
 v2 az: 3 namizəd (keçdi 1, təhlükəsizlik 2): 2135726299671142863 178dəq keçdi | 2135712055990821108 146dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 158dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 1: 2135726299671142863
@@ -53,3 +52,4 @@ v2 skip: 2135706997408588253 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2135706990559244674 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 14 digər 2 təsdiq 28 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 11 digər 2 təsdiq 28 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
 v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): 2135726299671142863 179dəq sahibin videosu artıq paylaşılıb | 2135712055990821108 147dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 159dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
