@@ -1,4 +1,3 @@
-v2 montaj: baxis cəhd 17
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135800628484210768 8dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135763550044053634 152dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -53,3 +52,4 @@ v2 az: 3 namizəd (keçdi 1, təhlükəsizlik 2): tg-fanat_az/32382 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1178 ms — gələn 122, blok 21, köhnə 1, təkrar 30, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 4dəq-az 1, kvota-az 0
 v2 tesdiq: tg-cbctvaz/75749 — təsdiq müddəti bitdi
+v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 15, emalda 1, son saatda 3
