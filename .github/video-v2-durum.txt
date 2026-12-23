@@ -1,42 +1,43 @@
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: 2135706974662599129 — təsdiq müddəti bitdi
-v2 tesdiq: tg-xqazeti/43186 — təsdiq müddəti bitdi
-v2 tesdiq: 2135691361839911265 — təsdiq müddəti bitdi
-v2 tesdiq: tg-Axaraz/144346 — təsdiq müddəti bitdi
-v2 tesdiq: 2135715304227623331 — təsdiq müddəti bitdi
-v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
-v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 8
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 125dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis yoxlama kohne cəhd 8
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
+v2 montaj: baxis cəhd 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama kohne cəhd 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 17
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama movzu cəhd 17
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 139dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 11
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 139dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama kohne cəhd 11
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 127dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 139dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 3
+v2 skip: 2135719627783090372 — mövzu seçimi bağlıdır
 v2 skip: tg-azpolitika/26850 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/218913 — təhlükəsizlik rəddi yapışıqdır (qan: Gürcüstanda dəm qazından zəhərlənmə baş verib.)
-v2 skip: 2135715855128256707 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135715855128256707 — köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/218912 — mövzu seçimi bağlıdır
 v2 skip: 2135714539677106444 — mövzu seçimi bağlıdır
 v2 skip: 2135712055990821108 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -45,11 +46,10 @@ v2 skip: 2135708029110599919 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2135707241051537893 — mövzu seçimi bağlıdır
 v2 skip: 2135706997408588253 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135706990559244674 — mövzu seçimi bağlıdır
-v2 skip: ig-18141496465758722 — eyni hadisə 235 dəq əvvəl
+v2 skip: ig-18141496465758722 — eyni hadisə 236 dəq əvvəl
 v2 skip: 2135697894791618563 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 25 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 25 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 10 şəxsi 1
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 126dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135712055990821108 127dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135708029110599919 139dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 605 ms — gələn 122, blok 18, köhnə 1, təkrar 30, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 12085 ms, yeni video yoxdur
-v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
+v2 secim: 593 ms — gələn 122, blok 18, köhnə 1, təkrar 30, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
