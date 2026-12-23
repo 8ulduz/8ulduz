@@ -1,141 +1,48 @@
 {
  "v": 1,
- "yenilendi": 1797943441,
+ "yenilendi": 1798008643,
  "qv": 2,
  "bloklar": [
   {
-   "acar": "iz:instagram:18082357922448924:18182822530454513",
+   "acar": "iz:facebook:1114314118328656:1663388331500206",
    "tip": "iz",
-   "bitir": 1797999605,
+   "bitir": 1798094867,
    "iz": {
     "ad": [
-     "küvey",
-     "əli",
-     "salim"
+     "bünya",
+     "ziya",
+     "nərim"
     ],
     "b": [
-     "küvey",
-     "əli",
-     "salim"
+     "bünya"
     ],
     "z": [
      [
-      "küvey",
-      "əli"
-     ]
-    ]
-   },
-   "sebeb": "instagram: eyni hadisə 1 dəqiqə arayla (ortaq adlar: əli, salim, küvey); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.instagram.com/reel/DhPLXuyTmkp/",
-    "https://www.instagram.com/reel/DhPLfBWxCXv/"
-   ],
-   "t": 1797913365
-  },
-  {
-   "acar": "iz:facebook:1291993506570530:1163187206607100",
-   "tip": "iz",
-   "bitir": 1797999574,
-   "iz": {
-    "ad": [
-     "küvey",
-     "əli",
-     "salim"
-    ],
-    "b": [
-     "küvey",
-     "əli",
-     "salim"
-    ],
-    "z": [
-     [
-      "küvey",
-      "əli"
+      "ziya",
+      "bünya"
      ],
      [
-      "küvey",
-      "əli"
+      "ziya",
+      "bünya"
      ]
     ]
    },
-   "sebeb": "facebook: eyni hadisə 1 dəqiqə arayla (ortaq adlar: əli, salim, küvey); yeni inkişaf yoxdur",
+   "sebeb": "facebook: eyni hadisə 66 dəqiqə arayla (ortaq adlar: bünya); yeni inkişaf («söndürüldü») var, amma 3 saat keçməyib",
    "postlar": [
-    "https://www.facebook.com/reel/1291993506570530/",
-    "https://www.facebook.com/reel/1163187206607100/"
+    "https://www.facebook.com/reel/1114314118328656/",
+    "https://www.facebook.com/reel/1663388331500206/"
    ],
-   "t": 1797913365
-  },
-  {
-   "acar": "iz:youtube:BrxTsg7uHiQ:vdm_w4biuOU",
-   "tip": "iz",
-   "bitir": 1797999601,
-   "iz": {
-    "ad": [
-     "küvey",
-     "əli",
-     "salim"
-    ],
-    "b": [
-     "küvey",
-     "əli",
-     "salim"
-    ],
-    "z": [
-     [
-      "küvey",
-      "əli"
-     ],
-     [
-      "küvey",
-      "əli"
-     ]
-    ]
-   },
-   "sebeb": "youtube: eyni hadisə 1 dəqiqə arayla (ortaq adlar: əli, salim, küvey); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.youtube.com/shorts/BrxTsg7uHiQ",
-    "https://www.youtube.com/shorts/vdm_w4biuOU"
-   ],
-   "t": 1797913365
-  },
-  {
-   "acar": "turkiye:facebook:2026-12-22",
-   "tip": "turkiye",
-   "gun": "2026-12-22",
-   "bitir": 1797969600,
-   "sebeb": "facebook: 2026-12-22 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-22 Bakı günündə 3 Türkiyə videosu (hədd 2)",
-   "postlar": [
-    "https://www.facebook.com/reel/3130548863996690/",
-    "https://www.facebook.com/reel/1582718753663482/",
-    "https://www.facebook.com/reel/1741780974124643/"
-   ],
-   "t": 1797938094
-  },
-  {
-   "acar": "tezlik:youtube:8x876uFXr64",
-   "tip": "fasile",
-   "bitir": 1797947041,
-   "sebeb": "youtube: 60 dəqiqədə 6 video (hədd 5)",
-   "postlar": [
-    "https://www.youtube.com/shorts/8x876uFXr64",
-    "https://www.youtube.com/shorts/nxuPAnDhtC4",
-    "https://www.youtube.com/shorts/wzwAXepshlc",
-    "https://www.youtube.com/shorts/Lk2SD8XJzM0",
-    "https://www.youtube.com/shorts/eRx7OfGKe7o",
-    "https://www.youtube.com/shorts/prQPKrnflpo"
-   ],
-   "t": 1797943441
+   "t": 1798008643
   }
  ],
  "gorulen": {
-  "tezlik:youtube:5cfJHWBtsGE": 1797741690,
-  "tezlik:youtube:jYCwEopacwA": 1797741690,
   "video:instagram:17921217957506522:18119482277171641": 1797836280,
   "iz:instagram:18082357922448924:18182822530454513": 1797913365,
   "iz:facebook:1291993506570530:1163187206607100": 1797913365,
   "iz:youtube:BrxTsg7uHiQ:vdm_w4biuOU": 1797913365,
   "turkiye:facebook:2026-12-22": 1797938094,
   "turkiye:instagram:2026-12-22": 1797938094,
-  "tezlik:youtube:8x876uFXr64": 1797943441
+  "tezlik:youtube:8x876uFXr64": 1797943441,
+  "iz:facebook:1114314118328656:1663388331500206": 1798008643
  }
 }
