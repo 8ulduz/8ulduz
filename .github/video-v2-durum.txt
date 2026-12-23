@@ -1,15 +1,3 @@
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 17, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 15 şəxsi 3
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 91dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 15 şəxsi 3
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 91dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 15 şəxsi 3
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 1 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 17, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
@@ -35,7 +23,14 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels v
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: facebook — https://www.facebook.com/reel/30069483279343072
-v2 skip: 2135802618542969096 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 0/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 93dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 0/4
+v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 93dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — https://www.instagram.com/reel/DhTZoc3iIzp/
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 17, emalda 0, son saatda 0
 v2 skip: 2135802317853303137 — mövzu seçimi bağlıdır
 v2 skip: 2135800628484210768 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2135797593187749944 — mövzu seçimi bağlıdır
@@ -50,6 +45,11 @@ v2 skip: 2135790764521115934 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58810 — mövzu seçimi bağlıdır
 v2 skip: 2135790038613114975 — mövzu seçimi bağlıdır
 v2 skip: 2135787231319326948 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 0/4
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135800628484210768 93dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): ig-17933122470438823 3108dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2135800628484210768 93dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1407 ms — gələn 139, blok 27, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 66, geniş 0, 4dəq-az 0, kvota-az 0
+v2 sahib: 2135103388018933983 natamam, nəticə çatdı
+v2 post: 2135103388018933983 — Gözünüzü qoruyun — facebook, instagram, telegram
+v2 merhele: 2135103388018933983 — aşkar 171393 s, endirmə 0 s, tərcümə 14 s, montaj 99 s, yükləmə 63 s, cəmi 171580 s
+v2 gecikme: 2135103388018933983 — Gözünüzü qoruyun — aşkar 171393 s, endirmə 0 s, tərcümə 14 s, montaj 99 s, yükləmə 63 s, cəmi 171580 s, təzə deyil facebook=https://www.facebook.com/reel/30069483279343072 instagram=https://www.instagram.com/reel/DhTZoc3iIzp/ telegram=https://t.me/sekkizulduz_az/1932
