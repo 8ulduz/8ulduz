@@ -1,5 +1,3 @@
-v2 az: 1 namizəd (təhlükəsizlik 1): 2135708029110599919 60dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135708029110599919 60dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -33,23 +31,25 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135708029110599919 61dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-azpolitika/26850 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-mediaaznews/218913 — təhlükəsizlik rəddi yapışıqdır (qan: Gürcüstanda dəm qazından zəhərlənmə baş verib.)
-v2 skip: tg-mediaaznews/218912 — mövzu seçimi bağlıdır
-v2 skip: 2135714539677106444 — mövzu seçimi bağlıdır
-v2 skip: 2135708029110599919 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2135706990559244674 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/218909 — təhlükəsizlik rəddi yapışıqdır (usaq: Həkim güclü yorğunluq və huşunuitirmələrə baxmayaraq xəstənin həyatını xilas etməyə çalışıb.)
-v2 skip: tg-bakuplus/72893 — köhnə xəbər: ilk dərc 201 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2135697894791618563 — mövzu seçimi bağlıdır
-v2 skip: tg-bakuplus/72892 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135691890079191268 — mövzu seçimi bağlıdır
-v2 skip: 2135691891395965421 — mövzu seçimi bağlıdır
-v2 skip: tg-Axaraz/144332 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna ordusunun zərbələri)
-v2 skip: ig-18441726844198558 — təhlükəsizlik rəddi yapışıqdır (qan: Qaz sobasının alovlanması ölümlə nəticələnib.)
-v2 skip: 2135684342827393133 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (təhlükəsizlik 1): 2135708029110599919 62dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2133824709691134453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134874572600095165 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134990537484624341 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135684342827393133 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
