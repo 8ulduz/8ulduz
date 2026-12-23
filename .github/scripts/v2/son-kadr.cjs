@@ -70,7 +70,7 @@ function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
 }
 
 // Təsdiq həmin montajın baytlarına aiddir. Köhnə iki bayraq kifayət etmir.
-const VERSIYA = "loqo-7";
+const VERSIYA = "loqo-8";
 function qeyd(x,file) {
   Object.assign(x,{ortukYoxlanib:true,blokYoxlanib:true,yoxlamaVersiyasi:VERSIYA,temizIz:MD.hash(file)});
 }
@@ -111,6 +111,8 @@ function duzelt(o, xerite, qaliq, cehd) {
     }
   }
   if (basliq.length) {
+    // Həmin yerdə silinmə artıq olub və iz qalıbsa, növbəti cəhd daha güclüdür.
+    if (basliq.some(b=>Z.ortulur(b,o.zolaqlar)>.3)) o.zolaqGuc=cehd+1;
     o.zolaqlar=Z.birlesdir([...o.zolaqlar,...basliq]);
     if (!yeni.length) return true;
   }
@@ -187,7 +189,7 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
         if (blokOrtulu!==false) return "";
         const [x,y,w,h]=Z.OZ;
         qaliq?.([{tip:"basliq",box_2d:[y,x,y+h,x+w].map(v=>Math.round(v*1000)),oz:true}]);
-        return "8ulduz.az blokunun arxası örtülür";
+        return "8ulduz.az blokunun arxası təmizlənir";
       }
       izler=izler.filter(e=>!bizim(e));
       // İlk yoxlama nişan gördü, lakin koordinat vermədi. Əlavə ölçü

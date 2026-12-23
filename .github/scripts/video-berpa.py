@@ -152,6 +152,296 @@ class Restore:
         return result
 
 
+class Erase:
+    """Delete text which the source added on top of the footage.
+
+    Letters are found pixel by pixel from frames across the whole clip and only
+    their strokes are filled from the surrounding picture. A solid caption
+    panel hides everything behind it, so the picture next to the panel is
+    continued over it with soft edges. No coloured plate is ever drawn.
+    """
+    def __init__(self,w,h,boxes,samples,protect=None,force=0,rows=None):
+        self.w,self.h,self.size=w,h,min(w,h)
+        # Rows of the footage itself. A cropped source template is no donor.
+        self.top,self.bottom=rows or (0,h)
+        self.k=2 if self.size>=1000 else 1
+        self.jobs=[]
+        for box in boxes:
+            self.add(box,samples,protect,force)
+        self.order()
+
+    def add(self,box,samples,protect,force=0,only=None):
+        # A box in which nothing is separable is retried with finer limits.
+        # A faint logo is not lettering which can be cut out: only='text'
+        # accepts strong strokes and leaves the rest to neighbouring frames.
+        for level in range(force,1 if only else 3):
+            job=self.plan(box,samples,protect,level,only is not None)
+            if job:
+                if only and job[0]!=only:
+                    return False
+                self.jobs.append(job)
+                return True
+        return False
+
+    def order(self):
+        # Letters first: a panel continues footage which is already clean.
+        self.jobs.sort(key=lambda j:j[0]=='panel')
+
+    def small(self,image,interpolation=cv.INTER_AREA):
+        h,w=image.shape[:2]
+        return cv.resize(image,(max(1,w//self.k),max(1,h//self.k)),interpolation=interpolation)
+
+    @staticmethod
+    def hats(image,kernel):
+        # Lettering brighter and darker than what surrounds it.
+        return (cv.morphologyEx(image,cv.MORPH_TOPHAT,kernel).max(axis=2),
+                cv.morphologyEx(image,cv.MORPH_BLACKHAT,kernel).max(axis=2))
+
+    def plan(self,box,samples,protect,force,strong=False):
+        size=self.size
+        l,t,r,b=rect(box,self.w,self.h,max(2,round(.006*size)))
+        if r-l<4 or b-t<4 or not samples:
+            return None
+        grow=round(.05*size)
+        L,T,R,B=max(0,l-grow),max(0,t-grow),min(self.w,r+grow),min(self.h,b+grow)
+        crops=[self.small(s[T:B,L:R]) for s in samples]
+        k=self.k
+        inner=(slice((t-T)//k,max((t-T)//k+1,(b-T)//k)),slice((l-L)//k,max((l-L)//k+1,(r-L)//k)))
+        side=max(5,round(.055*size/k))|1
+        kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(side,side))
+        # Raise or lower the contrast until only lettering is selected. The
+        # whole box is never smeared when no lettering can be separated.
+        limits=([42,60,84,30],[28,20,45],[16,12,30])[force]
+        if strong:
+            limits=[42,60,84]
+        steady=(.65,.5,.4)[force]
+        both=[self.hats(c,kernel) for c in crops]
+        ring=np.ones(crops[0].shape[:2],bool)
+        ring[inner]=False
+        if ring.sum()<20:
+            ring[:]=True
+        found=None
+        for limit in limits:
+            for tone in (0,1):
+                hits=np.stack([b[tone]>limit for b in both])
+                freq=hits.mean(axis=0)
+                peak=np.percentile(freq[inner],98)
+                if peak*len(crops)<2 and len(crops)>2:
+                    continue
+                # Lettering repeats at one place; footage behind it does not.
+                # Its strongest pixels tell in which frames the text is shown.
+                seeds=np.zeros(freq.shape,bool)
+                seeds[inner]=freq[inner]>=.8*peak
+                shown=hits[:,seeds].mean(axis=1)>=.5
+                if shown.sum()<min(2,len(crops)):
+                    continue
+                seen=np.zeros(freq.shape,np.uint8)
+                seen[inner]=(hits[shown].mean(axis=0)[inner]>=steady)*255
+                area=seen[inner]>0
+                part=area.mean()
+                if not .004<part<.55:
+                    continue
+                look=np.median(np.stack([c for c,ok in zip(crops,shown) if ok]),axis=0).astype(np.uint8)
+                around=np.median(look[ring],axis=0)
+                # Gaps between letters have the colour of the surroundings.
+                apart=np.abs(look[seen>0].astype(np.int16)-around).max(axis=1).mean()
+                # Lettering reaches across its box, stray highlights do not.
+                bins=np.array_split(area.any(axis=0),min(12,area.shape[1]))
+                lines=np.array_split(area.any(axis=1),min(12,area.shape[1]))
+                wide=min(np.mean([b.any() for b in bins]),1.2*np.mean([b.any() for b in lines if b.size]))
+                if strong and wide<.6:
+                    continue
+                score=apart*min(1,wide/.7)**2*(1 if part<.4 else .6)*(1+.25*(limit>=limits[1]))
+                if found is None or score>found[0]:
+                    found=score,seen,shown,look,around,limit,tone
+        if found is None:
+            return None
+        _,seen,shown,look,around,limit,tone=found
+        chosen=np.stack([c for c,ok in zip(crops,shown) if ok])
+        drift=np.median(np.abs(chosen.astype(np.int16)-look).max(axis=3),axis=0)
+        still=drift<10
+        # The contour drawn around letters has the opposite tone.
+        other=np.stack([b[1-tone]>limit for b,ok in zip(both,shown) if ok]).mean(axis=0)>=steady
+        edge=other&(drift<28)&(np.abs(look.astype(np.int16)-around).max(axis=2)>45)
+        near=max(3,round(.03*size/k))|1
+        edge&=cv.dilate(seen,np.ones((near,near),np.uint8))>0
+        frame=np.zeros(seen.shape,bool)
+        frame[inner]=True
+        seen[edge&frame]=255
+        for calm in (10,20):
+            self.solid(look,drift<calm,around,seen,ring,frame,size/k)
+        panel=self.panel(look,still,seen,inner,round(.05*size/k))
+        if panel is None:
+            self.label(look,drift,around,seen,ring,frame,size/k)
+            join=max(3,round(.008*size/k))|1
+            seen=cv.morphologyEx(seen,cv.MORPH_CLOSE,np.ones((join,join),np.uint8))
+            outline,_=cv.findContours(seen,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
+            # Fill letters and emoji, but not a ring of footage around a line.
+            tall=.09*size/k
+            cv.drawContours(seen,[c for c in outline if cv.boundingRect(c)[3]<tall],-1,255,-1)
+            # An emoji is outlined only in part when it matches the scene.
+            for c in outline:
+                cw,ch=cv.boundingRect(c)[2:]
+                if min(cw,ch)>.028*size/k and max(cw,ch)<tall and .55<cw/ch<1.8:
+                    cv.drawContours(seen,[cv.convexHull(c)],-1,255,-1)
+            wide=max(3,round((.016 if force else .012)*size/k))|1
+            seen=cv.dilate(seen,cv.getStructuringElement(cv.MORPH_ELLIPSE,(wide,wide)))
+            mask=seen
+            if protect is not None:
+                mask[self.small(protect[T:B,L:R],cv.INTER_NEAREST)!=0]=0
+            alpha=cv.resize(cv.GaussianBlur(mask,(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR)
+            return ('text',(L,T,R,B),mask,alpha.astype(np.float32)[:,:,None]/255)
+        x,y,u,v=panel
+        area=(L+x*k,T+y*k,min(self.w,L+u*k+k),min(self.h,T+v*k+k))
+        x,y,u,v=area
+        soft=max(2,round(.012*size))
+        X,Y,U,V=max(0,x-soft),max(0,y-soft),min(self.w,u+soft),min(self.h,v+soft)
+        alpha=np.zeros((V-Y,U-X),np.float32)
+        alpha[y-Y:v-Y,x-X:u-X]=1
+        ramp=cv.blur(cv.dilate(alpha,np.ones((soft|1,soft|1),np.uint8)),(soft|1,soft|1))
+        alpha=np.maximum(alpha,ramp)
+        if protect is not None:
+            alpha[protect[Y:V,X:U]!=0]=0
+        return ('panel',(X,Y,U,V),(x,y,u,v),alpha[:,:,None])
+
+    @staticmethod
+    def solid(look,still,around,seen,ring,frame,size):
+        # Emoji are too wide to be strokes. They stand still while the footage
+        # around them moves, and lie wholly inside the measured box.
+        if still[ring].mean()>=.35:
+            return
+        blob=(still&frame&(np.abs(look.astype(np.int16)-around).max(axis=2)>30)).astype(np.uint8)
+        blob=cv.morphologyEx(blob,cv.MORPH_OPEN,np.ones((3,3),np.uint8))
+        shapes,_=cv.findContours(blob,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
+        for c in shapes:
+            w,h=cv.boundingRect(c)[2:]
+            if .02*size<min(w,h) and max(w,h)<.17*size and .55<w/h<1.8 and cv.contourArea(c)>.45*w*h:
+                cv.drawContours(seen,[cv.convexHull(c)],-1,255,-1)
+
+    @staticmethod
+    def label(look,drift,around,seen,ring,frame,size):
+        # Letters may stand on a small label. In a moving scene everything
+        # which stays in place and touches the letters was added with them.
+        # In a still scene only a clear contrast right at the letters counts.
+        moving=(drift[ring]<20).mean()<.4
+        area=frame
+        if not moving:
+            side=max(3,round(.05*size))|1
+            area=frame&(cv.dilate(seen,np.ones((side,side),np.uint8))>0)
+        fixed=((drift<24)&area&(np.abs(look.astype(np.int16)-around).max(axis=2)>(30 if moving else 55)))|(seen>0)
+        _,parts=cv.connectedComponents(fixed.astype(np.uint8),connectivity=4)
+        own=np.unique(parts[seen>0])
+        seen[np.isin(parts,own[own>0])]=255
+
+    def panel(self,look,still,seen,inner,reach):
+        """Bounds of a caption panel, or None when letters sit on the footage."""
+        rows,cols=inner
+        t,b,l,r=rows.start,min(rows.stop,look.shape[0]),cols.start,min(cols.stop,look.shape[1])
+        H=look.shape[0]
+        clear=cv.dilate(seen,np.ones((3,3),np.uint8))[inner]==0
+        if clear.sum()<.08*clear.size or still[inner][clear].mean()<.45:
+            return None
+        # Straight borders across the box: the panel's own top and bottom.
+        grad=np.zeros(look.shape[:2],bool)
+        grad[1:-1]=np.abs(look[2:].astype(np.int16)-look[:-2]).max(axis=2)>16
+        grad=cv.dilate(grad.astype(np.uint8),np.ones((3,1),np.uint8))
+        cover=grad[:,l:r].mean(axis=1)
+        near=max(2,round(.3*(b-t)))
+        def border(first,last,outer):
+            first,last=max(0,first),min(H,last)
+            ok=[y for y in range(first,last) if cover[y]>.7]
+            return (min(ok) if outer<0 else max(ok)) if ok else None
+        top=border(t-reach,t+near,-1)
+        low=border(b-near,b+reach,1)
+        # A border may also be the edge of the frame.
+        if top is None and t<=1:
+            top=0
+        if low is None and b>=H-1:
+            low=H
+        calm=still[inner][clear].mean()>=.8
+        # Two straight borders prove a panel even when it is translucent.
+        firm=top is not None and low is not None and min(cover[min(top,H-1)],cover[min(low,H-1)])>.85
+        if not calm and not firm:
+            return None
+        if top is not None and low is not None and low-top>.4*(b-t):
+            return self.sides(look,l,r,top,low,reach)
+        # No visible border: a steady area inside a moving scene is a panel.
+        ring=np.ones(look.shape[:2],bool)
+        ring[max(0,t-2):b+2,max(0,l-2):r+2]=False
+        if calm and ring.sum()>50 and still[ring].mean()<.35:
+            return l,t,r,b
+        return None
+
+    def sides(self,look,l,r,top,low,reach):
+        grad=np.zeros(look.shape[:2],np.uint8)
+        grad[:,1:-1]=np.abs(look[:,2:].astype(np.int16)-look[:,:-2]).max(axis=2)>16
+        cover=cv.dilate(grad,np.ones((1,3),np.uint8))[top:low].mean(axis=0)
+        left=[x for x in range(max(0,l-reach),l+1) if cover[x]>.7]
+        right=[x for x in range(r-1,min(look.shape[1],r+reach)) if cover[x]>.7]
+        return min(left) if left else l,top,max(right) if right else r,low
+
+    def apply(self,image):
+        if not self.jobs:
+            return image
+        out=image.copy()
+        for kind,(L,T,R,B),data,alpha in self.jobs:
+            old=out[T:B,L:R]
+            if kind=='text':
+                fill=cv.inpaint(self.small(old),data,3,cv.INPAINT_TELEA)
+                fill=cv.resize(fill,(R-L,B-T),interpolation=cv.INTER_LINEAR)
+            else:
+                fill=self.extend(out,data,(L,T,R,B))
+            out[T:B,L:R]=np.clip(old*(1-alpha)+fill*alpha+.5,0,255).astype(np.uint8)
+        return out
+
+    def extend(self,image,panel,roi):
+        x,y,u,v=panel
+        L,T,R,B=roi
+        n=B-T
+        edge=max(3,round(.012*self.size))
+        def rows(first,last,flip):
+            strip=image[first:last,L:R]
+            strip=cv.resize(strip,(max(2,(R-L)//8),max(2,n//8)),interpolation=cv.INTER_AREA)
+            return (strip[::-1] if flip else strip).astype(np.float32)
+        above=y-edge-self.top>=8
+        below=self.bottom-(v+edge)>=8
+        parts=[]
+        if above:
+            stop=y-edge
+            parts.append((rows(max(self.top,stop-n),stop,True),np.linspace(1,0,max(2,n//8))))
+        if below:
+            start=v+edge
+            parts.append((rows(start,min(self.bottom,start+n),True),np.linspace(0,1,max(2,n//8))))
+        if not parts:
+            side=image[T:B,max(0,x-edge-8):max(8,x-edge)] if x>edge+8 else image[T:B,min(self.w-8,u+edge):]
+            fill=cv.resize(side,(max(2,(R-L)//8),max(2,n//8)),interpolation=cv.INTER_AREA).astype(np.float32)
+        elif len(parts)==1:
+            fill=parts[0][0]
+        else:
+            fill=sum(p*k[:,None,None] for p,k in parts)
+        fill=cv.GaussianBlur(fill.astype(np.float32),(0,0),max(1.2,min(4,n/90)))
+        return cv.resize(fill,(R-L,B-T),interpolation=cv.INTER_CUBIC)
+
+
+def samples(file,w,h,duration,count=20):
+    """Frames spread over the clip; the text plan is made once from them."""
+    rate=max(.05,count/max(.2,duration))
+    proc=subprocess.Popen(['ffmpeg','-nostdin','-loglevel','error','-threads','2','-i',file,'-an','-vf',f'fps={rate:.5f}',
+        '-frames:v',str(count),'-pix_fmt','bgr24','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
+    frames=[]
+    try:
+        while len(frames)<count:
+            data=proc.stdout.read(w*h*3)
+            if len(data)!=w*h*3:
+                break
+            frames.append(np.frombuffer(data,np.uint8).reshape(h,w,3))
+    finally:
+        proc.stdout.close()
+        proc.kill()
+        proc.wait()
+    return frames
+
+
 def main(file,out,config,montage=()):
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',file]))['streams'][0]
     w,h=meta['width'],meta['height']
@@ -164,6 +454,20 @@ def main(file,out,config,montage=()):
                     montage[-1]!=out or 'pipe:0' not in montage or '[branded]' not in montage):
         raise ValueError('montage')
     restore=Restore(w,h,config)
+    added=config.get('zolaqlar') or []
+    length=float(meta.get('duration') or config.get('duration') or 10)
+    if (config.get('trim') or 0)>0:
+        length=min(length,config['trim'])
+    marks=[] if config.get('ortukSon') else config['ortuk']
+    frames=samples(file,w,h,length) if added or marks else []
+    erase=Erase(w,h,added,frames,restore.protect,int(config.get('guc') or 0),config.get('setirler'))
+    # A lettered logo is also removed stroke by stroke. A solid badge, or a
+    # mark shown only for a while, keeps using pixels of neighbouring frames.
+    rest=[box for box in marks if not erase.add(box,frames,restore.protect,0,'text')]
+    if len(rest)<len(marks):
+        erase.order()
+        restore=Restore(w,h,{**config,'ortuk':rest})
+    del frames
     ff=['ffmpeg','-nostdin','-loglevel','error','-threads','2','-filter_threads','1']
     trim=['-t',str(config['trim'])] if (config.get('trim') or 0)>0 else []
     dec=subprocess.Popen(ff+['-i',file,*trim,'-an','-vf',f'fps={fps}:eof_action=pass','-pix_fmt','bgr24','-c:v','rawvideo','-threads','1','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
@@ -201,7 +505,7 @@ def main(file,out,config,montage=()):
                     refs.append((hop,*past[-hop]))
             if not fast and 2*step<len(past)<4*step:
                 refs.append((len(past),*past[0]))
-            enc.stdin.write(memoryview(restore.fix(cur,refs)))
+            enc.stdin.write(memoryview(np.ascontiguousarray(erase.apply(restore.fix(cur,refs)))))
             past.append(cur)
         enc.stdin.close()
         if dec.wait() or enc.wait() or not count:

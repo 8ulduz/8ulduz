@@ -248,13 +248,12 @@ function gedisVf(dur) {
 }
 // Loqo bərpası render() daxilində yalnız mənbənin öz ölçüsündə gedir.
 // FFmpeg qrafiki artıq hazırlanmış görüntünü çərçivələyir və brendi əlavə edir.
-function renderArgs({ file, out, ic, subs = "", yazilar = [], danisiq = [], obyektler = [], trim = 0, font = "", plakalar = [], duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin }) {
+function renderArgs({ file, out, ic, subs = "", yazilar = [], danisiq = [], obyektler = [], trim = 0, font = "", duration = 0, width = 0, height = 0, band = 0, panel = 0, maxBytes = 0, drawBar = true, subMargin }) {
   const saxla = qorunan(yazilar,danisiq);
   const tel = Tel.telefon(width,height) && Tel.xerite(width,height,saxla);
   if (tel) panel = 0;
   const crop = ic ? `crop=${ic.w}:${ic.h}:${ic.x}:${ic.y},` : "";
-  // Mənbə başlığının örtüyü çəkilişin üstündə, bizim yazıların altındadır.
-  const extra = Z.suzgec(plakalar);
+  const extra = [];
   const gedis = drawBar && duration > 0 ? gedisVf(duration) : null;
   if (gedis) extra.push(gedis.iz, gedis.dol);
   if (font) extra.push(`drawtext=fontfile=${filterYol(font)}:text='8ulduz.az':fontsize=42:fontcolor=white:borderw=2:bordercolor=black@0.6:x=40:y=48:enable='lt(t,3)'`);
@@ -393,7 +392,7 @@ function render(o, run = spawnSync) {
   // Bərpa orijinal ölçüdədir. Çərçivə yalnız göstərilən kadrın və
   // tərcümənin yerini dəyişir. Orijinaldan kənar paneli bərpa etmə.
   const sablon = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
-  // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə örtülür.
+  // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə görüntüdən silinir.
   const zolaq = Z.qur(o.zolaqlar || [],{width,height,ic:sablon,danisiq:nitq}), ic = zolaq.ic;
   if (ic) {
     o.ic = ic;
@@ -403,10 +402,11 @@ function render(o, run = spawnSync) {
     obyektler:icQutular(qutular(o.obyektler),ic)} : {width,height};
   const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, ...goruntu, teze:birbasa });
   if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
-  if (zolaq.ortulen.length) {
+  o.sil = Z.menbede(zolaq.silinen,ic,width,height);
+  o.guc = o.zolaqGuc || 0;
+  if (o.sil.length) {
     const {width:w,height:h} = goruntu, tel = Tel.telefon(w,h) && Tel.xerite(w,h);
-    const yer = q=>ekranda(q,w,h,alt.band,tel ? 0 : alt.panel,tel);
-    o.plakalar = Z.lovheler(zolaq.ortulen.map(yer).filter(Boolean),yer([0,0,1,1]),icQutular(nitq,ic).map(yer));
+    o.silinen = zolaq.silinen.map(q=>ekranda(q,w,h,alt.band,tel ? 0 : alt.panel,tel)).filter(Boolean);
   }
   try {
     for (const q of o.ortuk || []) menbePikseli(q,width,height,o.yazilar || []);
@@ -457,7 +457,7 @@ function yig(o,alt,run) {
   const fonts = alt.fonts ? ":fontsdir=" + filterYol(alt.fonts) : "";
   // 30 kadr/s həddini böyütmə və yazılardan əvvəl tətbiq et. Tam kadrı hər dəfə
   // RGB-yə və geri çevirmək əvəzinə yalnız loqonu alfa kanallı YUV-a çevir.
-  const axin = o.birbasa && o.ortuk?.length;
+  const axin = o.birbasa && (o.ortuk?.length || o.sil?.length);
   const fps = o.birbasa && o.fps===25 ? 25 : 30;
   const uzun = o.sahib && o.duration >= 60;
   if (uzun || (o.teze && (axin || o.duration>=45))) args[args.indexOf("-preset")+1] = "superfast";
@@ -480,7 +480,7 @@ function yig(o,alt,run) {
     args.splice(args.indexOf(alt.logo)+1,0,"-f","rawvideo","-pix_fmt","bgr24",
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
-      input:JSON.stringify({ortuk:o.ortuk,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze}),
+      input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze}),
       encoding:"utf8",timeout:uzun ? 210000 : 185000,killSignal:"SIGKILL"
     });
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
@@ -496,7 +496,7 @@ function yig(o,alt,run) {
   // Son yoxlamanın koordinatları yenidən ilkin fayla aiddir.
   const xerite=ic ? {sx:m.sx*width/w,sy:m.sy*height/h,dx:m.dx-ic.x*m.sx/w,dy:m.dy-ic.y*m.sy/h,
     sahe:[m.dx,m.dy,m.dx+m.sx,m.dy+m.sy]} : m;
-  return {ok:true,args,subAlt:1920-alt.subMargin,cevirme:xerite,ic:ic || null,plakalar:o.plakalar || []};
+  return {ok:true,args,subAlt:1920-alt.subMargin,cevirme:xerite,ic:ic || null,silinen:o.silinen || []};
 }
 function hereketYoxdur(yollar) {
   if (!Array.isArray(yollar) || yollar.length < 2) return false;
