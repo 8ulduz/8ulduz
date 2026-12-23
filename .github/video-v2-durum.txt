@@ -1,55 +1,55 @@
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 76 s
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: xeber2 yoxlama redd cəhd 1
-v2 post: youtube — gündəlik yükləmə həddi, 24 saatda 11 video, 39 dəq fasilə
-v2 post: youtube — sessiya yoxdur (uploadLimitExceeded)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38684 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38684 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38684 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38684 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38684 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38684 2dəq keçdi
+v2 tesdiq: tg-vesti_az/102485 — mənbənin loqosu və ya yazısı montajda qalıb
+v2 post: sahib tg-vesti_az/102485 — natamam, qəbz telegram, facebook, instagram
+v2 sahib: tg-vesti_az/102485 natamam, nəticə çatdı
+v2 tesdiq: 2135701268970848705 — təsdiq müddəti bitdi
+v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:26:40 gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:26:40 gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 2dəq eyni video
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:26:40 gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/1470250006171917/videos/2018084545832786
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:27:20 gün AZ 14 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:27:20 gün AZ 14 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:27:20 gün AZ 14 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:27:20 gün AZ 14 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 merhele: instagram hazırlıq 58 s, növbə 0 s, qalıb 36 s
 v2 post: instagram — son 24 saatda API ilə 76/100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-gencexeberaz/38684 — eyni video
-v2 skip: tg-qaynarinfo/20115 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-qaynarinfo/20115 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-oxuaze/204271 — mövzu seçimi bağlıdır
 v2 skip: tg-azpolitika/26850 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/218913 — təhlükəsizlik rəddi yapışıqdır (qan: Gürcüstanda dəm qazından zəhərlənmə baş verib.)
 v2 skip: tg-mediaaznews/218912 — mövzu seçimi bağlıdır
 v2 skip: 2135710008566554833 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-bakuplus/72897 — eyni video
 v2 skip: tg-mediaaznews/218909 — təhlükəsizlik rəddi yapışıqdır (usaq: Həkim güclü yorğunluq və huşunuitirmələrə baxmayaraq xəstənin həyatını xilas etməyə çalışıb.)
 v2 skip: tg-bakuplus/72892 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135692141502533897 — mövzu seçimi bağlıdır
 v2 skip: 2135691891395965421 — mövzu seçimi bağlıdır
 v2 skip: tg-Axaraz/144332 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna ordusunun zərbələri)
 v2 skip: 2135684342827393133 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:26:40 gün AZ 13 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:27:20 gün AZ 14 digər 2 təsdiq 24 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər növbə 17:26:40 gün AZ 10 digər 2 təsdiq 24 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 8 şəxsi 1
+v2 az: 1 namizəd (eyni 1): tg-gencexeberaz/38684 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 446 ms — gələn 98, blok 12, köhnə 1, təkrar 31, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-vesti_az/102485 — mənbənin loqosu və ya yazısı montajda qalıb
-v2 post: sahib tg-vesti_az/102485 — natamam, qəbz telegram, facebook, instagram
-v2 sahib: tg-vesti_az/102485 natamam, nəticə çatdı
-v2 tesdiq: 2135701268970848705 — təsdiq müddəti bitdi
+v2 secim: 365 ms — gələn 99, blok 12, köhnə 1, təkrar 30, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhStMAChnHx/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-gencexeberaz/38684 — Gəncədə gecə saatlarında küçədə hərəkət edən avtomobilin görüntüləri qeydə alınıb. — facebook, instagram
+v2 merhele: tg-gencexeberaz/38684 — aşkar 54 s (ilk oxunuş 51 s, növbə 3 s), endirmə 2 s, tərcümə 23 s, montaj 59 s, yükləmə 74 s, cəmi 219 s
+v2 gecikme: tg-gencexeberaz/38684 — Gəncədə gecə saatlarında küçədə hərəkət edən avtomobilin görüntüləri qeydə alınıb. — aşkar 54 s (ilk oxunuş 51 s, növbə 3 s), endirmə 2 s, tərcümə 23 s, montaj 59 s, yükləmə 74 s, cəmi 219 s, təzə facebook=https://www.facebook.com/1470250006171917/videos/2018084545832786 instagram=https://www.instagram.com/reel/DhStMAChnHx/
