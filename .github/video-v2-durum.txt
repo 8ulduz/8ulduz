@@ -1,13 +1,6 @@
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:44:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:44:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:44:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 214 s
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:45:01 gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
 v2 az: 0 namizəd
@@ -34,10 +27,19 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:45:01 gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:45:01 gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-xqazeti/43172 — İstanbulda aşan yük maşınında sıxışan sürücü xilas edilməsini gözləyərkən siqaret çəkib — mesaj 3842
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:45:01 gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-bakuplus/72892 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-azpolitika/26849 — köhnə xəbər: ilk dərc 196 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-azpolitika/26849 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-Axaraz/144332 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna ordusunun zərbələri)
 v2 skip: ig-18441726844198558 — təhlükəsizlik rəddi yapışıqdır (qan: Qaz sobasının alovlanması ölümlə nəticələnib.)
 v2 skip: 2135663200289059076 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -48,8 +50,6 @@ v2 skip: 2135655650298577325 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:31:39 gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:45:01 gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 623 ms — gələn 100, blok 9, köhnə 1, təkrar 27, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/606/8/7/0,kes/94/8/5/0,kes/304/8/8/0,vaxt/1177/8/3/3,kes/124/8/3/0,kes/877/8/4/2,ok/1/8/3/0,kes/516/8/5/1,kes/757/8/3/2,kes/154/8/6/6,kes/817/8/0/0,kes/486/8/2/2,kes/456/8/2/2,kes/787/8/4/4,kes/214/8/3/2,kes/396/8/8/8,kes/32/8/4/4,kes/62/8/8/7, sorğu 1, saat 99/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: tg-xqazeti/43172 — İstanbulda aşan yük maşınında sıxışan sürücü xilas edilməsini gözləyərkən siqaret çəkib — mesaj 3842
+v2 secim: 482 ms — gələn 100, blok 9, köhnə 1, təkrar 27, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 31474 ms, cavab 67/72, müddət 13174 ms, yeni video yoxdur, əskik idmanbiz,bakumetro,azerbaycandemiryollari,polisazerbaycan,gomrukaz
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
