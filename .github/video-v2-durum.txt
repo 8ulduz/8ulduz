@@ -1,4 +1,3 @@
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 post: instagram — https://www.instagram.com/reel/DhSheE-HaZJ/
 v2 post: səhnə instagram çatdı
@@ -35,12 +34,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
-v2 skip: 2134207630201569630 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133933973877244126 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134240830588125472 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134453419528319453 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
@@ -53,3 +46,10 @@ v2 skip: 2135655650298577325 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər növbə 15:45:01 gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1179 ms — gələn 45, blok 5, köhnə 0, təkrar 27, sahib 0, təcili 0, az 0, dünya 4, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,ok/2/8/4/4,-, sorğu 1, saat 1/100
+v2 fetch: AnewZ RSS 7/7, TikTok bağlı
+v2 fetch: AnewZ TV RSS 11/11, TikTok bağlı
+v2 fetch: sahib növbəsi 106
+v2 fetch: dəqiqəlik lent 26-ci saniyədə hazırdır
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
