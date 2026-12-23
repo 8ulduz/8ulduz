@@ -359,7 +359,7 @@ Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzə�
 
 ### 36. Mənbənin başlığı və xəbər lövhəsi — tətbiq olunub
 - **Sahib, 2026-12-23:** «Belə xəbərlərdə mənbə yazısını ya silin, ya örtün», «Qayda ümumi olsun».
-- **Kod:** `v2/yoxla.cjs` lövhəni fonu ilə birlikdə ölçür (`zolaqlar`), `v2/zolaq.cjs` kənardakını kəsir, içəridəkini tünd göy lövhə ilə örtür, `v2/son-kadr.cjs` hazır videoda qalığı tapıb montajı təkrarlayır. Danışıq altyazısı və səhnənin real yazıları qalır.
+- **Kod:** `v2/yoxla.cjs` lövhəni fonu ilə birlikdə ölçür (`zolaqlar`), `v2/zolaq.cjs` kənardakını kəsir, içəridəkini tünd göy lövhə ilə örtür, `v2/son-kadr.cjs` hazır videoda qalığı tapıb montajı təkrarlayır. Müəllifin fonsuz yazıları (yer adı, tarix, şərh, emoji) da bura aiddir. Danışıq altyazısı və səhnənin real yazıları qalır.
 - **Test:** `tests/video-v2-zolaq.test.cjs`, `tests/video-v2-ortuk.test.cjs`.
 
 ## Açıq boşluqlar və plan

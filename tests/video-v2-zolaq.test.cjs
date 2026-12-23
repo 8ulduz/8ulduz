@@ -97,3 +97,12 @@ for (const [ad,w,h,ust,alt,nov] of [["kənar lövhə",540,600,.855,1,"kesildi"],
         spawnSync("ffmpeg",["-nostdin","-v","error","-y","-ss","1.2","-i",f,"-frames:v","1","-vf","scale=-2:960",path.join(process.env.ZOLAQ_NUMUNE,ad.replace(/ /g,"-")+"-"+n+".png")]);
     }
   });
+
+// tg-flash1news/116222: ukraynaca yer adı, tarix və şərh fonsuz yazılmışdı və qalmışdı.
+test("Müəllifin fonsuz yazıları da mənbə yazısı sayılır, yalnız danışıq altyazısı və fiziki yazı qorunur",()=>{
+  for (const p of [Y.PROMPT,Y.ORTUK_YOXLA]) assert.match(p,/yer adı, tarix, şərh/);
+  assert.match(Y.PROMPT,/Fonu olmayan, birbaşa görüntünün üstünə yazılmış sətir də/);
+  assert.doesNotMatch(Y.PROMPT,/digər yazılar "sehne"/);
+  const r=Z.qur([[.15,.05,.8,.15],[.25,.5,.5,.06],[.18,.81,.65,.04]],{width:1080,height:1920});
+  assert.deepEqual([r.ic,r.ortulen.length],[null,3]);
+});
