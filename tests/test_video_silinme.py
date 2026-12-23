@@ -102,6 +102,65 @@ class Silinme(unittest.TestCase):
             son = e.apply(kadrlar[i])
             self.assertLess(int((son[580:660].min(axis=2) > 235).sum()), 60)
 
+    def test_doldurulan_yerde_yamaq_gorunmur(self):
+        rng = np.random.default_rng(5)
+        # Fotoya oxşar mənzərə: müxtəlif ölçülü yumşaq rəng sahələri.
+        menzere = np.zeros((1300, 900, 3), np.float32)
+        for bol, guc in ((8, 20), (24, 40), (70, 60)):
+            ses = cv.resize(rng.normal(size=(1300 // bol + 1, 900 // bol + 1, 3)).astype(np.float32), (900, 1300), interpolation=cv.INTER_CUBIC)
+            menzere += guc * ses
+        menzere = np.clip(menzere + 120, 0, 215).astype(np.uint8)
+        temiz = [menzere[20 + 9 * i:20 + 9 * i + H, 15 + 11 * i:15 + 11 * i + W].copy() for i in range(12)]
+        kadrlar = [self.yazi(t.copy()) for t in temiz]
+        e = self.m.Erase(W, H, [[.09, .26, .8, .08]], kadrlar)
+        self.assertEqual([j[0] for j in e.jobs], ["text"])
+        (L, T, R, B), maska = e.jobs[0][1], e.jobs[0][2]
+        kohne = kadrlar[4].copy()
+        kohne[T:B, L:R] = cv.inpaint(kohne[T:B, L:R], maska, 3, cv.INPAINT_TELEA)
+        yer = np.zeros((H, W), bool)
+        yer[T:B, L:R] = maska > 0
+        def kenar(im):
+            g = cv.cvtColor(im, cv.COLOR_BGR2GRAY).astype(np.float32)
+            return np.stack([cv.Sobel(g, cv.CV_32F, 1, 0), cv.Sobel(g, cv.CV_32F, 0, 1)])
+        def ferq(im):
+            return (np.abs(im.astype(int) - temiz[4]).mean(axis=2)[yer].mean(),
+                    np.abs(kenar(im) - kenar(temiz[4])).sum(axis=0)[yer].mean())
+        yeni, evvel = ferq(e.apply(kadrlar[4])), ferq(kohne)
+        self.assertLess(yeni[0], evvel[0])
+        self.assertLess(yeni[1], evvel[1])
+
+    def test_solgun_loqonun_yarisi_qalmir(self):
+        def nisanli(i):
+            im = np.clip(self.temiz(i).astype(int) - 60, 0, 255).astype(np.uint8)
+            for soz, x, guc in (("SUM", 150, 110), ("QAY", 245, 30), ("IT24", 335, 110)):
+                qat = np.zeros((H, W), np.uint8)
+                cv.putText(qat, soz, (x, 500), cv.FONT_HERSHEY_SIMPLEX, 1.3, 255, 4, cv.LINE_AA)
+                im = np.clip(im + (qat[:, :, None] / 255 * guc), 0, 255).astype(np.uint8)
+            return im
+        kadrlar = [nisanli(i) for i in range(12)]
+        e = self.m.Erase(W, H, [], kadrlar)
+        # Hərflərin bir hissəsi tapılırsa, bütün nişan qonşu kadrlara verilir.
+        if e.add([.26, .48, .57, .05], kadrlar, None, 0, "text"):
+            qat = np.zeros((H, W), np.uint8)
+            cv.putText(qat, "QAY", (245, 500), cv.FONT_HERSHEY_SIMPLEX, 1.3, 255, 4, cv.LINE_AA)
+            yan = (cv.dilate(qat, np.ones((9, 9), np.uint8)) > 0) & (qat == 0)
+            esl = np.clip(self.temiz(4).astype(int) - 60, 0, 255)
+            def iz(im):
+                d = (im.astype(int) - esl).mean(axis=2)
+                return d[qat > 200].mean() - d[yan].mean()
+            self.assertGreater(iz(kadrlar[4]), 18)
+            self.assertLess(abs(iz(e.apply(kadrlar[4]))), 6)
+
+    def test_cerciveden_cixan_emoji_yarimciq_qalmir(self):
+        def emojili(i):
+            im = self.yazi(self.temiz(i))
+            cv.circle(im, (478, 288), 27, (40, 30, 225), -1)
+            return im
+        kadrlar = [emojili(i) for i in range(12)]
+        e = self.m.Erase(W, H, [[.09, .255, .79, .09]], kadrlar)
+        son = e.apply(kadrlar[4]).astype(int)
+        self.assertLess(int(((son[:, :, 2] - son[:, :, 1]) > 130).sum()), 60)
+
     def test_emoji_de_silinir(self):
         def emojili(i):
             im = self.yazi(self.temiz(i))

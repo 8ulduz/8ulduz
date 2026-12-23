@@ -176,6 +176,14 @@ class Erase:
         # accepts strong strokes and leaves the rest to neighbouring frames.
         for level in range(force,1 if only else 3):
             job=self.plan(box,samples,protect,level,only is not None)
+            # A measured box may cut an emoji or a letter in two.
+            for _ in range(2):
+                if not job or job[0]!='text' or not job[4]:
+                    break
+                wider=self.plan(job[4],samples,protect,level,only is not None)
+                if not wider or wider[0]!='text':
+                    break
+                job=wider
             if job:
                 if only and job[0]!=only:
                     return False
@@ -264,6 +272,16 @@ class Erase:
         if found is None:
             return None
         _,seen,shown,look,around,limit,tone=found
+        # Fainter letters of the same faint mark: weak strokes which stay in
+        # place. Around strong lettering the same strokes are the footage.
+        faint=np.abs(look[seen>0].astype(np.int16)-around).max(axis=1).mean()<130
+        weak=np.mean([b[tone]>.4*limit for b,ok in zip(both,shown) if ok],axis=0)>=.75
+        weak&=seen==0
+        inside,outside=weak[inner].mean(),weak[ring].mean()
+        if faint and inside>1.6*outside+.004 and inside<.4:
+            seen[inner][weak[inner]]=255
+        elif strong and weak[inner].sum()>.5*(seen[inner]>0).sum():
+            return None
         chosen=np.stack([c for c,ok in zip(crops,shown) if ok])
         drift=np.median(np.abs(chosen.astype(np.int16)-look).max(axis=3),axis=0)
         still=drift<10
@@ -294,10 +312,11 @@ class Erase:
             wide=max(3,round((.016 if force else .012)*size/k))|1
             seen=cv.dilate(seen,cv.getStructuringElement(cv.MORPH_ELLIPSE,(wide,wide)))
             mask=seen
+            cut=self.cut(box,look,drift,around,mask,inner,ring,size/k)
             if protect is not None:
                 mask[self.small(protect[T:B,L:R],cv.INTER_NEAREST)!=0]=0
             alpha=cv.resize(cv.GaussianBlur(mask,(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR)
-            return ('text',(L,T,R,B),mask,alpha.astype(np.float32)[:,:,None]/255)
+            return ('text',(L,T,R,B),mask,alpha.astype(np.float32)[:,:,None]/255,cut)
         return self.cover(panel,L,T,protect)
 
     def cover(self,panel,L,T,protect):
@@ -313,7 +332,35 @@ class Erase:
         alpha=np.maximum(alpha,ramp)
         if protect is not None:
             alpha[protect[Y:V,X:U]!=0]=0
-        return ('panel',(X,Y,U,V),(x,y,u,v),alpha[:,:,None])
+        return ('panel',(X,Y,U,V),(x,y,u,v),alpha[:,:,None],None)
+
+    def cut(self,box,look,drift,around,seen,inner,ring,size):
+        """The box widened on the sides where added graphics cross its border,
+        or None. Only what stands still in a moving scene is trusted."""
+        if (drift[ring]<20).mean()>=.35:
+            return None
+        rows,cols=inner
+        h,w=look.shape[:2]
+        fixed=((drift<16)&(np.abs(look.astype(np.int16)-around).max(axis=2)>45)).astype(np.uint8)
+        fixed=cv.morphologyEx(fixed,cv.MORPH_OPEN,np.ones((3,3),np.uint8))
+        _,_,stats,_=cv.connectedComponentsWithStats(fixed,connectivity=4)
+        x,y,u,v=box
+        l,t,r,b=x,y,x+u,y+v
+        far=.08*self.size
+        for cx,cy,cw,ch,area in stats[1:]:
+            if max(cw,ch)>.17*size or area<.0002*size*size:
+                continue
+            # It must reach both into the box and out of it.
+            if cx+cw<=cols.start+1 or cx>=cols.stop-1 or cy+ch<=rows.start+1 or cy>=rows.stop-1:
+                continue
+            if cx<cols.start-1: l=x-far/self.w
+            if cx+cw>cols.stop+1: r=x+u+far/self.w
+            if cy<rows.start-1: t=y-far/self.h
+            if cy+ch>rows.stop+1: b=y+v+far/self.h
+        if (l,t,r,b)==(x,y,x+u,y+v):
+            return None
+        l,t,r,b=max(0,l),max(0,t),min(1,r),min(1,b)
+        return [l,t,r-l,b-t]
 
     @staticmethod
     def band(crops,inner,ring,reach,first,last):
@@ -448,14 +495,37 @@ class Erase:
         right=[x for x in range(r-1,min(look.shape[1],r+reach)) if cover[x]>.7]
         return min(left) if left else l,top,max(right) if right else r,low
 
+    @staticmethod
+    def soft(image,hole):
+        """Smooth transition between the visible borders of a hole. Border
+        colours spread evenly, so no hard-edged patches appear."""
+        levels=[]
+        x,w=image.astype(np.float32),(hole==0).astype(np.float32)
+        while min(w.shape)>3 and not w.all():
+            levels.append((x,w))
+            size=((w.shape[1]+1)//2,(w.shape[0]+1)//2)
+            part=cv.resize(w,size,interpolation=cv.INTER_AREA)
+            x=cv.resize(x*w[:,:,None],size,interpolation=cv.INTER_AREA)/np.maximum(part,1e-4)[:,:,None]
+            w=(part>1e-3).astype(np.float32)
+        if not w.all():
+            x[w==0]=x[w>0].mean(axis=0) if w.any() else 0
+        for old,w in reversed(levels):
+            x=cv.resize(x,(w.shape[1],w.shape[0]),interpolation=cv.INTER_LINEAR)
+            known=w>0
+            x[known]=old[known]
+            for _ in range(5):
+                x=cv.blur(x,(3,3))
+                x[known]=old[known]
+        return x
+
     def apply(self,image):
         if not self.jobs:
             return image
         out=image.copy()
-        for kind,(L,T,R,B),data,alpha in self.jobs:
+        for kind,(L,T,R,B),data,alpha,_ in self.jobs:
             old=out[T:B,L:R]
             if kind=='text':
-                fill=cv.inpaint(self.small(old),data,3,cv.INPAINT_TELEA)
+                fill=self.soft(self.small(old),data)
                 fill=cv.resize(fill,(R-L,B-T),interpolation=cv.INTER_LINEAR)
             else:
                 fill=self.extend(out,data,(L,T,R,B))

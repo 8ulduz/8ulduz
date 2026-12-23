@@ -70,7 +70,7 @@ function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
 }
 
 // Təsdiq həmin montajın baytlarına aiddir. Köhnə iki bayraq kifayət etmir.
-const VERSIYA = "loqo-10";
+const VERSIYA = "loqo-11";
 function qeyd(x,file) {
   Object.assign(x,{ortukYoxlanib:true,blokYoxlanib:true,yoxlamaVersiyasi:VERSIYA,temizIz:MD.hash(file)});
 }
