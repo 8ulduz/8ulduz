@@ -1,4 +1,3 @@
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 96dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 146dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -53,3 +52,4 @@ v2 skip: 2135742966161657986 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: 2135742869030023358 — təhlükəsizlik rəddi yapışıqdır (qan: Tornado Jasper dairəsində dağıntılara səbəb olub.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 97dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 148dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
