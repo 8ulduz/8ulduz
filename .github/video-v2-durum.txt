@@ -1,8 +1,3 @@
-v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): tg-aztv_resmi/50566 398dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2135763550044053634 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 135dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
-v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): tg-aztv_resmi/50566 398dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2135763550044053634 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 135dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
@@ -34,6 +29,15 @@ v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 86dəq təhlükəsiz
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis yoxlama kohne cəhd 3
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
+v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 86dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 montaj: baxis cəhd 10
+v2 skip: tg-qaynarinfo/20122 — mövzu seçimi bağlıdır
+v2 skip: 2135758485912690702 — mövzu seçimi bağlıdır
+v2 skip: 2135753735645139290 — təhlükəsizlik rəddi yapışıqdır (qan: Ölkə El Nino iqlim hadisəsinin təsiri altındadır.)
+v2 skip: 2135752316489744882 — mövzu seçimi bağlıdır
 v2 skip: 2135751238155461055 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2135749770509693009 — mövzu seçimi bağlıdır
 v2 skip: 2135746426282123418 — mövzu seçimi bağlıdır
@@ -43,13 +47,9 @@ v2 skip: 2135743221477040166 — mövzu seçimi bağlıdır
 v2 skip: 2135742966161657986 — təhlükəsizlik rəddi yapışıqdır (usaq: Şagirdin nəfəs borusuna yemək qaçıb.)
 v2 skip: 2135742869030023358 — təhlükəsizlik rəddi yapışıqdır (qan: Tornado Jasper dairəsində dağıntılara səbəb olub.)
 v2 skip: 2135741728510660826 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 13 şəxsi 2
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 29 şəxsi 3, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 2 təsdiq 29 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 86dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 933 ms — gələn 119, blok 22, köhnə 0, təkrar 29, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17521 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 15/16, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 2/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 17521 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 948 ms — gələn 119, blok 22, köhnə 0, təkrar 29, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 32-ci saniyədə hazırdır
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
