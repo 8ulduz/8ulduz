@@ -1,26 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 168 s
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 1
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24988 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 14 s
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24988 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24988 0dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -34,7 +11,24 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (keçdi 1): tg-sumqayit24_az/24988 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:27 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:26:27 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 2/6 digər 0/4
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24988 1dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
+v2 post: instagram — son 24 saatda API ilə 72/100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 1
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:27 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:26:27 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 2/6 digər 0/4
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24988 1dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:27 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:26:27 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 2/6 digər 0/4
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24988 1dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/1207901344899766
+v2 merhele: instagram hazırlıq 36 s, növbə 0 s, qalıb 141 s
+v2 post: instagram — son 24 saatda API ilə 72/100
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:26:27 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 2/6 digər 0/4
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24988 2dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
@@ -44,12 +38,18 @@ v2 skip: 2135661711998746866 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54675 — təhlükəsizlik rəddi yapışıqdır (qan: Məşhur aktyorun küçədə qəribə və aqressiv davranışlar sərgiləməsi.)
 v2 skip: tg-xqazeti/43149 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ hərbçiləri Karib dənizində narkotik qaçaqmalçılığı ilə əlaqəli sürətli qayığa zərbə endirib.)
 v2 skip: tg-mediaaznews/218897 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusda baş verən yanğın nəticəsində insan tələfatı və xəsarətlər qeydə alınıb.)
-v2 skip: tg-modern_azz/96972 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-modern_azz/96972 — köhnə xəbər: ilk dərc 183 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135654144409297250 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135649701814780192 — təhlükəsizlik rəddi yapışıqdır (usaq: Körpənin beynində maye yığılması və bölgədəki tibbi imkanların məhdudluğu.)
 v2 skip: tg-Axaraz/144311 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:27 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:26:27 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 2/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24988 1dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər növbə 14:26:56 gün AZ 9 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 14:26:27 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 2/6 digər 0/4
+v2 az: 1 namizəd (eyni 1): tg-sumqayit24_az/24988 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 636 ms — gələn 97, blok 8, köhnə 1, təkrar 29, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
+v2 secim: 1508 ms — gələn 95, blok 8, köhnə 1, təkrar 29, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 1
+v2 fetch: TG axtarışı 30000 ms, cavab 72/72, müddət 11442 ms, yeni video yoxdur
+v2 post: instagram — https://www.instagram.com/reel/DhSYj1rOvg2/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-sumqayit24_az/24988 — Saray qəsəbəsində səkinin çökməsi sakinlərin hərəkətini çətinləşdirib. — facebook, instagram
+v2 merhele: tg-sumqayit24_az/24988 — aşkar 17 s (ilk oxunuş 14 s, növbə 3 s), endirmə 2 s, tərcümə 13 s, montaj 21 s, yükləmə 48 s, cəmi 111 s
+v2 gecikme: tg-sumqayit24_az/24988 — Saray qəsəbəsində səkinin çökməsi sakinlərin hərəkətini çətinləşdirib. — aşkar 17 s (ilk oxunuş 14 s, növbə 3 s), endirmə 2 s, tərcümə 13 s, montaj 21 s, yükləmə 48 s, cəmi 111 s, təzə facebook=https://www.facebook.com/reel/1207901344899766 instagram=https://www.instagram.com/reel/DhSYj1rOvg2/
