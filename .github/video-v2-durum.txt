@@ -1,8 +1,4 @@
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 14 şəxsi 2
-v2 az: 2 namizəd (təhlükəsizlik 2): 2135763550044053634 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 157dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 14 şəxsi 2
 v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): tg-kulis_az/17874 291dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2135763550044053634 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 157dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 32
@@ -34,9 +30,10 @@ v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): tg-kulis_az/17874 292dəq 4 d�
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 skip: 2135763611750711575 — mövzu seçimi bağlıdır
-v2 skip: 2135763612845408575 — mövzu seçimi bağlıdır
-v2 skip: 2135763550044053634 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 14 şəxsi 2
+v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): tg-kulis_az/17874 292dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2135763550044053634 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 158dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2135759838382530761 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20122 — mövzu seçimi bağlıdır
 v2 skip: 2135758485912690702 — mövzu seçimi bağlıdır
@@ -49,7 +46,10 @@ v2 skip: 2135746426282123418 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 17 digər 2 təsdiq 30 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 14 digər 2 təsdiq 30 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 14 şəxsi 2
 v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): tg-kulis_az/17874 292dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2135763550044053634 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2135751238155461055 158dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1157 ms — gələn 113, blok 17, köhnə 1, təkrar 30, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/213/8/5/0,kes/245/8/6/0,kes/365/8/7/0,kes/63/8/4/4,kes/548/8/1/0,kes/93/8/4/4,kes/425/8/1/0,kes/32/8/3/1,kes/183/8/4/4,kes/153/8/5/5,kes/668/8/3/0,kes/457/8/3/3,kes/395/8/1/1,kes/275/8/1/1,kes/728/8/5/1,kes/608/8/8/8,ok/2/8/6/6,kes/335/8/8/7, sorğu 1, saat 100/100
-v2 fetch: dəqiqəlik lent 27-ci saniyədə hazırdır
+v2 secim: 1113 ms — gələn 114, blok 17, köhnə 1, təkrar 30, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 48/67, fasilə 3, müddət 20885 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 16/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 20885 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
