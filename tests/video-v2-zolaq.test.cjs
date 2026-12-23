@@ -1,0 +1,99 @@
+"use strict";
+// Sahib, 2026-12-23: mənbənin başlıq lövhəsi bütün videolarda ya kəsilir, ya
+// örtülür. Danışıq altyazısı və səhnənin real yazısı qalır.
+const test=require("node:test"), assert=require("node:assert/strict");
+const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
+const {spawnSync}=require("node:child_process");
+const Z=require("../.github/scripts/v2/zolaq.cjs"), Y=require("../.github/scripts/v2/yoxla.cjs");
+const Son=require("../.github/scripts/v2/son-kadr.cjs"), MD=require("../.github/scripts/v2/media.cjs");
+const yuvarla=b=>b.map(v=>+v.toFixed(3));
+
+test("Bitişik sətirlər bir lövhədir, uzaqdakılar ayrı qalır",()=>{
+  assert.deepEqual(Z.birlesdir([[.1,.86,.6,.05],[.1,.92,.5,.05],[0,.02,.4,.05]]).map(yuvarla),[[.1,.86,.6,.11],[0,.02,.4,.05]]);
+});
+
+test("Kənardakı enli lövhə kəsilir, 9:16 və kadr içindəki lövhə yerində örtülür",()=>{
+  const alt=[0,.86,1,.14];
+  const r=Z.qur([alt],{width:1080,height:1200});
+  assert.ok(r.ic.zolaq && r.ic.y===0 && r.ic.h<=1200*.86 && r.ic.h>1200*.83 && r.ic.h%2===0);
+  assert.deepEqual(r.ortulen,[]);
+  const ust=Z.qur([[0,0,1,.12]],{width:1280,height:720});
+  assert.ok(ust.ic.y>=.12*720 && ust.ic.y+ust.ic.h===720);
+  for (const [b,w,h] of [[[0,.66,1,.17],1080,1920],[[0,.86,1,.14],1080,1920],[[.1,.4,.8,.15],1080,1200]]) {
+    const o=Z.qur([b],{width:w,height:h});
+    assert.equal(o.ic,null);
+    assert.equal(o.ortulen.length,1);
+  }
+  assert.deepEqual(Z.qur([],{width:1080,height:1200}),{ic:null,ortulen:[]});
+  // Lövhənin altındakı danışıq altyazısı kəsimlə itmir.
+  const d=Z.qur([[0,.8,1,.1]],{width:1080,height:1200,danisiq:[[.1,.92,.8,.05]]});
+  assert.equal(d.ic,null);
+  assert.equal(d.ortulen.length,1);
+});
+
+test("Şablondan ayrılmış çəkilişin içində kəsim mənbənin ölçüsünə qaytarılır",()=>{
+  const ic={x:0,y:400,w:1080,h:1000,W0:1080,H0:1920,pay:52,xett:.9};
+  const r=Z.qur([[0,1250/1920,1,150/1920]],{width:1080,height:1920,ic});
+  assert.equal(r.ic.y,400);
+  assert.ok(r.ic.y+r.ic.h<=1250);
+  assert.equal(r.ic.H0,1920);
+});
+
+test("Bizim bloka düşən lövhə bütün bloku əhatə edir, uzaqdakı öz yerində qalır",()=>{
+  assert.deepEqual(Z.lovheler([[40,1300,900,1450]],[0,0,1080,1920]),[[0,1300,1080,340]]);
+  assert.deepEqual(Z.lovheler([[100,200,500,300]],[0,0,1080,1920]),[[100,200,400,100]]);
+});
+
+test("Cavabdakı lövhə qorunan yazıya çevrilmir, səhv koordinat gizlədilmir",()=>{
+  const r=Y.tehlukesizlikOxu({red:"",zolaqlar:[{box_2d:[860,0,1000,1000]}],
+    ortuk:[{tip:"loqo",box_2d:[880,20,960,120]}],
+    yazilar:[{tip:"sehne",box_2d:[880,150,960,700]},{tip:"danisiq",box_2d:[700,100,760,900]},{tip:"sehne",box_2d:[300,300,340,500]}]});
+  assert.equal(r.ortukXeta,"");
+  assert.deepEqual(r.zolaqlar,[[0,.86,1,.14]]);
+  assert.deepEqual([r.ortuk.length,r.sehne.length,r.danisiq.length],[0,1,1]);
+  assert.match(Y.tehlukesizlikOxu({zolaqlar:[{box_2d:[9,9,9,9]}]}).ortukXeta,/yararsız/);
+  assert.match(Y.tehlukesizlikOxu({zolaqlar:[{box_2d:[0,0,900,1000]}]}).ortukXeta,/çoxunu/);
+});
+
+test("Son kadrda qalan mənbə başlığı mənbəyə qaytarılıb növbəti montajda örtülür",()=>{
+  const o={ortuk:[],yazilar:[],danisiq:[],zolaqlar:[]};
+  const m={sx:1080,sy:1200,dx:0,dy:180};
+  const q=[{tip:"basliq",box_2d:[Math.round(1212/1.92),0,Math.round(1380/1.92),1000]}];
+  assert.equal(Son.duzelt(o,m,q,0),true);
+  assert.deepEqual(o.ortuk,[]);
+  assert.ok(Math.abs(o.zolaqlar[0][1]-.86)<.01 && Math.abs(o.zolaqlar[0][3]-.14)<.01);
+  assert.equal(Son.duzelt({ortuk:[],yazilar:[],danisiq:[[0,.86,1,.14]],zolaqlar:[]},m,q,0),false);
+});
+
+const ffmpegVar=spawnSync("ffmpeg",["-version"]).status===0;
+// Sahibin göndərdiyi nümunə: mavi lövhə 0,3-cü saniyədən aşağıdan açılır, ağ yazı.
+for (const [ad,w,h,ust,alt,nov] of [["kənar lövhə",540,600,.855,1,"kesildi"],["telefon kadrı",540,960,.64,.79,"ortuldu"],
+  ["kadrın ortası",540,600,.40,.52,"ortuldu"]])
+  test("FFmpeg montajında mənbə başlığından iz qalmır: "+ad,{skip:!ffmpegVar},t=>{
+    const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-zolaq-"));
+    t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+    const file=path.join(dir,"in.mp4"), out=path.join(dir,"out.mp4");
+    const y=Math.round(ust*h), hund=Math.round((alt-ust)*h);
+    const font=path.resolve(__dirname,"../.github/scripts/fonts",fs.readdirSync(path.join(__dirname,"../.github/scripts/fonts")).find(f=>/\.ttf$/i.test(f)));
+    const v="testsrc2=size="+w+"x"+h+":rate=25:duration=2,hue=s=0,eq=brightness=-0.25:contrast=0.5,"+
+      "drawbox=x=0:y="+y+":w=iw:h="+hund+":color=0x0060ff:t=fill:enable='gte(t,0.3)',"+
+      "drawtext=fontfile="+font+":text='Mənbənin öz başlığı':fontsize=34:fontcolor=white:x=40:y="+(y+18)+":enable='gte(t,0.3)'";
+    const g=spawnSync("ffmpeg",["-nostdin","-v","error","-f","lavfi","-i",v,"-f","lavfi","-i","sine=d=2","-c:v","libx264","-crf","12","-pix_fmt","yuv420p","-c:a","aac","-shortest",file]);
+    assert.equal(g.status,0,String(g.stderr));
+    const r=MD.render({file,out,title:"Sumqayıtlı gənclərin “reportajı” işə yaradı",teze:true,ortuk:[],yazilar:[],zolaqlar:[[0,ust,1,alt-ust]]});
+    assert.equal(r.ok,true,r.sebeb);
+    assert.equal(r.ic?.zolaq ? "kesildi" : r.plakalar.length ? "ortuldu" : "",nov);
+    const p=MD.probe(out);
+    assert.deepEqual([p.width,p.height,p.audio],[1080,1920,true]);
+    for (const san of ["0.1","0.8","1.7"]) {
+      const k=spawnSync("ffmpeg",["-nostdin","-v","error","-ss",san,"-i",out,"-vf","scale=540:960","-frames:v","1","-f","rawvideo","-pix_fmt","rgb24","-"],{maxBuffer:4e6}).stdout;
+      assert.equal(k.length,540*960*3);
+      let mavi=0;
+      for (let i=0;i<k.length;i+=3) if (k[i+2]>150 && k[i+2]-k[i]>90) mavi++;
+      assert.equal(mavi<60,true,san+" s: mavi lövhədən "+mavi+" piksel qalıb");
+    }
+    if (process.env.ZOLAQ_NUMUNE) {
+      for (const [f,n] of [[file,"evvel"],[out,"sonra"]])
+        spawnSync("ffmpeg",["-nostdin","-v","error","-y","-ss","1.2","-i",f,"-frames:v","1","-vf","scale=-2:960",path.join(process.env.ZOLAQ_NUMUNE,ad.replace(/ /g,"-")+"-"+n+".png")]);
+    }
+  });

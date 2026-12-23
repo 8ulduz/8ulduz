@@ -20,12 +20,13 @@ const ortuk = [
   {tip:"kanal_adi", qutu:[0,.955,1,.015]}
 ];
 
-test("Yalnız loqo, su nişanı və kanal adı silinir, köhnə başlıq və xəbər zolağı qalır", () => {
+test("Loqo, su nişanı və kanal adı bərpa olunur, mənbə başlığı və zolağı örtülməyə ayrılır, danışıq qalır", () => {
   const yazilar = [[.1,.41,.8,.07]];
   const r = Y.tehlukesizlikOxu({ortuk, yazilar});
   assert.equal(r.ortukXeta,"");
   assert.deepEqual(r.ortuk, [ortuk[0].qutu,ortuk[1].qutu,ortuk[4].qutu]);
-  assert.deepEqual(r.yazilar, [...yazilar,ortuk[2].qutu,ortuk[3].qutu]);
+  assert.deepEqual(r.yazilar, yazilar);
+  assert.deepEqual(r.zolaqlar.map(b=>b.map(v=>+v.toFixed(3))), [[0,.66,1,.22]]);
   const args = MD.renderArgs({file:"in",out:"out",width:1920,height:1080,ortuk:r.ortuk,yazilar});
   const fc = args[args.indexOf("-filter_complex")+1];
   assert.doesNotMatch(fc,/delogo=|drawbox=|boxblur=\d+:cr=/);
@@ -146,7 +147,8 @@ test("Gemini box_2d yuxarı, sol, aşağı, sağ sərhədlərini hər iki siyah�
   });
   assert.equal(r.ortukXeta,"");
   assert.deepEqual(r.ortuk,[[.8,.02,.18,.09]]);
-  assert.deepEqual(r.yazilar,[[.125,.71,.762,.089],[0,.91,1,.09]]);
+  assert.deepEqual(r.yazilar,[[.125,.71,.762,.089]]);
+  assert.deepEqual(r.zolaqlar,[[0,.91,1,.09]]);
 });
 
 test("box_2d və köhnə qutu kəsişəndə altyazı qorunur, naməlum nişan silinmir", () => {
