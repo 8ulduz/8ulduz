@@ -1,38 +1,38 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 5 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 2
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 6
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis nitq qisa_nitq cəhd 6
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 1
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 186dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-demokrataz/22517 — 🇾🇪Yəmənin Taiz əyalətində hökumət qüvvələri ilə husilər arasında şiddətli döyüşlər başlayıb — mesaj 3828
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 186dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 2
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 186dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 186dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 2
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 187dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
@@ -45,11 +45,11 @@ v2 skip: tg-xqazeti/43149 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ 
 v2 skip: tg-mediaaznews/218897 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusda baş verən yanğın nəticəsində insan tələfatı və xəsarətlər qeydə alınıb.)
 v2 skip: 2135654144409297250 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135649701814780192 — təhlükəsizlik rəddi yapışıqdır (usaq: Körpənin beynində maye yığılması və bölgədəki tibbi imkanların məhdudluğu.)
-v2 skip: 2135647138847875442 — köhnə xəbər: ilk dərc 191 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2135647138847875442 — köhnə xəbər: ilk dərc 193 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-Axaraz/144311 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:04:54 gün AZ 8 digər 1 təsdiq 17 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər növbə 14:05:32 gün AZ 6 digər 1 təsdiq 17 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 186dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-qaynarinfo/20104 188dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 719 ms — gələn 97, blok 8, köhnə 2, təkrar 27, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 69/72, müddət 13133 ms, yeni video yoxdur, əskik gununsesii,banker_az,xqazeti
-v2 tesdiq: tg-demokrataz/22517 — 🇾🇪Yəmənin Taiz əyalətində hökumət qüvvələri ilə husilər arasında şiddətli döyüşlər başlayıb — mesaj 3828
+v2 secim: 665 ms — gələn 96, blok 8, köhnə 2, təkrar 27, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 48/72, müddət 12461 ms, yeni video yoxdur, əskik banker_az,xqazeti,oxu24,sosialgovaz,yurdmediaxeber,xeberleroxu,aztv_resmi,cbctvaz,shimalnews,cenublu_az,sumqayit24_az,bakuplus,operativmedia,globalinfo_az,bakivaxti_media,azxeber1,redaktoraaz,unikal_az,demokrataz,qaynarinfo,shergqezeti,azpolitika,vesti_az,minval_az
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 2
