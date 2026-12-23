@@ -106,3 +106,30 @@ test("Müəllifin fonsuz yazıları da mənbə yazısı sayılır, yalnız danı
   const r=Z.qur([[.15,.05,.8,.15],[.25,.5,.5,.06],[.18,.81,.65,.04]],{width:1080,height:1920});
   assert.deepEqual([r.ic,r.ortulen.length],[null,3]);
 });
+
+test("Son yoxlama bizim öz bloku mənbə yazısı saysa, video itmir, başqa yerdəki iz isə keçmir",async()=>{
+  const bizim=[{tip:"kanal_adi",box_2d:[725,55,747,404]},{tip:"basliq",box_2d:[719,16,846,554]}];
+  const yox=async(qaliq,blokOrtulu,blok=true)=>{
+    let iz=null;
+    const sebeb=await Son.yoxla("video.mp4",{env:{},blokOrtulu,qaliq:q=>{iz=q;},opts:{kadrlar:()=>["1","2","3"],bloklarVar:()=>true,
+      sorgu:async()=>({yad:true,blok,qaliq})}});
+    return {sebeb,iz};
+  };
+  assert.deepEqual(await yox(bizim,true),{sebeb:"",iz:null});
+  assert.deepEqual(await yox(bizim,undefined),{sebeb:"",iz:null});
+  const ac=await yox(bizim,false);
+  assert.ok(ac.sebeb && ac.iz.length===1 && ac.iz[0].oz);
+  // Telefon çəkilişində həmin iz bloku örtdürür və növbəti yoxlama keçir.
+  const o={ortuk:[],yazilar:[],danisiq:[],zolaqlar:[]}, m={sx:1080,sy:1920,dx:0,dy:0};
+  assert.equal(Son.duzelt(o,m,ac.iz,0),true);
+  const plakalar=Z.lovheler(o.zolaqlar.map(([x,y,w,h])=>[1080*x,1920*y,1080*(x+w),1920*(y+h)]),[0,0,1080,1920]);
+  assert.equal(Z.blokOrtulu(plakalar,m),true);
+  assert.equal(Z.blokOrtulu([],m),false);
+  assert.equal(Z.blokOrtulu([],{sx:1080,sy:1200,dx:0,dy:160}),true);
+  const yad={tip:"basliq",box_2d:[100,100,200,900]};
+  const r=await yox([...bizim,yad],true);
+  assert.ok(r.sebeb);
+  assert.deepEqual(r.iz,[yad]);
+  assert.ok((await yox([],true)).sebeb);
+  assert.ok((await yox(bizim,true,false)).sebeb);
+});
