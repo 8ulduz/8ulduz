@@ -1,17 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 2
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -35,10 +21,19 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2134733074328096776 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 0, son saatda 2
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
@@ -53,3 +48,8 @@ v2 skip: tg-metbuat/36140 — təhlükəsizlik rəddi yapışıqdır (qan: Aktyo
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 13:25:31 gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər növbə 13:26:25 gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 611 ms — gələn 100, blok 9, köhnə 0, təkrar 27, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 28-ci saniyədə hazırdır
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: IG sıra kes/758/8/6/0,ok/1/8/4/0,kes/725/8/8/0,kes/878/8/2/2,kes/153/8/4/0,kes/788/8/3/3,kes/63/8/4/1,kes/453/8/4/1,kes/665/8/1/0,kes/243/8/6/6,kes/123/8/0/0,kes/484/8/2/2,kes/393/8/3/3,kes/363/8/4/4,kes/848/8/4/0,kes/213/8/8/8,kes/605/8/4/4,kes/303/8/8/8, sorğu 1, saat 99/100
+v2 tesdiq: 2135665850166419920 — Ərəb Birliyinin Baş katibi Nəbil Fəhmi: (Yeni İsrail hökuməti haqqında) Bizdə dərin narahatlıq doğuran bəzi addımları yaxından izləyirik. — mesaj 3816
