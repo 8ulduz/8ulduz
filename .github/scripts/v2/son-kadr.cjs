@@ -70,7 +70,7 @@ function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
 }
 
 // Təsdiq həmin montajın baytlarına aiddir. Köhnə iki bayraq kifayət etmir.
-const VERSIYA = "loqo-6";
+const VERSIYA = "loqo-7";
 function qeyd(x,file) {
   Object.assign(x,{ortukYoxlanib:true,blokYoxlanib:true,yoxlamaVersiyasi:VERSIYA,temizIz:MD.hash(file)});
 }
@@ -167,7 +167,7 @@ function ozYazimiz(title,subs,subAlt,duration) {
     .map(a=>a.slice(9).join(",").replace(/\\N/g," ")).join(" ").slice(0,280));
   return yazimiz;
 }
-async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc }) {
+async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc, blokOrtulu }) {
   try {
     const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true);
     if (kadrlar.length < 3 || ((!opts.kadrlar || env?.GITHUB_ACTIONS === "true") && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
@@ -179,6 +179,17 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
     if (cavab?.yad === true || (Array.isArray(cavab?.qaliq) && cavab.qaliq.length)) {
       const iz=e=>e && (Y.nisan(e.tip) || Y.menbeBasligi(e.tip)) && Y.sahe(e);
       let izler=Array.isArray(cavab.qaliq) ? cavab.qaliq.slice(0,12) : [];
+      // Bütün izlər bizim blokun öz yerindədirsə, model bizim yazını göstərib.
+      // Blokun arxasında çəkiliş görünürsə, ora bir dəfə örtülür ki, altında
+      // mənbə yazısı qalmadığı dəqiq olsun.
+      const bizim=e=>iz(e) && Z.ozYeri(Y.sahe(e));
+      if (cavab.blok===true && izler.length && izler.every(bizim)) {
+        if (blokOrtulu!==false) return "";
+        const [x,y,w,h]=Z.OZ;
+        qaliq?.([{tip:"basliq",box_2d:[y,x,y+h,x+w].map(v=>Math.round(v*1000)),oz:true}]);
+        return "8ulduz.az blokunun arxası örtülür";
+      }
+      izler=izler.filter(e=>!bizim(e));
       // İlk yoxlama nişan gördü, lakin koordinat vermədi. Əlavə ölçü
       // rəddi ləğv etmir. Yalnız yenidən montaj və yeni yoxlama kömək edə bilər.
       if (yenidenOlc && cavab.yad===true && !izler.some(iz)) {

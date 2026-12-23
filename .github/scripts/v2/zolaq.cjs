@@ -78,6 +78,16 @@ function lovheler(list,cekilis,nitq=[]) {
     return [x,y,2*Math.ceil(Math.min(W,x1)/2)-x,2*Math.ceil(Math.min(H,y1)/2)-y];
   }).filter(([, ,w,h])=>w>=8 && h>=8);
 }
+// Hazır 9:16 kadrda 8ulduz.az blokunun yeri. Son yoxlama bəzən bizim öz
+// loqomuzu və başlığımızı mənbə yazısı kimi göstərir.
+const OZ=[0,.705,.88,.16];
+const ozYeri=b=>ortaq(b,OZ)/sahe(b)>=.85;
+// Blokun arxasında mənbə yazısı görünə bilməz: ora örtülüb və ya çəkiliş
+// blokdan yuxarıda bitir. Məlum deyilsə false.
+function blokOrtulu(plakalar,m) {
+  if ((plakalar || []).some(([x,y,w,h])=>x<=0 && w>=W && y<=BLOK[0] && y+h>=BLOK[1])) return true;
+  return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=BLOK[0]+16;
+}
 // Əvvəl hərflər bulanıqlaşır, sonra 8ulduz-un tünd rəngi üstünə düşür.
 function suzgec(plakalar) {
   return (plakalar || []).map(([x,y,w,h],i)=>{
@@ -85,4 +95,4 @@ function suzgec(plakalar) {
     return `split[za${i}][zb${i}];[zb${i}]crop=${w}:${h}:${x}:${y},boxblur=${r}:3,drawbox=color=0x0b1426@0.88:t=fill[zc${i}];[za${i}][zc${i}]overlay=${x}:${y}`;
   });
 }
-module.exports={birlesdir,ortaq,ortulur,qur,lovheler,suzgec};
+module.exports={birlesdir,ortaq,ortulur,qur,lovheler,suzgec,ozYeri,blokOrtulu,OZ};
