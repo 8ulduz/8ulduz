@@ -1,55 +1,55 @@
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (keçdi 1): tg-bakupost/28770 3dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 1 namizəd (keçdi 1): tg-bakupost/28770 3dəq keçdi
+v2 kino: yoxlamaya göndərilir tg-kulis_az/17629 — Metronpaj
+v2 kino: səhnə hazırdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 2
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, TikTok pending_share fasiləsi
-v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
-v2 post: instagram — son 24 saatda API ilə 74/100
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:25:57 gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28770 3dəq eyni video
+v2 montaj: kino cəhd 7
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:25:57 gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28770 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:25:57 gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28770 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:25:57 gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28770 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:25:57 gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28770 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:11:56 gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:25:57 gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28770 3dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 merhele: instagram hazırlıq 52 s, növbə 0 s, qalıb 26 s
-v2 post: instagram — son 24 saatda API ilə 74/100
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-azpolitika/26849 — köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-azxeber1/66793 — təhlükəsizlik rəddi yapışıqdır (qan: Ukrayna ordusunun zərbələri)
+v2 skip: ig-18441726844198558 — təhlükəsizlik rəddi yapışıqdır (qan: Qaz sobasının alovlanması ölümlə nəticələnib.)
+v2 skip: 2135663200289059076 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135661711998746866 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54675 — təhlükəsizlik rəddi yapışıqdır (qan: Məşhur aktyorun küçədə qəribə və aqressiv davranışlar sərgiləməsi.)
 v2 skip: tg-mediaaznews/218897 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusda baş verən yanğın nəticəsində insan tələfatı və xəsarətlər qeydə alınıb.)
 v2 skip: 2135655650298577325 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-modern_azz/96972 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135654144409297250 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135649701814780192 — təhlükəsizlik rəddi yapışıqdır (usaq: Körpənin beynində maye yığılması və bölgədəki tibbi imkanların məhdudluğu.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:25:57 gün AZ 8 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (eyni 1): tg-bakupost/28770 4dəq eyni video
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 11 digər 1 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər növbə 15:27:04 gün AZ 9 digər 1 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1104 ms — gələn 104, blok 10, köhnə 2, təkrar 28, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 13534 ms, yeni video yoxdur
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, TikTok pending_share fasiləsi
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17063 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Beyləqan RİH vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 15/16, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 9/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 17343 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze FB sıra graph_100,vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: instagram — https://www.instagram.com/reel/DhSfYQlJmL1/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-bakupost/28770 — Yasamal rayon icra başçısı Elşad Həsənov şəhid qızının Şaxta Babaya yazdığı arzusunu gerçəkləşdirib. — instagram
-v2 merhele: tg-bakupost/28770 — aşkar 52 s (ilk oxunuş 51 s, növbə 1 s), endirmə 2 s, tərcümə 10 s, montaj 89 s, yükləmə 65 s, cəmi 226 s
-v2 gecikme: tg-bakupost/28770 — Yasamal rayon icra başçısı Elşad Həsənov şəhid qızının Şaxta Babaya yazdığı arzusunu gerçəkləşdirib. — aşkar 52 s (ilk oxunuş 51 s, növbə 1 s), endirmə 2 s, tərcümə 10 s, montaj 89 s, yükləmə 65 s, cəmi 226 s, təzə instagram=https://www.instagram.com/reel/DhSfYQlJmL1/
+v2 secim: 786 ms — gələn 93, blok 8, köhnə 1, təkrar 27, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 106 s
+v2 tesdiq: tg-publika_az1/54682 — Fransanın xarici işlər naziri Jan-Noel Barrotun livanlı həmkarı Yusif Racci ilə görüşü zamanı oturuş forması müzakirələrə səbəb olub — mesaj 3841
