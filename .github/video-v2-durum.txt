@@ -1,5 +1,3 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
@@ -35,6 +33,18 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135569626495107525 — mövzu seçimi bağlıdır
+v2 skip: 2135567837951590462 — mövzu seçimi bağlıdır
+v2 skip: 2135563546817896593 — mövzu seçimi bağlıdır
+v2 skip: 2135562874932080820 — mövzu seçimi bağlıdır
+v2 skip: 2135559634090148292 — mövzu seçimi bağlıdır
+v2 skip: 2135558943657046082 — mövzu seçimi bağlıdır
+v2 skip: 2135554092336369833 — mövzu seçimi bağlıdır
 v2 skip: 2135553574046220427 — mövzu seçimi bağlıdır
 v2 skip: 2135552067443765262 — mövzu seçimi bağlıdır
 v2 skip: 2135548375894200457 — mövzu seçimi bağlıdır
@@ -43,13 +53,3 @@ v2 skip: 2135540897827721426 — mövzu seçimi bağlıdır
 v2 skip: 2135537912917704975 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 464 ms — gələn 69, blok 14, köhnə 0, təkrar 26, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30003 ms, cavab 72/72, müddət 10032 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/69, fasilə 1, müddət 11239 ms, Report icaze, News.az icaze, Xalq qəzeti icaze, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 8/10, artım 0, sıra 2,10,11,31,33,51,53,59
-v2 fetch: yerli sayt 13/19, YouTube 46/59 (59), YT API ok #2, Facebook icaze (27), icazə 3, limit 0, xəta 16, təzə sayt/yt/fb 0/0/0, news24.az icaze, video.azertag.az icaze, azertag.az icaze, bizim.media xeta, www.bakupost.az xeta, olke.az xeta, lent_503 8, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 13009 ms, sayt fasilə 1, YT fasilə 0
-v2 fetch: YT sıra ok,l503,ok,ok,ok,ok,ok,ok,ok,l503,l503,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,l503,ok,l503,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,l503,ok,l503,ok,ok,k404,ok,ok,l503
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,xeta,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,xeta,ok,ok,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 110
