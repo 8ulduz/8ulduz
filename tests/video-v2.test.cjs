@@ -280,8 +280,8 @@ test("təhlükəsizlik rəddi yapışıqdır və sahibə səbəb gedir", async (
 });
 
 test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
-  const qur = async (altyazi,dil="en",idman=false,sesliTercume) => {
-    let subs,metn,wav;
+  const qur = async (altyazi,dil="en",idman=false) => {
+    let subs,metn,montaj;
     const dir = tmp();
     const src = path.join(dir, "src.mp4");
     fs.writeFileSync(src, Buffer.alloc(32));
@@ -293,7 +293,8 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
       endir: async (_u, dest) => { fs.copyFileSync(src, dest); return { ok: true }; },
       probe: () => ({ duration: 4, audio: true, width: 320, height: 240 }),
       kadrlar: () => [src],
-      sesliTercume, render: ({ out, subs:s, wav:w }) => { subs=s; wav=w; fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
+      sesliTercume: () => assert.fail("səsli tərcümə çağırılmır"),
+      render: o => { const { out, subs:s } = o; subs=s; montaj=o; fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; },
       hash: () => "hash-tr",
       yaz: () => ({ audio: true, dil, soz: 2, hisseler: [{ b: 0, s: 1, m: "Road collapsed" }] }),
       sorgu: async prompt => {
@@ -303,7 +304,7 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
       },
       onizle: async () => ({ ok: true }), paylas: async () => [],
     });
-    return { h, log, subs, metn, wav };
+    return { h, log, subs, metn, montaj };
   };
   for(const nov of [true,"kateqoriya"]) {
     const r=await qur([{b:0,s:1,m:"Şərhçi danışır"}],"en",nov);
@@ -321,17 +322,10 @@ test("xarici danışıq altyazısız getmir, altyazı ilə gedir", async () => {
   assert.ok(var_.log.some(s => /altyazı/.test(s)));
   assert.ok(var_.subs);
   assert.equal(var_.metn.nitq,"Road collapsed");
-  let called=0;
-  const ses=({cues})=>{called++;assert.deepEqual(cues.map(c=>c.m),["Salam."]);return {wav:"mix.wav",say:1};};
-  const ok=await qur([{b:0,s:1,m:"Salam."}],"en",false,ses);
-  assert.equal(ok.wav,"mix.wav");
-  assert.equal(ok.subs,"");
+  // Sahib, 2026-12-23: «Səsli tərcümə lazım deyil. Düzgün yazı kifayət edir».
+  assert.equal(var_.montaj.wav,undefined);
   for (const [lang,sport] of [["az",false],["tr",false],["en",true],["en","kateqoriya"]])
-    await qur([],lang,sport,ses);
-  assert.equal(called,1);
-  const uzun=await qur([{b:0,s:1,m:"Salam."}],"en",false,()=>({sebeb:"vaxt"}));
-  assert.equal(uzun.wav,"");
-  assert.ok(uzun.subs);
+    assert.equal((await qur([],lang,sport)).subs,"");
   for (const dil of ["az","tr","az-Latn-AZ","TR_tr","tur"]) {
     const yerli = await qur([{b:0,s:1,m:"Əlavə yazı"}],dil);
     assert.ok(yerli.h.quru,dil);

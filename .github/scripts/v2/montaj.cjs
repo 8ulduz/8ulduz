@@ -302,7 +302,6 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
     goruntuIzi:file => require("./goruntu-izi.cjs").iz(file,{run:icra}),
     kadrlar:(file,dir,_,montaj) => MD.kadrlar(file,dir,icra,montaj),
     yaz:(file,o) => require("../video-yazi.cjs").yaz(file,{...o,run:icra}),
-    sesliTercume:o => MD.sesliTercume(o,icra),
     render:o => MD.render(o,icra)
   }};
 }
