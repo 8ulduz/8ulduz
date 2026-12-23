@@ -109,6 +109,24 @@ test("Müəllifin fonsuz yazıları da mənbə yazısı sayılır, yalnız danı
   assert.deepEqual([r.ic,r.silinen.length],[null,3]);
 });
 
+test("Mənbə qrafikası çəkilişin çoxunu tutursa, video dağılmış halda dərc edilmir",()=>{
+  // tg-redaktoraaz/17819: bütöv ekranlı "NECƏ", "NƏ VAXT?" kartları.
+  const kart=Z.qur([[.069,.4,.93,.12],[.02,.1,.6,.35]],{width:672,height:848});
+  assert.ok(Z.pay(kart.silinen)>Z.HEDD);
+  const adi=Z.qur([[.149,.041,.787,.171],[.24,.492,.522,.071],[.178,.811,.63,.037]],{width:1072,height:1904});
+  assert.ok(Z.pay(adi.silinen)<Z.HEDD);
+  // Üst-üstə düşən ölçülər iki dəfə sayılmır.
+  assert.ok(Math.abs(Z.pay([[0,0,.5,.5],[0,0,.5,.5]])-.25)<.01);
+});
+
+test("Mənbənin qrafik montajı ilk baxışda tanınır, adi başlıqlı çəkiliş isə qalır",()=>{
+  const j={red:"",goruntu:"video",ortuk:[],yazilar:[],obyektler:[],zolaqlar:[{box_2d:[640,0,750,1000]}]};
+  assert.equal(Y.tehlukesizlikOxu({...j,qrafika:true}).qrafika,true);
+  assert.equal(Y.tehlukesizlikOxu({...j,qrafika:false}).qrafika,undefined);
+  assert.equal(Y.tehlukesizlikOxu(j).qrafika,undefined);
+  assert.match(Y.PROMPT,/"qrafika" yalnız mənbənin özü/);
+});
+
 test("Son yoxlama bizim öz bloku mənbə yazısı saysa, video itmir, başqa yerdəki iz isə keçmir",async()=>{
   const bizim=[{tip:"kanal_adi",box_2d:[725,55,747,404]},{tip:"basliq",box_2d:[719,16,846,554]}];
   const yox=async(qaliq,blokOrtulu,blok=true)=>{

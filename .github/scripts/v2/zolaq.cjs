@@ -64,6 +64,16 @@ function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
   });
   return {ic:yeni,silinen:qalan};
 }
+// Silinəcək sahələrin birlikdə çəkilişdə tutduğu pay. Bütöv qrafika
+// kartlarından ibarət videoda (tg-redaktoraaz/17819) yazını silmək kadrı
+// dağıdır, ona görə HEDD-dən çoxu silinməli olan video dərc edilmir.
+const HEDD=.3;
+function pay(list) {
+  let n=0;
+  for (let i=0;i<100;i++) for (let j=0;j<100;j++)
+    if (list.some(([x,y,w,h])=>(i+.5)/100>=x && (i+.5)/100<=x+w && (j+.5)/100>=y && (j+.5)/100<=y+h)) n++;
+  return n/1e4;
+}
 // Pəncərədəki sahələri mənbənin tam kadrına qaytar.
 const menbede=(list,ic,width,height)=>ic ? list.map(([x,y,w,h])=>
   [(ic.x+x*ic.w)/width,(ic.y+y*ic.h)/height,w*ic.w/width,h*ic.h/height]) : list;
@@ -78,4 +88,4 @@ function blokOrtulu(silinen,m) {
   if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
   return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-module.exports={birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,OZ};
+module.exports={birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};

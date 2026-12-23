@@ -402,6 +402,10 @@ function render(o, run = spawnSync) {
     obyektler:icQutular(qutular(o.obyektler),ic)} : {width,height};
   const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, ...goruntu, teze:birbasa });
   if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
+  // Hədd ilk ölçməyə aiddir. Son yoxlamanın əlavə etdiyi sahələr sayılmır.
+  const cox = !o.sahib && !o.payBaxildi && Z.pay(zolaq.silinen)>Z.HEDD;
+  o.payBaxildi = true;
+  if (cox) return { ok:false, sebeb:"mənbənin qrafikası çəkilişin çoxunu tutur, təmiz silinmir" };
   o.sil = Z.menbede(zolaq.silinen,ic,width,height);
   o.guc = o.zolaqGuc || 0;
   if (o.sil.length) {
