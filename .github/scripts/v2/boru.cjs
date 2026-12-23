@@ -74,11 +74,11 @@ function sahibMontaji(o, sec, cues, render, dir) {
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
     const saved = JSON.parse(fs.readFileSync(qeyd,"utf8"));
-    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme,subAlt:saved.subAlt};
+    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme,subAlt:saved.subAlt,plakalar:saved.plakalar};
   } catch { /* ilk montaj və ya yarımçıq fayl */ }
   const r = render(o);
   if (r.ok) {
-    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme,subAlt:r.subAlt}),{mode:0o600}); }
+    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme,subAlt:r.subAlt,plakalar:r.plakalar}),{mode:0o600}); }
     catch { /* keş qeydi olmasa da son yoxlama məcburidir */ }
   }
   return r;
@@ -663,7 +663,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
       yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec())>60000)),
-      redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
+      blokOrtulu:Z.blokOrtulu(rend.plakalar,rend.cevirme),redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
       menbe:emr && !subs && !wav && !trim && !montajOpts.ortuk.length && !montajOpts.zolaqlar.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
     if (!sebeb) { Son.qeyd(sec,out); break; }
@@ -671,7 +671,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     // Təsdiqə və paylaşım növbəsinə yalnız son təmiz fayl gedir.
     // Xidmət cavabsız olanda keş qalır, aşkar iz olduqda isə yenilənir.
     if (kes) fs.rmSync(path.join(dir,"montaj-izi.json"),{force:true});
-    if (cehd >= 2 || !Son.duzelt(montajOpts,rend.cevirme,qaliq,cehd)) return {ok:false,sebeb};
+    if (cehd >= 2 || !Son.duzelt(montajOpts,rend.cevirme,qaliq,cehd)) {
+      // Göstərilən yalnız bizim blok idi və arxası örtülə bilmədi: yad iz yoxdur.
+      if (qaliq.length && qaliq.every(e=>e?.oz===true)) { Son.qeyd(sec,out); break; }
+      return {ok:false,sebeb};
+    }
     delete montajOpts.ortukSon;
     setir(log,"render",sec.id+" — mənbə nişanı orijinalda təkrar təmizlənir ("+(cehd+1)+")",env);
     opts.merhele?.("ffmpeg");
