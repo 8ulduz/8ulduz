@@ -1,6 +1,6 @@
 "use strict";
 // Sahib, 2026-12-23: mənbənin başlıq lövhəsi bütün videolarda ya kəsilir, ya
-// örtülür. Danışıq altyazısı və səhnənin real yazısı qalır.
+// görüntüdən silinir. Üstünə rəngli lövhə qoyulmur. Danışıq altyazısı və səhnənin real yazısı qalır.
 const test=require("node:test"), assert=require("node:assert/strict");
 const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
 const {spawnSync}=require("node:child_process");
@@ -16,19 +16,19 @@ test("Kənardakı enli lövhə kəsilir, 9:16 və kadr içindəki lövhə yerind
   const alt=[0,.86,1,.14];
   const r=Z.qur([alt],{width:1080,height:1200});
   assert.ok(r.ic.zolaq && r.ic.y===0 && r.ic.h<=1200*.86 && r.ic.h>1200*.83 && r.ic.h%2===0);
-  assert.deepEqual(r.ortulen,[]);
+  assert.deepEqual(r.silinen,[]);
   const ust=Z.qur([[0,0,1,.12]],{width:1280,height:720});
   assert.ok(ust.ic.y>=.12*720 && ust.ic.y+ust.ic.h===720);
   for (const [b,w,h] of [[[0,.66,1,.17],1080,1920],[[0,.86,1,.14],1080,1920],[[.1,.4,.8,.15],1080,1200]]) {
     const o=Z.qur([b],{width:w,height:h});
     assert.equal(o.ic,null);
-    assert.equal(o.ortulen.length,1);
+    assert.equal(o.silinen.length,1);
   }
-  assert.deepEqual(Z.qur([],{width:1080,height:1200}),{ic:null,ortulen:[]});
+  assert.deepEqual(Z.qur([],{width:1080,height:1200}),{ic:null,silinen:[]});
   // Lövhənin altındakı danışıq altyazısı kəsimlə itmir.
   const d=Z.qur([[0,.8,1,.1]],{width:1080,height:1200,danisiq:[[.1,.92,.8,.05]]});
   assert.equal(d.ic,null);
-  assert.equal(d.ortulen.length,1);
+  assert.equal(d.silinen.length,1);
 });
 
 test("Şablondan ayrılmış çəkilişin içində kəsim mənbənin ölçüsünə qaytarılır",()=>{
@@ -39,9 +39,10 @@ test("Şablondan ayrılmış çəkilişin içində kəsim mənbənin ölçüsün
   assert.equal(r.ic.H0,1920);
 });
 
-test("Bizim bloka düşən lövhə bütün bloku əhatə edir, uzaqdakı öz yerində qalır",()=>{
-  assert.deepEqual(Z.lovheler([[40,1300,900,1450]],[0,0,1080,1920]),[[0,1300,1080,340]]);
-  assert.deepEqual(Z.lovheler([[100,200,500,300]],[0,0,1080,1920]),[[100,200,400,100]]);
+test("Silinən sahə pəncərədən mənbənin tam kadrına düzgün qaytarılır, rəngli lövhə qalmayıb",()=>{
+  assert.deepEqual(Z.menbede([[0,.5,1,.1]],{x:0,y:400,w:1080,h:1000},1080,2000).map(yuvarla),[[0,.45,1,.05]]);
+  for (const f of ["media.cjs","zolaq.cjs"])
+    assert.doesNotMatch(fs.readFileSync(path.join(__dirname,"../.github/scripts/v2",f),"utf8"),/plaka|suzgec|0b1426@0\.88/);
 });
 
 test("Cavabdakı lövhə qorunan yazıya çevrilmir, səhv koordinat gizlədilmir",()=>{
@@ -50,7 +51,7 @@ test("Cavabdakı lövhə qorunan yazıya çevrilmir, səhv koordinat gizlədilmi
     yazilar:[{tip:"sehne",box_2d:[880,150,960,700]},{tip:"danisiq",box_2d:[700,100,760,900]},{tip:"sehne",box_2d:[300,300,340,500]}]});
   assert.equal(r.ortukXeta,"");
   assert.deepEqual(r.zolaqlar,[[0,.86,1,.14]]);
-  assert.deepEqual([r.ortuk.length,r.sehne.length,r.danisiq.length],[0,1,1]);
+  assert.deepEqual([r.ortuk.length,r.sehne.length,r.danisiq.length],[1,1,1]);
   assert.match(Y.tehlukesizlikOxu({zolaqlar:[{box_2d:[9,9,9,9]}]}).ortukXeta,/yararsız/);
   assert.match(Y.tehlukesizlikOxu({zolaqlar:[{box_2d:[0,0,900,1000]}]}).ortukXeta,/çoxunu/);
 });
@@ -65,11 +66,12 @@ test("Son kadrda qalan mənbə başlığı mənbəyə qaytarılıb növbəti mon
   assert.equal(Son.duzelt({ortuk:[],yazilar:[],danisiq:[[0,.86,1,.14]],zolaqlar:[]},m,q,0),false);
 });
 
+const cvVar=spawnSync("python3",["-c","import cv2, numpy"]).status===0;
 const ffmpegVar=spawnSync("ffmpeg",["-version"]).status===0;
 // Sahibin göndərdiyi nümunə: mavi lövhə 0,3-cü saniyədən aşağıdan açılır, ağ yazı.
-for (const [ad,w,h,ust,alt,nov] of [["kənar lövhə",540,600,.855,1,"kesildi"],["telefon kadrı",540,960,.64,.79,"ortuldu"],
-  ["kadrın ortası",540,600,.40,.52,"ortuldu"]])
-  test("FFmpeg montajında mənbə başlığından iz qalmır: "+ad,{skip:!ffmpegVar},t=>{
+for (const [ad,w,h,ust,alt,nov] of [["kənar lövhə",540,600,.855,1,"kesildi"],["telefon kadrı",540,960,.64,.79,"silindi"],
+  ["kadrın ortası",540,600,.40,.52,"silindi"]])
+  test("FFmpeg montajında mənbə başlığından iz qalmır: "+ad,{skip:!ffmpegVar || !cvVar},t=>{
     const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-zolaq-"));
     t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
     const file=path.join(dir,"in.mp4"), out=path.join(dir,"out.mp4");
@@ -82,7 +84,7 @@ for (const [ad,w,h,ust,alt,nov] of [["kənar lövhə",540,600,.855,1,"kesildi"],
     assert.equal(g.status,0,String(g.stderr));
     const r=MD.render({file,out,title:"Sumqayıtlı gənclərin “reportajı” işə yaradı",teze:true,ortuk:[],yazilar:[],zolaqlar:[[0,ust,1,alt-ust]]});
     assert.equal(r.ok,true,r.sebeb);
-    assert.equal(r.ic?.zolaq ? "kesildi" : r.plakalar.length ? "ortuldu" : "",nov);
+    assert.equal(r.ic?.zolaq ? "kesildi" : r.silinen.length ? "silindi" : "",nov);
     const p=MD.probe(out);
     assert.deepEqual([p.width,p.height,p.audio],[1080,1920,true]);
     for (const san of ["0.1","0.8","1.7"]) {
@@ -104,7 +106,7 @@ test("Müəllifin fonsuz yazıları da mənbə yazısı sayılır, yalnız danı
   assert.match(Y.PROMPT,/Fonu olmayan, birbaşa görüntünün üstünə yazılmış sətir də/);
   assert.doesNotMatch(Y.PROMPT,/digər yazılar "sehne"/);
   const r=Z.qur([[.15,.05,.8,.15],[.25,.5,.5,.06],[.18,.81,.65,.04]],{width:1080,height:1920});
-  assert.deepEqual([r.ic,r.ortulen.length],[null,3]);
+  assert.deepEqual([r.ic,r.silinen.length],[null,3]);
 });
 
 test("Son yoxlama bizim öz bloku mənbə yazısı saysa, video itmir, başqa yerdəki iz isə keçmir",async()=>{
@@ -122,8 +124,8 @@ test("Son yoxlama bizim öz bloku mənbə yazısı saysa, video itmir, başqa ye
   // Telefon çəkilişində həmin iz bloku örtdürür və növbəti yoxlama keçir.
   const o={ortuk:[],yazilar:[],danisiq:[],zolaqlar:[]}, m={sx:1080,sy:1920,dx:0,dy:0};
   assert.equal(Son.duzelt(o,m,ac.iz,0),true);
-  const plakalar=Z.lovheler(o.zolaqlar.map(([x,y,w,h])=>[1080*x,1920*y,1080*(x+w),1920*(y+h)]),[0,0,1080,1920]);
-  assert.equal(Z.blokOrtulu(plakalar,m),true);
+  const silinen=o.zolaqlar.map(([x,y,w,h])=>[1080*x,1920*y,1080*(x+w),1920*(y+h)]);
+  assert.equal(Z.blokOrtulu(silinen,m),true);
   assert.equal(Z.blokOrtulu([],m),false);
   assert.equal(Z.blokOrtulu([],{sx:1080,sy:1200,dx:0,dy:160}),true);
   const yad={tip:"basliq",box_2d:[100,100,200,900]};

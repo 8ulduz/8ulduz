@@ -1,6 +1,6 @@
 "use strict";
 // Mənbənin sonradan vurduğu başlıq lövhəsi, xəbər zolağı və qaçan yazı. Sahibin
-// qaydası bütün videolara aiddir: bu yazı ya kəsilir, ya da tam örtülür.
+// qaydası bütün videolara aiddir: bu yazı ya kəsilir, ya da görüntüdən silinir.
 // Sahələr [sol, üst, en, hündürlük] şəklində 0–1 aralığındadır.
 const W=1080, H=1920;
 const sahe=b=>b[2]*b[3];
@@ -34,7 +34,7 @@ function genis(b,danisiq) {
 }
 // Çəkilişin yuxarı və ya aşağı kənarındakı enli lövhə kəsilir. Kəsim 9:16
 // çəkilişə tətbiq olunmur: o, ekranı tam doldurur. Kəsim danışıq altyazısını
-// aparırsa və ya çəkilişin 45%-dən çoxunu götürürsə, lövhə yerində örtülür.
+// aparırsa və ya çəkilişin 45%-dən çoxunu götürürsə, yazı yerində silinir.
 function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
   const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
   const pencerede=list=>list.flatMap(([x,y,w,h])=>{
@@ -43,7 +43,7 @@ function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
     return r-l>.002 && b-t>.002 ? [[l,t,r-l,b-t]] : [];
   });
   const nitq=pencerede(danisiq), list=pencerede(zolaqlar).map(b=>genis(b,nitq));
-  if (!list.length) return {ic:ic || null,ortulen:[]};
+  if (!list.length) return {ic:ic || null,silinen:[]};
   let ust=0, alt=1;
   if (c.w/c.h>.6) for (const [,y,w,h] of list) {
     if (w<.55) continue;
@@ -54,7 +54,7 @@ function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
   if (alt<1 && itir(alt,1)) alt=1;
   if (ust>0 && itir(0,ust)) ust=0;
   if (alt-ust<QALAN) { ust=0; alt=1; }
-  if (ust===0 && alt===1) return {ic:ic || null,ortulen:list};
+  if (ust===0 && alt===1) return {ic:ic || null,silinen:list};
   const y=c.y+2*Math.ceil(ust*c.h/2), son=c.y+2*Math.floor(alt*c.h/2);
   const yeni={...c,y,h:son-y,W0:width,H0:height,pay:Math.round(100*(son-y)/height),zolaq:true};
   // Kəsimdən sonra çəkilişdə qalan lövhələr yeni pəncərənin nisbəti ilə.
@@ -62,37 +62,20 @@ function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
     const a=Math.max(0,(c.y+t*c.h-y)/yeni.h), b=Math.min(1,(c.y+(t+h)*c.h-y)/yeni.h);
     return b-a>.004 ? [[x,a,w,b-a]] : [];
   });
-  return {ic:yeni,ortulen:qalan};
+  return {ic:yeni,silinen:qalan};
 }
-// Ekrandakı [x0,y0,x1,y1] sahələri üçün lövhə. Bizim blokun yerinə düşən
-// lövhə bloku da əhatə edir ki, iki dizayn yarımçıq üst-üstə qalmasın.
-const BLOK=[1376,1640];
-function lovheler(list,cekilis,nitq=[]) {
-  return list.map(([x0,y0,x1,y1])=>{
-    if (x1-x0>=.55*(cekilis[2]-cekilis[0])) { x0=cekilis[0]; x1=cekilis[2]; }
-    if (y0<BLOK[1] && y1>BLOK[0]-40) {
-      const t=Math.min(y0,BLOK[0]), b=Math.max(y1,BLOK[1]);
-      if (!nitq.some(q=>q && q[1]<b && q[3]>t && (q[1]<y0 || q[3]>y1))) { x0=0; x1=W; y0=t; y1=b; }
-    }
-    const x=2*Math.floor(Math.max(0,x0)/2), y=2*Math.floor(Math.max(0,y0)/2);
-    return [x,y,2*Math.ceil(Math.min(W,x1)/2)-x,2*Math.ceil(Math.min(H,y1)/2)-y];
-  }).filter(([, ,w,h])=>w>=8 && h>=8);
-}
+// Pəncərədəki sahələri mənbənin tam kadrına qaytar.
+const menbede=(list,ic,width,height)=>ic ? list.map(([x,y,w,h])=>
+  [(ic.x+x*ic.w)/width,(ic.y+y*ic.h)/height,w*ic.w/width,h*ic.h/height]) : list;
 // Hazır 9:16 kadrda 8ulduz.az blokunun yeri. Son yoxlama bəzən bizim öz
 // loqomuzu və başlığımızı mənbə yazısı kimi göstərir.
 const OZ=[0,.705,.88,.16];
 const ozYeri=b=>ortaq(b,OZ)/sahe(b)>=.85;
-// Blokun arxasında mənbə yazısı görünə bilməz: ora örtülüb və ya çəkiliş
-// blokdan yuxarıda bitir. Məlum deyilsə false.
-function blokOrtulu(plakalar,m) {
-  if ((plakalar || []).some(([x,y,w,h])=>x<=0 && w>=W && y<=BLOK[0] && y+h>=BLOK[1])) return true;
-  return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=BLOK[0]+16;
+// Blokun arxasında mənbə yazısı görünə bilməz: ora artıq təmizlənib və ya
+// çəkiliş blokdan yuxarıda bitir. Sahələr ekranda [x0,y0,x1,y1] şəklindədir.
+function blokOrtulu(silinen,m) {
+  const oz=[OZ[0]*W,OZ[1]*H,OZ[2]*W,OZ[3]*H];
+  if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
+  return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-// Əvvəl hərflər bulanıqlaşır, sonra 8ulduz-un tünd rəngi üstünə düşür.
-function suzgec(plakalar) {
-  return (plakalar || []).map(([x,y,w,h],i)=>{
-    const r=Math.max(1,Math.min(24,Math.floor(Math.min(w,h)/5)));
-    return `split[za${i}][zb${i}];[zb${i}]crop=${w}:${h}:${x}:${y},boxblur=${r}:3,drawbox=color=0x0b1426@0.88:t=fill[zc${i}];[za${i}][zc${i}]overlay=${x}:${y}`;
-  });
-}
-module.exports={birlesdir,ortaq,ortulur,qur,lovheler,suzgec,ozYeri,blokOrtulu,OZ};
+module.exports={birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,OZ};

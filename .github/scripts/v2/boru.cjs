@@ -69,16 +69,16 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-basliq-2",o.wav ? "sesli-2" : "orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.danisiq,o.obyektler,cues
+    "butov-basliq-2",o.wav ? "sesli-2" : "orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
     const saved = JSON.parse(fs.readFileSync(qeyd,"utf8"));
-    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme,subAlt:saved.subAlt,plakalar:saved.plakalar};
+    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme,subAlt:saved.subAlt,silinen:saved.silinen};
   } catch { /* ilk montaj və ya yarımçıq fayl */ }
   const r = render(o);
   if (r.ok) {
-    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme,subAlt:r.subAlt,plakalar:r.plakalar}),{mode:0o600}); }
+    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme,subAlt:r.subAlt,silinen:r.silinen}),{mode:0o600}); }
     catch { /* keş qeydi olmasa da son yoxlama məcburidir */ }
   }
   return r;
@@ -656,14 +656,14 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   for (let cehd=0; ; cehd++) {
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
-    if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "örtüldü")+", sahə "+montajOpts.zolaqlar.length,env);
+    if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "silindi")+", sahə "+montajOpts.zolaqlar.length,env);
     if (rend.ic) setir(log,"render",sec.id+" — şablondan ayrılan çəkiliş "+rend.ic.w+"×"+rend.ic.h+", y="+rend.ic.y,env);
     if (!canli) break;
     opts.merhele?.("son-kadr");
     let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
       yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec())>60000)),
-      blokOrtulu:Z.blokOrtulu(rend.plakalar,rend.cevirme),redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
+      blokOrtulu:Z.blokOrtulu(rend.silinen,rend.cevirme),redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
       menbe:emr && !subs && !wav && !trim && !montajOpts.ortuk.length && !montajOpts.zolaqlar.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
     if (!sebeb) { Son.qeyd(sec,out); break; }
