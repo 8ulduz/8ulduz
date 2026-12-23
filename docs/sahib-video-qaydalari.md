@@ -111,6 +111,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 
 ### 6. Tərcümə tam və mənalı — qismən
 - **Sahib, 2026-12-01:** «Axıra qədər bütün tərcümə verilməlidir ki, mənası olsun videonun» (`video-yazi.cjs`, VX, `video-kanal.cjs`).
+- **Sahib, 2026-12-23:** «Səsli tərcümə lazım deyil. Düzgün yazı kifayət edir». Tərcümə yalnız yazı ilə verilir, videonun səsi orijinaldır (`v2/boru.cjs`, test: `tests/video-v2.test.cjs`).
 - **Koordinator, 2026-12-02:** mənaya ikinci yoxlama tətbiq olunur. Rachel işi: səhv sətir bir dəfə yenidən tərcümə olunur, yenə səhvdirsə video yoxdur.
 - **Kod:**
   - Tamlıq: `tercumeYoxla` (əhatə ≥90%).

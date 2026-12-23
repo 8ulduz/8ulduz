@@ -69,7 +69,7 @@ let novbeBaglandi = false;
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-basliq-2",o.wav ? "sesli-2" : "orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
+    "butov-basliq-2","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -634,26 +634,17 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tt = Q.tekrar(sec, state, now,{env:icra});
   if (tt) return { ok: false, sebeb: tt };
   if (!sec.sahib && T.gozleyen(state,saat(),sec)) return {ok:false,sebeb:"eyni video təsdiq növbəsindədir"};
-  let wav="";
+  // Xarici danışığın tərcüməsi yalnız yazı ilə verilir, səs orijinaldır.
   delete sec.sesSebeb;
-  if (xarici && cues.length && info.audio && env.VIDEO_SESLI_TERCUME!=="0" && (canli || opts.sesliTercume)) {
-    const timeout=canli && !sec.sahib && Q.azSayilir(sec)
-      ? Math.min(30000,Q.montajQal(gec())-45000) : 30000;
-    const ses=(opts.sesliTercume || MD.sesliTercume)({file:is,dir,cues,duration:sonS,timeout});
-    wav=ses.wav || "";
-    if (!wav) sec.sesSebeb=ses.sebeb;
-    setir(log,"ses",wav ? "səsli tərcümə, "+ses.say+" replika" : "tam altyazı, səs alınmadı ("+ses.sebeb+")",env);
-  }
-  if (cues.length && xarici) sec.tercumeNovu=wav ? "ses" : "yazi";
+  if (cues.length && xarici) sec.tercumeNovu="yazi";
   else delete sec.tercumeNovu;
-  const yazili=cues.length && !wav;
-  const subs = yazili ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
-  if (yazili && !subs) return {ok:false,sebeb:"altyazı faylı boşdur"};
+  const subs = cues.length ? MD.assYaz(cues, path.join(dir, "sub.ass")) : "";
+  if (cues.length && !subs) return {ok:false,sebeb:"altyazı faylı boşdur"};
   const out = path.join(dir, "video.mp4");
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, wav, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:hokm.zolaqlar || [], danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:hokm.zolaqlar || [], danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
   for (let cehd=0; ; cehd++) {
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
@@ -667,7 +658,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec())>60000)),
       blokOrtulu:Z.blokOrtulu(rend.silinen,rend.cevirme),redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
-      menbe:emr && !subs && !wav && !trim && !montajOpts.ortuk.length && !montajOpts.zolaqlar.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
+      menbe:emr && !subs && !trim && !montajOpts.ortuk.length && !montajOpts.zolaqlar.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
     if (!sebeb) { Son.qeyd(sec,out); break; }
     if (!qaliq) return {ok:false,sebeb,qati:sebeb === "Kadr rəddi"};
     // Təsdiqə və paylaşım növbəsinə yalnız son təmiz fayl gedir.
@@ -684,9 +675,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   const montaj = saat() - tMo;
   const son = (opts.probe || MD.probe)(out);
-  if ((wav && !son?.audio) || (info.audio && son && son.audio === false)) return { ok: false, sebeb: "montaj səsi itirdi" };
+  if (info.audio && son && son.audio === false) return { ok: false, sebeb: "montaj səsi itirdi" };
   sec.duration = son?.duration || trim || info.duration;
-  setir(log, "render", `${sec.id} — ${Math.round(sec.duration)} s${trim ? `, kəsildi ${trim} s` : ""}${sec.duration > Q.REELS_MAX_S ? ", səhifə videosu" : ""}${subs ? ", altyazı" : wav ? ", səsli tərcümə" : ""}`, env);
+  setir(log, "render", `${sec.id} — ${Math.round(sec.duration)} s${trim ? `, kəsildi ${trim} s` : ""}${sec.duration > Q.REELS_MAX_S ? ", səhifə videosu" : ""}${subs ? ", altyazı" : ""}`, env);
   const hazir = { sec, out, ilk, tEnd, endirme, tercume, montaj };
   if (opts.hazirla) return { ok:true, hazir:{...hazir, iz:require("./qaralama.cjs").iz(out)} };
   return catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat,rss});

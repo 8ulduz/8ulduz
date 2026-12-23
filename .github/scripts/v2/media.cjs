@@ -1,5 +1,5 @@
 "use strict";
-// Endirmə, kadr, hash, montaj. Səsli tərcümə yalnız yoxlanmış xarici danışıq üçündür.
+// Endirmə, kadr, hash, montaj. Videonun səsi həmişə orijinaldır, tərcümə yazı ilə verilir.
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const { spawnSync } = require("child_process");
 const { urlOlur } = require("./menbe.cjs");
@@ -432,22 +432,6 @@ function render(o, run = spawnSync) {
     return eyni() ? netice : xeta;
   } finally { b.temizle(); }
 }
-// Səs xidmətinə yalnız yoxlanmış Azərbaycan dilində tərcümə gedir.
-// Giriş videosu, sözlərin vaxtı və qarışdırma işçinin özündə qalır.
-function sesliTercume({file,dir,cues,duration,timeout=30000},run=spawnSync) {
-  if (!cues?.length || timeout<3000) return {sebeb:"vaxt"};
-  const wav=path.join(dir,"tercume.wav");
-  try {
-    fs.rmSync(wav,{force:true});
-    const r=run("python3",[path.join(__dirname,"sesli_tercume.py"),file,wav],{
-      input:JSON.stringify({cues,duration}),encoding:"utf8",timeout,killSignal:"SIGKILL"
-    });
-    const s=String(r.stdout || "").trim();
-    if (r.status===0 && /^[1-9]\d*$/.test(s) && fs.statSync(wav).size>44)
-      return {wav,say:Number(s)};
-    return {sebeb:r.error?.code==="ETIMEDOUT" ? "vaxt" : /^(vaxt|səs|söz|son)$/.test(s) ? s : "sintez"};
-  } catch { return {sebeb:"sintez"}; }
-}
 function yig(o,alt,run) {
   const {width,height} = o;
   const ic=o.ic, w=ic?.w || width, h=ic?.h || height;
@@ -473,11 +457,6 @@ function yig(o,alt,run) {
     "[t][lg]overlay=" + alt.textX + ":" + alt.logoY + ":format=yuv420:eof_action=repeat:repeatlast=1[branded]";
   args.splice(vi >= 0 ? vi : fi, 2, "-filter_complex", graph);
   args[mi+1] = "[branded]";
-  // Loqo giriş 1, bərpa borusu varsa giriş 2 olaraq qalır.
-  if (o.wav) {
-    args[args.indexOf("0:a:0?")]=axin ? "3:a:0" : "2:a:0";
-    args.splice(args.indexOf(alt.logo)+1,0,"-i",o.wav);
-  }
   let r;
   if (axin) {
     // -t çıxış seçimidir, son -i parametrindən sonra qalmalıdır.
@@ -507,4 +486,4 @@ function hereketYoxdur(yollar) {
   const h = yollar.map(p => { try { return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex"); } catch { return ""; } }).filter(Boolean);
   return new Set(h).size < 2;
 }
-module.exports = { sesliTercume, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, MAX_BAYT };
+module.exports = { probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, MAX_BAYT };
