@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:57:21 gün AZ 12 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135677774748594550 104dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -53,3 +52,4 @@ v2 skip: 2135661711998746866 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54675 — təhlükəsizlik rəddi yapışıqdır (qan: Məşhur aktyorun küçədə qəribə və aqressiv davranışlar sərgiləməsi.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 15:57:21 gün AZ 12 digər 2 təsdiq 20 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 2 təsdiq 20 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135677774748594550 105dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
