@@ -1,14 +1,3 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 kvota: kvota günü 2026-12-23, gemini-3.1-flash-lite 334, gemini-3.5-flash-lite (açar 3) 257, gemini-3.5-flash-lite (açar 2) 203, gemini-3.5-flash-lite 201, gemini-3.1-flash-lite (açar 3) 24, gemini-3.1-flash-lite (açar 2) 18, gemini-3.6-flash 1, bitən gemini-3.7-flash, gemini-3.8-flash, gemini-3.5-flash-lite, gemini-3.7-flash (açar 2), gemini-3.8-flash (açar 2), gemini-3.8-flash (açar 3), gemini-3.6-flash, gemini-3.5-flash, gemini-3.7-flash (açar 3), gemini-3.6-flash (açar 2), gemini-3.5-flas
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
@@ -20,6 +9,7 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 52 s
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -35,8 +25,15 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135825208296546626 — mövzu seçimi bağlıdır
-v2 skip: 2135824583118959050 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135820235282288989 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/174961 — təhlükəsizlik rəddi yapışıqdır (usaq: Süni intellekt modellərinin təhlükəli əmrlərə reaksiyası sınaqdan keçirilib.)
 v2 skip: 2135815733427007816 — mövzu seçimi bağlıdır
@@ -53,3 +50,6 @@ v2 skip: 2135804727015137789 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1203 ms — gələn 120, blok 20, köhnə 1, təkrar 31, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30002 ms, cavab 72/72, müddət 10073 ms, yeni video yoxdur
+v2 tesdiq: tg-mediaaznews/218970 — Yaponiyada kapibaralar üçün sitrus meyvəli isti vannalar təşkil edirlər. — mesaj 3930
