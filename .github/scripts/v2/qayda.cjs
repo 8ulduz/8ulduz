@@ -538,16 +538,23 @@ function pilleOf(x) {
 // yükləmə ehtiyatı saxlamırıq, hər hesab dərcdən əvvəl vaxtı yoxlayır.
 const montajQal = yasMs => TEZE_MAX_SAN * 1000 - yasMs;
 function tezePenceresinde(yasMs) { const s = Number(yasMs) / 1000; return s >= 0 && s <= TEZE_MAX_SAN; }
-function ilkVaxt(x, now, goren, articles = []) {
-  let pub = Date.parse(x?.publishedAt || "");
+// «Prezident İlham Əliyev:» kimi yarımçıq elan hadisəni bildirmir. Tərəflərdən
+// yalnız biri belədirsə, o biri xəbərin ilk dərcinin sübutu sayılmır.
+const VEZIFE = /^(?:azərbaycan(?:ın)?|respublikası(?:nın)?|prezident(?:i|in)?|ilham|əliyev(?:in)?)$/u;
+const yalnizAd = s => { const w = sozler(s); return w.length >= 3 && w.every(t => VEZIFE.test(t)); };
+const ilkVaxt = (x, now, goren, articles) => ilkDerc(x,now,goren,articles).vaxt;
+// Vaxtı dəyişən məqalə də qaytarılır ki, jurnalda səbəb görünsün.
+function ilkDerc(x, now, goren, articles = []) {
+  let pub = Date.parse(x?.publishedAt || ""), menbe = null;
   if (!Number.isFinite(pub)) pub = Number(goren);
-  if (!Number.isFinite(pub)) return now;
+  if (!Number.isFinite(pub)) return {vaxt:now,menbe};
+  const ad = x?.title || x?.text, adAd = yalnizAd(ad);
   for (const a of articles) {
     const at = Date.parse(a?.publishedAt || "");
     if (!Number.isFinite(at) || at >= pub) continue;
-    if (eyniBasliq(x?.title || x?.text, a.title) && !yeniInkisaf(x?.title || x?.text, a.title)) pub = at;
+    if (eyniBasliq(ad, a.title) && !yeniInkisaf(ad, a.title) && adAd === yalnizAd(a.title)) { pub = at; menbe = a; }
   }
-  return pub;
+  return {vaxt:pub,menbe};
 }
 function pencereKenar(x, now, goren, articles) {
   if (!xeberdir(x)) return "";
@@ -580,6 +587,6 @@ module.exports = {
   kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
 };

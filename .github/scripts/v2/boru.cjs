@@ -16,6 +16,7 @@ const Son = require("./son-kadr.cjs");
 const Sahib = require("./sahib.cjs");
 const Hava = require("./hava.cjs");
 const { setir } = require("./log.cjs");
+const kohneYazildi = new Set();
 
 function yerliKanal(x) { return (x?.nov === "fb" && M.urlOlur(x.url,x)) || M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab") || (x?.nov === "rss" && M.saytTesdiqli(x)); }
 function siyasetVarsayilan() {
@@ -141,7 +142,15 @@ async function boru(opts = {}) {
     if (canli && (state.baxildi?.[x.id] > now || T.gozleyen(state,now,x))) continue;
     const ilk = H.gor(state, x.id, now);
     if (Hava.proqnoz(x)) continue;
-    x._derc = Q.ilkVaxt(x, now, ilk, rss);
+    const derc = Q.ilkDerc(x, now, ilk, rss);
+    x._derc = derc.vaxt;
+    // Təzə post başqa başlığa görə köhnə sayılırsa, səbəbi bir dəfə yaz.
+    if (derc.menbe && !x.sahib && Q.azHadise(x) === true && !kohneYazildi.has(x.id) &&
+        Q.tezePenceresinde(now - Date.parse(x.publishedAt)) && !Q.tezePenceresinde(now - x._derc)) {
+      if (kohneYazildi.size > 500) kohneYazildi.clear();
+      kohneYazildi.add(x.id);
+      setir(log, "yas", `${x.id} — ${Math.round((now - x._derc) / 60000)} dəq əvvəl: ${String(derc.menbe.source || "kanal")}, ${String(derc.menbe.title || "").replace(/\s+/g, " ").slice(0, 120)}`, env);
+    }
     // Eyni postun vaxtını redaktə ilə irəli çəkmək olmaz.
     if (!x.sahib && Q.azSayilir(x) && !Q.havadir(x) && x._derc <= now)
       state.goren[x.id] = x._derc = Math.min(ilk,x._derc);

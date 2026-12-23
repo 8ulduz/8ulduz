@@ -483,6 +483,7 @@ function sozAcar(s) {
 function eyniHadise(a, b) {
   const A = sozAcar(a?.title), B = sozAcar(b?.title);
   if (A.length < 3 || B.length < 3) return false;
+  if (Q.yalnizAd(a.title) !== Q.yalnizAd(b.title)) return false;
   return Q.ortaqSozler(A,B) && !Q.ferqliHadise(a.title,b.title);
 }
 // Eyni xəbərin ən erkən mənbəsi qalır. Yeni məlumat ayrıca yoxlamaya keçir.
@@ -803,6 +804,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
 }
 // Yalnız yeni sahib əmri gələn dövrədə ləng kanallara az vaxt verilir.
 let sonSahib = "";
+const faylsiz = new Set();
 async function topla({ root = path.resolve(__dirname, "../../.."), env = process.env, fetch: f = globalThis.fetch, now = Date.now(), log = () => {},
   tgSay, igSay, pencerDeq = 180, signal, budceMs = 10000, bas = Date.now(), tgTimeoutMs = 7000, tgLent, saat, menbeQaliq, havaYoxla = () => false } = {}) {
   const out = [], say = { sahib: 0, x: 0, tg: 0, ig: 0, rss: 0 };
@@ -900,6 +902,15 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
       if (tgLent?.tam && !p.video && p.dur>0 && p.text && p.at<=now) {
         const title=Q.menbeSetri(p.text).basliq.slice(0,300);
         if (title) rss.push({title,publishedAt:new Date(p.at).toISOString()});
+        // «Media is too big»: Telegramın veb səhifəsi böyük faylı vermir.
+        // İtən yerli xəbəri bir dəfə yaz ki, sayı jurnalda görünsün.
+        const id="tg-"+p.post;
+        if (title && Q.tezePenceresinde(now-p.at) && !faylsiz.has(id) &&
+            Q.azHadise({id,nov:"tg",m:"xeber",title,text:p.text})===true) {
+          if (faylsiz.size>500) faylsiz.clear();
+          faylsiz.add(id);
+          log(`v2 faylsiz: ${id} — ${p.dur} s, Telegram açıq fayl vermir: ${title.replace(/\s+/g," ").slice(0,120)}`);
+        }
       }
       if (!a) continue;
       const eyni = out.find(x=>x.id===a.id);
