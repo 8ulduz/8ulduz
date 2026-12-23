@@ -1,0 +1,28 @@
+name: Zolaq sınağı
+on:
+  push:
+    branches: [claude/zolaq-sinagi]
+permissions:
+  contents: read
+jobs:
+  sinaq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          python3 -m pip install -q --break-system-packages --only-binary=:all: "opencv-python-headless>=4.10,<5" numpy
+      - run: |
+          mkdir -p "$RUNNER_TEMP/n"
+          ZOLAQ_NUMUNE="$RUNNER_TEMP/n" node --test --test-reporter=tap tests/video-v2-zolaq.test.cjs
+      - if: always()
+        run: node --test --test-reporter=tap tests/video-v2-ortuk.test.cjs tests/video-v2-yerlesme.test.cjs tests/video-v2.test.cjs tests/video-berpa.test.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: numune
+          path: ${{ runner.temp }}/n
+          retention-days: 2
