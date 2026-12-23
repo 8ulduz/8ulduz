@@ -1,4 +1,3 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 7 digər 1 təsdiq 15 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 1/6 digər 0/4
@@ -53,3 +52,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 602 ms — gələn 99, blok 10, köhnə 0, təkrar 27, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
 v2 tesdiq: tg-apa_az/132647 — 🇵🇰🇦🇫 Pakistan Əfqanıstana hava zərbələri endirib Pakistanın hava hücumları nəticəsində azı 12 nəfər ölüb, 20 nəfər yaralanıb. — mesaj 3820
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
