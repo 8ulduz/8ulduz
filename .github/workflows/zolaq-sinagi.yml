@@ -1,0 +1,29 @@
+name: Zolaq sınağı
+on:
+  push:
+    branches: [claude/zolaq-sinagi7]
+permissions:
+  contents: write
+jobs:
+  sinaq:
+    strategy:
+      fail-fast: false
+      matrix:
+        rejim: [baxis]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          python3 -m pip install -q --break-system-packages --only-binary=:all: "opencv-python-headless>=4.10,<5" numpy onnxruntime openvino
+      - name: Modellər
+        run: bash .github/scripts/video-sil-model.sh /tmp/m && VIDEO_SIL_QOVLUQ=/tmp/m python3 .github/scripts/video_sil.py; ls -la /tmp/m; lscpu | grep 'Model name'
+      - run: |
+          if [ "$R" = baxis ]; then for i in 1 2; do (while :; do ffmpeg -v error -f lavfi -i testsrc2=s=720x1280:r=30:d=30 -threads 1 -c:v libx264 -f null - ; done) & done; fi
+          python3 .github/scripts/v2/zolaq-sinaq.py "$R"
+        env:
+          R: ${{ matrix.rejim }}
+          VIDEO_SIL_QOVLUQ: /tmp/m
