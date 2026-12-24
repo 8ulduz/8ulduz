@@ -42,7 +42,7 @@ function tap(b) {
   const son=n-1, reng=fon(b,son), s=bax(b,son,reng);
   // Loqo kiçikdir və ortadadır, kənarlar boşdur. Çoxsətirli məlumat kartı qalır.
   if (s.pay<.004 || s.pay>.2 || s.sahe>.3 || s.kenar>.02 || Math.abs(s.orta-.5)>.12) return -1;
-  for (let k=son;k>son-sakit;k--) if (ferq(b,k,k-1)>1.5) return -1;
+  for (let k=son;k>son-sakit;k--) if (ferq(b,k-1,son)>2.5) return -1;
   let ilk=son;
   while (ilk>0 && bax(b,ilk-1,reng).pay<=.45) ilk--;
   const uzun=(n-ilk)/FPS;
