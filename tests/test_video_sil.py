@@ -273,6 +273,47 @@ class Berpa(unittest.TestCase):
         q = self.m.captions("", plan, {"zolaqlar": [QUTU]}, Evez(self.m), kadr[:8] * 4)[0]
         self.assertEqual(q["metn"], 1)
 
+    def axtar(self, kadrlar, lovheler=(), **ayar):
+        plan = self.m.Plan(W, H, len(kadrlar) / 6)
+        baxis = [cv.resize(k, (plan.lw, plan.lh), interpolation=cv.INTER_AREA) for k in kadrlar]
+        return self.m.search("", plan, {"zolaqlar": [], "ortuk": [], "yazilar": [], **ayar}, Evez(self.m), list(lovheler), baxis)
+
+    def test_deyisen_altyazi_loqo_kimi_silinmir(self):
+        # 2135217969022353852: söz-söz dəyişən yazı loqo sayılmış, hərflərin yarısı qalmışdı.
+        sozler = ("BU GUN", "HAMI", "GELDI SIZ", "NE") * 3
+        kadr = [self.yaz(self.yer[0][20 + 3 * i:20 + 3 * i + H, 50:50 + W].copy(), sozler[i // 6]) for i in range(72)]
+        plan = self.axtar(kadr, ortuk=[QUTU])
+        self.assertFalse(plan.strokes.any())
+        self.assertFalse(plan.always.any())
+        for i in (3, 21, 39, 69):
+            b, g, r = [cv.resize(kadr[i], (plan.lw, plan.lh), interpolation=cv.INTER_AREA)[:, :, k].astype(int) for k in range(3)]
+            herf = (r > 200) & (b > 200) & (g < 90)
+            self.assertGreater(int(herf.sum()), 20)
+            self.assertEqual(int((herf & (plan.masks[i] == 0)).sum()), 0)
+
+    def test_fonsuz_yazinin_yeri_butov_boyanmir(self):
+        kadr = [self.yaz(self.yer[0][20 + 5 * i:20 + 5 * i + H, 50:50 + W].copy(), "NE") for i in range(60)]
+        genis = [.02, .4, .96, .16]
+        plan = self.axtar(kadr, [genis])
+        self.assertFalse(plan.always.any())
+        self.assertLess(float((plan.masks[30] > 0).mean()), .5 * genis[2] * genis[3])
+        # Öz fonu olan zolaq isə bütöv gedir.
+        for k in kadr:
+            k[256:358, 7:353] = (90, 40, 20)
+            self.yaz(k, "NE")
+        self.assertGreater(float((self.axtar(kadr, [genis]).always > 0).mean()), .9 * genis[2] * genis[3])
+
+    def test_yazinin_lovhesi_de_silinir(self):
+        # Sarı lövhənin yalnız hərfləri silinəndə boş lövhə ekranda qalırdı.
+        im = self.yer[0][:H, :W].copy()
+        im[250:330, 40:320] = (30, 200, 240)
+        l, t, r, b = self.m.panel(im, (60, 268, 290, 314))
+        self.assertTrue(l <= 40 and t <= 250 and r >= 320 and b >= 330)
+        self.assertTrue(l > 25 and t > 235 and r < 335 and b < 345)
+        # Hamar divar lövhə deyil.
+        im[:] = 120
+        self.assertEqual(self.m.panel(im, (60, 268, 290, 314)), (60, 268, 290, 314))
+
     def test_model_yoxdursa_bulaniq_ortuk_qoyulmur(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("video_berpa", QOVLUQ / "video-berpa.py")
