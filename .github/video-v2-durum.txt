@@ -1,16 +1,3 @@
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3978dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3978dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-demokrataz/22530 0dəq keçdi | tg-kulis_az/17880 3978dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 24 s
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 2 namizəd (keçdi 1, başqa 1): tg-demokrataz/22530 1dəq keçdi | tg-kulis_az/17880 3978dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yoxlama redd cəhd 1
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3978dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -25,6 +12,19 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3978dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3979dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3979dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3979dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3979dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2135995137566367888 — Parisdə "Dior" binası Milad bayramı münasibətilə möhtəşəm bəzədilib. — mesaj 3949
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3979dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -51,5 +51,5 @@ v2 skip: tg-demokrataz/22527 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): tg-kulis_az/17880 3979dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 690 ms — gələn 113, blok 9, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: 2135995137566367888 — Parisdə "Dior" binası Milad bayramı münasibətilə möhtəşəm bəzədilib. — mesaj 3949
+v2 secim: 1050 ms — gələn 113, blok 9, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
