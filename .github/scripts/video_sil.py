@@ -362,9 +362,11 @@ def tiles(plan):
 
 
 class Key:
-    """A finished frame other frames take their background from."""
-    def __init__(self,number,image,small):
-        self.number,self.image,self.small=number,image,small
+    """A finished frame other frames take their background from. The painted
+    places are marked: they are a guess and prove nothing when they come out
+    from behind the lettering."""
+    def __init__(self,number,image,small,guess):
+        self.number,self.image,self.small,self.guess=number,image,small,guess
 
 
 class Motion:
@@ -466,6 +468,9 @@ class Paint:
         self.old=deque(maxlen=6)
 
     # ---- one frame -----------------------------------------------------
+    def guessed(self,key,shift):
+        return (self.motion.moved(key.guess,shift)>0).astype(np.uint8)
+
     def spots(self,mask):
         """Places to repair: full size bounds, soft edge and hole."""
         k,ky=self.w/self.plan.lw,self.h/self.plan.lh
@@ -510,11 +515,18 @@ class Paint:
                     continue
                 part=self.fetch(key,shift,box)
                 gap=small-cv.resize(part,size,interpolation=cv.INTER_AREA)
-                light=np.clip(cv.blur(soft(np.clip(gap,-30,30),hole),(15,15)),-14,14)
-                bad=np.maximum(0,np.abs(gap-light).max(axis=2)-grain)*(hole==0)
-                clear=np.maximum(cv.blur((hole==0).astype(np.float32),(9,9)),1e-3)
-                bad=soft(cv.blur(bad,(9,9))/clear,hole)[:,:,0]
-                w=cv.resize((share/(1+(bad/7)**2)).astype(np.float32),(R-L,B-T),interpolation=cv.INTER_LINEAR)[:,:,None]
+                guess=cv.resize(self.guessed(key,shift),(self.w//4,self.h//4),interpolation=cv.INTER_NEAREST)[T//4:T//4+size[1],L//4:L//4+size[0]]
+                guess=cv.resize(guess,size,interpolation=cv.INTER_NEAREST)
+                shut=hole|guess
+                if shut.all():
+                    shut=hole
+                light=np.clip(cv.blur(soft(np.clip(gap,-30,30),shut),(15,15)),-14,14)
+                bad=np.maximum(0,np.abs(gap-light).max(axis=2)-grain)*(shut==0)
+                clear=np.maximum(cv.blur((shut==0).astype(np.float32),(9,9)),1e-3)
+                bad=soft(cv.blur(bad,(9,9))/clear,shut)[:,:,0]
+                # What was really seen is better than what was painted.
+                w=share/(1+(bad/7)**2)*(1-.7*cv.blur(guess.astype(np.float32),(5,5)))
+                w=cv.resize(w.astype(np.float32),(R-L,B-T),interpolation=cv.INTER_LINEAR)[:,:,None]
                 part=part+cv.resize(light,(R-L,B-T),interpolation=cv.INTER_LINEAR)
                 total=part*w if total is None else total+part*w
                 weight=w if weight is None else weight+w
@@ -563,11 +575,14 @@ class Paint:
     def finish(self,number,image,mask,keys,bad):
         """A new finished frame. What the older one shows well is kept, the
         rest is painted."""
+        m=self.motion
+        guess=np.zeros((m.h,m.w),np.uint8)
         if not mask.any():
-            return Key(number,image,cv.resize(image,(self.motion.w,self.motion.h),interpolation=cv.INTER_AREA))
+            return Key(number,image,cv.resize(image,(m.w,m.h),interpolation=cv.INTER_AREA),guess)
         left=mask
         out=image
         if keys:
+            guess=self.guessed(*keys[0][:2])&m.shut(mask)
             out=self.fill(image,mask,keys)
             doubt=cv.resize(bad.astype(np.float32),(self.plan.lw,self.plan.lh),interpolation=cv.INTER_LINEAR)
             left=np.where(cv.dilate((doubt>6).astype(np.uint8),np.ones((9,9),np.uint8))>0,mask,0).astype(np.uint8)
@@ -576,17 +591,18 @@ class Paint:
                 left=np.zeros_like(mask)
         if left.any():
             out=self.paint(out,left,number)
-        return Key(number,out,cv.resize(out,(self.motion.w,self.motion.h),interpolation=cv.INTER_AREA))
+            guess|=m.shut(left)
+        return Key(number,out,cv.resize(out,(m.w,m.h),interpolation=cv.INTER_AREA),guess)
 
     def fits(self,key,shift,seen):
         """Error of a finished frame around the holes and inside them."""
         small,shut,_=seen
         m=self.motion
-        bad,out=m.wrong(small,m.moved(key.small,shift),shut,shift)
-        clear=shut==0
-        ring=(cv.dilate(shut,np.ones((m.reach,m.reach),np.uint8))>0)&clear
+        both=shut|self.guessed(key,shift)
+        bad,out=m.wrong(small,m.moved(key.small,shift),both,shift)
+        ring=(cv.dilate(both,np.ones((m.reach,m.reach),np.uint8))>0)&(both==0)
         level=float(np.percentile(bad[ring],85)) if ring.any() else 0.
-        inside=soft(np.minimum(bad,60),shut)[:,:,0] if ring.any() else bad
+        inside=soft(np.minimum(bad,60),both)[:,:,0] if ring.any() else bad
         inside=np.where(out,60,inside)
         lost=float(out[shut>0].mean()) if shut.any() else 0.
         return level,lost,inside
