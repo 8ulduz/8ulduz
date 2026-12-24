@@ -1,18 +1,3 @@
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
 v2 az: 0 namizəd
@@ -31,25 +16,40 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels v
 v2 az: 1 namizəd (başqa 1): 2136062699922477184 177dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: instagram — https://www.instagram.com/reel/DhVaoLKTbFQ/
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 177dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 sahib: 2135470511639638277 natamam, nəticə çatdı
+v2 post: 2135470511639638277 — Nikulinin kinoda ilk rolu. — facebook, instagram, telegram
+v2 merhele: 2135470511639638277 — aşkar 151533 s, endirmə 0 s, tərcümə 7 s, montaj 74 s, yükləmə 202 s, cəmi 151821 s
+v2 gecikme: 2135470511639638277 — Nikulinin kinoda ilk rolu. — aşkar 151533 s, endirmə 0 s, tərcümə 7 s, montaj 74 s, yükləmə 202 s, cəmi 151821 s, təzə deyil facebook=https://www.facebook.com/reel/2057082064909522 instagram=https://www.instagram.com/reel/DhVaoLKTbFQ/ telegram=https://t.me/sekkizulduz_az/1960
+v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 1, saatın son yeri sahib üçündür
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 19, emalda 1, saatın son yeri sahib üçündür
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 79dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 177dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 79dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 177dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2136098506121035884 35dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb.) | 2136087827188531458 79dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 178dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 20, emalda 0, son saatda 3
+v2 skip: 2136087827188531458 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: 2136086992660094983 — mövzu seçimi bağlıdır
+v2 skip: 2136084488861954382 — mövzu seçimi bağlıdır
 v2 skip: 2136077516989137226 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116280 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanda dəfn mərasimində baş verən partlayış nəticəsində insan həlak olub.)
 v2 skip: 2136071896743440828 — mövzu seçimi bağlıdır
 v2 skip: 2136071398192009555 — mövzu seçimi bağlıdır
 v2 skip: 2136070312714440870 — mövzu seçimi bağlıdır
 v2 skip: 2136069629453725890 — mövzu seçimi bağlıdır
+v2 skip: 2136067250977427489 — təhlükəsizlik rəddi yapışıqdır (qan: Çayın məcrasından çıxması nəticəsində şaxtanı su basıb.)
 v2 skip: tg-demokrataz/22534 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20158 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22533 — mövzu seçimi bağlıdır
 v2 skip: 2136062699922477184 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bakutvxeber/138694 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanın şimal-qərbində cənazə namazı zamanı terror aktı törədilib.)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): 2136062699922477184 177dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 390 ms — gələn 80, blok 14, köhnə 1, təkrar 33, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 5dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/301/8/5/0,kes/571/8/6/0,kes/451/8/8/0,kes/271/8/1/1,kes/391/8/2/0,kes/481/8/5/5,kes/361/8/2/0,ok/0/8/6/3,kes/421/8/3/3,kes/211/8/4/4,kes/181/8/3/1,kes/121/8/6/6,kes/91/8/1/1,kes/61/8/4/4,kes/31/8/7/0,-,-,-, sorğu 1, saat 20/100
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 sahib: 2135470511639638277 natamam, nəticə çatdı
-v2 post: 2135470511639638277 — Nikulinin kinoda ilk rolu. — facebook, instagram, telegram
-v2 merhele: 2135470511639638277 — aşkar 151533 s, endirmə 0 s, tərcümə 7 s, montaj 74 s, yükləmə 202 s, cəmi 151821 s
-v2 gecikme: 2135470511639638277 — Nikulinin kinoda ilk rolu. — aşkar 151533 s, endirmə 0 s, tərcümə 7 s, montaj 74 s, yükləmə 202 s, cəmi 151821 s, təzə deyil facebook=https://www.facebook.com/reel/2057082064909522 instagram=https://www.instagram.com/reel/DhVaoLKTbFQ/ telegram=https://t.me/sekkizulduz_az/1960
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 3/5 AZ 0/6 digər 0/4
+v2 az: 3 namizəd (təhlükəsizlik 2, başqa 1): 2136098506121035884 35dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb.) | 2136087827188531458 79dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 178dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
