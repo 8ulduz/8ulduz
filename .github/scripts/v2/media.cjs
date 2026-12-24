@@ -70,21 +70,26 @@ async function endir(url, dest, f = globalThis.fetch, x, xeber = false) {
   fs.writeFileSync(dest, buf);
   return { ok: true, bayt: buf.length };
 }
-function anlar(dur,montaj) {
+function anlar(dur,montaj,xususi) {
   // Qısa giriş loqosu və sondakı kanal lövhəsi ortadakı kadrlarda görünməyə bilər.
   const son = Math.max(0, dur - Math.min(0.3, Math.max(0.08, 0.1 * dur)));
   // Başlıq üçün hadisənin başlanğıcını və ilk baxışda görünməyən anları yoxla.
   if (montaj === "basliq")
     return [Math.min(2,dur*.05),Math.min(4,dur*.12),dur*.3,dur*.52,dur*.76,dur*.94].map(t=>Math.min(t,son).toFixed(2));
   // İlk və son kadrlar hər iki dəfə, aralıq kadrlar fərqli anlarda yoxlanır.
-  const ara = montaj ? [.08,.27,.52,.76] : [.15,.4,.65,.85];
-  return [0,...ara.map(v=>v*dur),son].map(t => Math.min(t, son).toFixed(2));
+  const ara = (montaj ? [.08,.27,.52,.76] : [.15,.4,.65,.85]).map(v=>v*dur);
+  // Silinən yazının ən uzun olduğu anlar qonşu adi anların yerini tutur.
+  for (const t of (montaj && Array.isArray(xususi) ? xususi : []).filter(t=>t>0 && t<son).slice(0,3)) {
+    const bos=ara.map((v,i)=>[Array.isArray(v) ? Infinity : Math.abs(v-t),i]).sort((a,b)=>a[0]-b[0])[0];
+    ara[bos[1]]=[t];
+  }
+  return [0,...ara.flat().sort((a,b)=>a-b),son].map(t => Math.min(t, son).toFixed(2));
 }
-function kadrlar(file, dir, run = spawnSync, montaj = false) {
+function kadrlar(file, dir, run = spawnSync, montaj = false, xususi) {
   fs.mkdirSync(dir, { recursive: true });
   const p = probe(file, run);
   const out = [];
-  for (const [i, t] of anlar(p?.duration || 1,montaj).entries()) {
+  for (const [i, t] of anlar(p?.duration || 1,montaj,xususi).entries()) {
     const dest = path.join(dir, `k${i}.jpg`);
     // Bəzi axtarışlarda FFmpeg 0 ilə çıxır, amma heç bir kadr yazmır.
     fs.rmSync(dest, { force: true });
@@ -468,6 +473,7 @@ function yig(o,alt,run) {
     });
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
     if (!/^OK [1-9]\d*/.test(r.stdout || "")) return {ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};
+    o.anlar = (/ ANLAR ([\d. ]+)/.exec(r.stdout)?.[1] || "").split(" ").map(Number).filter(t=>t>0);
   } else r = run("ffmpeg", args, { timeout: uzun ? 210000 : 120000, killSignal: "SIGKILL" });
   if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"FFmpeg vaxtı bitdi (timeout)"};
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
@@ -479,7 +485,7 @@ function yig(o,alt,run) {
   // Son yoxlamanın koordinatları yenidən ilkin fayla aiddir.
   const xerite=ic ? {sx:m.sx*width/w,sy:m.sy*height/h,dx:m.dx-ic.x*m.sx/w,dy:m.dy-ic.y*m.sy/h,
     sahe:[m.dx,m.dy,m.dx+m.sx,m.dy+m.sy]} : m;
-  return {ok:true,args,subAlt:1920-alt.subMargin,cevirme:xerite,ic:ic || null,silinen:o.silinen || []};
+  return {ok:true,args,subAlt:1920-alt.subMargin,cevirme:xerite,ic:ic || null,silinen:o.silinen || [],...(o.anlar?.length && {anlar:o.anlar})};
 }
 function hereketYoxdur(yollar) {
   if (!Array.isArray(yollar) || yollar.length < 2) return false;

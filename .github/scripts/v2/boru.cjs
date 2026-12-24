@@ -74,11 +74,11 @@ function sahibMontaji(o, sec, cues, render, dir) {
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
     const saved = JSON.parse(fs.readFileSync(qeyd,"utf8"));
-    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme,subAlt:saved.subAlt,silinen:saved.silinen};
+    if (saved.acar === acar && saved.iz === iz(o.out)) return {ok:true,cevirme:saved.cevirme,subAlt:saved.subAlt,silinen:saved.silinen,anlar:saved.anlar};
   } catch { /* ilk montaj və ya yarımçıq fayl */ }
   const r = render(o);
   if (r.ok) {
-    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme,subAlt:r.subAlt,silinen:r.silinen}),{mode:0o600}); }
+    try { fs.writeFileSync(qeyd,JSON.stringify({acar,iz:iz(o.out),cevirme:r.cevirme,subAlt:r.subAlt,silinen:r.silinen,anlar:r.anlar}),{mode:0o600}); }
     catch { /* keş qeydi olmasa da son yoxlama məcburidir */ }
   }
   return r;
@@ -645,7 +645,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tMo = saat();
   opts.merhele?.("ffmpeg");
   const render = opts.render || MD.render;
-  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:hokm.zolaqlar || [], danisiq:hokm.danisiq, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  // İlk baxış danışığın altyazısını başlıq saya bilər. Belə yazını yarımçıq
+  // silmə: tez-tez dəyişən sətirlər nitqlə birlikdə olduğu kimi qalır.
+  const olc = opts.olc || (opts.render ? () => null : require("../video-berpa.cjs").olc);
+  const olcu = canli && !emr?.saheler && hokm.zolaqlar?.length ? olc({file:is,zolaqlar:hokm.zolaqlar,trim,duration:info.duration}) : null;
+  const yazi = Z.altyaziAyir(hokm.zolaqlar || [],olcu,hokm.danisiq,!info.audio ? false : danisiq ? Boolean(nitq.trim()) : undefined);
+  if (yazi.saxlanan.length) setir(log,"yoxla",sec.id+" — danışıq altyazısı bütöv saxlanır, sahə "+yazi.saxlanan.length,env);
+  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:yazi.zolaqlar, danisiq:yazi.danisiq, saxlanan:yazi.saxlanan, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
   for (let cehd=0; ; cehd++) {
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
@@ -657,7 +663,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     let qaliq;
     const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
       yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec())>60000)),
-      blokOrtulu:Z.blokOrtulu(rend.silinen,rend.cevirme),redaksiya:Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration),
+      blokOrtulu:Z.blokOrtulu(rend.silinen,rend.cevirme),redaksiya:{...Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration,rend.anlar),...(montajOpts.saxlanan.length && {sesMetni:nitq.slice(0,1500)})},anlar:rend.anlar,
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),
       menbe:emr && !subs && !trim && !montajOpts.ortuk.length && !montajOpts.zolaqlar.length && !montajOpts.danisiq.length ? {sec,file:is} : null});
     if (!sebeb) { Son.qeyd(sec,out); break; }

@@ -24,4 +24,16 @@ function berpa({file,ortuk=[],sil=[],guc=0,danisiq=[],yazilar=[],ortukSon,dir,tr
   temizle();
   return xeta;
 }
-module.exports={berpa};
+// Ölçülmüş mənbə yazısı danışıq altyazısıdırsa, bütöv qalır. Bunu montajdan
+// əvvəl bilmək lazımdır, çünki öz tərcüməmizin yeri ondan asılıdır. Ölçü
+// alınmasa null qayıdır və ilk baxışın nəticəsi qüvvədə qalır.
+function olc({file,zolaqlar,trim,duration},run=spawnSync) {
+  if (!zolaqlar?.length || !file || !fs.existsSync(file)) return null;
+  try {
+    const r=run("python3",[path.join(__dirname,"video-berpa.py"),"--olc",path.resolve(file)],
+      {input:JSON.stringify({zolaqlar,trim,duration}),encoding:"utf8",timeout:45000,killSignal:"SIGKILL"});
+    const j=r.status===0 && JSON.parse(r.stdout);
+    return Array.isArray(j) && j.length===zolaqlar.length ? j : null;
+  } catch { return null; }
+}
+module.exports={berpa,olc};

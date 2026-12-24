@@ -11,6 +11,7 @@ import subprocess
 import sys
 import cv2 as cv
 import numpy as np
+import video_sil as Sil
 
 cv.setNumThreads(1)
 cv.ocl.setUseOpenCL(False)
@@ -205,7 +206,16 @@ class Erase:
         return (cv.morphologyEx(image,cv.MORPH_TOPHAT,kernel).max(axis=2),
                 cv.morphologyEx(image,cv.MORPH_BLACKHAT,kernel).max(axis=2))
 
-    def plan(self,box,samples,protect,force,strong=False):
+    def strip(self,box,samples):
+        """A caption strip with its own background as a relative box, or None
+        when the lettering stands on the footage itself."""
+        job=self.plan(box,samples,None,0,fixed=True)
+        if not job or job[0]!='panel':
+            return None
+        x,y,u,v=job[2]
+        return [x/self.w,y/self.h,(u-x)/self.w,(v-y)/self.h]
+
+    def plan(self,box,samples,protect,force,strong=False,fixed=False):
         size=self.size
         l,t,r,b=rect(box,self.w,self.h,max(2,round(.006*size)))
         if r-l<4 or b-t<4 or not samples:
@@ -266,7 +276,7 @@ class Erase:
                 score=apart*min(1,wide/.7)**2*(1 if part<.4 else .6)*(1+.25*(limit>=limits[1]))
                 if found is None or score>found[0]:
                     found=score,seen,shown,look,around,limit,tone
-        if not strong and self.changing(both,inner,ring,found,size/k):
+        if not strong and not fixed and self.changing(both,inner,ring,found,size/k):
             rows,cols=inner
             return self.cover((cols.start,rows.start,cols.stop,rows.stop),L,T,protect)
         if found is None:
@@ -580,25 +590,50 @@ def samples(file,w,h,duration,count=20):
     return frames
 
 
-def main(file,out,config,montage=()):
+def opened(file,config):
+    """Size of the upright picture and the length which is used."""
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',file]))['streams'][0]
     w,h=meta['width'],meta['height']
     if any(int(e.get('rotation',0))%180 for e in meta.get('side_data_list',[])):
         w,h=h,w
     if min(w,h)<16 or w*h>4096*2160:
         raise ValueError('size')
+    length=float(meta.get('duration') or config.get('duration') or 10)
+    if (config.get('trim') or 0)>0:
+        length=min(length,config['trim'])
+    return w,h,length
+
+
+def models():
+    path=Sil.folder()
+    if not path:
+        return None
+    try:
+        return Sil.Models(path)
+    except Exception as error: # the older way still works without the models
+        print('model',type(error).__name__,file=sys.stderr)
+        return None
+
+
+def main(file,out,config,montage=()):
+    w,h,length=opened(file,config)
     fps=config.get('fps',FPS)
     if montage and (fps not in (25,30) or (w,h)!=(config['width'],config['height']) or
                     montage[-1]!=out or 'pipe:0' not in montage or '[branded]' not in montage):
         raise ValueError('montage')
-    restore=Restore(w,h,config)
     added=config.get('zolaqlar') or []
-    length=float(meta.get('duration') or config.get('duration') or 10)
-    if (config.get('trim') or 0)>0:
-        length=min(length,config['trim'])
-    marks=[] if config.get('ortukSon') else config['ortuk']
+    net=models() if added or config['ortuk'] else None
+    restore=Restore(w,h,{**config,'ortuk':[]} if net else config)
+    marks=[] if net or config.get('ortukSon') else config['ortuk']
     frames=samples(file,w,h,length) if added or marks else []
-    erase=Erase(w,h,added,frames,restore.protect,int(config.get('guc') or 0),config.get('setirler'))
+    erase=Erase(w,h,[] if net else added,frames,restore.protect,int(config.get('guc') or 0),config.get('setirler'))
+    paint=None
+    if net:
+        plan=Sil.Plan(w,h,length)
+        strips=[erase.strip(box,frames) for box in added]
+        Sil.search(file,plan,{**config,'zolaqlar':[b for b,s in zip(added,strips) if not s]},net,[s for s in strips if s])
+        # Fresh news has four minutes from its first publication to the post.
+        paint=Sil.Paint(w,h,fps,plan,net,(35 if config.get('teze') else 75),length*fps)
     # A lettered logo is also removed stroke by stroke. A solid badge, or a
     # mark shown only for a while, keeps using pixels of neighbouring frames.
     rest=[box for box in marks if not erase.add(box,frames,restore.protect,0,'text')]
@@ -620,8 +655,16 @@ def main(file,out,config,montage=()):
     future=deque()
     past=deque(maxlen=6*step)
     count=0
-    try:
+    def source():
         while True:
+            data=dec.stdout.read(w*h*3)
+            if len(data)!=w*h*3:
+                return
+            yield np.frombuffer(data,np.uint8).reshape(h,w,3)
+    try:
+        if paint:
+            count=paint.run(source(),lambda image:enc.stdin.write(memoryview(np.ascontiguousarray(image))))
+        while not paint:
             data=dec.stdout.read(w*h*3)
             if data:
                 frame=np.frombuffer(data,np.uint8).reshape(h,w,3)
@@ -648,7 +691,10 @@ def main(file,out,config,montage=()):
         enc.stdin.close()
         if dec.wait() or enc.wait() or not count:
             raise ValueError('ffmpeg')
-        print('OK',count)
+        shown=paint.plan.moments() if paint else []
+        print('OK',count,*(['ANLAR',*shown] if shown else []))
+        if paint:
+            print('boya',paint.painted,'davam',paint.carried,'san',round(paint.spent,1),file=sys.stderr)
     finally:
         for proc in (dec,enc):
             if proc.poll() is None:
@@ -656,5 +702,15 @@ def main(file,out,config,montage=()):
             proc.wait()
 
 
-if __name__=='__main__':
+def measure(file,config):
+    """Which of the measured texts are captions replacing each other. Speech
+    subtitles are kept as they are, so this is known before the montage."""
+    w,h,length=opened(file,config)
+    net=models()
+    print(json.dumps(Sil.captions(file,Sil.Plan(w,h,length,32),config,net) if net else [None]*len(config['zolaqlar'])))
+
+
+if __name__=='__main__' and sys.argv[1]=='--olc':
+    measure(sys.argv[2],json.load(sys.stdin))
+elif __name__=='__main__':
     main(sys.argv[1],sys.argv[2],json.load(sys.stdin),sys.argv[3:])
