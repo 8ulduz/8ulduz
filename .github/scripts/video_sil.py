@@ -315,6 +315,97 @@ class Still:
         return cv.dilate(extra,np.ones((3,3),np.uint8))
 
 
+class Border:
+    """A thin frame which the source draws around its picture. It stays in
+    place, runs close to both sides and meets a line above or below. A pole or
+    a door of the scene does not do all of that. Every frame is closed with
+    the pixels right beside the line, nothing has to be painted."""
+    BAND=.08
+
+    def __init__(self,w,h,frames):
+        self.w,self.h,self.lines,self.corners=w,h,[],[]
+        if len(frames)<6 or min(w,h)<120:
+            return
+        mean=np.zeros((h,w,3),np.float32)
+        for frame in frames:
+            cv.accumulate(frame,mean)
+        mean/=len(frames)
+        k=2*max(3,round(.008*min(w,h)))+1
+        across=self.thin(mean,np.ones((1,k),np.uint8))
+        down=self.thin(mean,np.ones((k,1),np.uint8))
+        left,right=self.pair(across[round(.2*h):round(.7*h)].mean(axis=0),k)
+        top,low=self.pair(down[:,round(.2*w):round(.8*w)].mean(axis=1),k)
+        if not (left and right and (top or low)) or abs(left[0]-(w-right[1]))>max(3,.012*w):
+            return
+        # The frame is as far from the top as it is from the sides.
+        near=.05*w+left[0]
+        if not any((top and top[0]<near,low and h-low[1]<near)):
+            return
+        t,b=top[0] if top else 0,low[1] if low else h
+        self.lines=[(a,t,z,b,True) for a,z in (left,right)]+[(left[0],a,right[1],z,False) for a,z in filter(None,(top,low))]
+        # Rounded corners leave the straight lines.
+        size=round(.05*w)
+        curve=self.thin(mean,cv.getStructuringElement(cv.MORPH_ELLIPSE,(k,k)),4)
+        for y in ([t] if top else [])+([b-size] if low else []):
+            for x in (left[0],right[1]-size):
+                x,y=max(0,x),max(0,y)
+                hole=cv.dilate(curve[y:y+size,x:x+size].astype(np.uint8),np.ones((5,5),np.uint8))
+                if 0<hole.mean()<.6:
+                    self.corners.append((x,y,hole))
+
+    @staticmethod
+    def thin(mean,kernel,limit=8):
+        hat=cv.max(cv.morphologyEx(mean,cv.MORPH_TOPHAT,kernel),cv.morphologyEx(mean,cv.MORPH_BLACKHAT,kernel))
+        return most(hat)>limit
+
+    def pair(self,share,k):
+        """The line nearest to each end, as (first,last+1), or None."""
+        n=len(share)
+        found=[]
+        for flip in (False,True):
+            line=share[::-1] if flip else share
+            at=np.flatnonzero(line[:round(self.BAND*n)]>=.75)
+            if not len(at):
+                found.append(None)
+                continue
+            a=z=int(at[0])
+            while a>0 and line[a-1]>.3:
+                a-=1
+            while z<n-1 and line[z+1]>.3:
+                z+=1
+            if z-a>=k//2:
+                found.append(None)
+                continue
+            # The colour of a line is compressed coarser and reaches further.
+            pad=max(1,k//6)
+            a,z=max(0,a-pad),min(n,z+1+pad)
+            found.append((n-z,n-a) if flip else (a,z))
+        return found
+
+    def clear(self,image,keep=()):
+        if not self.lines:
+            return image
+        out=image.copy()
+        for l,t,r,b,tall in self.lines:
+            size=r-l if tall else b-t
+            a,z=(l,r) if tall else (t,b)
+            n=self.w if tall else self.h
+            side=[(lambda i:out[t:b,i] if tall else out[i,l:r])(i).astype(np.float32) for i in (a-1 if a>0 else z,z if z<n else a-1)]
+            for i in range(size):
+                part=(i+1)/(size+1)
+                line=side[0]*(1-part)+side[1]*part+.5
+                if tall:
+                    out[t:b,a+i]=line
+                else:
+                    out[a+i,l:r]=line
+        for x,y,hole in self.corners:
+            m,n=hole.shape
+            out[y:y+m,x:x+n]=cv.inpaint(out[y:y+m,x:x+n].copy(),hole,2,cv.INPAINT_TELEA)
+        for l,t,r,b in keep:
+            out[t:b,l:r]=image[t:b,l:r]
+        return out
+
+
 def search(file,plan,config,models,panels,frames=None):
     """Fill the plan. Panels are strips with their own background: they are
     taken away whole. Everything else is looked for as lettering."""

@@ -147,6 +147,36 @@ class Berpa(unittest.TestCase):
         l, t, r, b = int(.12 * W), int(.32 * H), int(.48 * W), int(.58 * H)
         self.assertEqual(int(np.abs(cixis[10].astype(int) - giris[10])[t:b, l:r].max()), 0)
 
+    def test_menbenin_nazik_cercevesi_silinir(self):
+        temiz = [self.yer[0][20 + 9 * i:20 + 9 * i + H, 15 + 6 * i:15 + 6 * i + W].copy() for i in range(20)]
+
+        def xett(im):
+            reng = (150, 140, 20)
+            for a, b in (((8, 24), (8, 616)), ((351, 24), (351, 616)), ((24, 8), (335, 8)), ((24, 631), (335, 631))):
+                cv.line(im, a, b, reng, 2)
+            for merkez, bucaq in (((24, 24), 180), ((335, 24), 270), ((24, 615), 90), ((335, 615), 0)):
+                cv.ellipse(im, merkez, (16, 16), bucaq, 0, 90, reng, 2, cv.LINE_AA)
+            return im
+        giris = [xett(k.copy()) for k in temiz]
+        hasiye = self.m.Border(W, H, giris)
+        self.assertEqual(len(hasiye.lines), 4)
+        for g, t in zip(giris, temiz):
+            c = hasiye.clear(g)
+            self.assertLess(self.ferq(c, t, g), 6)
+            self.assertGreater(self.ferq(g, t, g), 25)
+            self.assertEqual(int(np.abs(c.astype(int) - g)[40:600, 30:330].max()), 0)
+        saxla = hasiye.clear(giris[0], [(0, 200, 40, 300)])
+        self.assertEqual(int(np.abs(saxla.astype(int) - giris[0])[200:300, :40].max()), 0)
+
+    def test_sehnenin_oz_xetti_cerceve_sayilmir(self):
+        # Hərəkətsiz çəkilişdə bir dirək, sonra iki dirək: çərçivə deyil.
+        yer = self.yer[0][:H, :W].copy()
+        for x in (10, 348):
+            cv.line(yer, (x, 0), (x, H), (230, 230, 230), 3)
+            hasiye = self.m.Border(W, H, [yer.copy() for _ in range(12)])
+            self.assertEqual(hasiye.lines, [])
+            self.assertIs(hasiye.clear(yer), yer)
+
     def test_deyisen_yazi_altyazi_kimi_taninir(self):
         plan = self.m.Plan(W, H, 8, 32)
         kadr = [cv.resize(self.yaz(self.yer[0][:H, :W].copy(), s), (plan.lw, plan.lh), interpolation=cv.INTER_AREA)
