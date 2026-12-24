@@ -177,8 +177,8 @@ test("səhv, qarışıq və adsız koordinatlar box_2d kimi təxmin edilmir", ()
 });
 
 test("sahibin videosunda silmənin vaxtı uzunluqla artır, xəbərin həddi dəyişmir",()=>{
-  assert.equal(MD.sahibMs(20),290000);
-  assert.equal(MD.sahibMs(135),577500);
+  assert.equal(MD.sahibMs(20),320000);
+  assert.equal(MD.sahibMs(135),780000);
   assert.equal(MD.sahibMs(3000),900000);
   assert.ok(MD.sahibMs(undefined)>210000);
 });
@@ -196,7 +196,7 @@ test("silmənin büdcəsi videonun uzunluğuna uyğundur, xəbərin 5 dəqiqəli
 
 test("ləkəli silinmə qoruması heç bir video üçün söndürülmür",()=>{
   const s=fs.readFileSync(path.join(__dirname,"../.github/scripts/video-berpa.py"),"utf8");
-  assert.match(s,/length\*fps,\s*Sil\.Paint\.LIMIT\)/);
+  assert.match(s,/length\*fps,(?:\s*#[^\n]*)*\s*Sil\.Paint\.LIMIT\*\(3 if config\.get\('sahib'\) else 1\)\)/);
   assert.doesNotMatch(s,/None if config\.get\('sahib'\)/);
 });
 

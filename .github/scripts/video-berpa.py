@@ -640,6 +640,9 @@ def main(file,out,config,montage=()):
             # Captions of a whole owner's clip are more to paint than a logo. A
             # large smeared place, 3 and above, is far over this limit as well.
             Sil.Paint.LIMIT*(3 if config.get('sahib') else 1))
+        if config.get('sahib'):
+            # Nobody waits for a set minute here. The montage has its own limit.
+            paint.late=6
     # A lettered logo is also removed stroke by stroke. A solid badge, or a
     # mark shown only for a while, keeps using pixels of neighbouring frames.
     rest=[box for box in marks if not erase.add(box,frames,restore.protect,0,'text')]

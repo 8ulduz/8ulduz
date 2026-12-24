@@ -445,7 +445,7 @@ const DUNYA_MS = 320000;
 // 24 dekabrda sahibin videosu eyni 185–210 saniyəlik həddə 13 dəfə yarımçıq
 // qaldı: yazının silinməsi və kodlama birlikdə sığmırdı. Vaxt videonun
 // uzunluğu ilə artır, ümumi hədd montajın öz həddindən qısadır.
-const sahibMs = san => Math.round(Math.min(900,240+2.5*(san>0 ? san : 60))*1000);
+const sahibMs = san => Math.round(Math.min(900,240+4*(san>0 ? san : 60))*1000);
 function yig(o,alt,run) {
   const {width,height} = o;
   const ic=o.ic, w=ic?.w || width, h=ic?.h || height;

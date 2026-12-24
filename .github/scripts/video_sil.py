@@ -1041,6 +1041,8 @@ class Paint:
         self.poor=self.shown=0
         self.budget,self.frames=budget,max(1,frames)
         self.most=limit*max(6,self.frames/fps) if limit else None
+        # How far the painting may run over its time before it is given up.
+        self.late=2.5
         self.work=0
         self.spent=0
         self.painted=self.carried=self.shots=0
@@ -1151,7 +1153,7 @@ class Paint:
         # so much that the finer one would come too seldom.
         fine=self.pace(number)<1
         self.work+=float((mask>0).mean())
-        if self.most and (self.work>self.most or self.spent>2.5*self.budget):
+        if self.most and (self.work>self.most or self.spent>self.late*self.budget):
             raise Heavy('too much to paint')
         out=image.copy()
         mask=mask.copy()
