@@ -1,5 +1,3 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
 v2 az: 0 namizəd
@@ -35,6 +33,11 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 31 s
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (keçdi 1): ig-18115546763531437 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
+v2 az: 1 namizəd (keçdi 1): ig-18115546763531437 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135955129970962692 — mövzu seçimi bağlıdır
+v2 skip: 2135948585850351793 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54694 — mövzu seçimi bağlıdır
 v2 skip: 2135946291762938197 — mövzu seçimi bağlıdır
 v2 skip: 2135945732557296013 — mövzu seçimi bağlıdır
@@ -50,6 +53,3 @@ v2 skip: 2135933487584592117 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2135931281850441891 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (keçdi 1): ig-18115546763531437 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 488 ms — gələn 71, blok 19, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 1, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
