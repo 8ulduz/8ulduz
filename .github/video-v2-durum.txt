@@ -1,13 +1,3 @@
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 2/6 digər 0/4
-v2 az: 1 namizəd (eyni 1): tg-oxuaze/204315 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 15, emalda 1, son saatda 2
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-oxuaze/204315 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: Instagram Reels baxışları 792, mövzular 17
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (eyni 1): tg-oxuaze/204315 2dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:47:00 gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 1 digər 0 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (eyni 1): tg-oxuaze/204315 2dəq eyni video
@@ -35,7 +25,15 @@ v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 16, emalda 0, son saatda 2
-v2 skip: 2135938572087919025 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:58 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:48:09 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:58 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:48:09 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:58 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:48:09 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135936610881372201 — mövzu seçimi bağlıdır
 v2 skip: 2135933576734761192 — mövzu seçimi bağlıdır
 v2 skip: 2135933520379892192 — mövzu seçimi bağlıdır
@@ -53,3 +51,5 @@ v2 skip: 2135912224703066583 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 08:47:58 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər növbə 08:48:09 gün AZ 2 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 242 ms — gələn 73, blok 17, köhnə 0, təkrar 32, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 4dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 16, emalda 0, son saatda 2
