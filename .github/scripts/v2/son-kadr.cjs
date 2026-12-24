@@ -70,7 +70,7 @@ function bloklarVar(kadrlar, run = spawnSync, xeta = () => {}) {
 }
 
 // Təsdiq həmin montajın baytlarına aiddir. Köhnə iki bayraq kifayət etmir.
-const VERSIYA = "loqo-11";
+const VERSIYA = "loqo-12";
 function qeyd(x,file) {
   Object.assign(x,{ortukYoxlanib:true,blokYoxlanib:true,yoxlamaVersiyasi:VERSIYA,temizIz:MD.hash(file)});
 }
@@ -106,6 +106,14 @@ function duzelt(o, xerite, qaliq, cehd) {
       if (!(l<r && t<a)) continue;
       const q=[l,t,r-l,a-t];
       if (!lovhe) elave(q);
+      // Yazını ilk baxış da, hazır videonun yoxlaması da mənbənin başlığı
+      // sayır. Deməli, o, danışıq altyazısı deyil və bütöv silinir.
+      else if ((o.saxlanan || []).some(p=>Math.max(Z.ortulur(p,[q]),Z.ortulur(q,[p]))>.5)) {
+        const altyazi=o.saxlanan.filter(p=>Math.max(Z.ortulur(p,[q]),Z.ortulur(q,[p]))>.5);
+        o.saxlanan=o.saxlanan.filter(p=>!altyazi.includes(p));
+        o.danisiq=o.danisiq.filter(p=>!altyazi.includes(p));
+        basliq.push(...altyazi);
+      }
       // Danışıq altyazısı başlıq kimi göstərilibsə, onu örtmə.
       else if (q[2]*q[3]<=.45 && !(o.danisiq || []).some(p=>Z.ortulur(p,[q])>.5)) basliq.push(q);
     }
@@ -157,21 +165,21 @@ async function onbaxis(file, out, iz, izler, ctx) {
 }
 // Mənbəni tapmaqla iş bitmir. Montajdan çıxan faylın özündə yoxla.
 // Keşdə əvvəlki versiyadan qalan təsdiqli montaj da bu yoxlamadan keçməlidir.
-function ozYazimiz(title,subs,subAlt,duration) {
+function ozYazimiz(title,subs,subAlt,duration,anlar) {
   const yazimiz={basliq:String(title || "").slice(0,160)};
   if (!subs || !Number.isFinite(subAlt) || !(duration>0) || !fs.existsSync(subs)) return yazimiz;
   // Ekrana həqiqətən yazılan replikaları, bölünmələrini və vaxtını götür.
   const setirler = fs.readFileSync(subs,"utf8").split(/\r?\n/).filter(s=>s.startsWith("Dialogue:")).map(s=>s.split(","));
   const san = s => s.split(":").reduce((n,x)=>n*60+Number(x),0);
   yazimiz.tercumeAltFaiz = Math.round(100*subAlt/1920);
-  yazimiz.kadrlarda = MD.anlar(duration,true).map(t=>setirler.filter(a=>a.length>=10 &&
+  yazimiz.kadrlarda = MD.anlar(duration,true,anlar).map(t=>setirler.filter(a=>a.length>=10 &&
     san(a[1])<=Number(t)+.05 && san(a[2])>Number(t)-.05)
     .map(a=>a.slice(9).join(",").replace(/\\N/g," ")).join(" ").slice(0,280));
   return yazimiz;
 }
-async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc, blokOrtulu }) {
+async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc, blokOrtulu, anlar }) {
   try {
-    const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true);
+    const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true, anlar);
     if (kadrlar.length < 3 || ((!opts.kadrlar || env?.GITHUB_ACTIONS === "true") && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
     let sebeb = "";
     const gorunur = opts.bloklarVar ? opts.bloklarVar(kadrlar) : bloklarVar(kadrlar, spawnSync, s => { sebeb = s; });

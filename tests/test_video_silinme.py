@@ -102,6 +102,56 @@ class Silinme(unittest.TestCase):
             son = e.apply(kadrlar[i])
             self.assertLess(int((son[580:660].min(axis=2) > 235).sum()), 60)
 
+    def deyisen(self, i, x=30):
+        # Hər sətir ölçülən qutudan enlidir və kənarı qaradır.
+        im = self.temiz(i)
+        soz = ["OTURMAQ MENIM", "UCUN DAHA RAHAT", "OLUR DEDI", "SONRA GETDI"][i % 4]
+        for reng, en in (((0, 0, 0), 9), ((255, 255, 255), 4)):
+            cv.putText(im, soz, (x, 640), cv.FONT_HERSHEY_SIMPLEX, 1.6, reng, en, cv.LINE_AA)
+        return im
+
+    def test_qutudan_enli_deyisen_yazi_bulanmadan_silinir(self):
+        kadrlar = [self.deyisen(i) for i in range(12)]
+        e = self.m.Erase(W, H, [[.3, .615, .35, .065]], kadrlar)
+        # Bütün video boyu qalan bulanıq düzbucaqlı silinmə deyil.
+        self.assertEqual([j[0] for j in e.jobs], ["live"])
+        for k in kadrlar:
+            e.watch(k)
+        for i, kadr in enumerate(kadrlar):
+            yaxin = [(j, kadrlar[j]) for d in (1, 2, 3) for j in (i + d, i - d) if 0 <= j < 12]
+            son, esl = e.apply(kadr, yaxin).astype(int), self.temiz(i).astype(int)
+            self.assertLess(int((son[580:665].min(axis=2) > 235).sum()), 60)
+            self.assertLess(int((son[580:665].max(axis=2) < 25).sum()), 60)
+            self.assertLess(np.abs(son - esl)[580:665].mean(), 6)
+
+    def test_yazinin_arxasi_qonsu_kadrlardan_qayidir(self):
+        rng = np.random.default_rng(3)
+        menzere = cv.GaussianBlur(cv.resize(rng.integers(30, 220, (260, 180, 3), dtype=np.uint8), (900, 1300), interpolation=cv.INTER_CUBIC), (0, 0), 1.2)
+        temiz = [menzere[20 + 9 * i:20 + 9 * i + H, 15 + 11 * i:15 + 11 * i + W].copy() for i in range(12)]
+        kadrlar = [self.yazi(t.copy()) for t in temiz]
+        qutu = [[.09, .26, .8, .08]]
+        yalniz = self.m.Erase(W, H, qutu, kadrlar)
+        e = self.m.Erase(W, H, qutu, kadrlar)
+        e.now = yalniz.now = 5
+        (L, T, R, B), maska = e.jobs[0][1], e.jobs[0][2]
+        def ferq(im):
+            return np.abs(im.astype(int) - temiz[5])[T:B, L:R][maska > 0].mean()
+        hamar = ferq(yalniz.apply(kadrlar[5]))
+        esl = ferq(e.apply(kadrlar[5], [(j, kadrlar[j]) for j in (8, 2, 10, 0)]))
+        self.assertLess(esl, hamar * .5)
+
+    def test_nisanin_qutudan_kenar_ikinci_setri_de_silinir(self):
+        def nisanli(i):
+            im = np.clip(self.temiz(i).astype(int) - 40, 0, 255).astype(np.uint8)
+            cv.putText(im, "darkweb", (180, 500), cv.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 4, cv.LINE_AA)
+            cv.putText(im, "haber", (260, 535), cv.FONT_HERSHEY_SIMPLEX, .8, (255, 255, 255), 2, cv.LINE_AA)
+            return im
+        kadrlar = [nisanli(i) for i in range(12)]
+        e = self.m.Erase(W, H, [], kadrlar)
+        x, y, w, h = e.whole([.32, .485, .32, .045], kadrlar)
+        self.assertGreater((y + h) * H, 532)
+        self.assertLess((y + h) * H, 565)
+
     def test_doldurulan_yerde_yamaq_gorunmur(self):
         rng = np.random.default_rng(5)
         # Fotoya oxşar mənzərə: müxtəlif ölçülü yumşaq rəng sahələri.

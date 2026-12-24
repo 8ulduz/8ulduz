@@ -152,6 +152,128 @@ class Restore:
         return result
 
 
+def middle(values,weights):
+    """Median in which every value counts as much as its weight."""
+    order=np.argsort(values)
+    total=np.cumsum(np.asarray(weights,np.float64)[order])
+    return float(np.asarray(values)[order][np.searchsorted(total,total[-1]/2)])
+
+
+class Captions:
+    """Lettering whose text changes: letters are looked for in every frame.
+
+    A line is recognised by its own colour, letter size and height on the
+    screen, so it may be wider than the measured box. Only the letters with
+    their outline are filled, and nothing is touched while no text is shown.
+    """
+    SPAN,KEEP=3,66
+
+    def __init__(self,colours,h,rows,cover=None):
+        self.colours,self.h,self.rows,self.cover=colours,h,rows,cover
+        self.reach,self.plate,self.far=2,None,46
+        # Without a common colour the strokes are found by their contrast.
+        self.kernel=self.columns=None
+        self.queue=deque()
+        self.first=self.now=0
+        self.size=[]
+
+    @staticmethod
+    def near(image,colour,far=46):
+        return cv.inRange(image,tuple(float(v-far) for v in colour),tuple(float(v+far) for v in colour))
+
+    @staticmethod
+    def lines(mask,h,rows=None):
+        """Letters which stand in a row, without loose marks of the same colour."""
+        n,label,stat,_=cv.connectedComponentsWithStats(mask,connectivity=8)
+        x,y,w,t,a=stat.T
+        tall=(t>=.42*h)&(t<=2.6*h)&(w<=9*h)&(a>=.09*w*t)
+        tall[0]=False
+        if not tall.any():
+            return None,[]
+        row=(tall*255).astype(np.uint8)[label]
+        row=cv.morphologyEx(row,cv.MORPH_CLOSE,np.ones((1,max(3,round(1.2*h))|1),np.uint8))
+        found=[]
+        for lx,ly,lw,lt,_ in cv.connectedComponentsWithStats(row,connectivity=8)[2][1:]:
+            if not .5*h<=lt<=2.8*h or lw<.9*h or rows and not rows[0]<=ly+lt/2<=rows[1]:
+                continue
+            own=tall&(x>=lx-1)&(x+w<=lx+lw+1)&(y>=ly-1)&(y+t<=ly+lt+1)
+            if own.sum()<2 and lw<1.6*h or a[own].sum()<.06*lw*lt:
+                continue
+            found.append((lx,ly,lw,lt))
+        if not found:
+            return None,[]
+        keep=np.zeros(n,bool)
+        cx,cy=x+w/2,y+t/2
+        for lx,ly,lw,lt in found:
+            keep|=(cx>lx-.4*h)&(cx<lx+lw+.4*h)&(cy>ly-.5*h)&(cy<ly+lt+.5*h)&(t<=2.6*h)&(w<=9*h)
+        keep[0]=False
+        return (keep*255).astype(np.uint8)[label],found
+
+    def letters(self,image):
+        total,lines=None,[]
+        masks=[self.near(image,colour,self.far) for colour in self.colours]
+        if self.kernel is not None:
+            masks=[(hat>60).astype(np.uint8)*255 for hat in Erase.hats(image,self.kernel)]
+            for mask in masks:
+                mask[:,:self.columns[0]]=0
+                mask[:,self.columns[1]:]=0
+        for mask in masks:
+            if self.cover is not None:
+                mask[self.cover]=0
+            part,found=self.lines(mask,self.h,self.rows)
+            if found:
+                total=part if total is None else cv.bitwise_or(total,part)
+                lines+=found
+        return total,lines
+
+    def hole(self,image):
+        """Letters with their outline, or None in a frame without captions."""
+        total,lines=self.letters(image)
+        if total is None:
+            return None
+        side=2*self.reach+1
+        total=cv.dilate(total,cv.getStructuringElement(cv.MORPH_ELLIPSE,(side,side)))
+        if self.plate is not None:
+            # The plate behind the letters grows and shrinks with the text.
+            room=np.zeros_like(total)
+            for x,y,w,t in lines:
+                d=round(.9*self.h)
+                room[max(0,y-d):y+t+d,max(0,x-d):x+w+d]=255
+            back=cv.bitwise_and(cv.bitwise_or(self.near(image,self.plate,26),total),room)
+            n,label=cv.connectedComponents(back)
+            own=np.zeros(n,np.uint8)
+            own[np.unique(label[total>0])]=255
+            own[0]=0
+            total=cv.morphologyEx(own[label],cv.MORPH_CLOSE,np.ones((5,5),np.uint8))
+            total=cv.dilate(total,np.ones((5,5),np.uint8))
+        if self.cover is not None:
+            total[self.cover]=0
+        return total
+
+    def watch(self,image):
+        self.queue.append(self.hole(image))
+        self.size.append(0 if self.queue[-1] is None else cv.countNonZero(self.queue[-1]))
+
+    def take(self,image):
+        n=self.now
+        self.now+=1
+        if n>=self.first+len(self.queue):
+            return self.hole(image)
+        while self.first<n-self.KEEP:
+            self.queue.popleft()
+            self.first+=1
+        return self.at(n)
+
+    def at(self,n):
+        """Captions fade in and out, so the frames around this one count too."""
+        total=None
+        for i in range(max(0,n-self.SPAN-self.first),min(len(self.queue),n+self.SPAN+1-self.first)):
+            mask=self.queue[i]
+            if mask is not None:
+                total=mask if total is None else cv.bitwise_or(total,mask)
+        return total
+
+
 class Erase:
     """Delete text which the source added on top of the footage.
 
@@ -166,8 +288,10 @@ class Erase:
         self.top,self.bottom=rows or (0,h)
         self.k=2 if self.size>=1000 else 1
         self.jobs=[]
+        self.now=0
+        self.closed=None
         for box in boxes:
-            self.add(box,samples,protect,force)
+            self.add(self.whole(box,samples,protect),samples,protect,force)
         self.order()
 
     def add(self,box,samples,protect,force=0,only=None):
@@ -205,85 +329,298 @@ class Erase:
         return (cv.morphologyEx(image,cv.MORPH_TOPHAT,kernel).max(axis=2),
                 cv.morphologyEx(image,cv.MORPH_BLACKHAT,kernel).max(axis=2))
 
-    def plan(self,box,samples,protect,force,strong=False):
-        size=self.size
+    def crop(self,box,samples,up):
+        """Rows of the box with a margin, reduced, and the box inside them."""
+        l,t,r,b=rect(box,self.w,self.h,max(2,round(.006*self.size)))
+        k=self.k
+        T,B=max(0,t-up),min(self.h,b+up)
+        inner=(slice((t-T)//k,max((t-T)//k+1,(b-T)//k)),slice(l//k,max(l//k+1,r//k)))
+        return T,B,inner,[self.small(s[T:B]) for s in samples]
+
+    def whole(self,box,samples,protect=None):
+        """A measured box often ends in the middle of a line or misses the small
+        second line of a mark. Return the box of all text added together."""
+        box=list(box)
+        for _ in range(3):
+            wider=self.widen(box,samples,protect)
+            if wider is None:
+                break
+            box=wider
+        return box
+
+    def widen(self,box,samples,protect):
+        size,k=self.size,self.k
+        l,t,r,b=rect(box,self.w,self.h)
+        if r-l<4 or b-t<4 or len(samples)<5:
+            return None
+        T,B,inner,crops=self.crop(box,samples,round(max(.05*size,min(b-t,.12*size))))
+        ring=np.ones(crops[0].shape[:2],bool)
+        ring[inner]=False
+        if ring.sum()<20:
+            return None
+        both=[self.hats(c,self.kernel()) for c in crops]
+        found=self.find(crops,both,inner,ring,[42,60,84],.65)
+        if found is None:
+            return None
+        _,seen,shown,look,around,limit,tone=found
+        chosen=np.stack([c for c,ok in zip(crops,shown) if ok])
+        drift=np.median(np.abs(chosen.astype(np.int16)-look).max(axis=3),axis=0)
+        still=np.mean([b[tone]>.6*limit for b,ok in zip(both,shown) if ok],axis=0)>=.6
+        still&=drift<26
+        if protect is not None:
+            still[self.small(protect[T:B],cv.INTER_NEAREST)!=0]=False
+        _,_,stat,_=cv.connectedComponentsWithStats(seen,connectivity=8)
+        stat=stat[1:][stat[1:,4]>=4]
+        if not len(stat):
+            return None
+        h=min(max(middle(stat[:,3],stat[:,4]),.012*size/k),.12*size/k)
+        n,label,stat,_=cv.connectedComponentsWithStats(still.astype(np.uint8),connectivity=8)
+        x,y,w,high,a=stat.T
+        good=(w<.35*self.w/k)&(high<=2.5*h)&(a>=3)
+        # Only what was added stays in place while the scene moves. In a still
+        # scene the colour and the size of the measured letters decide.
+        moving=shown.sum()>=5 and (drift[ring]<20).mean()<.35
+        if not moving:
+            fill=np.median(look[seen>0],axis=0)
+            same=np.abs(look.astype(np.int16)-fill).max(axis=2)<50
+            good&=(np.bincount(label.ravel(),same.ravel(),n)>.5*a)&(high>=.3*h)&(high<=1.8*h)
+        good[0]=False
+        keep=good[label]|(seen>0)
+        reach=[max(3,round(v*h))|1 for v in ((.9,1.2) if moving else (.5,.8))]
+        _,parts=cv.connectedComponents(cv.dilate(keep.astype(np.uint8),np.ones(reach,np.uint8)))
+        keep&=np.isin(parts,np.unique(parts[seen>0]))
+        ys,xs=np.nonzero(keep)
+        x0,y0,x1,y1=k*xs.min()-2,T+k*ys.min()-2,k*xs.max()+k+2,T+k*ys.max()+k+2
+        if x0>=l-3 and y0>=t-3 and x1<=r+3 and y1<=b+3:
+            return None
+        x0,y0,x1,y1=max(0,min(l,x0)),max(0,min(t,y0)),min(self.w,max(r,x1)),min(self.h,max(b,y1))
+        if y1-y0>max(2.5*(b-t),b-t+.1*size) or (x1-x0)*(y1-y0)>.4*self.w*self.h:
+            return None
+        return [x0/self.w,y0/self.h,(x1-x0)/self.w,(y1-y0)/self.h]
+
+    def kernel(self):
+        side=max(5,round(.055*self.size/self.k))|1
+        return cv.getStructuringElement(cv.MORPH_ELLIPSE,(side,side))
+
+    def captions(self,box,samples,protect=None):
+        """Lettering in the measured rows: its colour, its size and the frames
+        which show it. Its lines may be wider than the measured box."""
+        size,k=self.size,self.k
+        l,t,r,b=rect(box,self.w,self.h)
+        if r-l<4 or b-t<4 or len(samples)<5:
+            return None
+        T,B,inner,crops=self.crop(box,samples,round(1.6*(b-t)))
+        first,last=inner[0].start,inner[0].stop
+        tall=last-first
+        cover=None if protect is None else self.small(protect[T:B],cv.INTER_NEAREST)!=0
+        rows=(first-.35*tall,last+.35*tall)
+        away=np.ones(crops[0].shape[:2],bool)
+        away[max(0,round(rows[0])):round(rows[1])]=False
+        if cover is not None:
+            away&=~cover
+        # Colours of strokes which are frequent in these rows only.
+        votes=np.zeros((16,16,16),np.float32)
+        strong=[np.maximum(*self.hats(c,self.kernel()))>72 for c in crops]
+        def share(code,mask,zone):
+            part=np.bincount(code[zone][mask[zone]],minlength=4096).reshape(16,16,16)/max(1,mask[zone].size)
+            part=np.pad(part,1)
+            for axis in range(3):
+                part=part+np.roll(part,1,axis)+np.roll(part,-1,axis)
+            return part[1:-1,1:-1,1:-1]
+        for c,mask in zip(crops,strong):
+            code=(c>>4).astype(np.int32)
+            code=code[:,:,0]*256+code[:,:,1]*16+code[:,:,2]
+            extra=share(code,mask,inner)
+            if away.sum()>50:
+                extra=extra-1.5*share(code,mask,away)
+            votes+=np.clip(extra,0,.02)
+        options=[]
+        for _ in range(6):
+            at=np.unravel_index(votes.argmax(),votes.shape)
+            if votes[at]<.006:
+                break
+            votes[tuple(slice(max(0,v-1),v+2) for v in at)]=0
+            colour=np.array(at)*16+8.
+            part=[c[inner][mask[inner]&(Captions.near(c[inner],colour,30)>0)] for c,mask in zip(crops,strong)]
+            part=np.concatenate(part)
+            if len(part)>=12:
+                options.append(np.median(part,axis=0))
+        best=None
+        for colour in options:
+            masks=[Captions.near(c,colour) for c in crops]
+            if cover is not None:
+                for mask in masks:
+                    mask[cover]=0
+            stat=np.concatenate([cv.connectedComponentsWithStats(np.ascontiguousarray(m[inner[0]]))[2][1:] for m in masks])
+            stat=stat[(stat[:,4]>=6)&(stat[:,3]<=.11*size/k)]
+            if len(stat)<6:
+                continue
+            h=middle(stat[:,3],stat[:,4])
+            if h<.011*size/k:
+                continue
+            shown,score=[None]*len(masks),0
+            for i,mask in enumerate(masks):
+                part,found=Captions.lines(mask,h,rows)
+                if not found:
+                    continue
+                # A pattern of the scene is found above and below as well.
+                count=cv.countNonZero(part)
+                other=[Captions.lines(mask,h,z)[0] for z in ((rows[0]-1.3*tall,rows[0]),(rows[1],rows[1]+1.3*tall))]
+                count-=sum(cv.countNonZero(o) for o in other if o is not None)/2
+                if count>0:
+                    shown[i]=(part,found)
+                    score+=min(count,.2*tall*tall*8)
+            frames=[i for i,s in enumerate(shown) if s]
+            if len(frames)>=3 and (best is None or score>best[0]):
+                best=score,colour,h,shown,frames
+        if best is None:
+            return None
+        score,colour,h,shown,frames=best
+        brush=np.ones((5,5),np.uint8)
+        wide={i:cv.dilate(shown[i][0],brush)>0 for i in frames}
+        def same(a,b):
+            return (wide[a]&wide[b]).sum()>=.5*(wide[a]|wide[b]).sum()
+        texts=1+sum(not same(a,b) for a,b in zip(frames,frames[1:]))
+        # How much of the time the most frequent text is on the screen.
+        share=max(sum(same(a,b) for b in frames) for a in frames)/len(frames)
+        # Speakers may have captions of different colours.
+        colours=[colour]
+        for other in options:
+            if len(colours)<3 and all(np.abs(other-c).max()>60 for c in colours):
+                extra=0
+                for i,c in enumerate(crops):
+                    if shown[i]:
+                        continue
+                    mask=Captions.near(c,other)
+                    if cover is not None:
+                        mask[cover]=0
+                    extra+=bool(Captions.lines(mask,h,rows)[1])
+                if extra>=max(3,.3*len(frames)):
+                    colours.append(other)
+        text=Captions(colours,h,rows,cover)
+        self.outline(text,[(crops[i],shown[i][0]) for i in frames])
+        boxes=np.array([(x,y,x+w,y+v) for i in frames for x,y,w,v in shown[i][1]])
+        x0,y0=boxes[:,:2].min(axis=0)-text.reach
+        x1,y1=boxes[:,2:].max(axis=0)+text.reach
+        area=[max(0,k*x0),max(0,T+k*y0),min(self.w,k*x1),min(self.h,T+k*y1)]
+        return text,(T,B),texts,len(frames),area,share
+
+    @staticmethod
+    def outline(text,frames):
+        """How far the contour and the shadow of the letters reach, and the
+        colour of the plate behind them."""
+        far=max(6,round(.55*text.h))
+        level=np.zeros((len(frames),far))
+        plates=[]
+        for i,(image,mask) in enumerate(frames):
+            gap=cv.distanceTransform(255-mask,cv.DIST_L2,5)
+            gray=image.mean(axis=2)
+            for d in range(far):
+                ring=(gap>d)&(gap<=d+1)
+                level[i,d]=gray[ring].mean() if ring.any() else level[i,d-1]
+        level=level.mean(axis=0)
+        base=level[-max(2,far//4):].mean()
+        off=np.abs(level-base)
+        wide=np.flatnonzero(off>max(6,.22*off.max()))
+        text.reach=int(min(max(2,(wide.max() if len(wide) else 0)+2),max(3,round(.5*text.h))))
+        for image,mask in frames:
+            gap=cv.distanceTransform(255-mask,cv.DIST_L2,5)
+            ring=image[(gap>text.reach)&(gap<=text.reach+max(2,.22*text.h))]
+            if len(ring)>=20:
+                colour=np.median(ring,axis=0)
+                if np.median(np.abs(ring-colour).max(axis=1))<12:
+                    plates.append(colour)
+        if len(plates)>=.7*len(frames) and np.median(np.abs(np.array(plates)-np.median(plates,axis=0)).max(axis=1))<14:
+            text.plate=np.median(plates,axis=0)
+
+    def live(self,box,samples,protect,force=0):
+        """Captions which replace each other while the clip runs."""
+        found=self.captions(box,samples,protect)
+        if not found or found[2]<2 or found[5]>.7:
+            return None
+        text,(T,B)=found[:2]
+        text.reach+=2*force
+        text.far+=12*force
+        return ('live',(0,T,self.w,B),text,None,None)
+
+    def strokes(self,box,samples,protect,force):
+        """Changing text without a common colour, found by contrast alone."""
+        l,t,r,b=rect(box,self.w,self.h)
+        T,B,inner,crops=self.crop(box,samples,round(.6*(b-t)))
+        stat=np.concatenate([cv.connectedComponentsWithStats((np.maximum(*self.hats(c,self.kernel()))[inner]>72).astype(np.uint8))[2][1:] for c in crops])
+        stat=stat[(stat[:,4]>=6)&(stat[:,3]<=.11*self.size/self.k)]
+        if len(stat)<6:
+            return None
+        h=max(middle(stat[:,3],stat[:,4]),.011*self.size/self.k)
+        tall=inner[0].stop-inner[0].start
+        cover=None if protect is None else self.small(protect[T:B],cv.INTER_NEAREST)!=0
+        text=Captions([],h,(inner[0].start-.2*tall,inner[0].stop+.2*tall),cover)
+        text.kernel=self.kernel()
+        text.columns=(max(0,round(inner[1].start-2*h)),round(inner[1].stop+2*h))
+        text.reach=max(2,round(.15*h))+2*force
+        return ('live',(0,T,self.w,B),text,None,None)
+
+    def zone(self,box,samples):
+        """The box with a margin: where it is, the box inside it, the reduced
+        pictures and the picture around the box."""
+        size,k=self.size,self.k
         l,t,r,b=rect(box,self.w,self.h,max(2,round(.006*size)))
         if r-l<4 or b-t<4 or not samples:
             return None
         grow=round(.05*size)
         L,T,R,B=max(0,l-grow),max(0,t-grow),min(self.w,r+grow),min(self.h,b+grow)
         crops=[self.small(s[T:B,L:R]) for s in samples]
-        k=self.k
         inner=(slice((t-T)//k,max((t-T)//k+1,(b-T)//k)),slice((l-L)//k,max((l-L)//k+1,(r-L)//k)))
-        side=max(5,round(.055*size/k))|1
-        kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(side,side))
+        ring=np.ones(crops[0].shape[:2],bool)
+        ring[inner]=False
+        if ring.sum()<20:
+            ring[:]=True
+        return (L,T,R,B),inner,crops,ring
+
+    def strip(self,zone):
+        (_,T,_,_),inner,crops,ring=zone
+        return self.band(crops,inner,ring,round(.05*self.size/self.k),(self.top-T)//self.k,(self.bottom-T)//self.k)
+
+    def plan(self,box,samples,protect,force,strong=False):
+        size,k=self.size,self.k
+        zone=self.zone(box,samples)
+        if not zone:
+            return None
+        (L,T,R,B),inner,crops,ring=zone
         # Raise or lower the contrast until only lettering is selected. The
         # whole box is never smeared when no lettering can be separated.
         limits=([42,60,84,30],[28,20,45],[16,12,30])[force]
         if strong:
             limits=[42,60,84]
         steady=(.65,.5,.4)[force]
-        both=[self.hats(c,kernel) for c in crops]
-        ring=np.ones(crops[0].shape[:2],bool)
-        ring[inner]=False
-        if ring.sum()<20:
-            ring[:]=True
+        both=[self.hats(c,self.kernel()) for c in crops]
         if not strong:
-            strip=self.band(crops,inner,ring,round(.05*size/k),(self.top-T)//k,(self.bottom-T)//k)
+            strip=self.strip(zone)
             if strip:
                 return self.cover(strip,L,T,protect)
-        found=None
-        for limit in limits:
-            for tone in (0,1):
-                hits=np.stack([b[tone]>limit for b in both])
-                freq=hits.mean(axis=0)
-                peak=np.percentile(freq[inner],98)
-                if peak*len(crops)<2 and len(crops)>2:
-                    continue
-                # Lettering repeats at one place; footage behind it does not.
-                # Its strongest pixels tell in which frames the text is shown.
-                seeds=np.zeros(freq.shape,bool)
-                seeds[inner]=freq[inner]>=.8*peak
-                shown=hits[:,seeds].mean(axis=1)>=.5
-                if shown.sum()<min(2,len(crops)):
-                    continue
-                seen=np.zeros(freq.shape,np.uint8)
-                seen[inner]=(hits[shown].mean(axis=0)[inner]>=steady)*255
-                area=seen[inner]>0
-                part=area.mean()
-                if not .004<part<.55:
-                    continue
-                look=np.median(np.stack([c for c,ok in zip(crops,shown) if ok]),axis=0).astype(np.uint8)
-                around=np.median(look[ring],axis=0)
-                # Gaps between letters have the colour of the surroundings.
-                apart=np.abs(look[seen>0].astype(np.int16)-around).max(axis=1).mean()
-                # Lettering reaches across its box, stray highlights do not.
-                bins=np.array_split(area.any(axis=0),min(12,area.shape[1]))
-                lines=np.array_split(area.any(axis=1),min(12,area.shape[1]))
-                wide=min(np.mean([b.any() for b in bins]),1.2*np.mean([b.any() for b in lines if b.size]))
-                if strong and wide<.6:
-                    continue
-                score=apart*min(1,wide/.7)**2*(1 if part<.4 else .6)*(1+.25*(limit>=limits[1]))
-                if found is None or score>found[0]:
-                    found=score,seen,shown,look,around,limit,tone
+            captions=self.live(box,samples,protect,force)
+            if captions:
+                return captions
+        found=self.find(crops,both,inner,ring,limits,steady,strong)
         if not strong and self.changing(both,inner,ring,found,size/k):
-            rows,cols=inner
-            return self.cover((cols.start,rows.start,cols.stop,rows.stop),L,T,protect)
+            # Never a blurred block over the scene: only the letters go.
+            return self.strokes(box,samples,protect,force)
         if found is None:
             return None
         _,seen,shown,look,around,limit,tone=found
         # Fainter letters of the same faint mark: weak strokes which stay in
         # place. Around strong lettering the same strokes are the footage.
+        chosen=np.stack([c for c,ok in zip(crops,shown) if ok])
+        drift=np.median(np.abs(chosen.astype(np.int16)-look).max(axis=3),axis=0)
+        moving=len(chosen)>=5 and (drift[ring]<20).mean()<.35
         faint=np.abs(look[seen>0].astype(np.int16)-around).max(axis=1).mean()<130
         weak=np.mean([b[tone]>.4*limit for b,ok in zip(both,shown) if ok],axis=0)>=.75
         weak&=seen==0
         inside,outside=weak[inner].mean(),weak[ring].mean()
-        if faint and inside>1.6*outside+.004 and inside<.4:
+        if (faint or moving) and inside>1.6*outside+.004 and inside<.4:
             seen[inner][weak[inner]]=255
         elif strong and weak[inner].sum()>.5*(seen[inner]>0).sum():
             return None
-        chosen=np.stack([c for c,ok in zip(crops,shown) if ok])
-        drift=np.median(np.abs(chosen.astype(np.int16)-look).max(axis=3),axis=0)
         still=drift<10
         # The contour drawn around letters has the opposite tone.
         other=np.stack([b[1-tone]>limit for b,ok in zip(both,shown) if ok]).mean(axis=0)>=steady
@@ -318,6 +655,45 @@ class Erase:
             alpha=cv.resize(cv.GaussianBlur(mask,(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR)
             return ('text',(L,T,R,B),mask,alpha.astype(np.float32)[:,:,None]/255,cut)
         return self.cover(panel,L,T,protect)
+
+    @staticmethod
+    def find(crops,both,inner,ring,limits,steady,strong=False):
+        """The limit and the tone at which only lettering is selected."""
+        found=None
+        for limit in limits:
+            for tone in (0,1):
+                hits=np.stack([b[tone]>limit for b in both])
+                freq=hits.mean(axis=0)
+                peak=np.percentile(freq[inner],98)
+                if peak*len(crops)<2 and len(crops)>2:
+                    continue
+                # Lettering repeats at one place; footage behind it does not.
+                # Its strongest pixels tell in which frames the text is shown.
+                seeds=np.zeros(freq.shape,bool)
+                seeds[inner]=freq[inner]>=.8*peak
+                shown=hits[:,seeds].mean(axis=1)>=.5
+                if shown.sum()<min(2,len(crops)):
+                    continue
+                seen=np.zeros(freq.shape,np.uint8)
+                seen[inner]=(hits[shown].mean(axis=0)[inner]>=steady)*255
+                area=seen[inner]>0
+                part=area.mean()
+                if not .004<part<.55:
+                    continue
+                look=np.median(np.stack([c for c,ok in zip(crops,shown) if ok]),axis=0).astype(np.uint8)
+                around=np.median(look[ring],axis=0)
+                # Gaps between letters have the colour of the surroundings.
+                apart=np.abs(look[seen>0].astype(np.int16)-around).max(axis=1).mean()
+                # Lettering reaches across its box, stray highlights do not.
+                bins=np.array_split(area.any(axis=0),min(12,area.shape[1]))
+                lines=np.array_split(area.any(axis=1),min(12,area.shape[1]))
+                wide=min(np.mean([b.any() for b in bins]),1.2*np.mean([b.any() for b in lines if b.size]))
+                if strong and wide<.6:
+                    continue
+                score=apart*min(1,wide/.7)**2*(1 if part<.4 else .6)*(1+.25*(limit>=limits[1]))
+                if found is None or score>found[0]:
+                    found=score,seen,shown,look,around,limit,tone
+        return found
 
     def cover(self,panel,L,T,protect):
         k,size=self.k,self.size
@@ -518,19 +894,158 @@ class Erase:
                 x[known]=old[known]
         return x
 
-    def apply(self,image):
+    def close(self,static=None):
+        """Every place which never shows the scene itself, reduced by k. Called
+        when all jobs are known."""
+        k=self.k
+        closed=np.zeros((max(1,self.h//k),max(1,self.w//k)),np.uint8)
+        for mask in static or ():
+            closed|=self.small(mask,cv.INTER_NEAREST)
+        for kind,(L,T,R,B),data,_,_ in self.jobs:
+            if kind=='text':
+                part=closed[T//k:T//k+data.shape[0],L//k:L//k+data.shape[1]]
+                part|=data[:part.shape[0],:part.shape[1]]
+            elif kind=='panel':
+                x,y,u,v=data
+                closed[y//k:v//k+1,x//k:u//k+1]=255
+        self.closed=closed
+
+    def hidden(self,n,window):
+        """What is covered by added graphics in frame n."""
+        x0,y0,x1,y1=window
+        out=self.closed[y0:y1,x0:x1].copy()
+        for kind,(_,T,_,_),data,_,_ in self.jobs:
+            hole=data.at(n) if kind=='live' else None
+            if hole is None:
+                continue
+            top=T//self.k
+            a,b=max(y0,top),min(y1,top+hole.shape[0])
+            if a<b:
+                out[a-y0:b-y0]|=hole[a-top:b-top,x0:x1]
+        return out
+
+    def apply(self,image,donors=()):
+        """Donors are (number of the frame, original frame) near this one."""
         if not self.jobs:
             return image
+        if self.closed is None:
+            self.close()
         out=image.copy()
-        for kind,(L,T,R,B),data,alpha,_ in self.jobs:
-            old=out[T:B,L:R]
-            if kind=='text':
-                fill=self.soft(self.small(old),data)
-                fill=cv.resize(fill,(R-L,B-T),interpolation=cv.INTER_LINEAR)
-            else:
+        holes=[data.take(self.small(image[T:B])) if kind=='live' else data if kind=='text' else None
+            for kind,(L,T,R,B),data,_,_ in self.jobs]
+        for (kind,(L,T,R,B),data,alpha,_),hole in zip(self.jobs,holes):
+            if kind=='panel':
+                old=out[T:B,L:R]
                 fill=self.extend(out,data,(L,T,R,B))
-            out[T:B,L:R]=np.clip(old*(1-alpha)+fill*alpha+.5,0,255).astype(np.uint8)
+                out[T:B,L:R]=np.clip(old*(1-alpha)+fill*alpha+.5,0,255).astype(np.uint8)
+            elif hole is not None and hole.any():
+                self.lift(out,hole,L//self.k,T//self.k,donors)
+        self.now+=1
         return out
+
+    def lift(self,image,hole,left,top,donors):
+        """Take the letters away: pixels of the scene seen in nearby frames
+        first, a smooth transition only where no frame shows the scene."""
+        k=self.k
+        H,W=self.closed.shape
+        x,y,w,h=cv.boundingRect(hole)
+        pad=max(24,round(.11*self.size/k))
+        x0,y0,x1,y1=max(0,left+x-pad),max(0,top+y-pad),min(W,left+x+w+pad),min(H,top+y+h+pad)
+        full=np.zeros((y1-y0,x1-x0),np.uint8)
+        h,w=min(h,y1-top-y),min(w,x1-left-x)
+        full[top+y-y0:top+y-y0+h,left+x-x0:left+x-x0+w]=hole[y:y+h,x:x+w]
+        area=image[y0*k:y1*k,x0*k:x1*k]
+        size=(area.shape[1],area.shape[0])
+        src=cv.resize(area,full.shape[::-1],interpolation=cv.INTER_AREA)
+        rest=full.copy()
+        result=area.copy()
+        if donors:
+            self.borrow(src,result,full,rest,(x0,y0,x1,y1),donors)
+        if rest.any():
+            fill=self.soft(cv.resize(result,full.shape[::-1],interpolation=cv.INTER_AREA),rest)
+            self.blend(result,cv.resize(fill,size,interpolation=cv.INTER_LINEAR),rest)
+        self.blend(area,result,full)
+
+    @staticmethod
+    def blend(below,above,mask):
+        alpha=cv.resize(cv.GaussianBlur(mask,(3,3),0),below.shape[1::-1],interpolation=cv.INTER_LINEAR)
+        alpha=alpha.astype(np.float32)[:,:,None]/255
+        below[:]=np.clip(below*(1-alpha)+above*alpha+.5,0,255).astype(np.uint8)
+
+    def borrow(self,src,result,full,rest,window,donors):
+        """Copy the scene from other frames, moved along with the camera."""
+        x0,y0,x1,y1=window
+        k,n=self.k,self.now
+        wh=full.shape[::-1]
+        brush=np.ones((5,5),np.uint8)
+        clear=cv.bitwise_not(cv.dilate(cv.bitwise_or(self.hidden(n,window),full),brush))
+        gray=cv.cvtColor(src,cv.COLOR_BGR2GRAY)
+        points=cv.goodFeaturesToTrack(gray,60,.01,6,mask=clear)
+        if points is None or len(points)<6:
+            return
+        enough=.03*cv.countNonZero(full)
+        for number,frame in donors:
+            if cv.countNonZero(rest)<=enough:
+                break
+            other=frame[y0*k:y1*k,x0*k:x1*k]
+            low=cv.resize(other,wh,interpolation=cv.INTER_AREA)
+            free=cv.bitwise_not(cv.dilate(self.hidden(number,window),brush))
+            target=cv.cvtColor(low,cv.COLOR_BGR2GRAY)
+            q,ok,err=cv.calcOpticalFlowPyrLK(gray,target,points,None,winSize=(17,17),maxLevel=3,
+                criteria=(cv.TERM_CRITERIA_COUNT|cv.TERM_CRITERIA_EPS,14,.05))
+            good=((ok==1)&(err<17)).ravel()
+            if good.sum()<6:
+                continue
+            mat,inliers=cv.estimateAffinePartial2D(points[good],q[good],ransacReprojThreshold=1.5,maxIters=100)
+            if mat is None or inliers.sum()<max(6,.5*good.sum()) or not .88<mat[0,0]<1.13 or abs(mat[0,1])>.12:
+                continue
+            valid=cv.warpAffine(free,mat,wh,flags=cv.WARP_INVERSE_MAP|cv.INTER_NEAREST)
+            missing=cv.bitwise_and(rest,valid)
+            if cv.countNonZero(missing)<.02*cv.countNonZero(full):
+                continue
+            patch=cv.warpAffine(low,mat,wh,flags=cv.WARP_INVERSE_MAP|cv.INTER_LINEAR)
+            common=cv.bitwise_and(clear,valid)
+            if cv.countNonZero(common)<200:
+                continue
+            gap=src.astype(np.float32)-patch
+            dif=np.abs(gap).max(axis=2)
+            if dif[common>0].mean()>16:
+                continue
+            # Something moved here on its own: this frame shows another scene.
+            bad=((dif>30)&(common>0)).astype(np.uint8)
+            bad=cv.dilate(cv.morphologyEx(bad,cv.MORPH_OPEN,np.ones((2,2),np.uint8)),np.ones((9,9),np.uint8))
+            missing[bad>0]=0
+            if not missing.any():
+                continue
+            # The light may differ a little between the frames.
+            trust=(common>0)&(bad==0)
+            if not trust.any():
+                continue
+            gap=self.soft(gap,np.where(trust,0,255).astype(np.uint8))
+            move=mat.copy()
+            move[:,2]*=k
+            size=(other.shape[1],other.shape[0])
+            sharp=cv.warpAffine(other,move,size,flags=cv.WARP_INVERSE_MAP|cv.INTER_LINEAR).astype(np.float32)
+            self.blend(result,sharp+cv.resize(cv.blur(gap,(7,7)),size,interpolation=cv.INTER_LINEAR),missing)
+            rest[missing>0]=0
+
+    def watch(self,image):
+        """Look at a frame before its turn comes."""
+        for kind,(L,T,R,B),data,_,_ in self.jobs:
+            if kind=='live':
+                data.watch(self.small(image[T:B]))
+
+    def moments(self,count=3):
+        """Frames with the most text in each part of the clip: the finished
+        video is examined there, not only at fixed times."""
+        chosen=set()
+        for kind,_,text,_,_ in self.jobs:
+            start=0
+            for part in np.array_split(np.array(text.size),count) if kind=='live' else ():
+                if len(part) and part.max()>0:
+                    chosen.add(start+int(part.argmax()))
+                start+=len(part)
+        return sorted(chosen)[:count]
 
     def extend(self,image,panel,roi):
         x,y,u,v=panel
@@ -601,10 +1116,12 @@ def main(file,out,config,montage=()):
     erase=Erase(w,h,added,frames,restore.protect,int(config.get('guc') or 0),config.get('setirler'))
     # A lettered logo is also removed stroke by stroke. A solid badge, or a
     # mark shown only for a while, keeps using pixels of neighbouring frames.
+    marks=[erase.whole(box,frames,restore.protect) for box in marks]
     rest=[box for box in marks if not erase.add(box,frames,restore.protect,0,'text')]
-    if len(rest)<len(marks):
+    if rest!=config['ortuk'] and marks:
         erase.order()
         restore=Restore(w,h,{**config,'ortuk':rest})
+    erase.close([restore.active,restore.protect])
     del frames
     ff=['ffmpeg','-nostdin','-loglevel','error','-threads','2','-filter_threads','1']
     trim=['-t',str(config['trim'])] if (config.get('trim') or 0)>0 else []
@@ -619,13 +1136,14 @@ def main(file,out,config,montage=()):
     step=max(1,min(10,200000000//(w*h*24)))
     future=deque()
     past=deque(maxlen=6*step)
-    count=0
+    count=done=0
     try:
         while True:
             data=dec.stdout.read(w*h*3)
             if data:
                 frame=np.frombuffer(data,np.uint8).reshape(h,w,3)
                 future.append(restore.entry(frame,count))
+                erase.watch(frame)
                 count+=1
                 if len(future)<=6*step:
                     continue
@@ -643,12 +1161,21 @@ def main(file,out,config,montage=()):
                     refs.append((hop,*past[-hop]))
             if not fast and 2*step<len(past)<4*step:
                 refs.append((len(past),*past[0]))
-            enc.stdin.write(memoryview(np.ascontiguousarray(erase.apply(restore.fix(cur,refs)))))
+            near=[]
+            if erase.jobs:
+                for hop in (step,3*step,6*step):
+                    if len(future)>=hop:
+                        near.append((done+hop,future[hop-1][0]))
+                    if len(past)>=hop:
+                        near.append((done-hop,past[-hop][0]))
+            enc.stdin.write(memoryview(np.ascontiguousarray(erase.apply(restore.fix(cur,refs),near))))
             past.append(cur)
+            done+=1
         enc.stdin.close()
         if dec.wait() or enc.wait() or not count:
             raise ValueError('ffmpeg')
-        print('OK',count)
+        shown=[round(i/fps,2) for i in erase.moments()]
+        print('OK',count,*(['ANLAR',*shown] if shown else []))
     finally:
         for proc in (dec,enc):
             if proc.poll() is None:
@@ -656,5 +1183,34 @@ def main(file,out,config,montage=()):
             proc.wait()
 
 
-if __name__=='__main__':
+def measure(file,config):
+    """Which of the measured texts are captions replacing each other. Speech
+    subtitles are kept as they are, so this is known before the montage."""
+    meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',file]))['streams'][0]
+    w,h=meta['width'],meta['height']
+    if any(int(e.get('rotation',0))%180 for e in meta.get('side_data_list',[])):
+        w,h=h,w
+    if min(w,h)<16 or w*h>4096*2160:
+        raise ValueError('size')
+    length=float(meta.get('duration') or config.get('duration') or 10)
+    if (config.get('trim') or 0)>0:
+        length=min(length,config['trim'])
+    frames=samples(file,w,h,length,32)
+    erase=Erase(w,h,[],frames)
+    result=[]
+    for box in config['zolaqlar']:
+        zone=erase.zone(box,frames)
+        found=erase.captions(box,frames) if zone and not erase.strip(zone) else None
+        if not found:
+            result.append(None)
+            continue
+        _,_,texts,count,(x0,y0,x1,y1),share=found
+        result.append({'metn':texts,'kadr':count,'pay':round(share,2),'san':round(length*count/max(1,len(frames))/texts,2),
+            'qutu':[round(float(v),4) for v in (x0/w,y0/h,(x1-x0)/w,(y1-y0)/h)]})
+    print(json.dumps(result))
+
+
+if __name__=='__main__' and sys.argv[1]=='--olc':
+    measure(sys.argv[2],json.load(sys.stdin))
+elif __name__=='__main__':
     main(sys.argv[1],sys.argv[2],json.load(sys.stdin),sys.argv[3:])

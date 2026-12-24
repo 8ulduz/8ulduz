@@ -153,3 +153,27 @@ test("Son yoxlama bizim öz bloku mənbə yazısı saysa, video itmir, başqa ye
   assert.ok((await yox([],true)).sebeb);
   assert.ok((await yox(bizim,true,false)).sebeb);
 });
+
+test("danışığın dəyişən altyazısı bütöv saxlanır, nitqsiz şərh və duran başlıq silinir",()=>{
+  const Z=require("../.github/scripts/v2/zolaq.cjs"), b=[.3,.65,.3,.07], q=[.1,.64,.8,.1];
+  const olcu=[{metn:9,kadr:18,pay:.1,san:3,qutu:q}];
+  assert.deepEqual(Z.altyaziAyir([b],olcu,[[0,0,.1,.1]],true),{zolaqlar:[],danisiq:[[0,0,.1,.1],q],saxlanan:[q]});
+  assert.deepEqual(Z.altyaziAyir([b],olcu,[],undefined).saxlanan,[q]);
+  assert.deepEqual(Z.altyaziAyir([b],olcu,[],false),{zolaqlar:[b],danisiq:[],saxlanan:[]});
+  for (const o of [null,[null],[{...olcu[0],metn:2}],[{...olcu[0],san:12}],[{...olcu[0],pay:.9}],[{...olcu[0],qutu:[0,0,NaN,1]}]])
+    assert.deepEqual(Z.altyaziAyir([b],o,[],true).zolaqlar,[b]);
+});
+test("saxlanan altyazını son yoxlama başlıq sayırsa, növbəti cəhd onu bütöv silir",()=>{
+  const Son=require("../.github/scripts/v2/son-kadr.cjs"), q=[.1,.64,.8,.1];
+  const o={yazilar:[],ortuk:[],zolaqlar:[],danisiq:[q],saxlanan:[q]};
+  assert.equal(Son.duzelt(o,{sx:1080,sy:1920,dx:0,dy:0},[{tip:"basliq",box_2d:[650,300,720,600]}],0),true);
+  assert.deepEqual([o.saxlanan,o.danisiq,o.zolaqlar.length],[[],[],1]);
+  assert.ok(o.zolaqlar[0][0]<=.1 && o.zolaqlar[0][2]>=.79);
+});
+test("son yoxlama yazının silindiyi anlara da baxır",()=>{
+  const MD=require("../.github/scripts/v2/media.cjs"), a=MD.anlar(90,true,[20,50,80]);
+  assert.equal(a.length,6);
+  for (const t of ["20.00","50.00","80.00"]) assert.ok(a.includes(t));
+  assert.deepEqual(a.map(Number),a.map(Number).slice().sort((x,y)=>x-y));
+  assert.deepEqual(MD.anlar(90,true,[]),MD.anlar(90,true));
+});
