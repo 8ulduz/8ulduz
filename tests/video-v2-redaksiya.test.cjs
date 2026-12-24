@@ -24,7 +24,8 @@ test("Demon 20:46 hava və üç təsdiqdən sonra da hər iki hesabı təzə xə
   }
   const r=await H.rezerv(s,xeber("az"),{env:e,now});
   assert.deepEqual(net(r.yalniz),meta);
-  assert.deepEqual(net(R.plan(s,now+1000,e,xeber("iki")).az),[]);
+  assert.deepEqual(net(R.plan(s,now+1000,e,xeber("iki")).az),meta);
+  assert.equal(R.plan(s,now+1000,e).hesablar.instagram.yer,false);
   assert.deepEqual(net(R.plan(s,now+1000,e,sexsi).sahib),meta);
 });
 test("Üç xəbərdən sonra dördüncü redaksiya yeri ayrıdır, hava və sahibə saatlıq qadağa yoxdur",()=>{
@@ -56,8 +57,12 @@ test("Gündəlik proqnozdan əvvəlki 15 dəqiqə və növbədəki təsdiq təz�
   H.qeydPost(s,xeber("son",t),t,meta);
   assert.deepEqual(net(R.plan(s,t+6*M,env,hava).az),meta);
   H.qeydPost(s,hava,t+6*M,meta);
-  assert.deepEqual(net(R.plan(s,t+15*M-1,env).az),[]);
-  assert.deepEqual(net(R.plan(s,t+15*M,env).az),meta);
+  // Təzə xəbər aranı gözləmir, qalan redaksiya materialı gözləyir.
+  for (const [ara,yer] of [[15*M-1,false],[15*M,true]]) {
+    const p=R.plan(s,t+ara,env);
+    assert.deepEqual(net(p.az),meta);
+    for (const n of meta) assert.equal(p.hesablar[n].yer,yer);
+  }
 });
 test("Naməlum cəhd, redaksiya rezervi və hesab fasiləsi qorunur, digər platformaların həddi dəyişmir",()=>{
   const s=H.bos();
@@ -66,7 +71,8 @@ test("Naməlum cəhd, redaksiya rezervi və hesab fasiləsi qorunur, digər plat
   for(let i=0;i<5;i++)H.qeydPost(s,{id:"s"+i,sahib:true},now-(i+1)*M,["telegram","youtube","tiktok"]);
   const p=R.plan(s,now,{...env,TIKTOK:"1"},sexsi);
   assert.deepEqual(p.sahib,meta);
-  assert.deepEqual(p.az,[]);
+  assert.deepEqual(p.az,meta);
+  assert.equal(p.hesablar.facebook.yer,false);
   assert.equal(p.hesablar.facebook.rezerv,1);
   assert.equal(p.hesablar.instagram.rezerv,1);
   s.fasileSon={instagram:now+M};

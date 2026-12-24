@@ -15,28 +15,29 @@ function hal(ara=2) {
   return s;
 }
 
-test("Təzə yerli xəbər və hava yalnız son qəbzdən 15 dəqiqə keçəndə hər iki hesaba seçilir", async () => {
+test("Təzə yerli xəbər və hava son qəbzdən 15 dəqiqə gözləmədən hər iki hesaba seçilir", async () => {
   for (const x of [xeber, {...xeber,m:"hava",title:"Bakıda sabah yağış yağacaq",_derc:now-4*deq}]) {
     const dolu = hal();
+    for (const d of [20,30,40]) H.qeydPost(dolu,{id:"d"+d,sahib:true},now-d*deq,meta);
     assert.equal(R.plan(dolu,now,env).xeberYer,false);
     assert.deepEqual(R.plan(dolu,now,env,x).az,[]);
     assert.equal((await H.rezerv(dolu,x,{now,env})).ok,false);
-    const s = hal(15), p = R.plan(s,now,env);
+    const s = hal(), p = R.plan(s,now,env);
     assert.equal(p.xeberYer,true);
     assert.deepEqual(Q.secimHovuzu([x],now,[],s,p).list,[x]);
     assert.deepEqual((await H.rezerv(s,x,{now,env})).yalniz,meta);
-    assert.equal(R.plan(s,now,env).xeberYer,false);
-    assert.deepEqual(R.plan(s,now,env,{...x,id:"ikinci"}).az,[]);
+    assert.deepEqual(R.plan(s,now,env,{...x,id:"ikinci"}).az,meta);
+    assert.deepEqual(R.plan(s,now,env,{tesdiqli:true}).diger,[]);
     await H.bitir(s,x,now,meta,env);
     assert.equal((await H.rezerv(s,x,{now,env})).ok,false);
   }
 });
 
-test("Hətta imzalı tapşırıq Meta fasiləsini gözləyir, Telegram növbəsi açıq qalır", () => {
+test("Təsdiqli və imzalı tapşırıq 15 dəqiqəni gözləyir, təzə xəbər gözləmir, Telegram növbəsi açıq qalır", () => {
   const s = hal();
-  for (const x of [{...xeber,_derc:now-4*deq-1}, {...xeber,publishedAt:null},
-    {...xeber,tesdiqli:true}, {...xeber,_az:false}])
+  for (const x of [{...xeber,tesdiqli:true}, {...xeber,_az:false}])
     assert.deepEqual(R.plan(s,now,env,x)[R.payOf(x)],[]);
+  assert.deepEqual(R.plan(s,now,env,xeber).az,meta);
   for (const botTesdiq of [true,false]) {
     const x={sahib:true,botTesdiq};
     assert.deepEqual(R.plan(s,now,env,x).sahib,["telegram"]);
@@ -60,7 +61,7 @@ test("Hesab fasiləsi, son 60 dəqiqənin dörd yeri və 6/10 bölgüsü sürət
   assert.equal(R.plan(s,now,env).xeberYer,false);
 });
 
-test("16:17–16:35 sıxlığında saatlıq hədd qorunur, sonra hər iki hesabda 15–20 dəqiqə ara qalır",async()=>{
+test("16:17–16:35 sıxlığında saatlıq hədd qorunur, 15 dəqiqəlik aranı yalnız təzə xəbər keçir",async()=>{
   const s=H.bos(), t=Date.parse("2026-12-16T16:00:00+04:00");
   const az=[1026,1597,1736,2107], fb=[1017,1573,1712,2098];
   for (const i of [2,1,3,0]) s.posted.push({id:"p"+i,t:t/1000,nets:meta,vaxt:{instagram:t+az[i]*1000,facebook:t+fb[i]*1000}});
@@ -68,6 +69,7 @@ test("16:17–16:35 sıxlığında saatlıq hədd qorunur, sonra hər iki hesabd
   assert.equal(R.hesab(s,"instagram",t+70*deq).novbeti,t+4626000);
   assert.equal(R.hesab(s,"facebook",t+70*deq).novbeti,t+4617000);
   const evvel={}, say={};
+  let tez=0;
   for(let i=0;i<6*60;i++) {
     const v=ilk+i*12000;
     const x=i%2 ? {nov:"tg",_az:true,id:"x"+i,publishedAt:new Date(v-deq).toISOString(),_derc:v-deq} :
@@ -81,11 +83,12 @@ test("16:17–16:35 sıxlığında saatlıq hədd qorunur, sonra hər iki hesabd
     const bitdi=v+45000;
     await H.bitir(s,x,bitdi,aciq,e);
     for(const n of aciq) {
-      if(evvel[n]) assert.ok(bitdi-evvel[n]>=15*deq && bitdi-evvel[n]<=20*deq);
+      if(evvel[n] && bitdi-evvel[n]<15*deq) { tez++; assert.equal(R.payOf(x),"az"); }
       assert.ok(R.hesab(s,n,bitdi).say<=4);
       evvel[n]=bitdi; say[n]=(say[n]||0)+1;
     }
   }
+  assert.ok(tez>0);
   for(const n of meta) assert.ok(say[n]>=4);
 });
 

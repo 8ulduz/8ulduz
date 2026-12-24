@@ -3,6 +3,8 @@
 // paylaşıla bilər, Instagram-ın növbəti yeri üçün təzə xəbər seçiləcək.
 const Q = require("./qayda.cjs");
 const SAAT = 3600e3, GUN = 24 * SAAT;
+// Sahib, 2026-12-24: təzə yerli xəbər bu aranı gözləmir, beş dəqiqəyə
+// köhnəlir. Saatlıq hədd və hesab fasiləsi xəbərə də aiddir.
 const META_ARA = 15 * 60000;
 // YouTube dərc vaxtını bizim qəbzdən bir neçə saniyə fərqli yazır. Dolu
 // saatın ilk yeri dərhal açılanda nəzarətçi 60 dəqiqədə altı video görürdü.
@@ -76,11 +78,11 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
   // redaksiyanın son qəbzini və sürüşən saatını irəli çəkmir.
   vaxtlar.sort((a,b) => b-a);
   const son = vaxtlar[0] || 0;
-  const novbeti = Math.max(fasileSon, meta && son ? son+META_ARA : 0,
-    vaxtlar.length >= hedd ? vaxtlar[hedd-1]+pencere : 0);
+  const saatYeri = Math.max(fasileSon, vaxtlar.length >= hedd ? vaxtlar[hedd-1]+pencere : 0);
+  const novbeti = Math.max(saatYeri, meta && son ? son+META_ARA : 0);
   const yer = now >= novbeti;
   xeberler.sort((a,b)=>b-a);
-  const xeberVaxt = Math.max(novbeti,xeberler.length>=AZ_SAAT ? xeberler[AZ_SAAT-1]+SAAT : 0);
+  const xeberVaxt = Math.max(saatYeri,xeberler.length>=AZ_SAAT ? xeberler[AZ_SAAT-1]+SAAT : 0);
   const digerVaxt = Math.max(novbeti,...digerler.map(t=>t+SAAT));
   const ara = SAAT / hedd, kecen = now - gun;
   // Pəncərənin əvvəlində 60/40 bölgüsündən geri qalan növü gözlə.
@@ -90,7 +92,7 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
   // Hazır kino varsa, əlavə 7,5 dəqiqəlik blok başlamasın.
   const sec = meta && (son ? now-son < META_ARA+120000 : kecen % ara < ara / 2);
   return { ...pay, gunluk, minimum, say, rezerv, hedd, yer, redaksiya:yer, azUstun, reels, fasileSon,
-    novbeti, son, vaxtlar, ayrica, elave, xeberVaxt, digerVaxt, xeberSay:xeberler.length,
+    novbeti, son, vaxtlar, ayrica, elave, xeberVaxt, xeberAciq:now>=xeberVaxt, digerVaxt, xeberSay:xeberler.length,
     xeberYer:pay.xeberYer && (!sec || azUstun),
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
 }
@@ -140,7 +142,8 @@ function plan(state, now, env, x = {}) {
     state.posted?.some(p=>p.id===g.id && p.t===g.rezT && !p.nets?.includes(n) &&
       !(bosaldi(p,n) && g.sonra>now)));
   const ilk = Object.fromEntries(adlar.map(n=>[n,gozleyen(n)]));
-  const aciq = adlar.filter(n => n !== "telegram" && (!ilk[n] || ayri(env,n)) && hesablar[n].yer);
+  const bos = adlar.filter(n => n !== "telegram" && (!ilk[n] || ayri(env,n)));
+  const aciq = bos.filter(n => hesablar[n].yer);
   const elave = adlar.filter(n=>ayri(env,n) && hesablar[n].fasileSon<=now);
   // Yalnız sabit 6/4 rejimində proqnoza altıncı yer lazımdır.
   // Saatlıq son yeri yalnız buraxılışdan əvvəlki 60 dəqiqədə qoru.
@@ -170,7 +173,7 @@ function plan(state, now, env, x = {}) {
     const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => metadir(n) && hesablar[n][nov]);
     const sigir = h => teze ? minimum || h.az < Q.AZ_SAY : h.tesdiq < Q.AZ_ONLUQ-Q.AZ_SAY;
-    const nets = aciq.filter(n => (n!=="tiktok" || hazir || avtoQutuYeri(state,now,env)) && now>=(teze ? hesablar[n].xeberVaxt : hesablar[n].digerVaxt) && !saxla(n,teze) &&
+    const nets = (teze ? bos : aciq).filter(n => (n!=="tiktok" || hazir || avtoQutuYeri(state,now,env)) && now>=(teze ? hesablar[n].xeberVaxt : hesablar[n].digerVaxt) && !saxla(n,teze) &&
       (hesablar[n][nov] || (secilib && metadir(n) && sigir(hesablar[n]))));
     if (elave.length && (teze ? Q.havadir(x) : x.tesdiqli && x.botTesdiq))
       return adlar.filter(n=>elave.includes(n) || nets.includes(n));
@@ -232,7 +235,7 @@ function hesabat(plan) {
     (h.ayrica ? " redaksiya, xəbər " + h.xeberSay + "/" + AZ_SAAT + ", əlavə qəbz " + h.elave : "") +
     (ad === "facebook" ? " Reels və naməlum format (24 saat, rezerv daxil) " + h.reels : "") +
     (metadir(ad) ? (h.ayrica ? " xəbər" : "") +
-      (h.yer && h.xeberVaxt===h.novbeti ? " açıq" : " növbə " + new Date(h.xeberVaxt+4*SAAT).toISOString().slice(11,19)) : "") +
+      (h.xeberAciq ? " açıq" : " növbə " + new Date(h.xeberVaxt+4*SAAT).toISOString().slice(11,19)) : "") +
     (h.minimum ? " gün AZ " + h.gunluk.az + " digər " + h.gunluk.diger +
       " təsdiq " + h.gunluk.tesdiq + " şəxsi " + h.gunluk.sahib :
       " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY))
