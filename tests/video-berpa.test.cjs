@@ -70,3 +70,18 @@ test("Köhnə və yeni altyazılar silinmir, təkcə danışıq sahəsi videonu 
   assert.deepEqual(o.ortuk,[]);
   assert.deepEqual(o.danisiq,[line]);
 });
+
+// 24 dekabr: dünya videosunun yolu «ağır» cavabını tanımırdı. Səbəb «naməlum
+// xəta» yazılırdı və eyni video 24 saat ərzində təkrar-təkrar hazırlanırdı.
+test("silinməyən iri yazı hər iki montaj yolunda eyni səbəblə dayanır, çıxış faylı olmasa da", t => {
+  const {AGIR} = require("../.github/scripts/video-berpa.cjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),"8u-agir-"));
+  t.after(() => fs.rmSync(dir,{recursive:true,force:true}));
+  const file = path.join(dir,"v.mp4"); fs.writeFileSync(file,"x");
+  const cagir = r => berpa({file,sil:[[.1,.1,.2,.1]],dir},()=>r);
+  assert.deepEqual(cagir({status:0,stdout:"AGIR\n"}),{ok:false,sebeb:AGIR});
+  assert.match(AGIR,/təmiz silinmir$/);
+  assert.match(cagir({status:null,stdout:"",error:{code:"ETIMEDOUT"}}).sebeb,/^kadr bərpası/);
+  assert.equal(cagir({status:1,stdout:""}).sebeb,"mənbə nişanının kadrlar üzrə bərpası alınmadı");
+  assert.deepEqual(fs.readdirSync(dir),["v.mp4"]);
+});

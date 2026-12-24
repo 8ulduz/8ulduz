@@ -657,6 +657,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
     if (montajOpts.teze) montajOpts.silVaxt = Math.round(Math.max(10,Math.min(45,Q.montajQal(gec())/1000-95-1.2*montajOpts.duration)));
+    // Önbaxış ən aşağı prioritetlə işləyir. Uzun videoda rəsmə az vaxt qalır.
+    else if (!sec.sahib) montajOpts.silVaxt = Math.round(Math.max(20,Math.min(90,165-1.35*montajOpts.duration)));
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
     if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "silindi")+", sahə "+montajOpts.zolaqlar.length,env);

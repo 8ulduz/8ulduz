@@ -29,6 +29,8 @@ test("dolu təsdiq növbəsi xəbəri saxlamır, gözləyən iki montajın fayll
   const {state,jobs,poll} = sinaq(t);
   const adi = {id:"maraq",m:"maraqli"};
   poll([adi]);
+  // 320 saniyəlik montajdan sonra son yoxlamaya da vaxt qalır.
+  assert.equal(jobs[0].timeout,480000);
   state.gozle = Array.from({length:4},(_,i)=>({id:"g"+i,t:now-600000,until:now+3600000}));
   jobs[0].bitir(false);
   poll([namelum]);
@@ -61,6 +63,21 @@ test("naməlum xəbərin ilkin yoxlaması da ilk dərc vaxtına tabedir",t=>{
   const vaxt = M.xeberVaxti(x,()=>now+80000,undefined,undefined,jobs[0].xeber);
   assert.equal(vaxt.bitdi(),true);
   assert.equal(M.xeberVaxti(x,()=>now+80000).bitdi(),false);
+});
+
+// 24 dekabr: vaxta sığmayan dünya videosu bütün gün təkrar hazırlanırdı,
+// hər cəhd bir neçə dəqiqə yer tuturdu.
+test("vaxta sığmayan dünya videosu bir dəfə təkrar yoxlanır, sonra bir gün gözləyir",t=>{
+  const {state,jobs,poll} = sinaq(t), adi = {id:"maraq",m:"maraqli"};
+  for (const [i,ara] of [300000,86400e3].entries()) {
+    const ms = i*400000;
+    poll([adi],ms);
+    assert.equal(jobs.length,i+1);
+    jobs[i].xeta("Bərpa və montaj vaxtı bitdi (timeout)");
+    assert.equal(poll([],ms),null);
+    assert.equal(state.montaj.baxis.xeta,"berpa");
+    assert.equal(state.baxildi[adi.id],now+ms+ara);
+  }
 });
 
 test("bir video yoxlanarkən yerli xəbər öz vaxtı ilə başlayır və hazır olanda dərhal çıxır",t=>{
