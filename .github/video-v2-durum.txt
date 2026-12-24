@@ -1,8 +1,3 @@
-v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 68dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 74dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 88dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 114dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 176dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 179dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 68dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 74dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 88dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 114dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 177dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 179dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 20, emalda 0, son saatda 2
@@ -34,6 +29,11 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels v
 v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 69dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 177dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 180dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 69dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 178dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 180dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 20, emalda 0, son saatda 2
 v2 skip: 2136111473176760338 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136110903548322130 — mövzu seçimi bağlıdır
 v2 skip: 2136110901665153061 — mövzu seçimi bağlıdır
@@ -47,9 +47,9 @@ v2 skip: 2136100927690162531 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136100835469750497 — mövzu seçimi bağlıdır
 v2 skip: 2136099828346097679 — mövzu seçimi bağlıdır
 v2 skip: 2136098506121035884 — təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb.)
-v2 skip: 2136097906738495926 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 16 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
-v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 69dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 178dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 180dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 5 namizəd (başqa 2, təhlükəsizlik 3): 2136125815356362975 69dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 178dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb.
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 751 ms — gələn 126, blok 31, köhnə 3, təkrar 32, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 5dəq-az 0, kvota-az 0
+v2 secim: 732 ms — gələn 125, blok 31, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 5dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 29-ci saniyədə hazırdır
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
