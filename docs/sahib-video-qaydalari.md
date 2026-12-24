@@ -360,9 +360,10 @@ Sahibin 1–2 dekabr və 16 dekabr 2026 göstərişləri avtomatik, təsdiqlənm
 Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzəştindən danışırdı, kadrda yemək bişirirdi; başlıq «Gil qabda yemək» yazıldı. Videoda danışıq varsa mövzu danışığın özüdür: arxadan gələn səs, danışanın kadrda başqa iş görməsi və ya görünməməsi «kadrda görünmür» səbəbi deyil. Başlıq və mətn kadrdan yox, danışığın yazısından yazılır (`video-dunya.cjs` `X_KADR_DANISIQ`, `KADR_TEMIR_DANISIQ`); kadrdakı iş başlığa yazılmır, faktlar yalnız danışıqdan.
 
 ### 36. Mənbənin başlığı və xəbər lövhəsi — tətbiq olunub
-- **Sahib, 2026-12-23:** «Belə xəbərlərdə mənbə yazısını ya silin, ya örtün», «Qayda ümumi olsun». Lövhə ilə örtməyə: «Loqoların üstünü biabırçı şəkildə örtübsən. Mən dedim onun silinmə üsulu olmalıdır».
-- **Kod:** `v2/yoxla.cjs` lövhəni fonu ilə birlikdə ölçür (`zolaqlar`), `v2/zolaq.cjs` kənardakını kəsir, içəridəkini `video-berpa.py` hərf-hərf silir və yerini ətrafdakı görüntü ilə doldurur, rəngli lövhə qoyulmur, `v2/son-kadr.cjs` hazır videoda qalığı tapıb montajı təkrarlayır. Müəllifin fonsuz yazıları (yer adı, tarix, şərh, emoji) da bura aiddir. Danışıq altyazısı və səhnənin real yazıları qalır.
-- **Test:** `tests/video-v2-zolaq.test.cjs`, `tests/video-v2-ortuk.test.cjs`.
+- **Sahib, 2026-12-23:** «Belə xəbərlərdə mənbə yazısını ya silin, ya örtün», «Qayda ümumi olsun». Lövhə ilə örtməyə: «Loqoların üstünü biabırçı şəkildə örtübsən. Mən dedim onun silinmə üsulu olmalıdır». 24 dekabr, hazır videoda bulanıq blok qalanda: «Bu silmə deyil, sadəcə bulanıqla gizlətməkdir».
+- **Kod:** `v2/yoxla.cjs` lövhəni fonu ilə birlikdə ölçür (`zolaqlar`), `v2/zolaq.cjs` kənardakını kəsir, içəridəkini `video_sil.py` silir, rəngli lövhə və bulanıq blok qoyulmur, `v2/son-kadr.cjs` hazır videoda qalığı tapıb montajı təkrarlayır. Müəllifin fonsuz yazıları (yer adı, tarix, şərh, emoji) da bura aiddir. Danışıq altyazısı və səhnənin real yazıları qalır.
+- **Silinmə:** yazının yerini hər an üçün mətn modeli (PP-OCRv4) tapır, arxasını şəkil modeli (LaMa) çəkir. Model yalnız bir neçə kadrı çəkir, qalan kadrlar kameranın hərəkəti ilə həmin kadrları izləyir, yazının yanında əvvəl görünən real görüntü çəkilmişdən üstün tutulur. Hər iki model işin öz maşınında işləyir, video heç yerə göndərilmir (`video-sil-model.sh`, `VIDEO_SIL_QOVLUQ`). Model yoxdursa belə video bulanıq blokla yayılmır, montaj rədd olunur.
+- **Test:** `tests/video-v2-zolaq.test.cjs`, `tests/video-v2-ortuk.test.cjs`, `tests/test_video_sil.py`, `tests/test_video_silinme.py`.
 
 ### 37. Azərbaycan və türk nitqi yazıya çevrilmir — tətbiq olunub
 - **Sahib, 2026-12-24:** «Azərbaycan və türk nitqini yazıya çevirmək lazım deyil».
