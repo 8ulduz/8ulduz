@@ -74,6 +74,21 @@ function pay(list) {
     if (list.some(([x,y,w,h])=>(i+.5)/100>=x && (i+.5)/100<=x+w && (j+.5)/100>=y && (j+.5)/100<=y+h)) n++;
   return n/1e4;
 }
+// Danışığın altyazısı ilk baxışda başlıq kimi ölçülə bilər. 2135737208216723460
+// videosunda türkcə tərcümə belə yarımçıq silinmişdi. Eyni yerdə bir-birini tez-tez
+// əvəz edən yazı altyazıdır və bütöv qalır. Səsdə nitq yoxdursa, o, müəllifin
+// şərhidir və bütöv silinir. nitq naməlumdursa (undefined), altyazı sayılır.
+function altyaziAyir(zolaqlar,olculer,danisiq=[],nitq) {
+  const qalan=[], saxlanan=[];
+  for (const [i,b] of zolaqlar.entries()) {
+    const q=olculer?.[i];
+    const altyazi=nitq!==false && q?.metn>=3 && q.san<=6 && !(q.pay>.5) && Array.isArray(q.qutu) && q.qutu.length===4 &&
+      q.qutu.every(v=>Number.isFinite(v) && v>=0) && q.qutu[0]<1 && q.qutu[1]<1 && q.qutu[2]>0 && q.qutu[3]>0;
+    if (altyazi) saxlanan.push([q.qutu[0],q.qutu[1],Math.min(q.qutu[2],1-q.qutu[0]),Math.min(q.qutu[3],1-q.qutu[1])]);
+    else qalan.push(b);
+  }
+  return {zolaqlar:qalan,danisiq:[...danisiq,...saxlanan],saxlanan};
+}
 // Pəncərədəki sahələri mənbənin tam kadrına qaytar.
 const menbede=(list,ic,width,height)=>ic ? list.map(([x,y,w,h])=>
   [(ic.x+x*ic.w)/width,(ic.y+y*ic.h)/height,w*ic.w/width,h*ic.h/height]) : list;
@@ -88,4 +103,4 @@ function blokOrtulu(silinen,m) {
   if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
   return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-module.exports={birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};
+module.exports={altyaziAyir,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};

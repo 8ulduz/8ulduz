@@ -47,6 +47,7 @@ on:
       - .github/scripts/video-telefon.cjs
       - .github/scripts/video-berpa.cjs
       - .github/scripts/video-berpa.py
+      - .github/scripts/video_sil.py
       - .github/scripts/dil-qrammatika.cjs
       - .github/scripts/video-serhed.cjs
       - .github/scripts/video-hava.cjs
@@ -231,6 +232,7 @@ jobs:
             .github/scripts/video-telefon.cjs
             .github/scripts/video-berpa.cjs
             .github/scripts/video-berpa.py
+            .github/scripts/video_sil.py
             .github/scripts/dil-qrammatika.cjs
             .github/scripts/video-serhed.cjs
             .github/scripts/video-hava.cjs
