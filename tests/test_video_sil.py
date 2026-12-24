@@ -69,9 +69,15 @@ class Berpa(unittest.TestCase):
         self.assertEqual((say, len(cixis)), (len(giris), len(giris)))
         return giris, cixis, plan, evez
 
-    def ferq(self, a, b, giris, temiz=None):
-        yer = cv.dilate((np.abs(giris.astype(int) - (b if temiz is None else temiz)).max(axis=2) > 25).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    def ferq(self, a, b, giris):
+        yer = cv.dilate((np.abs(giris.astype(int) - b).max(axis=2) > 25).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
         return float(np.abs(a.astype(int) - b)[yer].mean()) if yer.any() else 0.
+
+    @staticmethod
+    def oxsar(a, b, giris, temiz):
+        """Yazının yerində iki şəklin naxışı nə qədər eynidir: 1 tam eyni, 0 əlaqəsiz."""
+        yer = np.abs(giris.astype(int) - temiz).max(axis=2) > 25
+        return float(np.corrcoef(a[yer].ravel().astype(float), b[yer].ravel().astype(float))[0, 1])
 
     def test_suruselen_kamerada_esl_arxa_fon_qayidir(self):
         temiz = [self.yer[0][20 + 5 * i:20 + 5 * i + H, 15 + 2 * i:15 + 2 * i + W].copy() for i in range(75)]
@@ -96,8 +102,9 @@ class Berpa(unittest.TestCase):
         giris, cixis, _, evez = self.isle(temiz, [True] * 80)
         self.assertGreaterEqual(evez.say, 2)
         for i in (39, 40, 41, 60):
-            basqa = temiz[79 - i]
-            self.assertLess(self.ferq(cixis[i], temiz[i], giris[i]), .9 * self.ferq(cixis[i], basqa, giris[i], temiz[i]))
+            oz, kohne = [self.oxsar(cixis[i], temiz[n], giris[i], temiz[i]) for n in (i, 79 - i)]
+            self.assertLess(kohne, .4)
+            self.assertGreater(oz, kohne)
             # Hərflərin rəngi heç yerdə qalmır.
             b, g, r = [cixis[i][:, :, k].astype(int) for k in range(3)]
             self.assertEqual(int(((r > 205) & (b > 205) & (g < 90)).sum()), 0)

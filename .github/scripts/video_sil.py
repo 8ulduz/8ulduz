@@ -103,31 +103,36 @@ def fine(image):
     """How much every spot changes within about half a pixel. A move cannot
     be followed more exactly, so this much is not an error."""
     k=np.ones((3,3),np.uint8)
-    image=image.astype(np.float32)
-    return .35*(cv.dilate(image,k)-cv.erode(image,k)).max(axis=2)
+    return .35*most(cv.morphologyEx(np.asarray(image,np.float32),cv.MORPH_GRADIENT,k))
+
+
+def most(image):
+    """The largest of the three channels."""
+    b,g,r=cv.split(image)
+    return cv.max(cv.max(b,g),r)
 
 
 def soft(image,hole):
     """Continue the visible values smoothly into the hole."""
     levels=[]
-    x,w=image.astype(np.float32),(hole==0).astype(np.float32)
-    if x.ndim==2:
-        x=x[:,:,None]
-    while min(w.shape)>3 and not w.all():
-        levels.append((x,w))
-        size=((w.shape[1]+1)//2,(w.shape[0]+1)//2)
-        part=cv.resize(w,size,interpolation=cv.INTER_AREA)
-        x=cv.resize(x*w[:,:,None],size,interpolation=cv.INTER_AREA).reshape(*part.shape,-1)/np.maximum(part,1e-4)[:,:,None]
-        w=(part>1e-3).astype(np.float32)
-    if not w.all():
-        x[w==0]=x[w>0].mean(axis=0) if w.any() else 0
-    for old,w in reversed(levels):
-        x=cv.resize(x,(w.shape[1],w.shape[0]),interpolation=cv.INTER_LINEAR).reshape(*w.shape,-1)
-        known=w>0
-        x[known]=old[known]
+    x,known=np.array(image,np.float32,order='C'),(np.asarray(hole)==0).astype(np.uint8)
+    while min(known.shape)>3 and not known.all():
+        levels.append((x,known))
+        size=((known.shape[1]+1)//2,(known.shape[0]+1)//2)
+        # Unknown spots count as nothing, then the share of known ones is
+        # divided out.
+        part=cv.resize(known.astype(np.float32),size,interpolation=cv.INTER_AREA)
+        x=cv.resize(cv.copyTo(x,known),size,interpolation=cv.INTER_AREA)
+        share=1/np.maximum(part,1e-4)
+        x=x*(share if x.ndim==2 else share[:,:,None])
+        known=(part>1e-3).astype(np.uint8)
+    if not known.all():
+        x[known==0]=x[known>0].mean(axis=0) if known.any() else 0
+    for old,known in reversed(levels):
+        x=cv.resize(x,(known.shape[1],known.shape[0]),interpolation=cv.INTER_LINEAR)
+        x=cv.copyTo(old,known,x)
         for _ in range(3):
-            x=cv.blur(x,(3,3)).reshape(*w.shape,-1)
-            x[known]=old[known]
+            x=cv.copyTo(old,known,cv.blur(x,(3,3)))
     return x
 
 
@@ -441,7 +446,7 @@ class Motion:
         shut=self.shut(mask)
         gray=cv.cvtColor(small,cv.COLOR_BGR2GRAY)
         if shut.any():
-            gray=np.where(shut>0,soft(gray,shut)[:,:,0],gray).astype(np.uint8)
+            gray=np.where(shut>0,soft(gray,shut),gray).astype(np.uint8)
         return small,shut,gray
 
     def flow(self,a,b,shut):
@@ -491,7 +496,7 @@ class Motion:
         fore=self.flow(a[2],b[2],a[1])
         clear=(a[1]|b[1])==0
         gap=cv.blur(b[0].astype(np.float32)-self.moved(a[0],back),(5,5))
-        bad=np.maximum(0,np.abs(gap).max(axis=2)-fine(b[0]))[clear]
+        bad=np.maximum(0,most(cv.absdiff(gap,np.zeros_like(gap)))-fine(b[0]))[clear]
         torn=bad.size>0 and (bad.mean()>13 or (bad>20).mean()>.3)
         return back,fore,bool(torn)
 
@@ -504,12 +509,20 @@ class View:
         self.level,self.lost=level,lost
 
 
+class Heavy(ValueError):
+    """Large lettering over a fast moving scene. Too much of every second
+    would have to be invented, and that is visible in the video."""
+
+
 class Paint:
+    # Painted share of the picture for every second of the clip. Measured on
+    # real news: clean clips stay below .15, spoiled ones are above .35.
+    LIMIT=.25
     AHEAD=10
     BLEND=10
     SETTLE=3
 
-    def __init__(self,w,h,fps,plan,models,budget,frames):
+    def __init__(self,w,h,fps,plan,models,budget,frames,limit=None):
         self.w,self.h,self.fps,self.plan,self.models=w,h,fps,plan,models
         self.motion=Motion(max(16,plan.lw//2),max(16,plan.lh//2))
         self.windows=tiles(plan)
@@ -517,6 +530,8 @@ class Paint:
         models.warm(shapes+[(a//2,b//2) for a,b in shapes])
         self.poor=self.shown=0
         self.budget,self.frames=budget,max(1,frames)
+        self.most=limit*max(6,self.frames/fps) if limit else None
+        self.work=0
         self.spent=0
         self.painted=self.carried=self.shots=0
         self.old=deque(maxlen=6)
@@ -539,12 +554,12 @@ class Paint:
         gap=now-m.moved(key.small,shift)[a:b]
         light=np.zeros((m.h,m.w,3),np.float32)
         light[a:b]=np.clip(cv.blur(soft(np.clip(gap,-30,30),both),(15,15)),-14,14)
-        bad=np.maximum(0,np.abs(gap-light[a:b]).max(axis=2)-fine(now))*clear
+        bad=np.maximum(0,most(cv.absdiff(gap,light[a:b]))-fine(now))*clear
         bad=cv.blur(bad,(7,7))/np.maximum(cv.blur(clear.astype(np.float32),(7,7)),1e-3)
         ring=(cv.dilate(both,np.ones((m.reach,m.reach),np.uint8))>0)&clear
         level=float(np.percentile(bad[ring],85)) if ring.any() else 0.
         full=np.zeros((m.h,m.w),np.float32)
-        full[a:b]=soft(np.minimum(bad,60),both)[:,:,0] if ring.any() else bad
+        full[a:b]=soft(np.minimum(bad,60),both) if ring.any() else bad
         out=m.outside(shift)
         full[out]=60
         lost=float(out[shut>0].mean()) if shut.any() else 0.
@@ -624,6 +639,9 @@ class Paint:
         # Coarser painting costs a quarter. It is used where the scene moves
         # so much that the finer one would come too seldom.
         fine=self.pace(number)<1
+        self.work+=float((mask>0).mean())
+        if self.most and self.work>self.most:
+            raise Heavy('too much to paint')
         out=image.copy()
         mask=mask.copy()
         kx,ky=self.w/self.plan.lw,self.h/self.plan.lh
