@@ -1,4 +1,3 @@
-v2 az: 6 namizəd (təhlükəsizlik 4, başqa 2): 2136147868599681193 7dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 87dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 95dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 101dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 140dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
@@ -53,3 +52,4 @@ v2 az: 6 namizəd (təhlükəsizlik 4, başqa 2): 2136147868599681193 8dəq təh
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1335 ms — gələn 130, blok 30, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 5dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 21, emalda 0, son saatda 3
