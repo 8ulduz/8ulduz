@@ -1,13 +1,3 @@
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
 v2 az: 0 namizəd
@@ -35,9 +25,10 @@ v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatd
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər növbə 11:54:25 gün AZ 4 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 11:54:25 gün AZ 4 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 1 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-publika_az1/54706 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-telegrafmedia/42507 — eyni video
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər növbə 11:54:25 gün AZ 4 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 11:54:25 gün AZ 4 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): tg-publika_az1/54706 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 19, emalda 1, son saatda 2
 v2 skip: 2135988273667260464 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218993 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22527 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -53,3 +44,12 @@ v2 skip: 2135960288092373326 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər növbə 11:54:25 gün AZ 4 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 11:54:25 gün AZ 4 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 1 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): tg-publika_az1/54706 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 640 ms — gələn 94, blok 12, köhnə 1, təkrar 33, sahib 0, təcili 1, az 0, dünya 37, geniş 0, 4dəq-az 1, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: facebook — https://www.facebook.com/reel/1488871862680506
+v2 post: instagram — 4 dəqiqə həddi
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-telegrafmedia/42507 — Bakıda evdə baş verən yanğın nəticəsində ciddi ziyan dəyib — facebook
+v2 merhele: tg-telegrafmedia/42507 — aşkar 88 s (ilk oxunuş 85 s, növbə 3 s), endirmə 1 s, tərcümə 34 s, montaj 69 s, yükləmə 45 s, cəmi 241 s
+v2 gecikme: tg-telegrafmedia/42507 — Bakıda evdə baş verən yanğın nəticəsində ciddi ziyan dəyib — aşkar 88 s (ilk oxunuş 85 s, növbə 3 s), endirmə 1 s, tərcümə 34 s, montaj 69 s, yükləmə 45 s, cəmi 241 s, təzə deyil facebook=https://www.facebook.com/reel/1488871862680506
