@@ -1,5 +1,3 @@
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
-v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 0 namizəd
@@ -34,6 +32,11 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-qaynarinfo/20134 — 🇦🇪 Dubayda Santa Klaus dünyanın ən hündür binasına Milad papağı “taxıb”: — mesaj 3939
+v2 skip: 2135978530735370700 — mövzu seçimi bağlıdır
 v2 skip: 2135977791774457937 — mövzu seçimi bağlıdır
 v2 skip: 2135975676704633313 — mövzu seçimi bağlıdır
 v2 skip: 2135975581707567191 — mövzu seçimi bağlıdır
@@ -50,6 +53,3 @@ v2 skip: 2135942901142364654 — mövzu seçimi bağlıdır
 v2 skip: 2135941873885724739 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 379 ms — gələn 76, blok 18, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 4dəq-az 0, kvota-az 0
-v2 tesdiq: tg-qaynarinfo/20134 — 🇦🇪 Dubayda Santa Klaus dünyanın ən hündür binasına Milad papağı “taxıb”: — mesaj 3939
