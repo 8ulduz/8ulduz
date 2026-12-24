@@ -7,11 +7,13 @@ inpaint only the parts which stay occluded. No stock or generated frames.
 from collections import deque
 import json
 import math
+import os
 import subprocess
 import sys
 import cv2 as cv
 import numpy as np
-import video_sil as Sil
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import video_sil as Sil # noqa: E402 - lies next to this file
 
 cv.setNumThreads(1)
 cv.ocl.setUseOpenCL(False)

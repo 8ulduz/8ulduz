@@ -134,7 +134,7 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
         const diff = await repo("diff","--name-only","HEAD","refs/remotes/origin/main","--",
           ".github/scripts/v2/",".github/scripts/sahib-bot.cjs",".github/scripts/sahib-yeniden.cjs",".github/scripts/tiktok.cjs",
           ".github/scripts/video-ssenari.cjs",".github/workflows/video-v2-demon.yml",
-          ".github/scripts/video-berpa.cjs",".github/scripts/video-berpa.py",".github/scripts/video-xeber.cjs",
+          ".github/scripts/video-berpa.cjs",".github/scripts/video-berpa.py",".github/scripts/video_sil.py",".github/scripts/video-xeber.cjs",
           ".github/scripts/video-hava.cjs",".github/scripts/video-kino.cjs",".github/scripts/video-yazi.cjs",".github/scripts/video_yazi.py",
           ".github/video-yerli-tg.json",".github/video-yerli-tv.json",".github/video-yerli-fb.json",".github/video-yerli-yt.json",
           "updater.py","content_policy.py","assets/content-policy.js",".github/x-isti-hesablar.json",".github/video-kino.json",".github/video-eserler.json",".github/video-kanal.json",
