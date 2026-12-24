@@ -654,6 +654,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:yazi.zolaqlar, danisiq:yazi.danisiq, saxlanan:yazi.saxlanan, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
   for (let cehd=0; ; cehd++) {
+    // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
+    // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
+    if (montajOpts.teze) montajOpts.silVaxt = Math.round(Math.max(10,Math.min(45,Q.montajQal(gec())/1000-95-1.2*montajOpts.duration)));
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
     if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "silindi")+", sahə "+montajOpts.zolaqlar.length,env);

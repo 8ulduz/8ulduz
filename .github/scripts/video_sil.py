@@ -21,11 +21,12 @@ FILES=('lama.onnx','det.onnx')
 def folder():
     """Where the models are, or None when they were not downloaded."""
     path=os.environ.get('VIDEO_SIL_QOVLUQ') or ''
+    path=os.path.expanduser(path)
     return path if path and all(os.path.isfile(os.path.join(path,f)) for f in FILES) else None
 
 
 class Models:
-    SHAPES=((256,512),(384,384),(512,512))
+    SHAPES=((256,512),(384,384),(512,512),(128,256),(192,192),(256,256))
 
     def __init__(self,path,threads=4):
         import onnxruntime as ort
@@ -170,8 +171,9 @@ class Plan:
             if room:
                 x1=max(x1,min(r,x1+1.7*h))
                 x0=min(x0,max(l,x0-1.7*h))
-            g=(.16+.12*force)*h+3
-            out.append((max(0,x0-g),max(0,y0-g),min(self.lw,x1+g),min(self.lh,y1+g)))
+            # The outline and the shadow of the letters go as well.
+            g,v=(.16+.12*force)*h+3,(.26+.12*force)*h+4
+            out.append((max(0,x0-g),max(0,y0-v),min(self.lw,x1+g),min(self.lh,y1+v)))
         return out
 
     def text(self,lines):
@@ -266,10 +268,11 @@ def search(file,plan,config,models,panels,frames=None):
     taken away whole. Everything else is looked for as lettering."""
     force=int(config.get('guc') or 0)
     for box in panels:
-        plan.put(plan.always,plan.rect(box,3+3*force))
+        # One row left of the strip and the painter would draw it anew.
+        plan.put(plan.always,plan.rect(box,8+4*force))
     marks=config.get('ortuk') or []
     for box in marks:
-        plan.put(plan.always,plan.rect(box,3+3*force))
+        plan.put(plan.always,plan.rect(box,4+3*force))
     texts=[plan.zone(box) for box in config.get('zolaqlar') or []]
     names=[plan.zone(box) for box in marks]
     seen=[[] for _ in texts]
@@ -510,7 +513,9 @@ class Paint:
         self.w,self.h,self.fps,self.plan,self.models=w,h,fps,plan,models
         self.motion=Motion(max(16,plan.lw//2),max(16,plan.lh//2))
         self.windows=tiles(plan)
-        models.warm(sorted({q[4] for q in self.windows}))
+        shapes=sorted({q[4] for q in self.windows})
+        models.warm(shapes+[(a//2,b//2) for a,b in shapes])
+        self.poor=self.shown=0
         self.budget,self.frames=budget,max(1,frames)
         self.spent=0
         self.painted=self.carried=self.shots=0
@@ -611,7 +616,14 @@ class Paint:
         return out
 
     # ---- finished frames ------------------------------------------------
-    def paint(self,image,mask):
+    def pace(self,number):
+        """Time spent on painting against the part of the clip which is done."""
+        return self.spent/max(self.budget*(.12+.88*number/self.frames),1e-3)
+
+    def paint(self,image,mask,number):
+        # Coarser painting costs a quarter. It is used where the scene moves
+        # so much that the finer one would come too seldom.
+        fine=self.pace(number)<1
         out=image.copy()
         mask=mask.copy()
         kx,ky=self.w/self.plan.lw,self.h/self.plan.lh
@@ -621,7 +633,7 @@ class Paint:
                 continue
             X,Y=round(x*kx),round(y*ky)
             U,V=min(self.w,round((x+w)*kx)),min(self.h,round((y+h)*ky))
-            n=shape[::-1]
+            n=shape[::-1] if fine else (shape[1]//2,shape[0]//2)
             part=out[Y:V,X:U]
             shut=((cv.resize(hole,n,interpolation=cv.INTER_LINEAR)>40)*255).astype(np.uint8)
             began=time.monotonic()
@@ -648,10 +660,12 @@ class Paint:
                     return np.where(cv.dilate(big,np.ones((9,9),np.uint8))>0,mask,0).astype(np.uint8)
                 left=among(view.bad>6)
                 if (left>0).sum()>.04*(mask>0).sum():
-                    left=among((view.bad>6)|(view.guess>0))
+                    # Pieces from different frames only match when the whole
+                    # surroundings do.
+                    left=among((view.bad>4)|(view.guess>0)) if view.level<3 else mask
                 out=self.fill(image,mask,seen,[(view,1.)])
             if (left>0).sum()>.04*(mask>0).sum():
-                out=self.paint(out,left)
+                out=self.paint(out,left,number)
                 guess=m.shut(left)
             else:
                 self.carried+=1
@@ -705,6 +719,8 @@ class Paint:
                 views.append((last[0] if isinstance(last[0],View) else self.compare(*last[0],seen),last[1]))
             if after is not None:
                 views.append((self.compare(*after[0],seen),after[1]))
+            self.shown+=1
+            self.poor+=min([v.level for v,_ in views],default=60)>9
             return self.fill(item['image'],item['mask'],seen,views)
 
         def give(items,after=None):
@@ -728,7 +744,7 @@ class Paint:
             """A few frames between two tears: paint the middle one."""
             nonlocal waiting
             items,waiting=waiting,[]
-            if now['key'] is None and any(i['mask'].any() for i in items) and self.spent<1.5*self.budget:
+            if now['key'] is None and any(i['mask'].any() for i in items) and self.pace(items[0]['number'])<2.5:
                 n=len(items)//2
                 item=items[n]
                 key=self.finish(item['number'],item['image'],item['mask'],item['seen'].result())
@@ -770,7 +786,7 @@ class Paint:
                         new=self.finish(*here)
                 else:
                     view=self.compare(key,shift,seen)
-                    late=min(2.5,max(1,self.spent/max(self.budget*(.15+item['number']/self.frames),1e-3)))
+                    late=min(3,max(1,.6*self.pace(item['number'])))
                     if view.level>2.5:
                         # Small errors of many moves add up: compare directly.
                         better=self.compare(key,self.direct(key,shift,seen),seen)
@@ -778,7 +794,7 @@ class Paint:
                             view=better
                             now['shift']=better.shift
                     item['view']=view
-                    if (view.level>5*late or view.lost>.02*late) and apart>=3*late:
+                    if (view.level>5*late or view.lost>.02*late) and apart>=2*late:
                         new=self.finish(*here,view)
             if new is not None:
                 give(waiting,new)
@@ -820,3 +836,12 @@ class Paint:
         finally:
             crew.shutdown(wait=True,cancel_futures=True)
         return count
+
+
+if __name__=='__main__':
+    # Compile the painter for this very processor before the first clip.
+    models=Models(folder())
+    models.warm(Models.SHAPES)
+    for net in models.nets.values():
+        net.result()
+    print('hazır',len(models.nets))
