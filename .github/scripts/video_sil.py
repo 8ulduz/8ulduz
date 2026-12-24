@@ -308,7 +308,7 @@ class Still:
             return extra
         h,w=base.shape
         n,parts,box,_=cv.connectedComponentsWithStats(cv.dilate(((still&(base==0))*255).astype(np.uint8),np.ones((5,5),np.uint8)))
-        near=cv.dilate(base,np.ones((9,9),np.uint8))>0
+        near=cv.dilate(base,np.ones((19,19),np.uint8))>0
         for i in range(1,n):
             u,v=box[i][2:4]
             part=parts==i
@@ -366,7 +366,7 @@ def search(file,plan,config,models,panels,frames=None):
             m|=layer[i]
         plan.masks.append(m)
     if count:
-        base=((np.mean([m>0 for m in plan.masks],axis=0)>=.6)*255).astype(np.uint8)
+        base=((sum((m>0).astype(np.uint16) for m in plan.masks)>=.6*count)*255).astype(np.uint8)
         extra=still.beside(base)
         for m in plan.masks:
             m|=extra
