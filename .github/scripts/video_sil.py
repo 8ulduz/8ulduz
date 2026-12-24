@@ -70,6 +70,14 @@ def boxes(prob,sx,sy,limit=.3,sure=.5):
     return found
 
 
+def fine(image):
+    """How much every spot changes within about half a pixel. A move cannot
+    be followed more exactly, so this much is not an error."""
+    k=np.ones((3,3),np.uint8)
+    image=image.astype(np.float32)
+    return .35*(cv.dilate(image,k)-cv.erode(image,k)).max(axis=2)
+
+
 def soft(image,hole):
     """Continue the visible values smoothly into the hole."""
     levels=[]
@@ -122,7 +130,7 @@ class Plan:
         more=max(8,.35*(b-t))
         return l,t,r,b,max(0,int(t-more)),min(self.lh,int(b+more))
 
-    def pick(self,found,zone,force=0):
+    def pick(self,found,zone,force=0,room=True):
         """Lines which belong to the measured text, with room for the outline
         and for an emoji next to the line."""
         l,t,r,b,T,B=zone
@@ -131,8 +139,9 @@ class Plan:
             h=y1-y0
             if not t-.35*(b-t)<(y0+y1)/2<b+.35*(b-t) or x1<l-.1*self.lw or x0>r+.1*self.lw or h>1.3*(b-t)+8:
                 continue
-            x1=max(x1,min(r,x1+1.7*h))
-            x0=min(x0,max(l,x0-1.7*h))
+            if room:
+                x1=max(x1,min(r,x1+1.7*h))
+                x0=min(x0,max(l,x0-1.7*h))
             g=(.16+.12*force)*h+3
             out.append((max(0,x0-g),max(0,y0-g),min(self.lw,x1+g),min(self.lh,y1+g)))
         return out
@@ -276,18 +285,26 @@ def captions(file,plan,config,models,frames=None):
         for zone,out in zip(zones,rows):
             T,B=zone[4:]
             part=image[T:B]
-            found=plan.pick([(l,t+T,r,b+T) for l,t,r,b in models.lines(part)],zone) if B-T>=8 else []
+            found=plan.pick([(l,t+T,r,b+T) for l,t,r,b in models.lines(part)],zone,0,False) if B-T>=8 else []
             if not found:
                 out.append(None)
                 continue
             area=np.zeros((plan.lh,plan.lw),np.uint8)
             for box in found:
                 plan.put(area,box)
-            hat=np.maximum(cv.morphologyEx(part,cv.MORPH_TOPHAT,kernel).max(axis=2),cv.morphologyEx(part,cv.MORPH_BLACKHAT,kernel).max(axis=2))
-            strokes=cv.dilate(((hat>70)&(area[T:B]>0)).astype(np.uint8),np.ones((3,3),np.uint8))>0
-            out.append((area[T:B]>0,strokes,found))
+            place=area[T:B]>0
+            # Bright and dark strokes apart: an outline hides the difference.
+            strokes=[place]
+            for kind in (cv.MORPH_TOPHAT,cv.MORPH_BLACKHAT):
+                hat=cv.morphologyEx(part,kind,kernel).max(axis=2)
+                strokes.append(cv.dilate(((hat>70)&place).astype(np.uint8),np.ones((3,3),np.uint8))>0)
+            out.append((strokes,found))
     def same(a,b):
-        return (a[0]&b[0]).sum()>=.72*(a[0]|b[0]).sum() and (a[1]&b[1]).sum()>=.4*(a[1]|b[1]).sum()
+        for x,y,need in zip(a[0],b[0],(.72,.45,.45)):
+            both=(x|y).sum()
+            if both>.05*(a[0][0]|b[0][0]).sum() and (x&y).sum()<need*both:
+                return False
+        return True
     result=[]
     for out in rows:
         shown=[s for s in out if s]
@@ -296,7 +313,7 @@ def captions(file,plan,config,models,frames=None):
             continue
         texts=1+sum(not same(a,b) for a,b in zip(shown,shown[1:]))
         share=max(sum(same(a,b) for b in shown) for a in shown)/len(shown)
-        q=np.array([box for s in shown for box in s[2]])
+        q=np.array([box for s in shown for box in s[1]])
         l,t,r,b=q[:,0].min(),q[:,1].min(),q[:,2].max(),q[:,3].max()
         result.append({'metn':int(texts),'kadr':len(shown),'pay':round(float(share),2),
             'san':round(plan.length*len(shown)/len(out)/texts,2),
@@ -413,7 +430,7 @@ class Motion:
         gap=(small.astype(np.float32)-other)*clear[:,:,None]
         share=np.maximum(cv.blur(clear,(31,31)),1e-3)[:,:,None]
         gap-=np.clip(cv.blur(gap,(31,31))/share,-14,14)
-        bad=np.abs(gap).max(axis=2)*clear
+        bad=np.maximum(0,np.abs(gap).max(axis=2)-fine(small))*clear
         bad=cv.blur(bad,(7,7))/np.maximum(cv.blur(clear,(7,7)),1e-3)
         at=self.grid+shift
         out=(at[:,:,0]<-2)|(at[:,:,1]<-2)|(at[:,:,0]>self.w+1)|(at[:,:,1]>self.h+1)
@@ -484,6 +501,7 @@ class Paint:
             size=(max(8,(R-L)//4),max(8,(B-T)//4))
             hole=(cv.resize(alpha,size,interpolation=cv.INTER_AREA)>.02).astype(np.uint8)
             small=cv.resize(old,size,interpolation=cv.INTER_AREA).astype(np.float32)
+            grain=fine(small)
             total=weight=worst=None
             for key,shift,share in keys:
                 if share<=0:
@@ -491,7 +509,7 @@ class Paint:
                 part=self.fetch(key,shift,box)
                 gap=small-cv.resize(part,size,interpolation=cv.INTER_AREA)
                 light=np.clip(cv.blur(soft(np.clip(gap,-30,30),hole),(15,15)),-14,14)
-                bad=np.abs(gap-light).max(axis=2)*(hole==0)
+                bad=np.maximum(0,np.abs(gap-light).max(axis=2)-grain)*(hole==0)
                 clear=np.maximum(cv.blur((hole==0).astype(np.float32),(9,9)),1e-3)
                 bad=soft(cv.blur(bad,(9,9))/clear,hole)[:,:,0]
                 w=cv.resize((share/(1+(bad/7)**2)).astype(np.float32),(R-L,B-T),interpolation=cv.INTER_LINEAR)[:,:,None]

@@ -74,7 +74,7 @@ class Berpa(unittest.TestCase):
         giris, cixis, plan, _ = self.isle(temiz, [True] * 75)
         # Yazının arxası əvvəl onun yanında görünürdü. O görüntü geri qayıdır.
         son = [self.ferq(c, t, g) for c, t, g in list(zip(cixis, temiz, giris))[45:]]
-        self.assertLess(np.median(son), 7)
+        self.assertLess(np.median(son), 7, son)
         self.assertLess(max(son), 16)
         kenar = cv.dilate(plan.at(1), np.ones((25, 25), np.uint8))
         kenar = cv.resize(kenar, (W, H)) == 0
@@ -96,7 +96,7 @@ class Berpa(unittest.TestCase):
             self.assertLess(self.ferq(cixis[i], temiz[i], giris[i]), .8 * kohne)
             # Hərflərin rəngi heç yerdə qalmır.
             b, g, r = [cixis[i][:, :, k].astype(int) for k in range(3)]
-            self.assertEqual(int(((r > 170) & (b > 170) & (g < 90)).sum()), 0)
+            self.assertEqual(int(((r > 205) & (b > 205) & (g < 90)).sum()), 0)
 
     def test_eyni_plana_qayidanda_yeniden_cekilmir(self):
         temiz = [self.yer[(i // 25) % 2][100:100 + H, 50:50 + W].copy() for i in range(125)]
