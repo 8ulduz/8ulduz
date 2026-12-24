@@ -124,6 +124,27 @@ jobs:
       - name: faster-whisper
         continue-on-error: true
         run: python3 -c "import faster_whisper" 2>/dev/null || python3 -m pip install -q faster-whisper
+      # Mənbənin yazısı silinəndə arxasını bu iki açıq model bərpa edir. Hər
+      # ikisi burada işləyir, video heç yerə göndərilmir. Fayllar keşdən gəlir.
+      - name: Yazı silmə modelləri
+        id: silme
+        continue-on-error: true
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ~/.cache/video-sil
+          key: video-sil-lama-ppocr4-v1
+      - name: Yazı silmə modellərini yüklə
+        id: silme-yuk
+        if: steps.silme.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: bash .github/scripts/video-sil-model.sh ~/.cache/video-sil
+      - name: Yazı silmə modellərini saxla
+        if: steps.silme-yuk.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ~/.cache/video-sil
+          key: video-sil-lama-ppocr4-v1
       - name: Hava proqnozunun səsi
         continue-on-error: true
         run: python3 -m pip install -q "edge-tts>=7,<8"
@@ -135,6 +156,7 @@ jobs:
           IG_OXU_SAAT: ${{ vars.IG_OXU_SAAT }}
           KINO_VIDEO: "1"
           KINO_DINLE_QOVLUQ: /home/runner/.cache/dil-asr
+          VIDEO_SIL_QOVLUQ: /home/runner/.cache/video-sil
           HAVA_VIDEO: "1"
           HAVA_VAXT: "20:45"
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}

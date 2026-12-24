@@ -386,7 +386,9 @@ class Motion:
                 continue
             at,to=grid[known],here[known]
             step=max(1,len(at)//500)
-            model,_=cv.estimateAffine2D(at[::step],(at+to)[::step],method=cv.RANSAC,ransacReprojThreshold=1.2,maxIters=300,confidence=.98)
+            start=np.ascontiguousarray(at[::step]).reshape(-1,1,2)
+            stop=np.ascontiguousarray((at+to)[::step],np.float32).reshape(-1,1,2)
+            model,_=cv.estimateAffine2D(start,stop,method=cv.RANSAC,ransacReprojThreshold=1.2,maxIters=300,confidence=.98)
             plain=np.median(to,axis=0)
             guess=np.broadcast_to(plain,here.shape).astype(np.float32)
             if model is not None and np.abs(model[:,:2]-np.eye(2)).max()<.2:

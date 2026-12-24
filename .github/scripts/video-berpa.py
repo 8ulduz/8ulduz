@@ -607,14 +607,14 @@ def opened(file,config):
 
 
 def models():
+    """The erasing models, or None where they are not used at all. Where they
+    are used, a clip is never published with a blurred place instead."""
+    if not os.environ.get('VIDEO_SIL_QOVLUQ'):
+        return None
     path=Sil.folder()
     if not path:
-        return None
-    try:
-        return Sil.Models(path)
-    except Exception as error: # the older way still works without the models
-        print('model',type(error).__name__,file=sys.stderr)
-        return None
+        raise ValueError('model')
+    return Sil.Models(path)
 
 
 def main(file,out,config,montage=()):
