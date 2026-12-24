@@ -149,6 +149,7 @@ Sahibin qaydası: «Heç bir video yarımçıq kəsilməsin. qayda budur. 3 dəq
   - futbol `MAX_S` 180; kanal namizədi ≤ 176 s (uzunu seçimdə ötürülür).
 
   Bu dəyərləri `tests/tam-90.test.cjs` bağlayır.
+- **Yeganə istisna, sondakı loqo kartı (sahib, 2026-12-24, sualın cavabı «bəli»).** Çəkiliş bitəndən sonra düz fonda yalnız kanalın loqosu qalırsa, həmin hissə kəsilir (`v2/son-kart.cjs`). Sahibin öz faylı və kino səhnəsi bütöv qalır.
 - **Klip bütövdür.** Göstərilən hissə 0 s-dən `dur − 0,25` s-ədək (son kadr təkrarlanmasın). Səs və səhnə sərhədi bütöv klipə toxunmur. 3 dəqiqəyə sığmayan klipdən video hazırlanmır (`qapiXeta` — növbəti namizəd), jurnalda: «klip N s — 3 dəqiqədən uzundur, yarımçıq kəsilmir». Plan klipin başını atmalı və ya sonunu `dur − 0,5` s-dən çox kəsməli olsa (məs. sonluq oxunuşu uzundur), video yenə hazırlanmır: «bütöv sığmır». Yeganə istisna — klipin içinə sonradan qoyulmuş reklam kartı (Ms. Rachel): o örtülür, vaxt kəsilmir.
 - **Oxunuşlu video (Babək).** Oxunuş bitəndən sonra klip dayanmır, axıradək gedir. Oxunuşdan sonra klipin öz səsi 0,6 s-lik yumşaq girişlə açılır (`klipSesAraligi`, `ffmpegArgs` `klipSes`; klipin səsi yoxdursa əvvəlki kimi). Oxunuşun sığmayan cümlələri düşür, klip yox.
 - **Tərcümə.** Danışıq kəsilmir: köhnə `tercumeKes` (cümlə sonunda kəsim) çıxarılıb. Altyazılar öz vaxtında, klipin sonunadək. `TERCUME_EHATE` (90%) qalır.
