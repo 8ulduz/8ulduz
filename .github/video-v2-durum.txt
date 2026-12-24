@@ -1,19 +1,5 @@
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 18, emalda 0, son saatda 5
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 39dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 138dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 39dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 138dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 40dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 138dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: 2136053835390988642 — Şanlıurfada baş verən yol-nəqliyyat qəzasının kadrları. — mesaj 3973
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 40dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 138dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 18, emalda 0, son saatda 5
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
 v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 40dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 139dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
@@ -35,13 +21,19 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
 v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 41dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 139dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136067250977427489 — təhlükəsizlik rəddi yapışıqdır (qan: Çayın məcrasından çıxması nəticəsində şaxtanı su basıb.)
-v2 skip: tg-demokrataz/22534 — mövzu seçimi bağlıdır
-v2 skip: tg-qaynarinfo/20158 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22533 — mövzu seçimi bağlıdır
-v2 skip: 2136062699922477184 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138694 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanın şimal-qərbində cənazə namazı zamanı terror aktı törədilib.)
-v2 skip: 2136061828073721918 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 41dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 139dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 41dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 139dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 18, emalda 0, son saatda 5
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 41dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 140dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 41dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 140dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2136060570696659334 — mövzu seçimi bağlıdır
 v2 skip: 2136058961740939363 — mövzu seçimi bağlıdır
 v2 skip: 2136056353773007344 — mövzu seçimi bağlıdır
@@ -51,5 +43,13 @@ v2 skip: 2136054297322570060 — mövzu seçimi bağlıdır
 v2 skip: 2136054294709522529 — mövzu seçimi bağlıdır
 v2 skip: 2136054285448405387 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 41dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 139dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 41dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 140dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1540 ms — gələn 112, blok 24, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 5dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30087 ms, cavab 72/72, müddət 10586 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11226 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 16/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 12/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30088 ms, müddət 11227 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 18, emalda 0, son saatda 5
