@@ -1,5 +1,3 @@
-v2 az: 1 namizəd (başqa 1): 2136062699922477184 75dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2136062699922477184 75dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -35,10 +33,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2136062699922477184 76dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136062699922477184 — 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bakutvxeber/138694 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanın şimal-qərbində cənazə namazı zamanı terror aktı törədilib.)
-v2 skip: 2136061828073721918 — mövzu seçimi bağlıdır
-v2 skip: 2136060570696659334 — mövzu seçimi bağlıdır
 v2 skip: 2136058961740939363 — mövzu seçimi bağlıdır
 v2 skip: 2136056353773007344 — mövzu seçimi bağlıdır
 v2 skip: 2136055032571146371 — mövzu seçimi bağlıdır
@@ -53,3 +47,9 @@ v2 skip: tg-apa_az/132707 — təhlükəsizlik rəddi yapışıqdır (qan: Şəh
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2136062699922477184 76dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 797 ms — gələn 111, blok 22, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 4dəq-az 0, kvota-az 0
+v2 kino: arxivdə 0 yeni namizəd, cəmi 53
+v2 fetch: sahib növbəsi 108
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
