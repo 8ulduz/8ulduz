@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -35,13 +34,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134874572600095165 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
-v2 skip: 2134990537484624341 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
@@ -53,3 +45,11 @@ v2 skip: 2135891646932041880 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 172 ms — gələn 57, blok 6, köhnə 0, təkrar 32, sahib 0, təcili 0, az 0, dünya 14, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17502 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Gəncə ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt, Culfa RİH vaxt
+v2 fetch: YT say 27/29, artım 0, sıra 1,5,6,7,8,9,12,13,15,17,18,19,20,21,27,28,30,32,38,39,42,44,45,52,57,58,59
+v2 fetch: yerli sayt 16/17, YouTube 27/59 (59), YT API ok #10, Facebook icaze (27), icazə 0, limit 0, xəta 33, təzə sayt/yt/fb 1/0/0, olke.az xeta, lent_503 27, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 17610 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra l503,ok,ok,ok,l503,l503,l503,l503,l503,ok,ok,l503,l503,ok,l503,ok,l503,l503,l503,l503,l503,ok,ok,ok,ok,ok,l503,l503,k404,l503,ok,l503,ok,ok,ok,ok,l404,l503,l503,ok,ok,l503,ok,l503,l503,ok,l404,ok,ok,k404,ok,l503,ok,ok,ok,k404,l503,l503,l503
+v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 18, emalda 0, son saatda 0
