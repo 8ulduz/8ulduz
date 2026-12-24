@@ -105,6 +105,8 @@ jobs:
             .github/scripts/v2/movzu.cjs
             .github/scripts/v2/goruntu-izi.cjs
             .github/scripts/video-paket.cjs
+            .github/dil/az/
+            .github/ses-server/ses-lugat.json
           sparse-checkout-cone-mode: false
       # Gemini dəftəri (2026-12-03 auditi, boşluq 7): bu iş əvvəl dəftərsiz idi — sərfi ortaq kvotada görünmürdü, pay qapısı yox idi.
       # İndi canlı dəftər (video keşindən, yalnız oxu) işin dəftərinə başlanğıc nüsxə və baza kimi qoyulur; iş qeyri-vacibdir

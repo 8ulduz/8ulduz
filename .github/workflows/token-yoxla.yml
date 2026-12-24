@@ -46,6 +46,8 @@ jobs:
             .github/workflows/watchdog.yml
             .github/workflows/token-yoxla.yml
             tests/token-yoxla.test.cjs
+            .github/dil/az/
+            .github/ses-server/ses-lugat.json
           sparse-checkout-cone-mode: false
       # PR-da yalnız test: canlı tokenlər və issue-lar yoxdur.
       - name: Test

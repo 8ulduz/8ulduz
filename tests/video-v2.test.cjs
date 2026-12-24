@@ -1177,6 +1177,15 @@ test("İmzalı futbol tapşırığı xüsusi hərfsiz başlıqla montaja və pay
     assert.equal(Q.menaliBasliq(s),false,s);
 });
 
+test("Sahibin xüsusi hərfsiz azərbaycanca başlığı rədd edilmir",()=>{
+  // 2026-12-24: «Nikulinin ilk rolu» dil yoxlamasından keçmədi.
+  for(const s of ["Nikulinin ilk rolu","Yuri Nikulinin ilk rolu","Polis avtomobili","Ronaldonun klubu","Kinoda ilk rol"])
+    assert.equal(Q.menaliBasliq(s),true,s);
+  for(const s of ["The first role of Nikulin","Primer papel de Nikulin","Best goals","Son dakika haberleri","Istanbulda deprem oldu",
+    "Real Madrid Barcelona","Super Bowl final","Yuri Nikulin","Первая роль Никулина"])
+    assert.equal(Q.menaliBasliq(s),false,s);
+});
+
 test("Uzun başlıqda nəticə, istinad və son söz həmişə blokda qalır",()=>{
   const V=require("../.github/scripts/video-xeber.cjs");
   const title="Yəmənin üsyançı hərəkatı Səudiyyə Ərəbistanındakı enerji infrastrukturu obyektlərinə zərbələr endirdiyini açıqlayıb.";

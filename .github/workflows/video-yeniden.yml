@@ -157,6 +157,8 @@ jobs:
             assets/app.js
             assets/content-policy.js
             data/reels.json
+            .github/dil/az/
+            .github/ses-server/ses-lugat.json
           sparse-checkout-cone-mode: false
       - name: Yüklənənlərin siyahısı
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
@@ -267,6 +269,8 @@ jobs:
             assets/app.js
             assets/content-policy.js
             data/reels.json
+            .github/dil/az/
+            .github/ses-server/ses-lugat.json
           sparse-checkout-cone-mode: false
       - name: Token və paylaşılanlar (şifrəli)
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
@@ -526,6 +530,7 @@ jobs:
             .github/dil/
             assets/app.js
             assets/content-policy.js
+            .github/ses-server/ses-lugat.json
           sparse-checkout-cone-mode: false
       # Vəziyyət: video işlərinin keşi (yalnız oxunur — keşə seçən yazır). Təkrar əvvəl başqa işlərin fərqlərini birləşdirir.
       - name: Videoların siyahısı
