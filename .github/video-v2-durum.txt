@@ -1,5 +1,3 @@
-v2 montaj: baxis nitq replika cəhd 2
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 1981dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 2
@@ -34,6 +32,17 @@ v2 montaj: baxis cəhd 2
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 1982dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 1982dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama sekil cəhd 2
+v2 skip: tg-xezerxeberresmi/21789 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzası nəticəsində iki nəfər həlak olub və yaralılar var.)
+v2 skip: 2136202449689956730 — mövzu seçimi bağlıdır
+v2 skip: ig-17964607845015114 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
+v2 skip: 2136198105540546858 — mövzu seçimi bağlıdır
+v2 skip: 2136197020285038664 — mövzu seçimi bağlıdır
+v2 skip: tg-modern_azz/97069 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
+v2 skip: 2136193947441545442 — mövzu seçimi bağlıdır
 v2 skip: 2136190181690466317 — mövzu seçimi bağlıdır
 v2 skip: 2136190172702142773 — mövzu seçimi bağlıdır
 v2 skip: 2136186416585683220 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -44,12 +53,3 @@ v2 skip: 2136184964685476256 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136181373212012636 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 1982dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 620 ms — gələn 103, blok 23, köhnə 0, təkrar 34, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 5dəq-az 0, kvota-az 0
-v2 montaj: baxis yoxlama sekil cəhd 2
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17663 ms, Qarabağ Media xeta, Femida.az xeta, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 16/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 0/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 17664 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 107
