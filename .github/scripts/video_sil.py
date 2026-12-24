@@ -276,6 +276,48 @@ def scan(file,plan,trim=0):
         proc.wait()
 
 
+class Still:
+    """Edges which stay in the same place while the scene behind them moves:
+    the sign beside a name, a line or a frame around the lettering."""
+
+    def __init__(self,plan):
+        self.x,self.y,self.all=[np.zeros((plan.lh,plan.lw),np.float32) for _ in range(3)]
+        self.count=0
+
+    def look(self,image):
+        gray=cv.GaussianBlur(cv.cvtColor(image,cv.COLOR_BGR2GRAY),(3,3),0).astype(np.float32)
+        x,y=cv.Sobel(gray,cv.CV_32F,1,0),cv.Sobel(gray,cv.CV_32F,0,1)
+        self.x+=x
+        self.y+=y
+        self.all+=cv.magnitude(x,y)
+        self.count+=1
+
+    def beside(self,base):
+        """Still drawings which touch the lettering. Half of a sign left
+        beside a hole would be repeated by the painter all over it."""
+        extra=np.zeros_like(base)
+        if self.count<8 or not base.any():
+            return extra
+        mean=cv.magnitude(self.x,self.y)/self.count
+        usual=self.all/self.count
+        still=(mean>40)&(mean>.8*usual)
+        free=cv.dilate(base,np.ones((25,25),np.uint8))==0
+        strong=(usual>40)&free
+        # In a clip without movement every edge is still. Nothing to tell.
+        if (still&free).sum()>.35*max(1,strong.sum()):
+            return extra
+        h,w=base.shape
+        n,parts,box,_=cv.connectedComponentsWithStats(cv.dilate(((still&(base==0))*255).astype(np.uint8),np.ones((5,5),np.uint8)))
+        near=cv.dilate(base,np.ones((9,9),np.uint8))>0
+        for i in range(1,n):
+            u,v=box[i][2:4]
+            part=parts==i
+            if u<=.35*w and v<=.25*h and (part&near).any():
+                points=np.argwhere(part)[:,::-1].astype(np.int32)
+                cv.fillConvexPoly(extra,cv.convexHull(points.reshape(-1,1,2)),255)
+        return cv.dilate(extra,np.ones((3,3),np.uint8))
+
+
 def search(file,plan,config,models,panels,frames=None):
     """Fill the plan. Panels are strips with their own background: they are
     taken away whole. Everything else is looked for as lettering."""
@@ -290,8 +332,10 @@ def search(file,plan,config,models,panels,frames=None):
     names=[plan.zone(box) for box in marks]
     seen=[[] for _ in texts]
     beside=[[] for _ in names]
+    still=Still(plan)
     if texts or names:
         for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
+            still.look(image)
             for zones,rows in ((texts,seen),(names,beside)):
                 for zone,out in zip(zones,rows):
                     T,B=zone[4:]
@@ -320,8 +364,13 @@ def search(file,plan,config,models,panels,frames=None):
         m=plan.always.copy()
         for layer in layers:
             m|=layer[i]
-        m[guard>0]=0
         plan.masks.append(m)
+    if count:
+        base=((np.mean([m>0 for m in plan.masks],axis=0)>=.6)*255).astype(np.uint8)
+        extra=still.beside(base)
+        for m in plan.masks:
+            m|=extra
+            m[guard>0]=0
     plan.always[guard>0]=0
     plan.until=config.get('ortukSon') or None
     return plan

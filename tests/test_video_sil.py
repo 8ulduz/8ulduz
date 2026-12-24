@@ -128,6 +128,19 @@ class Berpa(unittest.TestCase):
             b, g, r = [c[:, :, k].astype(int) for k in range(3)]
             self.assertEqual(int(((r > 205) & (b > 205) & (g < 90)).sum()), 0)
 
+    def test_yazinin_yanindaki_nisan_da_silinir(self):
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 15 + 3 * i:15 + 3 * i + W].copy() for i in range(75)]
+
+        def nisanli(im, metn="AZ"):
+            cv.putText(im, metn, (150, 310), cv.FONT_HERSHEY_SIMPLEX, 1.7, (255, 0, 255), 5, cv.LINE_AA)
+            cv.circle(im, (122, 292), 17, (255, 255, 255), 4, cv.LINE_AA)
+            return im
+        with mock.patch.object(type(self), "yaz", staticmethod(nisanli)):
+            _, cixis, *_ = self.isle(temiz, [True] * 75)
+        for c, t in zip(cixis, temiz):
+            # Səhnədə belə ağ rəng yoxdur: qalan hər ağ piksel nişandandır.
+            self.assertEqual(int((c[270:315, 100:145].min(axis=2) > 225).sum()), 0)
+
     def test_qorunan_yer_deyismir(self):
         temiz = [self.yer[0][:H, :W].copy() for _ in range(20)]
         giris, cixis, *_ = self.isle(temiz, [True] * 20, yazilar=[[.1, .3, .4, .3]])
