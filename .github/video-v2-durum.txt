@@ -1,41 +1,39 @@
-v2 az: 1 namizəd (keçdi 1): tg-gencexeberaz/38714 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (keçdi 2): rss-3e1574d80684c2bfd759 1dəq keçdi | tg-gencexeberaz/38714 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (keçdi 2): rss-3e1574d80684c2bfd759 1dəq keçdi | tg-gencexeberaz/38714 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
-v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 240 s
+v2 montaj: baxis yoxlama alinmadi cəhd 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 3
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber endirme kohne cəhd 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama kohne cəhd 3
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
@@ -51,5 +49,7 @@ v2 skip: 2135975676704633313 — mövzu seçimi bağlıdır
 v2 skip: 2135975581707567191 — mövzu seçimi bağlıdır
 v2 skip: 2135970676016300270 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:20:25 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər növbə 12:18:20 gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (keçdi 1): rss-3e1574d80684c2bfd759 3dəq keçdi
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 513 ms — gələn 102, blok 12, köhnə 0, təkrar 32, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: 2136003325099213229 — Rusiyaya məxsus İsgəndər ballistik raketinin Kiyevdəki Podolski körpüsünə dəydiyi an, bir avtomobilin yol kamerasına düşüb. — mesaj 3944
