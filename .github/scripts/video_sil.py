@@ -199,6 +199,10 @@ class Plan:
         core=often>=.5
         kernel=np.ones((3,3),np.uint8)
         same=np.mean([(core&(m>0)).sum()>=.6*(core|(m>0)).sum() for m,ok in zip(one,shown) if ok])
+        if changing(lines):
+            # Captions in turn share only their middle. They are not one text
+            # which stays: each of them is taken away in its own place.
+            same=0.
         if same>=.6 and shown.mean()>=.85:
             # The text never leaves the screen; the detector missed it at times.
             steady=((often>=.2)*255).astype(np.uint8)
@@ -595,10 +599,11 @@ def changing(rows):
     shown=[row for row in rows if row]
     if len(shown)<8 or len(shown)<.2*len(rows):
         return False
-    ends=np.array([(min(q[0] for q in row),max(q[2] for q in row)) for row in shown])
-    size=max(1.,float(np.median(ends[:,1]-ends[:,0])))
-    usual=np.median(ends,axis=0)
-    return float((np.abs(ends-usual).max(axis=1)>.12*size).mean())>.35
+    q=np.array([(min(p[0] for p in row),min(p[1] for p in row),max(p[2] for p in row),max(p[3] for p in row)) for row in shown],np.float64)
+    both=np.prod(np.maximum(0,np.minimum(q[:,None,2:],q[None,:,2:])-np.maximum(q[:,None,:2],q[None,:,:2])),axis=2)
+    size=np.prod(q[:,2:]-q[:,:2],axis=1)
+    # The text which is shown most of the time has the same place as itself.
+    return float((both>.78*(size[:,None]+size[None,:]-both)).mean(axis=1).max())<.6
 
 
 def search(file,plan,config,models,panels,frames=None):
