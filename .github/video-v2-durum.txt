@@ -1,55 +1,55 @@
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
+v2 sahib: 1 növbədə, təzə 1: 2136048334414757895
+v2 mix: Instagram Reels baxışları 826, mövzular 17
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
+v2 sahib: 1 növbədə, təzə 1: 2136048334414757895
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 post: instagram — son 24 saatda API ilə 60/100
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/29973035368988818
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2136114353887932849 17dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136087827188531458 123dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: sahib cəhd 4
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): 2136114353887932849 17dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 80dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb.) | 2136087827188531458 124dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 0
+v2 skip: 2136099828346097679 — mövzu seçimi bağlıdır
+v2 skip: 2136098506121035884 — təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb.)
+v2 skip: 2136094817989910743 — mövzu seçimi bağlıdır
 v2 skip: 2136092029738258619 — mövzu seçimi bağlıdır
 v2 skip: 2136091070316380194 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136088749620732247 — mövzu seçimi bağlıdır
 v2 skip: 2136088243783569704 — mövzu seçimi bağlıdır
+v2 skip: 2136087827188531458 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2136086992660094983 — mövzu seçimi bağlıdır
 v2 skip: 2136086989258518767 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136085026164834666 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136084488861954382 — mövzu seçimi bağlıdır
 v2 skip: 2136077516989137226 — mövzu seçimi bağlıdır
 v2 skip: 2136073995095339459 — mövzu seçimi bağlıdır
-v2 skip: 2136073266322358707 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 secim: 415 ms — gələn 78, blok 14, köhnə 0, təkrar 32, sahib 2, təcili 0, az 0, dünya 16, geniş 0, 5dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/211/8/6/0,kes/151/8/7/0,kes/91/8/7/0,kes/61/8/1/1,ok/1/8/2/0,-,-,kes/121/8/5/2,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 6/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 az: 3 namizəd (başqa 1, təhlükəsizlik 2): 2136114353887932849 17dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 80dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb.) | 2136087827188531458 124dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 718 ms — gələn 92, blok 21, köhnə 1, təkrar 33, sahib 1, təcili 0, az 0, dünya 21, geniş 0, 5dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhVgF9NMijm/
+v2 sahib: 2136048334414757895 natamam, nəticə çatdı
+v2 post: 2136048334414757895 — Elon Mask ev işlərində istifadə oluna bilən humanoid robot Optimus-u elan etdi. — facebook, instagram, telegram
+v2 merhele: 2136048334414757895 — aşkar 16673 s, endirmə 0 s, tərcümə 29 s, montaj 17 s, yükləmə 50 s, cəmi 16773 s
+v2 gecikme: 2136048334414757895 — Elon Mask ev işlərində istifadə oluna bilən humanoid robot Optimus-u elan etdi. — aşkar 16673 s, endirmə 0 s, tərcümə 29 s, montaj 17 s, yükləmə 50 s, cəmi 16773 s, təzə deyil facebook=https://www.facebook.com/reel/29973035368988818 instagram=https://www.instagram.com/reel/DhVgF9NMijm/ telegram=https://t.me/sekkizulduz_az/1964
