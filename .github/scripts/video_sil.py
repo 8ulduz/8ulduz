@@ -167,7 +167,7 @@ class Plan:
         more=max(8,.35*(b-t))
         return l,t,r,b,max(0,int(t-more)),min(self.lh,int(b+more))
 
-    def pick(self,found,zone,force=0,room=True):
+    def pick(self,found,zone,force=0,room=True,image=None):
         """Lines which belong to the measured text, with room for the outline
         and for an emoji next to the line."""
         l,t,r,b,T,B=zone
@@ -176,16 +176,23 @@ class Plan:
             h=y1-y0
             if not t-.35*(b-t)<(y0+y1)/2<b+.35*(b-t) or x1<l-.1*self.lw or x0>r+.1*self.lw or h>1.3*(b-t)+8:
                 continue
+            plate=panel(image,(x0,y0,x1,y1)) if image is not None else None
             if room:
                 x1=max(x1,min(r,x1+1.7*h))
                 x0=min(x0,max(l,x0-1.7*h))
             # The outline and the shadow of the letters go as well.
             g,v=(.16+.12*force)*h+3,(.26+.12*force)*h+4
-            out.append((max(0,x0-g),max(0,y0-v),min(self.lw,x1+g),min(self.lh,y1+v)))
+            q=(max(0,x0-g),max(0,y0-v),min(self.lw,x1+g),min(self.lh,y1+v))
+            if plate:
+                q=(min(q[0],plate[0]),min(q[1],plate[1]),max(q[2],plate[2]),max(q[3],plate[3]))
+            out.append(q)
         return out
 
     def text(self,lines):
         """Masks of one measured text from the lines seen in the scan."""
+        turn=changing(lines)
+        if turn:
+            lines=centred(lines,self.lw)
         one=[]
         for found in lines:
             m=np.zeros((self.lh,self.lw),np.uint8)
@@ -199,6 +206,10 @@ class Plan:
         core=often>=.5
         kernel=np.ones((3,3),np.uint8)
         same=np.mean([(core&(m>0)).sum()>=.6*(core|(m>0)).sum() for m,ok in zip(one,shown) if ok])
+        if turn:
+            # Captions in turn share only their middle. They are not one text
+            # which stays: each of them is taken away in its own place.
+            same=0.
         if same>=.6 and shown.mean()>=.85:
             # The text never leaves the screen; the detector missed it at times.
             steady=((often>=.2)*255).astype(np.uint8)
@@ -330,13 +341,65 @@ class Strokes:
         self.square=np.zeros((plan.lh,plan.lw),np.float32)
         self.gray=np.zeros((plan.lh,plan.lw),np.float32)
         self.count=0
+        self.looks=[]
 
     def look(self,image):
         cv.accumulate(image,self.sum)
         gray=cv.cvtColor(image,cv.COLOR_BGR2GRAY)
         cv.accumulate(gray,self.gray)
         cv.accumulateSquare(gray,self.square)
+        self.looks.append(gray)
         self.count+=1
+
+    def plate(self,box):
+        """Whether the place really has a background of its own. The scene is
+        seen moving through lettering without one, and painting its whole
+        place anew would only leave a patch there."""
+        plan=self.plan
+        if self.count<8:
+            return True
+        size=min(plan.lw,plan.lh)
+        l,t,r,b=plan.rect(box)
+        g=max(4,round(.05*size))
+        L,T,R,B=max(0,l-g),max(0,t-g),min(plan.lw,r+g),min(plan.lh,b+g)
+        part=np.s_[T:B,L:R]
+        change=np.sqrt(np.maximum(0,self.square[part]/self.count-(self.gray[part]/self.count)**2))
+        inside=np.zeros(change.shape,bool)
+        inside[t-T:b-T,l-L:r-L]=True
+        around=~inside
+        if not inside.any() or around.sum()<40 or np.median(change[around])<9:
+            return True
+        return float(np.median(change[inside]))<.6*float(np.median(change[around]))
+
+    def steady(self,mask):
+        """Whether these strokes are there all the time. The average of many
+        texts shown in turn looks like strokes too, but no frame has them."""
+        x,y,w,h=cv.boundingRect(mask)
+        if not w or not self.looks:
+            return False
+        g=round(.07*min(mask.shape))
+        part=np.s_[max(0,y-g):y+h+g,max(0,x-g):x+w+g]
+        on=mask[part]>0
+        near=(cv.dilate(on.astype(np.uint8),np.ones((5,5),np.uint8))>0)&~on
+        core=cv.erode(on.astype(np.uint8),np.ones((3,3),np.uint8))>0
+        core=core if core.sum()>=20 else on
+        n,label=cv.connectedComponents(on.astype(np.uint8))
+        usual=self.gray[part]/self.count
+        parts=[]
+        for i in range(1,n):
+            a=core&(label==i)
+            b=near&(cv.dilate((label==i).astype(np.uint8),np.ones((5,5),np.uint8))>0)
+            if a.sum()>=6 and b.sum()>=6:
+                parts.append((a,b,usual[a].mean()-usual[b].mean()))
+        if not parts:
+            return True
+        good=[]
+        for look in self.looks:
+            v=look[part].astype(np.float32)
+            size=[a.sum() for a,_,_ in parts]
+            hit=[(v[a].mean()-v[b].mean())*(1 if d>0 else -1)>.4*abs(d) for a,b,d in parts]
+            good.append(np.average(hit,weights=size))
+        return float(np.mean(np.array(good)>=.6))>=.7
 
     def find(self,box):
         """Mask of the strokes in this box, or None when they cannot be told
@@ -511,15 +574,67 @@ def whole(plan,box,layer,still):
     return [x/plan.lw,y/plan.lh,w/plan.lw,h/plan.lh]
 
 
+def panel(image,box):
+    """The even plate a line is written on, or the line itself. Letters taken
+    off a yellow plate would leave the empty plate in the picture."""
+    H,W=image.shape[:2]
+    l,t,r,b=[int(round(v)) for v in box]
+    l,t,r,b=max(1,l),max(1,t),min(W-1,r),min(H-1,b)
+    tall=b-t
+    if tall<6 or r-l<6:
+        return box
+    L,T,R,B=max(0,int(l-1.2*tall)),max(0,int(t-.9*tall)),min(W,int(r+1.2*tall)),min(H,int(b+.9*tall))
+    part=image[T:B,L:R].astype(np.int16)
+    ring=np.zeros(part.shape[:2],bool)
+    ring[t-T:b-T,l-L:r-L]=True
+    ring[t-T+2:b-T-2,l-L+2:r-L-2]=False
+    near=np.abs(part-np.median(part[ring],axis=0)).max(axis=2)<=16
+    if near[ring].mean()<.8:
+        return box
+    near[t-T:b-T,l-L:r-L]=True
+    stat=cv.connectedComponentsWithStats(near.astype(np.uint8),connectivity=4)
+    x,y,w,h,size=stat[2][stat[1][(t+b)//2-T,(l+r)//2-L]]
+    # An even wall or the sky goes on, a plate ends on every side.
+    if (x==0 and L>0) or (y==0 and T>0) or (x+w==R-L and R<W) or (y+h==B-T and B<H) or size<.88*w*h:
+        return box
+    # The colour of its edge runs over into the scene.
+    return max(0,L+x-6),max(0,T+y-6),min(W,L+x+w+6),min(H,T+y+h+6)
+
+
+def centred(rows,width):
+    """Captions in turn which all stand around one middle. When only a part of
+    such a line was found, over a busy scene, its other half is there too."""
+    middle=np.array([(min(q[0] for q in row)+max(q[2] for q in row))/2 for row in rows if row])
+    usual=float(np.median(middle))
+    if (np.abs(middle-usual)<.03*width).mean()<.5:
+        return rows
+    out=[]
+    for row in rows:
+        far=max([max(usual-q[0],q[2]-usual) for q in row],default=0)
+        out.append([(max(0,min(q[0],usual-far)),q[1],min(width,max(q[2],usual+far)),q[3]) for q in row])
+    return out
+
+
+def changing(rows):
+    """Whether the lines seen in one place are different texts in turn. The
+    average of such lettering is not a drawing which could be taken away."""
+    shown=[row for row in rows if row]
+    if len(shown)<8 or len(shown)<.2*len(rows):
+        return False
+    q=np.array([(min(p[0] for p in row),min(p[1] for p in row),max(p[2] for p in row),max(p[3] for p in row)) for row in shown],np.float64)
+    both=np.prod(np.maximum(0,np.minimum(q[:,None,2:],q[None,:,2:])-np.maximum(q[:,None,:2],q[None,:,:2])),axis=2)
+    size=np.prod(q[:,2:]-q[:,:2],axis=1)
+    # The text which is shown most of the time has the same place as itself.
+    return float((both>.78*(size[:,None]+size[None,:]-both)).mean(axis=1).max())<.6
+
+
 def search(file,plan,config,models,panels,frames=None):
     """Fill the plan. Panels are strips with their own background: they are
     taken away whole. Everything else is looked for as lettering."""
     force=int(config.get('guc') or 0)
-    for box in panels:
-        # One row left of the strip and the painter would draw it anew.
-        plan.put(plan.always,plan.rect(box,8+4*force))
     marks=config.get('ortuk') or []
-    texts=[plan.zone(box) for box in config.get('zolaqlar') or []]
+    places=[*(config.get('zolaqlar') or []),*panels]
+    texts=[plan.zone(box) for box in places]
     names=[plan.zone(box) for box in marks]
     seen=[[] for _ in texts]
     beside=[[] for _ in names]
@@ -533,7 +648,7 @@ def search(file,plan,config,models,panels,frames=None):
                 for zone,out in zip(zones,rows):
                     T,B=zone[4:]
                     found=[(l,t+T,r,b+T) for l,t,r,b in models.lines(image[T:B])] if B-T>=8 else []
-                    out.append(plan.pick(found,zone,force))
+                    out.append(plan.pick(found,zone,force,image=image))
     count=max([len(s) for s in seen+beside] or [0])
     layers=[]
 
@@ -542,20 +657,35 @@ def search(file,plan,config,models,panels,frames=None):
         l,t,r,b=zone[:4]
         return plan.text([[q for q in row if min(q[2],r)-max(q[0],l)>.2*(q[2]-q[0]) and min(q[3],b)-max(q[1],t)>.4*(q[3]-q[1])] for row in lines]) if lines else None
 
-    # After a failed try the whole place is taken away.
-    names=[name(zone,lines) for zone,lines in zip(names,beside)]
+    # After a failed try the whole place is taken away, if it is a small one:
+    # a third of the picture cannot be painted anew.
+    small=lambda box:box[2]*box[3]<=.05
+    # Speech captions measured as a mark are looked for line by line.
+    found=[None if force or config.get('ortukSon') else drawn.find(whole(plan,box,name(zone,lines),still))
+        for box,zone,lines in zip(marks,names,beside)]
+    turns=[sum(bool(row) for row in lines)>=max(3,.2*len(lines)) and
+        (changing(lines) or (mask is not None and not drawn.steady(mask))) for lines,mask in zip(beside,found)]
+    names=[plan.text(lines) if turn else name(zone,lines) for zone,lines,turn in zip(names,beside,turns)]
     known=[]
-    for box,layer in zip(marks,names):
-        known.append(None if force or config.get('ortukSon') else drawn.find(whole(plan,box,layer,still)))
+    for box,layer,turn,mask in zip(marks,names,turns,found):
+        if turn and layer and not (force and small(box)):
+            known.append(None)
+            layers.append(layer)
+            continue
+        known.append(mask)
         if known[-1] is None:
             plan.put(plan.always,plan.rect(box,4+3*force))
             if layer:
                 layers.append(layer)
         else:
             plan.strokes|=known[-1]
-    for box,lines in zip(config.get('zolaqlar') or [],seen):
+    for i,(box,lines) in enumerate(zip(places,seen)):
+        if i>=len(places)-len(panels) and drawn.plate(box):
+            # One row left of the strip and the painter would draw it anew.
+            plan.put(plan.always,plan.rect(box,8+4*force))
+            continue
         layer=plan.text(lines) if lines else None
-        if layer is None or force:
+        if layer is None or (force and small(box)):
             # No letters: an emoji or a drawing. The measured place itself.
             plan.put(plan.always,plan.rect(box,3))
         if layer:
@@ -911,6 +1041,8 @@ class Paint:
         self.poor=self.shown=0
         self.budget,self.frames=budget,max(1,frames)
         self.most=limit*max(6,self.frames/fps) if limit else None
+        # How far the painting may run over its time before it is given up.
+        self.late=2.5
         self.work=0
         self.spent=0
         self.painted=self.carried=self.shots=0
@@ -1021,7 +1153,7 @@ class Paint:
         # so much that the finer one would come too seldom.
         fine=self.pace(number)<1
         self.work+=float((mask>0).mean())
-        if self.most and (self.work>self.most or self.spent>2.5*self.budget):
+        if self.most and (self.work>self.most or self.spent>self.late*self.budget):
             raise Heavy('too much to paint')
         out=image.copy()
         mask=mask.copy()

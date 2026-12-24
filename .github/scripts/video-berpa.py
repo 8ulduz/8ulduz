@@ -637,7 +637,12 @@ def main(file,out,config,montage=()):
         Sil.search(file,plan,{**config,'zolaqlar':[b for b,s in zip(added,strips) if not s]},net,[s for s in strips if s])
         # Fresh news has five minutes from its first publication to the post.
         paint=Sil.Paint(w,h,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
-            Sil.Paint.LIMIT)
+            # Captions of a whole owner's clip are more to paint than a logo. A
+            # large smeared place, 3 and above, is far over this limit as well.
+            Sil.Paint.LIMIT*(3 if config.get('sahib') else 1))
+        if config.get('sahib'):
+            # Nobody waits for a set minute here. The montage has its own limit.
+            paint.late=6
     # A lettered logo is also removed stroke by stroke. A solid badge, or a
     # mark shown only for a while, keeps using pixels of neighbouring frames.
     rest=[box for box in marks if not erase.add(box,frames,restore.protect,0,'text')]
@@ -700,9 +705,10 @@ def main(file,out,config,montage=()):
         print('OK',count,*(['ANLAR',*shown] if shown else []))
         if paint:
             print('boya',paint.painted,'davam',paint.carried,'plan',paint.shots,'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,'is',round(paint.work/max(6,count/fps),3),file=sys.stderr)
-    except Sil.Heavy:
+    except Sil.Heavy as e:
         # Not published: a spoiled picture is worse than no video.
         print('AGIR')
+        print('agir',e,'is',round(paint.work/max(6,length),3),'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,file=sys.stderr)
     finally:
         for proc in (dec,enc):
             if proc.poll() is None:
