@@ -63,6 +63,7 @@ function xetaKodu(s = "") {
   if (/başlıqdakı ölkə/.test(s)) return "olke";
   if (/altyazı alınmadı/.test(s)) return "tercume";
   if (/əsas fakt təsdiqlənmədi/.test(s)) return "fakt";
+  if (/bərpası/.test(s)) return "berpa";
   if (/başlıq|altyazı/.test(s)) return "metn";
   if (/4 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";
@@ -70,9 +71,11 @@ function xetaKodu(s = "") {
 // 23 dekabrda eyni rədd olunmuş videolar 5 dəqiqədən bir, 20 dəfəyə qədər
 // yenidən yoxlandı. Pulsuz kvota 20:20-də doldu, səhərə qədər yeni dünya
 // videosu baxılmadı. Yaşı keçmiş xəbər cavanlaşmır, bağlı mövzu və kart
-// ikinci baxışda da eynidir. Digər səbəblərdə fasilə hər dəfə iki qat artır.
+// ikinci baxışda da eynidir. Silinməyən iri yazı və vaxta sığmayan bərpa da
+// belədir: 24 dekabrda onların təkrarı hər dəfə 2–5 dəqiqə yer tutdu.
+// Digər səbəblərdə fasilə hər dəfə iki qat artır.
 function baxisAra(kod, say) {
-  if (kod === "kohne" || say > 1 && ["sekil","movzu"].includes(kod)) return 86400e3;
+  if (kod === "kohne" || say > 1 && ["sekil","movzu","yazi","berpa"].includes(kod)) return 86400e3;
   const hedd = ["xidmet","limit","vaxt"].includes(kod) ? 1800e3 : 21600e3;
   return Math.min(hedd, 300000 * 2 ** Math.min(say-1,10));
 }

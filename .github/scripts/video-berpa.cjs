@@ -2,6 +2,7 @@
 // Mənbənin öz ölçüsündə işləyir. Aralıq fayl montaj qovluğundan çıxmır.
 const fs=require("node:fs"), path=require("node:path"), os=require("node:os");
 const {spawnSync}=require("node:child_process");
+const AGIR="iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir";
 function berpa({file,ortuk=[],sil=[],guc=0,danisiq=[],yazilar=[],ortukSon,dir,trim},run=spawnSync) {
   if (Array.isArray(ortuk) && !ortuk.length && Array.isArray(sil) && !sil.length) return {ok:true,file,temizle(){}};
   const qutu=b=>Array.isArray(b) && b.length===4 && b.every(v=>Number.isFinite(v)&&v>=0) &&
@@ -16,7 +17,9 @@ function berpa({file,ortuk=[],sil=[],guc=0,danisiq=[],yazilar=[],ortukSon,dir,tr
   try {
     const r=run("python3",[path.join(__dirname,"video-berpa.py"),path.resolve(file),path.resolve(out)],
       {input:JSON.stringify({ortuk,zolaqlar:sil,guc,yazilar:[...yazilar,...danisiq],ortukSon,trim}),encoding:"utf8",timeout:135000,killSignal:"SIGKILL"});
-    if (r.status===0 && fs.statSync(out).size>0 && /^OK [1-9]\d*/.test(r.stdout||""))
+    // Belə cavabda çıxış faylı olmaya bilər, ona görə fayldan əvvəl yoxla.
+    if (r.status===0 && /^AGIR/.test(r.stdout||"")) xeta.sebeb=AGIR;
+    else if (r.status===0 && fs.statSync(out).size>0 && /^OK [1-9]\d*/.test(r.stdout||""))
       return {ok:true,file:out,temizle};
     if (/cv2|numpy/.test(r.stderr||"")) xeta.sebeb="kadr bərpa modulu qurulmadı";
     if (r.error?.code==="ETIMEDOUT") xeta.sebeb="kadr bərpası vaxtında bitmədi";
@@ -36,4 +39,4 @@ function olc({file,zolaqlar,trim,duration},run=spawnSync) {
     return Array.isArray(j) && j.length===zolaqlar.length ? j : null;
   } catch { return null; }
 }
-module.exports={berpa,olc};
+module.exports={berpa,olc,AGIR};

@@ -43,7 +43,6 @@ function montaj(t, yazilar, opts = {}) {
   const {width=1080,height=1920,duration=12} = opts;
   const emal = !!opts.ortuk?.length;
   const calls = [];
-  let giris = file;
   const r = MD.render({file, out, title:"Bakıda yeni körpünün açılışı keçirildi", yazilar, subs, ...opts }, (cmd,args,opt) => {
     calls.push(cmd);
     if (cmd==="ffprobe") {
@@ -57,19 +56,21 @@ function montaj(t, yazilar, opts = {}) {
       assert.deepEqual(cfg.danisiq ?? [],[]);
       const sahə = [...yazilar,...(opts.danisiq || [])].map(b=>b.join(","));
       assert.deepEqual(cfg.yazilar.map(b=>b.join(",")),[...new Set(sahə)]);
-      giris=args[2];
-      fs.writeFileSync(giris,"bərpa");
+      // Bərpa edilmiş kadr aralıq fayl olmadan başlıqlı montaja gedir.
+      assert.equal(args[2],out);
+      assert.equal(args.at(-1),out);
+      assert.ok(args.includes("pipe:0") && args.indexOf("-i")>2);
+      fs.writeFileSync(out,"sınaq");
       return {status:0,stdout:"OK 360"};
     }
     assert.equal(cmd, "ffmpeg");
-    assert.equal(args[args.indexOf("-i")+1],giris);
-    assert.ok(fs.existsSync(giris));
+    assert.equal(args[args.indexOf("-i")+1],file);
     fs.writeFileSync(out, "sınaq");
     return { status:0 };
   });
   assert.equal(r.ok, true,r.sebeb);
-  assert.deepEqual(calls,emal ? ["ffprobe","python3","ffmpeg"] : ["ffprobe","ffmpeg"]);
-  if (emal) assert.ok(giris!==file && !fs.existsSync(giris));
+  assert.deepEqual(calls,["ffprobe",emal ? "python3" : "ffmpeg"]);
+  assert.deepEqual(fs.readdirSync(dir).filter(f=>/^berpa-/.test(f)),[]);
   const fc = r.args[r.args.indexOf("-filter_complex")+1], ass = fs.readFileSync(path.join(dir,"alt.ass"),"utf8");
   assert.doesNotMatch(fc,/delogo=|drawbox=|boxblur=\d+:cr=/);
   assert.ok(r.args.includes("0:a:0?"));
@@ -77,7 +78,7 @@ function montaj(t, yazilar, opts = {}) {
   assert.match(ass, /Bakıda yeni/);
   const logo = Number(fc.match(/overlay=60:(\d+):format=yuv420:eof_action=repeat:repeatlast=1\[branded\]/)[1]);
   assert.ok(!r.args.includes("-loop"));
-  assert.match(fc,/^\[0:v\]fps=30:eof_action=pass,/);
+  assert.ok(fc.startsWith(emal ? "[2:v]format=yuv420p," : "[0:v]fps=30:eof_action=pass,"));
   assert.match(fc,/setsar=1,ass=/);
   assert.equal(r.args[r.args.indexOf("-filter_complex_threads")+1],"1");
   assert.equal(logo, 1392);

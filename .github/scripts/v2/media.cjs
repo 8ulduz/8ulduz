@@ -387,7 +387,9 @@ function render(o, run = spawnSync) {
   o = { ...o, ic:null, yazilar:qorunan(o.yazilar,o.danisiq), danisiq:[] };
   // Şəxsi video da bir keçiddə yığılır. Xəbərin ilk dərc vaxtı və
   // hesab bölgüsü burada dəyişmir. Bütün kadr və səs yoxlamaları qalır.
-  const birbasa = o.teze || o.sahib;
+  // Yazısı silinən dünya videosu da belədir: iki keçid 20 real videonun
+  // üçünü vaxta sığdırmadı, eyni görüntü bir keçiddə təxminən iki dəfə tezdir.
+  const birbasa = o.teze || o.sahib || o.zolaqlar?.length > 0 || o.ortuk?.length > 0;
   // Həm bərpa, həm də montaj ölçüsü yoxlanmış eyni mənbədən başlamalıdır.
   const eyni = () => {
     const son = stat();
@@ -405,7 +407,7 @@ function render(o, run = spawnSync) {
   }
   const goruntu = ic ? {width:ic.w,height:ic.h,yazilar:icQutular(o.yazilar,ic),
     obyektler:icQutular(qutular(o.obyektler),ic)} : {width,height};
-  const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, ...goruntu, teze:birbasa });
+  const alt = altBlok(o.title, duration, path.join(path.dirname(o.out), "alt.ass"), { ...o, ...goruntu, teze:o.teze || o.sahib });
   if (!alt || !fs.existsSync(alt.logo)) return { ok:false, sebeb:"8ulduz.az aşağı bloku hazır deyil" };
   // Hədd ilk ölçməyə aiddir. Son yoxlamanın əlavə etdiyi sahələr sayılmır.
   const cox = !o.sahib && !o.payBaxildi && Z.pay(zolaq.silinen)>Z.HEDD;
@@ -472,7 +474,7 @@ function yig(o,alt,run) {
       encoding:"utf8",timeout:uzun ? 210000 : 185000,killSignal:"SIGKILL"
     });
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
-    if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:"iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir"};
+    if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:require("../video-berpa.cjs").AGIR};
     if (!/^OK [1-9]\d*/.test(r.stdout || "")) return {ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};
     o.anlar = (/ ANLAR ([\d. ]+)/.exec(r.stdout)?.[1] || "").split(" ").map(Number).filter(t=>t>0);
   } else r = run("ffmpeg", args, { timeout: uzun ? 210000 : 120000, killSignal: "SIGKILL" });

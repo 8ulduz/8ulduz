@@ -195,6 +195,7 @@ test("Baxışda eyni rədd kvotanı yemir, xidmət xətası isə yenidən yoxlan
   assert.equal(M.baxisAra("kohne",1),gun);
   assert.deepEqual([1,2].map(n=>M.baxisAra("sekil",n)),[5*deq,gun]);
   assert.deepEqual([1,2].map(n=>M.baxisAra("movzu",n)),[5*deq,gun]);
+  assert.deepEqual(["yazi","berpa"].flatMap(k=>[1,2].map(n=>M.baxisAra(k,n))),[5*deq,gun,5*deq,gun]);
   assert.deepEqual([1,2,3,20].map(n=>M.baxisAra("fakt",n)),[5*deq,10*deq,20*deq,360*deq]);
   assert.deepEqual([1,3,20].map(n=>M.baxisAra("xidmet",n)),[5*deq,20*deq,30*deq]);
   const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-ara-"));
