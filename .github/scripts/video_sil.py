@@ -298,13 +298,10 @@ class Still:
         extra=np.zeros_like(base)
         if self.count<8 or not base.any():
             return extra
-        mean=cv.magnitude(self.x,self.y)/self.count
-        usual=self.all/self.count
-        still=(mean>40)&(mean>.8*usual)
-        free=cv.dilate(base,np.ones((25,25),np.uint8))==0
-        strong=(usual>40)&free
+        mean=cv.magnitude(self.x,self.y)
+        still=(mean>40*self.count)&(mean>.8*self.all)
         # In a clip without movement every edge is still. Nothing to tell.
-        if (still&free).sum()>.35*max(1,strong.sum()):
+        if (still&(cv.dilate(base,np.ones((25,25),np.uint8))==0)).mean()>.02:
             return extra
         h,w=base.shape
         n,parts,box,_=cv.connectedComponentsWithStats(cv.dilate(((still&(base==0))*255).astype(np.uint8),np.ones((5,5),np.uint8)))
