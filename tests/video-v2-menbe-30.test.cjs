@@ -98,10 +98,10 @@ test("YouTube və Facebook elanı fayla çevrilmir, eyni xəbərin ilk vaxtını
     assert.deepEqual(r.fayllar,[]);
     const tarix=[{title,publishedAt:x.publishedAt}];
     assert.deepEqual(r.tarix,tarix);
-    const gec=ax.oxu(now+241000,[]);
+    const gec=ax.oxu(now+301000,[]);
     assert.deepEqual(gec.siqnallar,[]);
     assert.deepEqual(gec.tarix,tarix);
-    assert.equal(Q.ilkVaxt({title},now+241000,now+241000,gec.tarix),now);
+    assert.equal(Q.ilkVaxt({title},now+301000,now+301000,gec.tarix),now);
   }
 });
 

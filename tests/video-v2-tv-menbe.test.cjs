@@ -54,12 +54,12 @@ test("Naxçıvan eyni keçidin saatını, Gəncə dəyişiklik vaxtını yox ilk
   assert.equal((await oxu("Naxçıvan TV",ntv+vaxt(link))).length,1);
   assert.equal((await oxu("Naxçıvan TV",ntv+vaxt("/news/diger/1"))).length,0);
   const gence = '<div class="post__item"><span class="post-item-icon" title="Video"></span>'+
-    '<time itemprop="datePublished" datetime="2026-12-16T08:49:00+04:00"></time>'+
+    '<time itemprop="datePublished" datetime="2026-12-16T08:48:00+04:00"></time>'+
     '<meta itemprop="dateModified" content="2026-12-16T08:53:00+04:00">'+
     '<h3 class="post__item__title"><a href="https://gencexeber.az/butun-xeberler/gencede-sergi">'+
     '<span itemprop="headline">Gəncədə sərgi açıldı</span></a></h3>';
   assert.equal((await oxu("Gəncəxəbər",gence)).length,0);
-  assert.equal((await oxu("Gəncəxəbər",gence.replace("08:49","08:52"))).length,1);
+  assert.equal((await oxu("Gəncəxəbər",gence.replace("08:48","08:52"))).length,1);
 });
 
 test("Baku TV-də yalnız Azərbaycan dilində ilk dərc vaxtı, Veb TV-də GMT",async()=>{
@@ -87,12 +87,12 @@ test("Sorğu gedərkən çıxan xəbərdə video işarəsi keçid və pleyerdən
 });
 test("RSS köhnə, gələcək, videosuz, başqa domen, xarici bölmə və təkrarı ayırır",async()=>{
   const u = "https://bizim.media/az/iqtisadiyyat/653292/yol/";
-  const s = item(u)+item(u+"2","Wed, 16 Dec 2026 08:49:59 +0400")+item(u+"3","Wed, 16 Dec 2026 08:54:01 +0400")+
+  const s = item(u)+item(u+"2","Wed, 16 Dec 2026 08:48:59 +0400")+item(u+"3","Wed, 16 Dec 2026 08:54:01 +0400")+
     item(u+"4",undefined,"Bakıda yeni yol açıldı")+item(u.replace("media/","media.example/"))+
-    item(u.replace("iqtisadiyyat","dunya"))+item(u+"5","")+item(u+"6","Wed, 16 Dec 2026 08:50:00 +0400")+item(u+"6");
+    item(u.replace("iqtisadiyyat","dunya"))+item(u+"5","")+item(u+"6","Wed, 16 Dec 2026 08:49:00 +0400")+item(u+"6");
   const a = await oxu("Bizim.Media",rss(s));
   assert.deepEqual(a.map(x=>x.sourceUrl),[u,u+"6"]);
-  assert.equal(a[1].publishedAt,"2026-12-16T04:50:00.000Z");
+  assert.equal(a[1].publishedAt,"2026-12-16T04:49:00.000Z");
   const lent = item("https://lent.az/xeber/videolent/salyan-40700598/1",undefined,
     '<![CDATA[Salyanda yeni körpü açıldı - <span class="red_color">VİDEO</span>]]>');
   const [x] = await oxu("Lent.az",rss(lent));
@@ -148,7 +148,7 @@ test("Oxu.az öz lentində videosuz başlıq yerli məqalədir, video faylı say
     assert.equal(x.video,true);
     assert.equal(x.id,xs[0].id);
     assert.equal(x.publishedAt,xs[0].publishedAt);
-    assert.deepEqual(await oxu("Oxu.az",rss(s),{now:opts.now+240000}),[]);
+    assert.deepEqual(await oxu("Oxu.az",rss(s),{now:opts.now+300000}),[]);
   }
 });
 

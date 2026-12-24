@@ -29,7 +29,7 @@ test("Qafqazinfo başlıqda yazılmayan -video- işarəsini və xülasədəki ra
   assert.equal(Q.azHadise({title:a.title,text:a.summary}),true);
   assert.equal(Date.parse(a.publishedAt),ilk);
   assert.deepEqual(await oxu("Qafqazinfo",xeber,ilk-1),[]);
-  assert.deepEqual(await oxu("Qafqazinfo",xeber,ilk+240001),[]);
+  assert.deepEqual(await oxu("Qafqazinfo",xeber,ilk+300001),[]);
 });
 
 test("Nocomment və News24 təkrar xəbəri doqquz və on beş dəqiqə sonra təzələmir",async()=>{

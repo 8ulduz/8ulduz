@@ -423,7 +423,7 @@ test("paylaşmadan əvvəl id, hash və hadisə yazılır", async () => {
   assert.ok(log.some(s => /eyni media hash|eyni hadisə|başqa demon/.test(s)));
 });
 
-test("4 dəqiqədən köhnə video paylaşılmır", async () => {
+test("5 dəqiqədən köhnə video paylaşılmır", async () => {
   const dir = tmp();
   const mp4 = path.join(dir, "src.mp4");
   fs.writeFileSync(mp4, Buffer.alloc(8));
@@ -443,7 +443,7 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
     paylas: async () => { posted++; return [{ net: "facebook" }]; },
   });
   assert.equal(posted, 0);
-  assert.ok(log.some(s => /4 dəqiqə həddi/.test(s)));
+  assert.ok(log.some(s => /5 dəqiqə həddi/.test(s)));
   const log2 = [];
   let posted2 = 0;
   await boru({
@@ -455,7 +455,7 @@ test("4 dəqiqədən köhnə video paylaşılmır", async () => {
     sonYoxla: async () => "",
     render: ({ out }) => { fs.writeFileSync(out, "v"); return { ok: true }; }, hash: () => "h2",
     sorgu: async () => ({ uygun:true, red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] }),
-    paylas: async (_,x) => { assert.equal(x.xeberSon, NOW+150000); posted2++; return [{ net: "facebook" }]; },
+    paylas: async (_,x) => { assert.equal(x.xeberSon, NOW+210000); posted2++; return [{ net: "facebook" }]; },
   });
   assert.equal(posted2, 1);
   assert.ok(log2.some(s => /cəmi 180 s/.test(s)));
@@ -517,7 +517,7 @@ test("kvota dolu olsa da namizəd seçilir, sonrakı qapı düşüncə növbəti
   assert.ok(h.secimMs < Q.SECIM_MS);
 });
 
-test("eyni hadisənin erkən mənbəsi qalır, 4 dəqiqəlik video köhnədən öndədir", () => {
+test("eyni hadisənin erkən mənbəsi qalır, 5 dəqiqəlik video köhnədən öndədir", () => {
   const NOW = Date.parse("2026-12-14T10:30:00Z");
   const list = [
     { id: "gec", title: "Bakıda yeni park açıldı bu səhər", publishedAt: "2026-12-14T10:20:00Z", url: "https://cdn4.telesco.pe/file/gec" },
@@ -643,16 +643,16 @@ test("köhnə paylaşım VIDEO_V2_CANLI=1 olanda dayanır, boş dəyərdə dayan
 });
 
 test("köhnə xəbər yerinə yalnız təsdiqə gedən video seçilir", () => {
-  const kohne = xeber({ id: "kohne", publishedAt: new Date(NOW - 5 * 60e3).toISOString(), title: "Gəncədə köhnə park xəbəri burada", text: "Gəncədə köhnə park xəbəri burada" });
+  const kohne = xeber({ id: "kohne", publishedAt: new Date(NOW - 6 * 60e3).toISOString(), title: "Gəncədə köhnə park xəbəri burada", text: "Gəncədə köhnə park xəbəri burada" });
   const maraqli = xeber({ id: "m", m: "maraqli", publishedAt: new Date(NOW - 30e3).toISOString(), title: "Maraqlı mexanizm nümayişi bu gün", text: "Maraqlı mexanizm nümayişi bu gün" });
   const h = Q.secimHovuzu([maraqli, kohne], NOW, []);
   assert.equal(h.ehtiyat, true);
   assert.equal(h.list[0].id, "m");
 });
 
-test("4 dəqiqədən təzə video yoxdursa köhnəsi götürülmür", async () => {
+test("5 dəqiqədən təzə video yoxdursa köhnəsi götürülmür", async () => {
   const dir = tmp();
-  const kohne = xeber({ id: "kohne", publishedAt: new Date(NOW - 5 * 60e3).toISOString(), title: "Gəncədə köhnə park xəbəri burada", text: "Gəncədə köhnə park xəbəri burada" });
+  const kohne = xeber({ id: "kohne", publishedAt: new Date(NOW - 6 * 60e3).toISOString(), title: "Gəncədə köhnə park xəbəri burada", text: "Gəncədə köhnə park xəbəri burada" });
   const teze = xeber({ id: "teze", publishedAt: new Date(NOW - 90e3).toISOString() });
   const beraber = await boruOrtaq(dir, { namized: [kohne, teze] });
   assert.equal((await beraber.hesabat).secildi, "teze");
@@ -764,7 +764,7 @@ test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
   assert.equal(Q.azPay({ posted: st.posted.slice(0, 6).map(p => ({ ...p, az: true })) }).lazim, false);
 });
 
-test("kvota boşdursa da 4 dəqiqə həddi qüvvədədir və sahibin videosu öndədir", async () => {
+test("kvota boşdursa da 5 dəqiqə həddi qüvvədədir və sahibin videosu öndədir", async () => {
   const az = xeber({ id: "tg-quba", nov: "tg", az: true, publishedAt: new Date(NOW - 10 * 60e3).toISOString(), title: "Qubada piyada vurulub, maşın dayanıb", text: "Qubada piyada vurulub, maşın dayanıb" });
   const sahib = xeber({ id: "sahib-1", sahib: true, nov: "sahib", m: "xeber", publishedAt: new Date(NOW - 3 * 3600e3).toISOString(), title: "Sahibin göndərdiyi futbol anı burada", text: "Sahibin göndərdiyi futbol anı burada" });
   const h = Q.secimHovuzu([sahib, az], NOW, [], H.bos());
@@ -793,8 +793,8 @@ test("kvota boşdursa da 4 dəqiqə həddi qüvvədədir və sahibin videosu ön
   });
   assert.equal(r.secildi, "sahib-1");
   assert.deepEqual(posted, ["facebook"]);
-  assert.equal(log.some(s => /4 dəqiqə həddi/.test(s)), true);
-  assert.ok(log.some(s => /tg-quba/.test(s) && /4 dəqiqə/.test(s)));
+  assert.equal(log.some(s => /5 dəqiqə həddi/.test(s)), true);
+  assert.ok(log.some(s => /tg-quba/.test(s) && /5 dəqiqə/.test(s)));
 });
 
 test("köhnə Quba xəbəri boş kvotada da keçmir", async () => {
@@ -813,7 +813,7 @@ test("köhnə Quba xəbəri boş kvotada da keçmir", async () => {
     sorgu: async () => ({ uygun:true, red: "", goruntu: "video", tesvir: "Qubada piyada vurulub, maşın dayanıb.", basliq: "Qubada piyada vurulub, maşın dayanıb", kino: false, film: "", ortuk: [] }),
   });
   assert.equal(h.secildi, "sahib-gec");
-  assert.ok(log.some(s => /tg-quba-gec.*4 dəqiqə həddi/.test(s)));
+  assert.ok(log.some(s => /tg-quba-gec.*5 dəqiqə həddi/.test(s)));
 });
 
 test("sahibin birbaşa göndərişi hətta təzə xəbərdən əvvəl", () => {

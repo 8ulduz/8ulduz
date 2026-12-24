@@ -18,7 +18,7 @@ test("altı xəbər, dörd digər, sahib ayrıca, saat və Bakı günü dəyişi
   assert.equal(Q.bolgu(s,now).xeberYer,true);
 });
 test("vaxt mənbədə ilk dərcdən başlayır, vaxtı naməlum və gecikən xəbər özbaşına çıxmır", () => {
-  const rss=[{title:xeber.title,publishedAt:new Date(now-241000).toISOString()}];
+  const rss=[{title:xeber.title,publishedAt:new Date(now-301000).toISOString()}];
   assert.equal(Q.secimHovuzu([xeber],now,rss).list.length,0);
   assert.equal(Q.secimHovuzu([{...xeber,publishedAt:""}],now).list.length,0);
   assert.equal(Q.avtomatik({...xeber,m:"maraqli"}),false);

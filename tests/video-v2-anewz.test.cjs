@@ -40,7 +40,7 @@ test("AnewZ təkrar RSS məqaləsini bir dəfə oxuyur, ilk vaxtı saxlayır, el
   assert.equal(A.player(page.replace("www.youtube.com","www.youtube.com.example"),row,now),undefined);
   assert.equal(A.player(page.replace("17:58","16:58"),row,now),undefined);
   assert.deepEqual(A.rss(en,xml,now),[]);
-  for(let i=1;i<6;i++){at+=30000;await z.yenile(signal);}
+  for(let i=1;i<8;i++){at+=30000;await z.yenile(signal);}
   assert.equal(seen.size-3,96);
   assert.deepEqual(z.oxu(at),[]);
 });

@@ -18,7 +18,7 @@ function hazirla(t) {
   const x={id:"tg-azxeber1/66494",nov:"tg",m:"xeber",sahib:false,_az:true,
     title:"Bakıda piyadaların hərəkəti üçün nəzərdə tutulan səki zəbt edilib",
     source:"Azxeber.com",link:"https://t.me/azxeber1/66494",url:"https://cdn4.telesco.pe/file/test",
-    publishedAt:iso(now-62000),_derc:now-84000,xeberSon:now-84000+240000};
+    publishedAt:iso(now-62000),_derc:now-84000,xeberSon:now-84000+300000};
   Son.qeyd(x,file);
   const key="test-secret",env={VIDEO_V2_CANLI:"1",TIKTOK_CLIENT_KEY:"test",TIKTOK_CLIENT_SECRET:key,GITHUB_TOKEN:"test"};
   let state={auth:TT.seal({access:"test-access",accessUntil:now/1000+3600,scope:"video.upload"},key),posted:{}};
@@ -71,7 +71,7 @@ test("Hazırlanma tarixi ilk dərci əvəz etmir və son müddəti uzatmır",asy
   const {file,x,count,deps}=hazirla(t);
   for (const v of [
     {...x,xeberSon:now},
-    {...x,_derc:now-241000,xeberSon:now-1000},
+    {...x,_derc:now-301000,xeberSon:now-1000},
     {...x,_derc:undefined,publishedAt:undefined}
   ]) {
     assert.ok(VTK.vaxtRedd(VTK.xeberSon(P.metaOf(v),{}),now));

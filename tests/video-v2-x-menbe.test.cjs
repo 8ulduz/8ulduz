@@ -41,18 +41,18 @@ test("Reportaj siqnalı yalnız eyni təzə yerli RSS ilə qəbul edilir, təkra
   for(const fields of [{hesab:"Other"},{id:"2123456789012345000"},{link:url+"0"},{sourceUrl:url+"0"},
     {nov:"ig"},{sayt:"https://oxu.az.example.com/post"},{_reportajTesdiq:false},{url:"https://cdninstagram.com/file.mp4"}])
     assert.equal(M.reportajTesdiqli({...x,...fields}),false);
-  assert.equal((await b.run(181000)).namized.length,0);
+  assert.equal((await b.run(241000)).namized.length,0);
 });
 test("eyni sözlü başqa şəhər, köhnə, naməlum və ya xarici mənbə, saxta host təsdiq vermir",async t=>{
   const b=fixture(t);
   for(const change of [{title:title.replace("Bakıda","Gəncədə")},{title:title+" 2 nəfər"},
-    {publishedAt:new Date(now-241000).toISOString()},{publishedAt:""},{publishedAt:new Date(now+60000).toISOString()},
+    {publishedAt:new Date(now-301000).toISOString()},{publishedAt:""},{publishedAt:new Date(now+60000).toISOString()},
     {lang:"tr"},{category:"dunya"},{source:"Dəqiqləşməmiş"},{source:"Report"},
     {sourceUrl:"https://oxu.az.example.net/a"},{sourceUrl:"https://oxu.az@evil.invalid/a"},{sourceUrl:"https://oxu.az/"}]){
     b.articles({...rss,...change});
     assert.deepEqual((await b.run()).namized,[]);
   }
-  b.articles(rss,{...rss,publishedAt:new Date(now-241000).toISOString()});
+  b.articles(rss,{...rss,publishedAt:new Date(now-301000).toISOString()});
   assert.deepEqual((await b.run()).namized,[]);
   assert.equal(b.calls.length,1);
 });
@@ -91,7 +91,7 @@ test("429 gözləmə müddəti başa çatmadan yeni sorğu getmir, 5xx-dən sonr
   c.articles(rss);
   for(const delta of [0,30000,120000]) assert.equal((await c.run(delta)).namized.length,1);
   assert.equal(c.calls.length,2);
-  assert.equal((await c.run(200000)).namized.length,0);
+  assert.equal((await c.run(260000)).namized.length,0);
 });
 test("Reportaj.biz X paylaşımından sabit əlaqə sətrləri ayrılır, müəllif və faktlar dəyişmir",async t=>{
   const p={...post,author:{...post.author,id:"2050157446988005376"},
@@ -103,7 +103,7 @@ test("Reportaj.biz X paylaşımından sabit əlaqə sətrləri ayrılır, müəl
   assert.equal(x.text,title);
   assert.equal(x.publishedAt,rss.publishedAt);
   assert.match(b.calls[1],/\/reportaj_biz\/statuses$/);
-  assert.equal((await b.run(181000)).namized.length,0);
+  assert.equal((await b.run(241000)).namized.length,0);
   for(const replace of [{author:{screen_name:"Reportaj_biz",id:"21"}},{text:p.text.replace(title,title+" 2 nəfər")}]) {
     const c=fixture(t,[],()=>Response.json({results:[{...p,...replace}]}),{VIDEO_YERLI_AXIN:"1"});
     c.articles(rss);

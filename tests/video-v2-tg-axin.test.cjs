@@ -45,7 +45,7 @@ test("Telegram müstəqil 30 saniyəlik dövrədədir, yalnız yeni video oyadı
   await a.kec(30000);
   assert.equal(a.say(),2);
   assert.equal((await a.oxu())[0].id,"tg-oxuaze/13");
-  await a.kec(181000);
+  await a.kec(241000);
   assert.deepEqual(await a.oxu(),[]);
   a.tgLent.dayan();
   const son = sorgu;

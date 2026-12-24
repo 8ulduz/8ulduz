@@ -3,10 +3,10 @@ const { HADISE_H, INKISAF } = require("../video-tekrar.cjs");
 const { AZ_YER: yerAdi } = require("../az-movzu.cjs");
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
 const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 4, SAHIB_TEZE_DEQ = 120, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, SECIM_MS = 10000, POLL_MS = 12000;
-// İlk görünmədən paylaşım: 1–4 dəqiqə. 4 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
+// İlk görünmədən paylaşım: 1–5 dəqiqə. 5 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
 // Saatlıq hədd hər hesaba ayrılıqda tətbiq edilir.
 const HEDD = Object.freeze({ facebook:4, instagram:4, youtube:5, tiktok:5, telegram:5 });
-const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 4 * 60, TEZE_PAY = 0.6;
+const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 5 * 60, TEZE_PAY = 0.6;
 // Avtomatik onluqda ən azı 6 təzə yerli xəbər. Hər iki növ şəxsi tapşırıq ayrıdır.
 const AZ_ONLUQ = 10, AZ_SAY = 6, TESDIQ_XEBER_SAN = 30 * 60, TESDIQ_UZUN_SAN = 6 * 3600;
 const ISTISNA = "İstisna istəsəniz, bildirin.";

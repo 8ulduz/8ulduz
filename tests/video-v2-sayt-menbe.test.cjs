@@ -17,7 +17,7 @@ function hazirla(items,f,extra={}) {
   const run=(dt=0)=>M.topla({root:__dirname,env,now:now+dt,fetch,...extra});
   return {calls,run};
 }
-test("Yerli xəbər səhifəsinin öz pleyeri, bir dəfə oxunuş və ilk dərcin dörd dəqiqəlik həddi",async()=>{
+test("Yerli xəbər səhifəsinin öz pleyeri, bir dəfə oxunuş və ilk dərcin beş dəqiqəlik həddi",async()=>{
   const frame="https://player.bizim.media/?v=60570", clip="https://cdn.bizim.media/video/2026/12/15/60570.mp4";
   const {calls,run}=hazirla([news],u=>u===frame?
     '<video><source src="//cdn.bizim.media/video/2026/12/15/60570.mp4" type="video/mp4"/></video>':
@@ -33,7 +33,7 @@ test("Yerli xəbər səhifəsinin öz pleyeri, bir dəfə oxunuş və ilk dərci
   assert.equal(M.saytTesdiqli({...x,source:"APA"}),false);
   assert.equal(M.saytTesdiqli({...x,pleyer:frame+"7"}),false);
   assert.equal((await run(12000)).namized[0].publishedAt,news.publishedAt);
-  assert.equal((await run(183000)).namized.length,0);
+  assert.equal((await run(243000)).namized.length,0);
   assert.deepEqual(calls,[[news.sourceUrl,"error"],[frame,"error"]]);
 });
 test("Başqa saytın hava proqnozuna sorğu getmir, yalnız xəbər səhifələri növbə ilə oxunur",async()=>{
@@ -59,7 +59,7 @@ test("Etibarsız ünvan, tək şəkil, saytın bəzəyi, reklam və başqa xəb�
     assert.equal((await run()).namized.length,0,html);
     assert.equal(calls.length,1,html);
   }
-  for (const a of [{source:"APA"},{lang:"en"},{publishedAt:iso(-241000)},{category:"dunya"},{title:"Praqada yeni yol açılıb"},
+  for (const a of [{source:"APA"},{lang:"en"},{publishedAt:iso(-301000)},{category:"dunya"},{title:"Praqada yeni yol açılıb"},
       {summary:"Mənbə: Meydan TV"},{video:false},{sourceUrl:"https://bizim.media.test/f"}]){
     const {run,calls}=hazirla([{...news,...a}],()=>'<video src="/ok.mp4"></video>');
     assert.deepEqual((await run()).namized,[]);
@@ -81,7 +81,7 @@ test("Səhifəyə yeni ad və vaxt verilsə belə ilk dərc irəli çəkilmir",a
   const {calls,run}=hazirla(items,()=>'<video src="/video.mp4"></video>');
   assert.equal((await run()).namized.length,1);
   items[0]={...news,publishedAt:iso(180000),title:"Metro haqqında daha ətraflı məlumat"};
-  assert.deepEqual((await run(190000)).namized,[]);
+  assert.deepEqual((await run(250000)).namized,[]);
   assert.equal(calls.length,1);
 });
 test("Sayt cavabı ölçü həddini keçirsə, yönləndirilirsə və ya mənbə videosu söndürülübsə xəbər götürülmür",async()=>{
@@ -147,10 +147,10 @@ test("Baku.ws kartı, video metadatası və Baku TV pleyeri eyni xəbəri və il
   assert.equal(a.url,fayl);
   assert.equal(a.sourceUrl,baku.sourceUrl);
   assert.equal(a.publishedAt,iso(-75000));
-  for (const page of [ws.replace(videoId,"123"),ws.replace(iso(-75000),iso(-241000)),
-    ws.replace(iso(-60000),iso(-241000)),ws.replace(embed,embed+"1"),ws.replace(x.title,news.title)])
+  for (const page of [ws.replace(videoId,"123"),ws.replace(iso(-75000),iso(-301000)),
+    ws.replace(iso(-60000),iso(-301000)),ws.replace(embed,embed+"1"),ws.replace(x.title,news.title)])
     assert.deepEqual(await run(page),[]);
-  assert.deepEqual(await run(ws,iso(-241000)),[]);
+  assert.deepEqual(await run(ws,iso(-301000)),[]);
 });
 test("Baku TV öz pleyerindən əsas faylı bir sorğuda verir, sonrakı xəbər saatı yeniləmir",async()=>{
   const a=hazirla([baku],()=>bakuSehife());
@@ -158,7 +158,7 @@ test("Baku TV öz pleyerindən əsas faylı bir sorğuda verir, sonrakı xəbər
   assert.equal(x.url,fayl);
   assert.equal(M.saytTesdiqli(x),true);
   assert.equal(x.publishedAt,iso(-72000));
-  assert.equal((await a.run(168001)).namized.length,0);
+  assert.equal((await a.run(228001)).namized.length,0);
   assert.deepEqual(a.calls,[[baku.sourceUrl,"error"]]);
   for (const fields of [{link:baku.sourceUrl+"2"},{id:"123"},{embed_link:embed+"1"},
       {sources:[{src:"https://cdn.baku.tv.invalid/videos/abc.mp4",type:"video/mp4"}]},
@@ -174,7 +174,7 @@ test("Oxu.az-da işarəsiz yerli məqalədən Baku TV-nin ilk dərcinə gedilir 
   assert.equal(x.publishedAt,iso(-72000));
   assert.deepEqual(a.calls.map(c=>c[0]),[oxuAz.sourceUrl,embed,baku.sourceUrl]);
   assert.equal((await hazirla([baku,oxuAz],read,ilk).run()).namized.length,1);
-  for (const at of [iso(-241000),iso(1000),""]) {
+  for (const at of [iso(-301000),iso(1000),""]) {
     const b=hazirla([oxuAz],u=>u===oxuAz.sourceUrl?btv:bakuSehife(at),ilk);
     assert.deepEqual((await b.run()).namized,[]);
   }
@@ -207,10 +207,10 @@ test("APA-nın öz video bölməsində MP4 çərçivəsi ilk dərcdən seçimə 
   assert.equal(x.publishedAt,meta.datePublished);
   assert.equal(Q.azSayilir(x),true);
   assert.equal(M.urlOlur(url,x),true);
-  assert.deepEqual((await run(146001)).namized,[]);
+  assert.deepEqual((await run(206001)).namized,[]);
   assert.deepEqual(calls,[[article.sourceUrl,"error"]]);
   for (const a of [{headline:"Başqa xəbər"},{url:meta.url+"1"},{url:meta.url.replace("apa.az","apa.az.invalid")},
-    {datePublished:iso(-240001)},{datePublished:iso(1000)},{datePublished:""}]) {
+    {datePublished:iso(-300001)},{datePublished:iso(1000)},{datePublished:""}]) {
     assert.deepEqual((await hazirla([article],()=>html({...meta,...a},tab)).run()).namized,[]);
   }
   for (const b of [tab+tab,tab.replace('id="video"','id="reklam"'),tab.replace("cdn.apa.az","cdn.apa.az.test"),
@@ -235,13 +235,13 @@ test("Milli.az xəbərinin NewsTube pleyerində yalnız məqalənin öz faylı, 
   assert.equal(v.url,mp4(720));
   assert.equal(v.publishedAt,iso(-90000));
   assert.equal(M.urlOlur(v.url,v),true);
-  assert.equal((await a.run(150001)).namized.length,0);
+  assert.equal((await a.run(210001)).namized.length,0);
   for (const k of [{source:"APA"},{pleyer:frame+"1"},{url:mp4(720)+"?key=1"},{url:mp4(720).replace("/204000/","/123000/")}])
     assert.equal(M.saytTesdiqli({...v,...k}),false);
   for (const p of [player.replace(frame,frame+"1"),player.replace("204696_720","204695_720"),
     player.replace("720p]https://newstube.az","720p]https://evil.test"),player.replace("[720p]","[1080p]")])
     assert.equal((await hazirla([x],u=>u===frame?p:html).run()).namized.length,0);
-  for (const s of [html.replace(iso(-90000),iso(-250000)),html.replace("article_text","ad"),html.replace(frame,frame+"?foo"),
+  for (const s of [html.replace(iso(-90000),iso(-310000)),html.replace("article_text","ad"),html.replace(frame,frame+"?foo"),
     html.replace(x.title,"Tam başqa hadisə baş verib"),html.replace("news.milli.az","news.milli.az.evil")]) {
     const b=hazirla([x],()=>s);
     assert.equal((await b.run()).namized.length,0);
@@ -266,12 +266,12 @@ test("Telegram faylı olmayan video elanı yalnız öz saytının eyni vaxtlı m
   assert.equal(v.url,"https://www.trend.az/real.mp4");
   assert.equal(v.publishedAt,x.publishedAt);
   assert.equal(v.source,m.ad);
-  for (const k of [{links:["https://evil.test/news/12345"]},{at:now-241000},{fwd:{}},{dur:0},{kanal:"fake"},{links:[sourceUrl,sourceUrl+"2"]}]) {
+  for (const k of [{links:["https://evil.test/news/12345"]},{at:now-301000},{fwd:{}},{dur:0},{kanal:"fake"},{links:[sourceUrl,sourceUrl+"2"]}]) {
     const a=await yoxla({...p,...k});
     assert.equal(a.calls.length,0);
     assert.equal(a.list.length,0);
   }
-  for (const h of [html.replace("2 yeni","3 yeni"),html.replace(x.publishedAt,iso(-241000)),
+  for (const h of [html.replace("2 yeni","3 yeni"),html.replace(x.publishedAt,iso(-301000)),
     html.replace("article:published_time","article:modified_time"),html.replace("trend.az","evil.az"),html.replaceAll("article>","aside>")])
     assert.equal((await yoxla(p,h)).list.length,0);
   const res=await yoxla({...p,links:[],at:now-85000},html,[{...x,video:false}]);

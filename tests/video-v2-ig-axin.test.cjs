@@ -105,7 +105,7 @@ test("Saytsız yerli elandan sonra gec çıxan Reel vaxtında tapılır, uyğun 
     q.oxu();await bitir();
     assert.equal(q.calls[0].ad,"hesab7");
     assert.equal(q.oxu().out.length,Number(hazir));
-    for (let dt=30000;dt<=240000;dt+=30000) await q.addim(dt);
+    for (let dt=30000;dt<=300000;dt+=30000) await q.addim(dt);
     assert.deepEqual(q.calls.filter(x=>x.ad==="hesab7").map(x=>x.vaxt-now),hazir?[0]:[0,90000]);
     assert.equal(q.oyat(),1);
     assert.equal(q.oxu().out[0].id,"ig-123");
@@ -113,7 +113,7 @@ test("Saytsız yerli elandan sonra gec çıxan Reel vaxtında tapılır, uyğun 
 });
 test("Köhnə, gələcək, kənar və hava elanları növbəyə təsir etmir",async t=>{
   const x={source:"ad7",title:media(now).caption,publishedAt:media(now).timestamp};
-  const siqnallar=[{...x,publishedAt:media(now-241000).timestamp},{...x,publishedAt:media(now+1000).timestamp},
+  const siqnallar=[{...x,publishedAt:media(now-301000).timestamp},{...x,publishedAt:media(now+1000).timestamp},
     {...x,title:"Sabah Bakıda hava proqnozu"},{...x,source:"ad99"}];
   const q=qur(t,{extra:{yerli:{oxu:()=>({siqnallar})}}});
   q.oxu();await bitir();

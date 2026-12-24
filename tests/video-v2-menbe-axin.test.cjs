@@ -29,10 +29,10 @@ test("Reportaj dəqiqəlik lentlə dərhal təsdiqlənir, köhnə xəbərin vaxt
   assert.equal((await run()).namized[0].publishedAt, rss.publishedAt);
   assert.equal((await run(12000)).namized[0].sayt, rss.sourceUrl);
   assert.deepEqual(calls,[`https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/${Math.floor(now/60000)}/latest.az.json`]);
-  fs.writeFileSync(path.join(root,"data/news.json"), JSON.stringify({articles:[{...rss,publishedAt:iso(-241000)}]}));
+  fs.writeFileSync(path.join(root,"data/news.json"), JSON.stringify({articles:[{...rss,publishedAt:iso(-301000)}]}));
   assert.deepEqual((await run(24000)).namized,[]);
   const qapali = await M.topla({root,env,now,fetch:async()=>{throw Error("şəbəkə");}});
-  assert.equal(qapali.rss[0].publishedAt, iso(-241000));
+  assert.equal(qapali.rss[0].publishedAt, iso(-301000));
   assert.deepEqual(qapali.namized,[]);
 });
 test("ilk mənbə saxlanır, ayrı marşrut və şəhərlər birləşmir", () => {
@@ -52,7 +52,7 @@ test("Telegram-da 5 dəqiqəlik xəbər başqa kanalda yenidən çıxanda təzə
   const env = {VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0"};
   const f = async url => {
     const kanal = url.split("/").at(-1);
-    const at = iso(kanal === "oxuaze" ? -300000 : -30000);
+    const at = iso(kanal === "oxuaze" ? -360000 : -30000);
     return new Response(`<div class="tgme_channel_info_header_username">@${kanal}</div>
       <div class="tgme_widget_message" data-post="${kanal}/12">
       <div class="tgme_widget_message_text">${title}</div><video src="https://cdn4.telesco.pe/file/demo"></video>
@@ -71,11 +71,11 @@ test("Montaj gedərkən cavab verən kanalın köhnə videosu son vaxt yoxlamas�
   elave(telegram[0],-30000);
   const [x]=(await run()).namized;
   assert.equal(x.id,"tg-oxuaze/9");
-  elave(telegram[1],-300000);
+  elave(telegram[1],-360000);
   const ikinci=await run();
   assert.deepEqual(ikinci.namized,[]);
   const Q=require("../.github/scripts/v2/qayda.cjs");
-  assert.equal(Q.ilkVaxt(x,now,now,ikinci.rss),now-300000);
+  assert.equal(Q.ilkVaxt(x,now,now,ikinci.rss),now-360000);
 });
 test("Redaktə edilmiş yerli postun ilk vaxtı lentdən çıxsa da saat yenidən başlamır",async t=>{
   const dir=lent(t), state=require("../.github/scripts/v2/hal.cjs").bos();
@@ -86,7 +86,7 @@ test("Redaktə edilmiş yerli postun ilk vaxtı lentdən çıxsa da saat yenidə
     endir:async()=>({ok:false,sebeb:"sınaq"})});
   assert.equal((await run(0,-60000)).secildi,id);
   assert.equal(state.goren[id],now-60000);
-  const r=await run(180001,180000);
+  const r=await run(240001,240000);
   assert.equal(r.hovuz.kohne,1);
   assert.equal(r.hovuz.qalan,0);
 });

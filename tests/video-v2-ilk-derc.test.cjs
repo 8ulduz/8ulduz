@@ -16,10 +16,10 @@ test("Yalnız şəxs adları üst-üstə düşəndə ayrı hadisənin vaxtı sit
 });
 test("Sitatda natiqin adı, mənbə, durğu və yazılış dəyişəndə əvvəlki dərc vaxtı qalır",()=>{
   for (const t of ['İlham Əliyev: "İndi Prezident Tramp sülh qurucusudur"',"“Tramp sülh qurucusudur”","İ. Əliyev – Tramp sülh inşaatçısıdır!"]) {
-    const fresh = row(sitat), old = row(t,300000);
+    const fresh = row(sitat), old = row(t,360000);
     assert.equal(Q.eyniBasliq(sitat,t),true);
     assert.equal(Q.eyniBasliq(t,sitat),true);
-    assert.equal(Q.ilkVaxt(fresh,now,now,[old,row(basqa,600000)]),now-300000);
+    assert.equal(Q.ilkVaxt(fresh,now,now,[old,row(basqa,600000)]),now-360000);
     assert.deepEqual(M.secSira([fresh,old],now),[old]);
   }
 });

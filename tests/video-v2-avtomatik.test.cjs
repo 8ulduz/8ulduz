@@ -58,7 +58,7 @@ test("Kənar Telegram videosu özünü proqnoz kimi göstərib günün yerini tu
 });
 test("köhnə, bağlı, kart və xarici xəbər AZ proqnozu ola bilmir", async t=>{
   for(const [nam,opts] of [[x,{env:{HAVA_VIDEO:"0"}}],[x,{goruntu:"kart"}],
-    [x,{rss:[{title:x.title,publishedAt:vaxt(now-241000)}]}],
+    [x,{rss:[{title:x.title,publishedAt:vaxt(now-301000)}]}],
     [{...x,title:"İstanbulda sabah hava şəraiti dəyişəcək",m:"hava"},{basliq:"İstanbulda sabah yağış yağacaq"}]]) {
     const r=await dovr(t,[nam],opts);
     assert.equal(r.pay.length,0);

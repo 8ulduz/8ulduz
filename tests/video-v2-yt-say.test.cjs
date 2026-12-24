@@ -130,7 +130,7 @@ test("Say artımı özü xəbər deyil, gizli, yad və köhnə videolar yenə ke
     {...sample,status:{privacyStatus:"private"}},
     {...sample,snippet:{...sample.snippet,videoOwnerChannelId:other.kanal}},
     {...sample,snippet:{...sample.snippet,playlistId:playlistId(other)}},
-    {...sample,contentDetails:{videoId,videoPublishedAt:new Date(now-240000).toISOString()}}
+    {...sample,contentDetails:{videoId,videoPublishedAt:new Date(now-300000).toISOString()}}
   ];
   assert.deepEqual(await read(30),[]);
   assert.equal(requests("playlistItems").length,2);

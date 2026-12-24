@@ -26,7 +26,7 @@ test("İlk mənbənin videosu ləng lentlər və ümumi RSS bitmədən tapılır
   let burax,umumi,oyan=0,say=0,rssSay=0;
   const gec=new Promise(r=>burax=r),rss=new Promise(r=>umumi=r);
   const f=async u=>{
-    if(u.startsWith("https://raw.githubusercontent.com/")) {rssSay++;await rss;return Response.json({articles:[{...row,id:"evvel",publishedAt:iso(now-241000)}]});}
+    if(u.startsWith("https://raw.githubusercontent.com/")) {rssSay++;await rss;return Response.json({articles:[{...row,id:"evvel",publishedAt:iso(now-301000)}]});}
     if(u!==row.sourceUrl) throw Error("ünvan");
     say++;
     return new Response('<article><video><source src="/video/123.mp4" type="video/mp4"></video></article>');
@@ -83,7 +83,7 @@ test("Televiziya məqaləsi, sayt faylı, qısa keş və orijinal vaxt eyni boru
   assert.equal((await run()).namized[0].publishedAt,row.publishedAt);
   assert.equal(oyandi,1);
   assert.equal(count,1);
-  vaxt=now+221000;
+  vaxt=now+281000;
   assert.deepEqual((await run()).namized,[]);
   assert.equal(count,1);
 });
@@ -196,7 +196,7 @@ test("Əvvəlki dövrənin saatı yeni cavabı silmir, gələcək və vaxtı ke�
   const oxu=ms=>axin.oxu(now+ms,[]).meqaleler;
   assert.deepEqual(oxu(-21000),[]);
   assert.deepEqual(oxu(0),[row]);
-  assert.deepEqual(oxu(220001),[]);
+  assert.deepEqual(oxu(280001),[]);
   assert.deepEqual(oxu(0),[]);
 });
 

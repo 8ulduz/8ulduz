@@ -112,12 +112,12 @@ async function fbIg(file, x, deps) {
         return fn();
       });
     } : undefined;
-    // Yükləmə dörd dəqiqəni keçə bilməz. Başlamış dərcin cavabı,
+    // Yükləmə beş dəqiqəni keçə bilməz. Başlamış dərcin cavabı,
     // görünmə yoxlaması və müvəqqəti faylın silinməsi isə tamamlanmalıdır.
     const igSorqu=async (url,opt={})=>{
       if (dercBasladi || opt.method==="DELETE") return f(url,opt);
       const qalan=x.xeberSon-Date.now();
-      if (qalan<=0) throw Error("4 dəqiqə həddi");
+      if (qalan<=0) throw Error("5 dəqiqə həddi");
       const son=AbortSignal.timeout(Math.ceil(qalan));
       return f(url,{...opt,signal:opt.signal ? AbortSignal.any([son,opt.signal]) : son});
     };
@@ -135,14 +135,14 @@ async function fbIg(file, x, deps) {
         const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
           Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
         const r = await n.post({ ...meta }, buf, sor, log, async () => {
-          if (vaxtBitdi(x)) return "4 dəqiqə həddi";
+          if (vaxtBitdi(x)) return "5 dəqiqə həddi";
           if (state?.fasileSon?.[n.name] > Date.now()) return "hesab fasiləsi";
           dercBasladi=true;
           derc?.(n.name);
           return "";
         }, {onKonteyner, ...(tez && {dercSira,sonVaxt:x.xeberSon,fon:C.izle})});
         if (r?.ok && (r.id || r.link)) { posted.push({ net: n.name, id: r.id || "", link: r.link || "" }); await qebz?.(n.name, r.id); log(`v2 post: ${n.name} — ${r.link || r.id}`); }
-        else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || (vaxtBitdi(x)?"4 dəqiqə həddi":"alınmadı"), env).slice(0, 180)}`);
+        else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || (vaxtBitdi(x)?"5 dəqiqə həddi":"alınmadı"), env).slice(0, 180)}`);
       } catch (e) { log(`v2 post: ${n.name} — ${gizle(e.message || e, env).slice(0, 160)}`); }
     });
   }));
