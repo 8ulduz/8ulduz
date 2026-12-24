@@ -643,9 +643,12 @@ class Paint:
         if mask.any():
             left=mask
             if view is not None:
-                doubt=((view.bad>6)|(view.guess>0)).astype(np.uint8)
-                doubt=cv.dilate(cv.resize(doubt,(self.plan.lw,self.plan.lh),interpolation=cv.INTER_NEAREST),np.ones((9,9),np.uint8))
-                left=np.where(doubt>0,mask,0).astype(np.uint8)
+                def among(spots):
+                    big=cv.resize(spots.astype(np.uint8),(self.plan.lw,self.plan.lh),interpolation=cv.INTER_NEAREST)
+                    return np.where(cv.dilate(big,np.ones((9,9),np.uint8))>0,mask,0).astype(np.uint8)
+                left=among(view.bad>6)
+                if (left>0).sum()>.04*(mask>0).sum():
+                    left=among((view.bad>6)|(view.guess>0))
                 out=self.fill(image,mask,seen,[(view,1.)])
             if (left>0).sum()>.04*(mask>0).sum():
                 out=self.paint(out,left)
