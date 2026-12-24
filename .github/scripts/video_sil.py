@@ -394,19 +394,20 @@ class Motion:
         if not shut.any():
             return move
         # Close to a hole the filled place still holds the movement back.
-        around=cv.dilate(shut,np.ones((13,13),np.uint8))
+        around=cv.dilate(shut,np.ones((15,15),np.uint8))
+        apart=cv.dilate(around,np.ones((9,9),np.uint8))==0
         for x,y,w,h,_ in cv.connectedComponentsWithStats(around)[2][1:]:
-            r=self.reach
+            r=2*self.reach
             part=np.s_[max(0,y-r):y+h+r,max(0,x-r):x+w+r]
             hole,here,grid=around[part],move[part],self.grid[part]
-            known=hole==0
+            known=apart[part]
             if known.sum()<40:
                 continue
             at,to=grid[known],here[known]
             step=max(1,len(at)//500)
             start=np.ascontiguousarray(at[::step]).reshape(-1,1,2)
             stop=np.ascontiguousarray((at+to)[::step],np.float32).reshape(-1,1,2)
-            model,_=cv.estimateAffine2D(start,stop,method=cv.RANSAC,ransacReprojThreshold=1.2,maxIters=300,confidence=.98)
+            model,_=cv.estimateAffine2D(start,stop,method=cv.RANSAC,ransacReprojThreshold=.6,maxIters=300,confidence=.98)
             plain=np.median(to,axis=0)
             guess=np.broadcast_to(plain,here.shape).astype(np.float32)
             if model is not None and np.abs(model[:,:2]-np.eye(2)).max()<.2:
@@ -594,7 +595,8 @@ class Paint:
         """The same movement measured from this very frame."""
         m=self.motion
         _,shut,gray=seen
-        rest=m.flow(gray,cv.cvtColor(m.moved(key.small,shift),cv.COLOR_BGR2GRAY),shut)
+        old=cv.cvtColor(m.moved(key.small,shift),cv.COLOR_BGR2GRAY)
+        rest=m.flow(np.where(shut>0,old,gray).astype(np.uint8),old,shut)
         return m.add(rest,shift)
 
     def known(self,seen):
