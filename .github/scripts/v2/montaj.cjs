@@ -162,7 +162,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     const basla = item => {
       const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) :
         // Montajın öz həddi 320 saniyədir. Baxış və son yoxlama da sığmalıdır.
-        k === "baxis" ? 480000 : 300000;
+        // Sahibin videosunda silmə 15 dəqiqəyə qədər çəkə bilər.
+        k === "baxis" ? 480000 : k === "sahib" ? 1200000 : 300000;
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
       // Arxa plandakı önbaxış xəbər və sahibin montajı ilə yarışmasın.
       if (k==="baxis" && process.platform==="linux" && Number.isInteger(child.pid) && child.pid>1) {
@@ -204,7 +205,10 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
   for (const k of ["sahib",...hazirSira,"kino","baxis",ehtiyat]) {
     const job = isler.get(k);
     // Hazır redaksiya işi yüklənən şəxsi videonun son boş yerini tutmasın.
-    if (k !== "sahib" && sahibGedir()) continue;
+    // Birinci cəhdin ilk 3 dəqiqəsi onundur. Uzun və ya təkrar montaj isə
+    // hazır təzə xəbəri saxlamır: o, 5 dəqiqəyə köhnəlir və Meta-da yeri ayrıdır.
+    if (k !== "sahib" && sahibGedir() && !(xeberler.includes(k) && job?.msg && sahibUzanir(state,now) &&
+        (!job.msg.hazir || Q.azSayilir(job.msg.hazir.sec)))) continue;
     if (!job?.msg || (saxla && (job.msg.hazir || k !== "sahib"))) continue;
     if (k === ehtiyat && T.gozleyen(state,now,job.msg.hazir.sec)) { isler.delete(k); continue; }
     if (k === ehtiyat && !pay.tesdiqYer) continue;
@@ -342,4 +346,5 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
 const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
 const xeberHazir = () => xeberler.some(k=>Q.azSayilir(isler.get(k)?.msg?.hazir?.sec));
 const sahibGedir = () => isler.has("sahib");
+const sahibUzanir = (state,now) => state.montaj?.sahib?.cehd > 1 || now-state.montaj?.sahib?.t >= 180000;
 module.exports = { hazirla, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };

@@ -176,6 +176,13 @@ test("səhv, qarışıq və adsız koordinatlar box_2d kimi təxmin edilmir", ()
   assert.match(Y.tehlukesizlikOxu({ortuk:[{tip:"loqo",box_2d:[0,0,800,950]}]}).ortukXeta,/çoxunu/);
 });
 
+test("sahibin videosunda silmənin vaxtı uzunluqla artır, xəbərin həddi dəyişmir",()=>{
+  assert.equal(MD.sahibMs(20),290000);
+  assert.equal(MD.sahibMs(135),577500);
+  assert.equal(MD.sahibMs(3000),900000);
+  assert.ok(MD.sahibMs(undefined)>210000);
+});
+
 test("uzun şəxsi video üçün 25 kadr/s və sürətli kodlama, yarımçıq fayl üçün ayrıca vaxt xətası",t=>{
   const dir=qovluq(t),file=path.join(dir,"in.mp4"),out=path.join(dir,"out.mp4");
   fs.writeFileSync(file,"test");
