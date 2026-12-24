@@ -74,7 +74,8 @@ function silVaxti({teze,sahib,duration}, qal) {
   const bes = Math.max(20,.8*duration);
   if (teze) return Math.round(Math.max(10,Math.min(45,bes,qal-95-1.2*duration)));
   // Önbaxış ən aşağı prioritetlə işləyir. Uzun videoda rəsmə az vaxt qalır.
-  return Math.round(Math.max(20,Math.min(90,bes,sahib ? 90 : 165-1.35*duration)));
+  // Sahibin videosunda vaxt həddi yoxdur, keyfiyyət tam qalır.
+  return sahib ? 90 : Math.round(Math.max(20,Math.min(90,bes,165-1.35*duration)));
 }
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
@@ -677,7 +678,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
     montajOpts.silVaxt = silVaxti(montajOpts,Q.montajQal(gec())/1000);
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
-    if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
+    // 24 dekabrda sahibin iki videosu ləkəli çıxdı: onlarda bu qoruma sönük
+    // idi. Təmiz silinməyən görüntü heç kimdən getmir, təkrar da kömək etmir.
+    if (!rend.ok) return { ok: false, sebeb: rend.sebeb, ...(/təmiz silinmir$/.test(rend.sebeb || "") && {kod:"silinmir"}) };
     if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "silindi")+", sahə "+montajOpts.zolaqlar.length,env);
     if (rend.ic) setir(log,"render",sec.id+" — şablondan ayrılan çəkiliş "+rend.ic.w+"×"+rend.ic.h+", y="+rend.ic.y,env);
     if (!canli) break;

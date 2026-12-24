@@ -337,7 +337,7 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
     const menbeHash = xeber && xetaKodu(r.sebeb)==="menbe" ? x.hash : undefined;
-    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || r.kod==="oz_basliq" || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
+    process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || r.kod==="oz_basliq" || (x.sahib && r.kod==="silinmir") || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
     if (vaxt.bitdi()) process.send({sebeb:"5 dəqiqə həddi"}, () => process.exit(0));
     else { process.exitCode = 1; process.disconnect(); }
