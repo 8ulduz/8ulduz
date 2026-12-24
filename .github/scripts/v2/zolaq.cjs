@@ -25,7 +25,7 @@ function birlesdir(list,ara=.03) {
   }
   return out;
 }
-const PAY=.012, KENAR=.86, QALAN=.55, DAR=.6, DAR_EN=.9, DAR_HUND=.08;
+const PAY=.012, KENAR=.86, QALAN=.55, DAR=.6, DAR_EN=.9, DAR_HUND=.08, TOXUN=.03;
 // Ehtiyat payı danışıq altyazısına girməsin.
 function genis(b,danisiq) {
   const l=Math.max(0,b[0]-PAY), t=Math.max(0,b[1]-PAY);
@@ -52,6 +52,8 @@ function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
     if ((dar || y+h>=KENAR) && y>=.5) alt=Math.min(alt,y);
     else if (y<=1-KENAR && y+h<=(dar ? .3 : .4)) ust=Math.max(ust,y+h);
   }
+  // Zolağın lap üstündəki altyazı yarıdan bölünmür, kəsim onun altından keçir.
+  if (alt<1) for (const [,y,,h] of nitq) if (y<alt && y+h>alt && y+h<=alt+TOXUN) alt=y+h;
   const itir=(t,b)=>nitq.some(d=>ortaq([0,t,1,b-t],d)>0);
   if (alt<1 && itir(alt,1)) alt=1;
   if (ust>0 && itir(0,ust)) ust=0;

@@ -46,6 +46,9 @@ test("9:16 çəkilişdə bütün eni tutan böyük zolaq kəsilir, kiçik və en
     const r=Z.qur([b],o);
     assert.deepEqual([r.ic,r.silinen.length],[null,1]);
   }
+  // tg-demokrataz/22531: zolağa toxunan altyazı yarıdan bölünmür, bütöv qalır.
+  const s=Z.qur([[.02,.66,.95,.165]],{...o,danisiq:[[.2,.625,.6,.035]]});
+  assert.ok(s.ic.zolaq && s.ic.h>=.66*1920-2 && s.ic.h<=.67*1920);
   // Danışıq altyazısı kəsimlə itmir.
   assert.equal(Z.qur([[0,.78,1,.22]],{...o,danisiq:[[.1,.9,.8,.05]]}).ic,null);
 });
