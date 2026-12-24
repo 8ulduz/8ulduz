@@ -442,6 +442,10 @@ function render(o, run = spawnSync) {
 // Dünya videosu ən aşağı prioritetlə, ayrıca yerdə yığılır və xəbəri
 // gözlətmir. Yüklü maşında 100 saniyəlik video 260 saniyə çəkdi.
 const DUNYA_MS = 320000;
+// 24 dekabrda sahibin videosu eyni 185–210 saniyəlik həddə 13 dəfə yarımçıq
+// qaldı: yazının silinməsi və kodlama birlikdə sığmırdı. Vaxt videonun
+// uzunluğu ilə artır, ümumi hədd montajın öz həddindən qısadır.
+const sahibMs = san => Math.round(Math.min(900,240+2.5*(san>0 ? san : 60))*1000);
 function yig(o,alt,run) {
   const {width,height} = o;
   const ic=o.ic, w=ic?.w || width, h=ic?.h || height;
@@ -474,7 +478,7 @@ function yig(o,alt,run) {
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
       input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt}),
-      encoding:"utf8",timeout:uzun ? 210000 : o.teze ? 245000 : o.sahib ? 185000 : DUNYA_MS,killSignal:"SIGKILL"
+      encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? 245000 : DUNYA_MS,killSignal:"SIGKILL"
     });
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
     if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:require("../video-berpa.cjs").AGIR};
@@ -498,4 +502,4 @@ function hereketYoxdur(yollar) {
   const h = yollar.map(p => { try { return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex"); } catch { return ""; } }).filter(Boolean);
   return new Set(h).size < 2;
 }
-module.exports = { probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, MAX_BAYT };
+module.exports = { sahibMs, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, MAX_BAYT };

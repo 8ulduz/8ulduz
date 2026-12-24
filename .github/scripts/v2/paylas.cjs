@@ -201,6 +201,10 @@ const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => {
   }
   return require("./qaralama.cjs").tiktok(file,x,deps);
 });
+// Yalnız xətanın növü: ünvan, açar və cavabın mətni qeydə düşmür.
+const xetaNovu = e => /^(TimeoutError|AbortError)$/.test(e?.name) ? "vaxt bitdi" :
+  e instanceof SyntaxError ? "cavab oxunmadı" : /^Kanalın cavabı/.test(e?.message) ? "cavab dəqiq deyil" :
+  e instanceof TypeError ? "şəbəkə xətası" : "naməlum xəta";
 async function paylas(file, x, deps) {
   if (!x?.sahib && Hava.proqnoz(x)) {
     if (!Hava.ozumuz(x) || !Son.temiz(x,file)) {
@@ -239,7 +243,7 @@ async function paylas(file, x, deps) {
   const results = await Promise.allSettled(isler.map(([,is]) => is));
   const posted = [];
   for (const [i,r] of results.entries()) {
-    if (r.status === "rejected") deps.log("v2 post: " + isler[i][0] + " — göndəriş alınmadı");
+    if (r.status === "rejected") deps.log("v2 post: " + isler[i][0] + " — göndəriş alınmadı (" + xetaNovu(r.reason) + ")");
     else if (r.value) posted.push(...[r.value].flat());
   }
   const qalan = yalniz.filter(n => !posted.some(p => p.net === n));

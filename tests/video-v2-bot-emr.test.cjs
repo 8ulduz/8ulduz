@@ -152,6 +152,31 @@ test("şəxsi montaj gedərkən əvvəlki hazır redaksiya işi onun yerini tutm
   a.equal(m.hazirla([],ayar).sec.id,x.id);
 });
 
+test("təkrar və ya 3 dəqiqədən uzun şəxsi montaj hazır təzə xəbəri saxlamır",t=>{
+  const m=v("montaj"),Q=v("qayda"),now=Date.now();
+  t.mock.method(Q,"azSayilir",y=>y?.id==="az-xeber");
+  t.mock.method(Q,"avtomatik",y=>y?.id==="az-xeber");
+  for (const [cehd,kecen,gedir] of [[0,60000,false],[0,200000,true],[3,1000,true]]) {
+    const dir=fs.mkdtempSync(path.join(os.tmpdir(),"uzanir-")),jobs={},hedd={};
+    t.after(()=>fs.rmSync(dir,{force:true,recursive:true}));
+    const state=H.bos(); state.cehd={men:cehd};
+    const ayar={now,dir,env:{},state,log:()=>{},baslat:(_,__,o)=>{
+      const child=new (require("node:events").EventEmitter)();
+      child.send=({x})=>{hedd[x.id]=o.timeout;jobs[x.id]=()=>child.emit("message",{hazir:{sec:x}});};return child;
+    }};
+    const xeber={...x,id:"az-xeber",m:"xeber",publishedAt:new Date(now).toISOString()};
+    const s={id:"men",nov:"sahib",sahib:true};
+    m.hazirla([xeber],ayar); m.hazirla([s],ayar); jobs["az-xeber"]();
+    assertHedd(hedd.men);
+    const r=m.hazirla([],{...ayar,now:now+kecen});
+    a.equal(r?.sec.id,gedir ? "az-xeber" : undefined,cehd+"/"+kecen);
+    jobs.men();
+    a.equal(m.hazirla([],{...ayar,now:now+kecen}).sec.id,"men");
+    if (!gedir) a.equal(m.hazirla([],{...ayar,now:now+kecen}).sec.id,"az-xeber");
+  }
+  function assertHedd(ms){ a.ok(ms>v("media").sahibMs(600),"montajın həddi silmənin həddindən uzundur"); }
+});
+
 const cp=require("node:child_process");
 test("Köhnə önbaxışda yeni şəxsi əmr qalan su nişanını silir və səsi saxlayır",
   {skip:cp.spawnSync("ffmpeg",["-version"]).status!==0},async t=>{
