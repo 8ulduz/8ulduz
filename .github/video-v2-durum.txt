@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis yoxlama kino cəhd 1
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
@@ -53,3 +52,4 @@ v2 skip: 2136084690318807186 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136084488861954382 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): tg-flash1news/116303 10dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-cbctvaz/75826 4dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2136124302990926235 18dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 32dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 58dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136087827188531458 164dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
