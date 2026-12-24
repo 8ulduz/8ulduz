@@ -106,15 +106,16 @@ test("son yeri paralel yalnız biri tutur, saat sərhədi yeni yer açmır, dig�
   for (let i=0; i<5; i++)
     H.qeydPost(state,{id:"other"+i,sahib:true},now-60000,["youtube","tiktok"]);
   const r = await Promise.all([1,2].map(i=>H.rezerv(state,video(i),{env:{},now})));
-  assert.deepEqual(r.map(o=>o.ok),[true,false]);
+  assert.deepEqual(r.map(o=>o.ok),[true,true]);
   assert.deepEqual(r[0].yalniz,["facebook","instagram"]);
+  assert.deepEqual(r[1].yalniz,["instagram"]);
   assert.equal(R.hesab(state,"facebook",now).rezerv,1);
   await H.bitir(state,video(1),now,["facebook"],{});
   const ig = await H.rezerv(state,video(3),{env:{},now:now+1000});
   assert.deepEqual(ig.yalniz,["instagram"]);
   assert.equal(R.hesab(state,"facebook",now+1000).say,4);
   assert.equal(R.hesab(state,"facebook",now+1000).reels,30);
-  assert.equal(R.hesab(state,"instagram",now+1000).rezerv,1);
+  assert.equal(R.hesab(state,"instagram",now+1000).rezerv,2);
   assert.equal(R.hesab(state,"facebook",now+3540000).reels,30);
   assert.equal(R.hesab(state,"facebook",gun+GUN).reels,4);
 });

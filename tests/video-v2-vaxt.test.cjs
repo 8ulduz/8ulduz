@@ -42,7 +42,7 @@ test("Təzə xəbər hazırdırsa, 7,5 dəqiqəlik üstünlük onu yalnız YouTu
   const y={...x,id:"son",title:"Sumqayıtda dəniz sahili təmizləndi"};
   const r=await H.rezerv(state,y,{env:{},now});
   assert.deepEqual(r.yalniz.slice(0,2),["facebook","instagram"]);
-  assert.ok(!R.plan(state,now,{},y).az.includes("instagram"));
+  assert.ok(R.plan(state,now,{},{...y,id:"sonra"}).az.includes("instagram"));
   const full=H.bos();
   for(let i=0;i<6;i++) H.qeydPost(full,{...x,id:i+1},now-7200000+i*1000,["facebook"]);
   assert.ok(!R.plan(full,now,{},y).az.includes("facebook"));
@@ -111,12 +111,13 @@ test("Saytın video lenti də 30 saniyə keçən kimi yenilənir", async()=>{
   assert.equal(say,2);
 });
 
-test("Hazır xəbəri 15-ci dəqiqədən əvvəl tək YouTube-a sərf etmir, iki yaxın qəbzə bir montaj saxlayır", t=>{
+test("Saatlıq yer açılana qədər hazır xəbəri tək YouTube-a sərf etmir, iki yaxın qəbzə bir montaj saxlayır", t=>{
   const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-meta-"));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const state=H.bos(), env={VIDEO_AZ_BOLGU:"minimum",VIDEO_V2_MONTAJ:"1"};
-  H.qeydPost(state,{id:"q",sahib:true},now-13*60000,["facebook","instagram"]);
-  state.posted[0].vaxt={facebook:now-13*60000,instagram:now-13*60000+10000};
+  H.qeydPost(state,{id:"q",sahib:true},now-58*60000,["facebook","instagram"]);
+  state.posted[0].vaxt={facebook:now-58*60000,instagram:now-58*60000+10000};
+  for (const d of [40,25,1]) H.qeydPost(state,{id:"q"+d,sahib:true},now-d*60000,["facebook","instagram"]);
   const a={...x,id:"hazir",_derc:now-20000};
   let say=0;
   const opts={state,env,dir,log(){},baslat:()=>{

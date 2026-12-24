@@ -24,7 +24,9 @@ test("YouTube doludursa, təzə AZ və hava ilk 7,5 dəqiqədə də seçimdən r
       assert.deepEqual(Q.secimHovuzu([x],now,[],s,p).list, [x]);
       assert.ok(Q.avtomatik(x));
       assert.deepEqual((await H.rezerv(s,x,{env:{},now})).yalniz, p.az);
-      assert.equal(R.plan(s,now,{}).xeberYer, false);
+      // Növbəti təzə xəbər 15 dəqiqəni gözləmir, digər material gözləyir.
+      assert.deepEqual(R.plan(s,now,{}).az.slice(0,2), meta);
+      assert.equal(R.plan(s,now,{}).hesablar.facebook.yer, false);
     }
   }
 });
