@@ -1,13 +1,3 @@
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
-v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
-v2 az: 0 namizəd
 v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
@@ -35,10 +25,15 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels v
 v2 az: 0 namizəd
 v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
-v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136100835469750497 — mövzu seçimi bağlıdır
-v2 skip: 2136099828346097679 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
+v2 az: 0 namizəd
+v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
 v2 skip: 2136092029738258619 — mövzu seçimi bağlıdır
 v2 skip: 2136091070316380194 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136088749620732247 — mövzu seçimi bağlıdır
@@ -53,3 +48,8 @@ v2 skip: 2136073266322358707 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 9 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 8 şəxsi 1
 v2 az: 0 namizəd
 v2 sahib: 2 növbədə, təzə 1: 2136048334414757895
+v2 secim: 415 ms — gələn 78, blok 14, köhnə 0, təkrar 32, sahib 2, təcili 0, az 0, dünya 16, geniş 0, 5dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/211/8/6/0,kes/151/8/7/0,kes/91/8/7/0,kes/61/8/1/1,ok/1/8/2/0,-,-,kes/121/8/5/2,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 6/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, saatın son yeri sahib üçündür
