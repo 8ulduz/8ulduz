@@ -635,7 +635,7 @@ def main(file,out,config,montage=()):
         strips=[erase.strip(box,frames) for box in added]
         Sil.search(file,plan,{**config,'zolaqlar':[b for b,s in zip(added,strips) if not s]},net,[s for s in strips if s])
         # Fresh news has four minutes from its first publication to the post.
-        paint=Sil.Paint(w,h,fps,plan,net,(20 if config.get('teze') else 60),length*fps)
+        paint=Sil.Paint(w,h,fps,plan,net,(45 if config.get('teze') else 90),length*fps)
     # A lettered logo is also removed stroke by stroke. A solid badge, or a
     # mark shown only for a while, keeps using pixels of neighbouring frames.
     rest=[box for box in marks if not erase.add(box,frames,restore.protect,0,'text')]

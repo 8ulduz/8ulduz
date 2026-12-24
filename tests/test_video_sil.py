@@ -30,6 +30,9 @@ class Evez:
         ys, xs = np.nonzero((r > 200) & (b > 200) & (g < 90))
         return [(xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)] if len(xs) > 20 else []
 
+    def warm(self, shapes):
+        self.olcu = shapes
+
     def paint(self, im, hole):
         self.say += 1
         return np.clip(self.sil.soft(im, hole), 0, 255).astype(np.uint8)
