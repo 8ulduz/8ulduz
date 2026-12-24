@@ -1,8 +1,3 @@
-v2 az: 1 namizəd (başqa 1): tg-unikal_az/102794 19dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
-v2 az: 1 namizəd (başqa 1): tg-unikal_az/102794 19dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
 v2 az: 1 namizəd (başqa 1): tg-unikal_az/102794 19dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -35,13 +30,10 @@ v2 az: 1 namizəd (başqa 1): tg-unikal_az/102794 20dəq 5 dəqiqə həddi və y
 v2 sahib: 0 növbədə, təzə 0
 v2 post: sahib tgfile-2af61323bfade936ce9e043b180d2142 — tam, qəbz telegram, facebook, instagram, tiktok, youtube
 v2 sahib: tgfile-2af61323bfade936ce9e043b180d2142 tam, nəticə çatmadı
-v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-unikal_az/102794 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2136086992660094983 — mövzu seçimi bağlıdır
-v2 skip: 2136084488861954382 — mövzu seçimi bağlıdır
-v2 skip: 2136077516989137226 — mövzu seçimi bağlıdır
-v2 skip: tg-flash1news/116280 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanda dəfn mərasimində baş verən partlayış nəticəsində insan həlak olub.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
+v2 az: 1 namizəd (başqa 1): tg-unikal_az/102794 20dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: youtube — 9BcrmYJ89IE
 v2 skip: 2136071896743440828 — mövzu seçimi bağlıdır
 v2 skip: 2136071398192009555 — mövzu seçimi bağlıdır
 v2 skip: 2136070312714440870 — mövzu seçimi bağlıdır
@@ -50,6 +42,14 @@ v2 skip: tg-demokrataz/22534 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20158 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22533 — mövzu seçimi bağlıdır
 v2 skip: tg-bakutvxeber/138694 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanın şimal-qərbində cənazə namazı zamanı terror aktı törədilib.)
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
-v2 az: 1 namizəd (başqa 1): tg-unikal_az/102794 20dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 6 şəxsi 0
+v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 407 ms — gələn 76, blok 13, köhnə 0, təkrar 32, sahib 0, təcili 0, az 0, dünya 14, geniş 0, 5dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11239 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 16/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 29999 ms, müddət 11444 ms, sayt fasilə 3, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: sahib 2136065720156885148 — tam, qəbz telegram, facebook, instagram, tiktok, youtube
