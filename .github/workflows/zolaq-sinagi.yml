@@ -1,0 +1,30 @@
+name: Zolaq sınağı
+on:
+  push:
+    branches: [claude/zolaq-sinagi3]
+permissions:
+  contents: write
+jobs:
+  sinaq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          python3 -m pip install -q --break-system-packages --only-binary=:all: "opencv-python-headless>=4.10,<5" numpy
+      - if: always()
+        run: python3 -m unittest -v tests/test_video_silinme.py
+      - if: always()
+        run: node --test --test-reporter=tap tests/video-v2-zolaq.test.cjs tests/video-v2-ortuk.test.cjs tests/video-berpa.test.cjs
+      - if: always()
+        run: mkdir -p "$NUMUNE" && python3 .github/scripts/v2/zolaq-sinaq.py
+        env:
+          NUMUNE: /tmp/numune
+      - if: always()
+        env:
+          T: ${{ github.token }}
+        run: |
+          cd /tmp/numune && ls -la && git init -q -b claude/zolaq-numune && git add . && git -c user.name=sinaq -c user.email=sinaq@users.noreply.github.com commit -q -m "Müvəqqəti sınaq şəkilləri" && git push -q -f "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}.git" claude/zolaq-numune
