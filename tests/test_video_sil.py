@@ -141,6 +141,82 @@ class Berpa(unittest.TestCase):
             # Səhnədə belə ağ rəng yoxdur: qalan hər ağ piksel nişandandır.
             self.assertEqual(int((c[270:315, 100:145].min(axis=2) > 225).sum()), 0)
 
+    @staticmethod
+    def loqo(im, metn=None):
+        cv.circle(im, (90, 300), 24, (255, 255, 255), 5, cv.LINE_AA)
+        cv.putText(im, "xeber.az", (125, 312), cv.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 5, cv.LINE_AA)
+        return im
+
+    def loqolu(self, temiz, **ayar):
+        with mock.patch.object(type(self), "yaz", staticmethod(self.loqo)):
+            return self.isle(temiz, [True] * len(temiz), zolaqlar=[], ortuk=[[.15, .42, .7, .1]], **ayar)
+
+    def test_loqonun_yalniz_herfleri_silinir(self):
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 15 + 3 * i:15 + 3 * i + W].copy() for i in range(75)]
+        for i, k in enumerate(temiz): # loqonun arxasından adam keçir
+            cv.rectangle(k, (40 + 3 * i, 230), (75 + 3 * i, 400), (20, 210, 200), -1)
+        giris, cixis, plan, evez = self.loqolu(temiz)
+        self.assertTrue(plan.strokes.any())
+        self.assertFalse(plan.always.any())
+        for g, c, t in zip(giris[5:70:8], cixis[5:70:8], temiz[5:70:8]):
+            self.assertEqual(int((c[265:335, 60:320].min(axis=2) > 225).sum()), 0)
+            # Halqanın içi və ətraf əsl görüntüdür, ona toxunulmur.
+            self.assertLessEqual(int(np.abs(c[293:307, 83:97].astype(int) - t[293:307, 83:97]).max()), 3)
+            # Keçən adamın rəngi hərfin yerində də qalır.
+            self.assertLess(self.ferq(c, t, g), 22)
+
+    def test_uydurma_cizgi_cekilmir(self):
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 50:50 + W].copy() for i in range(75)]
+        with mock.patch.object(Evez, "paint", lambda s, im, hole: np.zeros_like(im)):
+            _, cixis, plan, _ = self.loqolu(temiz)
+        self.assertTrue(plan.strokes.any())
+        # Rəng həmişə hərfin yanındakı əsl görüntünün rəngləri arasında qalır.
+        for c, t in zip(cixis, temiz):
+            self.assertGreater(int(c[265:335, 60:320].min()), int(t[250:350, 45:335].min()) - 12)
+
+    def test_hamar_yerde_herfin_kenar_izi_de_silinir(self):
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 50:50 + W].copy() for i in range(75)]
+        for k in temiz[30:45]:
+            k[230:370] = (170, 172, 168)
+        iz = cv.dilate(self.loqo(np.zeros((H, W, 3), np.uint8)), np.ones((7, 7), np.uint8))[:, :, 0] > 0
+        dama = (np.indices((H, W)).sum(axis=0) // 2 % 2 * 2 - 1) * 14
+
+        def izli(im, metn=None):
+            im[iz] = np.clip(im[iz].astype(int) + dama[iz][:, None], 0, 255)
+            return self.loqo(im)
+        with mock.patch.object(type(self), "yaz", staticmethod(izli)):
+            _, cixis, plan, _ = self.isle(temiz, [True] * 75, zolaqlar=[], ortuk=[[.15, .42, .7, .1]])
+        self.assertTrue(plan.strokes.any())
+        self.assertLess(float(np.abs(cixis[37][265:335, 60:320].astype(int) - temiz[37][265:335, 60:320]).mean()), 2)
+
+    def test_hamar_yerden_kecen_nazik_xett_qalir(self):
+        kalem = self.m.Pen.__new__(self.m.Pen)
+        kalem.crumb = 7
+        divar = np.full((94, 260, 3), 150, np.uint8)
+        cv.line(divar, (0, 60), (260, 40), (110, 112, 108), 3, cv.LINE_AA)
+        herf = np.zeros((94, 260), np.uint8)
+        herf[35:60, 60:90] = herf[35:60, 120:150] = 1
+        self.assertLess(int(np.abs(kalem.even(divar, herf).astype(int) - divar).max()), 8)
+
+    def test_vaxt_catmayanda_aradaki_kadrlar_da_temizdir(self):
+        temiz = [self.yer[0][20 + 2 * i:20 + 2 * i + H, 50:50 + W].copy() for i in range(75)]
+        with mock.patch.object(self.m.Pen, "AREA", 9000), mock.patch.object(self.m.time, "monotonic", side_effect=iter(range(10 ** 6))):
+            giris, cixis, _, evez = self.loqolu(temiz)
+        self.assertLess(evez.say, 60)
+        for c in cixis:
+            self.assertEqual(int((c[265:335, 60:320].min(axis=2) > 225).sum()), 0)
+
+    def test_secilmeyen_loqonun_butun_yeri_silinir(self):
+        # Hərəkətsiz görüntüdə loqonun hərfi səhnədən ayrılmır.
+        temiz = [self.yer[0][:H, :W].copy() for _ in range(40)]
+        _, _, plan, _ = self.loqolu(temiz)
+        self.assertFalse(plan.strokes.any())
+        self.assertTrue(plan.always.any())
+        # Birinci cəhd alınmayanda da bütün yer götürülür.
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 50:50 + W].copy() for i in range(75)]
+        _, _, plan, _ = self.loqolu(temiz, guc=1)
+        self.assertFalse(plan.strokes.any())
+
     def test_qorunan_yer_deyismir(self):
         temiz = [self.yer[0][:H, :W].copy() for _ in range(20)]
         giris, cixis, *_ = self.isle(temiz, [True] * 20, yazilar=[[.1, .3, .4, .3]])

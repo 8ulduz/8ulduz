@@ -147,6 +147,9 @@ class Plan:
         self.always=np.zeros((self.lh,self.lw),np.uint8)
         self.masks=[]
         self.until=None
+        # Marks known stroke by stroke: the scene between the strokes stays.
+        self.scale=self.lw/w
+        self.strokes=np.zeros((self.lh,self.lw),np.uint8)
 
     def rect(self,box,pad=0):
         x,y,u,v=box
@@ -315,6 +318,77 @@ class Still:
         return cv.dilate(extra,np.ones((3,3),np.uint8))
 
 
+class Strokes:
+    """The strokes of a mark which stays in its place, from the average and
+    the change of every spot over the clip. The scene averages out to a smooth
+    picture, the mark stays sharp and changes less than what is around it. The
+    footage between the letters and inside a ring is real and is kept."""
+
+    def __init__(self,plan):
+        self.plan=plan
+        self.sum=np.zeros((plan.lh,plan.lw,3),np.float32)
+        self.square=np.zeros((plan.lh,plan.lw),np.float32)
+        self.gray=np.zeros((plan.lh,plan.lw),np.float32)
+        self.count=0
+
+    def look(self,image):
+        cv.accumulate(image,self.sum)
+        gray=cv.cvtColor(image,cv.COLOR_BGR2GRAY)
+        cv.accumulate(gray,self.gray)
+        cv.accumulateSquare(gray,self.square)
+        self.count+=1
+
+    def find(self,box):
+        """Mask of the strokes in this box, or None when they cannot be told
+        from the scene: the whole box is taken away then."""
+        plan=self.plan
+        size=min(plan.lw,plan.lh)
+        if self.count<12:
+            return None
+        l,t,r,b=plan.rect(box,round(.012*size))
+        g=round(.07*size)
+        L,T,R,B=max(0,l-g),max(0,t-g),min(plan.lw,r+g),min(plan.lh,b+g)
+        part=np.s_[T:B,L:R]
+        mean=self.sum[part]/self.count
+        change=np.sqrt(np.maximum(0,self.square[part]/self.count-(self.gray[part]/self.count)**2))
+        inside=np.zeros(mean.shape[:2],bool)
+        inside[t-T:b-T,l-L:r-L]=True
+        around=np.zeros_like(inside)
+        around[max(0,t-T-g//3):b-T+g//3,max(0,l-L-g//3):r-L+g//3]=True
+        around&=~inside
+        if not around.any():
+            return None
+        still=soft(change,inside.astype(np.uint8))
+        # Without movement behind it a mark is not told from a thing there.
+        if np.median(still[inside])<9 or np.median(change[around])<9:
+            return None
+        k=round(.07*size)|1
+        kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(k,k))
+        hats=[most(cv.morphologyEx(mean,op,kernel)) for op in (cv.MORPH_TOPHAT,cv.MORPH_BLACKHAT)]
+        strong=[(np.percentile(hat[inside],97),np.percentile(hat[~inside],90)) for hat in hats]
+        main=max(range(2),key=lambda i:strong[i][0]-strong[i][1])
+        top,noise=strong[main]
+        if top<max(18,2.5*noise):
+            return None
+        found=hats[main]>max(6,.25*top)
+        # A part of another colour stays as still as the letters do.
+        apart=most(cv.absdiff(mean,soft(mean,inside.astype(np.uint8)).astype(np.float32)))
+        found|=(change<.35*still)&(apart>max(8,.2*top))
+        # A corner of a letter may lie outside the measured box.
+        found&=inside|(change<.7*still)
+        label=cv.connectedComponents(found.astype(np.uint8))[1]
+        found&=np.isin(label,np.unique(label[inside&found]))
+        # The colour of a letter runs about two pixels of the clip over its edge.
+        n=2*max(1,round(1.6*plan.scale))+1
+        mask=cv.dilate(found.astype(np.uint8),np.ones((n,n),np.uint8))
+        # A solid badge has nothing between its strokes.
+        if not .02<mask[inside].mean()<.8:
+            return None
+        out=np.zeros((plan.lh,plan.lw),np.uint8)
+        out[part]=mask*255
+        return out
+
+
 class Border:
     """A thin frame which the source draws around its picture. It stays in
     place, runs close to both sides and meets a line above or below. A pole or
@@ -424,6 +498,19 @@ class Border:
         return out
 
 
+def whole(plan,box,layer,still):
+    """The measured box together with the name and the drawing beside it."""
+    base=np.zeros((plan.lh,plan.lw),np.uint8)
+    plan.put(base,plan.rect(box,2))
+    if layer:
+        base[sum((m>0).astype(np.uint16) for m in layer)>=.6*len(layer)]=255
+    base|=still.beside(base)
+    x,y,w,h=cv.boundingRect(base)
+    if w*h>4*box[2]*box[3]*plan.lw*plan.lh:
+        return box
+    return [x/plan.lw,y/plan.lh,w/plan.lw,h/plan.lh]
+
+
 def search(file,plan,config,models,panels,frames=None):
     """Fill the plan. Panels are strips with their own background: they are
     taken away whole. Everything else is looked for as lettering."""
@@ -432,16 +519,16 @@ def search(file,plan,config,models,panels,frames=None):
         # One row left of the strip and the painter would draw it anew.
         plan.put(plan.always,plan.rect(box,8+4*force))
     marks=config.get('ortuk') or []
-    for box in marks:
-        plan.put(plan.always,plan.rect(box,4+3*force))
     texts=[plan.zone(box) for box in config.get('zolaqlar') or []]
     names=[plan.zone(box) for box in marks]
     seen=[[] for _ in texts]
     beside=[[] for _ in names]
     still=Still(plan)
+    drawn=Strokes(plan)
     if texts or names:
         for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
             still.look(image)
+            drawn.look(image)
             for zones,rows in ((texts,seen),(names,beside)):
                 for zone,out in zip(zones,rows):
                     T,B=zone[4:]
@@ -449,17 +536,28 @@ def search(file,plan,config,models,panels,frames=None):
                     out.append(plan.pick(found,zone,force))
     count=max([len(s) for s in seen+beside] or [0])
     layers=[]
+
+    def name(zone,lines):
+        """A name which goes on outside the measured mark belongs to it."""
+        l,t,r,b=zone[:4]
+        return plan.text([[q for q in row if min(q[2],r)-max(q[0],l)>.2*(q[2]-q[0]) and min(q[3],b)-max(q[1],t)>.4*(q[3]-q[1])] for row in lines]) if lines else None
+
+    # After a failed try the whole place is taken away.
+    names=[name(zone,lines) for zone,lines in zip(names,beside)]
+    known=[]
+    for box,layer in zip(marks,names):
+        known.append(None if force or config.get('ortukSon') else drawn.find(whole(plan,box,layer,still)))
+        if known[-1] is None:
+            plan.put(plan.always,plan.rect(box,4+3*force))
+            if layer:
+                layers.append(layer)
+        else:
+            plan.strokes|=known[-1]
     for box,lines in zip(config.get('zolaqlar') or [],seen):
         layer=plan.text(lines) if lines else None
         if layer is None or force:
             # No letters: an emoji or a drawing. The measured place itself.
             plan.put(plan.always,plan.rect(box,3))
-        if layer:
-            layers.append(layer)
-    for zone,lines in zip(names,beside):
-        # A name which goes on outside the measured mark belongs to it.
-        l,t,r,b=zone[:4]
-        layer=plan.text([[q for q in row if min(q[2],r)-max(q[0],l)>.2*(q[2]-q[0]) and min(q[3],b)-max(q[1],t)>.4*(q[3]-q[1])] for row in lines]) if lines else None
         if layer:
             layers.append(layer)
     guard=np.zeros_like(plan.always)
@@ -478,6 +576,7 @@ def search(file,plan,config,models,panels,frames=None):
             m|=extra
             m[guard>0]=0
     plan.always[guard>0]=0
+    plan.strokes[(guard>0)|(plan.always>0)]=0
     plan.until=config.get('ortukSon') or None
     return plan
 
@@ -672,6 +771,124 @@ class View:
         self.level,self.lost=level,lost
 
 
+class Pen:
+    """Takes away the strokes of a mark which were found one by one. Real
+    pixels lie on both sides of every stroke, so each frame is filled from
+    itself: nothing is carried over somebody who walks by. Only the small
+    part around the mark is painted, about .1 s."""
+    AREA=20000
+
+    def __init__(self,w,h,plan,models,budget,frames):
+        self.models,self.budget,self.frames=models,budget,max(1,frames)
+        self.parts=[]
+        self.crumb=max(3,round(.012*min(w,h)))
+        self.step=1
+        self.times=[]
+        self.count=0
+        kx,ky=w/plan.lw,h/plan.lh
+        near=cv.dilate(plan.strokes,np.ones((max(3,plan.lh//40),max(3,plan.lw//24)),np.uint8))
+        for x,y,u,v,_ in cv.connectedComponentsWithStats(near)[2][1:]:
+            m=np.zeros_like(plan.strokes)
+            m[y:y+v,x:x+u]=plan.strokes[y:y+v,x:x+u]
+            x,y,u,v=cv.boundingRect(m)
+            g=max(10,round(.35*min(u,v)))
+            l,t,r,b=max(0,x-g),max(0,y-g),min(plan.lw,x+u+g),min(plan.lh,y+v+g)
+            L,T,R,B=round(l*kx),round(t*ky),min(w,round(r*kx)),min(h,round(b*ky))
+            alpha=cv.resize(cv.GaussianBlur(m[t:b,l:r],(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR).astype(np.float32)
+            alpha=np.minimum(1,alpha/140)
+            k=min(1,(self.AREA/((R-L)*(B-T)))**.5)
+            shape=tuple(max(48,round(n*k/16)*16) for n in (B-T,R-L))
+            hole=(cv.resize(alpha,shape[::-1],interpolation=cv.INTER_AREA)>.12).astype(np.uint8)
+            shut=(alpha>.02).astype(np.uint8)
+            # From the middle of the widest stroke to the pixels beside it.
+            wide=2*int(np.ceil(cv.distanceTransform(shut,cv.DIST_L2,3).max())+2)+1
+            self.parts.append(((L,T,R,B),alpha,shut,shape,hole,np.ones((wide,wide),np.uint8)))
+        models.warm([p[3] for p in self.parts])
+
+    def draw(self,image):
+        """For every part: what is painted beyond the smooth surroundings."""
+        out=[]
+        began=time.monotonic()
+        for (L,T,R,B),_,shut,shape,hole,_ in self.parts:
+            part=np.ascontiguousarray(image[T:B,L:R])
+            new=self.models.paint(cv.resize(part,shape[::-1],interpolation=cv.INTER_AREA),hole)
+            new=cv.resize(new,(R-L,B-T),interpolation=cv.INTER_CUBIC).astype(np.float32)
+            smooth=soft(part,shut)
+            out.append((new-smooth,smooth))
+        self.times.append(time.monotonic()-began)
+        return out
+
+    @staticmethod
+    def beside(old,smooth,shut,wide):
+        """The darkest and the brightest colours seen beside a stroke. On an
+        even wall the painter makes dashes out of the noise of the encoder."""
+        calm=cv.blur(cv.copyTo(old,1-shut,np.clip(smooth,0,255).astype(np.uint8)),(3,3))
+        low=cv.erode(cv.copyTo(calm,1-shut,np.full_like(old,255)),wide)
+        high=cv.dilate(cv.copyTo(calm,1-shut,np.zeros_like(old)),wide)
+        return low,cv.max(low,high)
+
+    def fill(self,image,sides):
+        out=image.copy()
+        for n,((L,T,R,B),alpha,shut,_,_,wide) in enumerate(self.parts):
+            old=np.ascontiguousarray(image[T:B,L:R])
+            smooth=soft(old,shut)
+            new=smooth
+            for side,share in sides:
+                more,then=side[n]
+                # What was drawn for another view does not belong here.
+                fit=np.exp(-(cv.blur(most(cv.absdiff(smooth,then)),(9,9))/16)**2)
+                new=new+more*(share*fit)[:,:,None]
+            new=np.clip(new+.5,0,255).astype(np.uint8)
+            low,high=self.beside(old,smooth,shut,wide)
+            new=np.minimum(np.maximum(new,low),high)
+            out[T:B,L:R]=self.even(cv.blendLinear(new,old,alpha,1-alpha),shut)
+        return out
+
+    def even(self,part,shut):
+        """The encoder leaves crumbs around sharp letters. On an even place,
+        a wall or the sky, nothing else is there and they are taken too."""
+        g=self.crumb
+        hole=cv.dilate(shut,np.ones((2*g+1,2*g+1),np.uint8))
+        flat=np.clip(soft(part,hole)+.5,0,255).astype(np.uint8)
+        size=(4*g+1,4*g+1)
+        seen=1-cv.dilate(hole,np.ones((3,3),np.uint8))
+        rough=most(cv.absdiff(flat,cv.blur(flat,(9,9)))).astype(np.float32)*seen
+        # Squared: one thin line across the place is a real thing as well.
+        rough=np.sqrt(cv.blur(rough*rough,size)/np.maximum(cv.blur(seen.astype(np.float32),size),.02))
+        # Crumbs are lighter and darker in turn, a real thing is not.
+        apart=most(cv.absdiff(cv.blur(part,(9,9)),cv.blur(flat,(9,9)))).astype(np.float32)
+        share=np.exp(-(rough/3)**2-(cv.blur(apart,(9,9))/8)**2)*cv.blur(hole.astype(np.float32),(3,3))
+        return cv.blendLinear(flat,np.ascontiguousarray(part),share.astype(np.float32),(1-share).astype(np.float32))
+
+    def run(self,source):
+        """The same frames without the strokes. When there is no time for
+        every frame, those between two painted ones take the drawing of both
+        and the light of their own."""
+        before,group=None,[]
+
+        def give():
+            after=self.draw(group[-1])
+            for i,image in enumerate(group,1):
+                share=i/len(group)
+                yield self.fill(image,[(after,share if before else 1.)]+([(before,1-share)] if before and share<1 else []))
+            return after
+
+        for image in source:
+            group.append(image)
+            self.count+=1
+            if len(group)>=self.step:
+                before=yield from give()
+                group=[]
+                if len(self.times)>=4:
+                    # The first ones wait for the painter to be compiled.
+                    one=float(np.median(self.times[1:][-15:]))
+                    left=max(1,self.frames-self.count)
+                    rest=max(.1*self.budget,self.budget-sum(self.times[1:]))
+                    self.step=min(5,max(1,int(np.ceil(one*left/rest))))
+        if group:
+            yield from give()
+
+
 class Heavy(ValueError):
     """Large lettering over a fast moving scene. Too much of every second
     would have to be invented, and that is visible in the video."""
@@ -698,6 +915,7 @@ class Paint:
         self.spent=0
         self.painted=self.carried=self.shots=0
         self.old=deque(maxlen=6)
+        self.pen=Pen(w,h,plan,models,budget,self.frames) if plan.strokes.any() else None
 
     # ---- one frame -----------------------------------------------------
     def compare(self,key,shift,seen):
@@ -877,6 +1095,8 @@ class Paint:
     # ---- whole clip ------------------------------------------------------
     def run(self,source,sink):
         """Read all frames, write them without the added graphics."""
+        if self.pen:
+            source=self.pen.run(source)
         crew=ThreadPoolExecutor(3)
         ready=deque()
         ahead=deque()
