@@ -310,6 +310,11 @@ class Berpa(unittest.TestCase):
         l, t, r, b = self.m.panel(im, (60, 268, 290, 314))
         self.assertTrue(l <= 40 and t <= 250 and r >= 320 and b >= 330)
         self.assertTrue(l > 25 and t > 235 and r < 335 and b < 345)
+        # Mərkəzdə duran sətrin yarısı tapılanda o biri yarısı da götürülür.
+        tam = [(100, 5, 300, 30)], [(60, 5, 340, 30)], [(150, 5, 250, 30)]
+        q = self.m.centred([*tam, [], [(60, 5, 180, 30)]], 400)
+        self.assertEqual([list(r) for r in q[:4]], [*map(list, tam), []])
+        self.assertEqual(q[4][0][::2], (60, 340))
         # Hamar divar lövhə deyil.
         im[:] = 120
         self.assertEqual(self.m.panel(im, (60, 268, 290, 314)), (60, 268, 290, 314))

@@ -167,7 +167,7 @@ class Plan:
         more=max(8,.35*(b-t))
         return l,t,r,b,max(0,int(t-more)),min(self.lh,int(b+more))
 
-    def pick(self,found,zone,force=0,room=True):
+    def pick(self,found,zone,force=0,room=True,image=None):
         """Lines which belong to the measured text, with room for the outline
         and for an emoji next to the line."""
         l,t,r,b,T,B=zone
@@ -176,16 +176,23 @@ class Plan:
             h=y1-y0
             if not t-.35*(b-t)<(y0+y1)/2<b+.35*(b-t) or x1<l-.1*self.lw or x0>r+.1*self.lw or h>1.3*(b-t)+8:
                 continue
+            plate=panel(image,(x0,y0,x1,y1)) if image is not None else None
             if room:
                 x1=max(x1,min(r,x1+1.7*h))
                 x0=min(x0,max(l,x0-1.7*h))
             # The outline and the shadow of the letters go as well.
             g,v=(.16+.12*force)*h+3,(.26+.12*force)*h+4
-            out.append((max(0,x0-g),max(0,y0-v),min(self.lw,x1+g),min(self.lh,y1+v)))
+            q=(max(0,x0-g),max(0,y0-v),min(self.lw,x1+g),min(self.lh,y1+v))
+            if plate:
+                q=(min(q[0],plate[0]),min(q[1],plate[1]),max(q[2],plate[2]),max(q[3],plate[3]))
+            out.append(q)
         return out
 
     def text(self,lines):
         """Masks of one measured text from the lines seen in the scan."""
+        turn=changing(lines)
+        if turn:
+            lines=centred(lines,self.lw)
         one=[]
         for found in lines:
             m=np.zeros((self.lh,self.lw),np.uint8)
@@ -199,7 +206,7 @@ class Plan:
         core=often>=.5
         kernel=np.ones((3,3),np.uint8)
         same=np.mean([(core&(m>0)).sum()>=.6*(core|(m>0)).sum() for m,ok in zip(one,shown) if ok])
-        if changing(lines):
+        if turn:
             # Captions in turn share only their middle. They are not one text
             # which stays: each of them is taken away in its own place.
             same=0.
@@ -590,7 +597,22 @@ def panel(image,box):
     # An even wall or the sky goes on, a plate ends on every side.
     if (x==0 and L>0) or (y==0 and T>0) or (x+w==R-L and R<W) or (y+h==B-T and B<H) or size<.88*w*h:
         return box
-    return max(0,L+x-3),max(0,T+y-3),min(W,L+x+w+3),min(H,T+y+h+3)
+    # The colour of its edge runs over into the scene.
+    return max(0,L+x-6),max(0,T+y-6),min(W,L+x+w+6),min(H,T+y+h+6)
+
+
+def centred(rows,width):
+    """Captions in turn which all stand around one middle. When only a part of
+    such a line was found, over a busy scene, its other half is there too."""
+    middle=np.array([(min(q[0] for q in row)+max(q[2] for q in row))/2 for row in rows if row])
+    usual=float(np.median(middle))
+    if (np.abs(middle-usual)<.03*width).mean()<.5:
+        return rows
+    out=[]
+    for row in rows:
+        far=max([max(usual-q[0],q[2]-usual) for q in row],default=0)
+        out.append([(max(0,min(q[0],usual-far)),q[1],min(width,max(q[2],usual+far)),q[3]) for q in row])
+    return out
 
 
 def changing(rows):
@@ -626,7 +648,7 @@ def search(file,plan,config,models,panels,frames=None):
                 for zone,out in zip(zones,rows):
                     T,B=zone[4:]
                     found=[(l,t+T,r,b+T) for l,t,r,b in models.lines(image[T:B])] if B-T>=8 else []
-                    out.append([panel(image,q) for q in plan.pick(found,zone,force)])
+                    out.append(plan.pick(found,zone,force,image=image))
     count=max([len(s) for s in seen+beside] or [0])
     layers=[]
 
