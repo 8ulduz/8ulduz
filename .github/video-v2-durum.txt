@@ -1,21 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 2
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis yoxlama yazi cəhd 2
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 1
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
@@ -34,22 +16,40 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-demokrataz/22528 — 🇦🇫❄️ Qarlı qış Əfqanıstana da çatıb. — mesaj 3950
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-xeberleroxu/181944 — təhlükəsizlik rəddi yapışıqdır (qan: Partlayış yerli sakinlərdən birinin cənazə namazı qılınan zaman baş verib.)
 v2 skip: tg-mediaaznews/219004 — təhlükəsizlik rəddi yapışıqdır (qan: Partlayıcı qurğunun işə düşməsi.)
 v2 skip: tg-vesti_az/102556 — təhlükəsizlik rəddi yapışıqdır (qan: Partlayış zəncirli mərasim zamanı baş verib)
-v2 skip: tg-xqazeti/43279 — köhnə xəbər: ilk dərc 212 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-apa_az/132697 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/43279 — köhnə xəbər: ilk dərc 213 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132697 — köhnə xəbər: ilk dərc 182 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135993981976670623 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135993878797066719 — mövzu seçimi bağlıdır
 v2 skip: 2135988273667260464 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 13:41:42 gün AZ 7 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 13:42:35 gün AZ 6 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 565 ms — gələn 108, blok 7, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 39/64, fasilə 6, müddət 16960 ms, Konkret.az format, İnterPress format, Tia.az format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, Yeni Azərbaycan vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 15/17, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 2/0/0, olke.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 16960 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: tg-demokrataz/22528 — 🇦🇫❄️ Qarlı qış Əfqanıstana da çatıb. — mesaj 3950
+v2 secim: 1218 ms — gələn 108, blok 7, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 4dəq-az 0, kvota-az 0
+v2 tesdiq: tg-mediaaznews/219008 — təsdiq müddəti bitdi
