@@ -1,11 +1,3 @@
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 16 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 9 digər 2 təsdiq 9 şəxsi 2
-v2 az: 6 namizəd (keçdi 1, təhlükəsizlik 3, başqa 2): ig-18120337985033828 4dəq keçdi | 2136127725983432712 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 83dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 103dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 129dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 215 s
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 16 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 9 digər 2 təsdiq 9 şəxsi 2
-v2 az: 6 namizəd (keçdi 1, təhlükəsizlik 3, başqa 2): ig-18120337985033828 4dəq keçdi | 2136127725983432712 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 83dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 103dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 129dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: facebook — https://www.facebook.com/reel/29644901588507368
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 9 digər 2 təsdiq 9 şəxsi 2
@@ -33,6 +25,16 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-aztv_resmi/50596 — “Həftənin qonağı” – 25 dekabr saat 21:00-da AzTV 1-də! — facebook, instagram
 v2 merhele: tg-aztv_resmi/50596 — aşkar 34 s (ilk oxunuş 32 s, növbə 1 s), endirmə 2 s, tərcümə 14 s, montaj 124 s, yükləmə 75 s, cəmi 253 s
 v2 gecikme: tg-aztv_resmi/50596 — “Həftənin qonağı” – 25 dekabr saat 21:00-da AzTV 1-də! — aşkar 34 s (ilk oxunuş 32 s, növbə 1 s), endirmə 2 s, tərcümə 14 s, montaj 124 s, yükləmə 75 s, cəmi 253 s, təzə facebook=https://www.facebook.com/reel/29644901588507368 instagram=https://www.instagram.com/reel/DhVs3-ZTyOP/
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
+v2 az: 6 namizəd (keçdi 1, təhlükəsizlik 3, başqa 2): ig-18120337985033828 4dəq keçdi | 2136127725983432712 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 84dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 90dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 104dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 130dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: telegram — göndəriş alınmadı
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı
+v2 sahib: 2136104792619704744 natamam, nəticə çatdı
+v2 post: düymə əmri — facebook, instagram
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 0, son saatda 2
+v2 skip: 2136117508814094427 — mövzu seçimi bağlıdır
 v2 skip: 2136115688888549508 — mövzu seçimi bağlıdır
 v2 skip: 2136114715948401104 — mövzu seçimi bağlıdır
 v2 skip: 2136114703902662807 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -43,13 +45,11 @@ v2 skip: 2136110903548322130 — mövzu seçimi bağlıdır
 v2 skip: 2136110901665153061 — mövzu seçimi bağlıdır
 v2 skip: 2136107752095138269 — mövzu seçimi bağlıdır
 v2 skip: 2136105921092718594 — mövzu seçimi bağlıdır
-v2 skip: 2136104792619704744 — eyni video
 v2 skip: 2136103350546383088 — mövzu seçimi bağlıdır
 v2 skip: 2136101719981674914 — mövzu seçimi bağlıdır
 v2 skip: 2136101644353917101 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 AZ 1/6 digər 0/4
 v2 az: 6 namizəd (keçdi 1, təhlükəsizlik 3, başqa 2): ig-18120337985033828 4dəq keçdi | 2136127725983432712 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 84dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 90dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 104dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 130dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1513 ms — gələn 136, blok 33, köhnə 2, təkrar 33, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 5dəq-az 1, kvota-az 0
-v2 post: telegram — göndəriş alınmadı
+v2 secim: 1447 ms — gələn 136, blok 33, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 5dəq-az 1, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
