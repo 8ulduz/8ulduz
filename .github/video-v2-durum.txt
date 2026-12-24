@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 18 digər 2 təsdiq 15 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 9 xəbər açıq gün AZ 14 digər 2 təsdiq 15 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 gün AZ 10 digər 2 təsdiq 10 şəxsi 2
 v2 az: 9 namizəd (təhlükəsizlik 8, başqa 1): 2136154458832998527 28dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136149455514558732 48dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136147868599681193 55dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136144158687690894 140dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136142179399823720 77dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 135dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 142dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 148dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 162dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -35,8 +34,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: 2136159686093337084 — Rusiya Prezidenti Vladimir Putin Ukrayna ilə tətil atəşkəsinin kiçik pozuntulara baxmayaraq hər iki tərəfdən ümumiyyətlə gözlənildiyini bildirdi. — mesaj 4025
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
-v2 skip: 2136139840919843155 — mövzu seçimi bağlıdır
-v2 skip: 2136134726272299152 — mövzu seçimi bağlıdır
 v2 skip: 2136134359002566941 — mövzu seçimi bağlıdır
 v2 skip: 2136133734424604879 — mövzu seçimi bağlıdır
 v2 skip: 2136130798877323444 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -53,3 +50,6 @@ v2 skip: 2136119709326041279 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 18 digər 2 təsdiq 15 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 8 xəbər açıq gün AZ 14 digər 2 təsdiq 15 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 1/5 AZ 2/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2136125815356362975 148dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 700 ms — gələn 82, blok 19, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 5dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 42-ci saniyədə hazırdır
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2026-12-25
