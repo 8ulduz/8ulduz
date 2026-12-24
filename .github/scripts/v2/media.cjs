@@ -387,8 +387,8 @@ function render(o, run = spawnSync) {
   o = { ...o, ic:null, yazilar:qorunan(o.yazilar,o.danisiq), danisiq:[] };
   // Şəxsi video da bir keçiddə yığılır. Xəbərin ilk dərc vaxtı və
   // hesab bölgüsü burada dəyişmir. Bütün kadr və səs yoxlamaları qalır.
-  // Yazısı silinən dünya videosu da belədir: iki keçid 20 real videonun
-  // üçünü vaxta sığdırmadı, eyni görüntü bir keçiddə təxminən iki dəfə tezdir.
+  // Yazısı silinən dünya videosu da belədir: eyni maşında ölçülən 5 real
+  // videoda bir keçid iki keçiddən 13–26 % tez bitdi, şəkil eynidir.
   const birbasa = o.teze || o.sahib || o.zolaqlar?.length > 0 || o.ortuk?.length > 0;
   // Həm bərpa, həm də montaj ölçüsü yoxlanmış eyni mənbədən başlamalıdır.
   const eyni = () => {
@@ -439,6 +439,9 @@ function render(o, run = spawnSync) {
     return eyni() ? netice : xeta;
   } finally { b.temizle(); }
 }
+// Dünya videosu ən aşağı prioritetlə, ayrıca yerdə yığılır və xəbəri
+// gözlətmir. Yüklü maşında 100 saniyəlik video 260 saniyə çəkdi.
+const DUNYA_MS = 320000;
 function yig(o,alt,run) {
   const {width,height} = o;
   const ic=o.ic, w=ic?.w || width, h=ic?.h || height;
@@ -471,7 +474,7 @@ function yig(o,alt,run) {
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
       input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt}),
-      encoding:"utf8",timeout:uzun ? 210000 : 185000,killSignal:"SIGKILL"
+      encoding:"utf8",timeout:uzun ? 210000 : o.teze || o.sahib ? 185000 : DUNYA_MS,killSignal:"SIGKILL"
     });
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
     if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:require("../video-berpa.cjs").AGIR};

@@ -29,6 +29,8 @@ test("dolu təsdiq növbəsi xəbəri saxlamır, gözləyən iki montajın fayll
   const {state,jobs,poll} = sinaq(t);
   const adi = {id:"maraq",m:"maraqli"};
   poll([adi]);
+  // 320 saniyəlik montajdan sonra son yoxlamaya da vaxt qalır.
+  assert.equal(jobs[0].timeout,480000);
   state.gozle = Array.from({length:4},(_,i)=>({id:"g"+i,t:now-600000,until:now+3600000}));
   jobs[0].bitir(false);
   poll([namelum]);

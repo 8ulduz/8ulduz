@@ -52,6 +52,8 @@ function montaj(t, yazilar, opts = {}) {
     if (cmd==="python3") {
       assert.equal(args[1],file);
       const cfg=JSON.parse(opt.input);
+      // Dünya videosunun montajı uzun, xəbərinki isə əvvəlki kimi qısadır.
+      assert.equal(opt.timeout,opts.teze || opts.sahib ? 185000 : 320000);
       assert.deepEqual(cfg.ortuk,opts.ortuk || []);
       assert.deepEqual(cfg.danisiq ?? [],[]);
       const sahə = [...yazilar,...(opts.danisiq || [])].map(b=>b.join(","));

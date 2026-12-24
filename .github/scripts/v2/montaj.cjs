@@ -159,7 +159,9 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       require("./sahne.cjs").goturuldu(x,state,now);
     }
     const basla = item => {
-      const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) : 300000;
+      const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) :
+        // Montajın öz həddi 320 saniyədir. Baxış və son yoxlama da sığmalıdır.
+        k === "baxis" ? 480000 : 300000;
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
       // Arxa plandakı önbaxış xəbər və sahibin montajı ilə yarışmasın.
       if (k==="baxis" && process.platform==="linux" && Number.isInteger(child.pid) && child.pid>1) {
