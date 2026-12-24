@@ -484,7 +484,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     const qovluq=env.VIDEO_DINLE_QOVLUQ || env.KINO_DINLE_QOVLUQ;
     const dinle = e => (opts.yaz || A.yaz)(is,{env:{...e,YAZI_SANIYE:String(Math.ceil(sonS))},log});
     try {
-      danisiq=dinle({...env,VIDEO_DINLE_QOVLUQ:qovluq,YAZI_DEQIQ_QOVLUQ:qovluq});
+      // Sahibin film səhnəsində adı az nitqi təsdiqləyir. Orada az və tr ayrı qalır.
+      danisiq=dinle({...env,VIDEO_DINLE_QOVLUQ:qovluq,YAZI_DEQIQ_QOVLUQ:qovluq,...(sec.sahib && hokm.kino ? {} : {YAZI_YERLI_CEM:"1"})});
       // Dil üzrə ikinci rəy nitqin özünü daşımır. Xarici səsdirsə
       // onu da dinlə. Boş hissəli nəticəni keşdən uğur kimi götürmə.
       const bos = y => y?.bos_xarici>0 || (y?.yalniz_dil && y.ikinci && y.dil && !require("../video-yazi.cjs").tercumesiz(y.dil));

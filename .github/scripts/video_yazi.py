@@ -75,18 +75,43 @@ def replika_aralari(audio, aralar):
     return netice
 
 
-def dil_olc(audio, model, yalniz_dil=False):
+def pencereler(audio, aralar, say=2):
+    """İkinci rəy üçün nitqi 30 saniyəlik pəncərələrə yığ. Model onsuz da hər
+    ölçüdə 30 saniyə işləyir: 6 qısa hissə 26 s, bir dolu pəncərə 4 s çəkir
+    və daha əmin cavab verir. Çox pəncərədən ən dolusu hər yarıdan seçilir."""
+    import numpy as np
+    qrup, uzun = [], 0
+    for h in aralar:
+        n = h["end"] - h["start"]
+        if not qrup or uzun + n > 30*16000:
+            qrup.append([])
+            uzun = 0
+        qrup[-1].append(audio[h["start"]:h["end"]])
+        uzun += n
+    qrup = [np.concatenate(q) for q in qrup]
+    if len(qrup) > say:
+        qrup = [max(qrup[i*len(qrup)//say:(i+1)*len(qrup)//say], key=len) for i in range(say)]
+    return qrup
+
+
+def dil_olc(audio, model, yalniz_dil=False, pencere=False):
     """Dil tanıma söz yaratmır. Qarışıq videoda xarici hissələr ayrıca işlənir."""
     hisseler = []
     aralar = nitq_aralari(audio)
     # Uzun film parçasında dili müxtəlif yerlərdən ölç. Seçilən səhnə
     # sonradan yenidən tam yoxlanır. Fasilələr həmişə bütün parçadandır.
     yoxla = aralar
-    if yalniz_dil and len(aralar) > 6:
+    if yalniz_dil and pencere:
+        yoxla, son = [], 0
+        parcalar = pencereler(audio, aralar)
+        for q in parcalar:
+            yoxla.append({"start": son, "end": son + len(q)})
+            son += len(q)
+    elif yalniz_dil and len(aralar) > 6:
         yoxla = [max(aralar[i*len(aralar)//6:(i+1)*len(aralar)//6], key=lambda a: a["end"]-a["start"]) for i in range(6)]
-    for h in yoxla:
+    for i, h in enumerate(yoxla):
         b, s = h["start"], h["end"]
-        dil, p, ehtimal = model.detect_language(audio=audio[b:s])
+        dil, p, ehtimal = model.detect_language(audio=parcalar[i] if yalniz_dil and pencere else audio[b:s])
         ehtimal = dict(ehtimal or [])
         az, tr = ehtimal.get("az", 0), ehtimal.get("tr", 0)
         # Modelin az və tr arasında bölünən səsi zəif xarici cavabdan qoru.
@@ -197,8 +222,8 @@ def birlikde_yaz(audio, model, xarici, beam_size):
     return netice
 
 
-def nitqi_yaz(audio, model, *, yalniz_dil=False, beam_size=5, word_timestamps=False):
-    olcu, xarici = dil_olc(audio, model, yalniz_dil)
+def nitqi_yaz(audio, model, *, yalniz_dil=False, pencere=False, beam_size=5, word_timestamps=False):
+    olcu, xarici = dil_olc(audio, model, yalniz_dil, pencere)
     xam, soz = [], []
     qovluq = os.environ.get("YAZI_DEQIQ_QOVLUQ")
     if xarici and qovluq and not word_timestamps:
@@ -264,7 +289,7 @@ def olc(fayl, model, saniye):
     audio = np.frombuffer(pcm, dtype=np.float32)
     if not audio.size:
         raise ValueError("səs axını oxunmadı")
-    o.update(nitqi_yaz(audio, model, yalniz_dil=os.environ.get("YAZI_YALNIZ_DIL") == "1")[0])
+    o.update(nitqi_yaz(audio, model, yalniz_dil=os.environ.get("YAZI_YALNIZ_DIL") == "1", pencere=os.environ.get("YAZI_PENCERE") == "1")[0])
     return o
 
 

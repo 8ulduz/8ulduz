@@ -46,6 +46,25 @@ class Dil(unittest.TestCase):
         self.assertEqual(model.transcribe.call_args.args[0], range(48000,96000))
         self.assertEqual(y["hisseler"], [{"b": 3.5, "s": 5, "m": "Hello"}])
 
+    def test_ikinci_rey_nitqi_bir_pencerede_olcur(self):
+        import numpy as np
+        ses = np.arange(100*16000, dtype=np.float32)
+        aralar = [{"start": i*16000, "end": (i+4)*16000} for i in range(0, 40, 5)]
+        for cavab, dil in [(("az", .97, [("az", .97), ("tr", .02)]), "az"), (("ru", .93, [("ru", .93)]), "ru")]:
+            model = Mock()
+            model.detect_language.return_value = cavab
+            with patch.object(Y, "nitq_aralari", return_value=aralar):
+                y, _, _ = Y.nitqi_yaz(ses, model, yalniz_dil=True, pencere=True)
+            olculen = [c.kwargs["audio"] for c in model.detect_language.call_args_list]
+            self.assertEqual([len(a) // 16000 for a in olculen], [28, 4])
+            self.assertEqual(olculen[0][4*16000], 5*16000, "sükut pəncərəyə düşmür")
+            self.assertEqual((y["dil"], y["nitq_s"], y["yalniz_dil"]), (dil, 32, True))
+            model.transcribe.assert_not_called()
+        # Uzun nitqdə hər yarıdan bir pəncərə, cəmi iki ölçü.
+        uzun = [{"start": i*16000, "end": (i+15)*16000} for i in range(0, 90, 15)]
+        self.assertEqual([len(q) // 16000 for q in Y.pencereler(ses, uzun)], [30, 30])
+        self.assertEqual(Y.pencereler(ses, []), [])
+
     def test_son_xarici_hisse_bos_olanda_ayrica_bildirilir(self):
         model = Mock()
         model.detect_language.side_effect = [("en", .96, []), ("tr", .97, []), ("en", .95, [])]

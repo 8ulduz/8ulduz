@@ -59,6 +59,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 | 32 | Qara/donmuş ekran getmir | 2026-12-01 | tətbiq olunub |
 | 33 | Saytın video zolağı «gözqırpımı» | 2026-11-25 | tətbiq olunub (açılış vaxtı ölçülmür) |
 | 36 | Mənbənin başlığı və xəbər lövhəsi: kəs və ya sil, bütün videolarda | 2026-12-23 | tətbiq olunub |
+| 37 | Azərbaycan və türk nitqi yazıya çevrilmir | 2026-12-24 | tətbiq olunub |
 
 ## Qaydalar
 
@@ -362,6 +363,12 @@ Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzə�
 - **Sahib, 2026-12-23:** «Belə xəbərlərdə mənbə yazısını ya silin, ya örtün», «Qayda ümumi olsun». Lövhə ilə örtməyə: «Loqoların üstünü biabırçı şəkildə örtübsən. Mən dedim onun silinmə üsulu olmalıdır».
 - **Kod:** `v2/yoxla.cjs` lövhəni fonu ilə birlikdə ölçür (`zolaqlar`), `v2/zolaq.cjs` kənardakını kəsir, içəridəkini `video-berpa.py` hərf-hərf silir və yerini ətrafdakı görüntü ilə doldurur, rəngli lövhə qoyulmur, `v2/son-kadr.cjs` hazır videoda qalığı tapıb montajı təkrarlayır. Müəllifin fonsuz yazıları (yer adı, tarix, şərh, emoji) da bura aiddir. Danışıq altyazısı və səhnənin real yazıları qalır.
 - **Test:** `tests/video-v2-zolaq.test.cjs`, `tests/video-v2-ortuk.test.cjs`.
+
+### 37. Azərbaycan və türk nitqi yazıya çevrilmir — tətbiq olunub
+- **Sahib, 2026-12-24:** «Azərbaycan və türk nitqini yazıya çevirmək lazım deyil».
+- **Kod:** `video_yazi.py` belə nitqdə yalnız dili tanıyır, söz yazmır. Az və tr ehtimalının cəmi 0,7-dən yuxarıdırsa, ikinci model hansının olduğunu ayırmağa vaxt sərf etmir (`video-yazi.cjs` `YAZI_YERLI_CEM`). Cəm zəifdirsə səs xarici ola bilər: ikinci model bütün nitqi ən çox iki 30 saniyəlik pəncərədə ölçür (`YAZI_PENCERE`). Film səhnəsində dilin azərbaycanca olması əvvəlki kimi ayrıca yoxlanır.
+- **Səbəb:** 23 dekabrda təzə xəbərlərin nitq mərhələsi 121 saniyəyə qədər çəkdi, ən azı yeddi xəbər dörd dəqiqəyə sığmadı.
+- **Test:** `tests/video-v2-vaxt.test.cjs`, `tests/test_video_yazi.py`.
 
 ## Açıq boşluqlar və plan
 

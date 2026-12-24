@@ -168,3 +168,48 @@ test("Sahib qəti rəddi neçənci cəhddə olursa olsun öyrənir",t=>{
   assert.equal(bildir.mock.callCount(),3);
   assert.match(bildir.mock.calls[2].arguments[1],/^Video alınmadı\. Başlıq bütöv yerləşmir/);
 });
+
+test("Az və tr nitqində ikinci dil modeli xəbərin vaxtını aparmır, xarici səs şübhəsi yoxlanır",t=>{
+  const V=require("../.github/scripts/video-yazi.cjs"), dir=require("node:os").tmpdir();
+  const e={VIDEO_DINLE_QOVLUQ:dir,YAZI_YERLI_CEM:"1"};
+  // Canlı ölçü: telegrafmedia/42501 az .7, tr .172. İkinci rəy 26 saniyə aparırdı.
+  const y={audio:true,yalniz_dil:true,dil:"az",dil_p:.614,az_p:.7,tr_p:.172,nitq_s:20.3,soz:0};
+  assert.equal(V.ikinciLazim(y,e),false);
+  assert.equal(V.ikinciLazim(y,{VIDEO_DINLE_QOVLUQ:dir}),true,"kino üçün az və tr ayrı qalır");
+  assert.equal(V.ikinciLazim({...y,dil_p:.175,az_p:.177,tr_p:.347},e),true,"yerli cəm zəifdirsə səs yoxlanır");
+  assert.equal(V.ikinciLazim({...y,az_p:undefined,tr_p:undefined},e),true);
+  const isler=[];
+  const run=(_,args,opt)=>{
+    if(args[0]==="-c")return {status:0};
+    isler.push([opt.env.YAZI_MODEL||"small",opt.env.YAZI_PENCERE||""]);
+    return {status:0,stdout:JSON.stringify(opt.env.YAZI_MODEL?{...y,dil:"tr",dil_p:.93}:{...y,dil_p:.175,az_p:.177,tr_p:.347})};
+  };
+  V._sifirla();t.after(()=>V._sifirla());
+  const r=V.yaz("v.mp4",{env:e,run});
+  assert.deepEqual(isler,[["small",""],["large-v3-turbo","1"]]);
+  assert.equal(r.dil,"tr");assert.equal(r.metn,"");
+});
+
+test("Baxışda eyni rədd kvotanı yemir, xidmət xətası isə yenidən yoxlanır",t=>{
+  const deq=60000, gun=86400e3;
+  assert.equal(M.baxisAra("kohne",1),gun);
+  assert.deepEqual([1,2].map(n=>M.baxisAra("sekil",n)),[5*deq,gun]);
+  assert.deepEqual([1,2].map(n=>M.baxisAra("movzu",n)),[5*deq,gun]);
+  assert.deepEqual([1,2,3,20].map(n=>M.baxisAra("fakt",n)),[5*deq,10*deq,20*deq,360*deq]);
+  assert.deepEqual([1,3,20].map(n=>M.baxisAra("xidmet",n)),[5*deq,20*deq,30*deq]);
+  const fs=require("node:fs"),dir=fs.mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"8u-ara-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const state=H.bos(), b={id:"b",m:"maraqli"};
+  let say=0;
+  const opts={state,dir,env:{},log(){},baslat:()=>{
+    const child=new (require("node:events").EventEmitter)();
+    child.send=()=>{say++;child.emit("message",{sebeb:"mövzu seçimi bağlıdır"})};
+    return child;
+  }};
+  M.hazirla([b],{...opts,now});
+  assert.equal(state.baxildi.b,now+5*deq);
+  M.hazirla([b],{...opts,now:now+5*deq});
+  assert.equal(state.baxildi.b,now+5*deq+gun);
+  M.hazirla([b],{...opts,now:now+60*deq});
+  assert.equal(say,2);
+});

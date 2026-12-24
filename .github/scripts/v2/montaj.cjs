@@ -66,6 +66,15 @@ function xetaKodu(s = "") {
   if (/4 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";
 }
+// 23 dekabrda eyni rədd olunmuş videolar 5 dəqiqədən bir, 20 dəfəyə qədər
+// yenidən yoxlandı. Pulsuz kvota 20:20-də doldu, səhərə qədər yeni dünya
+// videosu baxılmadı. Yaşı keçmiş xəbər cavanlaşmır, bağlı mövzu və kart
+// ikinci baxışda da eynidir. Digər səbəblərdə fasilə hər dəfə iki qat artır.
+function baxisAra(kod, say) {
+  if (kod === "kohne" || say > 1 && ["sekil","movzu"].includes(kod)) return 86400e3;
+  const hedd = ["xidmet","limit","vaxt"].includes(kod) ? 1800e3 : 21600e3;
+  return Math.min(hedd, 300000 * 2 ** Math.min(say-1,10));
+}
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
 function namelum(x,now) {
   const at=Date.parse(x.publishedAt);
@@ -150,7 +159,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
       // Arxa plandakı önbaxış xəbər və sahibin montajı ilə yarışmasın.
       if (k==="baxis" && process.platform==="linux" && Number.isInteger(child.pid) && child.pid>1) {
-        try { require("node:os").setPriority(child.pid,5); }
+        try { require("node:os").setPriority(child.pid,19); }
         catch { log("v2 montaj: önbaxış prioriteti dəyişmədi"); }
       }
       const start = performance.now();
@@ -226,7 +235,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       // 5 dəqiqəlik fasilə bu xəbərin dörd dəqiqəsini tam itirirdi.
       // Başqa namizəd də seçilə bilər. Yalnız qısa texniki xətada bir dəfə qayıt.
       const tekrar = xeber && xidmet && say === 1 && Q.montajQal(now-job.ilk) >= 90000;
-      const ara = k === "sahib" ? (say < 10 ? Math.min(30000 * say,300000) : job.msg.sorgular?.server ? 120000 : 900000) : tekrar ? Q.POLL_MS : 300000;
+      const ara = k === "sahib" ? (say < 10 ? Math.min(30000 * say,300000) : job.msg.sorgular?.server ? 120000 : 900000) : tekrar ? Q.POLL_MS :
+        k === "baxis" ? baxisAra(iz.xeta,say) : 300000;
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? 86400e3 : ara);
       const faylYox = iz.addim === "endirme" && ["fayl","olcu"].includes(iz.xeta);
       // Yeri yalnız kadrlardan təsdiqlənən xəbər də eyni ehtiyat
@@ -325,4 +335,4 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
 const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
 const xeberHazir = () => xeberler.some(k=>Q.azSayilir(isler.get(k)?.msg?.hazir?.sec));
 const sahibGedir = () => isler.has("sahib");
-module.exports = { hazirla, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
+module.exports = { hazirla, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
