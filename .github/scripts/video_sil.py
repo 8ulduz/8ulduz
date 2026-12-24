@@ -315,6 +315,115 @@ class Still:
         return cv.dilate(extra,np.ones((3,3),np.uint8))
 
 
+class Border:
+    """A thin frame which the source draws around its picture. It stays in
+    place, runs close to both sides and meets a line above or below. A pole or
+    a door of the scene does not do all of that. Every frame is closed with
+    the pixels right beside the line, nothing has to be painted."""
+    BAND=.08
+
+    def __init__(self,w,h,frames):
+        self.w,self.h,self.lines,self.corners=w,h,[],[]
+        if len(frames)<6 or min(w,h)<120:
+            return
+        mean=np.zeros((h,w,3),np.float32)
+        for frame in frames:
+            cv.accumulate(frame,mean)
+        mean/=len(frames)
+        k=2*max(5,round(.008*min(w,h)))+1
+        across=self.thin(mean,np.ones((1,k),np.uint8))
+        down=self.thin(mean,np.ones((k,1),np.uint8))
+        left,right=self.pair(across[round(.2*h):round(.7*h)].mean(axis=0),k)
+        top,low=self.pair(down[:,round(.2*w):round(.8*w)].mean(axis=1),k)
+        if not (left and right and (top or low)) or abs(left[0]-(w-right[1]))>max(3,.012*w):
+            return
+        # The frame is as far from the top as it is from the sides.
+        near=.05*w+left[0]
+        if not any((top and top[0]<near,low and h-low[1]<near)):
+            return
+        t,b=top[0] if top else 0,low[1] if low else h
+        # The lines may be round where they meet. A corner is closed as one
+        # piece: a straight line closed across the curve would smear it.
+        size=round(.05*w)
+        curve=self.thin(mean,cv.getStructuringElement(cv.MORPH_ELLIPSE,(k,k)),4).astype(np.uint8)
+        curve=cv.dilate(curve,np.ones((7,7),np.uint8))
+        for line in filter(None,(top,low)):
+            for side in (left,right):
+                x,y=side[0] if side is left else side[1]-size,line[0] if line is top else line[1]-size
+                L,T,R,B=max(0,x-4),max(0,y-4),min(w,x+size+4),min(h,y+size+4)
+                hole=curve[T:B,L:R].copy()
+                if hole.mean()>.75:
+                    # The curve cannot be told from the scene here. Whatever
+                    # its radius is, it lies in the outer part of the corner.
+                    m,n=np.ogrid[T:B,L:R]
+                    m=m-y if line is top else y+size-1-m
+                    n=n-x if side is left else x+size-1-n
+                    hole=((m+n<=1.3*size)&(m>=0)&(n>=0)).astype(np.uint8)
+                # Both lines go on past the corner. No bit of them may stay
+                # uncovered, its colour would run into the hole.
+                hole[line[0]-T:line[1]-T,slice(x-L,None) if side is left else slice(0,x+size-L)]=1
+                hole[slice(y-T,None) if line is top else slice(0,y+size-T),side[0]-L:side[1]-L]=1
+                self.corners.append((L,T,hole))
+        self.lines=[(a,t+(size if top else 0),z,b-(size if low else 0),True) for a,z in (left,right)]
+        self.lines+=[(left[0]+size,a,right[1]-size,z,False) for a,z in filter(None,(top,low))]
+
+    @staticmethod
+    def thin(mean,kernel,limit=8):
+        # Without a margin the space left between a line and the edge of the
+        # picture would pass for a line too.
+        n=max(kernel.shape)
+        wide=cv.copyMakeBorder(mean,n,n,n,n,cv.BORDER_REPLICATE)
+        hat=cv.max(cv.morphologyEx(wide,cv.MORPH_TOPHAT,kernel),cv.morphologyEx(wide,cv.MORPH_BLACKHAT,kernel))
+        return most(hat)[n:-n,n:-n]>limit
+
+    def pair(self,share,k):
+        """The line nearest to each end, as (first,last+1), or None."""
+        n=len(share)
+        found=[]
+        for flip in (False,True):
+            line=share[::-1] if flip else share
+            at=np.flatnonzero(line[:round(self.BAND*n)]>=.75)
+            if not len(at):
+                found.append(None)
+                continue
+            a=z=int(at[0])
+            while a>0 and line[a-1]>.5:
+                a-=1
+            while z<n-1 and line[z+1]>.5:
+                z+=1
+            if z-a>=k-2:
+                found.append(None)
+                continue
+            # The colour of a line is compressed coarser and reaches further.
+            pad=max(1,k//6)
+            a,z=max(0,a-pad),min(n,z+1+pad)
+            found.append((n-z,n-a) if flip else (a,z))
+        return found
+
+    def clear(self,image,keep=()):
+        if not self.lines:
+            return image
+        out=image.copy()
+        for l,t,r,b,tall in self.lines:
+            size=r-l if tall else b-t
+            a,z=(l,r) if tall else (t,b)
+            n=self.w if tall else self.h
+            side=[(lambda i:out[t:b,i] if tall else out[i,l:r])(i).astype(np.float32) for i in (a-1 if a>0 else z,z if z<n else a-1)]
+            for i in range(size):
+                part=(i+1)/(size+1)
+                line=side[0]*(1-part)+side[1]*part+.5
+                if tall:
+                    out[t:b,a+i]=line
+                else:
+                    out[a+i,l:r]=line
+        for x,y,hole in self.corners:
+            m,n=hole.shape
+            out[y:y+m,x:x+n]=np.clip(soft(image[y:y+m,x:x+n],hole)+.5,0,255).astype(np.uint8)
+        for l,t,r,b in keep:
+            out[t:b,l:r]=image[t:b,l:r]
+        return out
+
+
 def search(file,plan,config,models,panels,frames=None):
     """Fill the plan. Panels are strips with their own background: they are
     taken away whole. Everything else is looked for as lettering."""

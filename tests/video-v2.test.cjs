@@ -1193,6 +1193,17 @@ test("Uzun başlıqda nəticə, istinad və son söz həmişə blokda qalır",()
   assert.equal(V.sabitBasliq(title.repeat(6)),null);
 });
 
+// 24 dekabr, tg-xqazeti/43294: mənbənin 🇦🇿 bayrağı canlı videonun başlığında
+// iki boş qutu kimi çıxdı.
+test("Emoji və bayraq ekrandakı başlığa düşmür, söz və işarələr dəyişmir",()=>{
+  const V=require("../.github/scripts/video-xeber.cjs"), yaz=s=>V.sabitBasliq(s)?.lines.join(" ") ?? null;
+  assert.equal(yaz("🇦🇿 XİN-də ilin yekunlarına dair mətbuat konfransı başladı"),"XİN-də ilin yekunlarına dair mətbuat konfransı başladı");
+  assert.equal(yaz("🔴⚡️Bakıda ❗️ yanğın 1️⃣ 🔥"),"Bakıda yanğın 1");
+  assert.equal(yaz("Yanğın 👩‍🚒 söndürüldü 👍🏽, xəsarət alan yoxdur 🏴󠁧󠁢󠁥󠁮󠁧󠁿."),"Yanğın söndürüldü, xəsarət alan yoxdur.");
+  for (const s of ["© 2026 ™ №5 – «söz» 20°C + ½ ₼","Hesab 5:3 oldu","Qarabağ* #1 @ad 24/7"]) assert.equal(yaz(s),s);
+  assert.equal(yaz("🔥🔥"),null);
+});
+
 test("Sahibin videosunda ikinci dinləmə xətası və itən son söz montaja keçmir",async()=>{
   for (const xeta of [true,false]) {
     let n=0;
