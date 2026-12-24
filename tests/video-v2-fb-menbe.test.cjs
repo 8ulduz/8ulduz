@@ -35,7 +35,7 @@ test("Təzə orijinal videonun müəllifi, səhifəsi və faylı yoxlanır, aça
   const u=new URL(url);
   assert.equal(u.origin,"https://graph.facebook.com");
   assert.equal(u.pathname,"/v27.0/apaxeber");
-  assert.ok(u.searchParams.get("fields").includes("since("+(now/1000-240)+")"));
+  assert.ok(u.searchParams.get("fields").includes("since("+(now/1000-300)+")"));
   assert.ok(!url.includes(env.FB_PAGE_TOKEN));
   assert.equal(opt.headers.Authorization,"Bearer "+env.FB_PAGE_TOKEN);
   assert.equal(opt.redirect,"error");
@@ -81,7 +81,7 @@ test("Bağlı, xarici, təkrar yüklənmiş və vaxtı keçən video namizəd ol
   for (const bad of [{username:"saxta"},{website:"https://apa.az.example.com"},{name:"Meydan TV"},{id:"22222222"}])
     assert.deepEqual(await run(async()=>cavab([clip],bad)),[]);
   for (const bad of [{from:undefined},{published:false},{published:undefined},{is_crosspost_video:true},
-    {created_time:new Date(now-240001).toISOString()},{created_time:new Date(now+1).toISOString()},
+    {created_time:new Date(now-300001).toISOString()},{created_time:new Date(now+1).toISOString()},
     {title:"İstanbulda metroya yeni girişlər açıldı"},{title:"Sabah Bakıda hava proqnozu açıqlandı"},
     {description:"Mənbə: Meydan TV"},{source:"https://evil.fbcdn.net.test/a.mp4"},
     {source:"https://video.xx.fbcdn.net/preview.jpg"},{source:clip.source+"&access_token=abc"},

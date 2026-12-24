@@ -24,7 +24,7 @@ function sahibFayl(file) {
 function rssOxu(file) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return Array.isArray(j?.articles) ? j.articles : []; } catch { return []; }
 }
-// main-dəki news.json on dəqiqədən bir dəyişir. Dörd dəqiqəlik pəncərə üçün
+// main-dəki news.json on dəqiqədən bir dəyişir. Beş dəqiqəlik pəncərə üçün
 // saytın dəqiqəlik lentini də oxu. 45-ci saniyədən əvvəl həmin yol hələ 404 verə bilər.
 const sonLent = new WeakMap();
 async function canliRss(f, now, signal, erkənToken) {
@@ -495,7 +495,7 @@ function tekrarSil(list) {
   }
   return qal;
 }
-// 4 dəqiqəlik video varsa o, yoxsa ən təzə. Sıra ən təzədən.
+// 5 dəqiqəlik video varsa o, yoxsa ən təzə. Sıra ən təzədən.
 function secSira(list, now = Date.now(), deq = 4, qaliq = []) {
   const unik = tekrarSil(qaliq.length ? ehtiyatMenbe(list,now,qaliq) : list);
   const qap = deq * 60e3, teze = [], qalan = [];

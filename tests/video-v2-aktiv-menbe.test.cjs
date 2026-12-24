@@ -42,21 +42,21 @@ test("Yerli RSS yalnız uyğun hesabı irəli çəkir, xarici videonun mənbə v
   const articles=[{source:"Oxu.az",sourceUrl:"https://oxu.az/cemiyyet/metro",title:"Bakıda metroda qatarların hərəkəti bərpa olunub",
     lang:"az",category:"cemiyyet",publishedAt:iso(32000)}];
   const {calls,run}=lent(t,[{hesab:"bir",fayl:true},{hesab:"oxuaz",ad:"Oxu.az",fayl:true}],{articles});
-  const al=ad=>ad==="oxuaz" ? [media("y","Praqada sərgi açılıb",-300000)] : [];
+  const al=ad=>ad==="oxuaz" ? [media("y","Praqada sərgi açılıb",-360000)] : [];
   await run(0,al);
   const r=await run(96000,al);
   assert.equal(calls.at(-1).ad,"oxuaz");
-  assert.equal(r.namized[0].publishedAt,iso(-300000));
+  assert.equal(r.namized[0].publishedAt,iso(-360000));
   assert.equal(require("../.github/scripts/v2/qayda.cjs").avtomatik(r.namized[0]),false);
 });
-test("Fayl ünvanı dəyişəndə ilk dərc vaxtı qalır, 240 saniyədən sonra yerli video qayıtmır",async t=>{
+test("Fayl ünvanı dəyişəndə ilk dərc vaxtı qalır, 300 saniyədən sonra yerli video qayıtmır",async t=>{
   const {run}=lent(t,[{hesab:"oxuaz",fayl:true}]);
   const al=(_,ms)=>[media("ilk","Bakıda yeni metro stansiyası açıldı",ms-60000,"url"+ms)];
   await run(0,al);
   const [x]=(await run(180000,al)).namized;
   assert.equal(x.publishedAt,iso(-60000));
   assert.match(x.url,/url180000/);
-  assert.deepEqual((await run(180001,al)).namized,[]);
+  assert.deepEqual((await run(240001,al)).namized,[]);
 });
 test("Məhdud sorğuda aktiv kanal öndədir, sıfır seçim mənbəyə müraciət etmir",async t=>{
   const telegram=[{kanal:"kohne",aktiv:false},{kanal:"yerli"}], telegramCalls=[];

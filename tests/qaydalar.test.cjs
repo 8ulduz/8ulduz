@@ -10,7 +10,7 @@ const oxu = f => fs.readFileSync(path.join(root, f), "utf8");
 
 test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.TEZE_MIN_SAN, 60);
-  assert.equal(Q.TEZE_MAX_SAN, 4 * 60);
+  assert.equal(Q.TEZE_MAX_SAN, 5 * 60);
   assert.equal(Q.AZ_KVOTA_DEQ, 4);
   assert.equal(Q.SAHIB_TEZE_DEQ, 120);
   assert.equal(Q.HEDD.facebook, 4);
@@ -21,8 +21,8 @@ test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.AZ_SAY, 6);
   assert.equal(Q.TESDIQ_XEBER_SAN, 30 * 60);
   assert.equal(Q.TESDIQ_UZUN_SAN, 6 * 3600);
-  assert.equal(Q.tezePenceresinde(4 * 60 * 1000), true);
-  assert.equal(Q.tezePenceresinde(4 * 60 * 1000 + 1), false);
+  assert.equal(Q.tezePenceresinde(5 * 60 * 1000), true);
+  assert.equal(Q.tezePenceresinde(5 * 60 * 1000 + 1), false);
   assert.equal(Q.SECIM_MS, 10 * 1000);
   assert.equal(Q.POLL_MS >= 10 * 1000 && Q.POLL_MS <= 15 * 1000, true);
   assert.equal(Q.TEKRAR_DEQ, 45);
@@ -36,7 +36,7 @@ test("sahibin rəqəm hədləri kodda sabitdir", () => {
 test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
   for (const f of ["AGENTS.md", ".cursor/rules/8ulduz-video.mdc"]) {
     const t = oxu(f);
-    assert.match(t, /1–4 dəqiqə/);
+    assert.match(t, /1–5 dəqiqə/);
     assert.match(t, /60%/);
     assert.match(t, /Instagram və Facebook üçün saatda 3–4 video/);
     assert.match(t, /10 saniyə/);

@@ -17,14 +17,14 @@ test("Hər 30 saniyədə dəyişməyən lent üçün bir şərtli sorğu gedir, 
   const calls=[], codes=[];
   const f=async (url,o)=>{
     calls.push(o.headers);
-    return calls.length===1 ? fresh(-180000,{etag:'W/"v1"',"last-modified":date(-30000)}) :
+    return calls.length===1 ? fresh(-240000,{etag:'W/"v1"',"last-modified":date(-30000)}) :
       same({date:date(calls.length*30000)});
   };
   for (const ms of [0,30000,60000,90000]) {
     const list=await oxu(f,ms,report,k=>codes.push(k));
     assert.equal(list.length,ms>60000?0:1);
     if (list.length) {
-      assert.equal(list[0].publishedAt,at(-180000));
+      assert.equal(list[0].publishedAt,at(-240000));
       assert.equal(list[0].title,title);
       list[0].title="lokal dəyişiklik";
       list[0].publishedAt=at(0);
@@ -103,7 +103,7 @@ test("TV kartı 304 verəndə nisbi dərc vaxtı yenidən hesablanmır",async()=
   };
   assert.equal((await oxu(f,0,tv))[0].publishedAt,at(-185000));
   assert.equal((await oxu(f,30000,tv))[0].publishedAt,at(-185000));
-  assert.deepEqual(await oxu(f,60000,tv),[]);
+  assert.deepEqual(await oxu(f,120000,tv),[]);
   assert.deepEqual(tags,[undefined,'"tv"','"tv"']);
 });
 

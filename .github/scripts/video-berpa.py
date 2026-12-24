@@ -635,7 +635,7 @@ def main(file,out,config,montage=()):
         plan=Sil.Plan(w,h,length)
         strips=[erase.strip(box,frames) for box in added]
         Sil.search(file,plan,{**config,'zolaqlar':[b for b,s in zip(added,strips) if not s]},net,[s for s in strips if s])
-        # Fresh news has four minutes from its first publication to the post.
+        # Fresh news has five minutes from its first publication to the post.
         paint=Sil.Paint(w,h,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
             None if config.get('sahib') else Sil.Paint.LIMIT)
     # A lettered logo is also removed stroke by stroke. A solid badge, or a

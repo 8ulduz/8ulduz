@@ -474,7 +474,7 @@ function yig(o,alt,run) {
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
       input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt}),
-      encoding:"utf8",timeout:uzun ? 210000 : o.teze || o.sahib ? 185000 : DUNYA_MS,killSignal:"SIGKILL"
+      encoding:"utf8",timeout:uzun ? 210000 : o.teze ? 245000 : o.sahib ? 185000 : DUNYA_MS,killSignal:"SIGKILL"
     });
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
     if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:require("../video-berpa.cjs").AGIR};

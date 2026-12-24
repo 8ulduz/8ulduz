@@ -66,7 +66,7 @@ function xetaKodu(s = "") {
   if (/əsas fakt təsdiqlənmədi/.test(s)) return "fakt";
   if (/bərpası/.test(s)) return "berpa";
   if (/başlıq|altyazı/.test(s)) return "metn";
-  if (/4 dəqiqə|gecikmə/.test(s)) return "kohne";
+  if (/5 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";
 }
 // 23 dekabrda eyni rədd olunmuş videolar 5 dəqiqədən bir, 20 dəfəyə qədər
@@ -289,7 +289,7 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
   const bitdi = () => qal() <= 0;
   const vaxt = () => {
     const ms = qal();
-    if (ms <= 0) throw Error("4 dəqiqə həddi");
+    if (ms <= 0) throw Error("5 dəqiqə həddi");
     return ms;
   };
   const sorgular = {limit:0,server:0,diger:0,cavab:0};
@@ -329,13 +329,13 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:vaxt.sor, state,
       dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, xeber, yalnizXeber, filmDir, bildir:async()=>false,
         merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
-    if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "4 dəqiqə həddi";
+    if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "5 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
     const menbeHash = xeber && xetaKodu(r.sebeb)==="menbe" ? x.hash : undefined;
     process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || r.kod==="oz_basliq" || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
-    if (vaxt.bitdi()) process.send({sebeb:"4 dəqiqə həddi"}, () => process.exit(0));
+    if (vaxt.bitdi()) process.send({sebeb:"5 dəqiqə həddi"}, () => process.exit(0));
     else { process.exitCode = 1; process.disconnect(); }
   }
 });

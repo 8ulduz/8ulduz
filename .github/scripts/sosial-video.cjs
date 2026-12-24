@@ -1550,7 +1550,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const q = `access_token=${encodeURIComponent(this.token)}`, get = u => f(u, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
       const sonVaxt = Number.isFinite(opt.sonVaxt) ? opt.sonVaxt : Infinity;
       const bitdi = (gozleme=0) => indi()+gozleme>=sonVaxt;
-      const gec = {skip:"4 dəqiqə həddi"};
+      const gec = {skip:"5 dəqiqə həddi"};
       const igHedd = async () => {
         const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
         // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.

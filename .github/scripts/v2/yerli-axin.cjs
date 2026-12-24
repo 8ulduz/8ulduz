@@ -75,7 +75,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       let meqale=false;
       for (const x of items) {
         if (!teze(x,indi())) continue;
-        // Dörd dəqiqə keçəndə fayl seçimdən çıxır. İlk vaxtı müqayisə
+        // Beş dəqiqə keçəndə fayl seçimdən çıxır. İlk vaxtı müqayisə
         // üçün saxla. ID və ünvanı olmayan sətir namizəd ola bilməz.
         if (tam && (nov==="tv" ? x.title && x.video : x.nov===nov && elan(x))) {
           const ilk=tarix.get(x.id);

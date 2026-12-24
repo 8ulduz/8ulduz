@@ -48,10 +48,10 @@ test("Atom dərc vaxtını saxlayır, izləmə keçidini video faylına çevirmi
 });
 
 test("köhnə, gələcək, vaxtı bilinməyən və özgə kanaldakı video yenilənmə tarixi ilə keçmir",async()=>{
-  for (const at of [iso(240001),iso(-1),"","2026-12-16","2026-12-16T04:39:55","səhv"]) {
+  for (const at of [iso(300001),iso(-1),"","2026-12-16","2026-12-16T04:39:55","səhv"]) {
     assert.deepEqual(await read(atom(entry({at}))),[]);
   }
-  assert.equal((await read(atom(entry({at:iso(240000)})))).length,1);
+  assert.equal((await read(atom(entry({at:iso(300000)})))).length,1);
   const other = rows.find(r=>r.ad==="AZƏRTAC").kanal;
   assert.deepEqual(await read(atom(entry(),other)),[]);
   assert.deepEqual(await read(atom(entry({ch:other}))),[]);
@@ -122,7 +122,7 @@ test("TV lenti 404 olanda yalnız həmin kanalın vaxtı təsdiqlənən kartı g
   };
   const [x]=await Y.oxu(ntv,{now,f:fetch("2 minutes ago")});
   assert.equal(x.publishedAt,iso(185000));
-  for (const rel of ["3 minutes ago","1 day ago",""]) assert.deepEqual(await Y.oxu(ntv,{now,f:fetch(rel)}),[]);
+  for (const rel of ["4 minutes ago","1 day ago",""]) assert.deepEqual(await Y.oxu(ntv,{now,f:fetch(rel)}),[]);
 });
 
 test("Atom lentinin UC prefikssiz yazılışı yalnız eyni kanal nömrəsinə uyğundur",async()=>{
@@ -140,7 +140,7 @@ test("Rəsmi YouTube ehtiyatı yalnız açıq videoları oxuyur, limit, ünvan v
     calls.push({u,o});
     if (u.startsWith("https://oauth2."))return Response.json({access_token:"sample",scope});
     return Response.json({items:[sample,{...sample,snippet:{...sample.snippet,channelId:"other"}},
-      {...sample,status:{privacyStatus:"private"}},{...sample,contentDetails:{videoPublishedAt:iso(250000),videoId:vid}},
+      {...sample,status:{privacyStatus:"private"}},{...sample,contentDetails:{videoPublishedAt:iso(310000),videoId:vid}},
       {...sample,snippet:{...sample.snippet,videoOwnerChannelId:"other"}}]});
   };
   const back=Y.ehtiyat({env:apiEnv,f}), run=(ms,r=report)=>back([r],{now:now+ms,signal,hal:k=>codes.push(k)});

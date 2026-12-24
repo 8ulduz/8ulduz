@@ -130,7 +130,7 @@ test("Emal gecikəndə, növbədə vaxt keçəndə və son yer tutulanda yeni ko
     const r=await ig.post(x,Buffer.alloc(80),f,()=>{},async()=>{derc++;return "";},{
       sonVaxt:30000,dercSira:async fn=>{if(hal==="sira")await m.saat.gozle(25000);return fn();}
     });
-    assert.match(r.skip,hal==="hedd"?/hədd dolub/:/4 dəqiqə/);
+    assert.match(r.skip,hal==="hedd"?/hədd dolub/:/5 dəqiqə/);
     assert.deepEqual([derc,silindi],[0,1]);
     assert.ok(m.saat.indi()<=30000);
     assert.equal(m.calls.filter(c=>c.url.endsWith("/media")).length,1);
@@ -170,7 +170,7 @@ test("Instagram son beş saniyədə hazır olan xəbəri yalnız vaxtında və b
     const r=await ig.post(x,Buffer.alloc(80),f,()=>{},async()=>"",{
       sonVaxt:30000,dercSira:async fn=>{ if(gec) await m.saat.gozle(1500); return fn(); }
     });
-    if(gec) assert.match(r.skip,/4 dəqiqə/);
+    if(gec) assert.match(r.skip,/5 dəqiqə/);
     else assert.equal(r.ok,true);
     assert.equal(m.calls.filter(c=>c.url.endsWith("/media")).length,1);
     assert.equal(m.calls.filter(c=>c.url.endsWith("/media_publish")).length,gec?0:1);
