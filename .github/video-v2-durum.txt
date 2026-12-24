@@ -1,42 +1,46 @@
-v2 az: 0 namizəd
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 0 namizəd
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 160dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 20, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — son 24 saatda API ilə 62/100
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 20, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 160dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 160dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 160dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 20, emalda 0, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 160dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 20, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 160dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-fanat_az/32398 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2136095801239900412 — mövzu seçimi bağlıdır
 v2 skip: 2136092029738258619 — mövzu seçimi bağlıdır
 v2 skip: 2136091070316380194 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136088749620732247 — mövzu seçimi bağlıdır
+v2 skip: 2136088250762834124 — mövzu seçimi bağlıdır
 v2 skip: 2136088243783569704 — mövzu seçimi bağlıdır
 v2 skip: 2136086992660094983 — mövzu seçimi bağlıdır
 v2 skip: 2136084488861954382 — mövzu seçimi bağlıdır
@@ -46,10 +50,6 @@ v2 skip: 2136071896743440828 — mövzu seçimi bağlıdır
 v2 skip: 2136071398192009555 — mövzu seçimi bağlıdır
 v2 skip: 2136070312714440870 — mövzu seçimi bağlıdır
 v2 skip: 2136069629453725890 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22534 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
-v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 161dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 314 ms — gələn 77, blok 14, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 11, geniş 0, 5dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 20, emalda 0, TikTok pending_share fasiləsi
-v2 tesdiq: 2136089191553327145 — Pakistanda ustaların camış dərisindən əl işi abajur hazırlama prosesi. — mesaj 3987
+v2 skip: 2136069387786547609 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 1, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 7 şəxsi 1
+v2 az: 1 namizəd (başqa 1): tg-fanat_az/32398 162dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
