@@ -224,7 +224,7 @@ class Plan:
             # name over a bright scene is not found in every look, and a look
             # taken for an empty one would carry the letters on as background.
             place=np.nonzero(shown)[0]
-            near=max(1,round(self.rate))
+            near=max(1,round(self.rate/2))
             first=0 if place[0]<=near else place[0]
             last=len(lines)-1 if place[-1]>=len(lines)-1-near else place[-1]
             for i in range(first,last+1):
