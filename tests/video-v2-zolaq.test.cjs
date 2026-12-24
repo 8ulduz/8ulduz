@@ -12,14 +12,14 @@ test("Bitişik sətirlər bir lövhədir, uzaqdakılar ayrı qalır",()=>{
   assert.deepEqual(Z.birlesdir([[.1,.86,.6,.05],[.1,.92,.5,.05],[0,.02,.4,.05]]).map(yuvarla),[[.1,.86,.6,.11],[0,.02,.4,.05]]);
 });
 
-test("Kənardakı enli lövhə kəsilir, 9:16 və kadr içindəki lövhə yerində örtülür",()=>{
+test("Kənardakı enli lövhə kəsilir, kadr içindəki lövhə yerində silinir",()=>{
   const alt=[0,.86,1,.14];
   const r=Z.qur([alt],{width:1080,height:1200});
   assert.ok(r.ic.zolaq && r.ic.y===0 && r.ic.h<=1200*.86 && r.ic.h>1200*.83 && r.ic.h%2===0);
   assert.deepEqual(r.silinen,[]);
   const ust=Z.qur([[0,0,1,.12]],{width:1280,height:720});
   assert.ok(ust.ic.y>=.12*720 && ust.ic.y+ust.ic.h===720);
-  for (const [b,w,h] of [[[0,.66,1,.17],1080,1920],[[0,.86,1,.14],1080,1920],[[.1,.4,.8,.15],1080,1200]]) {
+  for (const [b,w,h] of [[[0,.4,1,.17],1080,1920],[[.1,.4,.8,.15],1080,1200]]) {
     const o=Z.qur([b],{width:w,height:h});
     assert.equal(o.ic,null);
     assert.equal(o.silinen.length,1);
@@ -29,6 +29,25 @@ test("Kənardakı enli lövhə kəsilir, 9:16 və kadr içindəki lövhə yerind
   const d=Z.qur([[0,.8,1,.1]],{width:1080,height:1200,danisiq:[[.1,.92,.8,.05]]});
   assert.equal(d.ic,null);
   assert.equal(d.silinen.length,1);
+});
+
+// Sahib, 2026-12-24: şaquli videoda mənbənin böyük zolağı kəsilir.
+test("9:16 çəkilişdə bütün eni tutan böyük zolaq kəsilir, kiçik və ensiz yazı yerində silinir",()=>{
+  const o={width:1080,height:1920};
+  const alt=Z.qur([[0,.78,1,.22]],o), ust=Z.qur([[0,0,1,.18]],o);
+  assert.ok(alt.ic.zolaq && alt.ic.y===0 && alt.ic.h<=.78*1920 && alt.ic.h>.75*1920);
+  assert.ok(ust.ic.y>=.18*1920 && ust.ic.y+ust.ic.h===1920);
+  assert.deepEqual([alt.silinen,ust.silinen],[[],[]]);
+  // tg-demokrataz: zolaq kənardan yuxarıdadır, altındakı hissə də gedir.
+  const orta=Z.qur([[.02,.66,.95,.165]],o);
+  assert.ok(orta.ic.y===0 && orta.ic.h<=.65*1920 && orta.ic.h>.62*1920);
+  assert.deepEqual(orta.silinen,[]);
+  for (const b of [[0,.94,1,.04],[.1,.8,.7,.2],[0,.4,1,.6],[0,.52,1,.2]]) {
+    const r=Z.qur([b],o);
+    assert.deepEqual([r.ic,r.silinen.length],[null,1]);
+  }
+  // Danışıq altyazısı kəsimlə itmir.
+  assert.equal(Z.qur([[0,.78,1,.22]],{...o,danisiq:[[.1,.9,.8,.05]]}).ic,null);
 });
 
 test("Şablondan ayrılmış çəkilişin içində kəsim mənbənin ölçüsünə qaytarılır",()=>{
@@ -69,7 +88,7 @@ test("Son kadrda qalan mənbə başlığı mənbəyə qaytarılıb növbəti mon
 const cvVar=spawnSync("python3",["-c","import cv2, numpy"]).status===0;
 const ffmpegVar=spawnSync("ffmpeg",["-version"]).status===0;
 // Sahibin göndərdiyi nümunə: mavi lövhə 0,3-cü saniyədən aşağıdan açılır, ağ yazı.
-for (const [ad,w,h,ust,alt,nov] of [["kənar lövhə",540,600,.855,1,"kesildi"],["telefon kadrı",540,960,.64,.79,"silindi"],
+for (const [ad,w,h,ust,alt,nov] of [["kənar lövhə",540,600,.855,1,"kesildi"],["telefon kadrı",540,960,.64,.79,"kesildi"],["telefon kadrının ortası",540,960,.40,.52,"silindi"],
   ["kadrın ortası",540,600,.40,.52,"silindi"]])
   test("FFmpeg montajında mənbə başlığından iz qalmır: "+ad,{skip:!ffmpegVar || !cvVar},t=>{
     const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-zolaq-"));
