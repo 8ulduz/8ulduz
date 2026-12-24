@@ -1,10 +1,3 @@
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
@@ -35,21 +28,28 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2136062699922477184 102dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136067250977427489 — təhlükəsizlik rəddi yapışıqdır (qan: Çayın məcrasından çıxması nəticəsində şaxtanı su basıb.)
-v2 skip: tg-demokrataz/22534 — mövzu seçimi bağlıdır
-v2 skip: tg-qaynarinfo/20158 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22533 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
+v2 az: 2 namizəd (başqa 2): 2136087827188531458 4dəq xarici mənbədən Azərbaycan və ya rəhbərlik | 2136062699922477184 102dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 102dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2136062699922477184 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bakutvxeber/138694 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanın şimal-qərbində cənazə namazı zamanı terror aktı törədilib.)
+v2 skip: 2136061828073721918 — mövzu seçimi bağlıdır
 v2 skip: 2136060570696659334 — mövzu seçimi bağlıdır
 v2 skip: 2136058961740939363 — mövzu seçimi bağlıdır
 v2 skip: 2136056353773007344 — mövzu seçimi bağlıdır
 v2 skip: 2136055032571146371 — mövzu seçimi bağlıdır
 v2 skip: 2136054781517136144 — mövzu seçimi bağlıdır
 v2 skip: 2136054297322570060 — mövzu seçimi bağlıdır
+v2 skip: 2136054294709522529 — mövzu seçimi bağlıdır
 v2 skip: 2136054285448405387 — mövzu seçimi bağlıdır
 v2 skip: 2136046730835853554 — mövzu seçimi bağlıdır
+v2 skip: 2136045720499376524 — mövzu seçimi bağlıdır
 v2 skip: 2136044127670444366 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 2 namizəd (başqa 2): 2136087827188531458 4dəq xarici mənbədən Azərbaycan və ya rəhbərlik | 2136062699922477184 102dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 4dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 103dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 926 ms — gələn 117, blok 25, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 5dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 16, emalda 0, son saatda 2
