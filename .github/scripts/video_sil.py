@@ -340,6 +340,26 @@ class Strokes:
         self.looks.append(gray)
         self.count+=1
 
+    def plate(self,box):
+        """Whether the place really has a background of its own. The scene is
+        seen moving through lettering without one, and painting its whole
+        place anew would only leave a patch there."""
+        plan=self.plan
+        if self.count<8:
+            return True
+        size=min(plan.lw,plan.lh)
+        l,t,r,b=plan.rect(box)
+        g=max(4,round(.05*size))
+        L,T,R,B=max(0,l-g),max(0,t-g),min(plan.lw,r+g),min(plan.lh,b+g)
+        part=np.s_[T:B,L:R]
+        change=np.sqrt(np.maximum(0,self.square[part]/self.count-(self.gray[part]/self.count)**2))
+        inside=np.zeros(change.shape,bool)
+        inside[t-T:b-T,l-L:r-L]=True
+        around=~inside
+        if not inside.any() or around.sum()<40 or np.median(change[around])<9:
+            return True
+        return float(np.median(change[inside]))<.6*float(np.median(change[around]))
+
     def steady(self,mask):
         """Whether these strokes are there all the time. The average of many
         texts shown in turn looks like strokes too, but no frame has them."""
@@ -585,11 +605,9 @@ def search(file,plan,config,models,panels,frames=None):
     """Fill the plan. Panels are strips with their own background: they are
     taken away whole. Everything else is looked for as lettering."""
     force=int(config.get('guc') or 0)
-    for box in panels:
-        # One row left of the strip and the painter would draw it anew.
-        plan.put(plan.always,plan.rect(box,8+4*force))
     marks=config.get('ortuk') or []
-    texts=[plan.zone(box) for box in config.get('zolaqlar') or []]
+    places=[*(config.get('zolaqlar') or []),*panels]
+    texts=[plan.zone(box) for box in places]
     names=[plan.zone(box) for box in marks]
     seen=[[] for _ in texts]
     beside=[[] for _ in names]
@@ -634,7 +652,11 @@ def search(file,plan,config,models,panels,frames=None):
                 layers.append(layer)
         else:
             plan.strokes|=known[-1]
-    for box,lines in zip(config.get('zolaqlar') or [],seen):
+    for i,(box,lines) in enumerate(zip(places,seen)):
+        if i>=len(places)-len(panels) and drawn.plate(box):
+            # One row left of the strip and the painter would draw it anew.
+            plan.put(plan.always,plan.rect(box,8+4*force))
+            continue
         layer=plan.text(lines) if lines else None
         if layer is None or (force and small(box)):
             # No letters: an emoji or a drawing. The measured place itself.
