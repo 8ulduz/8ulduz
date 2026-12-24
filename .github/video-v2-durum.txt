@@ -1,4 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 30 xəbər açıq gün AZ 9 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
@@ -53,3 +52,4 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-xqazeti/43294 — 🇦🇿 XİN-də ilin yekunlarına dair mətbuat konfransı başladı — facebook, instagram
 v2 merhele: tg-xqazeti/43294 — aşkar 19 s (ilk oxunuş 18 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 27 s, yükləmə 84 s, cəmi 148 s
 v2 gecikme: tg-xqazeti/43294 — 🇦🇿 XİN-də ilin yekunlarına dair mətbuat konfransı başladı — aşkar 19 s (ilk oxunuş 18 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 27 s, yükləmə 84 s, cəmi 148 s, təzə facebook=https://www.facebook.com/reel/1186133031059167 instagram=https://www.instagram.com/reel/DhVDZ-tRFBL/
+v2 sec: demon başladı
