@@ -1,45 +1,40 @@
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:57:05 gün AZ 9 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 3 namizəd (eyni 1, başqa 2): tg-xeberleroxu/181988 2dəq eyni hadisə 1 dəq əvvəl | tg-idmanbiz/67809 2dəq mövzu seçimi bağlıdır | 2136062699922477184 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:57:05 gün AZ 9 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 3 namizəd (eyni 1, başqa 2): tg-xeberleroxu/181988 2dəq eyni hadisə 1 dəq əvvəl | tg-idmanbiz/67809 2dəq mövzu seçimi bağlıdır | 2136062699922477184 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:57:05 gün AZ 9 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 3 namizəd (eyni 1, başqa 2): tg-xeberleroxu/181988 2dəq eyni hadisə 1 dəq əvvəl | tg-idmanbiz/67809 3dəq mövzu seçimi bağlıdır | 2136062699922477184 69dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 merhele: instagram hazırlıq 46 s, növbə 0 s, qalıb 90 s
-v2 post: instagram — son 24 saatda API ilə 56/100
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:57:05 gün AZ 9 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 3 namizəd (eyni 1, başqa 2): tg-xeberleroxu/181988 3dəq eyni hadisə 1 dəq əvvəl | tg-idmanbiz/67809 3dəq mövzu seçimi bağlıdır | 2136062699922477184 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 3 namizəd (eyni 1, başqa 2): tg-xeberleroxu/181988 3dəq eyni hadisə 1 dəq əvvəl | tg-idmanbiz/67809 3dəq mövzu seçimi bağlıdır | 2136062699922477184 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — https://www.instagram.com/reel/DhVOlqWKuoz/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-oxuaze/204377 — Ağstafada sürücünün əl əyləcini çəkmədiyi avtomobil öz-özünə hərəkətə başlayaraq darvazadan çıxıb və qonşunun həyətinə girib. — facebook, instagram
-v2 merhele: tg-oxuaze/204377 — aşkar 69 s (ilk oxunuş 68 s, növbə 1 s), endirmə 1 s, tərcümə 15 s, montaj 13 s, yükləmə 60 s, cəmi 163 s
-v2 gecikme: tg-oxuaze/204377 — Ağstafada sürücünün əl əyləcini çəkmədiyi avtomobil öz-özünə hərəkətə başlayaraq darvazadan çıxıb və qonşunun həyətinə girib. — aşkar 69 s (ilk oxunuş 68 s, növbə 1 s), endirmə 1 s, tərcümə 15 s, montaj 13 s, yükləmə 60 s, cəmi 163 s, təzə facebook=https://www.facebook.com/reel/1030887526207307 instagram=https://www.instagram.com/reel/DhVOlqWKuoz/
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (başqa 2): tg-idmanbiz/67809 3dəq mövzu seçimi bağlıdır | 2136062699922477184 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (başqa 2): tg-idmanbiz/67809 3dəq mövzu seçimi bağlıdır | 2136062699922477184 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (başqa 2): tg-idmanbiz/67809 3dəq mövzu seçimi bağlıdır | 2136062699922477184 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (başqa 2): tg-idmanbiz/67809 3dəq mövzu seçimi bağlıdır | 2136062699922477184 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-bakutvxeber/138694 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanın şimal-qərbində cənazə namazı zamanı terror aktı törədilib.)
-v2 skip: 2136061828073721918 — mövzu seçimi bağlıdır
-v2 skip: 2136060570696659334 — mövzu seçimi bağlıdır
-v2 skip: 2136058961740939363 — mövzu seçimi bağlıdır
-v2 skip: 2136056353773007344 — mövzu seçimi bağlıdır
-v2 skip: 2136055032571146371 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 72dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2136054781517136144 — mövzu seçimi bağlıdır
 v2 skip: 2136054294709522529 — mövzu seçimi bağlıdır
 v2 skip: 2136054285448405387 — mövzu seçimi bağlıdır
@@ -49,7 +44,12 @@ v2 skip: 2136039429835997373 — mövzu seçimi bağlıdır
 v2 skip: 2136039187094876320 — mövzu seçimi bağlıdır
 v2 skip: tg-apa_az/132707 — təhlükəsizlik rəddi yapışıqdır (qan: Şəhərdəki kommunal sistemlərin 50 dərəcə şaxta səbəbindən sıradan çıxması.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 29 xəbər növbə 16:57:30 gün AZ 13 digər 2 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 16:58:03 gün AZ 10 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 7 digər 1 təsdiq 1 şəxsi 0
-v2 az: 2 namizəd (başqa 2): tg-idmanbiz/67809 4dəq mövzu seçimi bağlıdır | 2136062699922477184 70dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2136062699922477184 73dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1859 ms — gələn 115, blok 23, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 1707 ms — gələn 113, blok 22, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: IG sıra kes/451/8/5/0,kes/61/8/5/0,kes/421/8/7/0,kes/541/8/2/2,kes/91/8/2/0,kes/391/8/4/4,kes/301/8/2/0,kes/721/8/6/3,kes/211/8/4/4,kes/751/8/4/4,kes/781/8/3/1,kes/241/8/6/6,kes/181/8/1/1,kes/271/8/3/3,ok/1/8/6/0,kes/631/8/8/7,kes/661/8/4/4,kes/361/8/8/8, sorğu 1, saat 100/100
+v2 fetch: TG axtarışı 30925 ms, cavab 72/72, müddət 10135 ms, yeni video yoxdur
+v2 fetch: sahib növbəsi 108
+v2 fetch: IG sıra ok/456/8/6/0,ok/66/8/7/0,ok/426/8/7/0,ok/546/8/4/2,ok/96/8/6/0,ok/396/8/5/4,ok/306/8/2/0,ok/726/8/7/3,ok/216/8/5/4,ok/756/8/5/4,ok/786/8/4/1,ok/246/8/6/6,ok/186/8/1/1,ok/276/8/3/3,ok/6/8/6/0,ok/636/8/8/7,ok/666/8/4/4,ok/366/8/8/8 X sıra 200/2,500/0,200/3,500/0,200/3,200/1,200/5,200/1,200/1,200/0,200/5,200/1,200/11,500/2,500/4
