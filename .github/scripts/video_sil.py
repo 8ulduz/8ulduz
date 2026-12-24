@@ -511,6 +511,44 @@ def whole(plan,box,layer,still):
     return [x/plan.lw,y/plan.lh,w/plan.lw,h/plan.lh]
 
 
+def panel(image,box):
+    """The even plate a line is written on, or the line itself. Letters taken
+    off a yellow plate would leave the empty plate in the picture."""
+    H,W=image.shape[:2]
+    l,t,r,b=[int(round(v)) for v in box]
+    l,t,r,b=max(1,l),max(1,t),min(W-1,r),min(H-1,b)
+    tall=b-t
+    if tall<6 or r-l<6:
+        return box
+    L,T,R,B=max(0,int(l-1.2*tall)),max(0,int(t-.9*tall)),min(W,int(r+1.2*tall)),min(H,int(b+.9*tall))
+    part=image[T:B,L:R].astype(np.int16)
+    ring=np.zeros(part.shape[:2],bool)
+    ring[t-T:b-T,l-L:r-L]=True
+    ring[t-T+2:b-T-2,l-L+2:r-L-2]=False
+    near=np.abs(part-np.median(part[ring],axis=0)).max(axis=2)<=16
+    if near[ring].mean()<.8:
+        return box
+    near[t-T:b-T,l-L:r-L]=True
+    stat=cv.connectedComponentsWithStats(near.astype(np.uint8),connectivity=4)
+    x,y,w,h,size=stat[2][stat[1][(t+b)//2-T,(l+r)//2-L]]
+    # An even wall or the sky goes on, a plate ends on every side.
+    if (x==0 and L>0) or (y==0 and T>0) or (x+w==R-L and R<W) or (y+h==B-T and B<H) or size<.88*w*h:
+        return box
+    return max(0,L+x-3),max(0,T+y-3),min(W,L+x+w+3),min(H,T+y+h+3)
+
+
+def changing(rows):
+    """Whether the lines seen in one place are different texts in turn. The
+    average of such lettering is not a drawing which could be taken away."""
+    shown=[row for row in rows if row]
+    if len(shown)<8 or len(shown)<.2*len(rows):
+        return False
+    ends=np.array([(min(q[0] for q in row),max(q[2] for q in row)) for row in shown])
+    size=max(1.,float(np.median(ends[:,1]-ends[:,0])))
+    usual=np.median(ends,axis=0)
+    return float((np.abs(ends-usual).max(axis=1)>.12*size).mean())>.35
+
+
 def search(file,plan,config,models,panels,frames=None):
     """Fill the plan. Panels are strips with their own background: they are
     taken away whole. Everything else is looked for as lettering."""
@@ -533,7 +571,7 @@ def search(file,plan,config,models,panels,frames=None):
                 for zone,out in zip(zones,rows):
                     T,B=zone[4:]
                     found=[(l,t+T,r,b+T) for l,t,r,b in models.lines(image[T:B])] if B-T>=8 else []
-                    out.append(plan.pick(found,zone,force))
+                    out.append([panel(image,q) for q in plan.pick(found,zone,force)])
     count=max([len(s) for s in seen+beside] or [0])
     layers=[]
 
@@ -542,10 +580,18 @@ def search(file,plan,config,models,panels,frames=None):
         l,t,r,b=zone[:4]
         return plan.text([[q for q in row if min(q[2],r)-max(q[0],l)>.2*(q[2]-q[0]) and min(q[3],b)-max(q[1],t)>.4*(q[3]-q[1])] for row in lines]) if lines else None
 
-    # After a failed try the whole place is taken away.
-    names=[name(zone,lines) for zone,lines in zip(names,beside)]
+    # After a failed try the whole place is taken away, if it is a small one:
+    # a third of the picture cannot be painted anew.
+    small=lambda box:box[2]*box[3]<=.05
+    # Speech captions measured as a mark are looked for line by line.
+    turns=[bool(lines) and changing(lines) for lines in beside]
+    names=[plan.text(lines) if turn else name(zone,lines) for zone,lines,turn in zip(names,beside,turns)]
     known=[]
-    for box,layer in zip(marks,names):
+    for box,layer,turn in zip(marks,names,turns):
+        if turn and layer and not (force and small(box)):
+            known.append(None)
+            layers.append(layer)
+            continue
         known.append(None if force or config.get('ortukSon') else drawn.find(whole(plan,box,layer,still)))
         if known[-1] is None:
             plan.put(plan.always,plan.rect(box,4+3*force))
@@ -555,7 +601,7 @@ def search(file,plan,config,models,panels,frames=None):
             plan.strokes|=known[-1]
     for box,lines in zip(config.get('zolaqlar') or [],seen):
         layer=plan.text(lines) if lines else None
-        if layer is None or force:
+        if layer is None or (force and small(box)):
             # No letters: an emoji or a drawing. The measured place itself.
             plan.put(plan.always,plan.rect(box,3))
         if layer:
