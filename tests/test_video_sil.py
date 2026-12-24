@@ -189,6 +189,15 @@ class Berpa(unittest.TestCase):
         self.assertTrue(plan.strokes.any())
         self.assertLess(float(np.abs(cixis[37][265:335, 60:320].astype(int) - temiz[37][265:335, 60:320]).mean()), 2)
 
+    def test_hamar_yerden_kecen_nazik_xett_qalir(self):
+        kalem = self.m.Pen.__new__(self.m.Pen)
+        kalem.crumb = 7
+        divar = np.full((94, 260, 3), 150, np.uint8)
+        cv.line(divar, (0, 60), (260, 40), (110, 112, 108), 3, cv.LINE_AA)
+        herf = np.zeros((94, 260), np.uint8)
+        herf[35:60, 60:90] = herf[35:60, 120:150] = 1
+        self.assertLess(int(np.abs(kalem.even(divar, herf).astype(int) - divar).max()), 8)
+
     def test_vaxt_catmayanda_aradaki_kadrlar_da_temizdir(self):
         temiz = [self.yer[0][20 + 2 * i:20 + 2 * i + H, 50:50 + W].copy() for i in range(75)]
         with mock.patch.object(self.m.Pen, "AREA", 9000), mock.patch.object(self.m.time, "monotonic", side_effect=iter(range(10 ** 6))):

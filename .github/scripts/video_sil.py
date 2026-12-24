@@ -148,6 +148,7 @@ class Plan:
         self.masks=[]
         self.until=None
         # Marks known stroke by stroke: the scene between the strokes stays.
+        self.scale=self.lw/w
         self.strokes=np.zeros((self.lh,self.lw),np.uint8)
 
     def rect(self,box,pad=0):
@@ -377,9 +378,11 @@ class Strokes:
         found&=inside|(change<.7*still)
         label=cv.connectedComponents(found.astype(np.uint8))[1]
         found&=np.isin(label,np.unique(label[inside&found]))
-        mask=cv.dilate(found.astype(np.uint8),np.ones((3,3),np.uint8))
+        # The colour of a letter runs about two pixels of the clip over its edge.
+        n=2*max(1,round(1.6*plan.scale))+1
+        mask=cv.dilate(found.astype(np.uint8),np.ones((n,n),np.uint8))
         # A solid badge has nothing between its strokes.
-        if not .02<mask[inside].mean()<.7:
+        if not .02<mask[inside].mean()<.8:
             return None
         out=np.zeros((plan.lh,plan.lw),np.uint8)
         out[part]=mask*255
@@ -850,7 +853,8 @@ class Pen:
         size=(4*g+1,4*g+1)
         seen=1-cv.dilate(hole,np.ones((3,3),np.uint8))
         rough=most(cv.absdiff(flat,cv.blur(flat,(9,9)))).astype(np.float32)*seen
-        rough=cv.blur(rough,size)/np.maximum(cv.blur(seen.astype(np.float32),size),.02)
+        # Squared: one thin line across the place is a real thing as well.
+        rough=np.sqrt(cv.blur(rough*rough,size)/np.maximum(cv.blur(seen.astype(np.float32),size),.02))
         # Crumbs are lighter and darker in turn, a real thing is not.
         apart=most(cv.absdiff(cv.blur(part,(9,9)),cv.blur(flat,(9,9)))).astype(np.float32)
         share=np.exp(-(rough/3)**2-(cv.blur(apart,(9,9))/8)**2)*cv.blur(hole.astype(np.float32),(3,3))
