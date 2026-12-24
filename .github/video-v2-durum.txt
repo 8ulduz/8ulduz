@@ -1,4 +1,3 @@
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 24dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 123dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18, emalda 0, son saatda 5
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 6 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 10 digər 2 təsdiq 6 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
@@ -53,3 +52,4 @@ v2 skip: 2136054294709522529 — mövzu seçimi bağlıdır
 v2 skip: 2136054285448405387 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 13 digər 2 təsdiq 6 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 10 digər 2 təsdiq 6 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
 v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): tg-baku_es/77398 193dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136087827188531458 25dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 124dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
