@@ -1,36 +1,43 @@
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 3/6 digər 1/4
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 3/6 digər 1/4
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 19, emalda 1, son saatda 2
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 2 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: facebook — https://www.facebook.com/reel/1003198512569095
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 2 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 2 digər 1 təsdiq 1 şəxsi 0
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 19, emalda 0, son saatda 2
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 merhele: instagram hazırlıq 59 s, növbə 0 s, qalıb 91 s
-v2 post: instagram — son 24 saatda API ilə 69/100
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (eyni 1): ig-18115546763531437 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (eyni 1): ig-18115546763531437 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3768dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3768dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3768dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3768dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, eyni 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil | ig-18115546763531437 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135960288092373326 — mövzu seçimi bağlıdır
+v2 skip: 2135948585850351793 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54694 — mövzu seçimi bağlıdır
 v2 skip: 2135946291762938197 — mövzu seçimi bağlıdır
 v2 skip: 2135945732557296013 — mövzu seçimi bağlıdır
@@ -44,12 +51,5 @@ v2 skip: 2135933576734761192 — mövzu seçimi bağlıdır
 v2 skip: 2135933520379892192 — mövzu seçimi bağlıdır
 v2 skip: 2135933487584592117 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135931281850441891 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:01:31 gün AZ 2 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
-v2 az: 1 namizəd (eyni 1): ig-18115546763531437 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 349 ms — gələn 72, blok 19, köhnə 1, təkrar 33, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 4dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhUfElGguj1/
-v2 fetch: TG axtarışı 29999 ms, cavab 72/72, müddət 10014 ms, yeni video yoxdur
-v2 post: ig-18115546763531437 — Prezident İlham Əliyev Vətən müharibəsi günlərində yaşadığı hisslərdən danışıb — facebook, instagram
-v2 merhele: ig-18115546763531437 — aşkar 32 s, endirmə 1 s, tərcümə 16 s, montaj 37 s, yükləmə 72 s, cəmi 161 s
-v2 gecikme: ig-18115546763531437 — Prezident İlham Əliyev Vətən müharibəsi günlərində yaşadığı hisslərdən danışıb — aşkar 32 s, endirmə 1 s, tərcümə 16 s, montaj 37 s, yükləmə 72 s, cəmi 161 s, təzə deyil facebook=https://www.facebook.com/reel/1003198512569095 instagram=https://www.instagram.com/reel/DhUfElGguj1/
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 10:02:00 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 10:02:41 gün AZ 3 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): ig-18183330082450471 3769dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
