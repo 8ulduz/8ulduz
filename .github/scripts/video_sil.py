@@ -218,9 +218,17 @@ class Plan:
             for j in range(i+1,min(len(lines),i+gap+1)):
                 after|=one[j]
             m|=before&after
-            if same>=.6 and m.any():
-                m[core]=255
             out.append(m)
+        if same>=.6:
+            # The same text in the same place was there all the time. A white
+            # name over a bright scene is not found in every look, and a look
+            # taken for an empty one would carry the letters on as background.
+            place=np.nonzero(shown)[0]
+            near=max(1,round(self.rate))
+            first=0 if place[0]<=near else place[0]
+            last=len(lines)-1 if place[-1]>=len(lines)-1-near else place[-1]
+            for i in range(first,last+1):
+                out[i][core]=255
         return out
 
     def at(self,seconds):

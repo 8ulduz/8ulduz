@@ -114,6 +114,20 @@ class Berpa(unittest.TestCase):
         _, _, _, evez = self.isle(temiz, [True] * 125)
         self.assertLessEqual(evez.say, 3)
 
+    def test_bezen_gorunmeyen_loqo_fona_cevrilmir(self):
+        temiz = [self.yer[0][20 + 3 * i:20 + 3 * i + H, 50:50 + W].copy() for i in range(120)]
+        # Tapıcı işıqlı səhnədə ağ loqonu iki saniyə görmür.
+        esl, kor = Evez.lines, {"say": 0}
+
+        def lines(evez, im):
+            kor["say"] += 1
+            return [] if 9 <= kor["say"] <= 20 else esl(evez, im)
+        with mock.patch.object(Evez, "lines", lines):
+            _, cixis, *_ = self.isle(temiz, [True] * 120)
+        for c in cixis:
+            b, g, r = [c[:, :, k].astype(int) for k in range(3)]
+            self.assertEqual(int(((r > 205) & (b > 205) & (g < 90)).sum()), 0)
+
     def test_qorunan_yer_deyismir(self):
         temiz = [self.yer[0][:H, :W].copy() for _ in range(20)]
         giris, cixis, *_ = self.isle(temiz, [True] * 20, yazilar=[[.1, .3, .4, .3]])
