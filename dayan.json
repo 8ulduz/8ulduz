@@ -1,55 +1,23 @@
 {
  "v": 1,
- "yenilendi": 1798039576,
+ "yenilendi": 1798133930,
  "qv": 2,
  "bloklar": [
   {
-   "acar": "iz:facebook:1114314118328656:1663388331500206",
-   "tip": "iz",
-   "bitir": 1798094867,
-   "iz": {
-    "ad": [
-     "bünya",
-     "ziya",
-     "nərim"
-    ],
-    "b": [
-     "bünya"
-    ],
-    "z": [
-     [
-      "ziya",
-      "bünya"
-     ],
-     [
-      "ziya",
-      "bünya"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 66 dəqiqə arayla (ortaq adlar: bünya); yeni inkişaf («söndürüldü») var, amma 3 saat keçməyib",
-   "postlar": [
-    "https://www.facebook.com/reel/1114314118328656/",
-    "https://www.facebook.com/reel/1663388331500206/"
-   ],
-   "t": 1798008643
-  },
-  {
-   "acar": "turkiye:facebook:2026-12-23",
+   "acar": "turkiye:facebook:2026-12-24",
    "tip": "turkiye",
-   "gun": "2026-12-23",
-   "bitir": 1798056000,
-   "sebeb": "facebook: 2026-12-23 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-23 Bakı günündə 3 Türkiyə videosu (hədd 2); youtube: 2026-12-23 Bakı günündə 3 Türkiyə videosu (hədd 2)",
+   "gun": "2026-12-24",
+   "bitir": 1798142400,
+   "sebeb": "facebook: 2026-12-24 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-24 Bakı günündə 3 Türkiyə videosu (hədd 2)",
    "postlar": [
-    "https://www.facebook.com/reel/1113070048423638/",
-    "https://www.facebook.com/reel/1685252063098216/",
-    "https://www.facebook.com/reel/2236248103908640/"
+    "https://www.facebook.com/reel/2958463027850363/",
+    "https://www.facebook.com/reel/2178234076154748/",
+    "https://www.facebook.com/reel/1187737870377397/"
    ],
-   "t": 1798033020
+   "t": 1798133930
   }
  ],
  "gorulen": {
-  "video:instagram:17921217957506522:18119482277171641": 1797836280,
   "iz:instagram:18082357922448924:18182822530454513": 1797913365,
   "iz:facebook:1291993506570530:1163187206607100": 1797913365,
   "iz:youtube:BrxTsg7uHiQ:vdm_w4biuOU": 1797913365,
@@ -59,6 +27,8 @@
   "iz:facebook:1114314118328656:1663388331500206": 1798008643,
   "turkiye:facebook:2026-12-23": 1798033020,
   "turkiye:instagram:2026-12-23": 1798033020,
-  "turkiye:youtube:2026-12-23": 1798039576
+  "turkiye:youtube:2026-12-23": 1798039576,
+  "turkiye:facebook:2026-12-24": 1798133930,
+  "turkiye:instagram:2026-12-24": 1798133930
  }
 }
