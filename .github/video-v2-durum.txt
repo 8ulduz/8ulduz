@@ -1,12 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 17, emalda 1, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 31 xəbər açıq gün AZ 13 digər 2 təsdiq 3 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 3 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 2 şəxsi 0
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 113dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 3 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 3 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 2 şəxsi 0
-v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 114dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 2
 v2 post: instagram — son 24 saatda API ilə 58/100
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 3 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 3 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 2 şəxsi 0
 v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 114dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -35,7 +26,13 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 4 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 3 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 3 şəxsi 0
 v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-demokrataz/22534 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 4 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 3 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 3 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 4 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 3 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 3 şəxsi 0
+v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis ffmpeg yazi cəhd 2
 v2 skip: tg-qaynarinfo/20158 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22533 — mövzu seçimi bağlıdır
 v2 skip: 2136062699922477184 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -53,3 +50,6 @@ v2 skip: 2136046730835853554 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 32 xəbər açıq gün AZ 13 digər 2 təsdiq 4 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 10 digər 2 təsdiq 3 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 3 şəxsi 0
 v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 16dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 115dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 906 ms — gələn 113, blok 23, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 5dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 1
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, saatın son yeri sahib üçündür
