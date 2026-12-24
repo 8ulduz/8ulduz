@@ -28,8 +28,8 @@ test("montajı götürən hər sparse-checkout bərpa skriptinin hər iki hissə
     for (const [,blok] of oxu(ad).matchAll(/sparse-checkout: \|\n([\s\S]*?)\n\s*sparse-checkout-cone-mode/g)) {
       const yollar = new Set(blok.split("\n").map(x=>x.trim()));
       if (!yollar.has(".github/scripts/video-xeber.cjs")) continue;
-      for (const son of ["cjs","py"])
-        assert.ok(yollar.has(".github/scripts/video-berpa."+son), ad+" "+son);
+      for (const son of ["video-berpa.cjs","video-berpa.py","video_sil.py"])
+        assert.ok(yollar.has(".github/scripts/"+son), ad+" "+son);
       gorulen.add(ad);
     }
   }

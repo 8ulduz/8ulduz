@@ -144,6 +144,7 @@ jobs:
             .github/scripts/video-telefon.cjs
             .github/scripts/video-berpa.cjs
             .github/scripts/video-berpa.py
+            .github/scripts/video_sil.py
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
@@ -253,6 +254,7 @@ jobs:
             .github/scripts/video-telefon.cjs
             .github/scripts/video-berpa.cjs
             .github/scripts/video-berpa.py
+            .github/scripts/video_sil.py
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json
@@ -478,6 +480,7 @@ jobs:
             .github/scripts/video-telefon.cjs
             .github/scripts/video-berpa.cjs
             .github/scripts/video-berpa.py
+            .github/scripts/video_sil.py
             .github/scripts/video-yazi.cjs
             .github/scripts/video-menbe.cjs
             .github/video-silinib.json

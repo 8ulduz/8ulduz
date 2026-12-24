@@ -46,6 +46,7 @@ function xetaKodu(s = "") {
   if (/^Kadr rəddi/.test(s)) return "redd";
   if (/^Kadr cavabı natamam/.test(s)) return "natamam";
   if (/^Kadr emalı/.test(s)) return "emal";
+  if (/təmiz silinmir$/.test(s)) return "yazi";
   if (/yarımçıq|timeout|ETIMEDOUT/i.test(s)) return "vaxt";
   if (/limit|429/.test(s)) return "limit";
   if (/cavab vermədi|yoxlanmadı/.test(s)) return "xidmet";
@@ -245,7 +246,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       // Qorunan altyazını kəsmə. Təkrar ölçü də yararsızdırsa, başqa
       // redaksiyanın fərqli orijinalı bütün yoxlamalardan yenidən keçir.
       const saheYox = iz.addim==="yoxlama" && ["sahe_kesisme","sahe_menbe","sahe_yazi","sahe_say","sahe_olcu"].includes(iz.xeta);
-      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
+      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || iz.xeta === "yazi" || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati || say === (job.msg.link ? 1 : 3))) {
