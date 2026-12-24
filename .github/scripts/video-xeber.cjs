@@ -731,8 +731,11 @@ const TERCUME_ALT = SABIT.logoY - 44;
 const TERCUME_UST = TERCUME_ALT - TERCUME.lines * 64 - 24;
 // Əvvəl iki sətirə yerləşdir. Uzun başlığın xəbəri və istinadı çox vaxt
 // son sözlərdədir. Qalan mətni atmaq əvəzinə eyni blokda sətirləri artır.
+// Başlığın şriftində emoji yoxdur. 24 dekabrda mənbənin 🇦🇿 bayrağı canlı
+// videoda iki boş qutu kimi çıxdı. ©, ® və ™ şriftdə var, onlar qalır.
+const EMOJI = /\s*(?:(?![©®™])[\p{Extended_Pictographic}\p{Emoji_Modifier}\u{1F1E6}-\u{1F1FF}\u{E0020}-\u{E007F}\u20E3\uFE0E\uFE0F\u200D]\s*)+([,.!?:;…]?)/gu;
 function sabitBasliq(title) {
-  const metn = clean(title);
+  const metn = clean(clean(title).replace(EMOJI,(_,isare)=>isare || " "));
   if (!metn) return null;
   const en = SABIT.right - SABIT.textX - 24;
   for (const size of [68,64,60,56,52,48,44,42,40,38,36,34,32,30,28,26]) {
