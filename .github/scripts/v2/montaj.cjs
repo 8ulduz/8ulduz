@@ -47,6 +47,7 @@ function xetaKodu(s = "") {
   if (/^Kadr cavabı natamam/.test(s)) return "natamam";
   if (/^Kadr emalı/.test(s)) return "emal";
   if (/təmiz silinmir$/.test(s)) return "yazi";
+  if (/^Bərpa və montaj vaxtı/.test(s)) return "berpa";
   if (/yarımçıq|timeout|ETIMEDOUT/i.test(s)) return "vaxt";
   if (/limit|429/.test(s)) return "limit";
   if (/cavab vermədi|yoxlanmadı/.test(s)) return "xidmet";

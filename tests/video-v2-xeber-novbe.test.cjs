@@ -65,6 +65,21 @@ test("naməlum xəbərin ilkin yoxlaması da ilk dərc vaxtına tabedir",t=>{
   assert.equal(M.xeberVaxti(x,()=>now+80000).bitdi(),false);
 });
 
+// 24 dekabr: vaxta sığmayan dünya videosu bütün gün təkrar hazırlanırdı,
+// hər cəhd bir neçə dəqiqə yer tuturdu.
+test("vaxta sığmayan dünya videosu bir dəfə təkrar yoxlanır, sonra bir gün gözləyir",t=>{
+  const {state,jobs,poll} = sinaq(t), adi = {id:"maraq",m:"maraqli"};
+  for (const [i,ara] of [300000,86400e3].entries()) {
+    const ms = i*400000;
+    poll([adi],ms);
+    assert.equal(jobs.length,i+1);
+    jobs[i].xeta("Bərpa və montaj vaxtı bitdi (timeout)");
+    assert.equal(poll([],ms),null);
+    assert.equal(state.montaj.baxis.xeta,"berpa");
+    assert.equal(state.baxildi[adi.id],now+ms+ara);
+  }
+});
+
 test("bir video yoxlanarkən yerli xəbər öz vaxtı ilə başlayır və hazır olanda dərhal çıxır",t=>{
   const {poll,jobs,M}=sinaq(t);
   poll([namelum]);
