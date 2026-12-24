@@ -1,9 +1,3 @@
-v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 16 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 gün AZ 9 digər 2 təsdiq 8 şəxsi 2
-v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 64dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 70dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 84dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 110dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 172dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 175dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 16 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 gün AZ 9 digər 2 təsdiq 8 şəxsi 2
 v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 64dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 70dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 84dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 110dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 172dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 175dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
@@ -34,6 +28,12 @@ v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 65dəq 5 d
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 montaj: baxis yoxlama redd cəhd 1
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 16 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 gün AZ 9 digər 2 təsdiq 8 şəxsi 2
+v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 65dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 71dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 111dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 173dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 176dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 montaj: baxis cəhd 1
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, TikTok pending_share fasiləsi
 v2 skip: 2136111473176760338 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136110903548322130 — mövzu seçimi bağlıdır
 v2 skip: 2136110901665153061 — mövzu seçimi bağlıdır
@@ -51,5 +51,5 @@ v2 skip: 2136097906738495926 — 5 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 16 digər 2 təsdiq 9 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 2/5 gün AZ 9 digər 2 təsdiq 8 şəxsi 2
 v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): 2136125815356362975 65dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 71dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 111dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136098506121035884 173dəq təhlükəsizlik rəddi yapışıqdır (usaq: Diyarbakırda özəl baxımevində uşağın saçından tutulub çəkilməsi təhlükəsizlik kamerasına düşüb. | 2136097906738495926 176dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 826 ms — gələn 131, blok 31, köhnə 3, təkrar 32, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 5dəq-az 0, kvota-az 0
+v2 secim: 994 ms — gələn 131, blok 31, köhnə 3, təkrar 32, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 5dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
