@@ -629,8 +629,9 @@ def main(file,out,config,montage=()):
     marks=[] if net or config.get('ortukSon') else config['ortuk']
     frames=samples(file,w,h,length) if added or marks else []
     erase=Erase(w,h,[] if net else added,frames,restore.protect,int(config.get('guc') or 0),config.get('setirler'))
-    paint=None
+    paint=border=None
     if net:
+        border=Sil.Border(w,h,frames)
         plan=Sil.Plan(w,h,length)
         strips=[erase.strip(box,frames) for box in added]
         Sil.search(file,plan,{**config,'zolaqlar':[b for b,s in zip(added,strips) if not s]},net,[s for s in strips if s])
@@ -658,12 +659,13 @@ def main(file,out,config,montage=()):
     future=deque()
     past=deque(maxlen=6*step)
     count=0
+    keep=[rect(b,w,h) for b in config.get('yazilar') or []]
     def source():
         while True:
             data=dec.stdout.read(w*h*3)
             if len(data)!=w*h*3:
                 return
-            yield np.frombuffer(data,np.uint8).reshape(h,w,3)
+            yield border.clear(np.frombuffer(data,np.uint8).reshape(h,w,3),keep)
     try:
         if paint:
             count=paint.run(source(),lambda image:enc.stdin.write(memoryview(np.ascontiguousarray(image))))
