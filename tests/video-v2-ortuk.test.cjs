@@ -183,6 +183,23 @@ test("sahibin videosunda silmənin vaxtı uzunluqla artır, xəbərin həddi də
   assert.ok(MD.sahibMs(undefined)>210000);
 });
 
+test("silmənin büdcəsi videonun uzunluğuna uyğundur, xəbərin 5 dəqiqəlik həddi qorunur",()=>{
+  const B=require("../.github/scripts/v2/boru.cjs").silVaxti;
+  assert.equal(B({teze:true,duration:25},280),20);
+  assert.equal(B({teze:true,duration:80},280),45);
+  assert.equal(B({teze:true,duration:25},130),10);
+  assert.equal(B({sahib:true,duration:25}),90);
+  assert.equal(B({sahib:true,duration:200}),90);
+  assert.equal(B({duration:25}),20);
+  assert.equal(B({duration:100}),30);
+});
+
+test("ləkəli silinmə qoruması heç bir video üçün söndürülmür",()=>{
+  const s=fs.readFileSync(path.join(__dirname,"../.github/scripts/video-berpa.py"),"utf8");
+  assert.match(s,/length\*fps,\s*Sil\.Paint\.LIMIT\)/);
+  assert.doesNotMatch(s,/None if config\.get\('sahib'\)/);
+});
+
 test("uzun şəxsi video üçün 25 kadr/s və sürətli kodlama, yarımçıq fayl üçün ayrıca vaxt xətası",t=>{
   const dir=qovluq(t),file=path.join(dir,"in.mp4"),out=path.join(dir,"out.mp4");
   fs.writeFileSync(file,"test");
