@@ -330,13 +330,45 @@ class Strokes:
         self.square=np.zeros((plan.lh,plan.lw),np.float32)
         self.gray=np.zeros((plan.lh,plan.lw),np.float32)
         self.count=0
+        self.looks=[]
 
     def look(self,image):
         cv.accumulate(image,self.sum)
         gray=cv.cvtColor(image,cv.COLOR_BGR2GRAY)
         cv.accumulate(gray,self.gray)
         cv.accumulateSquare(gray,self.square)
+        self.looks.append(gray)
         self.count+=1
+
+    def steady(self,mask):
+        """Whether these strokes are there all the time. The average of many
+        texts shown in turn looks like strokes too, but no frame has them."""
+        x,y,w,h=cv.boundingRect(mask)
+        if not w or not self.looks:
+            return False
+        g=round(.07*min(mask.shape))
+        part=np.s_[max(0,y-g):y+h+g,max(0,x-g):x+w+g]
+        on=mask[part]>0
+        near=(cv.dilate(on.astype(np.uint8),np.ones((5,5),np.uint8))>0)&~on
+        core=cv.erode(on.astype(np.uint8),np.ones((3,3),np.uint8))>0
+        core=core if core.sum()>=20 else on
+        n,label=cv.connectedComponents(on.astype(np.uint8))
+        usual=self.gray[part]/self.count
+        parts=[]
+        for i in range(1,n):
+            a=core&(label==i)
+            b=near&(cv.dilate((label==i).astype(np.uint8),np.ones((5,5),np.uint8))>0)
+            if a.sum()>=6 and b.sum()>=6:
+                parts.append((a,b,usual[a].mean()-usual[b].mean()))
+        if not parts:
+            return True
+        good=[]
+        for look in self.looks:
+            v=look[part].astype(np.float32)
+            size=[a.sum() for a,_,_ in parts]
+            hit=[(v[a].mean()-v[b].mean())*(1 if d>0 else -1)>.4*abs(d) for a,b,d in parts]
+            good.append(np.average(hit,weights=size))
+        return float(np.mean(np.array(good)>=.6))>=.7
 
     def find(self,box):
         """Mask of the strokes in this box, or None when they cannot be told
@@ -584,15 +616,18 @@ def search(file,plan,config,models,panels,frames=None):
     # a third of the picture cannot be painted anew.
     small=lambda box:box[2]*box[3]<=.05
     # Speech captions measured as a mark are looked for line by line.
-    turns=[bool(lines) and changing(lines) for lines in beside]
+    found=[None if force or config.get('ortukSon') else drawn.find(whole(plan,box,name(zone,lines),still))
+        for box,zone,lines in zip(marks,names,beside)]
+    turns=[sum(bool(row) for row in lines)>=max(3,.2*len(lines)) and
+        (changing(lines) or (mask is not None and not drawn.steady(mask))) for lines,mask in zip(beside,found)]
     names=[plan.text(lines) if turn else name(zone,lines) for zone,lines,turn in zip(names,beside,turns)]
     known=[]
-    for box,layer,turn in zip(marks,names,turns):
+    for box,layer,turn,mask in zip(marks,names,turns,found):
         if turn and layer and not (force and small(box)):
             known.append(None)
             layers.append(layer)
             continue
-        known.append(None if force or config.get('ortukSon') else drawn.find(whole(plan,box,layer,still)))
+        known.append(mask)
         if known[-1] is None:
             plan.put(plan.always,plan.rect(box,4+3*force))
             if layer:

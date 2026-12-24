@@ -700,9 +700,10 @@ def main(file,out,config,montage=()):
         print('OK',count,*(['ANLAR',*shown] if shown else []))
         if paint:
             print('boya',paint.painted,'davam',paint.carried,'plan',paint.shots,'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,'is',round(paint.work/max(6,count/fps),3),file=sys.stderr)
-    except Sil.Heavy:
+    except Sil.Heavy as e:
         # Not published: a spoiled picture is worse than no video.
         print('AGIR')
+        print('agir',e,'is',round(paint.work/max(6,length),3),'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,file=sys.stderr)
     finally:
         for proc in (dec,enc):
             if proc.poll() is None:
