@@ -116,6 +116,9 @@ jobs:
             assets/content-policy.js
             data/reels.json
             .github/scripts/video-eman.cjs
+            .github/scripts/dil-yoxla.cjs
+            .github/dil/az/
+            .github/ses-server/ses-lugat.json
           sparse-checkout-cone-mode: false
       - name: Token və paylaşılanlar (şifrəli)
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
