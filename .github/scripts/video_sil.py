@@ -516,7 +516,7 @@ class Heavy(ValueError):
 
 class Paint:
     # Painted share of the picture for every second of the clip. Measured on
-    # real news: clean clips stay below .15, spoiled ones are above .35.
+    # four real videos: the clean ones had .08 and .16, the spoiled .67 and 2.7.
     LIMIT=.25
     AHEAD=10
     BLEND=10
@@ -640,7 +640,7 @@ class Paint:
         # so much that the finer one would come too seldom.
         fine=self.pace(number)<1
         self.work+=float((mask>0).mean())
-        if self.most and self.work>self.most:
+        if self.most and (self.work>self.most or self.spent>2.5*self.budget):
             raise Heavy('too much to paint')
         out=image.copy()
         mask=mask.copy()
@@ -804,7 +804,7 @@ class Paint:
                         new=self.finish(*here)
                 else:
                     view=self.compare(key,shift,seen)
-                    late=min(3,max(1,.6*self.pace(item['number'])))
+                    late=min(6,max(1,.6*self.pace(item['number'])))
                     if view.level>2.5:
                         # Small errors of many moves add up: compare directly.
                         better=self.compare(key,self.direct(key,shift,seen),seen)
@@ -851,6 +851,9 @@ class Paint:
                 turn()
             short()
             send(0)
+            # Frames for which nothing fitted are seen as a smeared patch.
+            if self.most and self.poor>.1*max(1,self.shown):
+                raise Heavy('poor background')
         finally:
             crew.shutdown(wait=True,cancel_futures=True)
         return count
