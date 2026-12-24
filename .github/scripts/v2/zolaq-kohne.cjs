@@ -1,0 +1,106 @@
+"use strict";
+// Mənbənin sonradan vurduğu başlıq lövhəsi, xəbər zolağı və qaçan yazı. Sahibin
+// qaydası bütün videolara aiddir: bu yazı ya kəsilir, ya da görüntüdən silinir.
+// Sahələr [sol, üst, en, hündürlük] şəklində 0–1 aralığındadır.
+const W=1080, H=1920;
+const sahe=b=>b[2]*b[3];
+const ortaq=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*
+  Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+// b sahəsinin list ilə örtülən ən böyük payı.
+const ortulur=(b,list)=>Math.max(0,...list.map(a=>ortaq(a,b)/sahe(b)));
+// Lövhənin sətirləri və fonu ayrı-ayrı ölçülə bilər. Toxunan və ya aralarında
+// ən çoxu bir sətirarası boşluq olan hissələr bir lövhədir.
+function birlesdir(list,ara=.03) {
+  const out=[];
+  for (let b of list) {
+    for (let i=0;i<out.length;i++) {
+      const a=out[i];
+      if (Math.min(a[0]+a[2],b[0]+b[2])<=Math.max(a[0],b[0]) ||
+          Math.max(a[1],b[1])-Math.min(a[1]+a[3],b[1]+b[3])>ara) continue;
+      const l=Math.min(a[0],b[0]), t=Math.min(a[1],b[1]);
+      b=[l,t,Math.max(a[0]+a[2],b[0]+b[2])-l,Math.max(a[1]+a[3],b[1]+b[3])-t];
+      out.splice(i,1);i=-1;
+    }
+    out.push(b);
+  }
+  return out;
+}
+const PAY=.012, KENAR=.86, QALAN=.55;
+// Ehtiyat payı danışıq altyazısına girməsin.
+function genis(b,danisiq) {
+  const l=Math.max(0,b[0]-PAY), t=Math.max(0,b[1]-PAY);
+  const q=[l,t,Math.min(1,b[0]+b[2]+PAY)-l,Math.min(1,b[1]+b[3]+PAY)-t];
+  return danisiq.some(d=>ortaq(q,d)>ortaq(b,d)) ? b : q;
+}
+// Çəkilişin yuxarı və ya aşağı kənarındakı enli lövhə kəsilir. Kəsim 9:16
+// çəkilişə tətbiq olunmur: o, ekranı tam doldurur. Kəsim danışıq altyazısını
+// aparırsa və ya çəkilişin 45%-dən çoxunu götürürsə, yazı yerində silinir.
+function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
+  const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
+  const pencerede=list=>list.flatMap(([x,y,w,h])=>{
+    const l=Math.max(0,(x*width-c.x)/c.w), t=Math.max(0,(y*height-c.y)/c.h);
+    const r=Math.min(1,((x+w)*width-c.x)/c.w), b=Math.min(1,((y+h)*height-c.y)/c.h);
+    return r-l>.002 && b-t>.002 ? [[l,t,r-l,b-t]] : [];
+  });
+  const nitq=pencerede(danisiq), list=pencerede(zolaqlar).map(b=>genis(b,nitq));
+  if (!list.length) return {ic:ic || null,silinen:[]};
+  let ust=0, alt=1;
+  if (c.w/c.h>.6) for (const [,y,w,h] of list) {
+    if (w<.55) continue;
+    if (y+h>=KENAR && y>=.5) alt=Math.min(alt,y);
+    else if (y<=1-KENAR && y+h<=.4) ust=Math.max(ust,y+h);
+  }
+  const itir=(t,b)=>nitq.some(d=>ortaq([0,t,1,b-t],d)>0);
+  if (alt<1 && itir(alt,1)) alt=1;
+  if (ust>0 && itir(0,ust)) ust=0;
+  if (alt-ust<QALAN) { ust=0; alt=1; }
+  if (ust===0 && alt===1) return {ic:ic || null,silinen:list};
+  const y=c.y+2*Math.ceil(ust*c.h/2), son=c.y+2*Math.floor(alt*c.h/2);
+  const yeni={...c,y,h:son-y,W0:width,H0:height,pay:Math.round(100*(son-y)/height),zolaq:true};
+  // Kəsimdən sonra çəkilişdə qalan lövhələr yeni pəncərənin nisbəti ilə.
+  const qalan=list.flatMap(([x,t,w,h])=>{
+    const a=Math.max(0,(c.y+t*c.h-y)/yeni.h), b=Math.min(1,(c.y+(t+h)*c.h-y)/yeni.h);
+    return b-a>.004 ? [[x,a,w,b-a]] : [];
+  });
+  return {ic:yeni,silinen:qalan};
+}
+// Silinəcək sahələrin birlikdə çəkilişdə tutduğu pay. Bütöv qrafika
+// kartlarından ibarət videoda (tg-redaktoraaz/17819) yazını silmək kadrı
+// dağıdır, ona görə HEDD-dən çoxu silinməli olan video dərc edilmir.
+const HEDD=.3;
+function pay(list) {
+  let n=0;
+  for (let i=0;i<100;i++) for (let j=0;j<100;j++)
+    if (list.some(([x,y,w,h])=>(i+.5)/100>=x && (i+.5)/100<=x+w && (j+.5)/100>=y && (j+.5)/100<=y+h)) n++;
+  return n/1e4;
+}
+// Danışığın altyazısı ilk baxışda başlıq kimi ölçülə bilər. 2135737208216723460
+// videosunda türkcə tərcümə belə yarımçıq silinmişdi. Eyni yerdə bir-birini tez-tez
+// əvəz edən yazı altyazıdır və bütöv qalır. Səsdə nitq yoxdursa, o, müəllifin
+// şərhidir və bütöv silinir. nitq naməlumdursa (undefined), altyazı sayılır.
+function altyaziAyir(zolaqlar,olculer,danisiq=[],nitq) {
+  const qalan=[], saxlanan=[];
+  for (const [i,b] of zolaqlar.entries()) {
+    const q=olculer?.[i];
+    const altyazi=nitq!==false && q?.metn>=3 && q.san<=6 && !(q.pay>.5) && Array.isArray(q.qutu) && q.qutu.length===4 &&
+      q.qutu.every(v=>Number.isFinite(v) && v>=0) && q.qutu[0]<1 && q.qutu[1]<1 && q.qutu[2]>0 && q.qutu[3]>0;
+    if (altyazi) saxlanan.push([q.qutu[0],q.qutu[1],Math.min(q.qutu[2],1-q.qutu[0]),Math.min(q.qutu[3],1-q.qutu[1])]);
+    else qalan.push(b);
+  }
+  return {zolaqlar:qalan,danisiq:[...danisiq,...saxlanan],saxlanan};
+}
+// Pəncərədəki sahələri mənbənin tam kadrına qaytar.
+const menbede=(list,ic,width,height)=>ic ? list.map(([x,y,w,h])=>
+  [(ic.x+x*ic.w)/width,(ic.y+y*ic.h)/height,w*ic.w/width,h*ic.h/height]) : list;
+// Hazır 9:16 kadrda 8ulduz.az blokunun yeri. Son yoxlama bəzən bizim öz
+// loqomuzu və başlığımızı mənbə yazısı kimi göstərir.
+const OZ=[0,.705,.88,.16];
+const ozYeri=b=>ortaq(b,OZ)/sahe(b)>=.85;
+// Blokun arxasında mənbə yazısı görünə bilməz: ora artıq təmizlənib və ya
+// çəkiliş blokdan yuxarıda bitir. Sahələr ekranda [x0,y0,x1,y1] şəklindədir.
+function blokOrtulu(silinen,m) {
+  const oz=[OZ[0]*W,OZ[1]*H,OZ[2]*W,OZ[3]*H];
+  if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
+  return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
+}
+module.exports={altyaziAyir,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};
