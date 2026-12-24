@@ -1,7 +1,3 @@
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): tg-cenublu_az/32677 71dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136127725983432712 84dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 91dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 97dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 111dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 137dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
 v2 az: 6 namizəd (başqa 3, təhlükəsizlik 3): tg-cenublu_az/32677 71dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136127725983432712 84dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 92dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 98dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 111dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 137dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
 v2 tesdiq: 2136115452401094751 — təsdiq müddəti bitdi
@@ -34,7 +30,10 @@ v2 az: 6 namizəd (təhlükəsizlik 4, başqa 2): 2136147868599681193 5dəq təh
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis cəhd 1
-v2 skip: 2136121107153313859 — təhlükəsizlik rəddi yapışıqdır (qan: Teksasda tikilməkdə olan iri anbar binası saniyələr ərzində uçub dağılır.)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
+v2 az: 6 namizəd (təhlükəsizlik 4, başqa 2): 2136147868599681193 5dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 93dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 99dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 138dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2136120822347759850 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2136119709326041279 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116302 — təhlükəsizlik rəddi yapışıqdır (qan: Dəməşqdə taksidə partlayıcı qurğunun işə düşməsi nəticəsində partlayış baş verib.)
@@ -49,7 +48,8 @@ v2 skip: 2136110903548322130 — mövzu seçimi bağlıdır
 v2 skip: 2136110901665153061 — mövzu seçimi bağlıdır
 v2 skip: 2136107752095138269 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 34 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (təhlükəsizlik 4, başqa 2): 2136147868599681193 5dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 93dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 99dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 138dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 6 namizəd (təhlükəsizlik 4, başqa 2): 2136147868599681193 5dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 85dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 93dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 99dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 113dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 138dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1307 ms — gələn 133, blok 30, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 5dəq-az 0, kvota-az 0
+v2 secim: 1145 ms — gələn 133, blok 30, köhnə 2, təkrar 32, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 5dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 71/72, müddət 11292 ms, yeni video yoxdur, əskik oxuaze
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
