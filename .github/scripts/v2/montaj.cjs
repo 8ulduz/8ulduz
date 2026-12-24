@@ -180,7 +180,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       child.on("message", msg => {
         if (addimlar.has(msg?.addim)) {
           iz.addim = msg.addim;
-          if (xeber) log("v2 mərhələ: "+k+" "+iz.addim+" +"+Math.round(performance.now()-start)+" ms");
+          if (xeber || k === "sahib") log("v2 mərhələ: "+k+" "+iz.addim+" +"+Math.round(performance.now()-start)+" ms");
           return;
         }
         bitir(msg);

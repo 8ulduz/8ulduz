@@ -67,6 +67,15 @@ let novbeBaglandi = false;
 // Son kadr xidməti cavab vermədikdə hazır fayl həmin işçinin qovluğunda
 // qalır. Eyni tapşırıq yenidən yoxlanarkən montajı təkrarlamaq lazım deyil.
 // Burada təsdiq saxlanmır. Hər dəfə son kadrlar yenidən yoxlanır.
+// Silmənin büdcəsi, saniyə. 24 dekabrda üç real videoda (20–25 s) 40 və 20
+// saniyəlik büdcənin şəkli eyni səviyyədə idi, montaj isə 50–59 s əvəzinə
+// 32–39 s çəkdi. 10 saniyədə loqonun izi daha aydın qalır, vaxt isə azalmır.
+function silVaxti({teze,sahib,duration}, qal) {
+  const bes = Math.max(20,.8*duration);
+  if (teze) return Math.round(Math.max(10,Math.min(45,bes,qal-95-1.2*duration)));
+  // Önbaxış ən aşağı prioritetlə işləyir. Uzun videoda rəsmə az vaxt qalır.
+  return Math.round(Math.max(20,Math.min(90,bes,sahib ? 90 : 165-1.35*duration)));
+}
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
     "butov-basliq-2","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
@@ -666,9 +675,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   for (let cehd=0; ; cehd++) {
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
-    if (montajOpts.teze) montajOpts.silVaxt = Math.round(Math.max(10,Math.min(45,Q.montajQal(gec())/1000-95-1.2*montajOpts.duration)));
-    // Önbaxış ən aşağı prioritetlə işləyir. Uzun videoda rəsmə az vaxt qalır.
-    else if (!sec.sahib) montajOpts.silVaxt = Math.round(Math.max(20,Math.min(90,165-1.35*montajOpts.duration)));
+    montajOpts.silVaxt = silVaxti(montajOpts,Q.montajQal(gec())/1000);
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     if (!rend.ok) return { ok: false, sebeb: rend.sebeb };
     if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "silindi")+", sahə "+montajOpts.zolaqlar.length,env);
@@ -818,4 +825,4 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   },log);
   return {ok:true};
 }
-module.exports = { boru, emal, siyasetVarsayilan, yerliKanal };
+module.exports = { silVaxti, boru, emal, siyasetVarsayilan, yerliKanal };
