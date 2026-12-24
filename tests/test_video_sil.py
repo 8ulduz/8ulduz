@@ -153,17 +153,28 @@ class Berpa(unittest.TestCase):
         def xett(im):
             reng = (150, 140, 20)
             for a, b in (((8, 24), (8, 616)), ((351, 24), (351, 616)), ((24, 8), (335, 8)), ((24, 631), (335, 631))):
-                cv.line(im, a, b, reng, 2)
+                cv.line(im, a, b, reng, 3)
             for merkez, bucaq in (((24, 24), 180), ((335, 24), 270), ((24, 615), 90), ((335, 615), 0)):
-                cv.ellipse(im, merkez, (16, 16), bucaq, 0, 90, reng, 2, cv.LINE_AA)
-            return im
+                cv.ellipse(im, merkez, (16, 16), bucaq, 0, 90, reng, 3, cv.LINE_AA)
+            # Sıxılmış videoda rəng yan piksellərə də keçir.
+            y, *cr = cv.split(cv.cvtColor(im, cv.COLOR_BGR2YCrCb))
+            cr = [cv.resize(cv.resize(q, (W // 2, H // 2), interpolation=cv.INTER_AREA), (W, H)) for q in cr]
+            return cv.cvtColor(cv.merge([y, *cr]), cv.COLOR_YCrCb2BGR)
+
+        def calar(im):
+            b, g, r = [im[:, :, i].astype(np.float32) for i in range(3)]
+            return cv.blur((b + g) / 2 - r, (5, 5))
         giris = [xett(k.copy()) for k in temiz]
         hasiye = self.m.Border(W, H, giris)
         self.assertEqual(len(hasiye.lines), 4)
         for g, t in zip(giris, temiz):
             c = hasiye.clear(g)
-            self.assertLess(self.ferq(c, t, g), 6)
+            self.assertLess(self.ferq(c, t, g), 9)
             self.assertGreater(self.ferq(g, t, g), 25)
+            # Eyni yer çərçivəsiz kadrda da bağlanır. Aradakı fərq yalnız xəttin
+            # sızan rəngidir: nə künclərdə, nə də kənarlarda ləkə qalmır.
+            self.assertGreater(np.abs(calar(g) - calar(t)).max(), 60)
+            self.assertLess(np.abs(calar(c) - calar(hasiye.clear(t))).max(), 12)
             self.assertEqual(int(np.abs(c.astype(int) - g)[40:600, 30:330].max()), 0)
         saxla = hasiye.clear(giris[0], [(0, 200, 40, 300)])
         self.assertEqual(int(np.abs(saxla.astype(int) - giris[0])[200:300, :40].max()), 0)

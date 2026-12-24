@@ -330,7 +330,7 @@ class Border:
         for frame in frames:
             cv.accumulate(frame,mean)
         mean/=len(frames)
-        k=2*max(3,round(.008*min(w,h)))+1
+        k=2*max(5,round(.008*min(w,h)))+1
         across=self.thin(mean,np.ones((1,k),np.uint8))
         down=self.thin(mean,np.ones((k,1),np.uint8))
         left,right=self.pair(across[round(.2*h):round(.7*h)].mean(axis=0),k)
@@ -342,21 +342,39 @@ class Border:
         if not any((top and top[0]<near,low and h-low[1]<near)):
             return
         t,b=top[0] if top else 0,low[1] if low else h
-        self.lines=[(a,t,z,b,True) for a,z in (left,right)]+[(left[0],a,right[1],z,False) for a,z in filter(None,(top,low))]
-        # Rounded corners leave the straight lines.
+        # The lines may be round where they meet. A corner is closed as one
+        # piece: a straight line closed across the curve would smear it.
         size=round(.05*w)
-        curve=self.thin(mean,cv.getStructuringElement(cv.MORPH_ELLIPSE,(k,k)),4)
-        for y in ([t] if top else [])+([b-size] if low else []):
-            for x in (left[0],right[1]-size):
-                x,y=max(0,x),max(0,y)
-                hole=cv.dilate(curve[y:y+size,x:x+size].astype(np.uint8),np.ones((5,5),np.uint8))
-                if 0<hole.mean()<.6:
-                    self.corners.append((x,y,hole))
+        curve=self.thin(mean,cv.getStructuringElement(cv.MORPH_ELLIPSE,(k,k)),4).astype(np.uint8)
+        curve=cv.dilate(curve,np.ones((7,7),np.uint8))
+        for line in filter(None,(top,low)):
+            for side in (left,right):
+                x,y=side[0] if side is left else side[1]-size,line[0] if line is top else line[1]-size
+                L,T,R,B=max(0,x-4),max(0,y-4),min(w,x+size+4),min(h,y+size+4)
+                hole=curve[T:B,L:R].copy()
+                if hole.mean()>.75:
+                    # The curve cannot be told from the scene here. Whatever
+                    # its radius is, it lies in the outer part of the corner.
+                    m,n=np.ogrid[T:B,L:R]
+                    m=m-y if line is top else y+size-1-m
+                    n=n-x if side is left else x+size-1-n
+                    hole=((m+n<=1.3*size)&(m>=0)&(n>=0)).astype(np.uint8)
+                # Both lines go on past the corner. No bit of them may stay
+                # uncovered, its colour would run into the hole.
+                hole[line[0]-T:line[1]-T,slice(x-L,None) if side is left else slice(0,x+size-L)]=1
+                hole[slice(y-T,None) if line is top else slice(0,y+size-T),side[0]-L:side[1]-L]=1
+                self.corners.append((L,T,hole))
+        self.lines=[(a,t+(size if top else 0),z,b-(size if low else 0),True) for a,z in (left,right)]
+        self.lines+=[(left[0]+size,a,right[1]-size,z,False) for a,z in filter(None,(top,low))]
 
     @staticmethod
     def thin(mean,kernel,limit=8):
-        hat=cv.max(cv.morphologyEx(mean,cv.MORPH_TOPHAT,kernel),cv.morphologyEx(mean,cv.MORPH_BLACKHAT,kernel))
-        return most(hat)>limit
+        # Without a margin the space left between a line and the edge of the
+        # picture would pass for a line too.
+        n=max(kernel.shape)
+        wide=cv.copyMakeBorder(mean,n,n,n,n,cv.BORDER_REPLICATE)
+        hat=cv.max(cv.morphologyEx(wide,cv.MORPH_TOPHAT,kernel),cv.morphologyEx(wide,cv.MORPH_BLACKHAT,kernel))
+        return most(hat)[n:-n,n:-n]>limit
 
     def pair(self,share,k):
         """The line nearest to each end, as (first,last+1), or None."""
@@ -369,11 +387,11 @@ class Border:
                 found.append(None)
                 continue
             a=z=int(at[0])
-            while a>0 and line[a-1]>.3:
+            while a>0 and line[a-1]>.5:
                 a-=1
-            while z<n-1 and line[z+1]>.3:
+            while z<n-1 and line[z+1]>.5:
                 z+=1
-            if z-a>=k//2:
+            if z-a>=k-2:
                 found.append(None)
                 continue
             # The colour of a line is compressed coarser and reaches further.
@@ -400,7 +418,7 @@ class Border:
                     out[a+i,l:r]=line
         for x,y,hole in self.corners:
             m,n=hole.shape
-            out[y:y+m,x:x+n]=cv.inpaint(out[y:y+m,x:x+n].copy(),hole,2,cv.INPAINT_TELEA)
+            out[y:y+m,x:x+n]=np.clip(soft(image[y:y+m,x:x+n],hole)+.5,0,255).astype(np.uint8)
         for l,t,r,b in keep:
             out[t:b,l:r]=image[t:b,l:r]
         return out
