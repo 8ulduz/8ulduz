@@ -1,11 +1,3 @@
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 21, emalda 0, son saatda 3
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
-v2 az: 7 namizəd (başqa 3, təhlükəsizlik 4): ig-18133534169313242 9dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136147868599681193 12dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 99dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 145dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
-v2 az: 7 namizəd (başqa 3, təhlükəsizlik 4): ig-18133534169313242 9dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136147868599681193 12dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 99dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 145dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
 v2 az: 7 namizəd (başqa 3, təhlükəsizlik 4): ig-18133534169313242 10dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136147868599681193 12dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136127725983432712 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136125815356362975 99dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136124302990926235 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136120822347759850 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136114353887932849 145dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -33,9 +25,15 @@ v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
-v2 skip: 2136129777736012101 — mövzu seçimi bağlıdır
-v2 skip: 2136129780357431616 — mövzu seçimi bağlıdır
-v2 skip: 2136125999469457883 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: Instagram Reels baxışları 826, mövzular 17
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2026-12-25
+v2 kvota: kvota günü 2026-12-24, gemini-3.5-flash-lite 406, gemini-3.1-flash-lite 84, gemini-3.5-flash-lite (açar 2) 35, gemini-3.1-flash-lite (açar 2) 6, gemini-3.6-flash 1, gemini-3.6-flash (açar 3) 1, gemini-3.6-flash (açar 2) 1, gemini-3.5-flash-lite (açar 3) 1, bitən gemini-3.7-flash, gemini-3.8-flash, gemini-3.8-flash (açar 2), gemini-3.7-flash (açar 2), gemini-3.6-flash, gemini-3.8-flash (açar 3), gemini-3.7-flash (açar 3), gemini-3.5-flash, gemini-3.5-flash-lite, cavabsız 21
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2136124741874295209 — təhlükəsizlik rəddi yapışıqdır (usaq: Şəxs körpünün üzərindən əldəqayıtma qanadla suya tullanır.)
 v2 skip: 2136123484061229491 — mövzu seçimi bağlıdır
 v2 skip: 2136122226739151154 — mövzu seçimi bağlıdır
@@ -50,6 +48,8 @@ v2 skip: 2136110901665153061 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 33 xəbər açıq gün AZ 17 digər 2 təsdiq 10 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 2 təsdiq 10 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 2, tiktok son 60 dəq 3/5 AZ 2/6 digər 0/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1425 ms — gələn 75, blok 18, köhnə 0, təkrar 32, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 5dəq-az 0, kvota-az 0
-v2 mix: Instagram Reels baxışları 826, mövzular 17
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2026-12-25
+v2 secim: 312 ms — gələn 75, blok 18, köhnə 0, təkrar 32, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 5dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok bağlı
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,ok/1/8/6/6,-, sorğu 1, saat 1/100
+v2 fetch: AnewZ TV RSS 11/11, TikTok bağlı
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 20, emalda 0, son saatda 3
