@@ -14,7 +14,6 @@ import time
 import cv2 as cv
 import numpy as np
 
-SIDE=512
 LOW=480
 FILES=('lama.onnx','det.onnx')
 
@@ -31,6 +30,7 @@ class Models:
         opt=ort.SessionOptions()
         opt.intra_op_num_threads=threads
         opt.log_severity_level=3
+        opt.add_session_config_entry('session.intra_op.allow_spinning','0')
         self.path,self.opt,self.ort=path,opt,ort
         self.det=self.open('det.onnx')
         self.lama=None
@@ -47,7 +47,7 @@ class Models:
         return boxes(prob,w/W,h/H)
 
     def paint(self,image,hole):
-        """The picture (SIDE x SIDE, BGR) with the hole painted over."""
+        """The picture (BGR, sides divisible by 8) with the hole painted over."""
         if self.lama is None:
             self.lama=self.open('lama.onnx')
         a,b=[i.name for i in self.lama.get_inputs()]
@@ -97,7 +97,7 @@ def soft(image,hole):
 class Plan:
     """Where the added graphics are, for every moment of the clip."""
 
-    def __init__(self,w,h,length,limit=240):
+    def __init__(self,w,h,length,limit=420):
         self.w,self.h,self.length=w,h,max(.1,length)
         k=LOW/min(w,h)
         self.lw,self.lh=max(16,round(w*k/2)*2),max(16,round(h*k/2)*2)
@@ -133,7 +133,7 @@ class Plan:
                 continue
             x1=max(x1,min(r,x1+1.7*h))
             x0=min(x0,max(l,x0-1.7*h))
-            g=(.1+.12*force)*h+2
+            g=(.16+.12*force)*h+3
             out.append((max(0,x0-g),max(0,y0-g),min(self.lw,x1+g),min(self.lh,y1+g)))
         return out
 
@@ -151,19 +151,23 @@ class Plan:
         often=np.mean([m>0 for m,ok in zip(one,shown) if ok],axis=0)
         core=often>=.5
         same=np.mean([(core&(m>0)).sum()>=.6*(core|(m>0)).sum() for m,ok in zip(one,shown) if ok])
-        if same>=.6 and shown.mean()>=.6:
+        if same>=.6 and shown.mean()>=.85:
             # The text never leaves the screen; the detector missed it at times.
             steady=((often>=.2)*255).astype(np.uint8)
             return [steady]*len(lines)
         out=[]
+        gap=max(3,round(1.5*self.rate)) if same>=.6 else 3
         for i in range(len(lines)):
-            near=range(max(0,i-2),min(len(lines),i+3))
-            m=np.zeros((self.lh,self.lw),np.uint8)
-            if shown[near.start:near.stop].any():
-                for j in near:
-                    m|=one[j]
-                if same>=.6:
-                    m[core]=255
+            m=one[i].copy()
+            # What is there shortly before and shortly after was only missed.
+            before,after=(np.zeros_like(m),np.zeros_like(m))
+            for j in range(max(0,i-gap),i):
+                before|=one[j]
+            for j in range(i+1,min(len(lines),i+gap+1)):
+                after|=one[j]
+            m|=before&after
+            if same>=.6 and m.any():
+                m[core]=255
             out.append(m)
         return out
 
@@ -172,7 +176,13 @@ class Plan:
             return np.zeros_like(self.always)
         if not self.masks:
             return self.always
-        return self.masks[min(len(self.masks)-1,max(0,int(round(seconds*self.rate))))]
+        # Lettering fades in and out between two looks at the clip.
+        place=seconds*self.rate
+        near=[min(len(self.masks)-1,max(0,i)) for i in range(int(np.floor(place-.6)),int(np.ceil(place+.6))+1)]
+        total=self.masks[near[0]]
+        for i in sorted(set(near[1:])):
+            total=total|self.masks[i]
+        return total
 
     def moments(self,count=3):
         """Seconds at which most of the picture was painted in every part of
@@ -186,12 +196,6 @@ class Plan:
                 out.append(round((start+int(part.argmax()))/self.rate,2))
             start+=len(part)
         return out
-
-    def between(self,first,last):
-        total=self.at(first).copy()
-        for i in range(int(first*self.rate),int(last*self.rate)+2):
-            total|=self.at(min(last,max(first,i/self.rate)))
-        return total
 
 
 def scan(file,plan,trim=0):
@@ -341,199 +345,351 @@ def tiles(plan):
 
 
 class Key:
-    """A painted frame, one entry per window."""
-    def __init__(self,number,scene,views):
-        self.number,self.scene,self.views=number,scene,views
+    """A finished frame other frames take their background from."""
+    def __init__(self,number,image,small):
+        self.number,self.image,self.small=number,image,small
+
+
+class Motion:
+    """Movement of the scene between neighbouring frames, on small pictures.
+    Lettering stands still on the screen, so the movement behind it is worked
+    out from the scene around it."""
+
+    def __init__(self,w,h):
+        self.w,self.h=w,h
+        self.grid=np.dstack(np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)))
+        self.reach=max(9,round(.09*min(w,h)))|1
+
+    def shut(self,mask):
+        part=cv.resize(mask,(self.w,self.h),interpolation=cv.INTER_AREA)
+        return cv.dilate((part>20).astype(np.uint8),np.ones((3,3),np.uint8))
+
+    def look(self,image,mask):
+        small=cv.resize(image,(self.w,self.h),interpolation=cv.INTER_AREA)
+        shut=self.shut(mask)
+        gray=cv.cvtColor(small,cv.COLOR_BGR2GRAY)
+        if shut.any():
+            gray=np.where(shut>0,soft(gray,shut)[:,:,0],gray).astype(np.uint8)
+        return small,shut,gray
+
+    def flow(self,a,b,shut):
+        move=cv.DISOpticalFlow_create(cv.DISOPTICAL_FLOW_PRESET_FAST).calc(a,b,None)
+        if not shut.any():
+            return move
+        around=cv.dilate(shut,np.ones((3,3),np.uint8))
+        for x,y,w,h,_ in cv.connectedComponentsWithStats(cv.dilate(shut,np.ones((7,7),np.uint8)))[2][1:]:
+            r=self.reach
+            part=np.s_[max(0,y-r):y+h+r,max(0,x-r):x+w+r]
+            hole,here,grid=around[part],move[part],self.grid[part]
+            known=hole==0
+            if known.sum()<40:
+                continue
+            at,to=grid[known],here[known]
+            step=max(1,len(at)//500)
+            model,_=cv.estimateAffine2D(at[::step],(at+to)[::step],method=cv.RANSAC,ransacReprojThreshold=1.2,maxIters=300,confidence=.98)
+            plain=np.median(to,axis=0)
+            guess=np.broadcast_to(plain,here.shape).astype(np.float32)
+            if model is not None and np.abs(model[:,:2]-np.eye(2)).max()<.2:
+                guess=(grid@model[:,:2].T.astype(np.float32)+model[:,2].astype(np.float32))-grid
+            rest=here-guess
+            far=np.abs(rest).max(axis=2)>2.5
+            rest=soft(rest,np.where(known&~far,0,255).astype(np.uint8)) if (known&~far).sum()>40 else np.zeros_like(rest)
+            here[hole>0]=(guess+rest)[hole>0]
+        return move
+
+    def moved(self,image,shift):
+        return cv.remap(image,(self.grid+shift).astype(np.float32),None,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+
+    def add(self,step,shift):
+        """Two movements one after the other."""
+        return step if shift is None else step+self.moved(shift,step)
+
+    def wrong(self,small,other,shut,shift):
+        """How far the moved picture is from this one, in every spot. A slow
+        change of the light is not an error."""
+        clear=(shut==0).astype(np.float32)
+        gap=(small.astype(np.float32)-other)*clear[:,:,None]
+        share=np.maximum(cv.blur(clear,(31,31)),1e-3)[:,:,None]
+        gap-=np.clip(cv.blur(gap,(31,31))/share,-14,14)
+        bad=np.abs(gap).max(axis=2)*clear
+        bad=cv.blur(bad,(7,7))/np.maximum(cv.blur(clear,(7,7)),1e-3)
+        at=self.grid+shift
+        out=(at[:,:,0]<-2)|(at[:,:,1]<-2)|(at[:,:,0]>self.w+1)|(at[:,:,1]>self.h+1)
+        return bad,out
+
+    def pair(self,first,second):
+        """Movement in both directions and whether a new shot begins."""
+        a,b=first.result(),second.result()
+        back=self.flow(b[2],a[2],b[1])
+        fore=self.flow(a[2],b[2],a[1])
+        both=a[1]|b[1]
+        bad,_=self.wrong(b[0],self.moved(a[0],back),both,back)
+        clear=both==0
+        torn=clear.any() and (bad[clear].mean()>13 or (bad[clear]>20).mean()>.3)
+        return back,fore,bool(torn)
 
 
 class Paint:
-    HOP=8
+    AHEAD=10
+    BLEND=12
+    SETTLE=5
 
     def __init__(self,w,h,fps,plan,models,budget,frames):
         self.w,self.h,self.fps,self.plan,self.models=w,h,fps,plan,models
+        self.motion=Motion(max(16,plan.lw//2),max(16,plan.lh//2))
         self.k=w/plan.lw
-        self.windows=[]
-        for x,y,size in tiles(plan):
-            s=min(min(w,h),round(size*self.k))
-            self.windows.append((min(w-s,round(x*self.k)),min(h-s,round(y*self.k)),s,(x,y,size)))
+        self.windows=tiles(plan)
         self.budget,self.frames=budget,max(1,frames)
         self.spent=0
-        self.painted=self.carried=0
-        self.thumb=None
-        self.scene=0
+        self.painted=self.carried=self.shots=0
+        self.old=deque(maxlen=6)
 
-    def crop(self,image,window):
-        x,y,s,_=window
-        return cv.resize(image[y:y+s,x:x+s],(SIDE,SIDE),interpolation=cv.INTER_AREA if s>=SIDE else cv.INTER_LINEAR)
+    # ---- one frame -----------------------------------------------------
+    def spots(self,mask):
+        """Places to repair: full size bounds, soft edge and hole."""
+        k,ky=self.w/self.plan.lw,self.h/self.plan.lh
+        pad=max(6,round(.05*self.plan.lw))
+        join=cv.dilate(mask,np.ones((9,9),np.uint8))
+        for x,y,w,h,_ in cv.connectedComponentsWithStats(join)[2][1:]:
+            l,t=max(0,x-pad),max(0,y-pad)
+            r,b=min(self.plan.lw,x+w+pad),min(self.plan.lh,y+h+pad)
+            L,T,R,B=int(l*k),int(t*ky),min(self.w,int(np.ceil(r*k))),min(self.h,int(np.ceil(b*ky)))
+            part=cv.GaussianBlur(cv.dilate(mask[t:b,l:r],np.ones((3,3),np.uint8)),(5,5),0)
+            alpha=cv.resize(part,(R-L,B-T),interpolation=cv.INTER_LINEAR).astype(np.float32)/255
+            yield (L,T,R,B),alpha
 
-    @staticmethod
-    def hole(mask,window):
-        x,y,size=window[3]
-        return ((cv.resize(mask[y:y+size,x:x+size],(SIDE,SIDE),interpolation=cv.INTER_LINEAR)>100)*255).astype(np.uint8)
+    def fetch(self,key,shift,box):
+        """This part of the frame taken from a finished frame."""
+        L,T,R,B=box
+        m=self.motion
+        kx,ky=self.w/m.w,self.h/m.h
+        if np.abs(shift).max()<.04:
+            return key.image[T:B,L:R]
+        cols=((np.arange(L,R,dtype=np.float32)+.5)/kx-.5)
+        rows=((np.arange(T,B,dtype=np.float32)+.5)/ky-.5)
+        at=np.dstack(np.meshgrid(cols,rows))
+        move=cv.remap(shift,at,None,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+        X=np.arange(L,R,dtype=np.float32)[None,:]+move[:,:,0]*kx
+        Y=np.arange(T,B,dtype=np.float32)[:,None]+move[:,:,1]*ky
+        return cv.remap(key.image,X.astype(np.float32),Y.astype(np.float32),cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE)
 
-    @staticmethod
-    def gray(image):
-        return cv.cvtColor(cv.resize(image,(SIDE//2,SIDE//2),interpolation=cv.INTER_AREA),cv.COLOR_BGR2GRAY)
-
-    def cut(self,image):
-        """Whether a new shot begins with this frame."""
-        small=cv.resize(image,(48,48),interpolation=cv.INTER_AREA).astype(np.int16)
-        old,self.thumb=self.thumb,small
-        if old is None:
-            return False
-        change=np.abs(small-old).max(axis=2)
-        return change.mean()>22 and (change>18).mean()>.45
-
-    def follow(self,image,hole,view):
-        """The painted view moved to this frame: the picture, its error near
-        the hole and the error in every spot."""
-        old,_,old_gray=view
-        half=(SIDE//2,SIDE//2)
-        shut=cv.dilate(cv.resize(hole,half,interpolation=cv.INTER_NEAREST),np.ones((5,5),np.uint8))
-        filled=image.copy()
-        cv.copyTo(old,hole,filled)
-        gray=self.gray(filled)
-        clear=shut==0
-        near=cv.dilate(shut,np.ones((41,41),np.uint8))>0
-        ring=near&clear
-        if not ring.any():
-            ring=clear
-        if not ring.any():
-            return old,0,None
-        gap=np.abs(gray.astype(np.int16)-old_gray)[ring]
-        if np.percentile(gap,95)<5:
-            moved=old
-        else:
-            move=cv.DISOpticalFlow_create(cv.DISOPTICAL_FLOW_PRESET_FAST).calc(gray,old_gray,None)
-            move=soft(move,shut)
-            # Only the surroundings know the motion, so ease what they say.
-            move=cv.resize(cv.blur(move,(5,5)),(SIDE,SIDE),interpolation=cv.INTER_LINEAR)*2
-            grid=np.dstack(np.meshgrid(np.arange(SIDE,dtype=np.float32),np.arange(SIDE,dtype=np.float32)))
-            moved=cv.remap(old,(grid+move).astype(np.float32),None,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
-        small=cv.resize(moved,half,interpolation=cv.INTER_AREA).astype(np.float32)
-        gap=cv.resize(image,half,interpolation=cv.INTER_AREA).astype(np.float32)-small
-        wrong=cv.blur(np.abs(gap).max(axis=2)*clear,(9,9))/np.maximum(cv.blur(clear.astype(np.float32),(9,9)),1e-3)
-        error=float(np.percentile(wrong[ring],80))
-        # The light may differ a little between the two frames.
-        trust=clear&(wrong<24)
-        if trust.sum()>50:
-            light=cv.blur(soft(np.clip(gap,-40,40),np.where(trust,0,255).astype(np.uint8)),(9,9))
-            moved=np.clip(moved+cv.resize(light,(SIDE,SIDE),interpolation=cv.INTER_LINEAR)+.5,0,255).astype(np.uint8)
-        return moved,error,soft(wrong,shut)[:,:,0]
-
-    def key(self,number,image,last,span):
-        """Paint this frame, or carry the previous painting over to it."""
-        first,after=span
-        mask=self.plan.between(max(0,first/self.fps),after/self.fps)
-        views=[]
-        image=image.copy()
-        for i,window in enumerate(self.windows):
-            src,hole=self.crop(image,window),self.hole(mask,window)
-            view=None
-            if not hole.any():
-                views.append((src,0,self.gray(src)))
-                continue
-            old=last.views[i] if last is not None and last.scene==self.scene else None
-            if old is not None:
-                moved,error,_=self.follow(src,hole,old)
-                late=self.spent>self.budget*(number/self.frames+.12)
-                if error<(16 if late else 5) and old[1]<(400 if late else 40):
-                    view=self.mix(src,moved,hole)
-                    # Small errors add up until the scene is painted anew.
-                    age=old[1]+1+error
-                    self.carried+=1
-                elif late and self.spent>self.budget:
-                    view,age=self.mix(src,moved,hole),old[1]
-                    self.carried+=1
-            if view is None:
-                began=time.monotonic()
-                new=self.models.paint(src,cv.dilate(hole,np.ones((3,3),np.uint8)))
-                self.spent+=time.monotonic()-began
-                self.painted+=1
-                view,age=self.mix(src,new,hole),0
-            views.append((view,age,self.gray(view)))
-            # Windows may overlap: the next one continues what is painted.
-            if len(self.windows)>1:
-                self.lay(image,window,view,hole)
-        return Key(number,self.scene,views)
-
-    @staticmethod
-    def mix(below,above,hole):
-        a=cv.GaussianBlur(hole,(5,5),0).astype(np.float32)[:,:,None]/255
-        return np.clip(below*(1-a)+above*a+.5,0,255).astype(np.uint8)
-
-    def lay(self,image,window,view,hole):
-        x,y,s,_=window
-        part=image[y:y+s,x:x+s]
-        l,t,u,v=cv.boundingRect(hole)
-        k=s/SIDE
-        l,t,r,b=max(0,int((l-3)*k)),max(0,int((t-3)*k)),min(s,int((l+u+3)*k)+1),min(s,int((t+v+3)*k)+1)
-        big=cv.resize(view,(s,s),interpolation=cv.INTER_CUBIC)[t:b,l:r]
-        a=cv.resize(cv.GaussianBlur(hole,(5,5),0),(s,s),interpolation=cv.INTER_LINEAR)[t:b,l:r].astype(np.float32)[:,:,None]/255
-        part[t:b,l:r]=np.clip(part[t:b,l:r]*(1-a)+big*a+.5,0,255).astype(np.uint8)
-
-    def frame(self,number,image,keys):
-        """One finished frame. The nearest painted frames before and after it
-        fade into each other, so no change of the background is visible."""
-        mask=self.plan.at(number/self.fps)
-        if not mask.any():
-            return image
+    def fill(self,image,mask,keys):
+        """The frame with every hole filled from the given finished frames."""
         out=image.copy()
-        for i,window in enumerate(self.windows):
-            hole=self.hole(mask,window)
-            if not hole.any():
-                continue
-            src=self.crop(out,window)
-            total=weight=None
-            for key,share in keys:
+        for box,alpha in self.spots(mask):
+            L,T,R,B=box
+            old=image[T:B,L:R]
+            size=(max(8,(R-L)//4),max(8,(B-T)//4))
+            hole=(cv.resize(alpha,size,interpolation=cv.INTER_AREA)>.02).astype(np.uint8)
+            small=cv.resize(old,size,interpolation=cv.INTER_AREA).astype(np.float32)
+            total=weight=worst=None
+            for key,shift,share in keys:
                 if share<=0:
                     continue
-                moved,error,wrong=self.follow(src,hole,key.views[i])
-                part=share/(1+(error/6)**2)
-                w=np.full((SIDE,SIDE,1),part,np.float32) if wrong is None else \
-                    cv.resize(part/(1+(wrong/10)**2),(SIDE,SIDE),interpolation=cv.INTER_LINEAR)[:,:,None]
-                total=moved*w if total is None else total+moved*w
+                part=self.fetch(key,shift,box)
+                gap=small-cv.resize(part,size,interpolation=cv.INTER_AREA)
+                light=np.clip(cv.blur(soft(np.clip(gap,-30,30),hole),(15,15)),-14,14)
+                bad=np.abs(gap-light).max(axis=2)*(hole==0)
+                clear=np.maximum(cv.blur((hole==0).astype(np.float32),(9,9)),1e-3)
+                bad=soft(cv.blur(bad,(9,9))/clear,hole)[:,:,0]
+                w=cv.resize((share/(1+(bad/7)**2)).astype(np.float32),(R-L,B-T),interpolation=cv.INTER_LINEAR)[:,:,None]
+                part=part+cv.resize(light,(R-L,B-T),interpolation=cv.INTER_LINEAR)
+                total=part*w if total is None else total+part*w
                 weight=w if weight is None else weight+w
-            if total is not None:
-                self.lay(out,window,np.clip(total/np.maximum(weight,1e-6)+.5,0,255).astype(np.uint8),hole)
+                worst=bad if worst is None else np.minimum(worst,bad)
+            # Nothing fits a frame which is torn by a very fast move: only
+            # there the colours of its own surroundings are continued.
+            if worst is None or worst.max()>14:
+                plain=cv.resize(soft(small,hole),(R-L,B-T),interpolation=cv.INTER_LINEAR)
+                w=np.ones((B-T,R-L,1),np.float32) if worst is None else \
+                    cv.resize((.05*np.clip(worst/14-1,0,2)).astype(np.float32),(R-L,B-T),interpolation=cv.INTER_LINEAR)[:,:,None]
+                total=plain*w if total is None else total+plain*w
+                weight=w if weight is None else weight+w
+            a=np.minimum(1,1.02*alpha)[:,:,None]
+            out[T:B,L:R]=np.clip(old*(1-a)+total/np.maximum(weight,1e-6)*a+.5,0,255).astype(np.uint8)
         return out
 
+    # ---- finished frames ------------------------------------------------
+    def side(self,number):
+        """Finer painting while there is time for it."""
+        done=number/self.frames
+        if self.spent<self.budget*(.15+.7*done):
+            return 512
+        return 384 if self.spent<self.budget*(.3+.8*done) else 256
+
+    def paint(self,image,mask,number):
+        out=image.copy()
+        for x,y,size in self.windows:
+            hole=mask[y:y+size,x:x+size]
+            if not hole.any():
+                continue
+            X,Y=round(x*self.w/self.plan.lw),round(y*self.h/self.plan.lh)
+            s=min(self.w-X,self.h-Y,round(size*self.k))
+            n=self.side(number)
+            part=out[Y:Y+s,X:X+s]
+            shut=((cv.resize(hole,(n,n),interpolation=cv.INTER_LINEAR)>40)*255).astype(np.uint8)
+            began=time.monotonic()
+            new=self.models.paint(cv.resize(part,(n,n),interpolation=cv.INTER_AREA if s>=n else cv.INTER_LINEAR),shut)
+            self.spent+=time.monotonic()-began
+            self.painted+=1
+            a=cv.resize(cv.GaussianBlur(cv.dilate(shut,np.ones((3,3),np.uint8)),(5,5),0),(s,s),interpolation=cv.INTER_LINEAR).astype(np.float32)[:,:,None]/255
+            part[:]=np.clip(part*(1-a)+cv.resize(new,(s,s),interpolation=cv.INTER_CUBIC)*a+.5,0,255).astype(np.uint8)
+            mask=mask.copy()
+            mask[y:y+size,x:x+size]=0
+        return out
+
+    def finish(self,number,image,mask,keys,bad):
+        """A new finished frame. What the older one shows well is kept, the
+        rest is painted."""
+        if not mask.any():
+            return Key(number,image,cv.resize(image,(self.motion.w,self.motion.h),interpolation=cv.INTER_AREA))
+        left=mask
+        out=image
+        if keys:
+            out=self.fill(image,mask,keys)
+            doubt=cv.resize(bad.astype(np.float32),(self.plan.lw,self.plan.lh),interpolation=cv.INTER_LINEAR)
+            left=np.where(cv.dilate((doubt>6).astype(np.uint8),np.ones((9,9),np.uint8))>0,mask,0).astype(np.uint8)
+            if (left>0).sum()<.04*(mask>0).sum():
+                self.carried+=1
+                left=np.zeros_like(mask)
+        if left.any():
+            out=self.paint(out,left,number)
+        return Key(number,out,cv.resize(out,(self.motion.w,self.motion.h),interpolation=cv.INTER_AREA))
+
+    def fits(self,key,shift,seen):
+        """Error of a finished frame around the holes and inside them."""
+        small,shut,_=seen
+        m=self.motion
+        bad,out=m.wrong(small,m.moved(key.small,shift),shut,shift)
+        clear=shut==0
+        ring=(cv.dilate(shut,np.ones((m.reach,m.reach),np.uint8))>0)&clear
+        level=float(np.percentile(bad[ring],85)) if ring.any() else 0.
+        inside=soft(np.minimum(bad,60),shut)[:,:,0] if ring.any() else bad
+        inside=np.where(out,60,inside)
+        lost=float(out[shut>0].mean()) if shut.any() else 0.
+        return level,lost,inside
+
+    def known(self,seen):
+        """An earlier finished frame of the same place, when the video comes
+        back to it after a cut."""
+        small,shut,gray=seen
+        found=None
+        for key in self.old:
+            if np.abs(small.astype(np.int16)-key.small)[shut==0].mean()>26:
+                continue
+            shift=self.motion.flow(gray,cv.cvtColor(key.small,cv.COLOR_BGR2GRAY),shut)
+            level,lost,inside=self.fits(key,shift,seen)
+            if level<6 and lost<.03 and (found is None or level<found[2]):
+                found=key,shift,level,inside
+        return found
+
+    # ---- whole clip ------------------------------------------------------
     def run(self,source,sink):
         """Read all frames, write them without the added graphics."""
         crew=ThreadPoolExecutor(3)
         ready=deque()
+        ahead=deque()
+        state={'key':None,'shift':None,'run':0}
         waiting=[]
-        last=None
         count=0
+
         def send(left):
             while len(ready)>left:
                 sink(ready.popleft().result())
-        def flush(key):
-            """Frames between the last painted frame and this one."""
-            for number,image in waiting:
-                keys=[(last,1.)]
-                if key is not None and key.scene==last.scene:
-                    share=(number-last.number)/(key.number-last.number)
-                    keys=[(last,1-share),(key,share)]
-                ready.append(crew.submit(self.frame,number,image,keys))
-            waiting.clear()
+
+        def give(items,last,ahead_key):
+            """Finish frames. Those before a new finished frame turn into it
+            gradually, so a change of the background is not noticed."""
+            shifts={}
+            if ahead_key is not None:
+                shift=np.zeros((self.motion.h,self.motion.w,2),np.float32)
+                for i in range(len(items)-1,-1,-1):
+                    shift=self.motion.add(items[i]['next'],shift)
+                    shifts[i]=shift
+            for i,item in enumerate(items):
+                keys=[]
+                share=(i+1)/(len(items)+1) if last is not None else 1.
+                if last is not None and item['shift'] is not None:
+                    keys.append((last,item['shift'],1-share if ahead_key is not None else 1.))
+                if ahead_key is not None:
+                    keys.append((ahead_key,shifts[i],share))
+                if item['mask'].any():
+                    ready.append(crew.submit(self.fill,item['image'],item['mask'],keys))
+                else:
+                    ready.append(crew.submit(lambda image:image,item['image']))
+
+        def step(item):
+            """Decide where the background of this frame comes from."""
+            nonlocal waiting
+            back,_,torn=item['pair'].result() if item['pair'] else (None,None,True)
+            seen=item['seen'].result()
+            if torn:
+                give(waiting,state['key'],None)
+                waiting=[]
+                if state['key'] is not None:
+                    self.old.append(state['key'])
+                state.update(key=None,shift=None,run=0)
+                self.shots+=1
+            state['run']+=1
+            key=state['key']
+            if key is not None:
+                state['shift']=item['shift']=self.motion.add(back,state['shift'])
+            new=None
+            if key is None:
+                item['shift']=None
+                if not item['mask'].any():
+                    new=self.finish(item['number'],item['image'],item['mask'],[],None)
+                elif state['run']>=self.SETTLE:
+                    met=self.known(seen)
+                    new=self.finish(item['number'],item['image'],item['mask'],[(met[0],met[1],1.)] if met else [],met[3] if met else None)
+            elif not item['mask'].any():
+                # The scene itself is visible: the best background there is.
+                if item['number']-key.number>=4:
+                    new=self.finish(item['number'],item['image'],item['mask'],[],None)
+            else:
+                level,lost,inside=self.fits(key,item['shift'],seen)
+                late=self.spent/max(self.budget*(.1+item['number']/self.frames),1e-3)
+                limit=min(16,5*max(1,late))
+                if (level>limit or lost>.02*max(1,late)) and item['number']-key.number>=4*max(1,late):
+                    new=self.finish(item['number'],item['image'],item['mask'],[(key,item['shift'],1.)],inside)
+            if new is not None:
+                give(waiting,key,new)
+                waiting=[]
+                state.update(key=new,shift=np.zeros((self.motion.h,self.motion.w,2),np.float32))
+                ready.append(crew.submit(lambda image:image,new.image))
+                return
+            waiting.append(item)
+            if key is not None and len(waiting)>self.BLEND:
+                give(waiting[:1],key,None)
+                waiting=waiting[1:]
+
         try:
+            last=None
             for image in source:
-                fresh=self.cut(image)
-                if fresh:
-                    self.scene+=1
-                if last is None or fresh or count-last.number>=self.HOP:
-                    start=count if last is None or fresh else last.number
-                    key=self.key(count,image,last,(start,count+self.HOP))
-                    if last is not None:
-                        flush(key)
-                    last=key
-                waiting.append((count,image))
+                mask=self.plan.at(count/self.fps)
+                item={'number':count,'image':image,'mask':mask,'pair':None,'next':None,'shift':None}
+                item['seen']=crew.submit(self.motion.look,image,mask)
+                if last is not None:
+                    item['pair']=crew.submit(self.motion.pair,last['seen'],item['seen'])
+                    last['after']=item
+                ahead.append(item)
+                last=item
                 count+=1
-                send(2*self.HOP)
-            if last is not None:
-                flush(None)
+                if len(ahead)>self.AHEAD:
+                    self.turn(ahead,step)
+                send(3*self.AHEAD)
+            while ahead:
+                self.turn(ahead,step)
+            give(waiting,state['key'],None)
             send(0)
         finally:
             crew.shutdown(wait=True,cancel_futures=True)
         return count
+
+    @staticmethod
+    def turn(ahead,step):
+        item=ahead.popleft()
+        after=item.pop('after',None)
+        if after is not None:
+            item['next']=after['pair'].result()[1]
+        step(item)
