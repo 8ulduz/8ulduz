@@ -378,6 +378,12 @@ Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzə�
 - **Kod:** `v2/qayda.cjs` `TEZE_MAX_SAN`. Bütün mərhələlər qalan vaxtı buradan hesablayır.
 - **Test:** `tests/qaydalar.test.cjs`, `tests/video-v2-vaxt.test.cjs`.
 
+### 39. Sondakı loqo kartı kəsilir — tətbiq olunub
+- **Sahib, 2026-12-24:** «Videonun sonunda yalnız kanalın loqosu görünən hissəni kəsimmi?» sualına «bəli».
+- **Kod:** `v2/son-kart.cjs` son 10 saniyəyə baxır. Kart düz fonda, ortada, kiçik və hərəkətsiz loqodur, çəkilişdən kəskin keçidlə ayrılır və 0,8–8 saniyə çəkir. Çoxsətirli məlumat, reklam və qara son kadr kəsilmir. Çəkiliş yenidən kodlaşdırılmır, təkrar yoxlaması orijinal faylın izi ilə gedir.
+- **Sınaq:** 19 kanalın 242 videosundan 20-si kəsildi, hamısı loqo kartı idi.
+- **Test:** `tests/video-v2-son-kart.test.cjs`.
+
 ## Açıq boşluqlar və plan
 
 | Qayda | Boşluq | Plan |

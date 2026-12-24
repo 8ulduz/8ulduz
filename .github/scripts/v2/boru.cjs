@@ -343,7 +343,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const en = sec.tur === "tgfile" || sec._aciqHash ? require("./sahib.cjs").gotur(sec,dir,is) : sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f, sec);
   const endirme = saat() - tEnd;
   if (!en.ok) return { ok: false, sebeb: en.sebeb };
-  const info = (opts.probe || MD.probe)(is);
+  let info = (opts.probe || MD.probe)(is);
   if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
   sec.duration = info.duration; sec.audio = info.audio; sec.hash = (opts.hash || MD.hash)(is);
   if (sec._ehtiyat && sec.hash && sec._evvelkiHash === sec.hash)
@@ -357,6 +357,16 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const blokFayl = VE.blokSebebi(sec, { env, state: { emn }, fayl: is }) ||
     (sec._berpa && VE.blokSebebi(Q.menbe(sec), {env,state:{emn},fayl:is}));
   if (blokFayl) return { ok: false, sebeb: blokFayl };
+  // Təkrar və blok orijinal faylla yoxlanıb. Sahibin öz faylı və səhnə bütöv qalır.
+  if (!sec.sahib && !sec._berpa && !sec._kataloq && sec.m !== "kino" && (opts.sonKart || !opts.probe)) {
+    const kart = (opts.sonKart || require("./son-kart.cjs").kes)(is,info.duration);
+    if (kart > 0) {
+      info = (opts.probe || MD.probe)(is);
+      if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
+      sec.duration = info.duration;
+      setir(log, "render", `${sec.id} — sondakı loqo kartı kəsildi, ${kart.toFixed(1)} s`, env);
+    }
+  }
 
   const tTr = saat();
   opts.merhele?.("kadr");
