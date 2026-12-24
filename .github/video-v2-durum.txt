@@ -1,28 +1,14 @@
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: tg-flash1news/116250 — Vyaçeslav Volodin Dövlət Dumasında "Rusiya! Putin! Qələbə!" şüarını səsləndirib — mesaj 3948
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): tg-xeberleroxu/181948 12dəq 4 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
-v2 az: 0 namizəd
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
@@ -35,21 +21,35 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
+v2 az: 0 namizəd
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-xeberleroxu/181944 — təhlükəsizlik rəddi yapışıqdır (qan: Partlayış yerli sakinlərdən birinin cənazə namazı qılınan zaman baş verib.)
 v2 skip: tg-mediaaznews/219004 — təhlükəsizlik rəddi yapışıqdır (qan: Partlayıcı qurğunun işə düşməsi.)
 v2 skip: tg-vesti_az/102556 — təhlükəsizlik rəddi yapışıqdır (qan: Partlayış zəncirli mərasim zamanı baş verib)
-v2 skip: tg-xqazeti/43279 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xqazeti/43279 — köhnə xəbər: ilk dərc 194 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2135993981976670623 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2135993878797066719 — mövzu seçimi bağlıdır
 v2 skip: 2135988273667260464 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/218993 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22527 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2135981711854903547 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 7/6 digər 1/4
 v2 az: 0 namizəd
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 779 ms — gələn 112, blok 9, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 4dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 17111 ms, Konkret.az format, İnterPress format, Tia.az format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, Yeni Azərbaycan vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, İmişli RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Daşkəsən RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 16/18, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 3/0/0, olke.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 17111 ms, sayt fasilə 2, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,ok,ok,xeta,ok,xeta,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
