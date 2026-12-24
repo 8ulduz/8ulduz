@@ -35,7 +35,10 @@ function qur(log = () => {}, run = spawnSync) {
 // Keş yoxdursa ikinci rəy yoxdur. Söndürmək: YAZI_IKINCI=0.
 const IKINCI_REY = { model: "large-v3-turbo", dil_p: 0.7, soz: 4 };
 const ikinciNitq = y => y?.yalniz_dil === true ? y.nitq_s >= 1.6 : (y?.soz || 0) >= IKINCI_REY.soz;
-const ikinciLazim = (y, env = process.env) => env.YAZI_IKINCI !== "0" && Boolean(y?.audio) && ["az", "tr"].includes(y?.dil) && (y.dil_p || 0) < IKINCI_REY.dil_p
+// YAZI_YERLI_CEM=1 (V2 montajı): az və tr nitqi yazıya çevrilmir, ona görə hansının olması əhəmiyyətsizdir. 24 dekabr ölçüsü: 51 ikinci
+// rəydən 38-i yalnız az ilə tr-ni ayırırdı və xəbərin dörd dəqiqəsindən iki dəqiqəyə qədər aparırdı.
+const yerliP = (y, env) => Math.max(y.dil_p || 0, env.YAZI_YERLI_CEM === "1" ? (y.az_p || 0) + (y.tr_p || 0) : 0);
+const ikinciLazim = (y, env = process.env) => env.YAZI_IKINCI !== "0" && Boolean(y?.audio) && ["az", "tr"].includes(y?.dil) && yerliP(y, env) < IKINCI_REY.dil_p
   && ikinciNitq(y) && Boolean(env.VIDEO_DINLE_QOVLUQ) && fs.existsSync(env.VIDEO_DINLE_QOVLUQ);
 // Faylın yazısı: { audio, db, dil, dil_p, nitq_s, soz, metn, hisseler } və ya null (söndürülüb, qurulmadı, alınmadı).
 function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) {
@@ -44,7 +47,7 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
   const y = yazBir(file, { env, log, run });
   if (!ikinciLazim(y, env)) return y;
   const ik = yazBir(file, { env: { ...env, YAZI_MODEL: IKINCI_REY.model, YAZI_QOVLUQ: env.VIDEO_DINLE_QOVLUQ,
-    YAZI_YALNIZ_DIL:"1" }, log, run });
+    YAZI_YALNIZ_DIL:"1", YAZI_PENCERE:"1" }, log, run });
   if (!ik?.audio || !ik.dil) { log(`video: danışığın yazısı — ikinci rəy alınmadı, birinci ilə (${y.dil} ${y.dil_p})`); return y; }
   log(`video: danışığın yazısı — ${y.dil} ${y.dil_p} əmin deyil, ikinci rəy ${IKINCI_REY.model}: ${ik.dil} ${ik.dil_p}, ${ik.soz} söz`);
   return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p } };
@@ -56,7 +59,7 @@ function yaz(file, { env = process.env, log = () => {}, run = spawnSync } = {}) 
 const YAZI_KES = { say: 400, saat: 48 };
 const yaziKes = new Map();
 function yaziAcar(file, env) {
-  try { return `v5|${env.YAZI_DEQIQ_QOVLUQ ? "deqiq" : "adi"}|${env.YAZI_YALNIZ_DIL === "1" ? "dil" : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
+  try { return `v5|${env.YAZI_DEQIQ_QOVLUQ ? "deqiq" : "adi"}|${env.YAZI_YALNIZ_DIL === "1" ? (env.YAZI_PENCERE === "1" ? "dil-pencere" : "dil") : "xarici"}|${crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex")}|${env.YAZI_MODEL || "small"}|${env.YAZI_SANIYE || 180}`; } catch { return ""; }
 }
 function kesOxu(fayl) { try { const j = JSON.parse(fs.readFileSync(fayl, "utf8")); return j && typeof j === "object" ? j : {}; } catch { return {}; } }
 function kesTap(fayl, acar) {
