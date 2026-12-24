@@ -795,14 +795,17 @@ class Pen:
             k=min(1,(self.AREA/((R-L)*(B-T)))**.5)
             shape=tuple(max(48,round(n*k/16)*16) for n in (B-T,R-L))
             hole=(cv.resize(alpha,shape[::-1],interpolation=cv.INTER_AREA)>.12).astype(np.uint8)
-            self.parts.append(((L,T,R,B),alpha,(alpha>.02).astype(np.uint8),shape,hole))
+            shut=(alpha>.02).astype(np.uint8)
+            # From the middle of the widest stroke to the pixels beside it.
+            wide=2*int(np.ceil(cv.distanceTransform(shut,cv.DIST_L2,3).max())+2)+1
+            self.parts.append(((L,T,R,B),alpha,shut,shape,hole,np.ones((wide,wide),np.uint8)))
         models.warm([p[3] for p in self.parts])
 
     def draw(self,image):
         """For every part: what is painted beyond the smooth surroundings."""
         out=[]
         began=time.monotonic()
-        for (L,T,R,B),_,shut,shape,hole in self.parts:
+        for (L,T,R,B),_,shut,shape,hole,_ in self.parts:
             part=np.ascontiguousarray(image[T:B,L:R])
             new=self.models.paint(cv.resize(part,shape[::-1],interpolation=cv.INTER_AREA),hole)
             new=cv.resize(new,(R-L,B-T),interpolation=cv.INTER_CUBIC).astype(np.float32)
@@ -811,9 +814,18 @@ class Pen:
         self.times.append(time.monotonic()-began)
         return out
 
+    @staticmethod
+    def beside(old,smooth,shut,wide):
+        """The darkest and the brightest colours seen beside a stroke. On an
+        even wall the painter makes dashes out of the noise of the encoder."""
+        calm=cv.blur(cv.copyTo(old,1-shut,np.clip(smooth,0,255).astype(np.uint8)),(3,3))
+        low=cv.erode(cv.copyTo(calm,1-shut,np.full_like(old,255)),wide)
+        high=cv.dilate(cv.copyTo(calm,1-shut,np.zeros_like(old)),wide)
+        return low,cv.max(low,high)
+
     def fill(self,image,sides):
         out=image.copy()
-        for n,((L,T,R,B),alpha,shut,_,_) in enumerate(self.parts):
+        for n,((L,T,R,B),alpha,shut,_,_,wide) in enumerate(self.parts):
             old=np.ascontiguousarray(image[T:B,L:R])
             smooth=soft(old,shut)
             new=smooth
@@ -823,6 +835,8 @@ class Pen:
                 fit=np.exp(-(cv.blur(most(cv.absdiff(smooth,then)),(9,9))/16)**2)
                 new=new+more*(share*fit)[:,:,None]
             new=np.clip(new+.5,0,255).astype(np.uint8)
+            low,high=self.beside(old,smooth,shut,wide)
+            new=np.minimum(np.maximum(new,low),high)
             out[T:B,L:R]=cv.blendLinear(new,old,alpha,1-alpha)
         return out
 

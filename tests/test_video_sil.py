@@ -165,6 +165,15 @@ class Berpa(unittest.TestCase):
             # Keçən adamın rəngi hərfin yerində də qalır.
             self.assertLess(self.ferq(c, t, g), 22)
 
+    def test_uydurma_cizgi_cekilmir(self):
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 50:50 + W].copy() for i in range(75)]
+        with mock.patch.object(Evez, "paint", lambda s, im, hole: np.zeros_like(im)):
+            _, cixis, plan, _ = self.loqolu(temiz)
+        self.assertTrue(plan.strokes.any())
+        # Rəng həmişə hərfin yanındakı əsl görüntünün rəngləri arasında qalır.
+        for c, t in zip(cixis, temiz):
+            self.assertGreater(int(c[265:335, 60:320].min()), int(t[250:350, 45:335].min()) - 12)
+
     def test_vaxt_catmayanda_aradaki_kadrlar_da_temizdir(self):
         temiz = [self.yer[0][20 + 2 * i:20 + 2 * i + H, 50:50 + W].copy() for i in range(75)]
         with mock.patch.object(self.m.Pen, "AREA", 9000), mock.patch.object(self.m.time, "monotonic", side_effect=iter(range(10 ** 6))):
