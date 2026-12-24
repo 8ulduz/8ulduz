@@ -25,16 +25,17 @@ function birlesdir(list,ara=.03) {
   }
   return out;
 }
-const PAY=.012, KENAR=.86, QALAN=.55;
+const PAY=.012, KENAR=.86, QALAN=.55, DAR=.6, DAR_EN=.9, DAR_HUND=.08, TOXUN=.03;
 // Ehtiyat payı danışıq altyazısına girməsin.
 function genis(b,danisiq) {
   const l=Math.max(0,b[0]-PAY), t=Math.max(0,b[1]-PAY);
   const q=[l,t,Math.min(1,b[0]+b[2]+PAY)-l,Math.min(1,b[1]+b[3]+PAY)-t];
   return danisiq.some(d=>ortaq(q,d)>ortaq(b,d)) ? b : q;
 }
-// Çəkilişin yuxarı və ya aşağı kənarındakı enli lövhə kəsilir. Kəsim 9:16
-// çəkilişə tətbiq olunmur: o, ekranı tam doldurur. Kəsim danışıq altyazısını
-// aparırsa və ya çəkilişin 45%-dən çoxunu götürürsə, yazı yerində silinir.
+// Çəkilişin yuxarı və ya aşağı kənarındakı enli lövhə kəsilir. 9:16 çəkilişdə
+// bütün eni tutan böyük zolaq ondan kənardakı hissə ilə birlikdə kəsilir (sahib,
+// 2026-12-24), kiçik yazı yerində silinir. Kəsim danışıq altyazısını aparırsa və ya çəkilişin 45%-dən
+// çoxunu götürürsə, yazı yenə yerində silinir.
 function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
   const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
   const pencerede=list=>list.flatMap(([x,y,w,h])=>{
@@ -45,11 +46,14 @@ function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
   const nitq=pencerede(danisiq), list=pencerede(zolaqlar).map(b=>genis(b,nitq));
   if (!list.length) return {ic:ic || null,silinen:[]};
   let ust=0, alt=1;
-  if (c.w/c.h>.6) for (const [,y,w,h] of list) {
-    if (w<.55) continue;
-    if (y+h>=KENAR && y>=.5) alt=Math.min(alt,y);
-    else if (y<=1-KENAR && y+h<=.4) ust=Math.max(ust,y+h);
+  const dar=c.w/c.h<=DAR;
+  for (const [,y,w,h] of list) {
+    if (dar ? w<DAR_EN || h<DAR_HUND : w<.55) continue;
+    if ((dar || y+h>=KENAR) && y>=.5) alt=Math.min(alt,y);
+    else if (y<=1-KENAR && y+h<=(dar ? .3 : .4)) ust=Math.max(ust,y+h);
   }
+  // Zolağın lap üstündəki altyazı yarıdan bölünmür, kəsim onun altından keçir.
+  if (alt<1) for (const [,y,,h] of nitq) if (y<alt && y+h>alt && y+h<=alt+TOXUN) alt=y+h;
   const itir=(t,b)=>nitq.some(d=>ortaq([0,t,1,b-t],d)>0);
   if (alt<1 && itir(alt,1)) alt=1;
   if (ust>0 && itir(0,ust)) ust=0;
