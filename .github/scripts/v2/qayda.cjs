@@ -45,13 +45,35 @@ function sadeAzerbaycanca(w) {
   return w.every(kok) || w.some(s=>/[qx]/.test(s) || /(?:ub|ib)$/.test(s)) ||
     (w.some(kok) && w.some(s=>s.endsWith("lar")));
 }
+// «Nikulinin ilk rolu» tam azərbaycancadır, amma xüsusi hərfi yoxdur.
+// Hər söz orfoqrafiya lüğətindən keçməlidir, tanınmayan yalnız böyük
+// hərflə yazılan ad ola bilər. Türk və ingilis sözü olan başlıq keçmir.
+const EN_KOMEK = new Set("of in on is to by his her he she it its an at as or not first last role has had will can we they".split(" "));
+function lugetAzerbaycanca(raw) {
+  const w = raw.match(/[\p{L}\p{N}]+/gu) || [];
+  if (w.length<2 || w.some(s=>!/^[a-z0-9]+$/i.test(s))) return false;
+  try {
+    const D = require("../dil-yoxla.cjs"), L = D.lugat("az");
+    let esas = 0, taninan = 0;
+    for (const s of w) {
+      if (/^\d+$/.test(s)) continue;
+      const k = D.lowerAz(s), ad = /^[A-Z]/.test(s), var_ = D.taniyir(L,k);
+      if (EN_KOMEK.has(s.toLowerCase()) || EN_SOZ.has(s.toLowerCase()) || D.turkdur(L,k,var_)) return false;
+      if (!var_) { if (!ad) return false; continue; }
+      taninan++;
+      const kok = k.replace(/(?:lar(?:i|in|dan|da)?|dan|da|un|in|u|i|a)$/,"");
+      if (AZ_KOK.has(k) || (!ad && k.length>=5 && kok!==k && D.taniyir(L,kok))) esas++;
+    }
+    return taninan>=2 && esas>0;
+  } catch { return false; }
+}
 function azBasliq(s) {
   const raw = String(s || "").replace(/\s+/g, " ").trim();
   if (raw.length < 8 || kalkadir(raw)) return false;
   const az = /[əğıöüşç]/i.test(raw);
   const w = raw.toLocaleLowerCase("az").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(x => x.length >= 2);
   const en = w.filter(x => EN_SOZ.has(x)).length;
-  return az || (en===0 && sadeAzerbaycanca(w));
+  return az || (en===0 && (sadeAzerbaycanca(w) || lugetAzerbaycanca(raw)));
 }
 // Kadrın sadə təsviri başlıq üçün yetərli deyil. Çıxışın mövzusu,
 // qərarı və ya nəticəsi olmalıdır. Əsər adları bu süzgəcdən keçmir.
