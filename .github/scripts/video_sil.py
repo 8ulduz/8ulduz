@@ -393,8 +393,9 @@ class Motion:
         move=cv.DISOpticalFlow_create(cv.DISOPTICAL_FLOW_PRESET_FAST).calc(a,b,None)
         if not shut.any():
             return move
-        around=cv.dilate(shut,np.ones((3,3),np.uint8))
-        for x,y,w,h,_ in cv.connectedComponentsWithStats(cv.dilate(shut,np.ones((7,7),np.uint8)))[2][1:]:
+        # Close to a hole the filled place still holds the movement back.
+        around=cv.dilate(shut,np.ones((13,13),np.uint8))
+        for x,y,w,h,_ in cv.connectedComponentsWithStats(around)[2][1:]:
             r=self.reach
             part=np.s_[max(0,y-r):y+h+r,max(0,x-r):x+w+r]
             hole,here,grid=around[part],move[part],self.grid[part]
@@ -589,6 +590,13 @@ class Paint:
         lost=float(out[shut>0].mean()) if shut.any() else 0.
         return level,lost,inside
 
+    def direct(self,key,shift,seen):
+        """The same movement measured from this very frame."""
+        m=self.motion
+        _,shut,gray=seen
+        rest=m.flow(gray,cv.cvtColor(m.moved(key.small,shift),cv.COLOR_BGR2GRAY),shut)
+        return m.add(rest,shift)
+
     def known(self,seen):
         """An earlier finished frame of the same place, when the video comes
         back to it after a cut."""
@@ -670,6 +678,13 @@ class Paint:
                 level,lost,inside=self.fits(key,item['shift'],seen)
                 late=self.spent/max(self.budget*(.1+item['number']/self.frames),1e-3)
                 limit=min(16,5*max(1,late))
+                if level>.5*limit:
+                    # Small errors of many moves add up: compare directly.
+                    shift=self.direct(key,item['shift'],seen)
+                    better=self.fits(key,shift,seen)
+                    if better[0]<.9*level:
+                        state['shift']=item['shift']=shift
+                        level,lost,inside=better
                 if (level>limit or lost>.02*max(1,late)) and item['number']-key.number>=4*max(1,late):
                     new=self.finish(item['number'],item['image'],item['mask'],[(key,item['shift'],1.)],inside)
             if new is not None:
