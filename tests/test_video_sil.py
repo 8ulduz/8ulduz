@@ -61,7 +61,8 @@ class Berpa(unittest.TestCase):
                  for i in range(int(len(giris) / addim))]
         self.m.search("", plan, {"zolaqlar": [QUTU], "ortuk": [], "yazilar": [], **ayar}, evez, [], baxis)
         cixis = []
-        say = self.m.Paint(W, H, FPS, plan, evez, 20, len(giris)).run(iter(giris), cixis.append)
+        self.son = self.m.Paint(W, H, FPS, plan, evez, 20, len(giris))
+        say = self.son.run(iter(giris), cixis.append)
         self.assertEqual((say, len(cixis)), (len(giris), len(giris)))
         return giris, cixis, plan, evez
 
@@ -72,6 +73,13 @@ class Berpa(unittest.TestCase):
     def test_suruselen_kamerada_esl_arxa_fon_qayidir(self):
         temiz = [self.yer[0][20 + 5 * i:20 + 5 * i + H, 15 + 2 * i:15 + 2 * i + W].copy() for i in range(75)]
         giris, cixis, plan, _ = self.isle(temiz, [True] * 75)
+        kecen = self.son
+        m = self.m.Motion(plan.lw // 2, plan.lh // 2)
+        for i in (10, 40):
+            a, b = [m.look(giris[j], plan.at(j / FPS)) for j in (i - 1, i)]
+            f = m.flow(b[2], a[2], b[1])
+            bad, _ = m.wrong(b[0], m.moved(a[0], f), a[1] | b[1], f)
+            print("DBG", i, m.w, m.h, "gözlənən", 2 / (W / m.w), 5 / (H / m.h), "dəlik", np.median(f[b[1] > 0], axis=0), "kənar", np.median(f[b[1] == 0], axis=0), "xəta", bad[b[1] == 0].mean(), np.percentile(bad[b[1] == 0], 90), "say", _.sum(), "boya", kecen.painted, kecen.carried, kecen.shots, "maska", (plan.at(1) > 0).mean())
         # Yazının arxası əvvəl onun yanında görünürdü. O görüntü geri qayıdır.
         son = [self.ferq(c, t, g) for c, t, g in list(zip(cixis, temiz, giris))[45:]]
         self.assertLess(np.median(son), 7, son)
