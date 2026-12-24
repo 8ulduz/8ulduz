@@ -126,19 +126,29 @@ class Silinme(unittest.TestCase):
 
     def test_yazinin_arxasi_qonsu_kadrlardan_qayidir(self):
         rng = np.random.default_rng(3)
-        menzere = cv.GaussianBlur(cv.resize(rng.integers(30, 220, (260, 180, 3), dtype=np.uint8), (900, 1300), interpolation=cv.INTER_CUBIC), (0, 0), 1.2)
+        menzere = cv.GaussianBlur(cv.resize(rng.integers(70, 190, (130, 90, 3), dtype=np.uint8), (900, 1300), interpolation=cv.INTER_CUBIC), (0, 0), 1.2)
         temiz = [menzere[20 + 9 * i:20 + 9 * i + H, 15 + 11 * i:15 + 11 * i + W].copy() for i in range(12)]
         kadrlar = [self.yazi(t.copy()) for t in temiz]
         qutu = [[.09, .26, .8, .08]]
         yalniz = self.m.Erase(W, H, qutu, kadrlar)
         e = self.m.Erase(W, H, qutu, kadrlar)
         e.now = yalniz.now = 5
+        self.assertEqual([j[0] for j in e.jobs], ["text"])
         (L, T, R, B), maska = e.jobs[0][1], e.jobs[0][2]
         def ferq(im):
             return np.abs(im.astype(int) - temiz[5])[T:B, L:R][maska > 0].mean()
         hamar = ferq(yalniz.apply(kadrlar[5]))
         esl = ferq(e.apply(kadrlar[5], [(j, kadrlar[j]) for j in (8, 2, 10, 0)]))
         self.assertLess(esl, hamar * .5)
+
+    def test_duran_basliq_deyisen_yazi_sayilmir(self):
+        # Parlaq mənzərə hərfləri bəzi kadrlarda dəyişik göstərir.
+        def parlaq(i):
+            im = np.clip(self.temiz(i).astype(int) + 70, 0, 255).astype(np.uint8)
+            cv.circle(im, (80 + 35 * i, 290), 45, (255, 255, 255), -1)
+            return self.yazi(im)
+        e = self.m.Erase(W, H, [[.09, .26, .8, .08]], [parlaq(i) for i in range(12)])
+        self.assertEqual([j[0] for j in e.jobs], ["text"])
 
     def test_nisanin_qutudan_kenar_ikinci_setri_de_silinir(self):
         def nisanli(i):

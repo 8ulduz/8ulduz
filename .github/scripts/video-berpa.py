@@ -5,6 +5,7 @@ native-resolution regions, track the surrounding scene across frames and
 inpaint only the parts which stay occluded. No stock or generated frames.
 """
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import subprocess
@@ -166,15 +167,15 @@ class Captions:
     screen, so it may be wider than the measured box. Only the letters with
     their outline are filled, and nothing is touched while no text is shown.
     """
-    SPAN,KEEP=3,66
+    SPAN=3
 
     def __init__(self,colours,h,rows,cover=None):
         self.colours,self.h,self.rows,self.cover=colours,h,rows,cover
         self.reach,self.plate,self.far=2,None,46
         # Without a common colour the strokes are found by their contrast.
         self.kernel=self.columns=None
-        self.queue=deque()
-        self.first=self.now=0
+        self.queue=[]
+        self.first=0
         self.size=[]
 
     @staticmethod
@@ -254,20 +255,19 @@ class Captions:
         self.queue.append(self.hole(image))
         self.size.append(0 if self.queue[-1] is None else cv.countNonZero(self.queue[-1]))
 
-    def take(self,image):
-        n=self.now
-        self.now+=1
-        if n>=self.first+len(self.queue):
-            return self.hole(image)
-        while self.first<n-self.KEEP:
-            self.queue.popleft()
-            self.first+=1
-        return self.at(n)
+    def take(self,image,n):
+        return self.at(n) if n<len(self.queue) else self.hole(image)
+
+    def forget(self,n):
+        """Frames before this one are not needed any more."""
+        for i in range(self.first,min(n,len(self.queue))):
+            self.queue[i]=None
+        self.first=max(self.first,n)
 
     def at(self,n):
         """Captions fade in and out, so the frames around this one count too."""
         total=None
-        for i in range(max(0,n-self.SPAN-self.first),min(len(self.queue),n+self.SPAN+1-self.first)):
+        for i in range(max(0,n-self.SPAN),min(len(self.queue),n+self.SPAN+1)):
             mask=self.queue[i]
             if mask is not None:
                 total=mask if total is None else cv.bitwise_or(total,mask)
@@ -483,6 +483,13 @@ class Erase:
         texts=1+sum(not same(a,b) for a,b in zip(frames,frames[1:]))
         # How much of the time the most frequent text is on the screen.
         share=max(sum(same(a,b) for b in frames) for a in frames)/len(frames)
+        # A title which never leaves the screen is not a caption, even when
+        # bright scenery around it makes its letters look different.
+        stay=np.mean([Captions.near(c,colour,60)>0 for c in crops],axis=0)>=.8
+        stay,_=Captions.lines((stay*255).astype(np.uint8),h,rows)
+        usual=np.median([cv.countNonZero(shown[i][0]) for i in frames])
+        if stay is not None and cv.countNonZero(stay)>=.3*usual:
+            texts,share=1,1.
         # Speakers may have captions of different colours.
         colours=[colour]
         for other in options:
@@ -630,6 +637,11 @@ class Erase:
         frame=np.zeros(seen.shape,bool)
         frame[inner]=True
         seen[edge&frame]=255
+        if moving:
+            # The scene moves, so a spot with the colour of the letters which
+            # never changes is a letter as well.
+            fill=np.median(look[seen>0],axis=0)
+            seen[frame&(drift<18)&(np.abs(look.astype(np.int16)-fill).max(axis=2)<42)]=255
         for calm in (10,20):
             self.solid(look,drift<calm,around,seen,ring,frame,size/k)
         panel=self.panel(look,still,seen,inner,round(.05*size/k))
@@ -646,7 +658,7 @@ class Erase:
                 cw,ch=cv.boundingRect(c)[2:]
                 if min(cw,ch)>.028*size/k and max(cw,ch)<tall and .55<cw/ch<1.8:
                     cv.drawContours(seen,[cv.convexHull(c)],-1,255,-1)
-            wide=max(3,round((.016 if force else .012)*size/k))|1
+            wide=max(3,round((.022 if force else .017)*size/k))|1
             seen=cv.dilate(seen,cv.getStructuringElement(cv.MORPH_ELLIPSE,(wide,wide)))
             mask=seen
             cut=self.cut(box,look,drift,around,mask,inner,ring,size/k)
@@ -799,7 +811,7 @@ class Erase:
     def solid(look,still,around,seen,ring,frame,size):
         # Emoji are too wide to be strokes. They stand still while the footage
         # around them moves, and lie wholly inside the measured box.
-        if still[ring].mean()>=.35:
+        if still[ring].mean()>=.5:
             return
         blob=(still&frame&(np.abs(look.astype(np.int16)-around).max(axis=2)>30)).astype(np.uint8)
         blob=cv.morphologyEx(blob,cv.MORPH_OPEN,np.ones((3,3),np.uint8))
@@ -924,14 +936,16 @@ class Erase:
                 out[a-y0:b-y0]|=hole[a-top:b-top,x0:x1]
         return out
 
-    def apply(self,image,donors=()):
+    def apply(self,image,donors=(),number=None):
         """Donors are (number of the frame, original frame) near this one."""
         if not self.jobs:
             return image
+        n=self.now if number is None else number
+        self.now=n+1
         if self.closed is None:
             self.close()
         out=image.copy()
-        holes=[data.take(self.small(image[T:B])) if kind=='live' else data if kind=='text' else None
+        holes=[data.take(self.small(image[T:B]),n) if kind=='live' else data if kind=='text' else None
             for kind,(L,T,R,B),data,_,_ in self.jobs]
         for (kind,(L,T,R,B),data,alpha,_),hole in zip(self.jobs,holes):
             if kind=='panel':
@@ -939,11 +953,10 @@ class Erase:
                 fill=self.extend(out,data,(L,T,R,B))
                 out[T:B,L:R]=np.clip(old*(1-alpha)+fill*alpha+.5,0,255).astype(np.uint8)
             elif hole is not None and hole.any():
-                self.lift(out,hole,L//self.k,T//self.k,donors)
-        self.now+=1
+                self.lift(out,hole,L//self.k,T//self.k,donors,n)
         return out
 
-    def lift(self,image,hole,left,top,donors):
+    def lift(self,image,hole,left,top,donors,n):
         """Take the letters away: pixels of the scene seen in nearby frames
         first, a smooth transition only where no frame shows the scene."""
         k=self.k
@@ -960,7 +973,7 @@ class Erase:
         rest=full.copy()
         result=area.copy()
         if donors:
-            self.borrow(src,result,full,rest,(x0,y0,x1,y1),donors)
+            self.borrow(src,result,full,rest,(x0,y0,x1,y1),donors,n)
         if rest.any():
             fill=self.soft(cv.resize(result,full.shape[::-1],interpolation=cv.INTER_AREA),rest)
             self.blend(result,cv.resize(fill,size,interpolation=cv.INTER_LINEAR),rest)
@@ -972,62 +985,74 @@ class Erase:
         alpha=alpha.astype(np.float32)[:,:,None]/255
         below[:]=np.clip(below*(1-alpha)+above*alpha+.5,0,255).astype(np.uint8)
 
-    def borrow(self,src,result,full,rest,window,donors):
-        """Copy the scene from other frames, moved along with the camera."""
+    def borrow(self,src,result,full,rest,window,donors,n):
+        """Copy the scene from other frames. Near and far objects move apart,
+        so every spot follows its own motion; under the letters the motion of
+        their surroundings continues."""
         x0,y0,x1,y1=window
-        k,n=self.k,self.now
+        k=self.k
         wh=full.shape[::-1]
         brush=np.ones((5,5),np.uint8)
-        clear=cv.bitwise_not(cv.dilate(cv.bitwise_or(self.hidden(n,window),full),brush))
-        gray=cv.cvtColor(src,cv.COLOR_BGR2GRAY)
-        points=cv.goodFeaturesToTrack(gray,60,.01,6,mask=clear)
-        if points is None or len(points)<6:
+        closed=cv.dilate(cv.bitwise_or(self.hidden(n,window),full),brush)
+        clear=closed==0
+        if clear.sum()<200:
             return
-        enough=.03*cv.countNonZero(full)
+        # Motion is measured at half size: it is smooth and four times faster.
+        half=(max(16,wh[0]//2),max(16,wh[1]//2))
+        def ready(image,hole):
+            image=cv.resize(image,half,interpolation=cv.INTER_AREA)
+            hole=cv.resize(hole,half,interpolation=cv.INTER_NEAREST)
+            return cv.cvtColor(np.clip(self.soft(image,hole),0,255).astype(np.uint8),cv.COLOR_BGR2GRAY),hole
+        gray,shut=ready(src,closed)
+        flow=cv.DISOpticalFlow_create(cv.DISOPTICAL_FLOW_PRESET_FAST)
+        grid=np.dstack(np.meshgrid(np.arange(wh[0],dtype=np.float32),np.arange(wh[1],dtype=np.float32)))
+        total=cv.countNonZero(full)
         for number,frame in donors:
-            if cv.countNonZero(rest)<=enough:
+            if cv.countNonZero(rest)<=.02*total:
                 break
-            other=frame[y0*k:y1*k,x0*k:x1*k]
-            low=cv.resize(other,wh,interpolation=cv.INTER_AREA)
-            free=cv.bitwise_not(cv.dilate(self.hidden(number,window),brush))
-            target=cv.cvtColor(low,cv.COLOR_BGR2GRAY)
-            q,ok,err=cv.calcOpticalFlowPyrLK(gray,target,points,None,winSize=(17,17),maxLevel=3,
-                criteria=(cv.TERM_CRITERIA_COUNT|cv.TERM_CRITERIA_EPS,14,.05))
-            good=((ok==1)&(err<17)).ravel()
-            if good.sum()<6:
-                continue
-            mat,inliers=cv.estimateAffinePartial2D(points[good],q[good],ransacReprojThreshold=1.5,maxIters=100)
-            if mat is None or inliers.sum()<max(6,.5*good.sum()) or not .88<mat[0,0]<1.13 or abs(mat[0,1])>.12:
-                continue
-            valid=cv.warpAffine(free,mat,wh,flags=cv.WARP_INVERSE_MAP|cv.INTER_NEAREST)
+            low=cv.resize(frame[y0*k:y1*k,x0*k:x1*k],wh,interpolation=cv.INTER_AREA)
+            block=cv.dilate(self.hidden(number,window),brush)
+            target,taken=ready(low,block)
+            move=flow.calc(gray,target,None)
+            move=self.soft(np.dstack([move,move[:,:,0]]),cv.bitwise_or(shut,taken))[:,:,:2]
+            move=cv.resize(np.ascontiguousarray(move),wh,interpolation=cv.INTER_LINEAR)
+            move[:,:,0]*=wh[0]/half[0]
+            move[:,:,1]*=wh[1]/half[1]
+            at=grid+move
+            valid=cv.remap(cv.bitwise_not(block),at,None,cv.INTER_NEAREST,borderMode=cv.BORDER_CONSTANT,borderValue=0)
             missing=cv.bitwise_and(rest,valid)
-            if cv.countNonZero(missing)<.02*cv.countNonZero(full):
+            if cv.countNonZero(missing)<.02*total:
                 continue
-            patch=cv.warpAffine(low,mat,wh,flags=cv.WARP_INVERSE_MAP|cv.INTER_LINEAR)
-            common=cv.bitwise_and(clear,valid)
-            if cv.countNonZero(common)<200:
+            patch=cv.remap(low,at,None,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+            common=clear&(valid>0)
+            if common.sum()<200:
                 continue
             gap=src.astype(np.float32)-patch
-            dif=np.abs(gap).max(axis=2)
-            if dif[common>0].mean()>16:
-                continue
-            # Something moved here on its own: this frame shows another scene.
-            bad=((dif>30)&(common>0)).astype(np.uint8)
-            bad=cv.dilate(cv.morphologyEx(bad,cv.MORPH_OPEN,np.ones((2,2),np.uint8)),np.ones((9,9),np.uint8))
-            missing[bad>0]=0
+            # How well this frame agrees with the visible scene around a spot.
+            weight=cv.blur(common.astype(np.float32),(15,15))
+            error=cv.blur(np.abs(gap).max(axis=2)*common,(15,15))/np.maximum(weight,1e-3)
+            error=self.spread(error,weight>.05)
+            missing[error>20]=0
             if not missing.any():
                 continue
+            trust=common&(error<=20)
             # The light may differ a little between the frames.
-            trust=(common>0)&(bad==0)
-            if not trust.any():
-                continue
-            gap=self.soft(gap,np.where(trust,0,255).astype(np.uint8))
-            move=mat.copy()
-            move[:,2]*=k
-            size=(other.shape[1],other.shape[0])
-            sharp=cv.warpAffine(other,move,size,flags=cv.WARP_INVERSE_MAP|cv.INTER_LINEAR).astype(np.float32)
-            self.blend(result,sharp+cv.resize(cv.blur(gap,(7,7)),size,interpolation=cv.INTER_LINEAR),missing)
+            gap=self.soft(np.clip(gap,-40,40),np.where(trust,0,255).astype(np.uint8))
+            result_low=np.clip(patch+cv.blur(gap,(9,9)),0,255).astype(np.uint8)
+            self.blend(result,cv.resize(result_low,result.shape[1::-1],interpolation=cv.INTER_CUBIC) if k>1 else result_low,missing)
             rest[missing>0]=0
+
+    @staticmethod
+    def spread(values,known):
+        """Under wide letters the nearest measured error counts."""
+        if known.all():
+            return values
+        if not known.any():
+            return np.full_like(values,255)
+        _,label=cv.distanceTransformWithLabels((~known).astype(np.uint8),cv.DIST_L2,3,labelType=cv.DIST_LABEL_PIXEL)
+        table=np.zeros(label.max()+1,np.float32)
+        table[label[known]]=values[known]
+        return table[label]
 
     def watch(self,image):
         """Look at a frame before its turn comes."""
@@ -1133,10 +1158,17 @@ def main(file,out,config,montage=()):
         '-c:a','copy','-map_metadata','-1','-y',out]
     enc=subprocess.Popen(command,stdin=subprocess.PIPE)
     # Limit retained originals, even for portrait 4K footage.
-    step=max(1,min(10,200000000//(w*h*24)))
+    step=max(1,min(10,(480000000 if erase.jobs else 200000000)//(w*h*24)))
     future=deque()
     past=deque(maxlen=6*step)
     count=done=0
+    # Frames do not depend on each other, so several are cleaned at once.
+    crew=ThreadPoolExecutor(3)
+    ready=deque()
+    def clean(cur,refs,near,number):
+        return np.ascontiguousarray(erase.apply(restore.fix(cur,refs),near,number))
+    def send():
+        enc.stdin.write(memoryview(ready.popleft().result()))
     try:
         while True:
             data=dec.stdout.read(w*h*3)
@@ -1163,20 +1195,28 @@ def main(file,out,config,montage=()):
                 refs.append((len(past),*past[0]))
             near=[]
             if erase.jobs:
-                for hop in (step,3*step,6*step):
+                for hop in (max(1,step//2),2*step,6*step):
                     if len(future)>=hop:
                         near.append((done+hop,future[hop-1][0]))
                     if len(past)>=hop:
                         near.append((done-hop,past[-hop][0]))
-            enc.stdin.write(memoryview(np.ascontiguousarray(erase.apply(restore.fix(cur,refs),near))))
+            ready.append(crew.submit(clean,cur,refs,near,done))
             past.append(cur)
             done+=1
+            if len(ready)>5:
+                send()
+            for job in erase.jobs:
+                if job[0]=='live':
+                    job[2].forget(done-6*step-12)
+        while ready:
+            send()
         enc.stdin.close()
         if dec.wait() or enc.wait() or not count:
             raise ValueError('ffmpeg')
         shown=[round(i/fps,2) for i in erase.moments()]
         print('OK',count,*(['ANLAR',*shown] if shown else []))
     finally:
+        crew.shutdown(wait=True,cancel_futures=True)
         for proc in (dec,enc):
             if proc.poll() is None:
                 proc.kill()
