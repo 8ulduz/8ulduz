@@ -1,4 +1,3 @@
-v2 az: 3 namizəd (keçdi 1, təhlükəsizlik 1, başqa 1): tg-gencexeberaz/38727 2dəq keçdi | 2136087827188531458 50dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 149dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 1: 2135470511639638277
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 8 digər 2 təsdiq 4 şəxsi 0
 v2 az: 3 namizəd (keçdi 1, təhlükəsizlik 1, başqa 1): tg-gencexeberaz/38727 2dəq keçdi | 2136087827188531458 50dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 149dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -34,7 +33,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 13 digər 2 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 10 digər 2 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 8 digər 2 təsdiq 5 şəxsi 0
 v2 az: 2 namizəd (təhlükəsizlik 1, başqa 1): 2136087827188531458 51dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2136062699922477184 150dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136071398192009555 — mövzu seçimi bağlıdır
 v2 skip: 2136069629453725890 — mövzu seçimi bağlıdır
 v2 skip: 2136069387786547609 — mövzu seçimi bağlıdır
 v2 skip: 2136067250977427489 — təhlükəsizlik rəddi yapışıqdır (qan: Çayın məcrasından çıxması nəticəsində şaxtanı su basıb.)
@@ -53,3 +51,5 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 824 ms — gələn 107, blok 19, köhnə 1, təkrar 32, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 5dəq-az 0, kvota-az 0
 v2 fetch: IG sıra kes/873/8/5/0,kes/60/8/5/0,kes/30/8/8/0,kes/392/8/2/2,kes/92/8/2/0,kes/963/8/5/5,kes/212/8/2/0,kes/242/8/6/3,ok/0/8/3/3,kes/452/8/4/4,kes/332/8/2/1,kes/753/8/6/6,kes/723/8/1/1,kes/512/8/4/4,kes/362/8/8/0,kes/272/8/8/7,kes/182/8/4/4,kes/1053/8/8/8, sorğu 1, saat 90/100
 v2 tesdiq: 2136062057917386882 — Xeyriyyə məqsədilə pulsuz süd paylayan qardaşlar bir vətəndaşın davranışından təəccübləniblər. — mesaj 3977
+v2 fetch: TG axtarışı 30001 ms, cavab 72/72, müddət 10196 ms, yeni video var
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
