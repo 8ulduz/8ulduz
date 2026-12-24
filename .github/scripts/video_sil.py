@@ -778,6 +778,7 @@ class Pen:
     def __init__(self,w,h,plan,models,budget,frames):
         self.models,self.budget,self.frames=models,budget,max(1,frames)
         self.parts=[]
+        self.crumb=max(3,round(.012*min(w,h)))
         self.step=1
         self.times=[]
         self.count=0
@@ -837,8 +838,23 @@ class Pen:
             new=np.clip(new+.5,0,255).astype(np.uint8)
             low,high=self.beside(old,smooth,shut,wide)
             new=np.minimum(np.maximum(new,low),high)
-            out[T:B,L:R]=cv.blendLinear(new,old,alpha,1-alpha)
+            out[T:B,L:R]=self.even(cv.blendLinear(new,old,alpha,1-alpha),shut)
         return out
+
+    def even(self,part,shut):
+        """The encoder leaves crumbs around sharp letters. On an even place,
+        a wall or the sky, nothing else is there and they are taken too."""
+        g=self.crumb
+        hole=cv.dilate(shut,np.ones((2*g+1,2*g+1),np.uint8))
+        flat=np.clip(soft(part,hole)+.5,0,255).astype(np.uint8)
+        size=(4*g+1,4*g+1)
+        seen=1-cv.dilate(hole,np.ones((3,3),np.uint8))
+        rough=most(cv.absdiff(flat,cv.blur(flat,(9,9)))).astype(np.float32)*seen
+        rough=cv.blur(rough,size)/np.maximum(cv.blur(seen.astype(np.float32),size),.02)
+        # Crumbs are lighter and darker in turn, a real thing is not.
+        apart=most(cv.absdiff(cv.blur(part,(9,9)),cv.blur(flat,(9,9)))).astype(np.float32)
+        share=np.exp(-(rough/3)**2-(cv.blur(apart,(9,9))/8)**2)*cv.blur(hole.astype(np.float32),(3,3))
+        return cv.blendLinear(flat,np.ascontiguousarray(part),share.astype(np.float32),(1-share).astype(np.float32))
 
     def run(self,source):
         """The same frames without the strokes. When there is no time for

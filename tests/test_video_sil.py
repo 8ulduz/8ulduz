@@ -174,6 +174,21 @@ class Berpa(unittest.TestCase):
         for c, t in zip(cixis, temiz):
             self.assertGreater(int(c[265:335, 60:320].min()), int(t[250:350, 45:335].min()) - 12)
 
+    def test_hamar_yerde_herfin_kenar_izi_de_silinir(self):
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 50:50 + W].copy() for i in range(75)]
+        for k in temiz[30:45]:
+            k[230:370] = (170, 172, 168)
+        iz = cv.dilate(self.loqo(np.zeros((H, W, 3), np.uint8)), np.ones((7, 7), np.uint8))[:, :, 0] > 0
+        dama = (np.indices((H, W)).sum(axis=0) // 2 % 2 * 2 - 1) * 14
+
+        def izli(im, metn=None):
+            im[iz] = np.clip(im[iz].astype(int) + dama[iz][:, None], 0, 255)
+            return self.loqo(im)
+        with mock.patch.object(type(self), "yaz", staticmethod(izli)):
+            _, cixis, plan, _ = self.isle(temiz, [True] * 75, zolaqlar=[], ortuk=[[.15, .42, .7, .1]])
+        self.assertTrue(plan.strokes.any())
+        self.assertLess(float(np.abs(cixis[37][265:335, 60:320].astype(int) - temiz[37][265:335, 60:320]).mean()), 2)
+
     def test_vaxt_catmayanda_aradaki_kadrlar_da_temizdir(self):
         temiz = [self.yer[0][20 + 2 * i:20 + 2 * i + H, 50:50 + W].copy() for i in range(75)]
         with mock.patch.object(self.m.Pen, "AREA", 9000), mock.patch.object(self.m.time, "monotonic", side_effect=iter(range(10 ** 6))):
