@@ -8201,7 +8201,7 @@ def section_page(slug, label, desc, articles, limit=30, stories=(), titles=None)
     # başlayır (QIRMIZI XƏTT 3). Qalan hər səhifəyə keçid günlük arxivdədir (write_story_archive, xeber/gun/).
     lis.extend(f'<li><a href="../../xeber/{sid}/">{_xml(title)}</a> <small>{_xml(source)}</small></li>' for _, sid, title, source in extra[:SECTION_STORY_MAX])
     # Komanda, oyun və liqa səhifələri (.github/scripts/komanda-sehife.cjs) yayım addımında yazılır, updater-in qovluğunda yoxdur: keçid daimidir.
-    more = '<p><a href="../../idman/komanda/">Komandalar və liqalar: oyunlar, nəticələr, cədvəllər</a></p>' if slug == "idman" else ""
+    more = '<p><a href="../../idman/komanda/">Komandalar və liqalar: oyunlar, nəticələr, cədvəllər</a> · <a href="../../idman/transfer/">Futbol transferləri</a></p>' if slug == "idman" else ""
     return _page_html(slug, label, desc, f"{more}<ul>{''.join(lis)}</ul>")
 
 # index.html-dəki siyasətlə eynidir (tests/browser-logic.test.cjs). connect-src qəsdən yoxdur: canlı kanala sorğu bloklanmasın.

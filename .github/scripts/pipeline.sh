@@ -417,7 +417,7 @@ topic_pages() {
   return 0
 }
 
-# Komanda, oyun və liqa səhifələri (idman/komanda/, idman/oyun/, idman/liqa/, sitemap-idman.xml; 2026-12-25): data/futbol-dan, şəbəkəsiz.
+# Komanda, oyun, liqa və transfer səhifələri (idman/komanda/, idman/oyun/, idman/liqa/, idman/transfer/, sitemap-idman.xml; 2026-12-25): data/futbol-dan, şəbəkəsiz.
 # topic_pages-dən sonra: klubun mövzu səhifəsinə keçid verir. Alınmasa əvvəlki səhifələr qalır, yarımçıq yazılan yeniləri silinir.
 team_pages() {
   command -v node >/dev/null 2>&1 || return 0
@@ -425,7 +425,7 @@ team_pages() {
     echo "::warning::Komanda səhifələri yazılmadı, əvvəlkilər qalır"
     # Hər yol ayrıca: biri HEAD-də yoxdursa (ilk yayım, oyunsuz ara) bir əmr heç birini qaytarmırdı.
     local name
-    for name in idman/komanda idman/oyun idman/liqa sitemap-idman.xml; do
+    for name in idman/komanda idman/oyun idman/liqa idman/transfer sitemap-idman.xml; do
       git -C "$REPO_DIR" checkout -q HEAD -- "$name" 2>/dev/null
       git -C "$REPO_DIR" clean -fdq -- "$name" 2>/dev/null
     done
@@ -508,6 +508,14 @@ milli_step() {
   return 0
 }
 
+# Futbol transferləri (2026-12-25): Vikipediyanın siyahıları → data/transfer/*.json (.github/scripts/transfer.cjs). Skript özü 3 saatda bir
+# soruşur, dövrədə ən çox 4 siyahı; alınmasa əvvəlki fayllar qalır.
+transfer_step() {
+  command -v node >/dev/null 2>&1 || return 0
+  env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 60 node "$REPO_DIR/.github/scripts/transfer.cjs" "$WORK" || echo "transferlər xəta verdi"
+  return 0
+}
+
 # Şəkil keşi (sahib 2026-11-27: «Bəli, qur»; docs/img-worker.md): ilk ekranın təzə şəkilləri img Worker-dən bir dəfə soruşulur ki,
 # R2-yə düşsün və ilk oxucu soyuq wsrv.nl-i gözləməsin. Yalnız IMG_HOST (repo dəyişəni) qoyulanda; yavaş dövrədədir, xəbər dövrəsi
 # gözləmir. Ən çox 45 s (skriptin öz həddi 35 s, 3 paralel sorğu); alınmasa növbəti dövrə yenə soruşur.
@@ -529,6 +537,7 @@ slow_loop() {
     local began=$SECONDS left
     run_py --slow "$SLOW_LIMIT" || echo "yavaş dövrə xəta verdi"
     milli_step
+    transfer_step
     left=$((SLOW_EVERY - (SECONDS - began)))
     [ "$left" -gt 0 ] && sleep "$left"
   done
