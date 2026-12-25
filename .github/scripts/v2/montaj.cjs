@@ -411,6 +411,18 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
 });
 const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
 const xeberHazir = () => xeberler.some(k=>Q.azSayilir(isler.get(k)?.msg?.hazir?.sec));
+// Gedən və ya hazır olub göndərilməyən sahib və xəbər montajı.
+const yarimciq = () => ["sahib",...xeberler].some(k => { const j = isler.get(k); return j && (!j.msg || j.msg.hazir); });
+// Proses bağlananda montajçılar onu açıq saxlamasın: nəticəni alan yoxdur.
+function dayandir({ kill = process.kill, tap = ovladlar } = {}) {
+  let say = 0;
+  for (const job of isler.values()) {
+    if (job.msg || !Number.isInteger(job.pid) || job.pid <= 1) continue;
+    for (const pid of [job.pid,...tap(job.pid)]) try { kill(pid,"SIGKILL"); } catch {}
+    say++;
+  }
+  return say;
+}
 const sahibGedir = () => isler.has("sahib");
 const sahibUzanir = (state,now) => state.montaj?.sahib?.cehd > 1 || now-state.montaj?.sahib?.t >= 180000;
-module.exports = { yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
+module.exports = { yarimciq, dayandir, yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
