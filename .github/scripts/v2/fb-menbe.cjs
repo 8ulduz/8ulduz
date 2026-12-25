@@ -64,10 +64,12 @@ function aday(v,p,m,now,token,meta) {
   if (!NOMRE.test(v?.id) || v.from?.id!==p.id || v.is_crosspost_video ||
       (v.published!==true && !(meta && v.published===undefined)) ||
       !Q.tezePenceresinde(now-Date.parse(v.created_time))) return;
-  const raw = [v.title,v.description].filter(t=>typeof t==="string").join("\n");
+  const raw = [v.title,v.description].filter(t=>typeof t==="string").join("\n\n");
   const beynelxalq=Q.beynelxalqVideo(m.ad);
   const lang=m.ad==="AnewZ TV"?"en":"az";
-  const text = VK.metnTemiz(raw);
+  // Sətirlər təmizləmədən əvvəl birləşir: siyahı nişanı və ayırıcı sətir silinəndə
+  // ayrı maddələr bir cümlə kimi görünməsin.
+  const text = Q.butovSetirler(raw).map(x=>VK.metnTemiz(x.s)).filter(Boolean).join("\n\n");
   const muellif = VK.muellifOf(raw,[m.ad,m.kanal]);
   if (raw.includes(token) || (lang==="az" ? !Q.azBasliq(text) : !/[a-z]{3,}/i.test(text)) ||
       VK.muxalifetMetn(raw) || VK.muxalifet(muellif)) return;

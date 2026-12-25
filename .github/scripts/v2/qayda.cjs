@@ -103,16 +103,66 @@ function linksiz(s) {
 }
 // İlk sətir rubrika, əsas xəbər növbəti sətir ola bilər. Seçim,
 // təkrar yoxlaması və montaj eyni mənbə başlığını görməlidir.
+const RUBRIKA = /^(?:son dəqiqə|təcili(?: xəbər)?|günün xəbəri|video|xəbər)[!:,. –—-]*$/iu;
+const QEYRI_XEBER = /[@#]|https?:|www\.|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu;
+const XIDMET = /^\(?(?:video|foto|görüntü|kadr|çəkiliş|видео|фото|источник|source|credit|photo|via)(?!\p{L})|^\S+\.\p{L}{2,}(?:\/|$)|abunə ol|follow|subscribe|link in bio|подпис|ссылк/iu;
+// Təsvirin altındakı çağırış, sual və imza da kiçik hərflə başlaya bilər.
+const CAGIRIS = new RegExp("^(?:müəllif|avtor|автор|kaynak|yazar)\\s*[:–—-]|^link(?!\\p{L})|^\\S+\\.\\p{L}{2,3}\\s+(?:xəbər|bildir|yaz)|^dm (?:for|us|me)(?!\\p{L})|" +
+  "^(?:son xəbərlər|bizimlə əlaqə|kanala qoşul|kanalımıza|xəbərləri bizdən|наш канал)|" +
+  "(?<!\\p{L})(?:(?:şərh|rəy)(?:lər)?də|bio(?:da)?|bəyən(?:in|məyi)|paylaşın|izləyin|unutma(?:yın)?|fikr(?:iniz|inizi)|sizcə|siz nə|nə düşünürsünüz|" +
+  "takip (?:et\\p{L}*|edin)|yorum(?:lara|larda|unuzu)|beğenmeyi|unutmayın|abone ol|лайк\\p{L}*|(?:пиши|жд|делитесь)[^.!?]{0,30}коммент\\p{L}*|в коммент(?:ах|ариях)|в (?:профиле|шапке)|как (?:вам|думаете)|" +
+  "что (?:вы )?думаете|comment (?:below|your)|tag (?:a|your|someone)|what do you think|like and)(?!\\p{L})","iu");
+const HESAB = /\S\s+\d{1,3}\s*[:–-]\s*\d{1,3}\s+\S/u;
+// «Qarabağ 3:1 Neftçi» bitmiş sətirdir, «Qarabağ 3:1 hesabı ilə» isə davam edir.
+const HESAB_SETRI = /(?<![Ss]aat)\s\d{1,3}\s*[:–-]\s*\d{1,3}\s+\p{Lu}[\p{L}\s.'’-]{0,30}$/u;
+const bezeksiz = s => s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"");
+// Müəllif cümləni sətirlərə bölə bilər: «…4 avtomobilin eyni anda ⏎ cərimələnməsinə
+// səbəb oldu» (tg-sia_az/14578). Yarımçıq sətir başlıq deyil. Davamı bitişik sətrin
+// kiçik hərfi, vergül, bağlayıcı və ya böyük hərflə yazılmış yiyəlik hal göstərir.
+// Boş sətir həmişə sərhəddir. Rubrika, hesab, keçid və çağırış cümlənin davamı deyil.
+function davamdir(a, b) {
+  const son = bezeksiz(a);
+  if (!/\p{L}/u.test(son) || /[.!?…:;؟？]["»”)]*$/u.test(son) || RUBRIKA.test(son) || /^#[\p{L}\d_]+$/u.test(son) ||
+      QEYRI_XEBER.test(b) || XIDMET.test(b) || CAGIRIS.test(b) || HESAB.test(b) || HESAB_SETRI.test(son) || kecidYazisi(b)) return false;
+  // «iPhone» yeni cümlənin ilk sözü də ola bilər.
+  if (/^["“«(]?(?=[\p{Script=Latin}\p{Script=Cyrillic}])\p{Ll}(?!\p{Lu})/u.test(b)) return true;
+  return /^["“«(]?[\p{L}\p{N}]/u.test(b) && (/(?:,|(?<!\p{L})(?:və|ki|ilə|həm|amma|lakin))$/iu.test(son) ||
+    (!/\p{Ll}/u.test(son+b) && /N[IİUÜ]N$/u.test(son)));
+}
+function butovSetirler(metn) {
+  const out = [];
+  let bosluq = true;
+  for (const xam of String(metn || "").normalize("NFC").split(/\r?\n/)) {
+    const s = xam.trim();
+    if (!s) { bosluq = true; continue; }
+    const son = out.at(-1), davam = s.replace(/(?:\s*#[\p{L}\d_]+)+$/u,"");
+    if (!bosluq && son.say<5 && son.s.length<300 && davamdir(son.s,davam)) { son.s += " "+davam; son.say++; }
+    else out.push({s,say:1,ilk:s.length});
+    bosluq = false;
+  }
+  // Birləşən hissədə yalnız sətrin kəsdiyi cümlə qalır, sonrakılar ayrıdır.
+  // Birinci sətirdə tam cümlə varsa, o özü bəsdir. «SON DƏQİQƏ! Metropolitendə
+  // rəis ⏎ vəzifəsindən azad edildi» isə iki sözlük nidada kəsilmir.
+  return out.flatMap(({s,say,ilk})=>{
+    if (say===1) return [{s,say}];
+    const son = cumleSonlari(s), tam = son.findLast(i=>i<ilk && s.slice(0,i).match(/\p{L}+/gu)?.length>3), n = tam || son.find(i=>i>=ilk);
+    return n ? [{s:s.slice(0,n),say:tam ? 1 : say},{s:s.slice(n).trim(),say:1}] : [{s,say}];
+  });
+}
+// Adın və ixtisarın nöqtəsi cümlənin sonu deyil: «S. Vurğun», «prof. Əliyev», «ул. Ленина».
+const KISALTMA = /(?<!\p{L})(?:\p{L}|prof|dos|doç|akad|dr|mr|mrs|ms|st|vs|no|jr|küç|pr|mln|mlrd|min|səh|ул|пр|просп|им|млн|млрд|тыс|руб|обл)$/iu;
+function cumleSonlari(s) {
+  return [...s.matchAll(/[.!?…]["»”)]*(?=\s+["“«(]?[\p{Lu}\p{N}])/gu)]
+    .filter(m=>m[0][0]!=="." || !KISALTMA.test(s.slice(0,m.index))).map(m=>m.index+m[0].length);
+}
 function menbeSetri(metn) {
-  const setirler = String(metn || "").normalize("NFC").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  while (setirler.length && kecidYazisi(setirler[0])) setirler.shift();
-  const [ilk="", ikinci=""] = setirler;
-  const sade = s=>s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"").trim();
-  const ad = sade(ilk), fakt = sade(ikinci);
+  const butov = butovSetirler(metn);
+  while (butov.length && kecidYazisi(butov[0].s)) butov.shift();
+  const [ilk="", ikinci=""] = butov.map(x=>x.s);
+  const ad = bezeksiz(ilk), fakt = bezeksiz(ikinci);
   const adi = {basliq:ilk};
-  if (!fakt || ad.length>70 || /[?？؟]/.test(ad) || !/\p{L}/u.test(fakt) ||
-      /[@#]|https?:|www\.|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu.test(fakt)) return adi;
-  if (/^(?:son dəqiqə|təcili(?: xəbər)?|günün xəbəri|video|xəbər)[!: .-]*$/iu.test(ad) ||
+  if (!fakt || ad.length>70 || /[?？؟]/.test(ad) || !/\p{L}/u.test(fakt) || QEYRI_XEBER.test(fakt)) return adi;
+  if (RUBRIKA.test(ad) ||
       !ad || /^#[\p{L}\d_]+$/u.test(ad)) return {basliq:fakt,etiket:ad};
   if (ad.length + fakt.length > 157 || /[@#]|https?:|www\./iu.test(ad)) return adi;
   // Saatı və tarix aralığını nəticə kimi oxuma. Hesabın hər iki
@@ -640,6 +690,6 @@ module.exports = {
   kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, berpaMesaji, paketHesab, FASILEDE, redmi,
+  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, berpaMesaji, paketHesab, FASILEDE, redmi,
   bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
 };
