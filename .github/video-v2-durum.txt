@@ -36,7 +36,6 @@ v2 mərhələ: xeber yoxlama +4914 ms · 12:18:36
 v2 mərhələ: xeber nitq +8526 ms · 12:18:40
 v2 ölçü: baxis axtaris 18 s, boya 56 s (66), qelem 125 s (254), cem 243 s, video 41 s, 480x852, yuk 6.9 · 12:19:44
 v2 montaj: xeber nitq replika cəhd 1 · 12:19:46
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 23, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2826dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2136401539266936996 — mövzu seçimi bağlıdır
 v2 skip: 2136392757522620625 — təhlükəsizlik rəddi yapışıqdır (qan: Binanın uçması nəticəsində iki nəfər həyatını itirib.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2828dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
