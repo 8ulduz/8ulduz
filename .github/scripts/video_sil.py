@@ -29,7 +29,9 @@ class Models:
     SHAPES=((256,512),(384,384),(512,512),(128,256),(192,192),(256,256))
     # For one frame at a time, about 20000 points each. Every other shape has
     # to be compiled first, that takes as long as a hundred paintings.
-    SMALL=((64,320),(80,256),(96,208),(112,176),(144,144),(176,112),(208,96),(256,80))
+    SMALL=((64,320),(80,256),(96,208),(112,176),(144,144),(176,112),(208,96),(256,80),
+        # The same for a strip across a large picture.
+        (96,416),(128,320),(160,256))
 
     def __init__(self,path,threads=4):
         import onnxruntime as ort
@@ -783,6 +785,10 @@ def frame_by_frame(plan):
     thick=np.mean([cv.distanceTransform(cv.copyMakeBorder(m,1,1,1,1,cv.BORDER_CONSTANT,value=0),cv.DIST_L2,3).max()>.14*size for m in masks])
     if thick>.2 or np.mean([(m>0).mean() for m in masks])>.3:
         raise Heavy('too large a place')
+    # A caption shown for a moment is measured less exactly than one which
+    # stays. A thin rest of its plate would be seen as a white line.
+    more=np.ones((13,9),np.uint8)
+    plan.masks=[m|cv.dilate(np.where(plan.always>0,0,m).astype(np.uint8),more) for m in plan.masks]
     plan.moving=True
 
 
@@ -1077,10 +1083,11 @@ class Pen:
             g=max(10,round(.35*min(u,v)))
             l,t,r,b=max(0,x-g),max(0,y-g),min(plan.lw,x+u+g),min(plan.lh,y+v+g)
             L,T,R,B=round(l*kx),round(t*ky),min(w,round(r*kx)),min(h,round(b*ky))
-            k=min(1,(self.AREA/((R-L)*(B-T)))**.5)
+            area=self.AREA*(2 if (R-L)*(B-T)>8*self.AREA else 1)
+            k=min(1,(area/((R-L)*(B-T)))**.5)
             shape=tuple(max(48,round(n*k/16)*16) for n in (B-T,R-L))
             if shape[0]*shape[1]>.4*self.AREA:
-                shape=min(Models.SMALL,key=lambda n:abs(np.log(n[1]/n[0]*(B-T)/(R-L))))
+                shape=min([n for n in Models.SMALL if .7<n[0]*n[1]/area<1.4] or Models.SMALL,key=lambda n:abs(np.log(n[1]/n[0]*(B-T)/(R-L))))
             self.parts.append(((L,T,R,B),(l,t,r,b),shape))
         models.warm([p[2] for p in self.parts])
 
