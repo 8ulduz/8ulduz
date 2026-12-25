@@ -1220,7 +1220,7 @@ async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
     return "ℹ️ Bu video üçün təkrar tapşırıq artıq var. " + netAd(old.berpa.nets.join("+")) +
       (hal ? "\n" + statusMetn(hal,ctx) : "");
   }
-  const g = {id,chat:sahibChat(ctx.env),t:ctx.now(),link:linkOf(it),item:it,cehd:0};
+  const g = {id,chat:sahibChat(ctx.env),t:ctx.now(),link:linkOf(it),item:it,cehd:0,yenile:it.gelib};
   ctx.gozle.push(g);
   ctx.gonderilen.push(it);
   if (!(await novbeGonder(ctx,g))) return "⚠️ Növbə ilə əlaqə alınmadı. Sorğu saxlanıldı, yenidən sınanacaq.";

@@ -55,6 +55,9 @@ function berpaMuddeti(list, state, now, env, f, opts) {
   for (const [id,e] of Object.entries(state.berpaEmr || {})) {
     if (now < e.son) continue;
     delete state.berpaEmr[id];
+    // Qəti rəddin (15 günlük qeyd) və ya təhlükəsizlik rəddinin səbəbi artıq yazılıb.
+    const red = state.emn?.[id]?.red;
+    if (state.baxildi?.[id] - now > 86400e3 || red && state.sahibBildiris?.[id]?.endsWith("|" + red)) continue;
     if (e.son - e.gorulub > 1800e3 || now - e.son > 86400e3 || state.sahibBitdi?.includes(id) || state.posted?.some(p=>p?.id===id)) continue;
     void (opts.bildir || bildir)(env,"⚠️ " + (e.ad ? "«" + e.ad + "» yenidən" : "Video yenidən") + " paylaşılmadı, tapşırığın 24 saatlıq vaxtı bitdi.\n" +
       "Hələ lazımdırsa, linki yenidən göndərin və düyməni basın." + (e.link ? "\n" + e.link : ""),f).catch(()=>false);
