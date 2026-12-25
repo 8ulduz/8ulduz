@@ -1,55 +1,55 @@
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2438dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38744 5dəq keçdi
+v2 post: instagram — son 24 saatda API ilə 68/100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: 2136235792477438187 — təsdiq müddəti bitdi
-v2 montaj: baxis cəhd 1
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2438dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38744 5dəq keçdi
+v2 post: instagram — https://www.instagram.com/reel/DhXE0I-trRW/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-gencexeberaz/38744 — Gəncədə avtomobillərin hərəkəti zamanı qeydə alınan görüntülər. — instagram
+v2 merhele: tg-gencexeberaz/38744 — aşkar 31 s (ilk oxunuş 31 s, növbə 0 s), endirmə 2 s, tərcümə 20 s, montaj 239 s, yükləmə 46 s, cəmi 342 s
+v2 gecikme: tg-gencexeberaz/38744 — Gəncədə avtomobillərin hərəkəti zamanı qeydə alınan görüntülər. — aşkar 31 s (ilk oxunuş 31 s, növbə 0 s), endirmə 2 s, tərcümə 20 s, montaj 239 s, yükləmə 46 s, cəmi 342 s, təzə instagram=https://www.instagram.com/reel/DhXE0I-trRW/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber2 ffmpeg yazi cəhd 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
-v2 post: instagram — son 24 saatda API ilə 68/100
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2438dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2438dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2440dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis nitq replika cəhd 1
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2440dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2440dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 merhele: instagram hazırlıq 31 s, növbə 0 s, qalıb 32 s
-v2 post: instagram — son 24 saatda API ilə 68/100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2134783734377513314 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134730294171205896 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134874572600095165 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134990537484624341 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-gencexeberaz/38744 — eyni video
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 2439dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 2dəq keçdi | tg-gencexeberaz/38744 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1409 ms — gələn 58, blok 1, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: TG axtarışı 29999 ms, cavab 72/72, müddət 10210 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11380 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 53/55, artım 1, sıra 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,31,32,33,34,35,36,38,39,40,41,42,43,44,45,46,48,49,51,52,53,54,55,58,59
-v2 fetch: yerli sayt 16/17, YouTube 1/59 (59), YT API ok #57, Facebook icaze (27), icazə 0, limit 0, xəta 59, təzə sayt/yt/fb 13/3/0, olke.az xeta, lent_503 55, kanal_404 3, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11540 ms, sayt fasilə 3, YT fasilə 0
-v2 fetch: YT sıra l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,l503,l503,l503,l503,l503,k404,ok,l503,l503
-v2 fetch: TV sıra ok,ok,ok,icaze,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: instagram — https://www.instagram.com/reel/DhXE0I-trRW/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-gencexeberaz/38744 — Gəncədə avtomobillərin hərəkəti zamanı qeydə alınan görüntülər. — instagram
-v2 merhele: tg-gencexeberaz/38744 — aşkar 31 s (ilk oxunuş 31 s, növbə 0 s), endirmə 2 s, tərcümə 20 s, montaj 239 s, yükləmə 46 s, cəmi 342 s
-v2 gecikme: tg-gencexeberaz/38744 — Gəncədə avtomobillərin hərəkəti zamanı qeydə alınan görüntülər. — aşkar 31 s (ilk oxunuş 31 s, növbə 0 s), endirmə 2 s, tərcümə 20 s, montaj 239 s, yükləmə 46 s, cəmi 342 s, təzə instagram=https://www.instagram.com/reel/DhXE0I-trRW/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:12:17 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2440dəq sahibin videosu artıq paylaşılıb | ig-17920393701488713 3dəq keçdi
