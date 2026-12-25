@@ -31,10 +31,6 @@ v2 montaj: baxis cəhd 1 · 18:21:00
 v2 montaj: baxis yoxlama kino cəhd 1 · 18:21:12
 v2 montaj: baxis cəhd 1 · 18:21:18
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3190dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 99dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3190dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 99dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 1: 2136519837883011525
 v2 montaj: sahib cəhd 1 · 18:26:36
 v2 mərhələ: sahib endirme +173 ms · 18:26:37
@@ -74,6 +70,10 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3191dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: facebook — https://www.facebook.com/reel/1942029950169922
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3191dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 100dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2136510281899753502 — mövzu seçimi bağlıdır
 v2 skip: ig-17928360252221207 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136509460059418986 — mövzu seçimi bağlıdır
@@ -90,6 +90,6 @@ v2 skip: 2136484112936620363 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3191dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 100dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 460 ms — gələn 130, blok 22, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 14, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 36-ci saniyədə hazırdır
+v2 secim: 498 ms — gələn 130, blok 22, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 14, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/31/8/5/0,kes/1534/8/4/0,kes/1894/8/5/0,kes/1774/8/2/2,kes/1834/8/4/3,kes/1594/8/4/4,kes/1444/8/2/0,ok/1/8/6/3,kes/1804/8/3/3,kes/1294/8/2/2,kes/61/8/1/0,kes/1564/8/5/5,kes/1984/8/1/1,kes/1354/8/0/0,kes/1474/8/2/1,kes/1954/8/8/8,kes/92/8/6/6,kes/1654/8/7/7, sorğu 1, saat 66/100
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
