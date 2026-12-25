@@ -164,7 +164,7 @@ test("indexnow: a slow site cannot hold the step: checks stop after two minutes 
 
 test("indexnow: a day that left the archive leaves the state after 31 days, and a new key starts the state again (2026-12-25)", async () => {
   const gone = "xeber/gun/2026-11-25/", idx = "xeber/gun/", t0 = Math.floor(NOW / 1000), DAY = 86400;
-  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => /\/([a-z])\1+\.txt$/.exec(url)[1].repeat(32) } : { status: 200 };
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => /\/([a-z])\1+\.txt$/.exec(url)?.[1].repeat(32) || "" } : { status: 200 };
   const state = {};
   const run = (now, changed, key = "k") => I.run({ index: {}, state, key: key.repeat(32), pages: Object.keys(changed), changed, now: now * 1000, fetch, log: () => {} });
   await run(t0, { [idx]: t0 - 60, [gone]: t0 - 60 });
@@ -185,4 +185,19 @@ test("indexnow: the workflow checks out every file the script reads (2026-11-13:
   const reads = [...main.matchAll(/read(?:FileSync)?\("([a-z][^"]+\.(?:xml|json))"/g)].map(m => m[1]).filter(f => !f.startsWith(".social/"));
   assert.deepEqual(reads.sort(), ["sitemap-idman.xml", "sitemap-movzu.xml", "sitemap.xml", "xeber/index.json"]);
   for (const f of reads) assert.ok(sparse.includes(f), `${f} sparse-checkout siyahısında olmalıdır`);
+});
+
+test("indexnow: main() announces match, team and league pages from the committed sitemap; a changed page waits until Pages serves its new version (2026-12-26)", async () => {
+  const os = require("os"), dir = fs.mkdtempSync(path.join(os.tmpdir(), "indexnow-")), here = process.cwd(), real = globalThis.fetch, key = "ab".repeat(16);
+  const game = "idman/oyun/premyer-liqa/qarabag-sabah-2026-27/", team = "idman/komanda/qarabag/", posts = [], iso = t => new Date(t).toISOString().slice(0, 19) + "+00:00";
+  const map = t => fs.writeFileSync(path.join(dir, "sitemap-idman.xml"), "<urlset>" + [team, game].map(r => "<url><loc>https://8ulduz.az/" + r + "</loc><lastmod>" + iso(t) + "</lastmod></url>").join("") + "</urlset>");
+  fs.writeFileSync(path.join(dir, key + ".txt"), key); fs.mkdirSync(path.join(dir, "xeber")); fs.writeFileSync(path.join(dir, "xeber/index.json"), "{}");
+  const t0 = Date.now() - 9 * 3600e3, t1 = Date.now() - 3600e3; let served = t0;
+  globalThis.fetch = async (url, init) => init.method === "POST" ? (posts.push(JSON.parse(init.body).urlList.map(u => u.slice(18)).sort()), { status: 200 }) : { status: 200, text: async () => url.endsWith(".txt") ? key : '<meta charset="UTF-8" />\n<meta name="dcterms.modified" content="' + iso(served) + '" />' };
+  try {
+    process.chdir(dir); map(t0); await I.main(); assert.deepEqual(posts, [[team, game].sort()]);
+    const f = path.join(dir, ".social/indexnow.json"), s = JSON.parse(fs.readFileSync(f, "utf8")); for (const k of Object.keys(s.sent)) s.sent[k] -= 8 * 3600; fs.writeFileSync(f, JSON.stringify(s)); // 8 saat əvvəl göndərilib
+    map(t1); await I.main(); assert.equal(posts.length, 1, "Pages hələ köhnə versiyanı verir");
+    served = t1; await I.main(); assert.deepEqual(posts[1], [game], "nəticə yazılmış səhifə yenidən bildirilir");
+  } finally { process.chdir(here); globalThis.fetch = real; }
 });

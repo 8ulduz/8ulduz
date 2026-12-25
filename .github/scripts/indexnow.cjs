@@ -17,6 +17,7 @@ function keyOf(dir) {
 }
 
 // Hələ bildirilməmiş, 31 gündən gənc xəbər səhifələri, ən yenisi birinci.
+const STAMP = /<meta name="dcterms\.modified" content="([^"]*)"/;
 function pending(index, sent, now) {
   return Object.entries(index || {})
     .filter(([id, row]) => /^[0-9a-f]{16}$/.test(id) && Array.isArray(row) && now / 1000 - row[0] < KEEP_S && !sent[id])
@@ -79,7 +80,9 @@ async function run({ index, state, key, pages = [], changed = {}, now = Date.now
   const live = [];
   for (const p of extra) {
     if (clock() > until) break;
-    const ok = await f(`${SITE}${p}`, { method: "HEAD", signal: AbortSignal.timeout(10000) }).then(r => r.status === 200, () => false);
+    // Dəyişən səhifə: Pages hələ köhnə versiyanı verirsə (dcterms.modified lastmod-dan köhnədir) növbəti dövrəyə qalır.
+    const ok = await f(`${SITE}${p}`, { method: changed[p] ? "GET" : "HEAD", signal: AbortSignal.timeout(10000) })
+      .then(async r => r.status === 200 && (!changed[p] || !(Date.parse(STAMP.exec(await r.text())?.[1]) / 1000 < changed[p])), () => false);
     if (ok) live.push(p);
   }
   if (!ids.length && !live.length) { log("indexnow: yeni səhifə yoxdur"); return []; }
