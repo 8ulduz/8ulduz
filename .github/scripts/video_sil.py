@@ -1153,7 +1153,7 @@ class Pen:
 
     def fill(self,image,holes,seen,sides):
         out=image.copy()
-        shifts=[None if then is seen else self.motion.flow(seen[2],then[2],seen[1]) for _,then,_ in sides]
+        shifts=[None if then is seen or os.environ.get('SIL_DUZ') else self.motion.flow(seen[2],then[2],seen[1]) for _,then,_ in sides]
         for n,((box,_,_),hole) in enumerate(zip(self.parts,holes[1])):
             if hole is None:
                 continue

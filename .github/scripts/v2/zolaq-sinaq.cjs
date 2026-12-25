@@ -12,7 +12,7 @@ const al=async u=>Buffer.from(await (await fetch(u)).arrayBuffer());
  for(const [v,z,o,ya,t0] of [["a",[[0,.605,1,.14]],[[0,.515,.5,.05],[0,.49,.07,.035]],[[.53,.515,.25,.05]],2.6],["f",[],[[.16,.88,.68,.11]],[],20.5]]){
   const f="/tmp/"+v+".mp4",p=MD.probe(f),ol=VB.olc({file:f,zolaqlar:[...z,...o],duration:p.duration}),b=ZL.butov({zolaqlar:z,ortuk:o,danisiq:ya,sehne:[]},ol);
   console.log("SINAQ olc",v,p.width+"x"+p.height,p.duration,JSON.stringify(ol),JSON.stringify(b));
-  for(const u of ["yeni"])try{
+  for(const u of v==="a"?["yeni"]:["yeni","duz"])try{if(u==="duz")process.env.SIL_DUZ="1";
    const ad=v+"-"+u,out="/tmp/"+ad+".mp4",t=Date.now();let err="";const run=(c,a,op)=>{const r=spawnSync(c,a,op);if(c==="python3")err=String(r.stderr||"").slice(-420);return r;};
    const r=MD.render({file:f,out,title:"Sınaq videosu üçün başlıq yazısı",duration:p.duration,kadrlar:MD.kadrlar(f,"/tmp/kd"+ad),yazilar:[],danisiq:b.danisiq,obyektler:[],zolaqlar:b.zolaqlar,ortuk:b.ortuk,guc:0,zolaqGuc:0,silVaxt:Math.round(Math.max(10,Math.min(45,Math.max(20,.8*p.duration)))),teze:true},run);
    console.log("SINAQ",ad,r.ok?"OK":r.sebeb,((Date.now()-t)/1000).toFixed(0)+"s",err.replace(/\s+/g," "));
