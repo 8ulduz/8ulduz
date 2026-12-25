@@ -44,7 +44,7 @@ function uygun(post, frame, m, x, now) {
   if (owner?.toLowerCase() !== m.kanal.toLowerCase() ||
       (m.basliq ? post.ad !== m.basliq : VK.norm(post.ad) !== VK.norm(m.ad))) return false;
   if (VK.muxalifet([post.kanal,post.ad]) || VK.muxalifetMetn([post.text,...post.links].join(" "))) return false;
-  const title = post.text.trim().split(/\r?\n/)[0];
+  const title = Q.menbeSetri(post.text).basliq;
   const numbers = s => (s.match(/\d+/g) || []).join(" ");
   return title.length >= 16 && Q.eyniBasliq(x.title,title) && numbers(title) === numbers(x.title);
 }

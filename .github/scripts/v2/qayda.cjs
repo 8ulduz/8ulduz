@@ -103,16 +103,46 @@ function linksiz(s) {
 }
 // İlk sətir rubrika, əsas xəbər növbəti sətir ola bilər. Seçim,
 // təkrar yoxlaması və montaj eyni mənbə başlığını görməlidir.
+const RUBRIKA = /^(?:son dəqiqə|təcili(?: xəbər)?|günün xəbəri|video|xəbər)[!:,. –—-]*$/iu;
+const QEYRI_XEBER = /[@#]|https?:|www\.|^\S+\.\p{L}{2,}\/|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu;
+// Müəllif cümləni sətirlərə bölə bilər: «…4 avtomobilin eyni anda ⏎ cərimələnməsinə
+// səbəb oldu» (tg-sia_az/14578). Yarımçıq sətir başlıq deyil, cümlənin sonunadək oxu.
+// Yarımçıqlığı sonda durğu işarəsinin olmaması ilə birlikdə davamın kiçik hərfi,
+// vergül, bağlayıcı və ya bitişik sətirdən əvvəlki yiyəlik hal göstərir.
+function davamdir(a, b, bosluq) {
+  const son = a.replace(/[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"");
+  if (!/\p{L}/u.test(son) || /[.!?…:;؟？]["»”)]*$/u.test(son) || QEYRI_XEBER.test(b) || kecidYazisi(b)) return false;
+  if (/^["“«(]?(?!\p{Extended_Pictographic})\p{Ll}/u.test(b)) return true;
+  return /^["“«(]?[\p{L}\p{N}]/u.test(b) && (/(?:,|(?<!\p{L})(?:və|ki|ilə|həm|amma|lakin))$/iu.test(son) ||
+    (!bosluq && /\p{L}{2}n[ıiuü]n$/u.test(son.toLocaleLowerCase("az"))));
+}
+function butovCumle(setirler, i) {
+  let {s} = setirler[i], n = i+1;
+  for (; n < setirler.length && n <= i+4 && s.length < 300; n++) {
+    const b = setirler[n].s.replace(/(?:\s*#[\p{L}\d_]+)+$/u,"");
+    if (!davamdir(s, b, setirler[n].bosluq)) break;
+    s += " " + (b.match(/^.*?[.!?…]["»”)]*(?=\s+["“«(]?\p{Lu})/u)?.[0] || b);
+  }
+  return [s, ...setirler.slice(n).map(x=>x.s)];
+}
 function menbeSetri(metn) {
-  const setirler = String(metn || "").normalize("NFC").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  while (setirler.length && kecidYazisi(setirler[0])) setirler.shift();
+  const xam = [];
+  let bosluq = false;
+  for (const s of String(metn || "").normalize("NFC").split(/\r?\n/).map(s=>s.trim())) {
+    if (s) xam.push({s,bosluq});
+    bosluq = !s;
+  }
+  while (xam.length && kecidYazisi(xam[0].s)) xam.shift();
+  // Rubrika sətri özü cümlə deyil, bütövlük ondan sonrakı xəbərə aiddir.
+  const bas = xam.length>1 && (!/\p{L}/u.test(xam[0].s) || /^#[\p{L}\d_]+$/u.test(xam[0].s) ||
+    RUBRIKA.test(xam[0].s.replace(/^[^\p{L}]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,""))) ? 1 : 0;
+  const setirler = xam.length ? [...xam.slice(0,bas).map(x=>x.s),...butovCumle(xam,bas)] : [];
   const [ilk="", ikinci=""] = setirler;
   const sade = s=>s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"").trim();
   const ad = sade(ilk), fakt = sade(ikinci);
   const adi = {basliq:ilk};
-  if (!fakt || ad.length>70 || /[?？؟]/.test(ad) || !/\p{L}/u.test(fakt) ||
-      /[@#]|https?:|www\.|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu.test(fakt)) return adi;
-  if (/^(?:son dəqiqə|təcili(?: xəbər)?|günün xəbəri|video|xəbər)[!: .-]*$/iu.test(ad) ||
+  if (!fakt || ad.length>70 || /[?？؟]/.test(ad) || !/\p{L}/u.test(fakt) || QEYRI_XEBER.test(fakt)) return adi;
+  if (RUBRIKA.test(ad) ||
       !ad || /^#[\p{L}\d_]+$/u.test(ad)) return {basliq:fakt,etiket:ad};
   if (ad.length + fakt.length > 157 || /[@#]|https?:|www\./iu.test(ad)) return adi;
   // Saatı və tarix aralığını nəticə kimi oxuma. Hesabın hər iki
