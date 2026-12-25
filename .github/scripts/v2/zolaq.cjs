@@ -69,12 +69,12 @@ function kes(zolaqlar,{width,height,ic,danisiq=[]}) {
   return {ic:yeni,silinen:qalan};
 }
 // Aşağı lövhə kəsiləndən sonra ikinci lövhə yeni kənarda qala bilər
-// (tg-azxeber1/66878: çəkilişin altında ayrıca qırmızı yazı). Onu görüntüdən
-// silmək ləkə salır, ona görə yeni kənardan da kəsilir.
+// (tg-azxeber1/66878: çəkilişin altında ayrıca qırmızı yazı). Əvvəl görüntüdən
+// silinir. Təmiz alınmasa və ya iz qalsa ("kesik"), yeni kənardan da kəsilir.
 const COX_KESIM=.45;
 function qur(zolaqlar,o) {
   const bir=kes(zolaqlar,o);
-  if (!bir.ic?.zolaq || !bir.silinen.length) return bir;
+  if (!o.kesik || !bir.ic?.zolaq || !bir.silinen.length) return bir;
   const iki=kes(menbede(bir.silinen,bir.ic,o.width,o.height),{...o,ic:bir.ic});
   return iki.ic?.zolaq && iki.ic.h<bir.ic.h && iki.ic.h>=COX_KESIM*(o.ic?.h || o.height) ? iki : bir;
 }

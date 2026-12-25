@@ -71,9 +71,11 @@ test("Sabit sətrin yarısı nişan, yarısı altyazı sayılanda bütöv götü
   }
 });
 
-test("Kəsimdən sonra yeni kənarda qalan ikinci lövhə də kəsilir",()=>{
-  const o={width:464,height:848};
-  const r=Z.qur([[0,.605,1,.14],[0,.51,.93,.06]],o);
+test("Kəsimdən sonra yeni kənarda qalan ikinci lövhə əvvəl silinir, iz qalsa kəsilir",()=>{
+  const lovhe=[[0,.605,1,.14],[0,.51,.93,.06]], ilk=Z.qur(lovhe,{width:464,height:848});
+  assert.ok(ilk.ic.h>.55*848 && ilk.silinen.length===1);
+  const o={width:464,height:848,kesik:true};
+  const r=Z.qur(lovhe,o);
   assert.ok(r.ic.zolaq && r.ic.y===0 && r.ic.h<=.51*848 && r.ic.h>=.45*848);
   assert.deepEqual(r.silinen,[]);
   // Çəkilişin yarıdan çoxunu aparan ikinci kəsim olmur.

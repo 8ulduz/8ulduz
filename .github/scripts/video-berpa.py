@@ -668,6 +668,8 @@ def main(file,out,config,montage=()):
         plan.window=part
         try:
             Sil.search(file,plan,looked_for,net,panels)
+            if config.get('kadrbakadr'):
+                Sil.frame_by_frame(plan)
         except Sil.Heavy as e:
             print('AGIR')
             print('agir',e,file=sys.stderr)
@@ -675,10 +677,11 @@ def main(file,out,config,montage=()):
         looked=time.monotonic()-began
         # Fresh news has five minutes from its first publication to the post.
         paint=Sil.Paint(W,H,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
-            # Captions of a whole owner's clip are more to paint than a logo. A
-            # large smeared place, 3 and above, is far over this limit as well.
-            # The share is counted of the whole source, as it was measured.
-            Sil.Paint.LIMIT*w*h/(W*H)*(3 if config.get('sahib') else 1))
+            # Above this limit the clip is started again and painted frame by
+            # frame. Nobody's clip is let through smeared.
+            Sil.Paint.LIMIT)
+        # The share is counted of the whole source, as it was measured.
+        paint.most*=w*h/(W*H)
         if config.get('sahib'):
             # Nobody waits for a set minute here. The montage has its own limit.
             paint.late=6
@@ -720,6 +723,7 @@ def main(file,out,config,montage=()):
             x,y,u,v=part
             image=cv.copyMakeBorder(image,y,h-y-v,x,w-x-u,cv.BORDER_REPLICATE)
         enc.stdin.write(memoryview(np.ascontiguousarray(image)))
+    again=False
     try:
         if paint:
             count=paint.run(source(),sink)
@@ -754,16 +758,20 @@ def main(file,out,config,montage=()):
         print('OK',count,*(['ANLAR',*shown] if shown else []))
         if paint:
             print('OLCU',f'axtaris {looked:.0f} s, boya {paint.spent:.0f} s ({paint.painted}), qelem {sum(paint.pen.times) if paint.pen else 0:.0f} s ({len(paint.pen.times) if paint.pen else 0}), cem {time.monotonic()-began:.0f} s, video {length:.0f} s, {w}x{h}, yuk {os.getloadavg()[0]:.1f}',file=sys.stderr)
-            print('boya',paint.painted,'davam',paint.carried,'plan',paint.shots,'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,'is',round(paint.work/max(6,count/fps),3),file=sys.stderr)
+            print('boya',paint.painted,'davam',paint.carried,'plan',paint.shots,'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,'is',round(paint.work/max(6,count/fps),3),'kadr-kadr',plan.moving,'addim',paint.pen.step if paint.pen else 0,file=sys.stderr)
     except Sil.Heavy as e:
-        # Not published: a spoiled picture is worse than no video.
-        print('AGIR')
+        # Carried on along the movement, this background would be smeared.
+        again=not config.get('kadrbakadr')
+        if not again:
+            print('AGIR')
         print('agir',e,'is',round(paint.work/max(6,length),3),'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,file=sys.stderr)
     finally:
         for proc in (dec,enc):
             if proc.poll() is None:
                 proc.kill()
             proc.wait()
+    if again:
+        main(file,out,{**config,'kadrbakadr':True},montage)
 
 
 def measure(file,config):

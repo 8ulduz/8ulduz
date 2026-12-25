@@ -369,7 +369,14 @@ function altBlok(title, duration, dest, { width, height, yazilar, obyektler = []
   const b = V.blok(p);
   return { ass: dest, logoY: b.logoY, band, panel, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fontDir) ? fontDir : "" };
 }
+// Yazı görüntüdən təmiz silinmirsə və çəkilişin kənarındadırsa, video itmir:
+// həmin kənar kəsilir.
 function render(o, run = spawnSync) {
+  const r = cek(o,run);
+  if (r.ok || !r.kesile || r.sebeb !== require("../video-berpa.cjs").AGIR) return r;
+  return cek({...o,kesik:true},run);
+}
+function cek(o, run) {
   if (!String(o.title || "").trim()) return { ok:false, sebeb:"8ulduz.az başlığı yoxdur" };
   const xeta = {ok:false,sebeb:"orijinal video oxunmadı"};
   const stat = () => o.file && fs.statSync(o.file,{throwIfNoEntry:false});
@@ -400,7 +407,9 @@ function render(o, run = spawnSync) {
   // tərcümənin yerini dəyişir. Orijinaldan kənar paneli bərpa etmə.
   const sablon = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
   // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə görüntüdən silinir.
-  const zolaq = Z.qur(o.zolaqlar || [],{width,height,ic:sablon,danisiq:nitq}), ic = zolaq.ic;
+  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq};
+  const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik}), ic = zolaq.ic;
+  const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true}).ic?.h !== ic?.h;
   if (ic) {
     o.ic = ic;
     o.ortuk = (o.ortuk || []).filter(q=>icQutular([q],ic).length);
@@ -429,7 +438,7 @@ function render(o, run = spawnSync) {
   // Aralıq H.264 faylı yazılmır.
   if (birbasa) {
     const netice = yig({...o,birbasa,width,height,duration,fps:olcu.fps || 30},alt,run);
-    return eyni() ? netice : xeta;
+    return eyni() ? {...netice,...(kesile && {kesile})} : xeta;
   }
   const b = require("../video-berpa.cjs").berpa({...o,dir:path.dirname(o.out)},run);
   if (!b.ok) return b;

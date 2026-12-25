@@ -363,6 +363,43 @@ class Berpa(unittest.TestCase):
         self.assertTrue(q["lovhe"])
         self.assertLessEqual(q["xett"][0], 31 / W)
 
+    def test_hereketli_goruntude_lovhe_kadr_kadr_silinir(self):
+        # tg-azxeber1/66878: qırmızı lövhənin yerində göyümtül zolaq qalırdı.
+        n = 60
+        temiz = [self.yer[0][20 + 3 * i:20 + 3 * i + H, 2 * i:2 * i + W].copy() for i in range(n)]
+        temiz[40:] = [self.yer[1][100 + 2 * i:100 + 2 * i + H, i:i + W].copy() for i in range(40, n)]
+        giris = []
+        for k in temiz:
+            k = k.copy()
+            k[258:326, 30:330] = (40, 30, 225)
+            cv.putText(k, "YER ADI", (60, 310), cv.FONT_HERSHEY_SIMPLEX, 1.7, (255, 0, 255), 5, cv.LINE_AA)
+            giris.append(k)
+        plan = self.m.Plan(W, H, n / FPS)
+        addim = FPS / plan.rate
+        baxis = [cv.resize(giris[min(n - 1, round(i * addim))], (plan.lw, plan.lh), interpolation=cv.INTER_AREA) for i in range(int(n / addim))]
+        evez = Evez(self.m)
+        # Ölçü sətrin yalnız əvvəlini göstərir, lövhə yenə bütöv gedir.
+        self.m.search("", plan, {"zolaqlar": [], "ortuk": [[.12, .41, .35, .1]], "yazilar": []}, evez, [], baxis)
+        self.m.frame_by_frame(plan)
+        for addim in (1, 4):
+            cixis = []
+            p = self.m.Paint(W, H, FPS, plan, evez, 20, n)
+            p.pen.pace = lambda: setattr(p.pen, "step", addim)
+            self.assertEqual(p.run(iter(giris), cixis.append), n)
+            self.assertEqual(len(cixis), n)
+            for i in range(n):
+                q = cixis[i][250:334, 20:340].astype(int)
+                self.assertEqual(int((q[:, :, 2] - q[:, :, 1] > 90).sum()), 0, (addim, i))
+                self.assertLess(np.abs(q - temiz[i][250:334, 20:340]).mean(), 16, (addim, i))
+                self.assertLess(np.abs(q.mean(axis=(0, 1)) - temiz[i][250:334, 20:340].mean(axis=(0, 1))).max(), 8, (addim, i))
+                self.assertEqual(int(np.abs(cixis[i][360:].astype(int) - temiz[i][360:]).max()), 0)
+
+    def test_cox_boyuk_yer_kadr_kadr_da_cekilmir(self):
+        plan = self.m.Plan(W, H, 4)
+        plan.put(plan.always, plan.rect([0, .3, 1, .4]))
+        self.assertRaises(self.m.Heavy, self.m.frame_by_frame, plan)
+        self.assertFalse(plan.moving)
+
     def test_model_yoxdursa_bulaniq_ortuk_qoyulmur(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("video_berpa", QOVLUQ / "video-berpa.py")

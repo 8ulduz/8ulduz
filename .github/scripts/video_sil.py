@@ -152,6 +152,7 @@ class Plan:
         self.strokes=np.zeros((self.lh,self.lw),np.uint8)
         # The part of the source which is shown: x, y, width, height.
         self.window=None
+        self.moving=False
 
     def rect(self,box,pad=0):
         x,y,u,v=box
@@ -578,19 +579,6 @@ def whole(plan,box,layer,still):
 
 
 def panel(image,box):
-    """The plate under a line, or the line itself. Letters often touch the
-    measured box, so the colour of the plate is also looked for further out."""
-    tall=box[3]-box[1]
-    for more in (0,.15,.3,.45):
-        g=more*tall
-        near=(box[0]-g,box[1]-g,box[2]+g,box[3]+g)
-        plate=plate_at(image,near)
-        if plate is not near:
-            return plate
-    return box
-
-
-def plate_at(image,box):
     """The even plate a line is written on, or the line itself. Letters taken
     off a yellow plate would leave the empty plate in the picture."""
     H,W=image.shape[:2]
@@ -601,13 +589,20 @@ def plate_at(image,box):
         return box
     L,T,R,B=max(0,int(l-1.2*tall)),max(0,int(t-.9*tall)),min(W,int(r+1.2*tall)),min(H,int(b+.9*tall))
     part=image[T:B,L:R].astype(np.int16)
-    ring=np.zeros(part.shape[:2],bool)
-    ring[t-T:b-T,l-L:r-L]=True
-    ring[t-T+2:b-T-2,l-L+2:r-L-2]=False
-    near=np.abs(part-np.median(part[ring],axis=0)).max(axis=2)<=16
-    if near[ring].mean()<.8:
+    here=np.s_[t-T:b-T,l-L:r-L]
+    # The plate is the colour seen most between and around the letters.
+    inner=part[here].reshape(-1,3)
+    kinds,count=np.unique(inner//24,axis=0,return_counts=True)
+    usual=np.median(inner[(np.abs(inner//24-kinds[count.argmax()])<=1).all(axis=1)],axis=0)
+    near=np.abs(part-usual).max(axis=2)<=24
+    seen=near[here]
+    if seen.mean()<.35 or min(c.mean() for c in np.array_split(seen,min(12,seen.shape[1]),axis=1))<.2:
         return box
-    near[t-T:b-T,l-L:r-L]=True
+    ring=np.ones(seen.shape,bool)
+    ring[2:-2,2:-2]=False
+    if seen[ring].mean()<.55:
+        return box
+    near[here]=True
     stat=cv.connectedComponentsWithStats(near.astype(np.uint8),connectivity=4)
     x,y,w,h,size=stat[2][stat[1][(t+b)//2-T,(l+r)//2-L]]
     # An even wall or the sky goes on, a plate ends on every side.
@@ -739,6 +734,17 @@ def search(file,plan,config,models,panels,frames=None):
     if plan.until is None and any(halves(lines,plan.masks,plan.strokes) for lines in raw):
         raise Heavy('half of a line')
     return plan
+
+
+def frame_by_frame(plan):
+    """Every frame is painted from itself from now on. The painter draws a
+    strip well, but not a third of the picture."""
+    size=min(plan.lw,plan.lh)
+    masks=plan.masks or [plan.always]
+    thick=np.mean([cv.distanceTransform(m,cv.DIST_L2,3).max()>.14*size for m in masks])
+    if thick>.2 or np.mean([(m>0).mean() for m in masks])>.3:
+        raise Heavy('too large a place')
+    plan.moving=True
 
 
 def halves(lines,masks,strokes):
@@ -1001,48 +1007,79 @@ class View:
 
 
 class Pen:
-    """Takes away the strokes of a mark which were found one by one. Real
-    pixels lie on both sides of every stroke, so each frame is filled from
-    itself: nothing is carried over somebody who walks by. Only the small
-    part around the mark is painted, about .1 s."""
+    """Paints every frame from itself. Nothing is carried over from another
+    moment, so nothing gathers errors and nobody who walks by leaves a trail:
+    a band of a strange colour used to stand where a red plate had been. When
+    there is no time for every frame, those between two painted ones take
+    their drawings along the movement of the scene."""
     AREA=20000
+    STEP=8
 
-    def __init__(self,w,h,plan,models,budget,frames):
+    def __init__(self,w,h,plan,models,budget,frames,fps=30,timed=False):
+        self.w,self.h,self.fps,self.plan,self.timed=w,h,fps,plan,timed
         self.models,self.budget,self.frames=models,budget,max(1,frames)
+        self.motion=Motion(max(16,plan.lw//2),max(16,plan.lh//2))
         self.parts=[]
         self.crumb=max(3,round(.012*min(w,h)))
         self.step=1
         self.times=[]
         self.count=0
+        self.ready={}
+        total=plan.strokes.copy()
+        if timed:
+            for m in plan.masks or [plan.always]:
+                total|=m
         kx,ky=w/plan.lw,h/plan.lh
-        near=cv.dilate(plan.strokes,np.ones((max(3,plan.lh//40),max(3,plan.lw//24)),np.uint8))
+        near=cv.dilate(total,np.ones((max(3,plan.lh//40),max(3,plan.lw//24)),np.uint8))
         for x,y,u,v,_ in cv.connectedComponentsWithStats(near)[2][1:]:
-            m=np.zeros_like(plan.strokes)
-            m[y:y+v,x:x+u]=plan.strokes[y:y+v,x:x+u]
+            m=np.zeros_like(total)
+            m[y:y+v,x:x+u]=total[y:y+v,x:x+u]
             x,y,u,v=cv.boundingRect(m)
             g=max(10,round(.35*min(u,v)))
             l,t,r,b=max(0,x-g),max(0,y-g),min(plan.lw,x+u+g),min(plan.lh,y+v+g)
             L,T,R,B=round(l*kx),round(t*ky),min(w,round(r*kx)),min(h,round(b*ky))
-            alpha=cv.resize(cv.GaussianBlur(m[t:b,l:r],(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR).astype(np.float32)
-            alpha=np.minimum(1,alpha/140)
             k=min(1,(self.AREA/((R-L)*(B-T)))**.5)
             shape=tuple(max(48,round(n*k/16)*16) for n in (B-T,R-L))
+            self.parts.append(((L,T,R,B),(l,t,r,b),shape))
+        models.warm([p[2] for p in self.parts])
+
+    def holes(self,number):
+        """What is taken away in this frame: the mask, and for every part its
+        edge, its hole and the width of its widest place."""
+        mask=self.plan.strokes|self.plan.at(number/self.fps) if self.timed else self.plan.strokes
+        name=hash(mask.tobytes())
+        if name in self.ready:
+            return self.ready[name]
+        out=[]
+        for (L,T,R,B),(l,t,r,b),shape in self.parts:
+            part=mask[t:b,l:r]
+            if not part.any():
+                out.append(None)
+                continue
+            alpha=cv.resize(cv.GaussianBlur(part,(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR).astype(np.float32)
+            alpha=np.minimum(1,alpha/140)
             hole=(cv.resize(alpha,shape[::-1],interpolation=cv.INTER_AREA)>.12).astype(np.uint8)
             shut=(alpha>.02).astype(np.uint8)
             # From the middle of the widest stroke to the pixels beside it.
             wide=2*int(np.ceil(cv.distanceTransform(shut,cv.DIST_L2,3).max())+2)+1
-            self.parts.append(((L,T,R,B),alpha,shut,shape,hole,np.ones((wide,wide),np.uint8)))
-        models.warm([p[3] for p in self.parts])
+            out.append((alpha,shut,hole,np.ones((wide,wide),np.uint8)))
+        while len(self.ready)>30:
+            self.ready.pop(next(iter(self.ready)))
+        self.ready[name]=(mask,out)
+        return self.ready[name]
 
-    def draw(self,image):
+    def draw(self,image,holes):
         """For every part: what is painted beyond the smooth surroundings."""
         out=[]
         began=time.monotonic()
-        for (L,T,R,B),_,shut,shape,hole,_ in self.parts:
+        for ((L,T,R,B),_,shape),hole in zip(self.parts,holes[1]):
+            if hole is None:
+                out.append(None)
+                continue
             part=np.ascontiguousarray(image[T:B,L:R])
-            new=self.models.paint(cv.resize(part,shape[::-1],interpolation=cv.INTER_AREA),hole)
+            new=self.models.paint(cv.resize(part,shape[::-1],interpolation=cv.INTER_AREA),hole[2])
             new=cv.resize(new,(R-L,B-T),interpolation=cv.INTER_CUBIC).astype(np.float32)
-            smooth=soft(part,shut)
+            smooth=soft(part,hole[1])
             out.append((new-smooth,smooth))
         self.times.append(time.monotonic()-began)
         return out
@@ -1056,18 +1093,38 @@ class Pen:
         high=cv.dilate(cv.copyTo(calm,1-shut,np.zeros_like(old)),wide)
         return low,cv.max(low,high)
 
-    def fill(self,image,sides):
+    def along(self,shift,box,pictures):
+        """Drawings of another moment moved to where the scene is now."""
+        L,T,R,B=box
+        if shift is None or np.abs(shift).max()<.04:
+            return pictures
+        x,y=self.motion.w/self.w,self.motion.h/self.h
+        at=np.float32([[x,0,(L+.5)*x-.5],[0,y,(T+.5)*y-.5]])
+        X,Y=cv.split(cv.warpAffine(shift,at,(R-L,B-T),flags=cv.INTER_LINEAR|cv.WARP_INVERSE_MAP,borderMode=cv.BORDER_REPLICATE))
+        X=X/x+np.arange(R-L,dtype=np.float32)[None,:]
+        Y=Y/y+np.arange(B-T,dtype=np.float32)[:,None]
+        return [cv.remap(p,X,Y,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE) for p in pictures]
+
+    def fill(self,image,holes,seen,sides):
         out=image.copy()
-        for n,((L,T,R,B),alpha,shut,_,_,wide) in enumerate(self.parts):
+        shifts=[None if then is seen else self.motion.flow(seen[2],then[2],seen[1]) for _,then,_ in sides]
+        for n,((box,_,_),hole) in enumerate(zip(self.parts,holes[1])):
+            if hole is None:
+                continue
+            L,T,R,B=box
+            alpha,shut,_,wide=hole
             old=np.ascontiguousarray(image[T:B,L:R])
             smooth=soft(old,shut)
-            new=smooth
-            for side,share in sides:
-                more,then=side[n]
+            new,total=np.zeros_like(smooth),np.zeros(shut.shape,np.float32)
+            for (side,_,share),shift in zip(sides,shifts):
+                if side[n] is None:
+                    continue
+                more,then=self.along(shift,box,side[n])
                 # What was drawn for another view does not belong here.
-                fit=np.exp(-(cv.blur(most(cv.absdiff(smooth,then)),(9,9))/16)**2)
-                new=new+more*(share*fit)[:,:,None]
-            new=np.clip(new+.5,0,255).astype(np.uint8)
+                fit=share*np.exp(-(cv.blur(most(cv.absdiff(smooth,then)),(9,9))/16)**2).astype(np.float32)
+                new+=more*fit[:,:,None]
+                total+=fit
+            new=np.clip(smooth+new/np.maximum(total,.5)[:,:,None]+.5,0,255).astype(np.uint8)
             low,high=self.beside(old,smooth,shut,wide)
             new=np.minimum(np.maximum(new,low),high)
             out[T:B,L:R]=self.even(cv.blendLinear(new,old,alpha,1-alpha),shut)
@@ -1090,13 +1147,13 @@ class Pen:
         return cv.blendLinear(flat,np.ascontiguousarray(part),share.astype(np.float32),(1-share).astype(np.float32))
 
     def run(self,source):
-        """The same frames without the strokes. Frames are filled beside the
+        """The same frames without the graphics. Frames are filled beside the
         painter, two at a time, and are given on in their own order."""
         ready=deque()
         crew=ThreadPoolExecutor(2)
         try:
-            for image,sides in self.plans(source):
-                ready.append(crew.submit(self.fill,image,sides))
+            for image,*rest in self.plans(source):
+                ready.append(crew.submit(self.fill,image,*rest) if rest else crew.submit(lambda same:same,image))
                 while len(ready)>6:
                     yield ready.popleft().result()
             while ready:
@@ -1104,31 +1161,48 @@ class Pen:
         finally:
             crew.shutdown(wait=True,cancel_futures=True)
 
+    def pace(self):
+        """Frames for one painting, by the time which is left."""
+        if len(self.times)>=4:
+            # The first ones wait for the painter to be compiled.
+            one=float(np.median(self.times[1:][-15:]))
+            left=max(1,self.frames-self.count)
+            rest=max(.1*self.budget,self.budget-sum(self.times[1:]))
+            self.step=min(self.STEP,max(1,int(np.ceil(one*left/rest))))
+
     def plans(self,source):
-        """Every frame and the drawings it is filled from. When there is no
-        time for every frame, those between two painted ones take the drawing
-        of both and the light of their own."""
-        before,group=None,[]
+        """Every frame and the drawings it is filled from. A new shot starts
+        with a painting of its own."""
+        before,group,last=None,[],None
 
         def give():
-            after=self.draw(group[-1])
-            for i,image in enumerate(group,1):
+            image,holes,seen=group[-1]
+            after=self.draw(image,holes),seen
+            for i,(image,holes,seen) in enumerate(group,1):
                 share=i/len(group)
-                yield image,[(after,share if before else 1.)]+([(before,1-share)] if before and share<1 else [])
+                yield image,holes,seen,[(*after,share if before else 1.)]+([(*before,1-share)] if before and share<1 else [])
             return after
 
         for image in source:
-            group.append(image)
+            holes=self.holes(self.count)
             self.count+=1
-            if len(group)>=self.step:
+            if not any(h is not None for h in holes[1]):
+                if group:
+                    yield from give()
+                before,group,last=None,[],None
+                yield (image,)
+                continue
+            seen=self.motion.look(image,holes[0])
+            if last is not None and np.abs(seen[0].astype(np.int16)-last)[seen[1]==0].mean()>26:
+                if group:
+                    yield from give()
+                before,group=None,[]
+            last=seen[0]
+            group.append((image,holes,seen))
+            if before is None or len(group)>=self.step:
                 before=yield from give()
                 group=[]
-                if len(self.times)>=4:
-                    # The first ones wait for the painter to be compiled.
-                    one=float(np.median(self.times[1:][-15:]))
-                    left=max(1,self.frames-self.count)
-                    rest=max(.1*self.budget,self.budget-sum(self.times[1:]))
-                    self.step=min(5,max(1,int(np.ceil(one*left/rest))))
+                self.pace()
         if group:
             yield from give()
 
@@ -1140,18 +1214,18 @@ class Heavy(ValueError):
 
 class Paint:
     # Painted share of the picture for every second of the clip. Measured on
-    # four real videos: the clean ones had .08 and .16, the spoiled .67 and 2.7.
-    LIMIT=.25
+    # four real videos: the clean ones had .08 and .16, the spoiled .67 and 2.7,
+    # later two more spoiled ones .32 and .47. Above it every frame is painted
+    # from itself, see Pen.
+    LIMIT=.17
     AHEAD=10
     BLEND=10
     SETTLE=3
-    # Frames between two fresh paintings, at most. See gap().
-    DENSE=4
 
     def __init__(self,w,h,fps,plan,models,budget,frames,limit=None):
         self.w,self.h,self.fps,self.plan,self.models=w,h,fps,plan,models
         self.motion=Motion(max(16,plan.lw//2),max(16,plan.lh//2))
-        self.windows=tiles(plan)
+        self.windows=[] if plan.moving else tiles(plan)
         shapes=sorted({q[4] for q in self.windows})
         models.warm(shapes+[(a//2,b//2) for a,b in shapes])
         self.poor=self.shown=0
@@ -1162,11 +1236,8 @@ class Paint:
         self.work=0
         self.spent=0
         self.painted=self.carried=self.shots=0
-        self.costs=[]
-        self.dense,self.coarse=True,False
-        self.holes=float(np.mean([bool(m.any()) for m in plan.masks])) if plan.masks else 1.
         self.old=deque(maxlen=6)
-        self.pen=Pen(w,h,plan,models,budget,self.frames) if plan.strokes.any() else None
+        self.pen=Pen(w,h,plan,models,budget,self.frames,fps,plan.moving) if plan.moving or plan.strokes.any() else None
 
     # ---- one frame -----------------------------------------------------
     def compare(self,key,shift,seen):
@@ -1267,37 +1338,14 @@ class Paint:
         """Time spent on painting against the part of the clip which is done."""
         return self.spent/max(self.budget*(.12+.88*number/self.frames),1e-3)
 
-    def gap(self,number):
-        """How many frames one painting serves, or 0 when there is no time to
-        paint that often. A background carried on from one finished frame to
-        the next one gathers errors: a bluish band stood where a red plate had
-        been. Painted anew every few frames from its own surroundings, it has
-        nothing to gather, and the frames between follow the movement."""
-        if not self.dense:
-            return 0
-        if len(self.costs)<3:
-            return 2
-        one=float(np.median(self.costs[1:][-15:]))
-        left=max(1,self.frames-number)*self.holes
-        rest=max(.15*self.budget,self.budget-self.spent)
-        need=int(np.ceil(one*left/rest))
-        if need>self.DENSE and self.coarse:
-            self.dense=False
-            return 0
-        if need>self.DENSE or (need>2 and not self.coarse):
-            # Half the size costs a quarter.
-            self.coarse=True
-            self.costs=[]
-            return 2
-        return max(1,need)
-
     def paint(self,image,mask,number):
         # Coarser painting costs a quarter. It is used where the scene moves
         # so much that the finer one would come too seldom.
-        fine=not self.coarse if self.dense else self.pace(number)<1
-        self.work+=0 if self.dense else float((mask>0).mean())
-        before=self.spent
-        if self.most and (self.work>self.most or self.spent>self.late*self.budget):
+        fine=self.pace(number)<1
+        self.work+=float((mask>0).mean())
+        # A clip which is far over the limit shows it in its first seconds.
+        soon=self.most and 1.5*self.most*max(2,number/self.fps)/max(6,self.frames/self.fps)
+        if self.most and (self.work>min(self.most,soon) or self.spent>self.late*self.budget):
             raise Heavy('too much to paint')
         out=image.copy()
         mask=mask.copy()
@@ -1319,7 +1367,6 @@ class Paint:
             a=cv.resize(cv.GaussianBlur(cv.dilate(shut,np.ones((3,3),np.uint8)),(5,5),0),size,interpolation=cv.INTER_LINEAR).astype(np.float32)/255
             part[:]=cv.blendLinear(cv.resize(new,size,interpolation=cv.INTER_CUBIC),np.ascontiguousarray(part),a,1-a)
             hole[:]=0
-        self.costs.append(self.spent-before)
         return out
 
     def finish(self,number,image,mask,seen,view=None):
@@ -1461,8 +1508,8 @@ class Paint:
             if key is None:
                 if empty:
                     new=self.finish(*here)
-                elif now['run']>=min(self.SETTLE,self.gap(item['number']) or self.SETTLE):
-                    new=self.finish(*here,None if self.dense else self.known(seen))
+                elif now['run']>=self.SETTLE:
+                    new=self.finish(*here,self.known(seen))
             else:
                 shift=now['shift']=self.motion.add(back,now['shift'])
                 apart=item['number']-key.number
@@ -1480,11 +1527,7 @@ class Paint:
                             view=better
                             now['shift']=better.shift
                     item['view']=view
-                    gap=self.gap(item['number'])
-                    if gap and key.guess.any():
-                        if apart>=gap:
-                            new=self.finish(*here)
-                    elif (view.level>5*late or view.lost>.02*late) and apart>=2*late:
+                    if (view.level>5*late or view.lost>.02*late) and apart>=2*late:
                         new=self.finish(*here,view)
             if new is not None:
                 give(waiting,new)

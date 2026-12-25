@@ -206,7 +206,7 @@ test("vaxta sığmayan montaj başlamır, sığa bilən xəbər və sahibin vide
 
 test("ləkəli silinmə qoruması heç bir video üçün söndürülmür",()=>{
   const s=fs.readFileSync(path.join(__dirname,"../.github/scripts/video-berpa.py"),"utf8");
-  assert.match(s,/length\*fps,(?:\s*#[^\n]*)*\s*Sil\.Paint\.LIMIT\*\(3 if config\.get\('sahib'\) else 1\)\)/);
+  assert.match(s,/length\*fps,(?:\s*#[^\n]*)*\s*Sil\.Paint\.LIMIT\)/);
   assert.doesNotMatch(s,/None if config\.get\('sahib'\)/);
 });
 
