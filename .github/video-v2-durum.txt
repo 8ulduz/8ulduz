@@ -31,7 +31,6 @@ v2 mərhələ: xeber nitq +5653 ms · 17:40:46
 v2 mərhələ: xeber basliq +14984 ms · 17:40:56
 v2 mərhələ: xeber ffmpeg +15944 ms · 17:40:57
 v2 ölçü: xeber başlayır, video 58 s, nişan 1, başlıq 1, qalan 127 s · 17:40:57
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3145dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 54dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 1: 2136176748110790745
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3145dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 54dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -93,3 +92,4 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3146dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 772 ms — gələn 139, blok 27, köhnə 0, təkrar 39, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
