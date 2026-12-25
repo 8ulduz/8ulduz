@@ -2787,10 +2787,10 @@ def prune_share_pages(keep):
 STORY_DIR = ROOT / "xeber"
 STORY_KEEP_S = 30 * 86400
 STORY_MIN_SOURCES = 3  # sahib 2026-11-07: «sayta gələni artır» — 4-dən 3-ə (gündə ~+300 səhifə, ~7 KB)
-# Sayt xəritəsində bütün xəbər səhifələri (2026-12-25): 5 000 həddi ilə yalnız son ~5 günün səhifəsi orada idi, 30 günlük 27 666
-# səhifədən 22 000-i Google üçün yalnız keçidlərdən tapılırdı. Bir xəritədə ən çox 50 000 ünvan olur: qalan yer bölmə və icmallara.
-STORY_SITEMAP_MAX = 45000
-SITEMAP_MAX_URLS = 50000
+# Bütün xəbər səhifələri sayt xəritəsində (2026-12-25): əvvəl sitemap.xml-də yalnız son 5 000 (~5 gün) idi, 30 günlük 27 666 səhifədən
+# 22 000-i Google üçün yalnız keçidlərdən tapılırdı. Səhifələr günlük fayllardadır (write_story_sitemaps): hamısı sitemap.xml-də olsa
+# 3,3 MB-lıq fayl hər yayımda (gündə ~144) dəyişərdi, repo gündə ~2,5 MB böyüyərdi; günlük faylda keçmiş gün dəyişmir.
+SITEMAP_MAX_URLS = 50000  # bir xəritə faylında ən çox
 # Şablon dəyişəndə köhnə səhifələr yenidən yazılsın (index-in 4-cü sahəsi); bir dövrədə ən çox STORY_REWRITE, repo birdən böyüməsin.
 # 2: Google Discover üçün max-image-preview:large (sahib 2026-11-07).
 # 3: og:image mənbələrin ən enli şəkli (Discover 1200+ px istəyir; 2026-11-07 ölçüsü: əsas şəkillərin 13/40-ı 1200+ idi).
@@ -3228,8 +3228,9 @@ def story_archive_page(day, rows, newer=None, older=None):
 def story_archive_index(days):
     lis = "".join(f'<li><a href="{SITE}xeber/gun/{day}/">{_xml(_digest_date(datetime.date.fromisoformat(day)))}</a> <small>{len(rows)} xəbər</small></li>'
                   for day, rows in days.items())
-    return _archive_html("Xəbər arxivi", "8ulduz: son 30 günün xəbərləri günlər və bölmələr üzrə.", f"{SITE}xeber/gun/",
-                         "Son 30 günün xəbər səhifələri, günlərə görə. Hər gün bölmələr üzrə sadalanır.", f"<ul>{lis}</ul>", "",
+    return _archive_html("Xəbər arxivi", "8ulduz: saytdakı xəbər səhifələri günlər və bölmələr üzrə.", f"{SITE}xeber/gun/",
+                         "Xəbər səhifələri 30 gün saxlanır; ən köhnə gündə səhifələrin bir hissəsi artıq silinib. Hər gün bölmələr üzrə sadalanır.",
+                         f"<ul>{lis}</ul>", "",
                          [("8ulduz", SITE), ("Xəbər arxivi", f"{SITE}xeber/gun/")])
 
 def _write_text_if_changed(path, text):
@@ -3277,6 +3278,38 @@ def write_story_archive(stories, titles):
             except OSError:
                 pass
     return {day: rows[0][0] for day, rows in days.items()}
+
+STORY_SITEMAP_INDEX = "sitemap.xml"   # xeber/sitemap.xml: günlük faylların siyahısı (robots.txt-də)
+
+def write_story_sitemaps(stories):
+    """Xəbər səhifələrinin sayt xəritəsi günlərə bölünür: xeber/sitemap-<tarix>.xml (Bakı günü), siyahısı xeber/sitemap.xml
+    (sitemapindex, robots.txt). Fayl məzmunu dəyişməyibsə yazılmır; siyahıda olmayan günün faylı silinir. Fayllar xeber/ altındadır:
+    xəritə yalnız öz qovluğundakı ünvanları sayır, publish_main də xeber/-i bütöv köçürür. Günlərin sayını qaytarır."""
+    utc = lambda ts: _iso_utc(datetime.datetime.fromtimestamp(ts, datetime.timezone.utc))
+    days = {}
+    for sid, row in (stories or {}).items():
+        if re.fullmatch(r"[0-9a-f]{16}", sid) and isinstance(row, list) and row and isinstance(row[0], (int, float)):
+            days.setdefault(datetime.datetime.fromtimestamp(row[0], BAKU).date().isoformat(), []).append((int(row[0]), sid))
+    head = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for day, rows in days.items():
+        rows.sort(key=lambda r: (-r[0], r[1]))
+        _write_text_if_changed(STORY_DIR / f"sitemap-{day}.xml", head + "".join(
+            f"<url><loc>{SITE}xeber/{sid}/</loc><lastmod>{utc(ts)}</lastmod></url>\n" for ts, sid in rows[:SITEMAP_MAX_URLS]) + "</urlset>\n")
+    try:
+        old = [e.name for e in os.scandir(STORY_DIR) if e.is_file() and re.fullmatch(r"sitemap-(\d{4}-\d{2}-\d{2})\.xml", e.name)
+               and e.name[8:18] not in days]
+    except OSError:
+        old = []
+    for name in old:
+        try:
+            (STORY_DIR / name).unlink()
+        except OSError:
+            pass
+    _write_text_if_changed(STORY_DIR / STORY_SITEMAP_INDEX,
+        '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+            f"<sitemap><loc>{SITE}xeber/sitemap-{day}.xml</loc><lastmod>{utc(max(r[0] for r in days[day]))}</lastmod></sitemap>\n"
+            for day in sorted(days, reverse=True)) + "</sitemapindex>\n")
+    return len(days)
 
 # Günün icmalı (sahib, 2026-11-06: «daimi oxucu» planının 1-ci addımı). Bakı vaxtı 09:00 və 19:00-da ən çox mənbənin yazdığı
 # 10 Azərbaycan xəbəri bir səhifəyə yığılır: icmal/<tarix>-seher/ və icmal/<tarix>-axsam/ (axşam səhərkini təkrarlamır). Buraxılış
@@ -8029,7 +8062,9 @@ def _story_titles(stories, articles):
     by_id = {a.get("id"): a for a in articles if a.get("id")}
     titles = {}
     # Lentdən çıxmış xəbərin başlığı bir dəfə səhifədən oxunur, sonra keşdən (əvvəl hər dövrədə ~5 000 fayl açılırdı).
-    cache_file = CACHE_DIR / "story_titles.json"
+    # Ad 2026-12-25-də dəyişdi: indi bütün səhifələrin başlığı keşdədir; köhnə kod (son sağlam nüsxə) eyni işdə işə düşsə öz
+    # faylını oxusun, bölmə səhifəsinə 4 000 keçid yazmasın (köhnə section_page-də hədd yoxdur).
+    cache_file = CACHE_DIR / "story_titles2.json"
     saved = _read_json(cache_file, {})
     saved = saved if isinstance(saved, dict) else {}
     kept = {}
@@ -8715,14 +8750,10 @@ def write_sitemap(stories=None, digests=(), own=(), archive=None):
         utc = lambda ts: _iso_utc(datetime.datetime.fromtimestamp(ts, datetime.timezone.utc))
         body.append(f"<url><loc>{SITE}xeber/gun/</loc><lastmod>{utc(max(archive.values()))}</lastmod></url>")
         body.extend(f"<url><loc>{SITE}xeber/gun/{day}/</loc><lastmod>{utc(ts)}</lastmod></url>" for day, ts in archive.items())
-    # Bir xəritədə ən çox 50 000 ünvan: öz səhifələrə (aşağıda) yer qalır, xəbər səhifələri ən yenisindən.
-    room = SITEMAP_MAX_URLS - sum(1 for x in body if x.startswith("<url>")) - len(own or ())
-    newest = sorted((stories or {}).items(), key=lambda kv: kv[1][0], reverse=True)[:max(0, min(STORY_SITEMAP_MAX, room))]
-    for sid, row in newest:
-        day = _iso_utc(datetime.datetime.fromtimestamp(row[0], datetime.timezone.utc))
-        body.append(f"<url><loc>{SITE}xeber/{sid}/</loc><lastmod>{day}</lastmod></url>")
-    listed = {sid for sid, _row in newest}
-    for a in own or ():  # öz xəbərlərin səhifələri (_own_page_rows): ümumi səhifə siyahısında yoxdur, onları dərc hissəsi yazır
+    # Ümumi xəbər səhifələri burada deyil, günlük xəritələrdədir (write_story_sitemaps, xeber/sitemap.xml): bu fayl hər yayımda dəyişir.
+    room = SITEMAP_MAX_URLS - sum(1 for x in body if x.startswith("<url>"))
+    listed = set(stories or {})
+    for a in list(own or ())[:max(0, room)]:  # öz xəbərlərin səhifələri (_own_page_rows): ümumi səhifə siyahısında yoxdur, onları dərc hissəsi yazır
         dt = _parse_dt(a.get("publishedAt"))
         if dt and a["id"] not in listed:
             listed.add(a["id"])
@@ -8770,35 +8801,63 @@ def write_robots():
         "User-agent: *\nDisallow: /tests/\nDisallow: /docs/\nDisallow: /android/\nDisallow: /.github/\nDisallow: /updater.py\n"
         "Disallow: /reader_content.py\nDisallow: /content_policy.py\nDisallow: /README.md\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n"
         "Sitemap: " + SITE + "sitemap-news.xml\n"
+        "Sitemap: " + SITE + "xeber/sitemap.xml\n"   # bütün xəbər səhifələri, günlərə görə (write_story_sitemaps)
         "Sitemap: " + SITE + "sitemap-movzu.xml\n",  # rayon/ və idman/ mövzu səhifələri (.github/scripts/topics.cjs, pipeline publish_main)
         encoding="utf-8")
 
 def write_public():
     articles, _ = content_policy.enforce(read_feed())  # feed.xml və bölmə səhifələri də qapıdan keçir
     write_feed(articles)
-    whole = True   # xəbər siyahısı və başlıqlar bu dövrədə tam alınıb: günlük arxiv yalnız onda yenidən qurulur
+    pages = whole = True   # xəbər siyahısı (pages) və başlıqlar (whole) bu dövrədə tam alınıb: arxiv və günlük xəritələr yalnız onda qurulur
     try:  # xəbər səhifələri alınmasa bölmələr və sitemap köhnə qaydada yazılır
         stories = write_story_pages(articles)
     except Exception as e:
         print("  ! xəbər səhifələri:", type(e).__name__, e)
-        stories, whole = {}, False
+        stories, pages, whole = {}, False, False
+    try:  # günlük xəritə faylları: siyahı alınmayıbsa köhnələri qalır
+        if pages:
+            write_story_sitemaps(stories)
+    except Exception as e:
+        print("  ! xəbər xəritələri:", type(e).__name__, e)
+    try:  # öz xəbərlərin səhifələri (lentdə və lentdən çıxmış, 30 gün): arxiv və sitemap.xml
+        own = _own_page_rows(articles)
+        try:
+            own = own + _own_pages_on_disk(stories or read_story_index())
+        except Exception as e:
+            print("  ! öz səhifələr:", type(e).__name__, e)
+    except Exception as e:
+        print("  ! öz səhifələr:", type(e).__name__, e)
+        own = []
+    # Öz səhifələr ümumi siyahıda yoxdur (xeber/index.json): arxivə düşsünlər deyə sətir kimi qoşulur [vaxt, 1, bölmə].
+    own_rows = {}
+    try:
+        for a in own:
+            dt = _parse_dt(a.get("publishedAt"))
+            if dt and a.get("id") and a["id"] not in stories:
+                own_rows[a["id"]] = [int(dt.timestamp()), 1, a.get("category") if a.get("category") in {s for s, _l, _d in SECTIONS} else ""]
+    except Exception as e:
+        print("  ! öz səhifələr (arxiv):", type(e).__name__, e)
     try:  # günün icmalı: alınmasa qalan hər şey köhnə qaydada
         digests = write_digest(articles, stories)
     except Exception as e:
         print("  ! icmal:", type(e).__name__, e)
         digests = []
     try:  # başlıqlar bir dəfə: bölmə səhifələri və günlük arxiv
-        titles = _story_titles(stories, articles)
+        titles = _story_titles({**own_rows, **stories}, articles)
     except Exception as e:
         print("  ! xəbər başlıqları:", type(e).__name__, e)
         titles, whole = {}, False
+    found = sum(1 for sid in stories if titles.get(sid))
+    if stories and found < 0.95 * len(stories):   # şablon dəyişib başlıq oxunmursa arxiv yarımçıq qurulub qalan günləri silməsin
+        print(f"  ! xəbər arxivi: {len(stories) - found} / {len(stories)} səhifənin başlığı oxunmadı, köhnə arxiv saxlanır")
+        whole = False
     try:
         write_sections(articles, stories, titles)
     except Exception as e:
         print("  ! bölmə səhifələri:", type(e).__name__, e)
     try:  # günlük arxiv. Yuxarıda xəta varsa (boş siyahı) arxivə toxunulmur: əks halda bütün günlər silinib main-ə yazılardı
         # (2026-11-26/27-də _story_titles bir gün hər dövrədə düşürdü). Sayt xəritəsi diskdəki günləri saxlayır.
-        archive = write_story_archive(stories, titles) if whole else _archive_on_disk(STORY_DIR / "gun")
+        archive = write_story_archive({**own_rows, **stories}, titles) if whole else _archive_on_disk(STORY_DIR / "gun")
     except Exception as e:
         print("  ! xəbər arxivi:", type(e).__name__, e)
         archive = _archive_on_disk(STORY_DIR / "gun")
@@ -8807,11 +8866,6 @@ def write_public():
     except Exception as e:
         print("  ! xidmət alt səhifələri:", type(e).__name__, e)
     try:
-        own = _own_page_rows(articles)
-        try:  # lentdən çıxmış öz səhifələr: 30 gün (alınmasa yalnız lentdəkilər)
-            own = own + _own_pages_on_disk(stories or read_story_index())
-        except Exception as e:
-            print("  ! öz səhifələr:", type(e).__name__, e)
         write_sitemap(stories, digests, own, archive)
     except Exception as e:
         print("  ! sitemap:", type(e).__name__, e)

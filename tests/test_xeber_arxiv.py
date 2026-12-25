@@ -3,7 +3,8 @@
 Canlı ölçü (2026-12-25): xeber/index.json-da 27 666 səhifə, bolme/idman isə 1 700 idman səhifəsindən 8-nə keçid verirdi, çünki
 lentdən çıxmış səhifənin başlığı faylın ilk 4000 simvolunda axtarılırdı və <h1> #row sətrindən sonra, 4,5–7 KB-dadır. Sayt
 xəritəsində də yalnız ən yeni 5 000 səhifə var idi. Sınaqlar istehsal yolu ilə gedir: write_public() lentlə, sonra lentsiz (xəbər
-lentdən çıxıb, yeni işin keşi boşdur) çağırılır və yazılmış fayllar oxunur.
+lentdən çıxıb, yeni işin keşi boşdur) çağırılır və yazılmış fayllar oxunur. Sayt xəritəsi axtarış robotu kimi oxunur: robots.txt →
+sitemap.xml və xeber/sitemap.xml (siyahı) → günlük fayllar.
 """
 import datetime
 import pathlib
@@ -13,6 +14,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
+import oz_derc
 import updater
 
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}loc'
@@ -54,6 +56,21 @@ class ArchiveEndToEndTest(unittest.TestCase):
             p.stop()
         self.tmp.cleanup()
 
+    def crawl_locs(self):
+        """robots.txt-dəki hər xəritə, siyahıdırsa (sitemapindex) içindəki fayllar: robotun gördüyü bütün ünvanlar."""
+        out, todo = [], [l.split(': ', 1)[1].strip() for l in (self.root / 'robots.txt').read_text(encoding='utf-8').splitlines()
+                         if l.startswith('Sitemap: ')]
+        while todo:
+            path = self.root / todo.pop(0)[len(updater.SITE):]
+            if not path.is_file():
+                continue   # sitemap-movzu.xml başqa iş axınındadır (topics.cjs)
+            root = ET.parse(path).getroot()
+            if root.tag.endswith('sitemapindex'):
+                todo += [e.text for e in root.iter(NS)]
+            else:
+                out += [e.text for e in root.iter(NS)]
+        return out
+
     def new_job(self):
         """Yeni iş: .cache boşdur (update.yml .cache-i saxlamır), lent artıq bu xəbərləri göstərmir."""
         for f in (self.root / '.cache').glob('*'):
@@ -71,7 +88,9 @@ class ArchiveEndToEndTest(unittest.TestCase):
         section = (self.root / 'bolme' / 'idman' / 'index.html').read_text(encoding='utf-8')
         days = sorted(p.name for p in (self.root / 'xeber' / 'gun').iterdir() if p.is_dir())
         archive = ''.join((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in days)
-        locs = [e.text for e in ET.parse(self.root / 'sitemap.xml').getroot().iter(NS)]
+        locs = self.crawl_locs()
+        self.assertNotIn(f'{updater.SITE}xeber/{rows[0]["id"]}/', [e.text for e in ET.parse(self.root / 'sitemap.xml').getroot().iter(NS)],
+                         'xəbər səhifələri hər yayımda dəyişən sitemap.xml-də deyil, günlük fayllardadır')
         for a in rows:
             if a['category'] == 'idman':
                 self.assertIn(f'href="../../xeber/{a["id"]}/">{updater._xml(a["title"])}</a>', section, 'lentdən çıxmış xəbər bölmədə qalır')
@@ -107,7 +126,9 @@ class ArchiveEndToEndTest(unittest.TestCase):
         self.assertNotIn(drop['id'], page, 'çıxarılan xəbər günün səhifəsindən düşür')
         self.assertIn(keep['id'], page, 'həmin günün qalan xəbəri qalır')
         self.assertNotIn(drop['id'], (self.root / 'bolme' / 'idman' / 'index.html').read_text(encoding='utf-8'))
-        self.assertNotIn(drop['id'], (self.root / 'sitemap.xml').read_text(encoding='utf-8'))
+        locs = self.crawl_locs()
+        self.assertNotIn(f'{updater.SITE}xeber/{drop["id"]}/', locs, 'xəritədən düşür')
+        self.assertIn(f'{updater.SITE}xeber/{keep["id"]}/', locs)
         self.assertIn('>1 xəbər<', (self.root / 'xeber' / 'gun' / 'index.html').read_text(encoding='utf-8'))
 
     def test_pages_older_than_thirty_days_leave_the_archive_and_the_empty_day_is_deleted(self):
@@ -121,12 +142,13 @@ class ArchiveEndToEndTest(unittest.TestCase):
             updater.write_public()
         self.assertEqual(self.days(), [], 'boş günün qovluğu silinir')
         self.assertNotIn(rows[0]['id'], (self.root / 'xeber' / 'gun' / 'index.html').read_text(encoding='utf-8'))
-        self.assertNotIn(f'xeber/{rows[0]["id"]}/', (self.root / 'sitemap.xml').read_text(encoding='utf-8'))
+        self.assertFalse([l for l in self.crawl_locs() if '/xeber/' in l], 'xəritədə xəbər səhifəsi qalmır')
+        self.assertEqual(sorted(p.name for p in (self.root / 'xeber').glob('sitemap-*.xml')), [], 'boş günün xəritə faylı silinir')
 
     def test_a_failed_step_upstream_does_not_wipe_the_archive(self):
         self.feed = [story(1, hours=3), story(2, hours=30)]
         updater.write_public()
-        before = self.days()
+        before, locs = self.days(), self.crawl_locs()
         pages = {d: (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in before}
         for step in ('write_story_pages', '_story_titles'):
             self.new_job()
@@ -135,7 +157,30 @@ class ArchiveEndToEndTest(unittest.TestCase):
                 self.assertEqual(self.days(), before, 'günlər silinmir')
                 for d in before:
                     self.assertEqual((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8'), pages[d])
-                    self.assertIn(f'{updater.SITE}xeber/gun/{d}/', (self.root / 'sitemap.xml').read_text(encoding='utf-8'), 'xəritədə qalır')
+                self.assertEqual(set(self.crawl_locs()), set(locs), 'xəritədə günlər və xəbər səhifələri qalır')
+
+    def test_unreadable_titles_do_not_wipe_the_archive(self):
+        self.feed = [story(1, hours=3), story(2, hours=30)]
+        updater.write_public()
+        before = {d: (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days()}
+        self.new_job()
+        with patch.object(updater, '_story_page_title', return_value=''):   # şablon dəyişib, başlıq oxunmur (xəta yoxdur)
+            updater.write_public()
+        self.assertEqual({d: (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days()}, before)
+
+    def test_own_page_out_of_the_feed_is_in_the_archive(self):
+        self.feed = [story(1, hours=3)]
+        sid = 'e' * 16
+        at = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=50)).replace(microsecond=0).isoformat()
+        r = {'id': sid, 'title': 'Bakıda tıxac: Neftçilər prospekti', 'publishedAt': at, 'sourceUrl': f'{updater.SITE}xeber/{sid}/',
+             'summary': 'Səhər saatlarında hərəkət ləngiyib.', 'source': updater.OWN_SOURCE, 'category': 'gundem'}
+        (self.root / 'xeber' / sid).mkdir(parents=True)
+        (self.root / 'xeber' / sid / 'index.html').write_text(oz_derc.page({'body': ['Səhər saatlarında hərəkət ləngiyib.']}, r),
+                                                                encoding='utf-8')   # dərc hissəsinin yazdığı öz səhifə
+        updater.write_public()
+        archive = ''.join((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days())
+        self.assertIn(f'href="{updater.SITE}xeber/{sid}/">Bakıda tıxac: Neftçilər prospekti</a>', archive, 'öz səhifə də arxivdədir')
+        self.assertIn(f'{updater.SITE}xeber/{sid}/', self.crawl_locs())
 
     def test_unchanged_day_is_not_rewritten(self):
         self.feed = [story(1, hours=30)]
@@ -160,25 +205,49 @@ class ArchiveLimitsTest(unittest.TestCase):
         days = updater.story_archive_days(stories, titles)
         self.assertEqual(sum(len(r) for r in days.values()), 4000, 'arxivdə hamısı')
 
-    def test_sitemap_lists_every_story_page(self):
-        stories = {f'{i:016x}': [1798200000 - i * 60, 4, 'gundem', updater.STORY_VER] for i in range(1, 9001)}
-        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'SITEMAP_FILE', pathlib.Path(tmp) / 'sitemap.xml'):
-            updater.write_sitemap(stories, (), (), {'2026-12-25': 1798200000})
-            locs = [e.text for e in ET.parse(pathlib.Path(tmp) / 'sitemap.xml').getroot().iter(NS)]
-        self.assertEqual(sum('/xeber/' in u and '/gun/' not in u for u in locs), 9000, '5 000 həddi yoxdur')
-        self.assertLessEqual(len(locs), 50000, 'bir xəritədə ən çox 50 000 ünvan')
+    def test_every_story_page_is_in_a_day_sitemap_and_a_past_day_file_does_not_change(self):
+        now = 1798200000
+        stories = {f'{i:016x}': [now - i * 60, 4, 'gundem', updater.STORY_VER] for i in range(1, 9001)}   # ~6 gün
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'STORY_DIR', pathlib.Path(tmp)):
+            base = pathlib.Path(tmp)
+            updater.write_story_sitemaps(stories)
+            index = ET.parse(base / 'sitemap.xml').getroot()
+            self.assertTrue(index.tag.endswith('sitemapindex'))
+            files = [e.text for e in index.iter(NS)]
+            locs = [e.text for f in files for e in ET.parse(base / f[len(updater.SITE + 'xeber/'):]).getroot().iter(NS)]
+            self.assertEqual(sorted(locs), sorted(f'{updater.SITE}xeber/{sid}/' for sid in stories), 'hər səhifə bir dəfə, 5 000 həddi yoxdur')
+            oldest = base / files[-1][len(updater.SITE + 'xeber/'):]
+            text, stamp = oldest.read_text(encoding='utf-8'), oldest.stat().st_mtime_ns
+            past = {p.name: p.read_bytes() for p in base.glob('sitemap-*.xml')}
+            updater.write_story_sitemaps({**stories, 'f' * 16: [now + 60, 4, 'gundem', updater.STORY_VER]})   # yeni xəbər bu gün
+            changed = [n for n, b in past.items() if (base / n).read_bytes() != b]
+            self.assertEqual(changed, [f'sitemap-{datetime.datetime.fromtimestamp(now + 60, updater.BAKU).date()}.xml'],
+                             'yalnız bugünkü fayl dəyişir: repo hər yayımda böyük fayl yazmır')
+            self.assertEqual((oldest.read_text(encoding='utf-8'), oldest.stat().st_mtime_ns), (text, stamp), 'keçmiş gün yazılmır')
 
-    def test_sitemap_never_exceeds_fifty_thousand_urls_and_keeps_own_pages(self):
-        stories = {f'{i:016x}': [1798200000 - i * 60, 4, 'gundem', updater.STORY_VER] for i in range(1, 49901)}
-        own = [{'id': f'{0xf000000000000000 + i:016x}', 'sourceUrl': f'{updater.SITE}xeber/{0xf000000000000000 + i:016x}/',
-                'publishedAt': '2026-12-25T08:00:00+00:00'} for i in range(900)]
-        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'SITEMAP_FILE', pathlib.Path(tmp) / 'sitemap.xml'), \
-                patch.object(updater, 'STORY_SITEMAP_MAX', 49900):
-            updater.write_sitemap(stories, (), own, {'2026-12-25': 1798200000})
-            locs = [e.text for e in ET.parse(pathlib.Path(tmp) / 'sitemap.xml').getroot().iter(NS)]
-        self.assertLessEqual(len(locs), 50000)
-        self.assertTrue(all(a['sourceUrl'] in locs for a in own), 'öz səhifələr qalır')
-        self.assertIn(f'{updater.SITE}xeber/{1:016x}/', locs, 'ən yeni xəbər səhifəsi qalır')
+    def test_days_are_baku_days(self):
+        late = int(datetime.datetime(2026, 12, 24, 20, 30, tzinfo=datetime.timezone.utc).timestamp())   # Bakı: 25.12 00:30
+        stories = {'a' * 16: [late, 4, 'idman'], 'b' * 16: [late - 3600, 4, 'idman']}            # Bakı: 24.12 23:30
+        days = updater.story_archive_days(stories, {sid: ('Başlıq ' + sid[0], '') for sid in stories})
+        self.assertEqual([[r[1] for r in rows] for rows in days.values()], [['a' * 16], ['b' * 16]])
+        self.assertEqual(list(days), ['2026-12-25', '2026-12-24'])
+        self.assertIn('<small>00:30</small>', updater.story_archive_page('2026-12-25', days['2026-12-25']))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'STORY_DIR', pathlib.Path(tmp)):
+            updater.write_story_sitemaps(stories)
+            self.assertIn('a' * 16, (pathlib.Path(tmp) / 'sitemap-2026-12-25.xml').read_text(encoding='utf-8'))
+            self.assertIn('b' * 16, (pathlib.Path(tmp) / 'sitemap-2026-12-24.xml').read_text(encoding='utf-8'))
+
+    def test_old_code_does_not_read_the_full_title_cache(self):
+        """Son sağlam nüsxə (köhnə kod, section_page-də hədd yoxdur) eyni işdə işə düşsə bütün başlıqları görüb bölməyə 4 000 keçid
+        yazmasın: tam keşin faylı başqa addadır."""
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'CACHE_DIR', pathlib.Path(tmp)), \
+                patch.object(updater, 'STORY_DIR', pathlib.Path(tmp) / 'xeber'):
+            a = story(8, hours=1)
+            (pathlib.Path(tmp) / 'xeber' / a['id']).mkdir(parents=True)
+            (pathlib.Path(tmp) / 'xeber' / a['id'] / 'index.html').write_text(updater.story_page(a, {}), encoding='utf-8')
+            updater._story_titles({a['id']: [1, 13, 'idman', updater.STORY_VER]}, [])
+            self.assertFalse((pathlib.Path(tmp) / 'story_titles.json').exists(), 'köhnə kodun faylı')
+            self.assertTrue(list(pathlib.Path(tmp).glob('story_titles*.json')))
 
     def test_title_is_read_from_a_page_whose_h1_is_far_down(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'STORY_DIR', pathlib.Path(tmp) / 'xeber'), \
