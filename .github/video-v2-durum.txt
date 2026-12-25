@@ -32,11 +32,6 @@ v2 montaj: baxis cəhd 1 · 21:48:23
 v2 montaj: baxis nitq replika cəhd 1 · 21:50:55
 v2 montaj: baxis cəhd 1 · 21:51:04
 v2 montaj: baxis cəhd 1 · 22:08:24
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3414dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 64dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3414dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 64dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 12, emalda 0, son saatda 1
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3414dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 65dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -73,6 +68,21 @@ v2 mərhələ: xeber endirme +208 ms · 22:12:15
 v2 ölçü: baxis axtaris 28 s, boya 0 s (0), qelem 79 s (272), cem 181 s, video 72 s, 480x852, yuk 5.0 · 22:12:16
 v2 mərhələ: xeber kadr +2640 ms · 22:12:17
 v2 mərhələ: xeber yoxlama +3284 ms · 22:12:18
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3416dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204499 4dəq keçdi | 2136569281919738343 66dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber nitq +7291 ms · 22:12:22
+v2 tesdiq: 2136572780019622263 — Vandakı zəlzələlərdən sonra Muradiyə Rayon Milli Təhsil binasının son halı: — mesaj 4243
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3416dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204499 4dəq keçdi | 2136569281919738343 66dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2136569281919738343 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2136569154106986823 — mövzu seçimi bağlıdır
+v2 skip: 2136567384920228044 — mövzu seçimi bağlıdır
+v2 skip: 2136566776397803914 — mövzu seçimi bağlıdır
+v2 skip: 2136564124683251751 — mövzu seçimi bağlıdır
+v2 skip: 2136563351983370632 — mövzu seçimi bağlıdır
+v2 skip: 2136561301480444403 — mövzu seçimi bağlıdır
 v2 skip: 2136551326188204234 — mövzu seçimi bağlıdır
 v2 skip: 2136550698523455781 — mövzu seçimi bağlıdır
 v2 skip: 2136547411594039325 — mövzu seçimi bağlıdır
@@ -83,13 +93,3 @@ v2 skip: 2136543763065393582 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-mediaaznews/219162 — təhlükəsizlik rəddi yapışıqdır (qan: Tikilməkdə olan heykəlin uçması nəticəsində işçilər xəsarət alıb.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3416dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204499 4dəq keçdi | 2136569281919738343 66dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 848 ms — gələn 120, blok 22, köhnə 1, təkrar 38, sahib 0, təcili 1, az 0, dünya 26, geniş 0, 6dəq-az 1, kvota-az 0
-v2 mərhələ: xeber nitq +7291 ms · 22:12:22
-v2 fetch: TG axtarışı 30001 ms, cavab 75/75, müddət 10621 ms, yeni video var
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11333 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 2/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 11333 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: 2136572780019622263 — Vandakı zəlzələlərdən sonra Muradiyə Rayon Milli Təhsil binasının son halı: — mesaj 4243
