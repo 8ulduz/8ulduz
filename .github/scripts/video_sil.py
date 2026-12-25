@@ -619,7 +619,8 @@ def ground(image,box):
     tall=b-t
     if tall<6 or r-l<6:
         return box
-    L,T,R,B=max(0,int(l-1.2*tall)),max(0,int(t-.9*tall)),min(W,int(r+1.2*tall)),min(H,int(b+.9*tall))
+    # The plate may be wider than its line and hold another line as well.
+    L,T,R,B=0,max(0,int(t-2.2*tall)),W,min(H,int(b+2.2*tall))
     part=image[T:B,L:R].astype(np.int16)
     here=np.s_[t-T:b-T,l-L:r-L]
     # The plate is the colour seen most between and around the letters.
@@ -636,7 +637,13 @@ def ground(image,box):
         return box
     near[here]=True
     stat=cv.connectedComponentsWithStats(near.astype(np.uint8),connectivity=4)
-    x,y,w,h,size=stat[2][stat[1][(t+b)//2-T,(l+r)//2-L]]
+    place=stat[1][(t+b)//2-T,(l+r)//2-L]
+    x,y,w,h,_=stat[2][place]
+    # Letters inside do not make holes in it.
+    edge=cv.findContours((stat[1]==place).astype(np.uint8),cv.RETR_EXTERNAL,cv.CHAIN_APPROX_NONE)[0]
+    full=np.zeros(near.shape,np.uint8)
+    cv.drawContours(full,edge,-1,1,-1)
+    size=cv.countNonZero(full)
     # An even wall or the sky goes on, a plate ends on every side.
     if (x==0 and L>0) or (y==0 and T>0) or (x+w==R-L and R<W) or (y+h==B-T and B<H) or size<.88*w*h:
         return box
@@ -772,7 +779,8 @@ def frame_by_frame(plan):
     strip well, but not a third of the picture."""
     size=min(plan.lw,plan.lh)
     masks=plan.masks or [plan.always]
-    thick=np.mean([cv.distanceTransform(m,cv.DIST_L2,3).max()>.14*size for m in masks])
+    # The border of the picture is an end as well.
+    thick=np.mean([cv.distanceTransform(cv.copyMakeBorder(m,1,1,1,1,cv.BORDER_CONSTANT,value=0),cv.DIST_L2,3).max()>.14*size for m in masks])
     if thick>.2 or np.mean([(m>0).mean() for m in masks])>.3:
         raise Heavy('too large a place')
     plan.moving=True
