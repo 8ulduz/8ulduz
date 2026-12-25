@@ -37,7 +37,6 @@ v2 ölçü: xeber başlayır, video 12 s, nişan 2, başlıq 1, qalan 334 s · 1
 v2 ölçü: xeber axtaris 1 s, boya 8 s (10), qelem 0 s (0), cem 18 s, video 12 s, 1072x1920, yuk 1.8 · 17:12:04
 v2 mərhələ: xeber son-kadr +31271 ms · 17:12:04
 v2 gecikme: tg-sia_az/14578 — Ani bir diqqətsizlik 4 avtomobilin eyni anda — aşkar 13 s (ilk oxunuş 12 s, növbə 1 s), endirmə 2 s, tərcümə 10 s, montaj 21 s, yükləmə 58 s, cəmi 109 s, təzə facebook=https://www.facebook.com/reel/1490078555916793 instagram=https://www.instagram.com/reel/DhYSSPkR3aH/
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 montaj: baxis cəhd 5 · 17:13:46
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 fetch: yerli dövrə 30000 ms, müddət 17344 ms, sayt fasilə 5, YT fasilə 
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 hava: eyni video artıq növbədədir
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, son saatda 0
