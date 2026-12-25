@@ -37,10 +37,6 @@ v2 mərhələ: sahib nitq +3996 ms · 18:26:40
 v2 mərhələ: sahib basliq +5315 ms · 18:26:42
 v2 mərhələ: sahib ffmpeg +6252 ms · 18:26:43
 v2 mərhələ: sahib son-kadr +11952 ms · 18:26:48
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3191dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 100dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3191dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 100dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -69,6 +65,16 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3191dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: instagram — https://www.instagram.com/reel/DhYa6oHzipb/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3192dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 101dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 sahib: 2136519837883011525 natamam, nəticə çatdı
+v2 post: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə gedən Teslanın təkərinin partladığı anlar: — facebook, instagram, telegram
+v2 merhele: 2136519837883011525 — aşkar 2199 s, endirmə 0 s, tərcümə 6 s, montaj 9 s, yükləmə 86 s, cəmi 2305 s
+v2 gecikme: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə gedən Teslanın təkərinin partladığı anlar: — aşkar 2199 s, endirmə 0 s, tərcümə 6 s, montaj 9 s, yükləmə 86 s, cəmi 2305 s, təzə deyil facebook=https://www.facebook.com/reel/1942029950169922 instagram=https://www.instagram.com/reel/DhYa6oHzipb/ telegram=https://t.me/sekkizulduz_az/2023
+v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
 v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
 v2 skip: 2136511481503957487 — mövzu seçimi bağlıdır
 v2 skip: 2136510281899753502 — mövzu seçimi bağlıdır
@@ -82,14 +88,8 @@ v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
-v2 skip: 2136484199469285502 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3192dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 101dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 453 ms — gələn 130, blok 21, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 781 ms — gələn 128, blok 20, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 sahib: 2136519837883011525 natamam, nəticə çatdı
-v2 post: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə gedən Teslanın təkərinin partladığı anlar: — facebook, instagram, telegram
-v2 merhele: 2136519837883011525 — aşkar 2199 s, endirmə 0 s, tərcümə 6 s, montaj 9 s, yükləmə 86 s, cəmi 2305 s
-v2 gecikme: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə gedən Teslanın təkərinin partladığı anlar: — aşkar 2199 s, endirmə 0 s, tərcümə 6 s, montaj 9 s, yükləmə 86 s, cəmi 2305 s, təzə deyil facebook=https://www.facebook.com/reel/1942029950169922 instagram=https://www.instagram.com/reel/DhYa6oHzipb/ telegram=https://t.me/sekkizulduz_az/2023
