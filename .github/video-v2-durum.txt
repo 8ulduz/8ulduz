@@ -1,4 +1,3 @@
-v2 mərhələ: xeber kadr +2011 ms · 18:14:18
 v2 mərhələ: xeber yoxlama +2624 ms · 18:14:19
 v2 mərhələ: xeber nitq +5309 ms · 18:14:22
 v2 mərhələ: xeber basliq +11005 ms · 18:14:27
@@ -31,11 +30,7 @@ v2 mərhələ: sahib son-kadr +11952 ms · 18:26:48
 v2 gecikme: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə gedən Teslanın təkərinin partladığı anlar: — aşkar 2199 s, endirmə 0 s, tərcümə 6 s, montaj 9 s, yükləmə 86 s, cəmi 2305 s, təzə deyil facebook=https://www.facebook.com/reel/1942029950169922 instagram=https://www.instagram.com/reel/DhYa6oHzipb/ telegram=https://t.me/sekkizulduz_az/2023
 v2 montaj: baxis cəhd 2 · 18:37:08
 v2 ölçü: baxis axtaris 1 s, boya 5 s (6), qelem 0 s (0), cem 11 s, video 4 s, 640x384, yuk 0.4 · 18:37:21
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 ölçü: baxis axtaris 1 s, boya 3 s (3), qelem 0 s (0), cem 9 s, video 4 s, 640x384, yuk 0.8 · 18:37:35
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3201dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 110dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3201dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 110dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -74,6 +69,11 @@ v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 kvota: kvota günü 2026-12-25, gemini-3.5-flash-lite 438, gemini-3.5-flash-lite (açar 2) 127, gemini-3.1-flash-lite 65, gemini-3.1-flash-lite (açar 2) 13, gemini-3.8-flash (açar 3) 1, bitən gemini-3.8-flash, gemini-3.7-flash, cavabsız 1
 v2 montaj: baxis yoxlama yazi cəhd 1 · 18:38:37
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3202dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 111dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 montaj: baxis cəhd 1 · 18:38:41
 v2 skip: 2136514652875952329 — mövzu seçimi bağlıdır
 v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
 v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
@@ -91,5 +91,5 @@ v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3202dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 111dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 429 ms — gələn 127, blok 19, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 460 ms — gələn 127, blok 19, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
