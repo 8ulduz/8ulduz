@@ -39,10 +39,6 @@ v2 ölçü: xeber axtaris 8 s, boya 21 s (33), qelem 0 s (0), cem 82 s, video 91
 v2 mərhələ: xeber son-kadr +98477 ms · 17:02:15
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 0/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3106dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
 v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
 v2 post: tiktok — TikTok fasiləsi 2026-12-25T17:06:20.000Z, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
@@ -68,6 +64,21 @@ v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəb
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3106dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3106dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
+v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1226107613706328
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-aztv_resmi/50608 — İspaniyaya alma, Fransaya bibər ixrac olunub — facebook
+v2 merhele: tg-aztv_resmi/50608 — aşkar 62 s (ilk oxunuş 61 s, növbə 1 s), endirmə 2 s, tərcümə 13 s, montaj 89 s, yükləmə 52 s, cəmi 228 s
+v2 gecikme: tg-aztv_resmi/50608 — İspaniyaya alma, Fransaya bibər ixrac olunub — aşkar 62 s (ilk oxunuş 61 s, növbə 1 s), endirmə 2 s, tərcümə 13 s, montaj 89 s, yükləmə 52 s, cəmi 228 s, təzə facebook=https://www.facebook.com/1470250006171917/videos/1226107613706328
+v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
+v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
+v2 skip: 2136482096189243626 — mövzu seçimi bağlıdır
+v2 skip: 2136480838233600088 — mövzu seçimi bağlıdır
 v2 skip: 2136475264775590367 — mövzu seçimi bağlıdır
 v2 skip: 2136473808928112886 — mövzu seçimi bağlıdır
 v2 skip: 2136473287786115161 — mövzu seçimi bağlıdır
@@ -77,19 +88,8 @@ v2 skip: tg-vesti_az/102672 — təhlükəsizlik rəddi yapışıqdır (usaq: U�
 v2 skip: 2136466010597208178 — mövzu seçimi bağlıdır
 v2 skip: 2136465740282601686 — mövzu seçimi bağlıdır
 v2 skip: 2136463320659968305 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3106dəq sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 25 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3107dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 568 ms — gələn 130, blok 19, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1555 ms — gələn 130, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 16914 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 16914 ms, sayt fasilə 6, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1226107613706328
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-aztv_resmi/50608 — İspaniyaya alma, Fransaya bibər ixrac olunub — facebook
-v2 merhele: tg-aztv_resmi/50608 — aşkar 62 s (ilk oxunuş 61 s, növbə 1 s), endirmə 2 s, tərcümə 13 s, montaj 89 s, yükləmə 52 s, cəmi 228 s
-v2 gecikme: tg-aztv_resmi/50608 — İspaniyaya alma, Fransaya bibər ixrac olunub — aşkar 62 s (ilk oxunuş 61 s, növbə 1 s), endirmə 2 s, tərcümə 13 s, montaj 89 s, yükləmə 52 s, cəmi 228 s, təzə facebook=https://www.facebook.com/1470250006171917/videos/1226107613706328
