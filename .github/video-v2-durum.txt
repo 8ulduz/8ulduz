@@ -38,7 +38,6 @@ v2 montaj: baxis yoxlama kino cəhd 1 · 18:20:48
 v2 montaj: baxis cəhd 1 · 18:21:00
 v2 montaj: baxis yoxlama kino cəhd 1 · 18:21:12
 v2 montaj: baxis cəhd 1 · 18:21:18
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
@@ -93,3 +92,4 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3188dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 504 ms — gələn 132, blok 22, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
