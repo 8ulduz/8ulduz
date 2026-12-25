@@ -77,6 +77,11 @@ function silVaxti({teze,sahib,duration}, qal) {
   // Sahibin videosunda vaxt həddi yoxdur, keyfiyyət tam qalır.
   return sahib ? 90 : Math.round(Math.max(20,Math.min(90,bes,165-1.35*duration)));
 }
+// 25 dekabrda 6 dəqiqəyə çatmayan xəbər son saniyəyə qədər kodlandı. Yanındakı
+// xəbərin nitq yoxlaması buna görə 3 saniyə əvəzinə 109 saniyə çəkdi, ikisi də
+// itdi. Ən yaxşı canlı ölçü: nişan silinəndə videonun 1,25 misli, silinmədən
+// 0,7 misli. Hədd bundan aşağıdır, çata bilən xəbəri saxlamır.
+const sigmir = ({teze,duration,ortuk}, qal) => !!teze && duration > 0 && duration*(ortuk?.length ? .9 : .4) >= qal;
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
     "butov-basliq-2","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
@@ -677,7 +682,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   for (let cehd=0; ; cehd++) {
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
-    montajOpts.silVaxt = silVaxti(montajOpts,Q.montajQal(gec())/1000);
+    const qalan = Q.montajQal(gec())/1000;
+    if (montajOpts.teze) MD.olcu?.("başlayır, video "+Math.round(montajOpts.duration)+" s, nişan "+montajOpts.ortuk.length+", başlıq "+montajOpts.zolaqlar.length+", qalan "+Math.round(qalan)+" s");
+    if (sigmir(montajOpts,qalan)) return {ok:false,sebeb:"6 dəqiqə həddi"};
+    montajOpts.silVaxt = silVaxti(montajOpts,qalan);
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     // 24 dekabrda sahibin iki videosu ləkəli çıxdı: onlarda bu qoruma sönük
     // idi. Təmiz silinməyən görüntü heç kimdən getmir, təkrar da kömək etmir.
@@ -840,4 +848,4 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   },log);
   return {ok:true};
 }
-module.exports = { silVaxti, boru, emal, siyasetVarsayilan, yerliKanal };
+module.exports = { sigmir, silVaxti, boru, emal, siyasetVarsayilan, yerliKanal };
