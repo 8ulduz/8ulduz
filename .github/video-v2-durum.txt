@@ -35,11 +35,7 @@ v2 montaj: baxis cəhd 1 · 17:20:37
 v2 montaj: baxis yoxlama siyasi cəhd 1 · 17:20:50
 v2 montaj: baxis cəhd 2 · 17:21:02
 v2 montaj: baxis yoxlama movzu cəhd 2 · 17:21:08
-v2 hava: eyni video artıq növbədədir
 v2 montaj: baxis cəhd 3 · 17:21:20
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3125dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 34dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 montaj: baxis nitq replika cəhd 3 · 17:21:33
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
@@ -73,6 +69,20 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3126dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 35dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3126dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 35dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 tesdiq: 2136498344507937246 — Claude Opus 5.6, 7 saata Subway Surfers oyununun realistik versiyasını düzəltdi. — sahibə getmədi
+v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
+v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
+v2 skip: 2136482096189243626 — mövzu seçimi bağlıdır
+v2 skip: 2136481592512299142 — təhlükəsizlik rəddi yapışıqdır (usaq: Hədiyyə qutusundan gözlənilmədən hərbçi çıxıb.)
+v2 skip: 2136480838233600088 — mövzu seçimi bağlıdır
+v2 skip: 2136475264775590367 — mövzu seçimi bağlıdır
 v2 skip: 2136473808928112886 — mövzu seçimi bağlıdır
 v2 skip: 2136473287786115161 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219146 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisənin səbəbi araşdırılır.)
@@ -81,15 +91,5 @@ v2 skip: tg-vesti_az/102672 — təhlükəsizlik rəddi yapışıqdır (usaq: U�
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3126dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 35dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 542 ms — gələn 129, blok 21, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 972 ms — gələn 129, blok 21, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
-v2 fetch: dəqiqəlik lent 31-ci saniyədə hazırdır
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30000 ms, cavab 75/75, müddət 10186 ms, yeni video yoxdur
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 16809 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 2/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 16810 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: 2136498344507937246 — Claude Opus 5.6, 7 saata Subway Surfers oyununun realistik versiyasını düzəltdi. — sahibə getmədi
