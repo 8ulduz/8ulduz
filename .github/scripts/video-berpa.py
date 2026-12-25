@@ -10,6 +10,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 import cv2 as cv
 import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -618,6 +619,7 @@ def models():
 
 
 def main(file,out,config,montage=()):
+    began=time.monotonic()
     w,h,length=opened(file,config)
     fps=config.get('fps',FPS)
     if montage and (fps not in (25,30) or (w,h)!=(config['width'],config['height']) or
@@ -635,6 +637,7 @@ def main(file,out,config,montage=()):
         plan=Sil.Plan(w,h,length)
         strips=[erase.strip(box,frames) for box in added]
         Sil.search(file,plan,{**config,'zolaqlar':[b for b,s in zip(added,strips) if not s]},net,[s for s in strips if s])
+        looked=time.monotonic()-began
         # Fresh news has five minutes from its first publication to the post.
         paint=Sil.Paint(w,h,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
             # Captions of a whole owner's clip are more to paint than a logo. A
@@ -704,6 +707,7 @@ def main(file,out,config,montage=()):
         shown=paint.plan.moments() if paint else []
         print('OK',count,*(['ANLAR',*shown] if shown else []))
         if paint:
+            print('OLCU',f'axtaris {looked:.0f} s, boya {paint.spent:.0f} s ({paint.painted}), cem {time.monotonic()-began:.0f} s, video {length:.0f} s, {w}x{h}, yuk {os.getloadavg()[0]:.1f}',file=sys.stderr)
             print('boya',paint.painted,'davam',paint.carried,'plan',paint.shots,'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,'is',round(paint.work/max(6,count/fps),3),file=sys.stderr)
     except Sil.Heavy as e:
         # Not published: a spoiled picture is worse than no video.

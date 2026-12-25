@@ -480,6 +480,9 @@ function yig(o,alt,run) {
       input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt}),
       encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? 305000 : DUNYA_MS,killSignal:"SIGKILL"
     });
+    // Montajın hansı addımda ləngidiyi jurnalda görünsün.
+    const olcu=/^OLCU ([\w .,()]{1,160})$/m.exec(r.stderr || "")?.[1];
+    if (olcu) module.exports.olcu?.(olcu);
     if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"Bərpa və montaj vaxtı bitdi (timeout)"};
     if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:require("../video-berpa.cjs").AGIR};
     if (!/^OK [1-9]\d*/.test(r.stdout || "")) return {ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};

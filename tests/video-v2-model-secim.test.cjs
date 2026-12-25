@@ -94,5 +94,5 @@ test("təzə xəbərdə asılı qalan ilk iki model uzun gözlənilmir, sonrakı
   finally { clearInterval(ac); }
   assert.equal(cagir.length,3);
   assert.ok(Date.now()-bas < 5000);
-  assert.deepEqual(["xeber","sahib","baxis"].map(require("../.github/scripts/v2/montaj.cjs").prioritet),[0,10,19]);
+  assert.deepEqual(["xeber","sahib","kino","baxis"].map(require("../.github/scripts/v2/montaj.cjs").prioritet),[0,10,15,19]);
 });
