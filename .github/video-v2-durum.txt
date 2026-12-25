@@ -32,7 +32,6 @@ v2 ölçü: baxis axtaris 6 s, boya 0 s (0), qelem 40 s (144), cem 75 s, video 3
 v2 montaj: baxis cəhd 1 · 16:56:14
 v2 montaj: baxis nitq replika cəhd 1 · 16:56:41
 v2 montaj: baxis cəhd 1 · 16:56:44
-v2 hava: eyni video artıq növbədədir
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3100dəq sahibin videosu artıq paylaşılıb
@@ -75,7 +74,6 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels v
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3101dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
-v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
 v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
 v2 skip: 2136482096189243626 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 skip: 2136461965681901710 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3101dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 600 ms — gələn 130, blok 20, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 6dəq-az 0, kvota-az 0
+v2 hava: eyni video artıq növbədədir
