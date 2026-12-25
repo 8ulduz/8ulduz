@@ -2787,7 +2787,10 @@ def prune_share_pages(keep):
 STORY_DIR = ROOT / "xeber"
 STORY_KEEP_S = 30 * 86400
 STORY_MIN_SOURCES = 3  # sahib 2026-11-07: «sayta gələni artır» — 4-dən 3-ə (gündə ~+300 səhifə, ~7 KB)
-STORY_SITEMAP_MAX = 5000
+# Bütün xəbər səhifələri sayt xəritəsində (2026-12-25): əvvəl sitemap.xml-də yalnız son 5 000 (~5 gün) idi, 30 günlük 27 666 səhifədən
+# 22 000-i Google üçün yalnız keçidlərdən tapılırdı. Səhifələr günlük fayllardadır (write_story_sitemaps): hamısı sitemap.xml-də olsa
+# 3,3 MB-lıq fayl hər yayımda (gündə ~144) dəyişərdi, repo gündə ~2,5 MB böyüyərdi; günlük faylda keçmiş gün dəyişmir.
+SITEMAP_MAX_URLS = 50000  # bir xəritə faylında ən çox
 # Şablon dəyişəndə köhnə səhifələr yenidən yazılsın (index-in 4-cü sahəsi); bir dövrədə ən çox STORY_REWRITE, repo birdən böyüməsin.
 # 2: Google Discover üçün max-image-preview:large (sahib 2026-11-07).
 # 3: og:image mənbələrin ən enli şəkli (Discover 1200+ px istəyir; 2026-11-07 ölçüsü: əsas şəkillərin 13/40-ı 1200+ idi).
@@ -3143,6 +3146,238 @@ def write_story_pages(articles, now=None):
         STORY_DIR.mkdir(parents=True, exist_ok=True)
         _write_atomic(STORY_DIR / "index.json", json.dumps(index, separators=(",", ":")))
     return index
+
+# Günlük arxiv (sahib, 2026-12-25: «mümkün hər bir detal indekslənirmi?»). Ölçü: Google-da 30 xəbər səhifəsindən 3-ü tapıldı,
+# bölmə səhifələri isə lentdən çıxmış səhifəyə keçid vermirdi (_story_page_title). Hər xeber/<id>/ səhifəsinə saytın içindən bir
+# keçid olsun: xeber/gun/<tarix>/ (Bakı günü) həmin günün bütün xəbər səhifələrini bölmələr üzrə sadalayır, xeber/gun/ isə günləri.
+# JS-siz, tətbiqi yükləmir (icmal kimi). Siyahı xeber/index.json-dandır: səhifə silinəndə (30 gün, sahibin çıxardığı) arxivdən də
+# düşür. Dəyişməyən gün yenidən yazılmır. Şəbəkə sorğusu yoxdur. Bölmə səhifələri (footer) və sayt xəritəsi buraya keçid verir.
+# Qovluq STORY_DIR / "gun" çağırış anında hesablanır (STORY_DIR dəyişəndə arxiv onunla gedir).
+
+_ARCHIVE_HTML = """<!doctype html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="__CSP__" />
+<title>__TITLE__ — 8ulduz</title>
+<meta name="description" content="__DESC__" />
+<meta name="dcterms.modified" content="__MOD__" />
+<link rel="canonical" href="__URL__" />
+<meta name="theme-color" content="#0a1120" />
+<meta property="og:type" content="website" /><meta property="og:site_name" content="8ulduz" /><meta property="og:title" content="__TITLE__" />
+<meta property="og:description" content="__DESC__" /><meta property="og:url" content="__URL__" /><meta property="og:image" content="__SITE__assets/og-default.png" />
+<meta property="og:locale" content="az_AZ" />
+<link rel="icon" href="__SITE__assets/icon-192.png" sizes="192x192" />
+<link rel="alternate" type="application/rss+xml" title="8ulduz" href="__SITE__feed.xml" />
+<script type="application/ld+json">__LD__</script>
+<style>body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0a1120;color:#e8edf5}main{max-width:720px;margin:0 auto;padding:16px}a{color:#7cc4ff}h1{font-size:1.5em;margin:.4em 0 .2em}h2{font-size:1.15em;margin:1.4em 0 .4em}ul{padding-left:1.2em}li{margin:0 0 .5em}small{color:#9fb0c6}@media(prefers-color-scheme:light){body{background:#fff;color:#111}small{color:#555}a{color:#0b5cad}}</style>
+</head>
+<body><main>
+<p><a href="__SITE__">8ULDUZ</a> › <a href="__SITE__xeber/gun/">Xəbər arxivi</a></p>
+<h1>__TITLE__</h1>
+<p>__INTRO__</p>
+__ITEMS__
+<p>__NAV__<a href="__SITE__xeber/gun/">Bütün günlər</a> · <a href="__SITE__icmal/">Günün icmalı</a> · <a href="__SITE__">8ULDUZ — bütün xəbərlər</a></p>
+</main></body>
+</html>
+"""
+
+def _archive_html(title, desc, url, intro, items, nav, crumbs):
+    ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]},
+        ensure_ascii=False).replace("</", "<\\/")
+    # Başlıq və siyahı sonda qoyulur: xəbər başlığındakı «__URL__» kimi mətn şablonun yeri sayılmasın. CSP siyahıdan əvvəl (xəbər
+    # səhifələri və bölmələr kimi; şablonda icra olunan skript yoxdur). __MOD__ (dəyişmə vaxtı) _write_stamped-də, yalnız ilki.
+    return (_with_csp(_ARCHIVE_HTML).replace("__LD__", ld).replace("__URL__", url).replace("__SITE__", SITE).replace("__DESC__", _xml(desc))
+            .replace("__TITLE__", _xml(title)).replace("__INTRO__", _xml(intro)).replace("__NAV__", nav).replace("__ITEMS__", items))
+
+def story_archive_days(stories, titles):
+    """{tarix (YYYY-MM-DD, Bakı): [(vaxt, id, bölmə, başlıq), ...] ən yenisi birinci}. Başlığı oxunmayan səhifə yazılmır."""
+    days = {}
+    for sid, row in (stories or {}).items():
+        if not (isinstance(row, list) and row and isinstance(row[0], (int, float))):
+            continue
+        title = str(((titles or {}).get(sid) or ("", ""))[0] or "").strip()
+        if not title:
+            continue
+        day = datetime.datetime.fromtimestamp(row[0], BAKU).date().isoformat()
+        days.setdefault(day, []).append((int(row[0]), sid, row[2] if len(row) > 2 and isinstance(row[2], str) else "gundem", title))
+    for rows in days.values():
+        rows.sort(key=lambda r: (-r[0], r[1]))
+    return dict(sorted(days.items(), reverse=True))
+
+def story_archive_page(day, rows, newer=None, older=None):
+    d = datetime.date.fromisoformat(day)
+    when = _digest_date(d)
+    labels = {s: l for s, l, _d in SECTIONS}
+    groups = {}
+    for ts, sid, cat, title in rows:
+        groups.setdefault(cat if cat in labels else "", []).append((ts, sid, title))
+    parts = []
+    for slug in [s for s, _l, _d in SECTIONS if s in groups] + ([""] if "" in groups else []):
+        head = f'<h2><a href="{SITE}bolme/{slug}/">{_xml(labels[slug])}</a></h2>' if slug else "<h2>Digər</h2>"
+        lis = "".join(f'<li><a href="{SITE}xeber/{sid}/">{_xml(title)}</a> <small>{datetime.datetime.fromtimestamp(ts, BAKU):%H:%M}</small></li>'
+                      for ts, sid, title in groups[slug])
+        parts.append(f"{head}<ul>{lis}</ul>")
+    nav = (f'<a href="{SITE}xeber/gun/{older}/">← {_xml(_digest_date(datetime.date.fromisoformat(older)))}</a> · ' if older else "") + \
+          (f'<a href="{SITE}xeber/gun/{newer}/">{_xml(_digest_date(datetime.date.fromisoformat(newer)))} →</a> · ' if newer else "")
+    url = f"{SITE}xeber/gun/{day}/"
+    title = f"{when}: günün xəbərləri"
+    return _archive_html(title, f"8ulduz: {when} tarixinin {len(rows)} xəbəri bölmələr üzrə. Hər xəbərin səhifəsində onu yazan bütün mənbələr var.", url,
+                         f"{when} tarixində dərc olunan və 8ulduz-da səhifəsi olan {len(rows)} xəbər. Saatlar dərc vaxtıdır, Bakı vaxtı ilə.", "".join(parts), nav,
+                         [("8ulduz", SITE), ("Xəbər arxivi", f"{SITE}xeber/gun/"), (when, url)])
+
+def story_archive_index(days):
+    lis = "".join(f'<li><a href="{SITE}xeber/gun/{day}/">{_xml(_digest_date(datetime.date.fromisoformat(day)))}</a> <small>{len(rows)} xəbər</small></li>'
+                  for day, rows in days.items())
+    return _archive_html("Xəbər arxivi", "8ulduz: saytdakı xəbər səhifələri günlər və bölmələr üzrə.", f"{SITE}xeber/gun/",
+                         "Xəbər səhifələri 30 gün saxlanır; ən köhnə gündə səhifələrin bir hissəsi artıq silinib. Hər gün bölmələr üzrə sadalanır.",
+                         f"<ul>{lis}</ul>", "",
+                         [("8ulduz", SITE), ("Xəbər arxivi", f"{SITE}xeber/gun/")])
+
+def _write_text_if_changed(path, text):
+    try:
+        if path.read_text(encoding="utf-8") == text:
+            return False
+    except OSError:
+        pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _write_atomic(path, text, encoding="utf-8")
+    return True
+
+_STAMP_RX = re.compile(r'<meta name="dcterms\.modified" content="([^"]*)" />')
+
+def _stamp_of(text):
+    m = _STAMP_RX.search(text or "")
+    dt = _parse_dt(m.group(1)) if m else None
+    return int(dt.timestamp()) if dt else None
+
+def _write_stamped(path, text, now):
+    """Arxiv səhifəsi dəyişmə vaxtı ilə (sayt xəritəsinin lastmod-u): text-dəki ilk __MOD__ (başlıqdakı meta) vaxtın yeridir.
+    Qalan məzmun diskdəkinin eynidirsə fayl yazılmır və köhnə vaxt qalır, dəyişibsə vaxt indi olur (gec qoşulan xəbər də).
+    Vaxtı (ts) qaytarır. Xəbər başlığında __MOD__ ola bilər, ona görə yalnız birinci (şablondakı, siyahıdan əvvəl) dəyişir."""
+    try:
+        old = path.read_text(encoding="utf-8")
+    except OSError:
+        old = ""
+    m = _STAMP_RX.search(old)
+    if m and old[:m.start(1)] + "__MOD__" + old[m.end(1):] == text and _stamp_of(old):
+        return _stamp_of(old)
+    _write_text_if_changed(path, text.replace("__MOD__", _iso_utc(datetime.datetime.fromtimestamp(int(now), datetime.timezone.utc)), 1))
+    return int(now)
+
+def _archive_page_ts(path):
+    """Səhifənin dəyişmə vaxtı (meta), yoxdursa faylın vaxtı. Faylın vaxtı istehsalda işin checkout vaxtıdır, yalnız ehtiyatdır."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            ts = _stamp_of(f.read(4096))
+        return ts or int(path.stat().st_mtime)
+    except OSError:
+        return None
+
+def _archive_on_disk(base):
+    """Diskdəki arxiv {tarix: dəyişmə vaxtı, "": siyahı səhifəsinin vaxtı}: arxiv bu dövrədə qurulmayanda (xəbər siyahısı alınmayıb)
+    sayt xəritəsi köhnə günləri həmin lastmod-la saxlasın."""
+    out = {}
+    try:
+        for e in os.scandir(base):
+            if e.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", e.name):
+                ts = _archive_page_ts(pathlib.Path(e.path) / "index.html")
+                if ts:
+                    out[e.name] = ts
+    except OSError:
+        pass
+    out = dict(sorted(out.items(), reverse=True))
+    ts = _archive_page_ts(base / "index.html") if out else None
+    return {**out, "": ts} if ts else out
+
+def _archive_titles_on_disk(base):
+    """Arxivdə artıq yazılmış başlıqlar {id: (başlıq, "")}. Bu dövrədə oxunmayan başlıq bununla doldurulur: başlıqlar düşəndə
+    (2026-11-26/27-də _story_titles bir gün hər dövrədə düşürdü, şablon dəyişə bilər) arxiv yarımçıq qurulub günləri silmir, amma
+    sahibin çıxardığı və vaxtı keçən xəbər siyahıdan yenə çıxır (siyahı xeber/index.json-dandır)."""
+    out, rx = {}, re.compile(r'<li><a href="' + re.escape(SITE) + r'xeber/([0-9a-f]{16})/">(.*?)</a> <small>')
+    try:
+        dirs = [e.path for e in os.scandir(base) if e.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", e.name)]
+    except OSError:
+        return out
+    for d in dirs:
+        try:
+            text = (pathlib.Path(d) / "index.html").read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for sid, title in rx.findall(text):
+            title = html.unescape(title).strip()
+            if title:
+                out[sid] = (title, "")
+    return out
+
+def write_story_archive(stories, titles):
+    """xeber/gun/ səhifələrini yazır, siyahıda olmayan günün qovluğunu silir. {tarix: səhifənin dəyişmə vaxtı, "": siyahı səhifəsinin}
+    qaytarır (sayt xəritəsinin lastmod-u, _write_stamped). Xəbər siyahısı bu dövrədə alınmayıbsa write_public bunu çağırmır
+    (_archive_on_disk), yoxsa bütün günlər silinərdi; oxunmayan başlıqlar arxivdəkilərlə doldurulur (_archive_titles_on_disk)."""
+    base, now = STORY_DIR / "gun", time.time()
+    days = story_archive_days(stories, titles)
+    missing = len(stories) - sum(len(r) for r in days.values())
+    if missing:
+        print(f"  ! xəbər arxivi: {missing} səhifənin başlığı oxunmadı, arxivə düşmədi")
+    keys, out = list(days), {}
+    for i, day in enumerate(keys):
+        out[day] = _write_stamped(base / day / "index.html",
+                                  story_archive_page(day, days[day], keys[i - 1] if i else None, keys[i + 1] if i + 1 < len(keys) else None), now)
+    index_ts = _write_stamped(base / "index.html", story_archive_index(days), now)
+    try:
+        old = [e.name for e in os.scandir(base) if e.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", e.name) and e.name not in days]
+    except OSError:
+        old = []
+    for name in old:
+        for p in (base / name / "index.html", base / name):
+            try:
+                p.unlink() if p.is_file() else p.rmdir()
+            except OSError:
+                pass
+    return {**out, "": index_ts} if out else {}
+
+STORY_SITEMAP_INDEX = "sitemap.xml"   # xeber/sitemap.xml: günlük faylların siyahısı (robots.txt-də)
+
+def write_story_sitemaps(stories):
+    """Xəbər səhifələrinin sayt xəritəsi günlərə bölünür: xeber/sitemap-<tarix>.xml (Bakı günü), siyahısı xeber/sitemap.xml
+    (sitemapindex, robots.txt). Fayl məzmunu dəyişməyibsə yazılmır; siyahıda olmayan günün faylı silinir. Fayllar xeber/ altındadır:
+    xəritə yalnız öz qovluğundakı ünvanları sayır, publish_main də xeber/-i bütöv köçürür. Günlərin sayını qaytarır.
+    Siyahıdakı lastmod faylın dəyişdiyi vaxtdır: dəyişməyən faylın köhnə vaxtı əvvəlki siyahıdan götürülür, gec qoşulan xəbər
+    (səhifəsi gün bitəndən sonra açılan) keçmiş günün faylını dəyişəndə vaxt indi olur. Hər ünvanın öz lastmod-u isə xəbərin dərc
+    vaxtıdır (xeber/index.json-un 1-ci sahəsi), əvvəlki sitemap.xml-dəki kimi: səhifə mənbə əlavə olunanda yenidən yazılsa da dəyişmir,
+    çünki siyahıda səhifənin yazılma vaxtı saxlanmır."""
+    utc = lambda ts: _iso_utc(datetime.datetime.fromtimestamp(ts, datetime.timezone.utc))
+    now, days, changed = utc(int(time.time())), {}, {}
+    try:
+        prev = dict(re.findall(r"<loc>" + re.escape(SITE) + r"xeber/sitemap-(\d{4}-\d{2}-\d{2})\.xml</loc><lastmod>([^<]+)</lastmod>",
+                               (STORY_DIR / STORY_SITEMAP_INDEX).read_text(encoding="utf-8")))
+    except OSError:
+        prev = {}
+    for sid, row in (stories or {}).items():
+        if re.fullmatch(r"[0-9a-f]{16}", sid) and isinstance(row, list) and row and isinstance(row[0], (int, float)):
+            days.setdefault(datetime.datetime.fromtimestamp(row[0], BAKU).date().isoformat(), []).append((int(row[0]), sid))
+    head = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for day, rows in days.items():
+        rows.sort(key=lambda r: (-r[0], r[1]))
+        changed[day] = _write_text_if_changed(STORY_DIR / f"sitemap-{day}.xml", head + "".join(
+            f"<url><loc>{SITE}xeber/{sid}/</loc><lastmod>{utc(ts)}</lastmod></url>\n" for ts, sid in rows[:SITEMAP_MAX_URLS]) + "</urlset>\n")
+    try:
+        old = [e.name for e in os.scandir(STORY_DIR) if e.is_file() and re.fullmatch(r"sitemap-(\d{4}-\d{2}-\d{2})\.xml", e.name)
+               and e.name[8:18] not in days]
+    except OSError:
+        old = []
+    for name in old:
+        try:
+            (STORY_DIR / name).unlink()
+        except OSError:
+            pass
+    _write_text_if_changed(STORY_DIR / STORY_SITEMAP_INDEX,
+        '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+            f"<sitemap><loc>{SITE}xeber/sitemap-{day}.xml</loc><lastmod>{now if changed[day] or day not in prev else prev[day]}</lastmod></sitemap>\n"
+            for day in sorted(days, reverse=True)) + "</sitemapindex>\n")
+    return len(days)
 
 # Günün icmalı (sahib, 2026-11-06: «daimi oxucu» planının 1-ci addımı). Bakı vaxtı 09:00 və 19:00-da ən çox mənbənin yazdığı
 # 10 Azərbaycan xəbəri bir səhifəyə yığılır: icmal/<tarix>-seher/ və icmal/<tarix>-axsam/ (axşam səhərkini təkrarlamır). Buraxılış
@@ -7866,18 +8101,38 @@ _SECTION_HTML = """<!doctype html>
   <body>
     <div id="app">
       <main class="wrap"><h1>__LABEL__</h1><p>__DESC__</p>__ITEMS__
-      <p><a href="../../">8ulduz — baş səhifə</a> · <a href="bolme/valyuta/">Valyuta məzənnəsi</a> · <a href="bolme/cedvel/">Premyer Liqa cədvəli</a> · <a href="bolme/tixac/">Tıxac-İndi</a> · <a href="bolme/namaz/">Namaz vaxtları</a> · <a href="bolme/hava/">Hava proqnozu</a> · <a href="../../icmal/">Günün icmalı</a></p><noscript>Tam sayt üçün JavaScript-i aktiv edin.</noscript></main>
+      <p><a href="../../">8ulduz — baş səhifə</a> · <a href="bolme/valyuta/">Valyuta məzənnəsi</a> · <a href="bolme/cedvel/">Premyer Liqa cədvəli</a> · <a href="bolme/tixac/">Tıxac-İndi</a> · <a href="bolme/namaz/">Namaz vaxtları</a> · <a href="bolme/hava/">Hava proqnozu</a> · <a href="../../icmal/">Günün icmalı</a>__ARCHIVE__</p><noscript>Tam sayt üçün JavaScript-i aktiv edin.</noscript></main>
     </div>
   </body>
 </html>
 """
 
+_STORY_TITLE_TAG = re.compile(r"<title>(.*?) — 8ulduz</title>", re.S)
+
+def _story_page_title(sid):
+    """Yazılmış xeber/<id>/ səhifəsinin başlığı. Ümumi şablonda <title> «başlıq — 8ulduz»-dur və faylın ilk ~1 KB-ındadır.
+    Əvvəl <h1> faylın ilk 4000 simvolunda axtarılırdı, amma 4-cü versiyadan başda #row sətri var və <h1> 4,5–7 KB-dan sonra gəlir:
+    lentdən çıxmış xəbərin başlığı tapılmırdı, bölmə səhifələri 27 666 xəbər səhifəsindən yalnız lentdəkilərə keçid verirdi
+    (canlı ölçü 2026-12-25: bolme/idman 1 700 səhifədən 8-nə). Şablon başqadırsa (öz xəbər səhifəsi) bütün fayldan <h1>."""
+    try:
+        with open(STORY_DIR / sid / "index.html", encoding="utf-8", errors="replace") as f:
+            text = f.read(4096)
+            m = _STORY_TITLE_TAG.search(text)
+            if not m:
+                text += f.read()
+                m = re.search(r"<h1>(.*?)</h1>", text, re.S)
+    except OSError:
+        return ""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
+
 def _story_titles(stories, articles):
-    """Xəbər səhifəsinin başlığı: lentdən, yoxdursa səhifənin <h1>-indən."""
+    """Xəbər səhifəsinin başlığı: lentdən, yoxdursa səhifənin özündən (_story_page_title)."""
     by_id = {a.get("id"): a for a in articles if a.get("id")}
     titles = {}
     # Lentdən çıxmış xəbərin başlığı bir dəfə səhifədən oxunur, sonra keşdən (əvvəl hər dövrədə ~5 000 fayl açılırdı).
-    cache_file = CACHE_DIR / "story_titles.json"
+    # Ad 2026-12-25-də dəyişdi: indi bütün səhifələrin başlığı keşdədir; köhnə kod (son sağlam nüsxə) eyni işdə işə düşsə öz
+    # faylını oxusun, bölmə səhifəsinə 4 000 keçid yazmasın (köhnə section_page-də hədd yoxdur).
+    cache_file = CACHE_DIR / "story_titles2.json"
     saved = _read_json(cache_file, {})
     saved = saved if isinstance(saved, dict) else {}
     kept = {}
@@ -7896,20 +8151,18 @@ def _story_titles(stories, articles):
             titles[sid] = (saved[sid], "")
             kept[sid] = saved[sid]
             continue
-        try:
-            text = (STORY_DIR / sid / "index.html").read_text(encoding="utf-8")[:4000]
-            m = re.search(r"<h1>(.*?)</h1>", text)
-            if m:
-                titles[sid] = (html.unescape(m.group(1)), "")
-                kept[sid] = titles[sid][0]
-        except Exception:
-            pass
+        title = _story_page_title(sid)
+        if title:
+            titles[sid] = (title, "")
+            kept[sid] = title
     if kept != saved:
         try:
             _save_cache(cache_file, kept)
         except Exception:
             pass
     return titles
+
+SECTION_STORY_MAX = 100  # canlı ölçü 2026-12-25 (bolme/idman): 150 keçid səhifəni 4,1 KB-dan 9,4 KB-a (gzip) çıxarırdı
 
 def section_page(slug, label, desc, articles, limit=30, stories=(), titles=None):
     items = [a for a in articles if a.get("category") == slug and (a.get("lang") or "az") == "az"]
@@ -7927,7 +8180,9 @@ def section_page(slug, label, desc, articles, limit=30, stories=(), titles=None)
         if title:
             extra.append((row[0], sid, title, source))
     extra.sort(reverse=True)
-    lis.extend(f'<li><a href="../../xeber/{sid}/">{_xml(title)}</a> <small>{_xml(source)}</small></li>' for _, sid, title, source in extra)
+    # Ən yeni SECTION_STORY_MAX səhifə: bütün bölmə 4 000-ə qədər keçid (~800 KB HTML) olardı, tətbiq isə HTML tam yüklənəndən sonra
+    # başlayır (QIRMIZI XƏTT 3). Qalan hər səhifəyə keçid günlük arxivdədir (write_story_archive, xeber/gun/).
+    lis.extend(f'<li><a href="../../xeber/{sid}/">{_xml(title)}</a> <small>{_xml(source)}</small></li>' for _, sid, title, source in extra[:SECTION_STORY_MAX])
     return _page_html(slug, label, desc, f"<ul>{''.join(lis)}</ul>")
 
 # index.html-dəki siyasətlə eynidir (tests/browser-logic.test.cjs). connect-src qəsdən yoxdur: canlı kanala sorğu bloklanmasın.
@@ -7942,7 +8197,9 @@ def _with_csp(page):
 
 def _page_html(slug, label, desc, items):
     url = f"{SITE}bolme/{slug}/"
-    return _with_csp(_SECTION_HTML.replace("__ITEMS__", items).replace("__LABEL__", _xml(label)).replace("__DESC__", _xml(desc))
+    # Arxivə keçid yalnız arxiv varsa (write_public onu bölmələrdən əvvəl yazır): yoxsa bütün bölmələrdə 404 keçid olardı.
+    archive = ' · <a href="../../xeber/gun/">Xəbər arxivi</a>' if (STORY_DIR / "gun" / "index.html").is_file() else ""
+    return _with_csp(_SECTION_HTML.replace("__ARCHIVE__", archive).replace("__ITEMS__", items).replace("__LABEL__", _xml(label)).replace("__DESC__", _xml(desc))
             .replace("__URL__", url).replace("__SITE__", SITE).replace("__SLUG__", slug))
 
 # Xidmət səhifələri: axtarış sistemi hash ünvanını ayrıca səhifə saymır. bolme/ altındadır, çünki pipeline.sh main-ə bu qovluğu yazır.
@@ -8098,9 +8355,9 @@ def tixac_status(doc=None, now=None):
         print("  ! tıxac səhifəsi:", type(e).__name__)
         return ""
 
-def write_sections(articles, stories=()):
+def write_sections(articles, stories=(), titles=None):
     try:
-        titles = _story_titles(stories, articles)
+        titles = _story_titles(stories, articles) if titles is None else titles
     except Exception as e:
         print("  ! bölmə keçidləri:", type(e).__name__, e)
         titles = {}
@@ -8513,6 +8770,7 @@ def _own_page_rows(articles):
             and a.get("sourceUrl") == f"{SITE}xeber/{a['id']}/"]
 
 _OWN_PAGE_ISO = re.compile(r'<meta property="article:published_time" content="([^"]+)"')
+_OWN_PAGE_SECTION = re.compile(r'› <a href="[^"]*/bolme/([a-z0-9-]+)/">')   # oz_derc._PAGE yol cərgəsi: 8ULDUZ › bölmə
 
 def _own_pages_on_disk(stories=None, now=None):
     """Lentdən çıxmış öz xəbər səhifələri də sayt xəritəsində qalsın (sahib 2026-11-22, Google): öz sətir lentdə ~48 saat qalır,
@@ -8536,10 +8794,11 @@ def _own_pages_on_disk(stories=None, now=None):
         m = _OWN_PAGE_ISO.search(head)
         dt = _parse_dt(m.group(1)) if m and '"@type": "NewsArticle"' in head else None
         if dt and floor <= dt <= now + datetime.timedelta(minutes=15):
-            out.append({"id": sid, "sourceUrl": f"{SITE}xeber/{sid}/", "publishedAt": _iso_utc(dt)})
+            sec = _OWN_PAGE_SECTION.search(head)   # arxivdə öz bölməsində olsun (canlı: 842 səhifənin hamısında, ~4,3 KB-a qədər)
+            out.append({"id": sid, "sourceUrl": f"{SITE}xeber/{sid}/", "publishedAt": _iso_utc(dt), "category": sec.group(1) if sec else ""})
     return sorted(out, key=lambda a: a["publishedAt"], reverse=True)
 
-def write_sitemap(stories=None, digests=(), own=()):
+def write_sitemap(stories=None, digests=(), own=(), archive=None):
     now = _iso_utc(datetime.datetime.now(datetime.timezone.utc))
     locs = [SITE] + [f"{SITE}bolme/{slug}/" for slug, _l, _d in [*SECTIONS, *SERVICE_PAGES]]
     body = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -8559,12 +8818,15 @@ def write_sitemap(stories=None, digests=(), own=()):
     for e in list(digests)[:60]:
         when = _iso_utc(datetime.datetime.fromtimestamp(e["at"], datetime.timezone.utc)) if e.get("at") else str(e.get("date") or "") + "T00:00:00+00:00"
         body.append(f"<url><loc>{SITE}icmal/{e['slug']}/</loc><lastmod>{when}</lastmod></url>")
-    newest = sorted((stories or {}).items(), key=lambda kv: kv[1][0], reverse=True)[:STORY_SITEMAP_MAX]
-    for sid, row in newest:
-        day = _iso_utc(datetime.datetime.fromtimestamp(row[0], datetime.timezone.utc))
-        body.append(f"<url><loc>{SITE}xeber/{sid}/</loc><lastmod>{day}</lastmod></url>")
-    listed = {sid for sid, _row in newest}
-    for a in own or ():  # öz xəbərlərin səhifələri (_own_page_rows): ümumi səhifə siyahısında yoxdur, onları dərc hissəsi yazır
+    days = {day: ts for day, ts in (archive or {}).items() if day}
+    if days:  # günlük arxiv (write_story_archive): hər xəbər səhifəsinə saytın içindən keçid; lastmod səhifənin dəyişdiyi vaxtdır
+        utc = lambda ts: _iso_utc(datetime.datetime.fromtimestamp(ts, datetime.timezone.utc))
+        body.append(f"<url><loc>{SITE}xeber/gun/</loc><lastmod>{utc(archive.get('') or max(days.values()))}</lastmod></url>")
+        body.extend(f"<url><loc>{SITE}xeber/gun/{day}/</loc><lastmod>{utc(ts)}</lastmod></url>" for day, ts in days.items())
+    # Ümumi xəbər səhifələri burada deyil, günlük xəritələrdədir (write_story_sitemaps, xeber/sitemap.xml): bu fayl hər yayımda dəyişir.
+    room = SITEMAP_MAX_URLS - sum(1 for x in body if x.startswith("<url>"))
+    listed = set(stories or {})
+    for a in list(own or ())[:max(0, room)]:  # öz xəbərlərin səhifələri (_own_page_rows): ümumi səhifə siyahısında yoxdur, onları dərc hissəsi yazır
         dt = _parse_dt(a.get("publishedAt"))
         if dt and a["id"] not in listed:
             listed.add(a["id"])
@@ -8608,28 +8870,73 @@ def write_news_sitemap(articles, stories=None, now=None):
     _write_atomic(NEWS_SITEMAP_FILE, "".join(parts), encoding="utf-8")
 
 def write_robots():
+    # Xəbər səhifələrinin xəritəsi (write_story_sitemaps, write_public-də əvvəl yazılır) yalnız fayl varsa: robots.txt və xeber/ bir
+    # yayımda main-ə gedir, faylı olmayan xəritə Search Console-da «oxunmadı» olardı.
+    stories = "Sitemap: " + SITE + "xeber/sitemap.xml\n" if (STORY_DIR / STORY_SITEMAP_INDEX).is_file() else ""
     _write_atomic(ROBOTS_FILE, 
         "User-agent: *\nDisallow: /tests/\nDisallow: /docs/\nDisallow: /android/\nDisallow: /.github/\nDisallow: /updater.py\n"
         "Disallow: /reader_content.py\nDisallow: /content_policy.py\nDisallow: /README.md\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n"
-        "Sitemap: " + SITE + "sitemap-news.xml\n"
+        "Sitemap: " + SITE + "sitemap-news.xml\n" + stories +
         "Sitemap: " + SITE + "sitemap-movzu.xml\n",  # rayon/ və idman/ mövzu səhifələri (.github/scripts/topics.cjs, pipeline publish_main)
         encoding="utf-8")
 
 def write_public():
     articles, _ = content_policy.enforce(read_feed())  # feed.xml və bölmə səhifələri də qapıdan keçir
     write_feed(articles)
+    pages = True   # xəbər siyahısı bu dövrədə alınıb: arxiv və günlük xəritələr yalnız onda qurulur (yoxsa bütün günlər silinərdi)
     try:  # xəbər səhifələri alınmasa bölmələr və sitemap köhnə qaydada yazılır
         stories = write_story_pages(articles)
     except Exception as e:
         print("  ! xəbər səhifələri:", type(e).__name__, e)
-        stories = {}
+        stories, pages = {}, False
+    try:  # günlük xəritə faylları: siyahı alınmayıbsa köhnələri qalır
+        if pages:
+            write_story_sitemaps(stories)
+    except Exception as e:
+        print("  ! xəbər xəritələri:", type(e).__name__, e)
+    try:  # öz xəbərlərin səhifələri (lentdə və lentdən çıxmış, 30 gün): arxiv və sitemap.xml
+        own = _own_page_rows(articles)
+        try:
+            own = own + _own_pages_on_disk(stories or read_story_index())
+        except Exception as e:
+            print("  ! öz səhifələr:", type(e).__name__, e)
+        seen = set()   # lentdəki sətir (bölməsi ilə) diskdəkindən üstündür: lentdəki öz səhifə diskdə də var
+        own = [a for a in own if a.get("id") not in seen and not seen.add(a.get("id"))]
+    except Exception as e:
+        print("  ! öz səhifələr:", type(e).__name__, e)
+        own = []
+    # Öz səhifələr ümumi siyahıda yoxdur (xeber/index.json): arxivə düşsünlər deyə sətir kimi qoşulur [vaxt, 1, bölmə]. Bölmə lentdən,
+    # lentdən çıxmış səhifədə səhifənin öz bölmə keçidindən (_own_pages_on_disk).
+    own_rows = {}
+    try:
+        for a in own:
+            dt = _parse_dt(a.get("publishedAt"))
+            if dt and a.get("id") and a["id"] not in stories:
+                own_rows[a["id"]] = [int(dt.timestamp()), 1, a.get("category") if a.get("category") in {s for s, _l, _d in SECTIONS} else ""]
+    except Exception as e:
+        print("  ! öz səhifələr (arxiv):", type(e).__name__, e)
     try:  # günün icmalı: alınmasa qalan hər şey köhnə qaydada
         digests = write_digest(articles, stories)
     except Exception as e:
         print("  ! icmal:", type(e).__name__, e)
         digests = []
+    try:  # başlıqlar bir dəfə: bölmə səhifələri və günlük arxiv
+        titles = _story_titles({**own_rows, **stories}, articles)
+    except Exception as e:
+        print("  ! xəbər başlıqları:", type(e).__name__, e)
+        titles = {}
+    try:  # günlük arxiv, bölmələrdən əvvəl (bölmə səhifəsi arxiv varsa ona keçid verir). Xəbər siyahısı alınmayıbsa arxivə toxunulmur:
+        # boş siyahı bütün günləri silib main-ə yazardı. Bu dövrədə oxunmayan başlıq arxivdəki köhnə başlıqla doldurulur
+        # (2026-11-26/27-də _story_titles bir gün hər dövrədə düşürdü): günlər yarımçıq qalmır, çıxarılan xəbər isə yenə düşür.
+        if pages:
+            archive = write_story_archive({**own_rows, **stories}, {**_archive_titles_on_disk(STORY_DIR / "gun"), **titles})
+        else:
+            archive = _archive_on_disk(STORY_DIR / "gun")
+    except Exception as e:
+        print("  ! xəbər arxivi:", type(e).__name__, e)
+        archive = _archive_on_disk(STORY_DIR / "gun")
     try:
-        write_sections(articles, stories)
+        write_sections(articles, stories, titles)
     except Exception as e:
         print("  ! bölmə səhifələri:", type(e).__name__, e)
     try:  # namaz, hava, məzənnə: sitemap-dən əvvəl, ünvanları ora düşsün
@@ -8637,12 +8944,7 @@ def write_public():
     except Exception as e:
         print("  ! xidmət alt səhifələri:", type(e).__name__, e)
     try:
-        own = _own_page_rows(articles)
-        try:  # lentdən çıxmış öz səhifələr: 30 gün (alınmasa yalnız lentdəkilər)
-            own = own + _own_pages_on_disk(stories or read_story_index())
-        except Exception as e:
-            print("  ! öz səhifələr:", type(e).__name__, e)
-        write_sitemap(stories, digests, own)
+        write_sitemap(stories, digests, own, archive)
     except Exception as e:
         print("  ! sitemap:", type(e).__name__, e)
     try:  # alınmasa xəbər faylı artıq yazılıb

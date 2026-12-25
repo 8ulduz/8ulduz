@@ -1407,6 +1407,16 @@ test('service worker does not intercept GoatCounter', () => {
   }
   assert.equal(called, false);
 });
+// Günlük arxiv (updater.write_story_archive, PR 1152): JS-siz siyahıdır, işçinin keşindən verilsə oxucu səhərki siyahını axşam da görərdi
+// (cachedShell 36 saata qədər köhnə nüsxə verir), silinmiş gün isə keşdən açılmağa davam edərdi.
+test('service worker leaves the day archive pages to the network (2026-12-25)', () => {
+  const {listeners} = worker();
+  const seen = [];
+  for (const url of ['https://example.com/8ulduz/xeber/gun/', 'https://example.com/8ulduz/xeber/gun/2026-12-25/', 'https://example.com/8ulduz/xeber/' + 'a'.repeat(16) + '/']) {
+    listeners.fetch({request: new Request(url), respondWith() { seen.push(url); }});
+  }
+  assert.deepEqual(seen, ['https://example.com/8ulduz/xeber/' + 'a'.repeat(16) + '/'], 'arxiv keşə düşmür, xəbər səhifəsi əvvəlki kimi');
+});
 test('service worker retains caches belonging to other sites', async () => {
   const version = fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1];
   const {listeners, deleted} = worker(['other-app-v1', '8ulduz-static-v15', '8ulduz-data-v15', '8ulduz-static-'+version]);
