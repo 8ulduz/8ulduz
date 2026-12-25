@@ -261,7 +261,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirstData(event.request, event));
     return;
   }
-  if (/\/(?:xeber\/gun|idman\/(?:komanda|oyun|liqa|transfer))\//.test(url.pathname)) return; // günlük arxiv, komanda və oyun səhifələri: JS-sizdir, keşdəki köhnəsi təzəsini (hesabı) gizlədərdi
+  if (/\/(?:xeber\/gun|idman\/(?:komanda|oyun|liqa|transfer)|movzu|bolmeler|menbeler)\//.test(url.pathname)) return; // günlük arxiv, komanda və oyun səhifələri: JS-sizdir, keşdəki köhnəsi təzəsini (hesabı) gizlədərdi
   if (/\/x\/[0-9a-f]{16}$/.test(url.pathname)) return; // paylaşma səhifəsi (updater.py write_share_pages): keşə düşməsin, köhnəsi 404.html-dən yönlənir
   const shell = event.request.mode === "navigate" || /\.(?:html|js|css|webmanifest)$/.test(url.pathname);
   event.respondWith(shell ? cachedShell(event.request, event) : cacheFirst(event.request));

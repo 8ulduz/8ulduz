@@ -65,7 +65,7 @@ test("struktur 5: the site (GitHub Pages) only gets folders with a known bound �
   const BOUND = {
     data: "sabit adlı fayllar; arxiv bölmə başına 200 xəbər", "sitemap.xml": "bir fayl", "sitemap-news.xml": "bir fayl", "feed.xml": "bir fayl", "robots.txt": "bir fayl", "index.html": "bir fayl",
     bolme: "bölmə səhifələri + sosial yazı səhifələri (30 gün, ≤ 400)", x: "paylaşma səhifələri, 25 saat (prune_share_pages)", xeber: "3+ mənbəli xəbərlər, 30 gün",
-    icmal: "gündə 2 icmal", rayon: "rayon siyahısı qədər", idman: "idman mövzuları; cədvəldə yeri olan komandalar və liqalar; oyunlar: başlamasına 14 gün qalandan 60 gün sonraya qədər, Azərbaycan yarışları mövsüm boyu; transfer: liqa başına bir səhifə (komanda-sehife.cjs)", "sitemap-movzu.xml": "bir fayl", "sitemap-idman.xml": "bir fayl",
+    icmal: "gündə 2 icmal", rayon: "rayon siyahısı qədər", movzu: "bölmələrin alt mövzuları qədər (assets/bolme.js)", bolmeler: "bir səhifə", menbeler: "bir səhifə", idman: "idman mövzuları; cədvəldə yeri olan komandalar və liqalar; oyunlar: başlamasına 14 gün qalandan 60 gün sonraya qədər, Azərbaycan yarışları mövsüm boyu; transfer: liqa başına bir səhifə (komanda-sehife.cjs)", "sitemap-movzu.xml": "bir fayl", "sitemap-idman.xml": "bir fayl",
   };
   assert.deepEqual([...added].sort(), Object.keys(BOUND).sort(), "sayta yeni qovluq yazılır — həddi yoxdursa arxiv budağına (arxiv.cjs) yazın");
   const up = read("updater.py");

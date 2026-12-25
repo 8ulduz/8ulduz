@@ -144,6 +144,11 @@ class StoryPagesTest(unittest.TestCase):
         # Komanda və oyun səhifələri (komanda-sehife.cjs, 2026-12-25) yayımda yazılır; bölmədən və robots.txt-dən tapılmalıdır.
         link = '<a href="../../idman/komanda/">'
         pages = {slug: updater.section_page(slug, label, desc, []) for slug, label, desc in updater.SECTIONS}
+        for slug, page in pages.items():   # alt mövzu səhifələri və bütün bölmələr (topics.cjs)
+            want = [f"../../movzu/{slug}/{tp}/" for tp, *_ in updater.movzu.SECTION_TOPICS.get(slug, [])]
+            self.assertEqual(re.findall(r"href=\"(\.\./\.\./movzu/[^\"]+)\"", page), want, slug)
+            self.assertIn("href=\"../../bolmeler/\"", page)
+        self.assertGreater(sum("/movzu/dunya/" in p for p in pages.values()), 0)
         self.assertEqual([slug for slug, page in pages.items() if link in page], ['idman'])
         with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'ROBOTS_FILE', pathlib.Path(tmp) / 'robots.txt'):
             updater.write_robots()

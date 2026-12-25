@@ -530,7 +530,7 @@ test("komanda: when the script dies half-way, pipeline.sh restores every page it
 test("komanda: wiring — pipeline writes, adds and rolls the pages back on failure; topic addresses cannot collide; robots and IndexNow read the sitemap", async () => {
   const sh = read(root, ".github/scripts/pipeline.sh").replace(/\r\n/g, "\n");
   assert.ok(sh.includes("    topic_pages\n    team_pages\n") && sh.includes('node "$REPO_DIR/.github/scripts/komanda-sehife.cjs" "$REPO_DIR"'));
-  assert.ok(sh.includes("for name in rayon idman sitemap-movzu.xml sitemap-idman.xml; do"));
+  assert.ok(/for name in rayon idman [a-z -]*sitemap-movzu\.xml sitemap-idman\.xml; do/.test(sh));
   assert.ok(!T.topics(app).some(t => t.kind === "idman" && ["komanda", "oyun", "liqa"].includes(t.slug)), "mövzu ünvanı komanda qovluğunun üstünə yazılmır");
   assert.ok(read(root, "assets/app.js").includes('<a href="/idman/komanda/">Komandalar</a>'), "tətbiqin altbilgisindən keçid");
   assert.ok(read(root, "updater.py").includes(String.raw`"Sitemap: " + SITE + "sitemap-idman.xml\n"`), "robots.txt");
