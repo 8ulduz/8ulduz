@@ -194,6 +194,16 @@ test("silmənin büdcəsi videonun uzunluğuna uyğundur, xəbərin 6 dəqiqəli
   assert.equal(B({duration:100}),30);
 });
 
+test("vaxta sığmayan montaj başlamır, sığa bilən xəbər və sahibin videosu saxlanmır",()=>{
+  const S=require("../.github/scripts/v2/boru.cjs").sigmir, o=[[0,0,1,1]];
+  assert.equal(S({teze:true,duration:120,ortuk:o},100),true);
+  assert.equal(S({teze:true,duration:84,ortuk:o},270),false);
+  assert.equal(S({teze:true,duration:38,ortuk:o},53),false);
+  assert.equal(S({teze:true,duration:100,ortuk:[]},60),false);
+  assert.equal(S({teze:true,duration:100,ortuk:[]},30),true);
+  assert.equal(S({teze:false,sahib:true,duration:600,ortuk:o},1),false);
+});
+
 test("ləkəli silinmə qoruması heç bir video üçün söndürülmür",()=>{
   const s=fs.readFileSync(path.join(__dirname,"../.github/scripts/video-berpa.py"),"utf8");
   assert.match(s,/length\*fps,(?:\s*#[^\n]*)*\s*Sil\.Paint\.LIMIT\*\(3 if config\.get\('sahib'\) else 1\)\)/);
