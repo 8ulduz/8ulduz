@@ -38,7 +38,7 @@ export function iosKind(ua, touchMac = false) {
   if (/FxiOS|EdgiOS|OPiOS|YaBrowser|DuckDuckGo/.test(ua)) return { kind: "other", arrow: "none" };
   const v = +(ua.match(/Version\/(\d+)/)?.[1] || 0);
   if (ipad) return { kind: "ipad", arrow: "top-right" };
-  return v >= 26 ? { kind: "safari26", arrow: "bottom-right" } : { kind: "safari", arrow: "bottom" };
+  return v >= 26 ? { kind: "safari26", arrow: "none" } : { kind: "safari", arrow: "bottom" };
 }
 
 export function iosGuide(ua, lang = "en", href = here?.href || "https://8ulduz.az/", touchMac = false) {
@@ -47,7 +47,7 @@ export function iosGuide(ua, lang = "en", href = here?.href || "https://8ulduz.a
   const scroll = "Açılan siyahını <b>aşağı sürüşdürün</b>, ";
   const safari = `x-safari-${String(href).replace(/^https?:\/\//, "https://")}`;
   const steps = {
-    safari26: [`Aşağı sağdakı ${key(w.more, MORE_SVG)} düyməsinə basın.`, `${key(w.share, SHARE_SVG)} seçin.`, scroll + fin],
+    safari26: [`Ekranın aşağısında ${key(w.share, SHARE_SVG)} düyməsi görünürsə ona basın. Görünmürsə, aşağı sağdakı ${key(w.more, MORE_SVG)} düyməsinə, sonra ${key(w.share, SHARE_SVG)} seçin.`, scroll + fin],
     safari: [`Aşağıdakı ${key(w.share, SHARE_SVG)} düyməsinə basın.`, scroll + fin],
     ipad: [`Yuxarı sağdakı ${key(w.share, SHARE_SVG)} düyməsinə basın.`, scroll + fin],
     chrome: [`Ünvan sətrinin sağındakı ${key(w.share, SHARE_SVG)} düyməsinə basın.`, scroll + fin],
@@ -82,6 +82,7 @@ const CSS = `.ae-wrap{position:fixed;inset:0;z-index:2147483000;background:rgba(
 .ae-arrow.ae-bottom-right{right:8px;bottom:max(4px,env(safe-area-inset-bottom))}
 .ae-arrow.ae-top-right{right:8px;top:max(4px,env(safe-area-inset-top))}
 .ae-arrow.ae-top-right{animation-name:ae-t}
+@media (orientation:landscape){.ae-arrow{display:none}}
 @keyframes ae-b{50%{transform:translateY(10px)}}@keyframes ae-t{50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.ae-arrow{animation:none}}`;
 

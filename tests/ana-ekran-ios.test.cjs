@@ -16,7 +16,8 @@ const UA = {
 test("ios guide: each browser gets the arrow at its own Share button", async () => {
   const { iosKind } = await load();
   assert.deepEqual(iosKind(UA.safari18), { kind: "safari", arrow: "bottom" }, "iOS 18 Safari: Paylaş aşağıda ortada");
-  assert.deepEqual(iosKind(UA.safari26), { kind: "safari26", arrow: "bottom-right" }, "iOS 26 Safari: ⋯ aşağı sağda");
+  assert.deepEqual(iosKind(UA.safari26), { kind: "safari26", arrow: "none" }, "iOS 26: Paylaş ortada (Klassik) və ya ⋯ sağda (Kompakt) ola bilər, ox yanıltmasın");
+  assert.doesNotMatch(iosGuide(UA.safari26, "ru").html, /ae-arrow/, "iOS 26-da ox yoxdur");
   assert.deepEqual(iosKind(UA.ipad, true), { kind: "ipad", arrow: "top-right" }, "iPadOS özünü Mac kimi göstərir");
   assert.deepEqual(iosKind(UA.chrome), { kind: "chrome", arrow: "top-right" });
   assert.equal(iosKind(UA.firefox).kind, "other");
@@ -32,7 +33,8 @@ test("ios guide: button names are in the phone's language (iOS has no Azerbaijan
   assert.match(en, /«Share»/); assert.match(en, /«Add to Home Screen»/, "naməlum dil: ingilis");
   assert.match(ru, /aşağı sürüşdürün/);
   assert.equal((ru.match(/<li>/g) || []).length, 2, "iOS 18: 2 addım");
-  assert.equal((iosGuide(UA.safari26, "ru").html.match(/<li>/g) || []).length, 3, "iOS 26: ⋯ → Paylaş → əlavə et");
+  assert.equal((iosGuide(UA.safari26, "ru").html.match(/<li>/g) || []).length, 2, "iOS 26: hər iki görünüş bir addımda");
+  assert.match(iosGuide(UA.safari26, "ru").html, /«Поделиться».*«Ещё»/, "iOS 26: həm Paylaş, həm ⋯ yolu");
   assert.match(iosGuide(UA.safari26, "ru").html, /«Ещё»/);
 });
 
