@@ -39,13 +39,6 @@ v2 montaj: baxis ffmpeg yazi cəhd 1 · 10:34:53
 v2 montaj: baxis cəhd 1 · 10:35:00
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2719dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 23, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 xəbər açıq gün AZ 10 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2719dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 xəbər açıq gün AZ 10 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2719dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 xəbər açıq gün AZ 10 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2720dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,8 +67,13 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels v
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 2720dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54758 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 10 s, boya 27 s (46), qelem 42 s (326), cem 109 s, video 33 s, 480x852, yuk 3.1 · 10:36:59
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 xəbər açıq gün AZ 10 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2720dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54758 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2136409112678424626 — 2026-cı ilin ən böyük superay gecə səmasını işıqlandırıb. — mesaj 4119
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 xəbər açıq gün AZ 10 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2720dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54758 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
@@ -89,7 +87,9 @@ v2 skip: 2136371082110386312 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-caliber_az_official/72522 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail hərbçiləri HƏMAS üzvlərini hədəfə alıblar.)
 v2 skip: 2136366198262808696 — təhlükəsizlik rəddi yapışıqdır (usaq: usaq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 13 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 xəbər açıq gün AZ 10 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 2720dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54758 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2721dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54758 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 727 ms — gələn 118, blok 8, köhnə 1, təkrar 37, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: 2136409112678424626 — 2026-cı ilin ən böyük superay gecə səmasını işıqlandırıb. — mesaj 4119
+v2 secim: 675 ms — gələn 117, blok 8, köhnə 1, təkrar 37, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 23, emalda 0, TikTok pending_share fasiləsi
