@@ -70,7 +70,10 @@ test("topics: the site opens the topic from the link; pipeline publishes the pag
   const src = fs.readFileSync(path.join(root, "assets/app.js"), "utf8");
   assert.ok(src.includes("if (um && sportTopic(um) && S.clubUrl !== location.hash) { S.club = um;"), "keçid mövzunu seçir");
   const sh = fs.readFileSync(path.join(root, ".github/scripts/pipeline.sh"), "utf8").replace(/\r\n/g, "\n");
-  assert.ok(sh.includes('node "$REPO_DIR/.github/scripts/topics.cjs" "$REPO_DIR"') && sh.includes("    prerender_home\n    topic_pages\n") && sh.includes("for name in rayon idman sitemap-movzu.xml"));
+  assert.ok(sh.includes('node "$REPO_DIR/.github/scripts/topics.cjs" "$REPO_DIR"') && sh.includes("    prerender_home\n    topic_pages\n"));
+  const lists = [...sh.matchAll(/for name in (rayon idman [^;]+); do/g)].map(m => m[1].split(" "));
+  assert.equal(lists.length, 2, "geri qaytarma və main-ə yazılış");
+  for (const l of lists) for (const p of ["rayon", "idman", "movzu", "bolmeler", "menbeler", "sitemap-movzu.xml"]) assert.ok(l.includes(p), p + " main-ə yazılır, xətada geri qaytarılır");
   assert.ok(fs.readFileSync(path.join(root, "updater.py"), "utf8").includes(String.raw`"Sitemap: " + SITE + "sitemap-movzu.xml\n"`));
 });
 
@@ -99,7 +102,7 @@ test("topics: the visible heading and list come before the stored JSON; an old-l
     assert.ok(/<\/main>\n<script type="application\/json" id="movzu">[^<]*<\/script>\n<\/body>/.test(html), f + ": JSON </body>-dən əvvəl");
   }
   // 2026-11-24-dən əvvəlki düzülüş: JSON <head>-də, «v» yoxdur. Xəbər dəyişməsə də bir dəfə yazılır, siyahı itmir.
-  const file = path.join(dir, "rayon/quba/index.html"), cur = read(dir, "rayon/quba/index.html"), block = cur.match(BLOCK)[0].replace(/"v":2,/, "");
+  const file = path.join(dir, "rayon/quba/index.html"), cur = read(dir, "rayon/quba/index.html"), block = cur.match(BLOCK)[0].replace(/"v":\d+,/, "");
   fs.writeFileSync(file, cur.replace(BLOCK, "").replace("</head>", block + "</head>"));
   assert.equal(T.run(dir, { now: NOW + 60e3 }).written, 1, "yalnız köhnə düzülüşlü səhifə, bir saatı gözləmədən");
   const quba = read(dir, "rayon/quba/index.html");

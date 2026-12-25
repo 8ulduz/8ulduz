@@ -406,13 +406,14 @@ prerender_home() {
   return 0
 }
 
-# Rayon və idman mövzu səhifələri (rayon/<slug>/, idman/<slug>/, sitemap-movzu.xml; sahib 2026-11-06, Google üçün həqiqi ünvanlar).
+# Rayon, idman və bölmə mövzu səhifələri, bölmə və mənbə siyahıları (rayon/, idman/, movzu/, bolmeler/, menbeler/, sitemap-movzu.xml; sahib 2026-11-06, Google üçün həqiqi ünvanlar).
 # Seçim app.js-in clubMatches()-i ilə; alınmasa əvvəlki səhifələr qalır.
 topic_pages() {
   command -v node >/dev/null 2>&1 || return 0
   if ! env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 60 node "$REPO_DIR/.github/scripts/topics.cjs" "$REPO_DIR"; then
     echo "::warning::Mövzu səhifələri yazılmadı, əvvəlkilər qalır"
-    git -C "$REPO_DIR" checkout -q HEAD -- rayon idman sitemap-movzu.xml 2>/dev/null
+    local name
+    for name in rayon idman movzu bolmeler menbeler sitemap-movzu.xml; do git -C "$REPO_DIR" checkout -q HEAD -- "$name" 2>/dev/null; done   # ayrıca: biri HEAD-də yoxdursa qalanı qaytarılsın
   fi
   return 0
 }
@@ -475,7 +476,7 @@ publish_main() {
     if [ -d "$REPO_DIR/x" ]; then git -C "$REPO_DIR" add x 2>/dev/null; fi
     if [ -d "$REPO_DIR/xeber" ]; then git -C "$REPO_DIR" add xeber 2>/dev/null; fi
     if [ -d "$REPO_DIR/icmal" ]; then git -C "$REPO_DIR" add icmal 2>/dev/null; fi   # ayrıca: qovluq yoxdursa yuxarıdakı add pozulmasın
-    for name in rayon idman sitemap-movzu.xml sitemap-idman.xml; do [ -e "$REPO_DIR/$name" ] && git -C "$REPO_DIR" add "$name" 2>/dev/null; done   # mövzu, komanda və oyun səhifələri (topic_pages, team_pages)
+    for name in rayon idman movzu bolmeler menbeler sitemap-movzu.xml sitemap-idman.xml; do [ -e "$REPO_DIR/$name" ] && git -C "$REPO_DIR" add "$name" 2>/dev/null; done   # mövzu, komanda və oyun səhifələri (topic_pages, team_pages)
     if git -C "$REPO_DIR" diff --cached --quiet; then
       touch "$STATE/code-sync"
       return 0

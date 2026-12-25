@@ -8202,6 +8202,10 @@ def section_page(slug, label, desc, articles, limit=30, stories=(), titles=None)
     lis.extend(f'<li><a href="../../xeber/{sid}/">{_xml(title)}</a> <small>{_xml(source)}</small></li>' for _, sid, title, source in extra[:SECTION_STORY_MAX])
     # Komanda, oyun və liqa səhifələri (.github/scripts/komanda-sehife.cjs) yayım addımında yazılır, updater-in qovluğunda yoxdur: keçid daimidir.
     more = '<p><a href="../../idman/komanda/">Komandalar və liqalar: oyunlar, nəticələr, cədvəllər</a> · <a href="../../idman/transfer/">Futbol transferləri</a></p>' if slug == "idman" else ""
+    # Bölmənin alt mövzu səhifələri və bütün bölmələrin siyahısı (.github/scripts/topics.cjs, yayım addımında yazılır): mövzunun səhifəsi
+    # xəbəri az olanda da var (noindex), ona görə keçid daimidir.
+    tops = "".join(f' <a href="../../movzu/{slug}/{tp}/">{_xml(name)}</a> ·' for tp, name, *_ in (movzu.SECTION_TOPICS.get(slug, []) if movzu else []))
+    more += f'<p>{tops} <a href="../../bolmeler/">Bütün bölmələr və mövzular</a></p>'
     return _page_html(slug, label, desc, f"{more}<ul>{''.join(lis)}</ul>")
 
 # index.html-dəki siyasətlə eynidir (tests/browser-logic.test.cjs). connect-src qəsdən yoxdur: canlı kanala sorğu bloklanmasın.
