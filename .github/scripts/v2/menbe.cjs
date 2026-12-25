@@ -88,13 +88,14 @@ function saytTesdiqli(x) {
       !yerliSayt(x.source,x.sourceUrl)) return false;
   try {
     const u = new URL(x.url), VM = require("../video-menbe.cjs");
-    if (x.pleyer && Meqale.milli(x) && Meqale.variant(x.url,x.pleyer)) return true;
+    if (x.pleyer && Meqale.newsTubeSayt(x) && Meqale.variant(x.url,x.pleyer)) return true;
     if (u.protocol !== "https:" || u.port || u.username || u.password || u.hash ||
         !/\.(?:mp4|m4v|mov|webm)$/i.test(u.pathname) || VM.YAD.test(x.url) || VM.REKLAM.test(x.url)) return false;
     if (x.pleyer) {
       if (!pleyer(x.pleyer,x)) return false;
       if (x.pleyer.startsWith("https://bax.tv/"))
-        return u.hostname === "video.bax.tv" && /^\/\d+\/\d+\.mp4$/.test(u.pathname);
+        // Platforma faylı nömrəli serverlərə köçürür (2026-12: cdn2.bax.tv).
+        return /^(?:video|cdn\d{0,2})\.bax\.tv$/.test(u.hostname) && /^\/\d+\/\d+\.mp4$/.test(u.pathname);
       return u.hostname === "cdn.bizim.media" && u.pathname.endsWith("/"+new URL(x.pleyer).searchParams.get("v")+".mp4");
     }
     return yerliSayt(x.source,x.url) || (x.source === "Lent.az" && u.hostname === "cdn.apa.az" && u.pathname.startsWith("/storage/apa.az/video-cdn/"));
@@ -157,12 +158,15 @@ async function saytFayli(x,f,signal,now,kanallar,isare,tgIz) {
     if (!info) return;
     x={...x,...info};
   }
-  if (Meqale.milli(x) && tam.includes("newstube.az/embed/"))
+  if (Meqale.newsTubeSayt(x) && tam.includes("newstube.az/embed/"))
     return Meqale.newsTube(tam,x,now,sehife);
   if (x.source==="Baku TV" || (x.source==="Baku.ws" && tam.includes("player-area-")))
     return require("./baku-tv.cjs").oxu(tam,x,{now,sehife});
   const esas=VM.meqale(tam);
-  const govde=esas.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1];
+  // VM.meqale növbəti xəbərin <h1>-ində kəsir. Publika.az-da bu, </article>-dən
+  // əvvəldir: məqalə kəsilən yerə qədər götürülür, köhnə xəbər ona düşmür.
+  const govde=esas.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1] ??
+    (esas.length<tam.length ? esas.match(/<article\b[^>]*>([\s\S]*)$/i)?.[1] : undefined);
   // Başlıqda VİDEO yoxdursa səhifənin menyusu, başqa xəbər və
   // alt hissəsi heç vaxt mənbə sayılmır.
   if (!isare && !govde) return;
@@ -196,6 +200,8 @@ async function saytFayli(x,f,signal,now,kanallar,isare,tgIz) {
   const base = VM.linkler(html,x.sourceUrl).cercive.find(u => pleyer(u,x));
   if (base && !signal.aborted) return yoxla(await saytSehife(base,f,signal),base);
 }
+// Qafqazinfo «video» işarəsini bəzən yalnız ünvanda saxlayır (…-qaldi-video-533184).
+const videoUnvan = u => /[-_/]video(?:[-_/]|$)/i.test(String(u||"").split(/[?#]/,1)[0].replace(/^https:\/\/[^/]+/,""));
 const saytKes = new WeakMap();
 async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanallar, yerliAxin, tam, qabaq }) {
   if (!saytKes.has(f)) saytKes.set(f,new Map());
@@ -211,7 +217,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
       sourceUrl:a.sourceUrl,link:a.sourceUrl,publishedAt:a.publishedAt};
     // Proqnozu yalnız 8ulduz özü hazırlayır. Başqa saytın proqnozu
     // təsdiqə də göndərilmir, məqalə və pleyer sorğusu açılmır.
-    const isare=!!a.video || /v[iİ]deo|görüntü/iu.test(x.title);
+    const isare=!!a.video || /v[iİ]deo|görüntü/iu.test(x.title) || videoUnvan(x.sourceUrl);
     if (!isare && (!yerliAxin || Q.azHadise(x)!==true)) continue;
     if (havaYoxla(x) || Q.proqnoz(a)) continue;
     if (Q.azHadise(x) === false || !yerliSayt(x.source,x.sourceUrl) || VM.yayim(a)) continue;
@@ -1206,4 +1212,4 @@ async function novbeBitir(env, f, ids) {
   }
   return false;
 }
-module.exports = { saytTesdiqli, reportajTesdiqli, siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, igKecPost, tgIzle, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };
+module.exports = { saytTesdiqli, saytFayli, reportajTesdiqli, siradakilar, urlOlur, reelsOxu, sahibFayl, rssOxu, xAday, sahibAday, sahibBudaq, tgAday, igAday, igHtml, igNomre, igSifirla, igKecPost, tgIzle, topla, tekrarSil, secSira, eyniHadise, telegramKanallar, instagramKanallar, xIstiler, sahibKohne, evvelPaylasilib, novbeBitir };

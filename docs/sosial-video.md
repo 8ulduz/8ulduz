@@ -1615,6 +1615,11 @@ Qalan risk sahibə məlumdur: böyük yayımçıların görüntüsünü platform
 - Fayl montajda yoxlanır (`video-xeber.cjs` `menbeKlip`): ən az 4 s, ən az 240 p. Keçməsə video xəbərin şəkilləri və ya xəbər kartı ilə hazırlanır.
 - Mənbə videosu olanda bank klipi çatmasa da video gedir. Videolu xəbər seçimdə 1,3 qat önə keçir (`lent.ceki.video_emsal`). Faylı tapılan xəbər 1,6 qat (`lent.ceki.menbe_emsal`, 2026-11-27); ona 2 mənbə bəs edir və X/dünya videosundan əvvəl gedir (yuxarıda «Seçim: bir hadisə, öz görüntü, gecə»).
 - 2026-11-26 yoxlaması: Bizim.Media, İnterPress, Konkret.az (bax.tv), İki Sahil (newstube.az) faylı açıq verir. Publika.az da bu siyahıda idi, amma səhv idi: tapılan fayl sonrakı köhnə xəbərin TRT faylı idi. Saytların çoxu (Lent.az, Modern.az, Qol.az, Xəzər Xəbər, Teleqraf və s.) YouTube pəncərəsi qoyur — onlardan götürülmür.
+- 2026-12-25 (sahib: «Azərbaycan xəbər video tapılsın və hazırlansın»), v2-nin sayt oxunuşu (`v2/menbe.cjs` `saytFayli`):
+  - bax.tv fayllarını `cdn2.bax.tv`-yə köçürüb. Köhnə yoxlama yalnız `video.bax.tv` tanıyırdı və Qafqazinfo, Nocomment.az, Oxu24.com, Konkret.az videoları itirdi. İndi `video` və nömrəli `cdn` serverləri keçir.
+  - NewsTube pleyeri Milli.az-dan başqa Day.Az-da da oxunur, yalnız məqalənin öz mətn blokunda. İki Sahil hələ yox: səhifəsindəki `og:url` xəbərin ünvanına uyğun gəlmir.
+  - Publika.az-da məqalə `</article>`-dən əvvəl, köhnə xəbərin `<h1>`-ində kəsilir. Kəsilən yerə qədər olan hissə xəbərin özüdür, aşağıdakı köhnə video yenə götürülmür.
+  - «video» sözü yalnız məqalənin ünvanındadırsa, o da video işarəsidir.
 
 **Dünya videoları** (`.github/scripts/video-dunya.cjs`, mənbələr `.github/video-dunya.json`).
 - İstiqamətlər (2026-11-26, sahibin qərarı): «Video mövzuları»ndakı 15 istiqamətdən yerli olmayanlardır, eyni nömrələrlə. Önə qəzalar (6), ekstremal hadisələr (15), xarici futbol (10), avto yarışlar və yarış qəzaları (11) keçir. Heyvan, təbiət, kosmos yoxdur. Əvvəl 6 istiqamət idi: insan hekayəsi; hadisənin öz görüntüsü; məşhurlar və mədəniyyət; heyvanlar və təbiət; elm və kosmos; idman anı.
