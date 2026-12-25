@@ -1,4 +1,3 @@
-v2 mərhələ: xeber nitq +5309 ms · 18:14:22
 v2 mərhələ: xeber basliq +11005 ms · 18:14:27
 v2 montaj: baxis cəhd 1 · 18:14:28
 v2 mərhələ: xeber ffmpeg +12372 ms · 18:14:29
@@ -30,12 +29,7 @@ v2 gecikme: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə 
 v2 montaj: baxis cəhd 2 · 18:37:08
 v2 ölçü: baxis axtaris 1 s, boya 5 s (6), qelem 0 s (0), cem 11 s, video 4 s, 640x384, yuk 0.4 · 18:37:21
 v2 ölçü: baxis axtaris 1 s, boya 3 s (3), qelem 0 s (0), cem 9 s, video 4 s, 640x384, yuk 0.8 · 18:37:35
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
 v2 ölçü: baxis axtaris 1 s, boya 1 s (3), qelem 17 s (124), cem 23 s, video 4 s, 640x384, yuk 1.1 · 18:38:03
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3201dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 111dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis son-kadr menbe cəhd 2 · 18:38:08
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
@@ -74,6 +68,13 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3202dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis endirme tekrar cəhd 1 · 18:38:55
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3202dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 montaj: baxis cəhd 1 · 18:39:09
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2136514652875952329 — mövzu seçimi bağlıdır
 v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
 v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
 v2 skip: 2136511481503957487 — mövzu seçimi bağlıdır
@@ -90,6 +91,5 @@ v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3202dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 453 ms — gələn 127, blok 19, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/722/8/5/0,kes/512/8/4/0,kes/452/8/5/0,kes/181/8/2/2,kes/572/8/3/3,kes/211/8/5/5,kes/662/8/2/0,kes/692/8/6/3,kes/362/8/3/3,kes/302/8/2/2,ok/1/8/1/0,kes/121/8/5/5,kes/632/8/1/1,kes/31/8/0/0,kes/91/8/2/1,kes/542/8/8/8,kes/392/8/6/6,kes/151/8/7/7, sorğu 1, saat 68/100
+v2 secim: 444 ms — gələn 127, blok 19, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
