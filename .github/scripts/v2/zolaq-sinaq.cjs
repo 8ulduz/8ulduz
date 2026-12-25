@@ -12,8 +12,8 @@ const al=async u=>Buffer.from(await (await fetch(u)).arrayBuffer());
  {const r=spawnSync("python3",["-m","unittest","tests.test_video_sil","tests.test_video_silinme"],{encoding:"utf8"});console.log((r.stderr||"").split("\n").filter(x=>/^(FAIL|ERROR|Ran|OK|FAILED|\w*Error)/.test(x)).map(x=>"SINAQ test "+x).join("\n"));}
  for(const kesik of [undefined])try{
   const ad="q-"+(kesik?"kesik":"yeni"),out="/tmp/"+ad+".mp4",t=Date.now();const errs=[];
-  const run=(c,a,op)=>{const r=spawnSync(c,a,op);if(c==="python3")errs.push(String(r.stdout||"").slice(0,40).trim()+" || "+String(r.stderr||"").replace(/.*onnxruntime.*\n?/g,"").slice(-300));return r;};
-  const r=MD.render({file:f,out,title:"Qrip tüğyan edir: özümüzü necə qoruyaq?",duration:p.duration,kadrlar:MD.kadrlar(f,"/tmp/kd"+ad),yazilar:b.sehne,danisiq:b.danisiq,obyektler:[],zolaqlar:b.zolaqlar,ortuk:b.ortuk,guc:0,zolaqGuc:0,kesik,silVaxt:60});
+  const run=(c,a,op)=>{const r=spawnSync(c,a,op);if(c==="python3"){const s0=String(r.stderr||"").replace(/^.*onnxruntime.*$/gm,"");console.log("SINAQ py",String(r.stdout||"").slice(0,30).trim(),(s0.match(/(agir|OLCU|boya)[^\n]*/g)||[]).join(" ~ ").slice(0,600));}return r;};
+  const r=MD.render({file:f,out,title:"Qrip tüğyan edir: özümüzü necə qoruyaq?",duration:p.duration,kadrlar:MD.kadrlar(f,"/tmp/kd"+ad),yazilar:b.sehne,danisiq:b.danisiq,obyektler:[],zolaqlar:b.zolaqlar,ortuk:b.ortuk,guc:0,zolaqGuc:0,kesik,silVaxt:60},run);
   console.log("SINAQ",ad,r.ok?"OK":r.sebeb,((Date.now()-t)/1000).toFixed(0)+"s",errs.join(" ## ").replace(/\s+/g," "));
   if(!r.ok)continue;
   ff("-i",out,"-vf","fps=12/"+Math.floor(p.duration)+",scale=360:-2,tile=6x2","-frames:v","1","-q:v","3",D+"/"+ad+".jpg");

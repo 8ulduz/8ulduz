@@ -36,7 +36,7 @@ function genis(b,danisiq) {
 // bütün eni tutan böyük zolaq ondan kənardakı hissə ilə birlikdə kəsilir (sahib,
 // 2026-12-24), kiçik yazı yerində silinir. Kəsim danışıq altyazısını aparırsa və ya çəkilişin 45%-dən
 // çoxunu götürürsə, yazı yenə yerində silinir.
-function kes(zolaqlar,{width,height,ic,danisiq=[],son=false,nisan=[]}) {
+function kes(zolaqlar,{width,height,ic,danisiq=[],son=false}) {
   const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
   const pencerede=list=>list.flatMap(([x,y,w,h])=>{
     const l=Math.max(0,(x*width-c.x)/c.w), t=Math.max(0,(y*height-c.y)/c.h);
@@ -57,11 +57,6 @@ function kes(zolaqlar,{width,height,ic,danisiq=[],son=false,nisan=[]}) {
     if (dar ? w<DAR_EN || h<DAR_HUND : w<.55) continue;
     if ((dar || y+h>=KENAR) && y>=.5) alt=Math.min(alt,y);
     else if (y<=1-KENAR && y+h<=(dar ? .3 : .4)) ust=Math.max(ust,y+h);
-  }
-  // Lövhəyə bitişik kanal nişanı da onunla birlikdə gedir.
-  if (son) for (const [,y,,h] of pencerede(nisan)) {
-    if (alt<1 && y<alt && y+h>=alt-TOXUN) alt=Math.max(0,y-PAY);
-    if (ust>0 && y+h>ust && y<=ust+TOXUN) ust=Math.min(1,y+h+PAY);
   }
   // Zolağın lap üstündəki altyazı yarıdan bölünmür, kəsim onun altından keçir.
   if (alt<1) for (const [,y,,h] of nitq) if (y<alt && y+h>alt && y+h<=alt+TOXUN) alt=y+h;
@@ -84,7 +79,8 @@ function kes(zolaqlar,{width,height,ic,danisiq=[],son=false,nisan=[]}) {
 // silinir. Təmiz alınmasa və ya iz qalsa ("kesik"), yeni kənardan da kəsilir.
 // "son": yazı heç bir üsulla təmiz silinmir. Lövhə kənarda olmasa da, onun
 // yuxarısındakı (və ya aşağısındakı) əsl görüntü saxlanır, video itmir
-// (tg-aztv_resmi/50607: sinənin üstündə üç sətirlik mavi lövhə).
+// (tg-aztv_resmi/50607: sinənin üstündə üç sətirlik mavi lövhə). Lövhəyə bitişik
+// kiçik nişan silinir: onunla birlikdə kəsiləndə danışanın ağzı da gedirdi.
 const COX_KESIM=.45;
 function qur(zolaqlar,o) {
   const bir=kes(zolaqlar,{...o,son:false});
