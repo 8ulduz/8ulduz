@@ -34,7 +34,6 @@ v2 montaj: baxis cəhd 1 · 16:40:09
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 61 s · 16:41:02
 v2 mərhələ: xeber endirme +101 ms · 16:41:02
 v2 montaj: xeber endirme tekrar cəhd 1 · 16:41:07
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: hava-2026-12-26 — Hava proqnozu, 26 dekabr: Bakıda buludlu hava, +7°…+10° — facebook
 v2 merhele: hava-2026-12-26 — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 53 s, yükləmə 35 s, cəmi 37 s
 v2 gecikme: hava-2026-12-26 — Hava proqnozu, 26 dekabr: Bakıda buludlu hava, +7°…+10° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 53 s, yükləmə 35 s, cəmi 37 s, təzə deyil facebook=https://www.facebook.com/reel/1150147701220362
@@ -93,3 +92,4 @@ v2 az: 1 namizəd (başqa 1): 2135726299671142863 3090dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 588 ms — gələn 126, blok 18, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
+v2 tesdiq: 2136473479666884997 — Kağızın xüsusi dəqiqliklə və hamar şəkildə kəsilməsi prosesi. — mesaj 4185
