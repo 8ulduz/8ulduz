@@ -38,7 +38,6 @@ v2 mərhələ: xeber endirme +101 ms · 20:50:09
 v2 mərhələ: xeber kadr +3052 ms · 20:50:12
 v2 mərhələ: xeber yoxlama +4005 ms · 20:50:13
 v2 montaj: xeber yoxlama movzu cəhd 1 · 20:50:17
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3334dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 133dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -75,7 +74,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3335dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 134dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136547411594039325 — mövzu seçimi bağlıdır
 v2 skip: 2136547093867041237 — mövzu seçimi bağlıdır
 v2 skip: 2136545850440683775 — təhlükəsizlik rəddi yapışıqdır (usaq: Zəlzələ zamanı uşağın xilas edilməsi.)
 v2 skip: 2136543857487782380 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 skip: tg-idmanbiz/67876 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3336dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 135dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 812 ms — gələn 136, blok 27, köhnə 1, təkrar 37, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
