@@ -27,10 +27,13 @@ NAMES = [('Report', 'report.az'), ('Trend', 'trend.az'), ('Axar.az', 'axar.az'),
          ('Azertac', 'azertag.az'), ('Milli.az', 'milli.az'), ('Day.az', 'day.az')]
 
 
+INDI = [None]   # sınağın «indi»si (setUp): eyni saatlı xəbərlər eyni andadır, aralarına Bakı gecə yarısı düşmür
+
+
 def story(i, hours, category='idman', alts=12):
     """Çox mənbəli xəbər: #row böyükdür, <h1> səhifənin 4000-ci simvolundan sonra düşür (istehsaldakı kimi)."""
     sid = f'{i:016x}'
-    at = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=hours)).isoformat()
+    at = ((INDI[0] or datetime.datetime.now(datetime.timezone.utc)) - datetime.timedelta(hours=hours)).isoformat()
     alt = [{'source': NAMES[k][0], 'sourceUrl': f'https://{NAMES[k][1]}/xeber/{sid}-{k}',
             'title': f'Komanda növbəti turda meydana çıxacaq, məşqçi heyəti hazırlığı davam etdirir {i}-{k}', 'lang': 'az'} for k in range(alts)]
     return {'id': sid, 'title': f'Milli komanda yoldaşlıq oyununa hazırlaşır {i}', 'category': category,
@@ -40,6 +43,7 @@ def story(i, hours, category='idman', alts=12):
 
 class ArchiveEndToEndTest(unittest.TestCase):
     def setUp(self):
+        INDI[0] = datetime.datetime.now(datetime.timezone.utc)
         self.tmp = tempfile.TemporaryDirectory()
         root = self.root = pathlib.Path(self.tmp.name)
         self.feed = []
@@ -185,7 +189,7 @@ class ArchiveEndToEndTest(unittest.TestCase):
         self.assertEqual({d: (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days()}, before)
 
     def own_page(self, sid, title, hours, category):
-        at = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=hours)).replace(microsecond=0).isoformat()
+        at = (INDI[0] - datetime.timedelta(hours=hours)).replace(microsecond=0).isoformat()
         r = {'id': sid, 'title': title, 'publishedAt': at, 'sourceUrl': f'{updater.SITE}xeber/{sid}/',
              'summary': 'Səhər saatlarında hərəkət ləngiyib.', 'source': updater.OWN_SOURCE, 'category': category, 'lang': 'az'}
         (self.root / 'xeber' / sid).mkdir(parents=True)
@@ -449,7 +453,7 @@ class ArchiveLimitsTest(unittest.TestCase):
                              'yalnız bugünkü fayl dəyişir: repo hər yayımda böyük fayl yazmır')
             self.assertEqual((oldest.read_text(encoding='utf-8'), oldest.stat().st_mtime_ns), (text, stamp), 'keçmiş gün yazılmır')
 
-    def test_no_sitemap_file_goes_over_the_url_limit(self):
+    def test_story_rows_stop_at_the_url_limit_of_a_sitemap_file(self):
         now = 1798200000
         stories = {f'{i:016x}': [now - i * 60, 4, 'gundem', updater.STORY_VER] for i in range(1, 6)}
         own = [{'id': f'{i:016x}', 'publishedAt': '2026-12-24T10:00:00+00:00', 'sourceUrl': f'{updater.SITE}xeber/{i:016x}/'} for i in range(50, 55)]
