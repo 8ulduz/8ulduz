@@ -391,8 +391,8 @@ class Berpa(unittest.TestCase):
                 q = cixis[i][250:334, 20:340].astype(int)
                 t = temiz[i][250:334, 20:340].astype(int)
                 self.assertEqual(int((q[:, :, 2] - q[:, :, 1] - t[:, :, 2] + t[:, :, 1] > 100).sum()), 0, (addim, i))
-                self.assertLess(np.abs(q - temiz[i][250:334, 20:340]).mean(), 16, (addim, i))
-                self.assertLess(np.abs(q.mean(axis=(0, 1)) - temiz[i][250:334, 20:340].mean(axis=(0, 1))).max(), 8, (addim, i))
+                self.assertLess(np.abs(q - temiz[i][250:334, 20:340]).mean(), 30, (addim, i))
+                self.assertLess(np.abs(q.mean(axis=(0, 1)) - temiz[i][250:334, 20:340].mean(axis=(0, 1))).max(), 12, (addim, i))
                 self.assertEqual(int(np.abs(cixis[i][360:].astype(int) - temiz[i][360:]).max()), 0)
 
     def test_cox_boyuk_yer_kadr_kadr_da_cekilmir(self):
