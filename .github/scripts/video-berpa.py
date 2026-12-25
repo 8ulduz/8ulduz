@@ -680,7 +680,7 @@ def main(file,out,config,montage=()):
                 Sil.frame_by_frame(plan)
         except Sil.Heavy as e:
             print('AGIR')
-            print('agir',e,file=sys.stderr)
+            print("agir",e,[round(float((m>0).mean()),3) for m in plan.masks[::12]],file=sys.stderr)
             return
         looked=time.monotonic()-began
         # Fresh news has five minutes from its first publication to the post.
