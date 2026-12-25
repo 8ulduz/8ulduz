@@ -36,7 +36,7 @@ function genis(b,danisiq) {
 // bütün eni tutan böyük zolaq ondan kənardakı hissə ilə birlikdə kəsilir (sahib,
 // 2026-12-24), kiçik yazı yerində silinir. Kəsim danışıq altyazısını aparırsa və ya çəkilişin 45%-dən
 // çoxunu götürürsə, yazı yenə yerində silinir.
-function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
+function kes(zolaqlar,{width,height,ic,danisiq=[]}) {
   const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
   const pencerede=list=>list.flatMap(([x,y,w,h])=>{
     const l=Math.max(0,(x*width-c.x)/c.w), t=Math.max(0,(y*height-c.y)/c.h);
@@ -67,6 +67,40 @@ function qur(zolaqlar,{width,height,ic,danisiq=[]}) {
     return b-a>.004 ? [[x,a,w,b-a]] : [];
   });
   return {ic:yeni,silinen:qalan};
+}
+// Aşağı lövhə kəsiləndən sonra ikinci lövhə yeni kənarda qala bilər
+// (tg-azxeber1/66878: çəkilişin altında ayrıca qırmızı yazı). Əvvəl görüntüdən
+// silinir. Təmiz alınmasa və ya iz qalsa ("kesik"), yeni kənardan da kəsilir.
+const COX_KESIM=.45;
+function qur(zolaqlar,o) {
+  const bir=kes(zolaqlar,o);
+  if (!o.kesik || !bir.ic?.zolaq || !bir.silinen.length) return bir;
+  const iki=kes(menbede(bir.silinen,bir.ic,o.width,o.height),{...o,ic:bir.ic});
+  return iki.ic?.zolaq && iki.ic.h<bir.ic.h && iki.ic.h>=COX_KESIM*(o.ic?.h || o.height) ? iki : bir;
+}
+// Mənbənin sabit sətri ya bütöv silinir, ya da heç. İlk baxış bəzən lövhənin
+// yalnız əvvəlini nişan, qalanını isə altyazı sayır. Bütün video boyu
+// dəyişməyən sətir danışıq altyazısı ola bilməz.
+const ENLI=.35, SETIR=1.25;
+function butov({ortuk=[],zolaqlar=[],danisiq=[],sehne=[]},olculer) {
+  const out={ortuk:[],zolaqlar:[...zolaqlar],danisiq,sehne,say:0}, setirler=[];
+  for (const [i,b] of [...zolaqlar,...ortuk].entries()) {
+    const q=olculer?.[i], x=q?.xett;
+    const var_=q?.metn===1 && Array.isArray(x) && x.length===4 && x.every(Number.isFinite) && x[2]>0 && x[3]>0 && sahe(x)<=.3;
+    const nisan=i>=zolaqlar.length;
+    if (var_) setirler.push(x);
+    if (!nisan) { if (var_ && x[2]>=SETIR*b[2]) { out.zolaqlar[i]=birlesdir([b,x],1)[0] || b; out.say++; } continue; }
+    if (var_ && q.lovhe && x[2]>=ENLI) { out.zolaqlar.push(x); out.say++; }
+    else if (var_ && x[2]>=SETIR*b[2]) {
+      const l=Math.min(b[0],x[0]), t=Math.min(b[1],x[1]);
+      out.ortuk.push([l,t,Math.max(b[0]+b[2],x[0]+x[2])-l,Math.max(b[1]+b[3],x[1]+x[3])-t]);
+      out.say++;
+    } else out.ortuk.push(b);
+  }
+  const saxla=list=>list.filter(d=>ortulur(d,setirler)<=.5);
+  out.danisiq=saxla(danisiq); out.sehne=saxla(sehne);
+  out.say+=danisiq.length+sehne.length-out.danisiq.length-out.sehne.length;
+  return out;
 }
 // Silinəcək sahələrin birlikdə çəkilişdə tutduğu pay. Bütöv qrafika
 // kartlarından ibarət videoda (tg-redaktoraaz/17819) yazını silmək kadrı
@@ -121,4 +155,4 @@ function blokOrtulu(silinen,m) {
   if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
   return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-module.exports={altyaziAyir,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};
+module.exports={altyaziAyir,butov,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};

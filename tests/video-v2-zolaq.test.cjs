@@ -53,6 +53,36 @@ test("9:16 çəkilişdə bütün eni tutan böyük zolaq kəsilir, kiçik və en
   assert.equal(Z.qur([[0,.78,1,.22]],{...o,danisiq:[[.1,.9,.8,.05]]}).ic,null);
 });
 
+// tg-azxeber1/66878: qırmızı lövhənin solu silinmiş, sağı ekranda qalmışdı.
+test("Sabit sətrin yarısı nişan, yarısı altyazı sayılanda bütöv götürülür",()=>{
+  const xett=[0,.51,.79,.06], q={metn:1,kadr:32,pay:1,san:9,qutu:xett,xett,lovhe:true};
+  const sol=[0,.515,.5,.05], sag=[.53,.515,.25,.05], bas=[0,.605,1,.14];
+  const r=Z.butov({ortuk:[sol],zolaqlar:[bas],danisiq:[sag],sehne:[]},[null,q]);
+  assert.deepEqual([r.ortuk,r.zolaqlar,r.danisiq,r.say],[[],[bas,xett],[],2]);
+  // Lövhəsiz adın yarısı ölçülübsə, sahə sətrin axırına qədər açılır.
+  const ad=Z.butov({ortuk:[[.1,.1,.2,.03]],zolaqlar:[]},[{metn:1,xett:[.1,.1,.5,.03],lovhe:false}]);
+  assert.deepEqual(ad.ortuk.map(yuvarla),[[.1,.1,.5,.03]]);
+  const zol=Z.butov({ortuk:[],zolaqlar:[sol]},[q]);
+  assert.deepEqual(zol.zolaqlar.map(yuvarla),[[0,.51,.79,.06]]);
+  // Dəyişən danışıq altyazısına və ölçüsüz sahəyə toxunulmur.
+  for (const o of [null,[null],[{...q,metn:6}],[{...q,xett:undefined}],[{...q,xett:[0,0,NaN,1]}]]) {
+    const s=Z.butov({ortuk:[sol],zolaqlar:[],danisiq:[sag],sehne:[]},o);
+    assert.deepEqual([s.ortuk,s.zolaqlar,s.danisiq,s.say],[[sol],[],[sag],0]);
+  }
+});
+
+test("Kəsimdən sonra yeni kənarda qalan ikinci lövhə əvvəl silinir, iz qalsa kəsilir",()=>{
+  const lovhe=[[0,.605,1,.14],[0,.51,.93,.06]], ilk=Z.qur(lovhe,{width:464,height:848});
+  assert.ok(ilk.ic.h>.55*848 && ilk.silinen.length===1);
+  const o={width:464,height:848,kesik:true};
+  const r=Z.qur(lovhe,o);
+  assert.ok(r.ic.zolaq && r.ic.y===0 && r.ic.h<=.51*848 && r.ic.h>=.45*848);
+  assert.deepEqual(r.silinen,[]);
+  // Çəkilişin yarıdan çoxunu aparan ikinci kəsim olmur.
+  const c=Z.qur([[0,.605,1,.14],[0,.4,1,.1]],o);
+  assert.ok(c.ic.h>.55*848 && c.silinen.length===1);
+});
+
 test("Şablondan ayrılmış çəkilişin içində kəsim mənbənin ölçüsünə qaytarılır",()=>{
   const ic={x:0,y:400,w:1080,h:1000,W0:1080,H0:1920,pay:52,xett:.9};
   const r=Z.qur([[0,1250/1920,1,150/1920]],{width:1080,height:1920,ic});
