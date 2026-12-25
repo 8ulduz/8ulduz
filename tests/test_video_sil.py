@@ -331,6 +331,38 @@ class Berpa(unittest.TestCase):
         im[:] = 120
         self.assertEqual(self.m.panel(im, (60, 268, 290, 314)), (60, 268, 290, 314))
 
+    def test_sabit_setrin_yarisi_silinmir(self):
+        # tg-azxeber1/66878: qırmızı lövhənin solu silinmiş, sağı qalmışdı.
+        plan = self.m.Plan(W, H, 8)
+        setir = [[(20, 300, 340, 330)] for _ in range(48)]
+        bos = np.zeros((plan.lh, plan.lw), np.uint8)
+        def maska(son):
+            m = bos.copy()
+            m[290:340, 10:son] = 255
+            return [m] * 48
+        self.assertTrue(self.m.halves(setir, maska(190), bos))
+        self.assertFalse(self.m.halves(setir, maska(350), bos))
+        self.assertFalse(self.m.halves(setir, [bos] * 48, bos))
+        # Səhnədə bir an görünən yazı sabit sətir deyil.
+        self.assertFalse(self.m.halves(setir[:3] + [[]] * 45, maska(190), bos))
+
+    def test_olcu_setrin_hamisini_ve_lovhesini_tapir(self):
+        plan = self.m.Plan(W, H, 8, 32)
+        yarim = [.1, .42, .3, .12]
+        sade = [cv.resize(self.yaz(self.yer[0][4 * i:4 * i + H, :W].copy()), (plan.lw, plan.lh), interpolation=cv.INTER_AREA) for i in range(32)]
+        q = self.m.captions("", plan, {"zolaqlar": [yarim]}, Evez(self.m), sade)[0]
+        self.assertGreater(q["xett"][2], 1.5 * yarim[2])
+        self.assertFalse(q["lovhe"])
+        lovhe = []
+        for i in range(32):
+            k = self.yer[0][4 * i:4 * i + H, :W].copy()
+            k[245:335, 30:330] = (30, 200, 240)
+            cv.putText(k, "YER ADI", (60, 310), cv.FONT_HERSHEY_SIMPLEX, 1.7, (255, 0, 255), 5, cv.LINE_AA)
+            lovhe.append(cv.resize(k, (plan.lw, plan.lh), interpolation=cv.INTER_AREA))
+        q = self.m.captions("", plan, {"zolaqlar": [yarim]}, Evez(self.m), lovhe)[0]
+        self.assertTrue(q["lovhe"])
+        self.assertLessEqual(q["xett"][0], 31 / W)
+
     def test_model_yoxdursa_bulaniq_ortuk_qoyulmur(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("video_berpa", QOVLUQ / "video-berpa.py")

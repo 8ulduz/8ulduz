@@ -675,7 +675,15 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // İlk baxış danışığın altyazısını başlıq saya bilər. Belə yazını yarımçıq
   // silmə: tez-tez dəyişən sətirlər nitqlə birlikdə olduğu kimi qalır.
   const olc = opts.olc || (opts.render ? () => null : require("../video-berpa.cjs").olc);
-  const olcu = canli && !emr?.saheler && hokm.zolaqlar?.length ? olc({file:is,zolaqlar:hokm.zolaqlar,trim,duration:info.duration}) : null;
+  const baxilan = [...(hokm.zolaqlar || []),...(hokm.ortuk || [])];
+  let olcu = canli && !emr?.saheler && baxilan.length ? olc({file:is,zolaqlar:baxilan,trim,duration:info.duration}) : null;
+  if (olcu) {
+    const {say,...yeni} = Z.butov(hokm,olcu);
+    if (say) setir(log,"yoxla",sec.id+" — mənbənin sabit sətri bütöv götürülür, sahə "+say,env);
+    // Nişandan lövhəyə keçən sahənin ölçüsü siyahıda öz yerində deyil.
+    olcu = olcu.slice(0,(hokm.zolaqlar || []).length);
+    hokm = {...hokm,...yeni};
+  }
   const yazi = Z.altyaziAyir(hokm.zolaqlar || [],olcu,hokm.danisiq,!info.audio ? false : danisiq ? Boolean(nitq.trim()) : undefined);
   if (yazi.saxlanan.length) setir(log,"yoxla",sec.id+" — danışıq altyazısı bütöv saxlanır, sahə "+yazi.saxlanan.length,env);
   const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:yazi.zolaqlar, danisiq:yazi.danisiq, saxlanan:yazi.saxlanan, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };

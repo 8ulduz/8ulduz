@@ -638,17 +638,19 @@ def search(file,plan,config,models,panels,frames=None):
     names=[plan.zone(box) for box in marks]
     seen=[[] for _ in texts]
     beside=[[] for _ in names]
+    raw=[[] for _ in texts+names]
     still=Still(plan)
     drawn=Strokes(plan)
     if texts or names:
         for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
             still.look(image)
             drawn.look(image)
-            for zones,rows in ((texts,seen),(names,beside)):
-                for zone,out in zip(zones,rows):
+            for zones,rows,all_ in ((texts,seen,raw),(names,beside,raw[len(texts):])):
+                for zone,out,every in zip(zones,rows,all_):
                     T,B=zone[4:]
                     found=[(l,t+T,r,b+T) for l,t,r,b in models.lines(image[T:B])] if B-T>=8 else []
                     out.append(plan.pick(found,zone,force,image=image))
+                    every.append(found)
     count=max([len(s) for s in seen+beside] or [0])
     layers=[]
 
@@ -708,7 +710,52 @@ def search(file,plan,config,models,panels,frames=None):
     plan.always[guard>0]=0
     plan.strokes[(guard>0)|(plan.always>0)]=0
     plan.until=config.get('ortukSon') or None
+    if plan.until is None and any(halves(lines,plan.masks,plan.strokes) for lines in raw):
+        raise Heavy('half of a line')
     return plan
+
+
+def halves(lines,masks,strokes):
+    """Whether a line which stays in its place would lose only a part of its
+    length. Half a caption in the picture is worse than no video."""
+    hit=[]
+    for found,mask in zip(lines,masks):
+        for l,t,r,b in found:
+            l,t,r,b=max(0,int(l)),max(0,int(t)),int(r),int(b)
+            part=(mask[t:b,l:r]>0)|(strokes[t:b,l:r]>0)
+            if part.size and r-l>3*(b-t):
+                share=float((part.mean(axis=0)>.25).mean())
+                if share>.05:
+                    hit.append((l,r,t,b,.2<share<.8))
+    if len(hit)<max(4,.3*len(lines)):
+        return False
+    q=np.array(hit,np.float32)
+    usual=np.median(q[:,:4],axis=0)
+    same=np.abs(q[:,:4]-usual).max(axis=1)<=.35*max(4,usual[3]-usual[2])
+    return bool(same.mean()>=.6 and same.sum()>=max(4,.3*len(lines)) and q[same,4].mean()>=.6)
+
+
+def line(out,box,plan):
+    """The whole line under a measured box, when it is one and the same line
+    all the time: [x, y, width, height] and whether it is written on a plate
+    of its own. The measure often ends in the middle of a line."""
+    l,t,r,b=plan.rect(box)
+    rows=[]
+    for found in out:
+        # Lines of another height are not a part of this one.
+        near=[q for q in found if min(q[2],r)-max(q[0],l)>=.4*min(r-l,q[2]-q[0]) and min(q[3],b)-max(q[1],t)>=.5*min(b-t,q[3]-q[1])]
+        if near:
+            rows.append(max(near,key=lambda q:min(q[2],r)-max(q[0],l)))
+    if len(rows)<max(3,.7*len(out)):
+        return None
+    q=np.array([row[:4] for row in rows],np.float32)
+    usual=np.median(q,axis=0)
+    same=np.abs(q-usual).max(axis=1)<=.4*max(4,usual[3]-usual[1])
+    if same.mean()<.8:
+        return None
+    x0,y0,x1,y1=usual
+    return {'xett':[round(float(v),4) for v in (max(0,x0)/plan.lw,max(0,y0)/plan.lh,(x1-max(0,x0))/plan.lw,(y1-max(0,y0))/plan.lh)],
+        'lovhe':bool(np.mean([row[4] for row in rows])>=.5)}
 
 
 def captions(file,plan,config,models,frames=None):
@@ -716,12 +763,16 @@ def captions(file,plan,config,models,frames=None):
     how long, and the place of all its lines."""
     zones=[plan.zone(box) for box in config['zolaqlar']]
     rows=[[] for _ in zones]
+    plates=[[] for _ in zones]
     kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(25,25))
     for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
-        for zone,out in zip(zones,rows):
+        for zone,out,plate in zip(zones,rows,plates):
             T,B=zone[4:]
             part=image[T:B]
-            found=plan.pick([(l,t+T,r,b+T) for l,t,r,b in models.lines(part)],zone,0,False) if B-T>=8 else []
+            raw=[(l,t+T,r,b+T) for l,t,r,b in models.lines(part)] if B-T>=8 else []
+            wide=[(q,panel(image,q)) for q in raw]
+            plate.append([(*(min(a,b) for a,b in zip(q[:2],p[:2])),*(max(a,b) for a,b in zip(q[2:],p[2:])),tuple(p)!=tuple(q)) for q,p in wide])
+            found=plan.pick(raw,zone,0,False)
             if not found:
                 out.append(None)
                 continue
@@ -742,7 +793,7 @@ def captions(file,plan,config,models,frames=None):
                 return False
         return True
     result=[]
-    for out in rows:
+    for box,plate,out in zip(config['zolaqlar'],plates,rows):
         shown=[s for s in out if s]
         if len(shown)<3:
             result.append(None)
@@ -753,7 +804,8 @@ def captions(file,plan,config,models,frames=None):
         l,t,r,b=q[:,0].min(),q[:,1].min(),q[:,2].max(),q[:,3].max()
         result.append({'metn':int(texts),'kadr':len(shown),'pay':round(float(share),2),
             'san':round(plan.length*len(shown)/len(out)/texts,2),
-            'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)]})
+            'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)],
+            **(line(plate,box,plan) or {})})
     return result
 
 
