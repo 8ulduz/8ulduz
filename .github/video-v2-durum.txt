@@ -41,10 +41,6 @@ v2 ölçü: baxis axtaris 4 s, boya 0 s (0), qelem 34 s (286), cem 84 s, video 6
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3119dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 28dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3119dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 29dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
@@ -74,11 +70,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3120dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 29dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
-v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
-v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3120dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 30dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2136482096189243626 — mövzu seçimi bağlıdır
 v2 skip: 2136481592512299142 — təhlükəsizlik rəddi yapışıqdır (usaq: Hədiyyə qutusundan gözlənilmədən hərbçi çıxıb.)
 v2 skip: 2136480838233600088 — mövzu seçimi bağlıdır
@@ -89,7 +84,12 @@ v2 skip: tg-mediaaznews/219146 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2136469406817669451 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-vesti_az/102672 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq attraksionda təhlükəli vəziyyətdə qalıb.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3120dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 30dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3121dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 30dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1506 ms — gələn 130, blok 20, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1013 ms — gələn 130, blok 20, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17730 ms, Femida.az xeta, Qarabağ Media xeta, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Daşkəsən RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
+v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 3/3/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17730 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 hava: eyni video artıq növbədədir
