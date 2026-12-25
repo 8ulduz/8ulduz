@@ -60,3 +60,7 @@ oferta                  # «icbari sığorta ofertası» (sığorta termini; lü
 # dil: «biraz» — türkcə söz» — əlil arabası videosu 2129566527934370005 səhvən rədd olundu).
 biraz
 birazdan
+
+# 2026-12-25: xəbər mətni sınağında (metn.cjs) düzgün olduğu halda saxlanan sözlər; «sanitariya» «sanitarıya»ya çevrilirdi
+sanitariya
+toksik

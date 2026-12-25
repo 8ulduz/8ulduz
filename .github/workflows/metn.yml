@@ -1,0 +1,74 @@
+name: Xəbər mətni
+# Paylaşılan keçidlə açılan xəbərin qısa mətni (sahib, 2026-12-25; docs/xeber-metni.md): .github/scripts/metn.cjs lentin xəbərini mənbənin
+# faktları ilə, öz sözümüzlə yazır və «metn» budağına qoyur. Xəbər axınından ayrıdır: main-ə, sayta və lentə heç nə yazmır.
+# İş 5 saat 20 dəqiqə dövrə vurur (90 saniyədən bir lentə baxır). Növbəti iş «concurrency» növbəsində gözləyir və bu bitən kimi başlayır;
+# cron gecikəndə zəncir qırılmasın deyə iş sonda özü də növbətini çağırır.
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/metn.yml
+      - .github/scripts/metn.cjs
+      - .github/scripts/metn_menbe.py
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: metn
+  cancel-in-progress: false
+
+jobs:
+  metn:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /*.py
+            .github/scripts/
+            .github/dil/
+            .github/video-dil/
+            .github/ses-server/az_text.py
+            assets/app.js
+            assets/content-policy.js
+          sparse-checkout-cone-mode: false
+      # Boş başlanğıc yalnız budaq doğrudan yoxdursa (ls-remote çıxış kodu 2): başqa xətada budağa toxunulmur (arxiv.yml ilə eyni qayda).
+      - name: Mətnlər budağı
+        env:
+          URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          if ! git clone -q --depth 1 --branch metn "$URL" .metn 2>/dev/null; then
+            rm -rf .metn
+            code=0
+            git ls-remote --exit-code --heads "$URL" metn >/dev/null 2>&1 || code=$?
+            if [ "$code" != 2 ]; then
+              echo "::error::metn budağı klonlanmadı (ls-remote: $code): budağa toxunulmur"
+              exit 1
+            fi
+            git init -q .metn && git -C .metn remote add origin "$URL"
+          fi
+      # Üçüncü açar: videonun əsas açarları (1 və 2) bu işə verilmir. Gündəlik hədd metn.cjs-dədir (GUNLUK).
+      - name: Yaz
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini.json
+          GEMINI_TEZ: "1"
+          METN_DEQ: "320"
+        run: node .github/scripts/metn.cjs . .metn
+      - name: Növbəti iş
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow metn.yml --limit 10 --json status,databaseId --jq "[.[] | select(.status != \"completed\" and .databaseId != $GITHUB_RUN_ID)] | length" 2>/dev/null || echo 0)
+          [ "${n:-0}" != 0 ] || { sleep 60; gh workflow run metn.yml -R "$GITHUB_REPOSITORY" --ref main; }
