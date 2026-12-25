@@ -37,7 +37,6 @@ v2 mərhələ: xeber endirme +122 ms · 11:27:07
 v2 mərhələ: xeber kadr +2080 ms · 11:27:09
 v2 mərhələ: xeber yoxlama +2579 ms · 11:27:09
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 11:27:15
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2771dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 23, emalda 0, TikTok pending_share fasiləsi
 v2 merhele: instagram hazırlıq 44 s, növbə 0 s, qalıb 146 s
@@ -93,3 +92,4 @@ v2 skip: 2136386467702493257 — mövzu seçimi bağlıdır
 v2 skip: 2136382691859661270 — təhlükəsizlik rəddi yapışıqdır (usaq: Valideynlər arasında naməlum səbəbdən mübahisə yaranıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 15 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 12 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2772dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
