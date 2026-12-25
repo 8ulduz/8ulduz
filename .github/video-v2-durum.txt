@@ -32,7 +32,6 @@ v2 montaj: baxis yoxlama sekil cəhd 3 · 09:47:51
 v2 montaj: baxis cəhd 2 · 09:47:59
 v2 montaj: xeber yoxlama redd cəhd 1 · 09:47:59
 v2 gecikme: tg-kulis_az/17895 — Bakıda 62 nömrəli marşrut avtobusunda maraqlı anlar yaşanıb. — aşkar 3 s (ilk oxunuş 2 s, növbə 1 s), endirmə 2 s, tərcümə 8 s, montaj 52 s, yükləmə 97 s, cəmi 165 s, təzə facebook=https://www.facebook.com/reel/2638912576534896 instagram=https://www.instagram.com/reel/DhXfcBmnmx9/
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2672dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 12 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 13:50:17 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2673dəq sahibin videosu artıq paylaşılıb
@@ -75,7 +74,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 12 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2674dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136391157026566226 — təhlükəsizlik rəddi yapışıqdır (qan: Leysan yağışları Kinşasada daşqınlara səbəb olub.)
@@ -93,3 +91,5 @@ v2 skip: tg-apa_az/132759 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 12 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2674dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1348 ms — gələn 116, blok 11, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
