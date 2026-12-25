@@ -208,7 +208,10 @@ async function gemini(prompt, key, f, log, env = process.env, info = {}) {
       const t0 = Date.now(), cagriLog = d => { if (env.GITHUB_ACTIONS === "true" || env.GEMINI_VAXT_LOG === "1") { const l = `video: Gemini çağırışı ${ad}${TEZ ? " (tez rejim)" : ""} cəhd ${attempt + 1} — ${((Date.now() - t0) / 1000).toFixed(1)} s: ${d}\n`; try { fs.writeSync(1, l); } catch {} } };
       try {
         // Birinci model ilişəndə 55 saniyənin ən azı 20 saniyəsi ehtiyata qalır.
-        const hedd = kadr && model !== order.at(-1) ? 30000 : 45000;
+        // Adi cavab 3–8 saniyə çəkir. Təzə xəbərdə ilk iki model uzun gözlənilmir:
+        // 24 dekabrda asılı qalan birinci model hər dəfə 45–60 saniyə apardı.
+        const tezHedd = Number(env.GEMINI_KADR_MS) || 0;
+        const hedd = !kadr || model === order.at(-1) ? 45000 : tezHedd && order.indexOf(model) < 2 ? tezHedd : 30000;
         const vaxt = kadr ? { signal: AbortSignal.timeout(Math.max(1, Math.min(hedd, son - Date.now()))) }
           : { signal: AbortSignal.timeout(TEZ ? tezMs : 120000) };
         r = await f(`${GEMINI}/${model}:generateContent`, { method: "POST", body: gemma ? bodyGemma : body, ...vaxt,

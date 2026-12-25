@@ -3,7 +3,7 @@
 // paylaşıla bilər, Instagram-ın növbəti yeri üçün təzə xəbər seçiləcək.
 const Q = require("./qayda.cjs");
 const SAAT = 3600e3, GUN = 24 * SAAT;
-// Sahib, 2026-12-24: təzə yerli xəbər bu aranı gözləmir, beş dəqiqəyə
+// Sahib, 2026-12-24: təzə yerli xəbər bu aranı gözləmir, altı dəqiqəyə
 // köhnəlir. Saatlıq hədd və hesab fasiləsi xəbərə də aiddir.
 const META_ARA = 15 * 60000;
 // YouTube dərc vaxtını bizim qəbzdən bir neçə saniyə fərqli yazır. Dolu
@@ -168,7 +168,7 @@ function plan(state, now, env, x = {}) {
     // Sahibin təsdiq etdiyi montaj artıq seçilib. Hər iki hesabda
     // yumşaq üstünlük xəbərdə olsa belə təsdiq yalnız YouTube-a getməsin.
     const hazir = nov === "tesdiqYer" && x.tesdiqli === true && !x.kino;
-    // Xəbər və hava beş dəqiqəyə köhnəlir. Namizəd hələ seçilməmiş
+    // Xəbər və hava altı dəqiqəyə köhnəlir. Namizəd hələ seçilməmiş
     // montaj planında da rezervdəki kimi bütün boş AZ yerlərini göstər.
     const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => metadir(n) && hesablar[n][nov]);
@@ -190,7 +190,7 @@ function plan(state, now, env, x = {}) {
     !(metadir(n) && now < buraxilis && saxla(n,false)));
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);
   // Açılışa qədər montajı qabaqcadan başlat. Hazır fayl üçün rezerv
-  // yalnız növbə çatanda və ilk dərcin beş dəqiqəsi bitməyibsə açılır.
+  // yalnız növbə çatanda və ilk dərcin altı dəqiqəsi bitməyibsə açılır.
   const vaxtlar = adlar.filter(n => metadir(n) && (!ilk[n] || ayri(env,n)) && !saxla(n,true) &&
     hesablar[n].fasileSon<=now && (minimum || hesablar[n].az<Q.AZ_SAY))
     .map(n => Math.max(now,hesablar[n].xeberVaxt)).sort((a,b)=>a-b);
@@ -200,14 +200,14 @@ function plan(state, now, env, x = {}) {
   return { hesablar, az, diger, sahib, xeberYer, metaVaxt:vaxtlar, tesdiqYer, ustun };
 }
 // Instagram və Facebook qəbzləri bir neçə saniyə fərqlənə bilər.
-// Beş dəqiqənin son dəqiqəsini yükləməyə saxla. Vaxt azdırsa açıq
+// Altı dəqiqənin son dəqiqəsini yükləməyə saxla. Vaxt azdırsa açıq
 // hesabı o birinin növbəsinə görə gözlətmə.
 function xeberGozlesin(pay, now, ilk) {
   const [a,b] = pay.metaVaxt;
   const vaxt = b-a <= 30000 ? b : a;
   return vaxt>now && vaxt-ilk <= Q.TEZE_MAX_SAN*1000-60000;
 }
-// Səhnə təzə xəbər kimi 5 dəqiqəyə köhnəlmir. Hazır faylı saxla ki,
+// Səhnə təzə xəbər kimi 6 dəqiqəyə köhnəlmir. Hazır faylı saxla ki,
 // günün iki yerindən biri sırf YouTube üçün sərf olunmasın. Meta
 // fasiləsi olan və ya bağlanmış hesab digər hesabları saxlamır.
 function kinoYeri(pay, now) {

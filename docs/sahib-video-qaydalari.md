@@ -60,7 +60,7 @@ Mənbələr: kodun şərhləri, `docs/`, PR təsvirləri. Sitat yoxdursa, bu aç
 | 33 | Saytın video zolağı «gözqırpımı» | 2026-11-25 | tətbiq olunub (açılış vaxtı ölçülmür) |
 | 36 | Mənbənin başlığı və xəbər lövhəsi: kəs və ya sil, bütün videolarda | 2026-12-23 | tətbiq olunub |
 | 37 | Azərbaycan və türk nitqi yazıya çevrilmir | 2026-12-24 | tətbiq olunub |
-| 38 | Təzə xəbərin həddi: ilk dərcdən 5 dəqiqə | 2026-12-24 | tətbiq olunub |
+| 38 | Təzə xəbərin həddi: ilk dərcdən 6 dəqiqə | 2026-12-25 | tətbiq olunub |
 
 ## Qaydalar
 
@@ -373,10 +373,12 @@ Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzə�
 - **Səbəb:** 23 dekabrda təzə xəbərlərin nitq mərhələsi 121 saniyəyə qədər çəkdi, ən azı yeddi xəbər dörd dəqiqəyə sığmadı.
 - **Test:** `tests/video-v2-vaxt.test.cjs`, `tests/test_video_yazi.py`.
 
-### 38. Təzə xəbərin həddi: ilk dərcdən 5 dəqiqə — tətbiq olunub
+### 38. Təzə xəbərin həddi: ilk dərcdən 6 dəqiqə — tətbiq olunub
+- **Sahib, 2026-12-25:** «Vaxrı 6 dəq et, lakin haxırlanma sürətinə maneçilikləri də aradan qaldır.» Əvvəl 5 dəqiqə idi.
 - **Sahib, 2026-12-24:** «Vaxtı da 5 dəqiqə et əgər məsləhət görürsənsə». Əvvəl 4 dəqiqə idi.
 - **Səbəb:** həmin gün AZTV xəbəri 241 saniyəyə hazır oldu və Instagram-a çatmadı.
 - **Kod:** `v2/qayda.cjs` `TEZE_MAX_SAN`. Bütün mərhələlər qalan vaxtı buradan hesablayır.
+- **Sürət:** təzə xəbərin yoxlamasında ilk iki model ən çox 12 saniyə gözlənilir (`GEMINI_KADR_MS`), sonra növbəti model soruşulur. Sahibin öz videosu hazırlananda prosessorda yeri təzə xəbərə verir (`montaj.cjs` `prioritet`).
 - **Test:** `tests/qaydalar.test.cjs`, `tests/video-v2-vaxt.test.cjs`.
 
 ### 39. Sondakı loqo kartı kəsilir — tətbiq olunub
