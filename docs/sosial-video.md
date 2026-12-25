@@ -1094,6 +1094,9 @@ Sahib saytın Videolentindəki 14 «Çox baxılan» videonu göstərib yazdı: �
 
 ## Sahibin Telegram əmrləri
 
+- **Silinmiş videonu yenidən paylaşmaq (2026-12-25).** Artıq paylaşılmış linkin cavabında «♻️ Sildim, yenidən paylaş» düyməsi var. Video sahibin yazdığı başlıqla, əvvəl qəbul edən hesablara gedir. Eyni video eyni hesaba bir dəfə təkrar verilir (`sahib-bot.cjs` `yenidenDuyme`).
+- **Təsdiq gözləyən videonun başlığı (2026-12-25).** «✏️ Başlığı dəyiş» düyməsi və ya önbaxışa cavab. Video yeni başlıqla hazırlanır və yenidən təsdiqə gedir, özü dərc olunmur (`v2/yeni-basliq.cjs`).
+
 13.12.2026 tarixindən yalnız xəbərlər avtomatik paylaşılır. Botla göndərilən link, şəkil və “Təcili” göstərişi hazırlıq üçündür. Hazır videonun özünə şəxsi çatda **Təsdiq** və ya **/tesdiq** cavabı verin. Cavab yoxdursa, video dərc olunmur. Təsdiq üçün 70 saat ayrılıb. Xəbər müddəti olan materiallarda daha qısa hədd qüvvədədir.
 
 Sistem cavabın hansı bot mesajına aid olduğunu yoxlayır. İş nömrəsi, iki məlumat faylı və videonun SHA-256 izi təsdiqə bağlanır. Eyni paket üzrə yalnız uğursuz hesaba təkrar cəhd edilə bilər. Gündəlik bölgü, təhlükəsizlik və təkrar yoxlamaları qüvvədədir. TikTok-da son dərc tətbiqdən edilir.

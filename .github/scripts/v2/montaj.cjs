@@ -249,7 +249,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       child.send({ x:item, xeber, yalnizXeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, basketbolSon:state.basketbolSon, emn:state.emn,
         gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g)})) } });
     };
-    if (x.sahib && ["tgfile","kanal","aciq"].includes(x.tur)) {
+    if (x.sahib && (x._yeniBasliq || ["tgfile","kanal","aciq"].includes(x.tur))) {
       require("./sahib.cjs").hazirla(x,{env,dir:yer,f}).then(r=>{
         if (r.ok) basla(r.x);
         else job.msg = {sebeb:r.sebeb, qati:r.qati, link:x.tur!=="tgfile"};

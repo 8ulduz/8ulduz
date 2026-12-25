@@ -11,6 +11,7 @@ const A = require("./altyazi.cjs");
 const P = require("./paylas.cjs");
 const N = require("./novbe.cjs");
 const T = require("./tesdiq.cjs");
+const YB = require("./yeni-basliq.cjs");
 const R = require("./ritm.cjs");
 const Son = require("./son-kadr.cjs");
 const Sahib = require("./sahib.cjs");
@@ -126,7 +127,8 @@ async function boru(opts = {}) {
     novbeBaglandi = true;
     M.novbeBitir(env, f, kohneSahib).catch(() => { novbeBaglandi = false; });
   }
-  const rss = paket.rss || [], list = paket.namized || [];
+  const rss = paket.rss || [];
+  const list = canli ? YB.qat(state,paket.namized || [],{env,now}) : paket.namized || [];
   hesabat.namized = list.length; hesabat.say = paket.say || {};
   setir(log, "fetch", `${list.length} namizəd (sahib ${paket.say?.sahib || 0}, x ${paket.say?.x || 0}, tg ${paket.say?.tg || 0}, ig ${paket.say?.ig || 0}, rss ${paket.say?.rss || 0})`, env);
   const VE = opts.eman || require("../video-eman.cjs");
@@ -759,6 +761,16 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
       if (!sec.sahib) (state.baxildi ||= {})[sec.id] = gozleyen.until;
       return {ok:false,sebeb:"eyni video artıq növbədədir"};
     }
+  }
+  if (canli && sec._yeniBasliq) {
+    // Sahib yalnız başlığı dəyişib. Dərc üçün onun yeni təsdiqi lazımdır.
+    const x = YB.onbaxis(sec), mesaj = await (opts.tesdiq || T.gonder)(env,out,x,f);
+    if (!mesaj) { (state.baxildi ||= {})[sec.id] = saat()+60000; return {ok:false,sebeb:"yeni başlıqlı önbaxış sahibə getmədi"}; }
+    N.paket(state,env,dir,out,x,mesaj,saat());
+    YB.bitdi(state,sec._yeniBasliq);
+    setir(log,"tesdiq",sec.id+" — yeni başlıq, mesaj "+mesaj,env);
+    hesabat.post = ["gozle"];
+    return {ok:true};
   }
   if (!Q.avtomatik(sec)) {
     if (!canli) {

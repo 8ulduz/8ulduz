@@ -204,3 +204,40 @@ test("X linkindən gələn başlıq növbədə sonrakı izahdan ayrı qalır",as
   assert.equal(r.item?.src,"İlk 3 cəhd uğursuz oldu. 🔥\n4-cü cəhddə qalib gəldi.");
   assert.equal(require("../.github/scripts/v2/yoxla.cjs").menbeFormasi(r.item.src).ilkSetir,"İlk 3 cəhd uğursuz oldu.");
 });
+
+test("«Sildim, yenidən paylaş» düyməsi videonu sahibin başlığı ilə əvvəlki hesablara qaytarır",async t=>{
+  const b=bot(t), url="https://x.com/i/status/2132752262627721636", owner={id:123456,is_bot:false}, chat={type:"private",id:123456};
+  await b.send({text:"Ən gözəl qol hansıdır? "+url});
+  const [first]=b.items(), botMsg={message_id:900,chat,from:{id:"mock",is_bot:true}};
+  b.now+=86400e3;
+  b.hal.posted=[{id:first.id,nets:["telegram","facebook","instagram"]}];
+  const yolla=async id=>{
+    const msg={message_id:id,chat,from:owner,text:"Ən gözəl qol hansıdır? "+url};
+    return {msg,out:(await SB.isle({message:msg},b.ctx))[0]};
+  };
+  const {msg,out}=await yolla(500);
+  assert.match(out.text,/Qəbul edən hesablar — .*Facebook/);
+  assert.equal(out.reply_parameters.message_id,500);
+  const cb={id:"1",from:owner,data:out.reply_markup.inline_keyboard[0][0].callback_data,message:{...botMsg,reply_to_message:msg}};
+  assert.equal(cb.data,SB.YENIDEN_DUYME);
+  for (const bad of [{...cb,from:{id:9,is_bot:false}},{...cb,message:{...cb.message,from:{id:"other",is_bot:true}}},
+    {...cb,message:{...cb.message,forward_date:1}},{...cb,message:{...cb.message,chat:{type:"group",id:123456}}}])
+    assert.equal(await SB.yenidenDuyme(bad,b.ctx),"");
+  assert.match(await SB.yenidenDuyme({...cb,message:botMsg},b.ctx),/yenidən göndərin/);
+  assert.match(await SB.yenidenDuyme({...cb,message:{...botMsg,reply_to_message:{...msg,from:{id:9,is_bot:false}}}},b.ctx),/yenidən göndərin/);
+  assert.equal(b.items().length,1);
+  assert.match(await SB.yenidenDuyme(cb,b.ctx),/Yeni montaj/);
+  const x=b.items().find(y=>y.berpa), s=SB.imzaliElement(x,env);
+  assert.deepEqual(s.berpa.nets,["facebook","instagram","telegram"]);
+  assert.equal(SB.basliqAc(s,env),"Ən gözəl qol hansıdır?");
+  assert.doesNotMatch(JSON.stringify(b.sent),/gözəl qol/);
+  // İkinci basış və qəbul alınana qədər yeni mesaj ikinci paylaşım yaratmır.
+  assert.match(await SB.yenidenDuyme(cb,b.ctx),/artıq var/);
+  const iki=await yolla(501), cb2={...cb,message:{...botMsg,reply_to_message:iki.msg}};
+  assert.match(await SB.yenidenDuyme(cb2,b.ctx),/artıq var/);
+  // Eyni video eyni hesaba bir dəfə təkrar verilir.
+  b.hal.posted.push({id:Y.acar(s,env),nets:["facebook"]});
+  assert.match(await SB.yenidenDuyme(cb,b.ctx),/Qəbul edən hesablar — Facebook/);
+  assert.match(await SB.yenidenDuyme(cb2,b.ctx),/artıq var/);
+  assert.equal(b.items().filter(y=>y.berpa).length,1);
+});

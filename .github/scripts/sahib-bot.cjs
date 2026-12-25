@@ -1183,8 +1183,7 @@ function berpaOxu(msg,env) {
       !/^https:\/\/(?:(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/(?:\w+\/status(?:es)?\/|i\/web\/status\/)|t\.me\/|(?:www\.)?(?:instagram\.com|8ulduz\.az)\/)/i.test(text))) return null;
   return {nets,link:links[0]};
 }
-async function berpaIsle(ctx,msg) {
-  const cmd = berpaOxu(msg,ctx.env);
+async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
   if (!cmd || !ctx.v2) return "⚠️ Özünüz sildiyiniz video üçün /yeniden instagram və bir mənbə linki yazın və ya əmri videonun izahında verin. Bir neçə hesab üçün instagram,facebook, bütün hesablar üçün hamisi yazın.";
   let data;
   try { data = ctx.novbe.oxu().data; } catch { return "⚠️ Növbə yoxlanmadı. Bir az sonra yenidən cəhd edin."; }
@@ -1201,7 +1200,11 @@ async function berpaIsle(ctx,msg) {
   }
   if (!e?.item) return "⚠️ " + (e?.xeta || e?.yox || "Video tapılmadı.");
   const it = elementTemiz({...e.item,gelib:new Date(ctx.now()).toISOString()});
-  const berpa = it && Yeniden.hazirla(it,msg.message_id,cmd.nets,ctx.env);
+  // Düymədə hesab yazılmır: video əvvəl hansı hesablara gedibsə, ora qayıdır.
+  const nets = cmd.nets || String(it && sqOf(ctx)[it.id]?.nets || "").split("+").filter(n=>Yeniden.hesablar.includes(n)).sort();
+  if (!nets.length) return "⚠️ Bu videonu qəbul edən hesab tapılmadı. Linki yenidən göndərin.";
+  if (it && cmd.basliq) it.basliqEnc = basliqBagla(it.id,cmd.basliq,ctx.env);
+  const berpa = it && Yeniden.hazirla(it,msg.message_id,nets,ctx.env);
   if (!berpa) return "⚠️ Tapşırığı təsdiqləmək olmadı.";
   it.berpa = berpa;
   it.imza = sahibImza(it,ctx.env);
@@ -1217,7 +1220,31 @@ async function berpaIsle(ctx,msg) {
   ctx.gozle.push(g);
   ctx.gonderilen.push(it);
   if (!(await novbeGonder(ctx,g))) return "⚠️ Növbə ilə əlaqə alınmadı. Sorğu saxlanıldı, yenidən sınanacaq.";
-  return "✅ Yeni montaj üçün tapşırıq qəbul edildi. Seçilmiş hesablar — " + netAd(cmd.nets.join("+")) + ".";
+  return "✅ Yeni montaj üçün tapşırıq qəbul edildi. Seçilmiş hesablar — " + netAd(nets.join("+")) + ".";
+}
+// Sahib paylaşımı platformadan siləndə bot bunu bilmir və linkə köhnə qəbzlə
+// cavab verir. Düymə həmin cavabın altındadır və sahibin öz mesajına bağlıdır.
+const YENIDEN_DUYME = "v2y";
+function yenidenCavab(msg, metn) {
+  const c = cavab(msg.chat.id, metn);
+  if (!/^ℹ️ [^\n]*\nQəbul edən hesablar — /.test(metn) || !(msg.message_id > 0)) return c;
+  return {...c, text:c.text + "\nPaylaşımı silmisinizsə, düyməyə basın.", reply_parameters:{message_id:msg.message_id,allow_sending_without_reply:true},
+    reply_markup:{inline_keyboard:[[{text:"♻️ Sildim, yenidən paylaş",callback_data:YENIDEN_DUYME}]]}};
+}
+// Basan və mesajın müəllifi sahibdir, düymə bu botun öz cavabındadır. → cavab mətni
+async function yenidenDuyme(cb, ctx) {
+  const m = cb?.message, src = m?.reply_to_message, id = sahibChat(ctx.env), key = String(ctx.env.TELEGRAM_BOT_TOKEN || "").split(":")[0];
+  if (cb?.data !== YENIDEN_DUYME || !id || !key || !sahibdir(m,ctx.env) || String(cb.from?.id) !== id || cb.from.is_bot !== false ||
+      m.from?.is_bot !== true || String(m.from.id) !== key || m.forward_origin || m.forward_date || m.via_bot) return "";
+  if (!src || String(src.from?.id) !== id || src.from.is_bot !== false || !Number.isSafeInteger(src.message_id) || src.message_id <= 0)
+    return "⚠️ Əvvəlki mesajınız tapılmadı. Linki yenidən göndərin.";
+  const msg = {...src,chat:m.chat}, video = videoFayl(msg), ll = video ? [] : mesajLinkleri(msg);
+  if (!video && ll.length !== 1) return "⚠️ Bir video linkini ayrıca mesajla göndərin.";
+  const hal = await v2Oxu(ctx);
+  if (!hal) return "⚠️ Canlı vəziyyət alınmadı. Bir az sonra yenidən basın.";
+  ctx.v2 = true;
+  ctx.canliSq = v2Qeyd(hal, sqOf(ctx), ctx.now(), Date.parse(ctx.env.VIDEO_SAHIB_BASLA));
+  return berpaIsle(ctx,msg,video ? {caption:msg.caption} : {link:ll[0],basliq:ll[0].sahibMetni});
 }
 async function xLinkElement(ctx, l) {
   const snapshot = ctx.novbe.oxu();
@@ -1443,6 +1470,13 @@ async function isle(u, ctx) {
   if (!videoFayl(msg) && !mesajLinkleri(msg).length && ++ctx.say.mesaj > Number(ctx.env.SAHIB_MESAJ_MAX || 40)) return [cavab(id, "⚠️ Bu dövrədə çox mesaj gəldi — bir az sonra yenidən göndərin.")];
   if (emr(msg.text)==="bax" || /^(?:\/tesdiq|təsdiq|tesdiq)$/u.test(String(msg.text || "").trim().toLocaleLowerCase("az")))
     return [cavab(id, await videoTesdiq(msg,ctx,st))];
+  // Önbaxışa (və ya «Başlığı dəyiş» sorğusuna) yazılan cavab yeni başlıqdır.
+  const D = require("./v2/duyme.cjs"), hedef = msg.text && !msg.text.trim().startsWith("/") && !mesajLinkleri(msg).length && D.basliqHedefi(msg,ctx.env);
+  if (hedef) {
+    if (!D.basliqOlar(D.yeniBasliq(msg.text))) return [cavab(id,"Yeni başlığı bütöv cümlə kimi yazın (ən çox 180 işarə, linksiz).")];
+    const ok = await D.basliqGonder(hedef,msg.text,ctx.env,ctx.fetch,ctx.now()).catch(()=>false);
+    return [cavab(id,ok ? "✏️ Yeni başlığı qəbul etdim. Video bu başlıqla hazırlanıb yenidən təsdiqinizə gələcək." : "⚠️ Başlıq göndərilmədi. Bir az sonra yenidən yazın.")];
+  }
   const siyahi=emr(msg.text)==="novbe";
   const video = videoFayl(msg);
   if (video && (msg.from?.is_bot !== false || String(msg.from.id) !== id)) return [];
@@ -1477,7 +1511,7 @@ async function isle(u, ctx) {
     const e = videoElement(ctx, msg);
     if (e.xeta) return [cavab(id, "⚠️ " + e.xeta)];
     const r = await elaveEt(ctx, e.item, id);
-    return [cavab(id, r.xeta ? "⚠️ " + r.xeta : r.sessiz ? "Video hazırda yenidən açıla bilmir." : novbeyeDusdu(r, e.item))];
+    return [cavab(id, r.xeta ? "⚠️ " + r.xeta : r.sessiz ? "Video hazırda yenidən açıla bilmir." : novbeyeDusdu(r, e.item))].map(c => yenidenCavab(msg,c.text));
   }
   // Ekran şəkli.
   if (Array.isArray(msg.photo) && msg.photo.length || sekilDoc(msg)) {
@@ -1489,7 +1523,7 @@ async function isle(u, ctx) {
   }
   const text = String(msg.text || "");
   const ll = mesajLinkleri(msg);
-  if (ll.length) { const m = await linklerIsle(ctx, ll, id); return m ? [cavab(id, m)] : []; }
+  if (ll.length) { const m = await linklerIsle(ctx, ll, id); return m ? [ll.length === 1 ? yenidenCavab(msg, m) : cavab(id, m)] : []; }
   return [cavab(id, (await issueYaz(ctx, text)) ? QEYD : QEYD_YOX)];
 }
 
@@ -1527,6 +1561,6 @@ async function main(cmd, env = process.env) {
   } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|issue"); process.exitCode = 2; }
 }
 
-module.exports = { aciqLink, basliqAc, imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+module.exports = { yenidenDuyme, YENIDEN_DUYME, aciqLink, basliqAc, imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
   baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xApiLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });
