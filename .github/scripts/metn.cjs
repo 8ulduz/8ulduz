@@ -153,7 +153,8 @@ async function deste(list, { qayda, sor, sahib, log = console.log, env = process
 const git = (dir, args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", maxBuffer: 64 << 20 }).trim();
 const hisse = id => `${id.slice(0, 2)}.json`;
 const faylOxu = (p, bos) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return bos; } };
-const bosDurum = () => ({ gun: "", say: 0, id: {} });
+const V_DURUM = 2;   // artanda baxılmış xəbərlərin siyahısı sıfırlanır (hamısı yenidən yoxlanır), günün sorğu sayı qalır
+const bosDurum = () => ({ v: V_DURUM, gun: "", say: 0, id: {} });
 function yazFayl(dir, id, setir) {
   const p = path.join(dir, hisse(id)), d = faylOxu(p, {});
   if (setir) d[id] = setir; else delete d[id];
@@ -212,6 +213,7 @@ async function dovre(root, dir, { now = Date.now(), log = console.log, env = pro
   }
   const qayda = a => app.policyViolation(a);
   const durum = { ...bosDurum(), ...faylOxu(path.join(dir, "durum.json"), {}) }, gun = GS.gunOf(now);
+  if (faylOxu(path.join(dir, "durum.json"), {}).v !== V_DURUM) Object.assign(durum, { v: V_DURUM, id: {} });
   if (durum.gun !== gun) Object.assign(durum, { gun, say: 0 });
   const s = Math.floor(now / 1000);
   for (const [id, d] of Object.entries(durum.id)) if (s - d.t > 2 * LENT_SAAT * 3600) delete durum.id[id];
@@ -254,7 +256,20 @@ async function dovre(root, dir, { now = Date.now(), log = console.log, env = pro
   return { yazildi, silindi, baxildi: Object.keys(sebebler).length };
 }
 
+// İşin öz yoxlaması: düzgün nümunə mətn qapılardan keçməlidir. 2026-12-25: iş siyahısında tələffüz lüğəti (ses-lugat.json) yox idi, dil qapısı
+// hər mətni saxladı və iş yaşıl görünürdü. Belə halda iş dərhal qırmızı olur, xəbərin cəhdi və kvota xərclənmir.
+const NUMUNE = { b: "Gəncədə yeni məktəb binası istifadəyə verilib",
+  menbe: "Gəncə şəhərində 960 şagird yerlik yeni məktəb binası istifadəyə verilib. Binanın tikintisi 14 ay davam edib. Məktəbdə 40 sinif otağı, idman zalı və kitabxana var.",
+  metn: "Gəncə sakinlərinin uşaqları üçün yeni təhsil ocağı hazırdır. Bina 960 şagird üçün nəzərdə tutulub. İnşaat işlərinə 14 ay vaxt sərf olunub. Burada 40 sinif otağı ilə yanaşı idman zalı və kitabxana da yaradılıb." };
+function ozYoxla() {
+  const w = sebebi({ id: "0".repeat(16), title: NUMUNE.b, source: "Report", sourceUrl: "https://report.az/1", category: "tehsil", lang: "az" }, NUMUNE.metn, NUMUNE.menbe, () => false);
+  if (w) return w;
+  const s = python("sahib", [NUMUNE.metn, "Prezident İlham Əliyev sərəncam imzalayıb."]);
+  return s?.[0] === false && s[1] === true ? "" : "Prezident qaydasının yoxlaması işləmir";
+}
 async function main(root, dir) {
+  const w = ozYoxla();
+  if (w) { console.log(`::error::mətn işi başlamadı — düzgün nümunə keçmir: ${w}`); process.exitCode = 1; return; }
   const son = Date.now() + (Number(process.env.METN_DEQ) || 0) * 60000, ara = 90000;
   do {
     const t = Date.now();
@@ -265,5 +280,5 @@ async function main(root, dir) {
   } while (true);
 }
 
-module.exports = { dovre, lent, uygun, novbe, menbeler, adSay, sebebi, movzu, sonuKes, deste, temizle, yazFayl, gonder, payi, saniye, main, GUNLUK, SAXLA_GUN, SOZ };
+module.exports = { dovre, lent, uygun, novbe, menbeler, adSay, sebebi, NUMUNE, movzu, sonuKes, deste, temizle, yazFayl, gonder, payi, saniye, main, GUNLUK, SAXLA_GUN, SOZ };
 if (require.main === module) main(path.resolve(process.argv[2] || "."), path.resolve(process.argv[3] || ".metn")).catch(e => { console.error("mətn:", e?.message || e); process.exitCode = 1; });

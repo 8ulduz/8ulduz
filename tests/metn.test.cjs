@@ -111,6 +111,16 @@ test("metn: the page shows the text under the picture, escaped and policy-checke
   assert.ok(read("assets/app.css").includes(".mt:empty~*{visibility:hidden;animation:mt 0s 1.2s forwards}"), "mətn gələndə səhifə sıçramır");
 });
 
+test("metn: the job's own file list is enough for the language gate (2026-12-25: a missing dictionary silently refused every text)", () => {
+  const list = read(".github/workflows/metn.yml").match(/sparse-checkout: \|\n([\s\S]*?)\n\s*sparse-checkout-cone-mode/)[1].split("\n").map(s => s.trim()).filter(Boolean);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "metn-sp-"));
+  try {
+    for (const rel of list) if (!rel.includes("*") && fs.existsSync(path.join(root, rel))) { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.cpSync(path.join(root, rel), path.join(dir, rel), { recursive: true }); }
+    const X = require(path.join(dir, ".github/scripts/metn.cjs"));
+    assert.equal(X.sebebi(xeber(1), X.NUMUNE.metn, X.NUMUNE.menbe, ok), "");
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("metn: the job is separate from the news flow, never uses the video's main keys and does not write to main or to the pages Google indexes", () => {
   const y = read(".github/workflows/metn.yml"), s = read(".github/scripts/metn.cjs");
   assert.ok(/GEMINI_API_KEY: \$\{\{ secrets\.GEMINI_API_KEY_3 \}\}/.test(y) && !/secrets\.GEMINI_API_KEY(?:_2)? \}\}/.test(y));
