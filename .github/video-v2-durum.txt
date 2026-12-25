@@ -38,7 +38,6 @@ v2 mərhələ: sahib endirme +292 ms · 14:29:25
 v2 mərhələ: sahib kadr +2436 ms · 14:29:27
 v2 mərhələ: sahib yoxlama +3525 ms · 14:29:28
 v2 mərhələ: sahib ffmpeg +8310 ms · 14:29:33
-v2 post: youtube — QvVCl7DrWlY
 v2 post: sahib 2136139974684581983 — natamam, qəbz tiktok, facebook, instagram, youtube
 v2 sahib: 2136139974684581983 natamam, nəticə çatdı
 v2 post: youtube — YQ-waciJV0w
@@ -93,3 +92,4 @@ v2 sahib: 1 növbədə, təzə 1: 2136378916881264794
 v2 secim: 1028 ms — gələn 88, blok 10, köhnə 0, təkrar 38, sahib 1, təcili 1, az 0, dünya 19, geniş 0, 6dəq-az 1, kvota-az 0
 v2 tesdiq: 2136391505975857592 — təsdiq müddəti bitdi
 v2 tesdiq: 2136398427994865881 — təsdiq müddəti bitdi
+v2 tesdiq: 2136409112678424626 — təsdiq müddəti bitdi
