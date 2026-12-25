@@ -27,6 +27,9 @@ def folder():
 
 class Models:
     SHAPES=((256,512),(384,384),(512,512),(128,256),(192,192),(256,256))
+    # For one frame at a time, about 20000 points each. Every other shape has
+    # to be compiled first, that takes as long as a hundred paintings.
+    SMALL=((64,320),(80,256),(96,208),(112,176),(144,144),(176,112),(208,96),(256,80))
 
     def __init__(self,path,threads=4):
         import onnxruntime as ort
@@ -153,6 +156,8 @@ class Plan:
         # The part of the source which is shown: x, y, width, height.
         self.window=None
         self.moving=False
+        # A line of the source would lose only a part of its length.
+        self.half=False
 
     def rect(self,box,pad=0):
         x,y,u,v=box
@@ -589,6 +594,33 @@ def panel(image,box):
         return box
     L,T,R,B=max(0,int(l-1.2*tall)),max(0,int(t-.9*tall)),min(W,int(r+1.2*tall)),min(H,int(b+.9*tall))
     part=image[T:B,L:R].astype(np.int16)
+    ring=np.zeros(part.shape[:2],bool)
+    ring[t-T:b-T,l-L:r-L]=True
+    ring[t-T+2:b-T-2,l-L+2:r-L-2]=False
+    near=np.abs(part-np.median(part[ring],axis=0)).max(axis=2)<=16
+    if near[ring].mean()<.8:
+        return box
+    near[t-T:b-T,l-L:r-L]=True
+    stat=cv.connectedComponentsWithStats(near.astype(np.uint8),connectivity=4)
+    x,y,w,h,size=stat[2][stat[1][(t+b)//2-T,(l+r)//2-L]]
+    # An even wall or the sky goes on, a plate ends on every side.
+    if (x==0 and L>0) or (y==0 and T>0) or (x+w==R-L and R<W) or (y+h==B-T and B<H) or size<.88*w*h:
+        return box
+    # The colour of its edge runs over into the scene.
+    return max(0,L+x-6),max(0,T+y-6),min(W,L+x+w+6),min(H,T+y+h+6)
+
+
+def ground(image,box):
+    """The same in the average picture of the clip. The scene is smeared there,
+    so the plate may be much narrower and full of letters."""
+    H,W=image.shape[:2]
+    l,t,r,b=[int(round(v)) for v in box]
+    l,t,r,b=max(1,l),max(1,t),min(W-1,r),min(H-1,b)
+    tall=b-t
+    if tall<6 or r-l<6:
+        return box
+    L,T,R,B=max(0,int(l-1.2*tall)),max(0,int(t-.9*tall)),min(W,int(r+1.2*tall)),min(H,int(b+.9*tall))
+    part=image[T:B,L:R].astype(np.int16)
     here=np.s_[t-T:b-T,l-L:r-L]
     # The plate is the colour seen most between and around the letters.
     inner=part[here].reshape(-1,3)
@@ -600,7 +632,7 @@ def panel(image,box):
         return box
     ring=np.ones(seen.shape,bool)
     ring[2:-2,2:-2]=False
-    if seen[ring].mean()<.55:
+    if seen[ring].mean()<.3:
         return box
     near[here]=True
     stat=cv.connectedComponentsWithStats(near.astype(np.uint8),connectivity=4)
@@ -731,8 +763,7 @@ def search(file,plan,config,models,panels,frames=None):
     plan.always[guard>0]=0
     plan.strokes[(guard>0)|(plan.always>0)]=0
     plan.until=config.get('ortukSon') or None
-    if plan.until is None and any(halves(lines,plan.masks,plan.strokes) for lines in raw):
-        raise Heavy('half of a line')
+    plan.half=plan.until is None and any(halves(lines,plan.masks,plan.strokes) for lines in raw)
     return plan
 
 
@@ -791,7 +822,7 @@ def slabs(rows,box,mean,total):
     place=steady_line(rows,box,total)
     if place is None:
         return None
-    plate=panel(mean,place)
+    plate=ground(mean,place)
     return None if plate is place or (plate[2]-plate[0])*(plate[3]-plate[1])>.3*mean.shape[0]*mean.shape[1] else plate
 
 
@@ -1040,6 +1071,8 @@ class Pen:
             L,T,R,B=round(l*kx),round(t*ky),min(w,round(r*kx)),min(h,round(b*ky))
             k=min(1,(self.AREA/((R-L)*(B-T)))**.5)
             shape=tuple(max(48,round(n*k/16)*16) for n in (B-T,R-L))
+            if shape[0]*shape[1]>.4*self.AREA:
+                shape=min(Models.SMALL,key=lambda n:abs(np.log(n[1]/n[0]*(B-T)/(R-L))))
             self.parts.append(((L,T,R,B),(l,t,r,b),shape))
         models.warm([p[2] for p in self.parts])
 
@@ -1344,7 +1377,7 @@ class Paint:
         fine=self.pace(number)<1
         self.work+=float((mask>0).mean())
         # A clip which is far over the limit shows it in its first seconds.
-        soon=self.most and 1.5*self.most*max(2,number/self.fps)/max(6,self.frames/self.fps)
+        soon=self.most and 1.2*self.most*max(2,number/self.fps)/max(6,self.frames/self.fps)
         if self.most and (self.work>min(self.most,soon) or self.spent>self.late*self.budget):
             raise Heavy('too much to paint')
         out=image.copy()
@@ -1577,7 +1610,7 @@ class Paint:
 if __name__=='__main__':
     # Compile the painter for this very processor before the first clip.
     models=Models(folder())
-    models.warm(Models.SHAPES)
+    models.warm(Models.SHAPES+Models.SMALL)
     for net in models.nets.values():
         net.result()
     print('hazır',len(models.nets))

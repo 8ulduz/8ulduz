@@ -668,6 +668,14 @@ def main(file,out,config,montage=()):
         plan.window=part
         try:
             Sil.search(file,plan,looked_for,net,panels)
+            if plan.half:
+                # What was taken for speech or for a sign of the scene is the
+                # other half of a line which never changes. It goes as well.
+                plan=Sil.Plan(W,H,length)
+                plan.window=part
+                Sil.search(file,plan,{**looked_for,'yazilar':[]},net,panels)
+                if plan.half:
+                    raise Sil.Heavy('half of a line')
             if config.get('kadrbakadr'):
                 Sil.frame_by_frame(plan)
         except Sil.Heavy as e:
@@ -680,8 +688,6 @@ def main(file,out,config,montage=()):
             # Above this limit the clip is started again and painted frame by
             # frame. Nobody's clip is let through smeared.
             Sil.Paint.LIMIT)
-        # The share is counted of the whole source, as it was measured.
-        paint.most*=w*h/(W*H)
         if config.get('sahib'):
             # Nobody waits for a set minute here. The montage has its own limit.
             paint.late=6
