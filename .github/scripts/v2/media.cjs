@@ -479,7 +479,7 @@ function yig(o,alt,run) {
     args.splice(args.indexOf(alt.logo)+1,0,"-f","rawvideo","-pix_fmt","bgr24",
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
-      input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt}),
+      input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,pencere:o.ic ? [o.ic.x,o.ic.y,o.ic.w,o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt}),
       encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? 305000 : DUNYA_MS,killSignal:"SIGKILL"
     });
     // Montajın hansı addımda ləngidiyi jurnalda görünsün.

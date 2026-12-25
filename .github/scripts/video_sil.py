@@ -150,6 +150,8 @@ class Plan:
         # Marks known stroke by stroke: the scene between the strokes stays.
         self.scale=self.lw/w
         self.strokes=np.zeros((self.lh,self.lw),np.uint8)
+        # The part of the source which is shown: x, y, width, height.
+        self.window=None
 
     def rect(self,box,pad=0):
         x,y,u,v=box
@@ -275,8 +277,9 @@ class Plan:
 def scan(file,plan,trim=0):
     """Reduced pictures spread evenly over the clip."""
     cut=['-t',str(trim)] if trim>0 else []
+    crop='crop={2}:{3}:{0}:{1}:exact=1,'.format(*plan.window) if plan.window else ''
     proc=subprocess.Popen(['ffmpeg','-nostdin','-loglevel','error','-threads','3','-i',file,*cut,'-an','-vf',
-        f'fps={plan.rate:.5f},scale={plan.lw}:{plan.lh}:flags=area','-pix_fmt','bgr24','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
+        f'fps={plan.rate:.5f},{crop}scale={plan.lw}:{plan.lh}:flags=area','-pix_fmt','bgr24','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
     size=plan.lw*plan.lh*3
     try:
         while True:

@@ -618,6 +618,26 @@ def models():
     return Sil.Models(path)
 
 
+def window(box,w,h):
+    """The footage inside a template, when only that part is shown. What is
+    cut away later must not reach the painter: it once drew the sky of a photo
+    below the footage into the footage itself."""
+    if not (isinstance(box,list) and len(box)==4 and all(isinstance(v,int) for v in box)):
+        return None
+    x,y,u,v=box
+    if x<0 or y<0 or min(u,v)<64 or x+u>w or y+v>h or (u,v)==(w,h):
+        return None
+    return x,y,u,v
+
+
+def within(box,part,w,h):
+    """A relative box of the source as a relative box of the shown part."""
+    x,y,u,v=part
+    l,t=max(0,(box[0]*w-x)/u),max(0,(box[1]*h-y)/v)
+    r,b=min(1,((box[0]+box[2])*w-x)/u),min(1,((box[1]+box[3])*h-y)/v)
+    return [[l,t,r-l,b-t]] if r-l>.002 and b-t>.002 else []
+
+
 def main(file,out,config,montage=()):
     began=time.monotonic()
     w,h,length=opened(file,config)
@@ -631,23 +651,34 @@ def main(file,out,config,montage=()):
     marks=[] if net or config.get('ortukSon') else config['ortuk']
     frames=samples(file,w,h,length) if added or marks else []
     erase=Erase(w,h,[] if net else added,frames,restore.protect,int(config.get('guc') or 0),config.get('setirler'))
-    paint=border=None
+    paint=border=part=None
     if net:
         border=Sil.Border(w,h,frames)
-        plan=Sil.Plan(w,h,length)
+        part=window(config.get('pencere'),w,h) if montage else None
         strips=[erase.strip(box,frames) for box in added]
+        texts,panels=[b for b,s in zip(added,strips) if not s],[s for s in strips if s]
+        looked_for={**config,'zolaqlar':texts}
+        W,H=w,h
+        if part:
+            W,H=part[2:]
+            move=lambda list_:[q for b in list_ or [] for q in within(b,part,w,h)]
+            panels=move(panels)
+            looked_for.update(zolaqlar=move(texts),ortuk=move(config['ortuk']),yazilar=move(config.get('yazilar')))
+        plan=Sil.Plan(W,H,length)
+        plan.window=part
         try:
-            Sil.search(file,plan,{**config,'zolaqlar':[b for b,s in zip(added,strips) if not s]},net,[s for s in strips if s])
+            Sil.search(file,plan,looked_for,net,panels)
         except Sil.Heavy as e:
             print('AGIR')
             print('agir',e,file=sys.stderr)
             return
         looked=time.monotonic()-began
         # Fresh news has five minutes from its first publication to the post.
-        paint=Sil.Paint(w,h,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
+        paint=Sil.Paint(W,H,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
             # Captions of a whole owner's clip are more to paint than a logo. A
             # large smeared place, 3 and above, is far over this limit as well.
-            Sil.Paint.LIMIT*(3 if config.get('sahib') else 1))
+            # The share is counted of the whole source, as it was measured.
+            Sil.Paint.LIMIT*w*h/(W*H)*(3 if config.get('sahib') else 1))
         if config.get('sahib'):
             # Nobody waits for a set minute here. The montage has its own limit.
             paint.late=6
@@ -678,10 +709,20 @@ def main(file,out,config,montage=()):
             data=dec.stdout.read(w*h*3)
             if len(data)!=w*h*3:
                 return
-            yield border.clear(np.frombuffer(data,np.uint8).reshape(h,w,3),keep)
+            image=border.clear(np.frombuffer(data,np.uint8).reshape(h,w,3),keep)
+            if part:
+                x,y,u,v=part
+                image=np.ascontiguousarray(image[y:y+v,x:x+u])
+            yield image
+    def sink(image):
+        if part:
+            # The montage cuts the same part out of a frame of the full size.
+            x,y,u,v=part
+            image=cv.copyMakeBorder(image,y,h-y-v,x,w-x-u,cv.BORDER_REPLICATE)
+        enc.stdin.write(memoryview(np.ascontiguousarray(image)))
     try:
         if paint:
-            count=paint.run(source(),lambda image:enc.stdin.write(memoryview(np.ascontiguousarray(image))))
+            count=paint.run(source(),sink)
         while not paint:
             data=dec.stdout.read(w*h*3)
             if data:
