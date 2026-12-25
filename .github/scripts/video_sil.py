@@ -1149,7 +1149,8 @@ class Pen:
         # Only places of the hole are asked: those beside it see one side.
         near=np.maximum(cv.blur(inside,size),1e-4)[:,:,None]
         low,high=(np.where(inside>0,cv.blur(p*inside,size)/near,p).astype(np.float32) for p in (low,high))
-        return np.floor(low).astype(np.uint8),np.ceil(np.maximum(low,high)).astype(np.uint8)
+        # Without the bounds 255.01 became 0: yellow dashes on a white place.
+        return np.clip(low,0,255).astype(np.uint8),np.clip(np.maximum(low,high)+.99,0,255).astype(np.uint8)
 
     def along(self,shift,box,pictures):
         """Drawings of another moment moved to where the scene is now."""
