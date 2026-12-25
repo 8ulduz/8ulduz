@@ -387,12 +387,18 @@ class Berpa(unittest.TestCase):
             p.pen.pace = lambda: setattr(p.pen, "step", addim)
             self.assertEqual(p.run(iter(giris), cixis.append), n)
             self.assertEqual(len(cixis), n)
+            # Eyni yer lövhəsiz videoda da çəkilir. Nəticə eynidirsə, lövhənin
+            # rəngi arxa fona heç keçməyib.
+            lovhesiz = []
+            p = self.m.Paint(W, H, FPS, plan, evez, 20, n)
+            p.pen.pace = lambda: setattr(p.pen, "step", addim)
+            p.run(iter(temiz), lovhesiz.append)
             for i in range(n):
                 q = cixis[i][250:334, 20:340].astype(int)
+                self.assertLess(np.abs(q - lovhesiz[i][250:334, 20:340]).mean(axis=(0, 1)).max(), 1, (addim, i))
                 for reng in ((40, 30, 225), (255, 0, 255)):
                     self.assertEqual(int((np.abs(q - reng).max(axis=2) < 40).sum()), 0, (addim, i))
                 self.assertLess(np.abs(q - temiz[i][250:334, 20:340]).mean(), 30, (addim, i))
-                self.assertLess(np.abs(q.mean(axis=(0, 1)) - temiz[i][250:334, 20:340].mean(axis=(0, 1))).max(), 12, (addim, i))
                 self.assertEqual(int(np.abs(cixis[i][360:].astype(int) - temiz[i][360:]).max()), 0)
 
     def test_cox_boyuk_yer_kadr_kadr_da_cekilmir(self):
