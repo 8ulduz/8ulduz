@@ -1,25 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2503dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52591 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2503dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52591 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2503dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2503dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2503dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 sec: tg-globalinfo_az/52591 — son başlıqla ilk dərc 13 dəq əvvəl: Bakıda sürücülərin diqqətsizliyi 5 avtomobilin cərimələnməsinə səbəb olub.
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2503dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2503dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -34,6 +12,33 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2136341027422175602 — İzmirdə bir nəfər sədəqə qutusunu oğurlayarkən təhlükəsizlik kamerasına düşüb. — mesaj 4076
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
+v2 mix: Instagram Reels baxışları 844, mövzular 17
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 2
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2134990537484624341 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
@@ -48,8 +53,3 @@ v2 skip: tg-oxuaze/204436 — təhlükəsizlik rəddi yapışıqdır (usaq: Biş
 v2 skip: tg-xqazeti/43352 — təhlükəsizlik rəddi yapışıqdır (qan: İraqda baş verən aviazərbə nəticəsində avtomobillər hədəfə alınıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 1, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 3 digər 1 təsdiq 1 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2504dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 412 ms — gələn 70, blok 5, köhnə 0, təkrar 36, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: IG sıra kes/150/8/7/0,kes/31/8/5/0,-,kes/61/8/3/3,-,ok/1/8/5/4,-,kes/91/8/5/3,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 5/100
-v2 tesdiq: 2136341027422175602 — İzmirdə bir nəfər sədəqə qutusunu oğurlayarkən təhlükəsizlik kamerasına düşüb. — mesaj 4076
