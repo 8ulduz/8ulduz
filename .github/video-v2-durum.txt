@@ -32,7 +32,6 @@ v2 gecikme: rss-f1d43bb61ca860f25907 — Ağstafada qeyri-adi qəza — aşkar 9
 v2 ölçü: xeber2 axtaris 24 s, boya 7 s (2), qelem 0 s (0), cem 81 s, video 31 s, 716x1274, yuk 6.5 · 12:39:42
 v2 mərhələ: xeber2 son-kadr +90859 ms · 12:39:42
 v2 gecikme: ig-18132424438924558 — "Reytinqdə lider olsam da, Azərbaycanın bir nömrəli cüdoçusu hazırda Əhməddir" — aşkar 47 s, endirmə 1 s, tərcümə 7 s, montaj 87 s, yükləmə 38 s, cəmi 186 s, təzə deyil facebook=https://www.facebook.com/reel/3146947532176806
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2845dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 1
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: 2136401578781237370 — mövzu seçimi bağlıdır
 v2 skip: 2136401539266936996 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2846dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
