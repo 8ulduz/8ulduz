@@ -441,7 +441,9 @@ function render(o, run = spawnSync) {
 }
 // Dünya videosu ən aşağı prioritetlə, ayrıca yerdə yığılır və xəbəri
 // gözlətmir. Yüklü maşında 100 saniyəlik video 260 saniyə çəkdi.
-const DUNYA_MS = 320000;
+// Təzə xəbər yığılanda önbaxış ən çox 120 saniyə dayandırılır (montaj.cjs),
+// ona görə həddə həmin vaxt da əlavə olunub.
+const DUNYA_MS = 440000;
 // 24 dekabrda sahibin videosu eyni 185–210 saniyəlik həddə 13 dəfə yarımçıq
 // qaldı: yazının silinməsi və kodlama birlikdə sığmırdı. Vaxt videonun
 // uzunluğu ilə artır, ümumi hədd montajın öz həddindən qısadır.
@@ -487,7 +489,7 @@ function yig(o,alt,run) {
     if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:require("../video-berpa.cjs").AGIR};
     if (!/^OK [1-9]\d*/.test(r.stdout || "")) return {ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};
     o.anlar = (/ ANLAR ([\d. ]+)/.exec(r.stdout)?.[1] || "").split(" ").map(Number).filter(t=>t>0);
-  } else r = run("ffmpeg", args, { timeout: uzun ? 210000 : 120000, killSignal: "SIGKILL" });
+  } else r = run("ffmpeg", args, { timeout: uzun ? 210000 : o.teze || o.sahib ? 120000 : 240000, killSignal: "SIGKILL" });
   if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"FFmpeg vaxtı bitdi (timeout)"};
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
   if (!hazir) {
