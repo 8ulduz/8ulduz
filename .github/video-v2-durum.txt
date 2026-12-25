@@ -1,16 +1,3 @@
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
-v2 montaj: baxis cəhd 2
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 2558dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 85dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis nitq replika cəhd 2
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 2558dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 85dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 1
-v2 kino: arxivdə 0 yeni namizəd, cəmi 53
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 2558dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 85dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, son saatda 1
@@ -35,13 +22,18 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels v
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 2559dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 86dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
-v2 skip: rss-86cad51101027893ba3c — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-caliber_az_official/72522 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail hərbçiləri HƏMAS üzvlərini hədəfə alıblar.)
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2559dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 86dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2559dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 86dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2559dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 86dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2559dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 86dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-mediaaznews/219107 — təhlükəsizlik rəddi yapışıqdır (usaq: Bişkekdəki özəl evlərin birində surroqat analardan doğulan uşaqların aşkarlanması)
 v2 skip: tg-qaynarinfo/20172 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların qanunsuz yerləşdirilməsi və sənədləşdirilməsi ilə bağlı cinayət işi açılıb.)
 v2 skip: tg-apa_az/132759 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-ın hava hücumu nəticəsində baş verdiyi iddia edilib.)
@@ -51,5 +43,13 @@ v2 skip: ig-17984356337918428 — təhlükəsizlik rəddi yapışıqdır (qan: q
 v2 skip: tg-oxuaze/204436 — təhlükəsizlik rəddi yapışıqdır (usaq: Bişkekdə fərdi evdə surroqat analardan doğulan uşaqların aşkarlanması.)
 v2 skip: tg-xqazeti/43352 — təhlükəsizlik rəddi yapışıqdır (qan: İraqda baş verən aviazərbə nəticəsində avtomobillər hədəfə alınıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 7 digər 1 təsdiq 2 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 2 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 1 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 2559dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 86dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2560dəq sahibin videosu artıq paylaşılıb | rss-86cad51101027893ba3c 87dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 476 ms — gələn 86, blok 10, köhnə 1, təkrar 36, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 42/67, fasilə 3, müddət 16816 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 52/54, artım 1, sıra 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,31,32,33,34,35,36,38,39,40,41,42,43,44,45,46,48,49,51,52,53,54,55,57,58,59
+v2 fetch: yerli sayt 16/19, YouTube 2/59 (59), YT API ok #57, Facebook icaze (27), icazə 0, limit 0, xəta 60, təzə sayt/yt/fb 12/7/0, olke.az xeta, gencexeber.az xeta, aktual.media xeta, lent_503 53, kanal_404 3, lent_404 1, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 17268 ms, sayt fasilə 6, YT fasilə 0
+v2 fetch: YT sıra ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l404,l503,l503,k404,l503,l503,l503,l503,l503,k404,l503,l503,l503
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,icaze,icaze,ok,icaze,xeta,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
