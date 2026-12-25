@@ -37,10 +37,6 @@ v2 montaj: sahib endirme tekrar cəhd 2 · 18:14:42
 v2 montaj: önbaxış xəbərə yol verir · 18:14:53
 v2 mərhələ: xeber son-kadr +41968 ms · 18:14:58
 v2 gecikme: rss-a1773c7d345c1ee3d2ae — Yardımlıda ilk dəfə işıqfor quraşdırılıb — aşkar 168 s, endirmə 2 s, tərcümə 11 s, montaj 48 s, yükləmə 47 s, cəmi 280 s, təzə facebook=https://www.facebook.com/reel/2745627942535681 instagram=https://www.instagram.com/reel/DhYZZQVni0j/
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
-v2 merhele: instagram hazırlıq 50 s, növbə 0 s, qalıb 196 s
 v2 post: instagram — son 24 saatda API ilə 83/100
 v2 post: facebook — https://www.facebook.com/reel/1844102233538489
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
@@ -74,7 +70,10 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3180dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 skip: 2136504808978936035 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 0/4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3180dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2136503486774649201 — mövzu seçimi bağlıdır
 v2 skip: 2136499380089983283 — mövzu seçimi bağlıdır
 v2 skip: 2136491621118042306 — təhlükəsizlik rəddi yapışıqdır (qan: Nijerya'da pirinç dağıtılacağını duyan kalabalığın oluşturduğu izdiham)
@@ -91,5 +90,6 @@ v2 skip: 2136481592512299142 — təhlükəsizlik rəddi yapışıqdır (usaq: H
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 0/4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3180dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 89dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 798 ms — gələn 138, blok 26, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1217 ms — gələn 138, blok 26, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30001 ms, cavab 75/75, müddət 11632 ms, yeni video yoxdur
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
