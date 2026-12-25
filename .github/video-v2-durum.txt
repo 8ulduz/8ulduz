@@ -1,5 +1,3 @@
-v2 montaj: xeber yoxlama redd cəhd 1 · 14:35:33
-v2 montaj: baxis cəhd 1 · 14:36:57
 v2 montaj: baxis yoxlama sekil cəhd 1 · 14:37:09
 v2 montaj: baxis cəhd 1 · 14:37:17
 v2 montaj: baxis yoxlama sekil cəhd 1 · 14:37:30
@@ -30,50 +28,55 @@ v2 mərhələ: xeber endirme +174 ms · 14:58:27
 v2 mərhələ: xeber kadr +1729 ms · 14:58:28
 v2 mərhələ: xeber yoxlama +3150 ms · 14:58:29
 v2 montaj: xeber yoxlama yazi cəhd 1 · 14:58:33
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 2985dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 2985dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 2985dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 2985dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2985dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 0dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 16 s · 15:02:02
 v2 mərhələ: xeber endirme +120 ms · 15:02:02
 v2 mərhələ: xeber kadr +1888 ms · 15:02:04
 v2 mərhələ: xeber yoxlama +2272 ms · 15:02:05
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2985dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 0dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber nitq +6980 ms · 15:02:09
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2986dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 1dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2986dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 1dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2986dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 1dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber basliq +31684 ms · 15:02:34
 v2 mərhələ: xeber ffmpeg +33984 ms · 15:02:36
 v2 ölçü: xeber başlayır, video 141 s, nişan 0, başlıq 0, qalan 309 s · 15:02:36
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2986dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 1dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2987dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 2dəq keçdi | 2136451009673326729 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2987dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 2dəq keçdi | 2136451009673326729 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2986dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 1dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2987dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 2dəq keçdi | 2136451009673326729 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2987dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 2dəq keçdi | 2136451009673326729 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2987dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 2dəq keçdi | 2136451009673326729 107dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2987dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 2dəq keçdi | 2136451009673326729 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 15:04:05
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2987dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 2dəq keçdi | 2136451009673326729 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2988dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 3dəq keçdi | 2136451009673326729 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2988dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 3dəq keçdi | 2136451009673326729 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2988dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 3dəq keçdi | 2136451009673326729 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2988dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 3dəq keçdi | 2136451009673326729 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber ffmpeg vaxt cəhd 1 · 15:04:38
+v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
+v2 skip: berpa-56c82dee50649f634e765dfd16369a38 — eyni video göndərilir və ya cavabı təsdiqlənməyib
+v2 skip: 2136475264775590367 — mövzu seçimi bağlıdır
 v2 skip: 2136473808928112886 — mövzu seçimi bağlıdır
 v2 skip: 2136473287786115161 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219146 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisənin səbəbi araşdırılır.)
@@ -86,10 +89,7 @@ v2 skip: 2136442928364916804 — mövzu seçimi bağlıdır
 v2 skip: 2136442208995992030 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2136440083947327557 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2986dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25099 1dəq keçdi | 2136451009673326729 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 2988dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 814 ms — gələn 96, blok 13, köhnə 0, təkrar 37, sahib 0, təcili 1, az 0, dünya 20, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/121/8/7/0,ok/1/8/6/0,kes/691/8/5/0,kes/151/8/4/4,kes/91/8/3/0,kes/631/8/4/4,kes/601/8/4/0,kes/721/8/5/2,kes/541/8/3/3,kes/511/8/2/2,kes/31/8/2/0,kes/481/8/5/5,kes/451/8/1/1,kes/421/8/1/1,kes/331/8/2/0,kes/301/8/8/8,kes/271/8/5/5,kes/361/8/7/7, sorğu 1, saat 27/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 774 ms — gələn 96, blok 13, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: 2136446921518821757 — təsdiq müddəti bitdi
