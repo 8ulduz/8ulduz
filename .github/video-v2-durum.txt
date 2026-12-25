@@ -37,7 +37,6 @@ v2 mərhələ: xeber2 ffmpeg +16973 ms · 18:47:00
 v2 ölçü: xeber2 başlayır, video 15 s, nişan 1, başlıq 1, qalan 229 s · 18:47:00
 v2 mərhələ: xeber2 son-kadr +28690 ms · 18:47:11
 v2 gecikme: tg-aztv_resmi/50609 — Azərbaycanın bütün avtovağzalları gücləndirilmiş iş rejimində fəaliyyət göstərəcək — aşkar 20 s (ilk oxunuş 18 s, növbə 1 s), endirmə 1 s, tərcümə 15 s, montaj 92 s, yükləmə 32 s, cəmi 166 s, təzə facebook=https://www.facebook.com/reel/2155970935023059
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3211dəq sahibin videosu artıq paylaşılıb | ig-18171019054491159 3dəq keçdi | 2136531847660306718 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 120dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 590 ms — gələn 135, blok 22, köhnə 2, təkrar 37, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 6dəq-az 1, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, son saatda 3
+v2 tesdiq: 2136515338598514903 — İstanbul polisi Yeni il ərəfəsində Bəyoğlu rayonunda təhlükəsizlik reydi keçirir. — mesaj 4213
