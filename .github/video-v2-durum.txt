@@ -38,7 +38,6 @@ v2 mərhələ: xeber ffmpeg +42213 ms · 15:29:48
 v2 ölçü: xeber başlayır, video 139 s, nişan 2, başlıq 1, qalan 273 s · 15:29:48
 v2 montaj: baxis cəhd 1 · 15:30:29
 v2 montaj: önbaxış xəbərə yol verir · 15:31:14
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3015dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: youtube — vIKHvtZg3-U
 v2 post: sahib 2136160852772348336 — natamam, qəbz telegram, facebook, instagram, youtube
@@ -75,13 +74,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3016dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
-v2 skip: 2136475264775590367 — mövzu seçimi bağlıdır
-v2 skip: 2136473808928112886 — mövzu seçimi bağlıdır
-v2 skip: 2136473287786115161 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219146 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisənin səbəbi araşdırılır.)
-v2 skip: tg-vesti_az/102672 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq attraksionda təhlükəli vəziyyətdə qalıb.)
-v2 skip: 2136465740282601686 — mövzu seçimi bağlıdır
 v2 skip: 2136463320659968305 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136461965681901710 — mövzu seçimi bağlıdır
 v2 skip: 2136451009673326729 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -93,3 +85,11 @@ v2 skip: 2136442208995992030 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 14 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3016dəq sahibin videosu artıq paylaşılıb | 2136451009673326729 137dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1207 ms — gələn 98, blok 15, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 21, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 18036 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 8/0/0, olke.az xeta, lent_404 2, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 18242 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, son saatda 1
