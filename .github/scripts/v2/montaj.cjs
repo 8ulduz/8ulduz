@@ -270,9 +270,10 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
   for (const k of ["sahib",...hazirSira,"kino","baxis",ehtiyat]) {
     const job = isler.get(k);
     // Hazır redaksiya işi yüklənən şəxsi videonun son boş yerini tutmasın.
-    // Birinci cəhdin ilk 3 dəqiqəsi onundur. Uzun və ya təkrar montaj isə
-    // hazır təzə xəbəri saxlamır: o, 6 dəqiqəyə köhnəlir və Meta-da yeri ayrıdır.
-    if (k !== "sahib" && sahibGedir() && !(xeberler.includes(k) && job?.msg && sahibUzanir(state,now) &&
+    // Hazır təzə xəbəri isə gözlətmir: o, 6 dəqiqəyə köhnəlir və Meta-da yeri
+    // ayrıdır. 25 dekabrda hazır xəbər şəxsi montajı 142 saniyə gözlədi və
+    // Instagram-a çatmadı. İkisi də hazırdırsa, şəxsi video birinci gedir.
+    if (k !== "sahib" && sahibGedir() && !(xeberler.includes(k) && job?.msg &&
         (!job.msg.hazir || Q.azSayilir(job.msg.hazir.sec)))) continue;
     if (!job?.msg || (saxla && (job.msg.hazir || k !== "sahib"))) continue;
     if (k === ehtiyat && T.gozleyen(state,now,job.msg.hazir.sec)) { isler.delete(k); continue; }
@@ -424,5 +425,4 @@ function dayandir({ kill = process.kill, tap = ovladlar } = {}) {
   return say;
 }
 const sahibGedir = () => isler.has("sahib");
-const sahibUzanir = (state,now) => state.montaj?.sahib?.cehd > 1 || now-state.montaj?.sahib?.t >= 180000;
 module.exports = { yarimciq, dayandir, yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };

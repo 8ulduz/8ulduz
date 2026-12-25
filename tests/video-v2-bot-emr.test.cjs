@@ -152,11 +152,11 @@ test("şəxsi montaj gedərkən əvvəlki hazır redaksiya işi onun yerini tutm
   a.equal(m.hazirla([],ayar).sec.id,x.id);
 });
 
-test("təkrar və ya 3 dəqiqədən uzun şəxsi montaj hazır təzə xəbəri saxlamır",t=>{
+test("gedən şəxsi montaj hazır təzə xəbəri saxlamır, ikisi hazırdırsa şəxsi birincidir",t=>{
   const m=v("montaj"),Q=v("qayda"),now=Date.now();
   t.mock.method(Q,"azSayilir",y=>y?.id==="az-xeber");
   t.mock.method(Q,"avtomatik",y=>y?.id==="az-xeber");
-  for (const [cehd,kecen,gedir] of [[0,60000,false],[0,200000,true],[3,1000,true]]) {
+  for (const [cehd,kecen,gedir] of [[0,1000,true],[0,60000,true],[3,1000,true],[0,60000,false]]) {
     const dir=fs.mkdtempSync(path.join(os.tmpdir(),"uzanir-")),jobs={},hedd={};
     t.after(()=>fs.rmSync(dir,{force:true,recursive:true}));
     const state=H.bos(); state.cehd={men:cehd};
@@ -168,11 +168,11 @@ test("təkrar və ya 3 dəqiqədən uzun şəxsi montaj hazır təzə xəbəri s
     const s={id:"men",nov:"sahib",sahib:true};
     m.hazirla([xeber],ayar); m.hazirla([s],ayar); jobs["az-xeber"]();
     assertHedd(hedd.men);
+    if (!gedir) jobs.men(); // ikisi də hazırdır
     const r=m.hazirla([],{...ayar,now:now+kecen});
-    a.equal(r?.sec.id,gedir ? "az-xeber" : undefined,cehd+"/"+kecen);
-    jobs.men();
-    a.equal(m.hazirla([],{...ayar,now:now+kecen}).sec.id,"men");
-    if (!gedir) a.equal(m.hazirla([],{...ayar,now:now+kecen}).sec.id,"az-xeber");
+    a.equal(r?.sec.id,gedir ? "az-xeber" : "men",cehd+"/"+kecen);
+    if (gedir) { jobs.men(); a.equal(m.hazirla([],{...ayar,now:now+kecen}).sec.id,"men"); }
+    else a.equal(m.hazirla([],{...ayar,now:now+kecen}).sec.id,"az-xeber");
   }
   function assertHedd(ms){ a.ok(ms>v("media").sahibMs(600),"montajın həddi silmənin həddindən uzundur"); }
 });

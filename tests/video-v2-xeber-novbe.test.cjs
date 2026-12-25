@@ -99,7 +99,7 @@ test("bir video yoxlanarkən yerli xəbər öz vaxtı ilə başlayır və hazır
   assert.equal(poll([],30000).sec._az,false);
 });
 
-test("iki yerli xəbər paralel hazırlanır, bot birinci, sonra vaxtı az olan xəbər gəlir",t=>{
+test("iki yerli xəbər paralel hazırlanır, hazır olanlardan bot birinci, sonra vaxtı az olan xəbər gəlir",t=>{
   const {poll,jobs}=sinaq(t);
   const az2={...yerli,id:"futbol",title:"Sumqayıtda futbol yarışına start verilib",_derc:now-85000};
   const az3={...yerli,id:"uc",title:"Şəkidə körpü açılıb"};
@@ -109,7 +109,6 @@ test("iki yerli xəbər paralel hazırlanır, bot birinci, sonra vaxtı az olan 
   poll([sahib],1000);
   jobs[0].bitir(true);
   jobs[1].bitir(true);
-  assert.equal(poll([],2000),null);
   jobs[2].bitir(false);
   assert.equal(poll([],3000).sec.id,sahib.id);
   const a=poll([],4000),b=poll([],5000);
@@ -276,11 +275,11 @@ test("Şəxsi tapşırıqla paralel bir yerli xəbər və yalnız bir naməlum h
   assert.equal(jobs[2].yalnizXeber,true);
   assert.equal(jobs[2].xeber,true);
   jobs[1].bitir(true);
-  assert.equal(poll(list,1000),null);
+  // Hazır xəbər şəxsi montajın bitməsini gözləmir.
+  assert.equal(poll([emr,namelum,diger],1000).sec.id,yerli.id);
   jobs[0].bitir(false);
-  assert.equal(poll(list,2000).sec.id,emr.id);
+  assert.equal(poll([emr,namelum,diger],2000).sec.id,emr.id);
   state.teklifler=[{t:now}];
-  assert.equal(poll([diger],3000).sec.id,yerli.id);
   poll([diger],4000);
   assert.equal(jobs.length,3);
   jobs[2].mesaj({kod:"baxis"});
