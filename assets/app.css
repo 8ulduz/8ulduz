@@ -682,6 +682,7 @@ nav.main{flex-wrap:nowrap;min-width:0}
 .article-detail>.img{aspect-ratio:16/9;margin:20px 0;border-radius:12px;overflow:hidden}
 .article-detail>.btn{margin-top:14px;padding:10px 18px;font-size:1.05rem}@media(max-width:600px){.article-detail>.btn{display:flex;justify-content:center}}
 .article-detail>p{font-size:1.1rem;line-height:1.7}
+.mt p{font-size:1.1rem;line-height:1.7;margin:0 0 12px}.mt small{color:var(--muted)}.mt:empty~*{visibility:hidden;animation:mt 0s 1.2s forwards}@keyframes mt{to{visibility:visible}}
 .source-entry{display:block;padding:12px;border-bottom:1px solid var(--border);color:var(--fg)}
 .source-search{display:flex;align-items:center;gap:12px;margin:16px 0}
 .source-search input{width:min(400px,70%)}
