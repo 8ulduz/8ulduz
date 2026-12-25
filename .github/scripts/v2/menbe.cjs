@@ -4,9 +4,11 @@ const fs = require("fs"), path = require("path");
 const { gizle } = require("./log.cjs");
 const Q = require("./qayda.cjs");
 const Meqale = require("./meqale-video.cjs");
+const TgApi = require("./tg-api.cjs");
 const Y = require("../sahib-yeniden.cjs");
 const HOST_RE = /^(?:video\.twimg\.com|(?:[a-z0-9-]+\.)*(?:telesco\.pe|cdn-telegram\.org|telegram-cdn\.org|cdninstagram\.com|fbcdn\.net))$/i;
 function urlOlur(u,x) {
+  if (x?._tgApi) return TgApi.tesdiqli(u,x);
   if (x?.nov === "fb") return x.url === u && require("./fb-menbe.cjs").tesdiqli(x);
   if (x?.nov === "rss") return x.url === u && saytTesdiqli(x);
   try { const h = new URL(u); return h.protocol === "https:" && HOST_RE.test(h.hostname); } catch { return false; }
@@ -357,10 +359,12 @@ async function sahibBudaq(env, f, signal) {
   const j = await r.json().catch(() => null);
   try { return siradakilar(JSON.parse(Buffer.from(String(j?.content || ""), "base64").toString("utf8"))); } catch { return null; }
 }
-function tgAday(p, m) {
-  if (!p?.video || !urlOlur(p.video)) return null;
+// Açıq fayl yoxdursa və Telegram açarları qoyulubsa, faylı bot özü götürür.
+function tgAday(p, m, env) {
+  const api = !p?.video && TgApi.hazir(env) && TgApi.uygun(p);
+  if (!api && (!p?.video || !urlOlur(p.video))) return null;
   return { id: `tg-${p.post}`, nov: "tg", m: "xeber", sahib: false, title: Q.menbeSetri(p.text).basliq.slice(0, 300), text: String(p.text || "").slice(0, 600),
-    url: p.video, link: p.link, sourceUrl: p.link, publishedAt: p.at ? new Date(p.at).toISOString() : "", hesab: m.kanal, kanal: m.kanal,
+    url: api ? p.link : p.video, ...(api ? {_tgApi:true} : {}), link: p.link, sourceUrl: p.link, publishedAt: p.at ? new Date(p.at).toISOString() : "", hesab: m.kanal, kanal: m.kanal,
     source: m.ad || m.kanal, sayt: m.sayt || "", ...(p.oxundu ? {_tgOxundu:p.oxundu} : {}) };
 }
 function igAday(x, m, nov) {
@@ -754,7 +758,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
             // Yeni xəbər uzaq kanalın cavabını gözləmədən seçilə bilər.
             kes.set(ad,posts);
             if ((!teze || tam) && posts.some(p=>Q.tezePenceresinde(indiMs-p.at) &&
-                (tgAday(p,m) ? !evvel.some(v=>v.post===p.post && v.video) :
+                (tgAday(p,m,env) ? !evvel.some(v=>v.post===p.post && (v.video || !p.video)) :
                   tam && Meqale.elan(p,m,indiMs) && !evvel.some(v=>v.post===p.post && v.text===p.text && v.dur===p.dur)))) {
               teze=true;
               oyat();
@@ -903,7 +907,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
     say.tgCavab = (say.tgCavab || 0) + 1;
     for (const p of posts) {
       if (!p.at || now - p.at > pencerDeq * 60e3 || p.at - now > 10 * 60e3) continue;
-      const a = tgAday(p,m);
+      const a = tgAday(p,m,env);
       // Açıq faylı olmayan video elanı yalnız ilk vaxtı sübut edir.
       if (tgLent?.tam && !p.video && p.dur>0 && p.text && p.at<=now) {
         const title=Q.menbeSetri(p.text).basliq.slice(0,300);
@@ -911,7 +915,7 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
         // «Media is too big»: Telegramın veb səhifəsi böyük faylı vermir.
         // İtən yerli xəbəri bir dəfə yaz ki, sayı jurnalda görünsün.
         const id="tg-"+p.post;
-        if (title && Q.tezePenceresinde(now-p.at) && !faylsiz.has(id) &&
+        if (title && !a && Q.tezePenceresinde(now-p.at) && !faylsiz.has(id) &&
             Q.azHadise({id,nov:"tg",m:"xeber",title,text:p.text})===true) {
           if (faylsiz.size>500) faylsiz.clear();
           faylsiz.add(id);

@@ -400,3 +400,10 @@ Sahib, 2026-12-12 («gil qab»): videoda qadın ər-arvadın bir-birinə güzə�
 | 18 Tempo | «çoxu 4» 5-ci yerlə aşılır; nəzarətçinin həddi 5-dir | koordinatorun qərarı: 5-ci yer qalsınmı |
 | 20 Bütün hesablar | FB/IG-də avtomatik təkrar və sayğac var (`video-sonra.cjs` → `video-yeniden.yml`); TikTok və YouTube-da təkrar yoxdur | nəzarətçiyə şəbəkələr arası boşluq hesabatı |
 | — Söndürmə açarları | beşi ötürülmür, sənəd başqa deyir | sənəd düzəlişi (bu PR) |
+
+### Telegramın böyük videoları — açarları gözləyir
+- **Sahib, 2026-12-25:** «Teleqram -bəli».
+- **Səbəb:** Telegramın veb səhifəsi böyük videonu vermir, təzə yerli xəbərlərin çoxu burada itirdi.
+- **Kod:** `v2/tg-api.cjs`, `v2/tg_fayl.py`. Post yenə təsdiqli kanalın səhifəsindən seçilir, yalnız faylı bot öz girişi ilə götürür. Yönləndirilmiş və 5 dəqiqədən uzun video alınmır. Bütün digər yoxlamalar dəyişmir.
+- **Açarlar:** GitHub sirləri `TELEGRAM_API_ID` və `TELEGRAM_API_HASH`. Onları my.telegram.org-dan sahib özü götürür və özü yazır. Yoxdursa, bu yol bağlıdır.
+- **Test:** `tests/video-v2-tg-api.test.cjs`, `tests/test_tg_fayl.py`.

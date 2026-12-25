@@ -141,7 +141,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     const yer = !xeber ? path.join(dir,k) : [k,ehtiyat,...xeberler].map(ad=>path.join(dir,ad))
       .find(yol=>![...isler.values()].some(v=>v.yer===yol));
     fs.mkdirSync(yer, {recursive:true});
-    const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
+    const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^TELEGRAM_API_|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
     // Önbaxış kvotanın yalnız qeyri-vacib payını işlədir (gemini-say.cjs).
     if (k === "baxis") e.GEMINI_QEYRI_VACIB = "1";
     // Asılı qalan bir model təzə xəbərin 30–60 saniyəsini aparmasın.
@@ -202,6 +202,13 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
         if (r.ok) basla(r.x);
         else job.msg = {sebeb:r.sebeb, qati:r.qati, link:x.tur!=="tgfile"};
       }).catch(()=>{job.msg = {sebeb:"video mənbəyi cavab vermədi"};});
+    } else if (x._tgApi) {
+      // Açarlar montaj prosesinə verilmir, fayl burada alınır.
+      const bas = Date.now();
+      require("./tg-api.cjs").hazirla(x,{env,dir:yer,...(xeber && {qalan:()=>Q.montajQal(Date.now()-job.ilk)})}).then(r=>{
+        log("v2 Telegram faylı: "+x.id+" — "+(r.ok ? "alındı" : r.sebeb)+", "+(Date.now()-bas)+" ms");
+        if (r.ok) basla(r.x); else job.msg = {sebeb:r.sebeb};
+      }).catch(()=>{job.msg = {sebeb:"Telegram faylı alınmadı"};});
     } else basla(x);
     log("v2 montaj: " + k + " cəhd " + iz.cehd +
       (xeber ? " " + (Q.azSayilir(x) ? "yerli" : "yoxlanır") + ", ilk dərcdən " + Math.round((now-job.ilk)/1000) + " s" : ""));
