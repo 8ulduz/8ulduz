@@ -33,12 +33,6 @@ v2 mərhələ: xeber kadr +3738 ms · 21:32:20
 v2 mərhələ: xeber yoxlama +6379 ms · 21:32:23
 v2 montaj: xeber yoxlama redd cəhd 1 · 21:32:28
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3380dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136531847660306718 179dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3380dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136531847660306718 179dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis ffmpeg berpa cəhd 1 · 21:36:52
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 3380dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 31dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136531847660306718 179dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -74,6 +68,15 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3381dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3381dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2136555797014290657 — Dağda xizəklə sürüşmənin gözlənilməz və maraqlı üsulu. — mesaj 4238
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3382dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2136559643027538104 — mövzu seçimi bağlıdır
 v2 skip: 2136551326188204234 — mövzu seçimi bağlıdır
 v2 skip: 2136550698523455781 — mövzu seçimi bağlıdır
 v2 skip: 2136547411594039325 — mövzu seçimi bağlıdır
@@ -89,7 +92,4 @@ v2 skip: 2136534701317738718 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204488 — təhlükəsizlik rəddi yapışıqdır (qan: Bina çökməsi nəticəsində dağıntılar və toz dumanı əmələ gəlib.)
 v2 skip: 2136532989869703545 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3381dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 826 ms — gələn 130, blok 27, köhnə 1, təkrar 37, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: 2136555797014290657 — Dağda xizəklə sürüşmənin gözlənilməz və maraqlı üsulu. — mesaj 4238
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3382dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
