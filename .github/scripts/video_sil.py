@@ -1056,7 +1056,7 @@ class Pen:
     there is no time for every frame, those between two painted ones take
     their drawings along the movement of the scene."""
     AREA=20000
-    STEP=8
+    STEP=12
 
     def __init__(self,w,h,plan,models,budget,frames,fps=30,timed=False):
         self.w,self.h,self.fps,self.plan,self.timed=w,h,fps,plan,timed
@@ -1153,7 +1153,7 @@ class Pen:
 
     def fill(self,image,holes,seen,sides):
         out=image.copy()
-        shifts=[None if then is seen or os.environ.get('SIL_DUZ') else self.motion.flow(seen[2],then[2],seen[1]) for _,then,_ in sides]
+        shifts=[None if then is seen else self.motion.flow(seen[2],then[2],seen[1]) for _,then,_ in sides]
         for n,((box,_,_),hole) in enumerate(zip(self.parts,holes[1])):
             if hole is None:
                 continue
