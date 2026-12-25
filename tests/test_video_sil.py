@@ -401,6 +401,20 @@ class Berpa(unittest.TestCase):
                 self.assertLess(np.abs(q - temiz[i][250:334, 20:340]).mean(), 30, (addim, i))
                 self.assertEqual(int(np.abs(cixis[i][360:].astype(int) - temiz[i][360:]).max()), 0)
 
+    def test_enli_lovhenin_ortasinda_xett_qalmir(self):
+        # Yuxarısı ağ, aşağısı tünd səhnə, sərhədi lövhənin altındadır. Düzgün
+        # çəkilmiş arxa fonu rəng həddi heç yerdə dəyişməməlidir.
+        y, x = np.mgrid[0:160, 0:320]
+        temiz = np.where((y < 60 + x // 8)[:, :, None], 225, 40).astype(np.uint8).repeat(3, axis=2)
+        yer = np.zeros((160, 320), np.uint8)
+        yer[45:115, 20:300] = 1
+        giris = temiz.copy()
+        giris[yer > 0] = (40, 30, 225)
+        pen = self.m.Pen
+        asagi, yuxari = pen.beside(giris, self.m.soft(giris, yer), yer, pen.reach(yer))
+        goren = np.minimum(np.maximum(temiz, asagi), yuxari).astype(int)
+        self.assertLessEqual(int(np.abs(goren - temiz)[yer > 0].max()), 2)
+
     def test_cox_boyuk_yer_kadr_kadr_da_cekilmir(self):
         plan = self.m.Plan(W, H, 4)
         plan.put(plan.always, plan.rect([0, .3, 1, .4]))
