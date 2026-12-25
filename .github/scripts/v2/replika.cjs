@@ -47,6 +47,9 @@ const KIRIL_DIL=/^(?:ru|uk|be|bg|mk|rus|ukr|bel|bul|mkd)$/;
 const latinSetir=h=>KIRIL_DIL.test(h?.dil) && !/\p{Script=Cyrillic}/u.test(h.m) && /(?<!\p{L})\p{Ll}{4,}/u.test(h.m);
 const latinca=y=>Array.isArray(y?.hisseler) && y.hisseler.some(latinSetir);
 const ortaq=(a,b)=>Math.min(a.s,b.s)-Math.max(a.b,b.b);
+const ortulu=(x,rows)=>rows.reduce((n,h)=>n+Math.max(0,ortaq(x,h)),0);
+// Whisper-in musiqi və sükut üçün uydurduğu məşhur son yazılar.
+const UYDURMA=/^\s*(?:продолжение следует|субтитры (?:сделал|создавал|подготовил|делал)|редактор субтитров|спасибо за просмотр)/iu;
 const uzunluq=rows=>rows.reduce((n,h)=>n+[...h.m.replace(/(?:sh|ch|zh|kh|[iy](?=[aeou]))/giu,"x")].filter(c=>/[\p{L}\p{N}]/u.test(c)).length,0);
 // Latınca sətrin yerinə dəqiq modelin eyni vaxtdakı kiril yazısını qoy. Yalnız vaxtı
 // bütöv örtən və sözü çatışan yazı götürülür, qalan sətirlər ikinci dinləmədən olduğu
@@ -54,7 +57,7 @@ const uzunluq=rows=>rows.reduce((n,h)=>n+[...h.m.replace(/(?:sh|ch|zh|kh|[iy](?=
 function berpa(ilkin,y,son) {
   if (!latinca(y) || !ilkin?.audio || ilkin.deqiq!==true || ilkin.yalniz_dil===true ||
       !(ilkin.dil_p>=.95) || !KIRIL_DIL.test(ilkin.dil)) return null;
-  const esas=A.hisseler(ilkin,son), hisseler=[];
+  const esas=A.hisseler(ilkin,son).filter(h=>!UYDURMA.test(h.m)), hisseler=[];
   let evez=0;
   for (let i=0;i<y.hisseler.length;) {
     // Vaxtı kəsişən sətirlər bir hissədir: bir model böldüyünü o biri birləşdirə bilər.
@@ -62,14 +65,21 @@ function berpa(ilkin,y,son) {
     for (let artdi=true;artdi;) {
       artdi=false;
       for (const h of esas) if (!w.has(h) && g.some(x=>ortaq(x,h)>.15)) { w.add(h); artdi=true; }
-      while (i<y.hisseler.length && [...w].some(h=>ortaq(y.hisseler[i],h)>.15)) { g.push(y.hisseler[i++]); artdi=true; }
+      // Azca toxunan sətir yalnız başqa dəqiq yazı onu örtmürsə bu hissəyə aiddir.
+      while (i<y.hisseler.length) {
+        const x=y.hisseler[i], n=ortulu(x,[...w]), en=x.s-x.b;
+        if (!(n>Math.min(.15,en/2) || n>.04 && ortulu(x,esas.filter(h=>!w.has(h)))<.4*en)) break;
+        g.push(x); i++; artdi=true;
+      }
     }
     const b=g[0].b, s=g.at(-1).s;
     const yeni=[...w].sort((a,c)=>a.b-c.b).map(h=>({...h,b:Math.max(h.b,b),s:Math.min(h.s,s),dil:ilkin.dil}));
     if (yeni.length) { yeni[0].b=b; yeni.at(-1).s=s; }
     const uygun=g.some(latinSetir) && g.every(h=>h.dil.slice(0,2)===ilkin.dil.slice(0,2)) &&
       yeni.some(h=>/\p{Script=Cyrillic}/u.test(h.m)) && yeni.every((h,k)=>h.s-h.b>=.3 && (!k || h.b>=yeni[k-1].s)) &&
-      A.ehate(g.map(h=>[h.b,h.s]),[...w],son) && uzunluq([...w])>=.7*uzunluq(g);
+      A.ehate(g.map(h=>[h.b,h.s]),[...w],son) && uzunluq([...w])>=.7*uzunluq(g) &&
+      // Dəqiq modelin buraxdığı qısa cavab qonşu sətrin içində itməsin.
+      g.every(x=>ortulu(x,[...w])>=.4*(x.s-x.b));
     if (uygun) evez++;
     hisseler.push(...(uygun ? yeni : g));
   }

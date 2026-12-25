@@ -406,17 +406,21 @@ function bendItib(src,m) {
 const KIRIL={а:"a",б:"b",в:"v",г:"g",ґ:"g",д:"d",е:"e",ё:"io",ж:"j",з:"z",и:"i",і:"i",ї:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",
   т:"t",у:"u",ф:"f",х:"x",ц:"c",ч:"c",ш:"s",щ:"s",ъ:"",ы:"i",ь:"",э:"e",є:"ie",ю:"iu",я:"ia"};
 const LATIN={ə:"e",ı:"i",y:"i",q:"g",ğ:"g",ö:"o",ü:"u",ş:"s",ç:"c",w:"v"};
-const seslenis=s=>[...s.toLocaleLowerCase("az").replace(/[’'-]/g,"").replace(/shch|sch|sh/g,"ş").replace(/ch/g,"ç").replace(/zh/g,"j").replace(/kh|h/g,"x")]
+const seslenis=s=>[...s.toLocaleLowerCase("az").replace(/[’'-]/g,"").replace(/shch|sch|sh/g,"ş").replace(/ch/g,"ç").replace(/zh/g,"j").replace(/kh|h/g,"x").replace(/что|çto/g,"што")]
   .map(c=>KIRIL[c] ?? LATIN[c] ?? c).join("").replace(/i{2,}/g,"i");
 const RUS=new Set(("а без бы был была были было быть в вам вас ведь весь вот все всё всего всем всех вы где да давай даже для до его ее её если есть еще ещё " +
   "ж же за здесь здравствуйте и из или им их к как какая какой ко когда конечно кто куда ладно ли меня мне много можно может мой моя мы на надо нам нас наш наша " +
   "не него нее неё нет ни нибудь ничего но ну нужно о об он она они оно от очень по под пока пожалуйста потом потому почему при привет про просто раз с сейчас себя " +
   "сегодня скоро со спасибо там так такая такие такой там тебе тебя теперь то тоже только тот тут ты у уже хорошо чем через что чтобы это этот эта эти этого этом я " +
-  "дома говорит говорят скажи смотри смотрите посмотрите знаю знаешь можем будет будем буду самая самый").split(" ").map(seslenis));
+  "дома говорит говорят скажи смотри смотрите посмотрите знаю знаешь можем будет будем буду самая самый").split(" "));
+const RUS_IZ=new Set([...RUS].map(seslenis));
+// Azərbaycan dilində də işlənən eyni səsli sözlər: «Mişa da Maşa», «Tam o anda».
+const ORTAQ=new Set(["o","da","on","ona","nə","ne","ya","tam","tut"]);
+const ORTAQ_LATIN=new Set([...ORTAQ,"at","it","in","as","an","so","can"]);
 const INGILIS=new Set(("the this that these those they them their there then than and are was were been being have has had not but you your yours for from with without " +
   "what when where which who why how can could will would should shall must does did done don doesn didn isn it its is am i me my we us our he she his her him to of in on at by as if or so " +
   "be do go get got let look just very much more most some any all now here come going thank thanks about into over because only also really").split(" "));
-const RUS_FEL=/(?:ает|яет|ует|еет|ёт|[дй]ет|ют|ят|ать|ять|ить|еть|ться|тся|ешь|ишь)$/u;
+const RUS_FEL=/(?:ает|яет|ует|еет|(?<![мл])ёт|[дй]ет|ют|ят|ать|ять|ить|еть|ться|тся|ешь|ишь)$/u;
 const RUS_SONLUQ=/(?:[аеиыя](?:л|ла|ли|ло)|ого|его|ому|ему|ом|ой|ей|ая|яя|ую|юю|ые|ие|ый|ий|ое|ее|ами|ями|ах|ях)$/u;
 function yaxin(a,b) {
   if (a===b) return true;
@@ -433,22 +437,36 @@ function yaxin(a,b) {
 // 2: köçürmədir. 1: hər sözü orijinaldakı kimi səslənir, amma ad və alınma söz də ola bilər.
 function kocurmeDerecesi(src,m) {
   const D=require("../dil-yoxla.cjs"), L=D.lugat("az"), rus=/\p{Script=Cyrillic}/u.test(src);
-  const orijinal=(src.match(/\p{L}[\p{L}'’]*/gu)||[]).map((s,i)=>({s,kicik:i>0 && /^\p{Ll}/u.test(s),iz:seslenis(s)}));
-  const yad=new Set(), fel=new Set(), sonluq=new Set(), az=new Set(), hamisi=new Set();
-  let ozge=false;
-  for (const s of m.match(/\p{L}[\p{L}'’-]*/gu)||[]) {
+  const boyuk=/\p{Lu}{2}/u.test(src) && !/\p{Ll}/u.test(src);
+  const orijinal=[...src.matchAll(/\p{L}[\p{L}'’]*/gu)].map(({0:s,index:i})=>{
+    const bas=/(?:^|[.!?…])[^\p{L}\p{N}]*$/u.test(src.slice(0,i));
+    // Cümlənin içində böyük hərf addır: «Брюс Ли», «Редми Нот Про».
+    return {s,iz:seslenis(s),kicik:!bas && /^\p{Ll}/u.test(s),ad:!boyuk && /^\p{Lu}/u.test(s) && (!bas || /^ли$/iu.test(s))};
+  });
+  // «A6», «S-400», «O, super!»: tək böyük hərf köməkçi söz deyil. Bütün yazı
+  // böyük hərflədirsə, rəqəmsiz tək hərf sayılır («ŞTO SLUÇİLOS S…»).
+  const sozler=[...m.matchAll(/\p{L}[\p{L}'’-]*/gu)]
+    .filter(x=>!/^\p{Lu}-?$/u.test(x[0]) || !(!boyuk || x[0].length>1 || /^\d/.test(m.slice(x.index+1)))).map(x=>x[0]);
+  const yad=new Set(), fel=new Set(), sonluq=new Set(), az=new Set(), hamisi=new Set(), ortaq=new Set();
+  let ozge=false, namelum=false;
+  for (const s of sozler) {
     const iz=seslenis(s), esli=orijinal.filter(o=>yaxin(o.iz,iz)), kicik=D.lowerAz(s.replace(/’/g,"'"));
     const taninir=D.taniyir(L,kicik);
     hamisi.add(iz);
     if (!esli.length) { ozge=true; if (taninir && s.length>1) az.add(iz); continue; }
-    if (esli.some(o=>o.iz===iz && RUS.has(iz)) || (!rus && INGILIS.has(kicik.replace(/ı/g,"i")))) yad.add(iz);
-    else if (taninir) continue;
-    // Cümlənin ilk sözü ad da ola bilər, onu yalnız açıq fel sonluğu ilə say.
-    else if (esli.some(o=>RUS_FEL.test(o.s))) fel.add(iz);
-    else if (esli.some(o=>o.kicik && RUS_SONLUQ.test(o.s))) sonluq.add(iz);
+    if (sozler.length>1 && (rus ? ORTAQ : ORTAQ_LATIN).has(kicik)) { ortaq.add(iz); continue; }
+    if (esli.some(o=>o.iz===iz && !o.ad && (rus ? RUS.has(o.s.toLowerCase()) : RUS_IZ.has(iz))) ||
+      !rus && INGILIS.has(kicik.replace(/ı/g,"i"))) yad.add(iz);
+    else if (!taninir) {
+      if (s===kicik && esli.some(o=>o.kicik)) namelum=true;
+      // Cümlənin ilk sözü ad da ola bilər, onu yalnız açıq fel sonluğu ilə say.
+      if (esli.some(o=>RUS_FEL.test(o.s))) fel.add(iz);
+      else if (esli.some(o=>o.kicik && RUS_SONLUQ.test(o.s))) sonluq.add(iz);
+    }
   }
   const say=yad.size+fel.size+sonluq.size;
-  if ((rus && !az.size && (yad.size>0 || (fel.size>0 && hamisi.size>1) || sonluq.size>1)) || (say>=2 && say>az.size)) return 2;
+  if ((rus && !az.size && (yad.size>0 || (fel.size>0 && hamisi.size>1) || sonluq.size>1 ||
+    ortaq.size>1 || (ortaq.size>0 && namelum))) || (say>=2 && say>=2*az.size)) return 2;
   return hamisi.size && !ozge ? 1 : 0;
 }
 const kocurme=(src,m)=>kocurmeDerecesi(src,m)===2;

@@ -106,7 +106,14 @@ function linksiz(s) {
 const RUBRIKA = /^(?:son dəqiqə|təcili(?: xəbər)?|günün xəbəri|video|xəbər)[!:,. –—-]*$/iu;
 const QEYRI_XEBER = /[@#]|https?:|www\.|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu;
 const XIDMET = /^\(?(?:video|foto|görüntü|kadr|çəkiliş|видео|фото|источник|source|credit|photo|via)(?!\p{L})|^\S+\.\p{L}{2,}(?:\/|$)|abunə ol|follow|subscribe|link in bio|подпис|ссылк/iu;
+// Təsvirin altındakı çağırış, sual və imza da kiçik hərflə başlaya bilər.
+const CAGIRIS = new RegExp("^(?:müəllif|avtor|автор|kaynak|yazar)\\s*[:–—-]|^link(?!\\p{L})|^\\S+\\.\\p{L}{2,3}\\s+(?:xəbər|bildir|yaz)|^dm (?:for|us|me)(?!\\p{L})|" +
+  "(?<!\\p{L})(?:(?:şərh|rəy)(?:lər)?də|bio(?:da)?|bəyən(?:in|məyi)|paylaşın|izləyin|unutma(?:yın)?|fikr(?:iniz|inizi)|sizcə|siz nə|nə düşünürsünüz|" +
+  "takip (?:et\\p{L}*|edin)|yorum(?:lara|larda|unuzu)|beğenmeyi|unutmayın|abone ol|лайк\\p{L}*|коммент\\p{L}*|в (?:профиле|шапке)|как (?:вам|думаете)|" +
+  "что (?:вы )?думаете|comment (?:below|your)|tag (?:a|your|someone)|what do you think|like and)(?!\\p{L})","iu");
 const HESAB = /\S\s+\d{1,3}\s*[:–-]\s*\d{1,3}\s+\S/u;
+// «Qarabağ 3:1 Neftçi» bitmiş sətirdir, «Qarabağ 3:1 hesabı ilə» isə davam edir.
+const HESAB_SETRI = /\s\d{1,3}\s*[:–-]\s*\d{1,3}\s+\p{Lu}[\p{L}\s.'’-]{0,30}$/u;
 const bezeksiz = s => s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"");
 // Müəllif cümləni sətirlərə bölə bilər: «…4 avtomobilin eyni anda ⏎ cərimələnməsinə
 // səbəb oldu» (tg-sia_az/14578). Yarımçıq sətir başlıq deyil. Davamı bitişik sətrin
@@ -115,7 +122,7 @@ const bezeksiz = s => s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s
 function davamdir(a, b) {
   const son = bezeksiz(a);
   if (!/\p{L}/u.test(son) || /[.!?…:;؟？]["»”)]*$/u.test(son) || RUBRIKA.test(son) || /^#[\p{L}\d_]+$/u.test(son) ||
-      QEYRI_XEBER.test(b) || XIDMET.test(b) || HESAB.test(b) || kecidYazisi(b)) return false;
+      QEYRI_XEBER.test(b) || XIDMET.test(b) || CAGIRIS.test(b) || HESAB.test(b) || HESAB_SETRI.test(son) || kecidYazisi(b)) return false;
   // «iPhone» yeni cümlənin ilk sözü də ola bilər.
   if (/^["“«(]?(?=[\p{Script=Latin}\p{Script=Cyrillic}])\p{Ll}(?!\p{Lu})/u.test(b)) return true;
   return /^["“«(]?[\p{L}\p{N}]/u.test(b) && (/(?:,|(?<!\p{L})(?:və|ki|ilə|həm|amma|lakin))$/iu.test(son) ||
@@ -129,20 +136,25 @@ function butovSetirler(metn) {
     if (!s) { bosluq = true; continue; }
     const son = out.at(-1), davam = s.replace(/(?:\s*#[\p{L}\d_]+)+$/u,"");
     if (!bosluq && son.say<5 && son.s.length<300 && davamdir(son.s,davam)) { son.s += " "+davam; son.say++; }
-    else out.push({s,say:1});
+    else out.push({s,say:1,ilk:s.length});
     bosluq = false;
   }
   return out;
 }
-// Ad və elmi dərəcənin nöqtəsi cümlənin sonu deyil: «S. Vurğun», «prof. Əliyev».
-const CUMLE_SONU = /(?<!(?<!\p{L})(?:\p{L}|prof|dos|akad|dr))[.!?…]["»”)]*(?=\s+["“«(]?[\p{Lu}\p{N}])/iu;
+// Adın və ixtisarın nöqtəsi cümlənin sonu deyil: «S. Vurğun», «prof. Əliyev», «ул. Ленина».
+const KISALTMA = /(?<!\p{L})(?:\p{L}|prof|dos|doç|akad|dr|mr|mrs|ms|st|vs|no|jr|küç|pr|mln|mlrd|min|səh|ул|пр|просп|им|млн|млрд|тыс|руб|обл)$/iu;
+function cumleSonlari(s) {
+  return [...s.matchAll(/[.!?…]["»”)]*(?=\s+["“«(]?[\p{Lu}\p{N}])/gu)]
+    .filter(m=>m[0][0]!=="." || !KISALTMA.test(s.slice(0,m.index))).map(m=>m.index+m[0].length);
+}
 function menbeSetri(metn) {
   const butov = butovSetirler(metn);
   while (butov.length && kecidYazisi(butov[0].s)) butov.shift();
-  // Birləşən sətirdə sonrakı cümlə başlığa keçmir.
-  const setirler = butov.map(({s,say})=>{
-    const m = say>1 && s.match(CUMLE_SONU);
-    return m ? s.slice(0,m.index+m[0].length) : s;
+  // Birləşən sətirdə sonrakı cümlə başlığa keçmir. «SON DƏQİQƏ! Metropolitendə
+  // rəis ⏎ vəzifəsindən azad edildi» öz birinci sətrindən qısa ola bilməz.
+  const setirler = butov.map(({s,say,ilk})=>{
+    const son = say>1 ? cumleSonlari(s) : [];
+    return son.length && son[0]>=ilk ? s.slice(0,son[0]) : s;
   });
   const [ilk="", ikinci=""] = setirler;
   const ad = bezeksiz(ilk), fakt = bezeksiz(ikinci);

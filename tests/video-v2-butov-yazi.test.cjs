@@ -47,8 +47,30 @@ test("bitmiş başlığa ayrı cümlə, keçid, çağırış və siyahı qoşulm
     ["Bakıda güclü yanğın olub\noxu.az","Bakıda güclü yanğın olub"],
     ["Bakıda güclü yanğın olub\nkanalımıza abunə olun","Bakıda güclü yanğın olub"],
     ["Так выглядит новый Лисян\nподписывайся на канал","Так выглядит новый Лисян"],
+    ["Bakıda yeni park salınır\nfikrinizi şərhdə yazın","Bakıda yeni park salınır"],
+    ["Bakıda yeni park salınır\nsiz nə düşünürsünüz?","Bakıda yeni park salınır"],
+    ["Bakıda yeni park salınır\noxu.az xəbər verir ki, park Yasamal rayonunda yerləşir.","Bakıda yeni park salınır"],
+    ["Yangın kontrol altına alındı\ntakip etmeyi unutmayın","Yangın kontrol altına alındı"],
+    ["Водитель чудом выжил\nставьте лайк","Водитель чудом выжил"],
+    ["BMW M5 drifting in Dubai\ndm for credit or removal","BMW M5 drifting in Dubai"],
     ["Düzgün seçməyi öyrənin\nMütəxəssis qaydaları açıqladı","Düzgün seçməyi öyrənin"],
   ]) assert.equal(basliq(s),b,s);
+});
+
+test("birləşən başlıq öz birinci sətrindən qısa olmur, ixtisar cümləni kəsmir",()=>{
+  for (const [a,b] of [["SON DƏQİQƏ! Metropolitendə rəis","vəzifəsindən azad edildi"],["Şok! Zavodda 30 milyonluq","gizli dövriyyə aşkarlandı"],
+    ["“Qarabağ bizimdir!” şüarı Bakıda","yenidən səsləndi"],["Toyota Supra vs. BMW M5","kim qalib gələcək"],
+    ["ДТП произошло сегодня утром","на ул. Ленина, есть пострадавшие"],["Elon Musk shows the new Tesla","to Mr. Beast in Texas"]])
+    assert.equal(basliq(a+"\n"+b),a+" "+b);
+  assert.equal(basliq("Bakıda yol bağlanır, sürücülər\nehtiyatlı olmalıdır. Təmir iki gün çəkəcək"),"Bakıda yol bağlanır, sürücülər ehtiyatlı olmalıdır.");
+  assert.equal(basliq("Qarabağ 3:1 hesabı ilə\nqalib gəldi"),"Qarabağ 3:1 hesabı ilə qalib gəldi");
+});
+
+test("Facebook təsvirində siyahı maddələri və ayırıcı sətirdən sonrakı mətn başlığa yapışmır",()=>{
+  const satir=s=>Q.butovSetirler(s).map(x=>x.s);
+  assert.deepEqual(satir("Yeni ildən nələr dəyişir\n✅ pensiyalar artırılır\n✅ təqaüdlər qalxır").length,3);
+  assert.equal(basliq("Bakıda güclü yanğın olub\n.\n.\nyanğın səhər başlayıb"),"Bakıda güclü yanğın olub");
+  assert.match(require("node:fs").readFileSync(require.resolve("../.github/scripts/v2/fb-menbe.cjs"),"utf8"),/butovSetirler\(raw\)\.map\(x=>VK\.metnTemiz\(x\.s\)\)/);
 });
 
 test("hesab sətri başlığa yapışmır, komandaların sırası yoxlanır",()=>{
@@ -69,7 +91,8 @@ test("rus və ingilis nitqinin köçürülməsi tərcümə sayılmır (X 2136176
     assert.equal(Y.tercumeSetri(src,m),"",m);
   assert.equal(Y.tercumeSetri("Qovoryat na novom Lisyane L9","Qovoryat, na novom Lisyane L9"),"");
   for (const [s,m] of [["Осторожно, там лёд.","Ostorojno, tam lyod."],["у меня же","u menya je"],["Да, конечно.","Da, konechno."],
-    ["ЧТО СЛУЧИЛОСЬ С ЛЕГЕНДАРНОЙ ПОДВЕСКОЙ","ŞTO SLUÇİLOS S LEQENDARNOY PODVESKOY"],["Камера снимает номер.","Kamera snimaet nomer."]])
+    ["ЧТО СЛУЧИЛОСЬ С ЛЕГЕНДАРНОЙ ПОДВЕСКОЙ","ŞTO SLUÇİLOS S LEQENDARNOY PODVESKOY"],["Камера снимает номер.","Kamera snimaet nomer."],["Она там.","Ona tam."],["Он умер.","On umer."],
+    ["Не я трясу телефон.","Ne ya tryasu telefon."],["Что с тобой?","Çto s toboy?"]])
     assert.equal(Y.tercumeSetri(s,m),"",m);
   assert.equal(Y.tercumeSetri("We are going to test the suspension today.","We are going to test the suspension today"),"");
   assert.equal(Y.basliqSec("",{duzelis:"Şto sluçilos s leqendarnoy podveskoy?",esas:"Что случилось с легендарной подвеской?"},"Что случилось с легендарной подвеской?"),"");
@@ -89,6 +112,11 @@ test("düzgün tərcümə, adlar, markalar və türkcə başlığın tərcüməs
     ["Лобанов! Быков! Сюда!","Lobanov! Bıkov! Bura!"],
     ["Sheldon! Leonard!","Şeldon! Leonard!"],
     ["Mayday, mayday, mayday!","Meydey, meydey, meydey!"],
+    // Marka, model, ad və Azərbaycan dilində də olan söz rus köməkçi sözü sayılmır.
+    ["Ауди А6","Audi A6"],["Комплекс С-400.","S-400 kompleksi."],["Витамин А.","A vitamini."],["Астронавт НАСА.","NASA astronavtı."],
+    ["Вертолёт Ми-8.","Mi-8 vertolyotu."],["Брюс Ли.","Bryus Li."],["Редми Нот 14 Про.","Redmi Note 14 Pro."],["О, супер!","O, super!"],
+    ["Миша да Маша.","Mişa da Maşa."],["Tam o anda patladı","Tam o anda partladı"],["O da kazada öldü","O da qəzada öldü"],
+    ["I play The Last of Us.","Mən The Last of Us oynayıram."],["Гранатомёт, пулемёт, автомат.","Qranatomyot, pulemyot, avtomat."],
   ]) assert.equal(Y.tercumeSetri(s,m),m);
   assert.equal(Y.kocurme("Bakan yeni kararı bugün açıkladı","Nazir yeni qərarı bu gün açıqladı"),false);
 });
@@ -162,4 +190,18 @@ test("düzgün eşidilmiş sətir, çatışmayan söz, rəqəm və başqa dil it
   const kohne=[g(.51,6.6,"Govoryat na novom Lisyane L9 samaya horoshaya podveska")];
   for (const x of [{dil_p:.7},{deqiq:false},{yalniz_dil:true},{dil:"en"}]) assert.equal(R.berpa({...ilkin,...x},{...ilkin,hisseler:kohne},41.91),null);
   assert.equal(R.berpa(ilkin,{...ilkin,hisseler:[g(.51,6.6,"Говорят, на новом")]},41.91),null);
+});
+
+test("qısa cavab itmir, cümlə iki dəfə yazılmır, uydurma son yazı götürülmür",()=>{
+  const A1="Говорят, на новом Лисяне самая хорошая подвеска.", L1="Govoryat na novom Lisyane samaya horoshaya podveska";
+  // Dəqiq model qısa cavabı buraxıb, öz sətrini isə onun üstünə uzadıb.
+  const cavab=berpa([[0,5.5]],[[0,4.4,A1]],[g(0,4.1,L1),g(4.1,5.5,"Нет, неправда.")],5.5);
+  assert.ok(!cavab || cavab.some(h=>h[2]==="Нет, неправда."));
+  // Aradakı çox qısa sətir eyni cümləni iki dəfə yazdırmır.
+  const uzun="Говорят, на новом Лисяне самая хорошая подвеска, да, дорога у нас такая.";
+  assert.deepEqual(berpa([[0,6]],[[0,6,uzun]],[g(0,3.2,L1),g(3.2,3.3,"da"),g(3.3,6,"doroga u nas takaya")],6),[[0,6,uzun]]);
+  const son=berpa([[0,5]],[[0,3.4,A1],[3.5,4.6,"Да, конечно."]],[g(0,4.5,L1),g(4.5,5,"Да, конечно.")],5);
+  assert.ok(!son || son.filter(h=>h[2]==="Да, конечно.").length===1);
+  const uydurma=berpa([[0,7]],[[0,5,A1],[5,7,"Продолжение следует..."]],[g(0,7,L1)],7);
+  assert.ok(!uydurma || uydurma.every(h=>!/Продолжение/.test(h[2])));
 });
