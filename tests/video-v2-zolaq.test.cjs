@@ -199,3 +199,28 @@ test("son yoxlama yazının silindiyi anlara da baxır",()=>{
   assert.deepEqual(a.map(Number),a.map(Number).slice().sort((x,y)=>x-y));
   assert.deepEqual(MD.anlar(90,true,[]),MD.anlar(90,true));
 });
+
+test("sahibin videosunda silinməyən böyük yazı məzmun kimi qalır, kiçik başlıq qalmır",async()=>{
+  const Z=require("../.github/scripts/v2/zolaq.cjs"), Son=require("../.github/scripts/v2/son-kadr.cjs");
+  const siyahi=[.06,.56,.38,.42], basliq=[.1,.1,.6,.05];
+  assert.deepEqual(Z.mezmunAyir([siyahi,basliq]),{mezmun:[siyahi],qalan:[basliq]});
+  const yer=Z.kadrda([siyahi],{sx:1080,sy:1460,dx:0,dy:0});
+  assert.ok(Math.abs(yer[0][1]-.56*1460/1920)<1e-9);
+  const yoxla=async qaliq=>{
+    let iz;
+    const sebeb=await Son.yoxla("x/video.mp4",{env:{},log(){},mezmun:yer,redaksiya:{basliq:"Ən yaxşı qollar"},qaliq:q=>{iz=q;},
+      opts:{kadrlar:()=>["1","2","3"],bloklarVar:()=>true,sorgu:async(p,k,o)=>{
+        assert.deepEqual(o.redaksiya.mezmun,yer);
+        return {yad:true,blok:true,qaliq};
+      }}});
+    return {sebeb,iz};
+  };
+  const icinde={tip:"basliq",box_2d:[440,70,700,400]};
+  assert.equal((await yoxla([icinde])).sebeb,"");
+  const loqo={tip:"loqo",box_2d:[10,400,40,600]};
+  const r=await yoxla([icinde,loqo]);
+  assert.match(r.sebeb,/qalıb/);
+  assert.deepEqual(r.iz,[loqo]);
+  // Siyahının içindəki kanal loqosu məzmun sayılmır.
+  assert.match((await yoxla([{...icinde,tip:"loqo"}])).sebeb,/qalıb/);
+});

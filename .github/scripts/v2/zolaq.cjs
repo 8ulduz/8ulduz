@@ -96,6 +96,20 @@ function altyaziAyir(zolaqlar,olculer,danisiq=[],nitq) {
 // Pəncərədəki sahələri mənbənin tam kadrına qaytar.
 const menbede=(list,ic,width,height)=>ic ? list.map(([x,y,w,h])=>
   [(ic.x+x*ic.w)/width,(ic.y+y*ic.h)/height,w*ic.w/width,h*ic.h/height]) : list;
+// Sahib, 2026-12-25: onun videosunda kadrın böyük hissəsini tutan yazı (məsələn,
+// qolların 1–10 siyahısı) oyunçuları korlamadan silinmirsə, videonun öz məzmunu
+// kimi bütöv qalır. Kiçik başlıq, lövhə və loqo bu istisnaya düşmür.
+const MEZMUN=.08;
+function mezmunAyir(zolaqlar) {
+  const mezmun=(zolaqlar || []).filter(b=>sahe(b)>=MEZMUN);
+  return {mezmun,qalan:(zolaqlar || []).filter(b=>sahe(b)<MEZMUN)};
+}
+// Orijinaldakı sahələrin hazır 9:16 kadrdakı yeri.
+const kadrda=(list,m)=>list.flatMap(([x,y,w,h])=>{
+  const l=Math.max(0,(m.dx+x*m.sx)/W), t=Math.max(0,(m.dy+y*m.sy)/H);
+  const r=Math.min(1,(m.dx+(x+w)*m.sx)/W), b=Math.min(1,(m.dy+(y+h)*m.sy)/H);
+  return r>l && b>t ? [[l,t,r-l,b-t]] : [];
+});
 // Hazır 9:16 kadrda 8ulduz.az blokunun yeri. Son yoxlama bəzən bizim öz
 // loqomuzu və başlığımızı mənbə yazısı kimi göstərir.
 const OZ=[0,.705,.88,.16];
@@ -107,4 +121,4 @@ function blokOrtulu(silinen,m) {
   if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
   return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-module.exports={altyaziAyir,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};
+module.exports={altyaziAyir,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};

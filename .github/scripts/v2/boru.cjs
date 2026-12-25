@@ -72,7 +72,7 @@ let novbeBaglandi = false;
 // 32–39 s çəkdi. 10 saniyədə loqonun izi daha aydın qalır, vaxt isə azalmır.
 function silVaxti({teze,sahib,duration}, qal) {
   const bes = Math.max(20,.8*duration);
-  if (teze) return Math.round(Math.max(10,Math.min(45,bes,qal-95-1.2*duration)));
+  if (teze) return Math.round(Math.max(10,Math.min(45,bes,qal-125-1.2*duration)));
   // Önbaxış ən aşağı prioritetlə işləyir. Uzun videoda rəsmə az vaxt qalır.
   // Sahibin videosunda vaxt həddi yoxdur, keyfiyyət tam qalır.
   return sahib ? 90 : Math.round(Math.max(20,Math.min(90,bes,165-1.35*duration)));
@@ -673,6 +673,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (yazi.saxlanan.length) setir(log,"yoxla",sec.id+" — danışıq altyazısı bütöv saxlanır, sahə "+yazi.saxlanan.length,env);
   const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:yazi.zolaqlar, danisiq:yazi.danisiq, saxlanan:yazi.saxlanan, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
+  let mezmun = [];
   for (let cehd=0; ; cehd++) {
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
@@ -680,13 +681,24 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     // 24 dekabrda sahibin iki videosu ləkəli çıxdı: onlarda bu qoruma sönük
     // idi. Təmiz silinməyən görüntü heç kimdən getmir, təkrar da kömək etmir.
+    if (!rend.ok && montajOpts.sahib && !mezmun.length && /təmiz silinmir$/.test(rend.sebeb || "")) {
+      const ayri = Z.mezmunAyir(montajOpts.zolaqlar);
+      if (ayri.mezmun.length) {
+        mezmun = ayri.mezmun;
+        montajOpts.zolaqlar = ayri.qalan;
+        montajOpts.danisiq = [...(montajOpts.danisiq || []),...mezmun];
+        setir(log,"render",sec.id+" — böyük yazı videonun məzmunu kimi qalır, sahə "+mezmun.length,env);
+        cehd--;
+        continue;
+      }
+    }
     if (!rend.ok) return { ok: false, sebeb: rend.sebeb, ...(/təmiz silinmir$/.test(rend.sebeb || "") && {kod:"silinmir"}) };
     if (montajOpts.zolaqlar.length) setir(log,"render",sec.id+" — mənbə başlığı "+(rend.ic?.zolaq ? "kəsildi" : "silindi")+", sahə "+montajOpts.zolaqlar.length,env);
     if (rend.ic) setir(log,"render",sec.id+" — şablondan ayrılan çəkiliş "+rend.ic.w+"×"+rend.ic.h+", y="+rend.ic.y,env);
     if (!canli) break;
     opts.merhele?.("son-kadr");
     let qaliq;
-    const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,
+    const sebeb = await (opts.sonYoxla || Son.yoxla)(out,{env,log,f,opts,mezmun:mezmun.length && rend.cevirme ? Z.kadrda(mezmun,rend.cevirme) : [],
       yenidenOlc:cehd===0 && (sec.sahib || (Q.azSayilir(sec) && Q.montajQal(gec())>60000)),
       blokOrtulu:Z.blokOrtulu(rend.silinen,rend.cevirme),redaksiya:{...Son.ozYazimiz(title,subs,rend.subAlt,montajOpts.duration,rend.anlar),...(montajOpts.saxlanan.length && {sesMetni:nitq.slice(0,1500)})},anlar:rend.anlar,
       qaliq:q=>{ qaliq=q; }, tercume:cues.map(c=>c.m).join(" "),

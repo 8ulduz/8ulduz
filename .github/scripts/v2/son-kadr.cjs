@@ -177,7 +177,8 @@ function ozYazimiz(title,subs,subAlt,duration,anlar) {
     .map(a=>a.slice(9).join(",").replace(/\\N/g," ")).join(" ").slice(0,280));
   return yazimiz;
 }
-async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc, blokOrtulu, anlar }) {
+async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc, blokOrtulu, anlar, mezmun }) {
+  if (mezmun?.length) redaksiya={...redaksiya,mezmun};
   try {
     const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true, anlar);
     if (kadrlar.length < 3 || ((!opts.kadrlar || env?.GITHUB_ACTIONS === "true") && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
@@ -189,6 +190,11 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
     if (cavab?.yad === true || (Array.isArray(cavab?.qaliq) && cavab.qaliq.length)) {
       const iz=e=>e && (Y.nisan(e.tip) || Y.menbeBasligi(e.tip)) && Y.sahe(e);
       let izler=Array.isArray(cavab.qaliq) ? cavab.qaliq.slice(0,12) : [];
+      // Sahibin saxladığı böyük yazı qalıq deyil. İçindəki loqo isə yenə silinir.
+      const saxla=e=>mezmun?.length && Y.menbeBasligi(e?.tip) && Y.sahe(e) && Z.ortulur(Y.sahe(e),mezmun)>.5;
+      const say=izler.length;
+      izler=izler.filter(e=>!saxla(e));
+      if (say && !izler.length && cavab.blok===true) return "";
       // Bütün izlər bizim blokun öz yerindədirsə, model bizim yazını göstərib.
       // Blokun arxasında çəkiliş görünürsə, ora bir dəfə örtülür ki, altında
       // mənbə yazısı qalmadığı dəqiq olsun.
