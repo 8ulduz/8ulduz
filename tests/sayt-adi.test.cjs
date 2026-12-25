@@ -20,3 +20,14 @@ test("sayt adı: WebSite və təşkilat nişanı adın bütün yazılışların�
       assert.ok(node.alternateName.includes(alt), `${type}: «${alt}» yazılışı`);
   }
 });
+
+// Sahib, 2026-12-25: «saytın tanınması»: Bing-də «8ulduz.az» sorğusunda baş səhifə ilk 10-da yox idi, profillər isə var idi.
+// sameAs təşkilatı onun rəsmi profillərinə bağlayır (axtarış sistemi bilik panelini və adı onlardan tanıyır).
+test("təşkilat nişanı rəsmi profilləri sameAs ilə göstərir", () => {
+  const graph = JSON.parse(HTML.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+  const org = graph.find(n => n["@type"] === "NewsMediaOrganization");
+  for (const url of ["https://www.instagram.com/8ulduz.az/", "https://www.facebook.com/8ulduz.az", "https://www.tiktok.com/@8ulduz.az",
+                     "https://www.youtube.com/@8ULDUZ", "https://t.me/sekkizulduz_az", "https://play.google.com/store/apps/details?id=az.ulduz8.app"])
+    assert.ok((org.sameAs || []).includes(url), `sameAs: ${url}`);
+  for (const url of org.sameAs) assert.match(url, /^https:\/\//);
+});

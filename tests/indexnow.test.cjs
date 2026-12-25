@@ -74,6 +74,9 @@ test("indexnow: service and topic pages from the sitemaps are sent too, each onc
     `<url><loc>https://8ulduz.az/xeber/${"a".repeat(16)}/</loc></url><url><loc>https://example.com/bolme/x/</loc></url><url><loc>https://8ulduz.az/bolme/A%20b/</loc></url></urlset>`;
   const pages = I.sitemapPages(xml, `<urlset><url><loc>https://8ulduz.az/rayon/quba/</loc></url><url><loc>https://8ulduz.az/bolme/hava/</loc></url></urlset>`, "");
   assert.deepEqual(pages, ["bolme/namaz/baki/", "bolme/hava/", "rayon/quba/"], "kök, xəbər (öz siyahısı var), başqa sayt və qəribə ünvan yox; təkrar bir dəfə");
+  // Günlük arxiv (updater.write_story_archive, 2026-12-25): xeber/ altındadır, amma xəbər siyahısında yoxdur — sitemap-dən gedir.
+  assert.deepEqual(I.sitemapPages(`<loc>https://8ulduz.az/xeber/gun/</loc><loc>https://8ulduz.az/xeber/gun/2026-12-25/</loc><loc>https://8ulduz.az/xeber/${"b".repeat(16)}/</loc>`),
+    ["xeber/gun/", "xeber/gun/2026-12-25/"]);
   const index = { ["a".repeat(16)]: [T - 60, 4, "gundem"] }, posts = [], heads = [];
   const fetch = async (url, init) => {
     if (init.method === "GET") return { status: 200, text: async () => "k".repeat(32) };

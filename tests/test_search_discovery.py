@@ -452,7 +452,7 @@ class NewsSitemapTest(unittest.TestCase):
             self.assertEqual(updater._own_pages_on_disk({}, now=now), [], 'qovluq yoxdursa boş')
         src = inspect.getsource(updater.write_public)
         self.assertIn('own = own + _own_pages_on_disk(stories or read_story_index())', src, 'lentdəkilər + diskdəkilər')
-        self.assertIn('write_sitemap(stories, digests, own)', src)
+        self.assertIn('write_sitemap(stories, digests, own, archive)', src)   # archive: günlük arxiv (tests/test_xeber_arxiv.py)
 
 
 class OldStoryPagesTest(unittest.TestCase):

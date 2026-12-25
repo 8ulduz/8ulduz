@@ -27,7 +27,8 @@ function sitemapPages(...xmls) {
   const out = new Set();
   for (const xml of xmls) for (const m of String(xml || "").matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const rel = m[1].startsWith(SITE) ? m[1].slice(SITE.length) : "";
-    if (/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/.test(rel) && !rel.startsWith("xeber/")) out.add(rel);
+    // xeber/<id>/ öz siyahısındandır (index); xeber/gun/ günlük arxivi (updater.write_story_archive) isə sitemap-dəndir.
+    if (/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/.test(rel) && (!rel.startsWith("xeber/") || rel.startsWith("xeber/gun/"))) out.add(rel);
   }
   return [...out];
 }
