@@ -2,6 +2,7 @@
 // Həm updater.py (content_policy.py), həm brauzer (app.js) bu faylı oxuyur; Dəyər təmiz JSON olmalıdır, şərhlərdə fiqurlu mötərizə işlətməyin.
 window.CONTENT_POLICY = {
   "azSources": {
+    "Avtosfer.az": ["avtosfer.az"], "Medianews.az": ["medianews.az"], "Pravda.az": ["pravda.az"], "Aktual.Media": ["aktual.media"], "Yeni Sabah": ["yenisabah.az"],
     "AZƏRTAC": ["azertag.az"], "AZƏRTAC (Regionlar)": ["azertag.az"], "APA": ["apa.az"], "APA Sport": ["apasport.az"],
     "Sportinfo": ["sportinfo.az"], "Qol.az": ["qol.az"], "Fanat.az": ["fanat.az"], "Oxu.az": ["oxu.az"], "Publika.az": ["publika.az"], "Lent.az": ["lent.az"],
     "Axar.az": ["axar.az"], "Olke.az": ["olke.az"], "Yenicag.az": ["yenicag.az"], "AzVision.az": ["azvision.az"],

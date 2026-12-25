@@ -21,6 +21,10 @@
     {"ad":"Gəncəxəbər","kanal":"gencexeber.az","sayt":"https://gencexeber.az/","lent":"https://gencexeber.az/butun-xeberler","nov":"gence"},
     {"ad":"Axar.az","kanal":"axar.az","sayt":"https://axar.az/","lent":"https://axar.az/rss/","nov":"rss"},
     {"ad":"Aznews.az","kanal":"www.aznews.az","sayt":"https://www.aznews.az/","lent":"https://www.aznews.az/rss/","nov":"rss"},
-    {"ad":"Azpolitika.info","kanal":"azpolitika.info","sayt":"https://azpolitika.info/","lent":"https://azpolitika.info/rss","nov":"rss"}
+    {"ad":"Azpolitika.info","kanal":"azpolitika.info","sayt":"https://azpolitika.info/","lent":"https://azpolitika.info/rss","nov":"rss"},
+    {"ad":"Avtosfer.az","kanal":"avtosfer.az","sayt":"https://avtosfer.az/","lent":"https://avtosfer.az/az/son-xeberler","nov":"avtosfer"},
+    {"ad":"Medianews.az","kanal":"medianews.az","sayt":"https://medianews.az/","lent":"https://medianews.az/feed","nov":"rss"},
+    {"ad":"Pravda.az","kanal":"pravda.az","sayt":"https://pravda.az/","lent":"https://pravda.az/rss.xml","nov":"rss"},
+    {"ad":"Aktual.Media","kanal":"aktual.media","sayt":"https://aktual.media/","lent":"https://aktual.media/feed/","nov":"rss"}
   ]
 }

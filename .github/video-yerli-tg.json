@@ -1,6 +1,6 @@
 {
   "_izah": "Yalnız video axtarışı üçün əlavə yerli kanallar. Nümunələr yoxlama üçündür, paylaşım növbəsinə daxil edilmir. Hər nümunənin ilk 32 baytı sorğulanıb (HTTP 206, MP4 ftyp). bayt faylın tam ölçüsüdür. sonVideo yoxlanmış nümunənin UTC vaxtıdır.",
-  "yoxlanib": "2026-12-16",
+  "yoxlanib": "2026-12-25",
   "telegram": [
     {"ad": "Oxu.az", "kanal": "xeberleroxu", "sayt": "https://oxu.az/", "basliq": "Oxu.az Video", "yoxlama": "Oxu.az məqaləsinin içindəki Telegram vidceti t.me/xeberleroxu/181291, kanal başlığı Oxu.az Video və birbaşa video", "numune": "xeberleroxu/181291", "sonVideo": "2026-12-16T08:49:33.000Z", "bayt": 7908885},
     {"ad": "AzTV", "kanal": "aztv_resmi", "sayt": "https://aztv.az/", "basliq": "AzTV", "yoxlama": "aztv.az → t.me/aztv_resmi, Telegram təsdiq nişanı", "numune": "aztv_resmi/50458", "sonVideo": "2026-12-16T00:10:39.000Z", "bayt": 1931107},
@@ -30,6 +30,9 @@
     {"ad": "Bakı Metropoliteni", "kanal": "bakumetro", "sayt": "https://metro.gov.az/", "basliq": "\"Bakı Metropoliteni\" QSC", "yoxlama": "metro.gov.az → t.me/bakumetro", "numune": "bakumetro/2702", "sonVideo": "2026-12-15T16:30:18.000Z", "bayt": 14669594},
     {"ad": "Azərbaycan Dəmir Yolları", "kanal": "azerbaycandemiryollari", "sayt": "https://ady.az/", "basliq": "Azərbaycan Dəmir Yolları", "yoxlama": ".github/oz-menbeler.txt → t.me/s/azerbaycandemiryollari, Telegram təsdiq nişanı", "numune": "azerbaycandemiryollari/3766", "sonVideo": "2026-12-15T12:19:16.000Z", "bayt": 10293588},
     {"ad": "Daxili İşlər Nazirliyi", "kanal": "polisazerbaycan", "sayt": "https://mia.gov.az/", "basliq": "Azərbaycan Respublikasının Daxili İşlər Nazirliyi", "yoxlama": "mia.gov.az → t.me/polisazerbaycan, Telegram təsdiq nişanı", "numune": "polisazerbaycan/7241", "sonVideo": "2026-12-15T06:56:07.000Z", "bayt": 7555302},
-    {"ad": "Dövlət Gömrük Komitəsi", "kanal": "gomrukaz", "sayt": "https://customs.gov.az/", "basliq": "Dövlət Gömrük Komitəsi", "yoxlama": "customs.gov.az → t.me/gomrukaz", "numune": "gomrukaz/15910", "sonVideo": "2026-12-11T16:41:47.000Z", "bayt": 7250860}
+    {"ad": "Dövlət Gömrük Komitəsi", "kanal": "gomrukaz", "sayt": "https://customs.gov.az/", "basliq": "Dövlət Gömrük Komitəsi", "yoxlama": "customs.gov.az → t.me/gomrukaz", "numune": "gomrukaz/15910", "sonVideo": "2026-12-11T16:41:47.000Z", "bayt": 7250860},
+    {"ad": "Yeni Sabah", "kanal": "yenisabah", "sayt": "https://yenisabah.az/", "basliq": "Yeni Sabah 🇦🇿", "yoxlama": "t.me/s/yenisabah təsvirində yenisabah.az", "numune": "yenisabah/33137", "sonVideo": "2026-12-25T04:21:21.000Z", "bayt": 1400563},
+    {"ad": "Medianews.az", "kanal": "medianewsaz", "sayt": "https://medianews.az/", "basliq": "Medianews.az", "yoxlama": "medianews.az → t.me/medianewsaz", "numune": "medianewsaz/40966", "sonVideo": "2026-12-24T17:07:04.000Z", "bayt": 8458042},
+    {"ad": "Pravda.az", "kanal": "Azpravda", "sayt": "https://pravda.az/", "basliq": "PRAVDA.AZ", "yoxlama": "pravda.az → t.me/Azpravda", "numune": "Azpravda/2680", "sonVideo": "2026-12-24T16:02:19.000Z", "bayt": 3851441}
   ]
 }

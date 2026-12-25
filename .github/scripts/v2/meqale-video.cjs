@@ -73,7 +73,8 @@ function variant(url,embed) {
 // Pleyer yalnız adı yazılan saytın öz məqaləsində, mətn blokunun içində oxunur.
 const SAYTLAR={
   "Milli.az":{unvan:/^https:\/\/news\.milli\.az\/[\w-]+\/[1-9]\d{0,11}\.html$/,blok:/<div\s+class=["']article_text["']\s*>/i},
-  "Day.Az":{unvan:/^https:\/\/news\.day\.az\/azerinews\/[1-9]\d{0,11}\.html$/,blok:/<div\s+class=["']article-body["']\s*>/i}
+  "Day.Az":{unvan:/^https:\/\/news\.day\.az\/azerinews\/[1-9]\d{0,11}\.html$/,blok:/<div\s+class=["']article-body["']\s*>/i},
+  "Medianews.az":{unvan:/^https:\/\/medianews\.az\/[\w-]+$/,blok:/<div\s+id=["']news-content["']\s+class=["']news-content-wrapper["']\s*>/i}
 };
 function newsTubeSayt(x) {
   const s=Object.hasOwn(SAYTLAR,x.source) && SAYTLAR[x.source];

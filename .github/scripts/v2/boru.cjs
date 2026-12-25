@@ -350,7 +350,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const tEnd = saat();
   opts.merhele?.("endirme");
   const is = path.join(dir, "in.mp4");
-  const en = sec.tur === "tgfile" || sec._aciqHash ? require("./sahib.cjs").gotur(sec,dir,is) : sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f, sec);
+  const en = sec.tur === "tgfile" || sec._aciqHash ? require("./sahib.cjs").gotur(sec,dir,is) : sec._tgApi ? require("./tg-api.cjs").gotur(sec,dir,is) : sec._kataloq ? require("./sahne.cjs").gotur(sec, opts.filmDir || dir, is) : await (opts.endir || MD.endir)(sec.url, is, f, sec);
   const endirme = saat() - tEnd;
   if (!en.ok) return { ok: false, sebeb: en.sebeb };
   let info = (opts.probe || MD.probe)(is);
