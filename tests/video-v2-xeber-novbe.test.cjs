@@ -388,3 +388,32 @@ test("Linux-da nəvə proseslər tapılır, dayanır və davam edir",{skip:proce
     for (const p of l) process.kill(p,"SIGKILL");
   } finally { c.kill("SIGKILL"); }
 });
+
+test("yeni kod birləşəndə gedən xəbər və sahib montajı itmir, keçid 20 dəqiqədən çox gecikmir",async()=>{
+  const {dovrler}=require("../.github/scripts/v2/demon.cjs");
+  const yoxla=async bosalir=>{
+    let t=1e9, say=0;
+    const r=await dovrler({env:{VIDEO_V2_OMUR_MS:"20700000"},indi:()=>t,log(){},gozle:async()=>{t+=60000;},
+      bir:async yeniKod=>{ say++; yeniKod(); },montaj:{yarimciq:()=>say<bosalir,dayandir(){}},varis:async()=>({ok:true})});
+    assert.equal(r.ok,true);
+    return say;
+  };
+  assert.equal(await yoxla(0),1,"iş yoxdursa keçid dərhaldır");
+  assert.equal(await yoxla(5),5,"iş bitən kimi keçir");
+  assert.equal(await yoxla(1e6),21,"növbə boşalmasa 20 dəqiqə");
+});
+test("proses bağlananda yalnız gedən montajçılar dayandırılır",()=>{
+  const {yarimciq,dayandir,isler}=require("../.github/scripts/v2/montaj.cjs");
+  const evvel=new Map(isler), sig=[];
+  try {
+    isler.clear();
+    isler.set("baxis",{pid:20});
+    assert.equal(yarimciq(),false,"önbaxış keçidi gecikdirmir");
+    isler.set("sahib",{pid:30,msg:{sebeb:"x"}});
+    assert.equal(yarimciq(),false,"uğursuz iş gözlənilmir");
+    isler.set("xeber",{msg:{hazir:{}}});
+    assert.equal(yarimciq(),true,"hazır xəbər əvvəl göndərilir");
+    assert.equal(dayandir({kill:(p,x)=>sig.push(p+" "+x),tap:p=>[p+1]}),1);
+    assert.deepEqual(sig,["20 SIGKILL","21 SIGKILL"]);
+  } finally { isler.clear(); for (const [k,v] of evvel) isler.set(k,v); }
+});

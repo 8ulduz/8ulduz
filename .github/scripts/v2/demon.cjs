@@ -194,10 +194,15 @@ function jurnal(env, s) {
   if (env.GITHUB_ACTIONS === "true" && /v2 (hava|post|gecikme|canli|seri|geri|kecid|varis|fetch|sec|secim|durum|kilid|merhele|tesdiq|mix):/.test(s)) console.log(`::notice::${String(s).replace(/\n/g, " ").slice(0, 400)}`);
   return durumYaz(env, s);
 }
-async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, varis = novbeti, fetch: f } = {}) {
+// 25 dekabrda yeni kod birləşəndə seçim dərhal dayandı, köhnə proses isə sahibin
+// montajını 11 dəqiqə gözləyib nəticəsini atdı. İndi gedən iş əvvəl çatdırılır,
+// xəbər seçimi davam edir. Növbə boşalmasa, keçid ən çox bu qədər gecikir.
+const KECID_GOZLE = 20*60e3;
+async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, montaj = require("./montaj.cjs"), varis = novbeti, fetch: f } = {}) {
   const limit = omurMs(env);
   const basla = indi();
-  let yenile = false;
+  let yenile = false, kecid = 0;
+  const yeniKod = () => { yenile = true; kecid ||= indi(); };
   const state = bir ? null : H.oxu(fayl);
   if (state) {
     const rejim = baslangicRejimi(state,env);
@@ -211,18 +216,18 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     while (!dayan()) {
       if (limit && indi() - basla >= limit) break;
       const bas = indi();
-      if (bir) await bir();
+      if (bir) await bir(yeniKod);
       else {
-        lentYenile(env, bas, git, () => { yenile = true; });
+        lentYenile(env, bas, git, yeniKod);
         try { await birDovr({ state, env, log, dir, fetch: f, tgLent, oyat:siqnal?.oyat }); }
         finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
       }
       if (dayan()) break;
       if (limit && indi() - basla >= limit) break;
-      if (yenile && limit && env.VIDEO_V2_VARIS !== "0") {
-        yenile = false;
+      if (yenile && limit && env.VIDEO_V2_VARIS !== "0" && !(montaj.yarimciq() && indi()-kecid < KECID_GOZLE)) {
+        yenile = false; kecid = 0;
         await require("./catdir.cjs").bitir();
-        H.yaz(fayl, state);
+        if (state) H.yaz(fayl, state);
         const v = await varis(env,f).catch(() => null);
         if (v?.ok) {
           setir(log,"varis","yeni video kodu üçün əsas budaqdan növbəti iş çağırıldı",env);
@@ -237,7 +242,7 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
       const fasilə = Math.max(0, Math.min(Q.POLL_MS - (indi() - bas), qalan, lentQal, havaQal));
       await (siqnal?.gozle || gozleFn)(fasilə);
     }
-  } finally { tgLent?.dayan(); }
+  } finally { tgLent?.dayan(); if (state) montaj.dayandir(); }
   if (state) {
     await require("./catdir.cjs").bitir();
     H.yaz(fayl, state);
