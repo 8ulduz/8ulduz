@@ -1,12 +1,20 @@
 // Müvəqqəti sınaq: heç nə paylaşmır, model xidmətinə sorğu yoxdur.
 const fs=require("fs"),{spawnSync}=require("child_process"),D=process.env.NUMUNE;fs.mkdirSync(D,{recursive:true});
-const MD=require("./media.cjs");
+const MD=require("./media.cjs"),VB=require("../video-berpa.cjs"),ZL=require("./zolaq.cjs");
 const al=async u=>Buffer.from(await (await fetch(u)).arrayBuffer());
 (async()=>{
- const h=await (await fetch("https://t.me/aztv_resmi/50607?embed=1&single")).text();
- fs.writeFileSync("/tmp/q.mp4",await al(/<video[^>]*src="([^"]+)"/.exec(h)[1].replace(/&amp;/g,"&")));
- const p=MD.probe("/tmp/q.mp4");console.log("SINAQ",JSON.stringify({w:p.width,h:p.height,d:p.duration,fps:p.fps}));
+ const h=await (await fetch("https://t.me/aztv_resmi/50607?embed=1&single")).text(),f="/tmp/q.mp4";
+ fs.writeFileSync(f,await al(/<video[^>]*src="([^"]+)"/.exec(h)[1].replace(/&amp;/g,"&")));
+ const p=MD.probe(f),z=[[.045,.66,.76,.145]],o=[[.045,.615,.22,.045]];
  const ff=(...a)=>spawnSync("ffmpeg",["-loglevel","error","-y",...a],{stdio:"inherit"});
- ff("-i","/tmp/q.mp4","-vf","fps=12/"+Math.floor(p.duration)+",scale=480:-2,tile=4x3","-frames:v","1","-q:v","3",D+"/q-asl.jpg");
- ff("-ss","30","-i","/tmp/q.mp4","-vf","scale=960:-2","-frames:v","1","-q:v","2",D+"/q-tek.jpg");
+ const ol=VB.olc({file:f,zolaqlar:[...z,...o],duration:p.duration}),b=ZL.butov({zolaqlar:z,ortuk:o,danisiq:[],sehne:[]},ol);
+ console.log("SINAQ olc",JSON.stringify(ol),JSON.stringify(b));
+ for(const kesik of [false,true])try{
+  const ad="q-"+(kesik?"kesik":"yeni"),out="/tmp/"+ad+".mp4",t=Date.now();const errs=[];
+  const run=(c,a,op)=>{const r=spawnSync(c,a,op);if(c==="python3")errs.push(String(r.stdout||"").slice(0,40).trim()+" || "+String(r.stderr||"").replace(/.*onnxruntime.*\n?/g,"").slice(-300));return r;};
+  const r=MD.render({file:f,out,title:"Qrip tüğyan edir: özümüzü necə qoruyaq?",duration:p.duration,kadrlar:MD.kadrlar(f,"/tmp/kd"+ad),yazilar:b.sehne,danisiq:b.danisiq,obyektler:[],zolaqlar:b.zolaqlar,ortuk:b.ortuk,guc:0,zolaqGuc:0,kesik,silVaxt:60});
+  console.log("SINAQ",ad,r.ok?"OK":r.sebeb,((Date.now()-t)/1000).toFixed(0)+"s",errs.join(" ## ").replace(/\s+/g," "));
+  if(!r.ok)continue;
+  ff("-i",out,"-vf","fps=12/"+Math.floor(p.duration)+",scale=360:-2,tile=6x2","-frames:v","1","-q:v","3",D+"/"+ad+".jpg");
+ }catch(e){console.log("SINAQ səhv",kesik,e.message);}
 })();
