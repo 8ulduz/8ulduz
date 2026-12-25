@@ -83,6 +83,20 @@ test("Kəsimdən sonra yeni kənarda qalan ikinci lövhə əvvəl silinir, iz qa
   assert.ok(c.ic.h>.55*848 && c.silinen.length===1);
 });
 
+test("Silinməyən lövhə kənarda olmasa da video itmir, lövhədən yuxarısı qalır",()=>{
+  // tg-aztv_resmi/50607: sinənin üstündə üç sətirlik mavi lövhə.
+  const lovhe=[[.045,.66,.76,.145]], o={width:352,height:640};
+  assert.equal(Z.qur(lovhe,o).ic,null,"əvvəl yerində silinir");
+  assert.equal(Z.qur(lovhe,{...o,kesik:true}).ic,null,"iz qalanda daha güclü silmə var");
+  const r=Z.qur(lovhe,{...o,kesik:true,son:true});
+  assert.ok(r.ic.zolaq && r.ic.y===0 && r.ic.h<=.66*640 && r.ic.h>=.63*640);
+  assert.deepEqual(r.silinen,[]);
+  // Danışığın altyazısı və çəkilişin yarıdan çoxu kəsilmir, kiçik yazı üçün kəsim yoxdur.
+  assert.equal(Z.qur(lovhe,{...o,kesik:true,son:true,danisiq:[[.1,.9,.8,.05]]}).ic,null);
+  assert.equal(Z.qur([[.1,.52,.6,.1],[.1,.2,.6,.1]],{...o,kesik:true,son:true}).ic,null);
+  assert.equal(Z.qur([[.1,.7,.2,.05]],{...o,kesik:true,son:true}).ic,null);
+});
+
 test("Şablondan ayrılmış çəkilişin içində kəsim mənbənin ölçüsünə qaytarılır",()=>{
   const ic={x:0,y:400,w:1080,h:1000,W0:1080,H0:1920,pay:52,xett:.9};
   const r=Z.qur([[0,1250/1920,1,150/1920]],{width:1080,height:1920,ic});

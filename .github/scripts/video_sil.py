@@ -774,14 +774,18 @@ def search(file,plan,config,models,panels,frames=None):
     return plan
 
 
-def frame_by_frame(plan):
-    """Every frame is painted from itself from now on. The painter draws a
-    strip well, but not a third of the picture."""
+def too_large(plan):
+    """The painter draws a strip well, but not a third of the picture."""
     size=min(plan.lw,plan.lh)
     masks=plan.masks or [plan.always]
     # The border of the picture is an end as well.
     thick=np.mean([cv.distanceTransform(cv.copyMakeBorder(m,1,1,1,1,cv.BORDER_CONSTANT,value=0),cv.DIST_L2,3).max()>.14*size for m in masks])
-    if thick>.2 or np.mean([(m>0).mean() for m in masks])>.3:
+    return bool(thick>.2 or np.mean([(m>0).mean() for m in masks])>.3)
+
+
+def frame_by_frame(plan):
+    """Every frame is painted from itself from now on."""
+    if too_large(plan):
         raise Heavy('too large a place')
     # A caption shown for a moment is measured less exactly than one which
     # stays. A thin rest of its plate would be seen as a white line.

@@ -369,8 +369,8 @@ function altBlok(title, duration, dest, { width, height, yazilar, obyektler = []
   const b = V.blok(p);
   return { ass: dest, logoY: b.logoY, band, panel, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fontDir) ? fontDir : "" };
 }
-// Yazı görüntüdən təmiz silinmirsə və çəkilişin kənarındadırsa, video itmir:
-// həmin kənar kəsilir.
+// Yazı görüntüdən təmiz silinmirsə, video itmir: lövhənin olduğu hissə
+// kəsilir, əsl görüntünün qalanı göstərilir.
 function render(o, run = spawnSync) {
   const r = cek(o,run);
   if (r.ok || !r.kesile || r.sebeb !== require("../video-berpa.cjs").AGIR) return r;
@@ -408,8 +408,10 @@ function cek(o, run) {
   const sablon = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
   // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə görüntüdən silinir.
   const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq};
-  const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik}), ic = zolaq.ic;
-  const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true}).ic?.h !== ic?.h;
+  const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik,son:!!o.kesik}), ic = zolaq.ic;
+  const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true,son:true}).ic?.h !== ic?.h;
+  // Təzə xəbərdə kəsim mümkündürsə, silinməyəcəyi bilinən lövhəyə vaxt getmir.
+  o.kesile = kesile && !!o.teze;
   if (ic) {
     o.ic = ic;
     o.ortuk = (o.ortuk || []).filter(q=>icQutular([q],ic).length);
@@ -488,7 +490,7 @@ function yig(o,alt,run) {
     args.splice(args.indexOf(alt.logo)+1,0,"-f","rawvideo","-pix_fmt","bgr24",
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
-      input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,pencere:o.ic ? [o.ic.x,o.ic.y,o.ic.w,o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt}),
+      input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,pencere:o.ic ? [o.ic.x,o.ic.y,o.ic.w,o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt,...(o.kesile && {kesile:true})}),
       encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? 305000 : DUNYA_MS,killSignal:"SIGKILL"
     });
     // Montajın hansı addımda ləngidiyi jurnalda görünsün.
