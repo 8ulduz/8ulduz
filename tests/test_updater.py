@@ -2634,6 +2634,25 @@ class SharePagesTest(unittest.TestCase):
                     self.assertTrue(updater.json.loads((pathlib.Path(tmp) / name).read_text(encoding="utf-8")).get("sharePages"), name)
 
 
+class NewsSizeTest(unittest.TestCase):
+    """2026-12-25: günorta news.json büdcə həddini keçdi, hər PR-ın yoxlaması qırmızı oldu."""
+
+    def test_only_the_oldest_ordinary_rows_leave_a_file_that_is_too_large(self):
+        word = lambda i, n: updater.hashlib.sha256(f"{i}-{n}".encode()).hexdigest()
+        rows = [{"id": str(i), "title": word(i, 0), "summary": word(i, 1), "source": "8ULDUZ" if i == 398 else "APA",
+                 "category": "prezident" if i == 399 else "olke", "publishedAt": f"2026-12-25T{23 - i // 60:02}:{59 - i % 60:02}:00+00:00"} for i in range(400)]
+        dump = lambda r: json.dumps(r)
+        size = lambda r: len(updater.zlib.compress(dump(r).encode(), 9))
+        self.assertIs(updater.fit_news(rows, dump), rows, "kiçik fayla toxunulmur")
+        limit = int(size(rows) * .9)
+        got = updater.fit_news(rows, dump, limit)
+        self.assertLessEqual(size(got), limit)
+        self.assertGreater(len(got), 330)
+        ids = [int(a["id"]) for a in got]
+        self.assertEqual(ids, [*range(len(got) - 2), 398, 399], "yalnız ən köhnə adi xəbərlər çıxır, sıra qalır")
+        self.assertLess(updater.NEWS_GZ_MAX, json.loads((updater.ROOT / "tests/budce.json").read_text(encoding="utf-8"))["melumat"]["news.json.gz"])
+
+
 class NationalTeamsTest(unittest.TestCase):
     """Sahib, 2026-11-07: «Milli komandalar» — ölkənin yarışı komanda səhifəsində (faylları .github/scripts/milli.cjs yazır)."""
 

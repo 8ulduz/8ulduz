@@ -2412,6 +2412,23 @@ def write_latest(articles, previous):
     _save_cache(RECENT_FILE, recent)
 
 
+NEWS_GZ_MAX = 250_000  # news.json gzip; büdcə həddi 260 000 (tests/budce.json). 2026-12-25 günorta yeni mənbələrlə 260 648 oldu
+
+
+def fit_news(rows, dump, limit=NEWS_GZ_MAX):
+    """Fayl həddi keçəndə ən köhnə adi xəbərlər çıxır. Prezident bölməsi və öz xəbərlərimiz qalır, sıra dəyişmir."""
+    for _ in range(8):
+        n = len(zlib.compress(dump(rows).encode("utf-8"), 9))
+        if n <= limit:
+            break
+        old = sorted((a for a in rows if a.get("category") != "prezident" and a.get("source") != "8ULDUZ"), key=lambda a: a.get("publishedAt") or "")
+        drop = {id(a) for a in old[:max(5, math.ceil(len(rows) * (n - limit) / n))]}
+        if not drop:
+            break
+        rows = [a for a in rows if id(a) not in drop]
+    return rows
+
+
 def write_news(data):
     """news.json. NEWS_LANG_FILES ilə (yeni pipeline.sh; QIRMIZI XƏTT 3): news.json = azərbaycanca sətirlər + xarici idman (sahibin qaydası:
     idman bölməsi bütün dillərdədir), news.<dil>.json = yalnız o dilin sətirləri (rus/ingilis/türk oxucuya azərbaycanca və türkcə xəbər düşmür);
@@ -2427,7 +2444,8 @@ def write_news(data):
         rows = [a for a in articles if a.get("lang") == code]
         _write_atomic(OUT_FILE.with_name(f"news.{code}.json"), dump({"updatedAt": data["updatedAt"], "count": len(rows), "articles": rows}), encoding="utf-8")
     own = [a for a in articles if (a.get("lang") or "az") not in NEWS_LANGS or a.get("category") == "idman"]
-    _write_atomic(OUT_FILE, dump({"updatedAt": data["updatedAt"], "count": len(own), "langs": list(NEWS_LANGS), "articles": own}), encoding="utf-8")
+    full = lambda rows: dump({"updatedAt": data["updatedAt"], "count": len(rows), "langs": list(NEWS_LANGS), "articles": rows})
+    _write_atomic(OUT_FILE, full(fit_news(own, full)), encoding="utf-8")
 
 
 # Sayt baş səhifənin yuxarısını bu xəbərlərdən qurur, tam lent sonra gəlir. Eyni blok alınmalıdır ki, tam lent gələndə ekran dəyişməsin:
