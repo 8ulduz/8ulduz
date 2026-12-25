@@ -91,18 +91,51 @@ class ArchiveEndToEndTest(unittest.TestCase):
         self.assertIn(f'<h2><a href="{updater.SITE}bolme/idman/">', archive, 'bölmələr üzrə')
         self.assertIn(f'<h2><a href="{updater.SITE}bolme/iqtisadiyyat/">', archive)
 
-    def test_expired_and_removed_pages_leave_the_archive(self):
+    def days(self):
+        return sorted(p.name for p in (self.root / 'xeber' / 'gun').iterdir() if p.is_dir())
+
+    def test_story_removed_by_the_owner_leaves_its_day_page_the_section_and_the_sitemap(self):
+        keep, drop = story(1, hours=3), story(2, hours=3.5)
+        self.feed = [keep, drop]
+        updater.write_public()
+        day = self.root / 'xeber' / 'gun' / self.days()[0] / 'index.html'
+        self.assertIn(drop['id'], day.read_text(encoding='utf-8'))
+        self.new_job()
+        with patch.object(updater, 'removed_ids', return_value={drop['id']}):   # sahib xəbəri çıxardı (content_policy qeydi)
+            updater.write_public()
+        page = day.read_text(encoding='utf-8')
+        self.assertNotIn(drop['id'], page, 'çıxarılan xəbər günün səhifəsindən düşür')
+        self.assertIn(keep['id'], page, 'həmin günün qalan xəbəri qalır')
+        self.assertNotIn(drop['id'], (self.root / 'bolme' / 'idman' / 'index.html').read_text(encoding='utf-8'))
+        self.assertNotIn(drop['id'], (self.root / 'sitemap.xml').read_text(encoding='utf-8'))
+        self.assertIn('>1 xəbər<', (self.root / 'xeber' / 'gun' / 'index.html').read_text(encoding='utf-8'))
+
+    def test_pages_older_than_thirty_days_leave_the_archive_and_the_empty_day_is_deleted(self):
         rows = [story(1, hours=3), story(2, hours=3 + 26)]
         self.feed = rows
         updater.write_public()
-        before = {p.name for p in (self.root / 'xeber' / 'gun').iterdir() if p.is_dir()}
-        self.assertTrue(before)
-        updater.write_story_pages([], now=updater.time.time() + 31 * 86400)   # 30 gün keçdi: səhifələr silinir
+        self.assertTrue(self.days())
         self.new_job()
-        updater.write_public()
-        self.assertEqual([p.name for p in (self.root / 'xeber' / 'gun').iterdir() if p.is_dir()], [], 'boş günün qovluğu silinir')
+        later = updater.time.time() + 31 * 86400
+        with patch.object(updater.time, 'time', return_value=later):   # 31 gün sonrakı dövrə (bütün write_public saatı)
+            updater.write_public()
+        self.assertEqual(self.days(), [], 'boş günün qovluğu silinir')
         self.assertNotIn(rows[0]['id'], (self.root / 'xeber' / 'gun' / 'index.html').read_text(encoding='utf-8'))
         self.assertNotIn(f'xeber/{rows[0]["id"]}/', (self.root / 'sitemap.xml').read_text(encoding='utf-8'))
+
+    def test_a_failed_step_upstream_does_not_wipe_the_archive(self):
+        self.feed = [story(1, hours=3), story(2, hours=30)]
+        updater.write_public()
+        before = self.days()
+        pages = {d: (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in before}
+        for step in ('write_story_pages', '_story_titles'):
+            self.new_job()
+            with self.subTest(step=step), patch.object(updater, step, side_effect=RuntimeError('sınaq')):
+                updater.write_public()
+                self.assertEqual(self.days(), before, 'günlər silinmir')
+                for d in before:
+                    self.assertEqual((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8'), pages[d])
+                    self.assertIn(f'{updater.SITE}xeber/gun/{d}/', (self.root / 'sitemap.xml').read_text(encoding='utf-8'), 'xəritədə qalır')
 
     def test_unchanged_day_is_not_rewritten(self):
         self.feed = [story(1, hours=30)]
@@ -134,7 +167,18 @@ class ArchiveLimitsTest(unittest.TestCase):
             locs = [e.text for e in ET.parse(pathlib.Path(tmp) / 'sitemap.xml').getroot().iter(NS)]
         self.assertEqual(sum('/xeber/' in u and '/gun/' not in u for u in locs), 9000, '5 000 həddi yoxdur')
         self.assertLessEqual(len(locs), 50000, 'bir xəritədə ən çox 50 000 ünvan')
-        self.assertLessEqual(updater.STORY_SITEMAP_MAX + 400, 50000)
+
+    def test_sitemap_never_exceeds_fifty_thousand_urls_and_keeps_own_pages(self):
+        stories = {f'{i:016x}': [1798200000 - i * 60, 4, 'gundem', updater.STORY_VER] for i in range(1, 49901)}
+        own = [{'id': f'{0xf000000000000000 + i:016x}', 'sourceUrl': f'{updater.SITE}xeber/{0xf000000000000000 + i:016x}/',
+                'publishedAt': '2026-12-25T08:00:00+00:00'} for i in range(900)]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'SITEMAP_FILE', pathlib.Path(tmp) / 'sitemap.xml'), \
+                patch.object(updater, 'STORY_SITEMAP_MAX', 49900):
+            updater.write_sitemap(stories, (), own, {'2026-12-25': 1798200000})
+            locs = [e.text for e in ET.parse(pathlib.Path(tmp) / 'sitemap.xml').getroot().iter(NS)]
+        self.assertLessEqual(len(locs), 50000)
+        self.assertTrue(all(a['sourceUrl'] in locs for a in own), 'öz səhifələr qalır')
+        self.assertIn(f'{updater.SITE}xeber/{1:016x}/', locs, 'ən yeni xəbər səhifəsi qalır')
 
     def test_title_is_read_from_a_page_whose_h1_is_far_down(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'STORY_DIR', pathlib.Path(tmp) / 'xeber'), \
