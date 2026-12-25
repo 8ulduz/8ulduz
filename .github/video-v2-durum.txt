@@ -1,5 +1,3 @@
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 52 s · 16:31:39
-v2 mərhələ: xeber endirme +77 ms · 16:31:39
 v2 montaj: xeber endirme tekrar cəhd 1 · 16:31:45
 v2 ölçü: baxis axtaris 2 s, boya 17 s (40), qelem 0 s (0), cem 49 s, video 31 s, 720x1280, yuk 3.6 · 16:32:35
 v2 montaj: baxis cəhd 2 · 16:39:51
@@ -34,11 +32,7 @@ v2 montaj: baxis yoxlama movzu cəhd 1 · 16:58:59
 v2 montaj: baxis cəhd 1 · 16:59:11
 v2 montaj: baxis yoxlama kino cəhd 1 · 16:59:16
 v2 montaj: baxis cəhd 1 · 16:59:28
-v2 hava: eyni video artıq növbədədir
 v2 montaj: baxis yoxlama yazi cəhd 1 · 16:59:38
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3103dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 montaj: baxis cəhd 1 · 16:59:49
 v2 mix: Instagram Reels baxışları 844, mövzular 17
@@ -74,6 +68,12 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels v
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3104dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3104dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 62 s · 17:00:37
+v2 mərhələ: xeber endirme +82 ms · 17:00:37
 v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
 v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
@@ -91,5 +91,5 @@ v2 skip: 2136463320659968305 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 1 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3104dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 517 ms — gələn 130, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 515 ms — gələn 130, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
