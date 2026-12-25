@@ -31,11 +31,7 @@ v2 mərhələ: xeber2 endirme +127 ms · 18:46:43
 v2 mərhələ: xeber2 kadr +1528 ms · 18:46:44
 v2 mərhələ: xeber2 yoxlama +3197 ms · 18:46:46
 v2 mərhələ: xeber2 nitq +10149 ms · 18:46:53
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 5 namizəd (başqa 2, keçdi 2, təhlükəsizlik 1): 2135726299671142863 3210dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50609 2dəq keçdi | ig-18171019054491159 2dəq keçdi | 2136531847660306718 9dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 basliq +14165 ms · 18:46:57
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 ölçü: xeber axtaris 7 s, boya 42 s (70), qelem 0 s (0), cem 86 s, video 58 s, 640x352, yuk 4.6 · 18:46:59
 v2 mərhələ: xeber son-kadr +104221 ms · 18:46:59
 v2 mərhələ: xeber2 ffmpeg +16973 ms · 18:47:00
@@ -74,6 +70,10 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-aztv_resmi/50609 — Azərbaycanın bütün avtovağzalları gücləndirilmiş iş rejimində fəaliyyət göstərəcək — facebook
 v2 merhele: tg-aztv_resmi/50609 — aşkar 20 s (ilk oxunuş 18 s, növbə 1 s), endirmə 1 s, tərcümə 15 s, montaj 92 s, yükləmə 32 s, cəmi 166 s
 v2 gecikme: tg-aztv_resmi/50609 — Azərbaycanın bütün avtovağzalları gücləndirilmiş iş rejimində fəaliyyət göstərəcək — aşkar 20 s (ilk oxunuş 18 s, növbə 1 s), endirmə 1 s, tərcümə 15 s, montaj 92 s, yükləmə 32 s, cəmi 166 s, təzə facebook=https://www.facebook.com/reel/2155970935023059
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3211dəq sahibin videosu artıq paylaşılıb | ig-18171019054491159 3dəq keçdi | 2136531847660306718 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 120dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2136514415524737528 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
 v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
@@ -91,5 +91,5 @@ v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3211dəq sahibin videosu artıq paylaşılıb | ig-18171019054491159 3dəq keçdi | 2136531847660306718 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 120dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1702 ms — gələn 136, blok 21, köhnə 2, təkrar 37, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 1, kvota-az 0
+v2 secim: 864 ms — gələn 136, blok 21, köhnə 2, təkrar 37, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 1, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
