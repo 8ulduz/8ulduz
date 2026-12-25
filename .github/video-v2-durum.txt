@@ -37,7 +37,6 @@ v2 montaj: baxis yoxlama yazi cəhd 2 · 21:37:11
 v2 montaj: baxis cəhd 2 · 21:37:24
 v2 montaj: baxis yoxlama movzu cəhd 2 · 21:37:38
 v2 montaj: baxis cəhd 1 · 21:37:41
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3385dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 35dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 az: 2 namizəd (başqa 2): 2135726299671142863 3386dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 786 ms — gələn 130, blok 27, köhnə 1, təkrar 37, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 11, emalda 0, son saatda 0
+v2 tesdiq: 2136547451784069469 — Ouklend ticarət mərkəzindən Milad bayramınız mübarək. — mesaj 4239
