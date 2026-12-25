@@ -38,7 +38,6 @@ v2 mərhələ: xeber son-kadr +265705 ms · 12:51:30
 v2 gecikme: rss-771de6e6f83e471958a2 — Tacir şahmalıoğlu:” Gəlinim mənə ata deyir” — aşkar 76 s, endirmə 2 s, tərcümə 31 s, montaj 240 s, yükləmə 43 s, cəmi 397 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/1685042366445025
 v2 ölçü: baxis axtaris 119 s, boya 49 s (83), qelem 34 s (208), cem 234 s, video 27 s, 640x360, yuk 3.8 · 12:53:35
 v2 ölçü: baxis axtaris 10 s, boya 48 s (83), qelem 31 s (208), cem 122 s, video 27 s, 640x360, yuk 4.2 · 12:55:42
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2860dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: ig-18141708625658531 — təhlükəsizlik rəddi yapışıqdır (qan: H
 v2 skip: 2136401578781237370 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2862dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
