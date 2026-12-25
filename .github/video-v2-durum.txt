@@ -1,4 +1,3 @@
-v2 montaj: baxis nitq replika cəhd 1 · 16:56:41
 v2 montaj: baxis cəhd 1 · 16:56:44
 v2 montaj: baxis yoxlama movzu cəhd 1 · 16:56:57
 v2 montaj: baxis cəhd 1 · 16:57:08
@@ -38,7 +37,6 @@ v2 montaj: baxis cəhd 2 · 17:08:54
 v2 montaj: baxis nitq replika cəhd 2 · 17:09:07
 v2 montaj: baxis cəhd 1 · 17:09:19
 v2 ölçü: baxis axtaris 3 s, boya 0 s (0), qelem 27 s (120), cem 34 s, video 16 s, 480x600, yuk 2.6 · 17:10:28
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 25 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3114dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
@@ -93,3 +91,5 @@ v2 az: 1 namizəd (başqa 1): 2135726299671142863 3115dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 512 ms — gələn 129, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 13 s · 17:11:33
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
