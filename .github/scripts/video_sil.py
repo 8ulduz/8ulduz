@@ -1105,10 +1105,7 @@ class Pen:
             alpha=np.minimum(1,alpha/140)
             hole=(cv.resize(alpha,shape[::-1],interpolation=cv.INTER_AREA)>.12).astype(np.uint8)
             shut=(alpha>.02).astype(np.uint8)
-            # From the middle of the widest stroke to the pixels beside it, as
-            # a square reaches them. One row short was a white line.
-            wide=2*int(np.ceil(cv.distanceTransform(shut,cv.DIST_C,3).max())+2)+1
-            out.append((alpha,shut,hole,np.ones((wide,wide),np.uint8)))
+            out.append((alpha,shut,hole,self.reach(shut)))
         while len(self.ready)>30:
             self.ready.pop(next(iter(self.ready)))
         self.ready[name]=(mask,out)
@@ -1131,12 +1128,24 @@ class Pen:
         return out
 
     @staticmethod
+    def reach(shut):
+        """From any place of the widest stroke to the pixels on both of its
+        sides, as a square reaches them. When it ended in the middle, the upper
+        half of a plate knew only the colours above it and the lower half only
+        those below: a sharp line stood between them."""
+        wide=4*int(np.ceil(cv.distanceTransform(shut,cv.DIST_C,3).max())+1)+1
+        return np.ones((wide,wide),np.uint8)
+
+    @staticmethod
     def beside(old,smooth,shut,wide):
         """The darkest and the brightest colours seen beside a stroke. On an
         even wall the painter makes dashes out of the noise of the encoder."""
         calm=cv.blur(cv.copyTo(old,1-shut,np.clip(smooth,0,255).astype(np.uint8)),(3,3))
         low=cv.erode(cv.copyTo(calm,1-shut,np.full_like(old,255)),wide)
         high=cv.dilate(cv.copyTo(calm,1-shut,np.zeros_like(old)),wide)
+        # A square has sharp corners. They are not to be seen in the picture.
+        size=(wide.shape[1]//4*2+1,)*2
+        low,high=cv.blur(low,size),cv.blur(high,size)
         return low,cv.max(low,high)
 
     def along(self,shift,box,pictures):
