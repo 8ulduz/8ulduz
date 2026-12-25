@@ -46,10 +46,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3166dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3166dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3166dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 75dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -74,7 +70,10 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3166dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2136503486774649201 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3167dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2136499380089983283 — mövzu seçimi bağlıdır
 v2 skip: 2136491621118042306 — təhlükəsizlik rəddi yapışıqdır (qan: Nijerya'da pirinç dağıtılacağını duyan kalabalığın oluşturduğu izdiham)
 v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -88,8 +87,9 @@ v2 skip: 2136482535471493600 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136482096189243626 — mövzu seçimi bağlıdır
 v2 skip: 2136481592512299142 — təhlükəsizlik rəddi yapışıqdır (usaq: Hədiyyə qutusundan gözlənilmədən hərbçi çıxıb.)
 v2 skip: 2136480838233600088 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3167dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 76dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 523 ms — gələn 135, blok 26, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 518 ms — gələn 135, blok 26, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 24-ci saniyədə hazırdır
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
