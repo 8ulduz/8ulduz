@@ -578,6 +578,19 @@ def whole(plan,box,layer,still):
 
 
 def panel(image,box):
+    """The plate under a line, or the line itself. Letters often touch the
+    measured box, so the colour of the plate is also looked for further out."""
+    tall=box[3]-box[1]
+    for more in (0,.15,.3,.45):
+        g=more*tall
+        near=(box[0]-g,box[1]-g,box[2]+g,box[3]+g)
+        plate=plate_at(image,near)
+        if plate is not near:
+            return plate
+    return box
+
+
+def plate_at(image,box):
     """The even plate a line is written on, or the line itself. Letters taken
     off a yellow plate would leave the empty plate in the picture."""
     H,W=image.shape[:2]
@@ -662,12 +675,22 @@ def search(file,plan,config,models,panels,frames=None):
         l,t,r,b=zone[:4]
         return plan.text([[q for q in row if min(q[2],r)-max(q[0],l)>.2*(q[2]-q[0]) and min(q[3],b)-max(q[1],t)>.4*(q[3]-q[1])] for row in lines]) if lines else None
 
+    # A plate which stays is one thing with its letters. Its border comes from
+    # the average picture, not from the measured box, and goes with a margin:
+    # the coloured fringe of the encoder around it would be painted on inwards.
+    mean=np.clip(drawn.sum/max(1,drawn.count),0,255).astype(np.uint8)
+    under=[slabs(rows,plan.rect(box),mean,count) if count>=8 else None for box,rows in zip(places+marks,raw)]
+    for plate in under:
+        if plate:
+            plan.put(plan.always,(plate[0]-3,plate[1]-3,plate[2]+3,plate[3]+3))
+    held=under[len(places):]
+
     # After a failed try the whole place is taken away, if it is a small one:
     # a third of the picture cannot be painted anew.
     small=lambda box:box[2]*box[3]<=.05
     # Speech captions measured as a mark are looked for line by line.
-    found=[None if force or config.get('ortukSon') else drawn.find(whole(plan,box,name(zone,lines),still))
-        for box,zone,lines in zip(marks,names,beside)]
+    found=[None if force or plate or config.get('ortukSon') else drawn.find(whole(plan,box,name(zone,lines),still))
+        for box,zone,lines,plate in zip(marks,names,beside,held)]
     turns=[sum(bool(row) for row in lines)>=max(3,.2*len(lines)) and
         (changing(lines) or (mask is not None and not drawn.steady(mask))) for lines,mask in zip(beside,found)]
     names=[plan.text(lines) if turn else name(zone,lines) for zone,lines,turn in zip(names,beside,turns)]
@@ -738,27 +761,46 @@ def halves(lines,masks,strokes):
     return bool(same.mean()>=.6 and same.sum()>=max(4,.3*len(lines)) and q[same,4].mean()>=.6)
 
 
-def line(out,box,plan):
-    """The whole line under a measured box, when it is one and the same line
-    all the time: [x, y, width, height] and whether it is written on a plate
-    of its own. The measure often ends in the middle of a line."""
-    l,t,r,b=plan.rect(box)
-    rows=[]
-    for found in out:
+def steady_line(rows,box,total):
+    """The place of the line in this box (pixels) when it is the same one all
+    the time, or None."""
+    l,t,r,b=box
+    hit=[]
+    for found in rows:
         # Lines of another height are not a part of this one.
         near=[q for q in found if min(q[2],r)-max(q[0],l)>=.4*min(r-l,q[2]-q[0]) and min(q[3],b)-max(q[1],t)>=.5*min(b-t,q[3]-q[1])]
         if near:
-            rows.append(max(near,key=lambda q:min(q[2],r)-max(q[0],l)))
-    if len(rows)<max(3,.7*len(out)):
+            hit.append(max(near,key=lambda q:min(q[2],r)-max(q[0],l)))
+    if len(hit)<max(3,.7*total):
         return None
-    q=np.array([row[:4] for row in rows],np.float32)
+    q=np.array(hit,np.float32)
     usual=np.median(q,axis=0)
     same=np.abs(q-usual).max(axis=1)<=.4*max(4,usual[3]-usual[1])
-    if same.mean()<.8:
+    return tuple(float(v) for v in usual) if same.mean()>=.8 else None
+
+
+def slabs(rows,box,mean,total):
+    """The plate of a line which stays all the time, from the average picture
+    of the clip: the scene behind it is smeared there, the plate is sharp."""
+    place=steady_line(rows,box,total)
+    if place is None:
         return None
-    x0,y0,x1,y1=usual
+    plate=panel(mean,place)
+    return None if plate is place or (plate[2]-plate[0])*(plate[3]-plate[1])>.3*mean.shape[0]*mean.shape[1] else plate
+
+
+def line(out,box,plan,mean):
+    """The whole line under a measured box, when it is one and the same line
+    all the time: [x, y, width, height] and whether it is written on a plate
+    of its own. The measure often ends in the middle of a line."""
+    at=plan.rect(box)
+    place=steady_line(out,at,len(out))
+    if place is None:
+        return None
+    plate=slabs(out,at,mean,len(out))
+    x0,y0,x1,y1=plate or place
     return {'xett':[round(float(v),4) for v in (max(0,x0)/plan.lw,max(0,y0)/plan.lh,(x1-max(0,x0))/plan.lw,(y1-max(0,y0))/plan.lh)],
-        'lovhe':bool(np.mean([row[4] for row in rows])>=.5)}
+        'lovhe':plate is not None}
 
 
 def captions(file,plan,config,models,frames=None):
@@ -768,13 +810,15 @@ def captions(file,plan,config,models,frames=None):
     rows=[[] for _ in zones]
     plates=[[] for _ in zones]
     kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(25,25))
+    mean,looks=np.zeros((plan.lh,plan.lw,3),np.float32),0
     for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
+        cv.accumulate(image,mean)
+        looks+=1
         for zone,out,plate in zip(zones,rows,plates):
             T,B=zone[4:]
             part=image[T:B]
             raw=[(l,t+T,r,b+T) for l,t,r,b in models.lines(part)] if B-T>=8 else []
-            wide=[(q,panel(image,q)) for q in raw]
-            plate.append([(*(min(a,b) for a,b in zip(q[:2],p[:2])),*(max(a,b) for a,b in zip(q[2:],p[2:])),tuple(p)!=tuple(q)) for q,p in wide])
+            plate.append(raw)
             found=plan.pick(raw,zone,0,False)
             if not found:
                 out.append(None)
@@ -808,7 +852,7 @@ def captions(file,plan,config,models,frames=None):
         result.append({'metn':int(texts),'kadr':len(shown),'pay':round(float(share),2),
             'san':round(plan.length*len(shown)/len(out)/texts,2),
             'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)],
-            **(line(plate,box,plan) or {})})
+            **(line(plate,box,plan,np.clip(mean/max(1,looks),0,255).astype(np.uint8)) or {})})
     return result
 
 
@@ -1101,6 +1145,8 @@ class Paint:
     AHEAD=10
     BLEND=10
     SETTLE=3
+    # Frames between two fresh paintings, at most. See gap().
+    DENSE=4
 
     def __init__(self,w,h,fps,plan,models,budget,frames,limit=None):
         self.w,self.h,self.fps,self.plan,self.models=w,h,fps,plan,models
@@ -1116,6 +1162,9 @@ class Paint:
         self.work=0
         self.spent=0
         self.painted=self.carried=self.shots=0
+        self.costs=[]
+        self.dense,self.coarse=True,False
+        self.holes=float(np.mean([bool(m.any()) for m in plan.masks])) if plan.masks else 1.
         self.old=deque(maxlen=6)
         self.pen=Pen(w,h,plan,models,budget,self.frames) if plan.strokes.any() else None
 
@@ -1218,11 +1267,36 @@ class Paint:
         """Time spent on painting against the part of the clip which is done."""
         return self.spent/max(self.budget*(.12+.88*number/self.frames),1e-3)
 
+    def gap(self,number):
+        """How many frames one painting serves, or 0 when there is no time to
+        paint that often. A background carried on from one finished frame to
+        the next one gathers errors: a bluish band stood where a red plate had
+        been. Painted anew every few frames from its own surroundings, it has
+        nothing to gather, and the frames between follow the movement."""
+        if not self.dense:
+            return 0
+        if len(self.costs)<3:
+            return 2
+        one=float(np.median(self.costs[1:][-15:]))
+        left=max(1,self.frames-number)*self.holes
+        rest=max(.15*self.budget,self.budget-self.spent)
+        need=int(np.ceil(one*left/rest))
+        if need>self.DENSE and self.coarse:
+            self.dense=False
+            return 0
+        if need>self.DENSE or (need>2 and not self.coarse):
+            # Half the size costs a quarter.
+            self.coarse=True
+            self.costs=[]
+            return 2
+        return max(1,need)
+
     def paint(self,image,mask,number):
         # Coarser painting costs a quarter. It is used where the scene moves
         # so much that the finer one would come too seldom.
-        fine=self.pace(number)<1
-        self.work+=float((mask>0).mean())
+        fine=not self.coarse if self.dense else self.pace(number)<1
+        self.work+=0 if self.dense else float((mask>0).mean())
+        before=self.spent
         if self.most and (self.work>self.most or self.spent>self.late*self.budget):
             raise Heavy('too much to paint')
         out=image.copy()
@@ -1245,6 +1319,7 @@ class Paint:
             a=cv.resize(cv.GaussianBlur(cv.dilate(shut,np.ones((3,3),np.uint8)),(5,5),0),size,interpolation=cv.INTER_LINEAR).astype(np.float32)/255
             part[:]=cv.blendLinear(cv.resize(new,size,interpolation=cv.INTER_CUBIC),np.ascontiguousarray(part),a,1-a)
             hole[:]=0
+        self.costs.append(self.spent-before)
         return out
 
     def finish(self,number,image,mask,seen,view=None):
@@ -1386,8 +1461,8 @@ class Paint:
             if key is None:
                 if empty:
                     new=self.finish(*here)
-                elif now['run']>=self.SETTLE:
-                    new=self.finish(*here,self.known(seen))
+                elif now['run']>=min(self.SETTLE,self.gap(item['number']) or self.SETTLE):
+                    new=self.finish(*here,None if self.dense else self.known(seen))
             else:
                 shift=now['shift']=self.motion.add(back,now['shift'])
                 apart=item['number']-key.number
@@ -1405,7 +1480,11 @@ class Paint:
                             view=better
                             now['shift']=better.shift
                     item['view']=view
-                    if (view.level>5*late or view.lost>.02*late) and apart>=2*late:
+                    gap=self.gap(item['number'])
+                    if gap and key.guess.any():
+                        if apart>=gap:
+                            new=self.finish(*here)
+                    elif (view.level>5*late or view.lost>.02*late) and apart>=2*late:
                         new=self.finish(*here,view)
             if new is not None:
                 give(waiting,new)
