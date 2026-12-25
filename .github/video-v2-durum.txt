@@ -36,7 +36,6 @@ v2 montaj: baxis cəhd 2 · 18:00:37
 v2 montaj: baxis yoxlama movzu cəhd 2 · 18:00:54
 v2 montaj: baxis cəhd 2 · 18:00:55
 v2 montaj: baxis ffmpeg yazi cəhd 2 · 18:01:25
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis cəhd 1 · 18:01:26
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
@@ -93,3 +92,4 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3166dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 560 ms — gələn 135, blok 26, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 tesdiq: tg-cenublu_az/32730 — Türkiyəli jurnalistlər Toral Bayramovu sərt tənqid ediblər — mesaj 4201
