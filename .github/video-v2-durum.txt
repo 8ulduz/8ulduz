@@ -30,8 +30,6 @@ v2 mərhələ: xeber nitq +5021 ms · 20:41:10
 v2 mərhələ: xeber basliq +6983 ms · 20:41:12
 v2 mərhələ: xeber ffmpeg +9272 ms · 20:41:14
 v2 ölçü: xeber başlayır, video 31 s, nişan 2, başlıq 1, qalan 205 s · 20:41:14
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3325dəq sahibin videosu artıq paylaşılıb | ig-18029403593930607 3dəq keçdi | 2136531847660306718 124dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3325dəq sahibin videosu artıq paylaşılıb | ig-18029403593930607 3dəq keçdi | 2136531847660306718 124dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -70,6 +68,15 @@ v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəb
 v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 3326dəq sahibin videosu artıq paylaşılıb | ig-18029403593930607 4dəq eyni video | 2136531847660306718 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 20:42:44
+v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 3326dəq sahibin videosu artıq paylaşılıb | ig-18029403593930607 4dəq eyni video | 2136531847660306718 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/1724581725678323
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: ig-18029403593930607 — Samux rayonunda məktəbli ilə kənar şəxs arasında mübahisə baş verib. — facebook
+v2 merhele: ig-18029403593930607 — aşkar 146 s, endirmə 0 s, tərcümə 8 s, montaj 61 s, yükləmə 35 s, cəmi 256 s
+v2 gecikme: ig-18029403593930607 — Samux rayonunda məktəbli ilə kənar şəxs arasında mübahisə baş verib. — aşkar 146 s, endirmə 0 s, tərcümə 8 s, montaj 61 s, yükləmə 35 s, cəmi 256 s, təzə deyil facebook=https://www.facebook.com/reel/1724581725678323
+v2 skip: 2136547093867041237 — mövzu seçimi bağlıdır
 v2 skip: 2136545850440683775 — təhlükəsizlik rəddi yapışıqdır (usaq: Zəlzələ zamanı uşağın xilas edilməsi.)
 v2 skip: 2136543857487782380 — mövzu seçimi bağlıdır
 v2 skip: 2136543791788003721 — mövzu seçimi bağlıdır
@@ -84,12 +91,5 @@ v2 skip: 2136532989869703545 — mövzu seçimi bağlıdır
 v2 skip: 2136531847660306718 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18121272650122331 — mövzu seçimi bağlıdır
 v2 skip: tg-idmanbiz/67876 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 3326dəq sahibin videosu artıq paylaşılıb | ig-18029403593930607 4dəq eyni video | 2136531847660306718 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 800 ms — gələn 139, blok 25, köhnə 1, təkrar 38, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: facebook — https://www.facebook.com/reel/1724581725678323
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: ig-18029403593930607 — Samux rayonunda məktəbli ilə kənar şəxs arasında mübahisə baş verib. — facebook
-v2 merhele: ig-18029403593930607 — aşkar 146 s, endirmə 0 s, tərcümə 8 s, montaj 61 s, yükləmə 35 s, cəmi 256 s
-v2 gecikme: ig-18029403593930607 — Samux rayonunda məktəbli ilə kənar şəxs arasında mübahisə baş verib. — aşkar 146 s, endirmə 0 s, tərcümə 8 s, montaj 61 s, yükləmə 35 s, cəmi 256 s, təzə deyil facebook=https://www.facebook.com/reel/1724581725678323
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3326dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
