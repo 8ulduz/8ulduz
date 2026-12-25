@@ -1,39 +1,38 @@
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 2395dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 551dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 2dəq keçdi
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 2395dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 2dəq keçdi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 post: youtube — gündəlik yükləmə həddi, 24 saatda 10 video, 120 dəq fasilə
-v2 post: youtube — sessiya yoxdur (uploadLimitExceeded)
-v2 post: instagram — son 24 saatda API ilə 67/100
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2395dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 2dəq eyni video
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 23, emalda 1, son saatda 1
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2395dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2395dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 merhele: instagram hazırlıq 35 s, növbə 0 s, qalıb 127 s
-v2 post: instagram — son 24 saatda API ilə 67/100
-v2 post: facebook — https://www.facebook.com/reel/4845542075773090
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2395dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 23, emalda 0, son saatda 1
-v2 post: instagram — https://www.instagram.com/reel/DhW_0SuTtEJ/
-v2 post: tg-sumqayit24_az/25061 — Sumqayıtda avtobus dayanacağının mövcud vəziyyəti ilə bağlı şikayət var. — facebook, instagram
-v2 merhele: tg-sumqayit24_az/25061 — aşkar 18 s (ilk oxunuş 18 s, növbə 0 s), endirmə 3 s, tərcümə 29 s, montaj 83 s, yükləmə 49 s, cəmi 186 s
-v2 gecikme: tg-sumqayit24_az/25061 — Sumqayıtda avtobus dayanacağının mövcud vəziyyəti ilə bağlı şikayət var. — aşkar 18 s (ilk oxunuş 18 s, növbə 0 s), endirmə 3 s, tərcümə 29 s, montaj 83 s, yükləmə 49 s, cəmi 186 s, təzə facebook=https://www.facebook.com/reel/4845542075773090 instagram=https://www.instagram.com/reel/DhW_0SuTtEJ/
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2397dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2397dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2397dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2397dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 553dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2397dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 554dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2397dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 554dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 5dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2397dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 554dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 5dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2134874572600095165 — sahibin videosu artıq paylaşılıb
 v2 skip: 2134961828430053628 — sahibin videosu artıq paylaşılıb
@@ -49,7 +48,8 @@ v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-globalinfo_az/52585 — 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-sumqayit24_az/25061 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 2396dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 552dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25061 3dəq eyni video
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 2398dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52585 554dəq 5 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 174 ms — gələn 52, blok 1, köhnə 1, təkrar 36, sahib 0, təcili 0, az 0, dünya 10, geniş 0, 5dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 23, emalda 0, son saatda 1
