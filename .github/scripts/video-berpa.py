@@ -680,9 +680,11 @@ def main(file,out,config,montage=()):
                 Sil.frame_by_frame(plan)
         except Sil.Heavy as e:
             print('AGIR')
-            print("agir",e,[round(float((m>0).mean()),3) for m in plan.masks[::12]],file=sys.stderr)
+            print('agir',e,file=sys.stderr)
             return
         looked=time.monotonic()-began
+        # There is no use to look again: the other method cannot paint it.
+        hopeless=not plan.moving and Sil.too_large(plan)
         # Fresh news has five minutes from its first publication to the post.
         paint=Sil.Paint(W,H,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
             # Above this limit the clip is started again and painted frame by
@@ -767,7 +769,7 @@ def main(file,out,config,montage=()):
             print('boya',paint.painted,'davam',paint.carried,'plan',paint.shots,'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,'is',round(paint.work/max(6,count/fps),3),'kadr-kadr',plan.moving,'addim',paint.pen.step if paint.pen else 0,file=sys.stderr)
     except Sil.Heavy as e:
         # Carried on along the movement, this background would be smeared.
-        again=not config.get('kadrbakadr')
+        again=not config.get('kadrbakadr') and not hopeless
         if not again:
             print('AGIR')
         print('agir',e,'is',round(paint.work/max(6,length),3),'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,file=sys.stderr)

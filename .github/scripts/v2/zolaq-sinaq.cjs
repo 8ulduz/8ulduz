@@ -9,7 +9,8 @@ const al=async u=>Buffer.from(await (await fetch(u)).arrayBuffer());
  const ff=(...a)=>spawnSync("ffmpeg",["-loglevel","error","-y",...a],{stdio:"inherit"});
  const ol=VB.olc({file:f,zolaqlar:[...z,...o],duration:p.duration}),b=ZL.butov({zolaqlar:z,ortuk:o,danisiq:[],sehne:[]},ol);
  console.log("SINAQ olc",JSON.stringify(ol),JSON.stringify(b));
- for(const kesik of [false,true])try{
+ {const r=spawnSync("python3",["-m","unittest","tests.test_video_sil","tests.test_video_silinme"],{encoding:"utf8"});console.log((r.stderr||"").split("\n").filter(x=>/^(FAIL|ERROR|Ran|OK|FAILED|\w*Error)/.test(x)).map(x=>"SINAQ test "+x).join("\n"));}
+ for(const kesik of [undefined])try{
   const ad="q-"+(kesik?"kesik":"yeni"),out="/tmp/"+ad+".mp4",t=Date.now();const errs=[];
   const run=(c,a,op)=>{const r=spawnSync(c,a,op);if(c==="python3")errs.push(String(r.stdout||"").slice(0,40).trim()+" || "+String(r.stderr||"").replace(/.*onnxruntime.*\n?/g,"").slice(-300));return r;};
   const r=MD.render({file:f,out,title:"Qrip tüğyan edir: özümüzü necə qoruyaq?",duration:p.duration,kadrlar:MD.kadrlar(f,"/tmp/kd"+ad),yazilar:b.sehne,danisiq:b.danisiq,obyektler:[],zolaqlar:b.zolaqlar,ortuk:b.ortuk,guc:0,zolaqGuc:0,kesik,silVaxt:60});

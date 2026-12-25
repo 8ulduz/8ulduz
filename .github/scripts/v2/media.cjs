@@ -369,8 +369,8 @@ function altBlok(title, duration, dest, { width, height, yazilar, obyektler = []
   const b = V.blok(p);
   return { ass: dest, logoY: b.logoY, band, panel, subMargin: 1920 - subBottom, logo: path.join(path.resolve(__dirname, "../../.."), V.LOGO.file), logoH: V.LF.logoH, textX: SABIT.textX, fonts: fs.existsSync(fontDir) ? fontDir : "" };
 }
-// Yazı görüntüdən təmiz silinmirsə və çəkilişin kənarındadırsa, video itmir:
-// həmin kənar kəsilir.
+// Yazı görüntüdən təmiz silinmirsə, video itmir: lövhənin olduğu hissə
+// kəsilir, əsl görüntünün qalanı göstərilir.
 function render(o, run = spawnSync) {
   const r = cek(o,run);
   if (r.ok || !r.kesile || r.sebeb !== require("../video-berpa.cjs").AGIR) return r;
@@ -407,9 +407,9 @@ function cek(o, run) {
   // tərcümənin yerini dəyişir. Orijinaldan kənar paneli bərpa etmə.
   const sablon = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
   // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə görüntüdən silinir.
-  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq};
-  const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik}), ic = zolaq.ic;
-  const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true}).ic?.h !== ic?.h;
+  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq,nisan:qutular(o.ortuk)};
+  const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik,son:!!o.kesik}), ic = zolaq.ic;
+  const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true,son:true}).ic?.h !== ic?.h;
   if (ic) {
     o.ic = ic;
     o.ortuk = (o.ortuk || []).filter(q=>icQutular([q],ic).length);
