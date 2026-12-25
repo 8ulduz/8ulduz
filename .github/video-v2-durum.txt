@@ -37,10 +37,6 @@ v2 montaj: baxis cəhd 1 · 19:03:30
 v2 montaj: önbaxış xəbərə yol verir · 19:03:47
 v2 mərhələ: xeber son-kadr +31574 ms · 19:03:50
 v2 ölçü: baxis axtaris 10 s, boya 8 s (9), qelem 35 s (236), cem 73 s, video 28 s, 480x852, yuk 2.6 · 19:05:01
-v2 az: 4 namizəd (başqa 2, eyni 1, təhlükəsizlik 1): 2135726299671142863 3228dəq sahibin videosu artıq paylaşılıb | tg-idmanbiz/67878 2dəq eyni video | 2136531847660306718 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, son saatda 3
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 23:14:56 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 0/4
 v2 az: 4 namizəd (başqa 2, eyni 1, təhlükəsizlik 1): 2135726299671142863 3228dəq sahibin videosu artıq paylaşılıb | tg-idmanbiz/67878 2dəq eyni video | 2136531847660306718 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +70,10 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-idmanbiz/67878 — Azərbaycanın qarışıq döyüş növləri (MMA) üzrə təmsilçisi Zaur Hacıyev Sankt-Peterburqda keçirilən ACA 211 turnirində qazaxıstanlı Artem Reznikova qalib gəlib. — instagram
 v2 merhele: tg-idmanbiz/67878 — aşkar 10 s (ilk oxunuş 8 s, növbə 2 s), endirmə 2 s, tərcümə 3 s, montaj 32 s, yükləmə 109 s, cəmi 162 s
 v2 gecikme: tg-idmanbiz/67878 — Azərbaycanın qarışıq döyüş növləri (MMA) üzrə təmsilçisi Zaur Hacıyev Sankt-Peterburqda keçirilən ACA 211 turnirində qazaxıstanlı Artem Reznikova qalib gəlib. — aşkar 10 s (ilk oxunuş 8 s, növbə 2 s), endirmə 2 s, tərcümə 3 s, montaj 32 s, yükləmə 109 s, cəmi 162 s, təzə instagram=https://www.instagram.com/reel/DhYfFxkCB-j/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 23:14:56 gün AZ 24 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
+v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3229dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2136520501845741703 — mövzu seçimi bağlıdır
 v2 skip: 2136516796232474965 — mövzu seçimi bağlıdır
 v2 skip: ig-18028277204944055 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzası)
@@ -88,8 +88,8 @@ v2 skip: 2136504808978936035 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: 2136503486774649201 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/43428 — köhnə xəbər: ilk dərc 280 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-oxuaze/204481 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 23:14:56 gün AZ 24 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
-v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3229dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 138dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 23:14:56 gün AZ 24 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
+v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3229dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 139dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 513 ms — gələn 141, blok 25, köhnə 3, təkrar 37, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 533 ms — gələn 141, blok 25, köhnə 3, təkrar 37, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
