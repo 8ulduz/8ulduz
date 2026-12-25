@@ -30,7 +30,6 @@ v2 mərhələ: xeber kadr +3236 ms · 15:54:59
 v2 mərhələ: xeber yoxlama +3933 ms · 15:55:00
 v2 mərhələ: xeber nitq +6847 ms · 15:55:03
 v2 mərhələ: xeber basliq +9001 ms · 15:55:05
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: önbaxış xəbərə yol verir · 15:55:07
 v2 mərhələ: xeber ffmpeg +11095 ms · 15:55:07
 v2 ölçü: xeber başlayır, video 29 s, nişan 1, başlıq 1, qalan 284 s · 15:55:07
@@ -93,3 +92,4 @@ v2 skip: 2136446879542227126 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54763 — eyni hadisə 262 dəq əvvəl
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 16 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 16 digər 1 təsdiq 16 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3040dəq sahibin videosu artıq paylaşılıb | tg-apa_az/132790 3dəq keçdi | 2136451009673326729 160dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
