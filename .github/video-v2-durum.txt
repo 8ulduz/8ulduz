@@ -26,7 +26,6 @@ v2 mərhələ: xeber2 yoxlama +4749 ms · 09:12:22
 v2 mərhələ: xeber2 nitq +11816 ms · 09:12:29
 v2 mərhələ: xeber2 basliq +24058 ms · 09:12:41
 v2 montaj: xeber ffmpeg yazi cəhd 1 · 09:12:42
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 10 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 7 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2636dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73041 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 10 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 7 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
@@ -85,3 +84,4 @@ v2 skip: tg-telegrafmedia/42527 — təhlükəsizlik rəddi yapışıqdır (qan:
 v2 skip: tg-oxuaze/204436 — təhlükəsizlik rəddi yapışıqdır (usaq: Bişkekdə fərdi evdə surroqat analardan doğulan uşaqların aşkarlanması.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 10 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 2638dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73041 6dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
