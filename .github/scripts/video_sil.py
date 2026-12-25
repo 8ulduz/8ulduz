@@ -1145,8 +1145,11 @@ class Pen:
         high=cv.dilate(cv.copyTo(calm,1-shut,np.zeros_like(old)),wide)
         # A square has sharp corners. They are not to be seen in the picture.
         size=(wide.shape[1]//4*2+1,)*2
-        low,high=cv.blur(low,size),cv.blur(high,size)
-        return low,cv.max(low,high)
+        inside=shut.astype(np.float32)[:,:,None]
+        # Only places of the hole are asked: those beside it see one side.
+        near=np.maximum(cv.blur(inside,size),1e-4)[:,:,None]
+        low,high=(np.where(inside>0,cv.blur(p*inside,size)/near,p).astype(np.float32) for p in (low,high))
+        return np.floor(low).astype(np.uint8),np.ceil(np.maximum(low,high)).astype(np.uint8)
 
     def along(self,shift,box,pictures):
         """Drawings of another moment moved to where the scene is now."""
