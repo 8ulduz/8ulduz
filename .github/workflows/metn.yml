@@ -1,6 +1,6 @@
 name: Xəbər mətni
-# Paylaşılan keçidlə açılan xəbərin qısa mətni (sahib, 2026-12-25; docs/xeber-metni.md): .github/scripts/metn.cjs lentin xəbərini mənbənin
-# faktları ilə, öz sözümüzlə yazır və «metn» budağına qoyur. Xəbər axınından ayrıdır: main-ə, sayta və lentə heç nə yazmır.
+# Paylaşılan keçidlə açılan xəbərin mətni (sahib, 2026-12-25; docs/xeber-metni.md): .github/scripts/metn.cjs mənbənin yazısının əvvəlini
+# olduğu kimi götürür və «metn» budağına qoyur. Süni intellekt və açar yoxdur. Xəbər axınından ayrıdır: main-ə, sayta və lentə heç nə yazmır.
 # İş 5 saat 20 dəqiqə dövrə vurur (90 saniyədən bir lentə baxır). Növbəti iş «concurrency» növbəsində gözləyir və bu bitən kimi başlayır;
 # cron gecikəndə zəncir qırılmasın deyə iş sonda özü də növbətini çağırır.
 
@@ -14,6 +14,7 @@ on:
       - .github/workflows/metn.yml
       - .github/scripts/metn.cjs
       - .github/scripts/metn_menbe.py
+      - assets/metn.js
 
 permissions:
   contents: write
@@ -21,7 +22,8 @@ permissions:
 
 concurrency:
   group: metn
-  cancel-in-progress: false
+  # Yeni kod birləşəndə köhnə kodla gedən 5 saatlıq iş dayanır, yenisi dərhal başlayır; cron və zəncir isə növbədə gözləyir.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   metn:
@@ -36,11 +38,10 @@ jobs:
           sparse-checkout: |
             /*.py
             .github/scripts/
-            .github/dil/
-            .github/video-dil/
-            .github/ses-server/
+            .github/ses-server/az_text.py
             assets/app.js
             assets/content-policy.js
+            assets/metn.js
           sparse-checkout-cone-mode: false
       # Boş başlanğıc yalnız budaq doğrudan yoxdursa (ls-remote çıxış kodu 2): başqa xətada budağa toxunulmur (arxiv.yml ilə eyni qayda).
       - name: Mətnlər budağı
@@ -57,12 +58,8 @@ jobs:
             fi
             git init -q .metn && git -C .metn remote add origin "$URL"
           fi
-      # Üçüncü açar: videonun əsas açarları (1 və 2) bu işə verilmir. Gündəlik hədd metn.cjs-dədir (GUNLUK).
-      - name: Yaz
+      - name: Götür
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_3 }}
-          GEMINI_SAY_FAYL: ${{ runner.temp }}/gemini.json
-          GEMINI_TEZ: "1"
           METN_DEQ: "320"
         run: node .github/scripts/metn.cjs . .metn
       - name: Növbəti iş
