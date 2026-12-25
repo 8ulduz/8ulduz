@@ -30,7 +30,6 @@ v2 gecikme: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə 
 v2 montaj: baxis cəhd 2 · 18:37:08
 v2 ölçü: baxis axtaris 1 s, boya 5 s (6), qelem 0 s (0), cem 11 s, video 4 s, 640x384, yuk 0.4 · 18:37:21
 v2 ölçü: baxis axtaris 1 s, boya 3 s (3), qelem 0 s (0), cem 9 s, video 4 s, 640x384, yuk 0.8 · 18:37:35
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3201dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 110dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə daya
 v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3202dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 112dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
