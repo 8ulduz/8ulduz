@@ -168,6 +168,8 @@ function qutuTesdiqi(g,state,env,now) {
 }
 async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə, sahibNetice }) {
   const qerarlar = await qerarOxu(state,env,f,opts,now);
+  // Başlıq dəyişikliyi köhnə başlığın gözləyən təsdiqindən əvvəl oxunur.
+  require("./yeni-basliq.cjs").qebul(state,qerarlar,{env,now,log,bildir:(e,s)=>(opts.bildir || require("../sahib-bot.cjs").bildir)(e,s,f)});
   // Botun yeni əmri hətta əvvəlki işçinin önbaxış keşi bitəndə də oxunur.
   if (qerarlar.some(q=>q?.emr)) {
     const r=await Emr.isle({state,env,f,dir,now,log,opts,VE,VTK,silinib,siyaset,sahibGozleyir,

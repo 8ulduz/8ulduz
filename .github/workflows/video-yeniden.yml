@@ -524,6 +524,7 @@ jobs:
             .github/video-turkiye.json
             .github/video-sahib.json
             .github/scripts/sahib-bot.cjs
+            .github/scripts/v2/duyme.cjs
             .github/scripts/sahib-yeniden.cjs
             .github/scripts/video-ortuk.cjs
             .github/scripts/video-futbol.cjs

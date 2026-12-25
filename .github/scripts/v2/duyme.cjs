@@ -75,11 +75,57 @@ async function gonder(cb, env, f = globalThis.fetch) {
     if (!v) return false;
     q.emr = bagla(q,env,v);
   }
-  q.imza = imza(key, q);
+  return yolla(q,env,f);
+}
+async function yolla(q, env, f) {
+  q.imza = imza(env.TELEGRAM_BOT_TOKEN, q);
   const r = await f("https://api.github.com/repos/8ulduz/8ulduz/actions/workflows/video-v2-qerar.yml/dispatches", {
     method: "POST", headers: { authorization: "Bearer " + env.GH_TOKEN, "content-type": "application/json" },
     body: JSON.stringify({ ref: "main", inputs: { qerar: JSON.stringify(q) } }), signal: AbortSignal.timeout(8000)
   });
   return r.ok;
 }
-module.exports = { duymə, imza, gonder, ac };
+// Başlıq dəyişmək: düymə cavab pəncərəsi açır, sahib yeni başlığı ora və ya
+// birbaşa videoya cavab yazır. Mətn şifrələnir və videonun mesajına bağlanır.
+const SOR = "Yeni başlığı bu mesaja cavab yazın.";
+const botundur = (m, env) => m?.chat?.type === "private" && String(m.chat.id) === sahib(env) && m.from?.is_bot === true &&
+  String(m.from.id) === String(env.TELEGRAM_BOT_TOKEN || "").split(":")[0] && musbet(m.message_id) &&
+  !m.forward_origin && !m.forward_date && !m.forward_from && !m.forward_from_chat && !m.forward_sender_name && !m.via_bot;
+function basliqSor(cb, env) {
+  const t = /^v2b:([a-f0-9]{12})$/.exec(String(cb?.data || ""))?.[1], m = cb?.message;
+  if (!t || !sahib(env) || String(cb.from?.id) !== sahib(env) || cb.from.is_bot || !botundur(m,env) ||
+      !String(m.caption || "").endsWith("8U2#" + t)) return null;
+  return { method:"sendMessage", chat_id:sahib(env), text:SOR + "\n8U2#" + t + "." + m.message_id,
+    reply_parameters:{message_id:m.message_id}, reply_markup:{force_reply:true,input_field_placeholder:"Yeni başlıq"} };
+}
+function basliqHedefi(msg, env) {
+  const m = msg?.reply_to_message;
+  if (!sahib(env) || !botundur(m && {...m,chat:m.chat || msg.chat},env) || String(msg.from?.id) !== sahib(env) || msg.from.is_bot !== false ||
+      msg.forward_origin || msg.forward_date || msg.via_bot) return null;
+  const video = m.video && /^Təsdiq gözləyir\.\n[\s\S]*\n8U2#([a-f0-9]{12})$/.exec(m.caption || "");
+  if (video) return {token:video[1],mesaj:m.message_id};
+  const sor = /^([^\n]+)\n8U2#([a-f0-9]{12})\.([1-9]\d{0,14})$/.exec(m.text || "");
+  return sor?.[1] === SOR ? {token:sor[2],mesaj:Number(sor[3])} : null;
+}
+const yeniBasliq = s => String(s || "").replace(/^\s*başlıq\s*:\s*/iu,"").replace(/\s+/g," ").trim();
+const basliqOlar = s => s.length >= 8 && s.length <= 180 && s.split(" ").length >= 2 && !/https?:|www\.|[\x00-\x1f]/i.test(s);
+async function basliqGonder(hedef, metn, env, f = globalThis.fetch, t = Date.now()) {
+  const title = yeniBasliq(metn);
+  if (!hedef || !env.GH_TOKEN || !basliqOlar(title)) return false;
+  const q = {token:hedef.token,mesaj:hedef.mesaj,t,qerar:"basliq"};
+  q.emr = bagla(q,env,{title});
+  return yolla(q,env,f);
+}
+function basliqAc(q, env = process.env) {
+  try {
+    if (!env.TELEGRAM_BOT_TOKEN || !sahib(env) || q?.qerar !== "basliq" || !musbet(q.mesaj) || !musbet(q.t) ||
+        !/^[a-f0-9]{12}$/.test(q.token) || !/^[A-Za-z0-9_-]{40,4096}$/.test(q.emr) || !/^[a-f0-9]{64}$/.test(q.imza) ||
+        !crypto.timingSafeEqual(Buffer.from(q.imza,"hex"),Buffer.from(imza(env.TELEGRAM_BOT_TOKEN,q),"hex"))) return "";
+    const b = Buffer.from(q.emr,"base64url"), d = crypto.createDecipheriv("aes-256-gcm",acar(env),b.subarray(0,12));
+    d.setAAD(bag(q));
+    d.setAuthTag(b.subarray(12,28));
+    const {title} = JSON.parse(Buffer.concat([d.update(b.subarray(28)),d.final()]).toString("utf8"));
+    return typeof title === "string" && basliqOlar(title) ? title : "";
+  } catch { return ""; }
+}
+module.exports = { duymə, imza, gonder, ac, basliqSor, basliqHedefi, yeniBasliq, basliqOlar, basliqGonder, basliqAc };

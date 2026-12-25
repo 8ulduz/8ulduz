@@ -20,6 +20,7 @@ on:
       - .github/workflows/izle.yml
       - .github/scripts/izle.cjs
       - .github/scripts/sahib-bot.cjs
+      - .github/scripts/v2/duyme.cjs
       - .github/scripts/sahib-yeniden.cjs
       - .github/scripts/video-axin.cjs
       - .github/scripts/video-novbe-oxu.cjs

@@ -57,6 +57,13 @@ async function hazirla(x, opts) {
     const { tgenc, ...sec } = x;
     return {ok:true,x:{...sec, text, _tgBasliq:text, _tgHash:q.hash}};
   }
+  if (x._yeniBasliq) {
+    // Önbaxışdan sonra Telegram və Instagram fayl ünvanı köhnələ bilər.
+    const y = require("../video-kanal.cjs").elIle(x.link);
+    const id = y?.platforma === "telegram" ? "tg-"+y.kanal.toLowerCase()+"-"+y.post : y?.kod ? "ig-"+y.kod : "";
+    const m = id && await kanal({...x,id},opts).catch(()=>null);
+    return {ok:true,x:m?.url && M.urlOlur(m.url) ? {...x,url:m.url} : x};
+  }
   if (x.tur==="aciq") return require("./aciq.cjs").al(x,opts);
   const media = await kanal(x,opts).catch(()=>null);
   if (!media?.url && x._sahibImzali && /^ig-/.test(Q.menbe(x).id))

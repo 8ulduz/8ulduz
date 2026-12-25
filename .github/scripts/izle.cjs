@@ -379,6 +379,20 @@ async function main(root) {
         save(file, state); lastSave = Date.now();
         continue;
       }
+      if (/^v2b:/.test(u.callback_query?.data || "") && String(u.callback_query.message?.chat?.id || "") === String(process.env.SAHIB_TELEGRAM || "")) {
+        const m = require("./v2/duyme.cjs").basliqSor(u.callback_query, process.env);
+        await call(token, { method: "answerCallbackQuery", callback_query_id: u.callback_query.id }).catch(() => {});
+        if (m) await call(token, m).catch(() => {});
+        save(file, state); lastSave = Date.now();
+        continue;
+      }
+      if (u.callback_query?.data === SB.YENIDEN_DUYME && String(u.callback_query.message?.chat?.id || "") === String(process.env.SAHIB_TELEGRAM || "")) {
+        const m = await SB.yenidenDuyme(u.callback_query, sb).catch(() => "⚠️ Yenidən paylaşım başlamadı. Bir az sonra yenidən basın.");
+        await call(token, { method: "answerCallbackQuery", callback_query_id: u.callback_query.id }).catch(() => {});
+        if (m) await call(token, { method: "sendMessage", chat_id: String(process.env.SAHIB_TELEGRAM), text: m, link_preview_options: { is_disabled: true } }).catch(() => {});
+        save(file, state); lastSave = Date.now();
+        continue;
+      }
       if (SB.ayir(u, process.env)) {
         const out = await SB.isle(u, sb).catch(e => { console.log(`izlə: sahib-bot — ${String(e?.message || e).slice(0, 200)}`); return u.message?.chat?.id ? [{ method: "sendMessage", chat_id: String(u.message.chat.id), text: "⚠️ Mesaj işlənmədi (botda xəta) — bir az sonra yenidən göndərin." }] : []; });
         for (const m of out) await call(token, m).catch(() => {});

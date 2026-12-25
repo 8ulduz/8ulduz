@@ -59,7 +59,8 @@ function metn(x, now = Date.now(), emr = false) {
 }
 function klaviatura(id) {
   const t = tokenOf(id);
-  return { inline_keyboard: [[{ text: "Təsdiq", callback_data: `v2t:${t}` }, { text: "Rədd", callback_data: `v2r:${t}` }]] };
+  return { inline_keyboard: [[{ text: "Təsdiq", callback_data: `v2t:${t}` }, { text: "Rədd", callback_data: `v2r:${t}` }],
+    [{ text: "✏️ Başlığı dəyiş", callback_data: `v2b:${t}` }]] };
 }
 function forma(fields, file) {
   const b = `----v2${Date.now()}`;
@@ -111,7 +112,7 @@ async function qerarAl(env, f = globalThis.fetch) {
 }
 async function qerarYaz(env, qerar, f = globalThis.fetch) {
   const token = String(env.GH_TOKEN || env.GITHUB_TOKEN || "").trim();
-  if (!token || !/^[a-f0-9]{12}$/.test(qerar?.token) || !/^[a-f0-9]{64}$/.test(qerar.imza) || !Number.isSafeInteger(qerar.mesaj) || !["tesdiq", "redd"].includes(qerar.qerar)) return false;
+  if (!token || !/^[a-f0-9]{12}$/.test(qerar?.token) || !/^[a-f0-9]{64}$/.test(qerar.imza) || !Number.isSafeInteger(qerar.mesaj) || !["tesdiq", "redd", "basliq"].includes(qerar.qerar)) return false;
   const repo = env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
   // Paralel qərar yazılıbsa onun SHA-sını köhnə siyahı ilə işlətmə.
   // İlk yaradılışda paralel PUT 422, mövcud faylda 409 qaytara bilər.
