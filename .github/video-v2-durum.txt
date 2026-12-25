@@ -36,7 +36,6 @@ v2 mərhələ: xeber nitq +7579 ms · 19:43:47
 v2 mərhələ: xeber basliq +11856 ms · 19:43:52
 v2 mərhələ: xeber ffmpeg +15188 ms · 19:43:55
 v2 ölçü: xeber başlayır, video 61 s, nişan 7, başlıq 1, qalan 155 s · 19:43:55
-v2 hava: hazırdır, proqnoz 2026-12-26
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3268dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2136510409129742613 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136504808978936035 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
 v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3270dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 69dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 179dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 0
