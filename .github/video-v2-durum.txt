@@ -30,7 +30,6 @@ v2 montaj: baxis cəhd 1 · 09:59:34
 v2 montaj: baxis yoxlama movzu cəhd 1 · 09:59:48
 v2 montaj: baxis cəhd 2 · 10:00:00
 v2 ölçü: baxis axtaris 5 s, boya 23 s (23), qelem 54 s (125), cem 114 s, video 20 s, 1080x1920, yuk 4.1 · 10:01:59
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 12 digər 1 təsdiq 7 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 9 digər 1 təsdiq 6 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2686dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 12 digər 1 təsdiq 7 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 9 digər 1 təsdiq 6 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: 2136357642587320362 — təhlükəsizlik rəddi yapışıqdır (usaq: �
 v2 skip: tg-qaynarinfo/20172 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların qanunsuz yerləşdirilməsi və sənədləşdirilməsi ilə bağlı cinayət işi açılıb.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 12 digər 1 təsdiq 8 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2687dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204452 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
