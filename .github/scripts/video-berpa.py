@@ -685,6 +685,11 @@ def main(file,out,config,montage=()):
         looked=time.monotonic()-began
         # There is no use to look again: the other method cannot paint it.
         hopeless=not plan.moving and Sil.too_large(plan)
+        if hopeless and config.get('kesile'):
+            # Fresh news does not wait for a try: the plate is cut off at once.
+            print('AGIR')
+            print('agir too large, cut',file=sys.stderr)
+            return
         # Fresh news has five minutes from its first publication to the post.
         paint=Sil.Paint(W,H,fps,plan,net,config.get('vaxt') or (45 if config.get('teze') else 90),length*fps,
             # Above this limit the clip is started again and painted frame by
