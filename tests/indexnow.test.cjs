@@ -74,6 +74,9 @@ test("indexnow: service and topic pages from the sitemaps are sent too, each onc
     `<url><loc>https://8ulduz.az/xeber/${"a".repeat(16)}/</loc></url><url><loc>https://example.com/bolme/x/</loc></url><url><loc>https://8ulduz.az/bolme/A%20b/</loc></url></urlset>`;
   const pages = I.sitemapPages(xml, `<urlset><url><loc>https://8ulduz.az/rayon/quba/</loc></url><url><loc>https://8ulduz.az/bolme/hava/</loc></url></urlset>`, "");
   assert.deepEqual(pages, ["bolme/namaz/baki/", "bolme/hava/", "rayon/quba/"], "kök, xəbər (öz siyahısı var), başqa sayt və qəribə ünvan yox; təkrar bir dəfə");
+  // Günlük arxiv (updater.write_story_archive, 2026-12-25): xeber/ altındadır, amma xəbər siyahısında yoxdur — sitemap-dən gedir.
+  assert.deepEqual(I.sitemapPages(`<loc>https://8ulduz.az/xeber/gun/</loc><loc>https://8ulduz.az/xeber/gun/2026-12-25/</loc><loc>https://8ulduz.az/xeber/${"b".repeat(16)}/</loc>`),
+    ["xeber/gun/", "xeber/gun/2026-12-25/"]);
   const index = { ["a".repeat(16)]: [T - 60, 4, "gundem"] }, posts = [], heads = [];
   const fetch = async (url, init) => {
     if (init.method === "GET") return { status: 200, text: async () => "k".repeat(32) };
@@ -90,6 +93,66 @@ test("indexnow: service and topic pages from the sitemaps are sent too, each onc
   assert.equal(posts.length, 1, "bildirilmiş səhifə təkrar getmir; 404 olan yenə yoxlanır, amma göndəriləcək heç nə yoxdur");
   await run(NOW + 32 * 86400e3);
   assert.deepEqual(posts[1].urlList, ["https://8ulduz.az/bolme/namaz/baki/", "https://8ulduz.az/rayon/quba/"], "31 gündən sonra bir dəfə də (ayın təqvimi dəyişib)");
+});
+
+test("indexnow: a day archive page is sent again when it changed, at most every 6 hours; an unchanged day is not (2026-12-25)", async () => {
+  const day = "xeber/gun/2026-12-25/", old = "xeber/gun/2026-12-20/";
+  const iso = t => new Date(t * 1000).toISOString();
+  const xml = (a, b) => `<urlset><url><loc>https://8ulduz.az/${day}</loc><lastmod>${iso(a)}</lastmod></url><url><loc>https://8ulduz.az/${old}</loc><lastmod>${iso(b)}</lastmod></url>` +
+    `<url><loc>https://8ulduz.az/bolme/hava/</loc><lastmod>${iso(a)}</lastmod></url></urlset>`;
+  const posts = [];
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => "k".repeat(32) }
+    : init.method === "HEAD" ? { status: 200 } : (posts.push(JSON.parse(init.body).urlList), { status: 200 });
+  const state = {}, t0 = Math.floor(NOW / 1000);
+  const run = (now, a, b) => I.run({ index: {}, state, key: "k".repeat(32), pages: I.sitemapPages(xml(a, b)), changed: I.archiveChanges(xml(a, b)), now: now * 1000, fetch, log: () => {} });
+  assert.deepEqual(I.archiveChanges(xml(t0, t0 - 9)), { [day]: t0, [old]: t0 - 9 }, "yalnız arxiv ünvanları");
+  await run(t0, t0 - 60, t0 - 5 * 86400);
+  assert.equal(posts.length, 1);
+  await run(t0 + 3600, t0 + 3000, t0 - 5 * 86400);
+  assert.equal(posts.length, 1, "dəyişib, amma 6 saat keçməyib");
+  await run(t0 + 7 * 3600, t0 + 7 * 3600 - 60, t0 - 5 * 86400);
+  assert.deepEqual(posts[1], [`https://8ulduz.az/${day}`], "dəyişən gün yenidən gedir; dəyişməyən gün və lastmod-u hər dövrədə «indi» olan bölmə getmir");
+  await run(t0 + 20 * 3600, t0 + 7 * 3600 - 60, t0 - 5 * 86400);
+  assert.equal(posts.length, 2, "sonra dəyişməyibsə getmir");
+});
+
+// B təftişi (2026-12-25): müqayisə göndərmə vaxtı ilə idisə, göndərişdən az əvvəl yazılıb main-ə sonra çatan versiya heç getmirdi.
+test("indexnow: the archive index and a day are resent from exactly 6 hours, and a version stamped just before a resend still goes later (2026-12-25)", async () => {
+  const idx = "xeber/gun/", day = "xeber/gun/2026-12-24/";
+  const iso = t => new Date(t * 1000).toISOString();
+  const xml = (a, b) => `<urlset><url><loc>https://8ulduz.az/${idx}</loc><lastmod>${iso(a)}</lastmod></url><url><loc>https://8ulduz.az/${day}</loc><lastmod>${iso(b)}</lastmod></url></urlset>`;
+  const posts = [];
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => "k".repeat(32) }
+    : init.method === "HEAD" ? { status: 200 } : (posts.push(JSON.parse(init.body).urlList), { status: 200 });
+  const state = {}, t0 = Math.floor(NOW / 1000), t1 = t0 + 6 * 3600;
+  const run = (now, a, b) => I.run({ index: {}, state, key: "k".repeat(32), pages: I.sitemapPages(xml(a, b)), changed: I.archiveChanges(xml(a, b)), now: now * 1000, fetch, log: () => {} });
+  await run(t0, t0 - 60, t0 - 60);
+  assert.deepEqual(posts[0], [`https://8ulduz.az/${idx}`, `https://8ulduz.az/${day}`]);
+  await run(t1 - 1, t0 + 100, t0 + 100);
+  assert.equal(posts.length, 1, "5 saat 59 dəqiqə 59 saniyə: hələ yox");
+  await run(t1, t0 + 100, t0 + 100);
+  assert.deepEqual(posts[1], [`https://8ulduz.az/${idx}`, `https://8ulduz.az/${day}`], "6 saat tamam: hər ikisi");
+  await run(t1 + 600, t1 - 120, t0 + 100);   // t1-dən 2 dəqiqə əvvəl yazılan siyahı main-ə göndərişdən sonra çatıb
+  assert.equal(posts.length, 2, "6 saat keçməyib");
+  await run(t1 + 6 * 3600, t1 - 120, t0 + 100);
+  assert.deepEqual(posts[2], [`https://8ulduz.az/${idx}`], "bildirilməmiş versiya gedir, dəyişməyən gün getmir");
+  await run(t1 + 13 * 3600, t1 - 120, t0 + 100);
+  assert.equal(posts.length, 3, "sonra yox");
+  assert.deepEqual(state.mod, { [idx]: t1 - 120, [day]: t0 + 100 }, "son bildirilən lastmod saxlanır");
+});
+
+test("indexnow: a day that left the archive leaves the state after 31 days, and a new key starts the state again (2026-12-25)", async () => {
+  const gone = "xeber/gun/2026-11-25/", idx = "xeber/gun/", t0 = Math.floor(NOW / 1000), DAY = 86400;
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => /\/([a-z])\1+\.txt$/.exec(url)[1].repeat(32) } : { status: 200 };
+  const state = {};
+  const run = (now, changed, key = "k") => I.run({ index: {}, state, key: key.repeat(32), pages: Object.keys(changed), changed, now: now * 1000, fetch, log: () => {} });
+  await run(t0, { [idx]: t0 - 60, [gone]: t0 - 60 });
+  assert.deepEqual(state.mod, { [idx]: t0 - 60, [gone]: t0 - 60 });
+  await run(t0 + 20 * DAY, { [idx]: t0 + 20 * DAY - 60 });
+  await run(t0 + 32 * DAY, { [idx]: t0 + 32 * DAY - 60 });
+  assert.deepEqual(state.mod, { [idx]: t0 + 32 * DAY - 60 }, "silinmiş günün qeydi yaddaşda qalmır");
+  await run(t0 + 33 * DAY, {}, "m");
+  assert.deepEqual([state.key, state.sent, state.mod], ["m".repeat(32), {}, {}], "açar dəyişəndə köhnə bildirişlərin qeydi qalmır");
 });
 
 test("indexnow: the workflow checks out every file the script reads (2026-11-13: sitemaps were missing from the sparse checkout, so no service page was ever sent)", () => {

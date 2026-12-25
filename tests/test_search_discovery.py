@@ -120,10 +120,10 @@ class StoryPagesTest(unittest.TestCase):
 
     def test_story_pages_are_in_the_sitemap_and_linked_from_their_section(self):
         sid = '4' * 16
-        with tempfile.TemporaryDirectory() as tmp:
-            target = pathlib.Path(tmp) / 'sitemap.xml'
-            with patch.object(updater, 'SITEMAP_FILE', target):
-                updater.write_sitemap({sid: [1793950000, 4, 'bolgeler']})
+        with tempfile.TemporaryDirectory() as tmp:   # günlük xəritə faylı (write_story_sitemaps, tests/test_xeber_arxiv.py)
+            with patch.object(updater, 'STORY_DIR', pathlib.Path(tmp)):
+                updater.write_story_sitemaps({sid: [1793950000, 4, 'bolgeler']})
+            target = next(pathlib.Path(tmp).glob('sitemap-*.xml'))
             locs = [e.text for e in ET.parse(target).getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
             self.assertIn(f'{updater.SITE}xeber/{sid}/', locs)
         page = updater.section_page('bolgeler', 'Bölgələr', 'x', [self.story(sid), self.story('5' * 16, alts=0)], stories={sid: [0, 4, 'bolgeler']})
@@ -409,12 +409,12 @@ class NewsSitemapTest(unittest.TestCase):
             self.assertEqual(fresh, {f'{updater.SITE}xeber/{own}/': 'Öz xəbər d', f'{updater.SITE}xeber/{page}/': 'Səhifəli xəbər'},
                              'Google News: son 48 saatın öz xəbəri və səhifəli xəbər; başqa ünvan, köhnə və səhifəsiz xəbər yoxdur')
             urls = {u.find('s:loc', ns).text: u for u in ET.parse(sm).getroot().findall('s:url', ns)}
-            for sid in (own, old, page):
+            for sid in (own, old):
                 self.assertIn(f'{updater.SITE}xeber/{sid}/', urls)
             self.assertNotIn('https://example.org/x', urls)
             self.assertNotIn(f'{updater.SITE}xeber/{far}/', urls)
             self.assertRegex(urls[f'{updater.SITE}xeber/{own}/'].find('s:lastmod', ns).text, r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$')
-            self.assertEqual(sm.read_text(encoding='utf-8').count(f'xeber/{page}/'), 1, 'eyni səhifə iki dəfə yazılmır')
+            self.assertEqual(sm.read_text(encoding='utf-8').count(f'xeber/{page}/'), 0, 'ümumi səhifə günlük xəritədədir, öz sətri ikinci dəfə yazılmır')
 
     def test_own_pages_stay_in_the_sitemap_for_thirty_days_after_leaving_the_feed(self):
         """Sahib 2026-11-22 («Yes, do it»): öz sətir lentdə ~48 saat qalır, səhifə 30 gün; əvvəl lentdən çıxan səhifə sayt
@@ -442,7 +442,8 @@ class NewsSitemapTest(unittest.TestCase):
             (base / 'index.json').write_text('{}', encoding='utf-8')
             with patch.object(updater, 'STORY_DIR', base), patch.object(updater, 'removed_ids', return_value={gone}):
                 rows = updater._own_pages_on_disk({story: [1, 3, 'gundem']}, now=now)
-            self.assertEqual(rows, [{'id': fresh, 'sourceUrl': f'{updater.SITE}xeber/{fresh}/', 'publishedAt': '2026-11-10T08:00:00+00:00'}],
+            self.assertEqual(rows, [{'id': fresh, 'sourceUrl': f'{updater.SITE}xeber/{fresh}/', 'publishedAt': '2026-11-10T08:00:00+00:00',
+                                     'category': ''}],   # bölmə keçidi yoxdur (oz_derc səhifəsində var: tests/test_xeber_arxiv.py)
                              '30 gündən köhnə, ümumi səhifə, NewsArticle-siz, çıxarılmış və adı pozuq qovluq düşmür')
             sm = base / 'sitemap.xml'
             with patch.object(updater, 'SITEMAP_FILE', sm):
@@ -452,7 +453,7 @@ class NewsSitemapTest(unittest.TestCase):
             self.assertEqual(updater._own_pages_on_disk({}, now=now), [], 'qovluq yoxdursa boş')
         src = inspect.getsource(updater.write_public)
         self.assertIn('own = own + _own_pages_on_disk(stories or read_story_index())', src, 'lentdəkilər + diskdəkilər')
-        self.assertIn('write_sitemap(stories, digests, own)', src)
+        self.assertIn('write_sitemap(stories, digests, own, archive)', src)   # archive: günlük arxiv (tests/test_xeber_arxiv.py)
 
 
 class OldStoryPagesTest(unittest.TestCase):

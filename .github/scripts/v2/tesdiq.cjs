@@ -39,8 +39,12 @@ function eyni(g, x) {
   const ad = g.basliqIzi || basliqIzi(g.title);
   return Boolean(ad && ad === (x.basliqIzi || basliqIzi(x.title)));
 }
+// «Yenidən paylaş» əmri başqa göndərişin yalnız öz hesablarına aid növbəsini
+// gözləyir. YouTube növbəsi qalan videonun əmri hər dövrədə hazırlanıb atılırdı.
 function gozleyen(state, now, x) {
-  return state.gozle?.find(g => g.until > now && eyni(g,x)) || null;
+  const nets = x?._berpa?.nets;
+  return state.gozle?.find(g => g.until > now && eyni(g,x) &&
+    !(nets && g.id !== x.id && !Q.paketHesab(g).some(n => nets.includes(n)))) || null;
 }
 function yerVar(state, now, x) {
   const baxisa = (state.gozle || []).filter(g => !g.sahib && !g.yalnizTikTok && g.until > now);
