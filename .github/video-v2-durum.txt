@@ -35,7 +35,6 @@ v2 ölçü: xeber axtaris 4 s, boya 0 s (0), qelem 22 s (181), cem 70 s, video 5
 v2 mərhələ: xeber son-kadr +86512 ms · 17:42:07
 v2 montaj: baxis yoxlama redd cəhd 1 · 17:42:22
 v2 montaj: baxis cəhd 1 · 17:42:34
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3146dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 55dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
@@ -74,7 +73,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3147dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 56dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
-v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
 v2 skip: 2136484199469285502 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -93,3 +91,5 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3147dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 593 ms — gələn 139, blok 27, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
+v2 fetch: dəqiqəlik lent 28-ci saniyədə hazırdır
+v2 tesdiq: ig-18175863469474288 — İtaliyanın paytaxtı Romada yerləşən dünyaca məşhur Trevi fəvvarəsində təmizlik işləri aparılıb. — mesaj 4199
