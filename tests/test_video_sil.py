@@ -206,6 +206,18 @@ class Berpa(unittest.TestCase):
         for c in cixis:
             self.assertEqual(int((c[265:335, 60:320].min(axis=2) > 225).sum()), 0)
 
+    def test_yalniz_loqo_silinende_hereket_hesablanmir_kadrlar_eynidir(self):
+        temiz = [self.yer[0][20 + 4 * i:20 + 4 * i + H, 15 + 3 * i:15 + 3 * i + W].copy() for i in range(75)]
+        with mock.patch.object(self.m.Motion, "pair", side_effect=AssertionError("artıq iş")):
+            giris, cixis, plan, evez = self.loqolu(temiz)
+        self.assertTrue(plan.strokes.any())
+        uzun = self.m.Paint(W, H, FPS, plan, evez, 20, len(giris))
+        self.assertEqual(uzun.windows, [])
+        uzun.windows = [None] # bütün hərəkət hesablanan yol
+        kohne = []
+        self.assertEqual(uzun.run(iter(giris), kohne.append), len(giris))
+        self.assertTrue(all(np.array_equal(a, b) for a, b in zip(cixis, kohne)))
+
     def test_secilmeyen_loqonun_butun_yeri_silinir(self):
         # Hərəkətsiz görüntüdə loqonun hərfi səhnədən ayrılmır.
         temiz = [self.yer[0][:H, :W].copy() for _ in range(40)]

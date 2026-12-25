@@ -991,16 +991,31 @@ class Pen:
         return cv.blendLinear(flat,np.ascontiguousarray(part),share.astype(np.float32),(1-share).astype(np.float32))
 
     def run(self,source):
-        """The same frames without the strokes. When there is no time for
-        every frame, those between two painted ones take the drawing of both
-        and the light of their own."""
+        """The same frames without the strokes. Frames are filled beside the
+        painter, two at a time, and are given on in their own order."""
+        ready=deque()
+        crew=ThreadPoolExecutor(2)
+        try:
+            for image,sides in self.plans(source):
+                ready.append(crew.submit(self.fill,image,sides))
+                while len(ready)>6:
+                    yield ready.popleft().result()
+            while ready:
+                yield ready.popleft().result()
+        finally:
+            crew.shutdown(wait=True,cancel_futures=True)
+
+    def plans(self,source):
+        """Every frame and the drawings it is filled from. When there is no
+        time for every frame, those between two painted ones take the drawing
+        of both and the light of their own."""
         before,group=None,[]
 
         def give():
             after=self.draw(group[-1])
             for i,image in enumerate(group,1):
                 share=i/len(group)
-                yield self.fill(image,[(after,share if before else 1.)]+([(before,1-share)] if before and share<1 else []))
+                yield image,[(after,share if before else 1.)]+([(before,1-share)] if before and share<1 else [])
             return after
 
         for image in source:
@@ -1229,6 +1244,14 @@ class Paint:
         """Read all frames, write them without the added graphics."""
         if self.pen:
             source=self.pen.run(source)
+        if not self.windows:
+            # Only strokes, or nothing at all: no frame borrows from another
+            # one, so the movement of the scene is not needed.
+            count=0
+            for image in source:
+                sink(image)
+                count+=1
+            return count
         crew=ThreadPoolExecutor(3)
         ready=deque()
         ahead=deque()
