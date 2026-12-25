@@ -50,11 +50,11 @@ async function run({ index, state, key, pages = [], changed = {}, now = Date.now
   if (!key) { log("indexnow: açar faylı yoxdur"); return []; }
   if (state.key !== key) {
     sent = state.sent = {};
-    state.mod = {};
     state.key = key;
   }
   // Arxiv səhifəsinin son bildirilən lastmod-u. Göndərmə vaxtı ilə müqayisə olunmur: göndərişdən bir az əvvəl yazılıb main-ə ondan sonra
-  // çatan versiyanın lastmod-u göndərmə vaxtından köhnədir və heç vaxt bildirilməzdi (B təftişi, 2026-12-25).
+  // çatan versiyanın lastmod-u göndərmə vaxtından köhnədir və heç vaxt bildirilməzdi (B təftişi, 2026-12-25). Bildirilişi silinən
+  // səhifənin (31 gün, açar dəyişəndə hamısı) qeydi də silinir.
   const mod = state.mod = Object.fromEntries(Object.entries(state.mod || {}).filter(([p]) => sent["p:" + p]));
   const candidates = pending(index, sent, now).slice(0, MAX);
   // Xəbərlər birinci; qalan yer digər səhifələrə (ilk dəfə bir neçə dövrəyə yayılır).

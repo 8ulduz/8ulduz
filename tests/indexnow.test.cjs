@@ -141,6 +141,20 @@ test("indexnow: the archive index and a day are resent from exactly 6 hours, and
   assert.deepEqual(state.mod, { [idx]: t1 - 120, [day]: t0 + 100 }, "son bildirilən lastmod saxlanır");
 });
 
+test("indexnow: a day that left the archive leaves the state after 31 days, and a new key starts the state again (2026-12-25)", async () => {
+  const gone = "xeber/gun/2026-11-25/", idx = "xeber/gun/", t0 = Math.floor(NOW / 1000), DAY = 86400;
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => /\/([a-z])\1+\.txt$/.exec(url)[1].repeat(32) } : { status: 200 };
+  const state = {};
+  const run = (now, changed, key = "k") => I.run({ index: {}, state, key: key.repeat(32), pages: Object.keys(changed), changed, now: now * 1000, fetch, log: () => {} });
+  await run(t0, { [idx]: t0 - 60, [gone]: t0 - 60 });
+  assert.deepEqual(state.mod, { [idx]: t0 - 60, [gone]: t0 - 60 });
+  await run(t0 + 20 * DAY, { [idx]: t0 + 20 * DAY - 60 });
+  await run(t0 + 32 * DAY, { [idx]: t0 + 32 * DAY - 60 });
+  assert.deepEqual(state.mod, { [idx]: t0 + 32 * DAY - 60 }, "silinmiş günün qeydi yaddaşda qalmır");
+  await run(t0 + 33 * DAY, {}, "m");
+  assert.deepEqual([state.key, state.sent, state.mod], ["m".repeat(32), {}, {}], "açar dəyişəndə köhnə bildirişlərin qeydi qalmır");
+});
+
 test("indexnow: the workflow checks out every file the script reads (2026-11-13: sitemaps were missing from the sparse checkout, so no service page was ever sent)", () => {
   const root = path.join(__dirname, "..");
   const yml = fs.readFileSync(path.join(root, ".github/workflows/social.yml"), "utf8");

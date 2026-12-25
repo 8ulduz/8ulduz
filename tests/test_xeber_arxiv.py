@@ -400,9 +400,20 @@ class ArchiveEndToEndTest(unittest.TestCase):
             updater.write_public()
         self.assertEqual(self.indexnow(t0 + 4200), [], 'dəyişib, amma 6 saat keçməyib')
         past = datetime.datetime.fromtimestamp(updater._parse_dt(late['publishedAt']).timestamp(), updater.BAKU).date().isoformat()
-        self.assertEqual(sorted(self.indexnow(t0 + 7 * 3600)), [f'{updater.SITE}xeber/gun/', f'{updater.SITE}xeber/gun/{past}/'],
-                         'dəyişən gün və siyahı yenidən gedir, dəyişməyən günlər getmir')
-        self.assertEqual(self.indexnow(t0 + 20 * 3600), [], 'sonra dəyişməyibsə getmir')
+        both = [f'{updater.SITE}xeber/gun/', f'{updater.SITE}xeber/gun/{past}/']
+        # Göndərişdən 2 dəqiqə əvvəl yazılan versiya main-ə göndərişdən sonra çatır: göndəriş köhnə sitemap.xml-i oxuyur. Hər göndəriş
+        # ayrı prosesdir, son bildirilən lastmod .social/indexnow.json-dan gəlir (B təftişi, 2026-12-25).
+        sent_map, t1 = (self.root / 'sitemap.xml').read_text(encoding='utf-8'), t0 + 7 * 3600
+        self.feed = [late, story(4, hours=30.5)]
+        with patch.object(updater.time, 'time', return_value=t1 - 120):
+            updater.write_public()
+        new_map = (self.root / 'sitemap.xml').read_text(encoding='utf-8')
+        (self.root / 'sitemap.xml').write_text(sent_map, encoding='utf-8')
+        self.assertEqual(sorted(self.indexnow(t1)), both, 'dəyişən gün və siyahı yenidən gedir, dəyişməyən günlər getmir')
+        (self.root / 'sitemap.xml').write_text(new_map, encoding='utf-8')
+        self.assertEqual(self.indexnow(t1 + 600), [], '6 saat keçməyib')
+        self.assertEqual(sorted(self.indexnow(t1 + 7 * 3600)), both, 'göndərişə çatmayan versiya növbəti dəfə gedir')
+        self.assertEqual(self.indexnow(t1 + 20 * 3600), [], 'sonra dəyişməyibsə getmir')
 
 
 class ArchiveLimitsTest(unittest.TestCase):
@@ -437,6 +448,34 @@ class ArchiveLimitsTest(unittest.TestCase):
             self.assertEqual(changed, [f'sitemap-{datetime.datetime.fromtimestamp(now + 60, updater.BAKU).date()}.xml'],
                              'yalnız bugünkü fayl dəyişir: repo hər yayımda böyük fayl yazmır')
             self.assertEqual((oldest.read_text(encoding='utf-8'), oldest.stat().st_mtime_ns), (text, stamp), 'keçmiş gün yazılmır')
+
+    def test_no_sitemap_file_goes_over_the_url_limit(self):
+        now = 1798200000
+        stories = {f'{i:016x}': [now - i * 60, 4, 'gundem', updater.STORY_VER] for i in range(1, 6)}
+        own = [{'id': f'{i:016x}', 'publishedAt': '2026-12-24T10:00:00+00:00', 'sourceUrl': f'{updater.SITE}xeber/{i:016x}/'} for i in range(50, 55)]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'STORY_DIR', pathlib.Path(tmp)), \
+                patch.object(updater, 'SITEMAP_FILE', pathlib.Path(tmp) / 'esas.xml'), patch.object(updater, 'subpage_locs', lambda: []):
+            urls = lambda name: [e.text for e in ET.parse(pathlib.Path(tmp) / name).getroot().iter(NS)]
+            updater.write_sitemap()
+            base = len(urls('esas.xml'))
+            with patch.object(updater, 'SITEMAP_MAX_URLS', 3):
+                updater.write_story_sitemaps(stories)
+            day = datetime.datetime.fromtimestamp(now - 60, updater.BAKU).date()
+            self.assertEqual(urls(f'sitemap-{day}.xml'), [f'{updater.SITE}xeber/{i:016x}/' for i in (1, 2, 3)], 'günün faylında ən yeniləri')
+            with patch.object(updater, 'SITEMAP_MAX_URLS', base + 2):
+                updater.write_sitemap(own=own)
+            self.assertEqual(len(urls('esas.xml')), base + 2)
+            with patch.object(updater, 'SITEMAP_MAX_URLS', base - 1):
+                updater.write_sitemap(own=own)
+            self.assertEqual(len(urls('esas.xml')), base, 'yer yoxdursa öz xəbər əlavə olunmur')
+
+    def test_archive_page_with_an_unreadable_stamp_is_written_again(self):
+        text = '<head><meta name="dcterms.modified" content="__MOD__" /></head>siyahı'
+        with tempfile.TemporaryDirectory() as tmp:
+            page = pathlib.Path(tmp) / 'index.html'
+            page.write_text(text.replace('__MOD__', ''), encoding='utf-8')
+            self.assertEqual(updater._write_stamped(page, text, 1798200000), 1798200000, 'vaxt həmişə rəqəmdir: None sayt xəritəsini yazdırmazdı')
+            self.assertEqual(updater._write_stamped(page, text, 1798200600), 1798200000, 'oxunan vaxt qalır')
 
     def test_days_are_baku_days(self):
         late = int(datetime.datetime(2026, 12, 24, 20, 30, tzinfo=datetime.timezone.utc).timestamp())   # Bakı: 25.12 00:30
