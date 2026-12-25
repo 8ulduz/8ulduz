@@ -27,7 +27,6 @@ v2 montaj: baxis cəhd 1 · 22:17:27
 v2 montaj: baxis nitq alinmadi cəhd 1 · 22:17:40
 v2 montaj: baxis cəhd 1 · 22:17:45
 v2 ölçü: baxis axtaris 5 s, boya 46 s (94), qelem 0 s (0), cem 95 s, video 42 s, 540x614, yuk 3.7 · 22:19:42
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3423dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 74dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
@@ -75,8 +74,6 @@ v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3425dəq sahibin vid
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: xeber axtaris 2 s, boya 0 s (0), qelem 25 s (114), cem 34 s, video 21 s, 720x900, yuk 4.1 · 22:21:40
 v2 mərhələ: xeber son-kadr +51349 ms · 22:21:40
-v2 skip: 2136573177648030171 — mövzu seçimi bağlıdır
-v2 skip: 2136569281919738343 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2136569154106986823 — mövzu seçimi bağlıdır
 v2 skip: 2136567384920228044 — mövzu seçimi bağlıdır
 v2 skip: 2136566776397803914 — mövzu seçimi bağlıdır
@@ -93,3 +90,6 @@ v2 skip: 2136543763065393582 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3425dəq sahibin videosu artıq paylaşılıb | ig-18244780513320142 3dəq keçdi | 2136569281919738343 75dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 975 ms — gələn 117, blok 21, köhnə 1, təkrar 38, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 12, emalda 0, son saatda 1
