@@ -97,7 +97,7 @@ const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
 const LENT_ARA = 30000;
 let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
-function gorunen(s) { return /v2 (hava|canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino|kvota):/.test(s); }
+function gorunen(s) { return /v2 (hava|canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino|kvota|ölçü|mərhələ):/.test(s); }
 function vacibDurum(s) { return /v2 (hava|post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
 function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync(path.join(__dirname, "../../video-v2-rejim"), "utf8")) {
   if (env.VIDEO_V2_CANLI === "0") state.rejim = "quru";
@@ -149,8 +149,9 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
 // Bir dövrədə onlarla «skip» sətri olur. Onlar paylaşımın xətasını,
 // montajın nəticəsini və kvota sayını jurnaldan sıxışdırmasın.
 function durumKes(metn) {
-  const adi = l => /^v2 (skip|secim|fetch):/.test(l), qalan = [15,40];
-  return metn.split("\n").filter(Boolean).reverse().filter(l => qalan[adi(l) ? 0 : 1]-- > 0).reverse().join("\n") + "\n";
+  // Montajın addımları ayrıca sayılır: ləngimə iş gedərkən də görünsün.
+  const qrup = l => /^v2 (skip|secim|fetch):/.test(l) ? 0 : /^v2 (ölçü|mərhələ|montaj|gecikme):/.test(l) ? 2 : 1, qalan = [15,40,40];
+  return metn.split("\n").filter(Boolean).reverse().filter(l => qalan[qrup(l)]-- > 0).reverse().join("\n") + "\n";
 }
 async function durumYaz(env, s, f = globalThis.fetch) {
   if (env.GITHUB_ACTIONS !== "true") return;
@@ -158,7 +159,8 @@ async function durumYaz(env, s, f = globalThis.fetch) {
   if (!vacib && !iz) return;
   const ara = Number(env.VIDEO_V2_DURUM_ARA_MS);
   const gozle = Number.isFinite(ara) && ara >= 0 ? ara : DURUM_ARA;
-  const setr = String(s).replace(/\s+/g, " ").slice(0, /v2 az:/.test(s) ? 1500 : 500);
+  const setr = String(s).replace(/\s+/g, " ").slice(0, /v2 az:/.test(s) ? 1500 : 500) +
+    (/^v2 (ölçü|mərhələ|montaj):/.test(s) ? " · " + new Date().toISOString().slice(11,19) : "");
   durumMetn = durumKes(`${durumMetn}${setr}\n`);
   const qrup = /^v2 (az|sahib|kilid|post):/.exec(setr)?.[1];
   const indi = Date.now();

@@ -61,3 +61,11 @@ test("təkrarlanan skip sətirləri jurnaldan paylaşım və kvota sətirlərini
   assert.equal(l.at(-2),"v2 skip: a59");
   assert.equal(D.durumKes(Array.from({length:60},(_,i)=>"v2 post: "+i).join("\n")).trim().split("\n").length,40);
 });
+
+test("montajın addımları vəziyyət faylında adi sətirlərin arasında itmir",()=>{
+  const D=require("../.github/scripts/v2/demon.cjs");
+  const s=["v2 mərhələ: xeber ffmpeg +20368 ms","v2 ölçü: xeber cem 53 s",...Array.from({length:60},(_,i)=>"v2 mix: "+i)];
+  const l=D.durumKes(s.join("\n")).trim().split("\n");
+  assert.deepEqual(l.slice(0,2),s.slice(0,2));
+  assert.equal(l.length,42);
+});
