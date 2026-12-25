@@ -1,4 +1,3 @@
-v2 mərhələ: xeber2 ffmpeg +8844 ms · 12:38:20
 v2 ölçü: xeber2 başlayır, video 31 s, nişan 3, başlıq 2, qalan 305 s · 12:38:20
 v2 montaj: baxis basliq tercume cəhd 1 · 12:38:32
 v2 montaj: baxis cəhd 3 · 12:38:35
@@ -36,14 +35,6 @@ v2 montaj: baxis cəhd 2 · 12:48:02
 v2 montaj: baxis yoxlama kohne cəhd 2 · 12:48:21
 v2 montaj: baxis cəhd 1 · 12:48:34
 v2 montaj: önbaxış xəbərə yol verir · 12:49:32
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 2854dəq sahibin videosu artıq paylaşılıb | tg-idmanbiz/67863 5dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 2855dəq sahibin videosu artıq paylaşılıb | tg-idmanbiz/67863 5dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 2855dəq sahibin videosu artıq paylaşılıb | tg-idmanbiz/67863 5dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 1
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 2855dəq sahibin videosu artıq paylaşılıb | tg-idmanbiz/67863 6dəq mövzu seçimi bağlıdır
@@ -75,7 +66,9 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 17:39:10 gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2855dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 17:39:10 gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2856dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
@@ -93,3 +86,10 @@ v2 skip: 2136401578781237370 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 17:39:10 gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2856dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1335 ms — gələn 113, blok 8, köhnə 0, təkrar 39, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1685042366445025
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 1
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: rss-771de6e6f83e471958a2 — Tacir şahmalıoğlu:” Gəlinim mənə ata deyir” — facebook
+v2 merhele: rss-771de6e6f83e471958a2 — aşkar 76 s, endirmə 2 s, tərcümə 31 s, montaj 240 s, yükləmə 43 s, cəmi 397 s
+v2 gecikme: rss-771de6e6f83e471958a2 — Tacir şahmalıoğlu:” Gəlinim mənə ata deyir” — aşkar 76 s, endirmə 2 s, tərcümə 31 s, montaj 240 s, yükləmə 43 s, cəmi 397 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/1685042366445025
