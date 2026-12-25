@@ -38,7 +38,7 @@ jobs:
             .github/scripts/
             .github/dil/
             .github/video-dil/
-            .github/ses-server/az_text.py
+            .github/ses-server/
             assets/app.js
             assets/content-policy.js
           sparse-checkout-cone-mode: false
