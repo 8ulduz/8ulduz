@@ -38,11 +38,6 @@ v2 mərhələ: sahib basliq +5315 ms · 18:26:42
 v2 mərhələ: sahib ffmpeg +6252 ms · 18:26:43
 v2 mərhələ: sahib son-kadr +11952 ms · 18:26:48
 v2 gecikme: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə gedən Teslanın təkərinin partladığı anlar: — aşkar 2199 s, endirmə 0 s, tərcümə 6 s, montaj 9 s, yükləmə 86 s, cəmi 2305 s, təzə deyil facebook=https://www.facebook.com/reel/1942029950169922 instagram=https://www.instagram.com/reel/DhYa6oHzipb/ telegram=https://t.me/sekkizulduz_az/2023
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3196dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 105dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
@@ -74,6 +69,11 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels v
 v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3197dəq sahibin videosu artıq paylaşılıb | ig-18173548237475958 3dəq keçdi | 2136504808978936035 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3197dəq sahibin videosu artıq paylaşılıb | ig-18173548237475958 3dəq keçdi | 2136504808978936035 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
 v2 skip: 2136514652875952329 — mövzu seçimi bağlıdır
 v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
 v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
@@ -91,5 +91,5 @@ v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:41:38 gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3197dəq sahibin videosu artıq paylaşılıb | ig-18173548237475958 3dəq keçdi | 2136504808978936035 106dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1619 ms — gələn 130, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 1, kvota-az 0
+v2 secim: 494 ms — gələn 130, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 1, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
