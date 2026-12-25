@@ -524,12 +524,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
         const RP=require("./replika.cjs"), ilkin=danisiq;
         try { danisiq=await RP.dinle(is,ilkin,sonS,{env,fetch:f,log}); }
         catch(e) { if (e?.code==="KADR_REDD") throw e; danisiq=null; }
-        if ((!danisiq && sec.sahib) || RP.latinca(danisiq)) {
-          const deqiq=RP.ehtiyat(ilkin,sonS);
-          if (deqiq) {
-            setir(log,"ses","ikinci dinləmə "+(danisiq ? "nitqi latın hərflərinə köçürüb" : "alınmadı")+", dəqiq modelin tam yazısı, dil "+deqiq.dil+" "+deqiq.dil_p,env);
-            danisiq=deqiq;
-          }
+        if (!danisiq && sec.sahib) {
+          danisiq=RP.ehtiyat(ilkin,sonS);
+          if (danisiq) setir(log,"ses","ikinci dinləmə alınmadı, dəqiq modelin tam yazısı, dil "+danisiq.dil+" "+danisiq.dil_p,env);
+        } else if (RP.latinca(danisiq)) {
+          const duz=RP.berpa(ilkin,danisiq,sonS);
+          setir(log,"ses","ikinci dinləmə nitqi latın hərfləri ilə yazıb, "+(duz ? "dəqiq modelin yazısı götürüldü" : "dəqiq yazı çatmır"),env);
+          if (duz) danisiq=duz;
         }
         if (!danisiq) return {ok:false,sebeb:"xarici replikalar səslə tutuşmadı"};
       } else if (bos(danisiq)) {

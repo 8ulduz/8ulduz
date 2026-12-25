@@ -86,6 +86,27 @@ test("latın hərfləri ilə yazılmış rus nitqi tanınır, dəqiq modelin yaz
   assert.equal(R.latinca(h("Lixiang L9")),false);
   assert.equal(R.latinca(h("They say the new car is good","en")),false);
   assert.equal(R.latinca(null),false);
-  const boru=require("node:fs").readFileSync(require.resolve("../.github/scripts/v2/boru.cjs"),"utf8");
-  assert.match(boru,/\(!danisiq && sec\.sahib\) \|\| RP\.latinca\(danisiq\)/);
+});
+
+test("latınca yazılmış nitqdə dəqiq modelin kiril yazısı götürülür, buraxdığı replika itmir",()=>{
+  // Real videonun iki dinləməsi (iş 51831660487).
+  const ilkin={audio:true,dil:"ru",dil_p:.984,deqiq:true,bos_xarici:1,xarici_aralar:[[.51,6.6],[10.46,16],[17.02,21.16],[36.99,41.91]],hisseler:[
+    {b:.5,s:6.4,m:"Говорят, на новом Лисяне Л-9 Ливис самая хорошая подвеска."},{b:10.5,s:11.4,m:"Кто с тобой, Ливис?"},
+    {b:11.7,s:15.8,m:"Где твоя гидравлическая подвеска, которая"},{b:17,s:18.8,m:"Показывает чудесные ролики."},
+    {b:37,s:40.9,m:"Не я трясу телефон, дорога у нас такая."}]};
+  const g=(b,s,m,dil="ru")=>({b,s,m,dil,danisan:"0:1",registr:"aşağı"});
+  const y={...ilkin,hisseler:[g(.51,3.49,"Govoryat na novom Lisyane L9 Livis"),g(4.03,6.6,"Samaya horoshaya podveska"),g(10.46,11.59,"Chto s toboy Livis"),
+    g(11.96,12.87,"Gde tvoya"),g(13.6,16,"gidravlicheskaya podveska, kotoraya"),g(17.02,19.81,"pokazyvayut chudesnye roliki"),
+    g(20.09,21.16,"u menya zhe"),g(36.99,38.72,"Ne ne ya trisu telefonom"),g(39.23,41.91,"Dar dorogu u nas takaya")]};
+  const r=R.berpa(ilkin,y,41.91);
+  assert.deepEqual(r.hisseler.map(h=>h.m),[...ilkin.hisseler.slice(0,4).map(h=>h.m),"u menya zhe",ilkin.hisseler[4].m]);
+  assert.ok(A.ehate(ilkin.xarici_aralar,A.hisseler(r,41.91),41.91));
+  assert.ok(r.hisseler.every((h,i,a)=>h.s>h.b && (!i || h.b>=a[i-1].s)));
+  assert.equal(r.hisseler.at(-1).s,41.91);
+  assert.equal(ilkin.hisseler[0].s,6.4);
+  // Kiril cavaba, qarışıq dilə və əmin olmayan modelə toxunulmur.
+  assert.equal(R.berpa(ilkin,{...y,hisseler:[g(.51,6.6,"Говорят, на новом")]},41.91),null);
+  assert.equal(R.berpa(ilkin,{...y,hisseler:[...y.hisseler,g(41.95,41.99,"hello there my friend","en")]},41.91),null);
+  assert.equal(R.berpa({...ilkin,dil_p:.7},y,41.91),null);
+  assert.equal(R.berpa({...ilkin,deqiq:false},y,41.91),null);
 });
