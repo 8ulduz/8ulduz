@@ -42,7 +42,7 @@ function archiveChanges(xml) {
   const out = {};
   for (const m of String(xml || "").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
     const rel = m[1].startsWith(SITE) ? m[1].slice(SITE.length) : "", t = Date.parse(m[2]);
-    if (/^(?:xeber\/gun\/(?:\d{4}-\d{2}-\d{2}\/)?|idman\/oyun\/[a-z0-9-]+\/[a-z0-9-]+\/)$/.test(rel) && Number.isFinite(t)) out[rel] = Math.floor(t / 1000);
+    if (/^(?:xeber\/gun\/(?:\d{4}-\d{2}-\d{2}\/)?|idman\/oyun\/[a-z0-9-]+\/[a-z0-9-]+\/|idman\/transfer\/[a-z0-9-]+\/)$/.test(rel) && Number.isFinite(t)) out[rel] = Math.floor(t / 1000);
   }
   return out;
 }

@@ -1421,7 +1421,7 @@ test('service worker leaves the day archive pages to the network (2026-12-25)', 
 test('service worker leaves the team, match and league pages to the network (2026-12-25)', () => {
   const {listeners} = worker();
   const seen = [], base = 'https://example.com/8ulduz/';
-  for (const rel of ['idman/komanda/', 'idman/komanda/qarabag/', 'idman/oyun/premyer-liqa/qarabag-sabah-2026-27/', 'idman/liqa/premyer-liqa/', 'idman/qarabag/', 'bolme/idman/']) {
+  for (const rel of ['idman/komanda/', 'idman/komanda/qarabag/', 'idman/oyun/premyer-liqa/qarabag-sabah-2026-27/', 'idman/liqa/premyer-liqa/', 'idman/transfer/', 'idman/transfer/ingiltere/', 'idman/qarabag/', 'bolme/idman/']) {
     listeners.fetch({request: new Request(base + rel), respondWith() { seen.push(rel); }});
   }
   assert.deepEqual(seen, ['idman/qarabag/', 'bolme/idman/'], 'mövzu və bölmə səhifələri əvvəlki kimi');
