@@ -38,7 +38,6 @@ v2 mərhələ: xeber ffmpeg +42213 ms · 15:29:48
 v2 ölçü: xeber başlayır, video 139 s, nişan 2, başlıq 1, qalan 273 s · 15:29:48
 v2 montaj: baxis cəhd 1 · 15:30:29
 v2 montaj: önbaxış xəbərə yol verir · 15:31:14
-v2 sahib: 0 növbədə, təzə 0
 v2 post: youtube — tb1kpi406No
 v2 post: sahib tg-minval_az/175061 — natamam, qəbz telegram, facebook, instagram, youtube
 v2 sahib: tg-minval_az/175061 natamam, nəticə çatmadı
@@ -93,3 +92,4 @@ v2 skip: 2136463320659968305 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136446879542227126 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 21 digər 2 təsdiq 15 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 1 təsdiq 15 şəxsi 8, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3021dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
