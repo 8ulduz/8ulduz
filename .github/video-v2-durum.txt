@@ -38,7 +38,6 @@ v2 montaj: baxis yoxlama movzu cəhd 1 · 21:28:41
 v2 montaj: baxis cəhd 1 · 21:28:44
 v2 montaj: baxis basliq tekrar cəhd 1 · 21:28:58
 v2 montaj: baxis cəhd 1 · 21:29:10
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 3374dəq sahibin videosu artıq paylaşılıb | 2136569281919738343 25dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136531847660306718 173dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: 2136531847660306718 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: ig-18121272650122331 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1
 v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3376dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182103 4dəq keçdi | 2136569281919738343 26dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136531847660306718 175dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
