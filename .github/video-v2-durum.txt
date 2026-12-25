@@ -37,13 +37,6 @@ v2 mərhələ: xeber basliq +11856 ms · 19:43:52
 v2 mərhələ: xeber ffmpeg +15188 ms · 19:43:55
 v2 ölçü: xeber başlayır, video 61 s, nişan 7, başlıq 1, qalan 155 s · 19:43:55
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3268dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3269dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3269dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
@@ -75,12 +68,17 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
 v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3270dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 69dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 179dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 0
-v2 skip: 2136537408703242473 — mövzu seçimi bağlıdır
-v2 skip: 2136535692784398365 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
+v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3270dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 69dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 179dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
+v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3270dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 69dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 179dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 0
 v2 skip: 2136534701317738718 — mövzu seçimi bağlıdır
 v2 skip: 2136533329826430991 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204488 — təhlükəsizlik rəddi yapışıqdır (qan: Bina çökməsi nəticəsində dağıntılar və toz dumanı əmələ gəlib.)
 v2 skip: 2136531847660306718 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18121272650122331 — mövzu seçimi bağlıdır
 v2 skip: 2136530087876948290 — mövzu seçimi bağlıdır
 v2 skip: 2136528900276580424 — mövzu seçimi bağlıdır
 v2 skip: 2136526904865788347 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 skip: 2136504808978936035 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 31 digər 2 təsdiq 22 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 25 digər 1 təsdiq 22 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
 v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3270dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 69dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 179dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 0
+v2 secim: 907 ms — gələn 123, blok 23, köhnə 2, təkrar 36, sahib 1, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
