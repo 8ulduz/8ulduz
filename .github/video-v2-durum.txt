@@ -38,7 +38,6 @@ v2 montaj: baxis yoxlama movzu cəhd 2 · 18:58:56
 v2 montaj: baxis cəhd 1 · 18:58:59
 v2 montaj: baxis yoxlama movzu cəhd 1 · 18:59:11
 v2 montaj: baxis cəhd 1 · 18:59:23
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 0/4
 v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3224dəq sahibin videosu artıq paylaşılıb | 2136531847660306718 23dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 133dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -93,3 +92,4 @@ v2 az: 3 namizəd (başqa 2, təhlükəsizlik 1): 2135726299671142863 3225dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 552 ms — gələn 141, blok 25, köhnə 3, təkrar 37, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
