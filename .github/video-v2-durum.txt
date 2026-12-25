@@ -1,4 +1,3 @@
-v2 merhele: tg-aztv_resmi/50601 — aşkar 11 s (ilk oxunuş 10 s, növbə 1 s), endirmə 2 s, tərcümə 27 s, montaj 224 s, yükləmə 84 s, cəmi 352 s
 v2 gecikme: tg-aztv_resmi/50601 — Ulu Öndər Heydər Əliyevin ABŞ-dəki bu çıxışı yenidən gündəm oldu - "Yeni missiya"dan hissə — aşkar 11 s (ilk oxunuş 10 s, növbə 1 s), endirmə 2 s, tərcümə 27 s, montaj 224 s, yükləmə 84 s, cəmi 352 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/1688635279400486
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2420dəq sahibin videosu artıq paylaşılıb
@@ -53,3 +52,4 @@ v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər növbə 10:12:06 gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2421dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
