@@ -23,7 +23,7 @@ export function xulase(a) {
 export function html(a, d, qadagan = () => false) {
   const oz = d?.m && !qadagan({ ...a, summary: d.m }) ? d.m : "", m = oz || xulase(a);
   if (!m) return BOS;
-  const son = oz ? `Mətni 8ULDUZ süni intellektlə hazırlayıb, əsası: ${d.n > 1 ? `${esc(d.s)} və daha ${d.n - 1} mənbə` : esc(d.s)}.` : `${esc(a.source)}`;
+  const son = oz ? `Mənbə: ${esc(d.s)}${d.n > 1 ? ` və daha ${d.n - 1} mənbə` : ""}` : `Mənbə: ${esc(a.source)}`;
   return `<section lang="${esc(a.lang || "az")}"><h2>Xəbərin məzmunu</h2>${(oz ? abzas(m) : [m]).map(p => `<p>${esc(p)}</p>`).join("")}<small>${son}</small></section>`;
 }
 // S.mt(a): xəbərin mətn hissəsi (articleView çağırır). render: səhifəni yenidən çəkən funksiya; qadagan: saytın mənbə qaydası (policyViolation) — göstəriləndə də yoxlanır.

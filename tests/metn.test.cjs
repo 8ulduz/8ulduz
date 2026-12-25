@@ -87,12 +87,12 @@ test("metn: the page shows the text under the picture, escaped and policy-checke
     const m = await import(pathToFileURL(path.join(root, "assets/metn.js")).href);
     const a = xeber(1, { summary: "" }), d = { m: `${YAXSI} <b>`, s: "Report", n: 3 };
     const h = m.html(a, d);
-    assert.ok(h.includes("Xəbərin məzmunu") && h.includes("&lt;b&gt;") && h.includes("süni intellektlə") && h.includes("Report və daha 2 mənbə"));
+    assert.ok(h.includes("Xəbərin məzmunu") && h.includes("&lt;b&gt;") && h.includes("Report və daha 2 mənbə"));
     assert.ok((h.match(/<p>/g) || []).length >= 2, "abzaslara bölünür");
     assert.equal(m.html(a, d, () => true), "<i hidden></i>", "qayda qadağan edirsə göstərilmir");
     assert.equal(m.html(a, null), "<i hidden></i>");
     const x = m.html({ ...a, summary: "Tikinti 14 ay davam edib, dərslər yanvarın 5-də başlayacaq." }, null);
-    assert.ok(x.includes("14 ay davam edib") && !x.includes("süni intellekt"), "mənbənin xülasəsi olduğu kimi, mənbənin adı ilə");
+    assert.ok(x.includes("14 ay davam edib") && x.includes("Mənbə: Report"), "mənbənin xülasəsi olduğu kimi, mənbənin adı ilə");
     assert.equal(m.html({ ...a, summary: a.title + "." }, null), "<i hidden></i>", "başlığın təkrarı göstərilmir");
     const S = {}; let n = 0; const ur = [];
     globalThis.fetch = async u => { ur.push(u); return { ok: true, json: async () => ({ [a.id]: d }) }; };

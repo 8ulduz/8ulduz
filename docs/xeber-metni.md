@@ -31,7 +31,7 @@ Xəbərə sonradan ən azı iki mənbə qoşulsa, mətn bir dəfə yenilənir.
 
 ## Saytda
 
-`assets/metn.js` tənbəl moduldur, yalnız xəbər səhifəsində yüklənir. Mətn gələnə qədər şəkildən aşağısı görünmür (ən çox 1,2 saniyə), ona görə səhifə sıçramır. Mətn yoxdursa mənbənin xülasəsi göstərilir; o da başlığın təkrarıdırsa, heç nə. Mətnin altında süni intellektlə hazırlandığı və mənbəsi yazılır.
+`assets/metn.js` tənbəl moduldur, yalnız xəbər səhifəsində yüklənir. Mətn gələnə qədər şəkildən aşağısı görünmür (ən çox 1,2 saniyə), ona görə səhifə sıçramır. Mətn yoxdursa mənbənin xülasəsi göstərilir; o da başlığın təkrarıdırsa, heç nə. Mətnin altında mənbəsi yazılır (süni intellekt qeydi yoxdur: sahib, 2026-12-25, «bu nəyə lazım»).
 
 Google-un oxuduğu `xeber/<id>/` səhifələrinə bu mətn düşmür (`docs/axtaris-google.md`).
 
