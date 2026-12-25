@@ -27,7 +27,6 @@ v2 mərhələ: xeber nitq +9457 ms · 18:13:18
 v2 mərhələ: xeber basliq +14013 ms · 18:13:23
 v2 mərhələ: xeber ffmpeg +14718 ms · 18:13:23
 v2 ölçü: xeber başlayır, video 39 s, nişan 1, başlıq 1, qalan 178 s · 18:13:23
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 27 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3177dəq sahibin videosu artıq paylaşılıb | rss-a1773c7d345c1ee3d2ae 3dəq keçdi | 2136504808978936035 86dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2136481592512299142 — təhlükəsizlik rəddi yapışıqdır (usaq: H
 v2 skip: 2136480838233600088 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 27 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 3 namizəd (başqa 1, eyni 1, təhlükəsizlik 1): 2135726299671142863 3178dəq sahibin videosu artıq paylaşılıb | rss-a1773c7d345c1ee3d2ae 4dəq eyni video | 2136504808978936035 87dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 0
