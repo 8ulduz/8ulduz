@@ -5,6 +5,7 @@
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const LINK = /^https:\/\/t\.me\/([A-Za-z][A-Za-z0-9_]{3,31})\/([1-9]\d{0,9})$/;
 const MAX_SAN = 300, VAXT = 60000;
+const iz = file => require("node:crypto").createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 let sus = 0, novbe = Promise.resolve();
 const hazir = (env, now = Date.now()) => /^[1-9]\d{0,11}$/.test(env?.TELEGRAM_API_ID || "") &&
   /^[a-f0-9]{32}$/i.test(env?.TELEGRAM_API_HASH || "") && !!env.TELEGRAM_BOT_TOKEN && now >= sus;
@@ -39,11 +40,11 @@ async function al(x, { env, dir, qalan = () => VAXT, icra = isle, now = Date.now
     TELEGRAM_API_SESSIYA:path.join(env.RUNNER_TEMP || os.tmpdir(),"8u-tg-giris")},vaxt);
   if (r?.gozle > 0) sus = now() + Math.min(r.gozle,86400)*1000;
   if (!r?.ok || !fs.existsSync(file)) return {ok:false,sebeb:r?.sebeb || "Telegram faylı alınmadı"};
-  return {ok:true,x:{...x,_tgApiHash:require("./media.cjs").hash(file)}};
+  return {ok:true,x:{...x,_tgApiHash:iz(file)}};
 }
 function gotur(x, dir, dest) {
   const file = path.join(dir,"tg-api.mp4");
-  if (!tesdiqli(x.url,x) || !fs.existsSync(file) || require("./media.cjs").hash(file) !== x._tgApiHash)
+  if (!tesdiqli(x.url,x) || !fs.existsSync(file) || iz(file) !== x._tgApiHash)
     return {ok:false,sebeb:"Telegram faylı uyğun gəlmir"};
   fs.renameSync(file,dest);
   return {ok:true};
