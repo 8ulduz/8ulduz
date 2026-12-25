@@ -37,10 +37,6 @@ v2 ölçü: xeber axtaris 1 s, boya 8 s (10), qelem 0 s (0), cem 18 s, video 12 
 v2 mərhələ: xeber son-kadr +31271 ms · 17:12:04
 v2 gecikme: tg-sia_az/14578 — Ani bir diqqətsizlik 4 avtomobilin eyni anda — aşkar 13 s (ilk oxunuş 12 s, növbə 1 s), endirmə 2 s, tərcümə 10 s, montaj 21 s, yükləmə 58 s, cəmi 109 s, təzə facebook=https://www.facebook.com/reel/1490078555916793 instagram=https://www.instagram.com/reel/DhYSSPkR3aH/
 v2 montaj: baxis cəhd 5 · 17:13:46
-v2 hava: eyni video artıq növbədədir
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3118dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
@@ -73,6 +69,11 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels v
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3119dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3119dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 ölçü: baxis axtaris 4 s, boya 0 s (0), qelem 34 s (286), cem 84 s, video 62 s, 720x900, yuk 3.1 · 17:15:27
+v2 hava: eyni video artıq növbədədir
 v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
@@ -90,6 +91,5 @@ v2 skip: 2136466010597208178 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 21:30:27 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3119dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 672 ms — gələn 128, blok 18, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 6dəq-az 0, kvota-az 0
-v2 ölçü: baxis axtaris 4 s, boya 0 s (0), qelem 34 s (286), cem 84 s, video 62 s, 720x900, yuk 3.1 · 17:15:27
+v2 secim: 590 ms — gələn 128, blok 18, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
