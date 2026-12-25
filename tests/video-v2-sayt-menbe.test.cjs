@@ -291,6 +291,12 @@ test("Day.Az-ın NewsTube pleyeri yalnız məqalənin öz mətn blokundan oxunur
   assert.equal((await run(html(cer+cer))).length,0);
   assert.equal(M.saytTesdiqli({...v,sourceUrl:"https://news.day.az/politics/1883831.html"}),false);
   assert.equal(M.saytTesdiqli({...v,source:"APA"}),false);
+  // Medianews.az eyni pleyeri öz mətn blokunda verir.
+  const y={...x,source:"Medianews.az",sourceUrl:"https://medianews.az/bakida-yol-video"};
+  const [n]=await run(meta(y)+'<div id="news-content" class="news-content-wrapper"><p>'+cer+"</p></div>",y);
+  assert.equal(n.url,mp4);
+  assert.equal(M.urlOlur(n.url,n),true);
+  assert.equal((await run(meta(y)+'<div id="diger">'+cer+"</div>",y)).length,0);
 });
 
 test("Telegram faylı olmayan video elanı yalnız öz saytının eyni vaxtlı məqaləsinə aparır",async()=>{

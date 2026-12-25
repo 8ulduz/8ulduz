@@ -168,3 +168,25 @@ test("Rəsmi RSS ünvanları ayrıca oxunur, BakuPost video işarəsini keçidd�
     assert.equal(xs[0].url,undefined);
   }
 });
+
+test("Avtosfer.az siyahısından yalnız təzə video kartı Bakı vaxtı ilə oxunur",async()=>{
+  const kart=(yol,saat,bas="Bakıda avtomobil yandı - <span class=\"style-red\">VİDEO</span>",gun="16 Dekabr 2026")=>
+    '<article class="news_list">\n<a href="'+yol+'"><div class="info"><div class="headline"><span>'+bas+
+    '</span> </div>\n<div class="datetime">'+gun+' '+saat+'</div></div></a></article>';
+  const list=await oxu("Avtosfer.az",kart("/az/hadise/bakida-avtomobil-yandi-video-358505","08:53")+
+    kart("/az/hadise/kohne-video-358504","08:47")+kart("/az/hadise/dunenki-video-358503","08:53",undefined,"15 Dekabr 2026")+
+    kart("/az/gundem/bakida-yeni-yol-acildi-358506","08:53","Bakıda yeni yol açıldı")+
+    kart("https://example.org/az/hadise/yad-video-358507","08:53"));
+  assert.equal(list.length,1);
+  assert.equal(list[0].sourceUrl,"https://avtosfer.az/az/hadise/bakida-avtomobil-yandi-video-358505");
+  assert.equal(list[0].title,"Bakıda avtomobil yandı - VİDEO");
+  assert.equal(list[0].publishedAt,"2026-12-16T04:53:00.000Z");
+  assert.equal(list[0].video,true);
+});
+test("Yeni saytların RSS-i video siyahısına düşür, başlıqdakı dırnaq kodu açılır",async()=>{
+  for (const [ad,link] of [["Medianews.az","https://medianews.az/bakida-yol-video"],["Pravda.az","https://pravda.az/xeber/bakida-yol-video"],["Aktual.Media","https://aktual.media/bakida-yol-video/"]]) {
+    const [a]=await oxu(ad,rss(item(link,undefined,"Bakıda &#8220;Mercedes&#8221; yandı - VİDEO")));
+    assert.equal(a.sourceUrl,link);
+    assert.equal(a.title,"Bakıda “Mercedes” yandı - VİDEO");
+  }
+});

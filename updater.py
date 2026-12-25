@@ -130,6 +130,11 @@ AZ_FEEDS = [
     ("Oxu24.com",    "https://oxu24.com/sitemap-news.xml"),  # /feed 2 MB-dır, bu 70 KB
     ("Baku.ws",      "https://baku.ws/rss"),
     ("Naxçıvan Xəbərləri", "https://naxcivanxeberleri.az/"),
+    # Sahib, 2026-12-25: Avtosfer.az və öz videosunu tez verən yeni saytlar.
+    ("Avtosfer.az",  "https://avtosfer.az/az/son-xeberler"),
+    ("Medianews.az", "https://medianews.az/feed"),
+    ("Pravda.az",    "https://pravda.az/rss.xml"),
+    ("Aktual.Media", "https://aktual.media/feed/"),
 ]
 # Xarici mənbələr: (ad, url, dil[, kateqoriya ipucu])
 WORLD_FEEDS = [
@@ -4145,6 +4150,7 @@ _CARD_SITES = {
     "https://gencexeber.az/butun-xeberler": (r'(?=<div class="post__item" data-date=)', r'href="([^"]+/butun-xeberler/[^"]+)"', r'itemprop="headline">(.*?)</span>', r'data-date="([^"]+)"'),
     "https://yurd.media/": (r'(?=<a href="[^"]+" class="news__item)', r'href="([^"]+)"', r'class="news__title">(.*?)</div>', _CARD_DATE),
     "https://regionplus.az/allnews": (r'(?=<div class="nn_item[ "])', r'href="(/posts/view/\d+)"', r'class="article_title">\s*<a[^>]+>(.*?)</a>', _CARD_DATE),
+    "https://avtosfer.az/az/son-xeberler": (r'(?=<article class="news_list">)', r'href="(/az/[a-z0-9-]+/[^"/]+-\d{4,})"', r'class="headline">(.*?)</div>', r'class="datetime">([^<]+)<'),
     "https://naxcivanxeberleri.az/": (r'(?=<li>\s*<div class="thumb">)', r'href="(https://naxcivanxeberleri\.az/bloq/[a-z0-9-]+-\d+)"', r'<h4>\s*<a[^>]+>(.*?)</a>', r'class="meta">\s*<span[^>]*>([^<]+)</span>'),
 }
 

@@ -1833,6 +1833,24 @@ class SectionPagesTest(unittest.TestCase):
         self.assertEqual(rows[1]["description"], "")
         self.assertTrue(rows[1]["pubDate"].startswith("2026-10-30T05:00"))
 
+    def test_avtosfer_list_gives_the_article_link_and_baku_time(self):
+        card = ('<article class="news_list">\n<a href="/az/{}"><div class="photo"><img src="/upload/news/small/a.png" alt="x" /></div>'
+                '<div class="info"><div class="headline"><span class="style-bold">Kürdəmirdə avtomobil kanala aşıb <span class="style-red">- VİDEO</span> </span> </div>'
+                '<div class="datetime">{}</div></div></a></article>')
+        page = card.format("hadise/kurdemirde-avtomobil-video-358521", "24 Dekabr 2026 23:15") + card.format("hadise", "24 Dekabr 2026 23:10")
+        rows = updater.PAGE_PARSERS["https://avtosfer.az/az/son-xeberler"](page)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["title"], "Kürdəmirdə avtomobil kanala aşıb - VİDEO")
+        self.assertEqual(rows[0]["link"], "https://avtosfer.az/az/hadise/kurdemirde-avtomobil-video-358521")
+        self.assertEqual(rows[0]["image"], "https://avtosfer.az/upload/news/small/a.png")
+        self.assertTrue(rows[0]["pubDate"].startswith("2026-12-24T19:15"))
+
+    def test_sources_added_on_25_december_are_registered(self):
+        for name in ["Avtosfer.az", "Medianews.az", "Pravda.az", "Aktual.Media"]:
+            self.assertTrue(updater.content_policy.source_registered(name), name)
+            self.assertIn(name, [f[0] for f in updater.FEEDS])
+        self.assertTrue(updater.content_policy.source_registered("Yeni Sabah"))
+
     def test_regionplus_cards_join_relative_links_and_images(self):
         page = ('<div class="nn_item_wrapper"><div class="nn_item  l "><div class="article_title">\n<a href="/posts/view/118239" title="x">Глава МИД ожидает необходимых шагов</a>\n</div>'
                 '<div class="nn_image"><a href="/posts/view/118239"><img src="cache/images/a.jpg" /></a></div><div class="nn_stats"><span>30.10.2026 17:27</span></div></div></div>')

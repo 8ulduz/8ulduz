@@ -43,9 +43,11 @@ async function sehife(row,f,signal,hal) {
 // teqləri ilə birlikdə silsək, hadisənin yerini də itiririk.
 const ac = s => String(s || "").replace(/&lt;!\[CDATA\[([\s\S]*?)\]\]&gt;/gi,"$1")
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&#(?:10|13);/g," ").replace(/&amp;/gi,"&")
-  .replace(/&(?:quot|#34);/gi,'"').replace(/&(?:apos|#39);/gi,"'").replace(/&nbsp;/gi," ")
+  .replace(/&(?:quot|#34);/gi,'"').replace(/&(?:apos|#39);/gi,"'")
+  .replace(/&#(8\d{3}|17[01]);/g,(_,n)=>String.fromCharCode(Number(n))).replace(/&nbsp;/gi," ")
   .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 const video = /v[iİ]deo|görüntü/iu;
+const AY = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"];
 const baku = (gun,saat) => gun.split(".").reverse().join("-")+"T"+saat+":00+04:00";
 
 function* xml(s, r) {
@@ -105,6 +107,17 @@ function* siyahiOxu(s, r, now) {
       if (v && adlar.has(u)) yield [u,adlar.get(u),baku(v[2],v[1])];
     }
   }
+  if (nov === "avtosfer") {
+    // Tarix «25 Dekabr 2026 09:16» formasındadır, Bakı vaxtıdır.
+    for (const kart of s.split(/<article class="news_list">/i).slice(1)) {
+      const link = kart.match(/<a href="(\/az\/[a-z0-9-]+\/[^"\/]+-\d{4,})"/i)?.[1];
+      const title = ac(kart.match(/<div class="headline">([\s\S]*?)<\/div>/i)?.[1]);
+      const v = kart.match(/<div class="datetime">\s*(\d{1,2}) (\p{L}+) (\d{4}) (\d\d:\d\d)\s*<\/div>/iu);
+      const ay = v ? AY.indexOf(v[2].toLocaleLowerCase("az"))+1 : 0;
+      if (link && title && ay && (video.test(title) || /-video-\d+$/.test(link)))
+        yield [link,title,baku([v[1].padStart(2,"0"),String(ay).padStart(2,"0"),v[3]].join("."),v[4])];
+    }
+  }
   if (nov === "gence") {
     for (const kart of s.split(/<div class="post__item"/i).slice(1)) {
       const vaxt = kart.match(/<time\b[^>]*itemprop="datePublished"[^>]*datetime="([^"]+)"/i)?.[1];
@@ -125,7 +138,7 @@ async function oxu(row,{f=fetch,now=Date.now(),indi,signal,hal=()=>{}}={}) {
   if (s === null) return [];
   // Sorğu yolda ikən çıxan video növbəti 30 saniyəlik dövrəyə qalmasın.
   if (indi) now=Math.max(now,indi());
-  const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,bakuws:/class="post-item-date-time"/,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/};
+  const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,bakuws:/class="post-item-date-time"/,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/,avtosfer:/class="news_list"/};
   if (stop.aborted || !format[r.nov]?.test(s)) { hal("xeta"); return []; }
   hal("ok");
   const xeberler = new Map();
