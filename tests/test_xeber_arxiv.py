@@ -7,6 +7,8 @@ lentdən çıxıb, yeni işin keşi boşdur) çağırılır və yazılmış fayl
 sitemap.xml və xeber/sitemap.xml (siyahı) → günlük fayllar.
 """
 import datetime
+import json
+import os
 import pathlib
 import re
 import tempfile
@@ -61,9 +63,11 @@ class ArchiveEndToEndTest(unittest.TestCase):
         out, todo = [], [l.split(': ', 1)[1].strip() for l in (self.root / 'robots.txt').read_text(encoding='utf-8').splitlines()
                          if l.startswith('Sitemap: ')]
         while todo:
-            path = self.root / todo.pop(0)[len(updater.SITE):]
-            if not path.is_file():
-                continue   # sitemap-movzu.xml başqa iş axınındadır (topics.cjs)
+            rel = todo.pop(0)[len(updater.SITE):]
+            path = self.root / rel
+            if rel == 'sitemap-movzu.xml':
+                continue   # başqa iş axınındadır (topics.cjs, publish_main)
+            self.assertTrue(path.is_file(), f'robots.txt və ya siyahıdakı xəritə faylı var: {rel}')
             root = ET.parse(path).getroot()
             if root.tag.endswith('sitemapindex'):
                 todo += [e.text for e in root.iter(NS)]
@@ -104,6 +108,12 @@ class ArchiveEndToEndTest(unittest.TestCase):
         for d in days:
             self.assertIn(f'href="{updater.SITE}xeber/gun/{d}/"', index)
         one = (self.root / 'xeber' / 'gun' / days[-1] / 'index.html').read_text(encoding='utf-8')
+        first = (self.root / 'xeber' / 'gun' / days[0] / 'index.html').read_text(encoding='utf-8')
+        self.assertGreaterEqual(len(days), 3)
+        self.assertIn(f'href="{updater.SITE}xeber/gun/{days[-2]}/">← ', one, 'ən yeni gün: ← əvvəlki gün')
+        self.assertNotIn(' →</a>', one)
+        self.assertIn(f'href="{updater.SITE}xeber/gun/{days[1]}/">', first.split(' →</a>')[0][-200:], 'ən köhnə gün: sonrakı gün →')
+        self.assertNotIn('">← ', first)
         self.assertIn(f'<link rel="canonical" href="{updater.SITE}xeber/gun/{days[-1]}/" />', one)
         self.assertNotIn('noindex', one)
         self.assertNotIn('<script src', one, 'arxiv JS-siz: tətbiq yüklənmir')
@@ -168,19 +178,147 @@ class ArchiveEndToEndTest(unittest.TestCase):
             updater.write_public()
         self.assertEqual({d: (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days()}, before)
 
-    def test_own_page_out_of_the_feed_is_in_the_archive(self):
-        self.feed = [story(1, hours=3)]
-        sid = 'e' * 16
-        at = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=50)).replace(microsecond=0).isoformat()
-        r = {'id': sid, 'title': 'Bakıda tıxac: Neftçilər prospekti', 'publishedAt': at, 'sourceUrl': f'{updater.SITE}xeber/{sid}/',
-             'summary': 'Səhər saatlarında hərəkət ləngiyib.', 'source': updater.OWN_SOURCE, 'category': 'gundem'}
+    def own_page(self, sid, title, hours, category):
+        at = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=hours)).replace(microsecond=0).isoformat()
+        r = {'id': sid, 'title': title, 'publishedAt': at, 'sourceUrl': f'{updater.SITE}xeber/{sid}/',
+             'summary': 'Səhər saatlarında hərəkət ləngiyib.', 'source': updater.OWN_SOURCE, 'category': category, 'lang': 'az'}
         (self.root / 'xeber' / sid).mkdir(parents=True)
         (self.root / 'xeber' / sid / 'index.html').write_text(oz_derc.page({'body': ['Səhər saatlarında hərəkət ləngiyib.']}, r),
                                                                 encoding='utf-8')   # dərc hissəsinin yazdığı öz səhifə
+        return r
+
+    def section_of(self, sid):
+        """Arxivdə xəbərin üstündəki bölmə başlığı (h2)."""
+        for d in self.days():
+            page = (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8')
+            at = page.find(f'href="{updater.SITE}xeber/{sid}/"')
+            if at >= 0:
+                return re.findall(r'<h2>(?:<a href="[^"]*/bolme/([a-z]+)/">[^<]*</a>|(Digər))</h2>', page[:at])[-1]
+        return None
+
+    def test_own_page_out_of_the_feed_is_in_the_archive_under_its_section(self):
+        self.feed = [story(1, hours=3)]
+        sid = 'e' * 16
+        self.own_page(sid, 'Bakıda tıxac: Neftçilər prospekti', 50, 'gundem')
         updater.write_public()
         archive = ''.join((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days())
         self.assertIn(f'href="{updater.SITE}xeber/{sid}/">Bakıda tıxac: Neftçilər prospekti</a>', archive, 'öz səhifə də arxivdədir')
         self.assertIn(f'{updater.SITE}xeber/{sid}/', self.crawl_locs())
+        self.assertEqual(self.section_of(sid), ('gundem', ''), 'lentdən çıxmış öz səhifə öz bölməsindədir (səhifənin bölmə keçidi)')
+
+    def test_own_page_in_the_feed_is_under_its_feed_section_and_stays_there_after_leaving_the_feed(self):
+        moved = 'c' * 16
+        self.feed = [dict(self.own_page(moved, 'Bölməsi dəyişən xəbər', 2, 'heyat'), category='medeniyyet')]
+        updater.write_public()
+        self.assertEqual(self.section_of(moved), ('medeniyyet', ''), 'lentdəki sətir (bölməsi ilə) diskdəkindən üstündür')
+        self.new_job()
+        sid = 'd' * 16
+        own = self.own_page(sid, 'Qarabağ çempionluq yolunda', 3, 'idman')
+        self.feed = [story(1, hours=3, category='iqtisadiyyat'), own]
+        updater.write_public()
+        self.assertEqual(self.section_of(sid), ('idman', ''))
+        day = self.root / 'xeber' / 'gun' / self.days()[0] / 'index.html'
+        before = day.read_bytes()
+        self.new_job()
+        updater.write_public()
+        self.assertEqual(self.section_of(sid), ('idman', ''), 'lentdən çıxandan sonra da')
+        self.assertEqual(day.read_bytes(), before, 'gün yenidən yazılmır')
+
+    def test_partly_unreadable_titles_keep_the_listed_pages_and_add_the_readable_new_ones(self):
+        rows = [story(i, hours=2 + i) for i in range(1, 21)]
+        self.feed = rows
+        updater.write_public()
+        listed = lambda: ''.join((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days())
+        self.new_job()
+        new, bad, drop = story(50, hours=1), story(51, hours=1.5), rows[4]
+        self.feed = [new, bad]
+        lost = {a['id'] for a in rows[:2]} | {bad['id']}   # ~10 %: şablon dəyişib, bu səhifələrin başlığı oxunmur
+        real = updater._story_page_title
+        updater.write_public()   # bad səhifəsi yazılsın (lentdə), sonra lentdən çıxsın
+        self.new_job()
+        self.feed = []
+        with patch.object(updater, '_story_page_title', lambda sid: '' if sid in lost else real(sid)), \
+                patch.object(updater, 'removed_ids', return_value={drop['id']}):
+            updater.write_public()
+        page = listed()
+        for a in rows:
+            if a is not drop:
+                self.assertIn(f'xeber/{a["id"]}/">{updater._xml(a["title"])}</a>', page, 'arxivdəki səhifə başlığı oxunmasa da qalır')
+        self.assertIn(f'xeber/{new["id"]}/', page, 'yeni səhifə düşür')
+        self.assertIn(f'xeber/{bad["id"]}/', page, 'əvvəlki dövrədə yazılan başlıq qalır')
+        self.assertNotIn(drop['id'], page, 'sahibin çıxardığı xəbər başlıqlar oxunmayanda da düşür')
+
+    def test_titles_failing_completely_still_drop_a_removed_story(self):
+        keep, drop = story(1, hours=3), story(2, hours=3.5)
+        self.feed = [keep, drop]
+        updater.write_public()
+        self.new_job()
+        with patch.object(updater, 'removed_ids', return_value={drop['id']}), \
+                patch.object(updater, '_story_titles', side_effect=TypeError('sınaq')):
+            updater.write_public()
+        page = ''.join((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days())
+        self.assertNotIn(drop['id'], page, 'silinmiş səhifəyə keçid qalmır')
+        self.assertIn(f'xeber/{keep["id"]}/">{updater._xml(keep["title"])}</a>', page)
+
+    def archive_lastmods(self):
+        tree = ET.parse(self.root / 'sitemap.xml').getroot()
+        return {u.find(NS).text: u.find(NS.replace('loc', 'lastmod')).text for u in tree
+                if '/xeber/gun/' in u.find(NS).text}
+
+    def index_lastmods(self):
+        return dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', (self.root / 'xeber' / 'sitemap.xml').read_text(encoding='utf-8')))
+
+    def test_lastmod_is_when_the_page_changed_not_the_newest_story(self):
+        t0 = updater.time.time()
+        late, past_row = story(3, hours=30.5), story(2, hours=30.5)   # keçmiş gün; late-in səhifəsi gec açılır
+        self.feed = [story(1, hours=3), past_row]
+        with patch.object(updater.time, 'time', return_value=t0):
+            updater.write_public()
+        arch, idx = self.archive_lastmods(), self.index_lastmods()
+        self.assertTrue(arch and idx)
+        self.new_job()
+        with patch.object(updater.time, 'time', return_value=t0 + 3600):
+            updater.write_public()
+        self.assertEqual((self.archive_lastmods(), self.index_lastmods()), (arch, idx), 'dəyişməyən səhifənin lastmod-u eyni qalır')
+        self.new_job()
+        self.feed = [late]
+        with patch.object(updater.time, 'time', return_value=t0 + 7200):
+            updater.write_public()
+        when = updater._iso_utc(datetime.datetime.fromtimestamp(int(t0 + 7200), datetime.timezone.utc))
+        past = datetime.datetime.fromtimestamp(updater._parse_dt(late['publishedAt']).timestamp(), updater.BAKU).date().isoformat()
+        now_arch, now_idx = self.archive_lastmods(), self.index_lastmods()
+        self.assertEqual(now_arch[f'{updater.SITE}xeber/gun/{past}/'], when, 'gec qoşulan xəbər keçmiş günün lastmod-unu indi edir')
+        self.assertEqual(now_idx[f'{updater.SITE}xeber/sitemap-{past}.xml'], when, 'günlük xəritənin də')
+        for loc, t in arch.items():
+            if past not in loc and not loc.endswith('/xeber/gun/'):
+                self.assertEqual(now_arch[loc], t, 'başqa günlər dəyişmir')
+        for loc, t in idx.items():
+            if past not in loc:
+                self.assertEqual(now_idx[loc], t)
+
+    def test_kept_archive_reports_its_own_lastmod_not_the_checkout_time(self):
+        self.feed = [story(1, hours=3), story(2, hours=30)]
+        updater.write_public()
+        arch = self.archive_lastmods()
+        job_start = updater.time.time() + 5000
+        for p in (self.root / 'xeber' / 'gun').rglob('index.html'):
+            os.utime(p, (job_start, job_start))   # actions/checkout hər faylın vaxtını işin başlanğıcı edir (cp -a saxlayır)
+        self.new_job()
+        with patch.object(updater, 'write_story_pages', side_effect=RuntimeError('sınaq')):
+            updater.write_public()
+        self.assertEqual(self.archive_lastmods(), arch, 'saxlanan arxiv öz dəyişmə vaxtını verir')
+
+    def test_robots_and_section_footer_point_only_at_files_that_exist(self):
+        self.feed = [story(1, hours=3)]
+        with patch.object(updater, 'write_story_pages', side_effect=RuntimeError('sınaq')):   # birləşmədən sonrakı ilk dövrə alınmadı
+            updater.write_public()
+        self.assertNotIn('xeber/sitemap.xml', (self.root / 'robots.txt').read_text(encoding='utf-8'), 'faylı olmayan xəritə yoxdur')
+        self.assertNotIn('xeber/gun/', (self.root / 'bolme' / 'idman' / 'index.html').read_text(encoding='utf-8'), 'arxiv yoxdursa keçid yoxdur')
+        self.crawl_locs()
+        updater.write_public()
+        self.assertIn(f'Sitemap: {updater.SITE}xeber/sitemap.xml', (self.root / 'robots.txt').read_text(encoding='utf-8'))
+        self.assertIn('<a href="../../xeber/gun/">Xəbər arxivi</a>', (self.root / 'bolme' / 'idman' / 'index.html').read_text(encoding='utf-8'))
+        self.crawl_locs()
 
     def test_unchanged_day_is_not_rewritten(self):
         self.feed = [story(1, hours=30)]
@@ -236,6 +374,26 @@ class ArchiveLimitsTest(unittest.TestCase):
             updater.write_story_sitemaps(stories)
             self.assertIn('a' * 16, (pathlib.Path(tmp) / 'sitemap-2026-12-25.xml').read_text(encoding='utf-8'))
             self.assertIn('b' * 16, (pathlib.Path(tmp) / 'sitemap-2026-12-24.xml').read_text(encoding='utf-8'))
+
+    def test_archive_page_escapes_titles_and_links_its_neighbours(self):
+        title = 'A <b> & "__SITE__" __URL__ __MOD__ __CSP__ __ITEMS__'
+        ts = int(datetime.datetime(2026, 12, 24, 10, 0, tzinfo=datetime.timezone.utc).timestamp())
+        page = updater.story_archive_page('2026-12-24', [(ts, 'a' * 16, 'idman', title)], newer='2026-12-25', older='2026-12-23')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'index.html'
+            self.assertEqual(updater._write_stamped(path, page, ts + 60), ts + 60)
+            text = path.read_text(encoding='utf-8')
+            self.assertEqual(updater._write_stamped(path, page, ts + 999), ts + 60, 'eyni məzmun: köhnə vaxt qalır')
+        self.assertIn(f'<a href="{updater.SITE}xeber/{"a" * 16}/">{updater._xml(title)}</a>', text, 'başlıq olduğu kimi, qaçışla')
+        self.assertNotIn('<b>', text)
+        self.assertEqual(text.count('__MOD__'), 1, 'başlıqdakı __MOD__ toxunulmur, şablondakı vaxtdır')
+        self.assertIn('<meta name="dcterms.modified" content="2026-12-24T10:01:00+00:00" />', text)
+        self.assertIn('Content-Security-Policy', text)
+        self.assertNotIn('__CSP__" />', text.split('</head>')[0], 'CSP yeri doldurulub')
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text).group(1))
+        self.assertEqual([i['item'] for i in ld['itemListElement']], [updater.SITE, f'{updater.SITE}xeber/gun/', f'{updater.SITE}xeber/gun/2026-12-24/'])
+        nav = re.search(r'<p>(<a href="[^"]*xeber/gun/2026-12-23/">← [^<]*</a> · <a href="[^"]*xeber/gun/2026-12-25/">[^<]* →</a>)', text)
+        self.assertTrue(nav, '← köhnə gün, yeni gün →')
 
     def test_old_code_does_not_read_the_full_title_cache(self):
         """Son sağlam nüsxə (köhnə kod, section_page-də hədd yoxdur) eyni işdə işə düşsə bütün başlıqları görüb bölməyə 4 000 keçid

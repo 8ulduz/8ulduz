@@ -95,6 +95,27 @@ test("indexnow: service and topic pages from the sitemaps are sent too, each onc
   assert.deepEqual(posts[1].urlList, ["https://8ulduz.az/bolme/namaz/baki/", "https://8ulduz.az/rayon/quba/"], "31 gündən sonra bir dəfə də (ayın təqvimi dəyişib)");
 });
 
+test("indexnow: a day archive page is sent again when it changed, at most every 6 hours; an unchanged day is not (2026-12-25)", async () => {
+  const day = "xeber/gun/2026-12-25/", old = "xeber/gun/2026-12-20/";
+  const iso = t => new Date(t * 1000).toISOString();
+  const xml = (a, b) => `<urlset><url><loc>https://8ulduz.az/${day}</loc><lastmod>${iso(a)}</lastmod></url><url><loc>https://8ulduz.az/${old}</loc><lastmod>${iso(b)}</lastmod></url>` +
+    `<url><loc>https://8ulduz.az/bolme/hava/</loc><lastmod>${iso(a)}</lastmod></url></urlset>`;
+  const posts = [];
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => "k".repeat(32) }
+    : init.method === "HEAD" ? { status: 200 } : (posts.push(JSON.parse(init.body).urlList), { status: 200 });
+  const state = {}, t0 = Math.floor(NOW / 1000);
+  const run = (now, a, b) => I.run({ index: {}, state, key: "k".repeat(32), pages: I.sitemapPages(xml(a, b)), changed: I.archiveChanges(xml(a, b)), now: now * 1000, fetch, log: () => {} });
+  assert.deepEqual(I.archiveChanges(xml(t0, t0 - 9)), { [day]: t0, [old]: t0 - 9 }, "yalnız arxiv ünvanları");
+  await run(t0, t0 - 60, t0 - 5 * 86400);
+  assert.equal(posts.length, 1);
+  await run(t0 + 3600, t0 + 3000, t0 - 5 * 86400);
+  assert.equal(posts.length, 1, "dəyişib, amma 6 saat keçməyib");
+  await run(t0 + 7 * 3600, t0 + 7 * 3600 - 60, t0 - 5 * 86400);
+  assert.deepEqual(posts[1], [`https://8ulduz.az/${day}`], "dəyişən gün yenidən gedir; dəyişməyən gün və lastmod-u hər dövrədə «indi» olan bölmə getmir");
+  await run(t0 + 20 * 3600, t0 + 7 * 3600 - 60, t0 - 5 * 86400);
+  assert.equal(posts.length, 2, "sonra dəyişməyibsə getmir");
+});
+
 test("indexnow: the workflow checks out every file the script reads (2026-11-13: sitemaps were missing from the sparse checkout, so no service page was ever sent)", () => {
   const root = path.join(__dirname, "..");
   const yml = fs.readFileSync(path.join(root, ".github/workflows/social.yml"), "utf8");

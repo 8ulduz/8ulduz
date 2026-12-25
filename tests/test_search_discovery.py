@@ -442,7 +442,8 @@ class NewsSitemapTest(unittest.TestCase):
             (base / 'index.json').write_text('{}', encoding='utf-8')
             with patch.object(updater, 'STORY_DIR', base), patch.object(updater, 'removed_ids', return_value={gone}):
                 rows = updater._own_pages_on_disk({story: [1, 3, 'gundem']}, now=now)
-            self.assertEqual(rows, [{'id': fresh, 'sourceUrl': f'{updater.SITE}xeber/{fresh}/', 'publishedAt': '2026-11-10T08:00:00+00:00'}],
+            self.assertEqual(rows, [{'id': fresh, 'sourceUrl': f'{updater.SITE}xeber/{fresh}/', 'publishedAt': '2026-11-10T08:00:00+00:00',
+                                     'category': ''}],   # bölmə keçidi yoxdur (oz_derc səhifəsində var: tests/test_xeber_arxiv.py)
                              '30 gündən köhnə, ümumi səhifə, NewsArticle-siz, çıxarılmış və adı pozuq qovluq düşmür')
             sm = base / 'sitemap.xml'
             with patch.object(updater, 'SITEMAP_FILE', sm):
