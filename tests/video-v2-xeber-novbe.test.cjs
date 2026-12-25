@@ -29,8 +29,8 @@ test("dolu təsdiq növbəsi xəbəri saxlamır, gözləyən iki montajın fayll
   const {state,jobs,poll} = sinaq(t);
   const adi = {id:"maraq",m:"maraqli"};
   poll([adi]);
-  // 320 saniyəlik montajdan sonra son yoxlamaya da vaxt qalır.
-  assert.equal(jobs[0].timeout,480000);
+  // 440 saniyəlik montajdan sonra son yoxlamaya da vaxt qalır.
+  assert.equal(jobs[0].timeout,600000);
   state.gozle = Array.from({length:4},(_,i)=>({id:"g"+i,t:now-600000,until:now+3600000}));
   jobs[0].bitir(false);
   poll([namelum]);
@@ -351,4 +351,40 @@ test("Nişan yazıya toxunanda və ya iri yazı silinməyəndə eyni xəbərin f
     assert.equal(Date.parse(alt[0].publishedAt),bir._derc);
     assert.deepEqual(M.secSira([bir,iki],now+340001,4,state.menbeQaliq),[]);
   }
+});
+
+test("xəbər kodlananda önbaxışın prosesləri dayanır, sonra həmişə davam edir",()=>{
+  const {yolVer,isler}=require("../.github/scripts/v2/montaj.cjs");
+  const evvel=new Map(isler), sig=[], opt={kill:(p,s)=>sig.push(p+" "+s),tap:p=>[p+1,p+2]};
+  const al=()=>sig.splice(0);
+  try {
+    isler.clear();
+    const xeber={id:"x",addim:"nitq",pid:10}, baxis={id:"b",addim:"ffmpeg",pid:20}, sahib={id:"s",addim:"ffmpeg",pid:30};
+    isler.set("xeber",xeber).set("baxis",baxis).set("sahib",sahib);
+    yolVer(opt); assert.deepEqual(al(),[],"xəbər hələ kodlanmır");
+    xeber.addim="ffmpeg";
+    yolVer(opt); assert.deepEqual(al(),["21 SIGSTOP","22 SIGSTOP"],"Node, sahib və xəbər dayanmır");
+    yolVer(opt); assert.deepEqual(al(),[],"eyni proses bir dəfə dayanır");
+    xeber.addim="son-kadr";
+    yolVer(opt); assert.deepEqual(al(),["21 SIGCONT","22 SIGCONT"]);
+    xeber.addim="ffmpeg";
+    yolVer(opt); al(); isler.delete("baxis");
+    yolVer(opt); assert.deepEqual(al(),["21 SIGCONT","22 SIGCONT"],"bitən işin prosesi asılı qalmır");
+    isler.set("baxis",baxis); baxis.dayandi=120000;
+    yolVer(opt); assert.deepEqual(al(),[],"hədd dolub");
+    baxis.dayandi=0; yolVer(opt); al(); xeber.msg={sebeb:"x"};
+    yolVer(opt); assert.deepEqual(al(),["21 SIGCONT","22 SIGCONT"],"xəbər uğursuz bitəndə də davam edir");
+  } finally { isler.clear(); for (const [k,v] of evvel) isler.set(k,v); }
+});
+test("Linux-da nəvə proseslər tapılır, dayanır və davam edir",{skip:process.platform!=="linux"},async()=>{
+  const {ovladlar}=require("../.github/scripts/v2/montaj.cjs");
+  const c=require("node:child_process").spawn("sh",["-c","sleep 30 & sleep 30 & wait"]);
+  try {
+    let l=[]; for (let i=0;i<40 && l.length<2;i++) { await new Promise(r=>setTimeout(r,50)); l=ovladlar(c.pid); }
+    assert.equal(l.length,2);
+    const hal=p=>require("node:fs").readFileSync("/proc/"+p+"/stat","utf8").split(") ")[1][0];
+    process.kill(l[0],"SIGSTOP"); await new Promise(r=>setTimeout(r,50)); assert.equal(hal(l[0]),"T");
+    process.kill(l[0],"SIGCONT"); await new Promise(r=>setTimeout(r,50)); assert.equal(hal(l[0]),"S");
+    for (const p of l) process.kill(p,"SIGKILL");
+  } finally { c.kill("SIGKILL"); }
 });

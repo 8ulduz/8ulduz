@@ -707,7 +707,7 @@ def main(file,out,config,montage=()):
         shown=paint.plan.moments() if paint else []
         print('OK',count,*(['ANLAR',*shown] if shown else []))
         if paint:
-            print('OLCU',f'axtaris {looked:.0f} s, boya {paint.spent:.0f} s ({paint.painted}), cem {time.monotonic()-began:.0f} s, video {length:.0f} s, {w}x{h}, yuk {os.getloadavg()[0]:.1f}',file=sys.stderr)
+            print('OLCU',f'axtaris {looked:.0f} s, boya {paint.spent:.0f} s ({paint.painted}), qelem {sum(paint.pen.times) if paint.pen else 0:.0f} s ({len(paint.pen.times) if paint.pen else 0}), cem {time.monotonic()-began:.0f} s, video {length:.0f} s, {w}x{h}, yuk {os.getloadavg()[0]:.1f}',file=sys.stderr)
             print('boya',paint.painted,'davam',paint.carried,'plan',paint.shots,'san',round(paint.spent,1),'zeif',paint.poor,'/',paint.shown,'is',round(paint.work/max(6,count/fps),3),file=sys.stderr)
     except Sil.Heavy as e:
         # Not published: a spoiled picture is worse than no video.

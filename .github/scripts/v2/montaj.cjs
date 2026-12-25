@@ -87,6 +87,55 @@ function namelum(x,now) {
     now>=at && Q.tezePenceresinde(now-(x._derc || at)) && Q.montajQal(now-(x._derc || at))>0 && Q.azHadise(x)===null;
 }
 const prioritet = k => k==="baxis" ? 19 : k==="kino" ? 15 : k==="sahib" ? 10 : 0;
+// Eyni maşında yanda önbaxış yığılanda xəbərin montajı 42 saniyə əvəzinə 64
+// saniyə çəkdi: prioritet prosessorun ortaq hissəsini ayırmır. Xəbər
+// kodlananda önbaxışın yalnız FFmpeg və silmə prosesləri dayanır, Node işləyir.
+// Bir önbaxış ən çox 120 saniyə dayanır, sonra xəbərlə yanaşı davam edir.
+const DAYAN_MS = 120000, DAYAN_ADDIM = 500;
+function ovladlar(pid) {
+  const out = [];
+  const bax = p => {
+    let tid = [];
+    try { tid = fs.readdirSync("/proc/"+p+"/task"); } catch { return; }
+    for (const t of tid) {
+      let s = "";
+      try { s = fs.readFileSync("/proc/"+p+"/task/"+t+"/children","utf8"); } catch { continue; }
+      for (const n of s.split(/\s+/).map(Number)) if (n > 1 && !out.includes(n)) { out.push(n); bax(n); }
+    }
+  };
+  if (Number.isInteger(pid) && pid > 1) bax(pid);
+  return out;
+}
+const dayanan = new Map();
+function yolVer({ kill = process.kill, tap = ovladlar } = {}) {
+  const gonder = (pid,s) => { try { kill(pid,s); } catch {} };
+  const mesgul = xeberler.some(k => { const j = isler.get(k); return j && !j.msg && j.addim === "ffmpeg"; });
+  let say = 0;
+  for (const job of new Set([...dayanan.keys(),...["kino","baxis"].map(k=>isler.get(k)).filter(Boolean)])) {
+    const saxla = mesgul && [...isler.values()].includes(job) && !job.msg && job.addim === "ffmpeg" && (job.dayandi || 0) < DAYAN_MS;
+    if (saxla) {
+      const pids = dayanan.get(job) || new Set();
+      for (const pid of tap(job.pid)) if (!pids.has(pid)) { pids.add(pid); gonder(pid,"SIGSTOP"); }
+      if (pids.size) { dayanan.set(job,pids); job.dayandi = (job.dayandi || 0) + DAYAN_ADDIM; say++; }
+    } else if (dayanan.has(job)) {
+      for (const pid of dayanan.get(job)) gonder(pid,"SIGCONT");
+      dayanan.delete(job);
+    }
+  }
+  return {mesgul,say};
+}
+yolVer.basla = log => {
+  if (process.platform !== "linux" || yolVer.saat) return;
+  let yazildi = false;
+  const bax = () => {
+    const {mesgul,say} = yolVer();
+    if (say && !yazildi) { yazildi = true; log("v2 montaj: önbaxış xəbərə yol verir"); }
+    if (!mesgul && !dayanan.size) { clearInterval(yolVer.saat); yolVer.saat = null; }
+  };
+  yolVer.saat = setInterval(bax,DAYAN_ADDIM);
+  yolVer.saat.unref();
+  bax();
+};
 function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
@@ -164,9 +213,9 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     }
     const basla = item => {
       const timeout = xeber && Number.isFinite(job.ilk) ? Math.max(1,Q.montajQal(now-job.ilk)) :
-        // Montajın öz həddi 320 saniyədir. Baxış və son yoxlama da sığmalıdır.
+        // Montajın öz həddi 440 saniyədir. Baxış və son yoxlama da sığmalıdır.
         // Sahibin videosunda silmə 15 dəqiqəyə qədər çəkə bilər.
-        k === "baxis" ? 480000 : k === "sahib" ? 1200000 : 300000;
+        k === "baxis" ? 600000 : k === "sahib" ? 1200000 : 420000;
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
       // Arxa plandakı önbaxış xəbər və sahibin montajı ilə yarışmasın.
       // Sahibin videosunun vaxt həddi genişdir: təzə xəbər gedəndə ona yol verir,
@@ -176,6 +225,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
         try { require("node:os").setPriority(child.pid,novbe); }
         catch { log("v2 montaj: "+k+" prioriteti dəyişmədi"); }
       }
+      job.pid = child.pid;
       const start = performance.now();
       const bitir = msg => {
         if (job.msg) return;
@@ -186,7 +236,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       child.on("message", msg => {
         if (typeof msg?.olcu === "string") { log("v2 ölçü: "+k+" "+msg.olcu.slice(0,160)); return; }
         if (addimlar.has(msg?.addim)) {
-          iz.addim = msg.addim;
+          iz.addim = job.addim = msg.addim;
+          if (xeber && msg.addim === "ffmpeg") yolVer.basla(log);
           if (xeber || k === "sahib") log("v2 mərhələ: "+k+" "+iz.addim+" +"+Math.round(performance.now()-start)+" ms");
           return;
         }
@@ -362,4 +413,4 @@ const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
 const xeberHazir = () => xeberler.some(k=>Q.azSayilir(isler.get(k)?.msg?.hazir?.sec));
 const sahibGedir = () => isler.has("sahib");
 const sahibUzanir = (state,now) => state.montaj?.sahib?.cehd > 1 || now-state.montaj?.sahib?.t >= 180000;
-module.exports = { hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
+module.exports = { yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
