@@ -1,7 +1,3 @@
-v2 montaj: sahib endirme tekrar cəhd 2 · 18:14:42
-v2 montaj: önbaxış xəbərə yol verir · 18:14:53
-v2 mərhələ: xeber son-kadr +41968 ms · 18:14:58
-v2 gecikme: rss-a1773c7d345c1ee3d2ae — Yardımlıda ilk dəfə işıqfor quraşdırılıb — aşkar 168 s, endirmə 2 s, tərcümə 11 s, montaj 48 s, yükləmə 47 s, cəmi 280 s, təzə facebook=https://www.facebook.com/reel/2745627942535681 instagram=https://www.instagram.com/reel/DhYZZQVni0j/
 v2 gecikme: tg-globalinfo_az/52617 — Müğənni Vəfa Şərifova müzakirə mövzusuna çevrilən görüntüləri ilə bağlı münasibətini açıqlayıb. — aşkar 61 s (ilk oxunuş 56 s, növbə 5 s), endirmə 1 s, tərcümə 9 s, montaj 35 s, yükləmə 61 s, cəmi 174 s, təzə facebook=https://www.facebook.com/reel/1844102233538489 instagram=https://www.instagram.com/reel/DhYZfcfhRLL/
 v2 ölçü: baxis axtaris 7 s, boya 0 s (0), qelem 75 s (329), cem 119 s, video 77 s, 480x600, yuk 4.2 · 18:17:16
 v2 montaj: baxis cəhd 2 · 18:20:30
@@ -41,10 +37,6 @@ v2 montaj: baxis cəhd 1 · 18:41:13
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3205dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3206dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -74,6 +66,16 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3206dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3206dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 116dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 12 s · 18:43:10
+v2 mərhələ: xeber endirme +79 ms · 18:43:10
+v2 mərhələ: xeber kadr +1642 ms · 18:43:11
+v2 mərhələ: xeber yoxlama +2170 ms · 18:43:12
+v2 skip: 2136515587589144624 — mövzu seçimi bağlıdır
+v2 skip: 2136514652875952329 — mövzu seçimi bağlıdır
 v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
 v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
 v2 skip: 2136511481503957487 — mövzu seçimi bağlıdır
@@ -87,9 +89,7 @@ v2 skip: 2136491621118042306 — təhlükəsizlik rəddi yapışıqdır (qan: Ni
 v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3206dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 116dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3207dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 116dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 374 ms — gələn 125, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 8, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/211/8/5/0,ok/1/8/4/0,kes/692/8/5/0,kes/422/8/2/2,kes/151/8/4/4,kes/452/8/5/5,kes/91/8/2/0,kes/181/8/6/3,kes/602/8/3/3,kes/542/8/2/2,kes/242/8/1/0,kes/362/8/5/5,vaxt/872/8/1/1,kes/272/8/0/0,kes/332/8/2/1,kes/31/8/8/8,kes/632/8/6/6,kes/392/8/7/7, sorğu 1, saat 68/100
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 secim: 362 ms — gələn 125, blok 19, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 8, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
