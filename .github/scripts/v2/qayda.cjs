@@ -360,6 +360,16 @@ function evvelkiBasliq(x,state,now) {
   const eyni = bagliXeberler(x,state,now);
   return eyni.length === 1 && !eyni[0].ikinci && eyni[0].nets?.length ? eyni[0].title || "" : "";
 }
+// Göndərilməkdə olan və ya cavabı itmiş hesablar. Rezerv və gözləyən paket
+// yalnız öz hesab siyahısına aiddir, siyahı yoxdursa bütün hesablar sayılır.
+function cavabsiz(p,state,now) {
+  const {hesablar} = require("../sahib-yeniden.cjs");
+  const paket = (state.gozle || []).filter(g=>g.id===p.id && g.until>now)
+    .flatMap(g=>g.sahib && Array.isArray(g.tekrar) ? g.tekrar : g.yalnizTikTok && !g.sahib ? ["tiktok"] : hesablar);
+  return [...new Set([...Object.keys(p.cehdVaxt || {}),...(p.proses ? p.hedefler || hesablar : []),...paket])]
+    .filter(n=>!p.nets.includes(n));
+}
+const CAVABSIZ = "eyni video göndərilir və ya cavabı təsdiqlənməyib";
 // Oxşar başlıq 45 dəq, eyni xəbər 24 saat, eyni media hash isə həmişə təkrardır.
 // İlkin seçim yalnız müqayisə üçün kadr yoxlamasına buraxır. Rezervdə istisna
 // sırf konkret ilk xəbərlə müqayisə olunmuş yeni, çox mühüm fakta verilir.
@@ -379,9 +389,11 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
       if (!(p.id===x._ilkinId || p.berpaAsli===x._ilkinId || p._avtoId===x._ilkinId ||
           (x._avtoId && p.id===x._avtoId) || (x.hash && x.hash===p.hash) ||
           (x.goruntuIzi && p.goruntuIzi && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)))) continue;
-      if (p.proses || !Array.isArray(p.nets) || !p.nets.length ||
-          Object.keys(p.cehdVaxt || {}).some(n=>!p.nets.includes(n)) ||
-          state.gozle?.some(g=>g.id===p.id && g.until>now)) return "eyni video göndərilir və ya cavabı təsdiqlənməyib";
+      if (!Array.isArray(p.nets) || !p.nets.length) return CAVABSIZ;
+      // Açıq cəhd yalnız öz hesabını saxlayır. YouTube-un itmiş cavabı başqa
+      // dörd hesaba verilən əmri saatlarla dayandırmışdı (X 2129477512694473003).
+      const aciq = cavabsiz(p,state,now).filter(n=>x._berpa.nets.includes(n));
+      if (aciq.length) return CAVABSIZ + ": " + aciq.join(", ");
       if ((p.berpaAsli || /^berpa-/.test(p.id)) &&
           x._berpa.nets.some(n=>p.nets.includes(n) || p.berpaNets?.includes(n))) return "eyni video həmin hesaba yenidən verilib";
       kec.add(p);
@@ -457,6 +469,19 @@ function siyasiHucum(s) {
   return /hücum|təbliğ|müxalifət|təhqir|qırmızı xətt|dövlətə qarşı|devirmə/.test(t);
 }
 const sahibMesaji = red => RED_METN[red] || "";
+// Sahibin «yenidən paylaş» əmri 3 dəqiqə sonra da saxlanırsa, səbəbi ona yazılır.
+// Əmr 24 saata bitir, əvvəl heç bir xəbər getmirdi. Bitmiş əmrə mesaj yoxdur.
+const BERPA_XEBER_MS = 180000;
+function berpaMesaji(x,sebeb,state,now) {
+  if (!x?._berpa || !sebeb || !(now - Date.parse(x.gelib) >= BERPA_XEBER_MS) ||
+      state.sahibBitdi?.includes(x.id) || state.posted?.some(p=>p?.id===x.id)) return "";
+  const adlar = {facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok",telegram:"Telegram"};
+  const ad = String(x._tgBasliq || x.title || x.text || "").split("\n")[0].trim().slice(0,120);
+  const hesab = sebeb.startsWith(CAVABSIZ + ": ") && sebeb.slice(CAVABSIZ.length + 2).split(", ").map(n=>adlar[n] || n).join(", ");
+  return "⚠️ " + (ad ? "«" + ad + "» yenidən" : "Video yenidən") + " paylaşılmayıb.\n" + (hesab ?
+    hesab + " əvvəlki göndərişə cavab verməyib, video orada ola bilər. İki dəfə çıxmasın deyə gözləyirəm." :
+    "Səbəb: " + sebeb.slice(0,300) + ".") + (/^https:/.test(x.link || "") ? "\n" + x.link : "");
+}
 const redmi = red => REDLER.has(red);
 // Sıra: sahib → təcili → təzə Azərbaycan → dünya/X/Telegram/Instagram → qalan. Kvota və kino həddi yalnız sıranı dəyişir.
 const MV = require("./movzu.cjs");
@@ -609,6 +634,6 @@ module.exports = {
   kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, berpaMesaji, redmi,
   bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
 };

@@ -40,6 +40,13 @@ function siyasetVarsayilan() {
 }
 function bosHesabat(canli) { return { canli, namized: 0, say: {}, secildi: "", post: [], links: [], quru: false, geriye: false, skip: [], red: [], ms: 0, secimMs: 0, hovuz: {}, gecikmeMs: 0, teze: false }; }
 function bildir(env, text, f) { return require("../sahib-bot.cjs").bildir(env, text, f); }
+// Bir «yenidən paylaş» əmri üçün bir mesaj. Səbəbin dəqiqəsi dəyişəndə təkrar yazılmır.
+function berpaXeber(x, sebeb, state, now, env, f, opts) {
+  const metn = !state.sahibBildiris?.[x.id] && Q.berpaMesaji(x,sebeb,state,now);
+  if (!metn) return;
+  (state.sahibBildiris ||= {})[x.id] = [x.gelib,x.id,"berpa"].join("|");
+  void (opts.bildir || bildir)(env,metn,f).catch(()=>false);
+}
 async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
   if (r.tam) {
     state.sahibBitdi = [...new Set([...(state.sahibBitdi || []),String(x.id)])];
@@ -199,6 +206,7 @@ async function boru(opts = {}) {
         void (opts.bildir || bildir)(env,melumat,f).catch(()=>false);
       }
     }
+    if (s && canli) berpaXeber(x,s,state,now,env,f,opts);
     if (s) { hovuz[nov] = (hovuz[nov] || 0) + 1; hesabat.skip.push({ id: x.id, sebeb: s }); setir(log, "skip", `${x.id} — ${s}`, env); azYaz(x, s); continue; }
     x._ilk = ilk; x._tecili = Q.tecilidir(x, now, ilk); x._pille = Q.pilleOf(x); hovuz[x._pille] += 1; kecen.push(x); azYaz(x, "keçdi");
   }
@@ -310,6 +318,7 @@ async function boru(opts = {}) {
       if (x._kataloq) require("./sahne.cjs").yeniden(state,now,x.id);
       (state.baxildi ||= {})[x.id] = now + (red ? 300000 : 30000);
       setir(log,"skip",x.id + " — " + (red || "montaj dəyişib"),env);
+      if (red && canli) berpaXeber(x,red,state,now,env,f,opts);
       return hesabat;
     }
     const r = await catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat,rss});
