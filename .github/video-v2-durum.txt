@@ -35,7 +35,6 @@ v2 mərhələ: xeber yoxlama +2712 ms · 19:03:21
 v2 mərhələ: xeber basliq +5176 ms · 19:03:24
 v2 mərhələ: xeber ffmpeg +5748 ms · 19:03:24
 v2 ölçü: xeber başlayır, video 46 s, nişan 1, başlıq 1, qalan 344 s · 19:03:24
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis cəhd 1 · 19:03:30
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:14:55 gün AZ 30 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 3 digər 0 təsdiq 6 şəxsi 5
 v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3227dəq sahibin videosu artıq paylaşılıb | tg-idmanbiz/67878 0dəq keçdi | 2136531847660306718 26dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 136dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -93,3 +92,4 @@ v2 az: 4 namizəd (başqa 2, eyni 1, təhlükəsizlik 1): 2135726299671142863 32
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1011 ms — gələn 142, blok 25, köhnə 3, təkrar 38, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
