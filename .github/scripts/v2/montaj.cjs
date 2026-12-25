@@ -247,7 +247,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       child.once("exit", () => bitir({ sebeb:"montaj yarımçıq qaldı" }));
       const yalnizXeber = xeber && (sexsi || !teklif || !pay.tesdiqYer || isler.has(ehtiyat) || isler.has("baxis") || sec.has("baxis"));
       child.send({ x:item, xeber, yalnizXeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, basketbolSon:state.basketbolSon, emn:state.emn,
-        gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g)})) } });
+        gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g),
+          ...(item._berpa && {sahib:g.sahib,yalnizTikTok:g.yalnizTikTok,tekrar:g.tekrar})})) } });
     };
     if (x.sahib && (x._yeniBasliq || ["tgfile","kanal","aciq"].includes(x.tur))) {
       require("./sahib.cjs").hazirla(x,{env,dir:yer,f}).then(r=>{

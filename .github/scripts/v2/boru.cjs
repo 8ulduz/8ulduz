@@ -198,6 +198,8 @@ async function boru(opts = {}) {
     } else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) nov = "kohne";
     if (!s && canli && env.VIDEO_V2_MONTAJ === "1" && Q.azSayilir(x) && Q.montajQal(saatOf(opts,now)() - x._derc) <= 0) { s = "yükləməyə vaxt qalmayıb"; nov="kohne"; }
     if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now, {ilkin:true,env}))) nov = "tekrar";
+    // Seçilmiş hesabların hamısı bağlıdırsa, montaj rezervdə atılacaq. Açılmasını gözlə.
+    if (!s && canli && x._berpa && !R.plan(state,now,env,x).sahib.length) { s = Q.FASILEDE + ": " + x._berpa.nets.join(", "); nov = "tekrar"; }
     if (s && canli && x.sahib && nov === "blok" && emn[x.id]?.red) {
       const melumat = Q.sahibMesaji(emn[x.id].red);
       const acar = [x.gelib,x.id,emn[x.id].red].join("|");
@@ -322,7 +324,14 @@ async function boru(opts = {}) {
       return hesabat;
     }
     const r = await catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat,rss});
-    if (!r.ok) setir(log,"skip",x.id + " — " + r.sebeb,env);
+    if (!r.ok) {
+      setir(log,"skip",x.id + " — " + r.sebeb,env);
+      // Rədd olunan şəxsi video dərhal yenidən hazırlanıb o birilərin yerini tutmasın.
+      if (canli && x.sahib) {
+        if (!(state.baxildi?.[x.id] > now)) (state.baxildi ||= {})[x.id] = now + 30000;
+        berpaXeber(x,r.sebeb,state,now,env,f,opts);
+      }
+    }
     return hesabat;
   }
   if (!sira.length) { setir(log, "sec", "uyğun namizəd qalmadı", env); hesabat.ms = Date.now() - t0; return hesabat; }
@@ -775,7 +784,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     if (sec.sahib && !sec._berpa) N.sahibUstun(state,sec,env,dir);
     const gozleyen = T.gozleyen(state,saat(),sec);
     if (gozleyen) {
-      if (!sec.sahib) (state.baxildi ||= {})[sec.id] = gozleyen.until;
+      (state.baxildi ||= {})[sec.id] = sec.sahib ? Math.min(gozleyen.until,saat()+900000) : gozleyen.until;
       return {ok:false,sebeb:"eyni video artıq növbədədir"};
     }
   }

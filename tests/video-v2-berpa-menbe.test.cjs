@@ -93,7 +93,7 @@ test("açıq qalan cəhd yalnız öz hesabını saxlayır, YouTube başqa hesabl
   assert.equal(yoxla({...p,proses:true,hedefler:["youtube"]}),"");
   assert.equal(yoxla(p,paket({sahib:true,tekrar:["youtube"]})),"");
   assert.equal(yoxla(p,paket({yalnizTikTok:true,avto:true})),"");
-  const saxla=(r,g)=>assert.match(yoxla(r,g),/təsdiqlənməyib: instagram$/);
+  const saxla=(r,g)=>assert.match(yoxla(r,g),g ? /növbədədir: instagram$/ : /təsdiqlənməyib: instagram$/);
   const yarim={...p,nets:["telegram","facebook"]};
   saxla({...yarim,cehdVaxt:{instagram:now}});
   saxla({...yarim,proses:true});
@@ -128,6 +128,55 @@ test("saxlanan «yenidən paylaş» əmrinin səbəbi sahibə bir dəfə yazıl�
   assert.equal(Q.berpaMesaji(x,"eyni video",{sahibBitdi:[x.id]},now+200000),"");
   assert.equal(Q.berpaMesaji({...x,_berpa:undefined},"eyni video",{},now+200000),"");
   assert.match(Q.berpaMesaji(x,"eyni video həmin hesaba yenidən verilib",{},now+200000),/\nSəbəb: eyni video həmin hesaba yenidən verilib\.\n/);
+});
+test("ilk göndərişin YouTube və TikTok növbəsi hazır əmri atdırmır, bağlı hesabın əmri montaja getmir",async t=>{
+  const {al,imza,env,root}=hazir(t), H=script("v2/hal"), B=script("v2/boru"), T=script("v2/tesdiq"), MO=script("v2/montaj");
+  const [a]=await al([imza({id,u:url,link})]);
+  const x={...a,title,hash};
+  Object.assign(env,{VIDEO_V2_CANLI:"1",VIDEO_SAHIB_BASLA:new Date(now-86400e3).toISOString(),VIDEO_META_REDAKSIYA:"1"});
+  const paket=o=>({id,hash,until:now+3600e3,...o});
+  // Eyni fayl növbədədir, amma əmrin hesablarına aid deyil.
+  for (const g of [paket({sahib:true,yalnizTikTok:true,tekrar:["youtube","tiktok"]}),paket({yalnizTikTok:true,avto:true})])
+    assert.equal(T.gozleyen({gozle:[g]},now,x),null);
+  // Əmrin hesabı, öz paketi və cavabsız önbaxış əvvəlki kimi saxlayır.
+  for (const g of [paket({sahib:true,yalnizTikTok:true,tekrar:["youtube","instagram"]}),paket({}),paket({id:x.id,sahib:true,tekrar:["youtube"]})])
+    assert.equal(T.gozleyen({gozle:[g]},now,x),g);
+  // Adi şəxsi tapşırıq üçün qayda dəyişmir.
+  const adi=paket({sahib:true,yalnizTikTok:true,tekrar:["youtube"]});
+  assert.equal(T.gozleyen({gozle:[adi]},now,{...x,id,_berpa:undefined}),adi);
+
+  const kohne={id,title,hash,t:Math.floor(now/1000)-7200,pay:"sahib",nov:"sahib",nets:["telegram",...nets],proses:false};
+  const qur=()=>({...H.bos(),posted:[structuredClone(kohne)],hash:[hash],gozle:[adi]});
+  const post=[], mesaj=[], log=[];
+  const run=(state,vaxt=now)=>B.boru({env,state,dir:root,root,now:vaxt,log:s=>log.push(s),siyaset:()=>"",
+    topla:async()=>({namized:[{...a,title}],rss:[]}),fetch:async()=>{throw Error("offlayn");},
+    endir:async()=>({ok:true}),probe:()=>({duration:40,audio:false}),hash:()=>hash,kadrlar:()=>["k1","k2","k3"],hereket:()=>false,
+    sorgu:async p=>p.startsWith("Sən") ? {red:"",sebeb:"",basliq:title,tesvir:"Avtomobil",kino:false,ortuk:[]} : {uygun:true,tesvir:"Avtomobil"},
+    render:({out})=>{fs.writeFileSync(out,"montaj");return {ok:true};},sonYoxla:async()=>"",
+    paylas:async(_,s,d)=>{post.push(...d.yalniz);const r=d.yalniz.map(net=>({net,id:"1"}));
+      Object.defineProperties(r,{tekrar:{value:[]},qeyriMueyyen:{value:[]}});return r;},
+    bildir:async(e,m)=>{mesaj.push(m);return true;}});
+  const state=qur();
+  await run(state); await run(state,now+60000);
+  assert.deepEqual(post,nets,"video bir dəfə, yalnız seçilmiş hesablara gedir");
+  assert.ok(!log.some(s=>/artıq növbədədir/.test(s)));
+
+  // Hesabların hamısı bağlıdır: montaj başlamır, səbəb bir dəfə yazılır.
+  post.length=mesaj.length=log.length=0;
+  const bagli={...qur(),fasileSon:{facebook:now+3600e3,instagram:now+3600e3}};
+  await run(bagli); await run(bagli,now+200000); await run(bagli,now+260000);
+  assert.deepEqual(post,[]);
+  assert.ok(!log.some(s=>/render/.test(s)));
+  assert.equal(mesaj.length,1);
+  assert.match(mesaj[0],/\nFacebook, Instagram hazırda fasilədədir və ya həddi dolub\. Açılan kimi göndərəcəyəm\.\n/);
+
+  // Montaj prosesi paketin hesablarını da alır, əsas proseslə eyni qərarı verir.
+  const {EventEmitter}=require("node:events"); let gonderilen;
+  const child=Object.assign(new EventEmitter(),{pid:0,kill(){},send(m){gonderilen=m;}});
+  MO.hazirla([x],{state:qur(),dir:root,env,now,log:()=>{},f:async()=>{throw Error("offlayn");},baslat:()=>child});
+  assert.deepEqual(gonderilen.state.gozle[0].tekrar,["youtube"]);
+  assert.equal(T.gozleyen(gonderilen.state,now,x),null);
+  child.emit("exit",0);
 });
 test("operatorun iki fayldakı eyni əmri 24 saat ərzində yalnız göstərilən SHA-256 üçün işləyir",async t=>{
   const {env,repo,config,al}=hazir(t);
