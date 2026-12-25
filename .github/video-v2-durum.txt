@@ -33,7 +33,6 @@ v2 gecikme: tg-globalinfo_az/52617 — Müğənni Vəfa Şərifova müzakirə m�
 v2 ölçü: baxis axtaris 7 s, boya 0 s (0), qelem 75 s (329), cem 119 s, video 77 s, 480x600, yuk 4.2 · 18:17:16
 v2 montaj: baxis cəhd 2 · 18:20:30
 v2 montaj: baxis yoxlama movzu cəhd 2 · 18:20:35
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis cəhd 1 · 18:20:37
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
@@ -74,11 +73,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3185dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 94dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 skip: 2136510281899753502 — mövzu seçimi bağlıdır
-v2 skip: ig-17928360252221207 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2136509460059418986 — mövzu seçimi bağlıdır
-v2 skip: 2136504808978936035 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2136503486774649201 — mövzu seçimi bağlıdır
 v2 skip: 2136499380089983283 — mövzu seçimi bağlıdır
 v2 skip: 2136491621118042306 — təhlükəsizlik rəddi yapışıqdır (qan: Nijerya'da pirinç dağıtılacağını duyan kalabalığın oluşturduğu izdiham)
 v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -93,3 +87,9 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3185dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 599 ms — gələn 134, blok 23, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 fetch: əlavə lent 46/66, fasilə 4, müddət 17157 ms, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Culfa RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 6/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17157 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, son saatda 2
