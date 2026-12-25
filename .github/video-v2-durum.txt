@@ -39,10 +39,6 @@ v2 montaj: baxis yoxlama redd cəhd 1 · 17:42:49
 v2 montaj: baxis cəhd 4 · 17:42:54
 v2 gecikme: 2136176748110790745 — Çin avtomobilinin həqiqətdə reklam olunduğu kimi olmadığı göstərilir. — aşkar 81167 s, endirmə 1 s, tərcümə 70 s, montaj 89 s, yükləmə 54 s, cəmi 81385 s, təzə deyil facebook=https://www.facebook.com/reel/2244063442811606 instagram=https://www.instagram.com/reel/DhYVuM1hAaZ/ telegram=https://t.me/sekkizulduz_az/2021
 v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3147dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 56dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3147dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 56dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -74,6 +70,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3148dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 57dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3148dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 57dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
@@ -91,5 +91,5 @@ v2 skip: 2136473287786115161 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3148dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 57dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 586 ms — gələn 139, blok 27, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 599 ms — gələn 139, blok 27, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
