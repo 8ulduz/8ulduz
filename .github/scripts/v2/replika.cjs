@@ -48,6 +48,12 @@ const latinSetir=h=>KIRIL_DIL.test(h?.dil) && !/\p{Script=Cyrillic}/u.test(h.m) 
 const latinca=y=>Array.isArray(y?.hisseler) && y.hisseler.some(latinSetir);
 const ortaq=(a,b)=>Math.min(a.s,b.s)-Math.max(a.b,b.b);
 const ortulu=(x,rows)=>rows.reduce((n,h)=>n+Math.max(0,ortaq(x,h)),0);
+// İkinci dinləmənin cümləsi dəqiq yazıda da var? Vaxtı örtən sətir başqa söz ola bilər.
+const izler=m=>(m.match(/[\p{L}\p{N}]+/gu)||[]).map(Y.seslenis).filter(Boolean);
+function deyilib(x,rows) {
+  const a=izler(x.m), b=rows.flatMap(h=>izler(h.m));
+  return a.filter(i=>b.some(k=>Y.yaxin(i,k))).length>=(a.length>4 ? .3 : .5)*a.length;
+}
 // Whisper-in musiqi və sükut üçün uydurduğu məşhur son yazılar.
 const UYDURMA=/^\s*(?:продолжение следует|субтитры (?:сделал|создавал|подготовил|делал)|редактор субтитров|спасибо за просмотр)/iu;
 const uzunluq=rows=>rows.reduce((n,h)=>n+[...h.m.replace(/(?:sh|ch|zh|kh|[iy](?=[aeou]))/giu,"x")].filter(c=>/[\p{L}\p{N}]/u.test(c)).length,0);
@@ -79,7 +85,7 @@ function berpa(ilkin,y,son) {
       yeni.some(h=>/\p{Script=Cyrillic}/u.test(h.m)) && yeni.every((h,k)=>h.s-h.b>=.3 && (!k || h.b>=yeni[k-1].s)) &&
       A.ehate(g.map(h=>[h.b,h.s]),[...w],son) && uzunluq([...w])>=.7*uzunluq(g) &&
       // Dəqiq modelin buraxdığı qısa cavab qonşu sətrin içində itməsin.
-      g.every(x=>ortulu(x,[...w])>=.4*(x.s-x.b));
+      g.every(x=>ortulu(x,[...w])>=.4*(x.s-x.b) && deyilib(x,[...w]));
     if (uygun) evez++;
     hisseler.push(...(uygun ? yeni : g));
   }

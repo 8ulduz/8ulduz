@@ -108,12 +108,13 @@ const QEYRI_XEBER = /[@#]|https?:|www\.|^(?:abunə|ətraflı|bizi izlə|mənbə(
 const XIDMET = /^\(?(?:video|foto|görüntü|kadr|çəkiliş|видео|фото|источник|source|credit|photo|via)(?!\p{L})|^\S+\.\p{L}{2,}(?:\/|$)|abunə ol|follow|subscribe|link in bio|подпис|ссылк/iu;
 // Təsvirin altındakı çağırış, sual və imza da kiçik hərflə başlaya bilər.
 const CAGIRIS = new RegExp("^(?:müəllif|avtor|автор|kaynak|yazar)\\s*[:–—-]|^link(?!\\p{L})|^\\S+\\.\\p{L}{2,3}\\s+(?:xəbər|bildir|yaz)|^dm (?:for|us|me)(?!\\p{L})|" +
+  "^(?:son xəbərlər|bizimlə əlaqə|kanala qoşul|kanalımıza|xəbərləri bizdən|наш канал)|" +
   "(?<!\\p{L})(?:(?:şərh|rəy)(?:lər)?də|bio(?:da)?|bəyən(?:in|məyi)|paylaşın|izləyin|unutma(?:yın)?|fikr(?:iniz|inizi)|sizcə|siz nə|nə düşünürsünüz|" +
-  "takip (?:et\\p{L}*|edin)|yorum(?:lara|larda|unuzu)|beğenmeyi|unutmayın|abone ol|лайк\\p{L}*|коммент\\p{L}*|в (?:профиле|шапке)|как (?:вам|думаете)|" +
+  "takip (?:et\\p{L}*|edin)|yorum(?:lara|larda|unuzu)|beğenmeyi|unutmayın|abone ol|лайк\\p{L}*|(?:пиши|жд|делитесь)[^.!?]{0,30}коммент\\p{L}*|в коммент(?:ах|ариях)|в (?:профиле|шапке)|как (?:вам|думаете)|" +
   "что (?:вы )?думаете|comment (?:below|your)|tag (?:a|your|someone)|what do you think|like and)(?!\\p{L})","iu");
 const HESAB = /\S\s+\d{1,3}\s*[:–-]\s*\d{1,3}\s+\S/u;
 // «Qarabağ 3:1 Neftçi» bitmiş sətirdir, «Qarabağ 3:1 hesabı ilə» isə davam edir.
-const HESAB_SETRI = /\s\d{1,3}\s*[:–-]\s*\d{1,3}\s+\p{Lu}[\p{L}\s.'’-]{0,30}$/u;
+const HESAB_SETRI = /(?<![Ss]aat)\s\d{1,3}\s*[:–-]\s*\d{1,3}\s+\p{Lu}[\p{L}\s.'’-]{0,30}$/u;
 const bezeksiz = s => s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"");
 // Müəllif cümləni sətirlərə bölə bilər: «…4 avtomobilin eyni anda ⏎ cərimələnməsinə
 // səbəb oldu» (tg-sia_az/14578). Yarımçıq sətir başlıq deyil. Davamı bitişik sətrin
@@ -139,7 +140,14 @@ function butovSetirler(metn) {
     else out.push({s,say:1,ilk:s.length});
     bosluq = false;
   }
-  return out;
+  // Birləşən hissədə yalnız sətrin kəsdiyi cümlə qalır, sonrakılar ayrıdır.
+  // Birinci sətirdə tam cümlə varsa, o özü bəsdir. «SON DƏQİQƏ! Metropolitendə
+  // rəis ⏎ vəzifəsindən azad edildi» isə iki sözlük nidada kəsilmir.
+  return out.flatMap(({s,say,ilk})=>{
+    if (say===1) return [{s,say}];
+    const son = cumleSonlari(s), tam = son.findLast(i=>i<ilk && s.slice(0,i).match(/\p{L}+/gu)?.length>3), n = tam || son.find(i=>i>=ilk);
+    return n ? [{s:s.slice(0,n),say:tam ? 1 : say},{s:s.slice(n).trim(),say:1}] : [{s,say}];
+  });
 }
 // Adın və ixtisarın nöqtəsi cümlənin sonu deyil: «S. Vurğun», «prof. Əliyev», «ул. Ленина».
 const KISALTMA = /(?<!\p{L})(?:\p{L}|prof|dos|doç|akad|dr|mr|mrs|ms|st|vs|no|jr|küç|pr|mln|mlrd|min|səh|ул|пр|просп|им|млн|млрд|тыс|руб|обл)$/iu;
@@ -150,13 +158,7 @@ function cumleSonlari(s) {
 function menbeSetri(metn) {
   const butov = butovSetirler(metn);
   while (butov.length && kecidYazisi(butov[0].s)) butov.shift();
-  // Birləşən sətirdə sonrakı cümlə başlığa keçmir. «SON DƏQİQƏ! Metropolitendə
-  // rəis ⏎ vəzifəsindən azad edildi» öz birinci sətrindən qısa ola bilməz.
-  const setirler = butov.map(({s,say,ilk})=>{
-    const son = say>1 ? cumleSonlari(s) : [];
-    return son.length && son[0]>=ilk ? s.slice(0,son[0]) : s;
-  });
-  const [ilk="", ikinci=""] = setirler;
+  const [ilk="", ikinci=""] = butov.map(x=>x.s);
   const ad = bezeksiz(ilk), fakt = bezeksiz(ikinci);
   const adi = {basliq:ilk};
   if (!fakt || ad.length>70 || /[?？؟]/.test(ad) || !/\p{L}/u.test(fakt) || QEYRI_XEBER.test(fakt)) return adi;

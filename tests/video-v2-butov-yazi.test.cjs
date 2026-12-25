@@ -64,12 +64,19 @@ test("birləşən başlıq öz birinci sətrindən qısa olmur, ixtisar cümlən
     assert.equal(basliq(a+"\n"+b),a+" "+b);
   assert.equal(basliq("Bakıda yol bağlanır, sürücülər\nehtiyatlı olmalıdır. Təmir iki gün çəkəcək"),"Bakıda yol bağlanır, sürücülər ehtiyatlı olmalıdır.");
   assert.equal(basliq("Qarabağ 3:1 hesabı ilə\nqalib gəldi"),"Qarabağ 3:1 hesabı ilə qalib gəldi");
+  // Sonrakı cümlələr başlığa keçmir, mətndə isə ayrıca qalır.
+  assert.equal(basliq("SON DƏQİQƏ! Metropolitendə rəis\nvəzifəsindən azad edildi. Yeni rəis sabah təyin olunacaq."),"SON DƏQİQƏ! Metropolitendə rəis vəzifəsindən azad edildi.");
+  assert.equal(basliq("Gəncədə üç nəfər dəm qazından zəhərlənib. Ana və iki\növladı xəstəxanaya yerləşdirilib. Onlara yardım göstərilib."),"Gəncədə üç nəfər dəm qazından zəhərlənib.");
+  assert.equal(basliq("Экс-футболист и известный\nкомментатор попал в аварию"),"Экс-футболист и известный комментатор попал в аварию");
 });
 
 test("Facebook təsvirində siyahı maddələri və ayırıcı sətirdən sonrakı mətn başlığa yapışmır",()=>{
   const satir=s=>Q.butovSetirler(s).map(x=>x.s);
   assert.deepEqual(satir("Yeni ildən nələr dəyişir\n✅ pensiyalar artırılır\n✅ təqaüdlər qalxır").length,3);
   assert.equal(basliq("Bakıda güclü yanğın olub\n.\n.\nyanğın səhər başlayıb"),"Bakıda güclü yanğın olub");
+  assert.deepEqual(satir("Dörd avtomobilin eyni anda\ncərimələnməsinə səbəb oldu. Polis araşdırma aparır."),["Dörd avtomobilin eyni anda cərimələnməsinə səbəb oldu.","Polis araşdırma aparır."]);
+  for (const s of ["kanalımıza qoşulun","bizimlə əlaqə: 012 000 00 00","xəbərləri bizdən oxuyun"])
+    assert.equal(basliq("Bakıda güclü yanğın olub\n"+s),"Bakıda güclü yanğın olub");
   assert.match(require("node:fs").readFileSync(require.resolve("../.github/scripts/v2/fb-menbe.cjs"),"utf8"),/butovSetirler\(raw\)\.map\(x=>VK\.metnTemiz\(x\.s\)\)/);
 });
 
@@ -92,7 +99,9 @@ test("rus və ingilis nitqinin köçürülməsi tərcümə sayılmır (X 2136176
   assert.equal(Y.tercumeSetri("Qovoryat na novom Lisyane L9","Qovoryat, na novom Lisyane L9"),"");
   for (const [s,m] of [["Осторожно, там лёд.","Ostorojno, tam lyod."],["у меня же","u menya je"],["Да, конечно.","Da, konechno."],
     ["ЧТО СЛУЧИЛОСЬ С ЛЕГЕНДАРНОЙ ПОДВЕСКОЙ","ŞTO SLUÇİLOS S LEQENDARNOY PODVESKOY"],["Камера снимает номер.","Kamera snimaet nomer."],["Она там.","Ona tam."],["Он умер.","On umer."],
-    ["Не я трясу телефон.","Ne ya tryasu telefon."],["Что с тобой?","Çto s toboy?"]])
+    ["Не я трясу телефон.","Ne ya tryasu telefon."],["Что с тобой?","Çto s toboy?"],
+    ["ПРЕЗИДЕНТ ПОДПИСАЛ НОВЫЙ ЗАКОН О НАЛОГАХ","Prezident podpisal novıy zakon o naloqax"],["УЧИТЕЛЬ ФИЗИКИ ОБЪЯСНЯЕТ ЗАКОН НЬЮТОНА","Uçitel fiziki obyasnyaet zakon Nyutona"],
+    ["Чому ви мовчите, пане депутате?","Çomu vi movçite, pane deputate?"]])
     assert.equal(Y.tercumeSetri(s,m),"",m);
   assert.equal(Y.tercumeSetri("We are going to test the suspension today.","We are going to test the suspension today"),"");
   assert.equal(Y.basliqSec("",{duzelis:"Şto sluçilos s leqendarnoy podveskoy?",esas:"Что случилось с легендарной подвеской?"},"Что случилось с легендарной подвеской?"),"");
@@ -115,6 +124,7 @@ test("düzgün tərcümə, adlar, markalar və türkcə başlığın tərcüməs
     // Marka, model, ad və Azərbaycan dilində də olan söz rus köməkçi sözü sayılmır.
     ["Ауди А6","Audi A6"],["Комплекс С-400.","S-400 kompleksi."],["Витамин А.","A vitamini."],["Астронавт НАСА.","NASA astronavtı."],
     ["Вертолёт Ми-8.","Mi-8 vertolyotu."],["Брюс Ли.","Bryus Li."],["Редми Нот 14 Про.","Redmi Note 14 Pro."],["О, супер!","O, super!"],
+    ["5'i öldü, 3'ü yaralı.","5-i öldü, 3-ü yaralıdır."],["Редми нот 14 про.","Redmi Note 14 Pro."],["ТЕСЛА МОДЕЛЬ С","Tesla Model S"],["ВИТАМИН А","A vitamini"],
     ["Миша да Маша.","Mişa da Maşa."],["Tam o anda patladı","Tam o anda partladı"],["O da kazada öldü","O da qəzada öldü"],
     ["I play The Last of Us.","Mən The Last of Us oynayıram."],["Гранатомёт, пулемёт, автомат.","Qranatomyot, pulemyot, avtomat."],
   ]) assert.equal(Y.tercumeSetri(s,m),m);
@@ -197,6 +207,8 @@ test("qısa cavab itmir, cümlə iki dəfə yazılmır, uydurma son yazı götü
   // Dəqiq model qısa cavabı buraxıb, öz sətrini isə onun üstünə uzadıb.
   const cavab=berpa([[0,5.5]],[[0,4.4,A1]],[g(0,4.1,L1),g(4.1,5.5,"Нет, неправда.")],5.5);
   assert.ok(!cavab || cavab.some(h=>h[2]==="Нет, неправда."));
+  const uzanan=berpa([[0,5.3]],[[0,4.6,A1]],[g(0,4.1,L1),g(4.1,5.3,"Нет, неправда.")],5.3);
+  assert.ok(!uzanan || uzanan.some(h=>h[2]==="Нет, неправда."));
   // Aradakı çox qısa sətir eyni cümləni iki dəfə yazdırmır.
   const uzun="Говорят, на новом Лисяне самая хорошая подвеска, да, дорога у нас такая.";
   assert.deepEqual(berpa([[0,6]],[[0,6,uzun]],[g(0,3.2,L1),g(3.2,3.3,"da"),g(3.3,6,"doroga u nas takaya")],6),[[0,6,uzun]]);
