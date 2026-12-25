@@ -1,4 +1,3 @@
-v2 ölçü: xeber axtaris 5 s, boya 0 s (0), qelem 146 s (690), cem 177 s, video 114 s, 720x900, yuk 4.5 · 13:19:23
 v2 mərhələ: xeber son-kadr +214042 ms · 13:19:23
 v2 mərhələ: xeber ffmpeg +220078 ms · 13:19:29
 v2 ölçü: xeber başlayır, video 114 s, nişan 2, başlıq 2, qalan 44 s · 13:19:29
@@ -32,23 +31,10 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 12 s · 13:33:39
 v2 mərhələ: xeber endirme +190 ms · 13:33:39
 v2 mərhələ: xeber kadr +1810 ms · 13:33:41
 v2 mərhələ: xeber yoxlama +2406 ms · 13:33:42
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2897dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 0dəq keçdi | 2136451009673326729 17dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber nitq +6877 ms · 13:33:46
 v2 mərhələ: xeber basliq +13396 ms · 13:33:53
 v2 mərhələ: xeber ffmpeg +14239 ms · 13:33:53
 v2 ölçü: xeber başlayır, video 10 s, nişan 1, başlıq 0, qalan 333 s · 13:33:53
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2897dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 1dəq keçdi | 2136451009673326729 17dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2897dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 1dəq keçdi | 2136451009673326729 18dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2897dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 1dəq keçdi | 2136451009673326729 18dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 1
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 2898dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 1dəq keçdi | 2136451009673326729 18dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: xeber axtaris 1 s, boya 0 s (0), qelem 31 s (72), cem 34 s, video 10 s, 576x1024, yuk 2.9 · 13:34:28
@@ -75,8 +61,14 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
 v2 az: 3 namizəd (başqa 1, eyni 1, təhlükəsizlik 1): 2135726299671142863 2898dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 2dəq eyni video | 2136451009673326729 19dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
+v2 az: 3 namizəd (başqa 1, eyni 1, təhlükəsizlik 1): 2135726299671142863 2899dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 2dəq eyni video | 2136451009673326729 19dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 merhele: instagram hazırlıq 47 s, növbə 0 s, qalıb 240 s
+v2 post: instagram — son 24 saatda API ilə 89/100
+v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
+v2 az: 3 namizəd (başqa 1, eyni 1, təhlükəsizlik 1): 2135726299671142863 2899dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 2dəq eyni video | 2136451009673326729 19dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
@@ -90,6 +82,14 @@ v2 skip: 2136431580428046686 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 skip: ig-18140722912803428 — eyni video
 v2 skip: tg-azxeber1/66878 — eyni video
 v2 skip: 2136420821832970703 — təhlükəsizlik rəddi yapışıqdır (usaq: Veliler arasında bilinmeyen bir nedenle tartışma çıktı.)
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
+v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
 v2 az: 3 namizəd (başqa 1, eyni 1, təhlükəsizlik 1): 2135726299671142863 2899dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204466 2dəq eyni video | 2136451009673326729 19dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1490 ms — gələn 101, blok 6, köhnə 0, təkrar 40, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhX5ZcNh6vr/
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 1
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-oxuaze/204466 — Masallıda gecə saatlarında xəstəxanada həkim olmadığı iddia edilir — instagram
+v2 merhele: tg-oxuaze/204466 — aşkar 13 s (ilk oxunuş 11 s, növbə 1 s), endirmə 1 s, tərcümə 12 s, montaj 42 s, yükləmə 60 s, cəmi 133 s
+v2 gecikme: tg-oxuaze/204466 — Masallıda gecə saatlarında xəstəxanada həkim olmadığı iddia edilir — aşkar 13 s (ilk oxunuş 11 s, növbə 1 s), endirmə 1 s, tərcümə 12 s, montaj 42 s, yükləmə 60 s, cəmi 133 s, təzə instagram=https://www.instagram.com/reel/DhX5ZcNh6vr/
