@@ -85,7 +85,7 @@ function silVaxti({teze,sahib,duration}, qal) {
 const sigmir = ({teze,duration,ortuk}, qal) => !!teze && duration > 0 && duration*(ortuk?.length ? .9 : .4) >= qal;
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-basliq-3","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
+    "butov-basliq-4","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {

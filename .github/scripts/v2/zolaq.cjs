@@ -25,7 +25,7 @@ function birlesdir(list,ara=.03) {
   }
   return out;
 }
-const PAY=.012, KENAR=.86, QALAN=.55, DAR=.6, DAR_EN=.9, DAR_HUND=.08, TOXUN=.03;
+const ENLI=.35, PAY=.012, KENAR=.86, QALAN=.55, DAR=.6, DAR_EN=.9, DAR_HUND=.08, TOXUN=.03;
 // Ehtiyat payı danışıq altyazısına girməsin.
 function genis(b,danisiq) {
   const l=Math.max(0,b[0]-PAY), t=Math.max(0,b[1]-PAY);
@@ -36,7 +36,7 @@ function genis(b,danisiq) {
 // bütün eni tutan böyük zolaq ondan kənardakı hissə ilə birlikdə kəsilir (sahib,
 // 2026-12-24), kiçik yazı yerində silinir. Kəsim danışıq altyazısını aparırsa və ya çəkilişin 45%-dən
 // çoxunu götürürsə, yazı yenə yerində silinir.
-function kes(zolaqlar,{width,height,ic,danisiq=[]}) {
+function kes(zolaqlar,{width,height,ic,danisiq=[],son=false}) {
   const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
   const pencerede=list=>list.flatMap(([x,y,w,h])=>{
     const l=Math.max(0,(x*width-c.x)/c.w), t=Math.max(0,(y*height-c.y)/c.h);
@@ -48,6 +48,12 @@ function kes(zolaqlar,{width,height,ic,danisiq=[]}) {
   let ust=0, alt=1;
   const dar=c.w/c.h<=DAR;
   for (const [,y,w,h] of list) {
+    if (son) {
+      if (w<ENLI) continue;
+      if (y>=.5) alt=Math.min(alt,y);
+      else if (y+h<=.5) ust=Math.max(ust,y+h);
+      continue;
+    }
     if (dar ? w<DAR_EN || h<DAR_HUND : w<.55) continue;
     if ((dar || y+h>=KENAR) && y>=.5) alt=Math.min(alt,y);
     else if (y<=1-KENAR && y+h<=(dar ? .3 : .4)) ust=Math.max(ust,y+h);
@@ -57,10 +63,10 @@ function kes(zolaqlar,{width,height,ic,danisiq=[]}) {
   const itir=(t,b)=>nitq.some(d=>ortaq([0,t,1,b-t],d)>0);
   if (alt<1 && itir(alt,1)) alt=1;
   if (ust>0 && itir(0,ust)) ust=0;
-  if (alt-ust<QALAN) { ust=0; alt=1; }
+  if (alt-ust<(son ? COX_KESIM : QALAN)) { ust=0; alt=1; }
   if (ust===0 && alt===1) return {ic:ic || null,silinen:list};
-  const y=c.y+2*Math.ceil(ust*c.h/2), son=c.y+2*Math.floor(alt*c.h/2);
-  const yeni={...c,y,h:son-y,W0:width,H0:height,pay:Math.round(100*(son-y)/height),zolaq:true};
+  const y=c.y+2*Math.ceil(ust*c.h/2), dib=c.y+2*Math.floor(alt*c.h/2);
+  const yeni={...c,y,h:dib-y,W0:width,H0:height,pay:Math.round(100*(dib-y)/height),zolaq:true};
   // Kəsimdən sonra çəkilişdə qalan lövhələr yeni pəncərənin nisbəti ilə.
   const qalan=list.flatMap(([x,t,w,h])=>{
     const a=Math.max(0,(c.y+t*c.h-y)/yeni.h), b=Math.min(1,(c.y+(t+h)*c.h-y)/yeni.h);
@@ -71,17 +77,22 @@ function kes(zolaqlar,{width,height,ic,danisiq=[]}) {
 // Aşağı lövhə kəsiləndən sonra ikinci lövhə yeni kənarda qala bilər
 // (tg-azxeber1/66878: çəkilişin altında ayrıca qırmızı yazı). Əvvəl görüntüdən
 // silinir. Təmiz alınmasa və ya iz qalsa ("kesik"), yeni kənardan da kəsilir.
+// "son": yazı heç bir üsulla təmiz silinmir. Lövhə kənarda olmasa da, onun
+// yuxarısındakı (və ya aşağısındakı) əsl görüntü saxlanır, video itmir
+// (tg-aztv_resmi/50607: sinənin üstündə üç sətirlik mavi lövhə). Lövhəyə bitişik
+// kiçik nişan silinir: onunla birlikdə kəsiləndə danışanın ağzı da gedirdi.
 const COX_KESIM=.45;
 function qur(zolaqlar,o) {
-  const bir=kes(zolaqlar,o);
-  if (!o.kesik || !bir.ic?.zolaq || !bir.silinen.length) return bir;
-  const iki=kes(menbede(bir.silinen,bir.ic,o.width,o.height),{...o,ic:bir.ic});
-  return iki.ic?.zolaq && iki.ic.h<bir.ic.h && iki.ic.h>=COX_KESIM*(o.ic?.h || o.height) ? iki : bir;
+  const bir=kes(zolaqlar,{...o,son:false});
+  if (!o.kesik || !bir.silinen.length || !o.son && !bir.ic?.zolaq) return bir;
+  const iki=kes(bir.ic?.zolaq ? menbede(bir.silinen,bir.ic,o.width,o.height) : zolaqlar,{...o,ic:bir.ic});
+  const evvel=bir.ic?.h || o.height;
+  return iki.ic?.zolaq && iki.ic.h<evvel && iki.ic.h>=COX_KESIM*(o.ic?.h || o.height) ? iki : bir;
 }
 // Mənbənin sabit sətri ya bütöv silinir, ya da heç. İlk baxış bəzən lövhənin
 // yalnız əvvəlini nişan, qalanını isə altyazı sayır. Bütün video boyu
 // dəyişməyən sətir danışıq altyazısı ola bilməz.
-const ENLI=.35, SETIR=1.25;
+const SETIR=1.25;
 function butov({ortuk=[],zolaqlar=[],danisiq=[],sehne=[]},olculer) {
   const out={ortuk:[],zolaqlar:[...zolaqlar],danisiq,sehne,say:0}, setirler=[];
   for (const [i,b] of [...zolaqlar,...ortuk].entries()) {
