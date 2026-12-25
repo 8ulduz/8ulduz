@@ -27,6 +27,9 @@ def folder():
 
 class Models:
     SHAPES=((256,512),(384,384),(512,512),(128,256),(192,192),(256,256))
+    # For one frame at a time, about 20000 points each. Every other shape has
+    # to be compiled first, that takes as long as a hundred paintings.
+    SMALL=((64,320),(80,256),(96,208),(112,176),(144,144),(176,112),(208,96),(256,80))
 
     def __init__(self,path,threads=4):
         import onnxruntime as ort
@@ -150,6 +153,11 @@ class Plan:
         # Marks known stroke by stroke: the scene between the strokes stays.
         self.scale=self.lw/w
         self.strokes=np.zeros((self.lh,self.lw),np.uint8)
+        # The part of the source which is shown: x, y, width, height.
+        self.window=None
+        self.moving=False
+        # A line of the source would lose only a part of its length.
+        self.half=False
 
     def rect(self,box,pad=0):
         x,y,u,v=box
@@ -275,8 +283,9 @@ class Plan:
 def scan(file,plan,trim=0):
     """Reduced pictures spread evenly over the clip."""
     cut=['-t',str(trim)] if trim>0 else []
+    crop='crop={2}:{3}:{0}:{1}:exact=1,'.format(*plan.window) if plan.window else ''
     proc=subprocess.Popen(['ffmpeg','-nostdin','-loglevel','error','-threads','3','-i',file,*cut,'-an','-vf',
-        f'fps={plan.rate:.5f},scale={plan.lw}:{plan.lh}:flags=area','-pix_fmt','bgr24','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
+        f'fps={plan.rate:.5f},{crop}scale={plan.lw}:{plan.lh}:flags=area','-pix_fmt','bgr24','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
     size=plan.lw*plan.lh*3
     try:
         while True:
@@ -601,6 +610,47 @@ def panel(image,box):
     return max(0,L+x-6),max(0,T+y-6),min(W,L+x+w+6),min(H,T+y+h+6)
 
 
+def ground(image,box):
+    """The same in the average picture of the clip. The scene is smeared there,
+    so the plate may be much narrower and full of letters."""
+    H,W=image.shape[:2]
+    l,t,r,b=[int(round(v)) for v in box]
+    l,t,r,b=max(1,l),max(1,t),min(W-1,r),min(H-1,b)
+    tall=b-t
+    if tall<6 or r-l<6:
+        return box
+    # The plate may be wider than its line and hold another line as well.
+    L,T,R,B=0,max(0,int(t-2.2*tall)),W,min(H,int(b+2.2*tall))
+    part=image[T:B,L:R].astype(np.int16)
+    here=np.s_[t-T:b-T,l-L:r-L]
+    # The plate is the colour seen most between and around the letters.
+    inner=part[here].reshape(-1,3)
+    kinds,count=np.unique(inner//24,axis=0,return_counts=True)
+    usual=np.median(inner[(np.abs(inner//24-kinds[count.argmax()])<=1).all(axis=1)],axis=0)
+    near=np.abs(part-usual).max(axis=2)<=24
+    seen=near[here]
+    if seen.mean()<.35 or min(c.mean() for c in np.array_split(seen,min(12,seen.shape[1]),axis=1))<.2:
+        return box
+    ring=np.ones(seen.shape,bool)
+    ring[2:-2,2:-2]=False
+    if seen[ring].mean()<.3:
+        return box
+    near[here]=True
+    stat=cv.connectedComponentsWithStats(near.astype(np.uint8),connectivity=4)
+    place=stat[1][(t+b)//2-T,(l+r)//2-L]
+    x,y,w,h,_=stat[2][place]
+    # Letters inside do not make holes in it.
+    edge=cv.findContours((stat[1]==place).astype(np.uint8),cv.RETR_EXTERNAL,cv.CHAIN_APPROX_NONE)[0]
+    full=np.zeros(near.shape,np.uint8)
+    cv.drawContours(full,edge,-1,1,-1)
+    size=cv.countNonZero(full)
+    # An even wall or the sky goes on, a plate ends on every side.
+    if (x==0 and L>0) or (y==0 and T>0) or (x+w==R-L and R<W) or (y+h==B-T and B<H) or size<.88*w*h:
+        return box
+    # The colour of its edge runs over into the scene.
+    return max(0,L+x-6),max(0,T+y-6),min(W,L+x+w+6),min(H,T+y+h+6)
+
+
 def centred(rows,width):
     """Captions in turn which all stand around one middle. When only a part of
     such a line was found, over a busy scene, its other half is there too."""
@@ -638,17 +688,19 @@ def search(file,plan,config,models,panels,frames=None):
     names=[plan.zone(box) for box in marks]
     seen=[[] for _ in texts]
     beside=[[] for _ in names]
+    raw=[[] for _ in texts+names]
     still=Still(plan)
     drawn=Strokes(plan)
     if texts or names:
         for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
             still.look(image)
             drawn.look(image)
-            for zones,rows in ((texts,seen),(names,beside)):
-                for zone,out in zip(zones,rows):
+            for zones,rows,all_ in ((texts,seen,raw),(names,beside,raw[len(texts):])):
+                for zone,out,every in zip(zones,rows,all_):
                     T,B=zone[4:]
                     found=[(l,t+T,r,b+T) for l,t,r,b in models.lines(image[T:B])] if B-T>=8 else []
                     out.append(plan.pick(found,zone,force,image=image))
+                    every.append(found)
     count=max([len(s) for s in seen+beside] or [0])
     layers=[]
 
@@ -657,12 +709,22 @@ def search(file,plan,config,models,panels,frames=None):
         l,t,r,b=zone[:4]
         return plan.text([[q for q in row if min(q[2],r)-max(q[0],l)>.2*(q[2]-q[0]) and min(q[3],b)-max(q[1],t)>.4*(q[3]-q[1])] for row in lines]) if lines else None
 
+    # A plate which stays is one thing with its letters. Its border comes from
+    # the average picture, not from the measured box, and goes with a margin:
+    # the coloured fringe of the encoder around it would be painted on inwards.
+    mean=np.clip(drawn.sum/max(1,drawn.count),0,255).astype(np.uint8)
+    under=[slabs(rows,plan.rect(box),mean,count) if count>=8 else None for box,rows in zip(places+marks,raw)]
+    for plate in under:
+        if plate:
+            plan.put(plan.always,(plate[0]-3,plate[1]-3,plate[2]+3,plate[3]+3))
+    held=under[len(places):]
+
     # After a failed try the whole place is taken away, if it is a small one:
     # a third of the picture cannot be painted anew.
     small=lambda box:box[2]*box[3]<=.05
     # Speech captions measured as a mark are looked for line by line.
-    found=[None if force or config.get('ortukSon') else drawn.find(whole(plan,box,name(zone,lines),still))
-        for box,zone,lines in zip(marks,names,beside)]
+    found=[None if force or plate or config.get('ortukSon') else drawn.find(whole(plan,box,name(zone,lines),still))
+        for box,zone,lines,plate in zip(marks,names,beside,held)]
     turns=[sum(bool(row) for row in lines)>=max(3,.2*len(lines)) and
         (changing(lines) or (mask is not None and not drawn.steady(mask))) for lines,mask in zip(beside,found)]
     names=[plan.text(lines) if turn else name(zone,lines) for zone,lines,turn in zip(names,beside,turns)]
@@ -708,7 +770,86 @@ def search(file,plan,config,models,panels,frames=None):
     plan.always[guard>0]=0
     plan.strokes[(guard>0)|(plan.always>0)]=0
     plan.until=config.get('ortukSon') or None
+    plan.half=plan.until is None and any(halves(lines,plan.masks,plan.strokes) for lines in raw)
     return plan
+
+
+def frame_by_frame(plan):
+    """Every frame is painted from itself from now on. The painter draws a
+    strip well, but not a third of the picture."""
+    size=min(plan.lw,plan.lh)
+    masks=plan.masks or [plan.always]
+    # The border of the picture is an end as well.
+    thick=np.mean([cv.distanceTransform(cv.copyMakeBorder(m,1,1,1,1,cv.BORDER_CONSTANT,value=0),cv.DIST_L2,3).max()>.14*size for m in masks])
+    if thick>.2 or np.mean([(m>0).mean() for m in masks])>.3:
+        raise Heavy('too large a place')
+    # A caption shown for a moment is measured less exactly than one which
+    # stays. A thin rest of its plate would be seen as a white line.
+    more=np.ones((13,9),np.uint8)
+    plan.masks=[m|cv.dilate(np.where(plan.always>0,0,m).astype(np.uint8),more) for m in plan.masks]
+    plan.moving=True
+
+
+def halves(lines,masks,strokes):
+    """Whether a line which stays in its place would lose only a part of its
+    length. Half a caption in the picture is worse than no video."""
+    hit=[]
+    for found,mask in zip(lines,masks):
+        for l,t,r,b in found:
+            l,t,r,b=max(0,int(l)),max(0,int(t)),int(r),int(b)
+            part=(mask[t:b,l:r]>0)|(strokes[t:b,l:r]>0)
+            if part.size and r-l>3*(b-t):
+                share=float((part.mean(axis=0)>.25).mean())
+                if share>.05:
+                    hit.append((l,r,t,b,.2<share<.8))
+    if len(hit)<max(4,.3*len(lines)):
+        return False
+    q=np.array(hit,np.float32)
+    usual=np.median(q[:,:4],axis=0)
+    same=np.abs(q[:,:4]-usual).max(axis=1)<=.35*max(4,usual[3]-usual[2])
+    return bool(same.mean()>=.6 and same.sum()>=max(4,.3*len(lines)) and q[same,4].mean()>=.6)
+
+
+def steady_line(rows,box,total):
+    """The place of the line in this box (pixels) when it is the same one all
+    the time, or None."""
+    l,t,r,b=box
+    hit=[]
+    for found in rows:
+        # Lines of another height are not a part of this one.
+        near=[q for q in found if min(q[2],r)-max(q[0],l)>=.4*min(r-l,q[2]-q[0]) and min(q[3],b)-max(q[1],t)>=.5*min(b-t,q[3]-q[1])]
+        if near:
+            hit.append(max(near,key=lambda q:min(q[2],r)-max(q[0],l)))
+    if len(hit)<max(3,.7*total):
+        return None
+    q=np.array(hit,np.float32)
+    usual=np.median(q,axis=0)
+    same=np.abs(q-usual).max(axis=1)<=.4*max(4,usual[3]-usual[1])
+    return tuple(float(v) for v in usual) if same.mean()>=.8 else None
+
+
+def slabs(rows,box,mean,total):
+    """The plate of a line which stays all the time, from the average picture
+    of the clip: the scene behind it is smeared there, the plate is sharp."""
+    place=steady_line(rows,box,total)
+    if place is None:
+        return None
+    plate=ground(mean,place)
+    return None if plate is place or (plate[2]-plate[0])*(plate[3]-plate[1])>.3*mean.shape[0]*mean.shape[1] else plate
+
+
+def line(out,box,plan,mean):
+    """The whole line under a measured box, when it is one and the same line
+    all the time: [x, y, width, height] and whether it is written on a plate
+    of its own. The measure often ends in the middle of a line."""
+    at=plan.rect(box)
+    place=steady_line(out,at,len(out))
+    if place is None:
+        return None
+    plate=slabs(out,at,mean,len(out))
+    x0,y0,x1,y1=plate or place
+    return {'xett':[round(float(v),4) for v in (max(0,x0)/plan.lw,max(0,y0)/plan.lh,(x1-max(0,x0))/plan.lw,(y1-max(0,y0))/plan.lh)],
+        'lovhe':plate is not None}
 
 
 def captions(file,plan,config,models,frames=None):
@@ -716,12 +857,18 @@ def captions(file,plan,config,models,frames=None):
     how long, and the place of all its lines."""
     zones=[plan.zone(box) for box in config['zolaqlar']]
     rows=[[] for _ in zones]
+    plates=[[] for _ in zones]
     kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(25,25))
+    mean,looks=np.zeros((plan.lh,plan.lw,3),np.float32),0
     for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
-        for zone,out in zip(zones,rows):
+        cv.accumulate(image,mean)
+        looks+=1
+        for zone,out,plate in zip(zones,rows,plates):
             T,B=zone[4:]
             part=image[T:B]
-            found=plan.pick([(l,t+T,r,b+T) for l,t,r,b in models.lines(part)],zone,0,False) if B-T>=8 else []
+            raw=[(l,t+T,r,b+T) for l,t,r,b in models.lines(part)] if B-T>=8 else []
+            plate.append(raw)
+            found=plan.pick(raw,zone,0,False)
             if not found:
                 out.append(None)
                 continue
@@ -742,7 +889,7 @@ def captions(file,plan,config,models,frames=None):
                 return False
         return True
     result=[]
-    for out in rows:
+    for box,plate,out in zip(config['zolaqlar'],plates,rows):
         shown=[s for s in out if s]
         if len(shown)<3:
             result.append(None)
@@ -753,7 +900,8 @@ def captions(file,plan,config,models,frames=None):
         l,t,r,b=q[:,0].min(),q[:,1].min(),q[:,2].max(),q[:,3].max()
         result.append({'metn':int(texts),'kadr':len(shown),'pay':round(float(share),2),
             'san':round(plan.length*len(shown)/len(out)/texts,2),
-            'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)]})
+            'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)],
+            **(line(plate,box,plan,np.clip(mean/max(1,looks),0,255).astype(np.uint8)) or {})})
     return result
 
 
@@ -902,51 +1050,91 @@ class View:
 
 
 class Pen:
-    """Takes away the strokes of a mark which were found one by one. Real
-    pixels lie on both sides of every stroke, so each frame is filled from
-    itself: nothing is carried over somebody who walks by. Only the small
-    part around the mark is painted, about .1 s."""
+    """Paints every frame from itself. Nothing is carried over from another
+    moment, so nothing gathers errors and nobody who walks by leaves a trail:
+    a band of a strange colour used to stand where a red plate had been. When
+    there is no time for every frame, those between two painted ones take
+    their drawings along the movement of the scene."""
     AREA=20000
+    STEP=12
 
-    def __init__(self,w,h,plan,models,budget,frames):
+    def __init__(self,w,h,plan,models,budget,frames,fps=30,timed=False):
+        self.w,self.h,self.fps,self.plan,self.timed=w,h,fps,plan,timed
         self.models,self.budget,self.frames=models,budget,max(1,frames)
+        self.motion=Motion(max(16,plan.lw//2),max(16,plan.lh//2))
         self.parts=[]
         self.crumb=max(3,round(.012*min(w,h)))
         self.step=1
         self.times=[]
         self.count=0
+        self.ready={}
+        total=plan.strokes.copy()
+        if timed:
+            for m in plan.masks or [plan.always]:
+                total|=m
         kx,ky=w/plan.lw,h/plan.lh
-        near=cv.dilate(plan.strokes,np.ones((max(3,plan.lh//40),max(3,plan.lw//24)),np.uint8))
+        near=cv.dilate(total,np.ones((max(3,plan.lh//40),max(3,plan.lw//24)),np.uint8))
         for x,y,u,v,_ in cv.connectedComponentsWithStats(near)[2][1:]:
-            m=np.zeros_like(plan.strokes)
-            m[y:y+v,x:x+u]=plan.strokes[y:y+v,x:x+u]
+            m=np.zeros_like(total)
+            m[y:y+v,x:x+u]=total[y:y+v,x:x+u]
             x,y,u,v=cv.boundingRect(m)
             g=max(10,round(.35*min(u,v)))
             l,t,r,b=max(0,x-g),max(0,y-g),min(plan.lw,x+u+g),min(plan.lh,y+v+g)
             L,T,R,B=round(l*kx),round(t*ky),min(w,round(r*kx)),min(h,round(b*ky))
-            alpha=cv.resize(cv.GaussianBlur(m[t:b,l:r],(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR).astype(np.float32)
-            alpha=np.minimum(1,alpha/140)
             k=min(1,(self.AREA/((R-L)*(B-T)))**.5)
             shape=tuple(max(48,round(n*k/16)*16) for n in (B-T,R-L))
+            if shape[0]*shape[1]>.4*self.AREA:
+                shape=min(Models.SMALL,key=lambda n:abs(np.log(n[1]/n[0]*(B-T)/(R-L))))
+            self.parts.append(((L,T,R,B),(l,t,r,b),shape))
+        models.warm([p[2] for p in self.parts])
+
+    def holes(self,number):
+        """What is taken away in this frame: the mask, and for every part its
+        edge, its hole and the width of its widest place."""
+        mask=self.plan.strokes|self.plan.at(number/self.fps) if self.timed else self.plan.strokes
+        name=hash(mask.tobytes())
+        if name in self.ready:
+            return self.ready[name]
+        out=[]
+        for (L,T,R,B),(l,t,r,b),shape in self.parts:
+            part=mask[t:b,l:r]
+            if not part.any():
+                out.append(None)
+                continue
+            alpha=cv.resize(cv.GaussianBlur(part,(3,3),0),(R-L,B-T),interpolation=cv.INTER_LINEAR).astype(np.float32)
+            alpha=np.minimum(1,alpha/140)
             hole=(cv.resize(alpha,shape[::-1],interpolation=cv.INTER_AREA)>.12).astype(np.uint8)
             shut=(alpha>.02).astype(np.uint8)
-            # From the middle of the widest stroke to the pixels beside it.
-            wide=2*int(np.ceil(cv.distanceTransform(shut,cv.DIST_L2,3).max())+2)+1
-            self.parts.append(((L,T,R,B),alpha,shut,shape,hole,np.ones((wide,wide),np.uint8)))
-        models.warm([p[3] for p in self.parts])
+            out.append((alpha,shut,hole,self.reach(shut)))
+        while len(self.ready)>30:
+            self.ready.pop(next(iter(self.ready)))
+        self.ready[name]=(mask,out)
+        return self.ready[name]
 
-    def draw(self,image):
+    def draw(self,image,holes):
         """For every part: what is painted beyond the smooth surroundings."""
         out=[]
         began=time.monotonic()
-        for (L,T,R,B),_,shut,shape,hole,_ in self.parts:
+        for ((L,T,R,B),_,shape),hole in zip(self.parts,holes[1]):
+            if hole is None:
+                out.append(None)
+                continue
             part=np.ascontiguousarray(image[T:B,L:R])
-            new=self.models.paint(cv.resize(part,shape[::-1],interpolation=cv.INTER_AREA),hole)
+            new=self.models.paint(cv.resize(part,shape[::-1],interpolation=cv.INTER_AREA),hole[2])
             new=cv.resize(new,(R-L,B-T),interpolation=cv.INTER_CUBIC).astype(np.float32)
-            smooth=soft(part,shut)
+            smooth=soft(part,hole[1])
             out.append((new-smooth,smooth))
         self.times.append(time.monotonic()-began)
         return out
+
+    @staticmethod
+    def reach(shut):
+        """From any place of the widest stroke to the pixels on both of its
+        sides, as a square reaches them. When it ended in the middle, the upper
+        half of a plate knew only the colours above it and the lower half only
+        those below: a sharp line stood between them."""
+        wide=4*int(np.ceil(cv.distanceTransform(shut,cv.DIST_C,3).max())+1)+1
+        return np.ones((wide,wide),np.uint8)
 
     @staticmethod
     def beside(old,smooth,shut,wide):
@@ -955,20 +1143,47 @@ class Pen:
         calm=cv.blur(cv.copyTo(old,1-shut,np.clip(smooth,0,255).astype(np.uint8)),(3,3))
         low=cv.erode(cv.copyTo(calm,1-shut,np.full_like(old,255)),wide)
         high=cv.dilate(cv.copyTo(calm,1-shut,np.zeros_like(old)),wide)
-        return low,cv.max(low,high)
+        # A square has sharp corners. They are not to be seen in the picture.
+        size=(wide.shape[1]//4*2+1,)*2
+        inside=shut.astype(np.float32)[:,:,None]
+        # Only places of the hole are asked: those beside it see one side.
+        near=np.maximum(cv.blur(inside,size),1e-4)[:,:,None]
+        low,high=(np.where(inside>0,cv.blur(p*inside,size)/near,p).astype(np.float32) for p in (low,high))
+        # Without the bounds 255.01 became 0: yellow dashes on a white place.
+        return np.clip(low,0,255).astype(np.uint8),np.clip(np.maximum(low,high)+.99,0,255).astype(np.uint8)
 
-    def fill(self,image,sides):
+    def along(self,shift,box,pictures):
+        """Drawings of another moment moved to where the scene is now."""
+        L,T,R,B=box
+        if shift is None or np.abs(shift).max()<.04:
+            return pictures
+        x,y=self.motion.w/self.w,self.motion.h/self.h
+        at=np.float32([[x,0,(L+.5)*x-.5],[0,y,(T+.5)*y-.5]])
+        X,Y=cv.split(cv.warpAffine(shift,at,(R-L,B-T),flags=cv.INTER_LINEAR|cv.WARP_INVERSE_MAP,borderMode=cv.BORDER_REPLICATE))
+        X=X/x+np.arange(R-L,dtype=np.float32)[None,:]
+        Y=Y/y+np.arange(B-T,dtype=np.float32)[:,None]
+        return [cv.remap(p,X,Y,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE) for p in pictures]
+
+    def fill(self,image,holes,seen,sides):
         out=image.copy()
-        for n,((L,T,R,B),alpha,shut,_,_,wide) in enumerate(self.parts):
+        shifts=[None if then is seen else self.motion.flow(seen[2],then[2],seen[1]) for _,then,_ in sides]
+        for n,((box,_,_),hole) in enumerate(zip(self.parts,holes[1])):
+            if hole is None:
+                continue
+            L,T,R,B=box
+            alpha,shut,_,wide=hole
             old=np.ascontiguousarray(image[T:B,L:R])
             smooth=soft(old,shut)
-            new=smooth
-            for side,share in sides:
-                more,then=side[n]
+            new,total=np.zeros_like(smooth),np.zeros(shut.shape,np.float32)
+            for (side,_,share),shift in zip(sides,shifts):
+                if side[n] is None:
+                    continue
+                more,then=self.along(shift,box,side[n])
                 # What was drawn for another view does not belong here.
-                fit=np.exp(-(cv.blur(most(cv.absdiff(smooth,then)),(9,9))/16)**2)
-                new=new+more*(share*fit)[:,:,None]
-            new=np.clip(new+.5,0,255).astype(np.uint8)
+                fit=share*np.exp(-(cv.blur(most(cv.absdiff(smooth,then)),(9,9))/16)**2).astype(np.float32)
+                new+=more*fit[:,:,None]
+                total+=fit
+            new=np.clip(smooth+new/np.maximum(total,.5)[:,:,None]+.5,0,255).astype(np.uint8)
             low,high=self.beside(old,smooth,shut,wide)
             new=np.minimum(np.maximum(new,low),high)
             out[T:B,L:R]=self.even(cv.blendLinear(new,old,alpha,1-alpha),shut)
@@ -991,13 +1206,13 @@ class Pen:
         return cv.blendLinear(flat,np.ascontiguousarray(part),share.astype(np.float32),(1-share).astype(np.float32))
 
     def run(self,source):
-        """The same frames without the strokes. Frames are filled beside the
+        """The same frames without the graphics. Frames are filled beside the
         painter, two at a time, and are given on in their own order."""
         ready=deque()
         crew=ThreadPoolExecutor(2)
         try:
-            for image,sides in self.plans(source):
-                ready.append(crew.submit(self.fill,image,sides))
+            for image,*rest in self.plans(source):
+                ready.append(crew.submit(self.fill,image,*rest) if rest else crew.submit(lambda same:same,image))
                 while len(ready)>6:
                     yield ready.popleft().result()
             while ready:
@@ -1005,31 +1220,48 @@ class Pen:
         finally:
             crew.shutdown(wait=True,cancel_futures=True)
 
+    def pace(self):
+        """Frames for one painting, by the time which is left."""
+        if len(self.times)>=4:
+            # The first ones wait for the painter to be compiled.
+            one=float(np.median(self.times[1:][-15:]))
+            left=max(1,self.frames-self.count)
+            rest=max(.1*self.budget,self.budget-sum(self.times[1:]))
+            self.step=min(self.STEP,max(1,int(np.ceil(one*left/rest))))
+
     def plans(self,source):
-        """Every frame and the drawings it is filled from. When there is no
-        time for every frame, those between two painted ones take the drawing
-        of both and the light of their own."""
-        before,group=None,[]
+        """Every frame and the drawings it is filled from. A new shot starts
+        with a painting of its own."""
+        before,group,last=None,[],None
 
         def give():
-            after=self.draw(group[-1])
-            for i,image in enumerate(group,1):
+            image,holes,seen=group[-1]
+            after=self.draw(image,holes),seen
+            for i,(image,holes,seen) in enumerate(group,1):
                 share=i/len(group)
-                yield image,[(after,share if before else 1.)]+([(before,1-share)] if before and share<1 else [])
+                yield image,holes,seen,[(*after,share if before else 1.)]+([(*before,1-share)] if before and share<1 else [])
             return after
 
         for image in source:
-            group.append(image)
+            holes=self.holes(self.count)
             self.count+=1
-            if len(group)>=self.step:
+            if not any(h is not None for h in holes[1]):
+                if group:
+                    yield from give()
+                before,group,last=None,[],None
+                yield (image,)
+                continue
+            seen=self.motion.look(image,holes[0])
+            if last is not None and np.abs(seen[0].astype(np.int16)-last)[seen[1]==0].mean()>26:
+                if group:
+                    yield from give()
+                before,group=None,[]
+            last=seen[0]
+            group.append((image,holes,seen))
+            if before is None or len(group)>=self.step:
                 before=yield from give()
                 group=[]
-                if len(self.times)>=4:
-                    # The first ones wait for the painter to be compiled.
-                    one=float(np.median(self.times[1:][-15:]))
-                    left=max(1,self.frames-self.count)
-                    rest=max(.1*self.budget,self.budget-sum(self.times[1:]))
-                    self.step=min(5,max(1,int(np.ceil(one*left/rest))))
+                self.pace()
         if group:
             yield from give()
 
@@ -1041,8 +1273,10 @@ class Heavy(ValueError):
 
 class Paint:
     # Painted share of the picture for every second of the clip. Measured on
-    # four real videos: the clean ones had .08 and .16, the spoiled .67 and 2.7.
-    LIMIT=.25
+    # four real videos: the clean ones had .08 and .16, the spoiled .67 and 2.7,
+    # later two more spoiled ones .32 and .47. Above it every frame is painted
+    # from itself, see Pen.
+    LIMIT=.17
     AHEAD=10
     BLEND=10
     SETTLE=3
@@ -1050,7 +1284,7 @@ class Paint:
     def __init__(self,w,h,fps,plan,models,budget,frames,limit=None):
         self.w,self.h,self.fps,self.plan,self.models=w,h,fps,plan,models
         self.motion=Motion(max(16,plan.lw//2),max(16,plan.lh//2))
-        self.windows=tiles(plan)
+        self.windows=[] if plan.moving else tiles(plan)
         shapes=sorted({q[4] for q in self.windows})
         models.warm(shapes+[(a//2,b//2) for a,b in shapes])
         self.poor=self.shown=0
@@ -1062,7 +1296,7 @@ class Paint:
         self.spent=0
         self.painted=self.carried=self.shots=0
         self.old=deque(maxlen=6)
-        self.pen=Pen(w,h,plan,models,budget,self.frames) if plan.strokes.any() else None
+        self.pen=Pen(w,h,plan,models,budget,self.frames,fps,plan.moving) if plan.moving or plan.strokes.any() else None
 
     # ---- one frame -----------------------------------------------------
     def compare(self,key,shift,seen):
@@ -1168,7 +1402,9 @@ class Paint:
         # so much that the finer one would come too seldom.
         fine=self.pace(number)<1
         self.work+=float((mask>0).mean())
-        if self.most and (self.work>self.most or self.spent>self.late*self.budget):
+        # A clip which is far over the limit shows it in its first seconds.
+        soon=self.most and 1.2*self.most*max(2,number/self.fps)/max(6,self.frames/self.fps)
+        if self.most and (self.work>min(self.most,soon) or self.spent>self.late*self.budget):
             raise Heavy('too much to paint')
         out=image.copy()
         mask=mask.copy()
@@ -1400,7 +1636,7 @@ class Paint:
 if __name__=='__main__':
     # Compile the painter for this very processor before the first clip.
     models=Models(folder())
-    models.warm(Models.SHAPES)
+    models.warm(Models.SHAPES+Models.SMALL)
     for net in models.nets.values():
         net.result()
     print('hazır',len(models.nets))
