@@ -7,24 +7,24 @@ const R = require("../.github/scripts/v2/ritm.cjs");
 const now = Date.parse("2026-12-15T16:00:00Z");
 const x = {id:"ilk",nov:"tg",m:"xeber",_az:true,title:"Bakıda yeni tunel açılıb",_derc:now-160000,publishedAt:new Date(now-20000).toISOString()};
 
-test("Beş dəqiqə ilk dərcdən hesablanır, FFmpeg və sorğu son saniyəyə qədər işləyə bilir", async()=>{
+test("Altı dəqiqə ilk dərcdən hesablanır, FFmpeg və sorğu son saniyəyə qədər işləyə bilir", async()=>{
   let t=now, say=0;
   const log=[];
   const run=(cmd,args,opt)=>{log.push(opt.timeout);return {status:1}};
   const f=async(url,init)=>{say++;return init.signal};
   const a=M.xeberVaxti(x,()=>t,f,run);
-  assert.equal(Q.montajQal(t-x._derc),140000);
+  assert.equal(Q.montajQal(t-x._derc),200000);
   a.opts.probe("test");
   const ac=new AbortController();
   const signal=await a.sor("test",{signal:ac.signal});
   assert.equal(signal.aborted,false);
   ac.abort();assert.ok(signal.aborted);
-  t+=139900;
+  t+=199900;
   a.opts.probe("test");
   t+=100;
   assert.ok(a.bitdi());
-  assert.throws(()=>a.opts.probe("test"),/5 dəqiqə/);
-  await assert.rejects(a.sor("test"),/5 dəqiqə/);
+  assert.throws(()=>a.opts.probe("test"),/6 dəqiqə/);
+  await assert.rejects(a.sor("test"),/6 dəqiqə/);
   assert.deepEqual(log,[15000,100]);assert.equal(say,1);
   for(const props of [{sahib:true},{kino:true},{_az:false}]){
     const b=M.xeberVaxti({...x,...props},()=>t,f,run);
@@ -132,7 +132,7 @@ test("Saatlıq yer açılana qədər hazır xəbəri tək YouTube-a sərf etmir,
   assert.equal(hazir.sec.id,a.id);
   assert.equal(say,1);
   assert.deepEqual(R.plan(state,vaxt,env,a).az.slice(0,2),["facebook","instagram"]);
-  assert.equal(R.xeberGozlesin(R.plan(state,now,env),now,now-160000),false);
+  assert.equal(R.xeberGozlesin(R.plan(state,now,env),now,now-220000),false);
 });
 
 test("Sahibin alınmayan videosu 10-cu cəhddən 15 dəqiqədən bir yoxlanır, rədd kodu qeydə düşür",async t=>{

@@ -66,7 +66,7 @@ function xetaKodu(s = "") {
   if (/əsas fakt təsdiqlənmədi/.test(s)) return "fakt";
   if (/bərpası/.test(s)) return "berpa";
   if (/başlıq|altyazı/.test(s)) return "metn";
-  if (/5 dəqiqə|gecikmə/.test(s)) return "kohne";
+  if (/6 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";
 }
 // 23 dekabrda eyni rədd olunmuş videolar 5 dəqiqədən bir, 20 dəfəyə qədər
@@ -86,6 +86,7 @@ function namelum(x,now) {
   return !x.sahib && !x.kino && x._az == null && x.m==="xeber" && ["tg","ig","rss","fb"].includes(x.nov) &&
     now>=at && Q.tezePenceresinde(now-(x._derc || at)) && Q.montajQal(now-(x._derc || at))>0 && Q.azHadise(x)===null;
 }
+const prioritet = k => k==="baxis" ? 19 : k==="sahib" ? 10 : 0;
 function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
@@ -143,6 +144,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
     // Önbaxış kvotanın yalnız qeyri-vacib payını işlədir (gemini-say.cjs).
     if (k === "baxis") e.GEMINI_QEYRI_VACIB = "1";
+    // Asılı qalan bir model təzə xəbərin 30–60 saniyəsini aparmasın.
+    if (xeber) e.GEMINI_KADR_MS = "12000";
     const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
     if (x===yoxlanacaq) job.yoxlanir=true;
     if (xeber && x._ehtiyat) {
@@ -166,9 +169,12 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
         k === "baxis" ? 480000 : k === "sahib" ? 1200000 : 300000;
       const child = baslat(__filename, [], { env:e, timeout, execArgv:[], stdio:["ignore","ignore","ignore","ipc"] });
       // Arxa plandakı önbaxış xəbər və sahibin montajı ilə yarışmasın.
-      if (k==="baxis" && process.platform==="linux" && Number.isInteger(child.pid) && child.pid>1) {
-        try { require("node:os").setPriority(child.pid,19); }
-        catch { log("v2 montaj: önbaxış prioriteti dəyişmədi"); }
+      // Sahibin videosunun vaxt həddi genişdir: təzə xəbər gedəndə ona yol verir,
+      // xəbər yoxdursa tam sürətlə işləyir.
+      const novbe = prioritet(k);
+      if (novbe && process.platform==="linux" && Number.isInteger(child.pid) && child.pid>1) {
+        try { require("node:os").setPriority(child.pid,novbe); }
+        catch { log("v2 montaj: "+k+" prioriteti dəyişmədi"); }
       }
       const start = performance.now();
       const bitir = msg => {
@@ -206,7 +212,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     const job = isler.get(k);
     // Hazır redaksiya işi yüklənən şəxsi videonun son boş yerini tutmasın.
     // Birinci cəhdin ilk 3 dəqiqəsi onundur. Uzun və ya təkrar montaj isə
-    // hazır təzə xəbəri saxlamır: o, 5 dəqiqəyə köhnəlir və Meta-da yeri ayrıdır.
+    // hazır təzə xəbəri saxlamır: o, 6 dəqiqəyə köhnəlir və Meta-da yeri ayrıdır.
     if (k !== "sahib" && sahibGedir() && !(xeberler.includes(k) && job?.msg && sahibUzanir(state,now) &&
         (!job.msg.hazir || Q.azSayilir(job.msg.hazir.sec)))) continue;
     if (!job?.msg || (saxla && (job.msg.hazir || k !== "sahib"))) continue;
@@ -243,7 +249,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       // təzə xəbərlər başqa montaj yerində gözləmədən davam edir.
       const xidmet = ["xidmet","limit","vaxt"].includes(iz.xeta);
       if (k === "baxis" && xidmet) state.baxisSonra = now + 60000;
-      // 5 dəqiqəlik fasilə bu xəbərin dörd dəqiqəsini tam itirirdi.
+      // 5 dəqiqəlik fasilə bu xəbərin vaxtını tam itirirdi.
       // Başqa namizəd də seçilə bilər. Yalnız qısa texniki xətada bir dəfə qayıt.
       const tekrar = xeber && xidmet && say === 1 && Q.montajQal(now-job.ilk) >= 90000;
       const ara = k === "sahib" ? (say < 10 ? Math.min(30000 * say,300000) : job.msg.sorgular?.server ? 120000 : 900000) : tekrar ? Q.POLL_MS :
@@ -293,7 +299,7 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
   const bitdi = () => qal() <= 0;
   const vaxt = () => {
     const ms = qal();
-    if (ms <= 0) throw Error("5 dəqiqə həddi");
+    if (ms <= 0) throw Error("6 dəqiqə həddi");
     return ms;
   };
   const sorgular = {limit:0,server:0,diger:0,cavab:0};
@@ -333,13 +339,13 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:vaxt.sor, state,
       dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, xeber, yalnizXeber, filmDir, bildir:async()=>false,
         merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
-    if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "5 dəqiqə həddi";
+    if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "6 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
     const menbeHash = xeber && xetaKodu(r.sebeb)==="menbe" ? x.hash : undefined;
     process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || r.kod==="oz_basliq" || (x.sahib && r.kod==="silinmir") || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
-    if (vaxt.bitdi()) process.send({sebeb:"5 dəqiqə həddi"}, () => process.exit(0));
+    if (vaxt.bitdi()) process.send({sebeb:"6 dəqiqə həddi"}, () => process.exit(0));
     else { process.exitCode = 1; process.disconnect(); }
   }
 });
@@ -347,4 +353,4 @@ const kinoHazir = () => Boolean(isler.get("kino")?.msg?.hazir);
 const xeberHazir = () => xeberler.some(k=>Q.azSayilir(isler.get(k)?.msg?.hazir?.sec));
 const sahibGedir = () => isler.has("sahib");
 const sahibUzanir = (state,now) => state.montaj?.sahib?.cehd > 1 || now-state.montaj?.sahib?.t >= 180000;
-module.exports = { hazirla, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
+module.exports = { hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };

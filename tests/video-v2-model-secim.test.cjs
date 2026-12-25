@@ -78,3 +78,21 @@ test("bağlanmış model (404) həmin kvota günü ehtiyat yerini tutmur və lim
   assert.deepEqual(s.calls,[lite[0],lite[1],flash[2]]);
   assert.deepEqual(GS.oxu(s.env).bitib,{});
 });
+test("təzə xəbərdə asılı qalan ilk iki model uzun gözlənilmir, sonrakı cavab verir", async () => {
+  const asili = o => new Promise((_,red)=>o.signal.addEventListener("abort",()=>red(o.signal.reason)));
+  const cagir = [];
+  const f = async (u,o) => {
+    if (/\/models\?/.test(u)) return sina([...flash,...lite],normal).f(u,o);
+    const m = /models\/([^:]+):/.exec(u)[1];
+    cagir.push(m);
+    return cagir.length < 3 ? asili(o) : normal();
+  };
+  const bas = Date.now();
+  // Taymer testdə hadisə dövrəsini saxlamır, ona görə dövrə açıq qalır.
+  const ac = setInterval(()=>{},20);
+  try { assert.ok(await VS.gemini("test","bir",f,()=>{},{...sina([],normal).env,GEMINI_KADR_MS:"40"},{canliKadr:true})); }
+  finally { clearInterval(ac); }
+  assert.equal(cagir.length,3);
+  assert.ok(Date.now()-bas < 5000);
+  assert.deepEqual(["xeber","sahib","baxis"].map(require("../.github/scripts/v2/montaj.cjs").prioritet),[0,10,19]);
+});
