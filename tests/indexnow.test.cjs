@@ -153,6 +153,15 @@ test("indexnow: a match page goes out once before the game and again when the re
   assert.deepEqual(posts[1], [game], "nəticə yazılıb");
 });
 
+test("indexnow: a slow site cannot hold the step: checks stop after two minutes and the rest goes out next time (2026-12-25)", async () => {
+  let t = 0; const posts = [], state = {}, pages = Array.from({ length: 30 }, (_, i) => `idman/komanda/k${i}/`), index = { ["a".repeat(16)]: [T - 60, 4, "gundem"] };
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => "k".repeat(32) } : init.method === "HEAD" ? (t += 10e3, { status: 200 }) : (posts.push(JSON.parse(init.body).urlList.length), { status: 200 });
+  const run = () => I.run({ index, state, key: "k".repeat(32), pages, now: NOW, clock: () => t, fetch, log: () => {} });
+  await run(); assert.ok(t <= 130e3, `yoxlama ${t / 1000} s çəkdi`); assert.ok(posts[0] > 1 && posts[0] < 31, "yoxlanan hissə göndərilir");
+  while (posts.reduce((a, b) => a + b) < 31 && posts.length < 9) await run();
+  assert.equal(posts.reduce((a, b) => a + b), 31, "qalanı sonrakı dövrələrdə gedir, heç biri iki dəfə yox");
+});
+
 test("indexnow: a day that left the archive leaves the state after 31 days, and a new key starts the state again (2026-12-25)", async () => {
   const gone = "xeber/gun/2026-11-25/", idx = "xeber/gun/", t0 = Math.floor(NOW / 1000), DAY = 86400;
   const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => /\/([a-z])\1+\.txt$/.exec(url)[1].repeat(32) } : { status: 200 };

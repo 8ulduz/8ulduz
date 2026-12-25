@@ -8,6 +8,7 @@ const fs = require("fs"), path = require("path");
 const SITE = "https://8ulduz.az/";
 const KEEP_S = 31 * 86400;
 const MAX = 200;
+const CHECK_MS = 120e3; // canlı yoxlamaların ümumi vaxtı: sayt ləng olanda addım social.yml-in 7 dəqiqəsini yemir, qalanı növbəti dövrəyə qalır
 const RESEND_S = 6 * 3600; // günlük arxiv və ya oyun səhifəsi dəyişibsə ən tez bu qədər sonra yenidən bildirilir
 
 function keyOf(dir) {
@@ -46,7 +47,7 @@ function archiveChanges(xml) {
   return out;
 }
 
-async function run({ index, state, key, pages = [], changed = {}, now = Date.now(), fetch: f = globalThis.fetch, log = console.log }) {
+async function run({ index, state, key, pages = [], changed = {}, now = Date.now(), clock = Date.now, fetch: f = globalThis.fetch, log = console.log }) {
   let sent = state.sent = Object.fromEntries(Object.entries(state.sent || {}).filter(([, t]) => now / 1000 - t < KEEP_S));
   if (!key) { log("indexnow: açar faylı yoxdur"); return []; }
   if (state.key !== key) {
@@ -69,13 +70,15 @@ async function run({ index, state, key, pages = [], changed = {}, now = Date.now
     log("indexnow: açar faylı hələ yayımlanmayıb və ya uyğun gəlmir");
     return [];
   }
-  const ids = [];
+  const ids = [], until = clock() + CHECK_MS;
   for (const id of candidates) {
+    if (clock() > until) break;
     const ok = await f(`${SITE}xeber/${id}/`, { method: "HEAD", signal: AbortSignal.timeout(10000) }).then(r => r.status === 200, () => false);
     if (ok) ids.push(id);
   }
   const live = [];
   for (const p of extra) {
+    if (clock() > until) break;
     const ok = await f(`${SITE}${p}`, { method: "HEAD", signal: AbortSignal.timeout(10000) }).then(r => r.status === 200, () => false);
     if (ok) live.push(p);
   }

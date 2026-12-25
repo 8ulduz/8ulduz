@@ -143,14 +143,14 @@ function oldItems(file) {
 // Rayonun namaz və hava səhifələri (updater.py write_subpages; sahib 2026-11-13): yalnız səhifəsi yazılmış olanlara keçid verilir.
 // Şəhər ünvanı defissizdir (updater.city_slug); «abseron-xizi» kimi bölgənin öz səhifəsi yoxdur, keçid də çıxmır.
 const SERVICES = [["namaz", t => `${t.label}: namaz vaxtları`], ["hava", t => `${t.label}: hava proqnozu`]];
-// Klubun komanda səhifəsi (oyunlar, nəticələr, cədvəl; komanda-sehife.cjs): uyğunluğu o skript hesablayıb siyahı səhifəsində saxlayır.
+// Klubun və ya liqanın səhifəsi (oyunlar, nəticələr, cədvəl; komanda-sehife.cjs): uyğunluğu o skript hesablayıb siyahı səhifəsində saxlayır.
 function teamPages(root) {
   try { return JSON.parse(fs.readFileSync(path.join(root, "idman/komanda/index.html"), "utf8").match(/<script type="application\/json" id="xeber">([\s\S]*?)<\/script>/)[1]).topics || {}; } catch { return {}; }
 }
 function services(root, t, teams = {}) {
   if (t.kind !== "rayon") {
     const rel = t.kind === "idman" && Object.hasOwn(teams, t.slug) ? String(teams[t.slug]) : "";
-    return /^idman\/komanda\/[a-z0-9-]+\/$/.test(rel) && fs.existsSync(path.join(root, rel, "index.html")) ? rel : "";
+    return /^idman\/(?:komanda\/(?:[a-z0-9-]+\/)?|liqa\/[a-z0-9-]+\/)$/.test(rel) && fs.existsSync(path.join(root, rel, "index.html")) ? rel : "";
   }
   const slug = t.slug.replace(/-/g, "");
   return SERVICES.filter(([dir]) => fs.existsSync(path.join(root, "bolme", dir, slug, "index.html"))).map(([dir]) => dir).join(",");
@@ -167,7 +167,7 @@ function page(t, items, all, stories, now, bot = "", svc = "") {
   const kin = all.filter(x => x.kind === t.kind && x !== t && (t.parent ? x.parent === t.parent || x === t.parent : x.parent === t));
   const rel = kin.length ? `<p class="rel"><b>${t.parent ? "Digər" : "Daxilində"}:</b> ${kin.map(x => `<a href="${SITE}${x.kind}/${x.slug}/">${esc(x.label)}</a>`).join(" ")}</p>` : "";
   const city = t.slug.replace(/-/g, ""), has = svc ? svc.split(",") : [];
-  const svcLinks = t.kind === "idman" ? (svc ? `<p class="rel"><b>Komanda:</b> <a href="${SITE}${svc}">${esc(t.label)}: oyunlar, nəticələr və cədvəl</a></p>` : "") : has.length ? `<p class="rel"><b>Xidmətlər:</b> ${SERVICES.filter(([dir]) => has.includes(dir)).map(([dir, text]) => `<a href="${SITE}bolme/${dir}/${city}/">${esc(text(t))}</a>`).join(" ")}</p>` : "";
+  const svcLinks = t.kind === "idman" ? (svc ? `<p class="rel"><b>Oyunlar:</b> <a href="${SITE}${svc}">${svc === "idman/komanda/" ? "Komandalar və liqalar" : esc(t.label)}: oyunlar, nəticələr və cədvəl</a></p>` : "") : has.length ? `<p class="rel"><b>Xidmətlər:</b> ${SERVICES.filter(([dir]) => has.includes(dir)).map(([dir, text]) => `<a href="${SITE}bolme/${dir}/${city}/">${esc(text(t))}</a>`).join(" ")}</p>` : "";
   const crumb = t.parent ? ` › <a href="${SITE}${t.kind}/${t.parent.slug}/">${esc(t.parent.label)}</a>` : "";
   const intro = items.length ? `Son ${KEEP_DAYS} gündə ${esc(t.label)} haqqında ${items.length} xəbər. Siyahı avtomatik yenilənir.` : esc(desc);
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: h1, url, inLanguage: "az",

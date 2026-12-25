@@ -140,7 +140,7 @@ function boxes(chunk, zone, round) {
     const score = text((box.match(/<th class="fscore">([\s\S]*?)<\/th>/) || [])[1]);
     const got = score.match(/^(\d+)\s*-\s*(\d+)/);
     if (got) Object.assign(game, { played: true, hs: +got[1], as: +got[2] });
-    else if (/postpon|cancel|abandon/i.test(score)) game.state = "off";
+    else if (/postpon|cancel|abandon/i.test(score)) { game.state = "off"; if (/cancel/i.test(score)) game.why = "canc"; else if (/abandon/i.test(score)) game.why = "abd"; }
     const venue = text((box.match(/itemprop="location"[\s\S]*?<span itemprop="name(?: address)?">([\s\S]*?)<\/span>/) || [])[1]).split(",")[0];
     if (venue) game.stadium = venue.slice(0, 60);
     games.push(game);

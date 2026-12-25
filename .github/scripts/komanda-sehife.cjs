@@ -10,9 +10,13 @@
 //
 // Hədd (repo və sayt şişməsin; ölçü PR-dadır):
 // - oyun səhifəsi başlamasına AHEAD_D gün qalmış yaranır, PAST_D gün sonra silinir; Azərbaycan yarışlarında (pfl.az) mövsüm boyu qalır;
+// - yaranmış səhifə oyun başqa tarixə keçəndə də qalır (təxirə salınan oyunun ünvanı 404 olmur); mövsüm dəyişəndə keçən mövsümün oyunu öz müddətini
+//   (PAST_D) diskdəki halında gözləyir; mənbə komandanın açarını dəyişəndə ünvan köhnə adla qalır (idman/komanda/adlar.json);
 // - nəticəsi PAST_D gündə mənbəyə yazılmayan oyunun səhifəsi də silinir (tarixi səhv yazılmış və ya oynanmamış oyundur);
 // - saatı bilinməyən oyunun (NBA: yalnız Amerika tarixi, Bakıda ertəsi gün) və hər iki tərəfi cədvəlsiz olan kubok oyununun səhifəsi yoxdur;
 // - səhifə yalnız məzmunu dəyişəndə yazılır; yalnız xəbəri dəyişən komanda səhifəsi NEWS_MS-dən bir.
+// Vaxt: mənbə cədvəli təsdiqlənməmiş bütün tura bir vaxt yazır (provisional). Belə tur təxminidir: saatı göstərilmir, tarix «təxmini» yazılır, oyunun səhifəsi yaranmır.
+// Ölçü (main, 2026-11-08 … 12-25): qaydanın tutduğu 109 oyunun hamısının vaxtı sonra dəyişib, vaxtı düz olan oyun tutulmayıb.
 // Liqanın faylı oxunmursa onun səhifələrinə toxunulmur; bir işləmədə ən çox MAX_DEL oyun səhifəsi silinir (zədəli məlumat saytı boşaltmasın).
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
@@ -48,9 +52,35 @@ function kick(g) {
   const t = Date.parse(local ? `${s.length > 10 ? s : s + "T00:00:00"}+04:00` : s);
   return Number.isFinite(t) ? { t, time: !g.day && !/^(?:|T00:00(?::00)?(?:\+04:00)?)$/.test(s.slice(10)) } : null;
 }
+// Mövsümün aralığı: «2026/27» və ya «2026». Millinin seçmə mərhələsi bir neçə ildə keçir, orada hədd yoxdur.
+function span(kind, season) {
+  const y = Number(String(season).slice(0, 4)), two = /^\d{4}[/-]\d{2,4}$/.test(season);
+  if (kind === "nat" || !two && !/^\d{4}$/.test(season)) return () => true;
+  const from = two ? Date.UTC(y, 5, 15) : Date.UTC(y, 0, 1) - DAY, to = two ? Date.UTC(y + 1, 6, 15) : Date.UTC(y + 1, 0, 1) + DAY;
+  return t => t >= from && t < to;
+}
+// Hesab yalnız oyun bitə biləndən sonra hesabdır: mənbə başlamamış oyuna «bitdi, 0:0» yaza bilir (Virtus — Real Madrid, 2026-12-22), kubok
+// səhifəsində gedən oyunun aralıq hesabı olur. Basketbolda 0:0 nəticə yoxdur.
+const LENGTH = { fb: 105 * 6e4, nat: 105 * 6e4, bb: 100 * 6e4 };
+function settled(g, k, kind, now) {
+  if (!g.played || !(k && now < k.t + (k.time ? LENGTH[kind] : 0)) && !(kind === "bb" && !g.hs && !g.as)) return g;
+  const { hs, as, pen, ...rest } = g;
+  return { ...rest, played: false };
+}
+// Turun bütün oyunları eyni dəqiqədədirsə bu, yer tutan vaxtdır (bir oyunun vaxtı ayrılıbsa cədvəl artıq işlənib). İstisna: son iki tur (oyunlar
+// həqiqətən birgə başlayır) və bu mövsüm belə turu oynanmış liqa (Şotlandiyanın həftəiçi turu).
+const SLOT_MIN = 4;
+function provisional(xs) {
+  const num = r => /^\d+$/.test(r) ? Number(r) : NaN, rounds = new Map(), last = Math.max(0, ...xs.map(x => num(x.g.round || "")).filter(Number.isFinite));
+  for (const x of xs) if (x.g.round && x.g.state !== "off" && !(num(x.g.round) > last - 2)) rounds.set(x.g.round, [...(rounds.get(x.g.round) || []), x]);
+  const same = [...rounds.values()].filter(all => all.length >= SLOT_MIN && all.every(x => x.k?.time && x.k.t === all[0].k?.t));
+  if (same.some(all => all.every(x => x.g.played))) return;
+  for (const all of same) if (!all.some(x => x.g.played)) for (const x of all) x.k = { ...x.k, time: false, soft: true };
+}
 // Oyun başlayıb? Saatı elan olunmayan oyun həmin günün sonuna qədər «qarşıdadır».
 const begun = (k, now) => now >= k.t + (k.time ? 0 : DAY);
 const baku = t => new Date(t + BAKU);
+const softText = k => dateText(k.t) + (k.soft ? " (təxmini)" : "");
 const dateText = t => { const d = baku(t); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const timeText = t => baku(t).toISOString().slice(11, 16);
 const bakuIso = (t, time) => { const s = baku(t).toISOString(); return time ? s.slice(0, 19) + "+04:00" : s.slice(0, 10); };
@@ -96,7 +126,7 @@ ${body}
 // Eyni klub iki mənbədə iki açarla gələ bilər («ac-milan» Seriya A-da, «milan» Avropa Liqasında): səhifəsi birdir. Eyni klub: loqosu eyni
 // fayldır, adında ortaq söz var (4+ hərf), heç bir yarışda birlikdə deyil və o loqo yalnız ikisindədir (ümumi yer tutucu şəkil klubları
 // birləşdirməsin). Əsas açar siyahıda birinci gələn yarışdakıdır. Milli komandalara aid deyil: açarları bizimdir, loqoları qarışıqdır.
-function aliases(docs) {
+function aliases(docs, mem = {}) {
   const crest = new Map(), where = new Map(), out = new Map();
   for (const { l, doc, kind } of docs) if (kind !== "nat") for (const [slug, t] of Object.entries(doc.teams)) {
     const key = `${kind}/${slug}`, file = String(t?.logo || "").split("/").pop().replace(/^\d+px-/, "");
@@ -110,17 +140,33 @@ function aliases(docs) {
     const [a, b] = [...keys], x = where.get(a), y = where.get(b), wa = words(x.name);
     if (![...x.leagues].some(id => y.leagues.has(id)) && [...words(y.name)].some(w => wa.has(w))) out.set(b, x.slug);
   }
+  // Yaddaş (adlar.json): əvvəl birləşdirilmiş iki açar liqalardan birinin faylı oxunmayanda da birdir. Mənbə klubun açarını dəyişəndə (loqosu
+  // eyni, köhnə açar heç yerdə yoxdur, adda ortaq söz var) ünvan köhnə açarla qalır: indekslənmiş səhifə 404 olmur.
+  const crests = {};
+  for (const [c, keys] of crest) for (const k of keys) crests[k] = c;
+  for (const [key, slug] of Object.entries(mem.same || {})) {
+    const a = where.get(key), b = where.get(`${key.split("/")[0]}/${slug}`);
+    if (a && !out.has(key) && !(b && [...a.leagues].some(id => b.leagues.has(id)))) out.set(key, slug);
+  }
+  const taken = new Set([...out].map(([k, s]) => `${k.split("/")[0]}/${s}`));
+  for (const [key, x] of where) {
+    if (out.has(key) || taken.has(key) || mem.crest?.[key] || !crests[key] || crest.get(crests[key]).size !== 1) continue;
+    const was = Object.keys(mem.crest || {}).filter(k => mem.crest[k] === crests[key] && !where.has(k)), w = words(`${x.slug} ${x.name}`);
+    if (was.length === 1 && [...words(was[0].split("/")[1])].some(y => w.has(y))) out.set(key, was[0].split("/")[1]);
+  }
+  out.crest = { ...mem.crest, ...crests };
   return out;
 }
 function rename(doc, kind, map) {
   const to = s => map.get(`${kind}/${s}`) || s;
   if (!Object.keys(doc.teams).some(s => to(s) !== s)) return doc;
-  return { ...doc, teams: Object.fromEntries(Object.entries(doc.teams).map(([s, x]) => [to(s), x])), groups: (doc.groups || []).map(g => ({ ...g, rows: (g.rows || []).map(r => ({ ...r, team: to(r.team) })) })),
+  return { ...doc, orig: new Map(Object.keys(doc.teams).map(s => [to(s), s])), teams: Object.fromEntries(Object.entries(doc.teams).map(([s, x]) => [to(s), x])), groups: (doc.groups || []).map(g => ({ ...g, rows: (g.rows || []).map(r => ({ ...r, team: to(r.team) })) })),
     games: (doc.games || []).map(g => ({ ...g, home: to(g.home), away: to(g.away), app: [g.home, g.away] })) };
 }
 
+const NAMES = "idman/komanda/adlar.json"; // { same: { açar: əsas slug }, crest: { açar: loqo faylı } }
 // Bütün yarışlar bir modeldə. Əvəzedicilər liqası götürülmür: komanda əsas liqasının səhifəsindədir.
-function load(root) {
+function load(root, now = Date.now()) {
   const dir = path.join(root, "data/futbol"), index = readJson(path.join(dir, "index.json"));
   if (!Array.isArray(index?.leagues) || !index.leagues.length) throw new Error("data/futbol/index.json oxunmadı");
   const leagues = [], broken = [], docs = [];
@@ -130,7 +176,7 @@ function load(root) {
     if (!doc?.teams || !Object.keys(doc.teams).length || !Array.isArray(doc.games || [])) { broken.push(l); continue; }
     docs.push({ l, doc, kind: kindOf({ ...l, sport: l.sport || doc.sport }) });
   }
-  const same = aliases(docs);
+  const memory = readJson(path.join(root, NAMES)) || {}, same = aliases(docs, memory);
   for (const { l, doc: raw, kind } of docs) {
     const doc = rename(raw, kind, same);
     // Cədvəl yalnız oyun oynanandan sonra cədvəldir (Kubokun və Asiya Kubokunun faylında sıfır sətirlər var).
@@ -148,9 +194,14 @@ function load(root) {
       if (!x.home) for (const g of l.groups) { const row = g.rows.find(r => r.team === slug); if (row && !l.cup) { x.home = { l, group: g, row }; break; } }
     }
     // Oyunlar: ünvan ev sahibi, qonaq və mövsümdür. Eyni cüt mövsümdə ikinci dəfə (üç dövrəli liqa) «-2» alır; sıra turladır, tarix dəyişəndə pozulmur.
-    const seen = new Map(), tur = g => /^\d+$/.test(g.round || "") ? Number(g.round) : 0;
-    l.games = (l.doc.games || []).filter(g => g?.home && g.away && l.doc.teams[g.home]?.name && l.doc.teams[g.away]?.name).map(g => ({ g, l, k: kick(g) }))
-      .sort((a, b) => tur(a.g) - tur(b.g) || (a.k?.t ?? Infinity) - (b.k?.t ?? Infinity));
+    const seen = new Map(), within = span(l.kind, l.season), tur = g => /^\d+$/.test(g.round || "") ? Number(g.round) : 0;
+    l.games = (l.doc.games || []).filter(g => g?.home && g.away && l.doc.teams[g.home]?.name && l.doc.teams[g.away]?.name).map(g => { const k = kick(g); return { g: settled(g, k, l.kind, now), l, k }; })
+      // Mövsümdən kənar tarix: oynanmış oyun keçən mövsümündür (fayl yeni mövsümə keçəndə köhnə oyunları daşıya bilər), oynanmamışın tarixi səhv yazılıb.
+      .filter(x => !x.k || within(x.k.t) || !x.g.played).map(x => x.k && !within(x.k.t) ? { ...x, k: null } : x);
+    // Təxirə salınan oyun yeni sətirlə verilibsə köhnə sətir götürülmür: oyun birdir, ünvanı da bir.
+    const pair = x => `${x.g.home}~${x.g.away}~${x.g.round || ""}`, live = new Set(l.games.filter(x => x.g.state !== "off").map(pair));
+    l.games = l.games.filter(x => x.g.state !== "off" || !live.has(pair(x))).sort((a, b) => tur(a.g) - tur(b.g) || (a.k?.t ?? Infinity) - (b.k?.t ?? Infinity));
+    if (l.kind !== "nat") provisional(l.games);
     for (const x of l.games) {
       const base = `${urlSlug(x.g.home)}-${urlSlug(x.g.away)}-${urlSlug(l.season)}`, n = (seen.get(base) || 0) + 1;
       seen.set(base, n);
@@ -161,7 +212,7 @@ function load(root) {
   }
   for (const t of teams.values()) t.games.sort((a, b) => (a.k?.t ?? Infinity) - (b.k?.t ?? Infinity) || a.rel.localeCompare(b.rel));
   for (const [key, slug] of same) { const t = teams.get(`${key.split("/")[0]}/${slug}`); if (t) (t.also ||= []).push(key.split("/")[1]); }
-  return { index, leagues, broken, teams, same };
+  return { index, leagues, broken, teams, same, memory };
 }
 
 const scored = g => g.played && g.hs != null && g.as != null;
@@ -188,11 +239,12 @@ function tools(model, sets, rules, now) {
   const { ordinal } = rules;
   const link = (rel, text) => sets.pages.has(rel) ? `<a href="${SITE}${rel}">${esc(text)}</a>` : esc(text);
   const team = (l, slug, text) => link(teamPath(l.kind, slug), text ?? nameIn(l, slug));
-  const round = g => !g.round ? "" : /^\d+$/.test(g.round) ? `${ordinal(g.round)} tur` : String(g.round);
+  const LEG = { ilk: "birinci oyun", cavab: "cavab oyunu" }; // pfl.az kuboku: «1/4 ilk»
+  const round = g => !g.round ? "" : /^\d+$/.test(g.round) ? `${ordinal(g.round)} tur` : String(g.round).replace(/^(1\/\d+) (ilk|cavab)$/, (_, r, leg) => `${r} final, ${LEG[leg]}`);
   // Uzaq oyunun saatı hələ dəqiqləşməyib (liqalar təxmini saat yazır): yalnız tarix göstərilir.
-  const when = x => !x.k ? "Vaxtı elan olunmayıb" : dateText(x.k.t) + (x.k.time && x.k.t < now + AHEAD_D * DAY ? `, ${timeText(x.k.t)}` : "");
+  const when = x => !x.k ? "Vaxtı elan olunmayıb" : softText(x.k) + (x.k.time && x.k.t < now + AHEAD_D * DAY ? `, ${timeText(x.k.t)}` : "");
   const score = g => scored(g) ? `${g.hs}:${g.as}${g.pen ? ` (penaltilər ${g.pen})` : ""}` : "";
-  const status = x => scored(x.g) ? "Bitib" : x.g.state === "off" ? "Təxirə salınıb" : !x.k || !begun(x.k, now) ? "Qarşıdadır" : now - x.k.t > WAIT_D * DAY ? "Nəticə məlum deyil" : "Nəticə gözlənilir";
+  const status = x => scored(x.g) ? "Bitib" : x.g.state === "off" ? off(x.g)[0] : !x.k || !begun(x.k, now) ? "Qarşıdadır" : now - x.k.t > WAIT_D * DAY ? "Nəticə məlum deyil" : "Nəticə gözlənilir";
   const line = (x, comp) => { // siyahının sətri: oyunun səhifəsi varsa ora aparır
     const text = `${nameIn(x.l, x.g.home)} — ${nameIn(x.l, x.g.away)}${scored(x.g) ? ` ${score(x.g)}` : ""}`, note = scored(x.g) || status(x) === "Qarşıdadır" ? "" : status(x);
     return `<li>${link(x.rel, text)} <small>${esc([when(x), comp ? x.l.name : "", round(x.g), note].filter(Boolean).join(" · "))}</small></li>`;
@@ -208,6 +260,11 @@ function tools(model, sets, rules, now) {
       (bb ? [r.p, r.w, r.l, (Number(r.pct || 0) * 100).toFixed(1)] : [r.p, r.w, r.d, r.l, `${r.gf}:${r.ga}`, r.pts]).map(v => `<td>${esc(v)}</td>`).join("") + "</tr>").join("");
     return `<div class="t"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
+  // Saatsız tarix (g.day: NBA, saatı yazılmayan oyun) mənbədəki yerli tarixdir, Bakıda növbəti gün ola bilər: Bakı vaxtı kimi təqdim olunmur.
+  function clock(ls) {
+    const xs = ls.flatMap(l => l.games).filter(x => x.k);
+    return `${xs.some(x => x.k.time) ? " Vaxtlar Bakı vaxtıdır." : ""}${xs.some(x => x.g.day) ? ` ${ls.some(l => l.id === "nba") ? "NBA oyunlarının" : "Saatsız oyunların"} tarixi oyunun keçirildiyi yerin vaxtı ilədir, Bakıda növbəti günə düşə bilər.` : ""}`;
+  }
   // Mənbə qeydi (lisenziyanın tələbi; komanda.js source() ilə eyni sahələr).
   function source(ls) {
     const out = new Map();
@@ -217,25 +274,29 @@ function tools(model, sets, rules, now) {
       const a = (url, text) => /^https:\/\//.test(url || "") ? `<a href="${esc(url)}" rel="noopener">${esc(text)}</a>` : esc(text);
       if (!out.has(src)) out.set(src, src === "pfl.az" ? a("https://pfl.az/", src) : a(doc.source_url || doc.url, src) + (/^Vikipediya/.test(src) ? ` (${a("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0")})` : ""));
     }
-    return out.size ? `<p><small>Mənbə: ${[...out.values()].join(", ")}. Vaxtlar Bakı vaxtıdır.</small></p>` : "";
+    return out.size ? `<p><small>Mənbə: ${[...out.values()].join(", ")}.${clock(ls)}</small></p>` : "";
   }
   const standing = (l, r) => l.kind === "bb" ? `${ordinal(r.pos)} yer, ${r.p} oyunda ${r.w} qələbə, ${r.l} məğlubiyyət`
     : `${ordinal(r.pos)} yer, ${r.pts} xal (${r.p} oyun: ${r.w} qələbə, ${r.d} heç-heçə, ${r.l} məğlubiyyət)`;
-  return { link, team, round, when, score, status, line, list, cap, ahead, wait, table, source, standing };
+  return { link, team, round, when, score, status, line, list, cap, ahead, wait, table, source, clock, standing };
 }
 
+// Mənbənin «oyun olmadı» sətri: təxirə salınıb, ləğv edilib və ya yarımçıq qalıb (updater.py tsdb_games, milli.cjs: g.why).
+const OFF = { canc: ["Ləğv edilib", "EventCancelled"], abd: ["Yarımçıq dayandırılıb", ""] }, off = g => OFF[g.why] || ["Təxirə salınıb", "EventPostponed"];
 const played = xs => xs.filter(x => scored(x.g) && x.k);
 const appLink = (hash, text) => `<a class="go" href="${SITE}#/komanda/${hash}">${esc(text)}</a>`;
 
+const words = xs => { const a = xs.filter(Boolean); return a.length > 1 ? `${a.slice(0, -1).join(", ")} və ${a.at(-1)}` : a.join(""); };
+const upper = s => s.slice(0, 1).toLocaleUpperCase("az") + s.slice(1);
 function teamPage(t, items, stories, topic, u) {
   const name = t.kind === "nat" ? `${t.name} millisi` : t.kind === "bb" ? `${t.name} (basketbol)` : t.name, rel = teamPath(t.kind, t.slug), first = t.home?.l || t.leagues[0];
   const done = played(t.games).reverse(), ahead = u.ahead(t.games), wait = u.wait(t.games);
   const where = t.leagues.map(l => { for (const g of l.groups) { const r = g.rows.find(y => y.team === t.slug); if (r && r.p) return `<li>${u.link(leaguePath(l.id), l.name)}: ${esc(u.standing(l, r))}</li>`; } return `<li>${u.link(leaguePath(l.id), l.name)}</li>`; }).join("");
-  const next = ahead[0], last = done[0];
-  const desc = `${name}: ${[last && `son oyun ${nameIn(last.l, last.g.home)} — ${nameIn(last.l, last.g.away)} ${u.score(last.g)}`, next && `növbəti oyun ${u.when(next)}, ${nameIn(next.l, next.g.home)} — ${nameIn(next.l, next.g.away)}`].filter(Boolean).join("; ") || "oyunlar və nəticələr"}. Cədvəl, nəticələr və xəbərlər.`;
+  const next = ahead[0], last = done[0], what = words(["oyunlar", done.length && "nəticələr", t.home && "cədvəl"]);
+  const desc = `${name}: ${[last && `son oyun ${nameIn(last.l, last.g.home)} — ${nameIn(last.l, last.g.away)} ${u.score(last.g)}`, next && `növbəti oyun ${u.when(next)}, ${nameIn(next.l, next.g.home)} — ${nameIn(next.l, next.g.away)}`].filter(Boolean).join("; ") || "oyunlar"}. ${upper(words([t.home && "cədvəl", done.length && "nəticələr", "oyun təqvimi", items.length && "xəbərlər"]))}.`;
   const href = i => stories[i.i] ? `${SITE}xeber/${i.i}/` : i.i ? `${SITE}#/xeber/${encodeURIComponent(i.i)}?b=idman` : i.u;
   const body = `<p>${esc(first.name)}${first.season ? `, ${esc(first.season)}` : ""}. Səhifə hər oyundan sonra yenilənir.</p>
-${appLink(`${first.id}/${encodeURIComponent(t.slug)}`, "Canlı hesab saytda")}${topic ? `<a class="go" href="${SITE}idman/${topic}/">${esc(t.name)} xəbərləri: son 30 gün</a>` : ""}
+${appLink(`${first.id}/${encodeURIComponent(first.doc.orig?.get(t.slug) || t.slug)}`, "Canlı hesab saytda")}${topic ? `<a class="go" href="${SITE}idman/${topic}/">${esc(t.name)} xəbərləri: son 30 gün</a>` : ""}
 <h2>Yarışlar</h2><ul>${where}</ul>
 <h2>Qarşıdakı oyunlar</h2>${ahead.length || wait.length ? u.list([...wait, ...u.cap(ahead, NEXT)], true) : "<p>Növbəti oyun hələ elan olunmayıb.</p>"}
 ${done.length ? `<h2>Nəticələr</h2>${u.list(u.cap(done, RESULTS), true)}` : ""}
@@ -244,39 +305,44 @@ ${items.length ? `<h2>Xəbərlər</h2><ul>${items.map(i => `<li><a href="${esc(h
 ${u.source(t.leagues)}`;
   const ld = { "@context": "https://schema.org", "@type": "SportsTeam", name, sport: t.kind === "bb" ? "Basketball" : "Soccer", url: SITE + rel,
     memberOf: t.leagues.map(l => ({ "@type": "SportsOrganization", name: l.name, url: SITE + leaguePath(l.id) })) };
-  return { rel, title: `${name}: oyunlar, nəticələr və cədvəl${first.season ? ` ${first.season}` : ""}`, desc, h1: `${name}: oyunlar, nəticələr, cədvəl`, crumbs: [[first.name, SITE + leaguePath(first.id)]], ld: [ld], body, data: { items } };
+  return { rel, title: `${name}: ${what}${first.season ? ` ${first.season}` : ""}`, desc, h1: `${name}: ${what}`, crumbs: [[first.name, SITE + leaguePath(first.id)]], ld: [ld], body, data: { items } };
 }
 
 const EVENT = { g: "qol", p: "qol, penalti", o: "öz qapısına qol", y: "sarı vərəqə", r: "qırmızı vərəqə" };
-function gamePage(x, model, u, rules) {
+const EVENTS = /<h2>Oyunun gedişi<\/h2>.*$/m;
+function gamePage(x, model, u, rules, was = "", now = Date.now()) {
   const { g, l, k } = x, a = nameIn(l, g.home), b = nameIn(l, g.away), sc = u.score(g), round = u.round(g), st = u.status(x);
-  const teams = [[g.home, a], [g.away, b]], time = k.time ? `, ${timeText(k.t)}` : "";
+  const teams = [[g.home, a], [g.away, b]], time = k?.time ? `, ${timeText(k.t)}` : "", day = k ? softText(k) : "";
   // Yalnız bu oyundan əvvəlki oyunlar: oynanmış oyunun səhifəsi sonrakı turlarda dəyişmir (repo tarixçəsi şişmir).
-  const before = slug => played(model.teams.get(`${l.kind}/${slug}`)?.games || []).filter(y => y !== x && y.k.t < k.t);
+  const before = slug => played(model.teams.get(`${l.kind}/${slug}`)?.games || []).filter(y => y !== x && y.k.t < (k?.t ?? now));
   const form = teams.map(([slug, name]) => { const xs = before(slug).slice(-5).reverse(); return xs.length ? `<h3>${u.team(l, slug, name)}</h3><ul>${xs.map(y => { const r = rules.resultOf(y.g, slug); return `<li>${esc(`${nameIn(y.l, y.g.home)} — ${nameIn(y.l, y.g.away)} ${u.score(y.g)}`)} <small>${esc(`${r === "w" ? "qələbə" : r === "l" ? "məğlubiyyət" : "heç-heçə"} · ${dateText(y.k.t)} · ${y.l.name}`)}</small></li>`; }).join("")}</ul>` : ""; }).join("");
   const h2h = before(g.home).filter(y => y.g.home === g.away || y.g.away === g.away).reverse();
   const rows = scored(g) ? [] : teams.map(([slug, name]) => { for (const gr of l.groups) { const r = gr.rows.find(y => y.team === slug); if (r?.p) return `<li>${esc(name)}: ${esc(u.standing(l, r))}</li>`; } return ""; }).filter(Boolean);
-  const events = (g.ev || []).filter(e => EVENT[e[1]]).map(e => `<li>${e[0] ? `${esc(e[0])}′ ` : ""}${esc(e[3])} <small>${EVENT[e[1]]} · ${esc(e[2] === 0 ? a : b)}</small></li>`).join("");
-  const info = [["Yarış", u.link(leaguePath(l.id), l.name) + (l.season ? `, ${esc(l.season)}` : "")], round && ["Mərhələ", esc(round)], ["Tarix", esc(dateText(k.t) + (k.time ? `, saat ${timeText(k.t)} (Bakı vaxtı)` : ", saatı elan olunmayıb"))],
+  const goals = (g.ev || []).filter(e => /^[gpo]$/.test(e[1])).length, list = !sc ? "" : (g.ev || []).filter(e => EVENT[e[1]]).map(e => `<li>${e[0] ? `${esc(e[0])}′ ` : ""}${esc(e[3])} <small>${EVENT[e[1]]} · ${esc(e[2] === 0 ? a : b)}</small></li>`).join("");
+  // Mənbə hadisələri 30 gün saxlayır (updater.py EV_STORE_DAYS), səhifə 60 gün və ya mövsüm boyu qalır: hesab eynidirsə yazılmış siyahı itmir.
+  const kept = !list && sc && was.includes(`<p class="sc">${esc(sc)}</p>`) ? EVENTS.exec(was)?.[0] || "" : "";
+  const events = list ? `<h2>Oyunun gedişi</h2><ul>${list}</ul>${goals === Number(g.hs) + Number(g.as) ? "" : "<p><small>Mənbədəki qol siyahısı hesabla tam uyğun gəlmir.</small></p>"}` : kept;
+  const info = [["Yarış", u.link(leaguePath(l.id), l.name) + (l.season ? `, ${esc(l.season)}` : "")], round && ["Mərhələ", esc(round)], ["Tarix", esc(!k ? "elan olunmayıb" : day + (k.time ? `, saat ${timeText(k.t)} (Bakı vaxtı)` : ", saatı elan olunmayıb"))],
     g.stadium && ["Stadion", esc(g.stadium)], ["Vəziyyət", st]].filter(Boolean);
-  const hash = `${l.id}/oyun/${encodeURIComponent(`${(g.app || [g.home, g.away]).join("~")}~${String(g.date).slice(0, 10).replace(/-/g, "")}`)}`; // oyunlar.js gid() ilə eyni
+  const hash = `${l.id}/oyun/${encodeURIComponent(`${(g.app || [g.home, g.away]).join("~")}~${String(g.date || "").slice(0, 10).replace(/-/g, "")}`)}`; // oyunlar.js gid() ilə eyni
   const h1 = `${a} — ${b}${sc ? ` ${sc}` : ""}`;
-  const body = `<p class="sc">${esc(sc || (st === "Təxirə salınıb" ? st : k.time ? timeText(k.t) : dateText(k.t)))}</p>
+  const body = `<p class="sc">${esc(sc || (g.state === "off" ? st : !k ? "Vaxtı elan olunmayıb" : k.time ? timeText(k.t) : day))}</p>
 <dl>${info.map(([n, v]) => `<dt>${n}</dt><dd>${v}</dd>`).join("")}</dl>
 ${appLink(hash, sc ? "Oyunun tam səhifəsi saytda" : "Canlı hesab saytda")}
 <p class="l">${teams.map(([slug, name]) => u.team(l, slug, name)).join(" · ")}</p>
-${events ? `<h2>Oyunun gedişi</h2><ul>${events}</ul>` : ""}
+${events}
 ${rows.length ? `<h2>Cədvəldə</h2><ul>${rows.join("")}</ul>` : ""}
 ${form ? `<h2>Oyundan əvvəlki son nəticələr</h2>${form}` : ""}
 ${h2h.length ? `<h2>Bu mövsüm əvvəlki görüşlər</h2><ul>${h2h.map(y => `<li>${esc(`${nameIn(y.l, y.g.home)} — ${nameIn(y.l, y.g.away)} ${u.score(y.g)}`)} <small>${esc(`${dateText(y.k.t)} · ${y.l.name}`)}</small></li>`).join("")}</ul>` : ""}
 ${u.source([l])}`;
   const side = ([slug, name]) => ({ "@type": "SportsTeam", name, ...(u.has(teamPath(l.kind, slug)) ? { url: SITE + teamPath(l.kind, slug) } : {}) });
-  const ld = { "@context": "https://schema.org", "@type": "SportsEvent", name: `${a} — ${b}`, url: SITE + x.rel, startDate: bakuIso(k.t, k.time), sport: l.kind === "bb" ? "Basketball" : "Soccer",
-    eventStatus: `https://schema.org/${g.state === "off" ? "EventPostponed" : "EventScheduled"}`, homeTeam: side(teams[0]), awayTeam: side(teams[1]),
+  const status = g.state === "off" ? off(g)[1] : "EventScheduled", has = words([/<small>(?:qol|öz qapısına qol)/.test(events) && "qollar", form && "son nəticələr", h2h.length && "əvvəlki görüşlər", rows.length && "cədvəldəki yer"]);
+  const ld = { "@context": "https://schema.org", "@type": "SportsEvent", name: `${a} — ${b}`, url: SITE + x.rel, startDate: k && bakuIso(k.t, k.time), sport: l.kind === "bb" ? "Basketball" : "Soccer",
+    ...(status ? { eventStatus: `https://schema.org/${status}` } : {}), homeTeam: side(teams[0]), awayTeam: side(teams[1]),
     superEvent: { "@type": "EventSeries", name: `${l.name}${l.season ? ` ${l.season}` : ""}`, url: SITE + leaguePath(l.id) }, ...(g.stadium ? { location: { "@type": "Place", name: String(g.stadium) } } : {}) };
-  return { rel: x.rel, h1, crumbs: [[l.name, SITE + leaguePath(l.id)]], ld: [ld], body,
-    title: sc ? `${a} — ${b} ${sc}, ${dateText(k.t)}` : st === "Təxirə salınıb" ? `${a} — ${b}: oyun təxirə salınıb` : `${a} — ${b}: ${dateText(k.t)}${time}`,
-    desc: `${a} — ${b}${sc ? `, hesab ${sc}` : ""}. ${l.name}${round ? `, ${round}` : ""}, ${dateText(k.t)}${time}${g.stadium ? `, ${g.stadium}` : ""}. ${events ? "Qollar, s" : "S"}on nəticələr və əvvəlki görüşlər.` };
+  return { rel: x.rel, h1, crumbs: [[l.name, SITE + leaguePath(l.id)]], ld: k && !k.soft ? [ld] : [], body, // tarixi dəqiq olmayan oyun hadisə kimi elan edilmir
+    title: sc ? `${a} — ${b} ${sc}, ${day}` : g.state === "off" ? `${a} — ${b}: oyun ${st.toLocaleLowerCase("az")}` : `${a} — ${b}: ${k ? day + time : l.name}`,
+    desc: `${a} — ${b}${sc ? `, hesab ${sc}` : ""}. ${l.name}${round ? `, ${round}` : ""}${k ? `, ${day}${time}` : ""}${g.stadium ? `, ${g.stadium}` : ""}.${has ? ` ${upper(has)}.` : ""}` };
 }
 
 function leaguePage(l, u) {
@@ -284,15 +350,16 @@ function leaguePage(l, u) {
   const teams = Object.keys(l.doc.teams).filter(s => urlSlug(s) && l.doc.teams[s]?.name).sort((a, b) => nameIn(l, a).localeCompare(nameIn(l, b), "az")), own = teams.filter(s => u.has(teamPath(l.kind, s)));
   const tables = l.groups.map(g => `${l.groups.length > 1 && g.name ? `<h3>${esc(g.name)}</h3>` : ""}${u.table(l, g)}`).join("");
   const has = [tables && "turnir cədvəli", done.length && "nəticələr", ahead.length && "qarşıdakı oyunlar"].filter(Boolean).join(", ") || "komandalar";
-  const body = `<p>${esc(l.name)}${l.season ? `, ${esc(l.season)}` : ""}: ${esc(has)}.</p>
+  const season = l.season && !l.name.includes(l.season) ? l.season : "", sep = l.name.includes(":") ? " —" : ":";
+  const body = `<p>${esc(l.name)}${season ? `, ${esc(season)}` : ""}${sep} ${esc(has)}.</p>
 ${appLink(l.id, "Canlı hesab saytda")}
 ${tables ? `<h2>Turnir cədvəli</h2>${tables}` : ""}
 ${ahead.length ? `<h2>Qarşıdakı oyunlar</h2>${u.list(ahead)}` : ""}
 ${done.length ? `<h2>Son nəticələr</h2>${u.list(done)}` : ""}
 ${own.length ? `<h2>Komandalar</h2><p class="l">${own.map(s => u.team(l, s)).join(" ")}</p>` : ""}
 ${u.source([l])}`;
-  return { rel: leaguePath(l.id), title: `${l.name}${l.season ? ` ${l.season}` : ""}: ${has}`, h1: `${l.name}: ${has}`, crumbs: [["Komandalar və liqalar", `${SITE}idman/komanda/`]], body,
-    desc: `${l.name}${l.season ? `, ${l.season}` : ""}: ${has}. Oyun vaxtları Bakı vaxtı ilə.` };
+  return { rel: leaguePath(l.id), title: `${l.name}${season ? ` ${season}` : ""}${sep} ${has}`, h1: `${l.name}${sep} ${has}`, crumbs: [["Komandalar və liqalar", `${SITE}idman/komanda/`]], body,
+    desc: `${l.name}${season ? `, ${season}` : ""}${sep} ${has}.${u.clock([l])}` };
 }
 
 const HUB = "idman/komanda/";
@@ -316,7 +383,7 @@ function newsRows(root, app) {
   return [...rows.values()];
 }
 
-const quoted = name => new RegExp(`["«“„'‘]\\s*${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "iu");
+const quoted = name => new RegExp(`(?<![\\p{L}\\p{N}.,!?…)])["«“„'‘]${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu"); // açan dırnaq: «"Kubok" Səbail rayonunda» klub deyil
 const dirs = d => { try { return fs.readdirSync(d, { withFileTypes: true }).filter(e => e.isDirectory() && SAFE.test(e.name)).map(e => e.name); } catch { return []; } };
 function onDisk(root) {
   const out = new Set();
@@ -326,7 +393,7 @@ function onDisk(root) {
 }
 
 async function run(root, { now = Date.now(), app = loadApp(root), aheadD = AHEAD_D, pastD = PAST_D } = {}) {
-  const model = load(root), rules = await loadRules(root, app), stories = readJson(path.join(root, "xeber/index.json")) || {};
+  const model = load(root, now), rules = await loadRules(root, app), stories = readJson(path.join(root, "xeber/index.json")) || {};
   const file = rel => path.join(root, rel, "index.html"), old = onDisk(root), rows = newsRows(root, app), finder = rules.newsFinder(rows);
   const olds = new Map(), html = rel => { if (!olds.has(rel)) olds.set(rel, old.has(rel) || rel === HUB ? readText(file(rel)) : ""); return olds.get(rel); };
   const stampOf = rel => STAMP.exec(html(rel).slice(0, 400))?.[1] || "";
@@ -343,15 +410,15 @@ async function run(root, { now = Date.now(), app = loadApp(root), aheadD = AHEAD
   const topicFor = t => [...topicOf].find(([, key]) => key === t.key)?.[0] || "";
   // Xəbər: tətbiqin qaydası (newsOf); mövzusu olmayan komandada üstəlik serverin etiketi (tp, movzu.py) tələb olunur. Yalnız ad sözü ilə
   // «Celtic» səhifəsinə «Boston Celtics», «Inter Club d'Escaldes»ə İnterin xəbəri düşürdü. Azərbaycan klubunun adı çox vaxt yer adıdır
-  // (Səbail, Şimal, Xankəndi): mətbuat klubu dırnaqda yazır, dırnaqsız ad rayonun xəbəridir.
+  // (Qarabağ, Səbail, Şimal, Xankəndi): mətbuat klubu dırnaqda yazır, dırnaqsız ad rayonun xəbəridir.
   const newsOf = t => {
     const l = t.leagues.find(x => x.id === "avroliqa") || t.leagues[0], own = t.kind === "nat" || !!topicFor(t);
-    return finder.newsOf(l.doc.teams[t.slug], l.kind === "nat" ? { ...l.doc, nat: true } : l.doc).filter(a => own || [t.slug, ...(t.also || [])].some(s => a.tp?.includes(s)) && (!l.az || quoted(t.name).test(app.decode(`${a.title} ${a.summary || ""}`))));
+    return finder.newsOf(l.doc.teams[t.slug], l.kind === "nat" ? { ...l.doc, nat: true } : l.doc).filter(a => (own || [t.slug, ...(t.also || [])].some(s => a.tp?.includes(s))) && (!l.az || t.kind === "nat" || quoted(t.name).test(app.decode(`${a.title} ${a.summary || ""}`))));
   };
   const pages = new Set(), frozen = new Set(), news = new Map(), teams = [], used = new Set([HUB]);
   for (const l of model.broken) { // faylı oxunmayan liqa: köhnə səhifələr olduğu kimi
     for (const rel of old) if (rel === leaguePath(l.id) || rel.startsWith(`idman/oyun/${l.id}/`)) frozen.add(rel);
-    for (const s of l.teams || []) { const rel = teamPath(kindOf(l), s); if (old.has(rel)) frozen.add(rel); }
+    for (const s of l.teams || []) { const kind = kindOf(l), rel = teamPath(kind, model.same.get(`${kind}/${s}`) || model.memory.same?.[`${kind}/${s}`] || s); if (old.has(rel)) frozen.add(rel); }
   }
   for (const t of model.teams.values()) {
     const rel = teamPath(t.kind, t.slug);
@@ -362,16 +429,26 @@ async function run(root, { now = Date.now(), app = loadApp(root), aheadD = AHEAD
     if (!enough && !old.has(rel)) continue;
     used.add(rel); pages.add(rel); news.set(t.key, found.map(toItem)); teams.push(t);
   }
-  for (const l of model.leagues) pages.add(leaguePath(l.id));
+  // Göstərməyə heç nəyi olmayan yarışın (cədvəl, tarixli oyun, komanda səhifəsi yoxdur) səhifəsi yaranmır.
+  for (const l of model.leagues) if (old.has(leaguePath(l.id)) || l.groups.length || l.games.some(x => x.k) || Object.keys(l.doc.teams).some(s => pages.has(teamPath(l.kind, s)))) pages.add(leaguePath(l.id));
   pages.add(HUB);
+  for (const rel of frozen) pages.add(rel); // oxunmayan liqanın klubu da «səhifəsi var» sayılır: kubokdakı oyunu silinməsin
   const games = [];
   for (const l of model.leagues) for (const x of l.games) {
-    if (!x.k || x.g.day || !SAFE.test(x.rel.split("/")[3])) continue;
-    if (x.k.t > now + aheadD * DAY || !(l.az && scored(x.g)) && x.k.t < now - pastD * DAY) continue;
+    if (x.g.day || !SAFE.test(x.rel.split("/")[3])) continue;
+    // Yaranmış səhifə oyun uzağa keçəndə, tarixi götürüləndə və ya təxmini olanda da qalır; yenisi yalnız dəqiq tarixlə yaranır.
+    if (!old.has(x.rel) && (!x.k || x.k.soft || x.k.t > now + aheadD * DAY)) continue;
+    if (x.k && !(l.az && scored(x.g)) && x.k.t < now - pastD * DAY) continue;
     if (!pages.has(teamPath(l.kind, x.g.home)) && !pages.has(teamPath(l.kind, x.g.away))) continue;
     pages.add(x.rel); games.push(x);
   }
-  for (const rel of frozen) pages.add(rel);
+  // Keçən mövsümün oyunu artıq faylda yoxdur: səhifəsi müddəti bitənə qədər olduğu kimi qalır.
+  const season = new Map(model.leagues.map(l => [l.id, urlSlug(l.season)]));
+  for (const rel of old) {
+    const [, kind, id, slug] = rel.split("/");
+    if (kind !== "oyun" || pages.has(rel) || !season.has(id) || new RegExp(`-${season.get(id)}(?:-\\d+)?$`).test(slug)) continue;
+    if (Date.parse(html(rel).match(/"startDate":"([^"]+)"/)?.[1] || "") >= now - pastD * DAY) { frozen.add(rel); pages.add(rel); }
+  }
   const gone = [...old].filter(rel => !pages.has(rel));
   // Zədəli məlumat bir dəfəyə saytı boşaltmasın: artığı sonrakı işləməyə qalır və o vaxta qədər sitemap-dədir.
   const keep = gone.filter(r => r.startsWith("idman/oyun/")).sort().slice(MAX_DEL).concat(gone.filter(r => !r.startsWith("idman/oyun/")).sort().slice(MAX_DEL));
@@ -400,19 +477,22 @@ async function run(root, { now = Date.now(), app = loadApp(root), aheadD = AHEAD
     if (soft && (json(items) === json(was) || now - Date.parse(at) < NEWS_MS)) stamps.set(rel, at); else put(rel, page(items));
     count.komanda++;
   }
-  for (const x of games) { step(gamePage(x, model, u, rules)); count.oyun++; }
-  for (const l of model.leagues) { step(leaguePage(l, u)); count.liqa++; }
-  step({ ...hubPage(model.leagues, u), data: { topics: Object.fromEntries(Object.entries(topics).map(([s, t]) => [s, teamPath(t.kind, t.slug)]).filter(([, rel]) => pages.has(rel))) } });
+  for (const x of games) { step(gamePage(x, model, u, rules, html(x.rel), now)); count.oyun++; }
+  for (const l of model.leagues) if (pages.has(leaguePath(l.id))) { step(leaguePage(l, u)); count.liqa++; }
+  step({ ...hubPage(model.leagues, u), data: { topics: Object.fromEntries([...Object.entries(topics).map(([s, t]) => [s, teamPath(t.kind, t.slug)]), ...model.leagues.map(l => [l.id, leaguePath(l.id)]), ["milli-komanda", teamPath("nat", "azerbaycan")], ["futbol", HUB], ["basketbol", HUB]].filter(([, rel]) => pages.has(rel))) } });
   for (const rel of frozen) if (stampOf(rel)) stamps.set(rel, stampOf(rel));
   let removed = 0;
   for (const rel of old) if (!pages.has(rel)) { fs.rmSync(path.join(root, rel), { recursive: true, force: true }); removed++; }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...stamps].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([rel, at]) => `<url><loc>${SITE}${rel}</loc><lastmod>${at}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+  const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1));
+  const names = json({ same: sorted({ ...model.memory.same, ...Object.fromEntries(model.same) }), crest: sorted(model.same.crest) }), namesFile = path.join(root, NAMES);
+  if (readText(namesFile) !== names) fs.writeFileSync(namesFile, names);
   const map = path.join(root, "sitemap-idman.xml");
   if (readText(map) !== xml) fs.writeFileSync(map, xml);
   return { ...count, written, removed, frozen: frozen.size, broken: model.broken.map(l => l.id), pages: [...stamps.keys()] };
 }
 
-module.exports = { run, load, kick, urlSlug, teamPath, leaguePath, HUB, AHEAD_D, PAST_D, MAX_DEL, NEWS_MS, CSP };
+module.exports = { run, load, kick, span, settled, provisional, NAMES, urlSlug, teamPath, leaguePath, HUB, AHEAD_D, PAST_D, MAX_DEL, NEWS_MS, CSP };
 if (require.main === module) run(path.resolve(process.argv[2] || ".")).then(r => console.log(`komanda səhifələri: ${r.komanda} komanda, ${r.oyun} oyun, ${r.liqa} liqa; ${r.written} yazıldı, ${r.removed} silindi${r.broken.length ? `, oxunmadı: ${r.broken.join(", ")}` : ""}`))
   .catch(e => { console.error("komanda səhifələri:", e?.stack || e); process.exitCode = 1; });

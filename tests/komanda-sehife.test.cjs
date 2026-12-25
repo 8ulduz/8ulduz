@@ -3,7 +3,7 @@
 // məlumatla yoxlayır. Heç bir sınaq səhifənin vəziyyətini əllə yazmır: hamısı istehsaldakı kimi run() ilə, ard-arda işləmələrlədir.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("fs"), os = require("os"), path = require("path"), { pathToFileURL } = require("url");
+const fs = require("fs"), os = require("os"), path = require("path"), { pathToFileURL } = require("url"), { execFileSync, spawnSync } = require("child_process");
 const root = path.join(__dirname, "..");
 const K = require("../.github/scripts/komanda-sehife.cjs"), T = require("../.github/scripts/topics.cjs");
 
@@ -20,7 +20,7 @@ const sitemap = dir => new Map([...read(dir, "sitemap-idman.xml").matchAll(/<url
 const stamp = html => html.match(/<meta name="dcterms\.modified" content="([^"]+)" \/>/)[1];
 function walk(dir, rel, out = []) {
   for (const e of fs.existsSync(path.join(dir, rel)) ? fs.readdirSync(path.join(dir, rel), { withFileTypes: true }) : []) {
-    if (e.isDirectory()) walk(dir, `${rel}${e.name}/`, out); else out.push(rel);
+    if (e.isDirectory()) walk(dir, `${rel}${e.name}/`, out); else if (e.name === "index.html") out.push(rel);
   }
   return out;
 }
@@ -89,6 +89,8 @@ test("komanda real: every match in the data that must have a page has one with t
   const events = new Map([...html].filter(([rel]) => rel.startsWith("idman/oyun/")).map(([rel, h]) => [rel, { h, ev: lds(h).find(x => x["@type"] === "SportsEvent"), hash: links(h).find(x => x.includes("/oyun/") && x.startsWith("#/komanda/")) }]));
   const byApp = new Map([...events].map(([rel, x]) => [x.hash, rel])), taken = new Set();
   assert.equal(byApp.size, events.size, "iki səhifə eyni oyuna aparmır");
+  // Səhifəsiz qala bilən oyun: tarixi təxmini tur (provisional) və ya mövsümdən kənar tarix. Bunu model deyir, qalan hər şey məlumatın özündən yoxlanır.
+  const unsure = new Set(K.load((await REAL()).dir, now).leagues.flatMap(l => l.games.filter(x => !x.k || x.k.soft).map(x => `${l.id}/${x.g.round}/${(x.g.app || [x.g.home, x.g.away]).join("~")}`)));
   let walked = 0;
   for (const { l, doc } of docs) for (const g of doc.games || []) {
     if (!g.date || g.day || !doc.teams[g.home]?.name || !doc.teams[g.away]?.name) continue;
@@ -96,11 +98,11 @@ test("komanda real: every match in the data that must have a page has one with t
     const inWindow = t <= now + K.AHEAD_D * DAY && (doc.source === "pfl.az" && g.played && g.hs != null || t >= now - K.PAST_D * DAY);
     if (!rel) { // səhifəsi yoxdursa səbəbi olmalıdır: pəncərədən kənar və ya hər iki tərəfin komanda səhifəsi yoxdur
       const own = [g.home, g.away].filter(s => events.size && html.has(K.teamPath(l.nat ? "nat" : doc.sport === "basketball" ? "bb" : "fb", s)));
-      assert.ok(!inWindow || !own.length, `${l.id} ${gid(g)}: səhifə yoxdur`);
+      assert.ok(!inWindow || !own.length || g.state === "off" || unsure.has(`${l.id}/${g.round}/${g.home}~${g.away}`), `${l.id} ${gid(g)}: səhifə yoxdur`);
       continue;
     }
     assert.ok(inWindow, `${rel}: pəncərədən kənardır`);
-    const { h, ev } = events.get(rel), score = g.played && g.hs != null ? ` ${g.hs}:${g.as}` : "";
+    const { h, ev } = events.get(rel), done = g.played && g.hs != null && now >= t + 105 * 6e4, score = done ? ` ${g.hs}:${g.as}` : ""; // başlamamış oyunun «hesabı» hesab deyil
     assert.ok(h1(h).startsWith(`${a} — ${b}${score}`), `${rel}: ${h1(h)}`);
     if (!score) assert.ok(!/\d+:\d+/.test(h1(h)), rel + ": oynanmamış oyunun hesabı yoxdur");
     assert.deepEqual([ev.homeTeam.name, ev.awayTeam.name, ev.url], [a, b, SITE + rel]);
@@ -117,14 +119,14 @@ test("komanda real: every match in the data that must have a page has one with t
 });
 
 test("komanda real: every team page shows that team's own matches, table row and league; a national team, a club and a basketball club never share a page", async () => {
-  const { html, docs } = await REAL(), team = new Map(), same = K.load((await REAL()).dir).same;
+  const { html, docs, now } = await REAL(), team = new Map(), same = K.load((await REAL()).dir).same;
   const canon = (kind, s) => same.get(`${kind}/${s}`) || s;
   for (const { l, doc } of docs) {
     const kind = l.nat ? "nat" : doc.sport === "basketball" ? "bb" : "fb";
     for (const [s, t] of Object.entries(doc.teams)) {
       const rel = K.teamPath(kind, canon(kind, s)), x = team.get(rel) || { names: new Set(), games: [], rows: [], leagues: [], kinds: new Set() };
       x.names.add(t.name); x.kinds.add(kind); x.leagues.push(l.id);
-      x.games.push(...(doc.games || []).filter(g => (g.home === s || g.away === s) && g.played && g.hs != null && g.date).map(g => ({ g, doc })));
+      x.games.push(...(doc.games || []).filter(g => (g.home === s || g.away === s) && g.played && g.hs != null && g.date && (g.day || now >= instant(g) + 105 * 6e4) && (kind !== "bb" || g.hs || g.as)).map(g => ({ g, doc })));
       for (const gr of doc.groups || []) if (gr.rows.some(r => r.p > 0)) for (const r of gr.rows) if (r.team === s && r.p > 0) x.rows.push({ r, l });
       team.set(rel, x);
     }
@@ -339,6 +341,151 @@ test("komanda: one run removes at most MAX_DEL match pages; the rest stay in the
   assert.equal((await run(dir, NOW + 7200e3)).removed, 40);
 });
 
+// ================================================================== 3. İki təftişin tapıntıları (2026-12-25)
+const st = h => h.match(/<dt>Vəziyyət<\/dt><dd>([^<]*)/)[1], sc = h => unesc(h.match(/<p class="sc">([^<]*)/)[1]), ev = h => lds(h).find(x => x["@type"] === "SportsEvent");
+const descOf = h => unesc(h.match(/<meta name="description" content="([^"]*)"/)[1]);
+const BR = { santos: "Santos", bahia: "Bahia", vasco: "Vasco" };
+
+test("komanda: when the season changes, last season's matches never appear under the new one, and their pages live out their 60 days", async () => {
+  const games = [game("santos", "bahia", -40, 3, 0), game("bahia", "vasco", -30, 1, 0), game("vasco", "santos", -5, 2, 2), game("bahia", "santos", -70, 0, 0), game("vasco", "bahia", -80, 0, 1), game("santos", "vasco", -90, 1, 1)], old = league("braziliya", BR, games, { season: "2026", name: "Seriya A (Braziliya)" });
+  const dir = site([old]); await run(dir);
+  const was = "idman/oyun/braziliya/vasco-santos-2026/", text = page(dir, was);
+  // İstehsal halı: cədvəl yeni mövsümə keçib, fayl köhnə oyunları daşıyır (updater.py bunu daha etmir, köhnə fayl isə ola bilər).
+  put(dir, [league("braziliya", BR, [...games, { date: "2027-04-10T19:00:00+00:00", home: "santos", away: "vasco", round: "1", played: false }], { season: "2027", key: "2027", name: "Seriya A (Braziliya)", groups: [{ name: "", rows: Object.keys(BR).map((t, i) => row(t, i + 1, 0)) }] })]);
+  await run(dir, NOW + 7 * DAY);
+  assert.deepEqual(walk(dir, "idman/oyun/").filter(r => /-2027\//.test(r)), [], "köhnə oyun yeni mövsümün ünvanını almır");
+  assert.equal(page(dir, was), text, "keçən mövsümün səhifəsi olduğu kimi qalır"); assert.ok(sitemap(dir).has(was));
+  for (const rel of ["idman/liqa/braziliya/", "idman/komanda/santos/"]) assert.ok(!page(dir, rel).includes("3:0") && !page(dir, rel).includes("turnir cədvəli</h2>"), rel + ": 2027 başlığı altında 2026 nəticəsi yoxdur");
+  await run(dir, NOW + 56 * DAY); assert.ok(!exists(dir, was) && !sitemap(dir).has(was), "müddəti bitəndə silinir");
+  await run(dir, Date.parse("2027-04-01T12:00:00Z")); assert.deepEqual(walk(dir, "idman/oyun/"), ["idman/oyun/braziliya/santos-vasco-2027/"], "faylda qalan köhnə Santos — Vasco yeni oyunun ünvanını «-2» etmir");
+});
+
+test("komanda: a score counts only when the match can be over: not before kick-off, not while it is played, never 0:0 in basketball", async () => {
+  const doc = BASE(); Object.assign(doc.games[3], { date: "2026-12-25T13:00:00+00:00", played: true, hs: 0, as: 0 });
+  const bb = league("avroliqa", { real: "Real Madrid", virtus: "Virtus Bologna", zal: "Zalgiris" }, [game("virtus", "real", -2, 0, 0), game("real", "zal", -3, 90, 80), game("zal", "virtus", -4, 70, 80), game("zal", "real", -5, 81, 80), game("real", "virtus", -6, 81, 80)], { sport: "basketball" });
+  bb.groups[0].rows = bb.groups[0].rows.map(r => ({ team: r.team, pos: r.pos, p: 2, w: 1, l: 1, pct: 0.5, gb: "-" }));
+  const dir = site([doc, bb]), rel = G + "everton-chelsea-2026-27/"; await run(dir);
+  assert.deepEqual([st(page(dir, rel)), sc(page(dir, rel))], ["Qarşıdadır", "17:00"]); assert.ok(!page(dir, "idman/komanda/everton/").includes("Everton — Chelsea 0:0"));
+  await run(dir, NOW + 2 * 3600e3); assert.equal(st(page(dir, rel)), "Nəticə gözlənilir", "başlayandan 1 saat sonra «bitib» yazılmır");
+  await run(dir, NOW + 3 * 3600e3); assert.deepEqual([st(page(dir, rel)), sc(page(dir, rel))], ["Bitib", "0:0"]);
+  const h = page(dir, "idman/oyun/avroliqa/virtus-real-2026-27/"); assert.ok(st(h) !== "Bitib" && !h1(h).includes("0:0") && !page(dir, "idman/komanda/real-basketbol/").includes("Virtus Bologna — Real Madrid 0:0"));
+});
+
+test("komanda: a round where every match has the same slot is provisional: no page, no time, the date marked; a real simultaneous round is not", async () => {
+  const o = Object.fromEntries("abcdefgh".split("").map((c, i) => ["k" + c, "Klub " + (i + 1)])), k = Object.keys(o), slot = (r, d, h, more = {}) => [0, 1, 2, 3].map(i => { const xs = [k[i], k[4 + (i + r) % 4]], [a, b] = r > 4 ? xs.reverse() : xs; return { ...game(a, b, d, null, null, { round: r }), date: at(d, h), ...more }; }); // 8 tur, cütlər təkrarlanmır
+  const done = [1, 2, 3].flatMap(r => slot(r, -20 + r, 15).map((g, i) => ({ ...g, date: at(-20 + r, 12 + i), played: true, hs: 1, as: 0 })));
+  const mk = extra => league("ingiltere", o, [...done, game("ka", "kb", -400, 1, 0, { round: 4 }), ...slot(4, 5, 16), ...slot(5, 9, 15).map((g, i) => i ? g : { ...g, date: at(9, 18) }), ...slot(7, 12, 15), ...slot(8, 13, 15), ...extra]);
+  const dir = site([mk([])]); await run(dir); // faylda qalan keçən mövsüm oyunu (-400 gün) 4-cü turu «təsdiqlənmiş» göstərmir
+  assert.ok(!exists(dir, G + "ka-ke-2026-27/") && exists(dir, G + "kf-ka-2026-27/"), "bir oyunun vaxtı ayrılıbsa tur təsdiqlənib");
+  assert.ok(exists(dir, G + "kh-ka-2026-27/") && exists(dir, G + "ke-ka-2026-27/"), "son iki turda oyunlar həqiqətən eyni vaxtdadır");
+  const team = page(dir, "idman/komanda/ka/"); assert.ok(team.includes("30 dekabr 2026 (təxmini)") && !team.includes("30 dekabr 2026, 20:00") && !page(dir, "idman/liqa/ingiltere/").includes("30 dekabr 2026, 20:00"));
+  // Dəqiqləşəndə səhifə yaranır, yenidən təxminiyə qayıtsa ünvan qalır, amma saat və hadisə elanı (startDate) yazılmır.
+  const fixed = mk([]); fixed.games.filter(g => String(g.round) === "4").forEach((g, i) => { g.date = at(5, 12 + i); }); put(dir, [fixed]); await run(dir, NOW + 3600e3);
+  const rel = G + "ka-ke-2026-27/"; assert.ok(exists(dir, rel), "dəqiqləşən oyunun səhifəsi yaranır"); assert.ok(ev(page(dir, rel)));
+  put(dir, [mk([])]); await run(dir, NOW + 7200e3); const h = page(dir, rel);
+  assert.ok(h.includes("<dd>30 dekabr 2026 (təxmini), saatı elan olunmayıb</dd>") && !ev(h) && !descOf(h).includes("20:00"));
+  // Şotlandiya halı: liqada bütün turu eyni vaxtda oynanıb, deməli belə tur orada həqiqidir.
+  const d2 = site([mk(slot(6, -1, 15, { played: true, hs: 2, as: 1 }))]); await run(d2); assert.ok(exists(d2, rel) && page(d2, rel).includes("30 dekabr 2026, saat 20:00 (Bakı vaxtı)"));
+});
+
+test("komanda: an existing match page survives a far move, a removed date and a re-listed postponed match; cancelled and abandoned are not called postponed", async () => {
+  const dir = site([BASE()]), rel = G + "everton-chelsea-2026-27/", step = async (n, f) => { const d = BASE(); f(d.games, d); put(dir, [d]); await run(dir, NOW + n * 3600e3); return page(dir, rel); };
+  await run(dir);
+  assert.ok((await step(1, g => { g[3].date = at(45); })).includes("8 fevral 2027")); assert.ok(sitemap(dir).has(rel));
+  const none = await step(2, g => { g[3].date = ""; }); assert.ok(none.includes("<dt>Tarix</dt><dd>elan olunmayıb</dd>") && sc(none) === "Vaxtı elan olunmayıb" && !ev(none) && !/undefined|NaN|null</.test(none));
+  const again = await step(3, g => { g[3].state = "off"; g.push({ ...g[3], state: undefined, date: at(9, 17) }); });
+  assert.ok(again.includes("3 yanvar 2027, saat 21:00") && st(again) === "Qarşıdadır" && !exists(dir, G + "everton-chelsea-2026-27-2/"), "yeni sətir eyni ünvandadır");
+  const canc = await step(4, g => { Object.assign(g[3], { state: "off", why: "canc" }); }); assert.deepEqual([st(canc), ev(canc).eventStatus], ["Ləğv edilib", "https://schema.org/EventCancelled"]);
+  const abd = await step(5, g => { Object.assign(g[3], { state: "off", why: "abd" }); }); assert.ok(st(abd) === "Yarımçıq dayandırılıb" && !("eventStatus" in ev(abd)) && !abd.includes("Təxirə"));
+  // Təxirə salınan oyun «növbəti oyun» deyil.
+  const off = await step(6, g => { Object.assign(g[3], { state: "off", date: at(1) }); }); assert.equal(st(off), "Təxirə salınıb"); assert.ok(!descOf(page(dir, "idman/komanda/chelsea/")).includes("növbəti oyun"));
+});
+
+test("komanda: an unreadable league file changes no other competition's pages and no club address", async () => {
+  const it = league("italiya", { "ac-milan": "AC Milan", lecce: "Lecce", napoli: "Napoli" }, [game("ac-milan", "lecce", -9, 1, 0), game("napoli", "ac-milan", -8, 1, 1, { round: 2 }), game("lecce", "napoli", -7, 0, 0, { round: 3 })]);
+  const al = league("al", { milan: "Milan", kend: "Kənd FK", oba: "Oba FK" }, [game("milan", "kend", -6, 2, 0), game("kend", "milan", 3, null, null, { round: 2 }), game("oba", "milan", -4, 0, 1, { round: 3 })], { cup: true, groups: [] });
+  it.teams["ac-milan"].logo = al.teams.milan.logo = crest("Logo_of_AC_Milan");
+  const dir = site([it, al]); await run(dir); const before = pagesOf(dir), map = sitemap(dir);
+  assert.ok(before.includes("idman/oyun/al/ac-milan-kend-2026-27/"));
+  fs.writeFileSync(path.join(dir, "data/futbol/italiya.json"), '{"id":"ita');
+  const r = await run(dir, NOW + 3600e3); assert.deepEqual([r.removed, r.broken], [0, ["italiya"]]); assert.deepEqual(pagesOf(dir), before);
+  assert.equal(sitemap(dir).get("idman/komanda/ac-milan/"), map.get("idman/komanda/ac-milan/"), "toxunulmayan səhifənin vaxtı da qalır");
+});
+
+test("komanda: when the source renames a club's key, its address stays and the app link uses the new key", async () => {
+  const mk = key => { const d = league("belcika", { [key]: "Gent", genk: "Genk", lier: "Lierse" }, [game(key, "genk", -3, 1, 0), game("genk", "lier", -4, 1, 0, { round: 2 }), game("lier", key, 4, null, null, { round: 3 }), game("lier", "genk", -8, 1, 0, { round: 4 }), game("genk", key, -12, 1, 1, { round: 5 })]); d.teams[key].logo = crest("KAA_Gent_logo"); return d; };
+  const dir = site([mk("gent")]); await run(dir); const before = pagesOf(dir);
+  for (const n of [1, 2]) { put(dir, [mk("kaa-gent")]); await run(dir, NOW + n * 3600e3); assert.deepEqual(pagesOf(dir), before); }
+  assert.ok(links(page(dir, "idman/komanda/gent/")).includes("#/komanda/belcika/kaa-gent"));
+  assert.ok(links(page(dir, "idman/oyun/belcika/gent-genk-2026-27/")).some(x => x.startsWith("#/komanda/belcika/oyun/kaa-gent~genk~") || x.startsWith("#/komanda/belcika/oyun/kaa-gent%7Egenk")));
+});
+
+test("komanda: dates without a time are never called Baku time; the source and its licence are on every page", async () => {
+  const nba = league("nba", { lakers: "Lakers", celtics: "Celtics" }, [game("lakers", "celtics", -1, 100, 90, { day: true }), game("celtics", "lakers", -3, 99, 90, { day: true }), game("celtics", "lakers", -5, 99, 91, { day: true })], { sport: "basketball", source: "Vikipediya", source_url: "", url: "https://en.wikipedia.org/wiki/NBA" });
+  nba.groups[0].rows = nba.groups[0].rows.map(r => ({ team: r.team, pos: r.pos, p: 3, w: 2, l: 1, pct: 0.667, gb: "-" }));
+  const dir = site([BASE(), nba]); await run(dir);
+  for (const rel of ["idman/komanda/lakers-basketbol/", "idman/liqa/nba/"]) { const h = page(dir, rel); assert.ok(!h.includes("Bakı vaxtı") && h.includes("NBA oyunlarının tarixi oyunun keçirildiyi yerin vaxtı ilədir"), rel); }
+  assert.ok(page(dir, "idman/komanda/lakers-basketbol/").includes('Mənbə: <a href="https://en.wikipedia.org/wiki/NBA" rel="noopener">Vikipediya</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>).'));
+  for (const rel of [G + "arsenal-chelsea-2026-27/", "idman/komanda/arsenal/", "idman/liqa/ingiltere/"]) assert.ok(page(dir, rel).includes('Mənbə: <a href="https://www.thesportsdb.com/" rel="noopener">TheSportsDB</a>. Vaxtlar Bakı vaxtıdır.'), rel);
+});
+
+test("komanda: the match page keeps its goals after the source drops them, says when they do not add up, and labels cards, draws and penalties right", async () => {
+  const goals = [["10", "g", 0, "Saka"], ["20", "r", 1, "Caicedo"], ["30", "y", 0, "Rice"], ["40", "g", 0, "Havertz"], ["50", "g", 1, "Palmer"]], rel = G + "arsenal-chelsea-2026-27/", mk = f => { const d = BASE(); f(d.games[0], d.games); return d; };
+  const dir = site([mk(g => { g.ev = goals; })]); await run(dir); const h = page(dir, rel);
+  assert.ok(h.includes("Caicedo <small>qırmızı vərəqə · Chelsea</small>") && h.includes("Rice <small>sarı vərəqə · Arsenal</small>") && !h.includes("uyğun gəlmir"));
+  put(dir, [BASE()]); await run(dir, NOW + 3600e3); assert.equal(page(dir, rel), h, "mənbə 30 gündən sonra hadisələri silir, səhifə dəyişmir");
+  put(dir, [mk(g => { g.hs = 3; })]); await run(dir, NOW + 7200e3); assert.ok(!page(dir, rel).includes("Oyunun gedişi"), "hesab dəyişibsə köhnə siyahı saxlanmır");
+  put(dir, [mk((g, all) => { g.hs = 3; g.ev = goals; Object.assign(all[1], { pen: "4–3" }); })]); await run(dir, NOW + 10800e3);
+  assert.ok(page(dir, rel).includes("Mənbədəki qol siyahısı hesabla tam uyğun gəlmir."));
+  assert.equal(h1(page(dir, G + "chelsea-arsenal-2026-27/")), "Chelsea — Arsenal 0:0 (penaltilər 4–3)");
+  assert.ok(page(dir, G + "arsenal-everton-2026-27/").includes("Chelsea — Arsenal 0:0 (penaltilər 4–3) <small>heç-heçə · 15 dekabr 2026"));
+  assert.ok(!page(dir, rel).includes("<h2>Cədvəldə</h2>") && page(dir, G + "everton-chelsea-2026-27/").includes("<h2>Cədvəldə</h2><ul><li>Everton: 3-cü yer"), "cədvəl sətri yalnız qarşıdakı oyunda");
+});
+
+test("komanda: titles and descriptions promise only what the page has; a competition with nothing to show has no page", async () => {
+  const asia = { ...league("asiya-kuboku", { iran: "İran", iraq: "İraq" }, [{ date: "", home: "iran", away: "iraq", played: false, round: "Qrup A" }], { nat: true, name: "Asiya Kuboku 2027", season: "2027", key: "2027" }), groups: [{ name: "A", rows: [row("iran", 1, 0), row("iraq", 2, 0)] }] };
+  const wc = league("dc", { braziliya: "Braziliya", ispaniya: "İspaniya" }, [game("braziliya", "ispaniya", -9, 1, 0), game("ispaniya", "braziliya", -12, 1, 0, { round: 2 }), game("braziliya", "ispaniya", -20, 2, 0, { round: 3 })], { nat: true, name: "Dünya Çempionatı 2026", season: "2026", groups: [] });
+  const kubok = league("kubok", { arsenal: "Arsenal", chelsea: "Chelsea" }, [game("arsenal", "chelsea", 3, null, null, { round: "1/4 ilk" })], { cup: true, source: "pfl.az", groups: [{ name: "", rows: [row("arsenal", 1, 0), row("chelsea", 2, 0)] }] });
+  const grup = league("qrup-kubok", { arsenal: "Arsenal", chelsea: "Chelsea" }, [game("chelsea", "arsenal", -6, 0, 1)], { cup: true, groups: [{ name: "", rows: [row("arsenal", 1, 1), row("chelsea", 2, 1)] }] }); // siyahıda birinci, oynanmış qrup cədvəli var
+  const dir = site([grup, kubok, BASE(), asia, wc]); await run(dir);
+  assert.ok(!exists(dir, "idman/liqa/asiya-kuboku/") && !sitemap(dir).has("idman/liqa/asiya-kuboku/"));
+  assert.equal(page(dir, "idman/liqa/dc/").match(/<title>([^<]*)/)[1].split(":")[0], "Dünya Çempionatı 2026");
+  assert.ok(page(dir, "idman/oyun/kubok/arsenal-chelsea-2026-27/").includes("<dd>1/4 final, birinci oyun</dd>") && !page(dir, "idman/liqa/kubok/").includes("turnir cədvəli</h2>"));
+  const br = page(dir, "idman/komanda/braziliya-millisi/"), ars = page(dir, "idman/komanda/arsenal/");
+  assert.ok(!/cədvəl/i.test(h1(br) + descOf(br)) && !/xəbər/i.test(descOf(br) + descOf(ars)));
+  assert.ok(ars.includes("<h2>INGILTERE: turnir cədvəli</h2>") && h1(ars) === "Arsenal: oyunlar, nəticələr və cədvəl", "ev liqası kubok deyil");
+  for (const rel of walk(dir, "idman/oyun/")) { const h = page(dir, rel); assert.equal(descOf(h).includes("örüşlər"), h.includes("əvvəlki görüşlər</h2>"), rel); assert.equal(/on nəticələr/.test(descOf(h)), h.includes("Oyundan əvvəlki son nəticələr"), rel); }
+});
+
+test("komanda: a page needs three matches or three news; two clubs never share an address; one crest on three clubs or inside one league joins nobody", async () => {
+  const doc = BASE(); Object.assign(doc.teams, teamsOf({ yeni: "Yeni FK", "bodø": "Bodø", bodo: "Bodo Az" })); doc.groups[0].rows.push(row("yeni", 5), row("bodø", 6), row("bodo", 7));
+  doc.games.push(game("yeni", "arsenal", -9, 1, 0, { round: 30 }), game("arsenal", "yeni", -8, 1, 0, { round: 31 }));
+  for (const [j, s] of ["bodø", "bodo"].entries()) for (let i = 0; i < 3; i++) doc.games.push(game(s, ["arsenal", "everton", "fulham"][i], -12 - i - 4 * j, 1 + j, 0, { round: 40 + i + 4 * j }));
+  doc.teams.everton.logo = doc.teams.fulham.logo = crest("one"); doc.teams.everton.name = "Everton Klubu"; doc.teams.fulham.name = "Fulham Klubu";
+  const three = ["x", "y", "z"].map(c => league("l" + c, { ["klub-" + c]: "Klub " + c.toUpperCase(), ["r" + c]: "Rəqib " + c }, [1, 2, 3].map(i => game("klub-" + c, "r" + c, -i, 1, 0, { round: i })))); for (const d of three) d.teams[Object.keys(d.teams)[0]].logo = crest("yer-tutan");
+  const dir = site([doc, ...three]); await run(dir);
+  assert.ok(!exists(dir, "idman/komanda/yeni/") && exists(dir, "idman/komanda/everton/") && exists(dir, "idman/komanda/fulham/"));
+  for (const c of ["x", "y", "z"]) assert.ok(exists(dir, "idman/komanda/klub-" + c + "/"), "üç klubun ortaq loqosu yer tutandır");
+  assert.equal(h1(page(dir, "idman/komanda/bodo/")).split(":")[0], "Bodø", "ünvan birinci komandanındır, ikinci üstünə yazmır"); assert.equal((await run(dir, NOW + 1000)).written, 0);
+  news(dir, [1, 2, 3].map(i => art(String(i).repeat(16), "«Yeni» xəbəri " + i, i, ["yeni"]))); await run(dir, NOW + 3600e3); assert.ok(exists(dir, "idman/komanda/yeni/"), "üç xəbər də kifayətdir");
+});
+
+test("komanda news: news older than 30 days leaves; a place name without an opening quote is not the club; a topic link needs its page", async () => {
+  const az = league("premyer-liqa", { qarabag: "Qarabağ", sebail: "Səbail", zire: "Zirə" }, [game("qarabag", "sebail", -3, 1, 0), game("sebail", "zire", -4, 1, 0, { round: 2 }), game("zire", "qarabag", -5, 1, 0, { round: 3 }), game("sebail", "qarabag", -13, 0, 1, { round: 4 }), game("zire", "sebail", -14, 0, 1, { round: 5 })], { source: "pfl.az" });
+  const rows = [art("a".repeat(16), "Xankəndidə idman həyatının canlanması Qarabağın dirçəlişidir", 2, ["qarabag"]), art("b".repeat(16), '"Məktəbli Kuboku" Səbail və Xətai rayonlarında', 3, ["sebail"]), art("c".repeat(16), '"Qarabağ"dan böyük yatırım', 4, ["qarabag"]), art("d".repeat(16), "“Səbail” qalib gəldi", 5, ["sebail"]), art("f".repeat(16), '"Məktəbli Kuboku"Səbail rayonunda keçirildi', 5, ["sebail"]), art("e".repeat(16), '""Qarabağ" 6 xal geridə olsa da..."', 6, ["qarabag"])];
+  const dir = site([az], rows); await run(dir); const titles = s => [...(page(dir, "idman/komanda/" + s + "/").split("<h2>Xəbərlər</h2>")[1] || "").split("</ul>")[0].matchAll(/<a href="[^"]+">([^<]+)/g)].map(m => unesc(m[1]));
+  assert.deepEqual(titles("qarabag"), ['"Qarabağ"dan böyük yatırım', '""Qarabağ" 6 xal geridə olsa da..."']); assert.deepEqual(titles("sebail"), ["“Səbail” qalib gəldi"]);
+  assert.ok(!links(page(dir, "idman/komanda/qarabag/")).includes("idman/qarabag/"), "mövzu səhifəsi hələ yoxdur");
+  news(dir, []); await run(dir, NOW + 29 * DAY); assert.equal(titles("qarabag").length, 2);
+  await run(dir, NOW + 31 * DAY); assert.equal(titles("qarabag").length, 0, "30 gündən köhnə xəbər çıxır");
+});
+
+test("komanda: one run also limits how many team and league pages disappear", async () => {
+  const many = Array.from({ length: K.MAX_DEL + 20 }, (_, i) => ["klub-" + i, "Klub " + i]), o = Object.fromEntries(many), k = Object.keys(o), games = [1, 2, 3].flatMap(r => k.map((s, i) => game(s, k[(i + r) % k.length], -r, 1, 0, { round: r })));
+  const dir = site([BASE(), league("fransa", o, games)]); await run(dir, NOW + 70 * DAY); assert.equal(walk(dir, "idman/oyun/").length, 0);
+  put(dir, [BASE()]); const r = await run(dir, NOW + 71 * DAY); assert.equal(r.removed, K.MAX_DEL); assert.deepEqual([...sitemap(dir).keys()].sort(), pagesOf(dir));
+});
+
 test("komanda: names from the data are plain text, and a key that is not a safe address never becomes a path", async () => {
   const doc = BASE(); doc.teams.chelsea.name = 'Chelsea <img src=x onerror=1> "&$\'</script>'; doc.teams["bodø-glimt"] = { name: "Bodø/Glimt" }; doc.groups[0].rows.push(row("bodø-glimt", 5));
   for (let i = 0; i < 3; i++) doc.games.push(game("bodø-glimt", ["arsenal", "everton", "fulham"][i], -12 - i, 1, 0, { round: 20 + i }));
@@ -359,16 +506,31 @@ test("komanda: the club's topic page and its team page link to each other, and o
   await run(dir); assert.ok(links(page(dir, "idman/komanda/arsenal/")).includes("idman/arsenal/"));
   const r = T.run(dir, { now: NOW + 60e3, app });
   assert.ok(page(dir, "idman/arsenal/").includes(`<a href="${SITE}idman/komanda/arsenal/">Arsenal: oyunlar, nəticələr və cədvəl</a>`), "bir saatı gözləmir");
-  assert.ok(r.written < 6, "yalnız klubu olan mövzular yenidən yazılır");
+  assert.ok(r.written < 9, "yalnız klubu və ya liqası olan mövzular yenidən yazılır");
   assert.equal(T.run(dir, { now: NOW + 120e3, app }).written, 0);
-  assert.ok(!page(dir, "idman/qarabag/").includes("<b>Komanda:</b>"));
+  assert.ok(!page(dir, "idman/qarabag/").includes("<b>Oyunlar:</b>"));
+  assert.ok(page(dir, "idman/futbol/").includes(`<a href="${SITE}idman/komanda/">Komandalar və liqalar: oyunlar, nəticələr və cədvəl</a>`), "futbol mövzusu siyahıya aparır");
+  assert.ok(!page(dir, "idman/nba/").includes("<b>Oyunlar:</b>"), "liqası olmayan mövzunun keçidi yoxdur");
+});
+
+test("komanda: when the script dies half-way, pipeline.sh restores every page it changed and removes the new ones, even if one of the folders is not in main yet", { skip: spawnSync("bash", ["-c", "command -v git && command -v timeout"]).status !== 0 && "bash yoxdur" }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "komanda-sh-")), git = (...a) => execFileSync("git", ["-C", dir, "-c", "user.name=x", "-c", "user.email=x@x", "-c", "core.autocrlf=false", ...a], { stdio: "pipe" });
+  const put = (f, s) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), s); };
+  // Skript real addımı təqlid edir: köhnə səhifənin üstünə yarımçıq yazır, birini silir, yenisini yaradır və ölür. idman/oyun/ main-də yoxdur.
+  put(".github/scripts/komanda-sehife.cjs", 'const fs=require("fs"),r=process.argv[2]+"/";fs.writeFileSync(r+"idman/komanda/a/index.html","yarim");fs.rmSync(r+"idman/liqa/b",{recursive:true});fs.mkdirSync(r+"idman/oyun/x/y",{recursive:true});fs.writeFileSync(r+"idman/oyun/x/y/index.html","yarim");fs.writeFileSync(r+"sitemap-idman.xml","yarim");process.exit(1)');
+  for (const f of ["idman/komanda/a/index.html", "idman/liqa/b/index.html", "idman/qarabag/index.html", "sitemap-idman.xml"]) put(f, "tam");
+  git("init", "-q"); git("add", "-A"); git("commit", "-qm", "x"); put("idman/qarabag/index.html", "yeni mövzu"); // topic_pages bundan əvvəl yazıb
+  const fn = read(root, ".github/scripts/pipeline.sh").replace(/\r\n/g, "\n").match(/^team_pages\(\) \{\n[\s\S]*?\n\}\n/m)[0];
+  const r = spawnSync("bash", ["-c", fn + "team_pages; echo rc=$?"], { env: { ...process.env, REPO_DIR: dir.replace(/\\/g, "/") }, encoding: "utf8" });
+  assert.ok(r.stdout.includes("rc=0") && r.stdout.includes("əvvəlkilər qalır"), r.stdout + r.stderr);
+  assert.deepEqual(["idman/komanda/a/index.html", "idman/liqa/b/index.html", "sitemap-idman.xml", "idman/qarabag/index.html"].map(f => read(dir, f)), ["tam", "tam", "tam", "yeni mövzu"]);
+  assert.ok(!fs.existsSync(path.join(dir, "idman/oyun")));
 });
 
 test("komanda: wiring — pipeline writes, adds and rolls the pages back on failure; topic addresses cannot collide; robots and IndexNow read the sitemap", async () => {
   const sh = read(root, ".github/scripts/pipeline.sh").replace(/\r\n/g, "\n");
   assert.ok(sh.includes("    topic_pages\n    team_pages\n") && sh.includes('node "$REPO_DIR/.github/scripts/komanda-sehife.cjs" "$REPO_DIR"'));
   assert.ok(sh.includes("for name in rayon idman sitemap-movzu.xml sitemap-idman.xml; do"));
-  assert.ok(sh.includes('checkout -q HEAD -- idman/komanda idman/oyun idman/liqa sitemap-idman.xml') && sh.includes('clean -fdq -- idman/komanda idman/oyun idman/liqa sitemap-idman.xml'));
   assert.ok(!T.topics(app).some(t => t.kind === "idman" && ["komanda", "oyun", "liqa"].includes(t.slug)), "mövzu ünvanı komanda qovluğunun üstünə yazılmır");
   assert.ok(read(root, "assets/app.js").includes('<a href="/idman/komanda/">Komandalar</a>'), "tətbiqin altbilgisindən keçid");
   assert.ok(read(root, "updater.py").includes(String.raw`"Sitemap: " + SITE + "sitemap-idman.xml\n"`), "robots.txt");

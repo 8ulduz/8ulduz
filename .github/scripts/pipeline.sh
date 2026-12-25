@@ -423,8 +423,12 @@ team_pages() {
   command -v node >/dev/null 2>&1 || return 0
   if ! env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 60 node "$REPO_DIR/.github/scripts/komanda-sehife.cjs" "$REPO_DIR"; then
     echo "::warning::Komanda səhifələri yazılmadı, əvvəlkilər qalır"
-    git -C "$REPO_DIR" checkout -q HEAD -- idman/komanda idman/oyun idman/liqa sitemap-idman.xml 2>/dev/null
-    git -C "$REPO_DIR" clean -fdq -- idman/komanda idman/oyun idman/liqa sitemap-idman.xml 2>/dev/null
+    # Hər yol ayrıca: biri HEAD-də yoxdursa (ilk yayım, oyunsuz ara) bir əmr heç birini qaytarmırdı.
+    local name
+    for name in idman/komanda idman/oyun idman/liqa sitemap-idman.xml; do
+      git -C "$REPO_DIR" checkout -q HEAD -- "$name" 2>/dev/null
+      git -C "$REPO_DIR" clean -fdq -- "$name" 2>/dev/null
+    done
   fi
   return 0
 }
