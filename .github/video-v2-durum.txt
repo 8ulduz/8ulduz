@@ -1,20 +1,3 @@
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 8 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2592dəq sahibin videosu artıq paylaşılıb | rss-1f397e83f18764cea362 6dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 1
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
-v2 post: instagram — 6 dəqiqə həddi
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 8 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2593dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 8 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2593dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 8 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2593dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 8 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2593dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
 v2 post: facebook — https://www.facebook.com/reel/1146653394848785
@@ -34,10 +17,23 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2593dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-caliber_az_official/72522 — təhlükəsizlik rəddi yapışıqdır (qan: İsrail hərbçiləri HƏMAS üzvlərini hədəfə alıblar.)
-v2 skip: 2136364855439605998 — köhnə xəbər: ilk dərc 189 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2593dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-minval_az/175103 — Pekin ABŞ-ın təzyiqi fonunda Kubanı müdafiə etdi — mesaj 4098
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2594dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2594dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2594dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2594dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-mediaaznews/219107 — təhlükəsizlik rəddi yapışıqdır (usaq: Bişkekdəki özəl evlərin birində surroqat analardan doğulan uşaqların aşkarlanması)
 v2 skip: 2136361166557307254 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-qaynarinfo/20172 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların qanunsuz yerləşdirilməsi və sənədləşdirilməsi ilə bağlı cinayət işi açılıb.)
@@ -48,8 +44,12 @@ v2 skip: ig-17984356337918428 — təhlükəsizlik rəddi yapışıqdır (qan: q
 v2 skip: tg-oxuaze/204436 — təhlükəsizlik rəddi yapışıqdır (usaq: Bişkekdə fərdi evdə surroqat analardan doğulan uşaqların aşkarlanması.)
 v2 skip: tg-xqazeti/43352 — təhlükəsizlik rəddi yapışıqdır (qan: İraqda baş verən aviazərbə nəticəsində avtomobillər hədəfə alınıb.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 12:37:39 gün AZ 9 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 5 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 2593dəq sahibin videosu artıq paylaşılıb
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2594dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 576 ms — gələn 110, blok 10, köhnə 1, təkrar 37, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: tg-minval_az/175103 — Pekin ABŞ-ın təzyiqi fonunda Kubanı müdafiə etdi — mesaj 4098
+v2 secim: 600 ms — gələn 112, blok 10, köhnə 1, təkrar 37, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 16890 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 18/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 12/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 16890 ms, sayt fasilə 6, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
