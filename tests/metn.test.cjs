@@ -57,7 +57,7 @@ test("metn: a child who died, was hurt or is a suspect is never named; other chi
     M.yazFayl(dir, "ab00000000000001", { t: s, b: "Yeniyetmə vəfat edib", m: pis[0], s: "Report", u: "https://report.az/1", c: "cemiyyet", n: 1, sn: 20 });
     assert.equal(M.temizle(dir, now, () => false, durum), 1);
     assert.equal(durum.id.ab00000000000001.y, 3);
-    assert.deepEqual(M.novbe([{ ...xeber(1), id: "ab00000000000001" }], durum, now, qayda).map(a => a.id), ["ab00000000000001"]);
+    assert.deepEqual(M.novbe([{ ...xeber(1), id: "ab00000000000001" }], durum, now, () => false).map(a => a.id), ["ab00000000000001"]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
