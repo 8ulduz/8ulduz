@@ -197,7 +197,28 @@ test("paylaşılmadan vaxtı bitən əmr sahibə bir dəfə yazılır, paylaşı
   s=qur(); await run(s,son-7200e3,[x]); await run(s,son+60000,[]);
   // Artıq göndərilib.
   s=qur(); await run(s,son-60000,[x]); s.posted.push({id:a.id,nets:["facebook"],t:Math.floor(son/1000)}); await run(s,son+60000,[]);
+  // Qəti rəddin səbəbi əvvəl yazılıb.
+  s=qur(); await run(s,son-60000,[x]); s.baxildi={[a.id]:son+14*86400e3}; await run(s,son+60000,[]);
+  s=qur(); await run(s,son-60000,[x]); s.emn={[a.id]:{red:"usaq"}}; s.sahibBildiris={[a.id]:gelib+"|"+a.id+"|usaq"}; await run(s,son+60000,[]);
   assert.equal(mesaj.length,1);
+  // Səbəbi sahibə yazılmayan rədd səssiz qalmır.
+  s=qur(); await run(s,son-60000,[x]); s.emn={[a.id]:{red:""}}; await run(s,son+60000,[]);
+  assert.equal(mesaj.length,2);
+});
+test("montaj gedərkən yenidən göndərilən link əvvəlki əmrin qəti rəddi ilə bağlanmır",async t=>{
+  const {env,root}=hazir(t), H=script("v2/hal"), MO=script("v2/montaj"), {EventEmitter}=require("node:events");
+  Object.assign(env,{VIDEO_V2_CANLI:"1"});
+  const x={id,url,link,gelib,sahib:true,sahibBot:1,nov:"sahib",title,text:title};
+  for (const [yeni,qalir] of [[gelib,true],[new Date(now).toISOString(),false]]) {
+    MO.isler.clear(); const state=H.bos(); state.sahibEmr={[id]:gelib}; let child;
+    const opt={state,dir:root,env,now,log:()=>{},f:async()=>{throw Error("offlayn");},
+      baslat:()=>child=Object.assign(new EventEmitter(),{pid:0,kill(){},send(){}})};
+    MO.hazirla([x],opt);
+    state.sahibEmr[id]=yeni;
+    child.emit("message",{qati:true,kod:"oz_basliq",sebeb:"Başlıq bütöv yerləşmir."});
+    MO.hazirla([],{...opt,now:now+60000});
+    assert.equal(state.baxildi?.[id]>now+14*86400e3,qalir);
+  }
 });
 test("operatorun iki fayldakı eyni əmri 24 saat ərzində yalnız göstərilən SHA-256 üçün işləyir",async t=>{
   const {env,repo,config,al}=hazir(t);

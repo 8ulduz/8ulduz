@@ -318,6 +318,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       // Son rədd sahibə yazılır və bitir. Növbədəki sətir (14 gün) hər gün eyni montajı
       // və eyni mesajı təkrarlayırdı. Linkin yeni göndərişi bu qeydi silir.
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? (k === "sahib" ? 15 : 1) * 86400e3 : ara);
+      // Montaj gedərkən sahib linki yenidən göndəribsə, rədd əvvəlki əmrə aiddir.
+      if (k === "sahib" && state.sahibEmr?.[job.id] && state.sahibEmr[job.id] !== (job.gelib || job.id)) delete state.baxildi[job.id];
       const faylYox = iz.addim === "endirme" && ["fayl","olcu"].includes(iz.xeta);
       // Yeri yalnız kadrlardan təsdiqlənən xəbər də eyni ehtiyat
       // qaydasına tabedir. Təsdiqsiz video əlavə mənbə açmır.

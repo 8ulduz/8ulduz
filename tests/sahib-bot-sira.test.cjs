@@ -122,6 +122,8 @@ test("paylaşılmadan 24 saatı bitən /yeniden əmri yenisinə mane olmur, bitm
   assert.equal(SB.novbeYaz(b.nv,kohne,b.now,basla),"var");
   b.nv.yaz({items:[{...kohne,edildi:1}]});
   assert.match(await b.send({text,message_id:204}),/artıq var/);
+  // Vaxtı bitmiş sətrin nömrəsi eynidir. Yeni yazı itibsə, köhnə sətir onu yazılmış göstərmir.
+  assert.equal(b.ctx.gozle.at(-1).yenile,b.ctx.gozle.at(-1).item.gelib);
 });
 test("/yeniden faylın şifrəsini, izahını, ayrıca hesab seçimini və sahib imzasını qoruyur",async t=>{
   const b=bot(t);
