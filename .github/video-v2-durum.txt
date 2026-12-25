@@ -38,10 +38,6 @@ v2 gecikme: hava-2026-12-26 — Hava proqnozu, 26 dekabr: Bakıda buludlu hava, 
 v2 montaj: baxis cəhd 1 · 16:45:56
 v2 montaj: baxis yoxlama redd cəhd 1 · 16:46:09
 v2 montaj: baxis cəhd 1 · 16:46:21
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3091dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 17 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 18 digər 1 təsdiq 17 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3092dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
@@ -74,6 +70,10 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels v
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3092dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 18 digər 1 təsdiq 17 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3092dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
 v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
 v2 skip: 2136482096189243626 — mövzu seçimi bağlıdır
@@ -89,7 +89,7 @@ v2 skip: 2136465740282601686 — mövzu seçimi bağlıdır
 v2 skip: 2136463320659968305 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136461965681901710 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 24 digər 2 təsdiq 18 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 18 digər 1 təsdiq 17 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3092dəq sahibin videosu artıq paylaşılıb
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3093dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 568 ms — gələn 126, blok 18, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 541 ms — gələn 126, blok 18, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
