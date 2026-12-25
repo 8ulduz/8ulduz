@@ -33,7 +33,6 @@ v2 mərhələ: xeber2 son-kadr +90212 ms · 09:13:48
 v2 ölçü: baxis axtaris 146 s, boya 22 s (21), qelem 84 s (127), cem 283 s, video 20 s, 1080x1920, yuk 3.9 · 09:15:19
 v2 montaj: baxis ffmpeg yazi cəhd 1 · 09:15:41
 v2 montaj: baxis cəhd 1 · 09:15:51
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 10 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 2639dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73041 8dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 skip: tg-apa_az/132759 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ-
 v2 skip: tg-telegrafmedia/42527 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücünün idarəetməni itirməsi nəticəsində avtomobil ağaca çırpılaraq qəza törətdi.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 10 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 2641dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73041 9dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
