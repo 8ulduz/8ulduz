@@ -86,7 +86,7 @@ function namelum(x,now) {
   return !x.sahib && !x.kino && x._az == null && x.m==="xeber" && ["tg","ig","rss","fb"].includes(x.nov) &&
     now>=at && Q.tezePenceresinde(now-(x._derc || at)) && Q.montajQal(now-(x._derc || at))>0 && Q.azHadise(x)===null;
 }
-const prioritet = k => k==="baxis" ? 19 : k==="sahib" ? 10 : 0;
+const prioritet = k => k==="baxis" ? 19 : k==="kino" ? 15 : k==="sahib" ? 10 : 0;
 function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
@@ -184,6 +184,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
         if (msg?.hazir || xeber || x.sahib) oyat?.();
       };
       child.on("message", msg => {
+        if (typeof msg?.olcu === "string") { log("v2 ölçü: "+k+" "+msg.olcu.slice(0,160)); return; }
         if (addimlar.has(msg?.addim)) {
           iz.addim = msg.addim;
           if (xeber || k === "sahib") log("v2 mərhələ: "+k+" "+iz.addim+" +"+Math.round(performance.now()-start)+" ms");
@@ -343,6 +344,7 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
   const vaxt = xeberVaxti(x,undefined,undefined,undefined,xeber);
   try {
     const evvel = state.emn[x.id];
+    require("./media.cjs").olcu = olcu => process.send({olcu});
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:vaxt.sor, state,
       dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, xeber, yalnizXeber, filmDir, bildir:async()=>false,
         merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
