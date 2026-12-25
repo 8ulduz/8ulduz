@@ -3040,7 +3040,7 @@ function installBtn() {
 async function installApp(btn) {
   if (!S.installEvt) {
     trackEvent("install-hint");
-    import(`${ASSET}ana-ekran.js`).then(m => showPop(btn, m.hint(navigator.userAgent || "", isIOS()))).catch(() => {});
+    import(`${ASSET}ana-ekran.js`).then(m => m.show(btn, showPop)).catch(() => {}); // iPhone: tam bələdçi, digərləri: ipucu
     return;
   }
   const prompt = S.installEvt;
