@@ -1,5 +1,3 @@
-v2 ölçü: baxis axtaris 5 s, boya 10 s (16), qelem 0 s (0), cem 69 s, video 62 s, 640x360, yuk 2.8 · 17:59:53
-v2 montaj: baxis cəhd 2 · 18:00:06
 v2 montaj: baxis yoxlama kohne cəhd 2 · 18:00:18
 v2 montaj: baxis cəhd 2 · 18:00:24
 v2 montaj: baxis nitq replika cəhd 2 · 18:00:35
@@ -23,12 +21,8 @@ v2 mərhələ: xeber nitq +9457 ms · 18:13:18
 v2 mərhələ: xeber basliq +14013 ms · 18:13:23
 v2 mərhələ: xeber ffmpeg +14718 ms · 18:13:23
 v2 ölçü: xeber başlayır, video 39 s, nişan 1, başlıq 1, qalan 178 s · 18:13:23
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 27 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 0/4
-v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3177dəq sahibin videosu artıq paylaşılıb | rss-a1773c7d345c1ee3d2ae 4dəq keçdi | 2136504808978936035 87dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: xeber axtaris 5 s, boya 11 s (37), qelem 0 s (0), cem 43 s, video 39 s, 720x1280, yuk 2.8 · 18:14:07
 v2 mərhələ: xeber son-kadr +58191 ms · 18:14:07
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 27 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 0/4
 v2 az: 3 namizəd (başqa 1, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3177dəq sahibin videosu artıq paylaşılıb | rss-a1773c7d345c1ee3d2ae 4dəq keçdi | 2136504808978936035 87dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +87,9 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 731 ms — gələn 139, blok 27, köhnə 0, təkrar 40, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: facebook — https://www.facebook.com/reel/2745627942535681
+v2 mərhələ: xeber son-kadr +41968 ms · 18:14:58
+v2 post: instagram — https://www.instagram.com/reel/DhYZZQVni0j/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: rss-a1773c7d345c1ee3d2ae — Yardımlıda ilk dəfə işıqfor quraşdırılıb — facebook, instagram
+v2 merhele: rss-a1773c7d345c1ee3d2ae — aşkar 168 s, endirmə 2 s, tərcümə 11 s, montaj 48 s, yükləmə 47 s, cəmi 280 s
+v2 gecikme: rss-a1773c7d345c1ee3d2ae — Yardımlıda ilk dəfə işıqfor quraşdırılıb — aşkar 168 s, endirmə 2 s, tərcümə 11 s, montaj 48 s, yükləmə 47 s, cəmi 280 s, təzə facebook=https://www.facebook.com/reel/2745627942535681 instagram=https://www.instagram.com/reel/DhYZZQVni0j/
