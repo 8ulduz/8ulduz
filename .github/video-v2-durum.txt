@@ -37,7 +37,6 @@ v2 mərhələ: xeber endirme +299 ms · 13:01:44
 v2 mərhələ: xeber kadr +3700 ms · 13:01:48
 v2 mərhələ: xeber yoxlama +3700 ms · 13:01:48
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 13:01:55
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2866dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: sahib 2136341027422175602 — natamam, qəbz telegram, facebook, instagram, tiktok
@@ -93,3 +92,4 @@ v2 skip: ig-18132670135970996 — təhlükəsizlik rəddi yapışıqdır (qan: T
 v2 skip: ig-18141708625658531 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisə nəticəsində zərərçəkən olub.)
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 17:39:10 gün AZ 19 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 2868dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
