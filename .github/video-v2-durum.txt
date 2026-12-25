@@ -37,7 +37,6 @@ v2 gecikme: hava-2026-12-26 — Hava proqnozu, 26 dekabr: Bakıda buludlu hava, 
 v2 montaj: baxis cəhd 1 · 16:45:56
 v2 montaj: baxis yoxlama redd cəhd 1 · 16:46:09
 v2 montaj: baxis cəhd 1 · 16:46:21
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3093dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 post: instagram — https://www.instagram.com/reel/DhYPiL0H1-L/
@@ -74,7 +73,6 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels v
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3094dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
-v2 skip: 2136484305626878174 — mövzu seçimi bağlıdır
 v2 skip: 2136482666585505882 — mövzu seçimi bağlıdır
 v2 skip: 2136482096189243626 — mövzu seçimi bağlıdır
 v2 skip: 2136480838233600088 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 az: 1 namizəd (başqa 1): 2135726299671142863 3094dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1068 ms — gələn 129, blok 20, köhnə 0, təkrar 37, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
+v2 fetch: TG axtarışı 29999 ms, cavab 75/75, müddət 12637 ms, yeni video yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
