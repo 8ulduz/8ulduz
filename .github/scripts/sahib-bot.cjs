@@ -562,8 +562,9 @@ function novbeYaz(nv, element, now = Date.now(), basla = Date.parse(process.env.
   for (let i = 0; i < 3; i++) {
     const r = nv.oxu();
     if (it.berpa) {
-      if (r.data.items.some(x=>eyniBerpa(x,it))) return "var";
-      if (nv.yaz({...r.data,items:[...r.data.items,it]},r.tip)) return "yazıldı";
+      const eyni = r.data.items.filter(x=>eyniBerpa(x,it));
+      if (eyni.some(x=>!berpaBitib(x,now))) return "var";
+      if (nv.yaz({...r.data,items:[...r.data.items.filter(x=>!eyni.includes(x)),it]},r.tip)) return "yazıldı";
       continue;
     }
     const kohne = r.data.items.find(x => !x.berpa && String(x.id) === String(it.id));
@@ -1162,6 +1163,9 @@ function eyniBerpa(x,it) {
   return x.berpa && (x.berpa.msg === it.berpa.msg ||
     x.id === it.id && it.berpa.nets.some(n=>x.berpa.nets.includes(n)));
 }
+// Demon əmri 24 saatdan sonra götürmür. Paylaşılmadan vaxtı bitmiş əmr yenisinə
+// mane olmasın. Hansısa hesaba artıq çatıbsa, jurnal ikinci göndərişi yenə saxlayır.
+const berpaBitib = (x,now) => !x.edildi && now - Date.parse(x.gelib) >= 86400e3;
 // Yalnız sahibin öz mesajında yazdığı əmr. Linkin açıqlaması, ekran şəkli,
 // yönləndirmə və ya cavab verilən başqa mesaj təkrar paylaşım icazəsi vermir.
 function berpaOxu(msg,env) {
@@ -1210,7 +1214,7 @@ async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
   it.imza = sahibImza(it,ctx.env);
   const id = Yeniden.acar(it,ctx.env), sq = sqOf(ctx);
   if (sq[id]) return statusMetn(sq[id],ctx);
-  const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && imzaliElement(x,ctx.env));
+  const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && !berpaBitib(x,ctx.now()) && imzaliElement(x,ctx.env));
   if (old) {
     const hal = sq[novbeId(old,ctx.env)];
     return "ℹ️ Bu video üçün təkrar tapşırıq artıq var. " + netAd(old.berpa.nets.join("+")) +

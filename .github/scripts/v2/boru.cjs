@@ -42,10 +42,23 @@ function bosHesabat(canli) { return { canli, namized: 0, say: {}, secildi: "", p
 function bildir(env, text, f) { return require("../sahib-bot.cjs").bildir(env, text, f); }
 // Bir «yenidən paylaş» əmri üçün bir mesaj. Səbəbin dəqiqəsi dəyişəndə təkrar yazılmır.
 function berpaXeber(x, sebeb, state, now, env, f, opts) {
-  const metn = !state.sahibBildiris?.[x.id] && Q.berpaMesaji(x,sebeb,state,now);
+  const metn = !state.sahibBildiris?.[x.id]?.startsWith(x.gelib + "|") && Q.berpaMesaji(x,sebeb,state,now);
   if (!metn) return;
   (state.sahibBildiris ||= {})[x.id] = [x.gelib,x.id,"berpa"].join("|");
   void (opts.bildir || bildir)(env,metn,f).catch(()=>false);
+}
+// Əmr 24 saata bitir və növbədən səssiz düşürdü. Son dəqiqələrədək növbədə olub
+// heç bir hesaba verilməyibsə, sahibə yazılır. Geri götürülən əmrə mesaj yoxdur.
+function berpaMuddeti(list, state, now, env, f, opts) {
+  for (const x of list) if (x._berpa && x.sahib) (state.berpaEmr ||= {})[x.id] = {son:Date.parse(x.gelib)+86400e3,gorulub:now,
+    ad:String(x._tgBasliq || x.title || x.text || "").split("\n")[0].trim().slice(0,120),link:/^https:/.test(x.link || "") ? x.link : ""};
+  for (const [id,e] of Object.entries(state.berpaEmr || {})) {
+    if (now < e.son) continue;
+    delete state.berpaEmr[id];
+    if (e.son - e.gorulub > 1800e3 || now - e.son > 86400e3 || state.sahibBitdi?.includes(id) || state.posted?.some(p=>p?.id===id)) continue;
+    void (opts.bildir || bildir)(env,"⚠️ " + (e.ad ? "«" + e.ad + "» yenidən" : "Video yenidən") + " paylaşılmadı, tapşırığın 24 saatlıq vaxtı bitdi.\n" +
+      "Hələ lazımdırsa, linki yenidən göndərin və düyməni basın." + (e.link ? "\n" + e.link : ""),f).catch(()=>false);
+  }
 }
 async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
   if (r.tam) {
@@ -148,6 +161,7 @@ async function boru(opts = {}) {
   const azDeq = x => { const t = x._derc ?? Date.parse(x.publishedAt || ""); return Number.isFinite(t) ? Math.round((now - t) / 60000) : null; };
   const azYaz = (x, sebeb) => { if (Q.azHadise(x) === true) azJurnal.push(`${x.id} ${azDeq(x) == null ? "?" : azDeq(x) + "dəq"} ${sebeb}`.slice(0, 160)); };
   for (const [id, until] of Object.entries(state.baxildi || {})) if (until <= now) delete state.baxildi[id];
+  if (canli) berpaMuddeti(list,state,now,env,f,opts);
   for (const x of list) {
     if (!canli && env.GITHUB_ACTIONS === "true" && x.sahib) continue;
     const {icaze,emn} = Sahib.yoxlama(x,state,env,true);
