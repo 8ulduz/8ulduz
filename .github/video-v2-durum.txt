@@ -34,35 +34,9 @@ v2 montaj: baxis cəhd 3 · 12:38:35
 v2 gecikme: tg-kulis_az/17680 — Bayquş gələndə — aşkar 1794675 s, endirmə 0 s, tərcümə 18 s, montaj 228 s, yükləmə 32 s, cəmi 1794959 s, təzə deyil facebook=https://www.facebook.com/reel/1734668504884541
 v2 montaj: baxis yoxlama kino cəhd 3 · 12:38:52
 v2 montaj: baxis cəhd 1 · 12:38:59
-v2 merhele: rss-f1d43bb61ca860f25907 — aşkar 93 s, endirmə 2 s, tərcümə 11 s, montaj 66 s, yükləmə 50 s, cəmi 227 s
 v2 gecikme: rss-f1d43bb61ca860f25907 — Ağstafada qeyri-adi qəza — aşkar 93 s, endirmə 2 s, tərcümə 11 s, montaj 66 s, yükləmə 50 s, cəmi 227 s, təzə facebook=https://www.facebook.com/reel/2493432931065555
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2843dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2843dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2843dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 1
 v2 ölçü: xeber2 axtaris 24 s, boya 7 s (2), qelem 0 s (0), cem 81 s, video 31 s, 716x1274, yuk 6.5 · 12:39:42
 v2 mərhələ: xeber2 son-kadr +90859 ms · 12:39:42
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2843dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2843dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
-v2 post: instagram — son 24 saatda API ilə 92/100
-v2 post: instagram — 24 saatlıq hədd dolub: 92/100 (son 10 yer şəkilli postlarındır)
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2843dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 2dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2843dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 1
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 3dəq eyni video
@@ -71,11 +45,40 @@ v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəb
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 post: facebook — https://www.facebook.com/reel/3146947532176806
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: ig-18132424438924558 — "Reytinqdə lider olsam da, Azərbaycanın bir nömrəli cüdoçusu hazırda Əhməddir" — facebook
+v2 merhele: ig-18132424438924558 — aşkar 47 s, endirmə 1 s, tərcümə 7 s, montaj 87 s, yükləmə 38 s, cəmi 186 s
+v2 gecikme: ig-18132424438924558 — "Reytinqdə lider olsam da, Azərbaycanın bir nömrəli cüdoçusu hazırda Əhməddir" — aşkar 47 s, endirmə 1 s, tərcümə 7 s, montaj 87 s, yükləmə 38 s, cəmi 186 s, təzə deyil facebook=https://www.facebook.com/reel/3146947532176806
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2845dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2845dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-56c82dee50649f634e765dfd16369a38 — eyni video göndərilir və ya cavabı təsdiqlənməyib
-v2 skip: ig-18132424438924558 — eyni video
 v2 skip: 2136431580428046686 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-18140722912803428 — eyni video
 v2 skip: tg-azxeber1/66878 — eyni video
@@ -86,10 +89,7 @@ v2 skip: ig-18141708625658531 — təhlükəsizlik rəddi yapışıqdır (qan: H
 v2 skip: 2136401578781237370 — mövzu seçimi bağlıdır
 v2 skip: 2136401539266936996 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 1 təsdiq 14 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2844dəq sahibin videosu artıq paylaşılıb | ig-18132424438924558 3dəq eyni video
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2845dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1892 ms — gələn 114, blok 8, köhnə 0, təkrar 40, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: ig-18132424438924558 — "Reytinqdə lider olsam da, Azərbaycanın bir nömrəli cüdoçusu hazırda Əhməddir" — facebook
-v2 merhele: ig-18132424438924558 — aşkar 47 s, endirmə 1 s, tərcümə 7 s, montaj 87 s, yükləmə 38 s, cəmi 186 s
-v2 gecikme: ig-18132424438924558 — "Reytinqdə lider olsam da, Azərbaycanın bir nömrəli cüdoçusu hazırda Əhməddir" — aşkar 47 s, endirmə 1 s, tərcümə 7 s, montaj 87 s, yükləmə 38 s, cəmi 186 s, təzə deyil facebook=https://www.facebook.com/reel/3146947532176806
+v2 secim: 1768 ms — gələn 113, blok 8, köhnə 0, təkrar 39, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 24, emalda 0, son saatda 1
