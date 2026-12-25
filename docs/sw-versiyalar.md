@@ -3,6 +3,7 @@
 Bu siyahı əvvəl `sw.js`-in `VERSION` sətrində şərh kimi dururdu (7,8 KB) və hər oxucunun brauzeri onu faylla birlikdə endirirdi.
 2026-11-13-də (sahib: «hədd artırılmır, artıq olan silinir, yer boşaldılsın») buraya köçürüldü: `sw.js` gzip büdcəsi 9 000 baytdır.
 Yeni versiya artıranda qeydi bu faylın **başına** yazın; `sw.js`-də yalnız `const VERSION = "vNNN";` dəyişir.
+- v187 — Komanda, oyun və liqa səhifələri (/idman/komanda/, /idman/oyun/, /idman/liqa/) işçinin keşinə düşmür: JS-sizdir, keşdəki nüsxə 36 saata qədər köhnə hesab göstərərdi. Səhifələr bu versiya ilə birlikdə yaranır, silinəcək köhnə nüsxə yoxdur; xəbər keşi saxlanılır.
 - v186 — Günlük xəbər arxivi (/xeber/gun/) işçinin keşinə düşmür: JS-siz siyahıdır, keşdəki köhnə nüsxə günün yeni xəbərlərini gizlədərdi (PR 1152). Arxiv canlıda bu versiyadan əvvəl yox idi, silinəcək köhnə nüsxəsi yoxdur; versiya qayda üzrə artır (qirmizi-xetler: kod dəyişəndə `VERSION` artır), oxucunun kod keşi bir dəfə yenilənir.
 - v185 — Tıxac bölməsində yol məlumatları xəritəni əvəz edir. Əvvəlki xəritə modulunun yeni menyu ilə birlikdə işləməməsi üçün kod keşi yenilənir. Xəbər keşi saxlanılır.
 - v184: dəyişməyən kod yayımdan sonra yenidən endirilmir: işçi əvvəl `assets/kod.json`-u (kod faylların izləri, ~0,6 KB gzip) soruşur, izi eyni olan .js/.css/.webmanifest faylını şəbəkədən istəmir (aşağıda «Kod izləri»)

@@ -8183,7 +8183,9 @@ def section_page(slug, label, desc, articles, limit=30, stories=(), titles=None)
     # Ən yeni SECTION_STORY_MAX səhifə: bütün bölmə 4 000-ə qədər keçid (~800 KB HTML) olardı, tətbiq isə HTML tam yüklənəndən sonra
     # başlayır (QIRMIZI XƏTT 3). Qalan hər səhifəyə keçid günlük arxivdədir (write_story_archive, xeber/gun/).
     lis.extend(f'<li><a href="../../xeber/{sid}/">{_xml(title)}</a> <small>{_xml(source)}</small></li>' for _, sid, title, source in extra[:SECTION_STORY_MAX])
-    return _page_html(slug, label, desc, f"<ul>{''.join(lis)}</ul>")
+    # Komanda, oyun və liqa səhifələri (.github/scripts/komanda-sehife.cjs) yayım addımında yazılır, updater-in qovluğunda yoxdur: keçid daimidir.
+    more = '<p><a href="../../idman/komanda/">Komandalar və liqalar: oyunlar, nəticələr, cədvəllər</a></p>' if slug == "idman" else ""
+    return _page_html(slug, label, desc, f"{more}<ul>{''.join(lis)}</ul>")
 
 # index.html-dəki siyasətlə eynidir (tests/browser-logic.test.cjs). connect-src qəsdən yoxdur: canlı kanala sorğu bloklanmasın.
 # connect-src olmayanda sendBeacon 8ulduz.goatcounter.com-a keçir. Skript gc.zgo.at-dandır; hər iki ünvan script-src-dədir.
@@ -8877,7 +8879,8 @@ def write_robots():
         "User-agent: *\nDisallow: /tests/\nDisallow: /docs/\nDisallow: /android/\nDisallow: /.github/\nDisallow: /updater.py\n"
         "Disallow: /reader_content.py\nDisallow: /content_policy.py\nDisallow: /README.md\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n"
         "Sitemap: " + SITE + "sitemap-news.xml\n" + stories +
-        "Sitemap: " + SITE + "sitemap-movzu.xml\n",  # rayon/ və idman/ mövzu səhifələri (.github/scripts/topics.cjs, pipeline publish_main)
+        "Sitemap: " + SITE + "sitemap-movzu.xml\n"  # rayon/ və idman/ mövzu səhifələri (.github/scripts/topics.cjs, pipeline publish_main)
+        "Sitemap: " + SITE + "sitemap-idman.xml\n",  # komanda, oyun və liqa səhifələri (.github/scripts/komanda-sehife.cjs, elə orada)
         encoding="utf-8")
 
 def write_public():

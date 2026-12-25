@@ -8,7 +8,7 @@ const fs = require("fs"), path = require("path");
 const SITE = "https://8ulduz.az/";
 const KEEP_S = 31 * 86400;
 const MAX = 200;
-const RESEND_S = 6 * 3600; // günlük arxiv səhifəsi dəyişibsə ən tez bu qədər sonra yenidən bildirilir
+const RESEND_S = 6 * 3600; // günlük arxiv və ya oyun səhifəsi dəyişibsə ən tez bu qədər sonra yenidən bildirilir
 
 function keyOf(dir) {
   const f = fs.readdirSync(dir).find(n => /^[0-9a-f]{32}\.txt$/.test(n) && fs.readFileSync(path.join(dir, n), "utf8").trim() === n.slice(0, 32));
@@ -36,11 +36,12 @@ function sitemapPages(...xmls) {
 
 // Günlük arxivin (xeber/gun/) sitemap.xml-dəki lastmod-u {yol: saniyə}: lastmod səhifənin dəyişdiyi vaxtdır (updater._write_stamped).
 // Bugünkü gün ilk dəfə gecə yarısı, demək olar boş bildirilir; böyüdükcə (və gec qoşulan xəbərlə dünənki) yenidən bildirilir.
+// Oyun səhifəsi (idman/oyun/, komanda-sehife.cjs) də belədir: oyundan əvvəl hesabsız bildirilir, nəticə yazılanda yenidən.
 function archiveChanges(xml) {
   const out = {};
   for (const m of String(xml || "").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
     const rel = m[1].startsWith(SITE) ? m[1].slice(SITE.length) : "", t = Date.parse(m[2]);
-    if (/^xeber\/gun\/(?:\d{4}-\d{2}-\d{2}\/)?$/.test(rel) && Number.isFinite(t)) out[rel] = Math.floor(t / 1000);
+    if (/^(?:xeber\/gun\/(?:\d{4}-\d{2}-\d{2}\/)?|idman\/oyun\/[a-z0-9-]+\/[a-z0-9-]+\/)$/.test(rel) && Number.isFinite(t)) out[rel] = Math.floor(t / 1000);
   }
   return out;
 }
@@ -106,8 +107,8 @@ async function main() {
   let index = {};
   try { index = JSON.parse(fs.readFileSync("xeber/index.json", "utf8")); } catch {}
   const read = f => { try { return fs.readFileSync(f, "utf8"); } catch { return ""; } };
-  const map = read("sitemap.xml");
-  await run({ index, state, key: keyOf("."), pages: sitemapPages(map, read("sitemap-movzu.xml")), changed: archiveChanges(map) });
+  const map = read("sitemap.xml"), sport = read("sitemap-idman.xml"); // komanda, oyun və liqa səhifələri sonda: 200-lük yer əvvəl qalanlarındır
+  await run({ index, state, key: keyOf("."), pages: sitemapPages(map, read("sitemap-movzu.xml"), sport), changed: { ...archiveChanges(map), ...archiveChanges(sport) } });
   fs.mkdirSync(path.dirname(stateFile), { recursive: true });
   fs.writeFileSync(stateFile, JSON.stringify(state));
 }

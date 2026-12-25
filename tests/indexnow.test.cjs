@@ -141,6 +141,18 @@ test("indexnow: the archive index and a day are resent from exactly 6 hours, and
   assert.deepEqual(state.mod, { [idx]: t1 - 120, [day]: t0 + 100 }, "son bildirilən lastmod saxlanır");
 });
 
+test("indexnow: a match page goes out once before the game and again when the result is written, not on every pass; team and league pages follow the 31-day rule (2026-12-25)", async () => {
+  const game = "idman/oyun/premyer-liqa/qarabag-sabah-2026-27/", team = "idman/komanda/qarabag/", t0 = Math.floor(NOW / 1000), iso = t => new Date(t * 1000).toISOString();
+  const xml = t => `<urlset><url><loc>https://8ulduz.az/${team}</loc><lastmod>${iso(t)}</lastmod></url><url><loc>https://8ulduz.az/${game}</loc><lastmod>${iso(t)}</lastmod></url></urlset>`;
+  const posts = [], state = {};
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => "k".repeat(32) } : init.method === "HEAD" ? { status: 200 } : (posts.push(JSON.parse(init.body).urlList.map(u => u.slice(18))), { status: 200 });
+  const run = (now, mod) => I.run({ index: {}, state, key: "k".repeat(32), pages: I.sitemapPages(xml(mod)), changed: I.archiveChanges(xml(mod)), now: now * 1000, fetch, log: () => {} });
+  await run(t0, t0 - 60); await run(t0 + 8 * 3600, t0 - 60);
+  assert.deepEqual(posts, [[team, game]], "dəyişməyən səhifə təkrar getmir");
+  await run(t0 + 30 * 3600, t0 + 29 * 3600);
+  assert.deepEqual(posts[1], [game], "nəticə yazılıb");
+});
+
 test("indexnow: a day that left the archive leaves the state after 31 days, and a new key starts the state again (2026-12-25)", async () => {
   const gone = "xeber/gun/2026-11-25/", idx = "xeber/gun/", t0 = Math.floor(NOW / 1000), DAY = 86400;
   const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => /\/([a-z])\1+\.txt$/.exec(url)[1].repeat(32) } : { status: 200 };
@@ -162,6 +174,6 @@ test("indexnow: the workflow checks out every file the script reads (2026-11-13:
   const src = fs.readFileSync(path.join(root, ".github/scripts/indexnow.cjs"), "utf8");
   const main = src.slice(src.indexOf("async function main()"));
   const reads = [...main.matchAll(/read(?:FileSync)?\("([a-z][^"]+\.(?:xml|json))"/g)].map(m => m[1]).filter(f => !f.startsWith(".social/"));
-  assert.deepEqual(reads.sort(), ["sitemap-movzu.xml", "sitemap.xml", "xeber/index.json"]);
+  assert.deepEqual(reads.sort(), ["sitemap-idman.xml", "sitemap-movzu.xml", "sitemap.xml", "xeber/index.json"]);
   for (const f of reads) assert.ok(sparse.includes(f), `${f} sparse-checkout siyahısında olmalıdır`);
 });

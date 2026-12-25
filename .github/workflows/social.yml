@@ -53,6 +53,7 @@ jobs:
             icmal/index.json
             sitemap.xml
             sitemap-movzu.xml
+            sitemap-idman.xml
             data/arxiv
             /*.txt
             .github/dil/az/

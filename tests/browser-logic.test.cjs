@@ -1417,6 +1417,15 @@ test('service worker leaves the day archive pages to the network (2026-12-25)', 
   }
   assert.deepEqual(seen, ['https://example.com/8ulduz/xeber/' + 'a'.repeat(16) + '/'], 'arxiv keşə düşmür, xəbər səhifəsi əvvəlki kimi');
 });
+// Komanda, oyun və liqa səhifələri (.github/scripts/komanda-sehife.cjs): keşdən verilsə bitmiş oyun 36 saata qədər hesabsız görünərdi.
+test('service worker leaves the team, match and league pages to the network (2026-12-25)', () => {
+  const {listeners} = worker();
+  const seen = [], base = 'https://example.com/8ulduz/';
+  for (const rel of ['idman/komanda/', 'idman/komanda/qarabag/', 'idman/oyun/premyer-liqa/qarabag-sabah-2026-27/', 'idman/liqa/premyer-liqa/', 'idman/qarabag/', 'bolme/idman/']) {
+    listeners.fetch({request: new Request(base + rel), respondWith() { seen.push(rel); }});
+  }
+  assert.deepEqual(seen, ['idman/qarabag/', 'bolme/idman/'], 'mövzu və bölmə səhifələri əvvəlki kimi');
+});
 test('service worker retains caches belonging to other sites', async () => {
   const version = fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const VERSION = "([^"]+)"/)[1];
   const {listeners, deleted} = worker(['other-app-v1', '8ulduz-static-v15', '8ulduz-data-v15', '8ulduz-static-'+version]);
@@ -2659,7 +2668,10 @@ test('speed red line: the home page loads no team page code or data', () => {
   // index.html-də hazır ilk ekranın xəbər mətni «komanda» sözünü daşıya bilər; yoxlanan kod və məlumat keçidləridir.
   // 2026-11-06: erkən skript yalnız liqa/komanda keçidində (#/komanda/...) liqa fayllarını və modulu istəyir; ana səhifə yalnız first.json.
   const early = index.match(/<script>([\s\S]*?)<\/script>/)[1], rest = index.replace(early, '');
-  assert.ok(!/komanda\.(?:js|css)|data\/futbol|#\/komanda\//.test(rest) && !sw.includes('komanda'), 'ilk açılışda və service worker quraşdırılanda da yüklənmir');
+  const team = /komanda\.(?:js|css)|data\/futbol|#\/komanda\//;
+  assert.ok(!team.test(rest) && !team.test(sw), 'ilk açılışda və service worker quraşdırılanda da yüklənmir');
+  // sw.js-də «komanda» sözü bir sətirdədir: static səhifələrin (/idman/komanda/) şəbəkəyə buraxılması (2026-12-25).
+  assert.deepEqual(sw.split('\n').filter(l => l.includes('komanda')).map(l => /^\s*if \(.*\.test\(url\.pathname\)\) return;/.test(l)), [true]);
   assert.ok(early.includes('var team = !home && location.hash.match(/^#\\/komanda\\/([a-z0-9-]+)/);') && early.includes('var files = home ? ["data/first.json"] :'), 'skriptdə yalnız liqa/komanda keçidində');
   assert.ok(fs.statSync(path.join(root, 'assets/komanda.js')).size < 30e3, 'komanda.js');
   assert.ok(fs.statSync(path.join(root, 'assets/komanda.css')).size < 12e3, 'komanda.css');

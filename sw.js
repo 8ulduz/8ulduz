@@ -2,7 +2,7 @@
    Canlı fayllar (status, latest, markets): əvvəl live budağı (dəqiqəlik), sonra sayt, sonra ehtiyat kanal.
    Qalan data/*.json: əvvəl sayt, alınmasa ehtiyat kanal (GitHub raw). Keş yalnız hamısı alınmayanda (oflayn).
    HTML/JS/CSS: saxlanmış nüsxə dərhal, təzəsi arxada (cachedShell). Şəkillər: əvvəl keş. */
-const VERSION = "v186"; // hər versiyanın qeydi: docs/sw-versiyalar.md (bu faylı oxucunun brauzeri endirir, tarixçə burada saxlanmır)
+const VERSION = "v187"; // hər versiyanın qeydi: docs/sw-versiyalar.md (bu faylı oxucunun brauzeri endirir, tarixçə burada saxlanmır)
 const STATIC = "8ulduz-static-" + VERSION;
 // Məlumat keşinin adı versiyasızdır (2026-11-09): əvvəl hər yayımda (gündə 20–40 dəfə) silinirdi və yayımdan sonrakı ilk açılış
 // keşsiz başlayırdı — app.js loadCached boş qalır, lent şəbəkəni gözləyirdi (telefonda +0,6–0,9 s). Açarlar sorğusuz yoldur
@@ -261,7 +261,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirstData(event.request, event));
     return;
   }
-  if (/\/xeber\/gun\//.test(url.pathname)) return; // günlük arxiv (updater.write_story_archive): JS-siz siyahıdır, keşdəki köhnəsi təzəsini gizlədərdi
+  if (/\/(?:xeber\/gun|idman\/(?:komanda|oyun|liqa))\//.test(url.pathname)) return; // günlük arxiv, komanda və oyun səhifələri: JS-sizdir, keşdəki köhnəsi təzəsini (hesabı) gizlədərdi
   if (/\/x\/[0-9a-f]{16}$/.test(url.pathname)) return; // paylaşma səhifəsi (updater.py write_share_pages): keşə düşməsin, köhnəsi 404.html-dən yönlənir
   const shell = event.request.mode === "navigate" || /\.(?:html|js|css|webmanifest)$/.test(url.pathname);
   event.respondWith(shell ? cachedShell(event.request, event) : cacheFirst(event.request));
