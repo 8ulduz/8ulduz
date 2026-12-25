@@ -108,6 +108,21 @@ test("/yeniden konkret sahib əmrinə aiddir, ilk qəbzi və köhnə növbəni d
   assert.equal(b.sent.length,3);
   assert.deepEqual(b.items(),[first]);
 });
+test("paylaşılmadan 24 saatı bitən /yeniden əmri yenisinə mane olmur, bitmiş və qüvvədə olan əmr olur",async t=>{
+  const b=bot(t), text="/yeniden instagram https://x.com/i/status/2132752262627721636";
+  await b.send({text:text.split(" ").at(-1)});
+  assert.match(await b.send({text,message_id:201}),/Yeni montaj/);
+  const kohne=b.items()[1];
+  b.now+=86400e3-1000;
+  assert.match(await b.send({text,message_id:202}),/artıq var/);
+  b.now+=2000;
+  assert.match(await b.send({text,message_id:203}),/Yeni montaj.*Instagram/);
+  // Köhnə sətir yenisi ilə əvəz olunur, adi tapşırıq qalır.
+  assert.deepEqual(b.items().map(x=>x.berpa?.msg),[undefined,203]);
+  assert.equal(SB.novbeYaz(b.nv,kohne,b.now,basla),"var");
+  b.nv.yaz({items:[{...kohne,edildi:1}]});
+  assert.match(await b.send({text,message_id:204}),/artıq var/);
+});
 test("/yeniden faylın şifrəsini, izahını, ayrıca hesab seçimini və sahib imzasını qoruyur",async t=>{
   const b=bot(t);
   await b.send({video:file,caption:"/yeniden instagram,facebook Yeni başlıq"});

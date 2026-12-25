@@ -178,6 +178,27 @@ test("ilk göndərişin YouTube və TikTok növbəsi hazır əmri atdırmır, ba
   assert.equal(T.gozleyen(gonderilen.state,now,x),null);
   child.emit("exit",0);
 });
+test("paylaşılmadan vaxtı bitən əmr sahibə bir dəfə yazılır, paylaşılan və geri götürülən əmrə mesaj getmir",async t=>{
+  const {al,imza,env,root}=hazir(t), H=script("v2/hal"), B=script("v2/boru"), mesaj=[];
+  const [a]=await al([imza({id,u:url,link})]), son=Date.parse(gelib)+86400e3;
+  Object.assign(env,{VIDEO_V2_CANLI:"1",VIDEO_SAHIB_BASLA:new Date(now-86400e3).toISOString()});
+  const run=(state,vaxt,list)=>B.boru({env,state,dir:root,root,now:vaxt,log:()=>{},siyaset:()=>"",
+    topla:async()=>({namized:list,rss:[]}),fetch:async()=>{throw Error("offlayn");},
+    endir:async()=>assert.fail("saxlanan əmr montaja getməz"),bildir:async(e,m)=>{mesaj.push(m);return true;}});
+  const qur=()=>({...H.bos(),sahibBildiris:{[a.id]:gelib+"|"+a.id+"|berpa"},
+    posted:[{id,title,hash,t:Math.floor(son/1000)-7200,pay:"sahib",nov:"sahib",nets:["facebook"],proses:false,cehdVaxt:{instagram:now}}]});
+  const x={...a,title};
+  let s=qur();
+  await run(s,son-60000,[x]); assert.deepEqual(mesaj,[]);
+  await run(s,son+60000,[]); await run(s,son+120000,[]);
+  assert.equal(mesaj.length,1);
+  assert.match(mesaj[0],/24 saatlıq vaxtı bitdi\.\nHələ lazımdırsa, linki yenidən göndərin/);
+  // Vaxtından xeyli əvvəl növbədən çıxarılıb.
+  s=qur(); await run(s,son-7200e3,[x]); await run(s,son+60000,[]);
+  // Artıq göndərilib.
+  s=qur(); await run(s,son-60000,[x]); s.posted.push({id:a.id,nets:["facebook"],t:Math.floor(son/1000)}); await run(s,son+60000,[]);
+  assert.equal(mesaj.length,1);
+});
 test("operatorun iki fayldakı eyni əmri 24 saat ərzində yalnız göstərilən SHA-256 üçün işləyir",async t=>{
   const {env,repo,config,al}=hazir(t);
   const a={id,link,v2u:url,gelib,berpa:true,a:"Numune",c:title};
