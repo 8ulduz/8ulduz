@@ -11,6 +11,8 @@ import json
 import os
 import pathlib
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -49,6 +51,9 @@ class ArchiveEndToEndTest(unittest.TestCase):
             patch.object(updater, 'write_digest', lambda *a, **k: []),
             patch.object(updater, 'write_subpages', lambda *a, **k: None),
             patch.object(updater, 'story_image_widths', lambda *a, **k: {}),
+            # Bölmələrdəki tıxac bloku şəbəkədən oxunur və repodakı .cache-ə yazırdı (TIXAC_CACHE, XRON_FILE idxal vaxtı bağlanır).
+            patch.object(updater, 'tixac_status', lambda *a, **k: ''),
+            patch.object(updater, 'XRON_FILE', root / '.cache' / 'xron.json'),
         ]
         for p in self.patches:
             p.start()
@@ -124,7 +129,7 @@ class ArchiveEndToEndTest(unittest.TestCase):
         return sorted(p.name for p in (self.root / 'xeber' / 'gun').iterdir() if p.is_dir())
 
     def test_story_removed_by_the_owner_leaves_its_day_page_the_section_and_the_sitemap(self):
-        keep, drop = story(1, hours=3), story(2, hours=3.5)
+        keep, drop = story(1, hours=3), story(2, hours=3)   # eyni an, eyni Bakı günü (3 və 3,5 saat 03:00–03:30-da iki gün idi)
         self.feed = [keep, drop]
         updater.write_public()
         day = self.root / 'xeber' / 'gun' / self.days()[0] / 'index.html'
@@ -155,12 +160,12 @@ class ArchiveEndToEndTest(unittest.TestCase):
         self.assertFalse([l for l in self.crawl_locs() if '/xeber/' in l], 'xəritədə xəbər səhifəsi qalmır')
         self.assertEqual(sorted(p.name for p in (self.root / 'xeber').glob('sitemap-*.xml')), [], 'boş günün xəritə faylı silinir')
 
-    def test_a_failed_step_upstream_does_not_wipe_the_archive(self):
+    def test_a_failed_step_does_not_wipe_the_archive(self):
         self.feed = [story(1, hours=3), story(2, hours=30)]
         updater.write_public()
-        before, locs = self.days(), self.crawl_locs()
+        before, locs, lastmods = self.days(), self.crawl_locs(), self.archive_lastmods()
         pages = {d: (self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in before}
-        for step in ('write_story_pages', '_story_titles'):
+        for step in ('write_story_pages', '_story_titles', 'write_story_archive'):
             self.new_job()
             with self.subTest(step=step), patch.object(updater, step, side_effect=RuntimeError('sınaq')):
                 updater.write_public()
@@ -168,6 +173,7 @@ class ArchiveEndToEndTest(unittest.TestCase):
                 for d in before:
                     self.assertEqual((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8'), pages[d])
                 self.assertEqual(set(self.crawl_locs()), set(locs), 'xəritədə günlər və xəbər səhifələri qalır')
+                self.assertEqual(self.archive_lastmods(), lastmods, 'arxivin lastmod-ları diskdəki səhifələrdəndir')
 
     def test_unreadable_titles_do_not_wipe_the_archive(self):
         self.feed = [story(1, hours=3), story(2, hours=30)]
@@ -206,7 +212,7 @@ class ArchiveEndToEndTest(unittest.TestCase):
         self.assertIn(f'{updater.SITE}xeber/{sid}/', self.crawl_locs())
         self.assertEqual(self.section_of(sid), ('gundem', ''), 'lentdən çıxmış öz səhifə öz bölməsindədir (səhifənin bölmə keçidi)')
 
-    def test_own_page_in_the_feed_is_under_its_feed_section_and_stays_there_after_leaving_the_feed(self):
+    def test_own_page_is_under_its_feed_section_in_the_feed_and_under_the_section_its_page_shows_after(self):
         moved = 'c' * 16
         self.feed = [dict(self.own_page(moved, 'Bölməsi dəyişən xəbər', 2, 'heyat'), category='medeniyyet')]
         updater.write_public()
@@ -217,6 +223,7 @@ class ArchiveEndToEndTest(unittest.TestCase):
         self.feed = [story(1, hours=3, category='iqtisadiyyat'), own]
         updater.write_public()
         self.assertEqual(self.section_of(sid), ('idman', ''))
+        self.assertEqual(self.section_of(moved), ('heyat', ''), 'lentdən çıxandan sonra səhifənin öz yol cərgəsindəki bölmə')
         day = self.root / 'xeber' / 'gun' / self.days()[0] / 'index.html'
         before = day.read_bytes()
         self.new_job()
@@ -329,6 +336,74 @@ class ArchiveEndToEndTest(unittest.TestCase):
         updater.write_public()
         self.assertEqual(stamp, day.stat().st_mtime_ns)
 
+    def test_corrected_headline_replaces_the_old_one_and_the_archive_index_keeps_its_own_lastmod(self):
+        t0 = updater.time.time()
+        a, b = story(1, hours=3), story(2, hours=30)
+        self.feed = [a, b]
+        with patch.object(updater.time, 'time', return_value=t0):
+            updater.write_public()
+        arch = self.archive_lastmods()
+        fixed = dict(a, title='Milli komanda yoldaşlıq oyununu Bakıda keçirəcək')   # mənbə başlığı düzəltdi (id eynidir)
+        self.feed = [fixed, b]
+        with patch.object(updater.time, 'time', return_value=t0 + 3600):
+            updater.write_public()
+        page = ''.join((self.root / 'xeber' / 'gun' / d / 'index.html').read_text(encoding='utf-8') for d in self.days())
+        self.assertIn(f'xeber/{a["id"]}/">{updater._xml(fixed["title"])}</a>', page, 'lentdəki yeni başlıq arxivdəki köhnəni əvəz edir')
+        self.assertNotIn(f'>{updater._xml(a["title"])}</a>', page)
+        day = datetime.datetime.fromtimestamp(updater._parse_dt(a['publishedAt']).timestamp(), updater.BAKU).date().isoformat()
+        now = self.archive_lastmods()
+        self.assertEqual(now[f'{updater.SITE}xeber/gun/{day}/'], updater._iso_utc(datetime.datetime.fromtimestamp(int(t0 + 3600), datetime.timezone.utc)))
+        self.assertEqual(now[f'{updater.SITE}xeber/gun/'], arch[f'{updater.SITE}xeber/gun/'], 'günlər və saylar eynidir: siyahının öz vaxtı qalır')
+        self.new_job()
+        with patch.object(updater, 'write_story_pages', side_effect=RuntimeError('sınaq')), \
+                patch.object(updater.time, 'time', return_value=t0 + 7200):
+            updater.write_public()
+        self.assertEqual(self.archive_lastmods(), now, 'saxlanan arxivdə də siyahının öz vaxtı, günlərin ən yenisi yox')
+
+    def test_titles_of_pages_out_of_the_feed_are_read_once_per_job(self):
+        self.feed = [story(i, hours=2 + i) for i in range(1, 6)]
+        updater.write_public()
+        self.new_job()
+        real, calls = updater._story_page_title, []
+        with patch.object(updater, '_story_page_title', lambda sid: calls.append(sid) or real(sid)):
+            updater.write_public()
+            first = len(calls)
+            updater.write_public()   # eyni işin növbəti dövrəsi
+        self.assertEqual(first, 5, 'yeni işdə hər səhifənin başlığı bir dəfə səhifədən')
+        self.assertEqual(len(calls), first, 'sonra keşdən: hər dövrədə ~28 000 səhifə açılmır')
+
+    def indexnow(self, now, key='0123456789abcdef' * 2):   # keyOf: 32 hex simvol
+        """social.yml-in IndexNow addımı (indexnow.cjs main) bu qovluqda, updater-in yazdığı sitemap.xml ilə. Şəbəkə saxtadır: hər
+        ünvan yayımdadır (200). Bildirilən ünvanları qaytarır."""
+        script = ("const [file, now, key] = process.argv.slice(1), urls = [];"
+                  "Date.now = () => Number(now); console.log = () => {};"
+                  "globalThis.fetch = async (url, init) => init.method === 'GET' ? { status: 200, text: async () => key }"
+                  " : init.method === 'HEAD' ? { status: 200 } : (urls.push(...JSON.parse(init.body).urlList), { status: 200 });"
+                  "require(file).main().then(() => process.stdout.write(JSON.stringify(urls)));")
+        (self.root / f'{key}.txt').write_text(key, encoding='utf-8')
+        cjs = pathlib.Path(updater.__file__).resolve().parent / '.github' / 'scripts' / 'indexnow.cjs'
+        out = subprocess.run(['node', '-e', script, str(cjs), str(int(now * 1000)), key], cwd=self.root, capture_output=True,
+                             text=True, check=True, timeout=60)
+        return [u for u in json.loads(out.stdout) if '/xeber/gun/' in u]
+
+    @unittest.skipUnless(shutil.which('node'), 'node yoxdur (CI-də var)')
+    def test_indexnow_sends_a_changed_day_again_from_the_sitemap_the_updater_wrote(self):
+        t0 = updater.time.time()
+        late, past_row = story(3, hours=30.5), story(2, hours=30.5)   # keçmiş gün; late-in səhifəsi gec açılır
+        self.feed = [story(1, hours=3), past_row]
+        with patch.object(updater.time, 'time', return_value=t0):
+            updater.write_public()
+        self.assertEqual(sorted(self.indexnow(t0 + 600)), sorted([f'{updater.SITE}xeber/gun/'] + [f'{updater.SITE}xeber/gun/{d}/' for d in self.days()]))
+        self.new_job()
+        self.feed = [late]
+        with patch.object(updater.time, 'time', return_value=t0 + 3600):
+            updater.write_public()
+        self.assertEqual(self.indexnow(t0 + 4200), [], 'dəyişib, amma 6 saat keçməyib')
+        past = datetime.datetime.fromtimestamp(updater._parse_dt(late['publishedAt']).timestamp(), updater.BAKU).date().isoformat()
+        self.assertEqual(sorted(self.indexnow(t0 + 7 * 3600)), [f'{updater.SITE}xeber/gun/', f'{updater.SITE}xeber/gun/{past}/'],
+                         'dəyişən gün və siyahı yenidən gedir, dəyişməyən günlər getmir')
+        self.assertEqual(self.indexnow(t0 + 20 * 3600), [], 'sonra dəyişməyibsə getmir')
+
 
 class ArchiveLimitsTest(unittest.TestCase):
     def test_section_page_stays_small_and_the_archive_keeps_every_page(self):
@@ -374,6 +449,20 @@ class ArchiveLimitsTest(unittest.TestCase):
             updater.write_story_sitemaps(stories)
             self.assertIn('a' * 16, (pathlib.Path(tmp) / 'sitemap-2026-12-25.xml').read_text(encoding='utf-8'))
             self.assertIn('b' * 16, (pathlib.Path(tmp) / 'sitemap-2026-12-24.xml').read_text(encoding='utf-8'))
+
+    def test_day_lists_newest_first_in_section_order_skips_untitled_pages_and_the_index_counts_each_day(self):
+        base = int(datetime.datetime(2026, 12, 24, 8, 0, tzinfo=datetime.timezone.utc).timestamp())   # Bakı 12:00
+        stories = {'1' * 16: [base, 4, 'idman'], '2' * 16: [base + 600, 4, 'idman'], '3' * 16: [base + 300, 4, 'gundem'],
+                   '4' * 16: [base + 900, 4, 'namelum'], '5' * 16: [base + 200, 4, 'idman'], '6' * 16: [base - 86400, 4, 'idman']}
+        titles = {sid: (f'Başlıq {sid[0]}', '') for sid in stories if sid != '5' * 16}   # 5-in başlığı heç yerdə oxunmadı
+        days = updater.story_archive_days(stories, titles)
+        self.assertEqual([r[1][0] for r in days['2026-12-24']], ['4', '2', '3', '1'], 'ən yenisi birinci, başlıqsız səhifə yoxdur')
+        page = updater.story_archive_page('2026-12-24', days['2026-12-24'])
+        heads = [s or d for s, d in re.findall(r'<h2>(?:<a href="[^"]*/bolme/([a-z0-9-]+)/">|(Digər))', page)]
+        self.assertEqual(heads, ['gundem', 'idman', 'Digər'], 'bölmələr SECTIONS sırası ilə, «Digər» sonda')
+        self.assertNotIn('5' * 16, page)
+        self.assertEqual(re.findall(r'xeber/gun/(\d{4}-\d{2}-\d{2})/">[^<]*</a> <small>(\d+) xəbər</small>', updater.story_archive_index(days)),
+                         [('2026-12-24', '4'), ('2026-12-23', '1')])
 
     def test_archive_page_escapes_titles_and_links_its_neighbours(self):
         title = 'A <b> & "__SITE__" __URL__ __MOD__ __CSP__ __ITEMS__'

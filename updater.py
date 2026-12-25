@@ -3225,7 +3225,7 @@ def story_archive_page(day, rows, newer=None, older=None):
     url = f"{SITE}xeber/gun/{day}/"
     title = f"{when}: günün xəbərləri"
     return _archive_html(title, f"8ulduz: {when} tarixinin {len(rows)} xəbəri bölmələr üzrə. Hər xəbərin səhifəsində onu yazan bütün mənbələr var.", url,
-                         f"{when} tarixində 8ulduz-da səhifəsi açılan {len(rows)} xəbər. Saatlar Bakı vaxtı ilə.", "".join(parts), nav,
+                         f"{when} tarixində dərc olunan və 8ulduz-da səhifəsi olan {len(rows)} xəbər. Saatlar dərc vaxtıdır, Bakı vaxtı ilə.", "".join(parts), nav,
                          [("8ulduz", SITE), ("Xəbər arxivi", f"{SITE}xeber/gun/"), (when, url)])
 
 def story_archive_index(days):
@@ -3345,7 +3345,9 @@ def write_story_sitemaps(stories):
     (sitemapindex, robots.txt). Fayl məzmunu dəyişməyibsə yazılmır; siyahıda olmayan günün faylı silinir. Fayllar xeber/ altındadır:
     xəritə yalnız öz qovluğundakı ünvanları sayır, publish_main də xeber/-i bütöv köçürür. Günlərin sayını qaytarır.
     Siyahıdakı lastmod faylın dəyişdiyi vaxtdır: dəyişməyən faylın köhnə vaxtı əvvəlki siyahıdan götürülür, gec qoşulan xəbər
-    (səhifəsi gün bitəndən sonra açılan) keçmiş günün faylını dəyişəndə vaxt indi olur."""
+    (səhifəsi gün bitəndən sonra açılan) keçmiş günün faylını dəyişəndə vaxt indi olur. Hər ünvanın öz lastmod-u isə xəbərin dərc
+    vaxtıdır (xeber/index.json-un 1-ci sahəsi), əvvəlki sitemap.xml-dəki kimi: səhifə mənbə əlavə olunanda yenidən yazılsa da dəyişmir,
+    çünki siyahıda səhifənin yazılma vaxtı saxlanmır."""
     utc = lambda ts: _iso_utc(datetime.datetime.fromtimestamp(ts, datetime.timezone.utc))
     now, days, changed = utc(int(time.time())), {}, {}
     try:

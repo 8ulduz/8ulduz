@@ -50,11 +50,15 @@ async function run({ index, state, key, pages = [], changed = {}, now = Date.now
   if (!key) { log("indexnow: açar faylı yoxdur"); return []; }
   if (state.key !== key) {
     sent = state.sent = {};
+    state.mod = {};
     state.key = key;
   }
+  // Arxiv səhifəsinin son bildirilən lastmod-u. Göndərmə vaxtı ilə müqayisə olunmur: göndərişdən bir az əvvəl yazılıb main-ə ondan sonra
+  // çatan versiyanın lastmod-u göndərmə vaxtından köhnədir və heç vaxt bildirilməzdi (B təftişi, 2026-12-25).
+  const mod = state.mod = Object.fromEntries(Object.entries(state.mod || {}).filter(([p]) => sent["p:" + p]));
   const candidates = pending(index, sent, now).slice(0, MAX);
   // Xəbərlər birinci; qalan yer digər səhifələrə (ilk dəfə bir neçə dövrəyə yayılır).
-  const due = p => !sent["p:" + p] || (changed[p] > sent["p:" + p] && now / 1000 - sent["p:" + p] >= RESEND_S);
+  const due = p => !sent["p:" + p] || (changed[p] > (mod[p] ?? sent["p:" + p]) && now / 1000 - sent["p:" + p] >= RESEND_S);
   const extra = pages.filter(due).slice(0, Math.max(0, MAX - candidates.length));
   if (!candidates.length && !extra.length) { log("indexnow: yeni səhifə yoxdur"); return []; }
   // Pages açar faylını yayımlamamış göndəriş başlamasın: xəbər səhifələri əvvəlcədən açıq ola bilər.
@@ -87,7 +91,10 @@ async function run({ index, state, key, pages = [], changed = {}, now = Date.now
     throw new Error(`indexnow: HTTP ${r.status}${code ? ` (${code})` : ""}`);
   }
   for (const id of ids) sent[id] = Math.floor(now / 1000);
-  for (const p of live) sent["p:" + p] = Math.floor(now / 1000);
+  for (const p of live) {
+    sent["p:" + p] = Math.floor(now / 1000);
+    if (changed[p]) mod[p] = changed[p];
+  }
   log(`indexnow: ${ids.length + live.length} səhifə bildirildi${live.length ? ` (${live.length} xidmət/mövzu səhifəsi)` : ""}`);
   return ids;
 }
@@ -105,5 +112,5 @@ async function main() {
   fs.writeFileSync(stateFile, JSON.stringify(state));
 }
 
-module.exports = { pending, run, keyOf, sitemapPages, archiveChanges };
+module.exports = { pending, run, keyOf, sitemapPages, archiveChanges, main };
 if (require.main === module) main().catch(e => { console.error(String(e?.message || e)); process.exitCode = 1; });

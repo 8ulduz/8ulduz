@@ -116,6 +116,31 @@ test("indexnow: a day archive page is sent again when it changed, at most every 
   assert.equal(posts.length, 2, "sonra dəyişməyibsə getmir");
 });
 
+// B təftişi (2026-12-25): müqayisə göndərmə vaxtı ilə idisə, göndərişdən az əvvəl yazılıb main-ə sonra çatan versiya heç getmirdi.
+test("indexnow: the archive index and a day are resent from exactly 6 hours, and a version stamped just before a resend still goes later (2026-12-25)", async () => {
+  const idx = "xeber/gun/", day = "xeber/gun/2026-12-24/";
+  const iso = t => new Date(t * 1000).toISOString();
+  const xml = (a, b) => `<urlset><url><loc>https://8ulduz.az/${idx}</loc><lastmod>${iso(a)}</lastmod></url><url><loc>https://8ulduz.az/${day}</loc><lastmod>${iso(b)}</lastmod></url></urlset>`;
+  const posts = [];
+  const fetch = async (url, init) => init.method === "GET" ? { status: 200, text: async () => "k".repeat(32) }
+    : init.method === "HEAD" ? { status: 200 } : (posts.push(JSON.parse(init.body).urlList), { status: 200 });
+  const state = {}, t0 = Math.floor(NOW / 1000), t1 = t0 + 6 * 3600;
+  const run = (now, a, b) => I.run({ index: {}, state, key: "k".repeat(32), pages: I.sitemapPages(xml(a, b)), changed: I.archiveChanges(xml(a, b)), now: now * 1000, fetch, log: () => {} });
+  await run(t0, t0 - 60, t0 - 60);
+  assert.deepEqual(posts[0], [`https://8ulduz.az/${idx}`, `https://8ulduz.az/${day}`]);
+  await run(t1 - 1, t0 + 100, t0 + 100);
+  assert.equal(posts.length, 1, "5 saat 59 dəqiqə 59 saniyə: hələ yox");
+  await run(t1, t0 + 100, t0 + 100);
+  assert.deepEqual(posts[1], [`https://8ulduz.az/${idx}`, `https://8ulduz.az/${day}`], "6 saat tamam: hər ikisi");
+  await run(t1 + 600, t1 - 120, t0 + 100);   // t1-dən 2 dəqiqə əvvəl yazılan siyahı main-ə göndərişdən sonra çatıb
+  assert.equal(posts.length, 2, "6 saat keçməyib");
+  await run(t1 + 6 * 3600, t1 - 120, t0 + 100);
+  assert.deepEqual(posts[2], [`https://8ulduz.az/${idx}`], "bildirilməmiş versiya gedir, dəyişməyən gün getmir");
+  await run(t1 + 13 * 3600, t1 - 120, t0 + 100);
+  assert.equal(posts.length, 3, "sonra yox");
+  assert.deepEqual(state.mod, { [idx]: t1 - 120, [day]: t0 + 100 }, "son bildirilən lastmod saxlanır");
+});
+
 test("indexnow: the workflow checks out every file the script reads (2026-11-13: sitemaps were missing from the sparse checkout, so no service page was ever sent)", () => {
   const root = path.join(__dirname, "..");
   const yml = fs.readFileSync(path.join(root, ".github/workflows/social.yml"), "utf8");
