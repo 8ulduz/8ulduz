@@ -545,6 +545,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
         if (!danisiq && sec.sahib) {
           danisiq=RP.ehtiyat(ilkin,sonS);
           if (danisiq) setir(log,"ses","ikinci dinləmə alınmadı, dəqiq modelin tam yazısı, dil "+danisiq.dil+" "+danisiq.dil_p,env);
+        } else if (RP.latinca(danisiq)) {
+          const duz=RP.berpa(ilkin,danisiq,sonS);
+          setir(log,"ses","ikinci dinləmə nitqi latın hərfləri ilə yazıb, "+(duz ? "kiril yazısı dəqiq modeldən götürüldü" : "dəqiq modelin yazısı uyğun gəlmir"),env);
+          if (duz) danisiq=duz;
         }
         if (!danisiq) return {ok:false,sebeb:"xarici replikalar səslə tutuşmadı"};
       } else if (bos(danisiq)) {

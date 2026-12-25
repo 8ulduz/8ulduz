@@ -31,7 +31,7 @@ function izler(rss,kanallar,kes,now,yerliSayt) {
     }))];
     // Lentdə olan məqalənin başlığı və bütün qaydaları olduğu kimi qalır.
     const tapilan=rss.filter(a=>a.source===m.ad && a.lang==="az" && a.category!=="dunya" &&
-      a.id && a.sourceUrl && uygun(title,a.title) && (!links.length || links.includes(a.sourceUrl)));
+      a.id && a.sourceUrl && [title,p.text.trim().split(/\r?\n/)[0]].some(t=>uygun(t,a.title)) && (!links.length || links.includes(a.sourceUrl)));
     if (tapilan.length) {
       for (const a of tapilan) {
         const t=Math.min(vaxt(a),p.at,vaxt(elave.get(a.sourceUrl)||a));
