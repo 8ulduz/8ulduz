@@ -37,30 +37,6 @@ v2 montaj: baxis yoxlama movzu cəhd 2 · 10:07:35
 v2 montaj: baxis cəhd 1 · 10:07:37
 v2 ölçü: xeber2 axtaris 7 s, boya 0 s (0), qelem 139 s (372), cem 152 s, video 59 s, 720x600, yuk 4.5 · 10:07:37
 v2 mərhələ: xeber2 son-kadr +164681 ms · 10:07:37
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2691dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — son 24 saatda API ilə 87/100
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2691dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2691dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2691dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 9 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
@@ -70,8 +46,39 @@ v2 sahib: 0 növbədə, təzə 0
 v2 merhele: instagram hazırlıq 50 s, növbə 0 s, qalıb 94 s
 v2 post: instagram — son 24 saatda API ilə 87/100
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 5dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — https://www.instagram.com/reel/DhXhuHqRJ4p/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-sumqayit24_az/25077 — Aybəniz Haşımova Polad Həşimovun anasını ziyarət etdi — instagram
+v2 merhele: tg-sumqayit24_az/25077 — aşkar 42 s (ilk oxunuş 40 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 158 s, yükləmə 67 s, cəmi 282 s
+v2 gecikme: tg-sumqayit24_az/25077 — Aybəniz Haşımova Polad Həşimovun anasını ziyarət etdi — aşkar 42 s (ilk oxunuş 40 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 158 s, yükləmə 67 s, cəmi 282 s, təzə instagram=https://www.instagram.com/reel/DhXhuHqRJ4p/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2693dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2693dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 22, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2693dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2693dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2693dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-sumqayit24_az/25077 — eyni video
 v2 skip: 2136401578781237370 — mövzu seçimi bağlıdır
 v2 skip: 2136401539266936996 — mövzu seçimi bağlıdır
 v2 skip: 2136391157026566226 — təhlükəsizlik rəddi yapışıqdır (qan: Leysan yağışları Kinşasada daşqınlara səbəb olub.)
@@ -85,11 +92,4 @@ v2 skip: tg-mediaaznews/219107 — təhlükəsizlik rəddi yapışıqdır (usaq:
 v2 skip: 2136361166557307254 — eyni hadisə barədə artıq iki xəbər var
 v2 skip: tg-milli_az/54229 — təhlükəsizlik rəddi yapışıqdır (qan: Ötmə qaydalarının pozulması)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 2692dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25077 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2396 ms — gələn 116, blok 11, köhnə 0, təkrar 39, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhXhuHqRJ4p/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-sumqayit24_az/25077 — Aybəniz Haşımova Polad Həşimovun anasını ziyarət etdi — instagram
-v2 merhele: tg-sumqayit24_az/25077 — aşkar 42 s (ilk oxunuş 40 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 158 s, yükləmə 67 s, cəmi 282 s
-v2 gecikme: tg-sumqayit24_az/25077 — Aybəniz Haşımova Polad Həşimovun anasını ziyarət etdi — aşkar 42 s (ilk oxunuş 40 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 158 s, yükləmə 67 s, cəmi 282 s, təzə instagram=https://www.instagram.com/reel/DhXhuHqRJ4p/
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 2693dəq sahibin videosu artıq paylaşılıb
