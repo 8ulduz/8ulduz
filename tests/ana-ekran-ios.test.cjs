@@ -14,7 +14,7 @@ const UA = {
 };
 
 test("ios guide: each browser gets the arrow at its own Share button", async () => {
-  const { iosKind } = await load();
+  const { iosKind, iosGuide } = await load();
   assert.deepEqual(iosKind(UA.safari18), { kind: "safari", arrow: "bottom" }, "iOS 18 Safari: Paylaş aşağıda ortada");
   assert.deepEqual(iosKind(UA.safari26), { kind: "safari26", arrow: "none" }, "iOS 26: Paylaş ortada (Klassik) və ya ⋯ sağda (Kompakt) ola bilər, ox yanıltmasın");
   assert.doesNotMatch(iosGuide(UA.safari26, "ru").html, /ae-arrow/, "iOS 26-da ox yoxdur");
