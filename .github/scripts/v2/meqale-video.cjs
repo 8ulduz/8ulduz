@@ -70,16 +70,31 @@ function variant(url,embed) {
   const m=url?.match(/^https:\/\/newstube\.az\/get_file\/1\/[a-f0-9]{32}\/(\d{1,12})\/(\d{1,12})\/(\d{1,12})_(360|480|720|1080)p\.mp4\/$/);
   if (id && m && m[1]===String(Math.floor(Number(id)/1000)*1000) && m[2]===id && m[3]===id) return Number(m[4]);
 }
-function milli(x) {
-  return x.source==="Milli.az" && /^https:\/\/news\.milli\.az\/[\w-]+\/[1-9]\d{0,11}\.html$/.test(x.sourceUrl);
+// Pleyer yalnız adı yazılan saytın öz məqaləsində, mətn blokunun içində oxunur.
+const SAYTLAR={
+  "Milli.az":{unvan:/^https:\/\/news\.milli\.az\/[\w-]+\/[1-9]\d{0,11}\.html$/,blok:/<div\s+class=["']article_text["']\s*>/i},
+  "Day.Az":{unvan:/^https:\/\/news\.day\.az\/azerinews\/[1-9]\d{0,11}\.html$/,blok:/<div\s+class=["']article-body["']\s*>/i}
+};
+function newsTubeSayt(x) {
+  const s=Object.hasOwn(SAYTLAR,x.source) && SAYTLAR[x.source];
+  return s && s.unvan.test(x.sourceUrl) ? s : null;
+}
+// Açılmış <div>-in öz bağlanışına qədər olan hissə.
+function blokSonu(s) {
+  let d=1;
+  for (const m of s.matchAll(/<(\/?)div\b[^>]*>/gi)) if (!(d+=m[1]?-1:1)) return s.slice(0,m.index);
+  return "";
 }
 async function newsTube(html,x,now,sehife) {
-  if (!milli(x)) return;
+  const sayt=newsTubeSayt(x);
+  if (!sayt) return;
   const info=meqale(html,x,now);
   if (!info) return;
-  const bolme=temiz(html).split(/<div\s+class=["']article_text["']\s*>/i);
-  if (bolme.length!==2) return;
-  const body=bolme[1].split(/<\/div\s*>/i,1)[0];
+  const bolme=temiz(html).split(sayt.blok);
+  if (x.source==="Milli.az" ? bolme.length!==2 : bolme.length<2) return;
+  // Day.Az mətndən əvvəl şrift düymələrini iç-içə <div>-də, mətndən sonra isə
+  // reklamı eyni adlı ikinci blokda verir. Yalnız birinci blok oxunur.
+  const body=blokSonu(bolme[1]);
   const tags=[...body.matchAll(/<iframe\b[^>]*>/gi)];
   if (tags.length!==1) return;
   const pleyer=tags[0][0].match(/\ssrc=["']([^"']+)["']/i)?.[1];
@@ -100,4 +115,4 @@ async function newsTube(html,x,now,sehife) {
   }
   if (url) return {url,pleyer,publishedAt:info.publishedAt};
 }
-module.exports={elan,izler,meqale,newsTube,milli,variant};
+module.exports={elan,izler,meqale,newsTube,newsTubeSayt,variant};

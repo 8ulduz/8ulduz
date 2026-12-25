@@ -75,6 +75,34 @@ test("Etibarlı Bax.tv pleyerində yalnız ilk video və təsdiqli host keçir",
   assert.equal(x.url,"https://video.bax.tv/123/456.mp4");
   assert.equal(M.saytTesdiqli({...x,pleyer:""}),false);
   assert.equal(M.saytTesdiqli({...x,url:"https://bax.tv/123/456.mp4"}),false);
+  // Platforma faylları nömrəli serverə köçürüb (2026-12-24, Qafqazinfo, embed/230461).
+  assert.equal(M.saytTesdiqli({...x,url:"https://cdn2.bax.tv/5553/1798142283.mp4"}),true);
+  for (const url of ["https://cdni2.bax.tv/5553/1.mp4","https://cdn2.bax.tv.evil.test/5553/1.mp4","https://cdn2.bax.tv/5553/1.mp4?a=1#b","https://cdn2.bax.tv/reklam/1.mp4"])
+    assert.equal(M.saytTesdiqli({...x,url}),false,url);
+});
+test("Video işarəsi yalnız məqalənin ünvanında olsa da pleyer oxunur, domendəki söz işarə deyil",async()=>{
+  const frame="https://bax.tv/embed/230461.html", url="https://cdn2.bax.tv/5553/1798142283.mp4";
+  const f=u=>u===frame?'<video><source src="'+url+'"></video>':'<iframe src="'+frame+'"></iframe>';
+  const x={...news,source:"Qafqazinfo",video:false,title:"Bakıda VAZ 2107 ağaca çırpıldı",
+    sourceUrl:"https://www.qafqazinfo.az/news/detail/bakida-vaz-2107-agaca-cirpildi-video-533184"};
+  const [v]=(await hazirla([x],f).run()).namized;
+  assert.equal(v.url,url);
+  for (const sourceUrl of [x.sourceUrl.replace("-video-","-"),"https://video.qafqazinfo.az/news/detail/bakida-533184"]) {
+    const a=hazirla([{...x,sourceUrl}],f);
+    assert.deepEqual((await a.run()).namized,[]);
+    assert.equal(a.calls.length,0);
+  }
+});
+test("Publika.az: </article>-dən əvvəl başlayan köhnə xəbər kəsilir, xəbərin öz faylı qalır",async()=>{
+  const x={...news,nov:"rss",source:"Publika.az",sourceUrl:"https://publika.az/news/hadise/654681.html",video:false};
+  const bas="<title>"+x.title+" | Publika.az</title><article><h1>"+x.title+"</h1>";
+  const kohne='<h1>Marmarisdə meşə yanğını davam edir</h1><video src="https://publika.az/storage/2022/kohne.mp4"></video></article>';
+  const oz='<video><source src="https://publika.az/storage/2026/12/24/rf.mp4"></video>';
+  const oxu=h=>M.saytFayli(x,async()=>new Response(h),AbortSignal.timeout(5000),now,[],false,false);
+  assert.equal((await oxu(bas+oz+kohne)).url,"https://publika.az/storage/2026/12/24/rf.mp4");
+  assert.equal(await oxu(bas+"<p>Mətn</p>"+kohne),undefined);
+  // Bağlanmamış, amma kəsilməmiş səhifə etibarlı məqalə sayılmır.
+  assert.equal(await oxu(bas+oz),undefined);
 });
 test("Səhifəyə yeni ad və vaxt verilsə belə ilk dərc irəli çəkilmir",async()=>{
   const items=[{...news}];
@@ -247,6 +275,22 @@ test("Milli.az xəbərinin NewsTube pleyerində yalnız məqalənin öz faylı, 
     assert.equal((await b.run()).namized.length,0);
     assert.equal(b.calls.length,1);
   }
+});
+
+test("Day.Az-ın NewsTube pleyeri yalnız məqalənin öz mətn blokundan oxunur",async()=>{
+  const x={...news,source:"Day.Az",sourceUrl:"https://news.day.az/azerinews/1883831.html"};
+  const frame="https://newstube.az/embed/204949", mp4="https://newstube.az/get_file/1/"+"a".repeat(32)+"/204000/204949/204949_720p.mp4/";
+  const cer='<iframe src="'+frame+'"></iframe>';
+  const html=(ic,son="")=>meta(x)+'<div class="article-body"><div><div>A</div></div><p>'+ic+'</p></div><div class="article-body">'+son+"</div>";
+  const player='<script>var video_url = [];\nvideo_url.push("[720p]'+mp4+'");\nfunction makeCorrelator() {} var player = new Playerjs({id: "daytube_player",file: video_url.toString(),embed: "'+frame+'"});</script>';
+  const run=async(h,a=x)=>(await hazirla([a],u=>u===frame?player:h).run()).namized;
+  const [v]=await run(html(cer));
+  assert.equal(v.url,mp4);
+  assert.equal(M.urlOlur(v.url,v),true);
+  assert.equal((await run(html("mətn",cer))).length,0,"sonrakı blok xəbərin deyil");
+  assert.equal((await run(html(cer+cer))).length,0);
+  assert.equal(M.saytTesdiqli({...v,sourceUrl:"https://news.day.az/politics/1883831.html"}),false);
+  assert.equal(M.saytTesdiqli({...v,source:"APA"}),false);
 });
 
 test("Telegram faylı olmayan video elanı yalnız öz saytının eyni vaxtlı məqaləsinə aparır",async()=>{
