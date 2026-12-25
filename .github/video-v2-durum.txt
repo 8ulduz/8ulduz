@@ -1,5 +1,3 @@
-v2 gecikme: 2136519837883011525 — Almanyada bir avtoyolda 280 km/s sürətlə gedən Teslanın təkərinin partladığı anlar: — aşkar 2199 s, endirmə 0 s, tərcümə 6 s, montaj 9 s, yükləmə 86 s, cəmi 2305 s, təzə deyil facebook=https://www.facebook.com/reel/1942029950169922 instagram=https://www.instagram.com/reel/DhYa6oHzipb/ telegram=https://t.me/sekkizulduz_az/2023
-v2 montaj: baxis cəhd 2 · 18:37:08
 v2 ölçü: baxis axtaris 1 s, boya 5 s (6), qelem 0 s (0), cem 11 s, video 4 s, 640x384, yuk 0.4 · 18:37:21
 v2 ölçü: baxis axtaris 1 s, boya 3 s (3), qelem 0 s (0), cem 9 s, video 4 s, 640x384, yuk 0.8 · 18:37:35
 v2 ölçü: baxis axtaris 1 s, boya 1 s (3), qelem 17 s (124), cem 23 s, video 4 s, 640x384, yuk 1.1 · 18:38:03
@@ -36,10 +34,6 @@ v2 mərhələ: xeber ffmpeg +17574 ms · 18:45:33
 v2 ölçü: xeber başlayır, video 58 s, nişan 2, başlıq 1, qalan 323 s · 18:45:33
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3209dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50609 1dəq keçdi | 2136531847660306718 8dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 118dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3209dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50609 1dəq keçdi | 2136531847660306718 8dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -74,11 +68,11 @@ v2 mərhələ: xeber2 endirme +127 ms · 18:46:43
 v2 mərhələ: xeber2 kadr +1528 ms · 18:46:44
 v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 11, emalda 1, son saatda 2
 v2 mərhələ: xeber2 yoxlama +3197 ms · 18:46:46
-v2 skip: 2136514415524737528 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
-v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
-v2 skip: 2136511481503957487 — mövzu seçimi bağlıdır
-v2 skip: 2136510281899753502 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 5 namizəd (başqa 2, keçdi 2, təhlükəsizlik 1): 2135726299671142863 3210dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50609 2dəq keçdi | ig-18171019054491159 2dəq keçdi | 2136531847660306718 9dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 mərhələ: xeber2 nitq +10149 ms · 18:46:53
 v2 skip: ig-17928360252221207 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136509460059418986 — mövzu seçimi bağlıdır
 v2 skip: 2136504808978936035 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -91,5 +85,11 @@ v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi:
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 5 namizəd (başqa 2, keçdi 2, təhlükəsizlik 1): 2135726299671142863 3210dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50609 2dəq keçdi | ig-18171019054491159 2dəq keçdi | 2136531847660306718 9dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 884 ms — gələn 136, blok 21, köhnə 2, təkrar 37, sahib 0, təcili 1, az 0, dünya 16, geniş 0, 6dəq-az 2, kvota-az 0
+v2 secim: 1607 ms — gələn 137, blok 21, köhnə 2, təkrar 37, sahib 0, təcili 1, az 0, dünya 17, geniş 0, 6dəq-az 2, kvota-az 0
+v2 mərhələ: xeber2 basliq +14165 ms · 18:46:57
+v2 fetch: əlavə lent 47/66, fasilə 4, müddət 18912 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/2/0, olke.az xeta, kanal_404 2, lent_404 2, kanal_500 1, FB graph_100
+v2 fetch: yerli dövrə 29998 ms, müddət 18912 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k500,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
