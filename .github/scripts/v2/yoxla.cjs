@@ -1,6 +1,6 @@
 "use strict";
 // Bir kadr sorğusu: təhlükəsizlik + süni görüntü + təsvir + başlıq. İkinci sorğu başlığı kadrla yoxlayır və xarici danışığı tərcümə edir.
-const { redmi, menaliBasliq: ilkinBasliq, menbeSetri } = require("./qayda.cjs");
+const { redmi, menaliBasliq: ilkinBasliq, menbeSetri, butovSetirler } = require("./qayda.cjs");
 // Ortaq hərflər türkcə mətni azərbaycanca etmir. Dil yoxlaması
 // başlığı hazırlayanda aparılır. Orijinal danışığı dəyişmirik.
 function menaliBasliq(s) {
@@ -71,8 +71,10 @@ Türkcə mənbəni olduğu kimi təkrarlama. Adları, şəkilçiləri və xəbə
 `;
 function cumleler(m) {
   const list = [];
-  for (const s of [m.menbe,m.nitq]) {
-    if (typeof s !== "string") continue;
+  for (const xam of [m.menbe,m.nitq]) {
+    if (typeof xam !== "string") continue;
+    // Sətirlərə bölünmüş cümlə bir sübutdur, yarısı ayrıca verilməsin.
+    const s = xam===m.menbe ? butovSetirler(xam).map(x=>x.s).join("\n") : xam;
     for (const hisse of s.split(/(?<=[.!?])\s+|\n+/u)) {
       const metn = hisse.trim();
       if (metn.length >= 4) list.push({sira:list.length+1,metn});
@@ -398,27 +400,58 @@ function bendItib(src,m) {
 }
 // Orijinal sözlərin latın hərfləri ilə köçürülməsi tərcümə deyil:
 // «Говорят на новом…» → «Qovoryat na novom Lisyane» (X 2136176748110790745).
-// Adlar (cümlə ortasında böyük hərf), qısaltma və rəqəmli modellər sayılmır.
+// Ad, marka və beynəlxalq söz düzgün tərcümədə də eyni səslənir («Radar, lidar»),
+// lüğət də hər alınma sözü tanımır. Ona görə sübut yalnız köçürülmüş köməkçi və
+// işlək sözlər, ya da rus şəkilçili sözlərdir. Azərbaycan sözü əksini göstərir.
 const KIRIL={а:"a",б:"b",в:"v",г:"g",ґ:"g",д:"d",е:"e",ё:"io",ж:"j",з:"z",и:"i",і:"i",ї:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",
   т:"t",у:"u",ф:"f",х:"x",ц:"c",ч:"c",ш:"s",щ:"s",ъ:"",ы:"i",ь:"",э:"e",є:"ie",ю:"iu",я:"ia"};
-const LATIN={ə:"e",ı:"i",y:"i",q:"g",ğ:"g",ö:"o",ü:"u",ş:"s",ç:"c"};
-const seslenis=s=>[...s.toLocaleLowerCase("az")].map(c=>KIRIL[c] ?? LATIN[c] ?? c).join("");
-function kocurme(src,m) {
-  const D=require("../dil-yoxla.cjs"), L=D.lugat("az");
-  const orijinal=new Set((src.match(/\p{L}+/gu)||[]).map(seslenis));
-  let say=0, yad=0, eyni=0;
-  for (const cumle of m.split(/(?<=[.!?…])\s+/u)) {
-    for (const [i,s] of (cumle.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[]).entries()) {
-      if (s.length<3 || /\d/.test(s) || /^\p{Lu}{2}/u.test(s) || (i && /^\p{Lu}/u.test(s))) continue;
-      say++;
-      if (!D.taniyir(L,D.lowerAz(s.replace(/’/g,"'")))) yad++;
-      if (orijinal.has(seslenis(s))) eyni++;
-    }
+const LATIN={ə:"e",ı:"i",y:"i",q:"g",ğ:"g",ö:"o",ü:"u",ş:"s",ç:"c",w:"v"};
+const seslenis=s=>[...s.toLocaleLowerCase("az").replace(/[’'-]/g,"").replace(/shch|sch|sh/g,"ş").replace(/ch/g,"ç").replace(/zh/g,"j").replace(/kh|h/g,"x")]
+  .map(c=>KIRIL[c] ?? LATIN[c] ?? c).join("").replace(/i{2,}/g,"i");
+const RUS=new Set(("а без бы был была были было быть в вам вас ведь весь вот все всё всего всем всех вы где да давай даже для до его ее её если есть еще ещё " +
+  "ж же за здесь здравствуйте и из или им их к как какая какой ко когда конечно кто куда ладно ли меня мне много можно может мой моя мы на надо нам нас наш наша " +
+  "не него нее неё нет ни нибудь ничего но ну нужно о об он она они оно от очень по под пока пожалуйста потом потому почему при привет про просто раз с сейчас себя " +
+  "сегодня скоро со спасибо там так такая такие такой там тебе тебя теперь то тоже только тот тут ты у уже хорошо чем через что чтобы это этот эта эти этого этом я " +
+  "дома говорит говорят скажи смотри смотрите посмотрите знаю знаешь можем будет будем буду самая самый").split(" ").map(seslenis));
+const INGILIS=new Set(("the this that these those they them their there then than and are was were been being have has had not but you your yours for from with without " +
+  "what when where which who why how can could will would should shall must does did done don doesn didn isn it its is am i me my we us our he she his her him to of in on at by as if or so " +
+  "be do go get got let look just very much more most some any all now here come going thank thanks about into over because only also really").split(" "));
+const RUS_FEL=/(?:ает|яет|ует|еет|ёт|[дй]ет|ют|ят|ать|ять|ить|еть|ться|тся|ешь|ишь)$/u;
+const RUS_SONLUQ=/(?:[аеиыя](?:л|ла|ли|ло)|ого|его|ому|ему|ом|ой|ей|ая|яя|ую|юю|ые|ие|ый|ий|ое|ее|ами|ями|ах|ях)$/u;
+function yaxin(a,b) {
+  if (a===b) return true;
+  const hed=Math.max(a.length,b.length)>=9 ? 2 : Math.min(a.length,b.length)>=5 ? 1 : 0;
+  if (!hed || Math.abs(a.length-b.length)>hed) return false;
+  let evvel=Array.from({length:b.length+1},(_,i)=>i);
+  for (let i=1;i<=a.length;i++) {
+    const setir=[i];
+    for (let j=1;j<=b.length;j++) setir[j]=Math.min(evvel[j]+1,setir[j-1]+1,evvel[j-1]+(a[i-1]===b[j-1]?0:1));
+    evvel=setir;
   }
-  // Türkcə başlığın düzgün tərcüməsində də ortaq sözlər çoxdur, ona görə
-  // eyni sözlər yalnız lüğətdə tanınmayan sözlə birlikdə sübutdur.
-  return (yad>=2 && yad*2>=say) || (yad>=(/\p{Script=Cyrillic}/u.test(src) ? 1 : 2) && eyni>=3 && eyni*5>=say*3);
+  return evvel[b.length]<=hed;
 }
+// 2: köçürmədir. 1: hər sözü orijinaldakı kimi səslənir, amma ad və alınma söz də ola bilər.
+function kocurmeDerecesi(src,m) {
+  const D=require("../dil-yoxla.cjs"), L=D.lugat("az"), rus=/\p{Script=Cyrillic}/u.test(src);
+  const orijinal=(src.match(/\p{L}[\p{L}'’]*/gu)||[]).map((s,i)=>({s,kicik:i>0 && /^\p{Ll}/u.test(s),iz:seslenis(s)}));
+  const yad=new Set(), fel=new Set(), sonluq=new Set(), az=new Set(), hamisi=new Set();
+  let ozge=false;
+  for (const s of m.match(/\p{L}[\p{L}'’-]*/gu)||[]) {
+    const iz=seslenis(s), esli=orijinal.filter(o=>yaxin(o.iz,iz)), kicik=D.lowerAz(s.replace(/’/g,"'"));
+    const taninir=D.taniyir(L,kicik);
+    hamisi.add(iz);
+    if (!esli.length) { ozge=true; if (taninir && s.length>1) az.add(iz); continue; }
+    if (esli.some(o=>o.iz===iz && RUS.has(iz)) || (!rus && INGILIS.has(kicik.replace(/ı/g,"i")))) yad.add(iz);
+    else if (taninir) continue;
+    // Cümlənin ilk sözü ad da ola bilər, onu yalnız açıq fel sonluğu ilə say.
+    else if (esli.some(o=>RUS_FEL.test(o.s))) fel.add(iz);
+    else if (esli.some(o=>o.kicik && RUS_SONLUQ.test(o.s))) sonluq.add(iz);
+  }
+  const say=yad.size+fel.size+sonluq.size;
+  if ((rus && !az.size && (yad.size>0 || (fel.size>0 && hamisi.size>1) || sonluq.size>1)) || (say>=2 && say>az.size)) return 2;
+  return hamisi.size && !ozge ? 1 : 0;
+}
+const kocurme=(src,m)=>kocurmeDerecesi(src,m)===2;
 function tercumeSetri(src,t) {
   if (typeof t!=="string") return "";
   const m=t.replace(/\s+/gu," ").trim();
@@ -435,6 +468,10 @@ function setirOxu(j,orijinal,qismen=false,redakte=false) {
       j.setirler.length!==orijinal.length) return null;
   if (redakte && (!Array.isArray(j.yoxlama) || j.yoxlama.length!==orijinal.length)) return null;
   const list=orijinal.map((src,i)=>redakte && !tutusur(j.yoxlama[i]) ? "" : tercumeSetri(src,j.setirler[i]));
+  // Model bir sətri köçürübsə, eyni cavabda tamamilə eyni səslənən başqa sətir də
+  // şübhəlidir («Дом сгорел» → «Dom sqorel»). Təkrar sorğuda belə sətir tək qalmır.
+  const iz=orijinal.map((src,i)=>typeof j.setirler[i]==="string" ? kocurmeDerecesi(src,j.setirler[i]) : 0);
+  if (iz.includes(2)) iz.forEach((d,i)=>{ if (d) list[i]=""; });
   return qismen || list.every(Boolean) ? list : null;
 }
 async function sorgu(prompt, yollar, { env = process.env, fetch: f = globalThis.fetch, log = () => {}, gemini = null, tercume, redaksiya, ses } = {}) {

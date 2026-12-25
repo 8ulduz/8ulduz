@@ -104,42 +104,48 @@ function linksiz(s) {
 // İlk sətir rubrika, əsas xəbər növbəti sətir ola bilər. Seçim,
 // təkrar yoxlaması və montaj eyni mənbə başlığını görməlidir.
 const RUBRIKA = /^(?:son dəqiqə|təcili(?: xəbər)?|günün xəbəri|video|xəbər)[!:,. –—-]*$/iu;
-const QEYRI_XEBER = /[@#]|https?:|www\.|^\S+\.\p{L}{2,}\/|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu;
+const QEYRI_XEBER = /[@#]|https?:|www\.|^(?:abunə|ətraflı|bizi izlə|mənbə(?!\p{L}))/iu;
+const XIDMET = /^\(?(?:video|foto|görüntü|kadr|çəkiliş|видео|фото|источник|source|credit|photo|via)(?!\p{L})|^\S+\.\p{L}{2,}(?:\/|$)|abunə ol|follow|subscribe|link in bio|подпис|ссылк/iu;
+const HESAB = /\S\s+\d{1,3}\s*[:–-]\s*\d{1,3}\s+\S/u;
+const bezeksiz = s => s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"");
 // Müəllif cümləni sətirlərə bölə bilər: «…4 avtomobilin eyni anda ⏎ cərimələnməsinə
-// səbəb oldu» (tg-sia_az/14578). Yarımçıq sətir başlıq deyil, cümlənin sonunadək oxu.
-// Yarımçıqlığı sonda durğu işarəsinin olmaması ilə birlikdə davamın kiçik hərfi,
-// vergül, bağlayıcı və ya bitişik sətirdən əvvəlki yiyəlik hal göstərir.
-function davamdir(a, b, bosluq) {
-  const son = a.replace(/[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"");
-  if (!/\p{L}/u.test(son) || /[.!?…:;؟？]["»”)]*$/u.test(son) || QEYRI_XEBER.test(b) || kecidYazisi(b)) return false;
-  if (/^["“«(]?(?!\p{Extended_Pictographic})\p{Ll}/u.test(b)) return true;
+// səbəb oldu» (tg-sia_az/14578). Yarımçıq sətir başlıq deyil. Davamı bitişik sətrin
+// kiçik hərfi, vergül, bağlayıcı və ya böyük hərflə yazılmış yiyəlik hal göstərir.
+// Boş sətir həmişə sərhəddir. Rubrika, hesab, keçid və çağırış cümlənin davamı deyil.
+function davamdir(a, b) {
+  const son = bezeksiz(a);
+  if (!/\p{L}/u.test(son) || /[.!?…:;؟？]["»”)]*$/u.test(son) || RUBRIKA.test(son) || /^#[\p{L}\d_]+$/u.test(son) ||
+      QEYRI_XEBER.test(b) || XIDMET.test(b) || HESAB.test(b) || kecidYazisi(b)) return false;
+  // «iPhone» yeni cümlənin ilk sözü də ola bilər.
+  if (/^["“«(]?(?=[\p{Script=Latin}\p{Script=Cyrillic}])\p{Ll}(?!\p{Lu})/u.test(b)) return true;
   return /^["“«(]?[\p{L}\p{N}]/u.test(b) && (/(?:,|(?<!\p{L})(?:və|ki|ilə|həm|amma|lakin))$/iu.test(son) ||
-    (!bosluq && /\p{L}{2}n[ıiuü]n$/u.test(son.toLocaleLowerCase("az"))));
+    (!/\p{Ll}/u.test(son+b) && /N[IİUÜ]N$/u.test(son)));
 }
-function butovCumle(setirler, i) {
-  let {s} = setirler[i], n = i+1;
-  for (; n < setirler.length && n <= i+4 && s.length < 300; n++) {
-    const b = setirler[n].s.replace(/(?:\s*#[\p{L}\d_]+)+$/u,"");
-    if (!davamdir(s, b, setirler[n].bosluq)) break;
-    s += " " + (b.match(/^.*?[.!?…]["»”)]*(?=\s+["“«(]?\p{Lu})/u)?.[0] || b);
+function butovSetirler(metn) {
+  const out = [];
+  let bosluq = true;
+  for (const xam of String(metn || "").normalize("NFC").split(/\r?\n/)) {
+    const s = xam.trim();
+    if (!s) { bosluq = true; continue; }
+    const son = out.at(-1), davam = s.replace(/(?:\s*#[\p{L}\d_]+)+$/u,"");
+    if (!bosluq && son.say<5 && son.s.length<300 && davamdir(son.s,davam)) { son.s += " "+davam; son.say++; }
+    else out.push({s,say:1});
+    bosluq = false;
   }
-  return [s, ...setirler.slice(n).map(x=>x.s)];
+  return out;
 }
+// Ad və elmi dərəcənin nöqtəsi cümlənin sonu deyil: «S. Vurğun», «prof. Əliyev».
+const CUMLE_SONU = /(?<!(?<!\p{L})(?:\p{L}|prof|dos|akad|dr))[.!?…]["»”)]*(?=\s+["“«(]?[\p{Lu}\p{N}])/iu;
 function menbeSetri(metn) {
-  const xam = [];
-  let bosluq = false;
-  for (const s of String(metn || "").normalize("NFC").split(/\r?\n/).map(s=>s.trim())) {
-    if (s) xam.push({s,bosluq});
-    bosluq = !s;
-  }
-  while (xam.length && kecidYazisi(xam[0].s)) xam.shift();
-  // Rubrika sətri özü cümlə deyil, bütövlük ondan sonrakı xəbərə aiddir.
-  const bas = xam.length>1 && (!/\p{L}/u.test(xam[0].s) || /^#[\p{L}\d_]+$/u.test(xam[0].s) ||
-    RUBRIKA.test(xam[0].s.replace(/^[^\p{L}]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,""))) ? 1 : 0;
-  const setirler = xam.length ? [...xam.slice(0,bas).map(x=>x.s),...butovCumle(xam,bas)] : [];
+  const butov = butovSetirler(metn);
+  while (butov.length && kecidYazisi(butov[0].s)) butov.shift();
+  // Birləşən sətirdə sonrakı cümlə başlığa keçmir.
+  const setirler = butov.map(({s,say})=>{
+    const m = say>1 && s.match(CUMLE_SONU);
+    return m ? s.slice(0,m.index+m[0].length) : s;
+  });
   const [ilk="", ikinci=""] = setirler;
-  const sade = s=>s.replace(/^[\s\p{Extended_Pictographic}\ufe0f\u200d]+|[\s\p{Extended_Pictographic}\ufe0f\u200d]+$/gu,"").trim();
-  const ad = sade(ilk), fakt = sade(ikinci);
+  const ad = bezeksiz(ilk), fakt = bezeksiz(ikinci);
   const adi = {basliq:ilk};
   if (!fakt || ad.length>70 || /[?？؟]/.test(ad) || !/\p{L}/u.test(fakt) || QEYRI_XEBER.test(fakt)) return adi;
   if (RUBRIKA.test(ad) ||
@@ -639,6 +645,6 @@ module.exports = {
   kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
+  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, redmi,
   bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
 };

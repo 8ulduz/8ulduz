@@ -44,36 +44,38 @@ function oxu(j,aralar,qrup) {
 // Lite model rus nitqini hərdən latın hərfləri ilə qaytarır («Govoryat na novom
 // Lisyane», X 2136176748110790745). Belə yazıda sözlər təhrif olunur, tərcümə pozulur.
 const KIRIL_DIL=/^(?:ru|uk|be|bg|mk|rus|ukr|bel|bul|mkd)$/;
-function latinca(y) {
-  return Array.isArray(y?.hisseler) && y.hisseler.some(h=>KIRIL_DIL.test(h.dil) &&
-    !/\p{Script=Cyrillic}/u.test(h.m) && /(?<!\p{L})\p{Ll}{4,}/u.test(h.m));
-}
-// Dəqiq modelin öz əlifbası ilə yazdığı sətirlər əsas götürülür. İkinci dinləmədən
-// yalnız onun buraxdığı replikalar və nitqin səsdəki sonu gəlir. Qarışıq dildə və
-// dəqiq modelin əmin olmadığı yerdə heç nə qarışdırılmır.
+const latinSetir=h=>KIRIL_DIL.test(h?.dil) && !/\p{Script=Cyrillic}/u.test(h.m) && /(?<!\p{L})\p{Ll}{4,}/u.test(h.m);
+const latinca=y=>Array.isArray(y?.hisseler) && y.hisseler.some(latinSetir);
+const ortaq=(a,b)=>Math.min(a.s,b.s)-Math.max(a.b,b.b);
+const uzunluq=rows=>rows.reduce((n,h)=>n+[...h.m.replace(/(?:sh|ch|zh|kh|[iy](?=[aeou]))/giu,"x")].filter(c=>/[\p{L}\p{N}]/u.test(c)).length,0);
+// Latınca sətrin yerinə dəqiq modelin eyni vaxtdakı kiril yazısını qoy. Yalnız vaxtı
+// bütöv örtən və sözü çatışan yazı götürülür, qalan sətirlər ikinci dinləmədən olduğu
+// kimi qalır. Beləcə düzgün eşidilmiş və ya dəqiq modelin buraxdığı replika itmir.
 function berpa(ilkin,y,son) {
-  if (!latinca(y) || !ilkin?.audio || ilkin.deqiq!==true || ilkin.yalniz_dil===true || !(ilkin.dil_p>=.95) ||
-      !KIRIL_DIL.test(ilkin.dil) || !y.hisseler.every(h=>h.dil.slice(0,2)===ilkin.dil.slice(0,2))) return null;
-  const esas=A.hisseler(ilkin,son).filter(h=>/\p{Script=Cyrillic}/u.test(h.m)).map(h=>({...h,dil:ilkin.dil}));
-  if (!esas.length) return null;
-  const elave=[];
-  for (const g of y.hisseler) {
-    const ortaq=esas.map(h=>Math.min(h.s,g.s)-Math.max(h.b,g.b));
-    const cem=ortaq.reduce((c,x)=>c+Math.max(0,x),0);
-    if (cem*2<g.s-g.b) { elave.push({...g}); continue; }
-    const i=ortaq.findLastIndex(x=>x>0);
-    esas[i].son=Math.max(esas[i].son || 0,g.s);
+  if (!latinca(y) || !ilkin?.audio || ilkin.deqiq!==true || ilkin.yalniz_dil===true ||
+      !(ilkin.dil_p>=.95) || !KIRIL_DIL.test(ilkin.dil)) return null;
+  const esas=A.hisseler(ilkin,son), hisseler=[];
+  let evez=0;
+  for (let i=0;i<y.hisseler.length;) {
+    // Vaxtı kəsişən sətirlər bir hissədir: bir model böldüyünü o biri birləşdirə bilər.
+    const g=[y.hisseler[i++]], w=new Set();
+    for (let artdi=true;artdi;) {
+      artdi=false;
+      for (const h of esas) if (!w.has(h) && g.some(x=>ortaq(x,h)>.15)) { w.add(h); artdi=true; }
+      while (i<y.hisseler.length && [...w].some(h=>ortaq(y.hisseler[i],h)>.15)) { g.push(y.hisseler[i++]); artdi=true; }
+    }
+    const b=g[0].b, s=g.at(-1).s;
+    const yeni=[...w].sort((a,c)=>a.b-c.b).map(h=>({...h,b:Math.max(h.b,b),s:Math.min(h.s,s),dil:ilkin.dil}));
+    if (yeni.length) { yeni[0].b=b; yeni.at(-1).s=s; }
+    const uygun=g.some(latinSetir) && g.every(h=>h.dil.slice(0,2)===ilkin.dil.slice(0,2)) &&
+      yeni.some(h=>/\p{Script=Cyrillic}/u.test(h.m)) && yeni.every((h,k)=>h.s-h.b>=.3 && (!k || h.b>=yeni[k-1].s)) &&
+      A.ehate(g.map(h=>[h.b,h.s]),[...w],son) && uzunluq([...w])>=.7*uzunluq(g);
+    if (uygun) evez++;
+    hisseler.push(...(uygun ? yeni : g));
   }
-  const rows=[...esas,...elave].sort((a,b)=>a.b-b.b);
-  for (const [i,r] of rows.entries()) {
-    const novbeti=rows[i+1]?.b ?? son;
-    r.s=Math.min(Math.max(r.s,r.son || 0),Math.max(novbeti,r.b));
-    delete r.son;
-  }
-  const hisseler=rows.filter(r=>r.s>r.b);
-  if (hisseler.length!==rows.length || !A.ehate(ilkin.xarici_aralar,hisseler,son)) return null;
+  if (!evez || !A.ehate(ilkin.xarici_aralar,hisseler,son)) return null;
   const metn=hisseler.map(r=>r.m).join(" ");
-  return {...ilkin,metn,hisseler,soz:metn.split(/\s+/u).length,bos_xarici:0};
+  return {...y,metn,hisseler,soz:metn.split(/\s+/u).length,bos_xarici:0};
 }
 async function dinle(file,y,son,{env,fetch,log,al}={}) {
   if (!al && !env?.GEMINI_API_KEY) return null;

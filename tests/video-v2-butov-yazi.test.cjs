@@ -19,12 +19,13 @@ test("sətirlərə bölünmüş cümlə bütöv başlıq olur (tg-sia_az/14578)"
 
 test("davam kiçik hərf, vergül, bağlayıcı və yiyəlik halla tanınır",()=>{
   assert.equal(basliq("Prezidentin şəhidlərdən\ndanışarkən kövrəldiyi anlar"),"Prezidentin şəhidlərdən danışarkən kövrəldiyi anlar");
-  assert.equal(basliq("Elçin Quliyevlə Fərid Qayıbov\n\nbir arada"),"Elçin Quliyevlə Fərid Qayıbov bir arada");
+  assert.equal(basliq("Elçin Quliyevlə Fərid Qayıbov\nbir arada"),"Elçin Quliyevlə Fərid Qayıbov bir arada");
   assert.equal(basliq("QALİB ÖLKƏNİN\nQALİB PREZİDENTİ"),"QALİB ÖLKƏNİN QALİB PREZİDENTİ");
   assert.equal(basliq("Şar evi yerə enib,\n609 şar istifadə olunub"),"Şar evi yerə enib, 609 şar istifadə olunub");
   assert.equal(basliq("Bakıda\nyeni park\nsalınır"),"Bakıda yeni park salınır");
   assert.equal(basliq("Son dəqiqə\nQazaxda iki avtomobil\ntoqquşub"),"Qazaxda iki avtomobil toqquşub");
   assert.equal(basliq("Doğum gününüz\nmübarək #Azərbaycan #xəbər"),"Doğum gününüz mübarək");
+  assert.equal(basliq("Yol təmiri ilə əlaqədar\nbu gün S. Vurğun küçəsi bağlanacaq"),"Yol təmiri ilə əlaqədar bu gün S. Vurğun küçəsi bağlanacaq");
   // Davam sətrində cümlə bitibsə sonrakı cümlə başlığa keçmir.
   assert.equal(basliq("Maşın yoldan\nçıxıb. Hadisə Bakıda olub."),"Maşın yoldan çıxıb.");
 });
@@ -38,8 +39,28 @@ test("bitmiş başlığa ayrı cümlə, keçid, çağırış və siyahı qoşulm
     ["Pensiyalar ödənildi\nexample.az/xeber","Pensiyalar ödənildi"],
     ["Bakıda yol bağlanıb.\nsəbəb təmirdir","Bakıda yol bağlanıb."],
     ["Müdafiə xərcləri artacaq\n\nℹ️ Bundan əvvəl sammit olub","Müdafiə xərcləri artacaq"],
-    ["Qalib komandanın\n\nBu gün görüş olub","Qalib komandanın"],
+    // Boş sətir başlıqla mətnin sərhədidir, sayt xəbərinin mətni kiçik hərflə başlaya bilər.
+    ["Əli Əsədov qərar imzaladı\n\ngörməli, digər məsələlər həll edilməlidir","Əli Əsədov qərar imzaladı"],
+    ["Apple yeni telefonunu təqdim etdi\niPhone 18 modeli bahalaşıb","Apple yeni telefonunu təqdim etdi"],
+    ["Bakıda güclü yanğın olub\nfoto: AZƏRTAC","Bakıda güclü yanğın olub"],
+    ["Bakıda güclü yanğın olub\n(video)","Bakıda güclü yanğın olub"],
+    ["Bakıda güclü yanğın olub\noxu.az","Bakıda güclü yanğın olub"],
+    ["Bakıda güclü yanğın olub\nkanalımıza abunə olun","Bakıda güclü yanğın olub"],
+    ["Так выглядит новый Лисян\nподписывайся на канал","Так выглядит новый Лисян"],
+    ["Düzgün seçməyi öyrənin\nMütəxəssis qaydaları açıqladı","Düzgün seçməyi öyrənin"],
   ]) assert.equal(basliq(s),b,s);
+});
+
+test("hesab sətri başlığa yapışmır, komandaların sırası yoxlanır",()=>{
+  const s="Azərbaycan Kuboku,\nQarabağ 3:1 Neftçi";
+  assert.equal(Q.menbeSetri(s).hesab,"3:1");
+  assert.equal(Y.basliqSec("",{duzelis:"Azərbaycan Kuboku: Neftçi 3:1 Qarabağ",esas:"Qarabağ 3:1 Neftçi"},s),"");
+});
+
+test("sayt xəbərinin başlığı xülasəsinə qoşulmur",()=>{
+  const title="Bakıda tıxac olan ərazilər – SİYAHI", src=require("node:fs").readFileSync(require.resolve("../.github/scripts/v2/menbe.cjs"),"utf8");
+  assert.match(src,/\[a\.title,a\.summary\]\.filter\(Boolean\)\.join\("\\n\\n"\)/);
+  assert.equal(Y.menbeFormasi([title,"bu barədə NİİM məlumat yayıb"].join("\n\n")).ilkSetir,title);
 });
 
 test("rus və ingilis nitqinin köçürülməsi tərcümə sayılmır (X 2136176748110790745)",()=>{
@@ -47,7 +68,9 @@ test("rus və ingilis nitqinin köçürülməsi tərcümə sayılmır (X 2136176
   for (const m of ["Qovoryat na novom Lisyane L9 Lixiang","Govoryat, na novom Lisyane L9 Lixiang"])
     assert.equal(Y.tercumeSetri(src,m),"",m);
   assert.equal(Y.tercumeSetri("Qovoryat na novom Lisyane L9","Qovoryat, na novom Lisyane L9"),"");
-  assert.equal(Y.tercumeSetri("Осторожно, там лёд.","Ostorojno, tam lyod."),"");
+  for (const [s,m] of [["Осторожно, там лёд.","Ostorojno, tam lyod."],["у меня же","u menya je"],["Да, конечно.","Da, konechno."],
+    ["ЧТО СЛУЧИЛОСЬ С ЛЕГЕНДАРНОЙ ПОДВЕСКОЙ","ŞTO SLUÇİLOS S LEQENDARNOY PODVESKOY"],["Камера снимает номер.","Kamera snimaet nomer."]])
+    assert.equal(Y.tercumeSetri(s,m),"",m);
   assert.equal(Y.tercumeSetri("We are going to test the suspension today.","We are going to test the suspension today"),"");
   assert.equal(Y.basliqSec("",{duzelis:"Şto sluçilos s leqendarnoy podveskoy?",esas:"Что случилось с легендарной подвеской?"},"Что случилось с легендарной подвеской?"),"");
 });
@@ -58,8 +81,24 @@ test("düzgün tərcümə, adlar, markalar və türkcə başlığın tərcüməs
     ["Михаил Горбачёв","Mixail Qorbaçov"],
     ["Компания Audi, автомобиль Quattro","Audi şirkəti, Quattro avtomobili"],
     ["Elon Musk and Tim Cook met in Texas.","Elon Musk və Tim Cook Texasda görüşdülər."],
+    // Alınma söz, ad və nida lüğətdə olmaya bilər, bu, tərcüməni pozmur.
+    ["Лидар сканирует дорогу.","Lidar yolu skan edir."],
+    ["Радар, лидар, камера.","Radar, lidar, kamera."],
+    ["Подкаст, стрим, донат.","Podkast, strim, donat."],
+    ["Add the mozzarella and parmesan.","Motsarella və parmezan əlavə edin."],
+    ["Лобанов! Быков! Сюда!","Lobanov! Bıkov! Bura!"],
+    ["Sheldon! Leonard!","Şeldon! Leonard!"],
+    ["Mayday, mayday, mayday!","Meydey, meydey, meydey!"],
   ]) assert.equal(Y.tercumeSetri(s,m),m);
   assert.equal(Y.kocurme("Bakan yeni kararı bugün açıkladı","Nazir yeni qərarı bu gün açıqladı"),false);
+});
+
+test("bir sətir köçürülübsə, eyni cavabın şübhəli sətri də yenidən istənir",async()=>{
+  const rows=["Говорят, на новом Лисяне","Дом сгорел.","Дорога хорошая."].map((m,i)=>({b:i,s:i+1,m}));
+  const al=async setirler=>(await Y.sorgu(Y.YOXLA+JSON.stringify({duzelt:true,tercume:true,qismen:true,basliq:"Başlıq",hisseler:rows}),[],
+    {gemini:async()=>JSON.stringify({setirler})})).altyazi.map(c=>c.m);
+  assert.deepEqual(await al(["Qovoryat, na novom Lisyane","Dom sqorel.","Yol yaxşıdır."]),["","","Yol yaxşıdır."]);
+  assert.deepEqual(await al(["Deyirlər, yeni Lisyanda","Ev yandı.","Yol yaxşıdır."]),["Deyirlər, yeni Lisyanda","Ev yandı.","Yol yaxşıdır."]);
 });
 
 test("köçürülmüş sətir yenidən istənir və yalnız tərcümə qəbul olunur",async()=>{
@@ -79,7 +118,18 @@ test("köçürülmüş sətir yenidən istənir və yalnız tərcümə qəbul ol
   assert.deepEqual(sorgular,[false,true,false]);
 });
 
-test("latın hərfləri ilə yazılmış rus nitqi tanınır, dəqiq modelin yazısı üstün tutulur",()=>{
+// Real videonun dinləmələri (iş 51831660487 və 51832405467).
+const g=(b,s,m,dil="ru")=>({b,s,m,dil,danisan:"0:1",registr:"aşağı"});
+const w=rows=>rows.map(([b,s,m])=>({b,s,m}));
+const ilkin={audio:true,dil:"ru",dil_p:.984,deqiq:true,bos_xarici:1,xarici_aralar:[[.51,6.6],[17.02,21.16],[36.99,41.91]],hisseler:w([
+  [.5,6.4,"Говорят, на новом Лисяне Л-9 Ливис самая хорошая подвеска."],[17,18.8,"Показывает чудесные ролики."],
+  [37,40.9,"Не я трясу телефон, дорога у нас такая."]])};
+const berpa=(x,rows,ikinci,son)=>{
+  const k={...ilkin,xarici_aralar:x,hisseler:w(rows)};
+  return R.berpa(k,{...k,hisseler:ikinci},son)?.hisseler.map(h=>[h.b,h.s,h.m]);
+};
+
+test("latın hərfləri ilə yazılmış rus nitqi tanınır",()=>{
   const h=(m,dil="ru")=>({hisseler:[{b:0,s:3,m,dil}]});
   assert.equal(R.latinca(h("Qovoryat na novom Lisyane L9 Lixiang")),true);
   assert.equal(R.latinca(h("Говорят, на новом Лисяне L9 Lixiang")),false);
@@ -88,25 +138,28 @@ test("latın hərfləri ilə yazılmış rus nitqi tanınır, dəqiq modelin yaz
   assert.equal(R.latinca(null),false);
 });
 
-test("latınca yazılmış nitqdə dəqiq modelin kiril yazısı götürülür, buraxdığı replika itmir",()=>{
-  // Real videonun iki dinləməsi (iş 51831660487).
-  const ilkin={audio:true,dil:"ru",dil_p:.984,deqiq:true,bos_xarici:1,xarici_aralar:[[.51,6.6],[10.46,16],[17.02,21.16],[36.99,41.91]],hisseler:[
-    {b:.5,s:6.4,m:"Говорят, на новом Лисяне Л-9 Ливис самая хорошая подвеска."},{b:10.5,s:11.4,m:"Кто с тобой, Ливис?"},
-    {b:11.7,s:15.8,m:"Где твоя гидравлическая подвеска, которая"},{b:17,s:18.8,m:"Показывает чудесные ролики."},
-    {b:37,s:40.9,m:"Не я трясу телефон, дорога у нас такая."}]};
-  const g=(b,s,m,dil="ru")=>({b,s,m,dil,danisan:"0:1",registr:"aşağı"});
-  const y={...ilkin,hisseler:[g(.51,3.49,"Govoryat na novom Lisyane L9 Livis"),g(4.03,6.6,"Samaya horoshaya podveska"),g(10.46,11.59,"Chto s toboy Livis"),
-    g(11.96,12.87,"Gde tvoya"),g(13.6,16,"gidravlicheskaya podveska, kotoraya"),g(17.02,19.81,"pokazyvayut chudesnye roliki"),
-    g(20.09,21.16,"u menya zhe"),g(36.99,38.72,"Ne ne ya trisu telefonom"),g(39.23,41.91,"Dar dorogu u nas takaya")]};
+test("latınca sətrin yerinə dəqiq modelin kiril yazısı gəlir, buraxdığı replika itmir",()=>{
+  const y={...ilkin,hisseler:[g(.51,3.49,"Govoryat na novom Lisyane L9 Livis"),g(4.03,6.6,"Samaya horoshaya podveska"),
+    g(17.02,19.81,"pokazyvayut chudesnye roliki"),g(20.09,21.16,"u menya zhe"),
+    g(36.99,38.72,"Не не я трясу телефоном."),g(39.23,41.91,"dr-dr doroqu us takaya")]};
   const r=R.berpa(ilkin,y,41.91);
-  assert.deepEqual(r.hisseler.map(h=>h.m),[...ilkin.hisseler.slice(0,4).map(h=>h.m),"u menya zhe",ilkin.hisseler[4].m]);
+  assert.deepEqual(r.hisseler.map(h=>h.m),[ilkin.hisseler[0].m,ilkin.hisseler[1].m,"u menya zhe",ilkin.hisseler[2].m]);
   assert.ok(A.ehate(ilkin.xarici_aralar,A.hisseler(r,41.91),41.91));
   assert.ok(r.hisseler.every((h,i,a)=>h.s>h.b && (!i || h.b>=a[i-1].s)));
-  assert.equal(r.hisseler.at(-1).s,41.91);
   assert.equal(ilkin.hisseler[0].s,6.4);
-  // Kiril cavaba, qarışıq dilə və əmin olmayan modelə toxunulmur.
-  assert.equal(R.berpa(ilkin,{...y,hisseler:[g(.51,6.6,"Говорят, на новом")]},41.91),null);
-  assert.equal(R.berpa(ilkin,{...y,hisseler:[...y.hisseler,g(41.95,41.99,"hello there my friend","en")]},41.91),null);
-  assert.equal(R.berpa({...ilkin,dil_p:.7},y,41.91),null);
-  assert.equal(R.berpa({...ilkin,deqiq:false},y,41.91),null);
+  assert.equal(y.hisseler.length,6);
+});
+
+test("düzgün eşidilmiş sətir, çatışmayan söz, rəqəm və başqa dil itmir",()=>{
+  // Dəqiq model sözün yarısını yazmayıbsa, bütöv sətir qalır.
+  assert.equal(berpa([[17.02,21.16]],[[17,19.3,"Показывает чудесные ролики."]],[g(17.02,21.16,"pokazyvayut chudesnye roliki, u menya zhe drugaya")],21.16),undefined);
+  assert.equal(berpa([[4,18]],[[4,11.5,"Мы сегодня приехали на станцию."]],[g(4,18,"my segodnya priekhali na stantsiyu no ona zakryta do vesny")],18),undefined);
+  assert.equal(berpa([[0,8]],[[0,7.6,"Какая у вас машина?"]],[g(0,2.5,"Какая у вас машина?"),g(2.5,4.2,"Mercedes benz."),g(4.2,8,"А где вы её купили, в Баку?")],8),undefined);
+  assert.deepEqual(berpa([[17.02,18.9]],[[17,17.9,"Да, конечно, поеду."]],[g(17.02,18.9,"Da, konechno poedu.")],18.9),[[17.02,18.9,"Да, конечно, поеду."]]);
+  assert.deepEqual(berpa([[4,9]],[[4,7,"Сколько стоит эта машина?"],[7,9,"30 000."]],[g(4,9,"skolko stoit eta mashina 30000")],9),[[4,7,"Сколько стоит эта машина?"],[7,9,"30 000."]]);
+  assert.deepEqual(berpa([[0,3],[4,9]],[[0,3,"Здравствуйте, друзья."],[4,9,"Хелло май френд"]],[g(0,3,"zdravstvuyte druzya"),g(4,9,"hello my friend, how are you","en")],9),
+    [[0,3,"Здравствуйте, друзья."],[4,9,"hello my friend, how are you"]]);
+  const kohne=[g(.51,6.6,"Govoryat na novom Lisyane L9 samaya horoshaya podveska")];
+  for (const x of [{dil_p:.7},{deqiq:false},{yalniz_dil:true},{dil:"en"}]) assert.equal(R.berpa({...ilkin,...x},{...ilkin,hisseler:kohne},41.91),null);
+  assert.equal(R.berpa(ilkin,{...ilkin,hisseler:[g(.51,6.6,"Говорят, на новом")]},41.91),null);
 });
