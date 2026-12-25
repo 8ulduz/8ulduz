@@ -1,4 +1,3 @@
-v2 gecikme: hava-2026-12-26 — Hava proqnozu, 26 dekabr: Bakıda buludlu hava, +7°…+10° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 53 s, yükləmə 70 s, cəmi 74 s, təzə deyil instagram=https://www.instagram.com/reel/DhYWDxIBCLO/
 v2 montaj: baxis cəhd 1 · 17:46:32
 v2 ölçü: baxis axtaris 3 s, boya 24 s (105), qelem 36 s (113), cem 86 s, video 27 s, 480x580, yuk 2.6 · 17:48:07
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 27 s · 17:49:42
@@ -20,16 +19,12 @@ v2 montaj: baxis cəhd 1 · 17:52:10
 v2 montaj: baxis yoxlama kohne cəhd 1 · 17:52:17
 v2 montaj: baxis cəhd 1 · 17:52:28
 v2 montaj: baxis nitq replika cəhd 1 · 17:52:59
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 275 s · 17:53:09
 v2 montaj: baxis cəhd 1 · 17:53:09
 v2 mərhələ: xeber endirme +112 ms · 17:53:09
 v2 mərhələ: xeber kadr +1082 ms · 17:53:10
 v2 mərhələ: xeber yoxlama +1910 ms · 17:53:11
 v2 mərhələ: xeber nitq +5718 ms · 17:53:15
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3157dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 66dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis yoxlama movzu cəhd 1 · 17:53:17
@@ -74,6 +69,11 @@ v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3157dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis cəhd 2 · 17:53:52
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3157dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 67dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 montaj: baxis yoxlama yazi cəhd 2 · 17:54:07
 v2 skip: 2136499380089983283 — mövzu seçimi bağlıdır
 v2 skip: 2136491621118042306 — təhlükəsizlik rəddi yapışıqdır (qan: Nijerya'da pirinç dağıtılacağını duyan kalabalığın oluşturduğu izdiham)
 v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -89,7 +89,7 @@ v2 skip: 2136481592512299142 — təhlükəsizlik rəddi yapışıqdır (usaq: H
 v2 skip: 2136480838233600088 — mövzu seçimi bağlıdır
 v2 skip: 2136477088416706819 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 21 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 0/4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3157dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 67dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3158dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 67dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 610 ms — gələn 136, blok 28, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1599 ms — gələn 136, blok 28, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 16, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
