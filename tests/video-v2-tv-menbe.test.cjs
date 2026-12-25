@@ -190,3 +190,20 @@ test("Yeni saytların RSS-i video siyahısına düşür, başlıqdakı dırnaq k
     assert.equal(a.title,"Bakıda “Mercedes” yandı - VİDEO");
   }
 });
+
+test("bax.tv lentindən yalnız tanınan redaksiyanın öz videosu, faylı ilə birlikdə oxunur",async()=>{
+  const kart=(kredit,n,bas="Yasamalda qəza: iki maşın toqquşdu",vaxt="Wed, 16 Dec 2026 08:53:14 +0400")=>
+    '<item><title>'+bas+'</title><link>https://bax.tv/son-xeberler/yasamalda-qeza-'+n+'</link><pubDate>'+vaxt+'</pubDate>'+
+    '<media:credit>'+kredit+'</media:credit><media:content url="https://cdn2.bax.tv/790/'+n+'.mp4" type="video/mp4" medium="video" duration="36">'+
+    '<media:player url="https://bax.tv/embed/'+n+'.html"/></media:content></item>';
+  const r=tv.kanallar().find(k=>k.kanal==="bax.tv");
+  const list=await tv.oxu(r,{now,f:async()=>new Response(rss(kart("AvtosferTV",1)+kart("Naməlum",2)+kart("constructor",3)+
+    kart("AvtosferTV",4,"DYP QƏZA")+kart("AvtosferTV",5,undefined,"Wed, 16 Dec 2026 08:40:00 +0400")))});
+  assert.equal(list.length,1);
+  const [a]=list;
+  assert.equal(a.source,"Avtosfer.az");
+  assert.equal(a.video,true);
+  assert.equal(saytTesdiqli({...a,nov:"rss",...a.bax}),true);
+  assert.equal(saytTesdiqli({...a,nov:"rss",...a.bax,source:"APA"}),false);
+  assert.equal(saytTesdiqli({...a,nov:"rss",...a.bax,url:"https://evil.test/790/1.mp4"}),false);
+});

@@ -230,7 +230,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
     kes.set(x.sourceUrl,k);
     if (!Q.tezePenceresinde(now-k.ilk)) continue;
     x.publishedAt = new Date(k.ilk).toISOString();
-    if (isare || !siyahi.has(x.sourceUrl)) siyahi.set(x.sourceUrl,{x,k,isare,tgIz:a.tgIz===true});
+    if (isare || !siyahi.has(x.sourceUrl)) siyahi.set(x.sourceUrl,{x,k,isare,tgIz:a.tgIz===true,bax:a.bax});
   }
   // Ayrı oxunuşda əvvəl hər redaksiyanın ən yeni video xəbərinə
   // yer ayır. Eyni səhifənin ikinci sorğusu ilk sorğunu gözləyir.
@@ -248,7 +248,9 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
     }
     list.sort((a,b)=>Number(b.isare)-Number(a.isare) || (a.sira||0)-(b.sira||0));
   }
-  await Promise.allSettled(list.map(async ({x,k,isare,tgIz}) => {
+  await Promise.allSettled(list.map(async ({x,k,isare,tgIz,bax}) => {
+    // Portalın lentində fayl artıq var, səhifə sorğusu lazım deyil.
+    if (bax && !k.fayl && saytTesdiqli({...x,...bax})) k.fayl={url:bax.url,pleyer:bax.pleyer};
     if (isare && k.isare===false) k.sonra=0;
     const sor=!k.fayl && !k.gedir && now >= k.sonra && yer > 0 && !signal.aborted;
     if (qabaq && !sor) return;

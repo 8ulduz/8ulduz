@@ -1374,6 +1374,7 @@ TG_FALLBACK = {
     "Report": ("reportnewsaz", "report.az"),
     "ƏƏSMN": ("sosialgovaz", "sosial.gov.az"),
     "DOST Agentliyi": ("dostagentliyi", "dost.gov.az"),
+    "Pravda.az": ("Azpravda", "pravda.az"),
 }
 GNEWS_LIMIT = 12
 
