@@ -27,7 +27,6 @@ v2 montaj: baxis yoxlama kohne cəhd 1 · 17:38:55
 v2 montaj: baxis cəhd 1 · 17:39:05
 v2 montaj: sahib cəhd 1 · 17:39:25
 v2 mərhələ: sahib endirme +157 ms · 17:39:25
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3143dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 52dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 1: 2136176748110790745
 v2 mərhələ: sahib kadr +1965 ms · 17:39:27
 v2 mərhələ: sahib yoxlama +2831 ms · 17:39:28
@@ -93,3 +92,4 @@ v2 skip: 2136473808928112886 — mövzu seçimi bağlıdır
 v2 skip: 2136473287786115161 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 26 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 1 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3144dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 53dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 1 növbədə, təzə 1: 2136176748110790745
