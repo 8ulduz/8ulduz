@@ -36,11 +36,7 @@ v2 montaj: baxis cəhd 1 · 17:42:34
 v2 montaj: baxis yoxlama redd cəhd 1 · 17:42:49
 v2 montaj: baxis cəhd 4 · 17:42:54
 v2 gecikme: 2136176748110790745 — Çin avtomobilinin həqiqətdə reklam olunduğu kimi olmadığı göstərilir. — aşkar 81167 s, endirmə 1 s, tərcümə 70 s, montaj 89 s, yükləmə 54 s, cəmi 81385 s, təzə deyil facebook=https://www.facebook.com/reel/2244063442811606 instagram=https://www.instagram.com/reel/DhYVuM1hAaZ/ telegram=https://t.me/sekkizulduz_az/2021
-v2 post: instagram — https://www.instagram.com/reel/DhYWDxIBCLO/
-v2 post: hava-2026-12-26 — Hava proqnozu, 26 dekabr: Bakıda buludlu hava, +7°…+10° — instagram
-v2 merhele: hava-2026-12-26 — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 53 s, yükləmə 70 s, cəmi 74 s
 v2 gecikme: hava-2026-12-26 — Hava proqnozu, 26 dekabr: Bakıda buludlu hava, +7°…+10° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 53 s, yükləmə 70 s, cəmi 74 s, təzə deyil instagram=https://www.instagram.com/reel/DhYWDxIBCLO/
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 20 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3150dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 59dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 20 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
@@ -74,7 +70,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels v
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3150dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 60dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2136491621118042306 — təhlükəsizlik rəddi yapışıqdır (qan: Nijerya'da pirinç dağıtılacağını duyan kalabalığın oluşturduğu izdiham)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 20 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
+v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3151dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 60dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2136489877885919555 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136487378525081943 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -91,5 +90,6 @@ v2 skip: 2136475264775590367 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 22:03:18 gün AZ 27 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 20 digər 1 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 4
 v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3151dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 60dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1858 ms — gələn 139, blok 28, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1258 ms — gələn 139, blok 28, köhnə 0, təkrar 38, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 34-ci saniyədə hazırdır
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
