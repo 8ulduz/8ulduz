@@ -27,11 +27,6 @@ v2 mərhələ: xeber kadr +1642 ms · 18:43:11
 v2 mərhələ: xeber yoxlama +2170 ms · 18:43:12
 v2 montaj: xeber yoxlama redd cəhd 1 · 18:43:16
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
-v2 az: 2 namizəd (başqa 1, təhlükəsizlik 1): 2135726299671142863 3208dəq sahibin videosu artıq paylaşılıb | 2136504808978936035 117dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 montaj: baxis cəhd 2 · 18:44:50
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
@@ -74,6 +69,11 @@ v2 montaj: önbaxış xəbərə yol verir · 18:45:33
 v2 mərhələ: xeber ffmpeg +17574 ms · 18:45:33
 v2 ölçü: xeber başlayır, video 58 s, nişan 2, başlıq 1, qalan 323 s · 18:45:33
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
+v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3209dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50609 1dəq keçdi | 2136531847660306718 8dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 118dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 skip: 2136514652875952329 — mövzu seçimi bağlıdır
 v2 skip: 2136514415524737528 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18002634350834759 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzaları iki nəfərin ölümünə səbəb olub.)
 v2 skip: 2136512283601997939 — mövzu seçimi bağlıdır
@@ -90,6 +90,6 @@ v2 skip: ig-18137659627705431 — texnologiya videosu sahibin qərarı ilə daya
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 29 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 22:51:53 gün AZ 23 digər 1 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 0 təsdiq 5 şəxsi 4
 v2 az: 4 namizəd (başqa 2, keçdi 1, təhlükəsizlik 1): 2135726299671142863 3209dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50609 1dəq keçdi | 2136531847660306718 8dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2136504808978936035 118dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 908 ms — gələn 132, blok 20, köhnə 1, təkrar 37, sahib 0, təcili 1, az 0, dünya 12, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 secim: 598 ms — gələn 133, blok 20, köhnə 1, təkrar 37, sahib 0, təcili 1, az 0, dünya 13, geniş 0, 6dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
