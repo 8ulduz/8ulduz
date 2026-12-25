@@ -15,9 +15,14 @@ export function abzas(m) {
   for (let i = 0; i < c.length; i += n) out.push(c.slice(i, i + n).join(" "));
   return out;
 }
+// Azyaşlının ölümü, xəsarəti və ya cinayət işi: mənbənin xülasəsində adı ola bilər (Media haqqında Qanun 15.1.5) — xülasə göstərilmir. Öz
+// mətnimiz adsız yazılır (metn.cjs azyasliAd).
+const USAQ = /(^|[^\p{L}\p{N}])(uşa[qğ]|azyaşlı|körpə|yeniyetmə|şagird|məktəbli|qızcığaz|(1[0-7]|[1-9])[ -]?(yaşlı|yaşında|aylıq))/u;
+const ZERER = /(^|[^\p{L}])(öl[düəm]|həlak|boğul|dünyasını dəyiş|meyit|cəsəd|vəfat|can ver|zorakı|zorla|təcavüz|istismar|döy[üm]|bıçaq|güllə|xəsarət|yaralan|zəhərlən|qəza|vurul|yıxıl|yan[ğı]|itkin|itib|yoxa çıx|xəstə|hücum|intihar|narkotik|cinayət|məhkəmə|saxlanıl|şübhəli|həbs|qaçırıl|dəfn)/u;
 // Mənbənin xülasəsi başlıqdan artıq bir şey deyirmi: başlıqda olmayan azı 6 söz.
 export function xulase(a) {
-  const x = duz(a.summary), b = new Set(soz(duz(a.title)));
+  const x = duz(a.summary), b = new Set(soz(duz(a.title))), k = `${duz(a.title)} ${x}`.toLocaleLowerCase("az");
+  if (USAQ.test(k) && ZERER.test(k)) return "";
   return soz(x).filter(w => !b.has(w)).length >= 6 ? x : "";
 }
 export function html(a, d, qadagan = () => false) {

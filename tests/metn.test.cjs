@@ -45,6 +45,22 @@ test("metn: a text passes only with the source's own facts, names and numbers, i
   assert.ok(M.sonuKes(uzun).split(" ").length <= M.SOZ.max && /\.$/.test(M.sonuKes(uzun)), "uzun mətn cümlə sonunda dayanır");
 });
 
+test("metn: a child who died, was hurt or is a suspect is never named; other children's news and adults are untouched", () => {
+  const pis = ["Rusiyada yaşayan 14 yaşlı yeniyetmə Ə.Soyadov qəfil vəfat edib.", "Yeniyetmə Əli Soyadov avtomobilin altında qalıb.", "13 yaşlı Nigar Soyadova kanalda boğulub.", "14 yaşlı şagird Ə. Soyadov bıçaqlanıb.", "Xaricdə 12 yaşlı Con Smit məktəbdə güllələnib."];
+  const yaxsi = ["Rusiyada yaşayan 14 yaşlı yeniyetmə qəfil vəfat edib. O, atası ilə yaşayırmış.", "Məktəbli Əli Soyadov olimpiadada qalib olub.", "Bakıda oğurluqda şübhəli N.Soyadov saxlanılıb.", "2-ci sinif şagirdi zəhərlənib. Bakı Şəhər Prokurorluğu araşdırma aparır."];
+  for (const t of pis) { const w = M.azyasliAd(t); assert.match(w, /15\.1\.5/, t); assert.doesNotMatch(w, /Soyad|Smit/, "ad jurnala düşmür"); }
+  for (const t of yaxsi) assert.equal(M.azyasliAd(t), "", t);
+  assert.match(M.azyasliAd("Ailə Əli Soyadovun Rusiyada yaşadığını deyir.", "Azərbaycanlı yeniyetmə qəfil vəfat edib"), /15\.1\.5/, "başlıqdan da baxılır");
+  // Əvvəl yazılmış belə mətn silinir və adsız yazılmaq üçün növbəyə qayıdır.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "metn-az-")), s = Math.floor(now / 1000), durum = { id: {} };
+  try {
+    M.yazFayl(dir, "ab00000000000001", { t: s, b: "Yeniyetmə vəfat edib", m: pis[0], s: "Report", u: "https://report.az/1", c: "cemiyyet", n: 1, sn: 20 });
+    assert.equal(M.temizle(dir, now, () => false, durum), 1);
+    assert.equal(durum.id.ab00000000000001.y, 3);
+    assert.deepEqual(M.novbe([{ ...xeber(1), id: "ab00000000000001" }], durum, now, () => false).map(a => a.id), ["ab00000000000001"]);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("metn: the second reader and the owner's rule can both stop a text; no answer means no text", async () => {
   const log = () => {}, list = [is(), is(), is()];
   const cavab = { metnler: [{ n: 1, metn: YAXSI }, { n: 2, metn: "" }, { n: 3, metn: YAXSI }] };
@@ -94,6 +110,7 @@ test("metn: the page shows the text under the picture, escaped and policy-checke
     const x = m.html({ ...a, summary: "Tikinti 14 ay davam edib, dərslər yanvarın 5-də başlayacaq." }, null);
     assert.ok(x.includes("14 ay davam edib") && x.includes("Mənbə: Report"), "mənbənin xülasəsi olduğu kimi, mənbənin adı ilə");
     assert.equal(m.html({ ...a, summary: a.title + "." }, null), "<i hidden></i>", "başlığın təkrarı göstərilmir");
+    assert.equal(m.html({ ...a, title: "14 yaşlı yeniyetmə vəfat edib", summary: "Əli Soyadov atası ilə birlikdə Rusiyada yaşayırdı, dedilər." }, null), "<i hidden></i>", "azyaşlının adı xülasədən də düşmür");
     const S = {}; let n = 0; const ur = [];
     globalThis.fetch = async u => { ur.push(u); return { ok: true, json: async () => ({ [a.id]: d }) }; };
     m.start(S, () => n++, ok);

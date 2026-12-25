@@ -31,7 +31,7 @@ Xəbərə sonradan ən azı iki mənbə qoşulsa, mətn bir dəfə yenilənir.
 
 ## Saytda
 
-`assets/metn.js` tənbəl moduldur, yalnız xəbər səhifəsində yüklənir. Mətn gələnə qədər şəkildən aşağısı görünmür (ən çox 1,2 saniyə), ona görə səhifə sıçramır. Mətn yoxdursa mənbənin xülasəsi göstərilir; o da başlığın təkrarıdırsa, heç nə. Mətnin altında mənbəsi yazılır (süni intellekt qeydi yoxdur: sahib, 2026-12-25, «bu nəyə lazım»).
+`assets/metn.js` tənbəl moduldur, yalnız xəbər səhifəsində yüklənir. Mətn gələnə qədər şəkildən aşağısı görünmür (ən çox 1,2 saniyə), ona görə səhifə sıçramır. Mətn yoxdursa mənbənin xülasəsi göstərilir; o da başlığın təkrarıdırsa, heç nə. Azyaşlının (18 yaşdan kiçik) ölümü, xəsarəti və ya cinayət işi haqqında mətndə heç bir şəxs adı, inisial, məktəb və ünvan olmur (`azyasliAd`; Media haqqında Qanun 15.1.5): belə mətn yazılmır, bir dəfə adsız yenidən yazılır; əvvəl yazılıbsa silinir. Bu mövzuda mənbənin xülasəsi də göstərilmir. Mətnin altında mənbəsi yazılır (süni intellekt qeydi yoxdur: sahib, 2026-12-25, «bu nəyə lazım»).
 
 Google-un oxuduğu `xeber/<id>/` səhifələrinə bu mətn düşmür (`docs/axtaris-google.md`).
 

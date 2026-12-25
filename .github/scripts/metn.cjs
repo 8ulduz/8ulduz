@@ -11,6 +11,7 @@
 //     Azərbaycan dili qapısı; şübhəli söz bir-iki dəfə düzəlişə qayıdır (dilDovresi);
 //   - mənbədə olmayan ad və sözlə yazılan say (adSay), mənbənin cümləsini köçürmə (kocurme);
 //   - Prezident və birinci vitse-prezident haqqında mətn yazılmır (oz_xeber.needs_owner — sahibin təsdiqi lazımdır);
+//   - azyaşlının ölümü, xəsarəti və ya cinayət işi haqqında mətndə heç kimin adı olmur (azyasliAd);
 //   - ikinci sorğu: başqa göstərişlə redaktor mətni mənbə ilə tutuşdurur (YOXLA).
 //
 // Xəbər axınından tam ayrıdır (.github/workflows/metn.yml): düşsə də lent dayanmır, səhifə əvvəlki kimi açılır. Mətnlər main-ə və Pages-ə
@@ -20,6 +21,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), { execFileSync, spawnSync } = require("node:child_process");
 const V = require("./video-ssenari.cjs"), DY = require("./dil-yoxla.cjs"), GS = require("./gemini-say.cjs");
+const VQ = require("./video-qayda.cjs"), { dil } = require("./video-dil.cjs");
 
 const SAYT = "https://8ulduz.az/", XAM = "https://raw.githubusercontent.com/8ulduz/8ulduz/";
 const BUDAQ = "metn", SAXLA_GUN = 10, LENT_SAAT = 24;
@@ -30,7 +32,7 @@ const MENBE_MIN = 25;               // mənbənin mətni bundan az sözdürsə d
 const CEHD = 2;                     // bir xəbərə ən çox cəhd
 const SOSIAL = /(?:^|\.)(?:youtube\.com|youtu\.be|x\.com|twitter\.com|t\.me|instagram\.com|facebook\.com|tiktok\.com)$/;
 
-const KOCURUR = "mənbənin cümlələrini köçürür";
+const KOCURUR = "mənbənin cümlələrini köçürür", AZYASLI = "azyaşlının başına gələn hadisədə şəxsin adı var (Media haqqında Qanun 15.1.5)";
 const MOVZU = 0.4;                  // mənbənin mətni başlığın sözlərinin ən azı bu qədərini daşımalıdır
 
 const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -75,9 +77,11 @@ Qaydalar:
 - Mənbənin cümləsini köçürmə, öz sözlərinlə yaz. Başlığı təkrarlama.
 - Kimin dediyini saxla: iddianı fakt kimi yazma ("nazirliyin məlumatına görə", "onun sözlərinə görə").
 - Rəqəmləri mənbədəki kimi rəqəmlə yaz. Adları mənbədəki kimi yaz, inisial işlətmə.
+- Azyaşlının (18 yaşdan kiçik) ölümü, xəstəliyi, xəsarəti və ya cinayət işi haqqında xəbərdə heç kimin adını, soyadını, inisialını, məktəbini və ünvanını yazma: "14 yaşlı yeniyetmə" kimi yaz.
 - Dırnaqda sitat, keçid, telefon, emoji, nida və sual işarəsi, xəbər saytının və müxbirin adı, "bu gün", "dünən", "sabah" yazma — gün lazımdırsa tarixi yaz.
 - Mənbə mətnindəki başqa xəbərlərin, reklamın və menyunun sözlərini götürmə.
 - Mənbədə başlıqdan başqa heç nə deyilmirsə "metn" boş olsun.
+{qayda}
 {dil}
 Yalnız JSON qaytar: {"metnler": [{"n": 1, "metn": "..."}]}
 
@@ -92,7 +96,7 @@ Yalnız JSON qaytar: {"cavab": [{"n": 1, "dogru": true, "sebeb": ""}]}
 
 const oxuJSON = raw => { try { return JSON.parse(String(raw).replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch { return null; } };
 const menbeMetni = x => x.menbe.map((m, i) => `${x.menbe.length > 1 ? `${i + 1}-ci mənbə: ` : ""}${m.b && i ? m.b + ". " : ""}${m.m}`).join("\n");
-const yazPrompt = list => GOSTERIS.replace("{dil}", () => V.dilGosteris()).replace("{xeberler}", () => list.map((x, i) => `### Xəbər ${i + 1}\nBaşlıq: ${clean(x.a.title)}${x.kocurub ? "\nDiqqət: əvvəlki variant mənbənin cümlələrini təkrarlayırdı. Hər cümləni tamam başqa quruluşla yaz." : ""}\nMənbə mətni:\n${menbeMetni(x)}`).join("\n\n"));
+const yazPrompt = list => GOSTERIS.replace("{qayda}", () => VQ.GOSTERIS).replace("{dil}", () => V.dilGosteris()).replace("{xeberler}", () => list.map((x, i) => `### Xəbər ${i + 1}\nBaşlıq: ${clean(x.a.title)}${x.kocurub ? "\nDiqqət: əvvəlki variant mənbənin cümlələrini təkrarlayırdı. Hər cümləni tamam başqa quruluşla yaz." : ""}${x.adsiz ? "\nDiqqət: əvvəlki variantda azyaşlı haqqında xəbərdə ad vardı. Heç kimin adını, soyadını və inisialını yazma." : ""}\nMənbə mətni:\n${menbeMetni(x)}`).join("\n\n"));
 const yoxlaPrompt = list => YOXLA.replace("{bendler}", () => list.map((x, i) => `### ${i + 1}\nBaşlıq: ${clean(x.a.title)}\nMənbə mətni:\n${menbeMetni(x)}\nQısa mətn:\n${x.metn}`).join("\n\n"));
 
 // Mənbədə olmayan ad (cümlənin birinci sözü sayılmır — o, dil qapısındadır) və sözlə yazılan say. Səbəb və ya "".
@@ -112,13 +116,25 @@ function namelum(metn, menbe, basliq) {
   const y = (q?.subheli || []).filter(x => !var_.has(String(x.soz).toLocaleLowerCase("az")) && sozler(metn).includes(x.soz));
   return y.length ? `dil: ${DY.izah({ subheli: y })}` : "";
 }
+// Azyaşlının adı (2026-12-25, ilk canlı mətnlər: 14 yaşlı yeniyetmənin vəfatı xəbərində mənbənin «Ə.Soyad» yazılışı mətnə düşdü). Video yolunda
+// belə mövzunu qadaganMetn bütöv saxlayır, ümumi ad qaydası isə boşluqsuz inisialı və ölüm sözlərini tanımır. Burada mətndə azyaşlı və onun
+// başına gələn hadisə varsa HEÇ bir şəxs adı olmur — kimin adı olduğunu qayda ayıra bilməz. Ad jurnala yazılmır.
+const ZERER_SOZ = /(?<![\p{L}])(zəhərlən\p{L}*|qəza\p{L}*|vurul\p{L}*|yıxıl\p{L}*|yanğın\p{L}*|yanıq\p{L}*|altında qal\p{L}*|xəstəxana\p{L}*|reanimasiya\p{L}*|xəstəli\p{L}*|bıçaq\p{L}*|güllə\p{L}*|hücum\p{L}*|itib|itən|yoxa çıx\p{L}*|axtarış\p{L}*|intihar\p{L}*|narkotik\p{L}*|cinayət\p{L}*|məhkəmə\p{L}*|dəfn\p{L}*|ölən\p{L}*|ölmüş\p{L}*)/iu;
+const INISIAL = /(?<![\p{L}\p{N}])\p{Lu}\p{Ll}?\.\s?\p{Lu}\p{Ll}{2,}/u;
+const USAQ_AD = /(?<![\p{L}])(?:yaşlı|yaşında|azyaşlı|yeniyetmə|məktəbli|şagird|körpə|qız|oğlan|uşaq|təvəllüdlü)(?: (?:qız|oğlan|uşaq|yeniyetmə|məktəbli|şagird))? \p{Lu}\p{Ll}+(?:(?<!ın|in|un|ün|da|də|dan|dən) \p{Lu}\p{Ll}+)/u;
+function azyasliAd(metn, basliq = "", il = new Date().getFullYear()) {
+  const s = clean(`${basliq}. ${metn}`), lc = s.toLocaleLowerCase("az"), q = dil().qayda, var_ = r => r.test(s) || r.test(lc);
+  const usaq = var_(VQ.USAQ_SOZ) || var_(new RegExp(q.azyasli, "iu")) || [...s.matchAll(/(20\d\d)-c[ıiuü] il(?:də)? (?:təvəllüd|doğul)/gu)].some(m => il - m[1] <= 18);
+  if (!usaq || ![VQ.OLUM_SOZ, VQ.ZORAKILIQ_SOZ, ZERER_SOZ, new RegExp(q.hadise, "iu")].some(var_)) return "";
+  return [INISIAL, USAQ_AD, new RegExp(q.ad, "u")].some(r => r.test(clean(metn))) ? AZYASLI : "";
+}
 const sonuKes = m => { const c = cumleler(m); while (c.length > 2 && sozler(c.join(" ")).length > SOZ.max) c.pop(); return c.join(" "); };
 function sebebi(a, metn, menbe, qayda) {
   const n = sozler(metn).length;
   if (n < SOZ.min || n > SOZ.max) return `söz sayı ${n} (${SOZ.min}–${SOZ.max})`;
   if (/[«»"“”„]/.test(metn) && [...metn.matchAll(/[«"“„]([^«»"“”„]+)[»"”“]/g)].some(q => sozler(q[1]).length > 6)) return "sitat";
   if (/(?:^|\s)\+?\d[\d\s()-]{8,}\d/.test(metn) || /@|\p{Extended_Pictographic}/u.test(metn)) return "telefon, hesab və ya emoji";
-  return V.checkText(metn, menbe, a, qayda, HED) || adSay(metn, menbe, clean(a.title)) || (V.kocurme(metn, menbe).cox ? KOCURUR : "") || namelum(metn, menbe, clean(a.title));
+  return azyasliAd(metn, clean(a.title)) || V.checkText(metn, menbe, a, qayda, HED) || adSay(metn, menbe, clean(a.title)) || (V.kocurme(metn, menbe).cox ? KOCURUR : "") || namelum(metn, menbe, clean(a.title));
 }
 
 // Bir dəstə: [{ a, menbe: [{ s, u, b, m }] }] → hər element üçün { metn } və ya { yox: səbəb }; Gemini cavab verməyibsə null.
@@ -160,12 +176,14 @@ function yazFayl(dir, id, setir) {
   if (setir) d[id] = setir; else delete d[id];
   fs.writeFileSync(p, JSON.stringify(d));
 }
-// Köhnə və sonradan qadağan olunan (mənbə bağlanıb, xəbər sahib tərəfindən çıxarılıb) mətn silinir. Neçə mətn silindi.
-function temizle(dir, now, qayda) {
+// Köhnə və sonradan qadağan olunan (mənbə bağlanıb, xəbər sahib tərəfindən çıxarılıb) mətn silinir. Neçə mətn silindi. Azyaşlının adı olan
+// köhnə mətn də silinir və növbəyə adsız yazılmaq üçün qayıdır (durum).
+function temizle(dir, now, qayda, durum = null) {
   let n = 0;
   for (const f of fs.readdirSync(dir).filter(x => /^[0-9a-f]{2}\.json$/.test(x))) {
     const p = path.join(dir, f), d = faylOxu(p, {}), evvel = Object.keys(d).length;
     for (const [id, x] of Object.entries(d)) if (now / 1000 - x.t > SAXLA_GUN * 86400 || qayda({ id, title: x.b, summary: x.m, source: x.s, sourceUrl: x.u, category: x.c, lang: "az" })) delete d[id];
+    for (const [id, x] of Object.entries(d)) if (azyasliAd(x.m, x.b)) { delete d[id]; if (durum) durum.id[id] = { t: Math.floor(now / 1000) - 601, n: x.n, c: 1, y: 3 }; }
     const qalan = Object.keys(d).length;
     if (qalan === evvel) continue;
     n += evvel - qalan;
@@ -217,7 +235,7 @@ async function dovre(root, dir, { now = Date.now(), log = console.log, env = pro
   if (durum.gun !== gun) Object.assign(durum, { gun, say: 0 });
   const s = Math.floor(now / 1000);
   for (const [id, d] of Object.entries(durum.id)) if (s - d.t > 2 * LENT_SAAT * 3600) delete durum.id[id];
-  const silindi = temizle(dir, now, qayda), rows = await lent(now);
+  const silindi = temizle(dir, now, qayda, durum), rows = await lent(now);
   if (rows.length < 50) log(`mətn: lent alınmadı (${rows.length})`);
   let list = novbe(rows, durum, now, qayda), yazildi = 0;
   const novbede = list.length, sebebler = {};
@@ -231,7 +249,7 @@ async function dovre(root, dir, { now = Date.now(), log = console.log, env = pro
     const hazir = [];
     for (const x of parca) {
       x.menbe = x.menbe.map((m, i) => ({ ...m, m: clean(metnler[m.u]).slice(0, i ? 1500 : 3000) })).filter(m => sozler(m.m).length >= 12 && movzu(x.a.title, `${m.b === clean(x.a.title) ? "" : m.b} ${m.m}`) >= MOVZU);
-      x.kocurub = durum.id[x.a.id]?.y === 2;
+      x.kocurub = durum.id[x.a.id]?.y === 2; x.adsiz = durum.id[x.a.id]?.y === 3;
       if (sozler(menbeMetni(x)).length < MENBE_MIN) { qeyd(x.a, { y: 1 }); sebebler["mənbənin mətni yoxdur"] = (sebebler["mənbənin mətni yoxdur"] || 0) + 1; }
       else hazir.push(x);
     }
@@ -245,7 +263,7 @@ async function dovre(root, dir, { now = Date.now(), log = console.log, env = pro
         qeyd(a, {}); yazildi++;
       } else {
         const evvelki = durum.id[a.id] && !durum.id[a.id].y;
-        qeyd(a, evvelki ? { y: 0 } : { y: o.yox === KOCURUR ? 2 : 1, ...(o.son ? { c: CEHD } : {}) });   // köhnə mətn varsa qalır
+        qeyd(a, evvelki ? { y: 0 } : { y: o.yox === KOCURUR ? 2 : o.yox === AZYASLI ? 3 : 1, ...(o.son ? { c: CEHD } : {}) });   // köhnə mətn varsa qalır
         const k = o.yox.split(":").slice(0, 2).join(":").slice(0, 80); sebebler[k] = (sebebler[k] || 0) + 1;
         log(`mətn: yazılmadı — ${clean(a.title).slice(0, 80)}: ${o.yox.slice(0, 160)}`);
       }
@@ -280,5 +298,5 @@ async function main(root, dir) {
   } while (true);
 }
 
-module.exports = { dovre, lent, uygun, novbe, menbeler, adSay, sebebi, NUMUNE, movzu, sonuKes, deste, temizle, yazFayl, gonder, payi, saniye, main, GUNLUK, SAXLA_GUN, SOZ };
+module.exports = { azyasliAd, dovre, lent, uygun, novbe, menbeler, adSay, sebebi, NUMUNE, movzu, sonuKes, deste, temizle, yazFayl, gonder, payi, saniye, main, GUNLUK, SAXLA_GUN, SOZ };
 if (require.main === module) main(path.resolve(process.argv[2] || "."), path.resolve(process.argv[3] || ".metn")).catch(e => { console.error("mətn:", e?.message || e); process.exitCode = 1; });
