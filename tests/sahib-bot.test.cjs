@@ -870,3 +870,13 @@ test("Dörd link də qəbul edilir, növbə yazılandan sonra boş video işi bi
   await SB.tesdiq(ctx);
   assert.equal(calls.filter(([u,m])=>u.endsWith("sosial-video.yml/dispatches") && m==="POST").length,1);
 });
+
+test("sahib 2026-12-25 «Bu səhvdir»: mətndəki adi söz müxalifət sayılmır, müxalifətin adı, ünvanı və hesabı yenə rədd olunur", () => {
+  const yox = (title, x = {}) => SB.qaydaYox(ctxOf(), { id: "2136177817461125243", title, n: "T.C. Millî Savunma Bakanlığı", a: "tcsavunma", link: "https://x.com/i/status/2136177817461125243", ...x });
+  for (const t of ["KAAN-1, Mürted Hava Meydan Komutanlığındaki ilk uçuşunu bugün başarıyla tamamladı.", "Azadlıq meydanında parad keçirilib",
+    "Toplum hayatı ve mikroskop altında bir damla su", "Turan azarkeşləri komandanı qarşıladı"]) assert.equal(yox(t), "", t);
+  for (const t of ["Mənbə: Meydan TV", "MEYDAN TV-nin çəkilişi", "meydan.tv yazır", "Radio Azadlıq yayıb", "Abzas Media-nın videosu", "turan.az yazır",
+    "@meydantv paylaşıb", "t.me/abzasmedia", "https://x.com/meydan_tv/status/1", "#MeydanTV", "Azadlıq-Radiosu"]) assert.match(yox(t), /müxalifət/, t);
+  assert.match(yox("Adi mətn", { a: "meydan_tv" }), /müxalifət/);
+  assert.match(yox("Adi mətn", { n: "Meydan" }), /müxalifət/);
+});

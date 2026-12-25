@@ -1060,14 +1060,26 @@ function kenarRe(ctx) {
   if (KENAR === null) { const k = readJson(path.join(ctx.root, ".github", "video-dil", "az.json"))?.x?.kenar; try { KENAR = k ? new RegExp(k, "iu") : false; } catch { KENAR = false; } }
   return KENAR || null;
 }
+// Mətndə müxalifət saytının tam adı, ünvanı, hesabı və ya həştəqi. Tək söz sayılmır: «Hava Meydan Komutanlığı» aerodromdur,
+// «azadlıq» və «toplum» adi sözdür (sahib, 2026-12-25: «Bu səhvdir», KAAN videosu).
+function muxalifMetn(metn, j) {
+  const kok = (j?.muxalifet || []).map(katla).filter(Boolean), adlar = (j?.muxalifet_adlar || []).map(x => String(x).toLocaleLowerCase("az"));
+  const t = String(metn || "").toLocaleLowerCase("az");
+  const soz = s => " " + s.split(/[^\p{L}\p{N}\p{M}]+/u).map(katla).filter(Boolean).join(" ");
+  const duz = soz(t), ad = adlar.find(x => (x.includes(".") ? t.includes(x) : duz.includes(soz(x))));
+  if (ad) return ad;
+  const hesab = [...t.matchAll(/(?:@|(?:t\.me|instagram\.com|x\.com|twitter\.com|facebook\.com|youtube\.com)\/@?)([a-z0-9_.]{3,40})/g)].map(m => katla(m[1]));
+  const teq = [...t.matchAll(/#([\p{L}\p{N}\p{M}_]+)/gu)].map(m => katla(m[1])), tam = adlar.map(katla);
+  return kok.find(k => hesab.some(h => h.includes(k))) || tam.find(k => teq.some(h => h.includes(k))) || "";
+}
 // → "" (keçir) və ya sahibə yazılan səbəb. Yalnız ilkin, ucuz yoxlama — əsas qapılar sosial-video-dadır.
 function qaydaYox(ctx, { id, title, n, link, a = "" }) {
   const pozur = ctx.app?.xariciPozur || ctx.app?.policyViolation;
   if (typeof pozur !== "function") return "saytın qaydası yüklənmədi — növbəyə yazılmır";
   // Sahibin istisnası (sahib, 2026-12-11: «Müxalifət deyil»; seçim «Yalnız mənim göndərdiyim»): sahibin özünün göndərdiyi video Azərbaycan və
   // rəhbərliyi mövzusunda olsa da keçir (topics.cjs sahibIzin — sahibBot). Müxalifət hesabı/mətni və bağlı sayt yenə rədd olunur.
-  const mux = (readJson(path.join(ctx.root, ".github", "video-kanal.json"))?.muxalifet || []).map(katla).filter(Boolean);
-  const mx = mux.find(m => [a, n, title].some(s => katla(s).includes(m)));
+  const j = readJson(path.join(ctx.root, ".github", "video-kanal.json")), mux = (j?.muxalifet || []).map(katla).filter(Boolean);
+  const mx = mux.find(m => [a, n].some(s => katla(s).includes(m))) || muxalifMetn(title, j);
   if (mx) return `müxalifət mənbəyi (${mx}) — qırmızı xətt 2, növbəyə düşmür`;
   if (pozur({ id, kind: "x", title, summary: title, category: "dunya", lang: "az", source: n, sourceUrl: link, sahibBot: 1 })) return "saytın mənbə qaydasına görə (qırmızı xətt 2: bağlı sayt) — növbəyə düşmür";
   if (kenarRe(ctx)?.test(title)) return "qan qaydasına görə (mətndə qan, meyit və ya ölüm anı var) — növbəyə düşmür";
