@@ -36,7 +36,6 @@ v2 montaj: baxis basliq fakt cəhd 1 · 10:16:03
 v2 montaj: baxis cəhd 1 · 10:16:15
 v2 montaj: baxis nitq replika cəhd 1 · 10:17:04
 v2 montaj: baxis cəhd 1 · 10:17:15
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2701dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25078 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-mediaaznews/219107 — təhlükəsizlik rəddi yapışıqdır (usaq:
 v2 skip: 2136361166557307254 — eyni hadisə barədə artıq iki xəbər var
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 14:27:09 gün AZ 13 digər 1 təsdiq 10 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 14:27:49 gün AZ 10 digər 1 təsdiq 10 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 0 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 2702dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25078 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
