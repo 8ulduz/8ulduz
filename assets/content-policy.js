@@ -2,7 +2,7 @@
 // Həm updater.py (content_policy.py), həm brauzer (app.js) bu faylı oxuyur; Dəyər təmiz JSON olmalıdır, şərhlərdə fiqurlu mötərizə işlətməyin.
 window.CONTENT_POLICY = {
   "azSources": {
-    "Avtosfer.az": ["avtosfer.az"], "Medianews.az": ["medianews.az"], "Pravda.az": ["pravda.az"], "Aktual.Media": ["aktual.media"], "Yeni Sabah": ["yenisabah.az"],
+    "Avtosfer.az": ["avtosfer.az", "bax.tv"], "Medianews.az": ["medianews.az"], "Pravda.az": ["pravda.az"], "Aktual.Media": ["aktual.media", "bax.tv"], "Yeni Sabah": ["yenisabah.az", "bax.tv"],
     "AZƏRTAC": ["azertag.az"], "AZƏRTAC (Regionlar)": ["azertag.az"], "APA": ["apa.az"], "APA Sport": ["apasport.az"],
     "Sportinfo": ["sportinfo.az"], "Qol.az": ["qol.az"], "Fanat.az": ["fanat.az"], "Oxu.az": ["oxu.az"], "Publika.az": ["publika.az"], "Lent.az": ["lent.az"],
     "Axar.az": ["axar.az"], "Olke.az": ["olke.az"], "Yenicag.az": ["yenicag.az"], "AzVision.az": ["azvision.az"],
@@ -11,7 +11,7 @@ window.CONTENT_POLICY = {
     "Konkret.az": ["konkret.az"], "525.az": ["525.az"], "İki Sahil": ["ikisahil.az"], "Femida.az": ["femida.az"],
     "Ordu.az": ["ordu.az"], "Azpolitika.info": ["azpolitika.info"], "Marja.az": ["marja.az"], "Banco.az": ["banco.az"],
     "Media.az": ["media.az"], "Report": ["report.az"], "Trend": ["trend.az"], "Trend RU": ["trend.az"],
-    "Milli.az": ["milli.az"], "Qafqazinfo": ["qafqazinfo.az"], "Modern.az": ["modern.az"], "Teleqraf": ["teleqraf.az"],
+    "Milli.az": ["milli.az"], "Qafqazinfo": ["qafqazinfo.az", "bax.tv"], "Modern.az": ["modern.az"], "Teleqraf": ["teleqraf.az"],
     "Day.Az": ["day.az"], "Azernews": ["azernews.az"], "News.az": ["news.az"], "Vesti.az": ["vesti.az"],
     "İnterPress": ["interpress.az"], "Kulis.az": ["kulis.az"], "Sia.az": ["sia.az", "sestv.az", "sesqazeti.az"],
     "Sesqazeti.az": ["sesqazeti.az"], "Haqqin.az": ["haqqin.az"], "Metbuat": ["metbuat.az"],

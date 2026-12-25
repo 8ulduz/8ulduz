@@ -25,6 +25,7 @@
     {"ad":"Avtosfer.az","kanal":"avtosfer.az","sayt":"https://avtosfer.az/","lent":"https://avtosfer.az/az/son-xeberler","nov":"avtosfer"},
     {"ad":"Medianews.az","kanal":"medianews.az","sayt":"https://medianews.az/","lent":"https://medianews.az/feed","nov":"rss"},
     {"ad":"Pravda.az","kanal":"pravda.az","sayt":"https://pravda.az/","lent":"https://pravda.az/rss.xml","nov":"rss"},
-    {"ad":"Aktual.Media","kanal":"aktual.media","sayt":"https://aktual.media/","lent":"https://aktual.media/feed/","nov":"rss"}
+    {"ad":"Aktual.Media","kanal":"aktual.media","sayt":"https://aktual.media/","lent":"https://aktual.media/feed/","nov":"rss"},
+    {"ad":"Avtosfer.az","kanal":"bax.tv","sayt":"https://bax.tv/","lent":"https://bax.tv/rss.xml","nov":"bax","kreditler":{"AvtosferTV":"Avtosfer.az","Aktual.Media":"Aktual.Media","Yeni Sabah":"Yeni Sabah","Qafqazinfo.az":"Qafqazinfo"}}
   ]
 }

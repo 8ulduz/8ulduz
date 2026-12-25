@@ -107,6 +107,18 @@ function* siyahiOxu(s, r, now) {
       if (v && adlar.has(u)) yield [u,adlar.get(u),baku(v[2],v[1])];
     }
   }
+  if (nov === "bax") {
+    // Redaksiyaların videonu özü yüklədiyi portal. Mənbə media:credit-dədir,
+    // siyahıda olmayan ad götürülmür. Fayl elə lentin özündə yazılır.
+    for (const kart of s.split("<item>").slice(1)) {
+      const al = rx => ac(kart.match(rx)?.[1]);
+      const kredit = al(/<media:credit[^>]*>([^<]+)</), ad = Object.hasOwn(r.kreditler,kredit) && r.kreditler[kredit];
+      const title = al(/<title>([\s\S]*?)<\/title>/), url = kart.match(/<media:content url="([^"]+)" type="video\/mp4"/)?.[1];
+      const pleyer = kart.match(/<media:player url="([^"]+)"/)?.[1];
+      if (ad && url && pleyer && title.length >= 12)
+        yield [al(/<link>([^<]+)</),title,al(/<pubDate>([^<]+)</),"",true,{ad,bax:{url,pleyer}}];
+    }
+  }
   if (nov === "avtosfer") {
     // Tarix «25 Dekabr 2026 09:16» formasındadır, Bakı vaxtıdır.
     for (const kart of s.split(/<article class="news_list">/i).slice(1)) {
@@ -138,11 +150,11 @@ async function oxu(row,{f=fetch,now=Date.now(),indi,signal,hal=()=>{}}={}) {
   if (s === null) return [];
   // Sorğu yolda ikən çıxan video növbəti 30 saniyəlik dövrəyə qalmasın.
   if (indi) now=Math.max(now,indi());
-  const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,bakuws:/class="post-item-date-time"/,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/,avtosfer:/class="news_list"/};
+  const format = {rss:/<rss\b/i,sitemap:/<urlset\b/i,bakuws:/class="post-item-date-time"/,azertac:/class="sa-post\b/,ntv:/href="\/news\//,gence:/class="post__item"/,avtosfer:/class="news_list"/,bax:/<media:credit/};
   if (stop.aborted || !format[r.nov]?.test(s)) { hal("xeta"); return []; }
   hal("ok");
   const xeberler = new Map();
-  for (const [link,title,vaxt,metn,isare=true] of siyahiOxu(s,r,now)) {
+  for (const [link,title,vaxt,metn,isare=true,elave] of siyahiOxu(s,r,now)) {
     if (!link || !title || title.length > 500 || !/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/i.test(vaxt)) continue;
     const t = Date.parse(vaxt);
     if (!Number.isFinite(t) || t > now) continue;
@@ -161,7 +173,7 @@ async function oxu(row,{f=fetch,now=Date.now(),indi,signal,hal=()=>{}}={}) {
       continue;
     }
     const id = createHash("sha256").update(sourceUrl).digest("hex").slice(0,20);
-    xeberler.set(sourceUrl,{id,source:r.ad,lang:"az",sourceUrl,title,summary:(metn || "").slice(0,500),
+    xeberler.set(sourceUrl,{id,source:elave?.ad || r.ad,...(elave && {bax:elave.bax}),lang:"az",sourceUrl,title,summary:(metn || "").slice(0,500),
       category:"xeber",publishedAt:new Date(t).toISOString(),video:isare || !!kohne?.video});
   }
   return [...xeberler.values()].filter(a => {
