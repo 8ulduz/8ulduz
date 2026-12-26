@@ -37,7 +37,6 @@ v2 mərhələ: xeber nitq +63453 ms · 13:29:00
 v2 mərhələ: xeber basliq +66989 ms · 13:29:04
 v2 mərhələ: xeber ffmpeg +68849 ms · 13:29:06
 v2 ölçü: xeber başlayır, video 28 s, nişan 1, başlıq 0, qalan 54 s · 13:29:06
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 2
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 15 digər 2 təsdiq 14 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 1 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4333dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198780 6dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 1: 2135419487168102530
@@ -93,3 +92,4 @@ v2 skip: tg-vesti_az/102714 — təhlükəsizlik rəddi yapışıqdır (qan: Akr
 v2 skip: 2136772761544479042 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 15 digər 2 təsdiq 14 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4335dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2135419487168102530
