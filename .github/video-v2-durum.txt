@@ -38,7 +38,6 @@ v2 montaj: baxis yoxlama movzu cəhd 3 · 19:15:50
 v2 montaj: baxis cəhd 1 · 19:16:01
 v2 ölçü: baxis axtaris 1 s, boya 0 s (0), qelem 22 s (173), cem 26 s, video 10 s, 720x1280, yuk 2.4 · 19:16:36
 v2 ölçü: baxis axtaris 1 s, boya 0 s (0), qelem 25 s (89), cem 31 s, video 10 s, 720x1280, yuk 2.6 · 19:17:14
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4683dəq sahibin videosu artıq paylaşılıb | tg-metbuat/36241 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 23:29:11 gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 23:29:38 gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 2
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4683dəq sahibin videosu artıq paylaşılıb | tg-metbuat/36241 4dəq keçdi
@@ -93,3 +92,4 @@ v2 skip: 2136861271328993370 — təhlükəsizlik rəddi yapışıqdır (qan: Ha
 v2 skip: tg-xeberleroxu/182161 — təhlükəsizlik rəddi yapışıqdır (qan: Nigeriyada Milad tədbirində izdiham yaranıb.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 23:29:11 gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 23:29:38 gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 2
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4685dəq sahibin videosu artıq paylaşılıb | tg-metbuat/36241 6dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
