@@ -36,7 +36,6 @@ v2 mərhələ: xeber basliq +6719 ms · 10:57:34
 v2 montaj: xeber basliq tekrar cəhd 1 · 10:57:39
 v2 montaj: kino cəhd 6 · 11:01:48
 v2 montaj: kino yoxlama yazi cəhd 6 · 11:01:58
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 16 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4188dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 16 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-futbolpressaz/58850 — mövzu seçimi bağlıdır
 v2 skip: 2136756273148498109 — köhnə xəbər: ilk dərc 247 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 16 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4189dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
