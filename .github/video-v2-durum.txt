@@ -37,7 +37,6 @@ v2 ölçü: xeber başlayır, video 9 s, nişan 3, başlıq 1, qalan 113 s · 19
 v2 ölçü: xeber axtaris 2 s, boya 0 s (0), qelem 19 s (68), cem 26 s, video 9 s, 720x1280, yuk 4.8 · 19:40:11
 v2 mərhələ: xeber son-kadr +91579 ms · 19:40:11
 v2 gecikme: 2134458772231770245 — Zidan — aşkar 583902 s, endirmə 1 s, tərcümə 4 s, montaj 454 s, yükləmə 57 s, cəmi 584423 s, təzə deyil facebook=https://www.facebook.com/reel/4667703230109306 instagram=https://www.instagram.com/reel/DhbH85JhQPW/
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4705dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4705dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2136868666000212063 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32427 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4706dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
