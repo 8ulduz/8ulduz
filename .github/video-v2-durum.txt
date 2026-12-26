@@ -38,7 +38,6 @@ v2 montaj: baxis yoxlama movzu cəhd 3 · 18:47:21
 v2 montaj: baxis cəhd 1 · 18:47:31
 v2 montaj: baxis nitq qisa_nitq cəhd 1 · 18:48:01
 v2 montaj: baxis cəhd 1 · 18:48:06
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 6, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 31 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 2 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4652dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2136852890597707853 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136852720900604346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 31 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 2 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4654dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
