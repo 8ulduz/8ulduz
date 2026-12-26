@@ -36,7 +36,6 @@ v2 ölçü: xeber2 başlayır, video 26 s, nişan 1, başlıq 0, qalan 311 s · 
 v2 montaj: xeber2 ffmpeg yazi cəhd 1 · 08:57:33
 v2 ölçü: xeber axtaris 2 s, boya 0 s (0), qelem 23 s (155), cem 34 s, video 15 s, 1080x1920, yuk 3.6 · 08:57:40
 v2 mərhələ: xeber son-kadr +82418 ms · 08:57:40
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 4061dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25110 3dəq eyni video | tg-axsamaz1/21415 52dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-flash1news/116349 — təhlükəsizlik rəddi yapışıqdır (qan: P
 v2 skip: tg-modern_azz/97112 — köhnə xəbər: ilk dərc 596 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 13 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4063dəq sahibin videosu artıq paylaşılıb | tg-axsamaz1/21415 53dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
