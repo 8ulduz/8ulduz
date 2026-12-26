@@ -30,7 +30,6 @@ v2 mərhələ: xeber kadr +2251 ms · 15:43:46
 v2 mərhələ: xeber yoxlama +3902 ms · 15:43:48
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 15:43:54
 v2 ölçü: baxis axtaris 1 s, boya 0 s (0), qelem 20 s (167), cem 23 s, video 8 s, 576x576, yuk 1.3 · 15:44:23
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, son saatda 0
 v2 tesdiq: tg-Axaraz/144624 — Məşhur reper İrəvandakı pərəstişkarları kütləvi şəkildə kəskin respirator virus infeksiyasına və COVİD-19-a yoluxublar. — mesaj 4333
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 2 təsdiq 14 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4468dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2136809211505910027 — mövzu seçimi bağlıdır
 v2 skip: 2136808884555714960 — təhlükəsizlik rəddi yapışıqdır (ai: Kino nümayişi başladıqdan sonra sıranın ortasındakı yerə keçməyə çalışırlar.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 2 təsdiq 14 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4470dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
