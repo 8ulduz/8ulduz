@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1798263063,
+ "yenilendi": 1798289641,
  "qv": 2,
  "bloklar": [
   {
@@ -46,10 +46,22 @@
     "https://www.facebook.com/reel/1964929044885705/"
    ],
    "t": 1798263063
+  },
+  {
+   "acar": "turkiye:facebook:2026-12-26",
+   "tip": "turkiye",
+   "gun": "2026-12-26",
+   "bitir": 1798315200,
+   "sebeb": "facebook: 2026-12-26 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-26 Bakı günündə 3 Türkiyə videosu (hədd 2)",
+   "postlar": [
+    "https://www.facebook.com/reel/1675678223773604/",
+    "https://www.facebook.com/reel/967097213036043/",
+    "https://www.facebook.com/reel/999961679617048/"
+   ],
+   "t": 1798289641
   }
  ],
  "gorulen": {
-  "iz:facebook:1114314118328656:1663388331500206": 1798008643,
   "turkiye:facebook:2026-12-23": 1798033020,
   "turkiye:instagram:2026-12-23": 1798033020,
   "turkiye:youtube:2026-12-23": 1798039576,
@@ -57,6 +69,8 @@
   "turkiye:instagram:2026-12-24": 1798133930,
   "turkiye:instagram:2026-12-25": 1798201045,
   "turkiye:facebook:2026-12-25": 1798201045,
-  "iz:facebook:1218709323827821:1964929044885705": 1798263063
+  "iz:facebook:1218709323827821:1964929044885705": 1798263063,
+  "turkiye:facebook:2026-12-26": 1798289641,
+  "turkiye:instagram:2026-12-26": 1798289641
  }
 }
