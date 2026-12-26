@@ -1,4 +1,3 @@
-v2 montaj: xeber yoxlama redd cəhd 1 · 18:22:06
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 10 s · 18:22:08
 v2 mərhələ: xeber endirme +113 ms · 18:22:08
 v2 mərhələ: xeber kadr +2581 ms · 18:22:10
@@ -28,15 +27,8 @@ v2 mərhələ: xeber yoxlama +3712 ms · 18:27:35
 v2 mərhələ: xeber nitq +6814 ms · 18:27:39
 v2 ölçü: baxis axtaris 3 s, boya 80 s (378), qelem 0 s (0), cem 154 s, video 69 s, 480x640, yuk 4.0 · 18:27:57
 v2 mərhələ: xeber basliq +25896 ms · 18:27:58
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
 v2 mərhələ: xeber ffmpeg +32220 ms · 18:28:04
 v2 ölçü: xeber başlayır, video 19 s, nişan 1, başlıq 0, qalan 234 s · 18:28:04
-v2 tesdiq: 2136885928182591961 — Prezident Ərdoğan İzmirdə əlini öpən vətəndaşa 200 lirə xərcpulu verdi. — mesaj 4374
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
@@ -74,12 +66,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels v
 v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 4633dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 3dəq eyni video
 v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
 v2 merhele: instagram hazırlıq 44 s, növbə 0 s, qalıb 149 s
-v2 skip: 2136872944081252607 — mövzu seçimi bağlıdır
-v2 skip: 2136872022420373681 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-fanat_az/32427 — mövzu seçimi bağlıdır
-v2 skip: 2136864679158837640 — mövzu seçimi bağlıdır
-v2 skip: 2136861271328993370 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisə zamanı silahlı basqın və qarşıdurma baş verir.)
-v2 skip: tg-xeberleroxu/182161 — təhlükəsizlik rəddi yapışıqdır (qan: Nigeriyada Milad tədbirində izdiham yaranıb.)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) AZ 6/6 digər 1/4
+v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 4633dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 4dəq eyni video
+v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
+v2 post: instagram — son 24 saatda API ilə 83/100
 v2 skip: tg-minval_az/175228 — təhlükəsizlik rəddi yapışıqdır (qan: Pulsuz düyü paylanacağı ilə bağlı şayiələr səbəbindən kütləvi basırıq yaranıb.)
 v2 skip: 2136859828014535083 — mövzu seçimi bağlıdır
 v2 skip: 2136857066593734764 — mövzu seçimi bağlıdır
@@ -89,7 +79,17 @@ v2 skip: 2136852890597707853 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136852720900604346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136849516989190452 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) AZ 6/6 digər 1/4
-v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 4633dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 4dəq eyni video
-v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
-v2 secim: 1119 ms — gələn 154, blok 17, köhnə 0, təkrar 45, sahib 1, təcili 0, az 0, dünya 46, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: instagram — son 24 saatda API ilə 83/100
+v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 4633dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1230dəq keçdi | ig-18152024779721292 4dəq eyni video
+v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
+v2 secim: 868 ms — gələn 154, blok 17, köhnə 0, təkrar 45, sahib 2, təcili 0, az 0, dünya 46, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 30000 ms, cavab 74/75, müddət 10139 ms, yeni video yoxdur, əskik globalinfo_az
+v2 post: instagram — https://www.instagram.com/reel/Dha_2ENtBbs/
+v2 fetch: əlavə lent 41/66, fasilə 4, müddət 16961 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 18/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 3/0/0, olke.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16961 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: ig-18152024779721292 — Kəlbəcərdə qış nağılı — facebook, instagram
+v2 merhele: ig-18152024779721292 — aşkar 94 s, endirmə 0 s, tərcümə 31 s, montaj 36 s, yükləmə 58 s, cəmi 224 s
+v2 gecikme: ig-18152024779721292 — Kəlbəcərdə qış nağılı — aşkar 94 s, endirmə 0 s, tərcümə 31 s, montaj 36 s, yükləmə 58 s, cəmi 224 s, təzə deyil facebook=https://www.facebook.com/reel/2310154966215845 instagram=https://www.instagram.com/reel/Dha_2ENtBbs/
