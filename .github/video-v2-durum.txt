@@ -1,4 +1,3 @@
-v2 montaj: baxis cəhd 1 · 11:52:35
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 243 s · 11:53:23
 v2 mərhələ: xeber endirme +139 ms · 11:53:24
 v2 mərhələ: xeber kadr +1654 ms · 11:53:25
@@ -38,9 +37,6 @@ v2 montaj: baxis cəhd 1 · 12:00:01
 v2 montaj: önbaxış xəbərə yol verir · 12:00:13
 v2 ölçü: xeber axtaris 4 s, boya 0 s (0), qelem 42 s (351), cem 66 s, video 44 s, 720x1280, yuk 3.9 · 12:00:16
 v2 mərhələ: xeber son-kadr +81937 ms · 12:00:16
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4245dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: 2136773012804259941 — Portuqaliyanın Nazare sahilində nəhəng dalğanın qayanı örtməsi anı çəkilib. — mesaj 4287
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 18 digər 2 təsdiq 9 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 9 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4245dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +89,7 @@ v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,o
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
 v2 post: instagram — https://www.instagram.com/reel/DhaTdLDKlmv/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-mediaaznews/219229 — İsmayıllı – dağ meşələrinin, qədim yaşayış məskənlərinin və sənətkarların diyarı. — facebook, instagram
+v2 merhele: tg-mediaaznews/219229 — aşkar 9 s (ilk oxunuş 7 s, növbə 2 s), endirmə 2 s, tərcümə 12 s, montaj 71 s, yükləmə 136 s, cəmi 235 s
+v2 gecikme: tg-mediaaznews/219229 — İsmayıllı – dağ meşələrinin, qədim yaşayış məskənlərinin və sənətkarların diyarı. — aşkar 9 s (ilk oxunuş 7 s, növbə 2 s), endirmə 2 s, tərcümə 12 s, montaj 71 s, yükləmə 136 s, cəmi 235 s, təzə facebook=https://www.facebook.com/reel/1158453230343190 instagram=https://www.instagram.com/reel/DhaTdLDKlmv/
