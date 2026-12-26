@@ -30,7 +30,6 @@ v2 ölçü: baxis axtaris 5 s, boya 13 s (28), qelem 27 s (204), cem 61 s, video
 v2 ölçü: baxis axtaris 7 s, boya 0 s (0), qelem 29 s (65), cem 48 s, video 19 s, 480x852, yuk 3.2 · 12:38:21
 v2 montaj: baxis cəhd 1 · 12:41:43
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 34 s (677), cem 64 s, video 37 s, 540x540, yuk 2.6 · 12:42:59
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4286dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2136560110272987154
 v2 montaj: sahib cəhd 1 · 12:43:07
@@ -93,3 +92,4 @@ v2 skip: tg-futbolpressaz/58850 — mövzu seçimi bağlıdır
 v2 skip: 2136760751905763489 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4288dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
