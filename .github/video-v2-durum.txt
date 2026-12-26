@@ -38,7 +38,6 @@ v2 montaj: baxis nitq replika cəhd 1 · 16:51:13
 v2 montaj: baxis cəhd 1 · 16:51:27
 v2 montaj: baxis yoxlama kohne cəhd 1 · 16:51:46
 v2 montaj: baxis cəhd 1 · 16:51:59
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4537dəq sahibin videosu artıq paylaşılıb | ig-18064042880808790 17dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 26 digər 2 təsdiq 18 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
@@ -75,7 +74,6 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels v
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4538dəq sahibin videosu artıq paylaşılıb | ig-18064042880808790 18dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
-v2 skip: tg-xeberleroxu/182161 — köhnə xəbər: ilk dərc 398 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/175228 — təhlükəsizlik rəddi yapışıqdır (qan: Pulsuz düyü paylanacağı ilə bağlı şayiələr səbəbindən kütləvi basırıq yaranıb.)
 v2 skip: 2136859828014535083 — mövzu seçimi bağlıdır
 v2 skip: 2136857066593734764 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 skip: 2136824351366504756 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 26 digər 2 təsdiq 18 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4538dəq sahibin videosu artıq paylaşılıb | ig-18064042880808790 18dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 876 ms — gələn 150, blok 17, köhnə 2, təkrar 44, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 6dəq-az 0, kvota-az 0
+v2 hava: eyni video artıq növbədədir
