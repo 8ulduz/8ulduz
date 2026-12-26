@@ -37,7 +37,6 @@ v2 mərhələ: xeber son-kadr +23282 ms · 04:57:02
 v2 montaj: xeber son-kadr menbe cəhd 1 · 04:57:08
 v2 montaj: kino cəhd 5 · 05:00:01
 v2 ölçü: kino axtaris 2 s, boya 14 s (10), qelem 0 s (0), cem 49 s, video 26 s, 848x848, yuk 1.9 · 05:01:09
-v2 post: instagram — son 24 saatda API ilə 85/100
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 2/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3825dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-minval_az/175166 — təhlükəsizlik rəddi yapışıqdır (qan: Br
 v2 skip: 2136646032934977973 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3826dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
