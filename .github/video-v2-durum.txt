@@ -1,4 +1,3 @@
-v2 montaj: baxis nitq replika cəhd 3 · 12:25:24
 v2 montaj: baxis cəhd 2 · 12:25:25
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 322 s · 12:26:37
 v2 mərhələ: xeber endirme +132 ms · 12:26:37
@@ -37,21 +36,6 @@ v2 mərhələ: sahib basliq +6146 ms · 12:43:13
 v2 mərhələ: sahib ffmpeg +6948 ms · 12:43:14
 v2 mərhələ: sahib son-kadr +26771 ms · 12:43:34
 v2 gecikme: 2136560110272987154 — İsveçdə yolda yaranan çatlarin düzəldilməsi prosesi. — aşkar 58387 s, endirmə 1 s, tərcümə 6 s, montaj 29 s, yükləmə 82 s, cəmi 58509 s, təzə deyil facebook=https://www.facebook.com/reel/1740815864337333 instagram=https://www.instagram.com/reel/DhaYbyAsCkw/ telegram=https://t.me/sekkizulduz_az/2050
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4290dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4290dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4290dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4290dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4290dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
@@ -75,10 +59,21 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4291dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-apa_az/132823 — köhnə xəbər: ilk dərc 213 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2136779077994324178 — mövzu seçimi bağlıdır
-v2 skip: tg-vesti_az/102714 — təhlükəsizlik rəddi yapışıqdır (qan: Akrobat şou zamanı buz üstünə yıxılaraq ağır xəsarətlər alıb.)
-v2 skip: 2136772761544479042 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4291dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4291dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 kvota: kvota günü 2026-12-26, gemini-3.5-flash-lite 258, gemini-3.1-flash-lite 49, gemini-3.6-flash 3, bitən gemini-3.8-flash, gemini-3.7-flash, cavabsız 3
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
+v2 ölçü: baxis axtaris 2 s, boya 3 s (1), qelem 0 s (0), cem 42 s, video 27 s, 540x540, yuk 1.3 · 12:48:00
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4291dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4292dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2136771508056076713 — mövzu seçimi bağlıdır
 v2 skip: 2136769992875999735 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219213 — təhlükəsizlik rəddi yapışıqdır (qan: Güclü yağışlar)
@@ -91,5 +86,10 @@ v2 skip: 2136762694766051675 — mövzu seçimi bağlıdır
 v2 skip: 2136762145354207513 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-futbolpressaz/58850 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 13 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4291dəq sahibin videosu artıq paylaşılıb
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4292dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 479 ms — gələn 117, blok 15, köhnə 1, təkrar 40, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 29999 ms, cavab 75/75, müddət 10145 ms, yeni video yoxdur
+v2 tesdiq: 2136779792078844374 — Ərdoğan: İnsansız hava aparatlarında dünyada ilk üç ölkə sırasına daxil olduq — sahibə getmədi
