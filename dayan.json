@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1798309743,
+ "yenilendi": 1798315645,
  "qv": 2,
  "bloklar": [
   {
@@ -46,19 +46,6 @@
     "https://www.facebook.com/reel/1964929044885705/"
    ],
    "t": 1798263063
-  },
-  {
-   "acar": "turkiye:facebook:2026-12-26",
-   "tip": "turkiye",
-   "gun": "2026-12-26",
-   "bitir": 1798315200,
-   "sebeb": "facebook: 2026-12-26 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-26 Bakı günündə 3 Türkiyə videosu (hədd 2)",
-   "postlar": [
-    "https://www.facebook.com/reel/1675678223773604/",
-    "https://www.facebook.com/reel/967097213036043/",
-    "https://www.facebook.com/reel/999961679617048/"
-   ],
-   "t": 1798289641
   },
   {
    "acar": "iz:facebook:1218709323827821:2310154966215845",
@@ -126,6 +113,73 @@
     "https://www.facebook.com/reel/2310154966215845/"
    ],
    "t": 1798309743
+  },
+  {
+   "acar": "iz:facebook:1218709323827821:1563930788936312",
+   "tip": "iz",
+   "bitir": 1798401730,
+   "iz": {
+    "ad": [
+     "kəlbə",
+     "yeni"
+    ],
+    "b": [
+     "kəlbə",
+     "yeni"
+    ],
+    "z": [
+     [
+      "kəlbə",
+      "yeni"
+     ],
+     [
+      "kəlbə",
+      "yeni"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 1300 dəqiqə arayla (ortaq adlar: kəlbə, yeni); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1218709323827821/",
+    "https://www.facebook.com/reel/1563930788936312/"
+   ],
+   "t": 1798315645
+  },
+  {
+   "acar": "iz:facebook:1964929044885705:1563930788936312",
+   "tip": "iz",
+   "bitir": 1798401730,
+   "iz": {
+    "ad": [
+     "kəlbə",
+     "yeni",
+     "video"
+    ],
+    "b": [
+     "kəlbə",
+     "yeni"
+    ],
+    "z": [
+     [
+      "kəlbə",
+      "yeni"
+     ],
+     [
+      "kəlbə",
+      "yeni"
+     ],
+     [
+      "kəlbə",
+      "yeni"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 876 dəqiqə arayla (ortaq adlar: kəlbə, yeni); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1964929044885705/",
+    "https://www.facebook.com/reel/1563930788936312/"
+   ],
+   "t": 1798315645
   }
  ],
  "gorulen": {
@@ -137,6 +191,8 @@
   "turkiye:facebook:2026-12-26": 1798289641,
   "turkiye:instagram:2026-12-26": 1798289641,
   "iz:facebook:1218709323827821:2310154966215845": 1798309743,
-  "iz:facebook:1964929044885705:2310154966215845": 1798309743
+  "iz:facebook:1964929044885705:2310154966215845": 1798309743,
+  "iz:facebook:1218709323827821:1563930788936312": 1798315645,
+  "iz:facebook:1964929044885705:1563930788936312": 1798315645
  }
 }
