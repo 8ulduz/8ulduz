@@ -434,7 +434,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       if (sec.sahib || !h.siyahiXeta) return h;
       // Başqa videoda siyahının ölçü xətası adi başlığın xətası kimidir, bir dəfə yenidən ölçülür.
       const dar = b => b[2]*b[3] <= .45;
-      return {...h,siyahiXeta:"",ortukXeta:h.ortukXeta || h.siyahiXeta,siyahi:h.siyahi.filter(dar),zolaqlar:h.zolaqlar.filter(dar)};
+      return {...h,siyahiXeta:"",ortukXeta:h.siyahiXeta,nisanlar:undefined,siyahi:h.siyahi.filter(dar),zolaqlar:h.zolaqlar.filter(dar)};
     }
     catch (e) { return { ok: false, sebeb: Y.kadrXetasi(e) }; }
   };

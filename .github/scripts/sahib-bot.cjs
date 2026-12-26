@@ -1221,9 +1221,10 @@ async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
   const it = elementTemiz({...e.item,gelib:new Date(ctx.now()).toISOString()});
   // Düymədə hesab yazılmır: video əvvəl hansı hesablara gedibsə, ora qayıdır.
   // Əvvəlki təkrarın hələ gözləyən hesabı da yeni montajı alır, cavabı itən yox.
-  const evvelki = cmd.nets || !it ? [] : data.items.filter(x=>x.berpa && x.id===it.id && imzaliElement(x,ctx.env))
-    .flatMap(x=>x.berpa.nets.filter(n=>!sqOf(ctx)[novbeId(x,ctx.env)]?.itib?.includes(n)));
+  // Başqa hesaba verilmiş ayrıca əmr öz yolu ilə gedir, bununla birləşmir.
   const catan = String(it && sqOf(ctx)[it.id]?.nets || "").split("+").filter(n=>Yeniden.hesablar.includes(n));
+  const evvelki = cmd.nets || !it ? [] : data.items.filter(x=>x.berpa && x.id===it.id && x.berpa.nets.some(n=>catan.includes(n)) && imzaliElement(x,ctx.env))
+    .flatMap(x=>x.berpa.nets.filter(n=>!sqOf(ctx)[novbeId(x,ctx.env)]?.itib?.includes(n)));
   const nets = cmd.nets || (catan.length ? [...new Set([...catan,...evvelki])].sort() : []);
   if (!nets.length) return "⚠️ Bu videonu qəbul edən hesab tapılmadı. Linki yenidən göndərin.";
   if (it && cmd.basliq) it.basliqEnc = basliqBagla(it.id,cmd.basliq,ctx.env);

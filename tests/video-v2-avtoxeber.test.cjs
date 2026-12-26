@@ -213,6 +213,10 @@ test("sahibin videosunda siyahı ilk montajdan bütöv qalır, başqa videoda si
   const yenid = await kec({},{olcu:null,kadr:()=>({zolaqlar:[{siyahi:true,box_2d:cavabSay++ ? box([.04,.6,.92,.2]) : [300,40,850,960]}]})});
   assert.ok(yenid.r.ok,yenid.r.sebeb);
   assert.deepEqual([cavabSay,yenid.montaj[0].zolaqlar.length],[2,1]);
+  // Loqosu yazıya toxunan belə video da iri siyahısı ilə dərc edilmir.
+  const toxunan = await kec({},{olcu:null,kadr:{zolaqlar:[{siyahi:true,box_2d:[200,40,850,960]}],
+    ortuk:[{tip:"loqo",box_2d:[20,800,90,960]}],yazilar:[{tip:"sehne",box_2d:[85,790,130,980]}]}});
+  assert.deepEqual([toxunan.r.ok,toxunan.r.sebeb],[false,"mənbə başlığı kadrın çoxunu tutur"]);
   // Siyahının özü eyni zamanda loqo göstərilsə, siyahı silinmir.
   const ikiAd = await kec(sahib,{kadr:{ortuk:[{tip:"loqo",box_2d:[571,62,959,412]},{tip:"loqo",box_2d:[3,407,34,597]}]}});
   assert.equal(ikiAd.montaj[0].ortuk.length,1);

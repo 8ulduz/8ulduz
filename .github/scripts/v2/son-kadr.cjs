@@ -86,13 +86,14 @@ function duzelt(o, xerite, qaliq, cehd) {
   const {sx,sy,dx,dy} = xerite || {};
   // Saxlanan siyahının içindəki loqo silinir, danışıq altyazısı isə qorunur.
   const sozler = (o.danisiq || []).filter(p=>!(o.mezmun || []).some(m=>m.join()===p.join()));
+  const siyahi = (o.siyahi || []).filter(p=>(o.mezmun || []).some(m=>m.join()===p.join()));
   function elave(b) {
     if (!b) return;
     const [x,y,w,h]=b, d=.006*(cehd+1);
     const l=Math.max(0,x-d), t=Math.max(0,y-d);
     const q=[l,t,Math.min(1,x+w+d)-l,Math.min(1,y+h+d)-t];
     const uygun=a=>a[2]>0 && a[3]>0 && a[2]*a[3]<=.5 &&
-      ![...o.yazilar,...sozler].some(p=>Y.kesisir(a,p)) && !(o.mezmun || []).some(m=>Z.ortulur(m,[a])>Z.LOQO_PAY);
+      ![...o.yazilar,...sozler].some(p=>Y.kesisir(a,p)) && !siyahi.some(m=>Z.ortulur(m,[a])>Z.LOQO_PAY);
     const a=uygun(q)?q:uygun(b)?b:null;
     if (a && !yeni.some(p=>p.every((v,i)=>v===a[i]))) yeni.push(a);
   }

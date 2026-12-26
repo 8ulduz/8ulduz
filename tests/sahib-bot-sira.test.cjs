@@ -329,4 +329,10 @@ test("köhnə mesajın düyməsi bir gündən sonra da ikinci paylaşım yaratm�
   c.b.ctx.gonderilen.length=0; c.b.ctx.gozle.length=0;
   assert.match(await c.bas(c.link(502)),/Yeni montaj/);
   assert.deepEqual(c.b.items().find(y=>y.berpa).berpa.nets,["facebook","telegram","tiktok"],"gözləyən hesab da yeni montajı alır");
+  // Başqa hesabın gözləyən əmri düyməni bağlamır.
+  const d=await hazir();
+  assert.match(await d.yaz(500,"youtube"),/Yeni montaj/);
+  d.b.now+=3600e3;
+  assert.match(await d.bas(d.link(501)),/Yeni montaj/);
+  assert.deepEqual(d.b.items().filter(y=>y.berpa).map(y=>y.berpa.nets.join()),["youtube","facebook,telegram"]);
 });

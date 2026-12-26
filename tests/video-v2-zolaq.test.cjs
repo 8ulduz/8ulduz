@@ -331,8 +331,11 @@ test("saxlanan siyahının içindəki loqonun yeri qorunan sahədən çıxılır
   assert.deepEqual(al([siyahi]),[true,1]);
   assert.deepEqual(al([]),[false,0],"danışıq altyazısının üstü silinmir");
   // Siyahının özü loqo adlansa, silinmir.
-  const bas={yazilar:[],ortuk:[],zolaqlar:[],danisiq:[siyahi],mezmun:[siyahi]};
+  const bas={yazilar:[],ortuk:[],zolaqlar:[],danisiq:[siyahi],mezmun:[siyahi],siyahi:[siyahi]};
   assert.equal(S.duzelt(bas,m,[{tip:"loqo",box_2d:[560,60,980,440]}],0),false);
+  // İri loqo silinir. Saxlanmayan siyahıya bu hədd aid deyil.
+  assert.equal(S.duzelt(bas,m,[{tip:"loqo",box_2d:[570,240,750,430]}],0),true);
+  assert.equal(S.duzelt({yazilar:[],ortuk:[],zolaqlar:[],danisiq:[],mezmun:[],siyahi:[siyahi]},m,[{tip:"loqo",box_2d:[560,60,980,440]}],0),true);
   // Loqo siyahının sətri ilə birgə oxunsa da, yalnız öz yeri götürülür.
   const sira=[.06,.4,.6,.42], nisan=[.08,.42,.14,.03], olcu=[{metn:3},{metn:1,xett:[.08,.415,.5,.04],lovhe:false}], h={zolaqlar:[sira],ortuk:[nisan]};
   assert.deepEqual(Z.butov(h,olcu,[sira]).ortuk,[nisan]);
@@ -350,4 +353,8 @@ test("siyahıya yapışan fonlu lövhə siyahıya qatılmır və kəsilir",()=>{
   }
   const ust=[.06,.335,.55,.055], r=Z.siyahiAyir([siyahi,ust],[{...q,yer:[.06,.34,.53,.48]},{metn:1,setir:1,fon:true}],[siyahi]);
   assert.deepEqual(r.qalan,[ust]);
+  // Siyahının yanındakı (altındakı yox) lövhə onun sonuncu sətrini kəsdirmir.
+  const yan=Z.siyahiAyir([[.03,.4,.38,.42],[.46,.835,.54,.12]],[{...q,yer:[.03,.38,.4,.495]},{metn:1,setir:2,fon:true}],[[.03,.4,.38,.42]]);
+  assert.ok(yan.siyahi[0][1]+yan.siyahi[0][3]>.874);
+  assert.equal(Z.qur(yan.qalan,{width:1280,height:720,kesik:true,son:true,fonsuz:yan.siyahi}).ic,null);
 });

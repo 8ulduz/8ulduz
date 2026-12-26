@@ -162,23 +162,24 @@ function siyahiAyir(zolaqlar,olculer,secilen=[]) {
     // Adlar bir-bir açılır, ona görə bütün sətirlərin tutduğu yer götürülür.
     const x=olculer?.[list.indexOf(b)]?.yer;
     if (!Array.isArray(x) || x.length!==4 || !x.every(v=>Number.isFinite(v) && v>=0)) return b;
-    const l=Math.min(b[0],x[0]), dib=b[1]+b[3];
+    const l=Math.min(b[0],x[0]), r=Math.min(1,Math.max(b[0]+b[2],x[0]+x[2])), dib=b[1]+b[3];
     let t=Math.min(b[1],x[1]), a=Math.min(1,Math.max(dib,x[1]+x[3]));
-    // Yanındakı fonlu lövhənin sətri siyahının sətri deyil.
+    // Altındakı və ya üstündəki fonlu lövhənin sətri siyahının sətri deyil.
     for (const [i,q] of list.entries()) {
+      if (Math.min(q[0]+q[2],r)<=Math.max(q[0],l)) continue;
       if (olur[i] || !(olculer[i]?.fon===true || olculer[i]?.lovhe===true) || ortulur(q,[b])>.5) continue;
       if (q[1]+q[3]/2>b[1]+b[3]/2) a=Math.max(dib,Math.min(a,q[1]-PAY));
       else t=Math.min(b[1],Math.max(t,q[1]+q[3]+PAY));
     }
-    return [l,t,Math.min(1,Math.max(b[0]+b[2],x[0]+x[2]))-l,a-t];
+    return [l,t,r-l,a-t];
   }));
   // Siyahının ayrıca ölçülmüş sətri başlıq deyil.
   const yer=list.map((b,i)=>!olur[i] && !(siyahi.length && ortulur(b,siyahi)>.5));
   return {siyahi,qalan:list.filter((_,i)=>yer[i]),olculer:olculer ? list.map((_,i)=>olculer[i]).filter((_,i)=>yer[i]) : olculer};
 }
 // Saxlanan siyahının içindəki loqo yenə silinir. Onun yeri qorunan sahədən çıxılır.
-// Siyahının beşdə birindən çoxunu tutan işarə loqo deyil, siyahının özüdür.
-const LOQO_PAY=.2;
+// Siyahının yarıdan çoxunu tutan işarə loqo deyil, siyahının özüdür.
+const LOQO_PAY=.5;
 const cixar=(list,nisanlar)=>nisanlar.reduce((out,n)=>out.flatMap(b=>{
   if (!(ortaq(b,n)>0)) return [b];
   const [x,y,w,h]=b, l=Math.max(x,n[0]), t=Math.max(y,n[1]), r=Math.min(x+w,n[0]+n[2]), a=Math.min(y+h,n[1]+n[3]);
