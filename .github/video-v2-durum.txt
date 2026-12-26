@@ -37,7 +37,6 @@ v2 ölçü: sahib axtaris 21 s, boya 0 s (0), qelem 136 s (553), cem 191 s, vide
 v2 mərhələ: sahib son-kadr +390420 ms · 14:45:21
 v2 montaj: baxis cəhd 1 · 14:45:54
 v2 montaj: baxis basliq fakt cəhd 1 · 14:46:15
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4410dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 14:46:27
@@ -75,9 +74,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4411dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136140597240938598 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136177817461125243 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136151668609974632 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133971935931576789 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136183907825631446 — sahibin videosu artıq paylaşılıb
@@ -93,3 +89,7 @@ v2 skip: tg-mediaaznews/219229 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4411dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 555 ms — gələn 111, blok 8, köhnə 0, təkrar 47, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: instagram — https://www.instagram.com/reel/DhamXCThuIk/
