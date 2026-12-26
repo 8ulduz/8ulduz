@@ -1,6 +1,3 @@
-v2 ölçü: xeber başlayır, video 38 s, nişan 6, başlıq 1, qalan 335 s · 16:21:25
-v2 mərhələ: xeber son-kadr +42489 ms · 16:21:56
-v2 montaj: xeber2 cəhd 2 yoxlanır, ilk dərcdən 354 s · 16:22:01
 v2 mərhələ: xeber2 endirme +108 ms · 16:22:01
 v2 mərhələ: xeber2 kadr +2802 ms · 16:22:04
 v2 mərhələ: xeber2 yoxlama +3272 ms · 16:22:04
@@ -31,49 +28,56 @@ v2 montaj: baxis cəhd 2 · 16:38:42
 v2 montaj: baxis yoxlama yazi cəhd 2 · 16:38:44
 v2 montaj: baxis cəhd 1 · 16:38:46
 v2 montaj: baxis yoxlama sekil cəhd 1 · 16:38:58
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 16:39:10
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4522dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 221 s · 16:39:32
 v2 mərhələ: xeber endirme +141 ms · 16:39:32
-v2 post: youtube — gündəlik yükləmə həddi, 24 saatda 10 video, 120 dəq fasilə
-v2 post: youtube — sessiya yoxdur (uploadLimitExceeded)
 v2 mərhələ: xeber kadr +2630 ms · 16:39:34
 v2 mərhələ: xeber yoxlama +3093 ms · 16:39:35
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 16:39:39
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 3/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: tg-vesti_az/102736 — təsdiq müddəti bitdi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 3/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 23 s (186), cem 34 s, video 19 s, 480x852, yuk 1.4 · 16:40:05
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 montaj: baxis cəhd 1 · 16:40:15
 v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis yoxlama kohne cəhd 1 · 16:40:32
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4524dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 16:40:33
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4524dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4524dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 9, emalda 1, son saatda 1
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 9, emalda 1, son saatda 1
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 9, emalda 1, son saatda 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4524dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4524dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4524dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4525dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4525dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4525dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 9, emalda 1, son saatda 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4525dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4525dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
+v2 skip: 2129477512694473003 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136148754939941364 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136140597240938598 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136177817461125243 — sahibin videosu artıq paylaşılıb
@@ -81,15 +85,11 @@ v2 skip: 2136151668609974632 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133971935931576789 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-reportnewsaz/198800 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xeberleroxu/182161 — köhnə xəbər: ilk dərc 383 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/182161 — köhnə xəbər: ilk dərc 384 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/175228 — təhlükəsizlik rəddi yapışıqdır (qan: Pulsuz düyü paylanacağı ilə bağlı şayiələr səbəbindən kütləvi basırıq yaranıb.)
 v2 skip: tg-mediaaznews/219244 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücü idarəetməni itirərək qəza törədib.)
 v2 skip: tg-lent_az/85159 — təhlükəsizlik rəddi yapışıqdır (qan: Orxan Həsənzadənin Rusiya-Ukrayna müharibəsində həlak olması)
 v2 skip: 2136837724531200262 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136827443378016704 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiyanın yaşayış binasına PUA ilə zərbə endirməsi.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4523dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1270 ms — gələn 135, blok 6, köhnə 2, təkrar 44, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 tesdiq: 2136839563867812268 — İraq ordusunun hərbi karvanı Bağdadda hərəkət edərkən görüntülənib. — sahibə getmədi
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4525dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
