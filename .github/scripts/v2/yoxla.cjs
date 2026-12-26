@@ -33,7 +33,7 @@ ${MENBE_QAYDASI}
 "film" təsdiqlənmiş kino və ya tamaşa səhnəsinin adıdır. Kadrlar mənbədəki əsəri təsdiqləyirsə, mənbədən yalnız əsərin dəqiq adını götür, tərcümə və ya ixtisar etmə. Səhnə deyilsə və ya ad məlum deyilsə "" yaz. Təkcə mənbə mətninə görə səhnəni təsdiqləmə.
 "ortuk" yalnız sonradan vurulmuş mənbə nişanları üçündür. Hər element {"tip":"loqo|su_nisani|kanal_adi","box_2d":[y_min,x_min,y_max,x_max]}.
 Bütün kadrları yoxla. Eyni yerdə təkrarlanan eyni nişanı bütün video üçün yalnız bir dəfə qaytar. Künc loqosu, yarımşəffaf su nişanı, sayt və ya kanal adı, @hesab və mənbənin tanıtım ünvanını ayrıca, dar qutuya al. Hərfləri bir-bir ayırma. Ən çox 12 ayrı nişan ver. Xəbər panelində yalnız nişanın özünü seç. Xəbər yazısını, altyazını, rəngli zolağı, kadrdakı əşyaları və panelin qalanını "ortuk"a daxil etmə.
-"zolaqlar" mənbənin və ya videonu çəkənin sonradan ekrana yazdığı bütün yazılardır: başlıq, xəbər lövhəsi, qaçan yazı, ad və vəzifə, yer adı, tarix, şərh, zarafat, sual, emoji. Fonu olmayan, birbaşa görüntünün üstünə yazılmış sətir də, istənilən dildə, bura aiddir. Kadrlar boyu eyni qalan yazı danışıq altyazısı deyil. Bunlar bizim videodan silinəcək. Hər element {"box_2d":[y_min,x_min,y_max,x_max]}. Yalnız hərfləri yox, rəngli fonu, haşiyəsi və bəzəyi ilə birlikdə bütün lövhəni bir qutuya al. Lövhə hərəkət edirsə, açılırsa və ya bəzi kadrlarda görünürsə, bütün kadrlardakı ən geniş yerini ver. Danışıq altyazısı, tərcümə, geyim, bina, avtomobil və yol nişanı üzərindəki real yazı bura aid deyil.
+"zolaqlar" mənbənin və ya videonu çəkənin sonradan ekrana yazdığı bütün yazılardır: başlıq, xəbər lövhəsi, qaçan yazı, ad və vəzifə, yer adı, tarix, şərh, zarafat, sual, emoji. Fonu olmayan, birbaşa görüntünün üstünə yazılmış sətir də, istənilən dildə, bura aiddir. Kadrlar boyu eyni qalan yazı danışıq altyazısı deyil. Bunlar bizim videodan silinəcək. Hər element {"siyahi":false,"box_2d":[y_min,x_min,y_max,x_max]}. "siyahi" yalnız videonun öz məzmunu olan və kadrlar boyu yerində duran nömrəli siyahı, reytinq və ya cədvəldə true olsun (məsələn, ən gözəl qolların 1–10 sırası, adlar bir-bir açıla bilər). Siyahını bütün sətirləri ilə bir qutuya al, loqonu və başlığı ora qatma. Başlıq, xəbər lövhəsi, şərh, ad və vəzifə siyahı deyil. Yalnız hərfləri yox, rəngli fonu, haşiyəsi və bəzəyi ilə birlikdə bütün lövhəni bir qutuya al. Lövhə hərəkət edirsə, açılırsa və ya bəzi kadrlarda görünürsə, bütün kadrlardakı ən geniş yerini ver. Danışıq altyazısı, tərcümə, geyim, bina, avtomobil və yol nişanı üzərindəki real yazı bura aid deyil.
 "yazilar" saxlanacaq yazılardır. "zolaqlar"dakı yazını burada təkrarlama. Hər element {"tip":"danisiq|sehne","box_2d":[y_min,x_min,y_max,x_max]}. Yalnız səslənən sözləri yazan və ya tərcümə edən, nitqlə birlikdə dəyişən altyazı istənilən dildə "danisiq" olsun. Yalnız çəkilən yerdə fiziki mövcud olan yazı, məsələn yol nişanı, bina lövhəsi, geyim, avtomobilin nömrəsi və markası "sehne" olsun. Bunların hamısı olduğu kimi qalır. Nişanın qutusunu yazı ilə birləşdirmə. Nişanın daxilindəki kanal adını "yazilar"da təkrarlama. Hər yazı sətrinə öz dar qutusunu ver, yazısız fonu daxil etmə.
 "obyektler" tərcümə yazısı ilə örtülməməli əsas obyektin, məsələn hərəkətdəki maşının və ya danışanın üzünün sahəsidir. Kadrlarda həmin obyektin tutduğu yeri əhatə et. Fon, yol və tamaşaçıları daxil etmə. Ən çox 3 element ver, hər biri {"box_2d":[y_min,x_min,y_max,x_max]}. Bu sahələr örtüləcək loqo deyil.
 Bütün siyahılarda "box_2d" orijinal kadrın yuxarı, sol, aşağı, sağ sərhədlərini bu ardıcıllıqla göstərir. 0–1000 aralığında tam ədədlər işlət. Sol üst künc (0,0), sağ alt künc (1000,1000). y_min < y_max və x_min < x_max olmalıdır. Məsələn, sağ yuxarı küncdəki loqo üçün {"tip":"loqo","box_2d":[20,800,110,980]}. Sahə yoxdursa [].
@@ -175,14 +175,20 @@ function tehlukesizlikOxu(j) {
   if (red && !redmi(red)) return { ok: false, sebeb: "cavabın rədd kodu tanınmır" };
   const yazilar = [], danisiq = [], sehne = [];
   const obyektler = Array.isArray(j.obyektler) ? j.obyektler.slice(0,3).map(sahe).filter(Boolean) : [];
-  const menbe = [], lovhe = [];
-  let ortukXeta = "";
+  const menbe = [], lovhe = [], cedvel = [];
+  let ortukXeta = "", siyahiXeta = "";
   const elaveZolaq = b => {
     if (!b) ortukXeta = "mənbə başlığının koordinatları yararsızdır";
     else if (b[2]*b[3] > .45) ortukXeta = "mənbə başlığı kadrın çoxunu tutur";
     else lovhe.push(b);
   };
-  for (const e of Array.isArray(j.zolaqlar) ? j.zolaqlar : []) elaveZolaq(sahe(e));
+  for (const e of Array.isArray(j.zolaqlar) ? j.zolaqlar : []) {
+    const b = sahe(e);
+    if (e?.siyahi !== true || !b) { elaveZolaq(b); continue; }
+    // Sahibin videosunda siyahı silinmir, ona görə ölçü həddi ona aid deyil.
+    if (b[2]*b[3] > .45) siyahiXeta = "mənbə başlığı kadrın çoxunu tutur";
+    cedvel.push(b);
+  }
   for (const e of Array.isArray(j.yazilar) ? j.yazilar : []) {
     const b = sahe(e);
     if (!b) { ortukXeta = "qorunan yazının koordinatları yararsızdır"; continue; }
@@ -202,7 +208,8 @@ function tehlukesizlikOxu(j) {
   }
   // Mənbənin başlığı kəsilir və ya örtülür. Eyni yazı səhnə yazısı kimi də
   // ölçülübsə qorunmur. İçindəki loqo ayrıca bərpa olunur.
-  const zolaqlar = Z.birlesdir(lovhe);
+  // Videonun öz siyahısı yanındakı başlıqla bir lövhəyə birləşdirilmir.
+  const siyahi = Z.birlesdir(cedvel), zolaqlar = [...Z.birlesdir(lovhe),...siyahi];
   const icinde = (b,pay) => zolaqlar.length > 0 && Z.ortulur(b,zolaqlar) >= pay;
   for (const list of [sehne,yazilar]) for (let i=list.length-1;i>=0;i--)
     if (!danisiq.includes(list[i]) && icinde(list[i],.5)) list.splice(i,1);
@@ -218,7 +225,7 @@ function tehlukesizlikOxu(j) {
   // variantı seçmək üçün mənbə və düzəliş mərhələsi işləyir.
   const basliq=String(j.basliq || "").replace(/\s+/g," ").trim();
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
-    menbeHal: j.menbeHal, basliq: basliq.length<=160 ? basliq : "", hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(["basketbol","futbol","pisik"].includes(j.sehneNovu) && {sehneNovu:j.sehneNovu}), ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, zolaqlar, obyektler, ortukXeta, goruntu, ...(j.qrafika === true && {qrafika:true}), ...(nisanlar && ortukXeta.endsWith("kəsişir") && {nisanlar}) };
+    menbeHal: j.menbeHal, basliq: basliq.length<=160 ? basliq : "", hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(["basketbol","futbol","pisik"].includes(j.sehneNovu) && {sehneNovu:j.sehneNovu}), ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, zolaqlar, ...(siyahi.length && {siyahi}), ...(siyahiXeta && {siyahiXeta}), obyektler, ortukXeta, goruntu, ...(j.qrafika === true && {qrafika:true}), ...(nisanlar && ortukXeta.endsWith("kəsişir") && {nisanlar}) };
 }
 function basliqOxu(j) {
   if (!j || typeof j !== "object" || typeof j.uygun !== "boolean") return null;
@@ -602,7 +609,7 @@ function kesQebul(prompt, raw) {
   if (prompt.startsWith(ORTUK_YOXLA)) return temizSon(j);
   if (prompt.startsWith(PROMPT)) {
     const h = tehlukesizlikOxu(j);
-    return h.ok && typeof j.red === "string" && !h.ortukXeta;
+    return h.ok && typeof j.red === "string" && !h.ortukXeta && !h.siyahiXeta;
   }
   if (prompt.startsWith(YOXLA)) {
     const m = jsonOxu(prompt.slice(YOXLA.length)), y = basliqOxu(j);
@@ -648,7 +655,7 @@ const KADR_SXEM = {type:"OBJECT",required:["red","basliq","menbeHal","azXeber","
   ortuk:{type:"ARRAY",maxItems:"12",items:{type:"OBJECT",required:["tip","box_2d"],properties:{
     tip:{type:"STRING",enum:[...MENBE]},box_2d:serhed
   }}},
-  zolaqlar:{type:"ARRAY",maxItems:"8",items:{type:"OBJECT",required:["box_2d"],properties:{box_2d:serhed}}},
+  zolaqlar:{type:"ARRAY",maxItems:"8",items:{type:"OBJECT",required:["box_2d"],properties:{siyahi:secim,box_2d:serhed}}},
   obyektler:{type:"ARRAY",maxItems:"3",items:{type:"OBJECT",required:["box_2d"],properties:{box_2d:serhed}}},
   yazilar:{type:"ARRAY",items:{type:"OBJECT",required:["tip","box_2d"],properties:{tip:{type:"STRING",enum:["danisiq","sehne"]},box_2d:serhed}}}
 }};

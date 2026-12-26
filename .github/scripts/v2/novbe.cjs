@@ -66,6 +66,22 @@ function sahibUstun(state, x, env, dir) {
       fs.rmSync(path.join(env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir, g.iz + ".enc"),{force:true});
   }
 }
+// Sahib təkrar videonu silib yenisini sifariş edibsə, əvvəlki montaj növbədə
+// gözləyən hesablara getmir. Göndərişi başlanmış hesaba toxunulmur.
+function berpaUstun(state, x, env, dir, now = Date.now()) {
+  if (!env.TELEGRAM_BOT_TOKEN || !x._berpa || !Q.berpa(x,env,true,now)) return;
+  for (const g of [...(state.gozle || [])]) {
+    if (!g.sahib || g.id === x.id || aktiv.has(g) || !Array.isArray(g.tekrar) || g.icaze !== sahibImza(g,env)) continue;
+    const p = state.posted.findLast(p=>p.id === g.id && p.t === g.rezT);
+    if (!p || p.berpaAsli !== x._ilkinId || !(p.t*1000 < Date.parse(x.gelib))) continue;
+    g.tekrar = g.tekrar.filter(n=>!x._berpa.nets.includes(n) || p.cehdVaxt?.[n] && !Q.dercsiz(p,n));
+    g.icaze = sahibImza(g,env);
+    if (g.tekrar.length) continue;
+    state.gozle = state.gozle.filter(v=>v !== g);
+    if (/^[0-9a-f]{64}$/.test(g.iz) && !state.gozle.some(v=>v.iz === g.iz))
+      fs.rmSync(path.join(env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir, g.iz + ".enc"),{force:true});
+  }
+}
 function sahibHal(state, g, nets, tekrar) {
   const p = state.posted.findLast(p => p.id === g.id && p.t === g.rezT);
   const post = [...new Set([...(p?.nets || []), ...nets.map(n => n.net)])];
@@ -429,4 +445,4 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
   }
   return netice;
 }
-module.exports = { qutuTesdiqi, sahibUstun, paket, avtoPaket, sahibPaket, yoxla, isle };
+module.exports = { qutuTesdiqi, sahibUstun, berpaUstun, sahibImza, paket, avtoPaket, sahibPaket, yoxla, isle };

@@ -73,12 +73,39 @@ test("köhnə uğurlu dərc yenilənir, eyni əmrin, aktiv və naməlum cəhdin 
   assert.ok(Q.tekrar({...x,_sahibImzali:false},s,now,{env}));
   assert.equal(Q.tekrar({...x,id,_berpa:undefined},s,now,{env}),"eyni media hash");
   for(const r of [{id:x.id},{...p,proses:true},{...p,nets:[]},{...p,cehdVaxt:{instagram:now}},
-    {...p,id:"berpa-kohne",berpaAsli:id,berpaNets:nets,hash:"b"},{...p,id:"berpa-basqa",berpaAsli:"9999"}])
+    {...p,id:"berpa-kohne",berpaAsli:id,berpaNets:nets,hash:"b"}])
     assert.ok(yoxla(r));
+  // Qəbul vaxtı bilinməyən hesab kənarda qalır, digərləri yeni montajı alır.
+  assert.equal(yoxla({...p,id:"berpa-basqa",berpaAsli:"9999"}),"");
+  assert.deepEqual(x._catib,["facebook"]);
+  assert.ok(!require("../.github/scripts/v2/ritm.cjs").hedefler(env,x).includes("facebook"));
   assert.ok(yoxla(p,{sahibBitdi:[x.id]}));
   assert.ok(yoxla(p,{gozle:[{id,until:now+1000}]}));
   assert.equal(yoxla({...p,id:"berpa-kohne",berpaAsli:id,berpaNets:["youtube"],nets:["youtube"]}),"");
   assert.equal(s.posted.length,1); assert.equal(s.hash.length,1);
+});
+test("təkrar video da silinibsə, ondan sonra yazılan əmr keçir, əvvəl yazılan keçmir",async t=>{
+  const {al,imza,env}=hazir(t);
+  const [a]=await al([imza({id,u:url,link})]), x={...a,hash,title}, emr=Date.parse(a.gelib);
+  const ilk={id,title,t:Math.floor(now/1000)-90000,nets,hash,proses:false};
+  // Jurnaldakı real qeyd: əmr dörd hesaba idi, TikTok bağlı olduğu üçün cəhd edilməyib.
+  const p={...ilk,id:"berpa-kohne",berpaAsli:id,berpaNets:[...nets,"tiktok"],hedefler:nets,bitdi:emr-1000,vaxt:Object.fromEntries(nets.map(n=>[n,emr-2000]))};
+  const yoxla=q=>Q.tekrar(x,{posted:[ilk,q],hash:[hash]},now,{env});
+  assert.equal(yoxla(p),"");
+  const verilib="eyni video həmin hesaba yenidən verilib";
+  // Bir hesabın gecikmiş qəbulu qalan hesabların əmrini bağlamır, ona isə ikinci dəfə getmir.
+  assert.equal(yoxla({...p,vaxt:{...p.vaxt,[nets[0]]:emr+1}}),"");
+  assert.deepEqual(x._catib,[nets[0]]);
+  assert.equal(yoxla({...p,vaxt:Object.fromEntries(nets.map(n=>[n,emr+1]))}),verilib);
+  // Əsas video da əmrdən sonra çata bilər: növbəsi açılan hesaba iki paylaşım getmir.
+  assert.equal(Q.tekrar(x,{posted:[{...ilk,vaxt:{...p.vaxt,[nets[0]]:emr+1}}],hash:[hash]},now,{env}),"");
+  assert.deepEqual(x._catib,[nets[0]]);
+  // Dərcə çatmadan dayanan cəhd cavabsız sayılmır.
+  const yarim={...p,nets:nets.slice(1),cehdVaxt:{[nets[0]]:emr-500}};
+  assert.match(yoxla(yarim),/təsdiqlənməyib/);
+  assert.equal(yoxla({...yarim,derceCatmadi:{[nets[0]]:emr-500}}),"");
+  assert.equal(yoxla({...p,vaxt:undefined,bitdi:undefined}),verilib);
+  assert.match(yoxla({...p,nets:nets.slice(1),proses:true}),/təsdiqlənməyib/);
 });
 test("açıq qalan cəhd yalnız öz hesabını saxlayır, YouTube başqa hesablara əmri dayandırmır (X 2129477512694473003)",async t=>{
   const {al,imza,env}=hazir(t);
@@ -265,4 +292,24 @@ test("əmrin qəbzi yalnız uyğun imzalı növbə sətrini bağlayır",async t=
   assert.ok(!data.items[0].edildi);
   assert.ok(await M.novbeBitir(env,f,[Y.acar(row,env)]));
   assert.equal(data.items[0].edildi,1);
+});
+test("yeni əmr əvvəlki təkrarın növbədə gözləyən hesablarını dayandırır, başlanmış göndərişə toxunmur",async t=>{
+  const N=require("../.github/scripts/v2/novbe.cjs"), {al,imza,env,root}=hazir(t);
+  const [a]=await al([imza({id,u:url,link})]), x={...a,hash,title}, emr=Date.parse(a.gelib), hesab=x._berpa.nets[0], iz="b".repeat(64);
+  const p={id:"berpa-kohne",berpaAsli:id,berpaNets:[...x._berpa.nets],t:Math.floor(emr/1000)-4000,nets:[],hash};
+  const kec=(ek={},gek={})=>{
+    const q={...p,...ek}, g={id:p.id,iz,sahib:true,yalnizTikTok:true,rezT:q.t,t:q.t*1000,until:emr+3600e3,cehd:0,hedefler:nets,tekrar:[hesab],...gek};
+    g.icaze=N.sahibImza(g,env);
+    const state={posted:[q],gozle:[g]}, fayl=path.join(root,iz+".enc");
+    fs.writeFileSync(fayl,"x");
+    N.berpaUstun(state,x,{...env,GITHUB_ACTIONS:""},root,now);
+    return [state.gozle.length,state.gozle[0]?.tekrar,fs.existsSync(fayl),state.gozle[0] && state.gozle[0].icaze===N.sahibImza(g,env)];
+  };
+  assert.deepEqual(kec(),[0,undefined,false,undefined]);
+  assert.deepEqual(kec({cehdVaxt:{[hesab]:emr-1}}),[1,[hesab],true,true],"cavabı gözlənilən hesab qalır");
+  assert.equal(kec({cehdVaxt:{[hesab]:emr-1},derceCatmadi:{[hesab]:emr-1}})[0],0,"dərcə çatmayan cəhd köhnə montajı saxlamır");
+  assert.deepEqual(kec({},{tekrar:[hesab,"tiktok"]}),[1,["tiktok"],true,true]);
+  assert.equal(kec({berpaAsli:"99999"})[0],1,"başqa video");
+  assert.equal(kec({t:Math.floor(emr/1000)+60})[0],1,"əmrdən sonra ayrılan");
+  assert.equal(kec({},{sahib:false})[0],1);
 });

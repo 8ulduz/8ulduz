@@ -360,24 +360,29 @@ class Strokes:
         self.looks.append(gray)
         self.count+=1
 
-    def plate(self,box):
+    def plate(self,box,unsure=True):
         """Whether the place really has a background of its own. The scene is
         seen moving through lettering without one, and painting its whole
-        place anew would only leave a patch there."""
+        place anew would only leave a patch there. A calm scene or too few
+        looks cannot tell."""
         plan=self.plan
         if self.count<8:
-            return True
+            return unsure
         size=min(plan.lw,plan.lh)
         l,t,r,b=plan.rect(box)
         g=max(4,round(.05*size))
         L,T,R,B=max(0,l-g),max(0,t-g),min(plan.lw,r+g),min(plan.lh,b+g)
         part=np.s_[T:B,L:R]
-        change=np.sqrt(np.maximum(0,self.square[part]/self.count-(self.gray[part]/self.count)**2))
+        every=np.sqrt(np.maximum(0,self.square/self.count-(self.gray/self.count)**2))
+        change=every[part]
         inside=np.zeros(change.shape,bool)
         inside[t-T:b-T,l-L:r-L]=True
         around=~inside
-        if not inside.any() or around.sum()<40 or np.median(change[around])<9:
-            return True
+        if not inside.any() or around.sum()<40:
+            return unsure
+        if np.median(change[around])<9:
+            # The plate may be larger than its text. Then the rest still moves.
+            return True if np.median(every)>=9 else unsure
         return float(np.median(change[inside]))<.6*float(np.median(change[around]))
 
     def steady(self,mask):
@@ -856,18 +861,72 @@ def line(out,box,plan,mean):
         'lovhe':plate is not None}
 
 
+def listed(rows,box,w,h):
+    """How many lines stand one under another in this place (pixels), whether
+    they are the rows of one list: even steps and one left edge, and the place
+    of all of them. The names of a list may come one by one, so all looks are
+    taken together."""
+    l,t,r,b=box
+    # The measured box may end in the middle of the first or the last row.
+    t,b=max(0,t-.1*(b-t)),min(h,b+.1*(b-t))
+    looks=[[q for q in row if t<=(q[1]+q[3])/2<=b and min(q[2],r)-max(q[0],l)>.5*(q[2]-q[0])] for row in rows]
+    lines=np.array([q for row in looks for q in row],np.float32)
+    if not len(lines):
+        return {'setir':0,'sira':False}
+    tall=max(2.,float(np.median(lines[:,3]-lines[:,1])))
+    near=max(1.,.3*tall)
+    votes=np.zeros(max(1,int(np.ceil(b))+1),np.int32)
+    for row in looks:
+        here=np.zeros(len(votes),bool)
+        for q in row:
+            y=(q[1]+q[3])/2
+            here[max(0,int(round(y-near))):int(round(y+near))+1]=True
+        votes+=here
+    places=[]
+    left=votes.copy()
+    # A table may be shown only at the end: the looks without it do not count.
+    need=max(3,.17*sum(bool(row) for row in looks))
+    while left.max()>=need:
+        top=np.nonzero(left==left.max())[0]
+        # The middle of the flat top, not its first row.
+        run=top[top<top[0]+2*near+1]
+        y=float(run.mean())
+        places.append(y)
+        left[max(0,int(y-.75*tall)):int(y+.75*tall)+1]=0
+    places.sort()
+    middle=(lines[:,1]+lines[:,3])/2
+    own=[lines[np.abs(middle-y)<=near+1] for y in places]
+    if len(places)<3 or not all(len(q) for q in own):
+        return {'setir':len(places),'sira':False}
+    x0,x1=min(float(np.percentile(q[:,0],20)) for q in own),max(float(np.percentile(q[:,2],80)) for q in own)
+    y0,y1=max(0,places[0]-.8*tall),min(h,places[-1]+.8*tall)
+    yer=[round(float(v),4) for v in (x0/w,y0/h,(x1-x0)/w,(y1-y0)/h)]
+    if len(places)<4:
+        return {'setir':len(places),'sira':False,'yer':yer}
+    gaps=np.diff(places)
+    step=float(np.median(gaps))
+    even=np.abs(gaps/step-np.maximum(1,np.round(gaps/step)))<.25
+    edge=np.array([np.median(q[:,0]) for q in own])
+    # The number and the name of a row may be found apart from each other.
+    one=np.abs(edge-np.median(edge))<=2*tall
+    return {'setir':len(places),'sira':bool(even.mean()>=.7 and one.mean()>=.7),'yer':yer}
+
+
 def captions(file,plan,config,models,frames=None):
     """For every measured text: how many different texts are shown there, for
-    how long, and the place of all its lines."""
+    how long, the place of all its lines, how many rows it has and whether it
+    is written on a background of its own."""
     zones=[plan.zone(box) for box in config['zolaqlar']]
     rows=[[] for _ in zones]
     plates=[[] for _ in zones]
     kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(25,25))
-    mean,looks=np.zeros((plan.lh,plan.lw,3),np.float32),0
+    drawn=Strokes(plan)
+    # A plate shown for a while is compared with the scene only while it is
+    # there, or the scene seen without it would hide its background.
+    during=[Strokes(plan) for _ in zones]
     for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
-        cv.accumulate(image,mean)
-        looks+=1
-        for zone,out,plate in zip(zones,rows,plates):
+        drawn.look(image)
+        for zone,out,plate,own in zip(zones,rows,plates,during):
             T,B=zone[4:]
             part=image[T:B]
             raw=[(l,t+T,r,b+T) for l,t,r,b in models.lines(part)] if B-T>=8 else []
@@ -876,6 +935,10 @@ def captions(file,plan,config,models,frames=None):
             if not found:
                 out.append(None)
                 continue
+            # A sign next to the plate is no proof that the plate is there.
+            l,t,r,b=zone[:4]
+            if any(t<=(q[1]+q[3])/2<=b and min(q[2],r)-max(q[0],l)>.5*(q[2]-q[0]) for q in raw):
+                own.look(image)
             area=np.zeros((plan.lh,plan.lw),np.uint8)
             for box in found:
                 plan.put(area,box)
@@ -893,7 +956,7 @@ def captions(file,plan,config,models,frames=None):
                 return False
         return True
     result=[]
-    for box,plate,out in zip(config['zolaqlar'],plates,rows):
+    for box,plate,out,own in zip(config['zolaqlar'],plates,rows,during):
         shown=[s for s in out if s]
         if len(shown)<3:
             result.append(None)
@@ -905,7 +968,8 @@ def captions(file,plan,config,models,frames=None):
         result.append({'metn':int(texts),'kadr':len(shown),'pay':round(float(share),2),
             'san':round(plan.length*len(shown)/len(out)/texts,2),
             'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)],
-            **(line(plate,box,plan,np.clip(mean/max(1,looks),0,255).astype(np.uint8)) or {})})
+            **listed(plate,plan.rect(box),plan.lw,plan.lh),'fon':own.plate(box,None),
+            **(line(plate,box,plan,np.clip(drawn.sum/max(1,drawn.count),0,255).astype(np.uint8)) or {})})
     return result
 
 

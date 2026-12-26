@@ -391,7 +391,8 @@ function cek(o, run) {
       o.ortuk?.some(b=>b[2]*b[3]>.5) || o.zolaqlar?.some(b=>b[2]*b[3]>.45))
     return { ok:false, sebeb:"mənbə örtüyünün ölçüsü məlum deyil" };
   const nitq = qutular(o.danisiq);
-  o = { ...o, ic:null, yazilar:qorunan(o.yazilar,o.danisiq), danisiq:[] };
+  const oz = qutular(o.mezmun), sozler = nitq.filter(b=>!oz.some(m=>m.join()===b.join()));
+  o = { ...o, ic:null, yazilar:qorunan(o.yazilar,[...sozler,...Z.cixar(oz,qutular(o.ortuk))]), danisiq:[] };
   // Şəxsi video da bir keçiddə yığılır. Xəbərin ilk dərc vaxtı və
   // hesab bölgüsü burada dəyişmir. Bütün kadr və səs yoxlamaları qalır.
   // Yazısı silinən dünya videosu da belədir: eyni maşında ölçülən 5 real
@@ -407,7 +408,7 @@ function cek(o, run) {
   // tərcümənin yerini dəyişir. Orijinaldan kənar paneli bərpa etmə.
   const sablon = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
   // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə görüntüdən silinir.
-  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq};
+  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq,fonsuz:[...qutular(o.siyahi),...qutular(o.fonsuz)]};
   const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik,son:!!o.kesik}), ic = zolaq.ic;
   const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true,son:true}).ic?.h !== ic?.h;
   // Təzə xəbərdə kəsim mümkündürsə, silinməyəcəyi bilinən lövhəyə vaxt getmir.

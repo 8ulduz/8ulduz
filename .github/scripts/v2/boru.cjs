@@ -108,7 +108,7 @@ function silVaxti({teze,sahib,duration}, qal) {
 const sigmir = ({teze,duration,ortuk}, qal) => !!teze && duration > 0 && duration*(ortuk?.length ? .9 : .4) >= qal;
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-basliq-4","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
+    "butov-basliq-6","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.siyahi,o.fonsuz,o.mezmun,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -181,6 +181,7 @@ async function boru(opts = {}) {
     if (canli && x.sahib && !x._berpa && state.gozle?.length) {
       N.sahibUstun(state, x, env, dir);
     }
+    if (canli && x._berpa && state.gozle?.length) N.berpaUstun(state, x, env, dir, now);
     if (canli && (state.baxildi?.[x.id] > now || T.gozleyen(state,now,x))) continue;
     const ilk = H.gor(state, x.id, now);
     if (Hava.proqnoz(x)) continue;
@@ -428,7 +429,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   sec.evvelkiBasliq = Q.evvelkiBasliq(sec, state, now);
   const muqayise = sec.evvelkiBasliq ? "\nƏvvəlki xəbərin başlığı (yalnız müqayisə üçün): " + JSON.stringify(sec.evvelkiBasliq) : "";
   const yoxlaBir = async (elave = "") => {
-    try { return Y.tehlukesizlikOxu(await sorgu(`${Y.PROMPT}${elave}${sec.text || sec.title || ""}${muqayise}`, yollar, { env, fetch: f, log, gemini: opts.gemini })); }
+    try {
+      const h = Y.tehlukesizlikOxu(await sorgu(`${Y.PROMPT}${elave}${sec.text || sec.title || ""}${muqayise}`, yollar, { env, fetch: f, log, gemini: opts.gemini }));
+      if (sec.sahib || !h.siyahiXeta) return h;
+      // Başqa videoda siyahının ölçü xətası adi başlığın xətası kimidir, bir dəfə yenidən ölçülür.
+      const dar = b => b[2]*b[3] <= .45;
+      return {...h,siyahiXeta:"",ortukXeta:h.siyahiXeta,nisanlar:undefined,siyahi:h.siyahi.filter(dar),zolaqlar:h.zolaqlar.filter(dar)};
+    }
     catch (e) { return { ok: false, sebeb: Y.kadrXetasi(e) }; }
   };
   opts.merhele?.("yoxlama");
@@ -449,8 +456,11 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     const olcu = await yoxlaBir(qeyd + Y.ORTUK_DUZELT);
     if (olcu?.ok && !olcu.red && olcu.goruntu !== "kart" && !olcu.ortukXeta) {
       const {ortuk,ortukXeta} = olcu;
+      // Siyahı yanındakı başlıqla birləşsə, siyahı kimi tanınmır.
+      const adli = [...(hokm.siyahi||[]),...(olcu.siyahi||[])], siyahi = Z.birlesdir(adli);
+      const zolaqlar = [...Z.birlesdir([...(hokm.zolaqlar||[]),...(olcu.zolaqlar||[])].filter(b=>!adli.includes(b))),...siyahi];
       if (!ortuk.some(b => hokm.yazilar.some(y => Y.kesisir(y,b))))
-        hokm = {...hokm,ortuk,ortukXeta,zolaqlar:Z.birlesdir([...(hokm.zolaqlar||[]),...(olcu.zolaqlar||[])]),yazilar:hokm.yazilar.concat(olcu.yazilar),
+        hokm = {...hokm,ortuk,ortukXeta,zolaqlar,siyahi,yazilar:hokm.yazilar.concat(olcu.yazilar),
           danisiq:hokm.danisiq.concat(olcu.danisiq),sehne:hokm.sehne.concat(olcu.sehne)};
     } else {
       hokm = olcu;
@@ -485,12 +495,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // Mənbəyə əl ilə baxış yalnız imzaya uyğun orijinal faylın sahələrini
   // müəyyən edir. Modelin təhlükəsizlik hökmü və son yoxlama qüvvədədir.
   if (emr?.saheler && Array.isArray(emr.saheler.ortuk) && Array.isArray(emr.saheler.yazilar)) {
-    const {ortuk,yazilar,danisiq,sehne,zolaqlar,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar,zolaqlar:emr.saheler.zolaqlar});
+    const {ortuk,yazilar,danisiq,sehne,zolaqlar,siyahi,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar,zolaqlar:emr.saheler.zolaqlar});
     if (ortukXeta) return {ok:false,sebeb:ortukXeta};
     const {obyektler}=Y.tehlukesizlikOxu({obyektler:emr.saheler.obyektler});
-    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,zolaqlar,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
+    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,zolaqlar,siyahi,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
   }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
+  if (!sec.sahib && hokm.siyahiXeta) return {ok:false,sebeb:hokm.siyahiXeta};
   // Bütöv qrafik montajda yazını silmək görüntünü dağıdır (tg-redaktoraaz/17819).
   if (hokm.qrafika && hokm.zolaqlar?.length && !sec.sahib) return {ok:false,sebeb:"mənbənin qrafik montajıdır, yazısı təmiz silinmir"};
   setir(log, "yoxla", `${sec.id} — ${hokm.red && istisna ? `istisna, ${hokm.red} tətbiq olunmur` : "keçdi"}`, env);
@@ -717,17 +728,23 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const baxilan = [...(hokm.zolaqlar || []),...(hokm.ortuk || [])];
   let olcu = canli && !emr?.saheler && baxilan.length ? olc({file:is,zolaqlar:baxilan,trim,duration:info.duration}) : null;
   if (olcu) {
-    const {say,...yeni} = Z.butov(hokm,olcu);
+    const {say,...yeni} = Z.butov(hokm,olcu,sec.sahib ? Z.siyahiAyir(hokm.zolaqlar,olcu,hokm.siyahi).siyahi : []);
     if (say) setir(log,"yoxla",sec.id+" — mənbənin sabit sətri bütöv götürülür, sahə "+say,env);
     // Nişandan lövhəyə keçən sahənin ölçüsü siyahıda öz yerində deyil.
     olcu = olcu.slice(0,(hokm.zolaqlar || []).length);
     hokm = {...hokm,...yeni};
   }
-  const yazi = Z.altyaziAyir(hokm.zolaqlar || [],olcu,hokm.danisiq,!info.audio ? false : danisiq ? Boolean(nitq.trim()) : undefined);
+  // Videonun öz siyahısı lövhə və altyazı kimi yoxlanmır. Sahibin videosunda
+  // ilk montajdan bütöv qalır, heç bir videoda epizod onun üstündən kəsilmir.
+  const cedvel = Z.siyahiAyir(hokm.zolaqlar,olcu,hokm.siyahi), siyahiQalir = canli && !!sec.sahib && cedvel.siyahi.length>0;
+  const yazi = Z.altyaziAyir(cedvel.qalan,cedvel.olculer,hokm.danisiq,!info.audio ? false : danisiq ? Boolean(nitq.trim()) : undefined);
   if (yazi.saxlanan.length) setir(log,"yoxla",sec.id+" — danışıq altyazısı bütöv saxlanır, sahə "+yazi.saxlanan.length,env);
-  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:yazi.zolaqlar, danisiq:yazi.danisiq, saxlanan:yazi.saxlanan, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  if (siyahiQalir) setir(log,"yoxla",sec.id+" — siyahı videonun öz məzmunudur, bütöv qalır, sahə "+cedvel.siyahi.length,env);
+  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:siyahiQalir ? hokm.ortuk.filter(b=>!cedvel.siyahi.some(m=>Z.ortulur(m,[b])>Z.LOQO_PAY)) : hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:siyahiQalir ? yazi.zolaqlar : [...yazi.zolaqlar,...cedvel.siyahi], danisiq:siyahiQalir ? [...yazi.danisiq,...cedvel.siyahi] : yazi.danisiq, saxlanan:yazi.saxlanan,
+    siyahi:cedvel.siyahi, fonsuz:canli && sec.sahib ? Z.fonsuzlar(cedvel.qalan,cedvel.olculer) : [], obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
-  let mezmun = [];
+  let mezmun = montajOpts.mezmun = siyahiQalir ? cedvel.siyahi : [];
+  const fonlu = cedvel.qalan.filter((_,i)=>cedvel.olculer?.[i]?.fon!==false || cedvel.olculer[i].lovhe===true);
   for (let cehd=0; ; cehd++) {
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
@@ -738,13 +755,16 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     // 24 dekabrda sahibin iki videosu ləkəli çıxdı: onlarda bu qoruma sönük
     // idi. Təmiz silinməyən görüntü heç kimdən getmir, təkrar da kömək etmir.
-    if (!rend.ok && montajOpts.sahib && !mezmun.length && /təmiz silinmir$/.test(rend.sebeb || "")) {
-      const ayri = Z.mezmunAyir(montajOpts.zolaqlar);
+    if (!rend.ok && montajOpts.sahib && /təmiz silinmir$/.test(rend.sebeb || "")) {
+      // Əvvəl fonsuz yazı saxlanır, yanındakı lövhə isə yenə silinir və ya kəsilir.
+      const lovheler = montajOpts.zolaqlar.filter(b=>fonlu.includes(b));
+      let ayri = Z.mezmunAyir(montajOpts.zolaqlar.filter(b=>!lovheler.includes(b)));
+      ayri = ayri.mezmun.length ? {...ayri,qalan:[...ayri.qalan,...lovheler]} : Z.mezmunAyir(montajOpts.zolaqlar);
       if (ayri.mezmun.length) {
-        mezmun = ayri.mezmun;
+        mezmun = montajOpts.mezmun = [...mezmun,...ayri.mezmun];
         montajOpts.zolaqlar = ayri.qalan;
-        montajOpts.danisiq = [...(montajOpts.danisiq || []),...mezmun];
-        setir(log,"render",sec.id+" — böyük yazı videonun məzmunu kimi qalır, sahə "+mezmun.length,env);
+        montajOpts.danisiq = [...(montajOpts.danisiq || []),...ayri.mezmun];
+        setir(log,"render",sec.id+" — böyük yazı videonun məzmunu kimi qalır, sahə "+ayri.mezmun.length,env);
         cehd--;
         continue;
       }

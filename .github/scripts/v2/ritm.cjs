@@ -25,7 +25,7 @@ function hedefler(env, x) {
   if (x.sahib) adlar.push("telegram");
   if (x._berpa) {
     if (!Q.berpa(x,env,!x.hash)) return [];
-    return adlar.filter(n=>x._berpa.nets.includes(n));
+    return adlar.filter(n=>x._berpa.nets.includes(n) && !x._catib?.includes(n));
   }
   return adlar;
 }
