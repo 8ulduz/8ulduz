@@ -34,7 +34,6 @@ v2 montaj: baxis cəhd 1 · 17:41:35
 v2 montaj: baxis yoxlama kohne cəhd 1 · 17:41:52
 v2 montaj: baxis cəhd 3 · 17:41:57
 v2 gecikme: 2135595287192465753 — Texnologiya yüksək, keyfiyyət və təhlükəsizlik sual. — aşkar 306074 s, endirmə 0 s, tərcümə 12 s, montaj 218 s, yükləmə 66 s, cəmi 306380 s, təzə deyil facebook=https://www.facebook.com/reel/1723271052842009 instagram=https://www.instagram.com/reel/Dha6bEFB-_6/ telegram=https://t.me/sekkizulduz_az/2066
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4586dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:17:44 gün AZ 29 digər 2 təsdiq 18 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4586dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2136839458356174922 — mövzu seçimi bağlıdır
 v2 skip: 2136837724531200262 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:17:44 gün AZ 29 digər 2 təsdiq 18 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4588dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
