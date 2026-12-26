@@ -37,7 +37,6 @@ v2 mərhələ: sahib son-kadr +36797 ms · 16:09:43
 v2 gecikme: 2136594679202271676 — Uşaqlarımızın şəhidlərə olan ehtiramları — aşkar 62505 s, endirmə 0 s, tərcümə 22 s, montaj 19 s, yükləmə 59 s, cəmi 62611 s, təzə deyil facebook=https://www.facebook.com/reel/1064273556715326 instagram=https://www.instagram.com/reel/Dhav9N2KvlM/ telegram=https://t.me/sekkizulduz_az/2063
 v2 montaj: baxis cəhd 1 · 16:11:41
 v2 montaj: baxis yoxlama yazi cəhd 1 · 16:12:00
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 16:12:10
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4496dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-qaynarinfo/20238 — eyni hadisə 178 dəq əvvəl
 v2 skip: 2136813781665604090 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4497dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
