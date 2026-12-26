@@ -91,7 +91,7 @@ async function isle(ctx, list) {
       // xəbər kimi yoxlama. Arxivdəki mənbə varsa ilkin qaydaları saxla.
       const x = b.x || {id,tur:"tgfile",sahib:true,sahibBot:1,nov:"sahib",
         title:a.title,text:a.title,hash:b.iz,_tgHash:b.iz,duration:a.duration};
-      if (!Q.menaliBasliq(x.title) || VTK.silinibTekrar(x,silinib,now) ||
+      if (!Q.menaliBasliq(x.title, { sahib: !!x.sahib }) || VTK.silinibTekrar(x,silinib,now) ||
           VE.blokSebebi(x,{env,state:{emn:state.emn},fayl:file}) ||
           (!VE.istisnaVar(x,env) && siyaset(x))) {
         await dayan("Video başlıq, silinmə və ya təhlükəsizlik yoxlamasından keçmədi.",true); continue;

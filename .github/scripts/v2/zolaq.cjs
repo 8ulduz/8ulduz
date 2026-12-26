@@ -36,7 +36,7 @@ function genis(b,danisiq) {
 // bütün eni tutan böyük zolaq ondan kənardakı hissə ilə birlikdə kəsilir (sahib,
 // 2026-12-24), kiçik yazı yerində silinir. Kəsim danışıq altyazısını aparırsa və ya çəkilişin 45%-dən
 // çoxunu götürürsə, yazı yenə yerində silinir.
-function kes(zolaqlar,{width,height,ic,danisiq=[],fonsuz=[],son=false}) {
+function kes(zolaqlar,{width,height,ic,danisiq=[],fonsuz=[],son=false,darKenar=false}) {
   const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
   const pencerede=list=>list.flatMap(([x,y,w,h])=>{
     const l=Math.max(0,(x*width-c.x)/c.w), t=Math.max(0,(y*height-c.y)/c.h);
@@ -53,7 +53,12 @@ function kes(zolaqlar,{width,height,ic,danisiq=[],fonsuz=[],son=false}) {
     // Saxlanan yazı kəsimin yerini seçmir. Ondan aşağıdakı lövhə yenə kəsilir.
     if (acig.length && ortulur(b,acig)>.5) continue;
     if (son) {
-      if (w<ENLI) continue;
+      // Sahibin videosunda silinməyən dar kənar nişanı (anindanet: yuxarı solda
+      // qırmızı vaxt və «anında» loqosu, eni 0,294 < 0,35) yalnız ehtiyat
+      // kəsimdə (darKenar) kənar zolaq kimi kəsilir. Nişan yuxarı və ya aşağı
+      // kənarın DAR_KENAR hissəsində olmalıdır, ortadakı kiçik yazı kəsilmir.
+      const darNisan=darKenar && w<ENLI && (y+h<=DAR_KENAR || y>=1-DAR_KENAR);
+      if (w<ENLI && !darNisan) continue;
       if (y>=.5) alt=Math.min(alt,y);
       else if (y+h<=.5) ust=Math.max(ust,y+h);
       continue;
@@ -85,7 +90,7 @@ function kes(zolaqlar,{width,height,ic,danisiq=[],fonsuz=[],son=false}) {
 // yuxarısındakı (və ya aşağısındakı) əsl görüntü saxlanır, video itmir
 // (tg-aztv_resmi/50607: sinənin üstündə üç sətirlik mavi lövhə). Lövhəyə bitişik
 // kiçik nişan silinir: onunla birlikdə kəsiləndə danışanın ağzı da gedirdi.
-const COX_KESIM=.45;
+const COX_KESIM=.45, DAR_KENAR=.22;
 function qur(zolaqlar,o) {
   const bir=kes(zolaqlar,{...o,son:false});
   if (!o.kesik || !bir.silinen.length || !o.son && !bir.ic?.zolaq) return bir;

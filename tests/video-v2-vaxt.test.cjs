@@ -167,7 +167,7 @@ test("Sahib qəti rəddi neçənci cəhddə olursa olsun öyrənir",t=>{
     M.hazirla([s],{state,dir,env:{},now,log(){},baslat});
   }
   assert.equal(bildir.mock.callCount(),3);
-  assert.match(bildir.mock.calls[2].arguments[1],/^Video alınmadı\. Başlıq bütöv yerləşmir/);
+  assert.match(bildir.mock.calls[2].arguments[1],/^(?:«sahib-2»: )?Video alınmadı\. Başlıq bütöv yerləşmir/);
 });
 
 test("Az və tr nitqində ikinci dil modeli xəbərin vaxtını aparmır, xarici səs şübhəsi yoxlanır",t=>{

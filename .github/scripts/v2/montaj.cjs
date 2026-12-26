@@ -28,6 +28,14 @@ function baxisaAyir(k, state, now) {
 // İctimai jurnala yalnız mərhələ və sabit xəta kodu gedir.
 // Şəxsi videonun mətni, keçidi və modelin cavabı burada saxlanmır.
 const addimlar = new Set(["endirme","kadr","yoxlama","nitq","basliq","ffmpeg","son-kadr"]);
+// Tapşırığın sahibə görünən qısa adı: açılmış başlıq, yoxdursa link, o da yoxdursa nömrə.
+function tapshiriqAdi(x) {
+  const ad = String(x?._tgBasliq || x?.title || x?.text || "").split("\n")[0].replace(/\s+/g," ").trim().slice(0,120);
+  if (ad) return ad;
+  const link = [x?.link, x?.sourceUrl].find(u => /^https:\/\//.test(u || ""));
+  return link ? String(link).slice(0,200) : String(x?.id || "");
+}
+const adla = (job, metn) => job?.ad ? "«" + job.ad + "»: " + metn : metn;
 function xetaKodu(s = "") {
   if (/^kənar hava/.test(s)) return "hava";
   if (/^səhnə təsdiqlənmədi/.test(s)) return "sehne";
@@ -196,6 +204,9 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
     // Asılı qalan bir model təzə xəbərin 30–60 saniyəsini aparmasın.
     if (xeber) e.GEMINI_KADR_MS = "12000";
     const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
+    // Növbədə gözləyən əvvəlki tapşırığın təkrar mesajı yeni göndərilən işlə
+    // qarışmasın: mesajda tapşırığın qısa adı (başlıq, link və ya nömrə) olur.
+    if (k === "sahib") job.ad = tapshiriqAdi(x);
     if (x===yoxlanacaq) job.yoxlanir=true;
     if (xeber && x._ehtiyat) {
       const ilk = state.menbeQaliq?.find(a=>a.id === x._ehtiyat);
@@ -332,13 +343,13 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, saxla = false, f
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati || say === (job.msg.link ? 1 : 3))) {
         const metn = iz.xeta==="menbe" && !job.msg.qati ?
-          "Son yoxlamada videoda mənbə nişanı qalıb. Montajı yenidən yoxlayacağam. Digər tapşırıqlar davam edir." :
-          job.msg.qati ? "Video alınmadı. " + sebeb : job.msg.link ? sebeb+" Yenidən yoxlayacağam." : "Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.";
+          adla(job,"Son yoxlamada videoda mənbə nişanı qalıb. Montajı yenidən yoxlayacağam. Digər tapşırıqlar davam edir.") :
+          job.msg.qati ? adla(job,"Video alınmadı. " + sebeb) : job.msg.link ? adla(job,sebeb+" Yenidən yoxlayacağam.") : adla(job,"Videonu hələ hazırlamaq mümkün olmadı. Yenidən yoxlayacağam.");
         require("../sahib-bot.cjs").bildir(env,metn,f).catch(()=>{});
       }
       // Uzun uğursuzluq gizli qalmasın və fasiləsiz cəhd kvotanı yeməsin.
       if (k === "sahib" && !red && !job.msg.qati && say === 10)
-        require("../sahib-bot.cjs").bildir(env,"Göndərdiyin videonu 10 cəhddə hazırlaya bilmədim. İndi 15 dəqiqədən bir yoxlayacağam.",f).catch(()=>{});
+        require("../sahib-bot.cjs").bildir(env,adla(job,"Göndərdiyin videonu 10 cəhddə hazırlaya bilmədim. İndi 15 dəqiqədən bir yoxlayacağam."),f).catch(()=>{});
       iz.novbeti = state.baxildi[job.id];
       log("v2 montaj: " + k + " " + iz.addim + " " + iz.xeta + " cəhd " + say);
       // Yeni tapşırıq seçiləndə bu yer hələ dolu idi. Digər yerli xəbər

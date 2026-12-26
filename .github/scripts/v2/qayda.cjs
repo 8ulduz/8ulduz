@@ -67,8 +67,30 @@ function lugetAzerbaycanca(raw) {
     return taninan>=2 && esas>0;
   } catch { return false; }
 }
-function azBasliq(s) {
+// Sahibin verdiyi tək sözlük başlıq («Adrenalin», «Bakı», «Futbol», «Şok»)
+// da tam başlıqdır. Yalnız latın/Azərbaycan hərflərindən ibarət, sait və
+// samiti olan, tələffüz olunan söz qəbul edilir. İngilis köməkçi və başlıq
+// sözləri, türk sözü, hərf yığını və başqa əlifba keçmir.
+const TEK_YAD = new Set(("video clip news live breaking update official watch like subscribe follow share comment " +
+  "best top new the and just things thing goals goal highlights highlight wow omg lol ok okay yes no").split(" "));
+function tekSozBasliq(raw) {
+  const soz = raw.replace(/^[«"“'(\[#!]+|[»"”')\].,!?:;…]+$/gu, "");
+  if (!/^[\p{Script=Latin}]{3,30}$/u.test(soz) || kalkadir(soz)) return false;
+  const k = soz.toLocaleLowerCase("az");
+  if (!/[aeəıioöuü]/u.test(k) || !/[^aeəıioöuü\W\d_]/u.test(k)) return false;
+  if (/[^aeəıioöuü]{4,}/u.test(k) || /(.)\1\1/u.test(k)) return false;
+  if (TEK_YAD.has(k) || EN_SOZ.has(k) || EN_KOMEK.has(k)) return false;
+  try {
+    const D = require("../dil-yoxla.cjs"), L = D.lugat("az");
+    if (D.turkdur(L,D.lowerAz(soz),D.taniyir(L,D.lowerAz(soz)))) return false;
+  } catch { /* lüğət yoxdursa qalan yoxlamalar qalır */ }
+  return true;
+}
+// Tək söz yalnız sahibin öz verdiyi başlıqda qəbul edilir (o.sahib). Avtomatik
+// xəbərdə «Başlıq», «Ulduz» kimi tək söz əvvəlki kimi başlıq sayılmır.
+function azBasliq(s, o) {
   const raw = String(s || "").replace(/\s+/g, " ").trim();
+  if (o?.sahib && tekSozBasliq(raw)) return true;
   if (raw.length < 8 || kalkadir(raw)) return false;
   const az = /[əğıöüşç]/i.test(raw);
   const w = raw.toLocaleLowerCase("az").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(x => x.length >= 2);
@@ -80,8 +102,8 @@ function azBasliq(s) {
 function kecidYazisi(s) {
   return /^(?:(?:daha )?ətraflı(?: məlumat)?(?: üçün)?(?: linkdə| saytda| aşağıda)?|davamı(?: linkdə| saytda)?|tam (?:mətn|video) linkdə|link in bio|read more|подробнее)$/u.test(basliqMetni(s));
 }
-function menaliBasliq(s) {
-  if (!azBasliq(s) || kecidYazisi(s) || linksiz(s) !== s || s.includes("@")) return false;
+function menaliBasliq(s, o) {
+  if (!azBasliq(s, o) || kecidYazisi(s) || linksiz(s) !== s || s.includes("@")) return false;
   const t = basliqMetni(s);
   if (/^(?:sahibin göndərdiyi video|təcili xəbər|son dəqiqə|maraqlı (?:video|görüntülər)|günün videosu|videoda görünənlər)$/.test(t)) return false;
   if (/(?:^| )(?:görüntülər\p{L}*|kadrlar\p{L}*|video\p{L}*) (?:sosial (?:şəbəkələrdə|mediada) |internetdə )?(?:(?:böyük )?maraqla qarşılan|(?:böyük )?maraq doğur|diqqət çək|viral ol)\p{L}*$/u.test(t)) return false;
@@ -194,7 +216,7 @@ function yazi(x) {
   // Yalnız danışığı təsdiqlənmiş klipdə filmin öz adını, əlavə izahsız götür.
   if (x?.kino && x.dil === "az" && typeof x.film === "string" && title === kinoBasliq(x.film) &&
       /\p{L}/u.test(title) && !/[^\p{Script=Latin}\p{N}\p{P}\p{Zs}]/u.test(title)) return title;
-  if (!menaliBasliq(title)) return "";
+  if (!menaliBasliq(title, { sahib: !!x?.sahib })) return "";
   const govde = [x?.tesvir, x?.summary, x?.text].map(linksiz).find(t => t && basliqMetni(t) !== basliqMetni(title) && menaliBasliq(t) && eyniMovzu(title, t)) || "";
   const metn = [title, govde].filter(Boolean).join("\n\n");
   return /https?:\/\/|\bwww\./i.test(metn) ? "" : metn;
