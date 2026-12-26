@@ -37,7 +37,6 @@ v2 gecikme: tg-operativmedia/52838 — 🇦🇿Prezident İlham Əliyevin Şahda
 v2 montaj: xeber2 ffmpeg yazi cəhd 1 · 10:35:44
 v2 ölçü: xeber axtaris 26 s, boya 47 s (78), qelem 0 s (0), cem 130 s, video 59 s, 640x352, yuk 5.9 · 10:36:29
 v2 mərhələ: xeber son-kadr +151710 ms · 10:36:29
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4160dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50619 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 post: instagram — son 24 saatda API ilə 77/100
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 skip: 2136733770245939320 — təhlükəsizlik rəddi yapışıqdır (qan: Yo
 v2 skip: tg-demokrataz/22561 — köhnə xəbər: ilk dərc 254 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 14:46:46 gün AZ 16 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 14:46:57 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4161dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
