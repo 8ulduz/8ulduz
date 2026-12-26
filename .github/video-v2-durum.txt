@@ -35,7 +35,6 @@ v2 mərhələ: sahib ffmpeg +14601 ms · 17:37:36
 v2 gecikme: tg-aztv_resmi/50624 — Kəlbəcərdən MÖHTƏŞƏM QIŞ GÖRÜNTÜLƏRİ — aşkar 40 s (ilk oxunuş 38 s, növbə 2 s), endirmə 1 s, tərcümə 11 s, montaj 114 s, yükləmə 57 s, cəmi 231 s, təzə facebook=https://www.facebook.com/reel/998826206415667 instagram=https://www.instagram.com/reel/Dha5_6Qzmf7/
 v2 ölçü: xeber2 axtaris 7 s, boya 0 s (0), qelem 130 s (203), cem 207 s, video 75 s, 672x848, yuk 10.1 · 17:40:09
 v2 mərhələ: xeber2 son-kadr +227300 ms · 17:40:09
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4584dəq sahibin videosu artıq paylaşılıb | rss-fd3603705a4ad58b5e65 4dəq eyni video
 v2 sahib: 1 növbədə, təzə 1: 2135595287192465753
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:17:44 gün AZ 28 digər 2 təsdiq 18 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 22 digər 2 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4584dəq sahibin videosu artıq paylaşılıb | rss-fd3603705a4ad58b5e65 5dəq eyni video
@@ -93,3 +92,4 @@ v2 skip: 2136839458356174922 — mövzu seçimi bağlıdır
 v2 skip: 2136837724531200262 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 22:17:44 gün AZ 29 digər 2 təsdiq 18 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4585dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
