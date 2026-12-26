@@ -36,14 +36,15 @@ function genis(b,danisiq) {
 // bütün eni tutan böyük zolaq ondan kənardakı hissə ilə birlikdə kəsilir (sahib,
 // 2026-12-24), kiçik yazı yerində silinir. Kəsim danışıq altyazısını aparırsa və ya çəkilişin 45%-dən
 // çoxunu götürürsə, yazı yenə yerində silinir.
-function kes(zolaqlar,{width,height,ic,danisiq=[],son=false}) {
+function kes(zolaqlar,{width,height,ic,danisiq=[],fonsuz=[],son=false}) {
   const c=ic || {x:0,y:0,w:width,h:height,W0:width,H0:height};
   const pencerede=list=>list.flatMap(([x,y,w,h])=>{
     const l=Math.max(0,(x*width-c.x)/c.w), t=Math.max(0,(y*height-c.y)/c.h);
     const r=Math.min(1,((x+w)*width-c.x)/c.w), b=Math.min(1,((y+h)*height-c.y)/c.h);
     return r-l>.002 && b-t>.002 ? [[l,t,r-l,b-t]] : [];
   });
-  const nitq=pencerede(danisiq), list=pencerede(zolaqlar).map(b=>genis(b,nitq));
+  // Fonsuz iri yazının altında əsl görüntü var, ona görə ondan kəsim keçmir.
+  const nitq=pencerede(son ? [...danisiq,...fonsuz] : danisiq), list=pencerede(zolaqlar).map(b=>genis(b,nitq));
   if (!list.length) return {ic:ic || null,silinen:[]};
   let ust=0, alt=1;
   const dar=c.w/c.h<=DAR;
@@ -138,6 +139,28 @@ function altyaziAyir(zolaqlar,olculer,danisiq=[],nitq) {
   }
   return {zolaqlar:qalan,danisiq:[...danisiq,...saxlanan],saxlanan};
 }
+// Sahib, 2026-12-25 və 26: videonun öz məzmunu olan siyahı (qolların 1–10
+// sırası, reytinq, cədvəl) bütöv qalır, epizod onun üstündən kəsilmir. İlk baxış
+// siyahını adı ilə göstərir, ölçü isə alt-alta düzülən sətirləri sayır.
+// 26 dekabrda siyahı silinməyən lövhə sayılmış və kadrın aşağısı kəsilmişdi.
+const SIYAHI=5;
+function siyahiAyir(zolaqlar,olculer,secilen=[]) {
+  const list=zolaqlar || [], olur=list.map((b,i)=>{
+    const q=olculer?.[i];
+    if (secilen.some(s=>ortulur(b,[s])>.5)) return !(q?.setir<3);
+    return q?.sira===true && q.setir>=SIYAHI && q.lovhe!==true;
+  });
+  const siyahi=birlesdir(list.filter((_,i)=>olur[i]).map(b=>{
+    // Adlar bir-bir açılır, ona görə bütün sətirlərin tutduğu yer götürülür.
+    const x=olculer?.[list.indexOf(b)]?.yer;
+    if (!Array.isArray(x) || x.length!==4 || !x.every(v=>Number.isFinite(v) && v>=0)) return b;
+    const l=Math.min(b[0],x[0]), t=Math.min(b[1],x[1]);
+    return [l,t,Math.min(1,Math.max(b[0]+b[2],x[0]+x[2]))-l,Math.min(1,Math.max(b[1]+b[3],x[1]+x[3]))-t];
+  }));
+  // Siyahının ayrıca ölçülmüş sətri başlıq deyil.
+  const yer=list.map((b,i)=>!olur[i] && !(siyahi.length && ortulur(b,siyahi)>.5));
+  return {siyahi,qalan:list.filter((_,i)=>yer[i]),olculer:olculer ? list.map((_,i)=>olculer[i]).filter((_,i)=>yer[i]) : olculer};
+}
 // Pəncərədəki sahələri mənbənin tam kadrına qaytar.
 const menbede=(list,ic,width,height)=>ic ? list.map(([x,y,w,h])=>
   [(ic.x+x*ic.w)/width,(ic.y+y*ic.h)/height,w*ic.w/width,h*ic.h/height]) : list;
@@ -149,6 +172,8 @@ function mezmunAyir(zolaqlar) {
   const mezmun=(zolaqlar || []).filter(b=>sahe(b)>=MEZMUN);
   return {mezmun,qalan:(zolaqlar || []).filter(b=>sahe(b)<MEZMUN)};
 }
+// Belə yazının öz fonu yoxdursa, altında epizodun özü görünür. O, kəsilmir.
+const fonsuzlar=(zolaqlar,olculer)=>(zolaqlar || []).filter((b,i)=>sahe(b)>=MEZMUN && olculer?.[i]?.fon===false && olculer[i].lovhe!==true);
 // Orijinaldakı sahələrin hazır 9:16 kadrdakı yeri.
 const kadrda=(list,m)=>list.flatMap(([x,y,w,h])=>{
   const l=Math.max(0,(m.dx+x*m.sx)/W), t=Math.max(0,(m.dy+y*m.sy)/H);
@@ -166,4 +191,4 @@ function blokOrtulu(silinen,m) {
   if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
   return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-module.exports={altyaziAyir,butov,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};
+module.exports={altyaziAyir,butov,siyahiAyir,fonsuzlar,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};

@@ -108,7 +108,7 @@ function silVaxti({teze,sahib,duration}, qal) {
 const sigmir = ({teze,duration,ortuk}, qal) => !!teze && duration > 0 && duration*(ortuk?.length ? .9 : .4) >= qal;
 function sahibMontaji(o, sec, cues, render, dir) {
   const acar = require("node:crypto").createHash("sha256").update(JSON.stringify([
-    "butov-basliq-4","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
+    "butov-basliq-5","orijinal",Boolean(o.subs),Son.VERSIYA,sec.id,sec.hash,o.title,o.trim,o.duration,o.ortuk,o.ortukSon,o.yazilar,o.zolaqlar,o.zolaqGuc,o.danisiq,o.obyektler,cues
   ])).digest("hex");
   const qeyd = path.join(dir,"montaj-izi.json"), iz = require("./qaralama.cjs").iz;
   try {
@@ -450,7 +450,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (olcu?.ok && !olcu.red && olcu.goruntu !== "kart" && !olcu.ortukXeta) {
       const {ortuk,ortukXeta} = olcu;
       if (!ortuk.some(b => hokm.yazilar.some(y => Y.kesisir(y,b))))
-        hokm = {...hokm,ortuk,ortukXeta,zolaqlar:Z.birlesdir([...(hokm.zolaqlar||[]),...(olcu.zolaqlar||[])]),yazilar:hokm.yazilar.concat(olcu.yazilar),
+        hokm = {...hokm,ortuk,ortukXeta,zolaqlar:Z.birlesdir([...(hokm.zolaqlar||[]),...(olcu.zolaqlar||[])]),siyahi:[...(hokm.siyahi||[]),...(olcu.siyahi||[])],yazilar:hokm.yazilar.concat(olcu.yazilar),
           danisiq:hokm.danisiq.concat(olcu.danisiq),sehne:hokm.sehne.concat(olcu.sehne)};
     } else {
       hokm = olcu;
@@ -485,10 +485,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   // Mənbəyə əl ilə baxış yalnız imzaya uyğun orijinal faylın sahələrini
   // müəyyən edir. Modelin təhlükəsizlik hökmü və son yoxlama qüvvədədir.
   if (emr?.saheler && Array.isArray(emr.saheler.ortuk) && Array.isArray(emr.saheler.yazilar)) {
-    const {ortuk,yazilar,danisiq,sehne,zolaqlar,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar,zolaqlar:emr.saheler.zolaqlar});
+    const {ortuk,yazilar,danisiq,sehne,zolaqlar,siyahi,ortukXeta} = Y.tehlukesizlikOxu({ortuk:emr.saheler.ortuk,yazilar:emr.saheler.yazilar,zolaqlar:emr.saheler.zolaqlar});
     if (ortukXeta) return {ok:false,sebeb:ortukXeta};
     const {obyektler}=Y.tehlukesizlikOxu({obyektler:emr.saheler.obyektler});
-    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,zolaqlar,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
+    hokm = {...hokm,ortuk,yazilar,danisiq,sehne,zolaqlar,siyahi,ortukXeta,obyektler:obyektler.length ? obyektler : hokm.obyektler};
   }
   if (hokm.ortukXeta) return {ok:false,sebeb:hokm.ortukXeta};
   // Bütöv qrafik montajda yazını silmək görüntünü dağıdır (tg-redaktoraaz/17819).
@@ -723,11 +723,16 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     olcu = olcu.slice(0,(hokm.zolaqlar || []).length);
     hokm = {...hokm,...yeni};
   }
-  const yazi = Z.altyaziAyir(hokm.zolaqlar || [],olcu,hokm.danisiq,!info.audio ? false : danisiq ? Boolean(nitq.trim()) : undefined);
+  // Videonun öz siyahısı lövhə və altyazı kimi yoxlanmır. Sahibin videosunda
+  // ilk montajdan bütöv qalır, heç bir videoda epizod onun üstündən kəsilmir.
+  const cedvel = Z.siyahiAyir(hokm.zolaqlar,olcu,hokm.siyahi), siyahiQalir = canli && !!sec.sahib && cedvel.siyahi.length>0;
+  const yazi = Z.altyaziAyir(cedvel.qalan,cedvel.olculer,hokm.danisiq,!info.audio ? false : danisiq ? Boolean(nitq.trim()) : undefined);
   if (yazi.saxlanan.length) setir(log,"yoxla",sec.id+" — danışıq altyazısı bütöv saxlanır, sahə "+yazi.saxlanan.length,env);
-  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:yazi.zolaqlar, danisiq:yazi.danisiq, saxlanan:yazi.saxlanan, obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
+  if (siyahiQalir) setir(log,"yoxla",sec.id+" — siyahı videonun öz məzmunudur, bütöv qalır, sahə "+cedvel.siyahi.length,env);
+  const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:siyahiQalir ? yazi.zolaqlar : [...yazi.zolaqlar,...cedvel.siyahi], danisiq:siyahiQalir ? [...yazi.danisiq,...cedvel.siyahi] : yazi.danisiq, saxlanan:yazi.saxlanan,
+    siyahi:cedvel.siyahi, fonsuz:canli && sec.sahib ? Z.fonsuzlar(cedvel.qalan,cedvel.olculer) : [], obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
-  let mezmun = [];
+  let mezmun = siyahiQalir ? cedvel.siyahi : [];
   for (let cehd=0; ; cehd++) {
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
@@ -738,13 +743,13 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     // 24 dekabrda sahibin iki videosu ləkəli çıxdı: onlarda bu qoruma sönük
     // idi. Təmiz silinməyən görüntü heç kimdən getmir, təkrar da kömək etmir.
-    if (!rend.ok && montajOpts.sahib && !mezmun.length && /təmiz silinmir$/.test(rend.sebeb || "")) {
+    if (!rend.ok && montajOpts.sahib && /təmiz silinmir$/.test(rend.sebeb || "")) {
       const ayri = Z.mezmunAyir(montajOpts.zolaqlar);
       if (ayri.mezmun.length) {
-        mezmun = ayri.mezmun;
+        mezmun = [...mezmun,...ayri.mezmun];
         montajOpts.zolaqlar = ayri.qalan;
-        montajOpts.danisiq = [...(montajOpts.danisiq || []),...mezmun];
-        setir(log,"render",sec.id+" — böyük yazı videonun məzmunu kimi qalır, sahə "+mezmun.length,env);
+        montajOpts.danisiq = [...(montajOpts.danisiq || []),...ayri.mezmun];
+        setir(log,"render",sec.id+" — böyük yazı videonun məzmunu kimi qalır, sahə "+ayri.mezmun.length,env);
         cehd--;
         continue;
       }

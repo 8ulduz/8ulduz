@@ -407,7 +407,7 @@ function cek(o, run) {
   // tərcümənin yerini dəyişir. Orijinaldan kənar paneli bərpa etmə.
   const sablon = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
   // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə görüntüdən silinir.
-  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq};
+  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:[...nitq,...qutular(o.siyahi)],fonsuz:qutular(o.fonsuz)};
   const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik,son:!!o.kesik}), ic = zolaq.ic;
   const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true,son:true}).ic?.h !== ic?.h;
   // Təzə xəbərdə kəsim mümkündürsə, silinməyəcəyi bilinən lövhəyə vaxt getmir.
