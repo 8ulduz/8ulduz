@@ -38,42 +38,46 @@ v2 montaj: xeber endirme tekrar cəhd 1 · 07:09:21
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 3 s · 07:09:50
 v2 mərhələ: xeber endirme +95 ms · 07:09:50
 v2 montaj: xeber endirme tekrar cəhd 1 · 07:09:52
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3954dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3957dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3954dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3957dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, son saatda 2
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3957dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 33dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3954dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3957dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3954dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3957dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3954dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3957dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3955dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3957dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3955dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, son saatda 2
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3955dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3958dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3955dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 31dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3958dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, son saatda 2
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3958dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3955dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 31dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3958dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3955dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 31dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3958dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3955dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 31dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
@@ -82,14 +86,10 @@ v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136148754939941364 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-56c82dee50649f634e765dfd16369a38 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-unikal_az/102856 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116349 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel axını baş verib)
-v2 skip: tg-Axaraz/144560 — köhnə xəbər: ilk dərc 489 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-apa_az/132808 — köhnə xəbər: ilk dərc 181 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-unikal_az/102854 — eyni hadisə 93 dəq əvvəl
+v2 skip: tg-Axaraz/144560 — köhnə xəbər: ilk dərc 492 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-apa_az/132808 — köhnə xəbər: ilk dərc 608 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-unikal_az/102854 — eyni hadisə 96 dəq əvvəl
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3956dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102856 31dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1204 ms — gələn 100, blok 3, köhnə 3, təkrar 40, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, son saatda 2
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 3958dəq sahibin videosu artıq paylaşılıb
