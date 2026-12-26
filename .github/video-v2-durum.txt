@@ -28,7 +28,6 @@ v2 mərhələ: xeber basliq +9532 ms · 16:21:23
 v2 mərhələ: xeber ffmpeg +11506 ms · 16:21:25
 v2 ölçü: xeber başlayır, video 38 s, nişan 6, başlıq 1, qalan 335 s · 16:21:25
 v2 mərhələ: xeber son-kadr +42489 ms · 16:21:56
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4505dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204557 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 2 yoxlanır, ilk dərcdən 354 s · 16:22:01
 v2 mərhələ: xeber2 endirme +108 ms · 16:22:01
@@ -93,3 +92,4 @@ v2 skip: 2136827443378016704 — təhlükəsizlik rəddi yapışıqdır (qan: Ru
 v2 skip: tg-qaynarinfo/20238 — eyni hadisə 187 dəq əvvəl
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4506dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204557 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
