@@ -84,13 +84,15 @@ function temiz(x,file) {
 function duzelt(o, xerite, qaliq, cehd) {
   const yeni = [], basliq = [];
   const {sx,sy,dx,dy} = xerite || {};
+  // Saxlanan siyahının içindəki loqo silinir, danışıq altyazısı isə qorunur.
+  const sozler = (o.danisiq || []).filter(p=>!(o.mezmun || []).some(m=>m.join()===p.join()));
   function elave(b) {
     if (!b) return;
     const [x,y,w,h]=b, d=.006*(cehd+1);
     const l=Math.max(0,x-d), t=Math.max(0,y-d);
     const q=[l,t,Math.min(1,x+w+d)-l,Math.min(1,y+h+d)-t];
     const uygun=a=>a[2]>0 && a[3]>0 && a[2]*a[3]<=.5 &&
-      ![...o.yazilar,...(o.danisiq || [])].some(p=>Y.kesisir(a,p));
+      ![...o.yazilar,...sozler].some(p=>Y.kesisir(a,p));
     const a=uygun(q)?q:uygun(b)?b:null;
     if (a && !yeni.some(p=>p.every((v,i)=>v===a[i]))) yeni.push(a);
   }
@@ -213,6 +215,10 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
         const olcu=await (opts.sorgu || Y.sorgu)(prompt,kadrlar,{env,fetch:f,log,gemini:opts.gemini,tercume,redaksiya});
         if (olcu?.yad===true && Array.isArray(olcu.qaliq))
           izler=olcu.qaliq.slice(0,12).filter(iz);
+        // İkinci baxış yalnız saxlanan siyahını göstəribsə, yad iz yoxdur.
+        const hamisi=izler.length;
+        izler=izler.filter(e=>!saxla(e));
+        if (hamisi && !izler.length && olcu.blok===true) return "";
       }
       qaliq?.(izler);
       return "mənbənin loqosu və ya yazısı montajda qalıb";

@@ -370,6 +370,10 @@ function jurnalQeydleri(p) {
   if (!id) return [];
   const q = [{ ...p, id }];
   if (alias && alias !== id && id.startsWith("ig-") && alias.startsWith("ig-")) q.push({ ...p,id:alias });
+  // Təkrar videonun qəbzi əsas linkin cavabında da görünür: jurnal qısadır,
+  // əsas paylaşım oradan daha tez düşür və düymə təklif olunmurdu.
+  const asli = p.nets?.length ? botId(p.berpaAsli) : "";
+  if (asli && asli !== id) q.push({ ...p,id:asli });
   return q;
 }
 // V2 yükləmədən əvvəl də posted-ə rezerv yazır. Yalnız şəbəkənin qəbzi çatdırılma sübutudur.
@@ -387,7 +391,7 @@ function v2Qeyd(data, evvel, now, basla) {
     const nets = Array.isArray(p.nets) ? p.nets.filter(n => Object.hasOwn(adlar,n)) : [];
     if (nets.length) {
       const all = [...new Set([...String(old.nets || "").split("+").filter(Boolean), ...nets])];
-      sq[p.id] = { s: 1, nets: all.join("+"), t:p.t, v2:true };
+      sq[p.id] = { s: 1, nets: all.join("+"), t:p.t, v2:true, son:Math.max(old.son || 0,p.bitdi || 0,...Object.values(p.vaxt || {})) };
     } else if (!old.s) {
       const canli = p.proses && now - Number(p.t)*1000 < 900000
         ? "Hesablara göndərilir. Hələ qəbul cavabı yoxdur."
@@ -1170,8 +1174,12 @@ const berpaBitib = (x,now) => !x.edildi && now - Date.parse(x.gelib) >= 86400e3;
 // Təkrar video hesablara çatıb və sahib onu da silibsə, yeni mesajla yeni əmr
 // verir. Göndəriş hələ gedirsə, ikinci əmr açılmır: bütün hesabların qəbulu
 // və ya ilk qəbuldan sonra bir saat gözlənilir.
-const berpaVerilib = (x,it,hal,now) => x.berpa.msg !== it.berpa.msg && hal?.s === 1 && hal.v2 && hal.t > 0 &&
-  (x.berpa.nets.every(n=>hal.nets.split("+").includes(n)) || now - hal.t*1000 >= 3600e3);
+// Mesaj sonuncu qəbuldan sonra yazılmalıdır: əvvəl yazılan mesaj silinmiş video barədə deyil.
+// Jurnal bir gün yarımlıqdır: orada qeyd qalmayıbsa, bütün hesabların qəbul
+// etdiyi (edildi) tapşırıqdan bir gün sonra yazılan mesaj kifayətdir.
+const berpaVerilib = (x,it,hal,now,yazilib) => it.berpa.msg > x.berpa.msg && (hal?.s === 1 && hal.v2 ?
+  hal.son > 0 && yazilib > hal.son && (x.berpa.nets.every(n=>hal.nets.split("+").includes(n)) || now - hal.t*1000 >= 3600e3) :
+  !!x.edildi && yazilib - Date.parse(x.gelib) >= 86400e3);
 // Yalnız sahibin öz mesajında yazdığı əmr. Linkin açıqlaması, ekran şəkli,
 // yönləndirmə və ya cavab verilən başqa mesaj təkrar paylaşım icazəsi vermir.
 function berpaOxu(msg,env) {
@@ -1220,12 +1228,14 @@ async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
   it.imza = sahibImza(it,ctx.env);
   const id = Yeniden.acar(it,ctx.env), sq = sqOf(ctx);
   if (sq[id]) return statusMetn(sq[id],ctx);
+  const yazilib = Number(msg.date)*1000;
   const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && !berpaBitib(x,ctx.now()) &&
-    !berpaVerilib(x,it,sq[novbeId(x,ctx.env)],ctx.now()) && imzaliElement(x,ctx.env));
+    !berpaVerilib(x,it,sq[novbeId(x,ctx.env)],ctx.now(),yazilib) && imzaliElement(x,ctx.env));
   if (old) {
     const hal = sq[novbeId(old,ctx.env)];
     return "ℹ️ Bu video üçün təkrar tapşırıq artıq var. " + netAd(old.berpa.nets.join("+")) +
-      (hal ? "\n" + statusMetn(hal,ctx) : "");
+      (hal ? "\n" + statusMetn(hal,ctx) : "") +
+      (hal?.son > 0 && !(yazilib > hal.son && it.berpa.msg > old.berpa.msg) ? "\nOnu da silmisinizsə, linki yeni mesajla göndərin." : "");
   }
   const g = {id,chat:sahibChat(ctx.env),t:ctx.now(),link:linkOf(it),item:it,cehd:0,yenile:it.gelib};
   ctx.gozle.push(g);

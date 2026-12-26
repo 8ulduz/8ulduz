@@ -260,15 +260,21 @@ test("videonun öz siyahısı lövhə sayılmır, epizod onun üstündən kəsil
   assert.ok(Z.qur([siyahi],son).ic,"səhv belə yaranmışdı");
   assert.equal(Z.qur([siyahi],{...son,danisiq:[siyahi]}).ic,null);
   // Ad göstərilməsə də, alt-alta düzülən sətirlər siyahını tanıdır.
-  const q={metn:2,san:50,setir:10,sira:true,yer:[.05,.57,.42,.4]}, ayir=(o,s)=>Z.siyahiAyir([siyahi],o,s).siyahi.length;
+  const q={metn:2,san:50,setir:10,sira:true,fon:false,yer:[.05,.57,.42,.4]}, ayir=(o,s)=>Z.siyahiAyir([siyahi],o,s).siyahi.length;
   const [b]=Z.siyahiAyir([siyahi],[q],[]).siyahi;
   assert.ok(b[0]<=.05 && b[0]+b[2]>=.47-1e-9 && b[1]+b[3]>=.98-1e-9);
-  for (const o of [null,[null],[{...q,sira:false}],[{...q,setir:4}],[{...q,lovhe:true}]]) assert.equal(ayir(o,[]),0);
+  for (const o of [null,[null],[{...q,sira:false}],[{...q,setir:4}],[{...q,lovhe:true}],
+    // Beş sətirlik xəbər lövhəsinin də sətirləri düz sıradadır. Fonu ölçülməyibsə, yenə siyahı sayılmır.
+    [{...q,setir:5,fon:true}],[{...q,setir:5,fon:null}]]) assert.equal(ayir(o,[]),0);
   // Bir-iki sətirlik yazıya siyahı deyilsə, ölçü bunu düzəldir.
   assert.equal(ayir([{...q,setir:2,sira:false}],[siyahi]),0);
   assert.equal(ayir([{...q,setir:3,sira:false}],[siyahi]),1);
   // Üç sətirlik fonlu xəbər lövhəsi (tg-azxeber1/66878) səhvən siyahı adlansa da, qalmır.
   assert.equal(ayir([{...q,setir:3,sira:false,fon:true}],[siyahi]),0);
+  assert.equal(ayir([{...q,setir:3,sira:false,fon:null}],[siyahi]),1);
+  assert.equal(ayir([{...q,setir:3,sira:false,fon:null,lovhe:true}],[siyahi]),0);
+  // Kadrın yarısını tutan cədvəl onsuz da silinə bilmir.
+  assert.equal(Z.siyahiAyir([[.04,.3,.92,.55]],[{...q,setir:0,sira:false}],[[.04,.3,.92,.55]]).siyahi.length,1);
   // Siyahının ayrıca verilmiş sətri başlıq kimi silinmir, ölçülər sırasını itirmir.
   const s=Z.siyahiAyir([[.1,.1,.6,.05],siyahi,[.1,.7,.2,.03]],[{metn:1},q,{metn:3}],[siyahi]);
   assert.deepEqual([s.qalan,s.olculer],[[[.1,.1,.6,.05]],[{metn:1}]]);
@@ -304,4 +310,24 @@ test("sahibin videosunda silinməyən böyük yazı məzmun kimi qalır, kiçik 
   assert.deepEqual(r.iz,[loqo]);
   // Siyahının içindəki kanal loqosu məzmun sayılmır.
   assert.match((await yoxla([{...icinde,tip:"loqo"}])).sebeb,/qalıb/);
+});
+test("saxlanan yazı kadrı kəsdirmir, ondan aşağıdakı lövhə yenə kəsilir",()=>{
+  const Z=require("../.github/scripts/v2/zolaq.cjs"), o={width:480,height:648};
+  const yazi=[.05,.57,.6,.4], ust=[.05,.55,.8,.15], lovhe=[.1,.74,.5,.17], son={...o,kesik:true,son:true};
+  assert.equal(Z.qur([yazi],o).ic.h,360,"adi videoda kənar lövhə kəsilir");
+  assert.equal(Z.qur([yazi],{...o,fonsuz:[yazi]}).ic,null);
+  const r=Z.qur([ust,lovhe],{...son,fonsuz:[ust]}).ic;
+  assert.ok(r.h>=.7*648 && r.h<=.74*648,"kəsim yazının altından, lövhənin üstündən keçir: "+r.h);
+});
+test("saxlanan siyahının içindəki loqonun yeri qorunan sahədən çıxılır",()=>{
+  const Z=require("../.github/scripts/v2/zolaq.cjs"), S=require("../.github/scripts/v2/son-kadr.cjs");
+  const siyahi=[.06,.56,.38,.42], loqo=[.08,.92,.2,.05], sahe=l=>l.reduce((s,b)=>s+b[2]*b[3],0);
+  const q=Z.cixar([siyahi],[loqo]);
+  assert.ok(q.every(b=>!(Z.ortaq(b,loqo)>1e-9)));
+  assert.ok(Math.abs(sahe(q)-sahe([siyahi])+sahe([loqo]))<1e-9);
+  assert.deepEqual(Z.cixar([siyahi],[[.7,.05,.2,.05]]),[siyahi]);
+  const m={sx:1080,sy:1920,dx:0,dy:0}, iz=[{tip:"loqo",box_2d:[920,80,970,280]}];
+  const al=mezmun=>{ const w={yazilar:[],ortuk:[],zolaqlar:[],danisiq:[siyahi],mezmun}; return [S.duzelt(w,m,iz,0),w.ortuk.length]; };
+  assert.deepEqual(al([siyahi]),[true,1]);
+  assert.deepEqual(al([]),[false,0],"danışıq altyazısının üstü silinmir");
 });

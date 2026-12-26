@@ -279,3 +279,22 @@ test("əmrin qəbzi yalnız uyğun imzalı növbə sətrini bağlayır",async t=
   assert.ok(await M.novbeBitir(env,f,[Y.acar(row,env)]));
   assert.equal(data.items[0].edildi,1);
 });
+test("yeni əmr əvvəlki təkrarın növbədə gözləyən hesablarını dayandırır, başlanmış göndərişə toxunmur",async t=>{
+  const N=require("../.github/scripts/v2/novbe.cjs"), {al,imza,env,root}=hazir(t);
+  const [a]=await al([imza({id,u:url,link})]), x={...a,hash,title}, emr=Date.parse(a.gelib), hesab=x._berpa.nets[0], iz="b".repeat(64);
+  const p={id:"berpa-kohne",berpaAsli:id,berpaNets:[...x._berpa.nets],t:Math.floor(emr/1000)-4000,nets:[],hash};
+  const kec=(ek={},gek={})=>{
+    const q={...p,...ek}, g={id:p.id,iz,sahib:true,yalnizTikTok:true,rezT:q.t,t:q.t*1000,until:emr+3600e3,cehd:0,hedefler:nets,tekrar:[hesab],...gek};
+    g.icaze=N.sahibImza(g,env);
+    const state={posted:[q],gozle:[g]}, fayl=path.join(root,iz+".enc");
+    fs.writeFileSync(fayl,"x");
+    N.berpaUstun(state,x,{...env,GITHUB_ACTIONS:""},root,now);
+    return [state.gozle.length,state.gozle[0]?.tekrar,fs.existsSync(fayl),state.gozle[0] && state.gozle[0].icaze===N.sahibImza(g,env)];
+  };
+  assert.deepEqual(kec(),[0,undefined,false,undefined]);
+  assert.deepEqual(kec({cehdVaxt:{[hesab]:emr-1}}),[1,[hesab],true,true],"cavabı gözlənilən hesab qalır");
+  assert.deepEqual(kec({},{tekrar:[hesab,"tiktok"]}),[1,["tiktok"],true,true]);
+  assert.equal(kec({berpaAsli:"99999"})[0],1,"başqa video");
+  assert.equal(kec({t:Math.floor(emr/1000)+60})[0],1,"əmrdən sonra ayrılan");
+  assert.equal(kec({},{sahib:false})[0],1);
+});

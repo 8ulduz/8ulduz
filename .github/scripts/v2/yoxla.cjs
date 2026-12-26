@@ -176,16 +176,18 @@ function tehlukesizlikOxu(j) {
   const yazilar = [], danisiq = [], sehne = [];
   const obyektler = Array.isArray(j.obyektler) ? j.obyektler.slice(0,3).map(sahe).filter(Boolean) : [];
   const menbe = [], lovhe = [], cedvel = [];
-  let ortukXeta = "";
+  let ortukXeta = "", siyahiXeta = "";
   const elaveZolaq = b => {
     if (!b) ortukXeta = "mənbə başlığının koordinatları yararsızdır";
     else if (b[2]*b[3] > .45) ortukXeta = "mənbə başlığı kadrın çoxunu tutur";
     else lovhe.push(b);
   };
   for (const e of Array.isArray(j.zolaqlar) ? j.zolaqlar : []) {
-    const b = sahe(e), evvel = lovhe.length;
-    elaveZolaq(b);
-    if (e?.siyahi === true && lovhe.length > evvel) cedvel.push(lovhe.pop());
+    const b = sahe(e);
+    if (e?.siyahi !== true || !b) { elaveZolaq(b); continue; }
+    // Sahibin videosunda siyahı silinmir, ona görə ölçü həddi ona aid deyil.
+    if (b[2]*b[3] > .45) siyahiXeta = "mənbə başlığı kadrın çoxunu tutur";
+    cedvel.push(b);
   }
   for (const e of Array.isArray(j.yazilar) ? j.yazilar : []) {
     const b = sahe(e);
@@ -223,7 +225,7 @@ function tehlukesizlikOxu(j) {
   // variantı seçmək üçün mənbə və düzəliş mərhələsi işləyir.
   const basliq=String(j.basliq || "").replace(/\s+/g," ").trim();
   return { ok: true, red, sebeb: String(j.sebeb || "").slice(0, 200), tesvir: String(j.tesvir || "").replace(/\s+/g, " ").trim().slice(0, 220),
-    menbeHal: j.menbeHal, basliq: basliq.length<=160 ? basliq : "", hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(["basketbol","futbol","pisik"].includes(j.sehneNovu) && {sehneNovu:j.sehneNovu}), ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, zolaqlar, ...(siyahi.length && {siyahi}), obyektler, ortukXeta, goruntu, ...(j.qrafika === true && {qrafika:true}), ...(nisanlar && ortukXeta.endsWith("kəsişir") && {nisanlar}) };
+    menbeHal: j.menbeHal, basliq: basliq.length<=160 ? basliq : "", hava: j.hava === true, azXeber: j.azXeber === true, coxMuhum:j.coxMuhum === true, yeniFakt:j.yeniFakt === true, ...(["basketbol","futbol","pisik"].includes(j.sehneNovu) && {sehneNovu:j.sehneNovu}), ...(j.idman === true && {idman:true}), kino: j.kino === true, film: String(j.film || "").replace(/\s+/g, " ").trim().slice(0, 80), ortuk, yazilar, danisiq, sehne, zolaqlar, ...(siyahi.length && {siyahi}), ...(siyahiXeta && {siyahiXeta}), obyektler, ortukXeta, goruntu, ...(j.qrafika === true && {qrafika:true}), ...(nisanlar && ortukXeta.endsWith("kəsişir") && {nisanlar}) };
 }
 function basliqOxu(j) {
   if (!j || typeof j !== "object" || typeof j.uygun !== "boolean") return null;

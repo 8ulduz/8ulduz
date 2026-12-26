@@ -390,6 +390,14 @@ class Berpa(unittest.TestCase):
         q = self.m.listed(tek, qutu, 360, 640)
         self.assertEqual((q["setir"], q["sira"]), (1, False))
         self.assertEqual(self.m.listed([[]] * 32, qutu, 360, 640), {"setir": 0, "sira": False})
+        # Yekun cədvəl yalnız videonun sonunda görünür.
+        for gorunen in (4, 6):
+            q = self.m.listed([[]] * (32 - gorunen) + baxislar(10, 25, False)[:gorunen], qutu, 360, 640)
+            self.assertGreaterEqual(q["setir"], 9)
+            self.assertTrue(q["sira"])
+        # Beşliyin sonuncu adı az qalmış görünür.
+        q = self.m.listed([[(30, 300 + 25 * k, 130, 314 + 25 * k) for k in range(1 + i * 5 // 32)] for i in range(32)], qutu, 360, 640)
+        self.assertEqual((q["setir"], q["sira"]), (5, True))
 
     def test_yazinin_oz_fonu_olculur(self):
         plan = self.m.Plan(W, H, 8, 32)
@@ -406,6 +414,23 @@ class Berpa(unittest.TestCase):
         bos = [cv.resize(self.yer[1][9 * i:9 * i + H, 5 * i:5 * i + W], (plan.lw, plan.lh), interpolation=cv.INTER_AREA) for i in range(32)]
         q = self.m.captions("", plan, {"zolaqlar": [QUTU]}, Evez(self.m), bos[:11] + kadr[True][11:21] + bos[21:])[0]
         self.assertEqual((q["kadr"], q["fon"]), (10, True))
+        # Lövhənin yanındakı daimi nişan onu fonsuz göstərmir.
+        nisan = [k.copy() for k in bos[:11] + kadr[True][11:21] + bos[21:]]
+        model = Evez(self.m)
+        satir = model.lines
+        x0, y0, x1, y1 = plan.rect(QUTU)
+
+        def lines(part):
+            # Nişan ölçülən sahədən bir az yuxarıdadır və bütün baxışlarda görünür.
+            ust = plan.zone(QUTU)[4]
+            return list(satir(part)) + [(x0, y0 - 9 - ust, x0 + 20, y0 - 3 - ust)]
+        model.lines = lines
+        q = self.m.captions("", plan, {"zolaqlar": [QUTU]}, model, nisan)[0]
+        self.assertEqual((q["kadr"], q["fon"]), (32, True))
+        # Az baxışda və ya sakit səhnədə fon müəyyən olmur.
+        q = self.m.captions("", plan, {"zolaqlar": [QUTU]}, Evez(self.m), bos[:11] + kadr[True][11:16] + bos[16:])[0]
+        self.assertEqual((q["kadr"], q["fon"]), (5, None))
+        self.assertTrue(self.m.Strokes(plan).plate(QUTU))
 
     def test_hereketli_goruntude_lovhe_kadr_kadr_silinir(self):
         # tg-azxeber1/66878: qırmızı lövhənin yerində göyümtül zolaq qalırdı.

@@ -229,7 +229,7 @@ test("«Sildim, yenidən paylaş» düyməsi videonu sahibin başlığı ilə ə
   b.now+=86400e3;
   b.hal.posted=[{id:first.id,nets:["telegram","facebook","instagram"]}];
   const yolla=async id=>{
-    const msg={message_id:id,chat,from:owner,text:"Ən gözəl qol hansıdır? "+url};
+    const msg={message_id:id,date:Math.floor(b.now/1000),chat,from:owner,text:"Ən gözəl qol hansıdır? "+url};
     return {msg,out:(await SB.isle({message:msg},b.ctx))[0]};
   };
   const {msg,out}=await yolla(500);
@@ -259,13 +259,38 @@ test("«Sildim, yenidən paylaş» düyməsi videonu sahibin başlığı ilə ə
   assert.match(await SB.yenidenDuyme(cb2,b.ctx),/artıq var/);
   assert.equal(b.items().filter(y=>y.berpa).length,1);
   // Təkrar video hesablara çatıb, sahib onu da silib və yeni mesajla əmr verir.
-  qebz.nets=["facebook","instagram","telegram"];
   b.now+=61000;
-  const uc=await yolla(502), cb3={...cb,message:{...botMsg,reply_to_message:uc.msg}};
+  const evvel=await yolla(502), cbE={...cb,message:{...botMsg,reply_to_message:evvel.msg}};
+  b.now+=61000;
+  Object.assign(qebz,{nets:["facebook","instagram","telegram"],bitdi:b.now,berpaAsli:first.id});
+  b.now+=61000;
+  // Qəbuldan əvvəl yazılan mesaj silinmə demək deyil: ikinci paylaşım yaranmır.
+  assert.match(await SB.yenidenDuyme(cbE,b.ctx),/artıq var[^]*yeni mesajla göndərin/);
+  // Əsas paylaşım jurnaldan düşsə də, düymə təkrar videonun qəbzi ilə çıxır.
+  b.hal.posted=[qebz];
+  const uc=await yolla(503), cb3={...cb,message:{...botMsg,reply_to_message:uc.msg}};
   assert.match(await SB.yenidenDuyme(cb3,b.ctx),/Yeni montaj/);
-  assert.deepEqual(b.items().filter(y=>y.berpa).map(y=>y.berpa.msg),[502]);
+  assert.deepEqual(b.items().filter(y=>y.berpa).map(y=>y.berpa.msg),[503]);
   assert.match(await SB.yenidenDuyme(cb3,b.ctx),/artıq var/);
   // Köhnə mesajın düyməsi yenidən basılsa, ikinci paylaşım yaranmır.
   assert.match(await SB.yenidenDuyme(cb,b.ctx),/Qəbul edən hesablar/);
   assert.equal(SB.novbeYaz(b.nv,x,b.now,basla),"var");
+});
+test("bütün hesablara çatmış təkrar video jurnaldan düşəndən sonra da yenidən sifariş olunur",async t=>{
+  const b=bot(t), url="https://x.com/i/status/2132752262627721636", owner={id:123456,is_bot:false}, chat={type:"private",id:123456};
+  await b.send({text:url});
+  const [first]=b.items();
+  b.now+=86400e3;
+  b.hal.posted=[{id:first.id,nets:["facebook"],bitdi:b.now-3600e3}];
+  const yolla=id=>SB.isle({message:{message_id:id,date:Math.floor(b.now/1000),chat,from:owner,text:"/yeniden facebook "+url}},b.ctx);
+  assert.match((await yolla(500))[0].text,/Yeni montaj/);
+  // Hesab qəbul edib, növbə bağlanıb, qeyd isə qısa jurnaldan düşüb.
+  const r=b.nv.oxu(), bagla=x=>x.berpa ? {...x,edildi:1} : x;
+  b.nv.yaz({...r.data,items:r.data.items.map(bagla)},r.tip);
+  b.hal.posted=[]; b.ctx.gonderilen.length=0; b.ctx.gozle.length=0;
+  b.now+=3600e3;
+  assert.match((await yolla(501))[0].text,/artıq var/);
+  b.now+=2*86400e3;
+  assert.match((await yolla(502))[0].text,/Yeni montaj/);
+  assert.deepEqual(b.items().filter(y=>y.berpa).map(y=>y.berpa.msg),[502]);
 });

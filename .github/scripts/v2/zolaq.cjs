@@ -44,11 +44,14 @@ function kes(zolaqlar,{width,height,ic,danisiq=[],fonsuz=[],son=false}) {
     return r-l>.002 && b-t>.002 ? [[l,t,r-l,b-t]] : [];
   });
   // Fonsuz iri yazının altında əsl görüntü var, ona görə ondan kəsim keçmir.
-  const nitq=pencerede(son ? [...danisiq,...fonsuz] : danisiq), list=pencerede(zolaqlar).map(b=>genis(b,nitq));
+  const acig=pencerede(fonsuz), nitq=[...pencerede(danisiq),...acig], list=pencerede(zolaqlar).map(b=>genis(b,nitq));
   if (!list.length) return {ic:ic || null,silinen:[]};
   let ust=0, alt=1;
   const dar=c.w/c.h<=DAR;
-  for (const [,y,w,h] of list) {
+  for (const b of list) {
+    const [,y,w,h]=b;
+    // Saxlanan yazı kəsimin yerini seçmir. Ondan aşağıdakı lövhə yenə kəsilir.
+    if (acig.length && ortulur(b,acig)>.5) continue;
     if (son) {
       if (w<ENLI) continue;
       if (y>=.5) alt=Math.min(alt,y);
@@ -143,12 +146,15 @@ function altyaziAyir(zolaqlar,olculer,danisiq=[],nitq) {
 // sırası, reytinq, cədvəl) bütöv qalır, epizod onun üstündən kəsilmir. İlk baxış
 // siyahını adı ilə göstərir, ölçü isə alt-alta düzülən sətirləri sayır.
 // 26 dekabrda siyahı silinməyən lövhə sayılmış və kadrın aşağısı kəsilmişdi.
-const SIYAHI=5;
+// Adı göstərilməyən yazı yalnız fonsuzdursa siyahıdır: beş sətirlik xəbər
+// lövhəsinin sətirləri də alt-alta düzülür.
+const SIYAHI=5, SILINEN=.45;
 function siyahiAyir(zolaqlar,olculer,secilen=[]) {
   const list=zolaqlar || [], olur=list.map((b,i)=>{
     const q=olculer?.[i];
-    if (secilen.some(s=>ortulur(b,[s])>.5)) return !q || q.setir>3 || q.setir===3 && q.fon!==true;
-    return q?.sira===true && q.setir>=SIYAHI && q.lovhe!==true;
+    if (secilen.some(s=>ortulur(b,[s])>.5))
+      return sahe(b)>SILINEN || !q || q.setir>3 || q.setir===3 && q.fon!==true && q.lovhe!==true;
+    return q?.sira===true && q.setir>=SIYAHI && q.fon===false && q.lovhe!==true;
   });
   const siyahi=birlesdir(list.filter((_,i)=>olur[i]).map(b=>{
     // Adlar bir-bir açılır, ona görə bütün sətirlərin tutduğu yer götürülür.
@@ -161,6 +167,12 @@ function siyahiAyir(zolaqlar,olculer,secilen=[]) {
   const yer=list.map((b,i)=>!olur[i] && !(siyahi.length && ortulur(b,siyahi)>.5));
   return {siyahi,qalan:list.filter((_,i)=>yer[i]),olculer:olculer ? list.map((_,i)=>olculer[i]).filter((_,i)=>yer[i]) : olculer};
 }
+// Saxlanan siyahının içindəki loqo yenə silinir. Onun yeri qorunan sahədən çıxılır.
+const cixar=(list,nisanlar)=>nisanlar.reduce((out,n)=>out.flatMap(b=>{
+  if (!(ortaq(b,n)>0)) return [b];
+  const [x,y,w,h]=b, l=Math.max(x,n[0]), t=Math.max(y,n[1]), r=Math.min(x+w,n[0]+n[2]), a=Math.min(y+h,n[1]+n[3]);
+  return [[x,y,w,t-y],[x,a,w,y+h-a],[x,t,l-x,a-t],[r,t,x+w-r,a-t]].filter(q=>q[2]>.002 && q[3]>.002);
+}),list);
 // Pəncərədəki sahələri mənbənin tam kadrına qaytar.
 const menbede=(list,ic,width,height)=>ic ? list.map(([x,y,w,h])=>
   [(ic.x+x*ic.w)/width,(ic.y+y*ic.h)/height,w*ic.w/width,h*ic.h/height]) : list;
@@ -191,4 +203,4 @@ function blokOrtulu(silinen,m) {
   if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
   return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-module.exports={altyaziAyir,butov,siyahiAyir,fonsuzlar,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};
+module.exports={altyaziAyir,butov,siyahiAyir,cixar,fonsuzlar,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};

@@ -360,24 +360,29 @@ class Strokes:
         self.looks.append(gray)
         self.count+=1
 
-    def plate(self,box):
+    def plate(self,box,unsure=True):
         """Whether the place really has a background of its own. The scene is
         seen moving through lettering without one, and painting its whole
-        place anew would only leave a patch there."""
+        place anew would only leave a patch there. A calm scene or too few
+        looks cannot tell."""
         plan=self.plan
         if self.count<8:
-            return True
+            return unsure
         size=min(plan.lw,plan.lh)
         l,t,r,b=plan.rect(box)
         g=max(4,round(.05*size))
         L,T,R,B=max(0,l-g),max(0,t-g),min(plan.lw,r+g),min(plan.lh,b+g)
         part=np.s_[T:B,L:R]
-        change=np.sqrt(np.maximum(0,self.square[part]/self.count-(self.gray[part]/self.count)**2))
+        every=np.sqrt(np.maximum(0,self.square/self.count-(self.gray/self.count)**2))
+        change=every[part]
         inside=np.zeros(change.shape,bool)
         inside[t-T:b-T,l-L:r-L]=True
         around=~inside
-        if not inside.any() or around.sum()<40 or np.median(change[around])<9:
-            return True
+        if not inside.any() or around.sum()<40:
+            return unsure
+        if np.median(change[around])<9:
+            # The plate may be larger than its text. Then the rest still moves.
+            return True if np.median(every)>=9 else unsure
         return float(np.median(change[inside]))<.6*float(np.median(change[around]))
 
     def steady(self,mask):
@@ -879,7 +884,9 @@ def listed(rows,box,w,h):
         votes+=here
     places=[]
     left=votes.copy()
-    while left.max()>=max(4,.2*len(rows)):
+    # A table may be shown only at the end: the looks without it do not count.
+    need=max(3,.17*sum(bool(row) for row in looks))
+    while left.max()>=need:
         top=np.nonzero(left==left.max())[0]
         # The middle of the flat top, not its first row.
         run=top[top<top[0]+2*near+1]
@@ -928,7 +935,10 @@ def captions(file,plan,config,models,frames=None):
             if not found:
                 out.append(None)
                 continue
-            own.look(image)
+            # A sign next to the plate is no proof that the plate is there.
+            l,t,r,b=zone[:4]
+            if any(t<=(q[1]+q[3])/2<=b and min(q[2],r)-max(q[0],l)>.5*(q[2]-q[0]) for q in raw):
+                own.look(image)
             area=np.zeros((plan.lh,plan.lw),np.uint8)
             for box in found:
                 plan.put(area,box)
@@ -958,7 +968,7 @@ def captions(file,plan,config,models,frames=None):
         result.append({'metn':int(texts),'kadr':len(shown),'pay':round(float(share),2),
             'san':round(plan.length*len(shown)/len(out)/texts,2),
             'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)],
-            **listed(plate,plan.rect(box),plan.lw,plan.lh),'fon':own.plate(box),
+            **listed(plate,plan.rect(box),plan.lw,plan.lh),'fon':own.plate(box,None),
             **(line(plate,box,plan,np.clip(drawn.sum/max(1,drawn.count),0,255).astype(np.uint8)) or {})})
     return result
 
