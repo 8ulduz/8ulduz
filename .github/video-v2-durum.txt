@@ -1,4 +1,3 @@
-v2 mərhələ: xeber son-kadr +45267 ms · 10:25:44
 v2 montaj: baxis cəhd 2 · 10:29:58
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 323 s · 10:32:24
 v2 mərhələ: xeber endirme +181 ms · 10:32:24
@@ -27,21 +26,8 @@ v2 ölçü: xeber2 başlayır, video 18 s, nişan 1, başlıq 1, qalan 311 s · 
 v2 mərhələ: xeber basliq +18661 ms · 10:34:16
 v2 mərhələ: xeber ffmpeg +19352 ms · 10:34:16
 v2 ölçü: xeber başlayır, video 59 s, nişan 2, başlıq 1, qalan 287 s · 10:34:16
-v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4158dəq sahibin videosu artıq paylaşılıb | tg-operativmedia/52838 1dəq keçdi | tg-aztv_resmi/50619 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4158dəq sahibin videosu artıq paylaşılıb | tg-operativmedia/52838 1dəq keçdi | tg-aztv_resmi/50619 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4158dəq sahibin videosu artıq paylaşılıb | tg-operativmedia/52838 2dəq keçdi | tg-aztv_resmi/50619 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: xeber2 axtaris 2 s, boya 23 s (68), qelem 0 s (0), cem 46 s, video 18 s, 1078x1350, yuk 5.5 · 10:34:54
 v2 mərhələ: xeber2 son-kadr +55495 ms · 10:34:54
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4158dəq sahibin videosu artıq paylaşılıb | tg-operativmedia/52838 2dəq keçdi | tg-aztv_resmi/50619 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4158dəq sahibin videosu artıq paylaşılıb | tg-operativmedia/52838 2dəq keçdi | tg-aztv_resmi/50619 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
@@ -69,6 +55,31 @@ v2 mərhələ: xeber2 nitq +5805 ms · 10:35:30
 v2 mərhələ: xeber2 basliq +6138 ms · 10:35:31
 v2 mərhələ: xeber2 ffmpeg +7354 ms · 10:35:32
 v2 ölçü: xeber2 başlayır, video 26 s, nişan 1, başlıq 0, qalan 299 s · 10:35:32
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 15 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 3 namizəd (başqa 1, eyni 1, keçdi 1): 2135726299671142863 4159dəq sahibin videosu artıq paylaşılıb | tg-operativmedia/52838 2dəq eyni video | tg-aztv_resmi/50619 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/1855075068969771
+v2 post: instagram — https://www.instagram.com/reel/DhaJon3xL_h/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-operativmedia/52838 — 🇦🇿Prezident İlham Əliyevin Şahdağa səfərindən görüntülər — facebook, instagram
+v2 merhele: tg-operativmedia/52838 — aşkar 41 s (ilk oxunuş 39 s, növbə 3 s), endirmə 1 s, tərcümə 5 s, montaj 51 s, yükləmə 38 s, cəmi 141 s
+v2 gecikme: tg-operativmedia/52838 — 🇦🇿Prezident İlham Əliyevin Şahdağa səfərindən görüntülər — aşkar 41 s (ilk oxunuş 39 s, növbə 3 s), endirmə 1 s, tərcümə 5 s, montaj 51 s, yükləmə 38 s, cəmi 141 s, təzə facebook=https://www.facebook.com/reel/1855075068969771 instagram=https://www.instagram.com/reel/DhaJon3xL_h/
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 15 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4159dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50619 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber2 ffmpeg yazi cəhd 1 · 10:35:44
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 15 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4159dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50619 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 15 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4159dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50619 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2136148754939941364 — sahibin videosu artıq paylaşılıb
+v2 skip: berpa-56c82dee50649f634e765dfd16369a38 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-mediaaznews/219213 — təhlükəsizlik rəddi yapışıqdır (qan: Güclü yağışlar)
+v2 skip: 2136765439246000207 — mövzu seçimi bağlıdır
+v2 skip: 2136764390586097864 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/219212 — mövzu seçimi bağlıdır
 v2 skip: 2136762694766051675 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58850 — mövzu seçimi bağlıdır
 v2 skip: 2136756273148498109 — köhnə xəbər: ilk dərc 217 dəq əvvəl (hədd 180 dəq)
@@ -77,19 +88,8 @@ v2 skip: 2136734718343397384 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-futbolpressaz/58848 — mövzu seçimi bağlıdır
 v2 skip: 2136733770245939320 — təhlükəsizlik rəddi yapışıqdır (qan: Yol qəzası)
 v2 skip: tg-demokrataz/22561 — köhnə xəbər: ilk dərc 252 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 15 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 1, eyni 1, keçdi 1): 2135726299671142863 4159dəq sahibin videosu artıq paylaşılıb | tg-operativmedia/52838 2dəq eyni video | tg-aztv_resmi/50619 2dəq keçdi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 15 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4159dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50619 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2000 ms — gələn 129, blok 11, köhnə 2, təkrar 40, sahib 0, təcili 1, az 0, dünya 50, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: facebook — https://www.facebook.com/reel/1855075068969771
-v2 fetch: əlavə lent 47/67, fasilə 3, müddət 16944 ms, Qarabağ Media xeta, İki Sahil vaxt, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/4/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29997 ms, müddət 17129 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: instagram — https://www.instagram.com/reel/DhaJon3xL_h/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-operativmedia/52838 — 🇦🇿Prezident İlham Əliyevin Şahdağa səfərindən görüntülər — facebook, instagram
-v2 merhele: tg-operativmedia/52838 — aşkar 41 s (ilk oxunuş 39 s, növbə 3 s), endirmə 1 s, tərcümə 5 s, montaj 51 s, yükləmə 38 s, cəmi 141 s
-v2 gecikme: tg-operativmedia/52838 — 🇦🇿Prezident İlham Əliyevin Şahdağa səfərindən görüntülər — aşkar 41 s (ilk oxunuş 39 s, növbə 3 s), endirmə 1 s, tərcümə 5 s, montaj 51 s, yükləmə 38 s, cəmi 141 s, təzə facebook=https://www.facebook.com/reel/1855075068969771 instagram=https://www.instagram.com/reel/DhaJon3xL_h/
+v2 secim: 1892 ms — gələn 128, blok 11, köhnə 2, təkrar 39, sahib 0, təcili 1, az 0, dünya 49, geniş 0, 6dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
