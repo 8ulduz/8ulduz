@@ -26,7 +26,6 @@ v2 ölçü: kino axtaris 2 s, boya 14 s (10), qelem 0 s (0), cem 49 s, video 26 
 v2 gecikme: tg-kulis_az/17192 — Park — aşkar 5736507 s, endirmə 0 s, tərcümə 17 s, montaj 54 s, yükləmə 50 s, cəmi 5736632 s, təzə deyil facebook=https://www.facebook.com/reel/30352499627669462 instagram=https://www.instagram.com/reel/DhZjcHfx5Y6/
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 63 s · 05:03:31
 v2 mərhələ: xeber endirme +114 ms · 05:03:31
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber kadr +1777 ms · 05:03:33
 v2 mərhələ: xeber yoxlama +2246 ms · 05:03:33
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 453 ms — gələn 89, blok 3, köhnə 0, təkrar 39, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 6dəq-az 0, kvota-az 0
 v2 fetch: TG axtarışı 30001 ms, cavab 75/75, müddət 10082 ms, yeni video yoxdur
 v2 tesdiq: tg-mediaaznews/219185 — Sabahınız xeyir — mesaj 4256
+v2 sec: demon başladı
