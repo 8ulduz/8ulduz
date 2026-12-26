@@ -37,7 +37,6 @@ v2 montaj: baxis yoxlama kohne cəhd 1 · 16:40:32
 v2 montaj: baxis cəhd 1 · 16:40:33
 v2 montaj: baxis cəhd 1 · 16:45:55
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 24 s (129), cem 42 s, video 19 s, 480x852, yuk 3.0 · 16:46:39
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: hava-2026-12-27 — Hava proqnozu, 27 dekabr: Bakıda buludlu hava, +7°…+10° — facebook
 v2 merhele: hava-2026-12-27 — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 70 s, yükləmə 45 s, cəmi 48 s
 v2 gecikme: hava-2026-12-27 — Hava proqnozu, 27 dekabr: Bakıda buludlu hava, +7°…+10° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 70 s, yükləmə 45 s, cəmi 48 s, təzə deyil facebook=https://www.facebook.com/reel/1479295707202848
@@ -75,7 +74,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels v
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4532dəq sahibin videosu artıq paylaşılıb | tg-bakupost/28882 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
-v2 skip: 2136864679158837640 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/182161 — köhnə xəbər: ilk dərc 392 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-minval_az/175228 — təhlükəsizlik rəddi yapışıqdır (qan: Pulsuz düyü paylanacağı ilə bağlı şayiələr səbəbindən kütləvi basırıq yaranıb.)
 v2 skip: 2136857066593734764 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 skip: 2136824351366504756 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 20:49:51 gün AZ 26 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4532dəq sahibin videosu artıq paylaşılıb | tg-bakupost/28882 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 912 ms — gələn 147, blok 14, köhnə 3, təkrar 44, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 6dəq-az 0, kvota-az 0
+v2 hava: eyni video artıq növbədədir
