@@ -37,7 +37,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 16:39:39
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 23 s (186), cem 34 s, video 19 s, 480x852, yuk 1.4 · 16:40:05
 v2 montaj: baxis cəhd 1 · 16:40:15
 v2 montaj: baxis yoxlama kohne cəhd 1 · 16:40:32
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4524dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 16:40:33
@@ -93,3 +92,4 @@ v2 skip: 2136827443378016704 — təhlükəsizlik rəddi yapışıqdır (qan: Ru
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4525dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198800 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 sec: demon başladı
