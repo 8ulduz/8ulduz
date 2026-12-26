@@ -34,7 +34,6 @@ v2 mərhələ: sahib yoxlama +1923 ms · 18:33:09
 v2 mərhələ: sahib nitq +1937 ms · 18:33:09
 v2 mərhələ: sahib ffmpeg +2231 ms · 18:33:09
 v2 mərhələ: sahib son-kadr +44649 ms · 18:33:51
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, TikTok pending_share fasiləsi
 v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır
 v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1891750375428710
 v2 sahib: web-60e58a8b7263b86bd4b9221f1cbbf432 natamam, nəticə çatdı
@@ -93,3 +92,4 @@ v2 skip: 2136852720900604346 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136849516989190452 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4639dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
