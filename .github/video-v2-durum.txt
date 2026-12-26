@@ -37,7 +37,6 @@ v2 mərhələ: xeber endirme +95 ms · 11:13:02
 v2 mərhələ: xeber kadr +838 ms · 11:13:03
 v2 mərhələ: xeber yoxlama +1254 ms · 11:13:03
 v2 montaj: xeber yoxlama yazi cəhd 2 · 11:13:04
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4197dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198774 2481dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 16 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4197dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198774 2481dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: 2136756273148498109 — köhnə xəbər: ilk dərc 257 dəq əvvəl (h�
 v2 skip: ig-18164084461509493 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 16 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 4199dəq sahibin videosu artıq paylaşılıb | tg-fanat_az/32424 217dəq mövzu seçimi bağlıdır | tg-reportnewsaz/198774 2482dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
