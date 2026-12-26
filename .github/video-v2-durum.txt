@@ -37,7 +37,6 @@ v2 mərhələ: xeber endirme +90 ms · 15:37:09
 v2 mərhələ: xeber kadr +24750 ms · 15:37:34
 v2 mərhələ: xeber yoxlama +25602 ms · 15:37:34
 v2 mərhələ: xeber nitq +32197 ms · 15:37:41
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 2 təsdiq 14 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 18 digər 2 təsdiq 14 şəxsi 4, youtube son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 8 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4461dəq sahibin videosu artıq paylaşılıb | rss-74640dab594fac8a91cd 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, son saatda 0
@@ -93,3 +92,4 @@ v2 tesdiq: 2136781984630292872 — təsdiq müddəti bitdi
 v2 tesdiq: ig-17968012683267097 — təsdiq müddəti bitdi
 v2 tesdiq: tg-Axaraz/144615 — təsdiq müddəti bitdi
 v2 tesdiq: tg-vesti_az/102729 — təsdiq müddəti bitdi
+v2 tesdiq: tg-apa_az/132830 — təsdiq müddəti bitdi
