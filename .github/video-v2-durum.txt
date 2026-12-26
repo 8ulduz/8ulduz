@@ -31,7 +31,6 @@ v2 ölçü: xeber başlayır, video 28 s, nişan 1, başlıq 0, qalan 54 s · 13
 v2 montaj: xeber ffmpeg kohne cəhd 1 · 13:30:01
 v2 ölçü: sahib axtaris 45 s, boya 0 s (0), qelem 122 s (311), cem 224 s, video 72 s, 480x852, yuk 3.8 · 13:32:43
 v2 mərhələ: sahib son-kadr +856356 ms · 13:32:44
-v2 sahib: 1 növbədə, təzə 1: 2135419487168102530
 v2 montaj: sahib son-kadr menbe cəhd 2 · 13:32:56
 v2 tesdiq: tg-Axaraz/144615 — "Akıncı" hədəfi dəqiqliklə vurdu — mesaj 4308
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 15 digər 2 təsdiq 14 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-vesti_az/102714 — təhlükəsizlik rəddi yapışıqdır (qan: Akr
 v2 skip: 2136772761544479042 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 15 digər 2 təsdiq 14 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4338dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2135419487168102530
