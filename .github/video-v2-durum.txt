@@ -36,7 +36,6 @@ v2 montaj: xeber ffmpeg yazi cəhd 1 · 14:42:09
 v2 ölçü: sahib axtaris 21 s, boya 0 s (0), qelem 136 s (553), cem 191 s, video 85 s, 480x622, yuk 3.8 · 14:45:21
 v2 mərhələ: sahib son-kadr +390420 ms · 14:45:21
 v2 montaj: baxis cəhd 1 · 14:45:54
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis basliq fakt cəhd 1 · 14:46:15
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4410dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-modern_azz/97140 — eyni hadisə 171 dəq əvvəl
 v2 skip: tg-mediaaznews/219229 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 21 digər 2 təsdiq 14 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 17 digər 2 təsdiq 14 şəxsi 3, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4411dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
