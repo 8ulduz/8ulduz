@@ -32,7 +32,6 @@ v2 mərhələ: xeber ffmpeg +255659 ms · 13:58:17
 v2 ölçü: xeber başlayır, video 57 s, nişan 2, başlıq 1, qalan 18 s · 13:58:17
 v2 montaj: xeber ffmpeg kohne cəhd 1 · 13:58:19
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 27 s (181), cem 55 s, video 28 s, 848x464, yuk 4.1 · 13:59:17
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4364dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 15 digər 2 təsdiq 14 şəxsi 2, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4364dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2136786603779424318 — mövzu seçimi bağlıdır
 v2 skip: tg-apa_az/132823 — köhnə xəbər: ilk dərc 287 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 19 digər 2 təsdiq 14 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 15 digər 2 təsdiq 14 şəxsi 3, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4365dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
