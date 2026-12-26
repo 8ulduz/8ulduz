@@ -147,7 +147,7 @@ const SIYAHI=5;
 function siyahiAyir(zolaqlar,olculer,secilen=[]) {
   const list=zolaqlar || [], olur=list.map((b,i)=>{
     const q=olculer?.[i];
-    if (secilen.some(s=>ortulur(b,[s])>.5)) return !(q?.setir<3);
+    if (secilen.some(s=>ortulur(b,[s])>.5)) return !q || q.setir>3 || q.setir===3 && q.fon!==true;
     return q?.sira===true && q.setir>=SIYAHI && q.lovhe!==true;
   });
   const siyahi=birlesdir(list.filter((_,i)=>olur[i]).map(b=>{

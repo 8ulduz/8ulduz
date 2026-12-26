@@ -267,6 +267,8 @@ test("videonun öz siyahısı lövhə sayılmır, epizod onun üstündən kəsil
   // Bir-iki sətirlik yazıya siyahı deyilsə, ölçü bunu düzəldir.
   assert.equal(ayir([{...q,setir:2,sira:false}],[siyahi]),0);
   assert.equal(ayir([{...q,setir:3,sira:false}],[siyahi]),1);
+  // Üç sətirlik fonlu xəbər lövhəsi (tg-azxeber1/66878) səhvən siyahı adlansa da, qalmır.
+  assert.equal(ayir([{...q,setir:3,sira:false,fon:true}],[siyahi]),0);
   // Siyahının ayrıca verilmiş sətri başlıq kimi silinmir, ölçülər sırasını itirmir.
   const s=Z.siyahiAyir([[.1,.1,.6,.05],siyahi,[.1,.7,.2,.03]],[{metn:1},q,{metn:3}],[siyahi]);
   assert.deepEqual([s.qalan,s.olculer],[[[.1,.1,.6,.05]],[{metn:1}]]);
