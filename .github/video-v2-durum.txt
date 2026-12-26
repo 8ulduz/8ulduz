@@ -38,7 +38,6 @@ v2 mərhələ: xeber son-kadr +32528 ms · 11:19:22
 v2 gecikme: ig-18039573770914425 — Kəlbəcər🇦🇿🎄🎅🏻 — aşkar 147 s, endirmə 0 s, tərcümə 10 s, montaj 27 s, yükləmə 57 s, cəmi 244 s, təzə deyil facebook=https://www.facebook.com/reel/1213112858329078 instagram=https://www.instagram.com/reel/DhaOudlBp2e/
 v2 montaj: kino cəhd 15 · 11:21:17
 v2 montaj: kino nitq dil cəhd 15 · 11:21:27
-v2 az: 4 namizəd (başqa 1, keçdi 2, eyni 1): 2135726299671142863 4206dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204541 1dəq keçdi | tg-baku_es/77429 1dəq eyni hadisə 3 dəq əvvəl | tg-lent_az/85153 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 15:35:32 gün AZ 17 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:35:36 gün AZ 13 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 4 namizəd (başqa 1, keçdi 2, eyni 1): 2135726299671142863 4206dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204541 1dəq keçdi | tg-baku_es/77429 1dəq eyni hadisə 4 dəq əvvəl | tg-lent_az/85153 2dəq keçdi
@@ -93,3 +92,4 @@ v2 skip: 2136756273148498109 — köhnə xəbər: ilk dərc 266 dəq əvvəl (h�
 v2 skip: ig-18164084461509493 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər növbə 15:35:32 gün AZ 17 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:35:36 gün AZ 13 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 4 namizəd (başqa 1, keçdi 2, eyni 1): 2135726299671142863 4208dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204541 2dəq keçdi | tg-baku_es/77429 3dəq eyni hadisə 5 dəq əvvəl | tg-lent_az/85153 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
