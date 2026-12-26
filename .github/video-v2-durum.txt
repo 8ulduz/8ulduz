@@ -38,7 +38,6 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 257 s · 06:43:15
 v2 mərhələ: xeber endirme +86 ms · 06:43:15
 v2 montaj: xeber endirme tekrar cəhd 1 · 06:43:17
 v2 gecikme: tg-oxuaze/204511 — Qaradağ istiqamətində nəqliyyat vasitələrinin hərəkəti qismən məhdudlaşdırıldı — aşkar 47 s (ilk oxunuş 43 s, növbə 3 s), endirmə 1 s, tərcümə 11 s, montaj 40 s, yükləmə 44 s, cəmi 146 s, təzə facebook=https://www.facebook.com/reel/2040532993281527 instagram=https://www.instagram.com/reel/DhZvCbxBUZw/
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3929dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: Instagram Reels baxışları 873, mövzular 17
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-unikal_az/102854 — eyni hadisə 68 dəq əvvəl
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3930dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
