@@ -38,7 +38,6 @@ v2 ölçü: xeber başlayır, video 18 s, nişan 2, başlıq 1, qalan 302 s · 0
 v2 ölçü: xeber axtaris 5 s, boya 5 s (10), qelem 31 s (132), cem 67 s, video 18 s, 1080x1920, yuk 2.2 · 07:40:03
 v2 mərhələ: xeber son-kadr +81849 ms · 07:40:03
 v2 gecikme: tg-reportnewsaz/198748 — 🇦🇿✨Nağıllar aləminin sehrli dayanacağı - Kəlbəcər! — aşkar 44 s (ilk oxunuş 43 s, növbə 1 s), endirmə 1 s, tərcümə 11 s, montaj 74 s, yükləmə 43 s, cəmi 176 s, təzə facebook=https://www.facebook.com/reel/1520714170013374 instagram=https://www.instagram.com/reel/DhZ1n4En31A/
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3988dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-unikal_az/102854 — eyni hadisə 127 dəq əvvəl
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 11 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3989dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
