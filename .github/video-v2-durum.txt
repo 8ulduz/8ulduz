@@ -37,7 +37,6 @@ v2 mərhələ: xeber son-kadr +77369 ms · 09:48:42
 v2 montaj: xeber cəhd 2 yoxlanır, ilk dərcdən 359 s · 09:52:46
 v2 mərhələ: xeber endirme +96 ms · 09:52:46
 v2 montaj: xeber endirme kohne cəhd 2 · 09:52:47
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4117dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4117dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-demokrataz/22561 — köhnə xəbər: ilk dərc 211 dəq əvvəl (h�
 v2 skip: 2136718656335974784 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4118dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
