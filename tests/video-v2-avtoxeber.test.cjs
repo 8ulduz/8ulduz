@@ -208,11 +208,19 @@ test("sahibin videosunda siyahı ilk montajdan bütöv qalır, başqa videoda si
   assert.ok(boyuk.r.ok,boyuk.r.sebeb);
   assert.deepEqual([boyuk.montaj[0].zolaqlar.length,boyuk.montaj[0].mezmun.length],[0,1]);
   assert.deepEqual([yad.r.ok,yad.r.sebeb,yad.montaj.length],[false,"mənbə başlığı kadrın çoxunu tutur",0]);
+  // Başqa videoda belə ölçü bir dəfə yenidən soruşulur.
+  let cavabSay = 0;
+  const yenid = await kec({},{olcu:null,kadr:()=>({zolaqlar:[{siyahi:true,box_2d:cavabSay++ ? box([.04,.6,.92,.2]) : [300,40,850,960]}]})});
+  assert.ok(yenid.r.ok,yenid.r.sebeb);
+  assert.deepEqual([cavabSay,yenid.montaj[0].zolaqlar.length],[2,1]);
+  // Siyahının özü eyni zamanda loqo göstərilsə, siyahı silinmir.
+  const ikiAd = await kec(sahib,{kadr:{ortuk:[{tip:"loqo",box_2d:[571,62,959,412]},{tip:"loqo",box_2d:[3,407,34,597]}]}});
+  assert.equal(ikiAd.montaj[0].ortuk.length,1);
   // Son yoxlamanın ikinci sualına model saxlanan siyahını göstərsə, video itmir.
-  for (const [tip,ok] of [["basliq",true],["loqo",false]]) {
+  for (const [tip,ok,elave] of [["basliq",true,[]],["loqo",false,[]],["basliq",false,[{tip:"loqo",box_2d:[0,0,0,0]}]]]) {
     let n = 0;
     const s = await kec(sahib,{sonYoxla:undefined,bloklarVar:()=>true,kadrlar:()=>["1","2","3"],sorgu:async(p,_,o)=>{
-      if (p.startsWith(Y.ORTUK_YOXLA)) return {yad:true,blok:true,qaliq:n++ ? [{tip,box_2d:box(o.redaksiya.mezmun[0])}] : []};
+      if (p.startsWith(Y.ORTUK_YOXLA)) return {yad:true,blok:true,qaliq:n++ ? [{tip,box_2d:box(o.redaksiya.mezmun[0])},...elave] : []};
       return !p.startsWith(Y.PROMPT) ? redaktor : {...cavab,ortuk:[],zolaqlar:[{siyahi:true,box_2d:[571,62,959,412]}],yazilar:[]};
     }});
     assert.equal(s.r.ok,ok,tip+": "+s.r.sebeb);

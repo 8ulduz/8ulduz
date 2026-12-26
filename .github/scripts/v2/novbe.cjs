@@ -74,7 +74,7 @@ function berpaUstun(state, x, env, dir, now = Date.now()) {
     if (!g.sahib || g.id === x.id || aktiv.has(g) || !Array.isArray(g.tekrar) || g.icaze !== sahibImza(g,env)) continue;
     const p = state.posted.findLast(p=>p.id === g.id && p.t === g.rezT);
     if (!p || p.berpaAsli !== x._ilkinId || !(p.t*1000 < Date.parse(x.gelib))) continue;
-    g.tekrar = g.tekrar.filter(n=>!x._berpa.nets.includes(n) || p.cehdVaxt?.[n]);
+    g.tekrar = g.tekrar.filter(n=>!x._berpa.nets.includes(n) || p.cehdVaxt?.[n] && !Q.dercsiz(p,n));
     g.icaze = sahibImza(g,env);
     if (g.tekrar.length) continue;
     state.gozle = state.gozle.filter(v=>v !== g);

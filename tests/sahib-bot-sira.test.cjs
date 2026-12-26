@@ -294,3 +294,39 @@ test("bütün hesablara çatmış təkrar video jurnaldan düşəndən sonra da 
   assert.match((await yolla(502))[0].text,/Yeni montaj/);
   assert.deepEqual(b.items().filter(y=>y.berpa).map(y=>y.berpa.msg),[502]);
 });
+test("köhnə mesajın düyməsi bir gündən sonra da ikinci paylaşım yaratmır, bağlanmış təkrar isə bir saat gözlətmir",async t=>{
+  const url="https://x.com/i/status/2132752262627721636", owner={id:123456,is_bot:false}, chat={type:"private",id:123456};
+  const hazir=async()=>{
+    const b=bot(t);
+    await b.send({text:url});
+    const [first]=b.items(), botMsg={message_id:900,chat,from:{id:"mock",is_bot:true}};
+    b.now+=86400e3;
+    b.hal.posted=[{id:first.id,nets:["facebook","telegram"],bitdi:b.now-7200e3}];
+    const link=id=>({message_id:id,date:Math.floor(b.now/1000),chat,from:owner,text:url});
+    const bas=msg=>SB.yenidenDuyme({id:"1",from:owner,data:SB.YENIDEN_DUYME,message:{...botMsg,reply_to_message:msg}},b.ctx);
+    const yaz=(id,nets)=>SB.isle({message:{...link(id),text:"/yeniden "+nets+" "+url}},b.ctx).then(r=>r[0].text);
+    const qebz=(nets,ek={})=>{ const x=b.items().find(y=>y.berpa), p={id:Y.acar(x,env),berpaAsli:first.id,t:Math.floor(b.now/1000),nets,bitdi:b.now,...ek}; b.hal.posted.push(p); return p; };
+    return {b,link,bas,yaz,qebz,first};
+  };
+  // YouTube cavab verməyib, növbə sətri bağlanmayıb. 24 saat keçsə də, köhnə mesaj yeni əmr deyil.
+  const a=await hazir(), evvel=a.link(499);
+  assert.match(await a.yaz(500,"facebook,telegram,youtube"),/Yeni montaj/);
+  a.b.now+=120e3; a.qebz(["facebook","telegram"],{cehdVaxt:{youtube:a.b.now}});
+  a.b.now+=90000e3;
+  a.b.ctx.gonderilen.length=0; a.b.ctx.gozle.length=0;
+  assert.match(await a.bas(evvel),/artıq var[^]*yeni mesajla göndərin/);
+  // Yeni mesaj keçir. Cavabı itən YouTube əmri bağlamasın deyə siyahıya düşmür.
+  assert.match(await a.bas(a.link(501)),/Yeni montaj/);
+  assert.deepEqual(a.b.items().find(y=>y.berpa).berpa.nets,["facebook","telegram"]);
+  // TikTok bağlıdır: təkrar qalan hesablara çatıb və növbə sətri bağlanıb.
+  const c=await hazir();
+  assert.match(await c.yaz(500,"facebook,telegram,tiktok"),/Yeni montaj/);
+  c.b.now+=120e3; c.qebz(["facebook","telegram"]);
+  c.b.now+=480e3;
+  assert.match(await c.bas(c.link(501)),/artıq var/,"bağlanmayıbsa, bir saat gözlənilir");
+  const r=c.b.nv.oxu();
+  c.b.nv.yaz({...r.data,items:r.data.items.map(x=>x.berpa ? {...x,edildi:1} : x)},r.tip);
+  c.b.ctx.gonderilen.length=0; c.b.ctx.gozle.length=0;
+  assert.match(await c.bas(c.link(502)),/Yeni montaj/);
+  assert.deepEqual(c.b.items().find(y=>y.berpa).berpa.nets,["facebook","telegram","tiktok"],"gözləyən hesab da yeni montajı alır");
+});

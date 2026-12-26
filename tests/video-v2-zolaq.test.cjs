@@ -330,4 +330,24 @@ test("saxlanan siyahının içindəki loqonun yeri qorunan sahədən çıxılır
   const al=mezmun=>{ const w={yazilar:[],ortuk:[],zolaqlar:[],danisiq:[siyahi],mezmun}; return [S.duzelt(w,m,iz,0),w.ortuk.length]; };
   assert.deepEqual(al([siyahi]),[true,1]);
   assert.deepEqual(al([]),[false,0],"danışıq altyazısının üstü silinmir");
+  // Siyahının özü loqo adlansa, silinmir.
+  const bas={yazilar:[],ortuk:[],zolaqlar:[],danisiq:[siyahi],mezmun:[siyahi]};
+  assert.equal(S.duzelt(bas,m,[{tip:"loqo",box_2d:[560,60,980,440]}],0),false);
+  // Loqo siyahının sətri ilə birgə oxunsa da, yalnız öz yeri götürülür.
+  const sira=[.06,.4,.6,.42], nisan=[.08,.42,.14,.03], olcu=[{metn:3},{metn:1,xett:[.08,.415,.5,.04],lovhe:false}], h={zolaqlar:[sira],ortuk:[nisan]};
+  assert.deepEqual(Z.butov(h,olcu,[sira]).ortuk,[nisan]);
+  assert.notDeepEqual(Z.butov(h,olcu).ortuk,[nisan]);
+  assert.deepEqual(Z.butov(h,[{metn:3},{metn:1,xett:[.06,.41,.6,.05],lovhe:true}],[sira]).zolaqlar,[sira]);
+});
+test("siyahıya yapışan fonlu lövhə siyahıya qatılmır və kəsilir",()=>{
+  const Z=require("../.github/scripts/v2/zolaq.cjs"), siyahi=[.06,.4,.38,.42], o={width:480,height:648,kesik:true,son:true};
+  const q={metn:2,setir:11,sira:true,fon:false,yer:[.0667,.4457,.5267,.4289]};
+  for (const lovhe of [[.06,.83,.55,.055],[.06,.83,.55,.12]]) {
+    const r=Z.siyahiAyir([siyahi,lovhe],[q,{metn:1,setir:1,fon:true}],[siyahi]);
+    assert.deepEqual(r.qalan,[lovhe]);
+    const k=Z.qur(r.qalan,{...o,fonsuz:r.siyahi}).ic;
+    assert.ok(k.h>=.82*648 && k.h<=.83*648,"kəsim lövhədən keçir: "+k?.h);
+  }
+  const ust=[.06,.335,.55,.055], r=Z.siyahiAyir([siyahi,ust],[{...q,yer:[.06,.34,.53,.48]},{metn:1,setir:1,fon:true}],[siyahi]);
+  assert.deepEqual(r.qalan,[ust]);
 });

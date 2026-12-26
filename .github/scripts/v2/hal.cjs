@@ -382,6 +382,8 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   }
   const te = Q.tekrar(x, tarixce, now, {env});
   if (te) return { ok: false, sebeb: te };
+  if (x._catib?.length) yalniz = yalniz.filter(n=>!x._catib.includes(n));
+  if (!yalniz.length) return { ok:false, sebeb:"eyni video həmin hesaba yenidən verilib" };
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
   kilidTut(namized, is, now);

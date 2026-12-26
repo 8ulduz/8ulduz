@@ -416,10 +416,12 @@ const {hesablar:HESABLAR} = require("../sahib-yeniden.cjs");
 const paketHesab = g => g.sahib && Array.isArray(g.tekrar) ? g.tekrar : g.yalnizTikTok && !g.sahib ? ["tiktok"] : HESABLAR;
 const CAVABSIZ = "eyni video göndərilir və ya cavabı təsdiqlənməyib", NOVBEDE = "ilk göndəriş hələ növbədədir",
   FASILEDE = "hesabın fasiləsi və ya həddi bitməyib";
+// Göndəriş dərcə çatmadan dayanıb: həmin hesabda video yoxdur, cavab gözlənilmir.
+const dercsiz = (p,n) => p.derceCatmadi?.[n] > 0 && p.derceCatmadi[n] === p.cehdVaxt?.[n];
 // Əmrin hesablarından biri üçün əvvəlki göndəriş açıqdırsa → səbəb, yoxsa "".
 function aciqGonderis(p,nets,state,now) {
   const sec = list => nets.filter(n=>list.includes(n) && !p.nets.includes(n));
-  const cavabsiz = sec([...Object.keys(p.cehdVaxt || {}),...(p.proses ? p.hedefler || HESABLAR : [])]);
+  const cavabsiz = sec([...Object.keys(p.cehdVaxt || {}).filter(n=>!dercsiz(p,n)),...(p.proses ? p.hedefler || HESABLAR : [])]);
   if (cavabsiz.length) return CAVABSIZ + ": " + cavabsiz.join(", ");
   const novbede = sec((state.gozle || []).filter(g=>g.id===p.id && g.until>now).flatMap(paketHesab));
   return novbede.length ? NOVBEDE + ": " + novbede.join(", ") : "";
@@ -436,7 +438,7 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
     if (state.sahibBitdi?.includes(x.id)) return "eyni video əmri artıq tamamlanıb";
     // Yalnız əvvəlki uğurlu dərcin qəbzi istisna edilir. Başlanmış,
     // cavabı itmiş və ya eyni hesaba artıq təkrarlanmış işi yenidən açma.
-    const kec = new Set();
+    const kec = new Set(), gec = new Set();
     for (const p of state.posted || []) {
       if (!p) continue;
       if (p.id===x.id) return "eyni video əmri artıq işlənib";
@@ -450,11 +452,14 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
       if (aciq) return aciq;
       // Sahib təkrar videonu da silib yeni əmr verə bilər (26 dekabr, siyahısı
       // kəsilmiş qol videosu). Əmr hesabın qəbulundan sonra yazılıbsa, yeni işdir.
-      const evvelki = n => (p.vaxt?.[n] ?? p.bitdi) < Date.parse(x.gelib);
-      if ((p.berpaAsli || /^berpa-/.test(p.id)) &&
-          x._berpa.nets.some(n=>(p.nets.includes(n) || p.berpaNets?.includes(n)) && !evvelki(n))) return "eyni video həmin hesaba yenidən verilib";
+      // Əmrdən sonra qəbul edən hesab kənarda qalır, qalanları yeni montajı alır.
+      const tekrari = p.berpaAsli || /^berpa-/.test(p.id);
+      const evvelki = n => (p.vaxt?.[n] ?? p.bitdi ?? (tekrari ? NaN : p.t*1000)) < Date.parse(x.gelib);
+      for (const n of x._berpa.nets) if ((p.nets.includes(n) || tekrari && p.berpaNets?.includes(n)) && !evvelki(n)) gec.add(n);
       kec.add(p);
     }
+    x._catib = [...gec];
+    if (x._berpa.nets.every(n=>gec.has(n))) return "eyni video həmin hesaba yenidən verilib";
     if (kec.size) state = {...state,posted:state.posted.filter(p=>!kec.has(p)),
       hash:[...kec].some(p=>p.hash===x.hash) ? (state.hash || []).filter(h=>h!==x.hash) : state.hash};
   }
@@ -688,6 +693,7 @@ function siraQur(list, state, now) {
   return [...hovuz].sort((a, b) => PILLE.indexOf(a._pille || pilleOf(a)) - PILLE.indexOf(b._pille || pilleOf(b)) || ceza(a) - ceza(b) || vaxt(b) - vaxt(a));
 }
 module.exports = {
+  dercsiz,
   payNovu, elavePaylasim,
   menbeSetri,
   kinoAcar,

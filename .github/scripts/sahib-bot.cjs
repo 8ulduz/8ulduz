@@ -391,7 +391,8 @@ function v2Qeyd(data, evvel, now, basla) {
     const nets = Array.isArray(p.nets) ? p.nets.filter(n => Object.hasOwn(adlar,n)) : [];
     if (nets.length) {
       const all = [...new Set([...String(old.nets || "").split("+").filter(Boolean), ...nets])];
-      sq[p.id] = { s: 1, nets: all.join("+"), t:p.t, v2:true, son:Math.max(old.son || 0,p.bitdi || 0,...Object.values(p.vaxt || {})) };
+      const itib = Object.keys(p.cehdVaxt || {}).filter(n=>!nets.includes(n));
+      sq[p.id] = { s: 1, nets: all.join("+"), t:p.t, v2:true, son:Math.max(old.son || 0,p.bitdi || 0,...Object.values(p.vaxt || {})), ...(itib.length && {itib}) };
     } else if (!old.s) {
       const canli = p.proses && now - Number(p.t)*1000 < 900000
         ? "Hesablara göndərilir. Hələ qəbul cavabı yoxdur."
@@ -1169,7 +1170,7 @@ function eyniBerpa(x,it) {
     x.id === it.id && it.berpa.nets.some(n=>x.berpa.nets.includes(n)));
 }
 // Demon əmri 24 saatdan sonra götürmür. Paylaşılmadan vaxtı bitmiş əmr yenisinə
-// mane olmasın. Hansısa hesaba artıq çatıbsa, jurnal ikinci göndərişi yenə saxlayır.
+// mane olmasın. Hansısa hesaba artıq çatıbsa, qəbuldan sonra yazılan mesaj lazımdır.
 const berpaBitib = (x,now) => !x.edildi && now - Date.parse(x.gelib) >= 86400e3;
 // Təkrar video hesablara çatıb və sahib onu da silibsə, yeni mesajla yeni əmr
 // verir. Göndəriş hələ gedirsə, ikinci əmr açılmır: bütün hesabların qəbulu
@@ -1178,7 +1179,7 @@ const berpaBitib = (x,now) => !x.edildi && now - Date.parse(x.gelib) >= 86400e3;
 // Jurnal bir gün yarımlıqdır: orada qeyd qalmayıbsa, bütün hesabların qəbul
 // etdiyi (edildi) tapşırıqdan bir gün sonra yazılan mesaj kifayətdir.
 const berpaVerilib = (x,it,hal,now,yazilib) => it.berpa.msg > x.berpa.msg && (hal?.s === 1 && hal.v2 ?
-  hal.son > 0 && yazilib > hal.son && (x.berpa.nets.every(n=>hal.nets.split("+").includes(n)) || now - hal.t*1000 >= 3600e3) :
+  hal.son > 0 && yazilib > hal.son && (x.edildi || x.berpa.nets.every(n=>hal.nets.split("+").includes(n)) || now - hal.t*1000 >= 3600e3) :
   !!x.edildi && yazilib - Date.parse(x.gelib) >= 86400e3);
 // Yalnız sahibin öz mesajında yazdığı əmr. Linkin açıqlaması, ekran şəkli,
 // yönləndirmə və ya cavab verilən başqa mesaj təkrar paylaşım icazəsi vermir.
@@ -1219,7 +1220,11 @@ async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
   if (!e?.item) return "⚠️ " + (e?.xeta || e?.yox || "Video tapılmadı.");
   const it = elementTemiz({...e.item,gelib:new Date(ctx.now()).toISOString()});
   // Düymədə hesab yazılmır: video əvvəl hansı hesablara gedibsə, ora qayıdır.
-  const nets = cmd.nets || String(it && sqOf(ctx)[it.id]?.nets || "").split("+").filter(n=>Yeniden.hesablar.includes(n)).sort();
+  // Əvvəlki təkrarın hələ gözləyən hesabı da yeni montajı alır, cavabı itən yox.
+  const evvelki = cmd.nets || !it ? [] : data.items.filter(x=>x.berpa && x.id===it.id && imzaliElement(x,ctx.env))
+    .flatMap(x=>x.berpa.nets.filter(n=>!sqOf(ctx)[novbeId(x,ctx.env)]?.itib?.includes(n)));
+  const catan = String(it && sqOf(ctx)[it.id]?.nets || "").split("+").filter(n=>Yeniden.hesablar.includes(n));
+  const nets = cmd.nets || (catan.length ? [...new Set([...catan,...evvelki])].sort() : []);
   if (!nets.length) return "⚠️ Bu videonu qəbul edən hesab tapılmadı. Linki yenidən göndərin.";
   if (it && cmd.basliq) it.basliqEnc = basliqBagla(it.id,cmd.basliq,ctx.env);
   const berpa = it && Yeniden.hazirla(it,msg.message_id,nets,ctx.env);
@@ -1229,7 +1234,7 @@ async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
   const id = Yeniden.acar(it,ctx.env), sq = sqOf(ctx);
   if (sq[id]) return statusMetn(sq[id],ctx);
   const yazilib = Number(msg.date)*1000;
-  const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && !berpaBitib(x,ctx.now()) &&
+  const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && !(berpaBitib(x,ctx.now()) && sq[novbeId(x,ctx.env)]?.s !== 1) &&
     !berpaVerilib(x,it,sq[novbeId(x,ctx.env)],ctx.now(),yazilib) && imzaliElement(x,ctx.env));
   if (old) {
     const hal = sq[novbeId(old,ctx.env)];

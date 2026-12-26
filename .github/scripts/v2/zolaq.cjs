@@ -97,12 +97,14 @@ function qur(zolaqlar,o) {
 // yalnız əvvəlini nişan, qalanını isə altyazı sayır. Bütün video boyu
 // dəyişməyən sətir danışıq altyazısı ola bilməz.
 const SETIR=1.25;
-function butov({ortuk=[],zolaqlar=[],danisiq=[],sehne=[]},olculer) {
+function butov({ortuk=[],zolaqlar=[],danisiq=[],sehne=[]},olculer,siyahi=[]) {
   const out={ortuk:[],zolaqlar:[...zolaqlar],danisiq,sehne,say:0}, setirler=[];
   for (const [i,b] of [...zolaqlar,...ortuk].entries()) {
     const q=olculer?.[i], x=q?.xett;
     const var_=q?.metn===1 && Array.isArray(x) && x.length===4 && x.every(Number.isFinite) && x[2]>0 && x[3]>0 && sahe(x)<=.3;
     const nisan=i>=zolaqlar.length;
+    // Saxlanan siyahının içindəki loqo öz yerində silinir, siyahının sətri ona qatılmır.
+    if (nisan && ortulur(b,siyahi)>.5) { out.ortuk.push(b); continue; }
     if (var_) setirler.push(x);
     if (!nisan) { if (var_ && x[2]>=SETIR*b[2]) { out.zolaqlar[i]=birlesdir([b,x],1)[0] || b; out.say++; } continue; }
     if (var_ && q.lovhe && x[2]>=ENLI) { out.zolaqlar.push(x); out.say++; }
@@ -160,14 +162,23 @@ function siyahiAyir(zolaqlar,olculer,secilen=[]) {
     // Adlar bir-bir açılır, ona görə bütün sətirlərin tutduğu yer götürülür.
     const x=olculer?.[list.indexOf(b)]?.yer;
     if (!Array.isArray(x) || x.length!==4 || !x.every(v=>Number.isFinite(v) && v>=0)) return b;
-    const l=Math.min(b[0],x[0]), t=Math.min(b[1],x[1]);
-    return [l,t,Math.min(1,Math.max(b[0]+b[2],x[0]+x[2]))-l,Math.min(1,Math.max(b[1]+b[3],x[1]+x[3]))-t];
+    const l=Math.min(b[0],x[0]), dib=b[1]+b[3];
+    let t=Math.min(b[1],x[1]), a=Math.min(1,Math.max(dib,x[1]+x[3]));
+    // Yanındakı fonlu lövhənin sətri siyahının sətri deyil.
+    for (const [i,q] of list.entries()) {
+      if (olur[i] || !(olculer[i]?.fon===true || olculer[i]?.lovhe===true) || ortulur(q,[b])>.5) continue;
+      if (q[1]+q[3]/2>b[1]+b[3]/2) a=Math.max(dib,Math.min(a,q[1]-PAY));
+      else t=Math.min(b[1],Math.max(t,q[1]+q[3]+PAY));
+    }
+    return [l,t,Math.min(1,Math.max(b[0]+b[2],x[0]+x[2]))-l,a-t];
   }));
   // Siyahının ayrıca ölçülmüş sətri başlıq deyil.
   const yer=list.map((b,i)=>!olur[i] && !(siyahi.length && ortulur(b,siyahi)>.5));
   return {siyahi,qalan:list.filter((_,i)=>yer[i]),olculer:olculer ? list.map((_,i)=>olculer[i]).filter((_,i)=>yer[i]) : olculer};
 }
 // Saxlanan siyahının içindəki loqo yenə silinir. Onun yeri qorunan sahədən çıxılır.
+// Siyahının beşdə birindən çoxunu tutan işarə loqo deyil, siyahının özüdür.
+const LOQO_PAY=.2;
 const cixar=(list,nisanlar)=>nisanlar.reduce((out,n)=>out.flatMap(b=>{
   if (!(ortaq(b,n)>0)) return [b];
   const [x,y,w,h]=b, l=Math.max(x,n[0]), t=Math.max(y,n[1]), r=Math.min(x+w,n[0]+n[2]), a=Math.min(y+h,n[1]+n[3]);
@@ -203,4 +214,4 @@ function blokOrtulu(silinen,m) {
   if ((silinen || []).some(([x0,y0,x1,y1])=>ortaq([x0,y0,x1-x0,y1-y0],oz)/sahe(oz)>=.9)) return true;
   return Number.isFinite(m?.dy) && Number.isFinite(m?.sy) && Math.min(m.dy+m.sy,m.sahe?.[3] ?? H)<=1392;
 }
-module.exports={altyaziAyir,butov,siyahiAyir,cixar,fonsuzlar,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};
+module.exports={LOQO_PAY,altyaziAyir,butov,siyahiAyir,cixar,fonsuzlar,mezmunAyir,kadrda,birlesdir,ortaq,ortulur,qur,menbede,ozYeri,blokOrtulu,pay,HEDD,OZ};

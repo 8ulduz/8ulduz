@@ -609,7 +609,7 @@ function kesQebul(prompt, raw) {
   if (prompt.startsWith(ORTUK_YOXLA)) return temizSon(j);
   if (prompt.startsWith(PROMPT)) {
     const h = tehlukesizlikOxu(j);
-    return h.ok && typeof j.red === "string" && !h.ortukXeta;
+    return h.ok && typeof j.red === "string" && !h.ortukXeta && !h.siyahiXeta;
   }
   if (prompt.startsWith(YOXLA)) {
     const m = jsonOxu(prompt.slice(YOXLA.length)), y = basliqOxu(j);
