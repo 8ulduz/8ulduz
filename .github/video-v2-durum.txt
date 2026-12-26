@@ -34,7 +34,6 @@ v2 montaj: baxis cəhd 2 · 22:10:59
 v2 montaj: baxis endirme fayl cəhd 2 · 22:11:11
 v2 montaj: baxis cəhd 2 · 22:11:23
 v2 ölçü: baxis axtaris 1 s, boya 3 s (2), qelem 0 s (0), cem 24 s, video 13 s, 640x360, yuk 1.0 · 22:11:51
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4855dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: 2136910298485243926 — Kanadada vəhşi at qarlı havada kameranın obyektivinə düşüb. — sahibə getmədi
@@ -93,3 +92,4 @@ v2 az: 1 namizəd (başqa 1): 2135726299671142863 4857dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 326 ms — gələn 112, blok 11, köhnə 1, təkrar 47, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
 v2 tesdiq: tg-cbctvaz/75951 — təsdiq müddəti bitdi
+v2 tesdiq: tg-minval_az/175255 — təsdiq müddəti bitdi
