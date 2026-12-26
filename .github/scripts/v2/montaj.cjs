@@ -30,7 +30,7 @@ function baxisaAyir(k, state, now) {
 const addimlar = new Set(["endirme","kadr","yoxlama","nitq","basliq","ffmpeg","son-kadr"]);
 // Tapşırığın sahibə görünən qısa adı: açılmış başlıq, yoxdursa link, o da yoxdursa nömrə.
 function tapshiriqAdi(x) {
-  const ad = String(x?._tgBasliq || x?.title || x?.text || "").split("\n")[0].replace(/\s+/g," ").trim().slice(0,120);
+  const ad = String(x?._tgBasliq || x?.title || x?.text || "").split("\n")[0].replace(/\s+/g," ").trim().slice(0,120).trim();
   if (ad) return ad;
   const link = [x?.link, x?.sourceUrl].find(u => /^https:\/\//.test(u || ""));
   return link ? String(link).slice(0,200) : String(x?.id || "");

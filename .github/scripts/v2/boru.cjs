@@ -727,6 +727,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const olc = opts.olc || (opts.render ? () => null : require("../video-berpa.cjs").olc);
   const baxilan = [...(hokm.zolaqlar || []),...(hokm.ortuk || [])];
   let olcu = canli && !emr?.saheler && baxilan.length ? olc({file:is,zolaqlar:baxilan,trim,duration:info.duration}) : null;
+  // Sahibin ehtiyat kəsimi üçün tam ölçü (zolaqlar və ortuk) saxlanır.
+  const olcuTam = Array.isArray(olcu) && olcu.length===baxilan.length ? olcu : null, olcSahe = baxilan.map(b=>b);
   if (olcu) {
     const {say,...yeni} = Z.butov(hokm,olcu,sec.sahib ? Z.siyahiAyir(hokm.zolaqlar,olcu,hokm.siyahi).siyahi : []);
     if (say) setir(log,"yoxla",sec.id+" — mənbənin sabit sətri bütöv götürülür, sahə "+say,env);
@@ -743,7 +745,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const montajOpts = { file:is, out, subs, kadrlar:yollar, teze:canli && Q.azSayilir(sec), sahib:canli && !!sec.sahib, ortuk:siyahiQalir ? hokm.ortuk.filter(b=>!cedvel.siyahi.some(m=>Z.ortulur(m,[b])>Z.LOQO_PAY)) : hokm.ortuk, ortukSon:emr?.saheler?.ortukSon, yazilar:hokm.sehne, zolaqlar:siyahiQalir ? yazi.zolaqlar : [...yazi.zolaqlar,...cedvel.siyahi], danisiq:siyahiQalir ? [...yazi.danisiq,...cedvel.siyahi] : yazi.danisiq, saxlanan:yazi.saxlanan,
     siyahi:cedvel.siyahi, fonsuz:canli && sec.sahib ? Z.fonsuzlar(cedvel.qalan,cedvel.olculer) : [], obyektler:hokm.obyektler, trim, duration:trim || info.duration, maxBytes:Q.avtomatik(sec) ? 45e6 : 19e6, font:MD.fontTap(), title };
   const kes = canli && opts.hazirla && sec.sahib && sec.hash;
-  let mezmun = montajOpts.mezmun = siyahiQalir ? cedvel.siyahi : [];
+  let mezmun = montajOpts.mezmun = siyahiQalir ? cedvel.siyahi : [], kenarYeniden = false;
   const fonlu = cedvel.qalan.filter((_,i)=>cedvel.olculer?.[i]?.fon!==false || cedvel.olculer[i].lovhe===true);
   for (let cehd=0; ; cehd++) {
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
@@ -767,6 +769,46 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
         setir(log,"render",sec.id+" — böyük yazı videonun məzmunu kimi qalır, sahə "+ayri.mezmun.length,env);
         cehd--;
         continue;
+      }
+      // Ortadakı və mərkəzdəki yalançı sahələr (ölçüdə yazı tapılmayıb) ehtiyat
+      // kəsimi poza və ya hərəkətli kadrda silinməyə bilər. Ölçüdə yazısı olan
+      // sahələr ölçülmüş qutusu ilə birlikdə qalır, yazısız ortadakı sahələr
+      // çıxarılır və kənar kəsimlə bir dəfə yenidən yığılır. Ölçü yoxdursa və ya
+      // heç bir sahədə yazı tapılmayıbsa, yalnız kənardakı sahələr qalır.
+      // Qalan iz son-kadr yoxlamasında tutulur.
+      if (!kenarYeniden && !montajOpts.kesik) {
+        const kenarda = b => b[1]<=Z.KENAR_PAY || b[1]+b[3]>=1-Z.KENAR_PAY;
+        const olc = b => {
+          if (!olcuTam) return undefined;
+          let en=-1, pay=0;
+          olcSahe.forEach((a,i)=>{ const p=Math.max(Z.ortulur(b,[a]),Z.ortulur(a,[b])); if (p>pay) { pay=p; en=i; } });
+          return pay>.5 ? olcuTam[en] || null : undefined;
+        };
+        const hamisi = [...montajOpts.zolaqlar,...(montajOpts.ortuk || [])];
+        const yazili = hamisi.some(b=>olc(b));
+        const birles = (b,q) => {
+          const k=q?.qutu;
+          if (!Array.isArray(k) || k.length!==4 || !k.every(v=>Number.isFinite(v) && v>=0) || !(k[2]>0 && k[3]>0)) return b;
+          const l=Math.min(b[0],k[0]), t=Math.min(b[1],k[1]);
+          return [l,t,Math.min(1,Math.max(b[0]+b[2],k[0]+k[2]))-l,Math.min(1,Math.max(b[1]+b[3],k[1]+k[3]))-t];
+        };
+        const secim = b => {
+          const o=olc(b);
+          if (yazili && o!==undefined) return o ? birles(b,o) : null;
+          return kenarda(b) ? b : null;
+        };
+        const zolaqlar = montajOpts.zolaqlar.map(secim).filter(Boolean);
+        const ortuk = (montajOpts.ortuk || []).map(secim).filter(Boolean);
+        const deyisdi = JSON.stringify([zolaqlar,ortuk])!==JSON.stringify([montajOpts.zolaqlar,montajOpts.ortuk || []]);
+        if (deyisdi && (zolaqlar.length || ortuk.length)) {
+          kenarYeniden = true;
+          montajOpts.zolaqlar = zolaqlar;
+          montajOpts.ortuk = ortuk;
+          montajOpts.kesik = true;
+          montajOpts.darKenar = true;
+          setir(log,"render",sec.id+" — yazısız ortadakı sahələr çıxarılır, kənar kəsimlə yenidən yığılır, sahə "+(zolaqlar.length+ortuk.length),env);
+          continue;
+        }
       }
     }
     if (!rend.ok) return { ok: false, sebeb: rend.sebeb, ...(/təmiz silinmir$/.test(rend.sebeb || "") && {kod:"silinmir"}) };
