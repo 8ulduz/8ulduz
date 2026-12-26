@@ -1,11 +1,3 @@
-v2 montaj: xeber nitq kohne cəhd 1 · 18:18:59
-v2 ölçü: baxis axtaris 8 s, boya 24 s (33), qelem 42 s (108), cem 129 s, video 27 s, 480x852, yuk 8.0 · 18:20:11
-v2 ölçü: sahib axtaris 17 s, boya 0 s (0), qelem 99 s (288), cem 134 s, video 37 s, 480x852, yuk 5.5 · 18:21:22
-v2 mərhələ: sahib son-kadr +215064 ms · 18:21:22
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 45 s · 18:21:58
-v2 mərhələ: xeber endirme +110 ms · 18:21:58
-v2 mərhələ: xeber kadr +2509 ms · 18:22:00
-v2 mərhələ: xeber yoxlama +3118 ms · 18:22:01
 v2 montaj: xeber yoxlama redd cəhd 1 · 18:22:06
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 10 s · 18:22:08
 v2 mərhələ: xeber endirme +113 ms · 18:22:08
@@ -24,40 +16,14 @@ v2 montaj: baxis cəhd 2 · 18:24:41
 v2 montaj: baxis yoxlama kohne cəhd 2 · 18:24:49
 v2 montaj: baxis cəhd 1 · 18:25:01
 v2 gecikme: 2136548036436193365 — Benzinlə soba yandıranda başa gələnlər — aşkar 81663 s, endirmə 0 s, tərcümə 5 s, montaj 41 s, yükləmə 168 s, cəmi 81883 s, təzə deyil facebook=https://www.facebook.com/reel/2396367701159120 instagram=https://www.instagram.com/reel/Dha_SmXB2JB/ telegram=https://t.me/sekkizulduz_az/2068
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4630dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4630dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4630dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 2 yoxlanır, ilk dərcdən 320 s · 18:27:18
 v2 mərhələ: xeber endirme +168 ms · 18:27:19
-v2 post: instagram — https://www.instagram.com/reel/Dha_nEpB8K5/
 v2 mərhələ: xeber kadr +3081 ms · 18:27:21
 v2 mərhələ: xeber yoxlama +4386 ms · 18:27:23
-v2 sahib: 2136866747026436242 natamam, nəticə çatdı
-v2 post: düymə əmri — facebook, instagram, telegram
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yoxlama movzu cəhd 2 · 18:27:27
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 93 s · 18:27:32
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
 v2 mərhələ: xeber endirme +121 ms · 18:27:32
 v2 mərhələ: xeber kadr +1571 ms · 18:27:33
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber yoxlama +3712 ms · 18:27:35
@@ -71,6 +37,47 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels v
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: Instagram Reels baxışları 913, mövzular 17
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
+v2 mərhələ: xeber ffmpeg +32220 ms · 18:28:04
+v2 ölçü: xeber başlayır, video 19 s, nişan 1, başlıq 0, qalan 234 s · 18:28:04
+v2 tesdiq: 2136885928182591961 — Prezident Ərdoğan İzmirdə əlini öpən vətəndaşa 200 lirə xərcpulu verdi. — mesaj 4374
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 3dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
+v2 montaj: sahib cəhd 1 · 18:28:34
+v2 mərhələ: sahib endirme +197 ms · 18:28:34
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 3dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
+v2 mərhələ: sahib kadr +1533 ms · 18:28:36
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 3dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
+v2 mərhələ: sahib yoxlama +2836 ms · 18:28:37
+v2 mərhələ: sahib nitq +2836 ms · 18:28:37
+v2 mərhələ: sahib ffmpeg +2836 ms · 18:28:37
+v2 ölçü: xeber axtaris 2 s, boya 0 s (0), qelem 24 s (193), cem 32 s, video 19 s, 720x1280, yuk 4.0 · 18:28:37
+v2 mərhələ: xeber son-kadr +65392 ms · 18:28:37
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 3dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
+v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
+v2 post: instagram — son 24 saatda API ilə 83/100
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) AZ 6/6 digər 1/4
+v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 3dəq eyni video
+v2 sahib: 1 növbədə, təzə 1: 2136582759007334702
+v2 skip: 2136877239509893560 — mövzu seçimi bağlıdır
+v2 skip: 2136872944081252607 — mövzu seçimi bağlıdır
 v2 skip: 2136872022420373681 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-fanat_az/32427 — mövzu seçimi bağlıdır
 v2 skip: 2136864679158837640 — mövzu seçimi bağlıdır
@@ -84,12 +91,5 @@ v2 skip: 2136854085051802006 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136852890597707853 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136852720900604346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136849516989190452 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4631dəq sahibin videosu artıq paylaşılıb | ig-18152024779721292 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 718 ms — gələn 154, blok 17, köhnə 0, təkrar 44, sahib 0, təcili 0, az 0, dünya 48, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
-v2 fetch: TG axtarışı 29999 ms, cavab 75/75, müddət 10175 ms, yeni video yoxdur
-v2 mərhələ: xeber ffmpeg +32220 ms · 18:28:04
-v2 ölçü: xeber başlayır, video 19 s, nişan 1, başlıq 0, qalan 234 s · 18:28:04
-v2 tesdiq: 2136885928182591961 — Prezident Ərdoğan İzmirdə əlini öpən vətəndaşa 200 lirə xərcpulu verdi. — mesaj 4374
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 29 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 23 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 (rezerv 1) AZ 6/6 digər 1/4
+v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 4632dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1229dəq keçdi | ig-18152024779721292 3dəq eyni video
