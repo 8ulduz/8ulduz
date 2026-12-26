@@ -34,7 +34,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 16:49:18
 v2 montaj: baxis cəhd 1 · 16:49:56
 v2 montaj: baxis ffmpeg yazi cəhd 1 · 16:50:56
 v2 montaj: baxis cəhd 1 · 16:51:01
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4534dəq sahibin videosu artıq paylaşılıb | tg-bakupost/28882 22dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 montaj: baxis nitq replika cəhd 1 · 16:51:13
@@ -93,3 +92,4 @@ v2 az: 1 namizəd (başqa 1): 2135726299671142863 4535dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1027 ms — gələn 148, blok 14, köhnə 2, təkrar 45, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
+v2 post: instagram — son 24 saatda API ilə 90/100
