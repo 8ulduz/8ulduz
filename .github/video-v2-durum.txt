@@ -26,7 +26,6 @@ v2 ölçü: xeber axtaris 4 s, boya 0 s (0), qelem 29 s (96), cem 39 s, video 19
 v2 mərhələ: xeber son-kadr +104086 ms · 09:46:10
 v2 gecikme: rss-161ab7d18107d1fa — Bakıda toyda müzakirə yaradan səhnəcik — aşkar 27 s, endirmə 2 s, tərcümə 6 s, montaj 100 s, yükləmə 45 s, cəmi 183 s, təzə facebook=https://www.facebook.com/reel/29981046441519720 instagram=https://www.instagram.com/reel/DhaEDt1I4-N/
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 51 s · 09:47:25
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4111dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219211 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber endirme +1041 ms · 09:47:26
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: 2136733770245939320 — təhlükəsizlik rəddi yapışıqdır (qan: Yo
 v2 skip: 2136718656335974784 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 14 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 10 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4112dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219211 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
