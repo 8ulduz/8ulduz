@@ -23,11 +23,6 @@ v2 ölçü: xeber axtaris 1 s, boya 0 s (0), qelem 28 s (81), cem 35 s, video 9 
 v2 mərhələ: xeber son-kadr +47108 ms · 19:37:05
 v2 mərhələ: xeber ffmpeg +52246 ms · 19:37:10
 v2 ölçü: xeber başlayır, video 9 s, nişan 3, başlıq 1, qalan 266 s · 19:37:10
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4701dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4701dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4702dəq sahibin videosu artıq paylaşılıb
@@ -74,13 +69,21 @@ v2 az: 1 namizəd (başqa 1): 2135726299671142863 4703dəq sahibin videosu artı
 v2 sahib: 1 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, TikTok pending_share fasiləsi
 v2 post: instagram — son 24 saatda API ilə 89/100
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4703dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2136892993177321787 — Plesetsk kosmodromundan "Soyuz-2.1b" daşıyıcı raketi buraxılıb. — mesaj 4391
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4703dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136223889747497254 — sahibin videosu artıq paylaşılıb
+v2 skip: 2134458772231770245 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
 v2 skip: tg-qaynarinfo/20245 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq attraksionda asılı vəziyyətdə qalıb.)
-v2 skip: tg-demokrataz/22581 — köhnə xəbər: ilk dərc 562 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-aztv_resmi/50625 — köhnə xəbər: ilk dərc 449 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/219265 — təhlükəsizlik rəddi yapışıqdır (usaq: usaq)
 v2 skip: ig-18122957530799466 — təhlükəsizlik rəddi yapışıqdır (usaq: Duyğu genetik otoinflamatuar və tsiklik neytropeniya xəstəliyindən əziyyət çəkir və maddi dəstəyə ehtiyacı var.)
 v2 skip: 2136884751046971428 — mövzu seçimi bağlıdır
-v2 skip: tg-demokrataz/22579 — köhnə xəbər: ilk dərc 562 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2136879995335127094 — mövzu seçimi bağlıdır
 v2 skip: 2136877239509893560 — mövzu seçimi bağlıdır
 v2 skip: 2136872944081252607 — mövzu seçimi bağlıdır
@@ -90,6 +93,3 @@ v2 skip: tg-fanat_az/32427 — mövzu seçimi bağlıdır
 v2 skip: 2136864679158837640 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 32 digər 2 təsdiq 20 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 26 digər 2 təsdiq 20 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 3
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4703dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1149 ms — gələn 144, blok 12, köhnə 3, təkrar 46, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: 2136892993177321787 — Plesetsk kosmodromundan "Soyuz-2.1b" daşıyıcı raketi buraxılıb. — mesaj 4391
