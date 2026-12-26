@@ -40,16 +40,6 @@ v2 mərhələ: xeber son-kadr +65392 ms · 18:28:37
 v2 gecikme: ig-18152024779721292 — Kəlbəcərdə qış nağılı — aşkar 94 s, endirmə 0 s, tərcümə 31 s, montaj 36 s, yükləmə 58 s, cəmi 224 s, təzə deyil facebook=https://www.facebook.com/reel/2310154966215845 instagram=https://www.instagram.com/reel/Dha_2ENtBbs/
 v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4634dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1231dəq keçdi
-v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4634dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1231dəq keçdi
-v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4634dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1231dəq keçdi
-v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4635dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1231dəq keçdi
 v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
@@ -75,9 +65,15 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels v
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4635dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1232dəq keçdi
 v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
-v2 skip: 2136861271328993370 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisə zamanı silahlı basqın və qarşıdurma baş verir.)
-v2 skip: tg-xeberleroxu/182161 — təhlükəsizlik rəddi yapışıqdır (qan: Nigeriyada Milad tədbirində izdiham yaranıb.)
-v2 skip: tg-minval_az/175228 — təhlükəsizlik rəddi yapışıqdır (qan: Pulsuz düyü paylanacağı ilə bağlı şayiələr səbəbindən kütləvi basırıq yaranıb.)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4635dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1232dəq keçdi
+v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4636dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1232dəq keçdi
+v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4636dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1232dəq keçdi
+v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
 v2 skip: 2136859828014535083 — mövzu seçimi bağlıdır
 v2 skip: 2136857066593734764 — mövzu seçimi bağlıdır
 v2 skip: 2136854792668627234 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -91,5 +87,9 @@ v2 skip: 2136852890597707853 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136852720900604346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136849516989190452 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:38:22 gün AZ 30 digər 2 təsdiq 19 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 22:38:29 gün AZ 24 digər 2 təsdiq 19 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4635dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1232dəq keçdi
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4636dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 1232dəq keçdi
 v2 sahib: 2 növbədə, təzə 2: web-60e58a8b7263b86bd4b9221f1cbbf432 2136582759007334702
+v2 secim: 931 ms — gələn 161, blok 23, köhnə 0, təkrar 44, sahib 2, təcili 0, az 0, dünya 51, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, son saatda 0
