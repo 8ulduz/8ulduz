@@ -38,14 +38,6 @@ v2 gecikme: tg-oxuaze/204511 — Qaradağ istiqamətində nəqliyyat vasitələr
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 174 s · 06:49:12
 v2 mərhələ: xeber endirme +96 ms · 06:49:12
 v2 montaj: xeber endirme tekrar cəhd 1 · 06:49:14
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3938dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 2dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3938dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 2dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3938dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 2dəq mövzu seçimi bağlıdır
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3938dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 2dəq mövzu seçimi bağlıdır
@@ -74,6 +66,18 @@ v2 mix: Instagram Reels baxışları 873, mövzular 17
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 3939dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 3dəq mövzu seçimi bağlıdır
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3939dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 3dəq mövzu seçimi bağlıdır
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3939dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 3dəq mövzu seçimi bağlıdır
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3939dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 4dəq mövzu seçimi bağlıdır
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2133881992924242373 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
 v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
@@ -88,8 +92,4 @@ v2 skip: tg-Axaraz/144560 — köhnə xəbər: ilk dərc 473 dəq əvvəl (hədd
 v2 skip: tg-unikal_az/102854 — eyni hadisə 77 dəq əvvəl
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 3939dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 3dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1397 ms — gələn 99, blok 4, köhnə 1, təkrar 40, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 16730 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 3940dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58846 4dəq mövzu seçimi bağlıdır
