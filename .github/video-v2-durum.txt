@@ -38,7 +38,6 @@ v2 montaj: baxis ffmpeg yazi cəhd 1 · 08:22:53
 v2 montaj: baxis cəhd 1 · 08:23:02
 v2 ölçü: baxis axtaris 11 s, boya 19 s (43), qelem 52 s (419), cem 134 s, video 53 s, 480x852, yuk 3.9 · 08:25:28
 v2 ölçü: baxis axtaris 16 s, boya 45 s (146), qelem 57 s (413), cem 181 s, video 53 s, 480x852, yuk 4.0 · 08:28:34
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 12:35:56 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:36:51 gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4034dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 12:35:56 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:36:51 gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-modern_azz/97112 — köhnə xəbər: ilk dərc 569 dəq əvvəl (h�
 v2 skip: tg-unikal_az/102854 — eyni hadisə 173 dəq əvvəl
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 12:35:56 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:36:51 gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4035dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
