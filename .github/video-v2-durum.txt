@@ -36,7 +36,6 @@ v2 mərhələ: xeber ffmpeg +13252 ms · 18:42:23
 v2 ölçü: xeber başlayır, video 14 s, nişan 1, başlıq 1, qalan 267 s · 18:42:23
 v2 ölçü: xeber axtaris 1 s, boya 0 s (0), qelem 27 s (285), cem 32 s, video 14 s, 682x854, yuk 3.6 · 18:42:57
 v2 mərhələ: xeber son-kadr +46790 ms · 18:42:57
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 30 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 24 digər 2 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 3 namizəd (başqa 1, keçdi 1, eyni 1): 2135726299671142863 4647dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22580 2dəq keçdi | tg-unikal_az/102900 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 nitq replika cəhd 1 · 18:43:21
@@ -93,3 +92,4 @@ v2 skip: 2136852890597707853 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136852720900604346 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 31 digər 2 təsdiq 19 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 2 təsdiq 19 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4648dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
