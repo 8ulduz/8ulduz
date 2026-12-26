@@ -36,7 +36,6 @@ v2 mərhələ: xeber yoxlama +3159 ms · 20:09:58
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 20:10:09
 v2 montaj: baxis basliq tercume cəhd 4 · 20:12:07
 v2 montaj: baxis cəhd 1 · 20:12:20
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4736dəq sahibin videosu artıq paylaşılıb | ig-18002118285027096 372dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2136877239509893560 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32429 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4737dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
