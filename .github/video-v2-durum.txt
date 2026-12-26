@@ -1,10 +1,3 @@
-v2 mərhələ: xeber ffmpeg +11255 ms · 06:32:51
-v2 ölçü: xeber başlayır, video 26 s, nişan 1, başlıq 0, qalan 311 s · 06:32:51
-v2 ölçü: xeber axtaris 2 s, boya 0 s (0), qelem 25 s (191), cem 36 s, video 26 s, 576x1024, yuk 2.1 · 06:33:28
-v2 mərhələ: xeber son-kadr +48259 ms · 06:33:28
-v2 mərhələ: xeber ffmpeg +53824 ms · 06:33:33
-v2 ölçü: xeber başlayır, video 26 s, nişan 1, başlıq 0, qalan 268 s · 06:33:33
-v2 ölçü: xeber axtaris 2 s, boya 0 s (0), qelem 25 s (192), cem 36 s, video 26 s, 576x1024, yuk 2.8 · 06:34:10
 v2 mərhələ: xeber son-kadr +90659 ms · 06:34:10
 v2 mərhələ: xeber ffmpeg +94199 ms · 06:34:14
 v2 ölçü: xeber başlayır, video 26 s, nişan 1, başlıq 0, qalan 228 s · 06:34:14
@@ -38,58 +31,65 @@ v2 gecikme: tg-oxuaze/204511 — Qaradağ istiqamətində nəqliyyat vasitələr
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 174 s · 06:49:12
 v2 mərhələ: xeber endirme +96 ms · 06:49:12
 v2 montaj: xeber endirme tekrar cəhd 1 · 06:49:14
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3944dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 24dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 19dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3944dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 24dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 19dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 3947dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219193 1dəq keçdi | tg-bakuplus/73113 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 24dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 19dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 51 s · 07:03:43
+v2 mərhələ: xeber endirme +86 ms · 07:03:43
+v2 mərhələ: xeber kadr +2029 ms · 07:03:45
+v2 mərhələ: xeber yoxlama +2489 ms · 07:03:46
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3947dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 620dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 1dəq keçdi | tg-bakuplus/73113 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 24dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 19dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mərhələ: xeber nitq +7195 ms · 07:03:51
+v2 mərhələ: xeber basliq +8956 ms · 07:03:52
+v2 mərhələ: xeber ffmpeg +10831 ms · 07:03:54
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3947dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 620dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 1dəq keçdi | tg-bakuplus/73113 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 24dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 19dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3947dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 620dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 1dəq keçdi | tg-bakuplus/73113 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 25dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3947dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 620dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 1dəq keçdi | tg-bakuplus/73113 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 25dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3948dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 620dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 2dəq keçdi | tg-bakuplus/73113 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 11, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 25dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3948dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 620dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 2dəq keçdi | tg-bakuplus/73113 27dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 25dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3948dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 621dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 2dəq keçdi | tg-bakuplus/73113 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 11, emalda 1, son saatda 1
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3945dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 25dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3948dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 621dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 2dəq keçdi | tg-bakuplus/73113 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3946dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 25dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3948dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 621dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 2dəq keçdi | tg-bakuplus/73113 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, son saatda 1
-v2 skip: 2135299321792741471 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133824514630795731 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135401749070713269 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3948dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 621dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 2dəq keçdi | tg-bakuplus/73113 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2135726299671142863 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135715868038295608 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135103388018933983 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136148754939941364 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-56c82dee50649f634e765dfd16369a38 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-globalinfo_az/52626 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bakuplus/73113 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-reportnewsaz/198745 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116349 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel axını baş verib)
-v2 skip: tg-Axaraz/144560 — köhnə xəbər: ilk dərc 480 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-unikal_az/102854 — eyni hadisə 83 dəq əvvəl
+v2 skip: tg-Axaraz/144560 — köhnə xəbər: ilk dərc 482 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-unikal_az/102854 — eyni hadisə 86 dəq əvvəl
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 3946dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73113 26dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-reportnewsaz/198745 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 0 şəxsi 1
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 3948dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52626 621dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219193 2dəq keçdi | tg-bakuplus/73113 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 622 ms — gələn 100, blok 3, köhnə 3, təkrar 40, sahib 0, təcili 1, az 0, dünya 37, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 12, emalda 0, son saatda 1
