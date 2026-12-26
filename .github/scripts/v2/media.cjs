@@ -373,8 +373,25 @@ function altBlok(title, duration, dest, { width, height, yazilar, obyektler = []
 // kəsilir, əsl görüntünün qalanı göstərilir.
 function render(o, run = spawnSync) {
   const r = cek(o,run);
-  if (r.ok || !r.kesile || r.sebeb !== require("../video-berpa.cjs").AGIR) return r;
-  return cek({...o,kesik:true},run);
+  if (r.ok) return r;
+  if (r.kesile && r.sebeb === require("../video-berpa.cjs").AGIR) return cek({...o,kesik:true},run);
+  // Sahibin videosunda kənardakı dar nişan (loqo ortuk siyahısında ola bilər)
+  // hərəkətli kadrda silinmir. Nişan kənar zolaqla kəsilə bilirsə, video rədd
+  // edilmir, kəsilmiş çəkilişlə bir dəfə yenidən yığılır.
+  if (o.sahib && !o.kesik && /təmiz silinmir$/.test(r.sebeb || "") && kenarKesilir(o,run)) {
+    const yeni = cek({...o,kesik:true,darKenar:true},run);
+    if (yeni.ok) return yeni;
+  }
+  return r;
+}
+function kenarKesilir(o, run) {
+  try {
+    const olcu = probe(o.file,run);
+    if (!olcu?.width || !olcu?.height) return false;
+    const nisan = [...qutular(o.zolaqlar),...qutular(o.ortuk)];
+    return !!Z.qur(nisan,{width:olcu.width,height:olcu.height,kesik:true,son:true,darKenar:true,
+      danisiq:qutular(o.danisiq),fonsuz:[...qutular(o.siyahi),...qutular(o.fonsuz)]}).ic?.zolaq;
+  } catch { return false; }
 }
 function cek(o, run) {
   if (!String(o.title || "").trim()) return { ok:false, sebeb:"8ulduz.az başlığı yoxdur" };
@@ -408,8 +425,11 @@ function cek(o, run) {
   // tərcümənin yerini dəyişir. Orijinaldan kənar paneli bərpa etmə.
   const sablon = ilk.size>=1024 && require("../video-xeber.cjs").sablonOf({file:o.file,w:width,h:height,dur:olcu.duration,kadrlar:o.kadrlar},run);
   // Mənbənin başlıq lövhəsi kənardadırsa kəsilir, içəridədirsə görüntüdən silinir.
-  const kesik = !!o.kesik || o.zolaqGuc>0, yer = {width,height,ic:sablon,danisiq:nitq,fonsuz:[...qutular(o.siyahi),...qutular(o.fonsuz)]};
-  const zolaq = Z.qur(o.zolaqlar || [],{...yer,kesik,son:!!o.kesik}), ic = zolaq.ic;
+  const kesik = !!o.kesik || o.zolaqGuc>0, darKenar = !!o.darKenar && !!o.sahib && kesik;
+  const yer = {width,height,ic:sablon,danisiq:nitq,fonsuz:[...qutular(o.siyahi),...qutular(o.fonsuz)],...(darKenar && {darKenar})};
+  // Ehtiyat kəsimdə kənardakı loqo (ortuk) da kəsilən nişan sayılır.
+  const kesilen = darKenar ? [...(o.zolaqlar || []),...qutular(o.ortuk)] : o.zolaqlar || [];
+  const zolaq = Z.qur(kesilen,{...yer,kesik,son:!!o.kesik}), ic = zolaq.ic;
   const kesile = !kesik && Z.qur(o.zolaqlar || [],{...yer,kesik:true,son:true}).ic?.h !== ic?.h;
   // Təzə xəbərdə kəsim mümkündürsə, silinməyəcəyi bilinən lövhəyə vaxt getmir.
   o.kesile = kesile && !!o.teze;

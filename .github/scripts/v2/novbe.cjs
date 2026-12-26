@@ -325,7 +325,7 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         x.tesdiqli = true;
         if (!R.qaralamaYeri(state,now,env,x)) { g.sonra = now + 60000; continue; }
       }
-      if (!x.kino && !Q.menaliBasliq(x.title)) {
+      if (!x.kino && !Q.menaliBasliq(x.title, { sahib: !!x.sahib })) {
         log("v2 tesdiq: " + g.id + " — köhnə montajın başlığında xəbər yoxdur");
         await yekun(); continue;
       }

@@ -27,7 +27,7 @@ function qebul(state,list,{env,now,log=()=>{},bildir=async()=>{}}) {
     const red = !x ? "Bu önbaxışın mənbəyi artıq saxlanmır. Videonun linkini yeni başlıqla göndərin." :
       islenib(state,x.id) ? "Bu video artıq göndərilib. Başlığı dəyişmədim." :
       x.kino || x._kataloq || !x.url ? "Bu videonun başlığını dəyişmək olmur. Linkini yeni başlıqla göndərin." :
-      !Q.menaliBasliq(title) ? "Başlıq dil və məzmun yoxlamasından keçmədi. Videoya cavab olaraq başqa başlıq yazın." :
+      !Q.menaliBasliq(title, { sahib: true }) ? "Başlıq dil və məzmun yoxlamasından keçmədi. Videoya cavab olaraq başqa başlıq yazın." :
       !require("../video-xeber.cjs").sabitBasliq(title) ? "Başlıq uzundur, bütöv yerləşmir. Videoya cavab olaraq daha qısa başlıq yazın." : "";
     if (red) {
       e.bitdi = true;

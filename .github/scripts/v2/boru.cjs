@@ -682,7 +682,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (sec.tur === "tgfile") sec.text = "";
   if (ozBasliq && !require("../video-xeber.cjs").sabitBasliq(title))
     return {ok:false,kod:"oz_basliq",sebeb:"Başlıq bütöv yerləşmir. Daha qısa başlıqla videonu yenidən göndərin."};
-  if (ozBasliq && !Q.menaliBasliq(title))
+  if (ozBasliq && !Q.menaliBasliq(title, { sahib: true }))
     return {ok:false,kod:"oz_basliq",sebeb:"Göndərdiyiniz başlıq dil və məzmun yoxlamasından keçmədi. Başlığı dəqiqləşdirib video ilə birlikdə yenidən göndərin."};
   if (!title || (!sec.kino && !ozBasliq && !Y.menaliBasliq(title))) return { ok: false, sebeb: "başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi" };
   if (idman || idmanVideo({title})) cues = [];
