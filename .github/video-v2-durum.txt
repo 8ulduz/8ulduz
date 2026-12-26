@@ -26,7 +26,6 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 38 s · 06:32:40
 v2 mərhələ: xeber endirme +92 ms · 06:32:40
 v2 mərhələ: xeber kadr +1345 ms · 06:32:41
 v2 mərhələ: xeber yoxlama +1765 ms · 06:32:41
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3916dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182115 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber nitq +5939 ms · 06:32:46
 v2 mərhələ: xeber basliq +7630 ms · 06:32:47
@@ -93,3 +92,4 @@ v2 skip: tg-Axaraz/144560 — köhnə xəbər: ilk dərc 452 dəq əvvəl (hədd
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3918dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182115 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
