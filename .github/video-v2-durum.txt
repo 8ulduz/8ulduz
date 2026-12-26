@@ -28,7 +28,6 @@ v2 mərhələ: xeber endirme +96 ms · 05:22:46
 v2 mərhələ: xeber kadr +2216 ms · 05:22:49
 v2 mərhələ: xeber yoxlama +2723 ms · 05:22:49
 v2 montaj: xeber yoxlama redd cəhd 1 · 05:22:54
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 3848dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3849dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: ig-18359073448285273 — eyni video
 v2 skip: tg-minval_az/175166 — təhlükəsizlik rəddi yapışıqdır (qan: Braziliyada qocalar evində yanğın baş verib.)
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 2 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 3850dəq sahibin videosu artıq paylaşılıb | ig-18359073448285273 5dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
