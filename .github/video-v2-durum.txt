@@ -38,7 +38,6 @@ v2 mərhələ: xeber ffmpeg +14906 ms · 16:25:06
 v2 ölçü: xeber başlayır, video 18 s, nişan 7, başlıq 1, qalan 293 s · 16:25:06
 v2 mərhələ: xeber son-kadr +30518 ms · 16:25:22
 v2 gecikme: tg-yenisabah/33174 — Kəlbəcərdə bayram tədbirləri keçirilir — aşkar 53 s (ilk oxunuş 52 s, növbə 1 s), endirmə 2 s, tərcümə 11 s, montaj 20 s, yükləmə 71 s, cəmi 161 s, təzə instagram=https://www.instagram.com/reel/DhaxvM7HFOr/
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4511dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4511dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2136837724531200262 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2136827443378016704 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiyanın yaşayış binasına PUA ilə zərbə endirməsi.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 20:49:51 gün AZ 25 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4513dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
