@@ -35,7 +35,6 @@ v2 ölçü: xeber başlayır, video 17 s, nişan 0, başlıq 1, qalan 337 s · 0
 v2 ölçü: xeber axtaris 3 s, boya 0 s (0), qelem 22 s (176), cem 29 s, video 17 s, 406x720, yuk 1.9 · 07:46:59
 v2 mərhələ: xeber son-kadr +44456 ms · 07:46:59
 v2 gecikme: rss-ab53e367ad105fbc — Xalq artisti oğlu və gəlininin görüntülərini paylaşdı — aşkar 15 s, endirmə 2 s, tərcümə 5 s, montaj 42 s, yükləmə 43 s, cəmi 111 s, təzə facebook=https://www.facebook.com/reel/1492532855720944 instagram=https://www.instagram.com/reel/DhZ2a45o4Av/
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 12:35:56 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:36:51 gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 4 namizəd (başqa 1, keçdi 3): 2135726299671142863 4003dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204514 2dəq keçdi | ig-18033346046865848 3dəq keçdi | ig-18084512510606258 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 08:00:02
@@ -93,3 +92,4 @@ v2 skip: tg-unikal_az/102854 — eyni hadisə 142 dəq əvvəl
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 12:35:56 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:36:51 gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 4 namizəd (başqa 1, keçdi 3): 2135726299671142863 4005dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204514 3dəq keçdi | ig-18033346046865848 4dəq keçdi | ig-18084512510606258 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
