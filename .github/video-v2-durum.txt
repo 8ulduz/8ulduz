@@ -37,7 +37,6 @@ v2 ölçü: baxis axtaris 2 s, boya 3 s (1), qelem 0 s (0), cem 42 s, video 27 s
 v2 montaj: baxis cəhd 2 · 12:48:42
 v2 montaj: baxis basliq fakt cəhd 2 · 12:48:52
 v2 montaj: baxis cəhd 1 · 12:48:59
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 9 xəbər açıq gün AZ 15 digər 2 təsdiq 12 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4296dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-mediaaznews/219212 — mövzu seçimi bağlıdır
 v2 skip: 2136762694766051675 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 1, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 9 xəbər açıq gün AZ 15 digər 2 təsdiq 13 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4297dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
