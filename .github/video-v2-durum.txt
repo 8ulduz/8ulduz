@@ -1,4 +1,3 @@
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 09:13:01
 v2 montaj: baxis cəhd 1 · 09:23:00
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 289 s · 09:29:28
 v2 mərhələ: xeber endirme +95 ms · 09:29:28
@@ -33,8 +32,6 @@ v2 mərhələ: xeber ffmpeg +50534 ms · 09:45:17
 v2 ölçü: xeber başlayır, video 19 s, nişan 0, başlıq 2, qalan 283 s · 09:45:17
 v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 112 s · 09:45:53
 v2 mərhələ: xeber2 endirme +224 ms · 09:45:54
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 4109dəq sahibin videosu artıq paylaşılıb | rss-161ab7d18107d1fa 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 kadr +8280 ms · 09:46:02
 v2 mərhələ: xeber2 yoxlama +8280 ms · 09:46:02
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 13 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
@@ -93,3 +90,6 @@ v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4110dəq sahibin video
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 913 ms — gələn 121, blok 5, köhnə 0, təkrar 40, sahib 0, təcili 0, az 0, dünya 51, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: rss-161ab7d18107d1fa — Bakıda toyda müzakirə yaradan səhnəcik — facebook, instagram
+v2 merhele: rss-161ab7d18107d1fa — aşkar 27 s, endirmə 2 s, tərcümə 6 s, montaj 100 s, yükləmə 45 s, cəmi 183 s
+v2 gecikme: rss-161ab7d18107d1fa — Bakıda toyda müzakirə yaradan səhnəcik — aşkar 27 s, endirmə 2 s, tərcümə 6 s, montaj 100 s, yükləmə 45 s, cəmi 183 s, təzə facebook=https://www.facebook.com/reel/29981046441519720 instagram=https://www.instagram.com/reel/DhaEDt1I4-N/
