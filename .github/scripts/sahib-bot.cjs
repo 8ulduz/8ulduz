@@ -563,7 +563,8 @@ function novbeYaz(nv, element, now = Date.now(), basla = Date.parse(process.env.
     const r = nv.oxu();
     if (it.berpa) {
       const eyni = r.data.items.filter(x=>eyniBerpa(x,it));
-      if (eyni.some(x=>!berpaBitib(x,now))) return "var";
+      // Çatdırılmanı bot jurnaldan yoxlayıb. Burada yalnız sonrakı mesaj keçir.
+      if (eyni.some(x=>!berpaBitib(x,now) && !(it.berpa.msg > x.berpa.msg && Date.parse(it.gelib) > Date.parse(x.gelib)))) return "var";
       if (nv.yaz({...r.data,items:[...r.data.items.filter(x=>!eyni.includes(x)),it]},r.tip)) return "yazıldı";
       continue;
     }
@@ -1166,6 +1167,11 @@ function eyniBerpa(x,it) {
 // Demon əmri 24 saatdan sonra götürmür. Paylaşılmadan vaxtı bitmiş əmr yenisinə
 // mane olmasın. Hansısa hesaba artıq çatıbsa, jurnal ikinci göndərişi yenə saxlayır.
 const berpaBitib = (x,now) => !x.edildi && now - Date.parse(x.gelib) >= 86400e3;
+// Təkrar video hesablara çatıb və sahib onu da silibsə, yeni mesajla yeni əmr
+// verir. Göndəriş hələ gedirsə, ikinci əmr açılmır: bütün hesabların qəbulu
+// və ya ilk qəbuldan sonra bir saat gözlənilir.
+const berpaVerilib = (x,it,hal,now) => x.berpa.msg !== it.berpa.msg && hal?.s === 1 && hal.v2 && hal.t > 0 &&
+  (x.berpa.nets.every(n=>hal.nets.split("+").includes(n)) || now - hal.t*1000 >= 3600e3);
 // Yalnız sahibin öz mesajında yazdığı əmr. Linkin açıqlaması, ekran şəkli,
 // yönləndirmə və ya cavab verilən başqa mesaj təkrar paylaşım icazəsi vermir.
 function berpaOxu(msg,env) {
@@ -1214,7 +1220,8 @@ async function berpaIsle(ctx,msg,cmd = berpaOxu(msg,ctx.env)) {
   it.imza = sahibImza(it,ctx.env);
   const id = Yeniden.acar(it,ctx.env), sq = sqOf(ctx);
   if (sq[id]) return statusMetn(sq[id],ctx);
-  const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && !berpaBitib(x,ctx.now()) && imzaliElement(x,ctx.env));
+  const old = [...data.items,...ctx.gonderilen].find(x=>eyniBerpa(x,it) && !berpaBitib(x,ctx.now()) &&
+    !berpaVerilib(x,it,sq[novbeId(x,ctx.env)],ctx.now()) && imzaliElement(x,ctx.env));
   if (old) {
     const hal = sq[novbeId(old,ctx.env)];
     return "ℹ️ Bu video üçün təkrar tapşırıq artıq var. " + netAd(old.berpa.nets.join("+")) +

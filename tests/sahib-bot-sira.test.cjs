@@ -252,9 +252,20 @@ test("«Sildim, yenidən paylaş» düyməsi videonu sahibin başlığı ilə ə
   assert.match(await SB.yenidenDuyme(cb,b.ctx),/artıq var/);
   const iki=await yolla(501), cb2={...cb,message:{...botMsg,reply_to_message:iki.msg}};
   assert.match(await SB.yenidenDuyme(cb2,b.ctx),/artıq var/);
-  // Eyni video eyni hesaba bir dəfə təkrar verilir.
-  b.hal.posted.push({id:Y.acar(s,env),nets:["facebook"]});
+  // Göndəriş davam edir: qalan hesablar bir saat gözlənilir.
+  const qebz={id:Y.acar(s,env),t:Math.floor(b.now/1000),nets:["facebook"]};
+  b.hal.posted.push(qebz);
   assert.match(await SB.yenidenDuyme(cb,b.ctx),/Qəbul edən hesablar — Facebook/);
   assert.match(await SB.yenidenDuyme(cb2,b.ctx),/artıq var/);
   assert.equal(b.items().filter(y=>y.berpa).length,1);
+  // Təkrar video hesablara çatıb, sahib onu da silib və yeni mesajla əmr verir.
+  qebz.nets=["facebook","instagram","telegram"];
+  b.now+=61000;
+  const uc=await yolla(502), cb3={...cb,message:{...botMsg,reply_to_message:uc.msg}};
+  assert.match(await SB.yenidenDuyme(cb3,b.ctx),/Yeni montaj/);
+  assert.deepEqual(b.items().filter(y=>y.berpa).map(y=>y.berpa.msg),[502]);
+  assert.match(await SB.yenidenDuyme(cb3,b.ctx),/artıq var/);
+  // Köhnə mesajın düyməsi yenidən basılsa, ikinci paylaşım yaranmır.
+  assert.match(await SB.yenidenDuyme(cb,b.ctx),/Qəbul edən hesablar/);
+  assert.equal(SB.novbeYaz(b.nv,x,b.now,basla),"var");
 });

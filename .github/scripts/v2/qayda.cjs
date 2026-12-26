@@ -448,8 +448,11 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
       // dörd hesaba verilən əmri saatlarla dayandırmışdı (X 2129477512694473003).
       const aciq = aciqGonderis(p,x._berpa.nets,state,now);
       if (aciq) return aciq;
+      // Sahib təkrar videonu da silib yeni əmr verə bilər (26 dekabr, siyahısı
+      // kəsilmiş qol videosu). Əmr hesabın qəbulundan sonra yazılıbsa, yeni işdir.
+      const evvelki = n => (p.vaxt?.[n] ?? p.bitdi) < Date.parse(x.gelib);
       if ((p.berpaAsli || /^berpa-/.test(p.id)) &&
-          x._berpa.nets.some(n=>p.nets.includes(n) || p.berpaNets?.includes(n))) return "eyni video həmin hesaba yenidən verilib";
+          x._berpa.nets.some(n=>(p.nets.includes(n) || p.berpaNets?.includes(n)) && !evvelki(n))) return "eyni video həmin hesaba yenidən verilib";
       kec.add(p);
     }
     if (kec.size) state = {...state,posted:state.posted.filter(p=>!kec.has(p)),

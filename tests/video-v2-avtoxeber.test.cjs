@@ -156,3 +156,40 @@ test("təkrar ölçüdə də yazıya azca toxunan nişan daraldılır, hər iki 
   assert.match((await kec(100,140)).sebeb,/kəsişir/);
   assert.equal(montaj.length,1);
 });
+
+test("sahibin videosunda siyahı ilk montajdan bütöv qalır, başqa videoda silinir, heç birində kəsilmir (X 2129477512694473003)", async t => {
+  const B = require("../.github/scripts/v2/boru.cjs"), Z = require("../.github/scripts/v2/zolaq.cjs"), indi = Date.now();
+  const siyahi = [.062,.571,.35,.388], q = {metn:11,kadr:31,san:9.9,pay:.55,setir:9,sira:true,fon:false,yer:[0,.55,.48,.43]};
+  const kec = async (ek, {ad = true, olcu = q, sebebler = []} = {}) => {
+    const montaj = [], log = [], son = [];
+    const x = {id:"2129477512694473003",nov:"x",m:"xeber",title:basliq,text:basliq,publishedAt:new Date(indi-30000).toISOString(),...ek};
+    const r = await B.emal(x,{env:{},log:s=>log.push(s),now:indi,state:H.bos(),canli:true,dir:qovluq(t),hesabat:{red:[]},
+      VE:{blokSebebi:()=>"",istisnaVar:()=>false},opts:{...ortaqOpts,now:indi,xeber:true,hazirla:true,olc:()=>[olcu,null],
+        sorgu:async p=>!p.startsWith(Y.PROMPT) ? redaktor : {...cavab,ortuk:[{tip:"loqo",box_2d:[3,407,34,597]}],
+          zolaqlar:[{...(ad && {siyahi:true}),box_2d:[571,62,959,412]}],yazilar:[]},
+        render:o=>{ montaj.push(structuredClone(o)); const sebeb=sebebler.shift(); if (sebeb) return {ok:false,sebeb};
+          fs.writeFileSync(o.out,"v"); return {ok:true,cevirme:{sx:932,sy:1264,dx:74,dy:0}}; },
+        sonYoxla:async(_,o)=>{ son.push(o.mezmun); return ""; }}});
+    return {r,montaj,son,log};
+  };
+  const sahib = {sahib:true,nov:"sahib"};
+  for (const o of [{},{ad:false},{olcu:null}]) {
+    const {r,montaj,son,log} = await kec(sahib,o);
+    assert.ok(r.ok,r.sebeb+log.join("\n"));
+    assert.equal(montaj.length,1,"silmə cəhdinə vaxt getmir");
+    assert.deepEqual(montaj[0].zolaqlar,[]);
+    assert.equal(montaj[0].ortuk.length,1);
+    assert.ok(Z.ortulur(siyahi,montaj[0].danisiq)>.99);
+    assert.equal(son[0].length,1,"son yoxlama siyahını yad yazı saymır");
+    // Kəsim artıq mümkün deyil, epizod tam görünür.
+    assert.equal(Z.qur([siyahi],{width:1080,height:1462,kesik:true,son:true,danisiq:montaj[0].siyahi}).ic,null);
+  }
+  // Başqa videoda siyahı saxlanmır, lakin kəsim də onun üstündən keçmir.
+  const adi = await kec({});
+  assert.ok(adi.r.ok,adi.r.sebeb);
+  assert.deepEqual([adi.montaj[0].zolaqlar.length,adi.montaj[0].siyahi.length,adi.son[0].length],[1,1,0]);
+  // Siyahı olmayan iri fonsuz yazı əvvəl silinir, alınmasa kadr kəsilmədən qalır.
+  const iri = await kec(sahib,{ad:false,olcu:{metn:1,setir:2,sira:false,fon:false},sebebler:["iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir"]});
+  assert.ok(iri.r.ok,iri.r.sebeb);
+  assert.deepEqual([iri.montaj.length,iri.montaj[0].fonsuz.length,iri.montaj[1].zolaqlar.length,iri.son[0].length],[2,1,0,1]);
+});

@@ -363,6 +363,50 @@ class Berpa(unittest.TestCase):
         self.assertTrue(q["lovhe"])
         self.assertLessEqual(q["xett"][0], 31 / W)
 
+    def test_siyahinin_setirleri_sayilir(self):
+        # X 2129477512694473003: qolların 1–10 siyahısı, adlar aşağıdan bir-bir açılır.
+        rng = np.random.default_rng(3)
+
+        def baxislar(n, addim, acilir=True, sol=30):
+            out = []
+            for i in range(32):
+                acilan = 1 + i * n // 32 if acilir else n
+                row = [(sol, 300 + addim * k, sol + 90 + 12 * (k % 4), 314 + addim * k) for k in range(n - acilan, n)]
+                # Səhnənin reklam lövhəsi hər dəfə başqa yerdədir.
+                x, y = rng.integers(0, 200), rng.integers(300, 540)
+                out.append(row + [(x, y, x + 80, y + 14)])
+            return out
+        qutu = (28, 296, 170, 548)
+        q = self.m.listed(baxislar(10, 25), qutu, 360, 640)
+        self.assertGreaterEqual(q["setir"], 8)
+        self.assertTrue(q["sira"])
+        x, y, w, h = q["yer"]
+        self.assertLess(x * 360, 40)
+        self.assertGreater((x + w) * 360, 140)
+        self.assertGreater((y + h) * 640, 538)
+        # Üç sətirlik lövhə və bir-birini əvəz edən altyazı siyahı deyil.
+        self.assertFalse(self.m.listed(baxislar(3, 25, False), qutu, 360, 640)["sira"])
+        tek = [[(60, 400, 60 + 40 * (1 + i % 5), 416)] for i in range(32)]
+        q = self.m.listed(tek, qutu, 360, 640)
+        self.assertEqual((q["setir"], q["sira"]), (1, False))
+        self.assertEqual(self.m.listed([[]] * 32, qutu, 360, 640), {"setir": 0, "sira": False})
+
+    def test_yazinin_oz_fonu_olculur(self):
+        plan = self.m.Plan(W, H, 8, 32)
+        kadr = {False: [], True: []}
+        for i in range(32):
+            for fon in kadr:
+                k = self.yer[i // 8 % 2][9 * i:9 * i + H, 5 * i:5 * i + W].copy()
+                if fon:
+                    k[256:358, 7:353] = (90, 40, 20)
+                kadr[fon].append(cv.resize(self.yaz(k), (plan.lw, plan.lh), interpolation=cv.INTER_AREA))
+        for fon in kadr:
+            self.assertIs(self.m.captions("", plan, {"zolaqlar": [QUTU]}, Evez(self.m), kadr[fon])[0]["fon"], fon)
+        # tg-aztv_resmi/50607: mavi lövhə videonun dörddə birində görünür.
+        bos = [cv.resize(self.yer[1][9 * i:9 * i + H, 5 * i:5 * i + W], (plan.lw, plan.lh), interpolation=cv.INTER_AREA) for i in range(32)]
+        q = self.m.captions("", plan, {"zolaqlar": [QUTU]}, Evez(self.m), bos[:11] + kadr[True][11:21] + bos[21:])[0]
+        self.assertEqual((q["kadr"], q["fon"]), (10, True))
+
     def test_hereketli_goruntude_lovhe_kadr_kadr_silinir(self):
         # tg-azxeber1/66878: qırmızı lövhənin yerində göyümtül zolaq qalırdı.
         n = 60

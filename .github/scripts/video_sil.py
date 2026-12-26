@@ -879,7 +879,7 @@ def listed(rows,box,w,h):
         votes+=here
     places=[]
     left=votes.copy()
-    while left.max()>=max(3,.1*len(rows)):
+    while left.max()>=max(4,.2*len(rows)):
         top=np.nonzero(left==left.max())[0]
         # The middle of the flat top, not its first row.
         run=top[top<top[0]+2*near+1]
@@ -914,9 +914,12 @@ def captions(file,plan,config,models,frames=None):
     plates=[[] for _ in zones]
     kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(25,25))
     drawn=Strokes(plan)
+    # A plate shown for a while is compared with the scene only while it is
+    # there, or the scene seen without it would hide its background.
+    during=[Strokes(plan) for _ in zones]
     for image in frames if frames is not None else scan(file,plan,config.get('trim') or 0):
         drawn.look(image)
-        for zone,out,plate in zip(zones,rows,plates):
+        for zone,out,plate,own in zip(zones,rows,plates,during):
             T,B=zone[4:]
             part=image[T:B]
             raw=[(l,t+T,r,b+T) for l,t,r,b in models.lines(part)] if B-T>=8 else []
@@ -925,6 +928,7 @@ def captions(file,plan,config,models,frames=None):
             if not found:
                 out.append(None)
                 continue
+            own.look(image)
             area=np.zeros((plan.lh,plan.lw),np.uint8)
             for box in found:
                 plan.put(area,box)
@@ -942,7 +946,7 @@ def captions(file,plan,config,models,frames=None):
                 return False
         return True
     result=[]
-    for box,plate,out in zip(config['zolaqlar'],plates,rows):
+    for box,plate,out,own in zip(config['zolaqlar'],plates,rows,during):
         shown=[s for s in out if s]
         if len(shown)<3:
             result.append(None)
@@ -954,7 +958,7 @@ def captions(file,plan,config,models,frames=None):
         result.append({'metn':int(texts),'kadr':len(shown),'pay':round(float(share),2),
             'san':round(plan.length*len(shown)/len(out)/texts,2),
             'qutu':[round(float(v),4) for v in (l/plan.lw,t/plan.lh,(r-l)/plan.lw,(b-t)/plan.lh)],
-            **listed(plate,plan.rect(box),plan.lw,plan.lh),'fon':drawn.plate(box),
+            **listed(plate,plan.rect(box),plan.lw,plan.lh),'fon':own.plate(box),
             **(line(plate,box,plan,np.clip(drawn.sum/max(1,drawn.count),0,255).astype(np.uint8)) or {})})
     return result
 

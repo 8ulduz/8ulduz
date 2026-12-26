@@ -80,6 +80,19 @@ test("köhnə uğurlu dərc yenilənir, eyni əmrin, aktiv və naməlum cəhdin 
   assert.equal(yoxla({...p,id:"berpa-kohne",berpaAsli:id,berpaNets:["youtube"],nets:["youtube"]}),"");
   assert.equal(s.posted.length,1); assert.equal(s.hash.length,1);
 });
+test("təkrar video da silinibsə, ondan sonra yazılan əmr keçir, əvvəl yazılan keçmir",async t=>{
+  const {al,imza,env}=hazir(t);
+  const [a]=await al([imza({id,u:url,link})]), x={...a,hash,title}, emr=Date.parse(a.gelib);
+  const ilk={id,title,t:Math.floor(now/1000)-90000,nets,hash,proses:false};
+  // Jurnaldakı real qeyd: əmr dörd hesaba idi, TikTok bağlı olduğu üçün cəhd edilməyib.
+  const p={...ilk,id:"berpa-kohne",berpaAsli:id,berpaNets:[...nets,"tiktok"],hedefler:nets,bitdi:emr-1000,vaxt:Object.fromEntries(nets.map(n=>[n,emr-2000]))};
+  const yoxla=q=>Q.tekrar(x,{posted:[ilk,q],hash:[hash]},now,{env});
+  assert.equal(yoxla(p),"");
+  const verilib="eyni video həmin hesaba yenidən verilib";
+  assert.equal(yoxla({...p,vaxt:{...p.vaxt,[nets[0]]:emr+1}}),verilib);
+  assert.equal(yoxla({...p,vaxt:undefined,bitdi:undefined}),verilib);
+  assert.match(yoxla({...p,nets:nets.slice(1),proses:true}),/təsdiqlənməyib/);
+});
 test("açıq qalan cəhd yalnız öz hesabını saxlayır, YouTube başqa hesablara əmri dayandırmır (X 2129477512694473003)",async t=>{
   const {al,imza,env}=hazir(t);
   const [a]=await al([imza({id,u:url,link})]);

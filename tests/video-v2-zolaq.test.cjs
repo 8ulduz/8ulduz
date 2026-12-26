@@ -244,6 +244,41 @@ test("son yoxlama yazının silindiyi anlara da baxır",()=>{
   assert.deepEqual(MD.anlar(90,true,[]),MD.anlar(90,true));
 });
 
+test("videonun öz siyahısı lövhə sayılmır, epizod onun üstündən kəsilmir (X 2129477512694473003)",()=>{
+  const Z=require("../.github/scripts/v2/zolaq.cjs"), Y=require("../.github/scripts/v2/yoxla.cjs");
+  const siyahi=[.06,.56,.38,.42], loqo=[.38,0,.24,.04], olcu={width:480,height:648};
+  const j=(z,o=[])=>({red:"",zolaqlar:z,ortuk:o,yazilar:[]});
+  const qutu=([x,y,w,h])=>[y,x,y+h,x+w].map(v=>Math.round(v*1000));
+  const h=Y.tehlukesizlikOxu(j([{siyahi:true,box_2d:qutu(siyahi)},{box_2d:[500,60,550,500]}],[{tip:"loqo",box_2d:qutu(loqo)}]));
+  assert.equal(h.zolaqlar.length,2,"siyahı yanındakı başlıqla birləşmir");
+  assert.equal(h.siyahi.length,1);
+  assert.equal(Y.tehlukesizlikOxu(j([{box_2d:qutu(siyahi)}])).siyahi,undefined);
+  const r=Z.siyahiAyir(h.zolaqlar,null,h.siyahi);
+  assert.deepEqual([r.siyahi,r.qalan],[h.siyahi,[h.zolaqlar[0]]]);
+  // 26 dekabrda "son" kəsimi siyahıdan yuxarını saxlayıb qalanını atmışdı.
+  const son={...olcu,kesik:true,son:true};
+  assert.ok(Z.qur([siyahi],son).ic,"səhv belə yaranmışdı");
+  assert.equal(Z.qur([siyahi],{...son,danisiq:[siyahi]}).ic,null);
+  // Ad göstərilməsə də, alt-alta düzülən sətirlər siyahını tanıdır.
+  const q={metn:2,san:50,setir:10,sira:true,yer:[.05,.57,.42,.4]}, ayir=(o,s)=>Z.siyahiAyir([siyahi],o,s).siyahi.length;
+  const [b]=Z.siyahiAyir([siyahi],[q],[]).siyahi;
+  assert.ok(b[0]<=.05 && b[0]+b[2]>=.47-1e-9 && b[1]+b[3]>=.98-1e-9);
+  for (const o of [null,[null],[{...q,sira:false}],[{...q,setir:4}],[{...q,lovhe:true}]]) assert.equal(ayir(o,[]),0);
+  // Bir-iki sətirlik yazıya siyahı deyilsə, ölçü bunu düzəldir.
+  assert.equal(ayir([{...q,setir:2,sira:false}],[siyahi]),0);
+  assert.equal(ayir([{...q,setir:3,sira:false}],[siyahi]),1);
+  // Siyahının ayrıca verilmiş sətri başlıq kimi silinmir, ölçülər sırasını itirmir.
+  const s=Z.siyahiAyir([[.1,.1,.6,.05],siyahi,[.1,.7,.2,.03]],[{metn:1},q,{metn:3}],[siyahi]);
+  assert.deepEqual([s.qalan,s.olculer],[[[.1,.1,.6,.05]],[{metn:1}]]);
+});
+test("öz fonu olmayan iri yazıdan kəsim keçmir, lövhədən keçir",()=>{
+  const Z=require("../.github/scripts/v2/zolaq.cjs"), b=[.05,.6,.8,.2], kicik=[.1,.1,.4,.05], o={width:480,height:648,kesik:true,son:true};
+  assert.deepEqual(Z.fonsuzlar([b,kicik],[{fon:false},{fon:false}]),[b]);
+  for (const q of [{fon:true},{fon:false,lovhe:true},{},null]) assert.deepEqual(Z.fonsuzlar([b],[q]),[]);
+  assert.deepEqual(Z.fonsuzlar([b],null),[]);
+  assert.ok(Z.qur([b],o).ic);
+  assert.equal(Z.qur([b],{...o,fonsuz:[b]}).ic,null);
+});
 test("sahibin videosunda silinməyən böyük yazı məzmun kimi qalır, kiçik başlıq qalmır",async()=>{
   const Z=require("../.github/scripts/v2/zolaq.cjs"), Son=require("../.github/scripts/v2/son-kadr.cjs");
   const siyahi=[.06,.56,.38,.42], basliq=[.1,.1,.6,.05];
