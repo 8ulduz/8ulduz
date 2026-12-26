@@ -38,7 +38,6 @@ v2 mərhələ: xeber ffmpeg +16161 ms · 23:34:49
 v2 montaj: xeber ffmpeg yazi cəhd 1 · 23:35:16
 v2 montaj: kino cəhd 1 · 02:09:08
 v2 montaj: kino yoxlama sehne cəhd 1 · 02:09:20
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3666dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: ig-18123527837327697 — texnologiya videosu sahibin qərarı ilə daya
 v2 skip: 2136605411016835318 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 3668dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
