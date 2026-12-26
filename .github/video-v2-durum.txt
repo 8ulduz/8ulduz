@@ -33,10 +33,6 @@ v2 montaj: baxis cəhd 1 · 16:40:33
 v2 montaj: baxis cəhd 1 · 16:45:55
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 24 s (129), cem 42 s, video 19 s, 480x852, yuk 3.0 · 16:46:39
 v2 gecikme: hava-2026-12-27 — Hava proqnozu, 27 dekabr: Bakıda buludlu hava, +7°…+10° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 70 s, yükləmə 45 s, cəmi 48 s, təzə deyil facebook=https://www.facebook.com/reel/1479295707202848
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 26 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 4532dəq sahibin videosu artıq paylaşılıb | tg-bakupost/28882 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 26 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4532dəq sahibin videosu artıq paylaşılıb | tg-bakupost/28882 20dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:49:51 gün AZ 26 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
@@ -74,22 +70,26 @@ v2 az: 2 namizəd (başqa 2): 2135726299671142863 4533dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 16:49:18
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 20:49:51 gün AZ 26 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 4533dəq sahibin videosu artıq paylaşılıb | tg-bakupost/28882 21dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 skip: tg-minval_az/175228 — təhlükəsizlik rəddi yapışıqdır (qan: Pulsuz düyü paylanacağı ilə bağlı şayiələr səbəbindən kütləvi basırıq yaranıb.)
 v2 skip: 2136857066593734764 — mövzu seçimi bağlıdır
 v2 skip: tg-metbuat/36239 — köhnə xəbər: ilk dərc 356 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2136849516989190452 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219244 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücü idarəetməni itirərək qəza törədib.)
-v2 skip: tg-xeberleroxu/182156 — köhnə xəbər: ilk dərc 392 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2136844484113740047 — mövzu seçimi bağlıdır
 v2 skip: tg-lent_az/85159 — təhlükəsizlik rəddi yapışıqdır (qan: Orxan Həsənzadənin Rusiya-Ukrayna müharibəsində həlak olması)
 v2 skip: 2136839458356174922 — mövzu seçimi bağlıdır
 v2 skip: 2136837724531200262 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2136834417436012793 — mövzu seçimi bağlıdır
 v2 skip: 2136829384363577415 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/182152 — eyni hadisə 149 dəq əvvəl
 v2 skip: 2136827443378016704 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiyanın yaşayış binasına PUA ilə zərbə endirməsi.)
 v2 skip: 2136824351366504756 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 20:49:51 gün AZ 26 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 20:49:51 gün AZ 26 digər 2 təsdiq 17 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 20:59:50 gün AZ 21 digər 2 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4533dəq sahibin videosu artıq paylaşılıb | tg-bakupost/28882 21dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 899 ms — gələn 145, blok 14, köhnə 4, təkrar 45, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 952 ms — gələn 148, blok 14, köhnə 3, təkrar 44, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 27-ci saniyədə hazırdır
 v2 hava: eyni video artıq növbədədir
