@@ -34,7 +34,6 @@ v2 ölçü: baxis axtaris 8 s, boya 64 s (190), qelem 0 s (0), cem 165 s, video 
 v2 montaj: baxis cəhd 2 · 08:14:42
 v2 montaj: baxis basliq tercume cəhd 2 · 08:14:53
 v2 montaj: baxis cəhd 1 · 08:14:54
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4019dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 12:35:56 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:36:51 gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4019dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-unikal_az/102854 — eyni hadisə 157 dəq əvvəl
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər növbə 12:35:56 gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:36:51 gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4020dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
