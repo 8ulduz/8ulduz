@@ -35,25 +35,8 @@ v2 ölçü: xeber axtaris 4 s, boya 0 s (0), qelem 29 s (212), cem 76 s, video 7
 v2 mərhələ: xeber son-kadr +192141 ms · 15:57:57
 v2 ölçü: baxis axtaris 3 s, boya 32 s (56), qelem 0 s (0), cem 235 s, video 83 s, 352x640, yuk 4.0 · 15:58:06
 v2 montaj: baxis cəhd 1 · 15:58:40
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 23 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 2 təsdiq 16 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4482dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — son 24 saatda API ilə 85/100
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 23 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 2 təsdiq 16 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4482dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis nitq qisa_nitq cəhd 1 · 15:59:05
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 23 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 2 təsdiq 16 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4482dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 3 · 15:59:10
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 23 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 2 təsdiq 16 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4482dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
-v2 post: facebook — https://www.facebook.com/reel/1520657076920685
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 2 təsdiq 16 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4483dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 5dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
@@ -69,10 +52,29 @@ v2 post: instagram — son 24 saatda API ilə 85/100
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4483dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 6dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2133971935931576789 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4483dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 6dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
+v2 post: instagram — https://www.instagram.com/reel/DhaunihBYrL/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-xeberleroxu/182159 — Xəzər dənizi çəhrayı rəngə boyandı — facebook, instagram
+v2 merhele: tg-xeberleroxu/182159 — aşkar 46 s (ilk oxunuş 44 s, növbə 2 s), endirmə 2 s, tərcümə 113 s, montaj 81 s, yükləmə 106 s, cəmi 354 s
+v2 gecikme: tg-xeberleroxu/182159 — Xəzər dənizi çəhrayı rəngə boyandı — aşkar 46 s (ilk oxunuş 44 s, növbə 2 s), endirmə 2 s, tərcümə 113 s, montaj 81 s, yükləmə 106 s, cəmi 354 s, təzə facebook=https://www.facebook.com/reel/1520657076920685 instagram=https://www.instagram.com/reel/DhaunihBYrL/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4483dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4483dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4483dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/1810445510046296
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 17 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4484dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-metbuat/36239 — köhnə xəbər: ilk dərc 359 dəq əvvəl (hədd 180 dəq)
-v2 skip: tg-xeberleroxu/182159 — eyni video
 v2 skip: tg-mediaaznews/219244 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücü idarəetməni itirərək qəza törədib.)
 v2 skip: tg-lent_az/85159 — təhlükəsizlik rəddi yapışıqdır (qan: Orxan Həsənzadənin Rusiya-Ukrayna müharibəsində həlak olması)
 v2 skip: 2136827443378016704 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiyanın yaşayış binasına PUA ilə zərbə endirməsi.)
@@ -81,15 +83,13 @@ v2 skip: 2136813781665604090 — mövzu seçimi bağlıdır
 v2 skip: 2136812466353090891 — mövzu seçimi bağlıdır
 v2 skip: 2136812119006085155 — mövzu seçimi bağlıdır
 v2 skip: 2136812051586584763 — mövzu seçimi bağlıdır
-v2 skip: 2136809211505910027 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 16 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 4483dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182159 6dəq eyni video
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 20:19:19 gün AZ 24 digər 2 təsdiq 17 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 17 şəxsi 4, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 2 şəxsi 1
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 4484dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 538 ms — gələn 116, blok 9, köhnə 1, təkrar 46, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
-v2 fetch: TG axtarışı 30747 ms, cavab 73/75, müddət 11110 ms, yeni video yoxdur, əskik gununsesii,banker_az
-v2 post: instagram — https://www.instagram.com/reel/DhaunihBYrL/
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-xeberleroxu/182159 — Xəzər dənizi çəhrayı rəngə boyandı — facebook, instagram
-v2 merhele: tg-xeberleroxu/182159 — aşkar 46 s (ilk oxunuş 44 s, növbə 2 s), endirmə 2 s, tərcümə 113 s, montaj 81 s, yükləmə 106 s, cəmi 354 s
-v2 gecikme: tg-xeberleroxu/182159 — Xəzər dənizi çəhrayı rəngə boyandı — aşkar 46 s (ilk oxunuş 44 s, növbə 2 s), endirmə 2 s, tərcümə 113 s, montaj 81 s, yükləmə 106 s, cəmi 354 s, təzə facebook=https://www.facebook.com/reel/1520657076920685 instagram=https://www.instagram.com/reel/DhaunihBYrL/
+v2 secim: 553 ms — gələn 112, blok 8, köhnə 1, təkrar 45, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 41/67, fasilə 3, müddət 17356 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt,
+v2 fetch: yerli sayt 18/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 3/0/0, olke.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 17356 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: telegram — göndəriş alınmadı (vaxt bitdi)
