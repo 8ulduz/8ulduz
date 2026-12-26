@@ -33,7 +33,6 @@ v2 montaj: baxis cəhd 1 · 22:12:16
 v2 montaj: baxis endirme fayl cəhd 1 · 22:12:22
 v2 montaj: baxis cəhd 1 · 22:12:34
 v2 ölçü: baxis axtaris 1 s, boya 12 s (17), qelem 0 s (0), cem 19 s, video 5 s, 900x1600, yuk 1.5 · 22:13:05
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 4859dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4859dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-qaynarinfo/20245 — təhlükəsizlik rəddi yapışıqdır (usaq: U
 v2 skip: 2136906586253566433 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4860dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
