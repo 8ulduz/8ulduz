@@ -1,4 +1,3 @@
-v2 montaj: baxis cəhd 1 · 08:50:12
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 28 s · 08:50:20
 v2 mərhələ: xeber endirme +151 ms · 08:50:20
 v2 mərhələ: xeber kadr +1653 ms · 08:50:22
@@ -27,27 +26,14 @@ v2 ölçü: xeber axtaris 1 s, boya 14 s (27), qelem 0 s (0), cem 29 s, video 15
 v2 mərhələ: xeber son-kadr +43463 ms · 08:57:01
 v2 mərhələ: xeber ffmpeg +47790 ms · 08:57:06
 v2 ölçü: xeber başlayır, video 15 s, nişan 2, başlıq 1, qalan 252 s · 08:57:06
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 4060dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25110 2dəq keçdi | tg-axsamaz1/21415 51dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 4 namizəd (başqa 2, keçdi 2): 2135726299671142863 4060dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204526 1dəq keçdi | tg-sumqayit24_az/25110 2dəq keçdi | tg-axsamaz1/21415 51dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 38 s · 08:57:13
 v2 mərhələ: xeber2 endirme +176 ms · 08:57:13
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 4 namizəd (başqa 2, keçdi 2): 2135726299671142863 4061dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204526 1dəq keçdi | tg-sumqayit24_az/25110 2dəq keçdi | tg-axsamaz1/21415 51dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, son saatda 0
 v2 mərhələ: xeber2 kadr +2446 ms · 08:57:15
 v2 mərhələ: xeber2 yoxlama +2992 ms · 08:57:15
 v2 mərhələ: xeber2 nitq +5832 ms · 08:57:18
 v2 mərhələ: xeber2 basliq +9319 ms · 08:57:22
 v2 mərhələ: xeber2 ffmpeg +10297 ms · 08:57:23
 v2 ölçü: xeber2 başlayır, video 26 s, nişan 1, başlıq 0, qalan 311 s · 08:57:23
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
-v2 az: 4 namizəd (başqa 2, keçdi 2): 2135726299671142863 4061dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204526 1dəq keçdi | tg-sumqayit24_az/25110 2dəq keçdi | tg-axsamaz1/21415 51dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 4 namizəd (başqa 2, keçdi 2): 2135726299671142863 4061dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204526 1dəq keçdi | tg-sumqayit24_az/25110 2dəq keçdi | tg-axsamaz1/21415 51dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -74,9 +60,16 @@ v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), s
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 4061dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25110 3dəq eyni video | tg-axsamaz1/21415 52dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136148754939941364 — sahibin videosu artıq paylaşılıb
-v2 skip: berpa-56c82dee50649f634e765dfd16369a38 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 4061dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25110 3dəq eyni video | tg-axsamaz1/21415 52dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
+v2 merhele: instagram hazırlıq 28 s, növbə 0 s, qalıb 181 s
+v2 post: instagram — son 24 saatda API ilə 79/100
+v2 post: facebook — https://www.facebook.com/reel/1016878741103662
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 13 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 4062dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25110 3dəq eyni video | tg-axsamaz1/21415 52dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-sumqayit24_az/25110 — eyni video
 v2 skip: tg-axsamaz1/21415 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2136740927263690815 — köhnə xəbər: ilk dərc 635 dəq əvvəl (hədd 180 dəq)
@@ -85,11 +78,18 @@ v2 skip: 2136733770245939320 — təhlükəsizlik rəddi yapışıqdır (qan: Yo
 v2 skip: 2136718656335974784 — mövzu seçimi bağlıdır
 v2 skip: 2136711105820934652 — mövzu seçimi bağlıdır
 v2 skip: tg-flash1news/116349 — təhlükəsizlik rəddi yapışıqdır (qan: Pəruda güclü sel axını baş verib)
-v2 skip: tg-modern_azz/97112 — köhnə xəbər: ilk dərc 595 dəq əvvəl (hədd 180 dəq)
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 12 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 0 şəxsi 1
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 4061dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25110 3dəq eyni video | tg-axsamaz1/21415 52dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-modern_azz/97112 — köhnə xəbər: ilk dərc 596 dəq əvvəl (hədd 180 dəq)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 13 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 5 digər 1 təsdiq 0 şəxsi 1
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 4062dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25110 3dəq eyni video | tg-axsamaz1/21415 52dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 763 ms — gələn 117, blok 6, köhnə 3, təkrar 40, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 727 ms — gələn 117, blok 6, köhnə 3, təkrar 40, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhZ-gdYIslT/
+v2 fetch: əlavə lent 49/68, fasilə 2, müddət 16744 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 9/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 16744 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-sumqayit24_az/25110 — Sumqayıtda fəaliyyət göstərən Yeni il yarmarkasında bəzi ziyarətçilərin davranışı xoşagəlməz mənzərə yaradıb. — facebook, instagram
+v2 merhele: tg-sumqayit24_az/25110 — aşkar 61 s (ilk oxunuş 60 s, növbə 1 s), endirmə 1 s, tərcümə 11 s, montaj 74 s, yükləmə 40 s, cəmi 191 s
+v2 gecikme: tg-sumqayit24_az/25110 — Sumqayıtda fəaliyyət göstərən Yeni il yarmarkasında bəzi ziyarətçilərin davranışı xoşagəlməz mənzərə yaradıb. — aşkar 61 s (ilk oxunuş 60 s, növbə 1 s), endirmə 1 s, tərcümə 11 s, montaj 74 s, yükləmə 40 s, cəmi 191 s, təzə facebook=https://www.facebook.com/reel/1016878741103662 instagram=https://www.instagram.com/reel/DhZ-gdYIslT/
