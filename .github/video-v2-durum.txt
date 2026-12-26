@@ -36,7 +36,6 @@ v2 mərhələ: xeber endirme +231 ms · 11:47:28
 v2 mərhələ: xeber kadr +2540 ms · 11:47:30
 v2 mərhələ: xeber yoxlama +2949 ms · 11:47:31
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 11:47:32
-v2 kvota: kvota günü 2026-12-26, gemini-3.5-flash-lite 183, gemini-3.1-flash-lite 28, gemini-3.6-flash 1, bitən gemini-3.8-flash, cavabsız 3
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 17 digər 2 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 2 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4231dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2136756273148498109 — köhnə xəbər: ilk dərc 290 dəq əvvəl (h�
 v2 skip: ig-18164084461509493 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 17 digər 2 təsdiq 2 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 2 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 5/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4232dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
