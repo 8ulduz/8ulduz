@@ -33,7 +33,6 @@ v2 montaj: baxis yoxlama movzu cəhd 3 · 18:03:39
 v2 montaj: baxis cəhd 1 · 18:03:41
 v2 montaj: baxis cəhd 4 · 18:04:18
 v2 montaj: baxis nitq qisa_nitq cəhd 4 · 18:04:29
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 18:04:31
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 22:17:44 gün AZ 29 digər 2 təsdiq 18 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4608dəq sahibin videosu artıq paylaşılıb | tg-xezerxeberresmi/21810 41dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: tg-lent_az/85159 — təhlükəsizlik rəddi yapışıqdır (qan: Orxan
 v2 skip: 2136841974279983159 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 22:17:44 gün AZ 29 digər 2 təsdiq 18 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 23 digər 2 təsdiq 18 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 9 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 3 şəxsi 1
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 4610dəq sahibin videosu artıq paylaşılıb | tg-xezerxeberresmi/21810 43dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
