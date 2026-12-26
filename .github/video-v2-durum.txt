@@ -28,7 +28,6 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 63 s · 05:03:31
 v2 mərhələ: xeber endirme +114 ms · 05:03:31
 v2 mərhələ: xeber kadr +1777 ms · 05:03:33
 v2 mərhələ: xeber yoxlama +2246 ms · 05:03:33
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 1/4
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3827dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204506 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yoxlama redd cəhd 1 · 05:03:38
@@ -93,3 +92,4 @@ v2 secim: 453 ms — gələn 89, blok 3, köhnə 0, təkrar 39, sahib 0, təcili
 v2 fetch: TG axtarışı 30001 ms, cavab 75/75, müddət 10082 ms, yeni video yoxdur
 v2 tesdiq: tg-mediaaznews/219185 — Sabahınız xeyir — mesaj 4256
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
