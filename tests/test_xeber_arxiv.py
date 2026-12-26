@@ -74,8 +74,8 @@ class ArchiveEndToEndTest(unittest.TestCase):
         while todo:
             rel = todo.pop(0)[len(updater.SITE):]
             path = self.root / rel
-            if rel == 'sitemap-movzu.xml':
-                continue   # başqa iş axınındadır (topics.cjs, publish_main)
+            if rel in ('sitemap-movzu.xml', 'sitemap-idman.xml'):
+                continue   # yayım addımında yazılır (topics.cjs, komanda-sehife.cjs; pipeline publish_main)
             self.assertTrue(path.is_file(), f'robots.txt və ya siyahıdakı xəritə faylı var: {rel}')
             root = ET.parse(path).getroot()
             if root.tag.endswith('sitemapindex'):

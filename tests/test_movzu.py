@@ -28,6 +28,17 @@ def _root(names=None):
     return d
 
 
+class CommonWords(unittest.TestCase):
+    def test_place_and_palace_names_are_not_clubs(self):
+        # 2026-12-25: «Buta Palace»də keçirilən yarışın xəbəri Crystal Palace-ın səhifəsinə düşmüşdü
+        root = _root({"crystal-palace": {"q": "Q19467", "ad": ["Palace"]}, "aston-villa": {"q": "Q18711", "ad": ["Villa"]}, "nottingham-forest": {"q": "Q19490", "ad": ["Forest"]}})
+        (root / "data/futbol/ispaniya.json").write_text(json.dumps({"id": "ispaniya", "teams": {"crystal-palace": {"name": "Crystal Palace"}, "aston-villa": {"name": "Aston Villa"}, "nottingham-forest": {"name": "Nottingham Forest"}}}))
+        lex = movzu.build(root)
+        for title in ("“Buta Palace”də boks turniri keçiriləcək", "“Villa” komandası futbol turnirində", "“Forest” kubokunda futbol finalı"):
+            self.assertFalse({"crystal-palace", "aston-villa", "nottingham-forest"} & set(movzu.tags(title, "", lex)), title)
+        self.assertIn("crystal-palace", movzu.tags("“Kristal Palas” və Crystal Palace futbol klubu", "", lex))
+
+
 class TopicTags(unittest.TestCase):
     def setUp(self):
         self.root = _root({"ac-milan": {"q": "Q1543", "ad": ["Милан", "Milan"]}, "dynamo-moscow": {"q": "Q1", "ad": ["Динамо Москва"]}})

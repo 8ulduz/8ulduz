@@ -65,7 +65,7 @@ test("struktur 5: the site (GitHub Pages) only gets folders with a known bound �
   const BOUND = {
     data: "sabit adlı fayllar; arxiv bölmə başına 200 xəbər", "sitemap.xml": "bir fayl", "sitemap-news.xml": "bir fayl", "feed.xml": "bir fayl", "robots.txt": "bir fayl", "index.html": "bir fayl",
     bolme: "bölmə səhifələri + sosial yazı səhifələri (30 gün, ≤ 400)", x: "paylaşma səhifələri, 25 saat (prune_share_pages)", xeber: "3+ mənbəli xəbərlər, 30 gün",
-    icmal: "gündə 2 icmal", rayon: "rayon siyahısı qədər", idman: "idman mövzuları qədər", "sitemap-movzu.xml": "bir fayl",
+    icmal: "gündə 2 icmal", rayon: "rayon siyahısı qədər", idman: "idman mövzuları; cədvəldə yeri olan komandalar və liqalar; oyunlar: başlamasına 14 gün qalandan 60 gün sonraya qədər, Azərbaycan yarışları mövsüm boyu (komanda-sehife.cjs)", "sitemap-movzu.xml": "bir fayl", "sitemap-idman.xml": "bir fayl",
   };
   assert.deepEqual([...added].sort(), Object.keys(BOUND).sort(), "sayta yeni qovluq yazılır — həddi yoxdursa arxiv budağına (arxiv.cjs) yazın");
   const up = read("updater.py");
@@ -73,7 +73,7 @@ test("struktur 5: the site (GitHub Pages) only gets folders with a known bound �
 });
 
 test("struktur 6: every Node script that sends or publishes stories applies the site's source rule (red line 2)", () => {
-  const writers = ["gunluk-plan.cjs", "topics.cjs", "izle.cjs", "arxiv.cjs", "social.cjs", "prerender.cjs", "sosial-video.cjs", "video-ssenari.cjs", "video-xeber.cjs", "video-hava.cjs", "video-maraqli.cjs", "video-dunya.cjs", "video-kanal.cjs", "video-hesab.cjs", "video-kino.cjs", "tiktok.cjs", "youtube.cjs", "son-deqiqe.cjs", "sahib-bot.cjs", "metn.cjs"];
+  const writers = ["gunluk-plan.cjs", "topics.cjs", "komanda-sehife.cjs", "izle.cjs", "arxiv.cjs", "social.cjs", "prerender.cjs", "sosial-video.cjs", "video-ssenari.cjs", "video-xeber.cjs", "video-hava.cjs", "video-maraqli.cjs", "video-dunya.cjs", "video-kanal.cjs", "video-hesab.cjs", "video-kino.cjs", "tiktok.cjs", "youtube.cjs", "son-deqiqe.cjs", "sahib-bot.cjs", "metn.cjs"];
   for (const f of writers) assert.ok(/policyViolation|content-policy/.test(read(".github/scripts/" + f)), `${f} mənbə qaydasını (policyViolation) işlətmir`);
   // tixac.cjs: öz ölçüsü (Mapbox), başqa saytın xəbərini yazmır. meta-yoxla.cjs: Meta açarını və statistikanı yalnız oxuyur, heç nə paylaşmır.
   // tiktok-demo.cjs: saytın ekran yazısı (TikTok App review demo), xəbər yazmır və paylaşmır — göstərdiyi sayt və video artıq qaydadan keçib.

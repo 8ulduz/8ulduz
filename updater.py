@@ -5952,6 +5952,9 @@ def tsdb_games(events, teams, since=""):
             game.update(played=True, hs=int(e["intHomeScore"]), **{"as": int(e["intAwayScore"])})
         elif status in ("PST", "POST", "CANC", "ABD", "MATCH POSTPONED", "POSTPONED", "CANCELLED"):
             game["state"] = "off"
+            why = "canc" if status.startswith("CANC") else "abd" if status == "ABD" else ""
+            if why:
+                game["why"] = why  # komanda-sehife.cjs: ləğv edilən oyun «təxirə salınıb» deyil
         ev = tsdb_events(e)
         if ev:
             game["ev"] = ev
@@ -6101,14 +6104,25 @@ def nba_refresh(doc, stamps, now_dt, out_of_time):
     return fresh
 
 def nba_merge(old, fresh):
-    """Hər oyun iki səhifədə olur. Təzə sətirlər köhnəni əvəz edir; hesabı olan sətir hesabsızdan üstündür."""
-    games = {(g["date"][:10], g["home"], g["away"]): g for g in old or [] if not {g["home"], g["away"]} & set(fresh)}
-    for rows in fresh.values():
+    """Hər oyun iki səhifədə olur. Hesabı olan sətir hesabsızdan üstündür; iki səhifənin hesabı fərqlidirsə ev sahibinin səhifəsi əsasdır.
+    2026-12-25: hansı səhifə son oxunubsa onun hesabı yazılırdı, eyni oyunun hesabı 13 gündə 313 dəfə 113:105 ↔ 113:106 dəyişib (hər dəfə yeni yazılış)."""
+    key = lambda g: (g["date"][:10], g["home"], g["away"])
+    was = {key(g): g for g in old or [] if g.get("played")}
+    games = {key(g): g for g in old or [] if not {g["home"], g["away"]} & set(fresh)}
+    for slug, rows in fresh.items():
         for g in rows:
-            key = (g["date"][:10], g["home"], g["away"])
-            if g["played"] or key not in games:
-                games[key] = g
+            k, host = key(g), g["home"] == slug
+            have = games.get(k) or was.get(k)
+            if have and have.get("played") and not (host and g["played"]):
+                g = have
+            games[k] = g
     return sorted(games.values(), key=lambda g: g["date"])
+
+def _season_doc(doc):
+    """Liqanın əvvəlki faylı, yalnız eyni mövsümündürsə. Cədvəl yeni mövsümə keçəndə (Braziliya və ABŞ: yanvar) keçən mövsümün oyunları yeni
+    mövsümün adı ilə yazılırdı: cədvəldə 82 xal, «2027» başlığı altında 2026-cı ilin nəticələri (B təftişi, 2026-12-25)."""
+    old = _read_json(TEAM_DIR / f"{doc['id']}.json", {})
+    return old if str(old.get("key") or "") == str(doc["key"]) else {}
 
 def team_world_with_games(doc, teams, games, source=None):
     """sports.json sənədinə oyunlar. Cədvəl Vikipediyadan qalır; OpenLigaDB-də daha çox oyun varsa və klublar üst-üstə düşürsə oyunlardan
@@ -6395,6 +6409,9 @@ def cup_games(text, pool, zone, year=None):
                 game["pen"] = f"{pen.group(1)}–{pen.group(2)}"
         elif re.search(r"cancel|postpon|abandon", score, re.I):
             game["state"] = "off"
+            why = "canc" if re.search("cancel", score, re.I) else "abd" if re.search("abandon", score, re.I) else ""
+            if why:
+                game["why"] = why
         games.append(game)
     return teams, sorted(games, key=lambda g: g.get("date") or "9999")
 
@@ -7101,7 +7118,7 @@ def update_team_pages():
     for world in worlds:
         doc = team_world_league(world)
         if doc["id"] in TSDB_LEAGUES and doc["groups"]:
-            tsdb_docs.append(dict(doc, games=_read_json(TEAM_DIR / f"{doc['id']}.json", {}).get("games") or []))
+            tsdb_docs.append(dict(doc, games=_season_doc(doc).get("games") or []))
     try:
         tsdb_fresh = tsdb_refresh(tsdb_docs, tsdb_stamps, now_dt, out_of_time, pending=pending)
     except Exception as e:
@@ -7114,7 +7131,7 @@ def update_team_pages():
         if world.get("id") == "nba" and world.get("groups"):
             doc = team_world_league(world)
             try:
-                nba_games = nba_merge(_read_json(TEAM_DIR / f"{doc['id']}.json", {}).get("games") or [], nba_refresh(doc, tsdb_stamps, now_dt, out_of_time))
+                nba_games = nba_merge(_season_doc(doc).get("games") or [], nba_refresh(doc, tsdb_stamps, now_dt, out_of_time))
             except Exception as e:
                 print("  ! NBA oyunları:", type(e).__name__)
     _write_if_changed(TEAM_DIR / "oyun-yoxlama.json", tsdb_stamps)
@@ -7133,7 +7150,7 @@ def update_team_pages():
         ready = seasons
         shortcut = _OPENLIGA_LEAGUES.get(doc["id"])
         if shortcut:
-            current = _read_json(TEAM_DIR / f"{doc['id']}.json", {})
+            current = _season_doc(doc)
             mine = openliga.setdefault(doc["id"], {})
             fetched = None if out_of_time() else _openliga_refresh(shortcut, doc["key"], current, mine, now_dt)
             teams, games = fetched or (current.get("teams") or {}, current.get("games") or [])
@@ -8183,7 +8200,9 @@ def section_page(slug, label, desc, articles, limit=30, stories=(), titles=None)
     # Ən yeni SECTION_STORY_MAX səhifə: bütün bölmə 4 000-ə qədər keçid (~800 KB HTML) olardı, tətbiq isə HTML tam yüklənəndən sonra
     # başlayır (QIRMIZI XƏTT 3). Qalan hər səhifəyə keçid günlük arxivdədir (write_story_archive, xeber/gun/).
     lis.extend(f'<li><a href="../../xeber/{sid}/">{_xml(title)}</a> <small>{_xml(source)}</small></li>' for _, sid, title, source in extra[:SECTION_STORY_MAX])
-    return _page_html(slug, label, desc, f"<ul>{''.join(lis)}</ul>")
+    # Komanda, oyun və liqa səhifələri (.github/scripts/komanda-sehife.cjs) yayım addımında yazılır, updater-in qovluğunda yoxdur: keçid daimidir.
+    more = '<p><a href="../../idman/komanda/">Komandalar və liqalar: oyunlar, nəticələr, cədvəllər</a></p>' if slug == "idman" else ""
+    return _page_html(slug, label, desc, f"{more}<ul>{''.join(lis)}</ul>")
 
 # index.html-dəki siyasətlə eynidir (tests/browser-logic.test.cjs). connect-src qəsdən yoxdur: canlı kanala sorğu bloklanmasın.
 # connect-src olmayanda sendBeacon 8ulduz.goatcounter.com-a keçir. Skript gc.zgo.at-dandır; hər iki ünvan script-src-dədir.
@@ -8877,7 +8896,8 @@ def write_robots():
         "User-agent: *\nDisallow: /tests/\nDisallow: /docs/\nDisallow: /android/\nDisallow: /.github/\nDisallow: /updater.py\n"
         "Disallow: /reader_content.py\nDisallow: /content_policy.py\nDisallow: /README.md\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n"
         "Sitemap: " + SITE + "sitemap-news.xml\n" + stories +
-        "Sitemap: " + SITE + "sitemap-movzu.xml\n",  # rayon/ və idman/ mövzu səhifələri (.github/scripts/topics.cjs, pipeline publish_main)
+        "Sitemap: " + SITE + "sitemap-movzu.xml\n"  # rayon/ və idman/ mövzu səhifələri (.github/scripts/topics.cjs, pipeline publish_main)
+        "Sitemap: " + SITE + "sitemap-idman.xml\n",  # komanda, oyun və liqa səhifələri (.github/scripts/komanda-sehife.cjs, elə orada)
         encoding="utf-8")
 
 def write_public():

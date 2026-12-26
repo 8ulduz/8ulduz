@@ -140,6 +140,17 @@ class StoryPagesTest(unittest.TestCase):
             self.assertNotIn(xs, titles)
             updater.section_page('bolgeler', 'Bölgələr', 'x', [], stories={xs: [3, 4, 'bolgeler', updater.STORY_VER, 5]}, titles=titles)
 
+    def test_only_the_sport_section_links_the_team_pages_and_robots_lists_their_sitemap(self):
+        # Komanda və oyun səhifələri (komanda-sehife.cjs, 2026-12-25) yayımda yazılır; bölmədən və robots.txt-dən tapılmalıdır.
+        link = '<a href="../../idman/komanda/">'
+        pages = {slug: updater.section_page(slug, label, desc, []) for slug, label, desc in updater.SECTIONS}
+        self.assertEqual([slug for slug, page in pages.items() if link in page], ['idman'])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, 'ROBOTS_FILE', pathlib.Path(tmp) / 'robots.txt'):
+            updater.write_robots()
+            lines = (pathlib.Path(tmp) / 'robots.txt').read_text(encoding='utf-8').splitlines()
+        for name in ('sitemap.xml', 'sitemap-news.xml', 'sitemap-movzu.xml', 'sitemap-idman.xml'):
+            self.assertEqual(lines.count(f'Sitemap: {updater.SITE}{name}'), 1, name)
+
     def test_related_stories_are_same_category_story_links(self):
         a, b, other = self.story('1' * 16), self.story('2' * 16), self.story('3' * 16, category='idman')
         page = updater.story_page(a, None, [a, b, other])
