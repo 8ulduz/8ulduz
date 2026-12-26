@@ -38,14 +38,6 @@ v2 ölçü: xeber başlayır, video 90 s, nişan 1, başlıq 1, qalan 321 s · 0
 v2 ölçü: xeber axtaris 3 s, boya 0 s (0), qelem 52 s (981), cem 87 s, video 90 s, 352x640, yuk 3.2 · 05:39:13
 v2 mərhələ: xeber son-kadr +117648 ms · 05:39:13
 v2 gecikme: tg-bakivaxti_media/62644 — Qrip tüğyan edir: özümüzü necə qoruyaq? — aşkar 27 s (ilk oxunuş 26 s, növbə 1 s), endirmə 1 s, tərcümə 14 s, montaj 106 s, yükləmə 150 s, cəmi 301 s, təzə facebook=https://www.facebook.com/1470250006171917/videos/1568673478425968 instagram=https://www.instagram.com/reel/DhZn5FPhnrh/
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3873dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3873dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3873dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
@@ -74,6 +66,17 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3874dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3874dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3874dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3875dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2134990537484624341 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135069068101308870 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135004816510484740 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135217969022353852 — sahibin videosu artıq paylaşılıb
@@ -89,7 +92,4 @@ v2 skip: 2136148754939941364 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-56c82dee50649f634e765dfd16369a38 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-minval_az/175170 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli yağışlar torpaq sürüşməsinə səbəb olub.)
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 10:27:00 gün AZ 7 digər 1 təsdiq 0 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 10:27:14 gün AZ 3 digər 1 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 0 şəxsi 1
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3874dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 448 ms — gələn 91, blok 2, köhnə 0, təkrar 39, sahib 0, təcili 1, az 0, dünya 33, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 3875dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204508 4dəq keçdi
