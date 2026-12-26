@@ -32,7 +32,6 @@ v2 montaj: baxis nitq replika cəhd 2 · 12:17:08
 v2 montaj: baxis cəhd 2 · 12:17:20
 v2 montaj: baxis nitq replika cəhd 2 · 12:18:05
 v2 montaj: baxis cəhd 2 · 12:18:17
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis yoxlama movzu cəhd 2 · 12:18:30
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 16:20:02 gün AZ 19 digər 2 təsdiq 9 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 9 xəbər növbə 16:20:23 gün AZ 15 digər 2 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4262dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-futbolpressaz/58850 — mövzu seçimi bağlıdır
 v2 skip: 2136756273148498109 — köhnə xəbər: ilk dərc 321 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 16:20:02 gün AZ 19 digər 2 təsdiq 9 şəxsi 0, instagram son 60 dəq 4/4 redaksiya, xəbər 3/3, əlavə qəbz 9 xəbər növbə 16:20:23 gün AZ 15 digər 2 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 5 digər 1 təsdiq 0 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 4263dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
