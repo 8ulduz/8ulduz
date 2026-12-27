@@ -33,7 +33,6 @@ v2 montaj: baxis cəhd 1 · 15:58:32
 v2 montaj: baxis yoxlama kohne cəhd 1 · 15:58:44
 v2 montaj: baxis cəhd 1 · 15:58:57
 v2 ölçü: baxis axtaris 3 s, boya 0 s (0), qelem 37 s (121), cem 49 s, video 12 s, 480x852, yuk 2.7 · 16:00:42
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5927dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182215 537dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 16 digər 2 təsdiq 17 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 12, youtube son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5927dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182215 537dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: tg-ikisahil/51235 — köhnə xəbər: ilk dərc 472 dəq əvvəl (həd
 v2 skip: 2137173149556920501 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 16 digər 2 təsdiq 17 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 12, youtube son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5928dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182215 538dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
