@@ -117,8 +117,13 @@ async function isle(ctx, list) {
       Object.assign(x,{sahib:true,sahibBot:1,nov:"sahib",tesdiqli:true,botTesdiq:true,
         gelib:new Date(q.t).toISOString()});
       if (Q.tekrar(x,state,now)) { await dayan("Bu video artıq göndərilib və ya göndərilir.",true); continue; }
-      const saat=()=>env.GITHUB_ACTIONS==="true"?Date.now():now;
+      const saat=ctx.saat || (()=>env.GITHUB_ACTIONS==="true"?Date.now():now);
       const t=saat();
+      // Fayl alınarkən sahibin yeni əmri, fasilə və ya geri götürülmüş
+      // paket əvvəlki plan üzrə dərcə çevrilməsin.
+      const plan=ctx.cari?.();
+      if (plan && (plan.fasilə || plan.sahibGozleyir || t-q.t>GUN || e.bitdi ||
+          (g && !state.gozle?.includes(g)))) return;
       const rez=await (opts.rezerv || H.rezerv)(state,x,{env,fetch:f,now:t});
       if (!rez.ok) { e.sonra=now+12000; return {secildi:x.id}; }
       e.bitdi=true;

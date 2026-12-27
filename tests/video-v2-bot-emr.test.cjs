@@ -95,6 +95,40 @@ test("önbaxış yerindədirsə Telegram-dan fayl alınmır, dolu hesaba ayrıca
   }
   a.equal(state.gozle.length,0);
 });
+test("hazır şəxsi paket qərar sorğusunu gözləmir, gözləyərkən qoyulan ümumi blok isə qorunur",async t=>{
+  const {dir,file,now,state,isler,ctx}=await numune(t);
+  N.paket(state,env,dir,file,x,44,now-60000);
+  state.fasileSon={facebook:now+60000};
+  await N.isle(ctx);
+  a.deepEqual(state.gozle[0].tekrar,["facebook"]);
+  let ac;
+  const qerar=new Promise(r=>{ac=r;});
+  const opts={...ctx.opts,now:now+61000,qerarAl:t.mock.fn(()=>qerar)};
+  const plan={...ctx,opts,now:opts.now,env:{...ctx.env,VIDEO_V2_MONTAJ:"1"}};
+  N.izle(plan);
+  try {
+    await new Promise(r=>setImmediate(r));
+    a.deepEqual(isler[1],["facebook"]);
+    a.equal(state.gozle.length,0);
+    N.izle({...plan,fasilə:"ümumi blok"});
+    a.equal(opts.qerarAl.mock.callCount(),1);
+  } finally { ac([]); await v("catdir").bitir(); }
+  a.equal(isler.length,2);
+});
+test("bot faylı yoxlanarkən tətbiq edilmiş blok rezervə imkan vermir",async t=>{
+  const {now,state,isler,ctx}=await numune(t);
+  let ac;
+  const gozle=new Promise(r=>{ac=r;});
+  const opts={...ctx.opts,now,sonYoxla:t.mock.fn(()=>gozle)};
+  const plan={...ctx,opts,env:{...ctx.env,VIDEO_V2_MONTAJ:"1"}};
+  N.izle(plan);
+  try {
+    await new Promise(r=>setImmediate(r));
+    a.equal(opts.sonYoxla.mock.callCount(),1);
+    N.izle({...plan,fasilə:"ümumi blok"});
+  } finally { ac(""); await v("catdir").bitir(); }
+  a.deepEqual([isler.length,state.posted.length],[0,0]);
+});
 test("keş boşdursa Telegram-dakı hazır video bərpa olunur, yenidən başlayanda ikinci dəfə getmir",async t=>{
   const {ctx,isler,al,state,now}=await numune(t);
   // İtmiş keşdə mənbə obyekti yoxdur. Həqiqi qaydanı işlədərək

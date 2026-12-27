@@ -76,6 +76,27 @@ for (const status of [200,503]) test("rezerv zamanı digər videonun qəbzləri 
   }
 });
 
+test("təsdiqli kiliddə seçim gecikən qəbzi gözləmir, yeni rezerv və növbəti dəqiqə gözləyir", async () => {
+  const state=H.bos(), now=Date.now();
+  let basla, bitir;
+  const basladi=new Promise(r=>{basla=r;}), gozle=new Promise(r=>{bitir=r;});
+  const j=jurnal(async (_,n)=>{ if (n===2) { basla(); await gozle; } return 200; });
+  assert.ok((await H.rezerv(state,x,{env,fetch:j.f,now})).ok);
+  const yaz=H.qebz(state,x,env,j.f)("instagram");
+  await basladi;
+  let secim=false, teze=false, rezerv=false;
+  const bir=H.hazir(state,env,j.f,now+1000).then(r=>{secim=r.ok;});
+  const iki=H.hazir(state,env,j.f,now+60000).then(r=>{teze=r.ok;});
+  const uc=H.rezerv(state,x,{env,fetch:j.f,now:now+60001}).then(r=>{rezerv=true; return r;});
+  try {
+    await new Promise(r=>setImmediate(r));
+    assert.deepEqual([secim,teze,rezerv,j.say()],[true,false,false,2]);
+  } finally { bitir(); await Promise.all([yaz,bir,iki,uc]); }
+  assert.ok(teze);
+  assert.equal((await uc).ok,false);
+  assert.deepEqual(j.oxu().posted[0].nets,["instagram"]);
+});
+
 test("eyni anda iki rezervdən yalnız biri sonuncu yeri götürür", async () => {
   const j = jurnal(() => 200), state = H.bos(), now = Date.now();
   // Facebook-da son 60 dəqiqənin 4-cü yeri boşdur.

@@ -9,6 +9,7 @@ const MD = require("./media.cjs");
 const Y = require("./yoxla.cjs");
 const A = require("./altyazi.cjs");
 const P = require("./paylas.cjs");
+const C = require("./catdir.cjs");
 const N = require("./novbe.cjs");
 const T = require("./tesdiq.cjs");
 const YB = require("./yeni-basliq.cjs");
@@ -19,6 +20,7 @@ const Hava = require("./hava.cjs");
 const { setir } = require("./log.cjs");
 const Z = require("./zolaq.cjs");
 const kohneYazildi = new Set();
+const sonDovr = new WeakMap();
 
 function yerliKanal(x) { return (x?.nov === "fb" && M.urlOlur(x.url,x)) || M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab") || (x?.nov === "rss" && M.saytTesdiqli(x)); }
 function siyasetVarsayilan() {
@@ -128,6 +130,8 @@ async function boru(opts = {}) {
   let now = opts.now || Date.now();
   const state = opts.state || H.bos(), dir = opts.dir || path.join(process.cwd(), "video-v2-out"), run = env.GITHUB_RUN_ID || "yerli";
   const t0 = Date.now(), canli = env.VIDEO_V2_CANLI === "1", hesabat = bosHesabat(canli);
+  // Demon nəticə gələndə oyanır. Birdəfəlik çağırış isə öz cavabını gözləyir.
+  const paralel = canli && env.VIDEO_V2_MONTAJ === "1" && typeof opts.oyat === "function";
   fs.mkdirSync(dir, { recursive: true });
   H.temize(state, now);
   const acilan = H.azadSiyasi(state);
@@ -262,6 +266,7 @@ async function boru(opts = {}) {
     const VB = require("../video-blok.cjs");
     blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now }) : VB.bos();
     const fasilə = !blok || VB.umumiBlok(blok, now, true);
+    if (paralel) sonDovr.set(state,{fasilə,emrler:list.filter(x=>x.sahib).map(({id,gelib,_budaq})=>({id,gelib,_budaq}))});
     // YouTube-un saatlıq fasiləsi Instagram və Facebook-un xəbərini
     // saxlamasın. Hər hesab öz fasiləsini gözləyir.
     const ayriFasile = Object.entries(VB.fasileler(blok, now)).filter(([net,son]) => son > (state.fasileSon?.[net] || 0));
@@ -271,10 +276,15 @@ async function boru(opts = {}) {
     }
     if (ayriFasile.length) pay = R.plan(state, now, env);
     // Növbə müvəqqəti dolsa da arxivi axtar, növbəti səhnəni hazır saxla.
-    if (!fasilə && !sahibGozleyir && !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now)))
-      film = require("./sahne.cjs").namized(state,now,dir,env,log);
-    const hava = !fasilə && env.VIDEO_V2_MONTAJ === "1" &&
-      (opts.havaNovbe || Hava.novbe)({state,env,now,dir,log,oyat:opts.oyat});
+    if (!fasilə && !sahibGozleyir && !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now))) {
+      try { film = require("./sahne.cjs").namized(state,now,dir,env,log); }
+      catch { setir(log,"kino","arxiv alınmadı, növbəti dövrədə yoxlanacaq",env); }
+    }
+    let hava;
+    if (!fasilə && env.VIDEO_V2_MONTAJ === "1") {
+      try { hava = (opts.havaNovbe || Hava.novbe)({state,env,now,dir,log,oyat:opts.oyat}); }
+      catch { setir(log,"hava","buraxılış hazırlanmadı, növbəti dövrədə yoxlanacaq",env); }
+    }
     const kinoHazir = !fasilə && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").kinoHazir() &&
       !Q.kinoYeri(state,now) && R.kinoYeri(pay,now) &&
       !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
@@ -284,16 +294,28 @@ async function boru(opts = {}) {
     // qərar və hazır şəxsi qaralama montajın bitməsini gözləməsin.
     const ilkEmr = sira.some(x=>x.sahib && !state.cehd?.[x.id]) ||
       (env.VIDEO_V2_MONTAJ==="1" && require("./montaj.cjs").sahibGedir() && !(state.montaj?.sahib?.cehd>1));
-    const hazir = await N.isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir:ilkEmr, fasilə,
-      sahibNetice: (x,r,nets) => sahibNetice(x,r,nets,{state,env,f,opts,log}) });
-    if (hazir) return Object.assign(hesabat, hazir);
+    const novbe = { state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir:ilkEmr, fasilə,
+      sahibNetice: (x,r,nets) => sahibNetice(x,r,nets,{state,env,f,opts,log}) };
+    if (paralel) N.izle(novbe);
+    else {
+      const hazir = await N.isle(novbe);
+      if (hazir) return Object.assign(hesabat, hazir);
+    }
     if (hava && !sahibGozleyir && Hava.ozumuz(hava.sec) && !VB.blokSebebi(hava.sec,blok,now,{ayri:true}) &&
         !siyaset(hava.sec) && !VTK.silinibTekrar(hava.sec,silinib,now)) {
-      const r = await catdir(hava,{env,log,now,f,state,dir,opts,canli,hesabat});
-      if (r.ok) { hesabat.secildi = hava.sec.id; return hesabat; }
-      setir(log,"hava",r.sebeb,env);
+      const burax = () => catdir(hava,{env,log,now,f,state,dir,opts,canli,hesabat:paralel ? bosHesabat(true) : hesabat});
+      if (paralel) C.fon(state,"hava",async()=>{
+        const r = await burax();
+        if (!r.ok) setir(log,"hava",r.sebeb,env);
+      },log);
+      else {
+        const r = await burax();
+        if (r.ok) { hesabat.secildi = hava.sec.id; return hesabat; }
+        setir(log,"hava",r.sebeb,env);
+      }
     }
-    if (fasilə || !(sahibGozleyir ? pay.sahib.length : pay.xeberYer || pay.tesdiqYer)) {
+    const yerVar = pay.xeberYer || (sahibGozleyir ? pay.sahib.length : pay.tesdiqYer);
+    if (fasilə || !yerVar) {
       if (!fasilə && env.VIDEO_V2_MONTAJ === "1") require("./montaj.cjs").hazirla(
         sexsiNovbe(), { state,dir,env,now,log,f,saxla:true,oyat:opts.oyat });
       setir(log, "sec", fasilə || "hesablarda uyğun yer yoxdur, növbə saxlanır", env);
@@ -308,23 +330,29 @@ async function boru(opts = {}) {
     // ayrıca xəbər işçisinin 6 dəqiqəlik pəncərəsi boş keçməsin.
     const namizedler = sahibGozleyir ? sexsiNovbe() :
       MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
-    const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok,oyat:opts.oyat });
-    if (!hazir) {
-      if (state.kinoNovbe) {
-        const id=await require("./kino-novbe.cjs").isle({state,env,dir,log,now:saatOf(opts,now)(),f,opts,
-          gozle:sahibGozleyir || kinoBlok || kecen.some(Q.azSayilir) || require("./montaj.cjs").xeberHazir(),
-          blokla:(x,file)=>VTK.silinibTekrar(x,silinib,now) || VB.blokSebebi(x,blok,now,{ayri:true}) ||
-            VE.blokSebebi(x,{env,state,fayl:file}) || siyaset(x)});
-        if (id) hesabat.secildi=id;
-      }
-      return hesabat;
+    const gonder = hazir => {
+      hesabat.secildi ||= hazir.sec.id;
+      return montajCatdir(hazir,saatOf(opts,now)(),paralel ? bosHesabat(true) : hesabat,VB,kinoBlok);
+    };
+    const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok,oyat:opts.oyat,
+      catdir:paralel ? gonder : undefined });
+    if (hazir) await gonder(hazir);
+    else if (state.kinoNovbe) {
+      const kino = ()=>require("./kino-novbe.cjs").isle({state,env,dir,log,now:saatOf(opts,now)(),f,opts,
+        gozle:sahibGozleyir || kinoBlok || !!hesabat.secildi || kecen.some(Q.azSayilir) || require("./montaj.cjs").xeberHazir(),
+        blokla:(x,file)=>VTK.silinibTekrar(x,silinib,now) || VB.blokSebebi(x,blok,now,{ayri:true}) ||
+          VE.blokSebebi(x,{env,state,fayl:file}) || siyaset(x)});
+      if (paralel) C.fon(state,"kino",kino,log);
+      else hesabat.secildi = await kino() || "";
     }
+    return hesabat;
+  }
+  async function montajCatdir(hazir,now,hesabat,VB,kinoBlok) {
     const x = hazir.sec;
-    hesabat.secildi = x.id;
     const {icaze,emn} = Sahib.yoxlama(x,state,env);
     // Montaj gedərkən növbədən geri götürülmüş və ya yenilənmiş
     // tapşırığın əvvəlki versiyasını göndərmə.
-    if (x.sahib && (x._budaq || x._berpa) && !list.some(a=>a._budaq===x._budaq && a.id===x.id && a.gelib===x.gelib)) {
+    if (!emrQalir(x,list)) {
       setir(log,"sahib","montajın tapşırığı artıq növbədə yoxdur və ya dəyişib",env);
       return hesabat;
     }
@@ -345,7 +373,7 @@ async function boru(opts = {}) {
     if (!r.ok) {
       setir(log,"skip",x.id + " — " + r.sebeb,env);
       // Rədd olunan şəxsi video dərhal yenidən hazırlanıb o birilərin yerini tutmasın.
-      if (canli && x.sahib) {
+      if (canli && x.sahib && emrQalir(x,sonDovr.get(state)?.emrler || list)) {
         if (!(state.baxildi?.[x.id] > now)) (state.baxildi ||= {})[x.id] = now + 30000;
         berpaXeber(x,r.sebeb,state,now,env,f,opts);
       }
@@ -378,6 +406,9 @@ async function boru(opts = {}) {
   return hesabat;
 }
 
+function emrQalir(x,list) {
+  return !x.sahib || !(x._budaq || x._berpa) || list.some(a=>a._budaq===x._budaq && a.id===x.id && a.gelib===x.gelib);
+}
 function saatOf(opts, now) {
   if (typeof opts.saat === "function") return opts.saat;
   if (opts.now) return () => opts.now;
@@ -925,7 +956,18 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
     if (rezervVaxt >= sec.xeberSon) return {ok:false,sebeb:"6 dəqiqə həddi"};
   }
-  const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now:rezervVaxt, run: env.GITHUB_RUN_ID || "yerli" });
+  // Başlıq yoxlaması və ya əvvəlki qəbz uzanarsa, növbəti dövrədəki
+  // geri götürülmüş əmr və ümumi fasilə köhnə qərardan üstündür.
+  const yoxla = () => {
+    if (sec.xeberSon && saat() >= sec.xeberSon) return "6 dəqiqə həddi";
+    const son = sonDovr.get(state);
+    if (son?.fasilə) return "ümumi fasilə";
+    if (son && !emrQalir(sec,son.emrler)) return "tapşırıq artıq növbədə yoxdur və ya dəyişib";
+    return "";
+  };
+  const sebeb = yoxla();
+  if (sebeb) return {ok:false,sebeb};
+  const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now:rezervVaxt, run: env.GITHUB_RUN_ID || "yerli", yoxla });
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   const tYu = saat();
   if (sec.xeberSon && tYu >= sec.xeberSon) {
@@ -963,7 +1005,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     return { ok: true };
   }
   if (env.VIDEO_V2_MONTAJ !== "1") return gonder(out);
-  require("./catdir.cjs").basla(out, async file => {
+  C.basla(out, async file => {
     const r = await gonder(file);
     if (!r.ok) setir(log,"post",sec.id + " — " + r.sebeb,env);
   },log);
