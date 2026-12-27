@@ -38,7 +38,6 @@ v2 mərhələ: sahib nitq +1393 ms · 08:48:53
 v2 montaj: sahib nitq replika cəhd 5 · 08:49:26
 v2 montaj: baxis cəhd 1 · 08:49:26
 v2 ölçü: baxis axtaris 1 s, boya 0 s (0), qelem 22 s (155), cem 28 s, video 12 s, 720x1280, yuk 2.1 · 08:49:57
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5493dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5494dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137066021013832072 — təhlükəsizlik rəddi yapışıqdır (qan: Su
 v2 skip: 2137065949815529959 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5495dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2137035747534491927
