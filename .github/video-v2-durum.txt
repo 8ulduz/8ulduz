@@ -27,8 +27,6 @@ v2 montaj: kino cəhd 5 · 11:41:06
 v2 montaj: kino nitq dil cəhd 5 · 11:41:43
 v2 montaj: kino cəhd 6 · 11:45:00
 v2 montaj: kino yoxlama sehne cəhd 6 · 11:45:06
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5669dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
@@ -78,18 +76,20 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5670dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135737208216723460 — sahibin videosu artıq paylaşılıb
-v2 skip: 2129477512694473003 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136148754939941364 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136140597240938598 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136177817461125243 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136151668609974632 — sahibin videosu artıq paylaşılıb
-v2 skip: 2133971935931576789 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136223889747497254 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
-v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137145216545038800 — mövzu seçimi bağlıdır
+v2 skip: 2137141441826591042 — mövzu seçimi bağlıdır
+v2 skip: tg-apa_az/132868 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiyanın hərbi hücumu nəticəsində Kremençuk şəhərində dağıntılar və itkilər baş vermişdir.)
+v2 skip: 2137133894466166808 — mövzu seçimi bağlıdır
+v2 skip: 2137131374192533899 — mövzu seçimi bağlıdır
+v2 skip: 2137130870859280867 — mövzu seçimi bağlıdır
+v2 skip: 2137126356299477307 — mövzu seçimi bağlıdır
+v2 skip: 2137123782644859280 — mövzu seçimi bağlıdır
+v2 skip: tg-minval_az/175273 — təhlükəsizlik rəddi yapışıqdır (qan: Helikopterin çay üzərindəki keçid trosuna çırpılması qəzaya səbəb olub.)
+v2 skip: tg-lent_az/85181 — eyni video
+v2 skip: tg-cenublu_az/32781 — eyni video
+v2 skip: 2137118793251889376 — mövzu seçimi bağlıdır
+v2 skip: 2137116275016868148 — mövzu seçimi bağlıdır
+v2 skip: 2137114521592365202 — mövzu seçimi bağlıdır
+v2 skip: 2137111689824698729 — mövzu seçimi bağlıdır
+v2 skip: tg-minval_az/175271 — eyni video
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5670dəq sahibin videosu artıq paylaşılıb
