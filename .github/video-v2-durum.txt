@@ -31,7 +31,6 @@ v2 mərhələ: sahib nitq +1060 ms · 04:13:54
 v2 mərhələ: sahib ffmpeg +109863 ms · 04:15:43
 v2 mərhələ: sahib son-kadr +189013 ms · 04:17:02
 v2 montaj: baxis cəhd 1 · 04:17:11
-v2 sahib: 2136949208846623216 natamam, nəticə çatdı
 v2 post: 2136949208846623216 — Qeyri-adi polis qovması — facebook, instagram, telegram
 v2 merhele: 2136949208846623216 — aşkar 21465 s, endirmə 0 s, tərcümə 109 s, montaj 83 s, yükləmə 76 s, cəmi 21737 s
 v2 gecikme: 2136949208846623216 — Qeyri-adi polis qovması — aşkar 21465 s, endirmə 0 s, tərcümə 109 s, montaj 83 s, yükləmə 76 s, cəmi 21737 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/2995625790800611 instagram=https://www.instagram.com/reel/DhcDL9mhQ4W/ telegram=https://t.me/sekkizulduz_az/2080
@@ -93,3 +92,4 @@ v2 skip: 2136998534314365118 — mövzu seçimi bağlıdır
 v2 skip: 2136998063302455544 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 2 digər 0 təsdiq 5 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 0 digər 0 təsdiq 5 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5223dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2136953705555689853
