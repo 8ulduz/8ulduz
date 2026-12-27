@@ -28,7 +28,6 @@ v2 montaj: baxis yoxlama movzu cəhd 2 · 15:34:31
 v2 montaj: baxis cəhd 3 · 15:34:33
 v2 ölçü: xeber axtaris 1 s, boya 18 s (20), qelem 0 s (0), cem 35 s, video 14 s, 720x1280, yuk 2.8 · 15:34:41
 v2 mərhələ: xeber son-kadr +47804 ms · 15:34:41
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5898dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 16 digər 2 təsdiq 17 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
@@ -93,3 +92,4 @@ v2 skip: 2137171702433878360 — təhlükəsizlik rəddi yapışıqdır (usaq: U
 v2 skip: tg-lent_az/85187 — köhnə xəbər: ilk dərc 244 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 16 digər 2 təsdiq 17 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5900dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
