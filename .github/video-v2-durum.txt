@@ -1,11 +1,3 @@
-v2 mərhələ: sahib son-kadr +1201 ms · 10:21:22
-v2 montaj: baxis cəhd 1 · 10:27:31
-v2 montaj: baxis yoxlama sekil cəhd 1 · 10:27:44
-v2 montaj: baxis cəhd 1 · 10:27:58
-v2 montaj: sahib cəhd 1 · 10:36:29
-v2 mərhələ: sahib endirme +106 ms · 10:36:29
-v2 mərhələ: sahib kadr +1177 ms · 10:36:30
-v2 mərhələ: sahib yoxlama +1177 ms · 10:36:30
 v2 mərhələ: sahib nitq +1177 ms · 10:36:30
 v2 mərhələ: sahib ffmpeg +1367 ms · 10:36:30
 v2 mərhələ: sahib son-kadr +1370 ms · 10:36:30
@@ -38,43 +30,46 @@ v2 mərhələ: xeber endirme +113 ms · 10:46:20
 v2 mərhələ: xeber kadr +966 ms · 10:46:21
 v2 mərhələ: xeber yoxlama +1715 ms · 10:46:22
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 10:46:25
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5611dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 4dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5612dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 4dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5612dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 4dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5612dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 4dəq mövzu seçimi bağlıdır
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5614dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5612dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 4dəq mövzu seçimi bağlıdır
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5614dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5612dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 4dəq mövzu seçimi bağlıdır
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5614dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5612dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 4dəq mövzu seçimi bağlıdır
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5612dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 5dəq mövzu seçimi bağlıdır
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5613dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 5dəq mövzu seçimi bağlıdır
-v2 sahib: 0 növbədə, təzə 0
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: sahib cəhd 1 · 10:51:40
+v2 mərhələ: sahib endirme +113 ms · 10:51:40
+v2 mərhələ: sahib kadr +575 ms · 10:51:41
+v2 mərhələ: sahib yoxlama +947 ms · 10:51:41
+v2 mərhələ: sahib nitq +956 ms · 10:51:41
+v2 mərhələ: sahib ffmpeg +1266 ms · 10:51:42
+v2 mərhələ: sahib son-kadr +1269 ms · 10:51:42
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5613dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 5dəq mövzu seçimi bağlıdır
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 post: tiktok — sahibin göndəriş müddəti keçib
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5613dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 5dəq mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2137126356299477307 — mövzu seçimi bağlıdır
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
 v2 skip: tg-minval_az/175273 — təhlükəsizlik rəddi yapışıqdır (qan: Helikopterin çay üzərindəki keçid trosuna çırpılması qəzaya səbəb olub.)
 v2 skip: tg-lent_az/85181 — eyni video
 v2 skip: tg-cenublu_az/32781 — eyni video
@@ -87,9 +82,14 @@ v2 skip: 2137106947736252597 — mövzu seçimi bağlıdır
 v2 skip: 2137096149614104923 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-mediaaznews/219310 — təhlükəsizlik rəddi yapışıqdır (qan: Helikopter çayın üzərindəki keçidin trosuna çırpılıb.)
 v2 skip: tg-xeberleroxu/182188 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5613dəq sahibin videosu artıq paylaşılıb | tg-futbolpressaz/58859 5dəq mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 9 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5615dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 514 ms — gələn 126, blok 15, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
+v2 secim: 524 ms — gələn 125, blok 14, köhnə 0, təkrar 53, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: facebook — https://www.facebook.com/reel/2266825654235473
+v2 sahib: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 natamam, nəticə çatdı
+v2 post: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — Antik qızıl qələm yazı zamanı formasını fiziki olaraq dəyişdirir. — facebook, telegram
+v2 merhele: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — aşkar 19301 s, endirmə 0 s, tərcümə 1 s, montaj 2 s, yükləmə 30 s, cəmi 19337 s
+v2 gecikme: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — Antik qızıl qələm yazı zamanı formasını fiziki olaraq dəyişdirir. — aşkar 19301 s, endirmə 0 s, tərcümə 1 s, montaj 2 s, yükləmə 30 s, cəmi 19337 s, təzə deyil facebook=https://www.facebook.com/reel/2266825654235473 telegram=https://t.me/sekkizulduz_az/2106
