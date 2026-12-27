@@ -33,11 +33,7 @@ v2 mərhələ: sahib nitq +1974 ms · 17:28:15
 v2 mərhələ: sahib basliq +2235 ms · 17:28:15
 v2 montaj: sahib basliq fakt cəhd 5 · 17:28:19
 v2 montaj: baxis nitq replika cəhd 1 · 17:28:31
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6012dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85197 2dəq keçdi | 2137205380564316568 134dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 17:28:32
-v2 hava: eyni video artıq növbədədir
-v2 mix: Instagram Reels baxışları 936, mövzular 17
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6012dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85197 2dəq keçdi | 2137205380564316568 135dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -74,6 +70,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels v
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6013dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85197 3dəq keçdi | 2137205380564316568 135dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6013dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85197 3dəq keçdi | 2137205380564316568 136dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136560110272987154 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
@@ -91,5 +91,5 @@ v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6013dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85197 3dəq keçdi | 2137205380564316568 136dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 502 ms — gələn 129, blok 11, köhnə 0, təkrar 52, sahib 0, təcili 1, az 0, dünya 20, geniş 0, 6dəq-az 1, kvota-az 0
+v2 secim: 475 ms — gələn 129, blok 11, köhnə 0, təkrar 52, sahib 0, təcili 1, az 0, dünya 20, geniş 0, 6dəq-az 1, kvota-az 0
 v2 hava: eyni video artıq növbədədir
