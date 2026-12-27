@@ -30,16 +30,12 @@ v2 mərhələ: sahib yoxlama +1757 ms · 17:22:10
 v2 mərhələ: sahib nitq +6494 ms · 17:22:15
 v2 mərhələ: sahib basliq +8593 ms · 17:22:17
 v2 montaj: sahib basliq fakt cəhd 1 · 17:22:23
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 6006dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 129dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 1 növbədə, təzə 1: 2137206848956596370
 v2 montaj: sahib cəhd 2 · 17:22:58
 v2 mərhələ: sahib endirme +310 ms · 17:22:58
 v2 mərhələ: sahib kadr +937 ms · 17:22:59
 v2 mərhələ: sahib yoxlama +1530 ms · 17:23:00
 v2 mərhələ: sahib nitq +1538 ms · 17:23:00
 v2 mərhələ: sahib basliq +1738 ms · 17:23:00
-v2 post: facebook — https://www.facebook.com/reel/1587754489444778
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 6006dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 129dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 1 növbədə, təzə 1: 2137206848956596370
 v2 montaj: sahib basliq fakt cəhd 2 · 17:23:03
@@ -70,6 +66,14 @@ v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 post: instagram — https://www.instagram.com/reel/DhddCRfBTrB/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 6007dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 130dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 sahib: 2137222499024712176 natamam, nəticə çatdı
+v2 post: 2137222499024712176 — İndi təyyarənin qəzaya uğraması üçün nə lazım olduğunu bilirsiniz — facebook, instagram, telegram
+v2 merhele: 2137222499024712176 — aşkar 3290 s, endirmə 1 s, tərcümə 103 s, montaj 204 s, yükləmə 100 s, cəmi 3701 s
+v2 gecikme: 2137222499024712176 — İndi təyyarənin qəzaya uğraması üçün nə lazım olduğunu bilirsiniz — aşkar 3290 s, endirmə 1 s, tərcümə 103 s, montaj 204 s, yükləmə 100 s, cəmi 3701 s, təzə deyil facebook=https://www.facebook.com/reel/1587754489444778 instagram=https://www.instagram.com/reel/DhddCRfBTrB/ telegram=https://t.me/sekkizulduz_az/2123
 v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136560110272987154 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
@@ -87,9 +91,5 @@ v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 6007dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 130dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 494 ms — gələn 127, blok 11, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1355 ms — gələn 127, blok 11, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
-v2 sahib: 2137222499024712176 natamam, nəticə çatdı
-v2 post: 2137222499024712176 — İndi təyyarənin qəzaya uğraması üçün nə lazım olduğunu bilirsiniz — facebook, instagram, telegram
-v2 merhele: 2137222499024712176 — aşkar 3290 s, endirmə 1 s, tərcümə 103 s, montaj 204 s, yükləmə 100 s, cəmi 3701 s
-v2 gecikme: 2137222499024712176 — İndi təyyarənin qəzaya uğraması üçün nə lazım olduğunu bilirsiniz — aşkar 3290 s, endirmə 1 s, tərcümə 103 s, montaj 204 s, yükləmə 100 s, cəmi 3701 s, təzə deyil facebook=https://www.facebook.com/reel/1587754489444778 instagram=https://www.instagram.com/reel/DhddCRfBTrB/ telegram=https://t.me/sekkizulduz_az/2123
