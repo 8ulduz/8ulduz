@@ -35,19 +35,8 @@ v2 ölçü: xeber axtaris 7 s, boya 0 s (0), qelem 122 s (328), cem 173 s, video
 v2 mərhələ: xeber son-kadr +183806 ms · 20:22:21
 v2 montaj: baxis ffmpeg berpa cəhd 1 · 20:23:03
 v2 montaj: baxis cəhd 1 · 20:23:15
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6187dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis endirme fayl cəhd 1 · 20:23:27
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6187dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 20:23:28
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6187dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6187dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 5dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6187dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 5dəq eyni video
@@ -70,6 +59,21 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6188dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 5dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6188dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 5dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — https://www.instagram.com/reel/DhdxxuFBBnS/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-xeberleroxu/182237 — İmişlidə yeni çəkilən asfalt qısa müddətdə deformasiyaya uğrayıb — facebook, instagram
+v2 merhele: tg-xeberleroxu/182237 — aşkar 16 s (ilk oxunuş 14 s, növbə 2 s), endirmə 1 s, tərcümə 8 s, montaj 181 s, yükləmə 108 s, cəmi 321 s
+v2 gecikme: tg-xeberleroxu/182237 — İmişlidə yeni çəkilən asfalt qısa müddətdə deformasiyaya uğrayıb — aşkar 16 s (ilk oxunuş 14 s, növbə 2 s), endirmə 1 s, tərcümə 8 s, montaj 181 s, yükləmə 108 s, cəmi 321 s, təzə facebook=https://www.facebook.com/reel/1190523217272180 instagram=https://www.instagram.com/reel/DhdxxuFBBnS/
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 6188dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 6188dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
 v2 skip: 2137277005200773356 — mövzu seçimi bağlıdır
 v2 skip: 2137276459009953960 — təhlükəsizlik rəddi yapışıqdır (qan: Yanacaq daşıyan maşının partlaması)
 v2 skip: tg-idmanbiz/67967 — mövzu seçimi bağlıdır
@@ -83,13 +87,9 @@ v2 skip: 2137246847228162136 — təhlükəsizlik rəddi yapışıqdır (qan: Hu
 v2 skip: 2137245363807695221 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58869 — mövzu seçimi bağlıdır
 v2 skip: ig-18351834817256088 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 2 namizəd (başqa 1, eyni 1): 2135726299671142863 6188dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182237 5dəq eyni video
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 6188dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 846 ms — gələn 138, blok 14, köhnə 0, təkrar 54, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhdxxuFBBnS/
-v2 fetch: TG axtarışı 29999 ms, cavab 75/75, müddət 10069 ms, yeni video yoxdur
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-xeberleroxu/182237 — İmişlidə yeni çəkilən asfalt qısa müddətdə deformasiyaya uğrayıb — facebook, instagram
-v2 merhele: tg-xeberleroxu/182237 — aşkar 16 s (ilk oxunuş 14 s, növbə 2 s), endirmə 1 s, tərcümə 8 s, montaj 181 s, yükləmə 108 s, cəmi 321 s
-v2 gecikme: tg-xeberleroxu/182237 — İmişlidə yeni çəkilən asfalt qısa müddətdə deformasiyaya uğrayıb — aşkar 16 s (ilk oxunuş 14 s, növbə 2 s), endirmə 1 s, tərcümə 8 s, montaj 181 s, yükləmə 108 s, cəmi 321 s, təzə facebook=https://www.facebook.com/reel/1190523217272180 instagram=https://www.instagram.com/reel/DhdxxuFBBnS/
+v2 secim: 1171 ms — gələn 138, blok 14, köhnə 0, təkrar 53, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 tesdiq: 2137244237607440635 — təsdiq müddəti bitdi
