@@ -30,7 +30,6 @@ v2 mərhələ: xeber son-kadr +75979 ms · 16:32:08
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 27 s (44), cem 33 s, video 8 s, 480x852, yuk 4.8 · 16:32:46
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 25 s (38), cem 32 s, video 8 s, 480x852, yuk 3.9 · 16:33:40
 v2 gecikme: tg-kulis_az/17920 — Sevda Ələkbərzadə “Elə demə” mahnısını etno-caz üslubunda təqdim edib — aşkar 41 s (ilk oxunuş 36 s, növbə 4 s), endirmə 2 s, tərcümə 35 s, montaj 43 s, yükləmə 104 s, cəmi 228 s, təzə facebook=https://www.facebook.com/reel/1782957243442182 instagram=https://www.instagram.com/reel/DhdXVDtJOCK/
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 17 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 9 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5958dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 17 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 9 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
@@ -93,3 +92,4 @@ v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
 v2 skip: 2137186898024022210 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 17 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 9 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5959dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
