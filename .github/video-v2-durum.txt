@@ -30,7 +30,6 @@ v2 mərhələ: sahib yoxlama +4017 ms · 18:04:50
 v2 mərhələ: sahib nitq +4017 ms · 18:04:50
 v2 mərhələ: sahib basliq +4017 ms · 18:04:50
 v2 ölçü: baxis axtaris 5 s, boya 0 s (0), qelem 53 s (260), cem 121 s, video 50 s, 720x1280, yuk 4.1 · 18:04:53
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6048dəq sahibin videosu artıq paylaşılıb | 2137210042424115450 152dəq mövzu seçimi bağlıdır | 2137205380564316568 171dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 1 növbədə, təzə 1: 2137206848956596370
 v2 montaj: sahib basliq fakt cəhd 11 · 18:05:00
@@ -93,3 +92,4 @@ v2 skip: 2137210042424115450 — mövzu seçimi bağlıdır
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6050dəq sahibin videosu artıq paylaşılıb | 2137210042424115450 154dəq mövzu seçimi bağlıdır | 2137205380564316568 172dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
