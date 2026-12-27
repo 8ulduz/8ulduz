@@ -37,8 +37,6 @@ v2 ölçü: xeber başlayır, video 45 s, nişan 1, başlıq 0, qalan 347 s · 1
 v2 ölçü: xeber axtaris 4 s, boya 0 s (0), qelem 44 s (218), cem 65 s, video 44 s, 1280x720, yuk 3.6 · 13:16:26
 v2 mərhələ: xeber son-kadr +76272 ms · 13:16:26
 v2 gecikme: tg-xqazeti/43514 — "Bayraktar AKINCI" ilk dəfə "ŞAHİN-SOM-B1" qanadlı raketini buraxıb — aşkar 2 s (ilk oxunuş 2 s, növbə 1 s), endirmə 2 s, tərcümə 8 s, montaj 75 s, yükləmə 71 s, cəmi 162 s, təzə facebook=https://www.facebook.com/reel/2245056242889374 instagram=https://www.instagram.com/reel/DhdA7TmTDW6/
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 12 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5768dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 12 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5768dəq sahibin videosu artıq paylaşılıb
@@ -72,6 +70,15 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 18
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 12 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5770dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 12 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5770dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 kvota: kvota günü 2026-12-27, gemini-3.5-flash-lite 237, gemini-3.1-flash-lite 37, bitən gemini-3.7-flash, cavabsız 4
+v2 montaj: baxis cəhd 2 · 13:26:33
+v2 tesdiq: 2137148230777672182 — təsdiq müddəti bitdi
+v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
+v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-ikisahil/51235 — köhnə xəbər: ilk dərc 314 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/219333 — mövzu seçimi bağlıdır
 v2 skip: 2137158726289174963 — mövzu seçimi bağlıdır
@@ -86,10 +93,3 @@ v2 skip: ig-18184007803453051 — eyni video
 v2 skip: 2137133894466166808 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 12 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 4 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5770dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 708 ms — gələn 134, blok 11, köhnə 1, təkrar 51, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
-v2 kvota: kvota günü 2026-12-27, gemini-3.5-flash-lite 237, gemini-3.1-flash-lite 37, bitən gemini-3.7-flash, cavabsız 4
-v2 montaj: baxis cəhd 2 · 13:26:33
-v2 fetch: dəqiqəlik lent 33-ci saniyədə hazırdır
-v2 fetch: sahib növbəsi 118
-v2 tesdiq: 2137148230777672182 — təsdiq müddəti bitdi
