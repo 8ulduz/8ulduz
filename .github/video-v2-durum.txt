@@ -24,7 +24,6 @@ v2 mərhələ: xeber basliq +15731 ms · 09:51:38
 v2 montaj: xeber basliq fakt cəhd 1 · 09:51:41
 v2 ölçü: baxis axtaris 17 s, boya 0 s (0), qelem 93 s (295), cem 221 s, video 98 s, 720x1280, yuk 4.5 · 09:53:55
 v2 montaj: baxis son-kadr xidmet cəhd 3 · 09:54:43
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 2
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər növbə 14:01:52 gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5559dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137085787376099835 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/175266 — təhlükəsizlik rəddi yapışıqdır (qan: Konsert öncəsi yaşanan basabasda insan sıxlığı yaranıb.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər növbə 14:01:52 gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5560dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
