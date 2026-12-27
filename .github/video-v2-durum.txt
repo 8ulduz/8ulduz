@@ -34,14 +34,6 @@ v2 ölçü: xeber axtaris 2 s, boya 15 s (11), qelem 0 s (0), cem 33 s, video 14
 v2 mərhələ: xeber son-kadr +76102 ms · 16:56:10
 v2 ölçü: baxis axtaris 1 s, boya 0 s (0), qelem 84 s (66), cem 87 s, video 2 s, 720x1280, yuk 3.0 · 16:56:27
 v2 ölçü: baxis axtaris 1 s, boya 6 s (6), qelem 22 s (66), cem 33 s, video 2 s, 720x1280, yuk 2.6 · 16:57:05
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 5981dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182225 4dəq eyni video | 2137205380564316568 104dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 5981dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182225 4dəq eyni video | 2137205380564316568 104dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
 v2 merhele: instagram hazırlıq 89 s, növbə 0 s, qalıb 130 s
 v2 post: instagram — son 24 saatda API ilə 84/100
 v2 post: instagram — https://www.instagram.com/reel/DhdaKwjKcQE/
@@ -73,6 +65,15 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels v
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5982dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 104dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5982dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 105dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber endirme kohne cəhd 2 · 16:58:34
+v2 hava: eyni video artıq növbədədir
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, son saatda 0
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 post: tiktok — TikTok fasiləsi 2026-12-27T17:02:33.000Z, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 post: tiktok — TikTok fasiləsi 2026-12-27T17:02:33.000Z, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
@@ -83,13 +84,12 @@ v2 skip: ig-18122040725045596 — texnologiya videosu sahibin qərarı ilə daya
 v2 skip: 2137214942222880830 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58865 — mövzu seçimi bağlıdır
 v2 skip: 2137212971835117755 — mövzu seçimi bağlıdır
-v2 skip: ig-17921126277481171 — eyni hadisə 1509 dəq əvvəl
+v2 skip: ig-17921126277481171 — eyni hadisə 1510 dəq əvvəl
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
 v2 skip: 2137186898024022210 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5982dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 105dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 467 ms — gələn 130, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: xeber endirme kohne cəhd 2 · 16:58:34
+v2 secim: 440 ms — gələn 130, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
