@@ -36,7 +36,6 @@ v2 montaj: kino cəhd 7 · 12:41:12
 v2 montaj: kino nitq dil cəhd 7 · 12:41:28
 v2 montaj: kino cəhd 1 · 12:45:05
 v2 gecikme: tg-kulis_az/9675 — Ölsəm bağışla — aşkar 91310131 s, endirmə 0 s, tərcümə 16 s, montaj 74 s, yükləmə 48 s, cəmi 91310273 s, təzə deyil facebook=https://www.facebook.com/reel/1590899042953369 instagram=https://www.instagram.com/reel/Dhc9floljyc/
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 2 təsdiq 16 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5731dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-unikal_az/102913 — köhnə xəbər: ilk dərc 277 dəq əvvəl (h�
 v2 skip: 2137123782644859280 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 2 təsdiq 16 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5732dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
