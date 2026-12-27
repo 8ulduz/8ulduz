@@ -34,7 +34,6 @@ v2 mərhələ: xeber kadr +3814 ms · 16:15:06
 v2 mərhələ: xeber yoxlama +5510 ms · 16:15:08
 v2 mərhələ: xeber nitq +9618 ms · 16:15:12
 v2 mərhələ: xeber basliq +40224 ms · 16:15:43
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 16 digər 2 təsdiq 20 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 8 digər 1 təsdiq 20 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5939dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: önbaxış xəbərə yol verir · 16:15:44
@@ -93,3 +92,4 @@ v2 skip: 2137186898024022210 — mövzu seçimi bağlıdır
 v2 skip: tg-ikisahil/51235 — köhnə xəbər: ilk dərc 485 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 16 digər 2 təsdiq 20 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 8 digər 1 təsdiq 20 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5941dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
