@@ -38,8 +38,6 @@ v2 mərhələ: sahib nitq +6450 ms · 15:02:53
 v2 mərhələ: sahib ffmpeg +11020 ms · 15:02:57
 v2 mərhələ: sahib son-kadr +27823 ms · 15:03:14
 v2 gecikme: 2135780450429792583 — Yaponiyada qorumaların çantaları gülləkeçirməz qalxana çevrilir — aşkar 339053 s, endirmə 0 s, tərcümə 10 s, montaj 23 s, yükləmə 51 s, cəmi 339142 s, təzə deyil facebook=https://www.facebook.com/reel/29795885786694700 instagram=https://www.instagram.com/reel/DhdNJJ_hd9p/ telegram=https://t.me/sekkizulduz_az/2114
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 19:14:35 gün AZ 16 digər 2 təsdiq 17 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 19:15:03 gün AZ 8 digər 1 təsdiq 17 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5871dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52677 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 19:14:35 gün AZ 16 digər 2 təsdiq 17 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 19:15:03 gün AZ 8 digər 1 təsdiq 17 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5871dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52677 3dəq keçdi
@@ -75,6 +73,19 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 19:14:35 gün AZ 16 digər 2 təsdiq 17 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 19:15:03 gün AZ 8 digər 1 təsdiq 17 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5872dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52677 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 19:14:35 gün AZ 16 digər 2 təsdiq 17 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 19:15:03 gün AZ 8 digər 1 təsdiq 17 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5872dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52677 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2136151668609974632 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133971935931576789 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136223889747497254 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
+v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
 v2 skip: tg-ikisahil/51235 — köhnə xəbər: ilk dərc 416 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/219333 — mövzu seçimi bağlıdır
 v2 skip: 2137173149556920501 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -82,14 +93,3 @@ v2 skip: tg-lent_az/85187 — köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd
 v2 skip: 2137162318463001026 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 19:14:35 gün AZ 16 digər 2 təsdiq 17 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 19:15:03 gün AZ 8 digər 1 təsdiq 17 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5872dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52677 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 592 ms — gələn 122, blok 5, köhnə 2, təkrar 50, sahib 0, təcili 1, az 0, dünya 35, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 75/75, müddət 10207 ms, yeni video yoxdur
-v2 fetch: IG sıra kes/422/8/4/0,kes/30/8/4/0,kes/181/8/8/0,kes/602/8/3/3,kes/362/8/5/0,kes/392/8/4/3,kes/211/8/2/2,kes/693/8/8/7,kes/753/8/4/0,kes/783/8/4/4,kes/572/8/2/2,kes/542/8/6/6,kes/332/8/2/2,kes/120/8/2/2,kes/241/8/3/1,kes/150/8/8/8,kes/60/8/5/5,ok/0/8/8/7, sorğu 1, saat 99/100
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11212 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 3/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11402 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 120
