@@ -35,7 +35,6 @@ v2 mərhələ: xeber endirme +253 ms · 17:58:24
 v2 mərhələ: xeber kadr +3068 ms · 17:58:27
 v2 mərhələ: xeber yoxlama +5090 ms · 17:58:29
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:58:36
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6042dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 1dəq keçdi | tg-Axaraz/144667 117dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 146dəq mövzu seçimi bağlıdır | 2137205380564316568 165dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — TikTok fasiləsi 2026-12-27T18:02:24.000Z, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 skip: 2137210042424115450 — mövzu seçimi bağlıdır
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 118dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 166dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
