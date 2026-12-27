@@ -34,7 +34,6 @@ v2 mərhələ: xeber ffmpeg +13780 ms · 14:57:03
 v2 ölçü: xeber başlayır, video 40 s, nişan 1, başlıq 0, qalan 277 s · 14:57:03
 v2 ölçü: xeber axtaris 4 s, boya 0 s (0), qelem 41 s (180), cem 79 s, video 40 s, 850x754, yuk 5.6 · 14:58:22
 v2 mərhələ: xeber son-kadr +93599 ms · 14:58:22
-v2 sahib: 0 növbədə, təzə 0
 v2 merhele: instagram hazırlıq 171 s, növbə 0 s, qalıb 13 s
 v2 post: instagram — son 24 saatda API ilə 80/100
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 19:14:35 gün AZ 16 digər 2 təsdiq 17 şəxsi 11, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 19:15:03 gün AZ 7 digər 1 təsdiq 17 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 3 digər 1 təsdiq 9 şəxsi 6
@@ -93,3 +92,4 @@ v2 skip: tg-lent_az/85187 — köhnə xəbər: ilk dərc 210 dəq əvvəl (hədd
 v2 skip: 2137158726289174963 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 19:14:35 gün AZ 16 digər 2 təsdiq 17 şəxsi 11, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 19:15:03 gün AZ 8 digər 1 təsdiq 17 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5866dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2135780450429792583
