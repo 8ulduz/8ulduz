@@ -38,7 +38,6 @@ v2 mərhələ: xeber kadr +2216 ms · 07:48:13
 v2 mərhələ: xeber yoxlama +2588 ms · 07:48:13
 v2 mərhələ: xeber nitq +6709 ms · 07:48:17
 v2 montaj: xeber nitq replika cəhd 1 · 07:48:51
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5435dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 1 təsdiq 9 şəxsi 3
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5435dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-qaynarinfo/20246 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2137054683722068422 — təhlükəsizlik rəddi yapışıqdır (qan: Təyyarənin raket təhlükəsinə qarşı müdafiə manevri etməsi.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 1 təsdiq 9 şəxsi 3
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5436dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
