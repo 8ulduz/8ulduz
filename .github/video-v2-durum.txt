@@ -36,10 +36,6 @@ v2 mərhələ: xeber2 yoxlama +6133 ms · 16:56:03
 v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 16:56:08
 v2 ölçü: xeber axtaris 2 s, boya 15 s (11), qelem 0 s (0), cem 33 s, video 14 s, 720x1280, yuk 2.7 · 16:56:10
 v2 mərhələ: xeber son-kadr +76102 ms · 16:56:10
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 18 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 5980dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182225 2dəq keçdi | 2137205380564316568 102dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 18 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 5980dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182225 2dəq eyni video | 2137205380564316568 102dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -73,6 +69,11 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels v
 v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 5980dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182225 3dəq eyni video | 2137205380564316568 103dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 5980dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182225 3dəq eyni video | 2137205380564316568 103dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 tesdiq: tg-cbctvaz/76009 — Rus dronu Kiyevin Troyeshchyna yaşayış massivində çoxmərtəbəli yaşayış binasına zərbə endirdi. — mesaj 4611
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
@@ -90,6 +91,5 @@ v2 skip: 2137186898024022210 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 10 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 5980dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182225 3dəq eyni video | 2137205380564316568 103dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 506 ms — gələn 130, blok 8, köhnə 0, təkrar 53, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 446 ms — gələn 130, blok 8, köhnə 0, təkrar 53, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
-v2 tesdiq: tg-cbctvaz/76009 — Rus dronu Kiyevin Troyeshchyna yaşayış massivində çoxmərtəbəli yaşayış binasına zərbə endirdi. — mesaj 4611
