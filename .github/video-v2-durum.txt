@@ -37,7 +37,6 @@ v2 mərhələ: xeber endirme +4991 ms · 18:45:32
 v2 montaj: xeber endirme tekrar cəhd 1 · 18:45:37
 v2 gecikme: tg-globalinfo_az/52686 — Lerik rayonunun Veri kəndində kənd həyatını əks etdirən maraqlı görüntülər yayılıb. — aşkar 69 s (ilk oxunuş 67 s, növbə 2 s), endirmə 1 s, tərcümə 24 s, montaj 35 s, yükləmə 54 s, cəmi 190 s, təzə facebook=https://www.facebook.com/reel/1605160718035319 instagram=https://www.instagram.com/reel/Dhdmj3jxJDg/
 v2 ölçü: baxis axtaris 17 s, boya 0 s (0), qelem 178 s (139), cem 253 s, video 43 s, 480x852, yuk 3.6 · 18:47:30
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 6091dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-futbolpressaz/58865 — mövzu seçimi bağlıdır
 v2 skip: 2137214712614171027 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 6093dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
