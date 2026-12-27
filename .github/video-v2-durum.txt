@@ -28,16 +28,9 @@ v2 mərhələ: xeber basliq +28789 ms · 19:03:21
 v2 montaj: önbaxış xəbərə yol verir · 19:03:22
 v2 mərhələ: xeber ffmpeg +29782 ms · 19:03:22
 v2 ölçü: xeber başlayır, video 60 s, nişan 2, başlıq 1, qalan 315 s · 19:03:22
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6107dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204612 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 20 s · 19:03:47
 v2 mərhələ: xeber2 endirme +263 ms · 19:03:47
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6107dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204612 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 kadr +2986 ms · 19:03:50
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6107dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182232 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 yoxlama +4985 ms · 19:03:52
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
@@ -75,21 +68,28 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6108dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182232 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2137254687854256322 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219371 — mövzu seçimi bağlıdır
-v2 skip: 2137251365416300971 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6108dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182232 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6108dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182232 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: ig-17967148904998714 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın dəsmal tapa bilməməsi.)
 v2 skip: 2137245363807695221 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58869 — mövzu seçimi bağlıdır
 v2 skip: ig-18351834817256088 — mövzu seçimi bağlıdır
 v2 skip: 2137235402805149819 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2137234244187652503 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/43523 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-fanat_az/32452 — mövzu seçimi bağlıdır
 v2 skip: 2137230143462732123 — mövzu seçimi bağlıdır
 v2 skip: 2137229379902038104 — mövzu seçimi bağlıdır
 v2 skip: 2137228299483169256 — mövzu seçimi bağlıdır
 v2 skip: 2137224493445927217 — mövzu seçimi bağlıdır
+v2 skip: 2137221128678789239 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137220879155331191 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 22 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6108dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182232 2dəq keçdi
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 6109dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182232 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1524 ms — gələn 144, blok 18, köhnə 0, təkrar 51, sahib 0, təcili 1, az 0, dünya 33, geniş 0, 6dəq-az 1, kvota-az 0
+v2 tesdiq: tg-oxuaze/204610 — təsdiq müddəti bitdi
