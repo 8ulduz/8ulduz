@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1798357029,
+ "yenilendi": 1798368831,
  "qv": 2,
  "bloklar": [
   {
@@ -149,6 +149,28 @@
     "https://www.facebook.com/reel/1711156113737153/"
    ],
    "t": 1798357029
+  },
+  {
+   "acar": "basliq:facebook:2531328467399253:2266825654235473",
+   "tip": "iz",
+   "bitir": 1798455106,
+   "soz": [
+    "antik",
+    "qızıl",
+    "qələm",
+    "yazı",
+    "zaman",
+    "forma",
+    "fizik",
+    "olara",
+    "dəyiş"
+   ],
+   "sebeb": "facebook: eyni başlıq 144 dəqiqə arayla (oxşarlıq 0.82)",
+   "postlar": [
+    "https://www.facebook.com/reel/2531328467399253/",
+    "https://www.facebook.com/reel/2266825654235473/"
+   ],
+   "t": 1798368831
   }
  ],
  "gorulen": {
@@ -164,6 +186,7 @@
   "iz:facebook:1218709323827821:1563930788936312": 1798315645,
   "iz:facebook:1964929044885705:1563930788936312": 1798315645,
   "turkiye:facebook:2026-12-27": 1798357029,
-  "turkiye:instagram:2026-12-27": 1798357029
+  "turkiye:instagram:2026-12-27": 1798357029,
+  "basliq:facebook:2531328467399253:2266825654235473": 1798368831
  }
 }
