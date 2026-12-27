@@ -38,10 +38,6 @@ v2 gecikme: ig-18221346508362173 — Gəncə “Abad məhəllə” layihəsinin 
 v2 mərhələ: xeber kadr +3698 ms · 13:04:09
 v2 mərhələ: xeber yoxlama +4713 ms · 13:04:10
 v2 montaj: xeber yoxlama movzu cəhd 1 · 13:04:16
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 11 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5750dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42584 57dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 11 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5750dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42584 57dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
@@ -75,8 +71,9 @@ v2 az: 2 namizəd (başqa 2): 2135726299671142863 5751dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 post: sahib tg-minval_az/175259 — natamam, qəbz telegram, facebook, instagram, tiktok
 v2 sahib: tg-minval_az/175259 natamam, nəticə çatdı
-v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-telegrafmedia/42584 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 11 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5751dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42584 59dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2137158726289174963 — mövzu seçimi bağlıdır
 v2 skip: 2137156559608123647 — mövzu seçimi bağlıdır
 v2 skip: 2137148995742921033 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -88,8 +85,11 @@ v2 skip: tg-apa_az/132868 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiy
 v2 skip: ig-18184007803453051 — eyni video
 v2 skip: 2137133894466166808 — mövzu seçimi bağlıdır
 v2 skip: 2137131374192533899 — mövzu seçimi bağlıdır
-v2 skip: tg-Axaraz/144653 — köhnə xəbər: ilk dərc 295 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-Axaraz/144653 — köhnə xəbər: ilk dərc 296 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137130870859280867 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 11 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5751dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42584 59dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 620 ms — gələn 138, blok 12, köhnə 2, təkrar 51, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
