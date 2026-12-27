@@ -38,7 +38,6 @@ v2 ölçü: xeber başlayır, video 11 s, nişan 1, başlıq 1, qalan 337 s · 1
 v2 ölçü: xeber axtaris 4 s, boya 23 s (17), qelem 0 s (0), cem 38 s, video 11 s, 432x842, yuk 1.9 · 13:42:32
 v2 mərhələ: xeber son-kadr +49928 ms · 13:42:32
 v2 gecikme: tg-mediaaznews/219336 — "İçərişəhər" metro stansiyasında Yeni il ab-havası! — aşkar 12 s (ilk oxunuş 12 s, növbə 1 s), endirmə 2 s, tərcümə 8 s, montaj 43 s, yükləmə 88 s, cəmi 157 s, təzə instagram=https://www.instagram.com/reel/DhdD7hGKXK8/
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 18:03:22 gün AZ 13 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 18:04:03 gün AZ 5 digər 1 təsdiq 17 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5799dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137141449141674202 — mövzu seçimi bağlıdır
 v2 skip: 2137141441826591042 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 18:03:22 gün AZ 13 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 18:04:03 gün AZ 5 digər 1 təsdiq 17 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5801dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
