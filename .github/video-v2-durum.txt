@@ -38,14 +38,6 @@ v2 ölçü: baxis axtaris 5 s, boya 0 s (0), qelem 26 s (116), cem 71 s, video 4
 v2 mərhələ: sahib ffmpeg +54455 ms · 14:48:33
 v2 mərhələ: sahib son-kadr +67852 ms · 14:48:47
 v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — son 24 saatda API ilə 79/100
-v2 tesdiq: 2137156539891024096 — Mətbəx tullantılarından yeni bitkilərin necə yetişdirilməsi nümayiş olunur. — mesaj 4585
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 9, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5852dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 2892dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 9, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5852dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 2892dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 9, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5853dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 2892dəq sahibin videosu artıq paylaşılıb
@@ -71,6 +63,20 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5853dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5853dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 sahib: 2136471241896923389 natamam, nəticə çatdı
+v2 post: 2136471241896923389 — Bakının ən sevimli yerlərindən biri, göyərçinlər də bu mənzərəyə ayrı gözəllik qatır — facebook, instagram, telegram
+v2 merhele: 2136471241896923389 — aşkar 173448 s, endirmə 0 s, tərcümə 53 s, montaj 19 s, yükləmə 56 s, cəmi 173581 s
+v2 gecikme: 2136471241896923389 — Bakının ən sevimli yerlərindən biri, göyərçinlər də bu mənzərəyə ayrı gözəllik qatır — aşkar 173448 s, endirmə 0 s, tərcümə 53 s, montaj 19 s, yükləmə 56 s, cəmi 173581 s, təzə deyil facebook=https://www.facebook.com/reel/3048432618855946 instagram=https://www.instagram.com/reel/DhdLfgFKSRT/ telegram=https://t.me/sekkizulduz_az/2113
+v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
+v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5853dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136223889747497254 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
@@ -78,18 +84,12 @@ v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
-v2 skip: tg-ikisahil/51235 — köhnə xəbər: ilk dərc 397 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51235 — köhnə xəbər: ilk dərc 398 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-mediaaznews/219333 — mövzu seçimi bağlıdır
 v2 skip: 2137173149556920501 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-lent_az/85187 — köhnə xəbər: ilk dərc 197 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137158726289174963 — mövzu seçimi bağlıdır
 v2 skip: 2137156562749727133 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137156559608123647 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5853dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 549 ms — gələn 125, blok 7, köhnə 2, təkrar 50, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
-v2 sahib: 2136471241896923389 natamam, nəticə çatdı
-v2 post: 2136471241896923389 — Bakının ən sevimli yerlərindən biri, göyərçinlər də bu mənzərəyə ayrı gözəllik qatır — facebook, instagram, telegram
-v2 merhele: 2136471241896923389 — aşkar 173448 s, endirmə 0 s, tərcümə 53 s, montaj 19 s, yükləmə 56 s, cəmi 173581 s
-v2 gecikme: 2136471241896923389 — Bakının ən sevimli yerlərindən biri, göyərçinlər də bu mənzərəyə ayrı gözəllik qatır — aşkar 173448 s, endirmə 0 s, tərcümə 53 s, montaj 19 s, yükləmə 56 s, cəmi 173581 s, təzə deyil facebook=https://www.facebook.com/reel/3048432618855946 instagram=https://www.instagram.com/reel/DhdLfgFKSRT/ telegram=https://t.me/sekkizulduz_az/2113
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 15 digər 2 təsdiq 17 şəxsi 11, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 1 təsdiq 17 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5854dəq sahibin videosu artıq paylaşılıb
