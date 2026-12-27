@@ -37,10 +37,6 @@ v2 mərhələ: xeber basliq +24033 ms · 17:07:53
 v2 mərhələ: xeber ffmpeg +28430 ms · 17:07:57
 v2 ölçü: xeber başlayır, video 19 s, nişan 1, başlıq 1, qalan 284 s · 17:07:57
 v2 mərhələ: xeber son-kadr +44288 ms · 17:08:13
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 post: instagram — son 24 saatda API ilə 85/100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 21:33:54 gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 5992dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52682 2dəq eyni video | 2137205380564316568 114dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +70,10 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-globalinfo_az/52682 — Rumıniyanın dünyaca məşhur pop və dance musiqi qrupu “Akcent” Azərbaycana səfər edib. — facebook, instagram
 v2 merhele: tg-globalinfo_az/52682 — aşkar 48 s (ilk oxunuş 43 s, növbə 5 s), endirmə 2 s, tərcümə 24 s, montaj 20 s, yükləmə 39 s, cəmi 139 s
 v2 gecikme: tg-globalinfo_az/52682 — Rumıniyanın dünyaca məşhur pop və dance musiqi qrupu “Akcent” Azərbaycana səfər edib. — aşkar 48 s (ilk oxunuş 43 s, növbə 5 s), endirmə 2 s, tərcümə 24 s, montaj 20 s, yükləmə 39 s, cəmi 139 s, təzə facebook=https://www.facebook.com/reel/1942580943772398 instagram=https://www.instagram.com/reel/DhdbcOghsaN/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5992dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 115dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
@@ -88,8 +88,8 @@ v2 skip: 2137212971835117755 — mövzu seçimi bağlıdır
 v2 skip: ig-17921126277481171 — eyni hadisə 1520 dəq əvvəl
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5992dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 115dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5993dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 115dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 457 ms — gələn 127, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 489 ms — gələn 127, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
