@@ -38,10 +38,6 @@ v2 gecikme: tg-xeberleroxu/182225 — Quba rayonunda avtomobil yolunda qaya uçq
 v2 montaj: xeber cəhd 2 yoxlanır, ilk dərcdən 359 s · 16:58:33
 v2 mərhələ: xeber endirme +128 ms · 16:58:33
 v2 montaj: xeber endirme kohne cəhd 2 · 16:58:34
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5985dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 107dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5985dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 107dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +70,15 @@ v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
 v2 post: sahib 2135780450429792583 — natamam, qəbz telegram, facebook, instagram, youtube
 v2 hava: eyni video artıq növbədədir
 v2 sahib: 2135780450429792583 natamam, nəticə çatdı
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5986dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 108dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 skip: 2136223889747497254 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136560110272987154 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
 v2 skip: ig-18122040725045596 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -86,10 +91,5 @@ v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5986dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 108dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1612 ms — gələn 127, blok 7, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 63/66, fasilə 4, müddət 11396 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 11396 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 1289 ms — gələn 127, blok 7, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
