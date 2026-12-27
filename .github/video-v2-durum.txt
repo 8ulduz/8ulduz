@@ -38,8 +38,6 @@ v2 gecikme: tg-xeberleroxu/182225 — Quba rayonunda avtomobil yolunda qaya uçq
 v2 montaj: xeber cəhd 2 yoxlanır, ilk dərcdən 359 s · 16:58:33
 v2 mərhələ: xeber endirme +128 ms · 16:58:33
 v2 montaj: xeber endirme kohne cəhd 2 · 16:58:34
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5983dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 105dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +72,12 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels v
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5984dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 106dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5984dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 106dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136223889747497254 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
@@ -84,12 +88,8 @@ v2 skip: ig-18122040725045596 — texnologiya videosu sahibin qərarı ilə daya
 v2 skip: 2137214942222880830 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58865 — mövzu seçimi bağlıdır
 v2 skip: 2137212971835117755 — mövzu seçimi bağlıdır
-v2 skip: ig-17921126277481171 — eyni hadisə 1511 dəq əvvəl
+v2 skip: ig-17921126277481171 — eyni hadisə 1512 dəq əvvəl
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
-v2 skip: 2137186898024022210 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5984dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 106dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 447 ms — gələn 128, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 24, geniş 0, 6dəq-az 0, kvota-az 0
-v2 hava: eyni video artıq növbədədir
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5984dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 107dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
