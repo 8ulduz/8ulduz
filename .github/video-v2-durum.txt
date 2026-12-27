@@ -45,10 +45,6 @@ v2 az: 2 namizəd (başqa 2): 2135726299671142863 5993dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5993dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 115dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5993dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 116dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
@@ -74,6 +70,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels v
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5994dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 116dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5994dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 116dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
@@ -81,15 +81,15 @@ v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136560110272987154 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-xqazeti/43523 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-fanat_az/32452 — mövzu seçimi bağlıdır
 v2 skip: ig-18122040725045596 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137214942222880830 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58865 — mövzu seçimi bağlıdır
 v2 skip: 2137212971835117755 — mövzu seçimi bağlıdır
-v2 skip: ig-17921126277481171 — eyni hadisə 1521 dəq əvvəl
+v2 skip: ig-17921126277481171 — eyni hadisə 1522 dəq əvvəl
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5994dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 116dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 2 namizəd (başqa 2): 2135726299671142863 5994dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 117dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 494 ms — gələn 127, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 476 ms — gələn 127, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
