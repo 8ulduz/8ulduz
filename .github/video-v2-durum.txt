@@ -36,7 +36,6 @@ v2 mərhələ: sahib kadr +1563 ms · 17:49:29
 v2 mərhələ: sahib yoxlama +3533 ms · 17:49:31
 v2 mərhələ: sahib nitq +3533 ms · 17:49:31
 v2 mərhələ: sahib basliq +3534 ms · 17:49:31
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-xeberleroxu/182227 — Biləsuvarda məscidin həyətini su basıb — facebook, instagram
 v2 merhele: tg-xeberleroxu/182227 — aşkar 83 s (ilk oxunuş 82 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 176 s, yükləmə 57 s, cəmi 331 s
 v2 gecikme: tg-xeberleroxu/182227 — Biləsuvarda məscidin həyətini su basıb — aşkar 83 s (ilk oxunuş 82 s, növbə 1 s), endirmə 2 s, tərcümə 9 s, montaj 176 s, yükləmə 57 s, cəmi 331 s, təzə facebook=https://www.facebook.com/reel/2593301327814876 instagram=https://www.instagram.com/reel/DhdgDGRyO5m/
@@ -93,3 +92,4 @@ v2 skip: 2137201298084667446 — mövzu seçimi bağlıdır
 v2 skip: 2137199898277937578 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 21:56:52 gün AZ 21 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 21:57:57 gün AZ 13 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6034dəq sahibin videosu artıq paylaşılıb | 2137210042424115450 138dəq mövzu seçimi bağlıdır | 2137205380564316568 157dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
