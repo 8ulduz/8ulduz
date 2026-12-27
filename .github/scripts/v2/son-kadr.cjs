@@ -134,34 +134,81 @@ function duzelt(o, xerite, qaliq, cehd) {
     l<=x && t<=y && l+a>=x+w && t+b>=y+h)),...yeni];
   return true;
 }
+// İmzalı önbaxışın bərpası və altı kadrın çıxarılması demonun xəbər
+// dövrəsini saxlamır. İşçiyə nə botun, nə də modelin açarları verilir.
+function ayriIs(data) {
+  const env=Object.fromEntries(["PATH","HOME","LANG","TMPDIR","TEMP","TMP","SystemRoot","LD_LIBRARY_PATH","VIDEO_SIL_QOVLUQ"]
+    .filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
+  return new Promise(resolve=>{
+    let child, netice, xeta=false;
+    const dayan=()=>{
+      if (xeta) return;
+      xeta=true;
+      try { if (child?.pid && !child.killed) child.kill("SIGKILL"); } catch { /* artıq çıxıb */ }
+      resolve(null);
+    };
+    try {
+      child=require("node:child_process").fork(__filename,[],{
+        env,execArgv:[],stdio:["ignore","ignore","ignore","ipc"],windowsHide:true,
+        timeout:data.out ? 300000 : 165000,killSignal:"SIGKILL"
+      });
+      child.once("message",x=>{ netice=x; });
+      child.on("error",dayan);
+      child.once("exit",code=>resolve(code===0 && !xeta ? netice : null));
+      if (process.platform==="linux" && child.pid>1) {
+        try { os.setPriority(child.pid,10); } catch { /* Vaxt hədləri qüvvədədir. */ }
+      }
+      child.send(data,err=>{ if (err) dayan(); });
+    } catch { dayan(); }
+  });
+}
+// Giriş və çıxışın yoxlanması da ayrıca prosesdədir. Xətada əvvəlki
+// montajın faylı hazır nəticə kimi qaytarılmır.
+function berpaEt({file,out,iz,ortuk,yazilar}) {
+  if (MD.hash(file)!==iz) return null;
+  const p=MD.probe(file);
+  if (!p || p.width!==1080 || p.height!==1920 || !(p.duration>0 && p.duration<=181)) return null;
+  const r=require("../video-berpa.cjs").berpa({file,ortuk,yazilar,dir:path.dirname(out)});
+  if (!r.ok || r.file===file) return null;
+  try {
+    const ff=spawnSync("ffmpeg",[
+      "-nostdin","-v","error","-y","-threads","2","-i",r.file,"-map","0:v:0","-map","0:a:0?",
+      "-threads:v","2","-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p",
+      "-c:a","copy","-movflags","+faststart",out
+    ],{timeout:120000,killSignal:"SIGKILL"});
+    if (ff.status!==0) return null;
+  } finally { r.temizle(); }
+  const q=MD.probe(out);
+  if (!q || q.audio!==p.audio || Math.abs(q.duration-p.duration)>.15 || MD.hash(file)!==iz) return null;
+  return MD.hash(out);
+}
+function kadrYoxla({file,dir,anlar},opts={},env={}) {
+  const kadrlar=(opts.kadrlar || MD.kadrlar)(file,dir,spawnSync,true,anlar);
+  if (kadrlar.length<3 || ((!opts.kadrlar || env.GITHUB_ACTIONS==="true") && kadrlar.length!==6)) return null;
+  let sebeb="";
+  const gorunur=opts.bloklarVar ? opts.bloklarVar(kadrlar) : bloklarVar(kadrlar,spawnSync,s=>{sebeb=s;});
+  return {kadrlar,gorunur,sebeb};
+}
+if (require.main===module && process.send) process.once("message",data=>{
+  const r=data.out ? berpaEt(data) : kadrYoxla(data);
+  process.send(r,()=>process.disconnect());
+});
 // Köhnə önbaxışda yeni şəxsi əmr veriləndə orijinal montaj artıq
 // brendlidir. İmzalanmış girişi saxla. Yalnız tapılan dar sahələri
 // təmizlə, səsi köçür, nə kəsim, nə də ikinci başlıq əlavə et.
 async function onbaxis(file, out, iz, izler, ctx) {
   if (!izler.length || MD.hash(file)!==iz) return false;
-  const p=MD.probe(file);
-  if (!p || p.width!==1080 || p.height!==1920 || !(p.duration>0 && p.duration<=181)) return false;
   const o={yazilar:[[.01,.71,.85,.14]],ortuk:[],danisiq:[]};
   const m={sx:1080,sy:1920,dx:0,dy:0};
   for (let i=0;i<2;i++) {
     if (!duzelt(o,m,izler,i)) return false;
     const boxes=o.ortuk;
     if (boxes.reduce((s,b)=>s+b[2]*b[3],0)>.22) return false;
-    const r=require("../video-berpa.cjs").berpa({file,...o,dir:path.dirname(out)});
-    if (!r.ok || r.file===file) return false;
-    try {
-      await require("node:util").promisify(require("node:child_process").execFile)("ffmpeg",[
-        "-nostdin","-v","error","-y","-threads","2","-i",r.file,"-map","0:v:0","-map","0:a:0?",
-        "-threads:v","2","-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p",
-        "-c:a","copy","-movflags","+faststart",out
-      ],{timeout:120000,killSignal:"SIGKILL"});
-    } finally { r.temizle(); }
-    const q=MD.probe(out);
-    if (!q || q.audio!==p.audio || Math.abs(q.duration-p.duration)>.15 || MD.hash(file)!==iz) return false;
-    const hash=MD.hash(out);
+    const hash=await ayriIs({file,out,iz,ortuk:boxes,yazilar:o.yazilar});
+    if (!hash || MD.hash(file)!==iz || MD.hash(out)!==hash) return false;
     izler=null;
     const sebeb=await (ctx.opts.sonYoxla || yoxla)(out,{...ctx,qaliq:q=>{izler=q;}});
-    if (!sebeb && !izler && MD.hash(out)===hash) return true;
+    if (!sebeb && !izler && MD.hash(out)===hash && MD.hash(file)===iz) return true;
     if (!izler) return false;
   }
   return false;
@@ -182,11 +229,16 @@ function ozYazimiz(title,subs,subAlt,duration,anlar) {
 }
 async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya, yenidenOlc, blokOrtulu, anlar, mezmun }) {
   if (mezmun?.length) redaksiya={...redaksiya,mezmun};
+  let dir;
   try {
-    const kadrlar = (opts.kadrlar || MD.kadrlar)(file, path.join(path.dirname(file), "son-kadr"), spawnSync, true, anlar);
-    if (kadrlar.length < 3 || ((!opts.kadrlar || env?.GITHUB_ACTIONS === "true") && kadrlar.length !== 6)) return "son kadrlar oxunmadı";
-    let sebeb = "";
-    const gorunur = opts.bloklarVar ? opts.bloklarVar(kadrlar) : bloklarVar(kadrlar, spawnSync, s => { sebeb = s; });
+    // Montajçıda öz vaxt həddini qoruyan kadrlar() var. Demon isə
+    // köhnə paketləri ayrıca qovluqda və ayrıca prosesdə yoxlayır.
+    if (env?.VIDEO_V2_MONTAJ==="1" && !opts.kadrlar && !opts.bloklarVar)
+      dir=fs.mkdtempSync(path.join(path.dirname(file),"son-kadr-"));
+    const yerli=dir ? await ayriIs({file,dir,anlar}) :
+      kadrYoxla({file,dir:path.join(path.dirname(file),"son-kadr"),anlar},opts,env);
+    if (!yerli) return "son kadrlar oxunmadı";
+    const {kadrlar,gorunur,sebeb}=yerli;
     if (!gorunur) return sebeb || "8ulduz.az loqosu, sayt nişanı və ya ağ başlıq bütün kadrlarda görünmür";
     const cavab = await (opts.sorgu || Y.sorgu)(Y.ORTUK_YOXLA, kadrlar, { env, fetch:f, log, gemini:opts.gemini, tercume, redaksiya });
     if (Y.temizSon(cavab)) return "";
@@ -235,6 +287,7 @@ async function yoxla(file, { env, log, f, opts, menbe, qaliq, tercume, redaksiya
     }
     if (cavab != null) return "Kadr cavabı natamamdır";
   } catch (e) { return Y.kadrXetasi(e); }
+  finally { if (dir) fs.rmSync(dir,{recursive:true,force:true}); }
   return "mənbə örtüyü yoxlanmadı";
 }
 module.exports = { ozYazimiz, onbaxis, duzelt, qeyd, temiz, VERSIYA, yoxla, blokVar, bloklarVar };

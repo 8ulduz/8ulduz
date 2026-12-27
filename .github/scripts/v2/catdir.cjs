@@ -41,8 +41,21 @@ function izle(is) {
   isler.add(is);
   return is.finally(() => isler.delete(is));
 }
+// Hər dövrədə eyni növbənin ikinci oxunuşunu açma. Ayrı işlər
+// bir-birini gözləmir, amma demon çıxanda hamısı bitir().
+const aktiv = new WeakMap();
+function fon(state, ad, fn, log) {
+  let s = aktiv.get(state);
+  if (!s) { s = new Set(); aktiv.set(state,s); }
+  if (s.has(ad)) return;
+  s.add(ad);
+  const is = Promise.resolve().then(fn)
+    .catch(()=>log("v2 "+ad+": əməliyyat tamamlanmadı, növbəti dövrədə yoxlanacaq"))
+    .finally(()=>s.delete(ad));
+  void izle(is);
+}
 async function bitir() {
   // Son göndəriş bitərkən müvəqqəti faylın silinməsi də başlaya bilər.
   while (isler.size) await Promise.allSettled([...isler]);
 }
-module.exports = { hesab, basla, bitir, izle };
+module.exports = { hesab, basla, bitir, izle, fon };

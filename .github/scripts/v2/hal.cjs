@@ -132,7 +132,10 @@ function birlesdir(local, remote) {
   if (Number.isSafeInteger(remote.basketbolSon) && remote.basketbolSon>(local.basketbolSon||0)) local.basketbolSon=remote.basketbolSon;
   if (remote.igBaxisHal?.t>(local.igBaxisHal?.t||0)) local.igBaxisHal=remote.igBaxisHal;
   if (remote.igBaxis?.t>(local.igBaxis?.t||0)) local.igBaxis=remote.igBaxis;
-  if (remote.kilid) local.kilid = remote.kilid;
+  // Qəbz yazılanda jurnaldan eyni kilidin JSON nüsxəsi gəlir.
+  // Yalnız başqa iş və ya başqa vaxt yerli təsdiqi qüvvədən salır.
+  if (remote.kilid && (remote.kilid.run !== local.kilid?.run || remote.kilid.t !== local.kilid?.t))
+    local.kilid = remote.kilid;
   for (const net of ["facebook","telegram","youtube"]) {
     const son = remote.fasileSon?.[net];
     if (Number.isSafeInteger(son) && son > (local.fasileSon?.[net] || 0))
@@ -245,14 +248,21 @@ async function kilidCanli(state, env, f, now, run) {
   if (await runBitib(env, f, state.kilid?.run)) { state.kilid = null; return ""; }
   return k;
 }
+const tesdiqliKilid = new WeakMap();
+function ozKilid(state, env, now) {
+  const k = state.kilid;
+  return k && k === tesdiqliKilid.get(state) && String(k.run) === String(env.GITHUB_RUN_ID || "yerli") &&
+    now >= k.t && now - k.t < 60000;
+}
 function hazir(state, env, f, now) {
+  // Seçim təsdiqli dəqiqə ərzində qəbzlərin PUT növbəsini gözləmir.
+  // Hər dərc əvvəlki kimi uzaq jurnalda, ardıcıl rezervdən keçir.
+  if (ozKilid(state,env,now)) return Promise.resolve({ok:true});
   return ardicil(state, () => kilidHazir(state, env, f, now));
 }
-const tesdiqliKilid = new WeakMap();
 async function kilidHazir(state, env, f, now) {
   const run = env.GITHUB_RUN_ID || "yerli";
-  const oz = state.kilid && tesdiqliKilid.get(state) === state.kilid && String(state.kilid.run) === String(run) && now - Number(state.kilid.t) < 60e3;
-  if (oz) return { ok: true };
+  if (ozKilid(state,env,now)) return { ok: true };
   const namized = structuredClone(state), versiya = {};
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   const k = await kilidCanli(namized, env, f, now, run);
@@ -334,7 +344,7 @@ async function bitir(state, x, now, nets, env, f, qeyriMueyyen = [], tekrar = []
 function rezerv(state, x, opts) {
   return ardicil(state, () => rezervYaz(state, x, opts));
 }
-async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run, kinoQalan } = {}) {
+async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run, kinoQalan, yoxla } = {}) {
   const namized = structuredClone(state), versiya = {};
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
@@ -386,6 +396,8 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   if (!yalniz.length) return { ok:false, sebeb:"eyni video həmin hesaba yenidən verilib" };
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
+  const sebeb = yoxla?.();
+  if (sebeb) return {ok:false,sebeb};
   kilidTut(namized, is, now);
   if (!kinoQalan) qeydPost(namized, { ...x, _rezerv:yalniz }, now, [], hava);
   if (env.GITHUB_ACTIONS === "true") {

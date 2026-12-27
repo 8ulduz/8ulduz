@@ -182,22 +182,45 @@ function qutuTesdiqi(g,state,env,now) {
   const p=state.posted?.findLast(p=>p.id===g.id);
   return p?.botTesdiq===true && p.t===g.rezT && !p.nets.includes("tiktok");
 }
-async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə, sahibNetice }) {
+// Qərar, köhnə montajın yoxlanması və botun cavabı ayrıca işləyir.
+// Gözləyərkən gələn yeni fasilə və ya şəxsi əmr də nəzərə alınır.
+const sonPlan = new WeakMap();
+function izle(ctx) {
+  const {state,log,opts,now,ustun,sahibGozleyir,fasilə} = ctx;
+  sonPlan.set(state,{ustun,sahibGozleyir,fasilə});
+  const saat = opts.saat || (opts.now ? ()=>now : Date.now);
+  const plan = {...ctx,saat,cari:()=>sonPlan.get(state)};
+  C.fon(state,"tesdiq",()=>isle(plan),log);
+  // İcazəsi artıq alınmış hesablar yeni düymə əmrinin faylını gözləmir.
+  if (state.gozle?.some(g=>g.yalnizTikTok))
+    C.fon(state,"post",()=>paketler(plan,[],true),log);
+}
+async function isle(ctx) {
+  const { state, env, f, dir, log, opts, VE, VTK, silinib, siyaset, sahibNetice, saat, cari } = ctx;
+  let {now,sahibGozleyir,fasilə} = ctx;
   const qerarlar = await qerarOxu(state,env,f,opts,now);
+  if (saat) now=saat();
+  if (cari) ({sahibGozleyir,fasilə}=cari());
   // Başlıq dəyişikliyi köhnə başlığın gözləyən təsdiqindən əvvəl oxunur.
   require("./yeni-basliq.cjs").qebul(state,qerarlar,{env,now,log,bildir:(e,s)=>(opts.bildir || require("../sahib-bot.cjs").bildir)(e,s,f)});
   // Botun yeni əmri hətta əvvəlki işçinin önbaxış keşi bitəndə də oxunur.
   if (qerarlar.some(q=>q?.emr)) {
     const r=await Emr.isle({state,env,f,dir,now,log,opts,VE,VTK,silinib,siyaset,sahibGozleyir,
-      fasilə,sahibNetice,sahibPaket},qerarlar);
+      fasilə,sahibNetice,sahibPaket,cari,saat},qerarlar);
     if (r) return r;
   }
+  return paketler(ctx,qerarlar,cari ? false : undefined);
+}
+async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siyaset, ustun, sahibGozleyir, fasilə, sahibNetice, saat, cari },qerarlar,hazir) {
   if (!state.gozle?.length) return;
   const list = state.gozle;
   let netice;
   const sıra = g => g.sahib ? (yalnizQutu(g) ? 1 : 0) : g.avto ? 4 : g.yalnizTikTok ? 3 : 2;
   for (const g of [...list].sort((a,b) => sıra(a) - sıra(b) || (yalnizQutu(a) ? tikVaxt(b)-tikVaxt(a) : 0))) {
-    if (aktiv.has(g)) continue;
+    if (hazir !== undefined && !!g.yalnizTikTok !== hazir) continue;
+    if (aktiv.has(g) || !state.gozle.includes(g)) continue;
+    if (saat) now=saat();
+    if (cari) ({ustun,sahibGozleyir,fasilə}=cari());
     const yer = env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir;
     const enc = /^[0-9a-f]{64}$/.test(g.iz) && path.join(yer, g.iz + ".enc");
     const sil = () => {
@@ -287,7 +310,8 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         (n==="telegram" ? !(state.fasileSon?.telegram>now) : R.sahibVaxti(state,n,now,env)<=now));
       if (gozle && !qabaqcadan) continue;
     }
-    const file = path.join(dir, g.iz + ".mp4");
+    const file = path.join(dir, (hazir ? "hazir-" : "") + g.iz + ".mp4");
+    const ilkinIcaze = g.icaze;
     try {
       const data = V.unseal(fs.readFileSync(enc, "utf8"), env.TELEGRAM_BOT_TOKEN, "montaj-" + g.iz);
       const x = data?.x;
@@ -342,6 +366,13 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
         }
         Son.qeyd(x,file);
         if (x.temizIz !== g.iz) { await yekun(); continue; }
+      }
+      if (cari) {
+        const plan = cari();
+        now = saat();
+        if (!state.gozle.includes(g) || ilkinIcaze !== g.icaze || now >= g.until ||
+            (yalnizQutu(g) && now >= tikSon) || plan.fasilə || (plan.sahibGozleyir && !g.sahib) ||
+            (plan.ustun && !g.yalnizTikTok)) continue;
       }
       const deps = { env, fetch: f, log, state, tikSon, qutuLimit:g.qutuLimit, qebz:H.qebz(state,x,env,f), tesdiq: g.q ? g.iz : "", now };
       if (qabaqcadan) {
@@ -445,4 +476,4 @@ async function isle({ state, env, f, dir, now, log, opts, VE, VTK, silinib, siya
   }
   return netice;
 }
-module.exports = { qutuTesdiqi, sahibUstun, berpaUstun, sahibImza, paket, avtoPaket, sahibPaket, yoxla, isle };
+module.exports = { qutuTesdiqi, sahibUstun, berpaUstun, sahibImza, paket, avtoPaket, sahibPaket, yoxla, isle, izle };

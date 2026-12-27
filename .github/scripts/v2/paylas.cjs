@@ -97,6 +97,13 @@ async function fbIg(file, x, deps) {
   const buf = fs.readFileSync(file), meta = metaOf(x,{metaKredit:true}), posted = [];
   const envIg = metaEnv(env,x);
   const nets = require("../sosial-video.cjs").networks(envIg).filter(n => !yalniz || yalniz.includes(n.name));
+  // Yerli qəbzi dərhal qeyd et. Uzaq yazının bitməsini göndərişin
+  // yekununda gözlə ki, hesab növbəsi növbəti videoya açılsın.
+  const qebzler = [];
+  async function qebziYaz(net, id) {
+    try { await qebz?.(net, id); }
+    catch { log(`v2 post: ${net} — qəbz saxlanılmadı`); }
+  }
   await Promise.all(nets.map(n => {
     // Bir təzə xəbər sahibi gözləyərkən də emal oluna bilər. İctimai
     // yazı isə yalnız hesabın ortaq növbəsində və öz rezervi ilə gedir.
@@ -141,11 +148,16 @@ async function fbIg(file, x, deps) {
           derc?.(n.name);
           return "";
         }, {onKonteyner, ...(tez && {dercSira,sonVaxt:x.xeberSon,fon:C.izle})});
-        if (r?.ok && (r.id || r.link)) { posted.push({ net: n.name, id: r.id || "", link: r.link || "" }); await qebz?.(n.name, r.id); log(`v2 post: ${n.name} — ${r.link || r.id}`); }
+        if (r?.ok && (r.id || r.link)) {
+          posted.push({ net: n.name, id: r.id || "", link: r.link || "" });
+          qebzler.push(qebziYaz(n.name, r.id));
+          log(`v2 post: ${n.name} — ${r.link || r.id}`);
+        }
         else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || (vaxtBitdi(x)?"6 dəqiqə həddi":"alınmadı"), env).slice(0, 180)}`);
       } catch (e) { log(`v2 post: ${n.name} — ${gizle(e.message || e, env).slice(0, 160)}`); }
     });
   }));
+  await Promise.all(qebzler);
   return posted;
 }
 // Kanalın gündəlik yükləmə həddi 24 saatlıq pəncərədir, ən köhnə yükləmə
