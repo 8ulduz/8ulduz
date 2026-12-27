@@ -37,16 +37,6 @@ v2 mərhələ: xeber kadr +1662 ms · 06:52:06
 v2 mərhələ: xeber yoxlama +1994 ms · 06:52:06
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:52:09
 v2 montaj: baxis cəhd 1 · 07:06:28
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5391dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 6 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5391dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 6 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5392dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 6 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5392dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 6 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 1/4
@@ -73,6 +63,21 @@ v2 ölçü: baxis axtaris 23 s, boya 0 s (0), qelem 49 s (98), cem 98 s, video 3
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5393dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5393dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — son 24 saatda API ilə 93/100
+v2 tesdiq: 2137072057825288445 — Netanyahu etiraz aksiyasında niyə iştirak etmədiyini açıqlayıb: "Mən yer üzündə ən çox təhdid edilən adamam." — mesaj 4492
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 1 digər 1 təsdiq 5 şəxsi 3
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5393dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 1 digər 1 təsdiq 5 şəxsi 3
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5393dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 10, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2136181848401412526 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136223889747497254 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
@@ -80,16 +85,11 @@ v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137077267818053779 — eyni video
 v2 skip: tg-vesti_az/102753 — təhlükəsizlik rəddi yapışıqdır (qan: qan)
 v2 skip: 2137066021013832072 — təhlükəsizlik rəddi yapışıqdır (qan: Sudanın Qedaref əyalətində silahlı qüvvələrin pilotsuz uçuş aparatı ilə hədəf alınması.)
-v2 skip: tg-ikisahil/51224 — köhnə xəbər: ilk dərc 487 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-ikisahil/51224 — köhnə xəbər: ilk dərc 488 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-qaynarinfo/20246 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137054683722068422 — təhlükəsizlik rəddi yapışıqdır (qan: Təyyarənin raket təhlükəsinə qarşı müdafiə manevri etməsi.)
 v2 skip: 2137046299430232183 — mövzu seçimi bağlıdır
 v2 skip: 2137043708289630591 — mövzu seçimi bağlıdır
 v2 skip: 2137038480811098157 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 1/4
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 1 digər 1 təsdiq 5 şəxsi 3
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5393dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 312 ms — gələn 103, blok 8, köhnə 1, təkrar 50, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 26-ci saniyədə hazırdır
-v2 post: instagram — son 24 saatda API ilə 93/100
-v2 tesdiq: 2137072057825288445 — Netanyahu etiraz aksiyasında niyə iştirak etmədiyini açıqlayıb: "Mən yer üzündə ən çox təhdid edilən adamam." — mesaj 4492
