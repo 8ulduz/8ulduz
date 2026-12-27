@@ -36,7 +36,6 @@ v2 mərhələ: sahib kadr +851 ms · 17:25:48
 v2 mərhələ: sahib yoxlama +1466 ms · 17:25:49
 v2 mərhələ: sahib nitq +1475 ms · 17:25:49
 v2 mərhələ: sahib basliq +1679 ms · 17:25:49
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 6009dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 132dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 1 növbədə, təzə 1: 2137206848956596370
 v2 montaj: sahib basliq fakt cəhd 4 · 17:26:03
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 21:32:50 gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 21:33:54 gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 500 ms — gələn 125, blok 11, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 1 · 17:27:16
 v2 hava: eyni video artıq növbədədir
+v2 tesdiq: tg-cbctvaz/76009 — təsdiq müddəti bitdi
