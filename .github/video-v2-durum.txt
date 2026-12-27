@@ -33,7 +33,6 @@ v2 mərhələ: sahib kadr +649 ms · 04:08:36
 v2 mərhələ: sahib yoxlama +1143 ms · 04:08:36
 v2 mərhələ: sahib nitq +1151 ms · 04:08:36
 v2 montaj: sahib nitq oz_basliq cəhd 1 · 04:08:37
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 9, emalda 1, saatın son yeri sahib üçündür
 v2 sahib: 2136971027930632574 natamam, nəticə çatdı
 v2 post: düymə əmri — facebook, instagram, telegram
@@ -93,3 +92,4 @@ v2 skip: 2136998534314365118 — mövzu seçimi bağlıdır
 v2 skip: 2136998063302455544 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 2 digər 0 təsdiq 4 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 0 digər 0 təsdiq 3 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5214dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2136949208846623216
