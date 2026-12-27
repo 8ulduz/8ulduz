@@ -37,7 +37,6 @@ v2 mərhələ: sahib ffmpeg +5878 ms · 08:27:45
 v2 mərhələ: sahib son-kadr +16402 ms · 08:27:56
 v2 gecikme: 2137058393953058944 — Qızıldan hazırlanmış antik qələmin forması yazı zamanı fiziki olaraq dəyişir bilir. — aşkar 10660 s, endirmə 0 s, tərcümə 5 s, montaj 18 s, yükləmə 23 s, cəmi 10711 s, təzə deyil facebook=https://www.facebook.com/reel/2531328467399253 telegram=https://t.me/sekkizulduz_az/2099
 v2 montaj: baxis cəhd 1 · 08:31:12
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5475dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2137065949815529959 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-ikisahil/51224 — köhnə xəbər: ilk dərc 571 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 5 digər 1 təsdiq 15 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5476dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
