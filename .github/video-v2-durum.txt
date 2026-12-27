@@ -34,7 +34,6 @@ v2 gecikme: hava-2026-12-28 — Hava proqnozu, 28 dekabr: Bakıda yağış, +6°
 v2 montaj: xeber basliq kohne cəhd 1 · 16:46:22
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 47 s · 16:53:21
 v2 mərhələ: xeber endirme +117 ms · 16:53:22
-v2 hava: eyni video artıq növbədədir
 v2 mərhələ: xeber kadr +2688 ms · 16:53:24
 v2 mərhələ: xeber yoxlama +3662 ms · 16:53:25
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 536 ms — gələn 129, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 6dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 2 · 16:54:38
 v2 hava: eyni video artıq növbədədir
+v2 tesdiq: 2137201842417176613 — təsdiq müddəti bitdi
