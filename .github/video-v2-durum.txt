@@ -29,7 +29,6 @@ v2 mərhələ: xeber ffmpeg +13040 ms · 09:33:25
 v2 ölçü: xeber başlayır, video 30 s, nişan 0, başlıq 1, qalan 310 s · 09:33:25
 v2 gecikme: tg-cenublu_az/32781 — Bu yeməyi sevirsiniz? — aşkar 60 s (ilk oxunuş 58 s, növbə 2 s), endirmə 1 s, tərcümə 15 s, montaj 55 s, yükləmə 38 s, cəmi 173 s, təzə facebook=https://www.facebook.com/reel/2126270481389837
 v2 mərhələ: xeber son-kadr +51601 ms · 09:34:03
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5537dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 2: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 2136877199483375810
 v2 post: instagram — son 24 saatda API ilə 93/100
 v2 post: instagram — 24 saatlıq hədd dolub: 93/100 (son 10 yer şəkilli postlarındır)
@@ -93,3 +92,4 @@ v2 skip: 2137085787376099835 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/175266 — təhlükəsizlik rəddi yapışıqdır (qan: Konsert öncəsi yaşanan basabasda insan sıxlığı yaranıb.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər növbə 14:01:52 gün AZ 8 digər 1 təsdiq 15 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 13 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5539dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: berpa-9a2f6c040ea3bfed7d15fafc398b6d53
