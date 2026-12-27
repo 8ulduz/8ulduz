@@ -39,10 +39,6 @@ v2 montaj: baxis cəhd 1 · 10:27:31
 v2 montaj: baxis yoxlama sekil cəhd 1 · 10:27:44
 v2 montaj: baxis cəhd 1 · 10:27:58
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 14 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5591dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 1
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 14 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5592dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 14 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
@@ -74,7 +70,10 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 14 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5593dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 14 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 5593dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — son 24 saatda API ilə 88/100
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136519837883011525 — sahibin videosu artıq paylaşılıb
@@ -91,5 +90,6 @@ v2 skip: tg-xeberleroxu/182188 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 8 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 14 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5593dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 460 ms — gələn 118, blok 10, köhnə 0, təkrar 50, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: instagram — son 24 saatda API ilə 88/100
+v2 secim: 485 ms — gələn 118, blok 10, köhnə 0, təkrar 50, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 tesdiq: tg-minval_az/175276 — İsrailin baş naziri Qadi Eyzenkot: Şimalda, cənubda və uzaq ölkələrdən gələn təhdidlər mövcuddur və biz onları neytrallaşdırmaq üçün çalışırıq. — mesaj 4551
