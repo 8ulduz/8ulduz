@@ -36,7 +36,6 @@ v2 mərhələ: xeber2 endirme +1879 ms · 20:57:05
 v2 mərhələ: xeber2 kadr +6655 ms · 20:57:09
 v2 mərhələ: xeber2 yoxlama +7932 ms · 20:57:11
 v2 montaj: xeber2 yoxlama sahe_kesisme cəhd 1 · 20:57:22
-v2 post: facebook — https://www.facebook.com/reel/1916016933158535
 v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: ig-17896825749455414 — Bakı küçələrində cərəyan edən hadisələrin olduğu oyun hazırlanıb — facebook
 v2 merhele: ig-17896825749455414 — aşkar 150 s, endirmə 0 s, tərcümə 13 s, montaj 167 s, yükləmə 58 s, cəmi 395 s
@@ -93,3 +92,4 @@ v2 skip: 2137251365416300971 — mövzu seçimi bağlıdır
 v2 skip: ig-17967148904998714 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın dəsmal tapa bilməməsi.)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 01:23:19 gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 6223dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
