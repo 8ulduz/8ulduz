@@ -37,7 +37,6 @@ v2 mərhələ: xeber kadr +3302 ms · 11:50:51
 v2 mərhələ: xeber yoxlama +4783 ms · 11:50:52
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 11:50:57
 v2 mərhələ: xeber2 son-kadr +80438 ms · 11:51:10
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5675dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
 v2 post: instagram — son 24 saatda API ilə 89/100
@@ -93,3 +92,4 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-lent_az/85186 — Yeni doğulan körpənin ciddi baxışları viral oldu — facebook, instagram
 v2 merhele: tg-lent_az/85186 — aşkar 140 s (ilk oxunuş 68 s, növbə 72 s), endirmə 1 s, tərcümə 49 s, montaj 32 s, yükləmə 92 s, cəmi 319 s
 v2 gecikme: tg-lent_az/85186 — Yeni doğulan körpənin ciddi baxışları viral oldu — aşkar 140 s (ilk oxunuş 68 s, növbə 72 s), endirmə 1 s, tərcümə 49 s, montaj 32 s, yükləmə 92 s, cəmi 319 s, təzə facebook=https://www.facebook.com/reel/2189766321630071 instagram=https://www.instagram.com/reel/Dhc3O8wz4Pg/
+v2 sec: demon başladı
