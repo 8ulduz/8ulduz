@@ -32,7 +32,6 @@ v2 mərhələ: xeber ffmpeg +25389 ms · 14:10:35
 v2 ölçü: xeber başlayır, video 91 s, nişan 1, başlıq 0, qalan 235 s · 14:10:35
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 104 s · 14:11:16
 v2 mərhələ: xeber2 endirme +351 ms · 14:11:17
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5815dəq sahibin videosu artıq paylaşılıb | ig-18114778076308952 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 kadr +3277 ms · 14:11:20
 v2 mərhələ: xeber2 yoxlama +5208 ms · 14:11:22
@@ -93,3 +92,4 @@ v2 skip: 2137148995742921033 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2137145216545038800 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 13 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 5 digər 1 təsdiq 17 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5816dəq sahibin videosu artıq paylaşılıb | ig-18114778076308952 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
