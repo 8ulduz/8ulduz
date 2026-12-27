@@ -1,6 +1,3 @@
-v2 montaj: baxis cəhd 1 · 22:21:04
-v2 montaj: baxis cəhd 2 · 22:22:33
-v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 31 s (38), cem 45 s, video 12 s, 464x848, yuk 3.1 · 22:23:21
 v2 montaj: baxis son-kadr menbe cəhd 2 · 22:23:32
 v2 montaj: baxis cəhd 5 · 22:23:32
 v2 montaj: baxis nitq replika cəhd 5 · 22:24:55
@@ -36,14 +33,6 @@ v2 mərhələ: xeber basliq +33354 ms · 23:10:42
 v2 montaj: önbaxış xəbərə yol verir · 23:10:43
 v2 mərhələ: xeber ffmpeg +34834 ms · 23:10:43
 v2 ölçü: xeber başlayır, video 47 s, nişan 0, başlıq 1, qalan 316 s · 23:10:43
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6357dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 2906dəq sahibin videosu artıq paylaşılıb | rss-82eecbc5820d9997 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6357dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 2906dəq sahibin videosu artıq paylaşılıb | rss-82eecbc5820d9997 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 6357dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 2906dəq sahibin videosu artıq paylaşılıb | rss-82eecbc5820d9997 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
@@ -75,7 +64,11 @@ v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 6358dəq sahibin video
 v2 sahib: 0 növbədə, təzə 0
 v2 merhele: instagram hazırlıq 43 s, növbə 0 s, qalıb 77 s
 v2 post: instagram — son 24 saatda API ilə 79/100
-v2 skip: 2135419487168102530 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 6358dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 2907dəq sahibin videosu artıq paylaşılıb | rss-82eecbc5820d9997 5dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis ffmpeg berpa cəhd 1 · 23:14:48
+v2 post: instagram — https://www.instagram.com/reel/DheFSPdFB0q/
 v2 skip: 2136594679202271676 — sahibin videosu artıq paylaşılıb
 v2 skip: berpa-9a2f6c040ea3bfed7d15fafc398b6d53 — sahibin videosu artıq paylaşılıb
 v2 skip: rss-82eecbc5820d9997 — eyni video
@@ -90,6 +83,13 @@ v2 skip: 2137295043191079251 — mövzu seçimi bağlıdır
 v2 skip: 2137288194462769313 — mövzu seçimi bağlıdır
 v2 skip: tg-futbolpressaz/58871 — mövzu seçimi bağlıdır
 v2 skip: 2137281659858817472 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 6358dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 2907dəq sahibin videosu artıq paylaşılıb | rss-82eecbc5820d9997 5dəq eyni video
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 3 namizəd (başqa 2, eyni 1): 2135726299671142863 6358dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 2908dəq sahibin videosu artıq paylaşılıb | rss-82eecbc5820d9997 5dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 482 ms — gələn 118, blok 12, köhnə 0, təkrar 56, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 6dəq-az 0, kvota-az 0
+v2 montaj: baxis cəhd 2 · 23:14:53
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: rss-82eecbc5820d9997 — 10 il sonra yenidən Azərbaycan çempionatına qayıtdı, 38 saniyəyə çempion oldu - VİDEO — facebook, instagram
+v2 merhele: rss-82eecbc5820d9997 — aşkar 9 s, endirmə 2 s, tərcümə 31 s, montaj 191 s, yükləmə 57 s, cəmi 296 s
+v2 gecikme: rss-82eecbc5820d9997 — 10 il sonra yenidən Azərbaycan çempionatına qayıtdı, 38 saniyəyə çempion oldu - VİDEO — aşkar 9 s, endirmə 2 s, tərcümə 31 s, montaj 191 s, yükləmə 57 s, cəmi 296 s, təzə facebook=https://www.facebook.com/reel/1722150862738133 instagram=https://www.instagram.com/reel/DheFSPdFB0q/
