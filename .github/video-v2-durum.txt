@@ -37,13 +37,6 @@ v2 mərhələ: xeber kadr +4893 ms · 19:46:40
 v2 mərhələ: xeber yoxlama +6127 ms · 19:46:42
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 19:46:46
 v2 ölçü: baxis axtaris 16 s, boya 0 s (0), qelem 101 s (149), cem 167 s, video 43 s, 480x852, yuk 4.5 · 19:47:12
-v2 mix: Instagram Reels baxışları 936, mövzular 17
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 23 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 6153dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 23 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 6153dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 23 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 6153dəq sahibin videosu artıq paylaşılıb
@@ -75,7 +68,12 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels v
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 6155dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 16 s, boya 0 s (0), qelem 137 s (149), cem 208 s, video 43 s, 480x852, yuk 3.9 · 19:51:28
-v2 skip: tg-cbctvaz/76028 — təhlükəsizlik rəddi yapışıqdır (qan: Mənbəyə görə, «Хезболлы» baş штаб rəisi Beyrutda məhv edilib.)
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 23 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 6155dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 23 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 1 namizəd (başqa 1): 2135726299671142863 6155dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2137254687854256322 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219371 — mövzu seçimi bağlıdır
 v2 skip: 2137251365416300971 — mövzu seçimi bağlıdır
@@ -86,10 +84,12 @@ v2 skip: tg-futbolpressaz/58869 — mövzu seçimi bağlıdır
 v2 skip: ig-18351834817256088 — mövzu seçimi bağlıdır
 v2 skip: 2137235402805149819 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137234244187652503 — mövzu seçimi bağlıdır
-v2 skip: tg-globalinfo_az/52683 — köhnə xəbər: ilk dərc 216 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-globalinfo_az/52683 — köhnə xəbər: ilk dərc 217 dəq əvvəl (hədd 180 dəq)
 v2 skip: tg-xqazeti/43523 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-fanat_az/32452 — mövzu seçimi bağlıdır
 v2 skip: 2137230143462732123 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 23 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 23 digər 2 təsdiq 22 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 22 şəxsi 15, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 6155dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 994 ms — gələn 148, blok 16, köhnə 1, təkrar 52, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 14, emalda 0, son saatda 0
