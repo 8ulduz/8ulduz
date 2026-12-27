@@ -1,4 +1,3 @@
-v2 mərhələ: xeber endirme +144 ms · 16:54:54
 v2 mərhələ: xeber kadr +2841 ms · 16:54:57
 v2 mərhələ: xeber yoxlama +3622 ms · 16:54:58
 v2 mərhələ: xeber nitq +7385 ms · 16:55:01
@@ -30,10 +29,6 @@ v2 mərhələ: xeber kadr +3647 ms · 17:04:58
 v2 mərhələ: xeber yoxlama +4233 ms · 17:04:59
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:05:03
 v2 montaj: baxis cəhd 1 · 17:07:07
-v2 az: 2 namizəd (başqa 2): 2135726299671142863 5991dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 113dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, son saatda 0
 v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 5991dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52682 1dəq keçdi | 2137205380564316568 113dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -74,6 +69,11 @@ v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 mərhələ: xeber ffmpeg +28430 ms · 17:07:57
 v2 ölçü: xeber başlayır, video 19 s, nişan 1, başlıq 1, qalan 284 s · 17:07:57
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 5991dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52682 1dəq keçdi | 2137205380564316568 114dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
+v2 mərhələ: xeber son-kadr +44288 ms · 17:08:13
 v2 skip: 2136356185318048163 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136378916881264794 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136176748110790745 — sahibin videosu artıq paylaşılıb
@@ -89,7 +89,7 @@ v2 skip: ig-17921126277481171 — eyni hadisə 1519 dəq əvvəl
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 19 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 6 xəbər açıq gün AZ 11 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 5991dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52682 1dəq keçdi | 2137205380564316568 114dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 3 namizəd (başqa 2, keçdi 1): 2135726299671142863 5992dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52682 2dəq keçdi | 2137205380564316568 114dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1538 ms — gələn 126, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 1, az 0, dünya 24, geniş 0, 6dəq-az 1, kvota-az 0
+v2 secim: 489 ms — gələn 126, blok 8, köhnə 0, təkrar 52, sahib 0, təcili 1, az 0, dünya 24, geniş 0, 6dəq-az 1, kvota-az 0
 v2 hava: eyni video artıq növbədədir
