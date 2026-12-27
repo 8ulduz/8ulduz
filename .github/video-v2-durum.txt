@@ -35,45 +35,48 @@ v2 mərhələ: xeber endirme +253 ms · 17:58:24
 v2 mərhələ: xeber kadr +3068 ms · 17:58:27
 v2 mərhələ: xeber yoxlama +5090 ms · 17:58:29
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:58:36
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6043dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 2dəq keçdi | tg-Axaraz/144667 118dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 147dəq mövzu seçimi bağlıdır | 2137205380564316568 166dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis nitq replika cəhd 3 · 17:59:41
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
-v2 post: instagram — https://www.instagram.com/reel/DhdhGhwRdEt/
-v2 sahib: 2136918146670121153 natamam, nəticə çatdı
-v2 post: 2136918146670121153 — Bu evdə 7 səhv var! — facebook, instagram, telegram
-v2 merhele: 2136918146670121153 — aşkar 77912 s, endirmə 1 s, tərcümə 36 s, montaj 291 s, yükləmə 183 s, cəmi 78429 s
 v2 gecikme: 2136918146670121153 — Bu evdə 7 səhv var! — aşkar 77912 s, endirmə 1 s, tərcümə 36 s, montaj 291 s, yükləmə 183 s, cəmi 78429 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/2354490451760565 instagram=https://www.instagram.com/reel/DhdhGhwRdEt/ telegram=https://t.me/sekkizulduz_az/2125
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6043dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 2dəq keçdi | tg-Axaraz/144667 118dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 147dəq mövzu seçimi bağlıdır | 2137205380564316568 166dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 17:59:56
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6043dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 2dəq keçdi | tg-Axaraz/144667 118dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 147dəq mövzu seçimi bağlıdır | 2137205380564316568 166dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 118dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 166dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6045dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 4dəq keçdi | 2137210042424115450 149dəq mövzu seçimi bağlıdır | 2137205380564316568 168dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 118dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 166dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6045dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 4dəq keçdi | 2137210042424115450 149dəq mövzu seçimi bağlıdır | 2137205380564316568 168dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 118dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 166dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 168dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 119dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 167dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 168dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 119dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 167dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 168dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 168dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, son saatda 0
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 169dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 119dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 167dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 169dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 119dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 167dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 169dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6046dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 5dəq keçdi | 2137210042424115450 150dəq mövzu seçimi bağlıdır | 2137205380564316568 169dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6047dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 6dəq keçdi | 2137210042424115450 151dəq mövzu seçimi bağlıdır | 2137205380564316568 169dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 skip: tg-fanat_az/32452 — mövzu seçimi bağlıdır
 v2 skip: 2137230143462732123 — mövzu seçimi bağlıdır
 v2 skip: 2137229379902038104 — mövzu seçimi bağlıdır
 v2 skip: 2137228299483169256 — mövzu seçimi bağlıdır
@@ -85,11 +88,8 @@ v2 skip: tg-futbolpressaz/58865 — mövzu seçimi bağlıdır
 v2 skip: 2137214712614171027 — mövzu seçimi bağlıdır
 v2 skip: 2137212971835117755 — mövzu seçimi bağlıdır
 v2 skip: 2137212851911860251 — mövzu seçimi bağlıdır
-v2 skip: ig-17921126277481171 — eyni hadisə 1572 dəq əvvəl
+v2 skip: ig-17921126277481171 — eyni hadisə 1574 dəq əvvəl
 v2 skip: 2137210042424115450 — mövzu seçimi bağlıdır
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 21 digər 2 təsdiq 22 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 13 digər 1 təsdiq 22 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6044dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 3dəq keçdi | tg-Axaraz/144667 119dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137210042424115450 148dəq mövzu seçimi bağlıdır | 2137205380564316568 167dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2060 ms — gələn 149, blok 19, köhnə 1, təkrar 52, sahib 0, təcili 1, az 0, dünya 32, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
+v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6047dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219370 6dəq keçdi | 2137210042424115450 151dəq mövzu seçimi bağlıdır | 2137205380564316568 169dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
