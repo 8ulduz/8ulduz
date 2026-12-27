@@ -24,21 +24,11 @@ v2 ölçü: xeber axtaris 3 s, boya 0 s (0), qelem 53 s (313), cem 91 s, video 5
 v2 mərhələ: xeber son-kadr +116549 ms · 11:47:34
 v2 mərhələ: xeber ffmpeg +121446 ms · 11:47:39
 v2 ölçü: xeber başlayır, video 52 s, nişan 1, başlıq 1, qalan 184 s · 11:47:39
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 199 s · 11:48:37
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 5672dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 1dəq keçdi | ig-18130980097928603 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 endirme +2648 ms · 11:48:40
 v2 mərhələ: xeber2 kadr +4164 ms · 11:48:41
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
 v2 mərhələ: xeber2 yoxlama +6737 ms · 11:48:44
 v2 mərhələ: xeber2 nitq +9570 ms · 11:48:47
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 5672dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 1dəq keçdi | ig-18130980097928603 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 5672dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 2dəq keçdi | ig-18130980097928603 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 1, keçdi 2): 2135726299671142863 5673dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 2dəq keçdi | ig-18130980097928603 4dəq keçdi
@@ -75,7 +65,15 @@ v2 mərhələ: xeber2 nitq +7581 ms · 11:49:57
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5673dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-apa_az/132868 — təhlükəsizlik rəddi yapışıqdır (qan: Rusiyanın hərbi hücumu nəticəsində Kremençuk şəhərində dağıntılar və itkilər baş vermişdir.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5673dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5674dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5674dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: ig-18184007803453051 — eyni video
 v2 skip: 2137133894466166808 — mövzu seçimi bağlıdır
 v2 skip: 2137131374192533899 — mövzu seçimi bağlıdır
@@ -91,5 +89,7 @@ v2 skip: 2137114521592365202 — mövzu seçimi bağlıdır
 v2 skip: 2137111689824698729 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/175271 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 9 digər 1 təsdiq 16 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5673dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 3dəq keçdi
+v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5674dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85186 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2141 ms — gələn 126, blok 15, köhnə 0, təkrar 54, sahib 0, təcili 1, az 0, dünya 24, geniş 0, 6dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 19, emalda 0, son saatda 0
