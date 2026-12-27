@@ -33,7 +33,6 @@ v2 montaj: baxis cəhd 2 · 12:54:02
 v2 montaj: baxis yoxlama movzu cəhd 2 · 12:54:16
 v2 montaj: baxis cəhd 1 · 12:54:27
 v2 ölçü: baxis axtaris 3 s, boya 31 s (86), qelem 33 s (350), cem 96 s, video 26 s, 640x360, yuk 3.4 · 12:56:11
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5740dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: tg-apa_az/132866 — köhnə xəbər: ilk dərc 286 dəq əvvəl (hədd
 v2 skip: 2137126356299477307 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 2 təsdiq 17 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 1 təsdiq 15 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5742dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
