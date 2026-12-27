@@ -38,7 +38,6 @@ v2 mərhələ: sahib ffmpeg +9776 ms · 15:25:26
 v2 ölçü: sahib axtaris 3 s, boya 0 s (0), qelem 23 s (119), cem 48 s, video 31 s, 480x600, yuk 3.9 · 15:26:41
 v2 mərhələ: sahib son-kadr +84735 ms · 15:26:41
 v2 gecikme: 2137201846187893092 — İsveçrədə inşa edilmiş velosiped tuneli — aşkar 1515 s, endirmə 1 s, tərcümə 8 s, montaj 83 s, yükləmə 55 s, cəmi 1667 s, təzə deyil facebook=https://www.facebook.com/reel/1172893565337476 instagram=https://www.instagram.com/reel/DhdP1R2Op7Q/ telegram=https://t.me/sekkizulduz_az/2116
-v2 az: 1 namizəd (başqa 1): 2135726299671142863 5895dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 16 digər 2 təsdiq 17 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5895dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137171702433878360 — təhlükəsizlik rəddi yapışıqdır (usaq: U
 v2 skip: tg-lent_az/85187 — köhnə xəbər: ilk dərc 241 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 16 digər 2 təsdiq 17 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 8 digər 1 təsdiq 17 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5897dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
