@@ -32,7 +32,6 @@ v2 mərhələ: xeber2 basliq +6760 ms · 16:40:33
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 16:40:35
 v2 mərhələ: xeber2 ffmpeg +13210 ms · 16:40:39
 v2 ölçü: xeber2 başlayır, video 25 s, nişan 2, başlıq 1, qalan 306 s · 16:40:39
-v2 az: 2 namizəd (başqa 1, keçdi 1): 2135726299671142863 5964dəq sahibin videosu artıq paylaşılıb | tg-redaktoraaz/17841 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 17 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 9 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
@@ -93,3 +92,4 @@ v2 skip: tg-futbolpressaz/58863 — mövzu seçimi bağlıdır
 v2 skip: 2137186898024022210 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 17 digər 2 təsdiq 22 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 5 xəbər açıq gün AZ 9 digər 1 təsdiq 22 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 5965dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 88dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 0 növbədə, təzə 0
