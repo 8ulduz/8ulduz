@@ -31,7 +31,6 @@ v2 mərhələ: sahib ffmpeg +6702 ms · 04:19:54
 v2 mərhələ: sahib son-kadr +20449 ms · 04:20:08
 v2 gecikme: 2136953705555689853 — Dron hücumundan qorunmaq taktiki çıx — aşkar 20748 s, endirmə 0 s, tərcümə 6 s, montaj 17 s, yükləmə 49 s, cəmi 20823 s, təzə deyil facebook=https://www.facebook.com/reel/1768640818606161 instagram=https://www.instagram.com/reel/DhcDiRVnPod/ telegram=https://t.me/sekkizulduz_az/2081
 v2 montaj: baxis cəhd 1 · 04:23:18
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 2 digər 0 təsdiq 5 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 0 digər 0 təsdiq 5 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5228dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 2 digər 0 təsdiq 5 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 0 digər 0 təsdiq 5 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: 2136998534314365118 — mövzu seçimi bağlıdır
 v2 skip: 2136998063302455544 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 2 digər 0 təsdiq 5 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 0 digər 0 təsdiq 5 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 1
 v2 az: 1 namizəd (başqa 1): 2135726299671142863 5229dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
