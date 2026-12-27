@@ -32,7 +32,6 @@ v2 montaj: sahib basliq fakt cəhd 8 · 17:37:56
 v2 montaj: baxis cəhd 2 · 17:39:21
 v2 montaj: baxis basliq fakt cəhd 2 · 17:39:34
 v2 montaj: baxis cəhd 2 · 17:39:34
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
@@ -93,3 +92,4 @@ v2 skip: 2137212971835117755 — mövzu seçimi bağlıdır
 v2 skip: 2137205380564316568 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 20 digər 2 təsdiq 22 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 12 digər 1 təsdiq 22 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 4 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 9 şəxsi 6
 v2 az: 2 namizəd (başqa 2): 2135726299671142863 6028dəq sahibin videosu artıq paylaşılıb | 2137205380564316568 151dəq texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 sahib: 1 növbədə, təzə 1: 2137206848956596370
