@@ -30,7 +30,6 @@ v2 mərhələ: sahib yoxlama +1873 ms · 14:46:49
 v2 mərhələ: sahib nitq +1890 ms · 14:46:49
 v2 ölçü: baxis axtaris 11 s, boya 0 s (0), qelem 88 s (270), cem 149 s, video 54 s, 480x852, yuk 5.8 · 14:48:01
 v2 montaj: sahib nitq replika cəhd 13 · 14:48:37
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 16 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7292dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3841dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3889dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2136149115096408508
 v2 montaj: sahib cəhd 11 · 14:48:38
@@ -93,3 +92,4 @@ v2 skip: 2137516912313770308 — mövzu seçimi bağlıdır
 v2 skip: 2137516542766330197 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq və it sahildə sakit şəkildə dincəlirlər.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 16 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7293dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3843dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3890dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
