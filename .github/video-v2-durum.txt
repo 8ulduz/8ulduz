@@ -30,7 +30,6 @@ v2 mərhələ: sahib nitq +1848 ms · 15:47:10
 v2 ölçü: baxis axtaris 41 s, boya 14 s (28), qelem 48 s (205), cem 165 s, video 39 s, 480x852, yuk 6.4 · 15:48:44
 v2 montaj: sahib nitq replika cəhd 4 · 15:49:19
 v2 montaj: baxis son-kadr xidmet cəhd 1 · 15:49:19
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7354dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3903dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3950dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 15:50:28
@@ -93,3 +92,4 @@ v2 skip: tg-apa_az/132941 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd
 v2 skip: tg-unikal_az/102956 — köhnə xəbər: ilk dərc 192 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7355dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3905dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3952dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2136671095520686309
