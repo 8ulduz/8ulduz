@@ -38,7 +38,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 13:12:01
 v2 mərhələ: sahib ffmpeg +272452 ms · 13:12:03
 v2 mərhələ: sahib son-kadr +341736 ms · 13:13:13
 v2 gecikme: 2137196919306760435 — - Mən sənə burazyam ki, havayı saxlayım? — aşkar 80826 s, endirmə 0 s, tərcümə 270 s, montaj 75 s, yükləmə 97 s, cəmi 81273 s, təzə deyil facebook=https://www.facebook.com/1470250006171917/videos/2731534713965944 instagram=https://www.instagram.com/reel/DhflWphlBwM/ telegram=https://t.me/sekkizulduz_az/2190
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 1 təsdiq 13 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7199dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3748dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3796dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-yenisabah/33182 — təhlükəsizlik rəddi yapışıqdır (qan: Blo
 v2 skip: tg-cenublu_az/32805 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 1 təsdiq 13 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3750dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3797dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
