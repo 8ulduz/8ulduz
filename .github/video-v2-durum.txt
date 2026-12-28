@@ -37,7 +37,6 @@ v2 mərhələ: xeber kadr +9874 ms · 09:36:52
 v2 mərhələ: xeber yoxlama +11843 ms · 09:36:54
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 09:37:00
 v2 montaj: baxis cəhd 1 · 09:37:46
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 12 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6983dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3532dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3580dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 12 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
@@ -93,3 +92,4 @@ v2 az: 3 namizəd (başqa 3): 2135726299671142863 6984dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 606 ms — gələn 146, blok 6, köhnə 0, təkrar 62, sahib 0, təcili 0, az 0, dünya 29, geniş 0, 6dəq-az 0, kvota-az 0
 v2 tesdiq: tg-Axaraz/144694 — təsdiq müddəti bitdi
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 9, emalda 0, son saatda 0
