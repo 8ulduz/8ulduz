@@ -1,4 +1,3 @@
-v2 mərhələ: xeber basliq +8479 ms · 08:07:42
 v2 mərhələ: xeber ffmpeg +9283 ms · 08:07:42
 v2 ölçü: xeber başlayır, video 58 s, nişan 1, başlıq 1, qalan 317 s · 08:07:42
 v2 montaj: baxis cəhd 5 · 08:08:06
@@ -31,7 +30,6 @@ v2 mərhələ: xeber endirme +863 ms · 08:18:39
 v2 mərhələ: xeber kadr +4793 ms · 08:18:43
 v2 mərhələ: xeber yoxlama +5743 ms · 08:18:44
 v2 montaj: xeber yoxlama sekil cəhd 1 · 08:18:47
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6904dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3453dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3500dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6904dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3453dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3500dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +91,5 @@ v2 secim: 784 ms — gələn 155, blok 15, köhnə 0, təkrar 63, sahib 0, təci
 v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 8, emalda 1, son saatda 2
 v2 sahib: 2137409970606080275 natamam, nəticə çatdı
 v2 post: 2137409970606080275 — Kubanın bombalanması davam edir — telegram
+v2 merhele: 2137409970606080275 — aşkar 12831 s, endirmə 0 s, tərcümə 5 s, montaj 11 s, yükləmə 18 s, cəmi 12870 s
+v2 gecikme: 2137409970606080275 — Kubanın bombalanması davam edir — aşkar 12831 s, endirmə 0 s, tərcümə 5 s, montaj 11 s, yükləmə 18 s, cəmi 12870 s, təzə deyil telegram=https://t.me/sekkizulduz_az/2175
