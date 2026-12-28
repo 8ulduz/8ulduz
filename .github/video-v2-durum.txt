@@ -37,7 +37,6 @@ v2 ölçü: xeber2 başlayır, video 164 s, nişan 1, başlıq 0, qalan 81 s · 
 v2 montaj: xeber2 ffmpeg kohne cəhd 1 · 06:42:48
 v2 ölçü: baxis axtaris 6 s, boya 1 s (1), qelem 46 s (184), cem 121 s, video 41 s, 1280x720, yuk 5.1 · 06:43:48
 v2 montaj: baxis cəhd 1 · 06:46:58
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6811dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3360dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3407dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 5 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6811dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3360dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3408dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137405868584931722 — mövzu seçimi bağlıdır
 v2 skip: 2137399531859779978 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 5 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6812dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3361dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3409dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
