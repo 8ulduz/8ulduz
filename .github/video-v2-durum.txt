@@ -33,7 +33,6 @@ v2 mərhələ: xeber endirme +535 ms · 12:50:40
 v2 mərhələ: xeber kadr +3638 ms · 12:50:43
 v2 mərhələ: xeber yoxlama +3638 ms · 12:50:43
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 12:50:46
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7175dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3724dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3771dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-oxuaze/204649 — təhlükəsizlik rəddi yapışıqdır (qan: Sür�
 v2 skip: 2137488981139116479 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7176dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3725dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3773dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
