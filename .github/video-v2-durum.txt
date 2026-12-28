@@ -1,4 +1,3 @@
-v2 ölçü: baxis axtaris 7 s, boya 0 s (0), qelem 33 s (45), cem 54 s, video 14 s, 480x852, yuk 4.2 · 08:35:47
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 354 s · 08:35:54
 v2 mərhələ: xeber endirme +465 ms · 08:35:54
 v2 mərhələ: xeber kadr +3131 ms · 08:35:57
@@ -27,23 +26,15 @@ v2 montaj: baxis basliq fakt cəhd 2 · 08:41:52
 v2 montaj: baxis cəhd 2 · 08:41:57
 v2 montaj: baxis basliq tekrar cəhd 2 · 08:42:08
 v2 montaj: baxis cəhd 1 · 08:42:22
-v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6926dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3475dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3523dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204638 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 108 s · 08:42:41
 v2 mərhələ: xeber endirme +219 ms · 08:42:41
 v2 mərhələ: xeber kadr +2292 ms · 08:42:43
 v2 mərhələ: xeber yoxlama +2821 ms · 08:42:43
 v2 mərhələ: xeber nitq +6986 ms · 08:42:48
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:52:25 gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6926dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3475dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3523dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204638 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber basliq +9566 ms · 08:42:50
 v2 mərhələ: xeber ffmpeg +12808 ms · 08:42:53
 v2 ölçü: xeber başlayır, video 22 s, nişan 7, başlıq 2, qalan 239 s · 08:42:53
 v2 montaj: önbaxış xəbərə yol verir · 08:43:02
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:52:25 gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6926dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3476dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3523dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204638 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: Instagram Reels baxışları 980, mövzular 17
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 10, emalda 0, son saatda 2
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:52:25 gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
@@ -74,8 +65,10 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 13:01:22 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:52:25 gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) AZ 1/6 digər 0/4
 v2 az: 4 namizəd (başqa 3, eyni 1): 2135726299671142863 6927dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3477dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3524dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204638 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: ig-18365047531218810 — mövzu seçimi bağlıdır
-v2 skip: 2137439672556986639 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 13:01:22 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:52:25 gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) AZ 1/6 digər 0/4
+v2 az: 4 namizəd (başqa 3, eyni 1): 2135726299671142863 6927dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3477dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3524dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204638 3dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2137448662045475229 — Küba hücumu zamanı ABŞ-a məxsus E-3 AWACS təyyarəsinin bombardmançı təyyarə ilə koordinasiya yaratdığı radio danışıqlarına əks olunub. — mesaj 4754
 v2 skip: 2137436865045160219 — mövzu seçimi bağlıdır
 v2 skip: tg-bakupost/28892 — təhlükəsizlik rəddi yapışıqdır (qan: Kaliforniyada siqh məbədində atışma baş verməsi.)
 v2 skip: 2137435882512663000 — mövzu seçimi bağlıdır
@@ -91,5 +84,12 @@ v2 skip: 2137424353700487400 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 13:01:22 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 12:52:25 gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) AZ 1/6 digər 0/4
 v2 az: 4 namizəd (başqa 3, eyni 1): 2135726299671142863 6927dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3477dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3524dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204638 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 787 ms — gələn 158, blok 14, köhnə 1, təkrar 63, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: 2137448662045475229 — Küba hücumu zamanı ABŞ-a məxsus E-3 AWACS təyyarəsinin bombardmançı təyyarə ilə koordinasiya yaratdığı radio danışıqlarına əks olunub. — mesaj 4754
+v2 secim: 1666 ms — gələn 158, blok 14, köhnə 1, təkrar 63, sahib 0, təcili 0, az 0, dünya 27, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: facebook — https://www.facebook.com/reel/1496006712679249
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 10, emalda 0, son saatda 2
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-oxuaze/204638 — Xətai rayonunda bir ildir həll olunmayan problem: Həyət su içində qalıb — facebook
+v2 merhele: tg-oxuaze/204638 — aşkar 108 s (ilk oxunuş 105 s, növbə 4 s), endirmə 2 s, tərcümə 10 s, montaj 38 s, yükləmə 34 s, cəmi 197 s
+v2 gecikme: tg-oxuaze/204638 — Xətai rayonunda bir ildir həll olunmayan problem: Həyət su içində qalıb — aşkar 108 s (ilk oxunuş 105 s, növbə 4 s), endirmə 2 s, tərcümə 10 s, montaj 38 s, yükləmə 34 s, cəmi 197 s, təzə facebook=https://www.facebook.com/reel/1496006712679249
