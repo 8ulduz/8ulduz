@@ -33,7 +33,6 @@ v2 montaj: baxis nitq replika cəhd 3 · 12:31:58
 v2 montaj: baxis cəhd 2 · 12:32:11
 v2 montaj: baxis nitq replika cəhd 2 · 12:33:01
 v2 montaj: baxis cəhd 1 · 12:33:07
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 80 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7156dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3706dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3753dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 80 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: tg-publika_az1/54833 — təhlükəsizlik rəddi yapışıqdır (usaq: 
 v2 skip: 2137484912768991294 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 80 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7157dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3707dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3754dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
