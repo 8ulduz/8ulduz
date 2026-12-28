@@ -37,7 +37,6 @@ v2 montaj: baxis cəhd 1 · 19:18:00
 v2 montaj: baxis cəhd 1 · 19:19:24
 v2 montaj: baxis cəhd 1 · 19:22:13
 v2 montaj: baxis cəhd 1 · 19:23:38
-v2 tesdiq: 2137604286141915439 — Prezident Tramp "Major Richard Star" qanununu imzalayıb — sahibə getmədi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 7570dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4119dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4166dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4610dəq sahibin videosu artıq paylaşılıb | 2137615602563109206 62dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -75,7 +74,6 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels v
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 7571dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4120dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4168dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4611dəq sahibin videosu artıq paylaşılıb | 2137615602563109206 63dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2137608014626734459 — mövzu seçimi bağlıdır
 v2 skip: 2137606373353664969 — mövzu seçimi bağlıdır
 v2 skip: 2137605872905789830 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32467 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 skip: tg-unikal_az/102971 — köhnə xəbər: ilk dərc 214 dəq əvvəl (h�
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 7571dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4120dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4168dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4611dəq sahibin videosu artıq paylaşılıb | 2137615602563109206 64dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1247 ms — gələn 197, blok 26, köhnə 2, təkrar 70, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: 2137603714542125502 — Gəlinin vəfat edən itinin yerinə bacısı onun oyuncağını gətirib. — sahibə getmədi
