@@ -27,7 +27,6 @@ v2 mərhələ: sahib kadr +2244 ms · 18:27:39
 v2 mərhələ: sahib yoxlama +3766 ms · 18:27:41
 v2 mərhələ: sahib nitq +3766 ms · 18:27:41
 v2 mərhələ: sahib basliq +3766 ms · 18:27:41
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər növbə 22:43:16 gün AZ 23 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7511dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4060dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4108dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4551dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 1: 2135821069311451494
@@ -75,7 +74,6 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər növbə 22:43:16 gün AZ 23 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7512dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4062dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4109dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4552dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2137602117414408568 — mövzu seçimi bağlıdır
 v2 skip: 2137599019509854611 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22609 — mövzu seçimi bağlıdır
 v2 skip: 2137597404497211781 — mövzu seçimi bağlıdır
@@ -93,3 +91,5 @@ v2 skip: 2137575547219890560 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər növbə 22:43:16 gün AZ 23 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7512dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4062dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4109dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4552dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 987 ms — gələn 196, blok 22, köhnə 0, təkrar 70, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: tg-oxuaze/204689 — Hindistanda nazir dəsmalın gecikdirilməsinə görə mühafizəçini vurub — mesaj 4879
