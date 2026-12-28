@@ -1,155 +1,8 @@
 {
  "v": 1,
- "yenilendi": 1798368831,
+ "yenilendi": 1798451418,
  "qv": 2,
  "bloklar": [
-  {
-   "acar": "iz:facebook:1218709323827821:2310154966215845",
-   "tip": "iz",
-   "bitir": 1798396124,
-   "iz": {
-    "ad": [
-     "kəlbə",
-     "yeni"
-    ],
-    "b": [
-     "kəlbə",
-     "yeni"
-    ],
-    "z": [
-     [
-      "kəlbə",
-      "yeni"
-     ],
-     [
-      "kəlbə",
-      "yeni"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 1207 dəqiqə arayla (ortaq adlar: kəlbə, yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.facebook.com/reel/1218709323827821/",
-    "https://www.facebook.com/reel/2310154966215845/"
-   ],
-   "t": 1798309743
-  },
-  {
-   "acar": "iz:facebook:1964929044885705:2310154966215845",
-   "tip": "iz",
-   "bitir": 1798396124,
-   "iz": {
-    "ad": [
-     "kəlbə",
-     "yeni",
-     "video"
-    ],
-    "b": [
-     "kəlbə",
-     "yeni"
-    ],
-    "z": [
-     [
-      "kəlbə",
-      "yeni"
-     ],
-     [
-      "kəlbə",
-      "yeni"
-     ],
-     [
-      "kəlbə",
-      "yeni"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 782 dəqiqə arayla (ortaq adlar: kəlbə, yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.facebook.com/reel/1964929044885705/",
-    "https://www.facebook.com/reel/2310154966215845/"
-   ],
-   "t": 1798309743
-  },
-  {
-   "acar": "iz:facebook:1218709323827821:1563930788936312",
-   "tip": "iz",
-   "bitir": 1798401730,
-   "iz": {
-    "ad": [
-     "kəlbə",
-     "yeni"
-    ],
-    "b": [
-     "kəlbə",
-     "yeni"
-    ],
-    "z": [
-     [
-      "kəlbə",
-      "yeni"
-     ],
-     [
-      "kəlbə",
-      "yeni"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 1300 dəqiqə arayla (ortaq adlar: kəlbə, yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.facebook.com/reel/1218709323827821/",
-    "https://www.facebook.com/reel/1563930788936312/"
-   ],
-   "t": 1798315645
-  },
-  {
-   "acar": "iz:facebook:1964929044885705:1563930788936312",
-   "tip": "iz",
-   "bitir": 1798401730,
-   "iz": {
-    "ad": [
-     "kəlbə",
-     "yeni",
-     "video"
-    ],
-    "b": [
-     "kəlbə",
-     "yeni"
-    ],
-    "z": [
-     [
-      "kəlbə",
-      "yeni"
-     ],
-     [
-      "kəlbə",
-      "yeni"
-     ],
-     [
-      "kəlbə",
-      "yeni"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 876 dəqiqə arayla (ortaq adlar: kəlbə, yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.facebook.com/reel/1964929044885705/",
-    "https://www.facebook.com/reel/1563930788936312/"
-   ],
-   "t": 1798315645
-  },
-  {
-   "acar": "turkiye:facebook:2026-12-27",
-   "tip": "turkiye",
-   "gun": "2026-12-27",
-   "bitir": 1798401600,
-   "sebeb": "facebook: 2026-12-27 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-27 Bakı günündə 3 Türkiyə videosu (hədd 2)",
-   "postlar": [
-    "https://www.facebook.com/reel/1048905500904457/",
-    "https://www.facebook.com/reel/1869816344260758/",
-    "https://www.facebook.com/reel/1711156113737153/"
-   ],
-   "t": 1798357029
-  },
   {
    "acar": "basliq:facebook:2531328467399253:2266825654235473",
    "tip": "iz",
@@ -171,11 +24,51 @@
     "https://www.facebook.com/reel/2266825654235473/"
    ],
    "t": 1798368831
+  },
+  {
+   "acar": "iz:facebook:1663766918004668:1747946443645062",
+   "tip": "iz",
+   "bitir": 1798537737,
+   "iz": {
+    "ad": [
+     "xalq",
+     "zeynə",
+     "xanla",
+     "çahar"
+    ],
+    "b": [
+     "xalq",
+     "zeynə",
+     "xanla"
+    ],
+    "z": [
+     [
+      "zeynə",
+      "xanla"
+     ],
+     [
+      "zeynə",
+      "xanla"
+     ],
+     [
+      "zeynə",
+      "xanla"
+     ],
+     [
+      "zeynə",
+      "xanla"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 99 dəqiqə arayla (ortaq adlar: xalq, zeynə, xanla); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/reel/1663766918004668/",
+    "https://www.facebook.com/reel/1747946443645062/"
+   ],
+   "t": 1798451418
   }
  ],
  "gorulen": {
-  "turkiye:facebook:2026-12-24": 1798133930,
-  "turkiye:instagram:2026-12-24": 1798133930,
   "turkiye:instagram:2026-12-25": 1798201045,
   "turkiye:facebook:2026-12-25": 1798201045,
   "iz:facebook:1218709323827821:1964929044885705": 1798263063,
@@ -187,6 +80,7 @@
   "iz:facebook:1964929044885705:1563930788936312": 1798315645,
   "turkiye:facebook:2026-12-27": 1798357029,
   "turkiye:instagram:2026-12-27": 1798357029,
-  "basliq:facebook:2531328467399253:2266825654235473": 1798368831
+  "basliq:facebook:2531328467399253:2266825654235473": 1798368831,
+  "iz:facebook:1663766918004668:1747946443645062": 1798451418
  }
 }
