@@ -38,7 +38,6 @@ v2 montaj: baxis cəhd 2 · 14:49:04
 v2 montaj: baxis nitq replika cəhd 2 · 14:51:48
 v2 montaj: baxis cəhd 2 · 14:52:01
 v2 ölçü: baxis axtaris 5 s, boya 0 s (0), qelem 47 s (403), cem 142 s, video 93 s, 540x540, yuk 2.8 · 14:54:55
-v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: 2137537658771345705 — Suriya və Misir xarici işlər nazirləri Şamda birgə biznes forumu keçirdilər — mesaj 4849
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 16 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7298dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3848dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3895dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137519616431632610 — mövzu seçimi bağlıdır
 v2 skip: 2137518942461874414 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 16 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7300dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3849dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3896dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
