@@ -38,7 +38,6 @@ v2 ölçü: xeber başlayır, video 19 s, nişan 2, başlıq 1, qalan 27 s · 08
 v2 montaj: baxis basliq fakt cəhd 1 · 08:49:57
 v2 montaj: baxis cəhd 1 · 08:50:11
 v2 montaj: xeber ffmpeg kohne cəhd 1 · 08:50:11
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6940dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3489dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3537dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 10, emalda 0, son saatda 1
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 13:01:22 gün AZ 11 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: 2137429444457570691 — mövzu seçimi bağlıdır
 v2 skip: 2137428335164821587 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 13:01:22 gün AZ 11 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6942dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3491dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3538dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
