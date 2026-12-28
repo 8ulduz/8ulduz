@@ -24,7 +24,6 @@ v2 mərhələ: xeber endirme +258 ms · 09:43:49
 v2 mərhələ: xeber kadr +2352 ms · 09:43:51
 v2 mərhələ: xeber yoxlama +2907 ms · 09:43:52
 v2 montaj: xeber yoxlama siyasi cəhd 1 · 09:43:55
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6990dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3539dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3586dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 12 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6990dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3539dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3586dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-unikal_az/102935 — təhlükəsizlik rəddi yapışıqdır (qan: M�
 v2 skip: ig-18365047531218810 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 12 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6991dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3541dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3588dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
