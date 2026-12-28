@@ -33,7 +33,6 @@ v2 mərhələ: sahib yoxlama +1246 ms · 15:25:34
 v2 mərhələ: sahib nitq +1255 ms · 15:25:34
 v2 mərhələ: sahib basliq +1443 ms · 15:25:35
 v2 mərhələ: sahib ffmpeg +1590 ms · 15:25:35
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7329dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3879dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3926dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2132953509142446297
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: 2137534036507546047 — mövzu seçimi bağlıdır
 v2 skip: 2137530253077774423 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7331dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3880dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3927dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2132953509142446297
