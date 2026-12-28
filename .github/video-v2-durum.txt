@@ -38,7 +38,6 @@ v2 mərhələ: xeber kadr +1324 ms · 12:38:47
 v2 mərhələ: xeber yoxlama +1974 ms · 12:38:47
 v2 montaj: xeber yoxlama sekil cəhd 1 · 12:38:54
 v2 ölçü: baxis axtaris 22 s, boya 0 s (0), qelem 62 s (136), cem 163 s, video 29 s, 1280x720, yuk 3.8 · 12:41:10
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7165dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3714dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3762dəq sahibin videosu artıq paylaşılıb | tg-apa_az/132935 172dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 80 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7165dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3714dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3762dəq sahibin videosu artıq paylaşılıb | tg-apa_az/132935 172dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: tg-publika_az1/54833 — təhlükəsizlik rəddi yapışıqdır (usaq: 
 v2 skip: 2137484912768991294 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 80 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7167dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3716dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3763dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
