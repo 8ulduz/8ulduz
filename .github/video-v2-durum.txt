@@ -32,7 +32,6 @@ v2 mərhələ: sahib yoxlama +2485 ms · 21:24:04
 v2 mərhələ: sahib nitq +2496 ms · 21:24:04
 v2 mərhələ: sahib basliq +2717 ms · 21:24:05
 v2 montaj: sahib basliq fakt cəhd 22 · 21:24:13
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7688dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4237dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4284dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4728dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -93,3 +92,4 @@ v2 skip: 2137617829629448381 — mövzu seçimi bağlıdır
 v2 skip: 2137617478356181496 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 7689dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4238dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4285dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4729dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73306 107dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
