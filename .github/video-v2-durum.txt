@@ -36,7 +36,6 @@ v2 mərhələ: sahib yoxlama +3239 ms · 15:37:28
 v2 mərhələ: sahib nitq +12356 ms · 15:37:37
 v2 ölçü: xeber axtaris 5 s, boya 14 s (44), qelem 0 s (0), cem 70 s, video 52 s, 478x270, yuk 5.8 · 15:38:13
 v2 mərhələ: xeber son-kadr +78701 ms · 15:38:13
-v2 sahib: 1 növbədə, təzə 1: 2136671095520686309
 v2 sec: tg-unikal_az/102969 — son başlıqla ilk dərc 33 dəq əvvəl: Prezident İlham Əliyev və birinci xanım Mehriban Əliyeva Ağdamda səfərdə olublar.
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7342dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3891dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3938dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-apa_az/132941 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd
 v2 skip: 2137530253077774423 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7343dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3892dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3940dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
