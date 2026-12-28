@@ -35,7 +35,6 @@ v2 montaj: kino cəhd 7 · 06:12:56
 v2 montaj: baxis endirme tekrar cəhd 1 · 06:12:56
 v2 montaj: baxis cəhd 1 · 06:13:10
 v2 montaj: kino nitq dil cəhd 7 · 06:13:10
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis endirme tekrar cəhd 1 · 06:13:20
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 5 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6777dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3326dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3373dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 az: 3 namizəd (başqa 3): 2135726299671142863 6778dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 572 ms — gələn 122, blok 12, köhnə 0, təkrar 62, sahib 0, təcili 0, az 0, dünya 14, geniş 0, 6dəq-az 0, kvota-az 0
 v2 tesdiq: 2137410107080315297 — təsdiq müddəti bitdi
+v2 tesdiq: 2137424199211737320 — Ukrayna Rusiyada X-101 raketlərinin komponentlərini istehsal edən Smolensk Aviasiya Zavoduna hücum təşkil etdi. — mesaj 4726
