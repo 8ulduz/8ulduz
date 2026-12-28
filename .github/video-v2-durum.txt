@@ -1,4 +1,3 @@
-v2 mərhələ: xeber endirme +164 ms · 18:44:45
 v2 mərhələ: xeber kadr +5645 ms · 18:44:51
 v2 mərhələ: xeber yoxlama +5645 ms · 18:44:51
 v2 mərhələ: xeber nitq +13021 ms · 18:44:58
@@ -37,12 +36,6 @@ v2 mərhələ: sahib endirme +2532 ms · 18:51:40
 v2 mərhələ: sahib kadr +3263 ms · 18:51:41
 v2 mərhələ: sahib yoxlama +3902 ms · 18:51:42
 v2 mərhələ: sahib nitq +3912 ms · 18:51:42
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər növbə 22:57:24 gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 7535dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4085dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4132dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4575dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 38dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər növbə 22:57:24 gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 7536dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4085dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4132dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4575dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər növbə 22:57:24 gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 7536dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4085dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4132dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4576dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 39dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 28dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -74,6 +67,16 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər növbə 22:57:24 gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 7537dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4086dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4133dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4577dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər növbə 22:57:24 gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 7537dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4086dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4133dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4577dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2137604286141915439 — Prezident Tramp "Major Richard Star" qanununu imzalayıb — sahibə getmədi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər növbə 22:57:24 gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 7537dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4086dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4133dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4577dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 18:53:28
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2137602117414408568 — mövzu seçimi bağlıdır
 v2 skip: 2137599019509854611 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22609 — mövzu seçimi bağlıdır
 v2 skip: 2137597404497211781 — mövzu seçimi bağlıdır
@@ -89,7 +92,4 @@ v2 skip: 2137580369113383040 — mövzu seçimi bağlıdır
 v2 skip: 2137578785071681787 — mövzu seçimi bağlıdır
 v2 skip: 2137577810860314790 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər növbə 22:57:24 gün AZ 24 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 7537dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4086dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4133dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4577dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1086 ms — gələn 201, blok 27, köhnə 2, təkrar 70, sahib 0, təcili 0, az 0, dünya 64, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: 2137604286141915439 — Prezident Tramp "Major Richard Star" qanununu imzalayıb — sahibə getmədi
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 7537dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4086dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4134dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4577dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50653 40dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137615602563109206 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
