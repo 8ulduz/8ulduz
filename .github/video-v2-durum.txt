@@ -38,7 +38,6 @@ v2 mərhələ: xeber basliq +12704 ms · 15:18:12
 v2 mərhələ: xeber ffmpeg +14867 ms · 15:18:14
 v2 ölçü: xeber başlayır, video 51 s, nişan 4, başlıq 1, qalan 286 s · 15:18:14
 v2 gecikme: tg-demokrataz/22608 — Kənd həyatının çətinlikləri fonunda uşaqlar da kiçik yaşlarından zəhmətə alışır, gündəlik işlərdə böyüklərə kömək edirlər. — aşkar 93 s (ilk oxunuş 87 s, növbə 6 s), endirmə 2 s, tərcümə 22 s, montaj 54 s, yükləmə 60 s, cəmi 238 s, təzə facebook=https://www.facebook.com/reel/1501372328855198
-v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 7323dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3872dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3919dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219477 2dəq keçdi
 v2 sahib: 1 növbədə, təzə 1: 2132953509142446297
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
@@ -93,3 +92,4 @@ v2 skip: 2137530253077774423 — mövzu seçimi bağlıdır
 v2 skip: 2137524255117943054 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 7324dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3874dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3921dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219477 4dəq keçdi
+v2 sahib: 3 növbədə, təzə 3: 2137433873076367486 2136149115096408508 2132953509142446297
