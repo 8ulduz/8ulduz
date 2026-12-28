@@ -27,7 +27,6 @@ v2 montaj: sahib nitq replika cəhd 9 · 14:03:10
 v2 montaj: baxis cəhd 3 · 14:03:36
 v2 montaj: baxis nitq replika cəhd 3 · 14:04:08
 v2 montaj: baxis cəhd 1 · 14:04:17
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7249dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3798dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3846dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-minval_az/175371 — təhlükəsizlik rəddi yapışıqdır (qan: S�
 v2 skip: 2137506789319221491 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7250dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3800dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3847dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
