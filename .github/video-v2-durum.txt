@@ -36,7 +36,6 @@ v2 mərhələ: sahib endirme +252 ms · 14:01:32
 v2 mərhələ: sahib kadr +734 ms · 14:01:33
 v2 mərhələ: sahib yoxlama +1443 ms · 14:01:34
 v2 mərhələ: sahib nitq +1443 ms · 14:01:34
-v2 sahib: 1 növbədə, təzə 1: 2137433873076367486
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7246dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3795dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3842dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2137433873076367486
@@ -93,3 +92,4 @@ v2 skip: tg-minval_az/175371 — təhlükəsizlik rəddi yapışıqdır (qan: S�
 v2 skip: 2137506789319221491 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7247dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3796dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3844dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
