@@ -37,7 +37,6 @@ v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 43 s · 11:27:34
 v2 mərhələ: xeber endirme +1391 ms · 11:27:35
 v2 mərhələ: xeber kadr +4574 ms · 11:27:39
 v2 mərhələ: xeber yoxlama +5357 ms · 11:27:39
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 7091dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3640dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3688dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102951 1766dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137483519857205387 108dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yoxlama redd cəhd 1 · 11:27:43
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 18 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 15 digər 1 təsdiq 32 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 6 digər 0 təsdiq 34 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 13 şəxsi 2
@@ -93,3 +92,4 @@ v2 skip: tg-aztv_resmi/50639 — eyni video
 v2 skip: 2137471395764306171 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 18 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 15 digər 1 təsdiq 32 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 6 digər 0 təsdiq 34 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 13 şəxsi 2
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 7093dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3642dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3689dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102951 1768dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137483519857205387 110dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
