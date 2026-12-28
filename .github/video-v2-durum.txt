@@ -1,4 +1,3 @@
-v2 mərhələ: xeber2 endirme +504 ms · 06:42:02
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:42:03
 v2 mərhələ: xeber2 kadr +2738 ms · 06:42:04
 v2 mərhələ: xeber2 yoxlama +3528 ms · 06:42:05
@@ -36,8 +35,6 @@ v2 mərhələ: xeber nitq +8613 ms · 06:58:37
 v2 mərhələ: xeber basliq +10529 ms · 06:58:39
 v2 mərhələ: xeber ffmpeg +11389 ms · 06:58:40
 v2 ölçü: xeber başlayır, video 11 s, nişan 7, başlıq 1, qalan 317 s · 06:58:40
-v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6823dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3372dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3420dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204632 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 6 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6823dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3372dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3420dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204632 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +90,6 @@ v2 fetch: yerli dövrə 30000 ms, müddət 11616 ms, sayt fasilə 5, YT fasilə 
 v2 fetch: YT sıra l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,k404,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,ok,ok,l503,l503,l503,l503,l503,k404,l503,l503,l503,l503,l503,k404,l503,l503,l503
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-xeberleroxu/182253 — Zərdabda Şaxta babanın qeyri-adi nəqliyyat vasitəsi. — facebook
+v2 merhele: tg-xeberleroxu/182253 — aşkar 37 s (ilk oxunuş 35 s, növbə 2 s), endirmə 2 s, tərcümə 8 s, montaj 78 s, yükləmə 33 s, cəmi 164 s
+v2 gecikme: tg-xeberleroxu/182253 — Zərdabda Şaxta babanın qeyri-adi nəqliyyat vasitəsi. — aşkar 37 s (ilk oxunuş 35 s, növbə 2 s), endirmə 2 s, tərcümə 8 s, montaj 78 s, yükləmə 33 s, cəmi 164 s, təzə facebook=https://www.facebook.com/reel/1637814375032283
