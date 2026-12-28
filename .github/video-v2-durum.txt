@@ -27,7 +27,6 @@ v2 mərhələ: sahib son-kadr +65879 ms · 13:03:18
 v2 ölçü: baxis axtaris 3 s, boya 0 s (0), qelem 33 s (120), cem 66 s, video 31 s, 720x1280, yuk 4.2 · 13:04:58
 v2 gecikme: 2137284885446611241 — Azərbaycanlı uşağın barmaq hesabı üsulu ilə zehndən toplama əməliyyatını asanlıqla yerinə yetirməsi. — aşkar 59533 s, endirmə 0 s, tərcümə 19 s, montaj 50 s, yükləmə 122 s, cəmi 59730 s, təzə deyil facebook=https://www.facebook.com/reel/1760446302368931 instagram=https://www.instagram.com/reel/DhfkNpRB1i6/ telegram=https://t.me/sekkizulduz_az/2189
 v2 montaj: baxis cəhd 1 · 13:05:44
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7190dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3739dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3786dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: tg-cenublu_az/32805 — eyni video
 v2 skip: tg-oxuaze/204649 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücünün piyada keçidində idarəetməni itirməsi nəticəsində qəza baş verdi.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7191dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3741dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3788dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2137196919306760435
