@@ -37,7 +37,6 @@ v2 mərhələ: xeber kadr +3010 ms · 09:05:43
 v2 mərhələ: xeber yoxlama +4442 ms · 09:05:44
 v2 montaj: xeber yoxlama movzu cəhd 1 · 09:05:55
 v2 montaj: baxis cəhd 2 · 09:08:40
-v2 sahib: 0 növbədə, təzə 0
 v2 kino: arxivdə 0 yeni namizəd, cəmi 54
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər növbə 13:10:11 gün AZ 12 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6953dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3502dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3550dəq sahibin videosu artıq paylaşılıb
@@ -75,7 +74,6 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels v
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6954dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3503dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3551dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 15 s, boya 7 s (3), qelem 0 s (0), cem 96 s, video 46 s, 696x392, yuk 3.2 · 09:10:45
-v2 skip: 2135595287192465753 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135239156137967643 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136548036436193365 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-idmanbiz/67986 — eyni video
@@ -93,3 +91,5 @@ v2 skip: 2137431611478266219 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 12 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6954dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3503dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3551dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 849 ms — gələn 149, blok 11, köhnə 0, təkrar 62, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: tg-Axaraz/144694 — İran ABŞ-ın Kubaya endirdiyi zərbəni pisləyib — mesaj 4757
