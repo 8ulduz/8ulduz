@@ -32,7 +32,6 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 70 s · 05:51:58
 v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 17 s · 05:51:59
 v2 mərhələ: xeber2 endirme +1398 ms · 05:52:00
 v2 mərhələ: xeber endirme +1451 ms · 05:52:00
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 14 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 0/6 digər 0/4
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6755dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3305dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3352dəq sahibin videosu artıq paylaşılıb | ig-17937157173425974 1dəq keçdi | tg-bakuplus/73191 33dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 1: 2137068957861347416
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 14 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 0/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: 2137383040649499108 — mövzu seçimi bağlıdır
 v2 skip: 2137382527346061736 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 14 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6756dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3305dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3353dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
