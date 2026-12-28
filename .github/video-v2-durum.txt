@@ -33,7 +33,6 @@ v2 mərhələ: sahib yoxlama +2176 ms · 22:51:19
 v2 mərhələ: sahib nitq +2195 ms · 22:51:19
 v2 mərhələ: sahib basliq +2475 ms · 22:51:19
 v2 montaj: sahib basliq fakt cəhd 46 · 22:51:21
-v2 tesdiq: 2137655622162428103 — Hindistanda dondurmaçı qızın diqqətini çəkmək istəyən gənclər arasında dava düşüb — mesaj 4900
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7775dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4325dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4372dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4815dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2137640339590492594 — mövzu seçimi bağlıdır
 v2 skip: 2137638465307132098 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7777dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4326dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4374dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4817dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
