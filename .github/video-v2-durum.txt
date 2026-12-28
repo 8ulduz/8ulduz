@@ -34,7 +34,6 @@ v2 mərhələ: xeber endirme +1280 ms · 05:05:31
 v2 mərhələ: xeber kadr +1607 ms · 05:05:31
 v2 mərhələ: xeber yoxlama +2128 ms · 05:05:31
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 05:05:35
-v2 post: instagram — son 24 saatda API ilə 93/100
 v2 mərhələ: xeber2 basliq +48854 ms · 05:05:42
 v2 montaj: önbaxış xəbərə yol verir · 05:05:42
 v2 mərhələ: xeber2 ffmpeg +49619 ms · 05:05:42
@@ -93,3 +92,4 @@ v2 skip: 2137373202556895393 — mövzu seçimi bağlıdır
 v2 skip: 2137371707656556903 — eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 25 xəbər açıq gün AZ 3 digər 0 təsdiq 25 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6710dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3260dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3307dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 2dəq keçdi | tg-aztv_resmi/50636 5dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
