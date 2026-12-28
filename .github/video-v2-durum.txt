@@ -29,7 +29,6 @@ v2 mərhələ: sahib yoxlama +1622 ms · 06:00:30
 v2 mərhələ: sahib nitq +1635 ms · 06:00:30
 v2 mərhələ: xeber yoxlama +3266 ms · 06:00:30
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:00:38
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 6764dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3314dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3361dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219408 42dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 1: 2137068957861347416
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 6764dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3314dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3361dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219408 42dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: 2137387683043270824 — mövzu seçimi bağlıdır
 v2 skip: 2137385567029457038 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 69 xəbər açıq gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 6765dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3315dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3362dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204630 4dəq keçdi | tg-mediaaznews/219408 43dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 1: 2137068957861347416
