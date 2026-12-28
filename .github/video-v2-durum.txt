@@ -38,7 +38,6 @@ v2 mərhələ: sahib ffmpeg +10724 ms · 11:03:28
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 16 s · 11:04:18
 v2 mərhələ: xeber endirme +240 ms · 11:04:19
 v2 montaj: xeber endirme tekrar cəhd 1 · 11:04:23
-v2 post: facebook — https://www.facebook.com/reel/1945134489811477
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 67 xəbər açıq gün AZ 15 digər 1 təsdiq 27 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7069dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3618dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3666dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2137480406328897682
@@ -93,3 +92,4 @@ v2 skip: 2137484912768991294 — mövzu seçimi bağlıdır
 v2 skip: 2137471395764306171 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 68 xəbər açıq gün AZ 15 digər 1 təsdiq 27 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 6 digər 0 təsdiq 30 şəxsi 4, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7077dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3627dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3674dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2137480406328897682
