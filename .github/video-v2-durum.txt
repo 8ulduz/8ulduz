@@ -25,8 +25,6 @@ v2 mərhələ: sahib yoxlama +3565 ms · 18:14:07
 v2 mərhələ: sahib nitq +3565 ms · 18:14:07
 v2 ölçü: xeber axtaris 11 s, boya 0 s (0), qelem 127 s (499), cem 214 s, video 108 s, 720x1280, yuk 6.3 · 18:15:09
 v2 mərhələ: xeber son-kadr +245426 ms · 18:15:09
-v2 sahib: 2 növbədə, təzə 1: 2135821069311451494
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7499dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4048dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4095dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4539dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 1: 2135821069311451494
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
@@ -74,6 +72,11 @@ v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7500dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4049dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4096dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4540dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7500dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4049dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4097dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4540dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 tesdiq: tg-cbctvaz/76116 — təsdiq müddəti bitdi
+v2 skip: 2137599019509854611 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22609 — mövzu seçimi bağlıdır
 v2 skip: 2137597404497211781 — mövzu seçimi bağlıdır
 v2 skip: 2137594929119731906 — mövzu seçimi bağlıdır
@@ -90,6 +93,3 @@ v2 skip: tg-qaynarinfo/20280 — mövzu seçimi bağlıdır
 v2 skip: 2137569251045281945 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7500dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4049dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4097dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4540dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 1634 ms — gələn 196, blok 23, köhnə 0, təkrar 70, sahib 1, təcili 0, az 0, dünya 68, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: tg-cbctvaz/76116 — təsdiq müddəti bitdi
