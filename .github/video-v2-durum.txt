@@ -35,16 +35,6 @@ v2 mərhələ: xeber nitq +11786 ms · 12:03:44
 v2 ölçü: baxis axtaris 2 s, boya 26 s (100), qelem 0 s (0), cem 58 s, video 19 s, 480x852, yuk 4.7 · 12:04:19
 v2 montaj: xeber nitq qisa_nitq cəhd 1 · 12:04:40
 v2 montaj: baxis cəhd 1 · 12:05:04
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7129dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3678dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3726dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 146dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7129dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3678dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3726dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 146dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 15, emalda 0, son saatda 2
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7129dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3679dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3726dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 147dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis nitq replika cəhd 1 · 12:05:59
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7129dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3679dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3726dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 147dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -74,6 +64,18 @@ v2 ölçü: baxis axtaris 2 s, boya 23 s (110), qelem 0 s (0), cem 45 s, video 1
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7130dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3680dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3727dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 148dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7130dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3680dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3727dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 148dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2137516924456357919 — Arda Turan İstanbulda keçirilən Dünya Sürətli və Şimşək Şahmat Çempionatına qonaq oldu: "Çox ağıllı sanmayın məni." — mesaj 4808
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7131dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3680dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3727dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 148dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7131dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3680dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3727dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 148dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: tg-minval_az/175371 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücünün keçid önündə tormozlamaması)
+v2 skip: 2137503858196648319 — mövzu seçimi bağlıdır
 v2 skip: 2137503845940908153 — mövzu seçimi bağlıdır
 v2 skip: 2137499365023404438 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219439 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin yüksək sürətlə piyadaların üzərinə sürməsi nəticəsində qəza baş verib.)
@@ -87,9 +89,7 @@ v2 skip: 2137484912768991294 — mövzu seçimi bağlıdır
 v2 skip: 2137483519857205387 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-globalinfo_az/52717 — təhlükəsizlik rəddi yapışıqdır (qan: Xəyalə adlı şəxs xizək sürərkən ağır qəza keçirib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7130dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3680dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3727dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 148dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7131dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3680dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3727dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 148dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4370 ms — gələn 160, blok 13, köhnə 1, təkrar 65, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/3106/8/3/0,kes/663/8/4/0,kes/3136/8/7/0,kes/423/8/5/4,kes/331/8/3/0,kes/573/8/1/1,kes/91/8/2/0,kes/31/8/6/0,kes/241/8/2/2,kes/361/8/4/4,kes/151/8/1/0,kes/181/8/2/2,kes/61/8/1/1,ok/1/8/4/4,-,-,kes/633/8/3/3,-, sorğu 1, saat 25/100
-v2 fetch: TG axtarışı 30154 ms, cavab 75/75, müddət 10926 ms, yeni video yoxdur
-v2 tesdiq: 2137516924456357919 — Arda Turan İstanbulda keçirilən Dünya Sürətli və Şimşək Şahmat Çempionatına qonaq oldu: "Çox ağıllı sanmayın məni." — mesaj 4808
+v2 secim: 820 ms — gələn 162, blok 13, köhnə 1, təkrar 65, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 15, emalda 0, son saatda 2
