@@ -37,7 +37,6 @@ v2 montaj: baxis nitq replika cəhd 2 · 04:41:43
 v2 montaj: baxis cəhd 2 · 04:41:47
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 31 s (229), cem 56 s, video 33 s, 480x624, yuk 2.2 · 04:43:57
 v2 ölçü: baxis axtaris 4 s, boya 16 s (30), qelem 35 s (243), cem 80 s, video 33 s, 480x624, yuk 3.1 · 04:45:22
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
 v2 post: instagram — https://www.instagram.com/reel/DherSF7NiTb/
 v2 post: instagram — son 24 saatda API ilə 80/100
@@ -93,3 +92,4 @@ v2 skip: 2137368111032770838 — mövzu seçimi bağlıdır
 v2 skip: 2137365619515506873 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 16 Reels və naməlum format (24 saat, rezerv daxil) 68 xəbər açıq gün AZ 4 digər 0 təsdiq 16 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6692dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3241dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3289dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
