@@ -33,7 +33,6 @@ v2 mərhələ: sahib son-kadr +218306 ms · 05:44:16
 v2 montaj: kino cəhd 7 · 05:44:28
 v2 montaj: kino endirme tekrar cəhd 7 · 05:44:32
 v2 gecikme: 2137375482471731442 — Oriqami pişiyin necə qatlanması — aşkar 11440 s, endirmə 0 s, tərcümə 31 s, montaj 190 s, yükləmə 11 s, cəmi 11679 s, təzə deyil telegram=https://t.me/sekkizulduz_az/2164
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 6749dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3298dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3345dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27372 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
@@ -93,3 +92,4 @@ v2 skip: 2137382527346061736 — mövzu seçimi bağlıdır
 v2 skip: 2137381204190179465 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 19 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 6750dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3299dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3347dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27372 32dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
