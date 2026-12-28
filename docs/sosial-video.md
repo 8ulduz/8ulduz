@@ -1188,7 +1188,7 @@ Sahib: «1 saatda 3-4 video getsin» → «saatda instaqram azı 3 çoxu 4 video
 
 **Qayda.**
 - Yoxlama 15 dəqiqədən bir (cron «2,17,32,47»; əsas tətik `pipeline.sh video_loop`). Video 15 dəqiqədən bir, gündə ən çox 64.
-- Instagram hər videonu alır, kvotanın son 10 yeri şəkilli postlarındır (`IG_KVOTA_PAY`).
+- Instagram hər videonu alır; 2026-12-28-dən kvotanın son 10 yeri şəkilli postlar üçün saxlanılmır (`IG_KVOTA_PAY` susqunluqda 0), video hesabın öz 24 saatlıq 100 həddinə qədər gedir.
 - Facebook növbəsi (`fbNovbe`): 24 saatda 30. Güclü video (qaynar, xəbər, kanal, hava) son Reels-dən 25 dəqiqə sonra gedir, zəif növ (dünya, X, hesab) 40 dəqiqə sonra. Saatda ~2 olur, pay əvvəl güclü videolara çatır. Facebook-a getməyən video yalnız Instagram-a (TikTok və YouTube öz qaydası ilə) gedir.
 - Mənbə hədləri: X 12/gün, ara 60; dünya 16, ara 45; kanal Telegram 16, ara 30; Instagram 16, ara 45; hesab 5, ara 180 (30 noyabr — «Gündəlik düstur»; 29 noyabr: kanal 10/45 və 10/60, hesab 32/30). Bir dövrədə xəbər 6 (`SECIM_MAX`), X 8 namizəd (`X_CEHD`).
 - Keyfiyyət qapıları yumşaldılmayıb: yalnız real kadr, yad örtük, dil, qan, qırmızı xətt 2, eyni hadisə bir dəfə.
@@ -2834,7 +2834,7 @@ Açar `FB_PAGE_TOKEN` artıq var (social.yml ilə eyni sirr). Açar yoxdursa iş
 | `FB_HESAB_EHTIYAT` | 6 | Hesab videosu Facebook-a yalnız 24 saatda (`FB_GUNDE` − bu qədər) Reels-dən az gedibsə düşür |
 | `FB_DX_HEDD` | 18 | Dünya/X və hesab videosu Facebook-a 24 saatda bu qədər Reels-ə qədər gedir; qalan yerlər (30 − 18) sahib, qaynar və Azərbaycan videosuna saxlanır (2026-12-06, «E»). Azərbaycan 28-ə, sahib 29-a qədər |
 | `TIKTOK_DUSTUR` | (açıq) | TikTok-a yalnız qaynar və Azərbaycan hadisəsi gedir; `0` — dünya, X və hesab videosu da (tiktok.yml) |
-| `IG_KVOTA_PAY` | 10 | Instagram `content_publishing_limit` kvotasının (100) son neçə yeri şəkilli postlara qalır — video 90-da dayanır |
+| `IG_KVOTA_PAY` | 0 | Instagram `content_publishing_limit` kvotasının (100) son neçə yeri şəkilli postlara qalır — 2026-12-28-dən 0 (sahib: «10 yeri ləğv et, video olmasa getsin»); video hesabın öz 100 həddinə qədər gedir |
 | `GERI_SAAT` | 24 | sığorta: Instagram/Facebook məhdudiyyət cavabından (2207051, spam, «too many», #4/#32/#368/#613) sonra neçə saat ara 30 dəq, gündə 30 |
 | `VIDEO_MIN_SOURCES` | `SOCIAL_MIN_SOURCES` və ya 4 | neçə mənbə yazanda |
 | `VIDEO_BANK` | (bağlı) | `1` — Pixabay/Pexels bank klipləri yenə axtarılır (2026-11-29-dan söndürülüb: görüntü mənbə videosu, xəbərin şəkilləri, yoxdursa xəbər kartı) |

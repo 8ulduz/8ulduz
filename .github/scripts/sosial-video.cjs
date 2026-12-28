@@ -1553,8 +1553,9 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const gec = {skip:"6 dəqiqə həddi"};
       const igHedd = async () => {
         const lim = (await get(`${root}${encodeURIComponent(this.ig)}/content_publishing_limit?fields=quota_usage,config&${q}`))?.data?.[0];
-        // Kvotanın son IG_KVOTA_PAY (10) yeri şəkilli postlara (social.cjs, 2 saatdan bir) qalır: video onları sıxışdırmasın.
-        const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 10);
+        // Şəkilli postlar üçün ayrıca yer saxlanılmır (sahib, 2026-12-28: «10 yeri ləğv et, video olmasa getsin»):
+        // avtomatik video da hesabın öz 24 saatlıq həddinə (100) qədər gedir; şəkilli post (social.cjs) yer qalanda gedir.
+        const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 0);
         if (env.VIDEO_META_REDAKSIYA==="1" && Number.isSafeInteger(Number(lim?.quota_usage)) && lim?.quota_usage!=null)
           log(`v2 post: instagram — son 24 saatda API ilə ${Number(lim.quota_usage)}/${kvota}${Number(lim?.config?.quota_total)>0?"":" (ehtiyat hədd)"}`);
         if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };

@@ -470,11 +470,16 @@ test("sosial-video: Instagram Reels — resumable upload, waits for FINISHED, ca
   const m3 = meta({ quota: 100 }), logs = [];
   assert.deepEqual(await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: m3.f, log: s => logs.push(s) }), { posted: [], failed: [] });
   assert.ok(logs.some(s => /hədd dolub/.test(s)) && !m3.calls.some(c => /\/media$/.test(c.url)));
-  // Son 10 yer şəkilli postlarındır (2026-11-29): 90/100-də video getmir, 89-da gedir.
-  const logs3b = [];
-  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 90 }).f, log: s => logs3b.push(s) })).posted, []);
-  assert.ok(logs3b.some(s => /hədd dolub: 90\/100 \(son 10 yer şəkilli postlarındır\)/.test(s)), logs3b.join("\n"));
-  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 89 }).f, log: () => {} })).posted, ["instagram"]);
+  // Şəkilli postlar üçün son 10 yer saxlanılmır (sahib, 2026-12-28): 90/100 və 93/100-də avtomatik video gedir, 99-da da;
+  // hesabın öz 24 saatlıq həddi 100/100-də qalır.
+  for (const quota of [90, 93, 99]) {
+    const logs3b = [];
+    assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota }).f, log: s => logs3b.push(s) })).posted, ["instagram"], `${quota}/100`);
+    assert.ok(!logs3b.some(s => /şəkilli postlarındır/.test(s)), logs3b.join("\n"));
+  }
+  const logs3c = [];
+  assert.deepEqual((await SV.paylas({ dir, env: { ...ENV, VIDEO_FACEBOOK: "0" }, now: NOW, state: SV.readState("/yoxdur", NOW), fetch: meta({ quota: 100 }).f, log: s => logs3c.push(s) })).posted, []);
+  assert.ok(logs3c.some(s => /hədd dolub: 100\/100/.test(s)), logs3c.join("\n"));
   // rupload «ProcessingFailedError» (retriable: false): rədd olunan konteynerin emalı gözlənilir (VIDEO_IG_WAIT_S); FINISHED olmasa yeni
   // konteynerlə, ən çox VIDEO_IG_CEHD (4) cəhd. Saat dondurulub (igSaat): gözləmə real vaxt yemir. Real ölçülər: tests/ig-yukleme.test.cjs.
   const igSaat = () => { let t = 0; return { gozle: async ms => { t += ms; }, indi: () => t }; };
