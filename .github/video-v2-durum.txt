@@ -33,13 +33,7 @@ v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 46 s · 05:05:29
 v2 mərhələ: xeber endirme +1280 ms · 05:05:31
 v2 mərhələ: xeber kadr +1607 ms · 05:05:31
 v2 mərhələ: xeber yoxlama +2128 ms · 05:05:31
-v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6709dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3258dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3306dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 1dəq keçdi | tg-aztv_resmi/50636 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 05:05:35
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 23 xəbər açıq gün AZ 3 digər 0 təsdiq 23 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6709dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3258dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3306dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 1dəq keçdi | tg-aztv_resmi/50636 3dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — https://www.instagram.com/reel/DhetcaKTrUd/
 v2 post: instagram — son 24 saatda API ilə 93/100
 v2 mərhələ: xeber2 basliq +48854 ms · 05:05:42
 v2 montaj: önbaxış xəbərə yol verir · 05:05:42
@@ -70,6 +64,25 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7,
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 24 xəbər açıq gün AZ 3 digər 0 təsdiq 24 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6710dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3259dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3307dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 2dəq keçdi | tg-aztv_resmi/50636 4dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 24 xəbər açıq gün AZ 3 digər 0 təsdiq 24 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6710dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3259dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3307dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 2dəq keçdi | tg-aztv_resmi/50636 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — https://www.instagram.com/reel/DhethVhhFAE/
+v2 post: instagram — son 24 saatda API ilə 94/100
+v2 sahib: 2136537733455544560 natamam, nəticə çatdı
+v2 post: düymə əmri — instagram, telegram
+v2 kilid: kilid yazılmadı (409)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 25 xəbər açıq gün AZ 3 digər 0 təsdiq 25 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6710dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3260dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3307dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 2dəq keçdi | tg-aztv_resmi/50636 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2137390659296256133 — mövzu seçimi bağlıdır
+v2 skip: 2137390587976564790 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların fərqli xasiyyətləri və gündəlik həyatdakı maraqlı hərəkətləri)
+v2 skip: 2137389377722499498 — mövzu seçimi bağlıdır
+v2 skip: 2137387683043270824 — mövzu seçimi bağlıdır
+v2 skip: 2137385567029457038 — mövzu seçimi bağlıdır
+v2 skip: 2137383048572522846 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2137383040649499108 — mövzu seçimi bağlıdır
 v2 skip: 2137382527346061736 — mövzu seçimi bağlıdır
 v2 skip: 2137381204190179465 — mövzu seçimi bağlıdır
 v2 skip: 2137378772634468538 — mövzu seçimi bağlıdır
@@ -78,18 +91,5 @@ v2 skip: 2137375985460805728 — mövzu seçimi bağlıdır
 v2 skip: 2137375482471731442 — mövzu seçimi bağlıdır
 v2 skip: 2137373202556895393 — mövzu seçimi bağlıdır
 v2 skip: 2137371707656556903 — eyni video
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 24 xəbər açıq gün AZ 3 digər 0 təsdiq 24 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6710dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3259dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3307dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 2dəq keçdi | tg-aztv_resmi/50636 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 574 ms — gələn 110, blok 19, köhnə 0, təkrar 63, sahib 0, təcili 1, az 0, dünya 9, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 42/67, fasilə 3, müddət 17175 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: YT say 29/31, artım 0, sıra 1,3,6,7,8,9,11,13,14,15,18,22,23,24,27,31,33,34,38,39,41,42,44,46,51,52,57,58,59
-v2 fetch: yerli sayt 18/20, YouTube 25/59 (59), YT API ok #57, Facebook icaze (27), icazə 0, limit 0, xəta 36, təzə sayt/yt/fb 7/2/0, olke.az xeta, gencexeber.az xeta, lent_503 29, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 19864 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra l503,ok,l503,ok,ok,l503,l503,l503,l503,ok,l503,ok,l503,l503,l503,ok,ok,l503,ok,ok,ok,l503,l503,l503,ok,ok,l503,ok,k404,ok,l503,ok,l503,l503,ok,ok,l404,l503,l503,ok,l503,l503,ok,l503,ok,l503,l404,ok,ok,k404,l503,l503,ok,ok,ok,k404,l503,l503,l503
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: instagram — https://www.instagram.com/reel/DhethVhhFAE/
-v2 post: instagram — son 24 saatda API ilə 94/100
-v2 sahib: 2136537733455544560 natamam, nəticə çatdı
-v2 post: düymə əmri — instagram, telegram
-v2 kilid: kilid yazılmadı (409)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 20 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 25 xəbər açıq gün AZ 3 digər 0 təsdiq 25 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 5 namizəd (başqa 3, keçdi 1, eyni 1): 2135726299671142863 6710dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3260dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3307dəq sahibin videosu artıq paylaşılıb | tg-demokrataz/22598 2dəq keçdi | tg-aztv_resmi/50636 5dəq eyni video
