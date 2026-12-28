@@ -37,12 +37,6 @@ v2 montaj: xeber nitq nitq_bos cəhd 1 · 04:41:19
 v2 montaj: baxis nitq replika cəhd 2 · 04:41:43
 v2 montaj: baxis cəhd 2 · 04:41:47
 v2 ölçü: baxis axtaris 2 s, boya 0 s (0), qelem 31 s (229), cem 56 s, video 33 s, 480x624, yuk 2.2 · 04:43:57
-v2 sahib: 0 növbədə, təzə 0
-v2 post: facebook — https://www.facebook.com/1470250006171917/videos/1747377376826367
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 3 digər 0 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6688dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3237dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3284dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 3 digər 0 təsdiq 8 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6688dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3237dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3285dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +68,15 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 3 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6689dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3238dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3285dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 3 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6689dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3238dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3285dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2137371707656556903 — Cənubi Koreyada sərnişin təyyarəsi güclü yan külək şəraitində çətin eniş edib. — mesaj 4687
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 3 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6689dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3238dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3285dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/2488342981906743
+v2 skip: 2137391522995695819 — mövzu seçimi bağlıdır
 v2 skip: 2137390587976564790 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqların fərqli xasiyyətləri və gündəlik həyatdakı maraqlı hərəkətləri)
 v2 skip: 2137389377722499498 — mövzu seçimi bağlıdır
 v2 skip: 2137387683043270824 — mövzu seçimi bağlıdır
@@ -88,8 +91,5 @@ v2 skip: 2137375482471731442 — mövzu seçimi bağlıdır
 v2 skip: 2137373202556895393 — mövzu seçimi bağlıdır
 v2 skip: 2137368111032770838 — mövzu seçimi bağlıdır
 v2 skip: 2137365619515506873 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 4 digər 0 təsdiq 11 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 3 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6689dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3238dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3285dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 248 ms — gələn 99, blok 18, köhnə 0, təkrar 61, sahib 0, təcili 0, az 0, dünya 3, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: 2137371707656556903 — Cənubi Koreyada sərnişin təyyarəsi güclü yan külək şəraitində çətin eniş edib. — mesaj 4687
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 4 digər 0 təsdiq 12 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 3 digər 0 təsdiq 9 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6689dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3238dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3286dəq sahibin videosu artıq paylaşılıb
