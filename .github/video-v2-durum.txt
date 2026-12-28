@@ -37,10 +37,6 @@ v2 montaj: baxis basliq fakt cəhd 2 · 19:54:28
 v2 montaj: baxis cəhd 1 · 19:54:29
 v2 montaj: baxis cəhd 1 · 19:55:57
 v2 ölçü: baxis axtaris 2 s, boya 10 s (8), qelem 0 s (0), cem 48 s, video 26 s, 540x540, yuk 2.1 · 19:57:38
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 7604dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4153dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4200dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4643dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175440 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2137615602563109206 96dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 7604dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4153dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4201dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4644dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175440 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2137615602563109206 96dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 7604dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4153dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4201dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4644dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175440 2dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2137615602563109206 96dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -75,12 +71,9 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 7605dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4154dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4202dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4645dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175440 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2137615602563109206 98dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2137611347399675933 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2137611282492584042 — mövzu seçimi bağlıdır
-v2 skip: 2137609390979240299 — mövzu seçimi bağlıdır
-v2 skip: 2137608066099003804 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2137608014626734459 — mövzu seçimi bağlıdır
-v2 skip: 2137607233575793027 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 7605dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4154dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4202dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4645dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175440 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2137615602563109206 98dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2137606373353664969 — mövzu seçimi bağlıdır
 v2 skip: 2137605872905789830 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32467 — mövzu seçimi bağlıdır
@@ -91,5 +84,12 @@ v2 skip: tg-demokrataz/22609 — mövzu seçimi bağlıdır
 v2 skip: 2137597404497211781 — mövzu seçimi bağlıdır
 v2 skip: 2137594929119731906 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 7605dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4154dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4202dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4645dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175440 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2137615602563109206 98dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 7605dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4155dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4202dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4645dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175440 3dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir | 2137615602563109206 98dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1521 ms — gələn 221, blok 40, köhnə 2, təkrar 71, sahib 0, təcili 0, az 0, dünya 74, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 46/66, fasilə 4, müddət 18160 ms, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, DSMF vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 7/0/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 18160 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: ig-18145702711537656 — Nəvəsi Zeynəb Xanlarova üçün oxudu — sahibə getmədi
