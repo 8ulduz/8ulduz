@@ -38,7 +38,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 10:45:31
 v2 montaj: baxis cəhd 2 · 10:45:41
 v2 montaj: baxis yoxlama yazi cəhd 2 · 10:45:53
 v2 montaj: baxis cəhd 1 · 10:45:55
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7052dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3601dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3648dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51276 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: 2137460039824904596 — təhlükəsizlik rəddi yapışıqdır (ai: Rob
 v2 skip: tg-idmanbiz/67986 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 15 digər 1 təsdiq 21 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7053dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3602dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3650dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51276 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
