@@ -38,7 +38,6 @@ v2 mərhələ: xeber yoxlama +3361 ms · 10:35:24
 v2 montaj: xeber yoxlama redd cəhd 1 · 10:35:27
 v2 montaj: baxis basliq fakt cəhd 4 · 10:35:27
 v2 montaj: baxis cəhd 1 · 10:35:29
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 9, emalda 0, son saatda 3
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 10 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-idmanbiz/67986 — eyni video
 v2 skip: tg-unikal_az/102935 — təhlükəsizlik rəddi yapışıqdır (qan: Münaqişə zəminində baş verən bıçaqlanma hadisəsi)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7040dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3590dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3637dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
