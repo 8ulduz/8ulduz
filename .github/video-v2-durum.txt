@@ -31,7 +31,6 @@ v2 mərhələ: sahib basliq +1439 ms · 20:23:11
 v2 montaj: sahib basliq fakt cəhd 37 · 20:23:16
 v2 montaj: sahib cəhd 43 · 20:27:24
 v2 mərhələ: sahib endirme +420 ms · 20:27:25
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 7631dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4180dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4227dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4671dəq sahibin videosu artıq paylaşılıb | 2137615602563109206 123dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 0
 v2 mərhələ: sahib kadr +2097 ms · 20:27:26
 v2 mərhələ: sahib yoxlama +2097 ms · 20:27:26
@@ -93,3 +92,4 @@ v2 skip: tg-fanat_az/32467 — mövzu seçimi bağlıdır
 v2 skip: 2137602117414408568 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 7633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4229dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4672dəq sahibin videosu artıq paylaşılıb | 2137615602563109206 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
