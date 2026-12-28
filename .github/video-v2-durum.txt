@@ -30,7 +30,6 @@ v2 mərhələ: sahib yoxlama +1452 ms · 14:11:05
 v2 mərhələ: sahib nitq +5350 ms · 14:11:09
 v2 mərhələ: sahib ffmpeg +8230 ms · 14:11:12
 v2 mərhələ: sahib son-kadr +27252 ms · 14:11:31
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 16, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 3 digər 1 təsdiq 13 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7255dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3804dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3852dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137516912313770308 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/175371 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücünün keçid önündə tormozlamaması)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 13 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7256dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3806dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3853dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
