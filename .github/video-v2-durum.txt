@@ -33,7 +33,6 @@ v2 montaj: baxis cəhd 4 · 12:53:30
 v2 montaj: baxis nitq replika cəhd 4 · 12:54:09
 v2 montaj: baxis cəhd 1 · 12:54:16
 v2 ölçü: baxis axtaris 2 s, boya 47 s (117), qelem 0 s (0), cem 114 s, video 59 s, 720x874, yuk 3.5 · 12:56:24
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 7181dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3730dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3777dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 8 s · 12:57:16
 v2 mərhələ: xeber endirme +205 ms · 12:57:17
@@ -93,3 +92,4 @@ v2 skip: tg-oxuaze/204649 — təhlükəsizlik rəddi yapışıqdır (qan: Sür�
 v2 skip: 2137488981139116479 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 78 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7182dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3731dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3779dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
