@@ -37,16 +37,6 @@ v2 montaj: xeber yoxlama redd cəhd 1 · 10:38:25
 v2 montaj: baxis cəhd 1 · 10:40:26
 v2 montaj: baxis yoxlama yazi cəhd 1 · 10:40:39
 v2 montaj: baxis cəhd 1 · 10:40:50
-v2 sahib: 2137301933849559462 natamam, nəticə çatdı
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 12, emalda 0, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 7045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3641dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 7045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3641dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 7045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3642dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3642dəq sahibin videosu artıq paylaşılıb
@@ -74,6 +64,16 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7046dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3595dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3642dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 12, emalda 0, saatın son yeri sahib üçündür
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 7046dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3595dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3643dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-unikal_az/102934 — ABŞ-ın Kubanın paytaxtı Havanada hərbi obyektlərə endirdiyi zərbələrin nəticələrini əks etdirdiyi bildirilən görüntülər yayılıb. — mesaj 4775
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 7046dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3595dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3643dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 7046dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3595dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3643dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-mediaaznews/219439 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin yüksək sürətlə piyadaların üzərinə sürməsi nəticəsində qəza baş verib.)
 v2 skip: tg-yenisabah/33182 — təhlükəsizlik rəddi yapışıqdır (qan: Bloqer xizək sürərkən yıxılaraq xəsarət alıb.)
 v2 skip: tg-cenublu_az/32805 — eyni video
@@ -89,7 +89,7 @@ v2 skip: tg-idmanbiz/67986 — eyni video
 v2 skip: tg-unikal_az/102935 — təhlükəsizlik rəddi yapışıqdır (qan: Münaqişə zəminində baş verən bıçaqlanma hadisəsi)
 v2 skip: tg-apa_az/132909 — köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 11 şəxsi 1
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 7046dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3595dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3643dəq sahibin videosu artıq paylaşılıb
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 7046dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3596dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3643dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 665 ms — gələn 161, blok 9, köhnə 2, təkrar 67, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: tg-unikal_az/102934 — ABŞ-ın Kubanın paytaxtı Havanada hərbi obyektlərə endirdiyi zərbələrin nəticələrini əks etdirdiyi bildirilən görüntülər yayılıb. — mesaj 4775
+v2 secim: 1874 ms — gələn 160, blok 9, köhnə 2, təkrar 67, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 12, emalda 0, saatın son yeri sahib üçündür
