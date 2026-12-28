@@ -38,8 +38,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 10:45:31
 v2 montaj: baxis cəhd 2 · 10:45:41
 v2 montaj: baxis yoxlama yazi cəhd 2 · 10:45:53
 v2 montaj: baxis cəhd 1 · 10:45:55
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7051dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3601dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3648dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51276 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7052dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3601dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3648dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51276 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +72,14 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 7052dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 post: sahib 2137248093791785337 — natamam, qəbz facebook, instagram
 v2 sahib: 2137248093791785337 natamam, nəticə çatdı
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7053dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3602dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3649dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51276 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/1717789266459834
+v2 skip: 2136949208846623216 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136953705555689853 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-ikisahil/51276 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-mediaaznews/219439 — təhlükəsizlik rəddi yapışıqdır (qan: Avtomobilin yüksək sürətlə piyadaların üzərinə sürməsi nəticəsində qəza baş verib.)
 v2 skip: tg-yenisabah/33182 — təhlükəsizlik rəddi yapışıqdır (qan: Bloqer xizək sürərkən yıxılaraq xəsarət alıb.)
 v2 skip: tg-cenublu_az/32805 — eyni video
 v2 skip: tg-oxuaze/204649 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücünün piyada keçidində idarəetməni itirməsi nəticəsində qəza baş verdi.)
@@ -85,11 +91,5 @@ v2 skip: tg-aztv_resmi/50639 — eyni video
 v2 skip: tg-bakivaxti_media/62732 — eyni video
 v2 skip: 2137460039824904596 — təhlükəsizlik rəddi yapışıqdır (ai: Robot əlinin hərəkət mexanizminin nümayişi.)
 v2 skip: tg-idmanbiz/67986 — eyni video
-v2 skip: tg-unikal_az/102935 — təhlükəsizlik rəddi yapışıqdır (qan: Münaqişə zəminində baş verən bıçaqlanma hadisəsi)
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 14:49:26 gün AZ 15 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7053dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3602dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3649dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51276 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 617 ms — gələn 156, blok 9, köhnə 1, təkrar 68, sahib 0, təcili 0, az 0, dünya 33, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30106 ms, cavab 75/75, müddət 10103 ms, yeni video yoxdur
-v2 fetch: IG sıra kes/841/8/3/0,kes/601/8/3/0,ok/1/8/7/0,kes/61/8/2/2,kes/661/8/4/0,kes/781/8/1/1,kes/211/8/3/0,kes/541/8/6/1,kes/751/8/2/2,kes/451/8/2/2,kes/91/8/1/0,kes/241/8/2/2,kes/121/8/1/1,kes/931/8/3/3,kes/361/8/5/0,kes/481/8/8/8,kes/31/8/3/3,kes/421/8/8/8, sorğu 1, saat 100/100
-v2 post: facebook — https://www.facebook.com/reel/1717789266459834
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 15 digər 1 təsdiq 21 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7053dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3602dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3650dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51276 30dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
