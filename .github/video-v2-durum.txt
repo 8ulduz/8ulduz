@@ -30,7 +30,6 @@ v2 mərhələ: sahib yoxlama +1517 ms · 23:38:31
 v2 mərhələ: sahib nitq +1527 ms · 23:38:31
 v2 mərhələ: sahib basliq +1767 ms · 23:38:32
 v2 montaj: sahib basliq fakt cəhd 49 · 23:38:34
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7822dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4371dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4419dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4862dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 32 · 23:38:46
 v2 mərhələ: sahib endirme +134 ms · 23:38:46
@@ -93,3 +92,4 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 7824dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 838 ms — gələn 151, blok 17, köhnə 1, təkrar 71, sahib 0, təcili 0, az 0, dünya 26, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
+v2 tesdiq: 2137666073067430140 — SpaceX raket daşıyıcısını buraxılış qülləsində uğurla tutub. — mesaj 4904
