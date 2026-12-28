@@ -36,7 +36,6 @@ v2 ölçü: sahib axtaris 9 s, boya 31 s (61), qelem 95 s (831), cem 176 s, vide
 v2 mərhələ: sahib son-kadr +356891 ms · 11:19:51
 v2 montaj: baxis cəhd 1 · 11:24:23
 v2 gecikme: 2137480406328897682 — Kuba Dövlət Başçısı Migel Dias-Kanel ABŞ-ın mümkün yeni hücumlarına qarşı görüləcək tədbirləri müzakirə etmək üçün yüksək rütbəli hərbçilərlə görüşüb. — aşkar 6420 s, endirmə 0 s, tərcümə 1 s, montaj 371 s, yükləmə 17 s, cəmi 7064 s, təzə deyil telegram=https://t.me/sekkizulduz_az/2185
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 18 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 15 digər 1 təsdiq 32 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 6 digər 0 təsdiq 34 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7088dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3638dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3685dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 106dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-aztv_resmi/50639 — eyni video
 v2 skip: 2137471395764306171 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 18 Reels və naməlum format (24 saat, rezerv daxil) 75 xəbər açıq gün AZ 15 digər 1 təsdiq 32 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 6 digər 0 təsdiq 34 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 2
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 7089dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3639dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3686dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/102951 1765dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2137483519857205387 107dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
