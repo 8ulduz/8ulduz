@@ -37,7 +37,6 @@ v2 mərhələ: sahib yoxlama +1730 ms · 13:22:59
 v2 mərhələ: sahib nitq +1741 ms · 13:22:59
 v2 mərhələ: sahib ffmpeg +3523 ms · 13:23:01
 v2 mərhələ: sahib son-kadr +93203 ms · 13:24:31
-v2 mix: Instagram Reels baxışları 980, mövzular 17
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 3 digər 1 təsdiq 13 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7209dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3758dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3805dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-mediaaznews/219439 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: tg-yenisabah/33182 — təhlükəsizlik rəddi yapışıqdır (qan: Bloqer xizək sürərkən yıxılaraq xəsarət alıb.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 3 digər 1 təsdiq 13 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3807dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
