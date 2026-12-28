@@ -29,7 +29,6 @@ v2 mərhələ: xeber kadr +2183 ms · 10:12:16
 v2 mərhələ: xeber yoxlama +3989 ms · 10:12:18
 v2 montaj: xeber yoxlama redd cəhd 1 · 10:12:21
 v2 ölçü: baxis axtaris 5 s, boya 22 s (18), qelem 0 s (0), cem 61 s, video 25 s, 716x1274, yuk 4.4 · 10:13:47
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7018dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3567dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3614dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-idmanbiz/67986 — eyni video
 v2 skip: tg-unikal_az/102935 — təhlükəsizlik rəddi yapışıqdır (qan: Münaqişə zəminində baş verən bıçaqlanma hadisəsi)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 14 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7019dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3568dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3616dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
