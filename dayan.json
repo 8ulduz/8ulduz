@@ -1,30 +1,8 @@
 {
  "v": 1,
- "yenilendi": 1798451418,
+ "yenilendi": 1798476547,
  "qv": 2,
  "bloklar": [
-  {
-   "acar": "basliq:facebook:2531328467399253:2266825654235473",
-   "tip": "iz",
-   "bitir": 1798455106,
-   "soz": [
-    "antik",
-    "qızıl",
-    "qələm",
-    "yazı",
-    "zaman",
-    "forma",
-    "fizik",
-    "olara",
-    "dəyiş"
-   ],
-   "sebeb": "facebook: eyni başlıq 144 dəqiqə arayla (oxşarlıq 0.82)",
-   "postlar": [
-    "https://www.facebook.com/reel/2531328467399253/",
-    "https://www.facebook.com/reel/2266825654235473/"
-   ],
-   "t": 1798368831
-  },
   {
    "acar": "iz:facebook:1663766918004668:1747946443645062",
    "tip": "iz",
@@ -66,11 +44,22 @@
     "https://www.facebook.com/reel/1747946443645062/"
    ],
    "t": 1798451418
+  },
+  {
+   "acar": "turkiye:facebook:2026-12-28",
+   "tip": "turkiye",
+   "gun": "2026-12-28",
+   "bitir": 1798488000,
+   "sebeb": "facebook: 2026-12-28 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-28 Bakı günündə 3 Türkiyə videosu (hədd 2)",
+   "postlar": [
+    "https://www.facebook.com/reel/3848571155297869/",
+    "https://www.facebook.com/reel/2210671706196292/",
+    "https://www.facebook.com/reel/3156360324710734/"
+   ],
+   "t": 1798476547
   }
  ],
  "gorulen": {
-  "turkiye:instagram:2026-12-25": 1798201045,
-  "turkiye:facebook:2026-12-25": 1798201045,
   "iz:facebook:1218709323827821:1964929044885705": 1798263063,
   "turkiye:facebook:2026-12-26": 1798289641,
   "turkiye:instagram:2026-12-26": 1798289641,
@@ -81,6 +70,8 @@
   "turkiye:facebook:2026-12-27": 1798357029,
   "turkiye:instagram:2026-12-27": 1798357029,
   "basliq:facebook:2531328467399253:2266825654235473": 1798368831,
-  "iz:facebook:1663766918004668:1747946443645062": 1798451418
+  "iz:facebook:1663766918004668:1747946443645062": 1798451418,
+  "turkiye:facebook:2026-12-28": 1798476547,
+  "turkiye:instagram:2026-12-28": 1798476547
  }
 }
