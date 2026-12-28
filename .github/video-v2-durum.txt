@@ -34,7 +34,6 @@ v2 montaj: baxis nitq nitq cəhd 3 · 11:59:57
 v2 montaj: baxis cəhd 1 · 12:00:05
 v2 montaj: baxis yoxlama kohne cəhd 1 · 12:00:35
 v2 montaj: baxis cəhd 1 · 12:00:38
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7125dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3674dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3721dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 142dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 13 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7125dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3674dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3722dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 142dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: 2137483519857205387 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-globalinfo_az/52717 — təhlükəsizlik rəddi yapışıqdır (qan: Xəyalə adlı şəxs xizək sürərkən ağır qəza keçirib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 76 xəbər açıq gün AZ 15 digər 1 təsdiq 35 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 2/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7126dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3676dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3723dəq sahibin videosu artıq paylaşılıb | 2137483519857205387 144dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
