@@ -38,10 +38,6 @@ v2 gecikme: hava-2026-12-29 — Hava proqnozu, 29 dekabr: Bakıda yağış, +7°
 v2 montaj: baxis cəhd 3 · 16:47:01
 v2 montaj: baxis basliq fakt cəhd 3 · 16:47:09
 v2 montaj: baxis cəhd 2 · 16:47:14
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: eyni video artıq növbədədir
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər açıq gün AZ 19 digər 2 təsdiq 40 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 0 təsdiq 41 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7412dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3961dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4009dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4452dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
@@ -74,6 +70,10 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7413dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3962dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4009dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4453dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər açıq gün AZ 19 digər 2 təsdiq 40 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 0 təsdiq 41 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7413dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3962dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4010dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4453dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2137575646461083775 — mövzu seçimi bağlıdır
 v2 skip: 2137575547219890560 — mövzu seçimi bağlıdır
 v2 skip: ig-18129999451933105 — mövzu seçimi bağlıdır
@@ -88,8 +88,8 @@ v2 skip: 2137553833601769632 — mövzu seçimi bağlıdır
 v2 skip: 2137553069474734181 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/43608 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisə sürücünün piyada keçidində insanları vurması nəticəsində baş verib.)
 v2 skip: 2137549127147803011 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər açıq gün AZ 19 digər 2 təsdiq 40 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 0 təsdiq 41 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 72 xəbər açıq gün AZ 19 digər 2 təsdiq 40 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 7 digər 0 təsdiq 41 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 AZ 3/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7413dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3962dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4010dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4453dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1215 ms — gələn 189, blok 20, köhnə 0, təkrar 68, sahib 0, təcili 0, az 0, dünya 69, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1804 ms — gələn 189, blok 20, köhnə 0, təkrar 68, sahib 0, təcili 0, az 0, dünya 70, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: eyni video artıq növbədədir
