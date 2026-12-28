@@ -30,7 +30,6 @@ v2 gecikme: 2137196919306760435 — - Mən sənə burazyam ki, havayı saxlayım
 v2 montaj: baxis cəhd 1 · 13:20:27
 v2 montaj: baxis nitq replika cəhd 1 · 13:21:19
 v2 montaj: baxis cəhd 4 · 13:21:27
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3755dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3802dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-yenisabah/33182 — təhlükəsizlik rəddi yapışıqdır (qan: Blo
 v2 skip: tg-cenublu_az/32805 — eyni video
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 77 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 9, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 6 digər 0 təsdiq 38 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7207dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3756dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3803dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: berpa-33b3642b6de38110ac56a356bb29d060
