@@ -38,7 +38,6 @@ v2 mərhələ: xeber son-kadr +39693 ms · 05:48:31
 v2 mərhələ: xeber2 kadr +2919 ms · 05:48:31
 v2 mərhələ: xeber2 yoxlama +3667 ms · 05:48:32
 v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 05:48:36
-v2 az: 4 namizəd (başqa 3, keçdi 1): 2135726299671142863 6752dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3301dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3349dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73191 2dəq keçdi
 v2 sahib: 1 növbədə, təzə 1: 2137068957861347416
 v2 sec: tg-bizimmedia/133274 — son başlıqla ilk dərc 2 dəq əvvəl: Bakıda “Range Rover” aşdı: xanım sürücü qəzaya düşdü
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 skip: 2137382527346061736 — mövzu seçimi bağlıdır
 v2 skip: 2137381204190179465 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 17 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
 v2 az: 4 namizəd (başqa 3, eyni 1): 2135726299671142863 6753dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3302dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3350dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73191 3dəq eyni hadisə 1 dəq əvvəl
+v2 sahib: 1 növbədə, təzə 1: 2137068957861347416
