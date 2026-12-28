@@ -37,8 +37,6 @@ v2 montaj: xeber basliq fakt cəhd 1 · 08:15:21
 v2 ölçü: baxis axtaris 10 s, boya 34 s (45), qelem 0 s (0), cem 83 s, video 25 s, 480x852, yuk 4.7 · 08:16:00
 v2 montaj: baxis son-kadr menbe cəhd 1 · 08:16:06
 v2 montaj: baxis cəhd 1 · 08:16:07
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6900dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3449dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3497dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
@@ -75,21 +73,23 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 8,
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3451dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3498dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3451dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3498dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: ig-18365047531218810 — mövzu seçimi bağlıdır
+v2 skip: 2137439672556986639 — mövzu seçimi bağlıdır
+v2 skip: 2137436865045160219 — mövzu seçimi bağlıdır
+v2 skip: tg-bakupost/28892 — təhlükəsizlik rəddi yapışıqdır (qan: Kaliforniyada siqh məbədində atışma baş verməsi.)
+v2 skip: 2137435463061479928 — mövzu seçimi bağlıdır
+v2 skip: ig-18119016380165432 — təhlükəsizlik rəddi yapışıqdır (usaq: Suçiçəyi infeksiyasının ağırlaşması nəticəsində uşağın vəziyyətinin pisləşməsi.)
+v2 skip: 2137433551704609003 — mövzu seçimi bağlıdır
+v2 skip: tg-kulis_az/17922 — eyni video
+v2 skip: 2137431611478266219 — mövzu seçimi bağlıdır
+v2 skip: 2137429444457570691 — mövzu seçimi bağlıdır
 v2 skip: 2137428335164821587 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137425175578821078 — mövzu seçimi bağlıdır
 v2 skip: 2137424353700487400 — mövzu seçimi bağlıdır
 v2 skip: 2137422167323394369 — mövzu seçimi bağlıdır
 v2 skip: 2137419579617853647 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3451dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3498dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1268 ms — gələn 154, blok 15, köhnə 0, təkrar 62, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 75/75, müddət 10125 ms, yeni video yoxdur
-v2 fetch: IG sıra kes/842/8/2/0,kes/61/8/3/0,kes/902/8/7/0,ok/1/8/2/2,kes/151/8/3/1,kes/872/8/3/3,kes/181/8/4/2,kes/481/8/8/5,kes/211/8/5/2,kes/121/8/3/3,kes/782/8/2/1,kes/1023/8/3/3,kes/932/8/0/0,kes/662/8/4/4,kes/241/8/4/0,kes/31/8/8/8,kes/301/8/7/7,kes/511/8/8/7, sorğu 1, saat 99/100
-v2 fetch: əlavə lent 47/66, fasilə 4, müddət 17606 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, Ağdaş RİH vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, İmişli RİH vaxt, Babək RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt, Qəbələ RİH vaxt
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 24/4/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 17607 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,icaze,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 127
-v2 fetch: IG sıra ok/849/8/3/0,ok/68/8/4/0,ok/909/8/7/0,ok/8/8/4/2,ok/158/8/5/1,ok/879/8/4/3,ok/188/8/4/2,ok/488/8/8/5,ok/218/8/6/2,ok/128/8/3/3,ok/789/8/3/1,ok/1030/8/3/3,ok/939/8/0/0,ok/669/8/5/4,ok/248/8/5/0,ok/38/8/8/8,ok/308/8/7/7,ok/519/8/8/7 X sıra 500/2,500/1,500/9,500/0,500/1,500/0,500/0,500/0,200/1,200/0,500/0,200/0,500/3,200/1,200/2
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6902dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3451dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3498dəq sahibin videosu artıq paylaşılıb
