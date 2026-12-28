@@ -33,7 +33,6 @@ v2 mərhələ: xeber2 nitq +5747 ms · 10:56:02
 v2 mərhələ: xeber2 basliq +30762 ms · 10:56:27
 v2 mərhələ: xeber2 ffmpeg +31879 ms · 10:56:28
 v2 ölçü: xeber2 başlayır, video 34 s, nişan 2, başlıq 1, qalan 203 s · 10:56:28
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 15 digər 1 təsdiq 26 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 5 namizəd (başqa 3, keçdi 2): 2135726299671142863 7061dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3610dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3658dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219446 3dəq keçdi | ig-17996524518074561 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 15 digər 1 təsdiq 26 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: tg-bakivaxti_media/62732 — eyni video
 v2 skip: 2137460039824904596 — təhlükəsizlik rəddi yapışıqdır (ai: Robot əlinin hərəkət mexanizminin nümayişi.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 15 digər 1 təsdiq 27 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 2 digər 0 təsdiq 12 şəxsi 1
 v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 7062dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3612dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3659dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54840 69dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219446 4dəq keçdi | ig-17996524518074561 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
