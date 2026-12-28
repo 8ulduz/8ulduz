@@ -38,7 +38,6 @@ v2 mərhələ: xeber ffmpeg +16307 ms · 18:20:13
 v2 ölçü: xeber başlayır, video 108 s, nişan 1, başlıq 0, qalan 247 s · 18:20:13
 v2 montaj: baxis yoxlama kohne cəhd 2 · 18:20:38
 v2 montaj: baxis cəhd 3 · 18:20:41
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7505dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4054dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4101dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4544dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
@@ -93,3 +92,4 @@ v2 skip: 2137575547219890560 — mövzu seçimi bağlıdır
 v2 skip: ig-18129999451933105 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 73 xəbər açıq gün AZ 22 digər 2 təsdiq 40 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 41 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7506dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4055dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4103dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4546dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
