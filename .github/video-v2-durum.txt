@@ -1,4 +1,3 @@
-v2 mərhələ: xeber endirme +2110 ms · 08:04:35
 v2 mərhələ: xeber kadr +6134 ms · 08:04:39
 v2 mərhələ: xeber yoxlama +8852 ms · 08:04:41
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:04:45
@@ -33,8 +32,6 @@ v2 mərhələ: xeber yoxlama +2538 ms · 08:12:19
 v2 montaj: xeber yoxlama sekil cəhd 1 · 08:12:25
 v2 gecikme: tg-lent_az/85215 — Bu gün Azərbaycanın Xalq artisti, tanınmış müğənni Zeynəb Xanlarovanın 90 illik yubileyidir. — aşkar 34 s (ilk oxunuş 33 s, növbə 2 s), endirmə 2 s, tərcümə 6 s, montaj 102 s, yükləmə 208 s, cəmi 359 s, təzə facebook=https://www.facebook.com/reel/1663766918004668 instagram=https://www.instagram.com/reel/DhfCpEDIBXX/
 v2 ölçü: baxis axtaris 7 s, boya 33 s (55), qelem 0 s (0), cem 68 s, video 25 s, 480x852, yuk 4.0 · 08:13:23
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6897dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3446dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3494dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
@@ -74,6 +71,12 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6898dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3448dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3495dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6898dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3448dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3495dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 9, emalda 0, son saatda 1
+v2 mərhələ: xeber basliq +42280 ms · 08:15:19
+v2 skip: ig-18365047531218810 — mövzu seçimi bağlıdır
 v2 skip: 2137439672556986639 — mövzu seçimi bağlıdır
 v2 skip: 2137436865045160219 — mövzu seçimi bağlıdır
 v2 skip: tg-bakupost/28892 — təhlükəsizlik rəddi yapışıqdır (qan: Kaliforniyada siqh məbədində atışma baş verməsi.)
@@ -89,7 +92,4 @@ v2 skip: 2137424353700487400 — mövzu seçimi bağlıdır
 v2 skip: 2137422167323394369 — mövzu seçimi bağlıdır
 v2 skip: 2137419579617853647 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:38:46 gün AZ 10 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6898dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3448dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3495dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2321 ms — gələn 156, blok 15, köhnə 0, təkrar 62, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 9, emalda 0, son saatda 1
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6899dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3448dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3495dəq sahibin videosu artıq paylaşılıb
