@@ -32,14 +32,7 @@ v2 mərhələ: xeber endirme +319 ms · 07:41:06
 v2 mərhələ: xeber kadr +6009 ms · 07:41:11
 v2 mərhələ: xeber yoxlama +8865 ms · 07:41:14
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 07:41:20
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3414dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3462dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 6865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3414dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3462dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 4 s, boya 22 s (18), qelem 0 s (0), cem 64 s, video 25 s, 716x1274, yuk 3.4 · 07:41:53
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3415dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3462dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
@@ -74,10 +67,13 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6866dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3415dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3463dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2137439672556986639 — mövzu seçimi bağlıdır
-v2 skip: 2137436865045160219 — mövzu seçimi bağlıdır
-v2 skip: tg-bakupost/28892 — təhlükəsizlik rəddi yapışıqdır (qan: Kaliforniyada siqh məbədində atışma baş verməsi.)
-v2 skip: 2137435463061479928 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6866dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3416dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3463dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 9, emalda 0, son saatda 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 6866dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3416dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3463dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: ig-18119016380165432 — təhlükəsizlik rəddi yapışıqdır (usaq: Suçiçəyi infeksiyasının ağırlaşması nəticəsində uşağın vəziyyətinin pisləşməsi.)
 v2 skip: 2137433551704609003 — mövzu seçimi bağlıdır
 v2 skip: tg-kulis_az/17922 — eyni video
@@ -91,5 +87,9 @@ v2 skip: 2137413234168881304 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:56:59 gün AZ 8 digər 1 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6866dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3416dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3463dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2339 ms — gələn 151, blok 15, köhnə 0, təkrar 62, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 9, emalda 0, son saatda 1
+v2 secim: 1882 ms — gələn 151, blok 15, köhnə 0, təkrar 62, sahib 0, təcili 0, az 0, dünya 23, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: yerli sayt 20/21, YouTube 12/59 (59), YT API ok #18, Facebook icaze (27), icazə 0, limit 0, xəta 48, təzə sayt/yt/fb 18/3/0, olke.az xeta, lent_503 43, kanal_404 3, lent_404 1, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 16933 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra l503,l503,l503,l503,ok,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,ok,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,l503,k404,l503,l503,ok,ok,l503,l503,ok,l503,ok,l503,l503,l503,l503,l503,l503,ok,ok,l404,l503,l503,k404,ok,l503,l503,l503,ok,k404,ok,l503,l503
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: tg-vesti_az/102816 — Havana limanındakı hərbi obyektlərə ABŞ zərbələrinin nəticələrinin əks olunduğu bildirilən kadrlar peyda olub. — mesaj 4739
