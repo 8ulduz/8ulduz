@@ -34,8 +34,6 @@ v2 mərhələ: xeber kadr +1252 ms · 12:46:16
 v2 mərhələ: xeber yoxlama +2252 ms · 12:46:17
 v2 montaj: xeber yoxlama kohne cəhd 1 · 12:46:25
 v2 montaj: baxis ffmpeg vaxt cəhd 1 · 12:46:47
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 79 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7171dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3720dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3768dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 79 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
@@ -74,6 +72,12 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 79 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7172dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3722dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3769dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 79 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 7173dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3722dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3769dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis nitq replika cəhd 2 · 12:49:24
+v2 skip: 2136975356410151202 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136949208846623216 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136953705555689853 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137519616431632610 — mövzu seçimi bağlıdır
 v2 skip: 2137518942461874414 — mövzu seçimi bağlıdır
@@ -88,8 +92,4 @@ v2 skip: tg-cenublu_az/32805 — eyni video
 v2 skip: tg-oxuaze/204649 — təhlükəsizlik rəddi yapışıqdır (qan: Sürücünün piyada keçidində idarəetməni itirməsi nəticəsində qəza baş verdi.)
 v2 skip: 2137488981139116479 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 79 xəbər açıq gün AZ 15 digər 2 təsdiq 37 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 35 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 3/6 digər 1/4
-v2 az: 3 namizəd (başqa 3): 2135726299671142863 7173dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3722dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3769dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2534 ms — gələn 157, blok 12, köhnə 0, təkrar 64, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: baxis nitq replika cəhd 2 · 12:49:24
-v2 fetch: sahib növbəsi 130
+v2 az: 3 namizəd (başqa 3): 2135726299671142863 7173dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3722dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3770dəq sahibin videosu artıq paylaşılıb
