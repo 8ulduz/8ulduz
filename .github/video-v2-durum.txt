@@ -38,7 +38,6 @@ v2 mərhələ: sahib basliq +31286 ms · 05:41:09
 v2 mərhələ: sahib ffmpeg +34059 ms · 05:41:12
 v2 gecikme: 2137238419407581248 — Sivilcə bantları necə işləyir? — aşkar 43808 s, endirmə 0 s, tərcümə 102 s, montaj 200 s, yükləmə 71 s, cəmi 44187 s, təzə deyil instagram=https://www.instagram.com/reel/DhexktvttSR/ telegram=https://t.me/sekkizulduz_az/2161
 v2 ölçü: baxis axtaris 14 s, boya 26 s (21), qelem 200 s (180), cem 299 s, video 45 s, 480x852, yuk 7.5 · 05:42:14
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 22 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 6746dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3295dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3342dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2137375482471731442
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 22 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
@@ -93,3 +92,4 @@ v2 skip: 2137382527346061736 — mövzu seçimi bağlıdır
 v2 skip: 2137381204190179465 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər növbə 09:51:44 gün AZ 4 digər 0 təsdiq 20 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 21 xəbər açıq gün AZ 3 digər 0 təsdiq 28 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 6747dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3296dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3344dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27372 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 1: 2137375482471731442
