@@ -38,7 +38,6 @@ v2 mərhələ: xeber nitq +11657 ms · 15:34:47
 v2 mərhələ: xeber basliq +17132 ms · 15:34:52
 v2 mərhələ: xeber ffmpeg +20778 ms · 15:34:56
 v2 ölçü: xeber başlayır, video 52 s, nişan 1, başlıq 0, qalan 303 s · 15:34:56
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7339dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3888dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3935dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2132953509142446297
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 1/5 AZ 3/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: tg-apa_az/132941 — köhnə xəbər: ilk dərc 184 dəq əvvəl (hədd
 v2 skip: 2137530253077774423 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər açıq gün AZ 17 digər 2 təsdiq 38 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 6 digər 0 təsdiq 39 şəxsi 11, youtube son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 3 digər 1 təsdiq 14 şəxsi 4
 v2 az: 3 namizəd (başqa 3): 2135726299671142863 7340dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 3889dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 3936dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 2 növbədə, təzə 2: 2132953509142446297 2136671095520686309
