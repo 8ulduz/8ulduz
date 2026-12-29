@@ -38,10 +38,6 @@ v2 gecikme: 2136956134959337795 — Kriştiano Ronaldo — aşkar 243326 s, endi
 v2 mərhələ: sahib son-kadr +116198 ms · 18:22:54
 v2 mərhələ: sahib ffmpeg +127740 ms · 18:23:05
 v2 ölçü: baxis axtaris 34 s, boya 6 s (1), qelem 0 s (0), cem 216 s, video 63 s, 640x360, yuk 5.4 · 18:24:16
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 17, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 17, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 AZ 7/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8948dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5498dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5545dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5988dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 4 növbədə, təzə 1: 2133452331018576045
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 17, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 17, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8949dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5498dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5545dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5988dəq sahibin videosu artıq paylaşılıb
@@ -75,7 +71,9 @@ v2 sahib: 5 növbədə, təzə 1: 2133452331018576045
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 17, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 17, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8950dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5499dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5547dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5990dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 5 növbədə, təzə 1: 2133452331018576045
-v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 17, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 17, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8950dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5499dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5547dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5990dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 5 növbədə, təzə 1: 2133452331018576045
 v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
@@ -91,5 +89,7 @@ v2 skip: 2137935624120181188 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/182389 — köhnə xəbər: ilk dərc 246 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137934225479549335 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 17, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 17, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8950dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5499dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5547dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5990dəq sahibin videosu artıq paylaşılıb
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8950dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5500dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5547dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5990dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 5 növbədə, təzə 1: 2133452331018576045
+v2 secim: 1754 ms — gələn 175, blok 11, köhnə 2, təkrar 80, sahib 5, təcili 0, az 0, dünya 46, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: 2137954696098717823 — təsdiq müddəti bitdi
