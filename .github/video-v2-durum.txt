@@ -27,7 +27,6 @@ v2 mərhələ: xeber endirme +715 ms · 12:57:59
 v2 mərhələ: xeber kadr +2947 ms · 12:58:02
 v2 mərhələ: xeber yoxlama +3779 ms · 12:58:02
 v2 mərhələ: xeber nitq +6188 ms · 12:58:05
-v2 sahib: 1 növbədə, təzə 0
 v2 mərhələ: xeber basliq +18254 ms · 12:58:17
 v2 mərhələ: xeber ffmpeg +19761 ms · 12:58:18
 v2 ölçü: xeber başlayır, video 35 s, nişan 0, başlıq 0, qalan 255 s · 12:58:18
@@ -93,3 +92,4 @@ v2 skip: tg-fanat_az/32475 — mövzu seçimi bağlıdır
 v2 skip: ig-18395366755238706 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8623dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5172dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5220dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5663dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
