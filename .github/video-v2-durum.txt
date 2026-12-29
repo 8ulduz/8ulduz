@@ -22,7 +22,6 @@ v2 mərhələ: xeber endirme +223 ms · 17:49:40
 v2 mərhələ: xeber kadr +2171 ms · 17:49:42
 v2 mərhələ: xeber yoxlama +3628 ms · 17:49:43
 v2 mərhələ: xeber nitq +10424 ms · 17:49:50
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 8914dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5463dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5510dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5953dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51357 57dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 2 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1085 ms — gələn 172, blok 12, köhnə 3, təkrar 81, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 5 · 17:51:33
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
