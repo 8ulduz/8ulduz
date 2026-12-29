@@ -33,8 +33,6 @@ v2 mərhələ: sahib kadr +1562 ms · 18:29:34
 v2 mərhələ: sahib yoxlama +1695 ms · 18:29:34
 v2 mərhələ: sahib nitq +1708 ms · 18:29:34
 v2 gecikme: 2133452331018576045 — Arda Gülər-futbolun parlayan ulduzu — aşkar 1078811 s, endirmə 1 s, tərcümə 12 s, montaj 383 s, yükləmə 147 s, cəmi 1079360 s, təzə deyil facebook=https://www.facebook.com/reel/1559116267284855 instagram=https://www.instagram.com/reel/DhiuOUjNg3B/ telegram=https://t.me/sekkizulduz_az/2250
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8954dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5503dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5550dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5994dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8954dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5503dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5550dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5994dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 3 növbədə, təzə 0
@@ -72,24 +70,26 @@ v2 sahib: 4 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8955dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5504dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5551dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5995dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 4 növbədə, təzə 0
-v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
-v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
-v2 skip: 2137974193681834210 — təhlükəsizlik rəddi yapışıqdır (qan: Uşağın ağrıkəsici şərbət içdikdən sonra vəfat etdiyi bildirilir.)
-v2 skip: 2137960730645426505 — mövzu seçimi bağlıdır
-v2 skip: 2137959084922191981 — mövzu seçimi bağlıdır
-v2 skip: tg-cbctvaz/76209 — eyni video
-v2 skip: tg-aztv_resmi/50674 — köhnə xəbər: ilk dərc 2023 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2137941725490692265 — mövzu seçimi bağlıdır
-v2 skip: 2137940752550261160 — mövzu seçimi bağlıdır
-v2 skip: 2137939519202566522 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2137935624120181188 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/182389 — köhnə xəbər: ilk dərc 250 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8955dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5504dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5552dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5995dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 4 növbədə, təzə 0
-v2 secim: 1053 ms — gələn 174, blok 10, köhnə 2, təkrar 80, sahib 4, təcili 0, az 0, dünya 46, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 75/75, müddət 10398 ms, yeni video yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 13, emalda 0, TikTok pending_share fasiləsi
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2137201846187893092 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137222499024712176 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137206848956596370 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136918146670121153 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137238419407581248 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137375482471731442 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137068957861347416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137292443309535492 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137409970606080275 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
+v2 skip: 2137941725490692265 — mövzu seçimi bağlıdır
+v2 skip: 2137939519202566522 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 AZ 7/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8959dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5508dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5556dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5999dəq sahibin videosu artıq paylaşılıb
