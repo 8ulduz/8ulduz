@@ -30,7 +30,6 @@ v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 15 s · 12:17:58
 v2 mərhələ: xeber endirme +966 ms · 12:17:59
 v2 mərhələ: xeber kadr +2992 ms · 12:18:01
 v2 mərhələ: xeber yoxlama +3722 ms · 12:18:01
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8581dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5131dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5178dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5621dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, TikTok pending_share fasiləsi
@@ -93,3 +92,4 @@ v2 skip: ig-18395366755238706 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219541 — təhlükəsizlik rəddi yapışıqdır (qan: Yük maşını sürücüsünün sürət həddini aşması və idarəetməni itirməsi qəzaya səbəb olub.)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 2 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8583dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5132dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5179dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5623dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
