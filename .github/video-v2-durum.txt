@@ -33,7 +33,6 @@ v2 ölçü: xeber başlayır, video 146 s, nişan 2, başlıq 1, qalan 216 s · 
 v2 montaj: baxis cəhd 2 · 18:14:34
 v2 montaj: baxis yoxlama kohne cəhd 2 · 18:14:42
 v2 montaj: baxis cəhd 1 · 18:14:53
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8939dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5488dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5536dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5979dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137931692799135877 — mövzu seçimi bağlıdır
 v2 skip: 2137931172290425299 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8941dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5490dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5537dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5980dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 2 növbədə, təzə 1: 2136956134959337795
