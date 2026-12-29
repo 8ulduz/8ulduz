@@ -368,12 +368,10 @@ test("sahib-bot: results go back to the owner — shared with IG/FB links, refus
   const s = saxta([[/api\.telegram\.org\/bottg\/sendMessage/, () => res({ ok: true })]]);
   const env = { SAHIB_TELEGRAM: SAHIB, TELEGRAM_BOT_TOKEN: "tg" };
   assert.equal(await SB.paylasildi(env, { title: "Yanğınsöndürən pişiyi xilas edib", sourceUrl: "https://x.com/SomeUser/status/1" }, { instagram: "https://www.instagram.com/reel/ABC/", facebook: "https://www.facebook.com/reel/1" }, s.f), true);
-  const b = JSON.parse(s.calls[0].opt.body);
-  assert.equal(b.chat_id, SAHIB);
-  assert.match(b.text, /^✅ Paylaşıldı: Yanğınsöndürən[\s\S]*Instagram: https:\/\/www\.instagram\.com\/reel\/ABC\/\nFacebook: /);
+  assert.equal(s.calls.length, 0, "paylaşıldı mesajı sahibə getmir");
   assert.equal(SB.getmedi, undefined);
   assert.equal(await SB.bildir({ TELEGRAM_BOT_TOKEN: "tg" }, "x", s.f), false);
-  assert.equal(s.calls.length, 1);
+  assert.equal(s.calls.length, 0);
 });
 
 test("sahib-bot: the queue branch is historyless and written with --force-with-lease (local bare repo)", { skip: !(() => { try { require("node:child_process").execFileSync("git", ["--version"]); return true; } catch { return false; } })() }, () => {
@@ -416,7 +414,9 @@ test("sahib-bot: workflows — the bot job (token) only reads and dispatches; th
   assert.ok(!/key: sosial-video-\$\{\{ github\.run_id/.test(iz) && !/cache\/save[\s\S]*path: \.sosial-video/.test(iz), "izle video keşinə yazmır");
   const yaz = read(".github/workflows/sahib-novbe.yml");
   assert.ok(!/secrets\./.test(yaz), "yazan işə sirr verilmir");
-  assert.ok(/workflow_dispatch:/.test(yaz) && /contents: write/.test(yaz) && /issues: write/.test(yaz) && yaz.includes("node .github/scripts/sahib-bot.cjs novbe") && yaz.includes("node .github/scripts/sahib-bot.cjs issue"));
+  assert.ok(/workflow_dispatch:/.test(yaz) && /contents: write/.test(yaz) && /issues: write/.test(yaz) && yaz.includes("node .github/scripts/sahib-bot.cjs novbe") && yaz.includes("node .github/scripts/sahib-bot.cjs issue") && yaz.includes("node .github/scripts/sahib-bot.cjs istisna"));
+  assert.ok(yaz.includes("group: sahib-novbe") && /cancel-in-progress: false/.test(yaz));
+  assert.ok(read(".github/workflows/izle.yml").includes(".github/scripts/video-eman.cjs"));
   assert.ok(yaz.includes("SAHIB_ELEMENT: ${{ inputs.element }}") && !/run:[^\n]*\$\{\{ inputs\./.test(yaz), "giriş qabığa yox, mühitə (inyeksiya yoxdur)");
   assert.ok(read(".github/scripts/sahib-bot.cjs").includes('"/actions/workflows/sahib-novbe.yml/dispatches"'));
   const sv = read(".github/workflows/sosial-video.yml");

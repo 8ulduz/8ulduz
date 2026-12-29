@@ -24,6 +24,7 @@ on:
       - .github/scripts/sahib-yeniden.cjs
       - .github/scripts/video-axin.cjs
       - .github/scripts/video-novbe-oxu.cjs
+      - .github/scripts/video-eman.cjs
 
 permissions:
   contents: read
@@ -53,6 +54,8 @@ jobs:
             .github/scripts/video-novbe-oxu.cjs
             .github/scripts/sahib-bot.cjs
             .github/scripts/sahib-yeniden.cjs
+            .github/scripts/video-eman.cjs
+            .github/video-tehlukesizlik.json
             .github/scripts/veziyyet.cjs
             .github/video-sahib.json
             .github/video-kanal.json

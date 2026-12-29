@@ -1,6 +1,6 @@
 {
   "_izah": "Yalnız video axtarışı üçün əlavə yerli kanallar. Nümunələr yoxlama üçündür, paylaşım növbəsinə daxil edilmir. Hər nümunənin ilk 32 baytı sorğulanıb (HTTP 206, MP4 ftyp). bayt faylın tam ölçüsüdür. sonVideo yoxlanmış nümunənin UTC vaxtıdır.",
-  "yoxlanib": "2026-12-25",
+  "yoxlanib": "2026-12-29",
   "telegram": [
     {"ad": "Oxu.az", "kanal": "xeberleroxu", "sayt": "https://oxu.az/", "basliq": "Oxu.az Video", "yoxlama": "Oxu.az məqaləsinin içindəki Telegram vidceti t.me/xeberleroxu/181291, kanal başlığı Oxu.az Video və birbaşa video", "numune": "xeberleroxu/181291", "sonVideo": "2026-12-16T08:49:33.000Z", "bayt": 7908885},
     {"ad": "AzTV", "kanal": "aztv_resmi", "sayt": "https://aztv.az/", "basliq": "AzTV", "yoxlama": "aztv.az → t.me/aztv_resmi, Telegram təsdiq nişanı", "numune": "aztv_resmi/50458", "sonVideo": "2026-12-16T00:10:39.000Z", "bayt": 1931107},
@@ -33,6 +33,10 @@
     {"ad": "Dövlət Gömrük Komitəsi", "kanal": "gomrukaz", "sayt": "https://customs.gov.az/", "basliq": "Dövlət Gömrük Komitəsi", "yoxlama": "customs.gov.az → t.me/gomrukaz", "numune": "gomrukaz/15910", "sonVideo": "2026-12-11T16:41:47.000Z", "bayt": 7250860},
     {"ad": "Yeni Sabah", "kanal": "yenisabah", "sayt": "https://yenisabah.az/", "basliq": "Yeni Sabah 🇦🇿", "yoxlama": "t.me/s/yenisabah təsvirində yenisabah.az", "numune": "yenisabah/33137", "sonVideo": "2026-12-25T04:21:21.000Z", "bayt": 1400563},
     {"ad": "Medianews.az", "kanal": "medianewsaz", "sayt": "https://medianews.az/", "basliq": "Medianews.az", "yoxlama": "medianews.az → t.me/medianewsaz", "numune": "medianewsaz/40966", "sonVideo": "2026-12-24T17:07:04.000Z", "bayt": 8458042},
-    {"ad": "Pravda.az", "kanal": "Azpravda", "sayt": "https://pravda.az/", "basliq": "PRAVDA.AZ", "yoxlama": "pravda.az → t.me/Azpravda", "numune": "Azpravda/2680", "sonVideo": "2026-12-24T16:02:19.000Z", "bayt": 3851441}
+    {"ad": "Pravda.az", "kanal": "Azpravda", "sayt": "https://pravda.az/", "basliq": "PRAVDA.AZ", "yoxlama": "pravda.az → t.me/Azpravda", "numune": "Azpravda/2680", "sonVideo": "2026-12-24T16:02:19.000Z", "bayt": 3851441},
+    {"ad": "APA TV", "kanal": "apa_tv", "sayt": "https://apa.tv/", "basliq": "APA TV", "yoxlama": "t.me/s/apa_tv təsvirində www.apa.tv, birbaşa video", "numune": "apa_tv/42224", "sonVideo": "2026-12-29T14:47:05.000Z", "bayt": 12182434},
+    {"ad": "Ordu.az", "kanal": "orduaz", "sayt": "https://ordu.az/", "basliq": "Ordu.az", "yoxlama": "t.me/s/orduaz təsvirində ORDU.AZ, birbaşa video", "numune": "orduaz/87257", "sonVideo": "2026-12-29T16:22:12.000Z", "bayt": 2898955},
+    {"ad": "Qol.az", "kanal": "qolaz", "sayt": "https://qol.az/", "basliq": "Qol.az", "yoxlama": "qol.az səhifəsində Qol.az adı, t.me/s/qolaz birbaşa video", "numune": "qolaz/4194", "sonVideo": "2026-12-24T13:36:55.000Z", "bayt": 13138859},
+    {"ad": "Azernews", "kanal": "AzerNews", "sayt": "https://azernews.az/", "basliq": "Azer News", "yoxlama": "azernews.az səhifəsində AzerNews adı, t.me/s/AzerNews birbaşa video", "numune": "AzerNews/242", "sonVideo": "2026-12-11T19:01:25.000Z", "bayt": 13207710}
   ]
 }

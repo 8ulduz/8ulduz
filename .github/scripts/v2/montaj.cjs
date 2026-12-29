@@ -202,7 +202,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
     // Növbədə gözləyən əvvəlki tapşırığın təkrar mesajı yeni göndərilən işlə
     // qarışmasın: mesajda tapşırığın qısa adı (başlıq, link və ya nömrə) olur.
-    if (k === "sahib") job.ad = tapshiriqAdi(x);
+    if (k === "sahib") { job.ad = tapshiriqAdi(x); job.link = x.link || x.sourceUrl || ""; }
     if (x===yoxlanacaq) job.yoxlanir=true;
     if (xeber && x._ehtiyat) {
       const ilk = state.menbeQaliq?.find(a=>a.id === x._ehtiyat);
@@ -385,7 +385,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
           !(state.baxildi?.[x.id]>now) && !T.gozleyen(state,now,x))) oyat?.();
       if (red && k === "sahib") {
         (state.sahibBildiris ||= {})[job.id] = [job.gelib,job.id,red].join("|");
-        require("../sahib-bot.cjs").bildir(env,Q.sahibMesaji(red),f).catch(()=>{});
+        require("../sahib-bot.cjs").bildir(env,Q.sahibXeber(red,{link:job.link || job.msg?.hazir?.sec?.link || job.msg?.hazir?.sec?.sourceUrl}),f).catch(()=>{});
       }
       continue;
     }

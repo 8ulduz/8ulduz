@@ -303,12 +303,13 @@ function budaqMetni(data, basla, v2Id) {
   }) };
 }
 // Yalnız budaqdan artıq oxunmuş qeyd tamamlanmış ola bilər. Dispatch üçün elementTemiz həmişə bu işarəni atır.
+const istisnaTemiz = l => require("./video-eman.cjs").istisnaTemiz(l);
 const novbeTemiz = j => ({ ...bosNovbe(), items: (Array.isArray(j?.items) ? j.items : []).map(it => {
   const e = budaqElement(it);
   if (e && it.edildi === 1) e.edildi = 1;
   if (e && it.dayan) e.dayan = 1;
   return e;
-}).filter(Boolean), ...(Array.isArray(j?.arxiv) ? {arxiv:j.arxiv.map(budaqElement).filter(Boolean).slice(-50)} : {}), ...(tekrarTemiz(j?.tekrar).length ? { tekrar: tekrarTemiz(j.tekrar) } : {}) });
+}).filter(Boolean), ...(Array.isArray(j?.arxiv) ? {arxiv:j.arxiv.map(budaqElement).filter(Boolean).slice(-50)} : {}), ...(tekrarTemiz(j?.tekrar).length ? { tekrar: tekrarTemiz(j.tekrar) } : {}), ...(istisnaTemiz(j?.istisna).length ? { istisna: istisnaTemiz(j.istisna) } : {}) });
 
 const GIT_ENV = { GIT_AUTHOR_NAME: "8ulduz-bot", GIT_AUTHOR_EMAIL: "bot@8ulduz.az", GIT_COMMITTER_NAME: "8ulduz-bot", GIT_COMMITTER_EMAIL: "bot@8ulduz.az" };
 function gitRunner(cwd = ROOT) {
@@ -609,6 +610,37 @@ function novbeTekrar(nv, id, now = Date.now(), repoVar = false) {
   return "";
 }
 
+const ISTISNA_SOZ = /^(?:\/)?istisna$/;
+const istisnaSoz = s => ISTISNA_SOZ.test(katla(s));
+function reddLink(msg) {
+  const t = String(msg?.text || msg?.caption || "");
+  if (!t.includes("İstisna istəsəniz, bildirin.") && !/Paylaşılmadı:/.test(t)) return null;
+  const m = t.match(/https:\/\/(?:x\.com|twitter\.com)\/[^/\s]+\/status\/(\d{5,25})/i)
+    || t.match(/https:\/\/t\.me\/([A-Za-z0-9_]+)\/(\d+)/i)
+    || t.match(/https:\/\/(?:www\.)?instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/i);
+  if (!m) return null;
+  if (m[2] && /t\.me/i.test(m[0])) return { id: "tg-" + m[1].toLowerCase() + "-" + m[2], link: "https://t.me/" + m[1] + "/" + m[2] };
+  if (/instagram/i.test(m[0])) return { id: "ig-" + m[1], link: "https://www.instagram.com/reel/" + m[1] + "/" };
+  return { id: m[1], link: "https://x.com/i/status/" + m[1] };
+}
+function novbeIstisna(nv, item, now = Date.now()) {
+  const id = String(item?.id || ""), link = String(item?.link || "").replace(/[?#].*$/, "");
+  if (!/^(\d{5,25}|(?:tg|ig)-[A-Za-z0-9_.-]{2,80})$/.test(id) || !/^https:\/\//.test(link)) throw new Error("istisna ünvanı düzgün deyil");
+  for (let i = 0; i < 3; i++) {
+    const r = nv.oxu();
+    const evvel = istisnaTemiz(r.data.istisna);
+    if (evvel.some(o => o.id === id || o.link === link)) {
+      const tekrar = [...tekrarTemiz(r.data.tekrar).filter(x => x.id !== id), { id, tekrar: new Date(now).toISOString() }].slice(-TEKRAR_MAX);
+      if (nv.yaz({ ...r.data, tekrar }, r.tip)) return "var";
+      continue;
+    }
+    const istisna = [...evvel, { id, link, qeyd: "sahib istisnası: bot cavabı", tarix: new Date(now).toISOString() }].slice(-80);
+    const tekrar = [...tekrarTemiz(r.data.tekrar).filter(x => x.id !== id), { id, tekrar: new Date(now).toISOString() }].slice(-TEKRAR_MAX);
+    if (nv.yaz({ ...r.data, istisna, tekrar }, r.tip)) return "yazıldı";
+  }
+  return "";
+}
+
 // --- Şəbəkə --------------------------------------------------------------------------------------------------------------------------
 async function getJson(ctx, url, headers = {}) {
   try {
@@ -726,9 +758,9 @@ function sebebNovu(sebeb) {
 const sebebDost = sebeb => sebebNovu(sebeb).metn;
 const linkOf = it => it?.tur === "tgfile" ? "Telegram videosu " + it.id.slice(-6) : it?.link || (/^\d{5,25}$/.test(String(it?.id || "")) ? `https://x.com/${it.a || "i"}/status/${it.id}` : String(it?.id || ""));
 // sosial-video paylas: sahibin bot elementi FB və ya IG-yə getdi.
-async function paylasildi(env, x, links = {}, f = globalThis.fetch) {
-  const s = [["Instagram", links.instagram], ["Facebook", links.facebook]].filter(([, l]) => l).map(([ad, l]) => `${ad}: ${l}`);
-  return bildir(env, `✅ Paylaşıldı: ${qisa(x?.title, 160)}${s.length ? `\n${s.join("\n")}` : ""}\nMənbə: ${x?.sourceUrl || ""}`, f);
+async function paylasildi() {
+  // Sahib «paylaşıldı» mesajı istəmir. Çağıran yollar paylaşımı dayandırmasın.
+  return true;
 }
 // sosial-video sahibXeta: element son cəhddə də keçmədi.
 
@@ -1497,6 +1529,14 @@ async function isle(u, ctx) {
   if (!videoFayl(msg) && !mesajLinkleri(msg).length && ++ctx.say.mesaj > Number(ctx.env.SAHIB_MESAJ_MAX || 40)) return [cavab(id, "⚠️ Bu dövrədə çox mesaj gəldi — bir az sonra yenidən göndərin.")];
   if (emr(msg.text)==="bax" || /^(?:\/tesdiq|təsdiq|tesdiq)$/u.test(String(msg.text || "").trim().toLocaleLowerCase("az")))
     return [cavab(id, await videoTesdiq(msg,ctx,st))];
+  if (istisnaSoz(msg.text)) {
+    if (!sahibdir(msg, ctx.env) || String(msg.from?.id) !== id) return [];
+    const hedef = reddLink(msg.reply_to_message);
+    if (!hedef) return [cavab(id, "İstisna üçün rədd mesajına cavab olaraq İstisna yazın.")];
+    if (!(await ctx.gonder({ tur: "istisna", element: JSON.stringify(hedef) })))
+      return [cavab(id, "İstisna yazılmadı. Bir az sonra yenidən yazın.")];
+    return [cavab(id, "İstisna verildi. Video yenidən növbəyə düşdü.")];
+  }
   // Önbaxışa (və ya «Başlığı dəyiş» sorğusuna) yazılan cavab yeni başlıqdır.
   const D = require("./v2/duyme.cjs"), hedef = msg.text && !msg.text.trim().startsWith("/") && !mesajLinkleri(msg).length && D.basliqHedefi(msg,ctx.env);
   if (hedef) {
@@ -1581,13 +1621,17 @@ async function main(cmd, env = process.env) {
     const n = novbeTekrar(budaqNovbe(gitRunner(process.cwd())), id, Date.now(), repoVar);
     console.log(n ? `sahib-novbe tekrar: ${n}` : "::error::sahib-novbe budağına yazılmadı (3 cəhd)");
     if (!n) process.exitCode = 1;
+  } else if (cmd === "istisna") {
+    const n = novbeIstisna(budaqNovbe(gitRunner(process.cwd())), JSON.parse(env.SAHIB_ELEMENT || "null"));
+    console.log(n ? `sahib-novbe istisna: ${n}` : "::error::sahib-novbe budağına istisna yazılmadı (3 cəhd)");
+    if (!n) process.exitCode = 1;
   } else if (cmd === "issue") {
     const no = await issueYarat(env, env.SAHIB_BASLIQ, env.SAHIB_METN);
     console.log(no != null ? `sahib: issue #${no}` : "::error::sahibin issue-su açılmadı");
     if (no == null) process.exitCode = 1;
-  } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|issue"); process.exitCode = 2; }
+  } else { console.log("istifadə: sahib-bot.cjs novbe|tekrar|istisna|issue"); process.exitCode = 2; }
 }
 
-module.exports = { yenidenDuyme, YENIDEN_DUYME, aciqLink, basliqAc, imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, tekrarTemiz, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
+module.exports = { yenidenDuyme, YENIDEN_DUYME, aciqLink, basliqAc, imzaliElement, telegramVideoAl, teciliTekrar, oncelik, novbeTekrar, novbeIstisna, tekrarTemiz, istisnaSoz, reddLink, BUDAQ, FAYL_AD, MAX_S, SAHELER, TESDIQ_DEQ, ayir, isle, kontekst, tesdiq, novbeYaz, issueYarat, sahibChat, sahibdir, linkler, mp4, elementTemiz, novbeTemiz, bosNovbe, budaqNovbe, gitRunner,
   baxisAraligi, tap, axtar, metnYaxin, metnKat, xLent, xApiLent, xAdayi, sebebDost, sebebNovu, bildir, paylasildi, linkOf, qaydaYox, xElement, kanalElement, gozleyenler, EKRAN_PROMPT };
 if (require.main === module) main(process.argv[2]).catch(e => { console.error(`sahib-bot: ${e?.message || e}`); process.exitCode = 1; });

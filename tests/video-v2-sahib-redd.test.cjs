@@ -73,7 +73,7 @@ test("Tək sözlük azərbaycanca və beynəlxalq başlıq qəbul edilir",()=>{
 
 test("Sahibin təkrar mesajı hansı tapşırığa aid olduğunu göstərir",()=>{
   const s=fs.readFileSync(path.join(__dirname,"../.github/scripts/v2/montaj.cjs"),"utf8");
-  assert.match(s,/if \(k === "sahib"\) job\.ad = tapshiriqAdi\(x\);/);
+  assert.match(s,/if \(k === "sahib"\) \{ job\.ad = tapshiriqAdi\(x\); job\.link = x\.link \|\| x\.sourceUrl \|\| ""; \}/);
   assert.match(s,/adla\(job,"Son yoxlamada videoda mənbə nişanı qalıb\./);
   assert.match(s,/adla\(job,"Göndərdiyin videonu 10 cəhddə hazırlaya bilmədim\./);
   assert.match(s,/x\?\._tgBasliq \|\| x\?\.title \|\| x\?\.text/);
