@@ -28,7 +28,6 @@ v2 mərhələ: sahib basliq +2722 ms · 11:28:11
 v2 montaj: sahib basliq fakt cəhd 80 · 11:28:15
 v2 montaj: baxis cəhd 3 · 11:28:18
 v2 gecikme: rss-109e298a8ff829f8 — Gəncədən ABŞ-yə uzanan uğur yolu: Vaşinqton universitetinin prorektoru və professoru — aşkar 57 s, endirmə 3 s, tərcümə 47 s, montaj 176 s, yükləmə 95 s, cəmi 385 s, təzə deyil instagram=https://www.instagram.com/reel/Dhh988sBQrS/ facebook=https://www.facebook.com/1470250006171917/videos/1503371235311132
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 108 · 11:28:37
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:32:30 gün AZ 13 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:32:43 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8532dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5081dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5129dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5572dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137831171186622765 — təhlükəsizlik rəddi yapışıqdır (cilpaq:
 v2 skip: 2137829270172950640 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:32:30 gün AZ 13 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:32:43 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8533dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5083dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5130dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5573dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
