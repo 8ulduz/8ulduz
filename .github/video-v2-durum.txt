@@ -29,10 +29,6 @@ v2 mərhələ: sahib endirme +119 ms · 17:19:29
 v2 mərhələ: sahib kadr +776 ms · 17:19:29
 v2 mərhələ: sahib yoxlama +1368 ms · 17:19:30
 v2 mərhələ: sahib nitq +1383 ms · 17:19:30
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8883dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5432dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5480dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5923dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8883dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5433dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5480dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5923dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 post: tiktok — qəbul edildi (SEND_TO_USER_INBOX)
@@ -73,6 +69,11 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8884dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5433dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5481dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5924dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib basliq fakt cəhd 128 · 17:20:51
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8884dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5434dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5481dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5924dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 17:20:57
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
@@ -90,6 +91,5 @@ v2 skip: 2137917806201147446 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8884dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5434dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5481dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5924dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1288 ms — gələn 175, blok 12, köhnə 1, təkrar 81, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1 · 17:20:57
+v2 secim: 1843 ms — gələn 175, blok 12, köhnə 1, təkrar 81, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
