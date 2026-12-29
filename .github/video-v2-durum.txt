@@ -31,7 +31,6 @@ v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 56 s · 04:44:30
 v2 mərhələ: xeber endirme +958 ms · 04:44:31
 v2 mərhələ: xeber kadr +3244 ms · 04:44:33
 v2 mərhələ: xeber yoxlama +3838 ms · 04:44:34
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 1 digər 0 təsdiq 3 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8128dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4677dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4725dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5168dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
 v2 post: instagram — https://www.instagram.com/reel/DhhPyS2BBxm/
@@ -93,3 +92,4 @@ v2 skip: 2137733136502993091 — mövzu seçimi bağlıdır
 v2 skip: 2137728776091955298 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8129dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4679dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4726dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5169dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
