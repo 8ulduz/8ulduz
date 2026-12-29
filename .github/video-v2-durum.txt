@@ -1,10 +1,3 @@
-v2 mərhələ: sahib kadr +1882 ms · 17:48:28
-v2 mərhələ: sahib yoxlama +1882 ms · 17:48:28
-v2 mərhələ: sahib nitq +1883 ms · 17:48:28
-v2 gecikme: berpa-e63e84695dbb50bcf614d18b554e70b3 — Kifi təmizlədikdən sonra yemək olarmı? — aşkar 443563 s, endirmə 1 s, tərcümə 7 s, montaj 168 s, yükləmə 95 s, cəmi 443837 s, təzə deyil facebook=https://www.facebook.com/reel/1881787546192389 instagram=https://www.instagram.com/reel/Dhipn8WxrzX/ telegram=https://t.me/sekkizulduz_az/2248
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 267 s · 17:49:40
-v2 mərhələ: xeber endirme +223 ms · 17:49:40
-v2 mərhələ: xeber kadr +2171 ms · 17:49:42
 v2 mərhələ: xeber yoxlama +3628 ms · 17:49:43
 v2 mərhələ: xeber nitq +10424 ms · 17:49:50
 v2 mərhələ: xeber basliq +65087 ms · 17:50:45
@@ -36,20 +29,7 @@ v2 mərhələ: sahib endirme +293 ms · 17:53:50
 v2 mərhələ: sahib kadr +1470 ms · 17:53:51
 v2 mərhələ: sahib yoxlama +3746 ms · 17:53:53
 v2 mərhələ: sahib nitq +3747 ms · 17:53:53
-v2 sahib: 1 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 8919dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5468dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5516dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5959dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51357 63dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 0
 v2 ölçü: baxis axtaris 12 s, boya 6 s (2), qelem 0 s (0), cem 135 s, video 43 s, 640x360, yuk 5.6 · 17:55:43
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8919dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5468dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5516dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5959dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8919dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5468dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5516dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5959dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8919dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5469dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5516dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5959dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
@@ -73,6 +53,29 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 8920dəq sahibin videosu artı
 v2 sahib: 2 növbədə, təzə 0
 v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
 v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8920dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5469dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5517dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5960dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 2 növbədə, təzə 0
+v2 montaj: sahib nitq replika cəhd 139 · 17:56:52
+v2 tesdiq: 2137954696098717823 — BMT-də ABŞ səfiri Mayk Uolts Kubadakı hərbi obyektlərə endirilən zərbələri müdafiə edib — mesaj 5059
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8920dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5470dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5517dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5960dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: sahib cəhd 130 · 17:56:55
+v2 mərhələ: sahib endirme +121 ms · 17:56:55
+v2 mərhələ: sahib kadr +744 ms · 17:56:56
+v2 mərhələ: sahib yoxlama +1407 ms · 17:56:56
+v2 mərhələ: sahib nitq +1418 ms · 17:56:56
+v2 mərhələ: sahib basliq +1669 ms · 17:56:57
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8920dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5470dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5517dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5960dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8920dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5470dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5517dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5960dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: sahib basliq fakt cəhd 130 · 17:57:10
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
 v2 skip: tg-cbctvaz/76209 — eyni video
 v2 skip: tg-aztv_resmi/50674 — köhnə xəbər: ilk dərc 1988 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137941725490692265 — mövzu seçimi bağlıdır
@@ -86,10 +89,7 @@ v2 skip: tg-xeberleroxu/182385 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2137929285251764566 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137926619310510368 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8920dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5469dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5517dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5960dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 1015 ms — gələn 170, blok 12, köhnə 2, təkrar 81, sahib 2, təcili 0, az 0, dünya 38, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: sahib nitq replika cəhd 139 · 17:56:52
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: 2137954696098717823 — BMT-də ABŞ səfiri Mayk Uolts Kubadakı hərbi obyektlərə endirilən zərbələri müdafiə edib — mesaj 5059
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8921dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5470dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5517dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5960dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2029 ms — gələn 170, blok 12, köhnə 2, təkrar 81, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 6dəq-az 0, kvota-az 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
