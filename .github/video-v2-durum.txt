@@ -24,7 +24,6 @@ v2 mərhələ: sahib yoxlama +2551 ms · 23:04:15
 v2 mərhələ: sahib nitq +2563 ms · 23:04:15
 v2 mərhələ: sahib basliq +2800 ms · 23:04:16
 v2 montaj: sahib basliq fakt cəhd 45 · 23:04:18
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9229dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5779dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5826dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6269dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: 2138007626734776548 — mövzu seçimi bağlıdır
 v2 skip: 2138004091062120912 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9231dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5780dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5828dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6271dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
