@@ -38,7 +38,6 @@ v2 mərhələ: sahib nitq +2454 ms · 23:40:44
 v2 mərhələ: sahib basliq +2710 ms · 23:40:44
 v2 montaj: sahib basliq fakt cəhd 48 · 23:40:46
 v2 gecikme: 2136149115096408508 — 2027-ci ilin Mercedes Benz S Klass modeli — aşkar 454837 s, endirmə 0 s, tərcümə 5 s, montaj 183 s, yükləmə 51 s, cəmi 455080 s, təzə deyil facebook=https://www.facebook.com/reel/1651540796192175 instagram=https://www.instagram.com/reel/DhjR7uvwvBc/ telegram=https://t.me/sekkizulduz_az/2253
-v2 sahib: 0 növbədə, təzə 0
 v2 post: sahib 2137584359532016120 — natamam, qəbz facebook, instagram, tiktok
 v2 sahib: 2137584359532016120 natamam, nəticə çatdı
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: 2138017213189677267 — mövzu seçimi bağlıdır
 v2 skip: 2138014104367366171 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9271dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5820dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5868dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6311dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
