@@ -31,7 +31,6 @@ v2 montaj: baxis cəhd 2 · 05:15:42
 v2 montaj: baxis nitq replika cəhd 2 · 05:16:38
 v2 montaj: baxis cəhd 1 · 05:16:50
 v2 montaj: baxis yoxlama xidmet cəhd 1 · 05:16:58
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 2 · 05:18:05
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 1 digər 1 təsdiq 6 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 1 təsdiq 6 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 8162dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4711dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4758dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5201dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85286 588dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 skip: 2137745214358122988 — mövzu seçimi bağlıdır
 v2 skip: 2137737648391229884 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 1 digər 1 təsdiq 6 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 1 təsdiq 6 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8163dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4713dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4760dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5203dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
