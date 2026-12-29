@@ -34,20 +34,44 @@ export function html(a, d, qadagan = () => false) {
 // S.mt(a): xəbərin mətn hissəsi (articleView çağırır). render: səhifəni yenidən çəkən funksiya; qadagan: saytın mənbə qaydası (policyViolation) — göstəriləndə də yoxlanır.
 export function start(S, render, qadagan) {
   if (S.mt) return;
-  const hazir = new Map();
+  const hazir = new Map(), efir = new Map();
+  document.addEventListener?.("click", async e => {
+    const btn = e.target.closest?.("[data-efir]");
+    if (!btn || btn.disabled || btn.dataset.efir !== S.art?.id) return;
+    const a = S.art, url = efir.get(a.id);
+    if (!url || qadagan(a)) return;
+    const pic = btn.closest("article")?.querySelector(".img img,.xv img");
+    const pictures = [...new Set([pic?.currentSrc || pic?.src, a.imageUrl, ...(a.alts || []).map(b => b.imageUrl)]
+      .filter(s => typeof s === "string" && /^https:\/\//i.test(s)))].slice(0, 4);
+    btn.disabled = true;
+    try {
+      const { openStudio } = await import("./studiya.js");
+      if (!btn.isConnected || S.art?.id !== a.id) return;
+      S.dinle?.then(p => p.stop()).catch(() => {});
+      await openStudio(a, url, pictures);
+    } catch { btn.textContent = "Yenidən sına"; }
+    finally { btn.disabled = false; }
+  });
   const yukle = async a => {
     let d = null;
     try {
       const r = await fetch(YER + a.id.slice(0, 2) + ".json", { signal: AbortSignal.timeout(4000) });
       if (r.ok) d = (await r.json())[a.id];
     } catch {}
-    hazir.set(a.id, html(a, d, qadagan));
+    const body = html(a, d, qadagan);
+    const summary = d?.m || d?.x;
+    const ready = summary && (d.m || d.x === String(a.summary || "").replace(/\s+/g, " ").trim().replace(/<[^>]*>/g, " "))
+      && /^[a-f0-9]{16}-\d{13}\.json$/.test(d.efir) && d.efir.startsWith(a.id + "-")
+      && !usaqHadise(a.title, summary) && !qadagan({ ...a, summary, source: d.s, sourceUrl: d.u });
+    if (ready) efir.set(a.id, YER + "studiya/" + d.efir);
+    const button = ready ? `<button type="button" class="btn" data-efir="${a.id}">▶ Videoxəbərə bax</button>` : "";
+    hazir.set(a.id, button + body);
     if (document.querySelector(".mt")) render();
   };
   S.mt = a => {
     if (!hazir.has(a.id)) {
       hazir.set(a.id, "");
-      if (/^[0-9a-f]{16}$/.test(a.id) && a.source !== "8ULDUZ") yukle(a); else hazir.set(a.id, html(a, null, qadagan));
+      if (/^[0-9a-f]{16}$/.test(a.id) && (a.source !== "8ULDUZ" || a.xv || a.imageUrl)) yukle(a); else hazir.set(a.id, html(a, null, qadagan));
     }
     return hazir.get(a.id);
   };

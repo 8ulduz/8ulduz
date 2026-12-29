@@ -111,7 +111,7 @@ function temizle(dir, now, qadagan) {
   let n = 0;
   for (const f of fs.readdirSync(dir).filter(x => FAYL.test(x))) {
     const p = path.join(dir, f), d = faylOxu(p, {}), evvel = Object.keys(d).length;
-    for (const [id, x] of Object.entries(d)) if (now / 1000 - x.t > SAXLA_GUN * 86400 || qadagan({ id, title: x.b, summary: x.m, source: x.s, sourceUrl: x.u, category: x.c, lang: "az" })) delete d[id];
+    for (const [id, x] of Object.entries(d)) if (now / 1000 - x.t > SAXLA_GUN * 86400 || qadagan({ id, title: x.b, summary: x.m || x.x, source: x.s, sourceUrl: x.u, category: x.c, lang: "az" })) delete d[id];
     const qalan = Object.keys(d).length;
     if (qalan === evvel) continue;
     n += evvel - qalan;
@@ -142,8 +142,8 @@ async function lent(now = Date.now()) {
   const tam = setirler(await cek(`${SAYT}data/news.json`));
   return [...new Map([...tam, ...canli].map(a => [a.id, a])).values()];
 }
-function python(is, data) {
-  const r = spawnSync("python3", [path.join(__dirname, "metn_menbe.py"), is], { input: JSON.stringify(data), encoding: "utf8", timeout: 180000, maxBuffer: 64 << 20 });
+function python(is, data, timeout = 180000) {
+  const r = spawnSync("python3", [path.join(__dirname, "metn_menbe.py"), is], { input: JSON.stringify(data), encoding: "utf8", timeout, maxBuffer: 64 << 20 });
   const m = String(r.stdout || "").match(/^@@(.*)$/m);
   try { return m ? JSON.parse(m[1]) : null; } catch { return null; }
 }
@@ -184,18 +184,98 @@ async function dovre(root, dir, { now = Date.now(), log = console.log, son = Inf
   }
   fs.writeFileSync(path.join(dir, "durum.json"), JSON.stringify(durum));
   if (yazildi || silindi || bos) log(`mətn: ${yazildi} götürüldü, ${bos} boş, ${silindi} silindi, növbədə ${novbede}`);
-  return { yazildi, silindi, bos };
+  return { yazildi, silindi, bos, rows, qadagan };
 }
+// Studiyanın səsi yalnız mətn dövrəsinin boş vaxtında yaranır. Hər xəbərə bir kiçik
+// paket (səs və hərf vaxtları). Əvvəlki oxunuş yeni mətndə görünməsin deyə yol dəyişir.
+function oxunus(m) {
+  const out = [];
+  let n = 0;
+  for (const c of cumleler(m)) {
+    n += sozler(c).length;
+    if (n > 80 || /^\d+\.$/.test(c) || !/[.!?]["»”)]?$/.test(c) || ARTIQ.test(c)) break;
+    out.push(c);
+  }
+  return out;
+}
+
+function studiya(dir, { rows, qadagan }, son, {
+  sahib = m => python("sahib", m, 5000),
+  ses = (metnler, timeout) => {
+    const r = spawnSync(process.env.STUDIYA_PY, [path.join(__dirname, "studiya.py")], {
+      input: JSON.stringify(metnler), encoding: "utf8", timeout, maxBuffer: 12 << 20
+    });
+    if (r.status !== 0) console.log("::warning::Studiya səsi tam hazırlanmadı");
+    // Vaxt bitibsə, yalnız tam alınan paketlər yazılır.
+    return (r.stdout || "").split("\n").slice(0, -1).map(s => JSON.parse(s));
+  },
+} = {}) {
+  const folder = path.join(dir, "studiya");
+  fs.mkdirSync(folder, { recursive: true });
+  const shards = new Map(), keep = new Set(), todo = [];
+  const articles = rows.filter(a => /^[a-f0-9]{16}$/.test(a.id) && (a.lang || "az") === "az" && a.title
+    && a.category !== "prezident" && (a.imageUrl || a.xv?.u || a.alts?.some(x => x.imageUrl)) && !qadagan(a))
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 180);
+  // Lent ümumiyyətlə gəlməyibsə bütün hazır səsləri silmirik.
+  if (!rows.length) return;
+  for (const file of fs.readdirSync(dir).filter(x => FAYL.test(x))) {
+    shards.set(file, faylOxu(path.join(dir, file), {}));
+  }
+  for (const a of articles) {
+    const file = a.id.slice(0, 2) + ".json", d = shards.get(file)?.[a.id];
+    const m = d?.m || clean(a.summary).replace(/<[^>]*>/g, " ");
+    if (m.length > 2000 || /&(?:#\d+|[a-z]+);/i.test(m)) continue;
+    const lines = oxunus(m);
+    if (!lines.length || qadagan({ ...a, summary: m })) continue;
+    if (d?.efir?.startsWith(a.id + "-") && /^\w{16}-\d{13}\.json$/.test(d.efir) && (d.m || d.x === m) && fs.existsSync(path.join(folder, d.efir))) {
+      keep.add(d.efir);
+    } else todo.push({ a, d, file, lines, m });
+  }
+  const changed = new Set();
+  for (const [file, data] of shards) {
+    for (const [id, d] of Object.entries(data)) if (d.efir && !keep.has(d.efir)) {
+      if (d.m) delete d.efir;
+      else delete data[id];
+      changed.add(file);
+    }
+  }
+  const blocked = todo.length && son - Date.now() > 13000 ? sahib(todo.map(({ a, m }) => a.title + "\n" + m)) : [];
+  const jobs = todo.filter((_, i) => blocked?.[i] === false).slice(0, 16);
+  const left = Math.min(60000, son - Date.now());
+  if (jobs.length && left > 8000) {
+    const results = ses(jobs.map(j => j.lines), left);
+    for (const [i, result] of results.entries()) {
+      if (!result?.audio || !result.cues?.length || !result.lips?.length) continue;
+      const { a, d, file, m } = jobs[i];
+      const efir = a.id + "-" + Date.now() + ".json";
+      fs.writeFileSync(path.join(folder, efir), JSON.stringify(result));
+      keep.add(efir);
+      if (!shards.has(file)) shards.set(file, {});
+      const row = d?.m ? d : { t: Math.floor(Date.now()/1000), b: a.title, s: a.source, u: a.sourceUrl, c: a.category, x: m };
+      shards.get(file)[a.id] = { ...row, efir };
+      changed.add(file);
+    }
+  }
+  for (const file of changed) fs.writeFileSync(path.join(dir, file), JSON.stringify(shards.get(file)));
+  for (const f of fs.readdirSync(folder)) if (/^[a-f0-9]{16}-\d+\.json$/.test(f) && !keep.has(f)) fs.rmSync(path.join(folder, f));
+}
+
 async function main(root, dir) {
   const son = Date.now() + (Number(process.env.METN_DEQ) || 0) * 60000, ara = 90000;
   do {
     const t = Date.now();
-    try { await dovre(root, dir, { son: t + 240000 }); gonder(dir); }   // uzun növbə hissə-hissə yayımlanır
-    catch (e) { console.log(`::warning::mətn dövrəsi: ${String(e?.message || e).slice(0, 200)}`); }
+    try {
+      const state = await dovre(root, dir, { son: t + 240000 });
+      gonder(dir);
+      if (process.env.STUDIYA_PY) {
+        studiya(dir, state, Math.min(son, t + ara - 5000));
+        gonder(dir);
+      }
+    } catch (e) { console.log(`::warning::mətn dövrəsi: ${String(e?.message || e).slice(0, 200)}`); }
     if (Date.now() + ara >= son) break;
     await new Promise(r => setTimeout(r, Math.max(5000, ara - (Date.now() - t))));
   } while (true);
 }
 
-module.exports = { hisse, sec, movzu, menbeler, novbe, durumOxu, yazFayl, temizle, gonder, dovre, saniye, sozler, SAXLA_GUN, SOZ };
+module.exports = { oxunus, studiya, hisse, sec, movzu, menbeler, novbe, durumOxu, yazFayl, temizle, gonder, dovre, saniye, sozler, SAXLA_GUN, SOZ };
 if (require.main === module) main(path.resolve(process.argv[2] || "."), path.resolve(process.argv[3] || ".metn")).catch(e => { console.error("mətn:", e?.message || e); process.exitCode = 1; });

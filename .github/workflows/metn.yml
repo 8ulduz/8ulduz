@@ -15,6 +15,7 @@ on:
       - .github/scripts/metn.cjs
       - .github/scripts/metn_menbe.py
       - assets/metn.js
+      - .github/scripts/studiya.py
 
 permissions:
   contents: write
@@ -39,6 +40,7 @@ jobs:
             /*.py
             .github/scripts/
             .github/ses-server/az_text.py
+            .github/ses-server/ses-lugat.json
             assets/app.js
             assets/content-policy.js
             assets/metn.js
@@ -58,6 +60,19 @@ jobs:
             fi
             git init -q .metn && git -C .metn remote add origin "$URL"
           fi
+      # Yalnız açıq repoda standart Linux runner. Səs alınmasa mətn əvvəlki kimi gedir.
+      - name: Studiyanın yerli SARA səsi
+        if: github.event.repository.visibility == 'public'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          python3 -m venv "$RUNNER_TEMP/sara"
+          py="$RUNNER_TEMP/sara/bin/python"
+          "$py" -m pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          "$py" -m pip install -q transformers==4.57.6
+          "$py" .github/scripts/studiya.py --install
+          echo "STUDIYA_PY=$py" >> "$GITHUB_ENV"
       - name: Götür
         env:
           METN_DEQ: "320"
