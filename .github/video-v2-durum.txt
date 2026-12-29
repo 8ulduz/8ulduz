@@ -33,7 +33,6 @@ v2 mərhələ: xeber basliq +16935 ms · 20:00:02
 v2 montaj: kino cəhd 1 · 20:00:06
 v2 mərhələ: xeber ffmpeg +21936 ms · 20:00:07
 v2 ölçü: xeber başlayır, video 38 s, nişan 0, başlıq 0, qalan 239 s · 20:00:07
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9044dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5593dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5641dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6084dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: kino nitq dil cəhd 1 · 20:00:42
 v2 mərhələ: xeber son-kadr +64885 ms · 20:00:50
@@ -93,3 +92,4 @@ v2 skip: 2137960142595670481 — mövzu seçimi bağlıdır
 v2 skip: 2137959084922191981 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5595dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5642dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6085dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
