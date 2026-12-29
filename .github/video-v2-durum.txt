@@ -30,7 +30,6 @@ v2 mərhələ: sahib endirme +417 ms · 13:39:04
 v2 mərhələ: sahib kadr +1297 ms · 13:39:05
 v2 mərhələ: sahib yoxlama +2046 ms · 13:39:06
 v2 mərhələ: sahib nitq +2060 ms · 13:39:06
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8665dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5214dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5261dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5705dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 16 digər 2 təsdiq 11 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 15 digər 2 təsdiq 11 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8665dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5214dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5261dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5705dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137863243456487687 — mövzu seçimi bağlıdır
 v2 skip: 2137862301588111369 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 16 digər 2 təsdiq 11 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 15 digər 2 təsdiq 11 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8666dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5215dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5263dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5706dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
