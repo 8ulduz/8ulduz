@@ -26,10 +26,7 @@ v2 mərhələ: sahib son-kadr +2415 ms · 07:06:34
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 197 s · 07:06:35
 v2 mərhələ: xeber endirme +158 ms · 07:06:36
 v2 mərhələ: xeber kadr +1107 ms · 07:06:37
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 8270dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4819dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4867dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5310dəq sahibin videosu artıq paylaşılıb | ig-18105585104098483 3dəq keçdi | tg-reportnewsaz/198932 15dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 1 növbədə, təzə 1: 2137516842851750174
 v2 mərhələ: xeber yoxlama +2592 ms · 07:06:38
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 1 təsdiq 6 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 8270dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4819dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4867dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5310dəq sahibin videosu artıq paylaşılıb | ig-18105585104098483 3dəq keçdi | tg-reportnewsaz/198932 15dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 1 növbədə, təzə 1: 2137516842851750174
 v2 mərhələ: xeber basliq +4273 ms · 07:06:40
@@ -70,6 +67,17 @@ v2 sahib: 1 növbədə, təzə 1: 2137649573187477876
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 1 təsdiq 6 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8271dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4820dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4868dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5311dəq sahibin videosu artıq paylaşılıb | ig-18105585104098483 4dəq keçdi
 v2 sahib: 1 növbədə, təzə 1: 2137649573187477876
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 1 təsdiq 6 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
+v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8271dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4820dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4868dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5311dəq sahibin videosu artıq paylaşılıb | ig-18105585104098483 4dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2137649573187477876
+v2 post: instagram — https://www.instagram.com/reel/DhhgL-mKwif/
+v2 sahib: 2137516842851750174 natamam, nəticə çatdı
+v2 post: 2137516842851750174 — Kuba: Çe Gevara-BMT 1964-cü il — facebook, instagram, telegram
+v2 merhele: 2137516842851750174 — aşkar 69290 s, endirmə 0 s, tərcümə 1 s, montaj 3 s, yükləmə 64 s, cəmi 69363 s
+v2 gecikme: 2137516842851750174 — Kuba: Çe Gevara-BMT 1964-cü il — aşkar 69290 s, endirmə 0 s, tərcümə 1 s, montaj 3 s, yükləmə 64 s, cəmi 69363 s, təzə deyil facebook=https://www.facebook.com/reel/1162659156386962 instagram=https://www.instagram.com/reel/DhhgL-mKwif/ telegram=https://t.me/sekkizulduz_az/2222
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2137800913767059762 — mövzu seçimi bağlıdır
+v2 skip: 2137799603810439354 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/175462 — mövzu seçimi bağlıdır
 v2 skip: 2137791446316986400 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219523 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistanda sərnişin avtobusu dərəyə aşıb)
@@ -83,13 +91,5 @@ v2 skip: 2137775486998860165 — mövzu seçimi bağlıdır
 v2 skip: 2137773426198626467 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54860 — mövzu seçimi bağlıdır
 v2 skip: 2137763413438960090 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 1 təsdiq 6 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8271dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4820dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4868dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5311dəq sahibin videosu artıq paylaşılıb | ig-18105585104098483 4dəq keçdi
-v2 sahib: 1 növbədə, təzə 1: 2137649573187477876
-v2 secim: 697 ms — gələn 146, blok 18, köhnə 1, təkrar 74, sahib 1, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhhgL-mKwif/
-v2 fetch: TG axtarışı 30000 ms, cavab 75/75, müddət 10174 ms, yeni video var
-v2 sahib: 2137516842851750174 natamam, nəticə çatdı
-v2 post: 2137516842851750174 — Kuba: Çe Gevara-BMT 1964-cü il — facebook, instagram, telegram
-v2 merhele: 2137516842851750174 — aşkar 69290 s, endirmə 0 s, tərcümə 1 s, montaj 3 s, yükləmə 64 s, cəmi 69363 s
-v2 gecikme: 2137516842851750174 — Kuba: Çe Gevara-BMT 1964-cü il — aşkar 69290 s, endirmə 0 s, tərcümə 1 s, montaj 3 s, yükləmə 64 s, cəmi 69363 s, təzə deyil facebook=https://www.facebook.com/reel/1162659156386962 instagram=https://www.instagram.com/reel/DhhgL-mKwif/ telegram=https://t.me/sekkizulduz_az/2222
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 9, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 4 digər 1 təsdiq 6 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
+v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8271dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4821dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4868dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5311dəq sahibin videosu artıq paylaşılıb | ig-18105585104098483 5dəq keçdi
