@@ -38,7 +38,6 @@ v2 mərhələ: sahib yoxlama +2426 ms · 21:47:46
 v2 mərhələ: sahib nitq +2437 ms · 21:47:46
 v2 mərhələ: sahib basliq +2675 ms · 21:47:46
 v2 montaj: sahib basliq fakt cəhd 149 · 21:47:52
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9152dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5701dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5749dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6192dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: 2137991478471246270 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219604 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9154dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5703dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5750dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6194dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
