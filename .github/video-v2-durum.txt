@@ -26,7 +26,6 @@ v2 mərhələ: sahib basliq +2530 ms · 15:15:30
 v2 montaj: sahib basliq fakt cəhd 117 · 15:15:39
 v2 montaj: baxis cəhd 4 · 15:16:30
 v2 montaj: önbaxış xəbərə yol verir · 15:16:35
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 18 digər 2 təsdiq 12 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 2 təsdiq 12 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 5 digər 0 təsdiq 5 şəxsi 2
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8761dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5310dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5357dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5800dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219575 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 18 digər 2 təsdiq 12 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 2 təsdiq 12 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 5 digər 0 təsdiq 5 şəxsi 2
@@ -93,3 +92,4 @@ v2 skip: 2137896432409686181 — mövzu seçimi bağlıdır
 v2 skip: 2137887798438793436 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 18 digər 2 təsdiq 12 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 2 təsdiq 12 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 5 digər 0 təsdiq 5 şəxsi 2
 v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8762dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5311dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5358dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5802dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42640 1dəq keçdi | tg-mediaaznews/219575 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
