@@ -34,7 +34,6 @@ v2 mərhələ: sahib endirme +148 ms · 16:59:54
 v2 mərhələ: sahib kadr +964 ms · 16:59:55
 v2 mərhələ: sahib yoxlama +1652 ms · 16:59:56
 v2 mərhələ: sahib nitq +1671 ms · 16:59:56
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8864dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5413dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5461dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5904dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 22 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 925 ms — gələn 166, blok 7, köhnə 0, təkrar 81, sahib 0, təcili 1, az 0, dünya 39, geniş 0, 6dəq-az 1, kvota-az 0
 v2 montaj: xeber endirme tekrar cəhd 1 · 17:01:43
 v2 hava: eyni video artıq növbədədir
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
