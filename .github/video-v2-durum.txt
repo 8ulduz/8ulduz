@@ -35,7 +35,6 @@ v2 montaj: kino cəhd 4 · 11:37:49
 v2 montaj: baxis cəhd 1 · 11:38:05
 v2 montaj: kino nitq dil cəhd 4 · 11:38:05
 v2 ölçü: baxis axtaris 4 s, boya 8 s (17), qelem 25 s (179), cem 52 s, video 9 s, 1920x1062, yuk 3.7 · 11:39:02
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 8544dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5093dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5141dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5584dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103001 53dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 1, son saatda 1
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 13 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
@@ -93,3 +92,4 @@ v2 skip: ig-17953829430068330 — mövzu seçimi bağlıdır
 v2 skip: tg-bakuplus/73338 — köhnə xəbər: ilk dərc 188 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 13 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 8546dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5095dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5142dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5586dəq sahibin videosu artıq paylaşılıb | tg-qaynarinfo/20290 0dəq keçdi | tg-unikal_az/103001 55dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
