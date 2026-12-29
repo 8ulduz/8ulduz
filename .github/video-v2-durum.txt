@@ -30,11 +30,7 @@ v2 montaj: baxis cəhd 2 · 13:37:29
 v2 montaj: baxis nitq replika cəhd 2 · 13:37:41
 v2 montaj: baxis cəhd 4 · 13:37:44
 v2 montaj: baxis nitq replika cəhd 4 · 13:37:58
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 4 · 13:38:08
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 11 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 11 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8661dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5211dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5258dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5701dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 11 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 11 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8662dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5211dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5258dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5702dəq sahibin videosu artıq paylaşılıb
@@ -75,12 +71,9 @@ v2 sahib: 2 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 11 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 11 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8663dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5212dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5260dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5703dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
-v2 skip: 2137896437849739340 — mövzu seçimi bağlıdır
-v2 skip: 2137896432409686181 — mövzu seçimi bağlıdır
-v2 skip: 2137887798438793436 — mövzu seçimi bağlıdır
-v2 skip: 2137885567929225461 — təhlükəsizlik rəddi yapışıqdır (usaq: Kanser tedavisi gören çocuğun kardeşiyle kavuşma anı)
-v2 skip: 2137884587372232790 — mövzu seçimi bağlıdır
-v2 skip: 2137882826062037389 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 11 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 11 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8663dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5212dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5260dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5703dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 2 növbədə, təzə 0
 v2 skip: 2137881330943701245 — mövzu seçimi bağlıdır
 v2 skip: 2137875578606727656 — mövzu seçimi bağlıdır
 v2 skip: 2137874461902897302 — təhlükəsizlik rəddi yapışıqdır (siyasi: Müxalifət deputatlarının konstitusiya referendumunu dəstəkləməməsi hakim partiyaya lazım olan səs çoxluğunu qazandırmır.)
@@ -91,5 +84,12 @@ v2 skip: 2137866245139476835 — mövzu seçimi bağlıdır
 v2 skip: 2137863243456487687 — mövzu seçimi bağlıdır
 v2 skip: 2137862301588111369 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 11 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 11 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 4 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8663dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5212dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5260dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5703dəq sahibin videosu artıq paylaşılıb
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8663dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5213dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5260dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5703dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
+v2 secim: 1417 ms — gələn 174, blok 17, köhnə 0, təkrar 78, sahib 2, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17608 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Ağdaş RİH vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, İmişli RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Culfa RİH vaxt, Xocavənd RİH vaxt, Ordubad RİH vaxt, Babək RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 16/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17609 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
