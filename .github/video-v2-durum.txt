@@ -1,4 +1,3 @@
-v2 mərhələ: sahib nitq +6407 ms · 17:41:37
 v2 mərhələ: sahib ffmpeg +11118 ms · 17:41:42
 v2 gecikme: 2136107688870203840 — Küfü alına salça yener mi? — aşkar 443100 s, endirmə 0 s, tərcümə 24 s, montaj 169 s, yükləmə 83 s, cəmi 443383 s, təzə deyil facebook=https://www.facebook.com/reel/2172027336739139 instagram=https://www.instagram.com/reel/DhiowOjh-tD/ telegram=https://t.me/sekkizulduz_az/2247
 v2 mərhələ: sahib son-kadr +132460 ms · 17:43:43
@@ -30,12 +29,7 @@ v2 mərhələ: xeber yoxlama +5075 ms · 17:47:36
 v2 montaj: xeber yoxlama hava cəhd 1 · 17:47:41
 v2 ölçü: sahib axtaris 10 s, boya 91 s (67), qelem 0 s (0), cem 162 s, video 44 s, 480x852, yuk 3.9 · 17:47:48
 v2 mərhələ: sahib son-kadr +171308 ms · 17:47:48
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8911dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5461dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5508dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5951dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 17:47:57
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 post: instagram — son 24 saatda API ilə 85/100
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 15, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 15, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8911dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5461dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5508dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5951dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -75,10 +69,6 @@ v2 sahib: 2 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 15, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8913dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5462dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5509dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5952dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
-v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
-v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
-v2 skip: berpa-e63e84695dbb50bcf614d18b554e70b3 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-cbctvaz/76209 — eyni video
 v2 skip: tg-aztv_resmi/50674 — köhnə xəbər: ilk dərc 1980 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137941725490692265 — mövzu seçimi bağlıdır
 v2 skip: 2137939519202566522 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -93,3 +83,13 @@ v2 skip: 2137926619310510368 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 15, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8913dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5462dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5509dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5952dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
+v2 secim: 1305 ms — gələn 170, blok 12, köhnə 2, təkrar 82, sahib 2, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 post: instagram — https://www.instagram.com/reel/Dhipn8WxrzX/
+v2 fetch: TG axtarışı 29999 ms, cavab 63/75, müddət 10043 ms, yeni video yoxdur, əskik trendnewsagency,oxuaze,reportnewsaz,axaraz,telegrafmedia,publika_az1,lent_az,bakupost,metbuat,milli_az,bakutvxeber,sia_az
+v2 sahib: berpa-e63e84695dbb50bcf614d18b554e70b3 tam, nəticə çatdı
+v2 post: berpa-e63e84695dbb50bcf614d18b554e70b3 — Kifi təmizlədikdən sonra yemək olarmı? — facebook, instagram, telegram
+v2 merhele: berpa-e63e84695dbb50bcf614d18b554e70b3 — aşkar 443563 s, endirmə 1 s, tərcümə 7 s, montaj 168 s, yükləmə 95 s, cəmi 443837 s
+v2 gecikme: berpa-e63e84695dbb50bcf614d18b554e70b3 — Kifi təmizlədikdən sonra yemək olarmı? — aşkar 443563 s, endirmə 1 s, tərcümə 7 s, montaj 168 s, yükləmə 95 s, cəmi 443837 s, təzə deyil facebook=https://www.facebook.com/reel/1881787546192389 instagram=https://www.instagram.com/reel/Dhipn8WxrzX/ telegram=https://t.me/sekkizulduz_az/2248
