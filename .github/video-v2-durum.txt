@@ -31,7 +31,6 @@ v2 mərhələ: sahib kadr +1084 ms · 08:34:40
 v2 mərhələ: sahib yoxlama +1884 ms · 08:34:41
 v2 mərhələ: sahib nitq +1900 ms · 08:34:41
 v2 ölçü: baxis axtaris 21 s, boya 0 s (0), qelem 49 s (83), cem 162 s, video 34 s, 720x1280, yuk 5.6 · 08:35:55
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 6 digər 1 təsdiq 6 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8360dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4909dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4956dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5399dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 3 növbədə, təzə 0
@@ -75,9 +74,6 @@ v2 sahib: 2 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 6 digər 1 təsdiq 6 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8360dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4910dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4957dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5400dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
-v2 skip: 2137829270172950640 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219533 — təhlükəsizlik rəddi yapışıqdır (qan: Qəzaya əlverişsiz hava şəraitinin səbəb olduğu ehtimal edilir.)
-v2 skip: tg-futbolpressaz/58895 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22612 — mövzu seçimi bağlıdır
 v2 skip: 2137812411889442896 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/175468 — eyni video
@@ -93,3 +89,7 @@ v2 skip: 2137787544016199760 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 6 digər 1 təsdiq 6 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8361dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4910dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4957dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5400dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
+v2 secim: 807 ms — gələn 158, blok 16, köhnə 0, təkrar 74, sahib 2, təcili 0, az 0, dünya 33, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
