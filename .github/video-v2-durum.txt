@@ -38,7 +38,6 @@ v2 mərhələ: sahib endirme +130 ms · 04:33:33
 v2 mərhələ: sahib kadr +945 ms · 04:33:34
 v2 mərhələ: sahib yoxlama +1593 ms · 04:33:35
 v2 mərhələ: sahib nitq +1606 ms · 04:33:35
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8117dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4667dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4714dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5157dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -93,3 +92,4 @@ v2 secim: 465 ms — gələn 122, blok 14, köhnə 0, təkrar 73, sahib 2, təci
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, TikTok pending_share fasiləsi
 v2 post: instagram — https://www.instagram.com/reel/DhhOxiLpt2Q/
 v2 sahib: 2137688055293042761 natamam, nəticə çatdı
+v2 sec: demon başladı
