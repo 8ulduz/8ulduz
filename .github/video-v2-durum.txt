@@ -35,7 +35,6 @@ v2 montaj: baxis cəhd 1 · 05:07:58
 v2 montaj: baxis yoxlama xidmet cəhd 1 · 05:08:12
 v2 gecikme: tg-kulis_az/17949 — Qanun naminə — aşkar 39666 s, endirmə 0 s, tərcümə 15 s, montaj 80 s, yükləmə 107 s, cəmi 39873 s, təzə deyil facebook=https://www.facebook.com/reel/981367841576568 instagram=https://www.instagram.com/reel/DhhSkcxlyXD/
 v2 montaj: baxis cəhd 2 · 05:09:21
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 1 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 1 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8153dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4702dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4750dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5193dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis basliq fakt cəhd 2 · 05:09:31
@@ -93,3 +92,4 @@ v2 skip: 2137734908898652393 — təhlükəsizlik rəddi yapışıqdır (ai: Gö
 v2 skip: 2137733136502993091 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 1 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 1/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 1 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8154dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4703dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4751dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5194dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
