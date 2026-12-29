@@ -26,7 +26,6 @@ v2 mərhələ: sahib yoxlama +1435 ms · 16:48:53
 v2 mərhələ: sahib nitq +1446 ms · 16:48:53
 v2 mərhələ: sahib basliq +1691 ms · 16:48:53
 v2 montaj: sahib basliq fakt cəhd 126 · 16:49:04
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 105 · 16:49:16
 v2 mərhələ: sahib endirme +124 ms · 16:49:16
 v2 mərhələ: sahib kadr +809 ms · 16:49:17
@@ -93,3 +92,4 @@ v2 skip: tg-xeberleroxu/182385 — təhlükəsizlik rəddi yapışıqdır (qan: 
 v2 skip: 2137917806201147446 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 20 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 16 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8854dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5404dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5451dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5894dəq sahibin videosu artıq paylaşılıb | tg-bakivaxti_media/62832 4dəq keçdi
+v2 sahib: 2 növbədə, təzə 0
