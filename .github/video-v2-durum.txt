@@ -29,24 +29,13 @@ v2 mərhələ: sahib endirme +1293 ms · 13:16:54
 v2 mərhələ: sahib kadr +2447 ms · 13:16:56
 v2 mərhələ: sahib yoxlama +3338 ms · 13:16:57
 v2 mərhələ: sahib nitq +3358 ms · 13:16:57
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8643dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5192dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5239dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5682dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 1: 2137622402628772001
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, saatın son yeri sahib üçündür
 v2 montaj: sahib nitq replika cəhd 116 · 13:19:21
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8643dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5192dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5239dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5683dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 1: 2137622402628772001
 v2 montaj: sahib cəhd 7 · 13:19:27
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8643dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5192dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5239dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5683dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 1: 2137622402628772001
 v2 mərhələ: sahib endirme +2110 ms · 13:19:29
 v2 mərhələ: sahib kadr +3348 ms · 13:19:30
 v2 mərhələ: sahib yoxlama +4474 ms · 13:19:31
 v2 mərhələ: sahib nitq +4496 ms · 13:19:31
 v2 mərhələ: sahib basliq +4828 ms · 13:19:31
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8643dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5192dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5240dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5683dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2137622402628772001
 v2 montaj: sahib basliq fakt cəhd 7 · 13:19:36
@@ -74,6 +63,21 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8644dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5193dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5240dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5684dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 9 s, boya 0 s (0), qelem 120 s (313), cem 261 s, video 96 s, 480x852, yuk 4.4 · 13:20:30
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8644dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5193dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5241dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5684dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2137891752950579588 — Yaxşı Cümə Sazişindən təxminən 30 il sonra İrlandiyanın yenidən birləşməsi məsələsi siyasi gündəmdə aktuallaşıb. — mesaj 5008
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8644dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5193dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5241dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5684dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8644dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5194dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5241dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5684dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8644dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5194dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5241dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5684dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2137885567929225461 — təhlükəsizlik rəddi yapışıqdır (usaq: Kanser tedavisi gören çocuğun kardeşiyle kavuşma anı)
+v2 skip: 2137884587372232790 — mövzu seçimi bağlıdır
 v2 skip: 2137882826062037389 — mövzu seçimi bağlıdır
 v2 skip: 2137881330943701245 — mövzu seçimi bağlıdır
 v2 skip: 2137875578606727656 — mövzu seçimi bağlıdır
@@ -86,10 +90,6 @@ v2 skip: 2137866245139476835 — mövzu seçimi bağlıdır
 v2 skip: 2137863243456487687 — mövzu seçimi bağlıdır
 v2 skip: 2137862301588111369 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137859731628904827 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2137856789215347148 — köhnə xəbər: ilk dərc 222 dəq əvvəl (hədd 180 dəq)
-v2 skip: 2137856401590677724 — mövzu seçimi bağlıdır
+v2 skip: 2137856789215347148 — köhnə xəbər: ilk dərc 223 dəq əvvəl (hədd 180 dəq)
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 3 digər 0 təsdiq 3 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8644dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5193dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5241dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5684dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1205 ms — gələn 183, blok 19, köhnə 2, təkrar 77, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: 2137891752950579588 — Yaxşı Cümə Sazişindən təxminən 30 il sonra İrlandiyanın yenidən birləşməsi məsələsi siyasi gündəmdə aktuallaşıb. — mesaj 5008
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8644dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5194dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5241dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5684dəq sahibin videosu artıq paylaşılıb
