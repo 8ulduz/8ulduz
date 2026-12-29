@@ -1,6 +1,3 @@
-v2 montaj: sahib basliq fakt cəhd 99 · 11:16:46
-v2 montaj: kino cəhd 7 · 11:17:34
-v2 montaj: kino nitq dil cəhd 7 · 11:17:44
 v2 montaj: baxis cəhd 1 · 11:17:55
 v2 ölçü: baxis axtaris 14 s, boya 0 s (0), qelem 46 s (127), cem 99 s, video 38 s, 854x480, yuk 4.7 · 11:20:00
 v2 montaj: sahib cəhd 95 · 11:20:09
@@ -18,28 +15,13 @@ v2 mərhələ: xeber yoxlama +5385 ms · 11:21:48
 v2 mərhələ: xeber2 yoxlama +5995 ms · 11:21:48
 v2 mərhələ: xeber nitq +10323 ms · 11:21:53
 v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 11:21:56
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8525dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5075dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5122dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5565dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38877 4dəq keçdi
-v2 sahib: 2 növbədə, təzə 0
 v2 mərhələ: xeber basliq +17535 ms · 11:22:00
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
 v2 mərhələ: xeber ffmpeg +21155 ms · 11:22:04
 v2 ölçü: xeber başlayır, video 82 s, nişan 1, başlıq 1, qalan 114 s · 11:22:04
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8525dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5075dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5122dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5565dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38877 4dəq keçdi
-v2 sahib: 2 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8525dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5075dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5122dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5565dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38877 4dəq keçdi
-v2 sahib: 2 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 111 s · 11:22:12
 v2 mərhələ: xeber2 endirme +260 ms · 11:22:12
 v2 mərhələ: xeber2 kadr +4053 ms · 11:22:16
 v2 mərhələ: xeber2 yoxlama +4713 ms · 11:22:17
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8526dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5075dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5122dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5566dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38877 4dəq keçdi
-v2 sahib: 2 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8526dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5075dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5122dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5566dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38877 4dəq keçdi
-v2 sahib: 2 növbədə, təzə 0
 v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 11:22:25
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 0/6 digər 0/4
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8526dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5075dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5122dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5566dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38877 4dəq keçdi
@@ -74,6 +56,29 @@ v2 sahib: 1 növbədə, təzə 0
 v2 mərhələ: xeber2 kadr +4654 ms · 11:23:00
 v2 mərhələ: xeber2 yoxlama +5404 ms · 11:23:01
 v2 mərhələ: xeber2 nitq +10118 ms · 11:23:06
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
+v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8526dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5076dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5123dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5566dəq sahibin videosu artıq paylaşılıb | rss-109e298a8ff829f8 1dəq keçdi | tg-gencexeberaz/38877 5dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
+v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8527dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5076dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5123dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5566dəq sahibin videosu artıq paylaşılıb | rss-109e298a8ff829f8 1dəq keçdi | tg-gencexeberaz/38877 5dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
+v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8527dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5076dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5123dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5567dəq sahibin videosu artıq paylaşılıb | rss-109e298a8ff829f8 1dəq keçdi | tg-gencexeberaz/38877 6dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
+v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8527dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5076dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5124dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5567dəq sahibin videosu artıq paylaşılıb | rss-109e298a8ff829f8 2dəq keçdi | tg-gencexeberaz/38877 6dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
+v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8527dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5076dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5124dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5567dəq sahibin videosu artıq paylaşılıb | rss-109e298a8ff829f8 2dəq keçdi | tg-gencexeberaz/38877 6dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
+v2 mərhələ: xeber2 basliq +50926 ms · 11:23:47
+v2 mərhələ: xeber2 ffmpeg +52093 ms · 11:23:48
+v2 ölçü: xeber2 başlayır, video 177 s, nişan 1, başlıq 1, qalan 252 s · 11:23:48
+v2 skip: 2137222499024712176 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137206848956596370 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136918146670121153 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2137866245139476835 — mövzu seçimi bağlıdır
 v2 skip: 2137862301588111369 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -87,9 +92,4 @@ v2 skip: ig-17953829430068330 — mövzu seçimi bağlıdır
 v2 skip: 2137831171186622765 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Esenyurtda bir şəxsin çılpaq halda parkda gəzməsi)
 v2 skip: 2137829270172950640 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:24:30 gün AZ 12 digər 1 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 15:24:40 gün AZ 11 digər 1 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 2
-v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8526dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5076dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5123dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5566dəq sahibin videosu artıq paylaşılıb | rss-109e298a8ff829f8 1dəq keçdi | tg-gencexeberaz/38877 5dəq keçdi
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 1927 ms — gələn 190, blok 13, köhnə 0, təkrar 73, sahib 1, təcili 2, az 0, dünya 53, geniş 0, 6dəq-az 2, kvota-az 0
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
+v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 8527dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5077dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5124dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5567dəq sahibin videosu artıq paylaşılıb | rss-109e298a8ff829f8 2dəq keçdi | tg-gencexeberaz/38877 6dəq keçdi
