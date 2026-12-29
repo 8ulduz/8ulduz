@@ -37,7 +37,6 @@ v2 gecikme: tg-kulis_az/17952 — 2027-ci ildə Şir, Qız, Tərəzi və Oğlaq 
 v2 montaj: baxis yoxlama sekil cəhd 1 · 09:24:48
 v2 montaj: baxis cəhd 1 · 09:24:50
 v2 ölçü: baxis axtaris 3 s, boya 4 s (3), qelem 0 s (0), cem 50 s, video 31 s, 320x568, yuk 1.8 · 09:25:50
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8411dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4961dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5008dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5451dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 8 digər 1 təsdiq 6 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 6 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8411dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4961dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5008dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5451dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137799603810439354 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219525 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 8 digər 1 təsdiq 6 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 1 təsdiq 6 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8413dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4962dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5009dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5453dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
