@@ -28,7 +28,6 @@ v2 mərhələ: xeber nitq +9712 ms · 18:36:32
 v2 mərhələ: xeber basliq +27662 ms · 18:36:50
 v2 mərhələ: xeber ffmpeg +28769 ms · 18:36:51
 v2 ölçü: xeber başlayır, video 56 s, nişan 3, başlıq 1, qalan 157 s · 18:36:51
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8961dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5510dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5557dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6000dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85343 4dəq keçdi
 v2 sahib: 3 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8961dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5510dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5557dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6000dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85343 4dəq keçdi
@@ -93,3 +92,4 @@ v2 skip: 2137941725490692265 — mövzu seçimi bağlıdır
 v2 skip: 2137939519202566522 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 5 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 4
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8962dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5512dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5559dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6002dəq sahibin videosu artıq paylaşılıb | tg-lent_az/85343 5dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
