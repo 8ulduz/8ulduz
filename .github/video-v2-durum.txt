@@ -28,7 +28,6 @@ v2 mərhələ: sahib nitq +1645 ms · 04:56:37
 v2 mərhələ: sahib basliq +1854 ms · 04:56:37
 v2 montaj: sahib basliq fakt cəhd 71 · 04:56:43
 v2 montaj: baxis cəhd 1 · 04:56:55
-v2 kino: arxivdə 0 yeni namizəd, cəmi 55
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 17, emalda 0, son saatda 0
 v2 kino: yoxlamaya göndərilir tg-kulis_az/17949 — Qanun naminə
 v2 kino: səhnə hazırdır
@@ -93,3 +92,4 @@ v2 skip: 2137734908898652393 — təhlükəsizlik rəddi yapışıqdır (ai: Gö
 v2 skip: 2137733136502993091 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 8142dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4691dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4738dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5182dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 688dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
