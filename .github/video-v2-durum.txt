@@ -38,7 +38,6 @@ v2 mərhələ: sahib kadr +898 ms · 15:22:17
 v2 mərhələ: sahib yoxlama +1547 ms · 15:22:18
 v2 mərhələ: sahib nitq +1562 ms · 15:22:18
 v2 gecikme: tg-telegrafmedia/42640 — Azərbaycan çempionu “Neftçi”nin üzvü Cəsur İbadlı — aşkar 59 s (ilk oxunuş 55 s, növbə 3 s), endirmə 1 s, tərcümə 7 s, montaj 229 s, yükləmə 59 s, cəmi 364 s, təzə deyil facebook=https://www.facebook.com/reel/1194860692906150
-v2 post: tiktok — yükləmə açılıb, qutu qəbzi gözlənilir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 8, emalda 1, son saatda 2
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 2 təsdiq 12 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 5 digər 0 təsdiq 5 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8766dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5316dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5363dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5806dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2137896432409686181 — mövzu seçimi bağlıdır
 v2 skip: 2137887798438793436 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 19 digər 2 təsdiq 12 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 2 təsdiq 12 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 6 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8768dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5317dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5365dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5808dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 2 növbədə, təzə 0
