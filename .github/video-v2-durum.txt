@@ -31,9 +31,6 @@ v2 mərhələ: sahib endirme +133 ms · 17:59:03
 v2 mərhələ: sahib kadr +814 ms · 17:59:04
 v2 mərhələ: sahib yoxlama +1442 ms · 17:59:04
 v2 mərhələ: sahib nitq +1456 ms · 17:59:04
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8923dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5473dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5520dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5963dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8924dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5473dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5520dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5963dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
@@ -74,10 +71,17 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 AZ 7/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8925dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5474dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5521dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5965dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 AZ 7/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8925dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5474dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5521dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5965dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 post: tiktok — TikTok fasiləsi 2026-12-29T18:05:26.000Z, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
 v2 skip: tg-cbctvaz/76209 — eyni video
-v2 skip: tg-aztv_resmi/50674 — köhnə xəbər: ilk dərc 1992 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-aztv_resmi/50674 — köhnə xəbər: ilk dərc 1993 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137941725490692265 — mövzu seçimi bağlıdır
 v2 skip: 2137939519202566522 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2137935624120181188 — mövzu seçimi bağlıdır
@@ -87,9 +91,5 @@ v2 skip: 2137931692799135877 — mövzu seçimi bağlıdır
 v2 skip: 2137931172290425299 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/182385 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ sahillərində güclü fırtına baş verib.)
 v2 skip: 2137929285251764566 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 AZ 7/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8925dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5474dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5521dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5965dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 857 ms — gələn 165, blok 11, köhnə 2, təkrar 81, sahib 1, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30106 ms, cavab 75/75, müddət 10046 ms, yeni video yoxdur
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8925dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5474dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5522dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5965dəq sahibin videosu artıq paylaşılıb
