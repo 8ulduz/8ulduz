@@ -1,4 +1,3 @@
-v2 montaj: sahib cəhd 132 · 16:54:31
 v2 mərhələ: sahib endirme +133 ms · 16:54:31
 v2 mərhələ: sahib kadr +1270 ms · 16:54:32
 v2 mərhələ: sahib yoxlama +1528 ms · 16:54:32
@@ -36,10 +35,6 @@ v2 mərhələ: sahib yoxlama +1652 ms · 16:59:56
 v2 mərhələ: sahib nitq +1671 ms · 16:59:56
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5414dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5461dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5904dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 22 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5414dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5461dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5904dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib nitq replika cəhd 147 · 17:01:22
 v2 tesdiq: 2137919140438380896 — Ronaldu mininci qolunu vurmağın Qızıl top mükafatından daha üstün olduğunu bildirib. — mesaj 5043
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 22 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
@@ -74,6 +69,10 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5415dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5462dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5905dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 22 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5415dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5462dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5905dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2137238419407581248 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137375482471731442 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137068957861347416 — sahibin videosu artıq paylaşılıb
@@ -91,5 +90,6 @@ v2 skip: 2137917806201147446 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 22 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 18 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5415dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5462dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5905dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 902 ms — gələn 165, blok 7, köhnə 0, təkrar 81, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1458 ms — gələn 166, blok 7, köhnə 0, təkrar 81, sahib 0, təcili 0, az 0, dünya 40, geniş 0, 6dəq-az 0, kvota-az 0
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 88 s · 17:02:13
 v2 hava: eyni video artıq növbədədir
