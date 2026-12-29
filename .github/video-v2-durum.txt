@@ -1,4 +1,3 @@
-v2 mərhələ: sahib endirme +131 ms · 04:47:25
 v2 mərhələ: sahib kadr +2502 ms · 04:47:27
 v2 mərhələ: sahib yoxlama +3372 ms · 04:47:28
 v2 mərhələ: sahib nitq +7299 ms · 04:47:32
@@ -33,7 +32,6 @@ v2 mərhələ: sahib kadr +1898 ms · 04:59:06
 v2 mərhələ: sahib yoxlama +2694 ms · 04:59:07
 v2 mərhələ: sahib ffmpeg +60186 ms · 05:00:05
 v2 mərhələ: sahib son-kadr +129039 ms · 05:01:14
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8145dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4694dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4741dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5185dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 1: 2137601309196902638
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -93,3 +91,5 @@ v2 sahib: 2 növbədə, təzə 0
 v2 secim: 1400 ms — gələn 131, blok 15, köhnə 0, təkrar 74, sahib 2, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
 v2 sahib: 2137601309196902638 natamam, nəticə çatdı
 v2 post: 2137601309196902638 — Motosklet yarışlarında ən çətin parkurlardan biri — facebook, instagram, telegram
+v2 merhele: 2137601309196902638 — aşkar 41504 s, endirmə 1 s, tərcümə 58 s, montaj 80 s, yükləmə 67 s, cəmi 41722 s
+v2 gecikme: 2137601309196902638 — Motosklet yarışlarında ən çətin parkurlardan biri — aşkar 41504 s, endirmə 1 s, tərcümə 58 s, montaj 80 s, yükləmə 67 s, cəmi 41722 s, təzə deyil facebook=https://www.facebook.com/reel/3002922263425963 instagram=https://www.instagram.com/reel/DhhR3gKPl2K/ telegram=https://t.me/sekkizulduz_az/2209
