@@ -37,7 +37,6 @@ v2 mərhələ: sahib endirme +126 ms · 15:01:06
 v2 mərhələ: sahib kadr +806 ms · 15:01:07
 v2 mərhələ: sahib yoxlama +1388 ms · 15:01:08
 v2 mərhələ: sahib nitq +1403 ms · 15:01:08
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8745dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5294dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5342dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5785dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 3 növbədə, təzə 1: 2137622402628772001
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 19:05:06 gün AZ 18 digər 2 təsdiq 12 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 2 təsdiq 12 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 5 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8745dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5295dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5342dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5785dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2137884320001929528 — mövzu seçimi bağlıdır
 v2 skip: 2137882826062037389 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 19:05:06 gün AZ 18 digər 2 təsdiq 12 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 16 digər 2 təsdiq 12 şəxsi 12, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 5 digər 0 təsdiq 5 şəxsi 2
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 8746dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5296dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5343dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5786dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73375 47dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 3 növbədə, təzə 1: 2137622402628772001
