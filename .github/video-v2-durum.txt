@@ -27,7 +27,6 @@ v2 mərhələ: xeber son-kadr +39285 ms · 06:36:13
 v2 mərhələ: xeber ffmpeg +44124 ms · 06:36:18
 v2 ölçü: xeber başlayır, video 9 s, nişan 1, başlıq 2, qalan 8 s · 06:36:18
 v2 montaj: xeber ffmpeg kohne cəhd 1 · 06:36:19
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 30 s · 06:41:23
 v2 mərhələ: xeber endirme +422 ms · 06:41:23
 v2 mərhələ: xeber kadr +3920 ms · 06:41:27
@@ -93,3 +92,4 @@ v2 skip: 2137763413438960090 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54859 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 4 digər 1 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 3 digər 1 təsdiq 6 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8246dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4795dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4843dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5286dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 1: 2137516842851750174
