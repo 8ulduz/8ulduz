@@ -38,7 +38,6 @@ v2 mərhələ: xeber2 endirme +488 ms · 07:02:11
 v2 mərhələ: xeber2 kadr +3835 ms · 07:02:15
 v2 mərhələ: xeber2 yoxlama +4554 ms · 07:02:16
 v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 07:02:19
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər növbə 11:03:53 gün AZ 5 digər 1 təsdiq 6 şəxsi 8, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 xəbər növbə 11:05:34 gün AZ 4 digər 1 təsdiq 6 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 8267dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4816dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4863dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5306dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/198932 12dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-mediaaznews/219527 3dəq keçdi
 v2 sahib: 1 növbədə, təzə 1: 2137516842851750174
@@ -93,3 +92,4 @@ v2 fetch: AnewZ RSS 7/7, TikTok fasilə
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 fetch: sahib növbəsi 150
 v2 fetch: TG axtarışı 30004 ms, cavab 74/75, müddət 10156 ms, yeni video yoxdur, əskik qafqazinfo
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, son saatda 0
