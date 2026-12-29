@@ -36,7 +36,6 @@ v2 mərhələ: sahib yoxlama +3823 ms · 17:33:29
 v2 mərhələ: sahib nitq +3835 ms · 17:33:29
 v2 mərhələ: sahib basliq +4083 ms · 17:33:29
 v2 montaj: sahib basliq fakt cəhd 25 · 17:33:39
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8897dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5446dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5494dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5937dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 17:33:51
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -93,3 +92,4 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 8898dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1132 ms — gələn 164, blok 11, köhnə 2, təkrar 81, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 tesdiq: 2137961734271102989 — ABŞ-ın BMT-dəki səfiri Mayk Uolts dövlət katibi Marko Rubio ilə birgə işlədiyini bildirib. — mesaj 5046
