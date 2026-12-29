@@ -1,5 +1,3 @@
-v2 mərhələ: xeber kadr +1389 ms · 12:34:39
-v2 mərhələ: xeber yoxlama +2440 ms · 12:34:40
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 12:34:45
 v2 montaj: sahib nitq replika cəhd 112 · 12:36:18
 v2 montaj: sahib cəhd 105 · 12:36:28
@@ -34,14 +32,7 @@ v2 mərhələ: sahib nitq +1470 ms · 12:39:51
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 136 s · 12:39:54
 v2 mərhələ: xeber endirme +480 ms · 12:39:55
 v2 mərhələ: xeber kadr +5474 ms · 12:40:00
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8603dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5153dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5200dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5643dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 mərhələ: xeber yoxlama +7053 ms · 12:40:01
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8603dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5153dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5200dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5643dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8603dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5153dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5200dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5643dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 12:40:06
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
@@ -75,8 +66,10 @@ v2 montaj: sahib nitq replika cəhd 113 · 12:40:44
 v2 montaj: baxis ffmpeg berpa cəhd 1 · 12:40:44
 v2 merhele: instagram hazırlıq 59 s, növbə 0 s, qalıb 123 s
 v2 post: instagram — son 24 saatda API ilə 75/100
-v2 skip: 2137375482471731442 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137068957861347416 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8604dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5154dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5201dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5644dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 12:40:58
 v2 skip: 2137292443309535492 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: tg-shimalnews/27428 — eyni video
@@ -93,3 +86,10 @@ v2 skip: ig-18395366755238706 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8604dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5154dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5201dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5644dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1817 ms — gələn 181, blok 11, köhnə 1, təkrar 78, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: instagram — https://www.instagram.com/reel/DhiGUYtB1Ye/
+v2 fetch: TG axtarışı 30000 ms, cavab 70/75, müddət 10178 ms, yeni video var, əskik gencexeberaz,ikisahil,xezerxeberresmi,azertacnews,fanat_az
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-shimalnews/27428 — Prezidentdən Zeynəb Xanlarovaya: “Siz birdənəsiniz!” — facebook, instagram
+v2 merhele: tg-shimalnews/27428 — aşkar 12 s (ilk oxunuş 5 s, növbə 7 s), endirmə 2 s, tərcümə 39 s, montaj 116 s, yükləmə 75 s, cəmi 252 s
+v2 gecikme: tg-shimalnews/27428 — Prezidentdən Zeynəb Xanlarovaya: “Siz birdənəsiniz!” — aşkar 12 s (ilk oxunuş 5 s, növbə 7 s), endirmə 2 s, tərcümə 39 s, montaj 116 s, yükləmə 75 s, cəmi 252 s, təzə facebook=https://www.facebook.com/reel/2621566211642475 instagram=https://www.instagram.com/reel/DhiGUYtB1Ye/
