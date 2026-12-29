@@ -30,7 +30,6 @@ v2 mərhələ: sahib nitq +3153 ms · 13:24:45
 v2 mərhələ: sahib basliq +3415 ms · 13:24:45
 v2 montaj: sahib basliq fakt cəhd 8 · 13:24:51
 v2 montaj: baxis cəhd 1 · 13:25:03
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8649dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5198dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5246dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5689dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, son saatda 3
 v2 ölçü: baxis axtaris 1 s, boya 4 s (1), qelem 0 s (0), cem 32 s, video 14 s, 376x360, yuk 2.2 · 13:25:49
@@ -93,3 +92,4 @@ v2 skip: 2137859731628904827 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-azxeber1/67010 — eyni hadisə 183 dəq əvvəl
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8651dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5200dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5247dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5691dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
