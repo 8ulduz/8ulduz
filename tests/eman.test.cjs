@@ -10,12 +10,23 @@ const rd = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
 const fayl = j => { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "eman-")), "t.json"); fs.writeFileSync(f, JSON.stringify(j)); return f; };
 const ISTISNA_ID = "2129566527934370005", UZAQ = "2129558977931272252";
+const YELLENCEK_ID = "2137901448553808204";
 
 test("repo list: starts without blocked items; the owner exception for the wheelchair video is in it", () => {
   const j = JSON.parse(rd(".github/video-tehlukesizlik.json"));
   assert.deepEqual(j.items, []);
   assert.ok(j.istisna.some(o => o.id === ISTISNA_ID && /x\.com\/Rainmaker1973\/status\/2129566527934370005/.test(o.link)));
   assert.equal(VE.blokSebebi({ id: ISTISNA_ID, sourceUrl: `https://x.com/Rainmaker1973/status/${ISTISNA_ID}` }, { env: {} }), "");
+});
+
+test("repo list: the owner exception for the swing-and-carousel video reopens that exact clip", () => {
+  const j = JSON.parse(rd(".github/video-tehlukesizlik.json"));
+  const o = j.istisna.find(x => x.id === YELLENCEK_ID);
+  assert.ok(o && /x\.com\/Rainmaker1973\/status\/2137901448553808204/.test(o.link));
+  const x = { id: YELLENCEK_ID, sourceUrl: `https://x.com/Rainmaker1973/status/${YELLENCEK_ID}`, link: o.link };
+  assert.equal(VE.istisnaVar(x, {}), true);
+  assert.equal(VE.blokSebebi(x, { env: {}, state: { emn: { [YELLENCEK_ID]: { sebeb: "usaq", red: "usaq" } } } }), "");
+  assert.equal(VE.istisnaVar({ id: "2137901448553808205", sourceUrl: "https://x.com/Rainmaker1973/status/2137901448553808205" }, {}), false);
 });
 
 test("file list: blocked by id, by status link, by video hash; the exception overrides all of them", () => {
