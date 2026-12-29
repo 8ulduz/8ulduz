@@ -1,4 +1,3 @@
-v2 mərhələ: sahib endirme +1012 ms · 21:15:01
 v2 mərhələ: sahib kadr +1546 ms · 21:15:01
 v2 mərhələ: sahib yoxlama +2147 ms · 21:15:02
 v2 mərhələ: sahib nitq +2158 ms · 21:15:02
@@ -31,13 +30,6 @@ v2 mərhələ: sahib yoxlama +2018 ms · 21:30:15
 v2 mərhələ: sahib nitq +2028 ms · 21:30:15
 v2 mərhələ: sahib basliq +2238 ms · 21:30:15
 v2 montaj: sahib basliq fakt cəhd 147 · 21:30:29
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9139dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5689dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5736dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6179dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, son saatda 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9140dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5689dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5736dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6180dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9140dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5689dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5737dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6180dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -75,8 +67,13 @@ v2 mix: Instagram Reels baxışları 1087, mövzular 17
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9141dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5690dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5738dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6181dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9141dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5690dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5738dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6181dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber son-kadr +64015 ms · 21:37:57
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9141dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5691dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5738dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6181dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
 v2 skip: tg-fanat_az/32486 — mövzu seçimi bağlıdır
 v2 skip: 2138014104367366171 — mövzu seçimi bağlıdır
@@ -91,5 +88,8 @@ v2 skip: tg-mediaaznews/219604 — mövzu seçimi bağlıdır
 v2 skip: 2137984495584247978 — mövzu seçimi bağlıdır
 v2 skip: 2137982932300030347 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9141dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5690dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5738dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6181dəq sahibin videosu artıq paylaşılıb
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9141dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5691dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5738dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6181dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 743 ms — gələn 163, blok 15, köhnə 0, təkrar 79, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/391/8/8/0,kes/241/8/6/0,kes/180/8/8/0,kes/150/8/2/2,kes/60/8/3/0,kes/331/8/4/4,kes/210/8/3/2,kes/543/8/4/0,kes/120/8/6/0,kes/482/8/6/6,kes/30/8/1/0,kes/603/8/5/5,kes/573/8/2/2,kes/512/8/2/2,kes/422/8/5/0,kes/361/8/8/8,kes/301/8/4/4,ok/0/8/8/8, sorğu 1, saat 100/100
+v2 tesdiq: tg-reportnewsaz/198997 — ABŞ-də iki F-16 qırıcısı toqquşaraq yanıb — mesaj 5080
