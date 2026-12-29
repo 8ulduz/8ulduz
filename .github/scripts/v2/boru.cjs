@@ -674,7 +674,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const menbeEsas = !secilmis && !sec.kino && Y.menbeEsasdir(forma,hokm.menbeHal);
   const vaxtlar = xarici && !hazirTercume && !secilmis && hisseler.length<=12 ? A.metn({hisseler}) : "";
   const birge = !!vaxtlar && vaxtlar.length<=1500;
-  const melumat = { basliq:hokm.basliq, menbe, ...forma, menbeEsas, nitq, tercume:birge, vaxtlar:birge ? vaxtlar : "" };
+  const hesab = Y.menbeHesabi(sec);
+  const melumat = { basliq:hokm.basliq, menbe, ...forma, menbeEsas, nitq, tercume:birge, vaxtlar:birge ? vaxtlar : "", ...(hesab ? {hesab} : {}) };
   // Təsdiqli faylın hazır başlığı və yoxlanmış arxiv adı dəyişmir.
   // Xarici nitq varsa tərcüməni yenə al.
   let basliqKadrlari = yollar;
