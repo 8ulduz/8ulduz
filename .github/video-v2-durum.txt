@@ -27,8 +27,6 @@ v2 mərhələ: sahib endirme +114 ms · 01:28:32
 v2 mərhələ: sahib kadr +1023 ms · 01:28:33
 v2 mərhələ: sahib yoxlama +1655 ms · 01:28:34
 v2 mərhələ: sahib nitq +1667 ms · 01:28:34
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 68 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 7933dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4482dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4529dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4973dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 68 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7933dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4482dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4529dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4973dəq sahibin videosu artıq paylaşılıb
@@ -73,6 +71,14 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7934dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4484dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4531dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4974dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 41 · 01:30:55
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 68 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 7934dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4484dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4531dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4974dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 mərhələ: sahib endirme +445 ms · 01:30:55
+v2 mərhələ: sahib kadr +1262 ms · 01:30:56
+v2 skip: 2136960257301626894 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136471241896923389 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135780450429792583 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137201846187893092 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137222499024712176 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137206848956596370 — sahibin videosu artıq paylaşılıb
@@ -87,9 +93,3 @@ v2 skip: 2137679624754896993 — mövzu seçimi bağlıdır
 v2 skip: 2137679383553049076 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 68 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 7934dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4484dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4531dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 4974dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 297 ms — gələn 119, blok 8, köhnə 0, təkrar 74, sahib 1, təcili 0, az 0, dünya 8, geniş 0, 6dəq-az 0, kvota-az 0
-v2 mərhələ: sahib endirme +445 ms · 01:30:55
-v2 fetch: TG axtarışı 30002 ms, cavab 75/75, müddət 10149 ms, yeni video yoxdur
-v2 mərhələ: sahib kadr +1262 ms · 01:30:56
-v2 fetch: sahib növbəsi 141
