@@ -28,7 +28,6 @@ v2 ölçü: xeber axtaris 2 s, boya 0 s (0), qelem 22 s (147), cem 27 s, video 8
 v2 mərhələ: xeber son-kadr +65267 ms · 08:40:30
 v2 ölçü: xeber2 axtaris 2 s, boya 0 s (0), qelem 27 s (127), cem 32 s, video 8 s, 464x832, yuk 3.2 · 08:41:11
 v2 mərhələ: xeber2 son-kadr +50782 ms · 08:41:11
-v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 3 s, boya 0 s (0), qelem 24 s (96), cem 30 s, video 8 s, 480x852, yuk 3.4 · 08:41:56
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 6 digər 1 təsdiq 6 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8365dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4915dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4962dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5405dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-flash1news/116484 — mövzu seçimi bağlıdır
 v2 skip: 2137787544016199760 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 6 digər 1 təsdiq 6 şəxsi 12, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 5 digər 1 təsdiq 6 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 8367dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4916dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4963dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5407dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42623 6dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
