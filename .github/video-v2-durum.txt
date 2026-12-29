@@ -37,7 +37,6 @@ v2 mərhələ: sahib endirme +1032 ms · 18:08:44
 v2 mərhələ: sahib kadr +1768 ms · 18:08:44
 v2 mərhələ: sahib yoxlama +2401 ms · 18:08:45
 v2 mərhələ: sahib nitq +2419 ms · 18:08:45
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8933dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5482dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5530dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5973dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
@@ -93,3 +92,4 @@ v2 skip: 2137931172290425299 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/182385 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ sahillərində güclü fırtına baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8934dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5484dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5531dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5974dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
