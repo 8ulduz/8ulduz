@@ -34,7 +34,6 @@ v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 10:24:08
 v2 mərhələ: xeber endirme +2231 ms · 10:24:09
 v2 mərhələ: xeber kadr +3355 ms · 10:24:10
 v2 mərhələ: xeber yoxlama +3475 ms · 10:24:10
-v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 14:24:38 gün AZ 8 digər 1 təsdiq 7 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 0/4
 v2 az: 6 namizəd (başqa 4, keçdi 1, eyni 1): 2135726299671142863 8468dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5017dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5064dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5508dəq sahibin videosu artıq paylaşılıb | ig-18115124144329251 1dəq keçdi | tg-lent_az/85311 2dəq eyni video
 v2 sahib: 1 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-demokrataz/22612 — mövzu seçimi bağlıdır
 v2 skip: 2137812411889442896 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər açıq gün AZ 10 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8469dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5018dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5065dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5508dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
