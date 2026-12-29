@@ -38,7 +38,6 @@ v2 mərhələ: sahib kadr +1048 ms · 12:59:11
 v2 mərhələ: sahib yoxlama +1994 ms · 12:59:12
 v2 mərhələ: sahib nitq +2015 ms · 12:59:12
 v2 gecikme: rss-d3b14d89735a6a3b11b9 — Zolağı bağlayan sürücü velosipedçini özündən çıxardı: “İndi üstünə sürəcəm” — aşkar 86 s, endirmə 1 s, tərcümə 17 s, montaj 46 s, yükləmə 57 s, cəmi 211 s, təzə instagram=https://www.instagram.com/reel/DhiIg_KIlYZ/ facebook=https://www.facebook.com/reel/1485659636984030
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 1, son saatda 2
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 15 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8624dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5174dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5221dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5664dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: tg-fanat_az/32475 — mövzu seçimi bağlıdır
 v2 skip: ig-18395366755238706 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 15 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 1 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8626dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5175dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5223dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5666dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 2 növbədə, təzə 0
