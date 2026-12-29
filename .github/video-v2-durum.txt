@@ -36,10 +36,6 @@ v2 mərhələ: xeber basliq +10101 ms · 20:23:00
 v2 mərhələ: xeber ffmpeg +15618 ms · 20:23:06
 v2 ölçü: xeber başlayır, video 24 s, nişan 1, başlıq 1, qalan 340 s · 20:23:06
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9068dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5617dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5665dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6108dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — sahibin qaralaması əvvəl göndərilir
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9068dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5618dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5665dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6108dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
@@ -68,6 +64,17 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 9069dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 merhele: instagram hazırlıq 24 s, növbə 0 s, qalıb 180 s
 v2 post: instagram — son 24 saatda API ilə 83/100
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 00:40:15 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 00:40:19 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9069dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5618dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5666dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6109dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — https://www.instagram.com/reel/Dhi7k6sQE9_/
+v2 post: facebook — https://www.facebook.com/reel/1783511690004505
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, son saatda 0
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-bakuplus/73394 — Aktyor Murad İsmayılın sosial şəbəkədəki paylaşımı diqqət çəkib. — instagram, facebook
+v2 merhele: tg-bakuplus/73394 — aşkar 5 s (ilk oxunuş 3 s, növbə 2 s), endirmə 2 s, tərcümə 12 s, montaj 132 s, yükləmə 38 s, cəmi 194 s
+v2 gecikme: tg-bakuplus/73394 — Aktyor Murad İsmayılın sosial şəbəkədəki paylaşımı diqqət çəkib. — aşkar 5 s (ilk oxunuş 3 s, növbə 2 s), endirmə 2 s, tərcümə 12 s, montaj 132 s, yükləmə 38 s, cəmi 194 s, təzə instagram=https://www.instagram.com/reel/Dhi7k6sQE9_/ facebook=https://www.facebook.com/reel/1783511690004505
+v2 skip: 2137992122707976422 — mövzu seçimi bağlıdır
 v2 skip: 2137991478471246270 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219604 — mövzu seçimi bağlıdır
 v2 skip: 2137984495584247978 — mövzu seçimi bağlıdır
@@ -81,15 +88,8 @@ v2 skip: 2137974193681834210 — təhlükəsizlik rəddi yapışıqdır (qan: U�
 v2 skip: 2137973454326624613 — təhlükəsizlik rəddi yapışıqdır (qan: Uşaq İsrailin hücumu nəticəsində həlak olub.)
 v2 skip: 2137971914840895760 — mövzu seçimi bağlıdır
 v2 skip: 2137967382802862219 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 00:40:15 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 00:40:19 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 1/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9069dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5618dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5666dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6109dəq sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 00:40:15 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 00:40:19 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9069dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5619dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5666dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6109dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 899 ms — gələn 179, blok 20, köhnə 1, təkrar 80, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/Dhi7k6sQE9_/
-v2 fetch: TG axtarışı 30001 ms, cavab 75/75, müddət 10099 ms, yeni video yoxdur
-v2 post: facebook — https://www.facebook.com/reel/1783511690004505
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, son saatda 0
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-bakuplus/73394 — Aktyor Murad İsmayılın sosial şəbəkədəki paylaşımı diqqət çəkib. — instagram, facebook
-v2 merhele: tg-bakuplus/73394 — aşkar 5 s (ilk oxunuş 3 s, növbə 2 s), endirmə 2 s, tərcümə 12 s, montaj 132 s, yükləmə 38 s, cəmi 194 s
-v2 gecikme: tg-bakuplus/73394 — Aktyor Murad İsmayılın sosial şəbəkədəki paylaşımı diqqət çəkib. — aşkar 5 s (ilk oxunuş 3 s, növbə 2 s), endirmə 2 s, tərcümə 12 s, montaj 132 s, yükləmə 38 s, cəmi 194 s, təzə instagram=https://www.instagram.com/reel/Dhi7k6sQE9_/ facebook=https://www.facebook.com/reel/1783511690004505
+v2 secim: 926 ms — gələn 179, blok 20, köhnə 1, təkrar 79, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: tg-vesti_az/102958 — təsdiq müddəti bitdi
