@@ -38,7 +38,6 @@ v2 mərhələ: sahib yoxlama +2302 ms · 22:33:16
 v2 mərhələ: sahib nitq +2312 ms · 22:33:16
 v2 mərhələ: sahib basliq +2540 ms · 22:33:16
 v2 montaj: sahib basliq fakt cəhd 152 · 22:33:22
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9198dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5748dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5795dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6238dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
@@ -93,3 +92,4 @@ v2 skip: 2138003434800304500 — mövzu seçimi bağlıdır
 v2 skip: 2137998680338633183 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 1, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9200dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5750dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5797dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6240dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
