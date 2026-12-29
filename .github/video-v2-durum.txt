@@ -32,10 +32,6 @@ v2 mərhələ: sahib endirme +1652 ms · 10:14:51
 v2 mərhələ: sahib kadr +2281 ms · 10:14:51
 v2 mərhələ: sahib yoxlama +2801 ms · 10:14:52
 v2 mərhələ: sahib nitq +2814 ms · 10:14:52
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 7 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8459dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5008dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5056dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5499dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 7 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8459dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5008dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5056dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5499dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
@@ -74,6 +70,18 @@ v2 montaj: xeber yoxlama hava cəhd 1 · 10:16:47
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 7 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8460dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5010dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5057dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5500dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 7 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8460dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5010dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5057dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5500dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, son saatda 0
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: ig-18395366755238706 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/219541 — təhlükəsizlik rəddi yapışıqdır (qan: Yük maşını sürücüsünün sürət həddini aşması və idarəetməni itirməsi qəzaya səbəb olub.)
+v2 skip: tg-demokrataz/22615 — mövzu seçimi bağlıdır
+v2 skip: ig-17953829430068330 — mövzu seçimi bağlıdır
+v2 skip: tg-telegrafmedia/42624 — eyni video
+v2 skip: 2137831171186622765 — təhlükəsizlik rəddi yapışıqdır (cilpaq: Esenyurtda bir şəxsin çılpaq halda parkda gəzməsi)
+v2 skip: 2137829270172950640 — mövzu seçimi bağlıdır
 v2 skip: 2137823937673212215 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219533 — təhlükəsizlik rəddi yapışıqdır (qan: Qəzaya əlverişsiz hava şəraitinin səbəb olduğu ehtimal edilir.)
 v2 skip: tg-futbolpressaz/58895 — mövzu seçimi bağlıdır
@@ -83,13 +91,5 @@ v2 skip: tg-minval_az/175468 — eyni video
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 64 xəbər açıq gün AZ 9 digər 1 təsdiq 7 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 1 təsdiq 7 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8460dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5010dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5057dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5500dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 619 ms — gələn 158, blok 13, köhnə 0, təkrar 75, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 75/75, müddət 12863 ms, yeni video yoxdur
-v2 fetch: IG sıra kes/511/8/5/0,kes/813/8/5/0,kes/692/8/6/0,kes/301/8/3/3,kes/331/8/3/0,kes/121/8/6/6,kes/391/8/3/0,kes/31/8/7/0,kes/631/8/3/3,kes/271/8/4/4,kes/181/8/4/0,kes/151/8/2/2,kes/843/8/3/3,kes/361/8/2/2,kes/481/8/3/2,ok/1/8/8/8,kes/91/8/4/4,kes/571/8/8/8, sorğu 1, saat 100/100
-v2 fetch: sahib növbəsi 152
-v2 fetch: əlavə lent 40/65, fasilə 5, müddət 16927 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 18/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 7/0/0, olke.az xeta, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 16927 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,graph_100,sebeke,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, son saatda 0
+v2 secim: 4103 ms — gələn 158, blok 13, köhnə 0, təkrar 75, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: 2137831487307149558 — Akrobat qadın bədənini dar metal halqanın içindən keçirir — sahibə getmədi
