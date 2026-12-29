@@ -22,11 +22,6 @@ v2 mərhələ: sahib nitq +3219 ms · 17:03:29
 v2 ölçü: xeber axtaris 3 s, boya 8 s (5), qelem 0 s (0), cem 38 s, video 19 s, 1076x1920, yuk 3.5 · 17:03:34
 v2 mərhələ: xeber son-kadr +81034 ms · 17:03:34
 v2 gecikme: tg-telegrafmedia/42654 — "Hər yerdə tədbir keçirmək üçün pul verirlər, ancaq biz heç kimdən 1 qəpik belə almırıq" — aşkar 90 s (ilk oxunuş 83 s, növbə 7 s), endirmə 2 s, tərcümə 37 s, montaj 44 s, yükləmə 36 s, cəmi 217 s, təzə facebook=https://www.facebook.com/reel/3087635201634847 instagram=https://www.instagram.com/reel/DhikgOAhny-/
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8868dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5417dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5465dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5908dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8868dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5418dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5465dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5908dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8868dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5418dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5465dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5908dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 3 növbədə, təzə 0
@@ -74,6 +69,10 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8869dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5419dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5466dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5909dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: eyni video artıq növbədədir
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8869dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5419dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5466dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5909dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: eyni video artıq növbədədir
 v2 skip: 2137238419407581248 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137375482471731442 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137068957861347416 — sahibin videosu artıq paylaşılıb
@@ -91,5 +90,6 @@ v2 skip: 2137917806201147446 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8869dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5419dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5466dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5909dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 989 ms — gələn 164, blok 7, köhnə 0, təkrar 81, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 973 ms — gələn 164, blok 7, köhnə 0, təkrar 81, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
+v2 kvota: kvota günü 2026-12-29, gemini-3.5-flash-lite 394, gemini-3.5-flash-lite (açar 2) 311, gemini-3.1-flash-lite 247, gemini-3.5-flash-lite (açar 3) 80, gemini-3.1-flash-lite (açar 2) 4, gemini-3.7-flash 1, bitən gemini-3.8-flash, gemini-3.7-flash, gemini-3.8-flash (açar 2), gemini-3.7-flash (açar 2), gemini-3.8-flash (açar 3), gemini-3.7-flash (açar 3), gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.6-flash (açar 2), gemini-3.5-flash (açar 2), gemini-3.5-flash (açar 3)
 v2 hava: eyni video artıq növbədədir
