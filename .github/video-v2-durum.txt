@@ -22,11 +22,6 @@ v2 mərhələ: sahib nitq +3219 ms · 17:03:29
 v2 ölçü: xeber axtaris 3 s, boya 8 s (5), qelem 0 s (0), cem 38 s, video 19 s, 1076x1920, yuk 3.5 · 17:03:34
 v2 mərhələ: xeber son-kadr +81034 ms · 17:03:34
 v2 gecikme: tg-telegrafmedia/42654 — "Hər yerdə tədbir keçirmək üçün pul verirlər, ancaq biz heç kimdən 1 qəpik belə almırıq" — aşkar 90 s (ilk oxunuş 83 s, növbə 7 s), endirmə 2 s, tərcümə 37 s, montaj 44 s, yükləmə 36 s, cəmi 217 s, təzə facebook=https://www.facebook.com/reel/3087635201634847 instagram=https://www.instagram.com/reel/DhikgOAhny-/
-v2 sahib: 2 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8868dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5417dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5465dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5908dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8868dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5417dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5465dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5908dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 3 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
@@ -73,11 +68,12 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8869dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5418dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5466dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5909dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib basliq fakt cəhd 106 · 17:05:40
-v2 skip: 2137238419407581248 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137375482471731442 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137068957861347416 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137292443309535492 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137409970606080275 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8869dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5418dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5466dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5909dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 17:05:41
+v2 hava: eyni video artıq növbədədir
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 11, emalda 0, TikTok pending_share fasiləsi
 v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
 v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
@@ -88,8 +84,12 @@ v2 skip: 2137931692799135877 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/182385 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ sahillərində güclü fırtına baş verib.)
 v2 skip: 2137917806201147446 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 13, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 13, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8869dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5418dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5466dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5909dəq sahibin videosu artıq paylaşılıb
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8869dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5419dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5466dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5909dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1017 ms — gələn 164, blok 7, köhnə 0, təkrar 81, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 1 · 17:05:41
+v2 secim: 982 ms — gələn 164, blok 7, köhnə 0, təkrar 81, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 45/65, fasilə 5, müddət 17716 ms, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 7/4/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 17716 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 hava: eyni video artıq növbədədir
