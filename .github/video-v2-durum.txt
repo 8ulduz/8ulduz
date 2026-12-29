@@ -37,7 +37,6 @@ v2 mərhələ: sahib yoxlama +3862 ms · 06:51:48
 v2 mərhələ: sahib nitq +3890 ms · 06:51:48
 v2 ölçü: xeber axtaris 5 s, boya 59 s (73), qelem 0 s (0), cem 116 s, video 33 s, 720x900, yuk 6.4 · 06:53:07
 v2 mərhələ: xeber son-kadr +158612 ms · 06:53:07
-v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 8257dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4806dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4853dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5296dəq sahibin videosu artıq paylaşılıb | ig-18071135822541096 4dəq eyni video
 v2 sahib: 5 növbədə, təzə 1: 2137516842851750174
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 11:03:53 gün AZ 4 digər 1 təsdiq 6 şəxsi 8, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 11:05:34 gün AZ 3 digər 1 təsdiq 6 şəxsi 8, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 2
 v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 8257dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 4806dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 4853dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5296dəq sahibin videosu artıq paylaşılıb | ig-18071135822541096 4dəq eyni video
@@ -93,3 +92,4 @@ v2 post: ig-18071135822541096 — Kuryerlə avtomobil sürücüsü arasında piy
 v2 merhele: ig-18071135822541096 — aşkar 55 s, endirmə 1 s, tərcümə 38 s, montaj 121 s, yükləmə 60 s, cəmi 280 s
 v2 gecikme: ig-18071135822541096 — Kuryerlə avtomobil sürücüsü arasında piyada keçidinə görə mübahisə yaranıb. — aşkar 55 s, endirmə 1 s, tərcümə 38 s, montaj 121 s, yükləmə 60 s, cəmi 280 s, təzə deyil facebook=https://www.facebook.com/reel/931372136697814 instagram=https://www.instagram.com/reel/DhhepSMxrb5/
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
