@@ -30,7 +30,6 @@ v2 gecikme: tg-shimalnews/27428 — Prezidentdən Zeynəb Xanlarovaya: “Siz bi
 v2 montaj: baxis nitq replika cəhd 1 · 12:41:28
 v2 montaj: baxis cəhd 1 · 12:41:30
 v2 montaj: baxis yoxlama redd cəhd 1 · 12:41:40
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8605dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5154dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5202dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5645dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 3 · 12:41:51
@@ -93,3 +92,4 @@ v2 skip: tg-Axaraz/144851 — eyni hadisə 143 dəq əvvəl
 v2 skip: 2137856401590677724 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 14 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 8611dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5160dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5207dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5650dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54893 52dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
