@@ -19,7 +19,6 @@ v2 mərhələ: xeber basliq +65087 ms · 17:50:45
 v2 mərhələ: xeber ffmpeg +73963 ms · 17:50:54
 v2 ölçü: xeber başlayır, video 185 s, nişan 2, başlıq 1, qalan 18 s · 17:50:54
 v2 montaj: xeber ffmpeg kohne cəhd 1 · 17:50:55
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 8914dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5464dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5511dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5954dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51357 58dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 2 növbədə, təzə 0
 v2 montaj: sahib nitq replika cəhd 138 · 17:50:58
 v2 montaj: baxis endirme tekrar cəhd 1 · 17:50:58
@@ -93,3 +92,4 @@ v2 skip: 2137929285251764566 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2137926619310510368 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 16, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 16, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 8916dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5465dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5512dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5956dəq sahibin videosu artıq paylaşılıb | tg-ikisahil/51357 59dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 0
