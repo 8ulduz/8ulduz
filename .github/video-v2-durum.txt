@@ -29,10 +29,6 @@ v2 montaj: baxis yoxlama movzu cəhd 1 · 13:09:23
 v2 ölçü: xeber axtaris 5 s, boya 0 s (0), qelem 36 s (117), cem 70 s, video 35 s, 720x900, yuk 3.7 · 13:09:35
 v2 mərhələ: xeber son-kadr +91062 ms · 13:09:35
 v2 montaj: baxis cəhd 1 · 13:09:36
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 14 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 3 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8634dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5183dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5231dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5674dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 14 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8634dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5183dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5231dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5674dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 14 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 3 şəxsi 2
@@ -75,12 +71,9 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8635dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5184dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5232dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5675dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 7 s, boya 30 s (28), qelem 0 s (0), cem 110 s, video 43 s, 540x540, yuk 3.6 · 13:11:42
-v2 skip: 2137885567929225461 — təhlükəsizlik rəddi yapışıqdır (usaq: Kanser tedavisi gören çocuğun kardeşiyle kavuşma anı)
-v2 skip: 2137884587372232790 — mövzu seçimi bağlıdır
-v2 skip: 2137882826062037389 — mövzu seçimi bağlıdır
-v2 skip: 2137881330943701245 — mövzu seçimi bağlıdır
-v2 skip: 2137875578606727656 — mövzu seçimi bağlıdır
-v2 skip: 2137874461902897302 — təhlükəsizlik rəddi yapışıqdır (siyasi: Müxalifət deputatlarının konstitusiya referendumunu dəstəkləməməsi hakim partiyaya lazım olan səs çoxluğunu qazandırmır.)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8635dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5184dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5232dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5675dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2137871671277064325 — mövzu seçimi bağlıdır
 v2 skip: 2137871268854579526 — mövzu seçimi bağlıdır
 v2 skip: 2137870242986734067 — mövzu seçimi bağlıdır
@@ -93,3 +86,10 @@ v2 skip: tg-fanat_az/32475 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 17:40:40 gün AZ 16 digər 2 təsdiq 9 şəxsi 12, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:41:02 gün AZ 15 digər 2 təsdiq 9 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 3 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8635dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5184dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5232dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5675dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 1343 ms — gələn 184, blok 19, köhnə 1, təkrar 77, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 46/65, fasilə 5, müddət 19292 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, Ağdaş RİH vaxt, DSMF vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Daşkəsən RİH vaxt, Beyləqan RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Qəbələ RİH vaxt, Göygöl RİH vaxt, Babək RİH vaxt, Oğuz RİH vaxt, Culfa RİH vaxt, Xocavənd RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 28/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30131 ms, müddət 19292 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: 2137896131006972411 — Eskipazar bələdiyyə sədri Sərkan Civa: "Twitter-də qərib corabçı qardaşlara tikəcəyimiz evə bir kərpic qoymaq istəyən varsa, söyüş söyə bilər." — mesaj 5007
