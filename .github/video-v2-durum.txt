@@ -28,10 +28,6 @@ v2 mərhələ: sahib nitq +6407 ms · 17:41:37
 v2 mərhələ: sahib ffmpeg +11118 ms · 17:41:42
 v2 gecikme: 2136107688870203840 — Küfü alına salça yener mi? — aşkar 443100 s, endirmə 0 s, tərcümə 24 s, montaj 169 s, yükləmə 83 s, cəmi 443383 s, təzə deyil facebook=https://www.facebook.com/reel/2172027336739139 instagram=https://www.instagram.com/reel/DhiowOjh-tD/ telegram=https://t.me/sekkizulduz_az/2247
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 14, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 8907dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5456dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5503dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5946dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 1: 2137584359532016120
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 14, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8907dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5456dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5504dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5947dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 1: 2137584359532016120
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 14, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
@@ -74,6 +70,10 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 8908dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 12, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 14, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 8908dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5457dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5505dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5948dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
@@ -81,7 +81,7 @@ v2 skip: 2137584359532016120 — əvvəlki göndəriş bağlanıb və ya cavab g
 v2 skip: tg-cbctvaz/76209 — eyni video
 v2 skip: tg-aztv_resmi/50674 — köhnə xəbər: ilk dərc 1976 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137935624120181188 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/182389 — köhnə xəbər: ilk dərc 203 dəq əvvəl (hədd 180 dəq)
+v2 skip: tg-xeberleroxu/182389 — köhnə xəbər: ilk dərc 204 dəq əvvəl (hədd 180 dəq)
 v2 skip: 2137934225479549335 — mövzu seçimi bağlıdır
 v2 skip: 2137931692799135877 — mövzu seçimi bağlıdır
 v2 skip: 2137931172290425299 — mövzu seçimi bağlıdır
@@ -91,5 +91,5 @@ v2 skip: 2137926619310510368 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 23 digər 2 təsdiq 13 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 14, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 1/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 3
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 8908dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5457dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5505dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 5948dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 1696 ms — gələn 165, blok 10, köhnə 2, təkrar 82, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 1060 ms — gələn 165, blok 10, köhnə 2, təkrar 82, sahib 0, təcili 0, az 0, dünya 35, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
