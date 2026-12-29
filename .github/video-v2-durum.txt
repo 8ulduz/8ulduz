@@ -29,7 +29,6 @@ v2 mərhələ: sahib endirme +131 ms · 19:26:18
 v2 mərhələ: sahib kadr +980 ms · 19:26:19
 v2 mərhələ: sahib yoxlama +1783 ms · 19:26:19
 v2 mərhələ: sahib nitq +1794 ms · 19:26:19
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9010dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5559dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5607dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6050dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, son saatda 2
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 24 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 2/5 AZ 7/6 digər 0/4
@@ -75,15 +74,6 @@ v2 sahib: 2 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 24 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 6
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 9011dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5561dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5608dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6051dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52826 1dəq keçdi
 v2 sahib: 2 növbədə, təzə 0
-v2 skip: tg-mediaaznews/219604 — mövzu seçimi bağlıdır
-v2 skip: 2137984495584247978 — mövzu seçimi bağlıdır
-v2 skip: 2137981378444894652 — mövzu seçimi bağlıdır
-v2 skip: 2137979965857816812 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219602 — təhlükəsizlik rəddi yapışıqdır (qan: Yaponiyada məşhurlaşan Punch adlı meymun ölüb.)
-v2 skip: 2137976627154112838 — mövzu seçimi bağlıdır
-v2 skip: 2137974193681834210 — təhlükəsizlik rəddi yapışıqdır (qan: Uşağın ağrıkəsici şərbət içdikdən sonra vəfat etdiyi bildirilir.)
-v2 skip: 2137971914840895760 — mövzu seçimi bağlıdır
-v2 skip: 2137967382802862219 — mövzu seçimi bağlıdır
 v2 skip: 2137962349881376900 — mövzu seçimi bağlıdır
 v2 skip: 2137960730645426505 — mövzu seçimi bağlıdır
 v2 skip: 2137960142595670481 — mövzu seçimi bağlıdır
@@ -93,3 +83,13 @@ v2 skip: 2137949267960672642 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 24 digər 2 təsdiq 13 şəxsi 18, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 2 təsdiq 13 şəxsi 18, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 2 digər 0 təsdiq 7 şəxsi 1, tiktok son 60 dəq 2/5 gün AZ 7 digər 0 təsdiq 7 şəxsi 6
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 9011dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5561dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5608dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6051dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52826 1dəq keçdi
 v2 sahib: 2 növbədə, təzə 0
+v2 secim: 1522 ms — gələn 182, blok 18, köhnə 0, təkrar 79, sahib 2, təcili 1, az 0, dünya 37, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 5, müddət 12110 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: TG axtarışı 30022 ms, cavab 75/75, müddət 12411 ms, yeni video yoxdur
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 2/1/0, olke.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30023 ms, müddət 12446 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra kes/396/8/8/0,kes/124/8/7/0,kes/214/8/8/0,kes/33/8/3/3,kes/426/8/4/0,kes/274/8/3/3,kes/93/8/3/1,kes/306/8/4/0,kes/63/8/6/0,kes/154/8/6/6,ok/1/8/1/0,kes/577/8/4/4,kes/517/8/2/2,kes/486/8/1/1,kes/456/8/5/0,kes/336/8/8/8,kes/244/8/4/4,kes/608/8/8/8, sorğu 1, saat 88/100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, TikTok pending_share fasiləsi
