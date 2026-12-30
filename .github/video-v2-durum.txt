@@ -38,7 +38,6 @@ v2 ölçü: xeber2 başlayır, video 25 s, nişan 1, başlıq 0, qalan 311 s · 
 v2 montaj: xeber2 ffmpeg yazi cəhd 1 · 11:37:47
 v2 mərhələ: xeber son-kadr +17542 ms, cəm 51999 ms · 11:37:51
 v2 ölçü: baxis axtaris 2 s, boya 24 s (86), qelem 0 s (0), cem 74 s, video 20 s, 640x360, yuk 3.6 · 11:38:12
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 9982dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6531dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6578dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7021dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2528dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: rss-0c6b86cdb71a6917c908 — son başlıqla ilk dərc 8 dəq əvvəl: Təcili tibbi yardım maşınının arxasına sığınıb sıxlıqdan yayındı – 03-BG-917 | Təcili tibbi yardım maşınının arxasına sığınıb sıxlıqdan yayındı – 03-BG-917 - VİDEO
 v2 post: rss-0c6b86cdb71a6917c908 — hazır video getmədi: son başlığa görə ilk dərc 6 dəqiqədən köhnədir
@@ -93,3 +92,4 @@ v2 skip: 2138194630785351716 — təhlükəsizlik rəddi yapışıqdır (qan: Fu
 v2 skip: tg-Axaraz/144918 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 12 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 7 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 12 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 9983dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6532dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6579dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7023dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2529dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
