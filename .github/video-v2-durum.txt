@@ -38,8 +38,6 @@ v2 mərhələ: sahib yoxlama +2249 ms · 23:55:49
 v2 mərhələ: sahib nitq +2260 ms · 23:55:49
 v2 mərhələ: sahib basliq +2488 ms · 23:55:49
 v2 montaj: sahib basliq fakt cəhd 49 · 23:55:52
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9282dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5831dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5878dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6321dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9282dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5831dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5878dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6321dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -75,6 +73,13 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9283dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5832dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5880dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6323dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9283dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5833dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5880dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6323dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
+v2 skip: 2138054963439792566 — mövzu seçimi bağlıdır
 v2 skip: 2138047410492297549 — mövzu seçimi bağlıdır
 v2 skip: 2138044893671080365 — mövzu seçimi bağlıdır
 v2 skip: 2138042377029992834 — mövzu seçimi bağlıdır
@@ -86,10 +91,5 @@ v2 skip: tg-fanat_az/32486 — mövzu seçimi bağlıdır
 v2 skip: 2138026019302859193 — mövzu seçimi bağlıdır
 v2 skip: 2138020986033180675 — mövzu seçimi bağlıdır
 v2 skip: 2138019754119938325 — mövzu seçimi bağlıdır
-v2 skip: 2138017213189677267 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9283dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5833dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 5880dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6323dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 935 ms — gələn 156, blok 15, köhnə 1, təkrar 81, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30002 ms, cavab 75/75, müddət 10040 ms, yeni video yoxdur
-v2 fetch: əlavə lent 46/65, fasilə 5, müddət 17007 ms, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Daşkəsən RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
