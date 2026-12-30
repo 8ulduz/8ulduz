@@ -89,7 +89,11 @@ async function tgAl(p, { env = process.env, f = globalThis.fetch, log = () => {}
 async function berpa(dir, p, opts = {}) {
   if (!dir || !p?.id) return false;
   const file = yol(dir, p.id);
-  if (fs.existsSync(file) && fs.statSync(file).size > 0) { opts.log?.(p.id + " — yerli fayl var"); return true; }
+  if (fs.existsSync(file) && fs.statSync(file).size > 0) {
+    opts.log?.(p.id + " — yerli fayl var");
+    await saxlaUzaq(p.id, file, opts).catch(() => null);
+    return true;
+  }
   const buf = await r2Al(p.id, opts) || (opts.fbDayan ? null : await fbAl(p, opts)) || await tgAl(p, opts);
   if (!buf) return false;
   fs.mkdirSync(path.join(dir, "capraz"), { recursive: true });

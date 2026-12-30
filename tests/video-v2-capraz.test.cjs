@@ -105,7 +105,7 @@ test("qalan hesab faylı montaj qovluğunda yox, kökdə saxlanır", () => {
   assert.match(src, /opts\.filmDir \|\| path\.dirname\(dir\)/);
   assert.match(src, /globalThis\.fetch/);
   const pay = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/paylas.cjs"), "utf8");
-  assert.match(pay, /!x\?\._capraz && !require\("\.\/sahib\.cjs"\)\.fayldir/);
+  assert.match(pay, /x\?\._capraz && Son\.temiz\(x, file\)/);
 });
 
 test("təzə xəbərdə kənar nişan silinməyəndə kəsim bir dəfə yenidən yığılır", () => {
