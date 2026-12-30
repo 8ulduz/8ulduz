@@ -37,7 +37,6 @@ v2 montaj: baxis cəhd 2 · 20:06:59
 v2 montaj: sahib cəhd 50 · 20:07:07
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 20:07:25
 v2 montaj: sahib endirme alinmadi cəhd 50 · 20:07:25
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10492dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7041dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7089dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7532dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3039dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2138323806833840152 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-qaynarinfo/20330 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10495dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7044dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7091dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7535dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3041dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
