@@ -23,7 +23,6 @@ v2 mərhələ: sahib yoxlama +902 ms, cəm 2670 ms · 13:11:34
 v2 mərhələ: sahib nitq +35 ms, cəm 2705 ms · 13:11:34
 v2 mərhələ: sahib basliq +416 ms, cəm 3121 ms · 13:11:35
 v2 montaj: sahib basliq fakt cəhd 193 · 13:12:11
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10077dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6626dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6674dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7117dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2624dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 32, emalda 1, son saatda 2
 v2 ölçü: baxis axtaris 18 s, boya 53 s (60), qelem 0 s (0), cem 139 s, video 28 s, 640x360, yuk 4.1 · 13:13:44
@@ -75,7 +74,6 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 31
 v2 post: tg-cbctvaz/76254 — qalan instagram getmədi: eyni hadisə 14 dəq əvvəl
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
-v2 skip: 2137601309196902638 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137602286415196577 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137430775930728532 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137484712797237629 — sahibin videosu artıq paylaşılıb
@@ -93,3 +91,5 @@ v2 skip: 2138234643895705661 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 16 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10086dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6636dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6683dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7126dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2633dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 0
+v2 secim: 2673 ms — gələn 135, blok 8, köhnə 2, təkrar 91, sahib 2, təcili 0, az 0, dünya 7, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: ig-18160041418527649 — R2 oxu capraz/ig-18160041418527649.mp4 404
