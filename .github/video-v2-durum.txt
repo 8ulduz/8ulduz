@@ -36,7 +36,6 @@ v2 ölçü: xeber2 axtaris 4 s, boya 0 s (0), qelem 32 s (50), cem 49 s, video 1
 v2 mərhələ: xeber2 son-kadr +107415 ms · 05:32:13
 v2 gecikme: tg-bakivaxti_media/62838 — Bakıda qəza: "BMW" və "Toyota" toqquşdu — aşkar 21 s (ilk oxunuş 11 s, növbə 10 s), endirmə 1 s, tərcümə 9 s, montaj 28 s, yükləmə 97 s, cəmi 175 s, təzə facebook=https://www.facebook.com/reel/1884404939559602 instagram=https://www.instagram.com/reel/Dhj6HM8ov9Z/
 v2 gecikme: rss-c35410a13646d23a — Sumqayıtda görünməmiş izdiham — aşkar 30 s, endirmə 2 s, tərcümə 13 s, montaj 92 s, yükləmə 91 s, cəmi 242 s, təzə facebook=https://www.facebook.com/reel/3007142186346457 instagram=https://www.instagram.com/reel/Dhj6QjJB2uo/
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 22, emalda 0, son saatda 2
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9622dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6171dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6218dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6662dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2138107825884979373 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2138102949834580254 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9623dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6173dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6220dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6663dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
