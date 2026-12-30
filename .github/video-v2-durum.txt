@@ -1,12 +1,3 @@
-v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 19:07:04
-v2 montaj: sahib basliq fakt cəhd 216 · 19:07:04
-v2 montaj: sahib cəhd 217 · 19:09:14
-v2 mərhələ: sahib endirme +0 ms, cəm 912 ms · 19:09:15
-v2 mərhələ: sahib kadr +768 ms, cəm 1681 ms · 19:09:16
-v2 mərhələ: sahib yoxlama +9354 ms, cəm 11035 ms · 19:09:25
-v2 mərhələ: sahib nitq +0 ms, cəm 11035 ms · 19:09:25
-v2 mərhələ: sahib basliq +0 ms, cəm 11035 ms · 19:09:25
-v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 19:09:35
 v2 montaj: sahib basliq fakt cəhd 217 · 19:09:35
 v2 montaj: baxis cəhd 1 · 19:09:46
 v2 montaj: baxis 2138307876938473791 — real görüntü deyil: kart, şəkil, slayd və ya stok · 19:10:02
@@ -22,19 +13,12 @@ v2 montaj: baxis 2138333729055793262 — başlıq azərbaycanca deyil və ya əs
 v2 montaj: baxis basliq fakt cəhd 4 · 19:12:02
 v2 montaj: baxis cəhd 3 · 19:12:19
 v2 montaj: sahib cəhd 124 · 19:13:50
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10437dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6986dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7034dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7477dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2984dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
 v2 ölçü: baxis axtaris 11 s, boya 21 s (14), qelem 0 s (0), cem 84 s, video 26 s, 480x852, yuk 4.4 · 19:13:59
 v2 mərhələ: sahib endirme +0 ms, cəm 9547 ms · 19:13:59
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10437dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6987dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7034dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7477dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2984dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 mərhələ: sahib kadr +12007 ms, cəm 21554 ms · 19:14:11
 v2 mərhələ: sahib yoxlama +0 ms, cəm 21554 ms · 19:14:11
 v2 mərhələ: sahib nitq +0 ms, cəm 21554 ms · 19:14:11
 v2 mərhələ: sahib basliq +0 ms, cəm 21554 ms · 19:14:11
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10438dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6987dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7034dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7477dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2984dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 19:14:32
@@ -72,6 +56,23 @@ v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: 2138345865064697892 — Kremlin sözçüsü Dmitri Peskov Rusiyanın Şimali Koreya ilə əlaqələrin inkişafını davam etdirəcəyini bildirib. — mesaj 5214
 v2 hava: göndəriş jurnalı oxunmadı
 v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 1, son saatda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10439dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6989dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7036dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7479dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2986dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 312 s · 19:16:27
+v2 mərhələ: xeber2 endirme +0 ms, cəm 764 ms · 19:16:27
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10440dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6989dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7036dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7480dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2986dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77508 1dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: sahib cəhd 125 · 19:16:46
+v2 mərhələ: xeber2 kadr +20518 ms, cəm 21281 ms · 19:16:48
+v2 mərhələ: xeber2 yoxlama +0 ms, cəm 21282 ms · 19:16:48
+v2 mərhələ: xeber2 nitq +0 ms, cəm 21282 ms · 19:16:48
+v2 mərhələ: sahib endirme +0 ms, cəm 2216 ms · 19:16:48
+v2 skip: tg-vesti_az/103028 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-apa_tv/42251 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138326754880291245 — mövzu seçimi bağlıdır
 v2 skip: 2138324317985292628 — mövzu seçimi bağlıdır
 v2 skip: 2138324234132734199 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20330 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -84,12 +85,11 @@ v2 skip: 2138312323487908091 — mövzu seçimi bağlıdır
 v2 skip: 2138310162305744938 — mövzu seçimi bağlıdır
 v2 skip: 2138309559462859147 — təhlükəsizlik rəddi yapışıqdır (qan: Hokli yaxınlığında yanacaqdoldurma məntəqəsində atışma baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10439dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6989dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7036dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7479dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2986dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 17908 ms — gələn 200, blok 25, köhnə 18, təkrar 94, sahib 0, təcili 0, az 2, dünya 30, geniş 0, 6dəq-az 2, kvota-az 0
-v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 312 s · 19:16:27
-v2 fetch: sahib növbəsi 154
-v2 fetch: IG sıra vaxt/1100/8/7/0,vaxt/1815/8/7/0,vaxt/964/8/8/0,vaxt/3202/8/3/3,kes/115/8/3/0,kes/41/8/4/4,vaxt/1448/8/2/1,kes/563/8/4/2,ok/1/8/3/0,kes/84/8/3/3,vaxt/1347/8/0/0,kes/595/8/3/3,kes/530/8/2/2,vaxt/1681/8/4/4,vaxt/2480/8/5/2,kes/832/8/8/8,kes/695/8/4/4,vaxt/900/8/8/8, sorğu 1, saat 96/100
-v2 mərhələ: xeber2 endirme +0 ms, cəm 764 ms · 19:16:27
-v2 fetch: dəqiqəlik lent 27-ci saniyədə hazırdır
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10440dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6990dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7037dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7480dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2987dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77508 1dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 18945 ms — gələn 201, blok 25, köhnə 18, təkrar 94, sahib 1, təcili 1, az 2, dünya 30, geniş 0, 6dəq-az 3, kvota-az 0
+v2 mərhələ: sahib kadr +19460 ms, cəm 21675 ms · 19:17:08
+v2 mərhələ: sahib yoxlama +0 ms, cəm 21675 ms · 19:17:08
+v2 mərhələ: sahib nitq +0 ms, cəm 21675 ms · 19:17:08
+v2 mərhələ: sahib basliq +0 ms, cəm 21675 ms · 19:17:08
+v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
