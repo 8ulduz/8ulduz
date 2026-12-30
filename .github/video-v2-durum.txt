@@ -38,8 +38,6 @@ v2 mərhələ: sahib yoxlama +1242 ms · 02:01:53
 v2 mərhələ: sahib nitq +1250 ms · 02:01:53
 v2 mərhələ: sahib basliq +1433 ms · 02:01:53
 v2 montaj: sahib basliq fakt cəhd 57 · 02:01:55
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9407dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5957dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6004dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6447dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9408dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5957dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6004dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6447dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +72,12 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9409dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5958dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6006dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6449dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9409dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5959dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6006dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6449dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, son saatda 0
+v2 skip: 2132953509142446297 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2137901448553808204 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaqlar özqayırma taxta karusel-yelləncəkdə oynayırlar.)
@@ -89,7 +93,3 @@ v2 skip: 2138054963439792566 — mövzu seçimi bağlıdır
 v2 skip: 2138050142057963621 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9409dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 5959dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6006dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6449dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 389 ms — gələn 136, blok 13, köhnə 0, təkrar 82, sahib 0, təcili 0, az 0, dünya 18, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/120/8/7/0,kes/90/8/6/0,kes/210/8/8/0,kes/60/8/1/1,kes/30/8/3/0,kes/391/8/4/4,ok/0/8/3/2,kes/601/8/4/0,kes/571/8/6/0,kes/541/8/6/6,kes/481/8/1/0,kes/451/8/5/5,kes/421/8/2/2,kes/360/8/2/2,kes/300/8/5/0,kes/270/8/8/8,kes/240/8/4/4,kes/180/8/8/8, sorğu 1, saat 100/100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, son saatda 0
