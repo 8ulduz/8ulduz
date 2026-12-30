@@ -127,4 +127,39 @@ function ehtiyat(y,son) {
     A.lazim(y) && A.ehate(y.xarici_aralar,A.hisseler(y,son),son);
   return ok ? y : null;
 }
-module.exports={dinle,oxu,sxem,ehtiyat,latinca,berpa};
+// Çığırtı, gülüş, musiqi və mühit səsi nitq deyil. Uydurma altyazı yoxdur.
+function nitqsiz(y) {
+  return {audio:true,dil:"",dil_p:0,soz:0,nitq_s:0,metn:"",hisseler:[],bos_xarici:0,
+    xarici_aralar:[],replika_aralari:[],yalniz_dil:false,deqiq:y?.deqiq===true};
+}
+async function sesNovu(file,y,son,{env,fetch,log,qisa}={}) {
+  if (qisa) return qisa(file,y,son);
+  const aralar=(y?.replika_aralari || y?.xarici_aralar || []).filter(([b])=>b<son).map(([b,s])=>[b,Math.min(s,son)]);
+  if (!aralar.length) return "";
+  let nitq="";
+  for (let i=0;i<aralar.length;i+=12) {
+    const ses=A.sesHissesi(file,aralar.slice(i,i+12).map(([b,s])=>({b,s})));
+    if (!ses) return null;
+    const cavab=await Y.qisaSes(ses,{env,fetch,log});
+    if (cavab==null) return null;
+    if (cavab) nitq=nitq ? nitq+" "+cavab : cavab;
+  }
+  return nitq;
+}
+// Sahib videosu keyfiyyətə görə dayanmır. Əvvəl tam yazı, sonra səsin növü.
+// Mənalı nitq yoxdursa orijinal səs qalır. Nitq varsa vaxtlı yazı yenidən alınır.
+async function sahibNitq(file,ilkin,son,o={}) {
+  const hazir=ehtiyat(ilkin,son);
+  if (hazir) return hazir;
+  const nov=await sesNovu(file,ilkin,son,o);
+  if (nov==="") return nitqsiz(ilkin);
+  if (typeof nov==="string" && nov) {
+    try {
+      const y=o.dinle ? await o.dinle(file,ilkin,son) : await dinle(file,ilkin,son,o);
+      if (y) return y;
+    } catch(e) { if (e?.code==="KADR_REDD") throw e; }
+    return ehtiyat(ilkin,son);
+  }
+  return null;
+}
+module.exports={dinle,oxu,sxem,ehtiyat,latinca,berpa,nitqsiz,sesNovu,sahibNitq};

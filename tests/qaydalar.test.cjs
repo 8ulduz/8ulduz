@@ -54,6 +54,7 @@ test("qayda mətnləri eyni rəqəmləri daşıyır", () => {
     assert.match(t, /Təsdiq/);
     assert.match(t, /Rədd/);
     assert.match(t, /Hava təsdiqsiz gedir/);
+    assert.match(t, /çığırtı, gülüş, musiqi və mühit səsi mənalı nitq sayılmır/);
   }
   assert.match(oxu(".cursor/rules/8ulduz-video.mdc"), /alwaysApply:\s*true/);
 });
