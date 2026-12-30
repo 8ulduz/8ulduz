@@ -38,8 +38,6 @@ v2 mərhələ: xeber yoxlama +6903 ms · 08:45:37
 v2 gecikme: tg-aztv_resmi/50679 — Qax turistləri qarşılamağa hazırdır - MARAQLI GÖRÜNTÜLƏR — aşkar 40 s (ilk oxunuş 28 s, növbə 12 s), endirmə 3 s, tərcümə 51 s, montaj 189 s, yükləmə 79 s, cəmi 372 s, təzə deyil instagram=https://www.instagram.com/reel/DhkQPQ0tHjm/
 v2 ölçü: baxis axtaris 27 s, boya 0 s (0), qelem 278 s (329), cem 391 s, video 84 s, 1024x576, yuk 5.0 · 08:46:38
 v2 montaj: xeber yoxlama redd cəhd 1 · 08:46:45
-v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9811dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6360dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6407dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6850dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 30dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 1
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9811dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6360dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6407dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6851dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 30dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -73,23 +71,25 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels v
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9812dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6361dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6409dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6852dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 31dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 27, emalda 0, saatın son yeri sahib üçündür
-v2 skip: 2138187637215408181 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: tg-apa_tv/42239 — eyni video
-v2 skip: tg-xqazeti/43795 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 1
+v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9812dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6361dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6409dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6852dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 32dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
+v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137196919306760435 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132953509142446297 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
 v2 skip: 2138183317174247533 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219640 — mövzu seçimi bağlıdır
 v2 skip: 2138168216337764598 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/204804 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli qar və uçqunlar baş verib.)
-v2 skip: 2138167346812576100 — mövzu seçimi bağlıdır
-v2 skip: 2138163665845227985 — mövzu seçimi bağlıdır
-v2 skip: tg-xeberleroxu/182419 — mövzu seçimi bağlıdır
 v2 skip: 2138160820341108773 — mövzu seçimi bağlıdır
 v2 skip: 2138160658269049303 — mövzu seçimi bağlıdır
 v2 skip: 2138155971008729396 — mövzu seçimi bağlıdır
 v2 skip: 2138154312328945737 — mövzu seçimi bağlıdır
 v2 skip: 2138153115144618284 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 1
-v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9812dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6361dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6409dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6852dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 32dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9816dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6366dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6413dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6856dəq sahibin videosu artıq paylaşılıb
