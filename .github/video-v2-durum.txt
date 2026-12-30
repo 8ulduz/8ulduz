@@ -31,7 +31,6 @@ v2 mərhələ: xeber yoxlama +0 ms, cəm 23474 ms · 17:35:49
 v2 mərhələ: xeber nitq +0 ms, cəm 23474 ms · 17:35:49
 v2 montaj: xeber2 tg-apa_tv/42251 — Bərpa və montaj vaxtı bitdi (timeout) · 17:36:08
 v2 montaj: xeber2 ffmpeg berpa cəhd 1 · 17:36:08
-v2 sahib: 3 növbədə, təzə 1: 2138305212645585249
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 19 digər 1 təsdiq 16 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 0 təsdiq 16 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10340dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6889dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6937dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7380dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2887dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 92dəq keçdi
 v2 sahib: 3 növbədə, təzə 1: 2138305212645585249
@@ -93,3 +92,4 @@ v2 skip: tg-vesti_az/103019 — 6 dəqiqə həddi və ya dərc vaxtı məlum dey
 v2 skip: tg-cbctvaz/76268 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 19 digər 1 təsdiq 16 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 0 təsdiq 16 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10343dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6892dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6940dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7383dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2890dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 95dəq keçdi
+v2 sahib: 3 növbədə, təzə 1: 2138305212645585249
