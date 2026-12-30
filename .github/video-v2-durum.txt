@@ -26,7 +26,6 @@ v2 mərhələ: xeber yoxlama +0 ms, cəm 46001 ms · 19:29:49
 v2 mərhələ: xeber2 son-kadr +46387 ms, cəm 106667 ms · 19:29:49
 v2 montaj: xeber rss-e8cf4a565b8882b43d70 — real görüntü deyil: kart, şəkil, slayd və ya stok · 19:30:11
 v2 montaj: xeber yoxlama sekil cəhd 1 · 19:30:11
-v2 post: tg-axsamaz1/21427 — dərcdən əvvəl R2 yazıldı
 v2 montaj: baxis 2138333497349607772 — iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir · 19:31:22
 v2 montaj: baxis ffmpeg yazi cəhd 1 · 19:31:22
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -93,3 +92,4 @@ v2 skip: ig-18175221859479190 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: 2138312866897789351 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 21 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10457dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7006dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7054dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7497dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3004dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
