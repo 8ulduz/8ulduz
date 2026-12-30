@@ -7,6 +7,12 @@
    "link": "https://x.com/Rainmaker1973/status/2129566527934370005",
    "qeyd": "sahib istisnası: əlil arabasında qız və balaca oğlan videosu yaxşı videodur, bloklanmır",
    "tarix": "2026-12-09T11:10:00Z"
+  },
+  {
+   "id": "2137901448553808204",
+   "link": "https://x.com/Rainmaker1973/status/2137901448553808204",
+   "qeyd": "sahib istisnası: uşaqların özqayırma yelləncək-karusel videosu, sahib istəyib (2026-12-29/30)",
+   "tarix": "2026-12-30T04:30:00Z"
   }
  ],
  "sahib": [
@@ -124,7 +130,14 @@
    "saheler": {
     "temiz": true,
     "ortuk": [],
-    "yazilar": [[0,0,1,1]],
+    "yazilar": [
+     [
+      0,
+      0,
+      1,
+      1
+     ]
+    ],
     "qeyd": "Mənbədə sayt nişanı və xəbər zolağı yoxdur. Telefonun öz ekranı və sayğacın bütün mövqeləri qorunur."
    },
    "basliq": "iPhone Duo-nun sınaqda 1 milyondan çox qatlandığı bildirilir",
