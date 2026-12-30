@@ -1,6 +1,6 @@
 {
  "v": 1,
- "yenilendi": 1798608149,
+ "yenilendi": 1798664419,
  "qv": 2,
  "bloklar": [
   {
@@ -37,17 +37,26 @@
     "https://www.facebook.com/122115190077542134/posts/122122964433542134"
    ],
    "t": 1798608149
+  },
+  {
+   "acar": "video:instagram:17998828911096098:17920868865503189",
+   "tip": "tam",
+   "bitir": null,
+   "sebeb": "instagram: eyni video 0 dəqiqə arayla (3/3 kadr eyni)",
+   "postlar": [
+    "https://www.instagram.com/reel/Dhlj0fpur5G/",
+    "https://www.instagram.com/reel/DhljvYGOr5m/"
+   ],
+   "t": 1798664419
   }
  ],
  "gorulen": {
-  "turkiye:facebook:2026-12-27": 1798357029,
-  "turkiye:instagram:2026-12-27": 1798357029,
-  "basliq:facebook:2531328467399253:2266825654235473": 1798368831,
   "iz:facebook:1663766918004668:1747946443645062": 1798451418,
   "turkiye:facebook:2026-12-28": 1798476547,
   "turkiye:instagram:2026-12-28": 1798476547,
   "turkiye:facebook:2026-12-29": 1798551135,
   "turkiye:instagram:2026-12-29": 1798551135,
-  "iz:facebook:1470250006171917_122122871379542134:1470250006171917_122122964433542134": 1798608149
+  "iz:facebook:1470250006171917_122122871379542134:1470250006171917_122122964433542134": 1798608149,
+  "video:instagram:17998828911096098:17920868865503189": 1798664419
  }
 }
