@@ -35,13 +35,6 @@ v2 mərhələ: xeber2 nitq +21863 ms · 08:12:23
 v2 mərhələ: xeber2 basliq +35289 ms · 08:12:36
 v2 mərhələ: xeber2 ffmpeg +36137 ms · 08:12:37
 v2 ölçü: xeber2 başlayır, video 49 s, nişan 3, başlıq 1, qalan 253 s · 08:12:37
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 1/4
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 9776dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6325dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6373dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6816dəq sahibin videosu artıq paylaşılıb | ig-18023543660975038 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 1/4
-v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 9776dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6326dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6373dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6816dəq sahibin videosu artıq paylaşılıb | ig-18023543660975038 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 1/4
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 9776dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6326dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6373dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6816dəq sahibin videosu artıq paylaşılıb | ig-18023543660975038 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 1/4
@@ -74,9 +67,13 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9778dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6327dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6374dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6818dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138179398440468560 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219640 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/204804 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli qar və uçqunlar baş verib.)
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 2/6 digər 1/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9778dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6327dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6374dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6818dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: instagram — son 24 saatda API ilə 74/100
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 2/6 digər 1/4
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9778dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6327dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6375dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6818dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2138167346812576100 — mövzu seçimi bağlıdır
 v2 skip: 2138163665845227985 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/182419 — mövzu seçimi bağlıdır
@@ -87,9 +84,12 @@ v2 skip: 2138153115144618284 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2138149426560741597 — mövzu seçimi bağlıdır
 v2 skip: 2138142455426085314 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) AZ 2/6 digər 1/4
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9778dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6327dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6374dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6818dəq sahibin videosu artıq paylaşılıb
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9778dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6327dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6375dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6818dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3202 ms — gələn 179, blok 16, köhnə 0, təkrar 84, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: dəqiqəlik lent 30-ci saniyədə hazırdır
-v2 fetch: sahib növbəsi 156
-v2 post: instagram — son 24 saatda API ilə 74/100
+v2 secim: 3630 ms — gələn 179, blok 16, köhnə 0, təkrar 84, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 39/64, fasilə 6, müddət 19629 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: yerli sayt 12/19, YouTube 54/59 (59), YT API http_404, Facebook icaze (27), icazə 0, limit 0, xəta 12, təzə sayt/yt/fb 25/0/0, olke.az xeta, gencexeber.az xeta, oxu.az xeta, lent.az xeta, news24.az xeta, nocomment.az xeta, www.bakupost.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30427 ms, müddət 19630 ms, sayt fasilə 6, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,xeta,xeta,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: 2138173519460511923 — Donald Tramp Epstein sənədləri ilə bağlı açıqlama verib — mesaj 5123
