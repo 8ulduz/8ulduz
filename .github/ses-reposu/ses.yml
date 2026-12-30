@@ -2,6 +2,7 @@ name: Xəbər səsləri
 # Bu fayl 8ulduz/ses reposunun iş axınıdır (orada .github/workflows/ses.yml). Burada nüsxəsi saxlanır; dəyişəndə oraya da yazın.
 # Əsas Azərbaycan xəbərlərinin tam mətni Edge-in Babək səsi ilə mp3 olur və 8ulduz/ses reposuna yazılır
 # (8ulduz/8ulduz: .github/scripts/ses.py). Sayt reposuna heç nə yazılmır. Xəbər axınından tam ayrıdır.
+# Əsas xəbər: 8ulduz/ses sirrindəki tək pulsuz GEMINI_API_KEY, səs Algieba. Gündə GEMINI_DAY; 429 olsa Babək.
 
 on:
   schedule:
@@ -25,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 58
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: 8ulduz/8ulduz
           fetch-depth: 1
@@ -43,7 +44,7 @@ jobs:
       - name: Səs lüğəti
         continue-on-error: true
         run: curl -fsSL https://raw.githubusercontent.com/8ulduz/8ulduz/ses-lugat/lugat.json -o site/.github/ses-server/ses-lugat-elave.json
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Edge səsi
@@ -59,8 +60,6 @@ jobs:
       - name: Səsləndir
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
         run: |
           end=$((SECONDS + 50 * 60))
           while [ $SECONDS -lt $end ]; do

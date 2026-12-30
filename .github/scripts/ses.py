@@ -375,7 +375,9 @@ def gemini_tts(text, opener=None):
                     j = json.loads(r.read().decode())
             except urllib.error.HTTPError as e:
                 last = f"gemini {e.code}"
-                if e.code in (400, 404, 429, 500, 503):
+                if e.code == 429:
+                    raise RuntimeError(last) from None  # tək pulsuz açar: 429-da Babək, bu gün yenidən yox
+                if e.code in (400, 404, 500, 503):
                     continue
                 raise RuntimeError(last) from None
             except Exception as e:
@@ -404,10 +406,11 @@ async def speak(text, path):
         raise RuntimeError("boş səs")
 
 
-def publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now):
+def publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now, gemini_quota=""):
     born = {i: t for i, t in born.items() if i in have}
     idx = json.dumps({"at": int(now.timestamp()), "ids": sorted(have), "t": born, "q": sorted(short & set(have)), "o": sorted(read & set(have)),
-                      "ov": VOICE_RULES, "br": RATE, "g": sorted(gemini_ids & set(have)), "gd": day, "gn": gemini_n}, separators=(",", ":")).encode()
+                      "ov": VOICE_RULES, "br": RATE, "g": sorted(gemini_ids & set(have)), "gd": day, "gn": gemini_n,
+                      "gq": gemini_quota}, separators=(",", ":")).encode()
     rows = other + [f"100644 blob {sha}\t{i}.mp3" for i, sha in sorted(have.items())]
     rows.append(f"100644 blob {git(d, 'hash-object', '-w', '--stdin', data=idx)}\tindex.json")
     tree = git(d, "mktree", "--missing", data=("\n".join(rows) + "\n").encode())
@@ -507,6 +510,8 @@ def main(d):
     gemini_ids = set(index.get("g") or [])
     day = baku_day(now)
     gemini_n = int(index.get("gn") or 0) if index.get("gd") == day else 0
+    gemini_quota = day if index.get("gq") == day else ""
+    quota_hit = False
     live = {a.get("id") for a in feed}
     dropped = 0
     for i in list(have):
@@ -524,9 +529,10 @@ def main(d):
     feeds = {}
 
     def voice_one(a, body, path):
-        nonlocal gemini_n, gemini_used
+        nonlocal gemini_n, gemini_used, gemini_quota, quota_hit
         text = spoken(a, body)
-        want = is_main(a, hero, now) and gemini_keys() and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN
+        want = (is_main(a, hero, now) and gemini_keys() and not gemini_quota
+                and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN)
         if want:
             try:
                 raw, mime = gemini_tts(text)
@@ -538,6 +544,9 @@ def main(d):
                 return
             except Exception as e:
                 print("ses: gemini", a["id"], type(e).__name__, str(e)[:80], "→ babək")
+                if "429" in str(e):
+                    gemini_quota = day
+                    quota_hit = True
         asyncio.run(speak(text, path))
         gemini_ids.discard(a["id"])
         print("ses: babek", a["id"])
@@ -566,7 +575,7 @@ def main(d):
             (read.add if az_text else read.discard)(a["id"])
             made += 1
         # Əsas xəbərin köhnə Babək səsi Algieba-ya keçir: yeni xəbərlər birinci, gündəlik kvota qalır.
-        if gemini_keys() and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN:
+        if gemini_keys() and not gemini_quota and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN:
             for a in feed:
                 if gemini_used >= GEMINI_PER_RUN or gemini_n >= GEMINI_DAY:
                     break
@@ -584,10 +593,10 @@ def main(d):
                 have[a["id"]] = git(d, "hash-object", "-w", path)
                 born[a["id"]] = int(now.timestamp())
                 made += 1
-    if not made and not dropped:
+    if not made and not dropped and not quota_hit:
         print("ses: yeni səs yoxdur")
         return
-    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now)
+    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now, gemini_quota)
     print(f"ses: {made} yeni səs, {dropped} köhnə silindi, cəmi {len(have)}")
 
 

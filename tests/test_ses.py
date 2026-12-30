@@ -96,14 +96,32 @@ class SesTest(unittest.TestCase):
         self.assertNotIn("atempo", src)
         self.assertIn('"-ar", "16000"', src)
         wf = (ROOT / ".github" / "ses-reposu" / "ses.yml").read_text(encoding="utf-8")
-        self.assertIn("GEMINI_API_KEY", wf)
-        self.assertIn("secrets.GEMINI_API_KEY_2", wf)
-        main = (ROOT / ".github" / "workflows" / "ses-gemini.yml").read_text(encoding="utf-8")
-        self.assertIn("secrets.GEMINI_API_KEY", main)
-        self.assertIn("secrets.GEMINI_API_KEY_3", main)
-        self.assertIn("SES_GEMINI_ONLY=1", main)
-        self.assertIn("8ulduz/ses.git", main)
-        self.assertIn("def gemini_only", src)
+        self.assertIn("secrets.GEMINI_API_KEY", wf)
+        self.assertNotIn("GEMINI_API_KEY_2", wf)
+        self.assertNotIn("GEMINI_API_KEY_3", wf)
+        self.assertFalse((ROOT / ".github" / "workflows" / "ses-gemini.yml").exists())
+        self.assertIn("if e.code == 429:", src)
+        self.assertIn('"gq"', src)
+        import os
+        import urllib.error
+        calls = []
+
+        def quota(req, timeout=60):
+            calls.append(req.full_url)
+            raise urllib.error.HTTPError(req.full_url, 429, "quota", None, None)
+
+        old = os.environ.get("GEMINI_API_KEY")
+        os.environ["GEMINI_API_KEY"] = "test-key"
+        try:
+            with self.assertRaises(RuntimeError) as err:
+                ses.gemini_tts("Salam", quota)
+            self.assertIn("429", str(err.exception))
+        finally:
+            if old is None:
+                os.environ.pop("GEMINI_API_KEY", None)
+            else:
+                os.environ["GEMINI_API_KEY"] = old
+        self.assertEqual(len(calls), 1, "429-dan sonra növbəti model çağırılmır")
 
     def test_small_batches_so_a_new_story_is_voiced_within_a_minute(self):
         # Sahib, 2026-11-08: «bizim hədəf anında dinləyə bilməkdir». 40-lıq dəstədə təzə xəbər ~5 dəqiqə gözləyirdi.
