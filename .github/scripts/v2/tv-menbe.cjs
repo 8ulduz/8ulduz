@@ -20,7 +20,21 @@ function kanallar() {
   }).map(r => ({...r}));
 }
 async function sehife(row,f,signal,hal) {
-  const r = await f(row.lent,{signal,redirect:"error",headers:{"user-agent":"Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)"}});
+  const bas = {signal,redirect:"manual",headers:{"user-agent":"Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)"}};
+  let r = await f(row.lent, bas);
+  // Eyni saytın öz yönləndirməsi (məsələn /rss → /rss/) lenti kəsməsin.
+  // Başqa hosta keçid izlənmir.
+  if (r && [301,302,303,307,308].includes(r.status)) {
+    const yer = r.headers?.get?.("location");
+    await r.body?.cancel?.();
+    let novbeti = "";
+    try {
+      const u = new URL(yer, row.lent);
+      if (u.origin === new URL(row.lent).origin && u.protocol === "https:" && !u.username && !u.password) novbeti = u.href;
+    } catch { /* yönləndirmə oxunmadı */ }
+    if (!novbeti) { hal("xeta"); return null; }
+    r = await f(novbeti, bas);
+  }
   if (!r?.ok || r.redirected || signal.aborted || Number(r.headers?.get?.("content-length")) > LIMIT) {
     await r?.body?.cancel?.();
     hal(r?.status===429 ? "limit" : [401,403].includes(r?.status) ? "icaze" : "xeta");

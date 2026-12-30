@@ -139,12 +139,23 @@ test("açıq rədd yalnız sahibin Telegram kanalına ikinci cəhd verir", async
 
 test("Meta konteynerinin emalı vaxt həddini keçsə dərc başlamır", async t => {
   const {ctx,file} = is(t);
-  const y = {...x,sahib:false,xeberSon:now+120000};
+  const y = {...x,sahib:false,xeberSon:now-1};
   let sorqu = 0, derc = 0;
   t.mock.method(V,"networks",() => [{name:"instagram",prepare:async()=>true,
-    post:async (m,b,f,l,son) => { sorqu++; y.xeberSon = Date.now()-1; if (!await son()) derc++; return null; }}]);
+    post:async (m,b,f,l,son) => { sorqu++; if (!await son()) derc++; return null; }}]);
   await P.paylas(file,y,{env,fetch:ctx.f,log:ctx.log,yalniz:["instagram"]});
-  assert.deepEqual({sorqu,derc},{sorqu:1,derc:0});
+  assert.deepEqual({sorqu,derc},{sorqu:0,derc:0});
+});
+test("Facebook qəbzi olan hazır xəbər 6 dəqiqə keçsə də Instagram-a gedir", async t => {
+  const {ctx,file} = is(t);
+  const y = {...x,id:"az-davam",sahib:false,xeberSon:now-1};
+  let derc = 0;
+  t.mock.method(V,"networks",() => [{name:"instagram",prepare:async()=>true,
+    post:async (m,b,f,l,son) => { if (await son() === "") derc++; return {ok:true,id:"ig1",link:"https://www.instagram.com/reel/ig1/"}; }}]);
+  const state = {posted:[{id:y.id,nets:["facebook"]}]};
+  const out = await P.paylas(file,y,{env,fetch:ctx.f,log:ctx.log,yalniz:["instagram"],state});
+  assert.equal(derc,1);
+  assert.equal(out[0]?.net,"instagram");
 });
 
 test("qismən çatdırılma və yeni qəbz eyni videonu eyni hesaba qaytarmır", async t => {
@@ -441,7 +452,9 @@ test("Təzə xəbər gözləyəndə vaxt, fayl və hesab fasiləsi son anda yeni
     }}]);
     await P.fbIg(file,y,{state,env:{...env,VIDEO_V2_CANLI:"1"},log:ctx.log,fetch:ctx.f,yalniz:["instagram"]});
     m.mock.restore();
-    assert.deepEqual([hazir,derc],[1,0]);
+    // Pəncərə göndəriş başladıqdan sonra keçsə də hazır fayl Instagram-a gedir.
+    // Fayl dəyişibsə və ya hesab fasilədədirsə dərc dayanır.
+    assert.deepEqual([hazir,derc], nov==="vaxt" ? [1,1] : [1,0]);
   }
 });
 

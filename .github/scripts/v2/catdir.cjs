@@ -14,14 +14,14 @@ function hesab(ad, x, fn) {
       while (s.sahib.length || s.adi.length) {
         const job = s.sahib.shift() || s.adi.shift();
         try {
-          job.resolve(job.son && Date.now() >= job.son ? null : await job.fn());
+          job.resolve(job.son && !job.davam && Date.now() >= job.son ? null : await job.fn());
         } catch (e) { job.reject(e); }
       }
       siralar.delete(ad);
     });
   }
   return new Promise((resolve, reject) => {
-    (x.sahib ? s.sahib : s.adi).push({fn,son:x.xeberSon,resolve,reject});
+    (x.sahib ? s.sahib : s.adi).push({fn,son:x.xeberSon,davam:!!x.davam,resolve,reject});
   });
 }
 function basla(file, fn, log) {

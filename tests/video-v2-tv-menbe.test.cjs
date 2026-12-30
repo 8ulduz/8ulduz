@@ -114,11 +114,26 @@ test("TV oxunuşu icazəni, kvotanı, xətanı və boş lenti ayırır",async()=
   await yoxla(row,async()=>new Response("<html>Giriş</html>"));
   await yoxla(row,async (u,o)=>{
     assert.equal(u,row.lent);
-    assert.equal(o.redirect,"error");
+    assert.equal(o.redirect,"manual");
     assert.ok(o.signal);
     return new Response(rss(""));
   });
   assert.deepEqual(hal,["icaze","xeta","icaze","limit","xeta","xeta","xeta","ok"]);
+});
+
+test("Eyni saytın RSS yönləndirməsi izlənir, başqa host keçmir",async()=>{
+  const row = kanal("Olke.az");
+  const urls = [];
+  const list = await tv.oxu(row,{now,f:async u=>{
+    urls.push(u);
+    if (urls.length===1) return new Response("",{status:301,headers:{location:"/rss/lent"}});
+    return new Response(rss(item("https://olke.az/siyaset/491703/merasim-video/")));
+  }});
+  assert.deepEqual(urls,[row.lent,"https://olke.az/rss/lent"]);
+  assert.equal(list.length,1);
+  const hal=[];
+  assert.deepEqual(await tv.oxu(row,{now,hal:s=>hal.push(s),f:async()=>new Response("",{status:301,headers:{location:"https://example.com/rss"}})}),[]);
+  assert.deepEqual(hal,["xeta"]);
 });
 
 test("Oxu.az öz lentində videosuz başlıq yerli məqalədir, video faylı sayılmır",async()=>{
@@ -156,7 +171,7 @@ test("Rəsmi RSS ünvanları ayrıca oxunur, BakuPost video işarəsini keçidd�
   for (const [ad,lent,link] of [
     ["AZƏRTAC","https://azertag.az/rss","https://azertag.az/xeber/merasim_video-4554789"],
     ["Modern.az","https://modern.az/rss","https://modern.az/az/medeniyyet/860080/tesekkur-video/"],
-    ["Olke.az","https://olke.az/rss","https://olke.az/siyaset/491703/merasim-video/"],
+    ["Olke.az","https://olke.az/rss/","https://olke.az/siyaset/491703/merasim-video/"],
     ["Bakupost","https://www.bakupost.az/rss","https://www.bakupost.az/bakida-yeni-yol-video"]
   ]) {
     const r = tv.kanallar().find(k=>k.lent===lent);

@@ -332,6 +332,8 @@ function ehtiyat({env,f=globalThis.fetch,izle=false}) {
           return;
         }
         if (!r.ok || r.redirected || Number(r.headers?.get("content-length"))>600000) {
+          // Bir kanalın yükləmə siyahısı 404 olsa da digər kanallar oxunur.
+          if (r.status===404 && yol==="playlistItems") { hal("playlist_404"); return []; }
           hal(r.status===404?"http_404":"xeta"); return;
         }
         const data=await r.json();
