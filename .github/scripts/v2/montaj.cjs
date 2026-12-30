@@ -259,7 +259,11 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
         if (addimlar.has(msg?.addim)) {
           iz.addim = job.addim = msg.addim;
           if (xeber && msg.addim === "ffmpeg") yolVer.basla(log);
-          if (xeber || k === "sahib") log("v2 mərhələ: "+k+" "+iz.addim+" +"+Math.round(performance.now()-start)+" ms");
+          if (xeber || k === "sahib") {
+            const indi = performance.now();
+            log("v2 mərhələ: "+k+" "+iz.addim+" +"+(job.addimMs ? Math.round(indi-job.addimMs) : 0)+" ms, cəm "+Math.round(indi-start)+" ms");
+            job.addimMs = indi;
+          }
           return;
         }
         bitir(msg);

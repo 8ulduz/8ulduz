@@ -5,6 +5,8 @@ const { spawnSync } = require("child_process");
 const { urlOlur } = require("./menbe.cjs");
 const Tel = require("../video-telefon.cjs"), Z = require("./zolaq.cjs");
 const MAX_BAYT = 40_000_000;
+// Montaj maşınında 4 nüvə var. Kodlama 2 sapla qalanda xəbər 6 dəqiqəni keçirdi.
+const sap = () => Math.max(2, Math.min(4, require("node:os").cpus().length || 2));
 function probe(file, run = spawnSync) {
   const r = run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height,avg_frame_rate:stream_side_data=rotation:stream_tags=rotate", "-of", "json", file], { encoding: "utf8", timeout: 15000 });
   if (r.status !== 0) return null;
@@ -268,7 +270,7 @@ function renderArgs({ file, out, ic, subs = "", yazilar = [], danisiq = [], obye
     const margin = Math.max(1920 - V.TERCUME_ALT, alt);
     extra.push("subtitles=" + filterYol(subs) + ":charenc=UTF-8:fontsdir=" + filterYol(fontDir) + ":force_style=MarginV=" + margin);
   }
-  const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_complex_threads", "1", "-threads:v", "2", "-i", file];
+  const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_complex_threads", "1", "-threads:v", String(sap()), "-i", file];
   if (trim > 0) args.push("-t", String(Math.min(180, trim)));
   if (!panel && kadrSigir(width, height)) {
     const z = `[0:v]${crop}${kadrFon(width, height, band, panel, tel, ic).replace("[vfit]", extra.length ? "[vpre]" : "[v0]")}`;
@@ -279,7 +281,7 @@ function renderArgs({ file, out, ic, subs = "", yazilar = [], danisiq = [], obye
     args.push("-vf", vf.join(","), "-map", "0:v:0");
   }
   // Əsas səs orijinaldır. Yalnız hazır, bütöv miks olduqda yig onu seçir.
-  args.push("-map", "0:a:0?", "-c:v", "libx264", "-threads:v", "2", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30");
+  args.push("-map", "0:a:0?", "-c:v", "libx264", "-threads:v", String(sap()), "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30");
   const san = trim > 0 ? Math.min(180, trim, duration || trim) : duration;
   if (maxBytes > 0 && Number.isFinite(maxBytes) && san > 0 && Number.isFinite(san)) {
     // Eyni kodlaşmada Telegram üçün 128 kbit/s səs, iki saniyəlik VBV buferi və 5% ehtiyat.
@@ -496,7 +498,7 @@ function yig(o,alt,run) {
   const axin = o.birbasa && (o.ortuk?.length || o.sil?.length);
   const fps = o.birbasa && o.fps===25 ? 25 : 30;
   const uzun = o.sahib && o.duration >= 60;
-  if (uzun || (o.teze && (axin || o.duration>=45))) args[args.indexOf("-preset")+1] = "superfast";
+  if (uzun || o.teze) args[args.indexOf("-preset")+1] = "superfast";
   args[args.indexOf("-r")+1] = String(fps);
   const giris = axin ? "[2:v]format=yuv420p," : "[0:v]fps="+fps+":eof_action=pass,";
   const graph = chain.replace(/^\[0:v\]/, giris) +
@@ -539,4 +541,4 @@ function hereketYoxdur(yollar) {
   const h = yollar.map(p => { try { return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex"); } catch { return ""; } }).filter(Boolean);
   return new Set(h).size < 2;
 }
-module.exports = { sahibMs, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, MAX_BAYT };
+module.exports = { sahibMs, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, sap, MAX_BAYT };

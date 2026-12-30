@@ -577,7 +577,7 @@ class Erase:
 def samples(file,w,h,duration,count=20):
     """Frames spread over the clip; the text plan is made once from them."""
     rate=max(.05,count/max(.2,duration))
-    proc=subprocess.Popen(['ffmpeg','-nostdin','-loglevel','error','-threads','2','-i',file,'-an','-vf',f'fps={rate:.5f}',
+    proc=subprocess.Popen(['ffmpeg','-nostdin','-loglevel','error','-threads',str(max(2,min(4,os.cpu_count() or 2))),'-i',file,'-an','-vf',f'fps={rate:.5f}',
         '-frames:v',str(count),'-pix_fmt','bgr24','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
     frames=[]
     try:
@@ -705,13 +705,13 @@ def main(file,out,config,montage=()):
         erase.order()
         restore=Restore(w,h,{**config,'ortuk':rest})
     del frames
-    ff=['ffmpeg','-nostdin','-loglevel','error','-threads','2','-filter_threads','1']
+    ff=['ffmpeg','-nostdin','-loglevel','error','-threads',str(max(2,min(4,os.cpu_count() or 2))),'-filter_threads','1']
     trim=['-t',str(config['trim'])] if (config.get('trim') or 0)>0 else []
-    dec=subprocess.Popen(ff+['-i',file,*trim,'-an','-vf',f'fps={fps}:eof_action=pass','-pix_fmt','bgr24','-c:v','rawvideo','-threads','1','-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
+    dec=subprocess.Popen(ff+['-i',file,*trim,'-an','-vf',f'fps={fps}:eof_action=pass','-pix_fmt','bgr24','-c:v','rawvideo','-threads',str(max(2,min(4,os.cpu_count() or 2))),'-f','rawvideo','pipe:1'],stdout=subprocess.PIPE)
     # The fresh-news path sends restored frames straight to the branded
     # encoder. Other callers still request a standalone intermediate file.
     command=['ffmpeg',*montage] if montage else ff+['-f','rawvideo','-pix_fmt','bgr24','-s',f'{w}x{h}','-r',str(FPS),'-i','pipe:0','-i',file,
-        '-map','0:v:0','-map','1:a:0?',*trim,'-c:v','libx264','-threads','2','-preset','ultrafast','-crf','13','-pix_fmt','yuv420p',
+        '-map','0:v:0','-map','1:a:0?',*trim,'-c:v','libx264','-threads',str(max(2,min(4,os.cpu_count() or 2))),'-preset','ultrafast','-crf','13','-pix_fmt','yuv420p',
         '-c:a','copy','-map_metadata','-1','-y',out]
     enc=subprocess.Popen(command,stdin=subprocess.PIPE)
     # Limit retained originals, even for portrait 4K footage.

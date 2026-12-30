@@ -30,7 +30,9 @@ test("Təzə xəbər montajında yalnız başlıq fonu yığcamlaşır, şəffaf
     assert.equal(a.say,9);
     assert.equal(b.say,4);
     assert.ok(Math.abs(a.isiq-b.isiq)<1/255);
-    assert.deepEqual(a.args,b.args);
+    assert.equal(a.args[a.args.indexOf("-preset")+1],"veryfast");
+    assert.equal(b.args[b.args.indexOf("-preset")+1],"superfast");
+    assert.deepEqual(a.args.map((v,i)=>a.args[i-1]==="-preset"?"preset":v), b.args.map((v,i)=>b.args[i-1]==="-preset"?"preset":v));
     assert.deepEqual(a.qalan,b.qalan);
   }
 });

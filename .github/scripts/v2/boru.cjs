@@ -461,6 +461,12 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   opts.merhele?.("kadr");
   const yollar = (opts.kadrlar || MD.kadrlar)(is, path.join(dir, "kadr"));
   if (!yollar.length) return { ok: false, sebeb: "kadr çıxmadı" };
+  // Nitq yazısı kadr baxışını gözləmir. Rədd olsa nəticə atılır.
+  const nitqSan = sec.sahib && info.duration > 180 ? 90 : info.duration;
+  const nitqQovluq = env.VIDEO_DINLE_QOVLUQ || env.KINO_DINLE_QOVLUQ;
+  const nitqGozle = !opts.yaz && canli && info.audio && env.VIDEO_YAZI !== "0" && Q.azSayilir(sec)
+    ? A.yazAsync(is, { env: { ...env, YAZI_SANIYE: String(Math.ceil(nitqSan)), VIDEO_DINLE_QOVLUQ: nitqQovluq,
+      YAZI_DEQIQ_QOVLUQ: nitqQovluq, YAZI_YERLI_CEM: "1" } }) : null;
   const sorgu = opts.sorgu || Y.sorgu;
   sec.evvelkiBasliq = Q.evvelkiBasliq(sec, state, now);
   const muqayise = sec.evvelkiBasliq ? "\nƏvvəlki xəbərin başlığı (yalnız müqayisə üçün): " + JSON.stringify(sec.evvelkiBasliq) : "";
@@ -594,7 +600,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     const dinle = e => (opts.yaz || A.yaz)(is,{env:{...e,YAZI_SANIYE:String(Math.ceil(sonS))},log});
     try {
       // Sahibin film səhnəsində adı az nitqi təsdiqləyir. Orada az və tr ayrı qalır.
-      danisiq=dinle({...env,VIDEO_DINLE_QOVLUQ:qovluq,YAZI_DEQIQ_QOVLUQ:qovluq,...(sec.sahib && hokm.kino ? {} : {YAZI_YERLI_CEM:"1"})});
+      danisiq=nitqGozle ? await nitqGozle : dinle({...env,VIDEO_DINLE_QOVLUQ:qovluq,YAZI_DEQIQ_QOVLUQ:qovluq,...(sec.sahib && hokm.kino ? {} : {YAZI_YERLI_CEM:"1"})});
       // Dil üzrə ikinci rəy nitqin özünü daşımır. Xarici səsdirsə
       // onu da dinlə. Boş hissəli nəticəni keşdən uğur kimi götürmə.
       const bos = y => y?.bos_xarici>0 || (y?.yalniz_dil && y.ikinci && y.dil && !require("../video-yazi.cjs").tercumesiz(y.dil));
