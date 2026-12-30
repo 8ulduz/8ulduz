@@ -33,7 +33,6 @@ v2 montaj: sahib cəhd 34 · 15:21:26
 v2 montaj: xeber tg-orduaz/87334 — iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir · 15:21:26
 v2 montaj: xeber ffmpeg yazi cəhd 1 · 15:21:26
 v2 mərhələ: sahib endirme +0 ms, cəm 260 ms · 15:21:27
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 29, emalda 1, son saatda 0
 v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
@@ -93,3 +92,4 @@ v2 skip: ig-17916270630310016 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-bakivaxti_media/62861 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10206dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6755dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2752dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
