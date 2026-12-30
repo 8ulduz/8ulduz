@@ -50,7 +50,6 @@ v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook limit (2
 v2 fetch: yerli dövrə 30000 ms, müddət 11388 ms, sayt fasilə 4, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 post: rss-f1d43bb61ca860f25907 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-18132424438924558 — R2 oxu capraz/ig-18132424438924558.mp4 404
 v2 post: ig-18132424438924558 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: rss-771de6e6f83e471958a2 — R2 oxu capraz/rss-771de6e6f83e471958a2.mp4 404
@@ -93,3 +92,4 @@ v2 post: tg-yenisabah/33174 — Facebook nömrəsi və ya açar yoxdur
 v2 post: hava-2026-12-27 — R2 oxu capraz/hava-2026-12-27.mp4 404
 v2 post: hava-2026-12-27 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-17894995881688569 — R2 oxu capraz/ig-17894995881688569.mp4 404
+v2 sec: demon başladı
