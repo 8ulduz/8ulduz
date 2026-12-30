@@ -314,6 +314,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
         (!job.msg.hazir || Q.azSayilir(job.msg.hazir.sec)))) continue;
     if (!job?.msg) continue;
     if (xeberler.includes(k) && job.msg.hazir && Q.montajQal(now-job.ilk) <= 0) {
+      log("v2 post: " + job.id + " — hazır video getmədi: 6 dəqiqə həddi");
       isler.delete(k);
       continue;
     }
