@@ -37,7 +37,6 @@ v2 mərhələ: sahib yoxlama +661 ms, cəm 1679 ms · 09:49:44
 v2 mərhələ: sahib nitq +19 ms, cəm 1698 ms · 09:49:44
 v2 mərhələ: sahib basliq +290 ms, cəm 1989 ms · 09:49:44
 v2 montaj: sahib basliq fakt cəhd 176 · 09:50:02
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9874dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6423dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6470dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6913dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 fetch: yerli dövrə 30677 ms, müddət 17109 ms, sayt fasilə 5, YT fasilə 
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 30, emalda 0, son saatda 1
+v2 tesdiq: 2138197340272165342 — Ümit Özdağ Çinli yarbayla arasındakı dialoqu danışıb — mesaj 5132
