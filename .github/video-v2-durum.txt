@@ -37,7 +37,6 @@ v2 mərhələ: xeber ffmpeg +1342 ms, cəm 17770 ms · 13:54:30
 v2 ölçü: xeber başlayır, video 52 s, nişan 2, başlıq 1, qalan 270 s · 13:54:30
 v2 montaj: baxis cəhd 1 · 13:54:45
 v2 montaj: önbaxış xəbərə yol verir · 13:55:06
-v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-vesti_az/103013 — yerli fayl var
 v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır
 v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
@@ -93,3 +92,4 @@ v2 skip: tg-minval_az/175595 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10119dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6669dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6716dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7159dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2666dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
