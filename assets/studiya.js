@@ -1,4 +1,5 @@
 // Yalnız «Videoxəbərə bax» basılanda. Səs saatdır — pauza və axtarışda da eyni poza.
+import { analyse, delay, score } from "./nitq.js";
 import { presenter } from "./aparici.js";
 
 const style = `
@@ -142,8 +143,10 @@ export async function openStudio(a, packet, pictures, offline=false) {
       texture.decode(),stage.querySelector("img").decode()
     ]);
     if(signal.aborted) return;
-    actor=presenter(stage.querySelector("canvas"),texture,timing);
-    const draw=()=>actor.draw(Math.max(0,audio.currentTime-.069));
+    const motion=score(timing,await analyse(timing));
+    if(signal.aborted) return;
+    actor=presenter(stage.querySelector("canvas"),texture,timing,motion);
+    const draw=()=>actor.draw(Math.max(0,audio.currentTime-delay));
     const tick=()=>{
       draw();
       if(!audio.paused) raf=requestAnimationFrame(tick);
@@ -159,7 +162,7 @@ export async function openStudio(a, packet, pictures, offline=false) {
         audio.onloadedmetadata=resolve;
         audio.onerror=reject;
       });
-      return { duration:audio.duration, frame:t=>actor.draw(Math.max(0,t-.069)) };
+      return { duration:audio.duration, frame:t=>actor.draw(Math.max(0,t-delay)) };
     }
     await audio.play().catch(()=>{ if(!signal.aborted) status.textContent="Başlamaq üçün ▶ düyməsinə basın."; });
     audio.onplaying=()=>{status.textContent="";};

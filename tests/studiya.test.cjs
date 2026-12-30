@@ -129,3 +129,41 @@ test("studiya: uzun oxunuşda jest davam edir, faciə xəbərində təmkinlidir"
   assert.ok(wrist(6.94,-1,calm)[1]-wrist(6.94,-1,t)[1]>60);
   assert.ok(wrist(9.44,1,t)[0]-wrist(8.1,1,t)[0]>60);
 });
+
+test("studiya: eyni mətndə səsin vurğusu dəyişəndə jestin vaxtı da dəyişir", async () => {
+  const {stresses,score}=await import("../assets/nitq.js");
+  const {pose}=await import("../assets/aparici.js");
+  const timing={cues:[[0,"Bu yolda hərəkət bərpa olunub."]],lips:[[520,"a"],[712,"m"],[934,"ə"],[3700,"u"]]};
+  function reading(at){
+    const samples=new Float32Array(4000);
+    samples.fill(.6,at+35,at+105);
+    const levels=stresses(samples,1000,timing.lips);
+    assert.equal(levels[1],0);
+    return score(timing,levels);
+  }
+  const a=reading(520),b=reading(934);
+  assert.equal(a.beats[0].at,520);
+  assert.equal(b.beats[0].at,934);
+  assert.ok(pose(.49,timing,a)[3][1]>pose(.49,timing,b)[3][1]);
+  const expected=pose(1.65,timing,a);
+  pose(3.5,timing,a);
+  assert.deepEqual(pose(1.65,timing,a),expected);
+  assert.ok(pose(1.65,timing,score(timing)).flat().every(Number.isFinite));
+});
+
+test("studiya: baxış, baş, dirsək və bilək jestə eyni anda çatmır", async () => {
+  const {score}=await import("../assets/nitq.js");
+  const {pose}=await import("../assets/aparici.js");
+  const t={cues:[[0,summary]],lips:[[840,"i"],[1250,"ü"],[3590,"a"]]};
+  const plan=score(t);
+  const frames=Array.from({length:180},(_,i)=>pose(i/50,t,plan));
+  const first=f=>frames.findIndex(f);
+  const eyes=first(p=>p[4][3]>.6), head=first(p=>p[0][3]>.15);
+  const elbow=first(p=>p[2][2]>.87), wrist=first(p=>p[2][3]>.83);
+  assert.ok(eyes>=0 && eyes<head && head<elbow && elbow<wrist);
+  const peak=f=>frames.map(f).indexOf(Math.max(...frames.map(f)));
+  const lift=peak(p=>p[3][1]), palm=peak(p=>p[3][3]), bend=peak(p=>p[3][5]);
+  assert.ok(lift<palm && palm<=bend && (bend-lift)*20>=100);
+  const veryShort={lips:[[30,"i"]],cues:[[0,"İki."]]};
+  assert.equal(score(veryShort).phrases[0].point,false);
+});

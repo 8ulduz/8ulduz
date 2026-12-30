@@ -12,14 +12,14 @@ const circle=Array.from({length:sides},(_,i)=>[cos(2*PI*i/sides),sin(2*PI*i/side
 // Sinənin dönüşü dirsəyin hündürlüyünü və çiyinin kameraya məsafəsini də dəyişir.
 export function joints(side,channels) {
   const [,body,right,left,torso]=channels;
-  const [az,elev,spread,twist,curl,bend]=side>0?right:left;
+  const [az,elev,spread,twist,curl,bend,wristYaw=0]=side>0?right:left;
   const [yaw,roll]=torso;
   const x=side>0?159:-170;
   const shoulder=[380+body[0]+x*cos(yaw),407-body[1]+x*sin(roll),20-x*sin(yaw)];
-  const elbow=add(shoulder,ray(side*spread,-1.29+.16*elev+.12*spread+(side>0?.12*Math.max(0,az):0)),268);
+  const elbow=add(shoulder,ray(side*spread,-1.29+.16*elev+.12*spread+(side>0?.06*(az+Math.hypot(az,.17)):0)),268);
   const wrist=add(elbow,ray(-side*az,elev),210);
-  const forward=ray(-side*az,bend+elev*.63);
-  const down=ray(-side*az,bend+elev*.63-PI/2);
+  const forward=ray(-side*(az+wristYaw),bend+elev*.63);
+  const down=ray(-side*(az+wristYaw),bend+elev*.63-PI/2);
   const across=add(add([0,0,0],down,cos(twist)),cross(forward,down),side*sin(twist));
   const palm=add([0,0,0],cross(forward,across),side);
   return {shoulder,elbow,wrist,forward,across,palm,curl};
@@ -93,7 +93,7 @@ export function arms() {
       const lateral=(i-1.5)*18;
       const base=hand(66-(i===3?7:0),lateral,0);
       const bend=curl*(.74+i*.24);
-      const finger=add(forward,across,(i-1.5)*(.09-.05*curl));
+      const finger=add(forward,across,(i-1.5)*(.072-.052*curl));
       const step=(p,l,a)=>add(add(p,finger,l*cos(a)),palm,l*sin(a));
       const a=step(base,len*.48,.14*bend), b=step(a,len*.30,.63*bend);
       const tip=step(b,len*.22,bend);
@@ -102,7 +102,7 @@ export function arms() {
         [tip,r*.75,r*.73,1.08],[step(tip,5,bend),r*.48,r*.48,1.09],
         [step(tip,7,bend),.5,.5,1.05]],across);
     }
-    const spread=1-.45*curl;
+    const spread=.90-.40*curl;
     tube([[hand(9,-14,1),12,13,1],[hand(25,-24,6),18,17,.99],
       [hand(43,-37*spread,16),15,14,.98],[hand(60,-56*spread,22),12,11,1.03],
       [hand(79,-66*spread,29),10,10,1.07],[hand(85,-69*spread,32),7,7,1.1],
