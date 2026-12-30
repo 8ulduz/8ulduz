@@ -741,7 +741,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
           if (tam && index) {
             // Növbəti kanalı yavaş cavab saxlamır. Telegram sorğularını
             // on saniyəyə yay, hər dövrədə kanal eyni vaxtda başlasın.
-            await new Promise(r=>setTimeout(r,Math.floor(10000*index/list.length)).unref?.());
+            await new Promise(r=>setTimeout(r,Math.floor(2000*index/list.length)).unref?.());
           }
           if (signal.aborted || dayandi) return;
           const vaxt=new AbortController();

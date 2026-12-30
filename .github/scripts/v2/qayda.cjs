@@ -626,11 +626,33 @@ function havaKohne(x, now) {
 function avtomatik(x) {
   return Boolean(x?.sahib || (x?.kino && x?.dil === 'az' && x?.film) || azSayilir(x));
 }
+// Etibarlı Azərbaycan mənbəsinin xəbəri yer adı yazılmasa da yerli sayılır.
+// Xarici hadisə və təhlükəsizlik rəddi bu siyahı ilə açılmır.
+let azAdlar;
+function etibarliAz(x) {
+  if (!x || x.sahib || beynelxalqVideo(x.source)) return false;
+  if (!azAdlar) {
+    const adlar = new Set();
+    for (const fayl of ["../../video-kanal.json", "../../video-yerli-tg.json", "../../video-yerli-tv.json"]) {
+      try {
+        const j = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, fayl), "utf8"));
+        for (const s of [...(j.telegram || []), ...(j.instagram || []), ...(j.tv || [])]) {
+          if (s?.ad) adlar.add(String(s.ad).toLocaleLowerCase("az"));
+          if (s?.kanal) adlar.add(String(s.kanal).toLocaleLowerCase("az"));
+          if (s?.hesab) adlar.add(String(s.hesab).toLocaleLowerCase("az"));
+        }
+      } catch { /* siyahı oxunmasa yalnız yer adı qalır */ }
+    }
+    azAdlar = adlar;
+  }
+  return [x.source, x.kanal, x.hesab].some(v => v && azAdlar.has(String(v).toLocaleLowerCase("az")));
+}
 function azSayilir(x) {
-  if (!x || x.sahib || x.kino || x._az === false || x.m === "kino" || x.m === "tamaşa" || x.m === "maraqli") return false;
+  if (!x || x.sahib || x.kino || x.m === "kino" || x.m === "tamaşa" || x.m === "maraqli") return false;
+  if (x._az === false && !(etibarliAz(x) && azHadise(x) !== false)) return false;
   if (havadir(x)) return azHadise(x) !== false;
   if (!xeberdir(x) && x.nov !== "ig") return false;
-  return azHadise(x) !== false && (x._az === true || azHadise(x) === true);
+  return azHadise(x) !== false && (x._az === true || azHadise(x) === true || etibarliAz(x));
 }
 // Əvvəlki jurnallarda pay sahəsi olmaya və ya bot təsdiqi "diger" yazıla bilər.
 function payNovu(p) {
@@ -731,5 +753,5 @@ module.exports = {
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, sahibXeber, berpaMesaji, paketHesab, FASILEDE, redmi,
-  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, PROSES_XEBER_MS, PROSES_SAHIB_MS, azPay, pilleOf, siraQur,
+  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, etibarliAz, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, PROSES_XEBER_MS, PROSES_SAHIB_MS, azPay, pilleOf, siraQur,
 };

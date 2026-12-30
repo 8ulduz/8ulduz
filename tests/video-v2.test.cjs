@@ -750,6 +750,9 @@ test("Azərbaycan xəbəri yerlidir; xarici hadisə və hava ayrıdır", () => {
   assert.equal(Q.azHadise({ title: "Qubada piyadaya yol verən avtomobil arxadan vurulub", text: "" }), true);
   assert.equal(Q.azHadise({ title: "Şəmkirin Zəyəm qəsəbəsində ev yanıb", text: "" }), true);
   assert.equal(Q.azSayilir({ title: "Rubinyan müxalifətçilərdən danışıb", text: "", az: true, nov: "tg" }), false);
+  assert.equal(Q.azSayilir({ title: "Yeni qərarla bağlı açıqlama verildi", text: "", nov: "tg", source: "Oxu.az" }), true);
+  assert.equal(Q.azSayilir({ title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Çexiya", nov: "tg", source: "Oxu.az" }), false);
+  assert.equal(Q.azSayilir({ title: "Yeni qərarla bağlı açıqlama verildi", text: "", nov: "tg", source: "naməlum" }), false);
   assert.equal(Q.azHadise({ title: "Praqada Ferrari avtobusu dayanacağına çırpıldı", text: "Çexiya" }), false);
   assert.equal(Q.azHadise({ title: "Paşinyan Mayamidə velosiped sürür", text: "ABŞ" }), false);
   assert.equal(Q.azHadise({ title: "Alman siyasətçi İsrailin hökumətinə çağırıb", text: "" }), false);
