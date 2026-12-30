@@ -8,7 +8,8 @@ const fs = require("fs"), path = require("path");
 const SITE = "https://8ulduz.az/";
 const KEEP_S = 31 * 86400;
 const MAX = 200;
-const RESEND_S = 6 * 3600; // günlük arxiv səhifəsi dəyişibsə ən tez bu qədər sonra yenidən bildirilir
+const CHECK_MS = 120e3; // canlı yoxlamaların ümumi vaxtı: sayt ləng olanda addım social.yml-in 7 dəqiqəsini yemir, qalanı növbəti dövrəyə qalır
+const RESEND_S = 6 * 3600; // günlük arxiv və ya oyun səhifəsi dəyişibsə ən tez bu qədər sonra yenidən bildirilir
 
 function keyOf(dir) {
   const f = fs.readdirSync(dir).find(n => /^[0-9a-f]{32}\.txt$/.test(n) && fs.readFileSync(path.join(dir, n), "utf8").trim() === n.slice(0, 32));
@@ -16,6 +17,7 @@ function keyOf(dir) {
 }
 
 // Hələ bildirilməmiş, 31 gündən gənc xəbər səhifələri, ən yenisi birinci.
+const STAMP = /<meta name="dcterms\.modified" content="([^"]*)"/;
 function pending(index, sent, now) {
   return Object.entries(index || {})
     .filter(([id, row]) => /^[0-9a-f]{16}$/.test(id) && Array.isArray(row) && now / 1000 - row[0] < KEEP_S && !sent[id])
@@ -36,16 +38,17 @@ function sitemapPages(...xmls) {
 
 // Günlük arxivin (xeber/gun/) sitemap.xml-dəki lastmod-u {yol: saniyə}: lastmod səhifənin dəyişdiyi vaxtdır (updater._write_stamped).
 // Bugünkü gün ilk dəfə gecə yarısı, demək olar boş bildirilir; böyüdükcə (və gec qoşulan xəbərlə dünənki) yenidən bildirilir.
+// Oyun səhifəsi (idman/oyun/, komanda-sehife.cjs) də belədir: oyundan əvvəl hesabsız bildirilir, nəticə yazılanda yenidən.
 function archiveChanges(xml) {
   const out = {};
   for (const m of String(xml || "").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
     const rel = m[1].startsWith(SITE) ? m[1].slice(SITE.length) : "", t = Date.parse(m[2]);
-    if (/^xeber\/gun\/(?:\d{4}-\d{2}-\d{2}\/)?$/.test(rel) && Number.isFinite(t)) out[rel] = Math.floor(t / 1000);
+    if (/^(?:xeber\/gun\/(?:\d{4}-\d{2}-\d{2}\/)?|idman\/oyun\/[a-z0-9-]+\/[a-z0-9-]+\/)$/.test(rel) && Number.isFinite(t)) out[rel] = Math.floor(t / 1000);
   }
   return out;
 }
 
-async function run({ index, state, key, pages = [], changed = {}, now = Date.now(), fetch: f = globalThis.fetch, log = console.log }) {
+async function run({ index, state, key, pages = [], changed = {}, now = Date.now(), clock = Date.now, fetch: f = globalThis.fetch, log = console.log }) {
   let sent = state.sent = Object.fromEntries(Object.entries(state.sent || {}).filter(([, t]) => now / 1000 - t < KEEP_S));
   if (!key) { log("indexnow: açar faylı yoxdur"); return []; }
   if (state.key !== key) {
@@ -68,14 +71,18 @@ async function run({ index, state, key, pages = [], changed = {}, now = Date.now
     log("indexnow: açar faylı hələ yayımlanmayıb və ya uyğun gəlmir");
     return [];
   }
-  const ids = [];
+  const ids = [], until = clock() + CHECK_MS;
   for (const id of candidates) {
+    if (clock() > until) break;
     const ok = await f(`${SITE}xeber/${id}/`, { method: "HEAD", signal: AbortSignal.timeout(10000) }).then(r => r.status === 200, () => false);
     if (ok) ids.push(id);
   }
   const live = [];
   for (const p of extra) {
-    const ok = await f(`${SITE}${p}`, { method: "HEAD", signal: AbortSignal.timeout(10000) }).then(r => r.status === 200, () => false);
+    if (clock() > until) break;
+    // Dəyişən səhifə: Pages hələ köhnə versiyanı verirsə (dcterms.modified lastmod-dan köhnədir) növbəti dövrəyə qalır.
+    const ok = await f(`${SITE}${p}`, { method: changed[p] ? "GET" : "HEAD", signal: AbortSignal.timeout(10000) })
+      .then(async r => r.status === 200 && (!changed[p] || !(Date.parse(STAMP.exec(await r.text())?.[1]) / 1000 < changed[p])), () => false);
     if (ok) live.push(p);
   }
   if (!ids.length && !live.length) { log("indexnow: yeni səhifə yoxdur"); return []; }
@@ -106,8 +113,8 @@ async function main() {
   let index = {};
   try { index = JSON.parse(fs.readFileSync("xeber/index.json", "utf8")); } catch {}
   const read = f => { try { return fs.readFileSync(f, "utf8"); } catch { return ""; } };
-  const map = read("sitemap.xml");
-  await run({ index, state, key: keyOf("."), pages: sitemapPages(map, read("sitemap-movzu.xml")), changed: archiveChanges(map) });
+  const map = read("sitemap.xml"), sport = read("sitemap-idman.xml"); // komanda, oyun və liqa səhifələri sonda: 200-lük yer əvvəl qalanlarındır
+  await run({ index, state, key: keyOf("."), pages: sitemapPages(map, read("sitemap-movzu.xml"), sport), changed: { ...archiveChanges(map), ...archiveChanges(sport) } });
   fs.mkdirSync(path.dirname(stateFile), { recursive: true });
   fs.writeFileSync(stateFile, JSON.stringify(state));
 }

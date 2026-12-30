@@ -45,7 +45,7 @@ function loadApp(root) {
   // videoları (video-dunya.cjs). policyViolation belə mənbəni bütünlüklə rədd edir (siyahı lent üçündür); burada qırmızı xətt 2-nin xarici
   // mənbə qaydası tətbiq olunur: mətndə Azərbaycan və rəhbərliyi (azTerms) olmamalı, ünvan bağlı sayt (blockedHosts) olmamalıdır.
   // Qayda faylı yüklənməyibsə hər şey rədd olunur.
-  const app = vm.runInContext(`({ clubMatches, policyViolation, REGION_TABS, SPORT_TABS, CATS, CITIES, wxCode,
+  const app = vm.runInContext(`({ clubMatches, policyViolation, REGION_TABS, SPORT_TABS, SPORT_TEAMS, CATS, CITIES, wxCode, decode, byDate, ordTur,
     xariciPozur: a => !POLICY || !POLICY_AZ || onHost(hostOf(String(a?.sourceUrl ?? "")), POLICY.blockedHosts || []) || policyTest(POLICY_AZ, \`\${a?.title || ""} \${a?.summary || ""}\`) })`, context);
   // Sahibin istisnası (sahib, 2026-12-11: Heydər Əliyev videoları bota göndərildi, «Müxalifət deyil»; seçim: «Yalnız mənim göndərdiyim»):
   // sahibin Telegram botuna ÖZÜ göndərdiyi video Azərbaycan və rəhbərliyi mövzusunda olsa da xarici mənbə qaydasından keçir. Bağlı sayt
@@ -60,6 +60,9 @@ function sahibIzin(a, env = process.env) {
   const id = String(env.SAHIB_IZIN_ID || "");
   return /^\d{5,25}$/.test(id) && new RegExp(`/status/${id}(?!\\d)`).test(String(a?.sourceUrl ?? a?.link ?? ""));
 }
+
+// Klub mövzuları: app.js-in komanda.js-ə verdiyi siyahı ilə eynidir (mountTeam topics).
+const sportTeams = app => app.SPORT_TEAMS.flatMap(g => g.items).filter(t => t.name !== "Milli komanda");
 
 // Hər mövzu: bölgə/alt bölmə və onun içindəki rayonlar/komandalar. parent: üst mövzu (keçidlər üçün).
 function topics(app) {
@@ -140,8 +143,15 @@ function oldItems(file) {
 // Rayonun namaz və hava səhifələri (updater.py write_subpages; sahib 2026-11-13): yalnız səhifəsi yazılmış olanlara keçid verilir.
 // Şəhər ünvanı defissizdir (updater.city_slug); «abseron-xizi» kimi bölgənin öz səhifəsi yoxdur, keçid də çıxmır.
 const SERVICES = [["namaz", t => `${t.label}: namaz vaxtları`], ["hava", t => `${t.label}: hava proqnozu`]];
-function services(root, t) {
-  if (t.kind !== "rayon") return "";
+// Klubun və ya liqanın səhifəsi (oyunlar, nəticələr, cədvəl; komanda-sehife.cjs): uyğunluğu o skript hesablayıb siyahı səhifəsində saxlayır.
+function teamPages(root) {
+  try { return JSON.parse(fs.readFileSync(path.join(root, "idman/komanda/index.html"), "utf8").match(/<script type="application\/json" id="xeber">([\s\S]*?)<\/script>/)[1]).topics || {}; } catch { return {}; }
+}
+function services(root, t, teams = {}) {
+  if (t.kind !== "rayon") {
+    const rel = t.kind === "idman" && Object.hasOwn(teams, t.slug) ? String(teams[t.slug]) : "";
+    return /^idman\/(?:komanda\/(?:[a-z0-9-]+\/)?|liqa\/[a-z0-9-]+\/)$/.test(rel) && fs.existsSync(path.join(root, rel, "index.html")) ? rel : "";
+  }
   const slug = t.slug.replace(/-/g, "");
   return SERVICES.filter(([dir]) => fs.existsSync(path.join(root, "bolme", dir, slug, "index.html"))).map(([dir]) => dir).join(",");
 }
@@ -157,7 +167,7 @@ function page(t, items, all, stories, now, bot = "", svc = "") {
   const kin = all.filter(x => x.kind === t.kind && x !== t && (t.parent ? x.parent === t.parent || x === t.parent : x.parent === t));
   const rel = kin.length ? `<p class="rel"><b>${t.parent ? "Digər" : "Daxilində"}:</b> ${kin.map(x => `<a href="${SITE}${x.kind}/${x.slug}/">${esc(x.label)}</a>`).join(" ")}</p>` : "";
   const city = t.slug.replace(/-/g, ""), has = svc ? svc.split(",") : [];
-  const svcLinks = has.length ? `<p class="rel"><b>Xidmətlər:</b> ${SERVICES.filter(([dir]) => has.includes(dir)).map(([dir, text]) => `<a href="${SITE}bolme/${dir}/${city}/">${esc(text(t))}</a>`).join(" ")}</p>` : "";
+  const svcLinks = t.kind === "idman" ? (svc ? `<p class="rel"><b>Oyunlar:</b> <a href="${SITE}${svc}">${svc === "idman/komanda/" ? "Komandalar və liqalar" : esc(t.label)}: oyunlar, nəticələr və cədvəl</a></p>` : "") : has.length ? `<p class="rel"><b>Xidmətlər:</b> ${SERVICES.filter(([dir]) => has.includes(dir)).map(([dir, text]) => `<a href="${SITE}bolme/${dir}/${city}/">${esc(text(t))}</a>`).join(" ")}</p>` : "";
   const crumb = t.parent ? ` › <a href="${SITE}${t.kind}/${t.parent.slug}/">${esc(t.parent.label)}</a>` : "";
   const intro = items.length ? `Son ${KEEP_DAYS} gündə ${esc(t.label)} haqqında ${items.length} xəbər. Siyahı avtomatik yenilənir.` : esc(desc);
   const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: h1, url, inLanguage: "az",
@@ -176,7 +186,7 @@ function run(root, { now = Date.now(), app = loadApp(root) } = {}) {
   const rows = readRows(root).filter(a => !app.policyViolation(a));
   let stories = {};
   try { stories = JSON.parse(fs.readFileSync(path.join(root, "xeber/index.json"), "utf8")) || {}; } catch {}
-  const all = topics(app), cutoff = now - KEEP_DAYS * 86400e3, map = [], bot = botOf(root);
+  const all = topics(app), cutoff = now - KEEP_DAYS * 86400e3, map = [], bot = botOf(root), teams = teamPages(root);
   let written = 0;
   for (const t of all) {
     const pool = t.kind === "rayon" ? rows.filter(a => a.category !== "idman") : rows.filter(a => a.category === "idman");
@@ -189,7 +199,7 @@ function run(root, { now = Date.now(), app = loadApp(root) } = {}) {
     for (const i of [...fresh, ...oldOk]) if (i?.u && i.t && !byUrl.has(i.u) && (Date.parse(i.d) || now) >= cutoff) byUrl.set(i.u, i);
     const items = [...byUrl.values()].sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, KEEP);
     const same = JSON.stringify(items) === JSON.stringify(old.items);
-    const exists = fs.existsSync(file), svc = services(root, t);
+    const exists = fs.existsSync(file), svc = services(root, t, teams);
     // Xidmət keçidi yarananda (və ya itəndə) və şablon dəyişəndə səhifə bir dəfə gözləmədən yazılır: yoxsa xəbəri dəyişməyən rayon
     // keçidsiz (və ya köhnə düzülüşdə) qalardı.
     const write = !exists || svc !== old.svc || old.v !== TPL || oldOk.length !== old.items.length || (!same && now - old.at >= REWRITE_MS);
@@ -207,7 +217,7 @@ function run(root, { now = Date.now(), app = loadApp(root) } = {}) {
   return { topics: all.length, written, indexed: map.length };
 }
 
-module.exports = { run, slugify, topics, loadApp, sahibIzin, KEEP_DAYS, MIN_INDEX };
+module.exports = { run, slugify, topics, loadApp, sportTeams, sahibIzin, KEEP_DAYS, MIN_INDEX };
 if (require.main === module) {
   const r = run(path.resolve(process.argv[2] || "."));
   console.log(`mövzu səhifələri: ${r.topics} mövzu, ${r.written} yazıldı, ${r.indexed} sitemap-də`);

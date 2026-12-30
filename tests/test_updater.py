@@ -1531,7 +1531,7 @@ class CupGamesTest(unittest.TestCase):
         self.assertTrue(walkover["day"], "saat yoxdursa yalnız tarix")
         self.assertEqual(walkover["round"], "Yarımfinal")
         self.assertEqual(pen["pen"], "4–3")
-        self.assertEqual(off["state"], "off")
+        self.assertEqual((off["state"], off["why"]), ("off", "canc"), "ləğv edilən oyun təxirə salınan deyil")
         self.assertFalse(off["played"], "şərhdəki 3–0 hesab deyil")
 
     def test_cup_places_and_dates_without_a_year_or_a_single_day(self):
@@ -1610,6 +1610,10 @@ class WorldGamesTest(unittest.TestCase):
         self.assertFalse(games[1]["played"])
         self.assertNotIn("hs", games[1], "oynanmamış oyunda hesab göstərilmir")
         self.assertEqual(games[2]["state"], "off")
+        self.assertNotIn("why", games[2], "təxirə salınıb")
+        with contextlib.redirect_stdout(io.StringIO()):
+            rows = updater.tsdb_games([self.event(home_score=None, away_score=None, status=s) for s in ("CANC", "Cancelled", "ABD", "PST")], self.TEAMS)
+        self.assertEqual([(g["state"], g.get("why")) for g in rows], [("off", "canc"), ("off", "canc"), ("off", "abd"), ("off", None)])
 
     def test_finished_round_is_never_asked_again(self):
         ago = lambda **k: (self.NOW - datetime.timedelta(**k)).isoformat()
@@ -1679,6 +1683,30 @@ class WorldGamesTest(unittest.TestCase):
         merged = updater.nba_merge(old, fresh)
         self.assertEqual(len(merged), 2)
         self.assertEqual(merged[0]["hs"], 2, "hesabı olan sətir qalır")
+
+    def test_nba_merge_two_pages_with_different_scores_do_not_flap(self):
+        # 2026-12-25: eyni oyun 13 gündə 313 dəfə 113:105 ↔ 113:106 dəyişib, hər dəfə yeni yazılış
+        row = lambda **k: dict({"date": "2026-12-01T12:00:00+00:00", "home": "a", "away": "b", "played": True, "hs": 113, "as": 105}, **k)
+        guest = row(**{"as": 106})
+        games = updater.nba_merge([], {"b": [guest]})
+        self.assertEqual(games[0]["as"], 106, "başqa mənbə yoxdursa qonağın səhifəsi də yarayır")
+        for fresh in ({"a": [row()]}, {"b": [guest]}, {"b": [guest], "a": [row()]}, {"a": [row()], "b": [guest]}, {"b": [dict(guest, played=False)]}):
+            games = updater.nba_merge(games, fresh)
+            self.assertEqual([(g["hs"], g["as"], g["played"]) for g in games], [(113, 105, True)], str(list(fresh)))
+        self.assertEqual(updater.nba_merge(games, {"a": [row(hs=114)]})[0]["hs"], 114, "ev sahibinin səhifəsindəki düzəliş götürülür")
+        self.assertEqual(updater.nba_merge(games, {"a": [], "b": []}), [], "heç bir səhifədə olmayan oyun qalmır")
+
+    def test_new_season_does_not_inherit_last_seasons_games(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(updater, "TEAM_DIR", pathlib.Path(d)):
+            (pathlib.Path(d) / "braziliya.json").write_text(json.dumps({"id": "braziliya", "key": "2026", "games": [{"played": True}]}), encoding="utf-8")
+            self.assertEqual(updater._season_doc({"id": "braziliya", "key": "2026"})["games"], [{"played": True}])
+            self.assertEqual(updater._season_doc({"id": "braziliya", "key": "2027"}), {})
+            self.assertEqual(updater._season_doc({"id": "yox", "key": "2027"}), {})
+        source = (pathlib.Path(updater.__file__)).read_text(encoding="utf-8")
+        body = source[source.index("def update_team_pages("):]
+        body = body[:body.index("\ndef ", 10)]
+        self.assertEqual(body.count("_season_doc(doc)"), 3, "TheSportsDB, NBA və OpenLigaDB: üçü də mövsümə baxır")
+        self.assertNotIn("_read_json(TEAM_DIR / f\"{doc['id']}.json\"", body)
 
     def test_nba_refresh_asks_few_teams_and_waits(self):
         teams = {f"t{i}": {"name": f"Klub {i}"} for i in range(8)}

@@ -417,6 +417,22 @@ topic_pages() {
   return 0
 }
 
+# Komanda, oyun və liqa səhifələri (idman/komanda/, idman/oyun/, idman/liqa/, sitemap-idman.xml; 2026-12-25): data/futbol-dan, şəbəkəsiz.
+# topic_pages-dən sonra: klubun mövzu səhifəsinə keçid verir. Alınmasa əvvəlki səhifələr qalır, yarımçıq yazılan yeniləri silinir.
+team_pages() {
+  command -v node >/dev/null 2>&1 || return 0
+  if ! env -u GH_TOKEN -u GITHUB_TOKEN timeout -k 5 60 node "$REPO_DIR/.github/scripts/komanda-sehife.cjs" "$REPO_DIR"; then
+    echo "::warning::Komanda səhifələri yazılmadı, əvvəlkilər qalır"
+    # Hər yol ayrıca: biri HEAD-də yoxdursa (ilk yayım, oyunsuz ara) bir əmr heç birini qaytarmırdı.
+    local name
+    for name in idman/komanda idman/oyun idman/liqa sitemap-idman.xml; do
+      git -C "$REPO_DIR" checkout -q HEAD -- "$name" 2>/dev/null
+      git -C "$REPO_DIR" clean -fdq -- "$name" 2>/dev/null
+    done
+  fi
+  return 0
+}
+
 # Öz xəbərlər (yalnız açarla yaranır; açarsız fayl yoxdur və bu funksiya heç nə etmir): main-ə çatmış sətir faylının nüsxəsi.
 # Sürətli dövrə lentə yalnız bu nüsxədəki sətirləri qatır (updater.read_own_rows): kart birbaşa xəbərin səhifəsinə aparır, səhifə
 # isə sayta yalnız main yazılışı və Pages yayımı ilə çatır. $1: nüsxənin görünməsinə qədər gözləmə, saniyə (Pages yayımı).
@@ -450,6 +466,7 @@ publish_main() {
     if [ -d "$WORK/icmal" ]; then rm -rf "$REPO_DIR/icmal"; cp -a "$WORK/icmal" "$REPO_DIR/icmal"; fi   # günün icmalı (updater.write_digest)
     prerender_home
     topic_pages
+    team_pages
     # GOOD yenilənərkən oxunmuş ola bilər: commit-dən əvvəl yenidən yoxla.
     for name in $(py_t 20 "$PY" "$CUR/.github/scripts/check_outputs.py" "$REPO_DIR" || check_lkg "$REPO_DIR"); do
       git -C "$REPO_DIR" checkout -q HEAD -- "$name" 2>/dev/null || rm -f "$REPO_DIR/$name"
@@ -458,7 +475,7 @@ publish_main() {
     if [ -d "$REPO_DIR/x" ]; then git -C "$REPO_DIR" add x 2>/dev/null; fi
     if [ -d "$REPO_DIR/xeber" ]; then git -C "$REPO_DIR" add xeber 2>/dev/null; fi
     if [ -d "$REPO_DIR/icmal" ]; then git -C "$REPO_DIR" add icmal 2>/dev/null; fi   # ayrıca: qovluq yoxdursa yuxarıdakı add pozulmasın
-    for name in rayon idman sitemap-movzu.xml; do [ -e "$REPO_DIR/$name" ] && git -C "$REPO_DIR" add "$name" 2>/dev/null; done   # mövzu səhifələri (topic_pages)
+    for name in rayon idman sitemap-movzu.xml sitemap-idman.xml; do [ -e "$REPO_DIR/$name" ] && git -C "$REPO_DIR" add "$name" 2>/dev/null; done   # mövzu, komanda və oyun səhifələri (topic_pages, team_pages)
     if git -C "$REPO_DIR" diff --cached --quiet; then
       touch "$STATE/code-sync"
       return 0

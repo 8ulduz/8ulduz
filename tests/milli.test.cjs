@@ -31,6 +31,11 @@ test("milli: the Wikipedia group page becomes a team-page document (table, notes
   assert.throws(() => M.parsePage(PAGE.replace("<td>3</td><td>1</td><td>2</td>", "<td>3</td><td>9</td><td>2</td>"), ML_D), /ziddiyyət/, "səhv redaktə yazılmır");
 });
 
+test("milli: a cancelled and an abandoned match are not called postponed (2026-12-25)", () => {
+  const why = word => { const g = M.parsePage(PAGE.replace("Match 6", word), ML_D).games.at(-1); return [g.state, g.why]; };
+  assert.deepEqual([why("Postponed"), why("Cancelled"), why("Abandoned"), why("Match 6")], [["off", undefined], ["off", "canc"], ["off", "abd"], [undefined, undefined]]);
+});
+
 test("milli: asks Wikipedia rarely (6 h, 30 min on match days, 2 per cycle) and keeps the old file when it fails", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "milli-"));
   const asked = [];

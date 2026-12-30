@@ -42,7 +42,7 @@ _GENERIC = {"fc", "cf", "sc", "afc", "fk", "kv", "sk", "ac", "as", "ssc", "us", 
             "club", "football", "futbol", "klubu", "kulubu", "spor", "de", "del", "la", "le", "the", "of", "фк", "клуб", "бк", "pfk", "пфк"}
 # Bir sözlük ad yalnız bu siyahıda deyilsə: ümumi söz və ya bir neçə klubun adıdır.
 _COMMON = {"real", "inter", "city", "united", "sporting", "athletic", "atletico", "union", "national", "nacional", "olympic", "dynamo",
-           "dinamo", "sport", "racing", "royal", "young", "boys", "star", "red", "rapid", "saint", "san", "santa", "west", "north", "south",
+           "dinamo", "sport", "racing", "royal", "palace", "villa", "forest", "young", "boys", "star", "red", "rapid", "saint", "san", "santa", "west", "north", "south",
            "east", "new", "fc", "реал", "интер", "динамо", "спорт", "lens", "nice",
            "angers", "brest", "metz", "lorient", "paris", "le", "al", "fenix", "orlando", "austin", "miami", "chicago", "dallas", "houston",
            "toronto", "portland", "nashville", "charlotte", "cincinnati", "philadelphia", "columbus", "atlanta", "minnesota", "detroit",
