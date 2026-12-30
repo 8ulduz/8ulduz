@@ -1,15 +1,3 @@
-v2 montaj: baxis nitq replika cəhd 1 · 18:16:40
-v2 montaj: sahib cəhd 43 · 18:16:56
-v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 18:17:12
-v2 montaj: sahib endirme alinmadi cəhd 43 · 18:17:12
-v2 gecikme: 2138305212645585249 — Dünya Azərbaycanlılarının Həmrəyliyi Günü! — aşkar 7579 s, endirmə 0 s, tərcümə 2 s, montaj 307 s, yükləmə 52 s, cəmi 7969 s, təzə deyil telegram=https://t.me/sekkizulduz_az/2301
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 138 s · 18:17:25
-v2 montaj: baxis cəhd 1 · 18:17:25
-v2 mərhələ: xeber endirme +0 ms, cəm 15932 ms · 18:17:41
-v2 mərhələ: xeber kadr +8 ms, cəm 15940 ms · 18:17:41
-v2 mərhələ: xeber yoxlama +85 ms, cəm 16025 ms · 18:17:41
-v2 mərhələ: xeber nitq +14910 ms, cəm 30935 ms · 18:17:56
-v2 montaj: baxis 2138333729055793262 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 18:17:56
 v2 montaj: baxis basliq fakt cəhd 1 · 18:17:56
 v2 montaj: baxis cəhd 1 · 18:18:06
 v2 mərhələ: xeber basliq +10073 ms, cəm 41007 ms · 18:18:06
@@ -18,23 +6,14 @@ v2 ölçü: xeber başlayır, video 64 s, nişan 3, başlıq 0, qalan 172 s · 1
 v2 montaj: önbaxış xəbərə yol verir · 18:18:23
 v2 montaj: xeber rss-103126bc4e3a9361af69 — Bərpa və montaj vaxtı bitdi (timeout) · 18:20:16
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 18:20:16
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 tesdiq: 2138316117659537556 — 1972-ci ildə Apollon 16 astronavtının Ay səthində xüsusi nəqliyyat vasitəsini idarə etməsi. — mesaj 5207
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 12, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10384dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6934dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6981dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7424dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2931dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204848 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 26 s · 18:21:11
-v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 24, emalda 1, son saatda 2
 v2 mərhələ: xeber endirme +0 ms, cəm 1146 ms · 18:21:12
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mərhələ: xeber kadr +2259 ms, cəm 3405 ms · 18:21:14
 v2 mərhələ: xeber yoxlama +492 ms, cəm 3897 ms · 18:21:15
 v2 mərhələ: xeber nitq +26 ms, cəm 3922 ms · 18:21:15
 v2 mərhələ: xeber basliq +259 ms, cəm 4182 ms · 18:21:15
-v2 post: instagram — son 24 saatda API ilə 72/100
 v2 mərhələ: xeber ffmpeg +3187 ms, cəm 7368 ms · 18:21:18
 v2 ölçü: xeber başlayır, video 81 s, nişan 1, başlıq 0, qalan 319 s · 18:21:18
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 12, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10385dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6934dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6981dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7424dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2931dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204848 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -76,8 +55,24 @@ v2 montaj: sahib cəhd 121 · 18:23:44
 v2 montaj: xeber tg-oxuaze/204848 — Bərpa və montaj vaxtı bitdi (timeout) · 18:23:44
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 18:23:44
 v2 mərhələ: sahib endirme +0 ms, cəm 2237 ms · 18:23:46
-v2 skip: tg-mediaaznews/219696 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138312323487908091 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10387dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6936dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6984dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2934dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 297 s · 18:24:03
+v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
+v2 mərhələ: sahib kadr +17792 ms, cəm 20029 ms · 18:24:04
+v2 mərhələ: sahib yoxlama +0 ms, cəm 20029 ms · 18:24:04
+v2 mərhələ: sahib nitq +0 ms, cəm 20029 ms · 18:24:04
+v2 mərhələ: sahib basliq +0 ms, cəm 20029 ms · 18:24:04
+v2 mərhələ: xeber endirme +0 ms, cəm 1695 ms · 18:24:04
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10387dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6937dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6984dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2934dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 18:24:19
+v2 montaj: sahib basliq fakt cəhd 121 · 18:24:19
+v2 mərhələ: xeber kadr +15356 ms, cəm 17051 ms · 18:24:20
+v2 mərhələ: xeber yoxlama +0 ms, cəm 17051 ms · 18:24:20
+v2 mərhələ: xeber nitq +0 ms, cəm 17051 ms · 18:24:20
 v2 skip: 2138310162305744938 — mövzu seçimi bağlıdır
 v2 skip: 2138309559462859147 — təhlükəsizlik rəddi yapışıqdır (qan: Hokli yaxınlığında yanacaqdoldurma məntəqəsində atışma baş verib.)
 v2 skip: 2138307194487550015 — mövzu seçimi bağlıdır
@@ -91,5 +86,10 @@ v2 skip: 2138299758213312673 — mövzu seçimi bağlıdır
 v2 skip: tg-aztv_resmi/50684 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-apa_tv/42248 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116546 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10387dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6936dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6984dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2934dəq sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 13, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 3 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10388dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6937dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6984dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2934dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 19102 ms — gələn 210, blok 23, köhnə 19, təkrar 94, sahib 0, təcili 0, az 2, dünya 45, geniş 0, 6dəq-az 2, kvota-az 0
+v2 montaj: baxis cəhd 2 · 18:24:39
+v2 fetch: əlavə lent 47/66, fasilə 5, müddət 19898 ms, Qarabağ Media xeta, Femida.az vaxt, DOST Agentliyi vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
