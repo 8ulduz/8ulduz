@@ -1052,7 +1052,11 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     } finally { clearTimeout(saatci); }
     await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen, nets.tekrar);
     const qalanPost = (state.posted || []).findLast(p => p.id === String(sec.id));
-    if (qalanPost?.qalan?.length) require("./capraz.cjs").saxla(dir, sec.id, fayl);
+    if (qalanPost?.qalan?.length) {
+      const Cpr = require("./capraz.cjs");
+      Cpr.saxla(dir, sec.id, fayl);
+      await Cpr.saxlaUzaq(sec.id, fayl, { env, f }).catch(() => false);
+    }
     if (!sec.sahib && nets.length && !nets.some(n=>n.net==="tiktok")) {
       try {
         if (N.avtoPaket(state,env,dir,fayl,sec,saat()))
@@ -1088,6 +1092,11 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
 async function caprazGonder({ state, dir, env, log, now, f, opts }) {
   const Cpr = require("./capraz.cjs");
   Cpr.isaretle(state);
+  for (const p of state.posted || []) {
+    if (!Cpr.qalan(p).length) continue;
+    const varMi = await Cpr.berpa(dir, p, { env, f }).catch(() => false);
+    if (!varMi && Cpr.birDefe(p.id)) setir(log, "post", p.id + " — qalan hesab üçün hazır fayl tapılmadı", env);
+  }
   const is = Cpr.novbeti(state, dir);
   if (!is) return;
   const pay = R.plan(state, now, env, { id: is.p.id, pay: "az", az: true });
@@ -1100,6 +1109,8 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
   if (!rez.ok) { setir(log, "post", is.p.id + " — qalan " + net + " getmədi: " + rez.sebeb, env); return; }
   const nets = await (opts.paylas || P.paylas)(is.file, x, { env, fetch: f, log, state, yalniz: rez.yalniz, qebz: H.qebz(state, x, env, f) });
   await H.bitir(state, x, now, (nets || []).map(n => n.net), env, f, nets?.qeyriMueyyen, nets?.tekrar);
+  const sonra = (state.posted || []).findLast(p => p.id === String(is.p.id));
+  if (sonra && !Cpr.qalan(sonra).length) await Cpr.silUzaq(is.p.id, { env, f }).catch(() => false);
   setir(log, "post", is.p.id + " — qalan hesab " + ((nets || []).map(n => n.net).join(", ") || "getmədi"), env);
 }
 module.exports = { sigmir, silVaxti, boru, emal, siyasetVarsayilan, yerliKanal, caprazGonder };
