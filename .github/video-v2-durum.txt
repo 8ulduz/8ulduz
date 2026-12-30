@@ -36,7 +36,6 @@ v2 mərhələ: sahib ffmpeg +283007 ms · 05:19:43
 v2 mərhələ: xeber basliq +30895 ms · 05:19:43
 v2 mərhələ: xeber ffmpeg +32362 ms · 05:19:44
 v2 ölçü: xeber başlayır, video 81 s, nişan 1, başlıq 0, qalan 256 s · 05:19:44
-v2 sahib: 3 növbədə, təzə 0
 v2 mix: Instagram Reels baxışları 1087, mövzular 17
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 5 namizəd (başqa 4, keçdi 1): 2135726299671142863 9606dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6155dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6203dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6646dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38895 5dəq keçdi
@@ -93,3 +92,4 @@ v2 skip: 2138107825884979373 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2138102949834580254 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9608dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6157dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6205dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6648dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 3 növbədə, təzə 0
