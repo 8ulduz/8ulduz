@@ -55,6 +55,50 @@ class SesTest(unittest.TestCase):
         live = [{"id": "b" * 16, "title": "Təzə"}, {"id": "a" * 16, "title": "Köhnə"}]
         self.assertEqual([a["title"] for a in ses.merged(feed, live)], ["Təzə", "Köhnə"])
 
+    def test_babek_reads_a_bit_faster_at_plus_15(self):
+        # Sahib, 2026-12-30: aparıcı tempi. APA ölçüsü: +0% 117, +12% 131, +15% 134 söz/dəq — aralığın yuxarısı.
+        self.assertEqual(ses.RATE, "+15%")
+        src = (ROOT / ".github" / "scripts" / "ses.py").read_text(encoding="utf-8")
+        self.assertIn('Communicate(text, VOICE, rate=RATE, pitch="+0Hz")', src)
+        edge = (ROOT / ".github" / "ses-worker" / "edge-tts.js").read_text(encoding="utf-8")
+        worker = (ROOT / ".github" / "ses-worker" / "worker.js").read_text(encoding="utf-8")
+        self.assertIn('export const RATE = "+15%"', edge)
+        self.assertIn("rate='${RATE}'", edge)
+        self.assertIn('RATE = "+15%"', worker)
+        self.assertNotIn("gemini", worker.lower())
+        self.assertNotIn("Algieba", worker)
+
+    def test_main_stories_are_hero_or_fresh_important_news(self):
+        now = datetime.datetime(2026, 12, 30, 12, tzinfo=datetime.timezone.utc)
+        at = lambda h: (now - datetime.timedelta(hours=h)).isoformat()
+        row = lambda i, **kw: {"id": i * 16, "title": "Xəbər " + i, "source": "APA", "sourceUrl": f"https://apa.az/{i}",
+                               "category": "medeniyyet", "publishedAt": at(1), "lang": "az", "imageUrl": "https://img/" + i, **kw}
+        hero_row = row("a", alts=[{"source": "Report"}])
+        fresh_pres = row("b", category="prezident", publishedAt=at(1), imageUrl="")
+        old_pres = row("c", category="prezident", publishedAt=at(5), imageUrl="")
+        plain = row("d", publishedAt=at(1), imageUrl="")
+        two = row("e", publishedAt=at(1), imageUrl="", alts=[{"source": "Report"}])
+        feed = [hero_row, fresh_pres, old_pres, plain, two]
+        hero = ses.hero_ids(feed, now)
+        self.assertIn(hero_row["id"], hero)
+        self.assertTrue(ses.is_main(hero_row, hero, now))
+        self.assertTrue(ses.is_main(fresh_pres, hero, now), "təzə prezident xəbəri mühümdür")
+        self.assertTrue(ses.is_main(two, set(), now), "iki mənbəli təzə xəbər mühümdür")
+        self.assertFalse(ses.is_main(old_pres, hero, now))
+        self.assertFalse(ses.is_main(plain, set(), now))
+        self.assertEqual(ses.GEMINI_VOICE, "Algieba")
+        self.assertLessEqual(ses.GEMINI_PER_RUN, 2)
+        self.assertLessEqual(ses.GEMINI_DAY, 40)
+
+    def test_gemini_quota_or_error_falls_back_and_pcm_is_not_retimed(self):
+        src = (ROOT / ".github" / "scripts" / "ses.py").read_text(encoding="utf-8")
+        self.assertIn("→ babək", src)
+        self.assertNotIn("atempo", src)
+        self.assertIn('"-ar", "16000"', src)
+        wf = (ROOT / ".github" / "ses-reposu" / "ses.yml").read_text(encoding="utf-8")
+        self.assertIn("GEMINI_API_KEY", wf)
+        self.assertIn("secrets.GEMINI_API_KEY_2", wf)
+
     def test_small_batches_so_a_new_story_is_voiced_within_a_minute(self):
         # Sahib, 2026-11-08: «bizim hədəf anında dinləyə bilməkdir». 40-lıq dəstədə təzə xəbər ~5 dəqiqə gözləyirdi.
         self.assertLessEqual(ses.PER_RUN, 8)

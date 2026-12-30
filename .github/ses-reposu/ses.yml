@@ -57,6 +57,10 @@ jobs:
       # Fasiləsiz işçi (sahib, 2026-11-08: «anında»): iş ~50 dəqiqə hər ~1 dəqiqədə yeni xəbərləri (dövrədə 6) səsləndirir;
       # növbəti iş növbədə gözləyir (concurrency) və bu bitən kimi başlayır, arada boşluq qalmır.
       - name: Səsləndir
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
         run: |
           end=$((SECONDS + 50 * 60))
           while [ $SECONDS -lt $end ]; do

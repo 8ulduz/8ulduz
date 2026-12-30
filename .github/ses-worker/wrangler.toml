@@ -1,5 +1,5 @@
 # «Dinlə» serveri (worker.js) — Cloudflare Workers, pulsuz plan. Yükləmə: bu qovluqda «npx wrangler deploy».
-# Sirr (yalnız sahib yazır, Cloudflare panelində və ya «npx wrangler secret put AZURE_KEY»): AZURE_KEY.
+# Sirr (istəyə bağlı): AZURE_KEY. Açar yoxdursa və ya 401/403 verirsə Babək səsi Edge «Ucadan oxu» ilə hazırlanır.
 name = "dinle"
 main = "worker.js"
 compatibility_date = "2026-11-01"

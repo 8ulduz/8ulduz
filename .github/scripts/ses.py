@@ -42,6 +42,16 @@ except ImportError:
 
 SITE = "https://8ulduz.az/"
 VOICE = "az-AZ-BabekNeural"
+# Sahib, 2026-12-30: Babək xəbər aparıcısı kimi bir az tez oxusun. APA mətnində (90 söz) +0% 117, +12% 131, +15% 134 söz/dəq.
+# İcazəli aralığın yuxarısı; ton dəyişmir. Gemini Algieba sürətinə toxunulmur.
+RATE = "+15%"
+# Əsas xəbər: ana səhifə hero (son 18 saat, şəkilli, ən çox mənbə, 9 xəbər) və ya son 3 saatın mühüm Azərbaycan xəbəri
+# (prezident bölməsi və ya ən azı 2 mənbə). Gündəm bölməsinin hamısı əsas sayılmır. Gemini Algieba; kvota/xəta olsa Edge Babək.
+# Canlı worker Gemini çağırmır. Gündə ən çox GEMINI_DAY, dövrədə GEMINI_PER_RUN.
+GEMINI_VOICE = "Algieba"
+GEMINI_MODELS = ("gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts")
+GEMINI_DAY, GEMINI_PER_RUN, HERO_N, IMPORTANT_H = 24, 1, 9, 3
+MAIN_CATS = {"prezident"}
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 8ulduz-bot"
 # Bütün Azərbaycan xəbərləri (sahib, 2026-11-08: «ancaq başlığı oxudu»): gündə ~750, ən yenisi birinci.
 # Bir dövrədə 6 xəbər (~45 s), sonra dərhal yazılır: təzə xəbər 40-lıq dəstənin bitməsini (~5 dəq) gözləmir («anında»).
@@ -274,10 +284,116 @@ def git(d, *args, data=None):
     return subprocess.run(["git", "-C", d, *args], input=data, capture_output=True, check=True).stdout.decode().strip()
 
 
+def gemini_keys():
+    """Mövcud pulsuz Gemini açarları (1–3). Dəyər jurnala yazılmır."""
+    out = []
+    for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        k = os.environ.get(name) or ""
+        if k and k not in out:
+            out.append(k)
+    return out
+
+
+def baku_day(now=None):
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return (now + datetime.timedelta(hours=4)).strftime("%Y-%m-%d")
+
+
+def hero_ids(feed, now):
+    """Ana səhifə hero-su: son 18 saatın şəkilli Azərbaycan xəbərləri, mənbə sayı sonra yenilik, ilk 9."""
+    cut = now.timestamp() - 18 * 3600
+    pool = []
+    for a in feed:
+        t = parse_time(a.get("publishedAt"))
+        if (a.get("lang") or "az") != "az" or not a.get("imageUrl") or not t:
+            continue
+        ts = t.timestamp()
+        if cut <= ts <= now.timestamp() + 300:
+            pool.append(a)
+    pool.sort(key=lambda a: (-(1 + len(a.get("alts") or [])), -parse_time(a["publishedAt"]).timestamp()))
+    return {a["id"] for a in pool[:HERO_N] if a.get("id")}
+
+
+def is_main(a, hero, now):
+    """Əsas xəbər: hero və ya son 3 saatın mühüm Azərbaycan xəbəri."""
+    if (a.get("lang") or "az") != "az" or not a.get("id"):
+        return False
+    if a["id"] in hero:
+        return True
+    t = parse_time(a.get("publishedAt"))
+    if not t or now.timestamp() - t.timestamp() > IMPORTANT_H * 3600:
+        return False
+    return a.get("category") in MAIN_CATS or len(a.get("alts") or []) >= 1
+
+
+def gemini_mp3(raw, mime, path):
+    """Gemini PCM/WAV → mp3. Pitch və sürət dəyişmir: yalnız nümunə tezliyi və bitreyti ses.py ilə eyni edilir."""
+    src = path + ".gemini.bin"
+    with open(src, "wb") as fh:
+        fh.write(raw)
+    try:
+        if raw[:4] == b"RIFF" or "wav" in (mime or "").lower():
+            cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", "16000", "-b:a", "24k", path]
+        else:
+            m = re.search(r"rate=(\d+)", mime or "")
+            rate = m.group(1) if m else "24000"
+            cmd = ["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", rate, "-ac", "1", "-i", src,
+                   "-ac", "1", "-ar", "16000", "-b:a", "24k", path]
+        subprocess.run(cmd, check=True)
+    finally:
+        if os.path.exists(src):
+            os.remove(src)
+    if os.path.getsize(path) < 3000:
+        raise RuntimeError("boş gemini səsi")
+
+
+def gemini_tts(text, opener=None):
+    """Pulsuz Gemini TTS, Algieba. 429/kota və model xətasında növbəti açar/model; hamısı alınmasa istisna."""
+    import base64
+    prompt = ("Azərbaycan dilində, xəbər aparıcısı kimi təbii və aydın oxu. Türkcə oxuma. "
+              "Sürəti və tonu dəyişmə. Mətni olduğu kimi oxu, əlavə söz demə.\n\n" + text)
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"languageCode": "az-AZ",
+                             "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}},
+        },
+    }).encode()
+    keys = gemini_keys()
+    if not keys:
+        raise RuntimeError("gemini açarı yoxdur")
+    last = "gemini cavab vermədi"
+    open_url = opener or urllib.request.urlopen
+    for key in keys:
+        for model in GEMINI_MODELS:
+            url = ("https://generativelanguage.googleapis.com/v1beta/models/"
+                   + model + ":generateContent?key=" + urllib.parse.quote(key))
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            try:
+                with open_url(req, timeout=60) as r:
+                    j = json.loads(r.read().decode())
+            except urllib.error.HTTPError as e:
+                last = f"gemini {e.code}"
+                if e.code in (400, 404, 429, 500, 503):
+                    continue
+                raise RuntimeError(last) from None
+            except Exception as e:
+                last = type(e).__name__
+                continue
+            parts = (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])
+            inline = parts[0].get("inlineData") or parts[0].get("inline_data") or {}
+            data = inline.get("data")
+            if data:
+                return base64.b64decode(data), inline.get("mimeType") or inline.get("mime_type") or ""
+            last = "gemini boş cavab"
+    raise RuntimeError(last)
+
+
 async def speak(text, path):
     import edge_tts  # yalnız iş axınında quraşdırılır
     raw = path + ".raw.mp3"
-    await edge_tts.Communicate(text, VOICE).save(raw)
+    await edge_tts.Communicate(text, VOICE, rate=RATE, pitch="+0Hz").save(raw)
     # 24 kbit/s mono: nitq üçün kifayətdir, fayl ~4 dəfə kiçik (telefonun interneti az yeyilir)
     if shutil.which("ffmpeg"):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-ac", "1", "-ar", "16000", "-b:a", "24k", path], check=True)
@@ -312,6 +428,9 @@ def main(d):
     short = set(index.get("q") or [])  # səsi mətnsiz (yalnız başlıq və xülasə ilə) yazılmış xəbərlər
     # səsi indiki oxunuş qaydaları ilə (az_text.for_voice, VOICE_RULES nəşri) yazılmış xəbərlər; nəşr dəyişibsə hamısı yenidən
     read = set(index.get("o") or []) if index.get("ov") == VOICE_RULES else set()
+    gemini_ids = set(index.get("g") or [])
+    day = baku_day(now)
+    gemini_n = int(index.get("gn") or 0) if index.get("gd") == day else 0
     live = {a.get("id") for a in feed}
     dropped = 0
     for i in list(have):
@@ -322,7 +441,31 @@ def main(d):
     pub = {a.get("id"): (parse_time(a.get("publishedAt")) or now).timestamp() for a in feed}
     redo = (stale(have, born) | host_redo(have, born, feed) | marker_redo(have, born, feed) | say_redo(have, born, feed)
             | voice_redo(have, read))
+    if index.get("br") != RATE:  # Babək tempi dəyişibsə Edge səsləri yenidən; Gemini faylları sürəti saxlanır
+        redo |= {i for i in have if i not in gemini_ids}
+    hero = hero_ids(feed, now)
+    gemini_used = 0
     feeds = {}
+
+    def voice_one(a, body, path):
+        nonlocal gemini_n, gemini_used
+        text = spoken(a, body)
+        want = is_main(a, hero, now) and gemini_keys() and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN
+        if want:
+            try:
+                raw, mime = gemini_tts(text)
+                gemini_mp3(raw, mime, path)
+                gemini_n += 1
+                gemini_used += 1
+                gemini_ids.add(a["id"])
+                print("ses: gemini", a["id"])
+                return
+            except Exception as e:
+                print("ses: gemini", a["id"], type(e).__name__, str(e)[:80], "→ babək")
+        asyncio.run(speak(text, path))
+        gemini_ids.discard(a["id"])
+        print("ses: babek", a["id"])
+
     with tempfile.TemporaryDirectory() as tmp:
         for a in pick(feed, {i: s for i, s in have.items() if i not in redo}, now):
             if made >= PER_RUN:
@@ -334,7 +477,7 @@ def main(d):
             body = source_text(a, feeds)
             path = os.path.join(tmp, a["id"] + ".mp3")
             try:
-                asyncio.run(speak(spoken(a, body), path))
+                voice_one(a, body, path)
             except Exception as e:  # Edge xidməti cavab vermirsə bu dövrə dayanır
                 print("ses:", a["id"], type(e).__name__, str(e)[:120])
                 break
@@ -346,12 +489,31 @@ def main(d):
             (short.discard if body else short.add)(a["id"])
             (read.add if az_text else read.discard)(a["id"])
             made += 1
+        # Əsas xəbərin köhnə Babək səsi Algieba-ya keçir: yeni xəbərlər birinci, gündəlik kvota qalır.
+        if gemini_keys() and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN:
+            for a in feed:
+                if gemini_used >= GEMINI_PER_RUN or gemini_n >= GEMINI_DAY:
+                    break
+                if a.get("id") not in have or a["id"] in gemini_ids or not is_main(a, hero, now):
+                    continue
+                body = source_text(a, feeds)
+                path = os.path.join(tmp, a["id"] + ".mp3")
+                try:
+                    voice_one(a, body, path)
+                except Exception as e:
+                    print("ses:", a["id"], type(e).__name__, str(e)[:120])
+                    break
+                if a["id"] not in gemini_ids:
+                    continue  # Gemini alınmadı, köhnə Babək qalır
+                have[a["id"]] = git(d, "hash-object", "-w", path)
+                born[a["id"]] = int(now.timestamp())
+                made += 1
     if not made and not dropped:
         print("ses: yeni səs yoxdur")
         return
     born = {i: t for i, t in born.items() if i in have}
     idx = json.dumps({"at": int(now.timestamp()), "ids": sorted(have), "t": born, "q": sorted(short & set(have)), "o": sorted(read & set(have)),
-                      "ov": VOICE_RULES}, separators=(",", ":")).encode()
+                      "ov": VOICE_RULES, "br": RATE, "g": sorted(gemini_ids & set(have)), "gd": day, "gn": gemini_n}, separators=(",", ":")).encode()
     rows = other + [f"100644 blob {sha}\t{i}.mp3" for i, sha in sorted(have.items())]
     rows.append(f"100644 blob {git(d, 'hash-object', '-w', '--stdin', data=idx)}\tindex.json")
     tree = git(d, "mktree", "--missing", data=("\n".join(rows) + "\n").encode())
