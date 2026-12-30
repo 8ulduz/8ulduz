@@ -1,27 +1,45 @@
 {
  "v": 1,
- "yenilendi": 1798551135,
+ "yenilendi": 1798608149,
  "qv": 2,
  "bloklar": [
   {
-   "acar": "turkiye:facebook:2026-12-29",
-   "tip": "turkiye",
-   "gun": "2026-12-29",
-   "bitir": 1798574400,
-   "sebeb": "facebook: 2026-12-29 Bakı günündə 3 Türkiyə videosu (hədd 2); instagram: 2026-12-29 Bakı günündə 3 Türkiyə videosu (hədd 2)",
+   "acar": "iz:facebook:1470250006171917_122122871379542134:1470250006171917_122122964433542134",
+   "tip": "iz",
+   "bitir": 1798694350,
+   "iz": {
+    "ad": [
+     "göyça",
+     "potu",
+     "kənan",
+     "abdur",
+     "hyund",
+     "rafiq",
+     "mahmu"
+    ],
+    "b": [
+     "göyça"
+    ],
+    "z": [
+     [
+      "kənan",
+      "abdur"
+     ],
+     [
+      "rafiq",
+      "mahmu"
+     ]
+    ]
+   },
+   "sebeb": "facebook: eyni hadisə 748 dəqiqə arayla (ortaq adlar: göyça, potu); yeni inkişaf yoxdur",
    "postlar": [
-    "https://www.facebook.com/reel/1513478185185517/",
-    "https://www.facebook.com/reel/2658456674598248/",
-    "https://www.facebook.com/reel/1945021100274517/"
+    "https://www.facebook.com/122115190077542134/posts/122122871379542134",
+    "https://www.facebook.com/122115190077542134/posts/122122964433542134"
    ],
-   "t": 1798551135
+   "t": 1798608149
   }
  ],
  "gorulen": {
-  "iz:facebook:1218709323827821:2310154966215845": 1798309743,
-  "iz:facebook:1964929044885705:2310154966215845": 1798309743,
-  "iz:facebook:1218709323827821:1563930788936312": 1798315645,
-  "iz:facebook:1964929044885705:1563930788936312": 1798315645,
   "turkiye:facebook:2026-12-27": 1798357029,
   "turkiye:instagram:2026-12-27": 1798357029,
   "basliq:facebook:2531328467399253:2266825654235473": 1798368831,
@@ -29,6 +47,7 @@
   "turkiye:facebook:2026-12-28": 1798476547,
   "turkiye:instagram:2026-12-28": 1798476547,
   "turkiye:facebook:2026-12-29": 1798551135,
-  "turkiye:instagram:2026-12-29": 1798551135
+  "turkiye:instagram:2026-12-29": 1798551135,
+  "iz:facebook:1470250006171917_122122871379542134:1470250006171917_122122964433542134": 1798608149
  }
 }
