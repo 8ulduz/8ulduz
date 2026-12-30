@@ -339,8 +339,10 @@ async function boru(opts = {}) {
       hesabat.secildi ||= hazir.sec.id;
       return montajCatdir(hazir,saatOf(opts,now)(),paralel ? bosHesabat(true) : hesabat,VB,kinoBlok);
     };
+    // Xəbər həddi dolu, təsdiq yeri açıq olanda da təzə xəbər hazırlanır.
+    // Hazır fayl yer açılana qədər saxlanır.
     const hazir = require("./montaj.cjs").hazirla(namizedler, { state, dir, env, now, log, f, blok:kinoBlok,oyat:opts.oyat,
-      catdir:paralel ? gonder : undefined });
+      saxla: !pay.xeberYer, catdir:paralel ? gonder : undefined });
     if (hazir) await gonder(hazir);
     else if (state.kinoNovbe) {
       const kino = ()=>require("./kino-novbe.cjs").isle({state,env,dir,log,now:saatOf(opts,now)(),f,opts,

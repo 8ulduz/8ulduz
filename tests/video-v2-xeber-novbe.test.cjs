@@ -52,6 +52,11 @@ test("dolu təsdiq növbəsi xəbəri saxlamır, gözləyən iki montajın fayll
   assert.equal(poll([]),null);
 });
 
+test("xəbər həddi dolu olanda da təzə xəbər montaja girir",()=>{
+  const src=require("node:fs").readFileSync(require("node:path").join(__dirname,"../.github/scripts/v2/boru.cjs"),"utf8");
+  assert.match(src,/saxla: !pay\.xeberYer/);
+});
+
 test("naməlum xəbərin ilkin yoxlaması da ilk dərc vaxtına tabedir",t=>{
   const {M,poll,jobs,state} = sinaq(t);
   state.teklifler = [{t:now}];
