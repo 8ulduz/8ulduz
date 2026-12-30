@@ -533,7 +533,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     return {ok:false,sebeb:sebeb === "cavab oxunmadı" ? "yoxlama xidməti cavab vermədi" : "Kadr cavabı natamamdır"};
   }
   if (!sec.sahib && hokm.goruntu === "kart") return { ok: false, sebeb: "real görüntü deyil: kart, şəkil, slayd və ya stok" };
-  if (!sec.sahib && (opts.hereket || MD.hereketYoxdur)(yollar)) return { ok: false, sebeb: "hərəkət yoxdur, şəkil və ya kart" };
+  if (!sec.sahib && (opts.hereket || MD.hereketYoxdur)(yollar) && !(opts.hereketVar || MD.hereketVar)(is)) return { ok: false, sebeb: "hərəkət yoxdur, şəkil və ya kart" };
   const istisna = VE.istisnaVar(sec, env) || (icaze && Sahib.redaksiya(hokm.red));
   if (hokm.red && !istisna) {
     if (hokm.red !== "siyasi" || Q.siyasiHucum(hokm.sebeb)) H.qeydEmn(state, sec.id, hokm.sebeb || hokm.red, hokm.red, now);
@@ -1054,8 +1054,12 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     const qalanPost = (state.posted || []).findLast(p => p.id === String(sec.id));
     if (qalanPost?.qalan?.length) {
       const Cpr = require("./capraz.cjs");
-      Cpr.saxla(dir, sec.id, fayl);
-      await Cpr.saxlaUzaq(sec.id, fayl, { env, f }).catch(() => false);
+      // Montaj qovluğu növbəti işdə silinir. Kök qovluq və R2 qalır.
+      // R2 yazısı 6 dəqiqə büdcəsinin fetch-indən asılı deyil: 76254 361 saniyədə bitmişdi.
+      const kok = opts.filmDir || path.dirname(dir);
+      const yerli = Cpr.saxla(kok, sec.id, fayl);
+      const uzaq = await Cpr.saxlaUzaq(sec.id, fayl, { env, f: globalThis.fetch, log: s => setir(log, "post", s, env) }).catch(e => ({ ok:false, sebeb:String(e.message||e).slice(0,80) }));
+      setir(log, "post", `${sec.id} — qalan hesab faylı yerli ${yerli ? "yazıldı" : "yazılmadı"}, R2 ${uzaq?.ok ? "yazıldı" : "yazılmadı"}${uzaq?.sebeb ? " ("+uzaq.sebeb+")" : ""}`, env);
     }
     if (!sec.sahib && nets.length && !nets.some(n=>n.net==="tiktok")) {
       try {
@@ -1094,7 +1098,7 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
   Cpr.isaretle(state);
   for (const p of state.posted || []) {
     if (!Cpr.qalan(p).length) continue;
-    const varMi = await Cpr.berpa(dir, p, { env, f }).catch(() => false);
+    const varMi = await Cpr.berpa(dir, p, { env, f: globalThis.fetch, log: s => setir(log, "post", s, env) }).catch(e => { setir(log, "post", p.id + " — bərpa xətası " + String(e.message||e).slice(0,80), env); return false; });
     if (!varMi && Cpr.birDefe(p.id)) setir(log, "post", p.id + " — qalan hesab üçün hazır fayl tapılmadı", env);
   }
   const is = Cpr.novbeti(state, dir);

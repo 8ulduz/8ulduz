@@ -597,4 +597,12 @@ function hereketYoxdur(yollar) {
   const h = yollar.map(p => { try { return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex"); } catch { return ""; } }).filter(Boolean);
   return new Set(h).size < 2;
 }
-module.exports = { sahibMs, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, xeberKes, sap, MAX_BAYT };
+// Kadr çıxarışı eyni şəkli təkrarlayanda real video şəkil sayılmasın.
+// Videoun öz kadr izləri fərqlidirsə hərəkət var.
+function hereketVar(file, run = spawnSync) {
+  const r = run("ffmpeg", ["-nostdin","-v","error","-i",file,"-vf","fps=2,scale=64:64,format=gray","-f","framemd5","-"], { encoding:"utf8", timeout:20000, killSignal:"SIGKILL" });
+  if (r.status !== 0) return false;
+  const iz = String(r.stdout || "").split("\n").map(s => s.split(",").pop().trim()).filter(s => /^[0-9a-f]{32}$/.test(s));
+  return new Set(iz).size > 1;
+}
+module.exports = { sahibMs, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, hereketVar, xeberKes, sap, MAX_BAYT };

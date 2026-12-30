@@ -22,48 +22,76 @@ function saxla(dir, id, file) {
   fs.copyFileSync(file, yol(dir, id));
   return fs.statSync(yol(dir, id)).size > 0;
 }
-async function saxlaUzaq(id, file, { env = process.env, f = globalThis.fetch } = {}) {
+async function saxlaUzaq(id, file, { env = process.env, f = globalThis.fetch, log = () => {} } = {}) {
   const cfg = cfgOf(env);
-  if (!cfg || !file || !fs.existsSync(file)) return false;
+  if (!cfg) { log(id + " — R2 açarı və ya ünvanı yoxdur"); return { ok:false, sebeb:"R2 ayarı yoxdur" }; }
+  if (!file || !fs.existsSync(file)) return { ok:false, sebeb:"yerli fayl yoxdur" };
   const body = fs.readFileSync(file);
-  if (!body.length) return false;
-  const put = await VV.s3(cfg, "PUT", acar(id), { body, type: "video/mp4", cache: "no-store", f }).catch(() => null);
-  return Boolean(put?.ok);
+  if (!body.length) return { ok:false, sebeb:"fayl boşdur" };
+  const put = await VV.s3(cfg, "PUT", acar(id), { body, type: "video/mp4", cache: "no-store", f }).catch(e => ({ ok:false, status:0, code:String(e.message||e).slice(0,60) }));
+  log(id + " — R2 yazı " + acar(id) + " " + (put?.status || 0) + (put?.ok ? "" : " " + (put?.code || "")));
+  return put?.ok ? { ok:true } : { ok:false, sebeb:"R2 " + (put?.status || 0) };
 }
-async function r2Al(id, { env = process.env, f = globalThis.fetch } = {}) {
+async function r2Al(id, { env = process.env, f = globalThis.fetch, log = () => {} } = {}) {
   const cfg = cfgOf(env);
-  if (!cfg) return null;
+  if (!cfg) { log(id + " — R2 oxunmadı, ayar yoxdur"); return null; }
   const name = acar(id);
   const url = `${cfg.endpoint}/${enc(cfg.bucket)}/${name.split("/").map(enc).join("/")}`;
   const headers = VV.sign({ method: "GET", url, hash: sha(""), key: cfg.key, secret: cfg.secret, now: Date.now() });
   const r = await f(url, { headers, signal: AbortSignal.timeout(60000) }).catch(() => null);
+  log(id + " — R2 oxu " + name + " " + (r?.status || 0));
   if (!r?.ok) return null;
   const buf = Buffer.from(await r.arrayBuffer());
   return buf.length > 1000 ? buf : null;
 }
-async function fbAl(p, { env = process.env, f = globalThis.fetch } = {}) {
+async function fbAl(p, { env = process.env, f = globalThis.fetch, log = () => {} } = {}) {
   const id = p?.metaId?.facebook;
-  const token = String(env.FB_PAGE_TOKEN || "").trim();
-  if (!id || !token || !(p.nets || []).includes("facebook")) return null;
+  let token = String(env.FB_PAGE_TOKEN || "").trim();
+  if (!id || !token || !(p.nets || []).includes("facebook")) { log(p?.id + " — Facebook nömrəsi və ya açar yoxdur"); return null; }
   const ver = env.FB_GRAPH_VERSION || "v27.0";
+  if (env.FB_PAGE_ID) {
+    const pr = await f(`https://graph.facebook.com/${ver}/${encodeURIComponent(env.FB_PAGE_ID)}?fields=access_token&access_token=${encodeURIComponent(token)}`,
+      { signal: AbortSignal.timeout(15000) }).catch(() => null);
+    const pj = pr?.ok ? await pr.json().catch(() => null) : null;
+    if (pj?.access_token) token = pj.access_token;
+  }
   const r = await f(`https://graph.facebook.com/${ver}/${encodeURIComponent(id)}?fields=source&access_token=${encodeURIComponent(token)}`,
     { signal: AbortSignal.timeout(20000) }).catch(() => null);
-  const j = r?.ok ? await r.json().catch(() => null) : null;
-  if (!j?.source || !/^https:\/\//.test(j.source)) return null;
+  const j = r ? await r.json().catch(() => null) : null;
+  if (!j?.source || !/^https:\/\//.test(j.source)) {
+    log(p.id + " — Facebook source yoxdur" + (j?.error?.message ? ": " + String(j.error.message).slice(0, 80) : " HTTP " + (r?.status || 0)));
+    return null;
+  }
+  log(p.id + " — Facebook source alındı");
   const v = await f(j.source, { signal: AbortSignal.timeout(60000) }).catch(() => null);
+  if (!v?.ok) { log(p.id + " — Facebook faylı endirilmədi " + (v?.status || 0)); return null; }
+  const buf = Buffer.from(await v.arrayBuffer());
+  return buf.length > 1000 ? buf : null;
+}
+async function tgAl(p, { env = process.env, f = globalThis.fetch, log = () => {} } = {}) {
+  const mid = p?.metaId?.telegram;
+  const token = String(env.TELEGRAM_BOT_TOKEN || "").trim();
+  const chat = String(env.TELEGRAM_CHAT || "").trim();
+  if (!mid || !token || !chat) return null;
+  const r = await f(`https://api.telegram.org/bot${token}/getFile?file_id=${encodeURIComponent(mid)}`, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+  const j = r?.ok ? await r.json().catch(() => null) : null;
+  const yolFayl = j?.result?.file_path;
+  if (!yolFayl) { log(p.id + " — Telegram faylı alınmadı"); return null; }
+  const v = await f(`https://api.telegram.org/file/bot${token}/${yolFayl}`, { signal: AbortSignal.timeout(60000) }).catch(() => null);
   if (!v?.ok) return null;
   const buf = Buffer.from(await v.arrayBuffer());
+  log(p.id + " — Telegram kanal faylı alındı");
   return buf.length > 1000 ? buf : null;
 }
 async function berpa(dir, p, opts = {}) {
   if (!dir || !p?.id) return false;
   const file = yol(dir, p.id);
-  if (fs.existsSync(file) && fs.statSync(file).size > 0) return true;
-  const buf = await r2Al(p.id, opts) || await fbAl(p, opts);
+  if (fs.existsSync(file) && fs.statSync(file).size > 0) { opts.log?.(p.id + " — yerli fayl var"); return true; }
+  const buf = await r2Al(p.id, opts) || await fbAl(p, opts) || await tgAl(p, opts);
   if (!buf) return false;
   fs.mkdirSync(path.join(dir, "capraz"), { recursive: true });
   fs.writeFileSync(file, buf);
-  await saxlaUzaq(p.id, file, opts).catch(() => false);
+  await saxlaUzaq(p.id, file, opts).catch(() => null);
   return true;
 }
 async function silUzaq(id, { env = process.env, f = globalThis.fetch } = {}) {
