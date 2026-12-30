@@ -2,24 +2,25 @@
 // GET /ses?u=<mənbə>&id=<xəbər id>&t=<başlıq>&s=<mənbə adı> → audio/mpeg, basılan anda, Babək (az-AZ) səsi ilə:
 //   1) Cloudflare keşi (bu xəbəri əvvəl dinləyən olubsa) → dərhal;
 //   2) hazır tam səs (8ulduz/ses reposu, xəbər çıxandan 1–2 dəqiqə sonra hazır olur) → dərhal;
-//   3) hələ hazır deyilsə: mənbədən TAM mətn + Microsoft Azure-un RƏSMİ Babək səsi (AZURE_KEY sirri, pulsuz F0 planı ayda
-//      500 000 simvol; limit dolsa Azure dayanır, pul çıxmır) → axınla, oxuma ~1 saniyəyə başlayır.
+//   3) hələ hazır deyilsə: mənbədən TAM mətn + Babək səsi. Əvvəl Azure (AZURE_KEY işləyirsə); 401/403 və ya açar yoxdursa
+//      dərhal pulsuz Edge «Ucadan oxu» (az-AZ-BabekNeural, edge-tts.js — ses.py ilə eyni səs) → axınla.
 //   Heç biri alınmasa 503: sayt hazır səsi gözləyir.
 // GET /?u=<mənbə> → {"text": "..."} (cihaz səsi üçün tam mətn).
-// Yalnız 8ulduz.az səhifəsindən gələn sorğu qəbul olunur. Sirlər Cloudflare-də: AZURE_KEY (gizli), AZURE_REGION (məs. westeurope).
+// Yalnız 8ulduz.az səhifəsindən gələn sorğu qəbul olunur. Sirlər Cloudflare-də: AZURE_KEY (gizli, istəyə bağlı), AZURE_REGION.
 // Yükləmə: .github/ses-worker qovluğunda «npx wrangler deploy».
 
 import { forVoice, setLexicon } from "./az-text.js";
+import { synthesize as edgeSpeak } from "./edge-tts.js";
 
 const SITE =/^https:\/\/(?:www\.)?8ulduz\.az(?:\/|$)/;
 const UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 8ulduz-dinle";
-const MAX_CHARS = 6000, VOICE = "az-AZ-BabekNeural", READY = "https://raw.githubusercontent.com/8ulduz/ses/main/";
+const MAX_CHARS = 6000, VOICE = "az-AZ-BabekNeural", RATE = "+15%", READY = "https://raw.githubusercontent.com/8ulduz/ses/main/";
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), cors = { "Access-Control-Allow-Origin": "https://8ulduz.az", "Vary": "Origin" };
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...cors, "Access-Control-Allow-Methods": "GET" } });
-    if (url.pathname === "/saglam") return new Response(env.AZURE_KEY ? "ok azure" : "ok", { headers: cors });
+    if (url.pathname === "/saglam") return new Response(env.AZURE_KEY ? "ok azure edge" : "ok edge", { headers: cors });
     if (!SITE.test(req.headers.get("Origin") || req.headers.get("Referer") || "")) return new Response("forbidden", { status: 403 });
     let src;
     try { src = new URL(url.searchParams.get("u") || ""); } catch { return new Response("bad url", { status: 400 }); }
@@ -31,7 +32,7 @@ export default {
 // Vaxt hədləri (2026-11-29, sahib: «gözqırpımı»): əvvəl heç biri yox idi — cavab verməyən mənbə, GitHub və ya Azure səsi və
 // sayt düyməsini asılı saxlayırdı. SRC_MS gövdəyə də aiddir (HTML 1,5 MB-dək); READY_MS və AZURE_MS yalnız başlıqlara: səs axınla
 // gəlir, uzun xəbərin axını kəsilməsin. Saytın mətn sorğusu 7 s gözləyir (assets/dinle.js).
-export const SRC_MS = 6000, READY_MS = 4000, AZURE_MS = 6000;
+export const SRC_MS = 6000, READY_MS = 4000, AZURE_MS = 6000, EDGE_MS = 8000;
 export function headersWithin(url, opts, ms, fetchFn = fetch) {
   const c = new AbortController(), t = setTimeout(() => c.abort(new DOMException("vaxt həddi", "TimeoutError")), ms);
   return fetchFn(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t));
@@ -118,7 +119,7 @@ async function audio(req, env, ctx, src, q, cors) {
     // Dəqiqə nişanı və 404-ün keşlənməməsi: səs hazır olan kimi verilir (əvvəlki «hələ yoxdur» cavabı 5 dəqiqə yadda qalmır).
     const readyP = headersWithin(`${READY}${id}.mp3?m=${Math.floor(Date.now() / 6e4)}`, { cf: { cacheTtlByStatus: { "200-299": 300, "400-599": -1 } } }, READY_MS).catch(() => null);
     const drop = () => { readyP.then(r => r?.body?.cancel()).catch(() => {}); };
-    const idx = env.AZURE_KEY ? await readyIndex() : null;
+    const idx = await readyIndex();
     // Hazır səsi yalnız başlıq və xülasədən ibarət xəbər (index.json «q»: səs işi mənbə səhifəsini ala bilməyib — Report, Oxu.az
     // GitHub-a cavab vermir): dinləyən basanda əvvəl mənbədən tam mətn sınanır. Alınmasa və ya Azure cavab verməsə hazır səs verilir.
     if (idx?.q.has(id)) {
@@ -132,7 +133,6 @@ async function audio(req, env, ctx, src, q, cors) {
       if (r?.ok) return keep(r, true, 3600);
     } else drop();
   }
-  if (!env.AZURE_KEY) return new Response("hazır deyil", { status: 503, headers: cors });
   // Basılan anda (sahib: «anında»): «<mənbə> xəbər verir.» dərhal səslənir (ilk səs ~0,5 s); mənbədən tam mətn paralel gəlir
   // və arxasınca səslənir — bir axın. Başlıq oxunmur (2026-11-24); mətn alınmasa başlıq oxunur, amma səs keşə yazılmır.
   const head = s ? `${s} xəbər verir.` : "";
@@ -141,10 +141,10 @@ async function audio(req, env, ctx, src, q, cors) {
     const { body, tail } = await tailP;
     if (!tail) return new Response("mətn yoxdur", { status: 422, headers: cors });
     const r = await tts(env, tail);
-    return r?.ok ? keep(r, body) : new Response("azure " + (r?.status || "yox"), { status: 503, headers: cors });
+    return r?.ok ? keep(r, body) : new Response("səs yox", { status: 503, headers: cors });
   }
   const r1 = await tts(env, head);
-  if (!r1?.ok) return new Response("azure " + (r1?.status || "yox"), { status: 503, headers: cors });   // limit dolubsa və s.
+  if (!r1?.ok) return new Response("səs yox", { status: 503, headers: cors });
   const r2P = tailP.then(async x => ({ body: x.body, r: x.tail ? await tts(env, x.tail) : null }));
   const { readable, writable } = new TransformStream();
   const okP = (async () => {
@@ -173,11 +173,20 @@ export function lexicon(fetchFn = fetch, wait = 400) {
 
 // Babəkə gedən mətn Saranın oxunuş qaydalarından keçir (sahib, 2026-11-23: «saytda da düzgün oxunsun»): rəqəm şəkilçisi ilə,
 // qısaltma (ABŞ, NATO), sayt və mənbə adı, inisial, dərəcə, xarici ad. Hazır səsdə də eynisi (.github/scripts/ses.py).
-const tts = async (env, text) => { await lexicon(); return azure(env, forVoice(text)); };
+const tts = async (env, text) => {
+  await lexicon();
+  const spoken = forVoice(text);
+  if (env.AZURE_KEY) {
+    const r = await azure(env, spoken);
+    if (r?.ok) return r;
+    // 401/403: açar rədd olunub — gözləmədən Edge. Digər Azure xətalarında da pulsuz Edge ehtiyatdır.
+  }
+  return edgeSpeak(spoken, fetch, EDGE_MS).catch(() => null);
+};
 const azure = (env, text) => headersWithin(`https://${env.AZURE_REGION || "westeurope"}.tts.speech.microsoft.com/cognitiveservices/v1`, {
   method: "POST",
   headers: { "Ocp-Apim-Subscription-Key": env.AZURE_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "8ulduz-dinle" },
-  body: `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="az-AZ"><voice name="${VOICE}">${xml(text)}</voice></speak>`,
+  body: `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="az-AZ"><voice name="${VOICE}"><prosody rate="${RATE}" pitch="+0%">${xml(text)}</prosody></voice></speak>`,
 }, AZURE_MS).catch(() => null);
 
 const AUDIO_HEADERS = { "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=86400", "Accept-Ranges": "bytes" };

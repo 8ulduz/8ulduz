@@ -3,8 +3,9 @@
 // Basılan xəbər oxunur və bitəndə dayanır (sahib, 2026-11-08: «o bitəndə dayanmır … sonra digərinə keçir. bunu düzəlt»);
 // növbəti xəbərə yalnız kilid ekranındakı «Növbəti» düyməsi ilə keçilir.
 // Səs sırası: 1) xəbərin TAM mətni hazır təbii Azərbaycan səsi ilə (Edge Babək; .github/scripts/ses.py 8ulduz/ses reposuna
-// yazır) — hər telefonda eyni, ekran kilidlənəndə də çalır; «Növbəti» əvvəl hazır səsli xəbərlərə keçir; 2) cihazın Azərbaycan səsi (Edge: «Microsoft … Online (Natural)»); 3) türk səsi — ə/x/q
-// türkcə yaxın səsə çevrilir ki, düzgün tələffüz olunsun; heç biri yoxdursa düymədə qısa izah.
+// yazır) — hər telefonda eyni, ekran kilidlənəndə də çalır; «Növbəti» əvvəl hazır səsli xəbərlərə keçir; 2) dinlə serveri
+// (Azure və ya Edge Babək); 3) cihazın Azərbaycan səsi. Türk və başqa dil səsi Azərbaycan xəbərini oxumur: səs yoxdursa
+// düymədə «Səs hazırlanır…» qalır və yenidən soruşulur.
 
 export const AUDIO = "https://raw.githubusercontent.com/8ulduz/ses/main/";
 
@@ -40,7 +41,7 @@ export function chunks(text, limit = 200) {
   return out;
 }
 
-// Səs seçimi: Azərbaycan (təbii/onlayn səs önə), sonra türk; ad sırası sabitdir ki, hər dəfə eyni səs çıxsın.
+// Səs seçimi: Azərbaycan xəbəri yalnız Azərbaycan səsi ilə (təbii/onlayn önə). Türk səsi Azərbaycan mətnini oxumur.
 // Xəbər başqa dildədirsə (sahib, 2026-11-08: «dinlə düyməsi dillər üzrə dəyişmir») o dilin səsi: ingilis xəbəri ingilis səsi ilə.
 const LOCALE = { en: "en-US", ru: "ru-RU", tr: "tr-TR" };
 export const langOf = a => a?.lang || "az";
@@ -49,9 +50,7 @@ export function pickVoice(voices, want = "az") {
   const best = re => voices.filter(v => re.test(v.lang || "")).sort((x, y) => score(y) - score(x) || String(x.name).localeCompare(String(y.name)))[0];
   if (want !== "az" && /^[a-z]{2,3}$/.test(want)) { const own = best(new RegExp(`^${want}(?:[-_]|$)`, "i")); return own ? { voice: own, lang: own.lang || LOCALE[want] || want, az: false, own: true } : null; }
   const az = best(/^az(?:[-_]|$)/i);
-  if (az) return { voice: az, lang: "az-AZ", az: true };
-  const tr = best(/^tr(?:[-_]|$)/i);
-  return tr ? { voice: tr, lang: "tr-TR", az: false } : null;
+  return az ? { voice: az, lang: "az-AZ", az: true } : null;
 }
 
 // Barmaq «Dinlə»yə toxunan an (app.js INTENT bu modulu məhz o anda yükləyir; ilk açılışda bu fayl yoxdur) səs serverinə bağlantı açılır:
@@ -74,7 +73,7 @@ const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQ
 // kilid ekranında fasilə/növbəti (Media Session).
 export function createPlayer({ list, decode = s => s, onState = () => {}, synth = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance,
   nav = globalThis.navigator, fetchFn = globalThis.fetch, AudioCtor = globalThis.Audio, worker = globalThis.SITE_CONFIG?.sesWorker, server = globalThis.SITE_CONFIG?.sesServer }) {
-  let cur = null, last = null, parts = [], i = 0, gen = 0, choice = null, playing = false, mode = "", aud = null;
+  let cur = null, last = null, parts = [], i = 0, gen = 0, choice = null, playing = false, mode = "", aud = null, waitTimer = 0;
   const files = new Map();  // id -> Promise<blob url | "">
   const emit = msg => onState({ id: cur?.id, playing, msg });
   const voices = () => new Promise(res => {
@@ -120,9 +119,8 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
   function speak(id) {
     if (id !== gen) return;
     if (i >= parts.length) { stop(); return; }   // xəbər bitdi: dayanır
-    const own = choice.az || choice.own;   // türk hərfinə çevirmə yalnız Azərbaycan mətni türk səsi ilə oxunanda
-    const u = new Utterance(own ? parts[i] : forTurkish(parts[i]));
-    u.voice = choice.voice; u.lang = choice.lang; u.rate = own ? 1 : .95;
+    const u = new Utterance(parts[i]);
+    u.voice = choice.voice; u.lang = choice.lang; u.rate = 1;
     u.onend = () => { if (id === gen) { i++; speak(id); } };
     u.onerror = e => { if (id === gen && !/cancel|interrupt/.test(e?.error || "")) { playing = false; emit("Səsli oxuma dayandı"); } };
     synth.speak(u);
@@ -136,7 +134,8 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
       nav.mediaSession.setActionHandler("stop", stop);
     } catch {}
   }
-  function halt() { gen++; synth?.cancel?.(); if (aud) { aud.onended = aud.onerror = null; aud.pause(); } mode = mode === "file" ? "" : mode; }
+  function halt() { gen++; clearTimeout(waitTimer); waitTimer = 0; synth?.cancel?.(); if (aud) { aud.onended = aud.onerror = null; aud.pause(); } mode = mode === "file" ? "" : mode; }
+  const later = fn => { clearTimeout(waitTimer); waitTimer = setTimeout(fn, 1e4); };
   // Telefon (xüsusən iPhone) səsi yalnız toxunuşla başladır: element toxunuş anında açılır və bütün xəbərlər üçün o işlədilir.
   const unlock = () => { if (aud || !AudioCtor) return; try { aud = new AudioCtor(); aud.src = SILENT; aud.play()?.catch?.(() => {}); } catch { aud = null; } };
   // iPhone/iPad cihazın səsini (speechSynthesis) də yalnız toxunuşun içində başladır, play() isə speak()-ə səslərin siyahısını və mətni
@@ -148,10 +147,10 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
   async function play(a, tries = 0) {
     unlock(); halt(); prime(); const id = gen; cur = a; mode = ""; parts = []; i = 0;
     playing = true; emit(tries > 0 ? WAIT : undefined);  // düymə dərhal «■ Bitir» olur; gözləmədə «Səs hazırlanır…» qalır
-    // «dinle» serveri (Cloudflare, .github/ses-worker): hazır tam səs və ya Azure-un rəsmi Babək səsi, basılan anda.
+    // «dinle» serveri (Cloudflare, .github/ses-worker): hazır tam səs və ya Babək səsi (Azure, alınmasa Edge), basılan anda.
     // Səs hələ hazır deyilsə (server 503): cihazda Azərbaycan səsi varsa (kompüterdə Edge: Babək) gözləmədən o oxuyur;
     // yoxdursa düymə «Səs hazırlanır…» yazısını saxlayır (sahib, 2026-11-08: «səs hazırlanır yazır qayıdır dinləyə»),
-    // 10 saniyədən bir yenidən soruşur (4 dəqiqəyədək), sonra cihazın səsi. Ünvan toxunuş anında verilir (iPhone).
+    // 10 saniyədən bir yenidən soruşur. Türk səsi işə düşmür. Ünvan toxunuş anında verilir (iPhone).
     // Babək serveri və hazır səslər yalnız Azərbaycan dilindədir: başqa dildə xəbəri cihazın o dildəki səsi oxuyur.
     const az = langOf(a) === "az";
     if (az && server && tries >= 0 && String(a?.sourceUrl).startsWith("https://")) {
@@ -169,8 +168,9 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
         Promise.all([voices(), state]).then(([vs, st]) => {
           if (id !== gen) return;
           if (st === 200) play(a, tries + 1);
-          else if (st !== 503 || pickVoice(vs)?.az || tries >= 24) play(a, -1);
-          else { emit(WAIT); setTimeout(() => { if (id === gen) play(a, tries + 1); }, 1e4); }
+          else if (st !== 503 || pickVoice(vs)?.az) play(a, -1);
+          else if (tries >= 24) { playing = false; emit(WAIT); }
+          else { emit(WAIT); later(() => { if (id === gen) play(a, tries + 1); }); }
         });
       };
       aud.play()?.catch?.(() => { if (id === gen && aud.currentSrc === src && !aud.error) { playing = false; emit("Başlatmaq üçün yenidən basın"); } });
@@ -191,7 +191,14 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
       const [vs, text] = await Promise.all([voices(), fullText(a)]);
       choice = pickVoice(vs, langOf(a));
       if (id !== gen) return;
-      if (!choice) { playing = false; emit(az ? "Cihazda Azərbaycan və ya türk səsi yoxdur" : "Cihazda bu dilin səsi yoxdur"); return; }
+      if (!choice) {
+        if (az) {
+          playing = tries < 24; emit(WAIT);
+          if (tries < 24) later(() => { if (id === gen) play(a, tries >= 0 ? tries + 1 : 1); });
+          return;
+        }
+        playing = false; emit("Cihazda bu dilin səsi yoxdur"); return;
+      }
       mode = "tts"; parts = chunks(text); media(a);
       speak(id);
     }

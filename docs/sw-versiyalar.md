@@ -3,6 +3,8 @@
 Bu siyahı əvvəl `sw.js`-in `VERSION` sətrində şərh kimi dururdu (7,8 KB) və hər oxucunun brauzeri onu faylla birlikdə endirirdi.
 2026-11-13-də (sahib: «hədd artırılmır, artıq olan silinir, yer boşaldılsın») buraya köçürüldü: `sw.js` gzip büdcəsi 9 000 baytdır.
 Yeni versiya artıranda qeydi bu faylın **başına** yazın; `sw.js`-də yalnız `const VERSION = "vNNN";` dəyişir.
+- v188 — «Dinlə» səs serveri dinle.v-z-muradov.workers.dev ünvanına keçdi (Azure açarı olmadan Edge Babək). config.js keşi yenilənsin.
+- v187 — «Dinlə» Azərbaycan xəbərini türk səsi ilə oxumur; səs serveri Azure alınmasa Edge Babək verir. Köhnə dinle.js keşi yenilənsin.
 - v186 — Günlük xəbər arxivi (/xeber/gun/) işçinin keşinə düşmür: JS-siz siyahıdır, keşdəki köhnə nüsxə günün yeni xəbərlərini gizlədərdi (PR 1152). Arxiv canlıda bu versiyadan əvvəl yox idi, silinəcək köhnə nüsxəsi yoxdur; versiya qayda üzrə artır (qirmizi-xetler: kod dəyişəndə `VERSION` artır), oxucunun kod keşi bir dəfə yenilənir.
 - v185 — Tıxac bölməsində yol məlumatları xəritəni əvəz edir. Əvvəlki xəritə modulunun yeni menyu ilə birlikdə işləməməsi üçün kod keşi yenilənir. Xəbər keşi saxlanılır.
 - v184: dəyişməyən kod yayımdan sonra yenidən endirilmir: işçi əvvəl `assets/kod.json`-u (kod faylların izləri, ~0,6 KB gzip) soruşur, izi eyni olan .js/.css/.webmanifest faylını şəbəkədən istəmir (aşağıda «Kod izləri»)

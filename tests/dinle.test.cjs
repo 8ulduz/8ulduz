@@ -23,14 +23,13 @@ test("dinlə: long text is split for browsers that cut long utterances", async (
   assert.equal(parts[0], "Bir.");
 });
 
-test("dinlə: the natural Azerbaijani voice (Edge) comes first, then any Azerbaijani, then Turkish; none → a clear message", async () => {
+test("dinlə: the natural Azerbaijani voice (Edge) comes first, then any Azerbaijani; Turkish is never used for Azerbaijani news", async () => {
   const { pickVoice } = await load();
   const v = (name, lang, localService = true) => ({ name, lang, localService });
   const voices = [v("Microsoft Ahmet Online (Natural) - Turkish", "tr-TR", false), v("Some az", "az-AZ"), v("Microsoft Banu Online (Natural) - Azerbaijani (Azerbaijan)", "az-AZ", false), v("English", "en-US")];
   assert.equal(pickVoice(voices).voice.name, "Microsoft Banu Online (Natural) - Azerbaijani (Azerbaijan)");
   assert.equal(pickVoice(voices).lang, "az-AZ");
-  const tr = pickVoice([v("English", "en-US"), v("Google Türkçe", "tr-TR")]);
-  assert.equal(tr.voice.name, "Google Türkçe"); assert.equal(tr.az, false);
+  assert.equal(pickVoice([v("English", "en-US"), v("Google Türkçe", "tr-TR")]), null, "türk səsi Azərbaycan xəbərini oxumur");
   assert.equal(pickVoice([v("English", "en-US")]), null);
 });
 
@@ -88,14 +87,16 @@ test("dinlə: the full-story natural-voice file plays first; when the story ends
   p.stop();
 });
 
-test("dinlə: without a prepared file the device voice reads, Turkish voice with converted letters", async () => {
+test("dinlə: without a prepared file or an Azerbaijani device voice the Turkish voice does not read; the button says «Səs hazırlanır…»", async t => {
   const { createPlayer } = await load();
-  const env = fakeEnv(false), p = createPlayer({ list: () => list, ...env });
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const env = fakeEnv(false), states = [], p = createPlayer({ list: () => list, ...env, onState: s => states.push({ ...s }) });
   await p.play(list[0]);
-  assert.equal(p.mode, "tts");
   assert.ok(!env.fetched.some(u => u.endsWith(".mp3")), "siyahıda olmayan xəbər üçün mp3 istənmir");
-  assert.equal(env.spoken[0].text, "Hebər bir.".replace("ə", "e"));
-  assert.equal(env.spoken[0].lang, "tr-TR");
+  assert.equal(env.spoken.length, 0, "türk səsi Azərbaycan xəbərini oxumur");
+  assert.equal(states.at(-1).msg, "Səs hazırlanır…");
+  t.mock.timers.tick(1e4); await flush(20);
+  assert.equal(env.spoken.length, 0, "təkrar sorğuda da türk səsi yoxdur");
   p.stop();
 });
 
@@ -155,9 +156,10 @@ test("dinlə: while the voice is being prepared the button keeps «Səs hazırla
   p2.stop();
 });
 
-test("dinlə: without a prepared voice the full text comes from the text server and the device voice reads it at once", async () => {
-  const { createPlayer, forTurkish } = await load();
+test("dinlə: without a prepared voice the full text comes from the text server and the Azerbaijani device voice reads it at once", async () => {
+  const { createPlayer } = await load();
   const env = fakeEnv(false), long = "Napoli klubunun prezidenti baş məşqçi ilə görüşüb və komandanın vəziyyətini müzakirə edib. ".repeat(4);
+  env.synth.getVoices = () => [{ name: "Microsoft Babek Online (Natural) - Azerbaijani (Azerbaijan)", lang: "az-AZ", localService: false }];
   const base = env.fetchFn, asked = [];
   env.fetchFn = async (url, o) => url.startsWith("https://dinle.example/") ? (asked.push(url), { ok: true, json: async () => ({ text: long }) }) : base(url, o);
   const p = createPlayer({ list: () => list, ...env, worker: "https://dinle.example/" });
@@ -166,15 +168,16 @@ test("dinlə: without a prepared voice the full text comes from the text server 
   assert.equal(p.mode, "tts");
   for (let k = 0; k < 50 && env.spoken.at(-1)?.onend; k++) { const u = env.spoken.at(-1), n = env.spoken.length; u.onend(); if (env.spoken.length === n) break; }  // hər hissə bitir, növbəti başlayır
   const said = env.spoken.map(u => u.text).join(" ");
-  // Bu cihazda yalnız türk səsi var: ə/x/q türk hərfinə çevrilir (forTurkish)
-  assert.ok(said.startsWith(forTurkish("Sportinfo xəbər verir. Napoli")), said.slice(0, 80));
+  assert.ok(said.startsWith("Sportinfo xəbər verir. Napoli"), said.slice(0, 80));
+  assert.equal(env.spoken[0].lang, "az-AZ");
   assert.ok(!said.includes("Klub prezidenti"), "başlıq oxunmur (sahib, 2026-11-24)");
   p.stop();
 });
 
 test("dinlə: the device voice reads the server's spoken form of an Azerbaijani story (numbers, dates and acronyms as words)", async () => {
-  const { createPlayer, forTurkish } = await load();
+  const { createPlayer } = await load();
   const env = fakeEnv(false), long = "Tədbir noyabrın 25-də keçiriləcək və ABŞ nümayəndələri də iştirak edəcək. ".repeat(4);
+  env.synth.getVoices = () => [{ name: "Microsoft Babek Online (Natural) - Azerbaijani (Azerbaijan)", lang: "az-AZ", localService: false }];
   const say = "Tədbir noyabrın iyirmi beşində keçiriləcək və a be şe nümayəndələri də iştirak edəcək. ".repeat(4).trim();
   const base = env.fetchFn;
   env.fetchFn = async (url, o) => url.startsWith("https://dinle.example/") ? { ok: true, json: async () => ({ text: long, say }) } : base(url, o);
@@ -182,7 +185,7 @@ test("dinlə: the device voice reads the server's spoken form of an Azerbaijani 
   await p.play({ ...list[0], title: "Tədbir", source: "APA", sourceUrl: "https://apa.az/1" });
   for (let k = 0; k < 50 && env.spoken.at(-1)?.onend; k++) { const u = env.spoken.at(-1), n = env.spoken.length; u.onend(); if (env.spoken.length === n) break; }
   const said = env.spoken.map(u => u.text).join(" ");
-  assert.ok(said.startsWith(forTurkish("APA xəbər verir. Tədbir noyabrın iyirmi beşində")), said.slice(0, 80));
+  assert.ok(said.startsWith("APA xəbər verir. Tədbir noyabrın iyirmi beşində"), said.slice(0, 80));
   assert.ok(!/25-də|ABŞ/.test(said), said.slice(0, 120));
   p.stop();
 });
@@ -233,6 +236,7 @@ test("dinlə: a story in English, Russian or Turkish is read by the device voice
   await p3.play({ id: "1111111111111111", title: "Пожар в городе", lang: "ru" });
   assert.equal(states.at(-1).msg, "Cihazda bu dilin səsi yoxdur");
   assert.equal(p3.playing, false);
+  p3.stop();
 });
 
 test("dinlə: the button and every message it can show change with the site language (owner 2026-11-08)", () => {
@@ -282,15 +286,16 @@ test("dinlə audit 2026-11-29: only a 503 waits for the voice — an unreachable
     const p = createPlayer({ list: () => list, ...env, server: "https://dinle.example/ses", onState: s => states.push({ ...s }) });
     await p.play(story);
     env.els[0].onerror(); await flush(30);
-    return { env, states, server: env.played.filter(s => s.startsWith("https://dinle.example/")).length };
+    return { env, states, p, server: env.played.filter(s => s.startsWith("https://dinle.example/")).length };
   };
   for (const ses of [0, 404, 500]) {
-    const { env, states, server } = await run(ses);
-    assert.ok(!states.some(s => s.msg === "Səs hazırlanır…"), `${ses}: gözləmə yazısı çıxmır`);
-    assert.equal(server, 1, `${ses}: server yenidən soruşulmur`);
-    assert.ok(env.spoken.length >= 1, `${ses}: cihazın səsi dərhal oxuyur`);
+    const { env, states, p, server } = await run(ses);
+    assert.equal(server, 1, `${ses}: server dərhal ehtiyata keçir`);
+    assert.equal(env.spoken.length, 0, `${ses}: türk səsi oxumur`);
+    assert.equal(states.at(-1).msg, "Səs hazırlanır…", `${ses}: Azərbaycan səsi yoxdursa gözləmə yazısı`);
     t.mock.timers.tick(3e4); await flush();
-    assert.equal(env.played.filter(s => s.startsWith("https://dinle.example/")).length, 1, `${ses}: 10 saniyəlik təkrar yoxdur`);
+    assert.equal(env.spoken.length, 0, `${ses}: təkrar sorğuda da türk səsi yoxdur`);
+    p.stop();
   }
   const busy = await run(503);
   assert.equal(busy.states.at(-1).msg, "Səs hazırlanır…", "503: səs hazırlanır, gözlənilir (əvvəlki kimi)");
@@ -300,9 +305,11 @@ test("dinlə audit 2026-11-29: only a 503 waits for the voice — an unreachable
   busy.env.els[0].onerror(); await flush(30);
   assert.equal(busy.env.fetched.filter(u => u === "https://dinle.example/ses").length, 1, "sonrakı cəhdlərdə soruşulmur: gözləmə 503-dəndir");
   assert.equal(busy.states.at(-1).msg, "Səs hazırlanır…");
+  busy.p.stop();
   const ready = await run(200);
   assert.equal(ready.server, 2, "200: səs artıq hazırdır — dərhal yenidən");
   assert.equal(ready.env.spoken.length, 0);
+  ready.p.stop();
 });
 
 test("dinlə audit 2026-11-29: «next» after a story has ended continues from that story, not from the top of the list", async () => {
@@ -322,12 +329,12 @@ test("dinlə audit 2026-11-29: «next» after a story has ended continues from t
 test("dinlə 2026-11-29: the module preconnects to the voice server when it loads (the finger touches «Dinlə»), never at startup", async () => {
   const { preconnect } = await load();
   const made = [], doc = { createElement: tag => ({ tag }), head: { append: l => made.push(l) } };
-  assert.equal(preconnect("https://dinle.8ulduz-az.workers.dev/ses", doc), "https://dinle.8ulduz-az.workers.dev");
-  assert.deepEqual(made, [{ tag: "link", rel: "preconnect", href: "https://dinle.8ulduz-az.workers.dev" }], "yalnız mənşə (yol yox)");
+  assert.equal(preconnect("https://dinle.v-z-muradov.workers.dev/ses", doc), "https://dinle.v-z-muradov.workers.dev");
+  assert.deepEqual(made, [{ tag: "link", rel: "preconnect", href: "https://dinle.v-z-muradov.workers.dev" }], "yalnız mənşə (yol yox)");
   made.length = 0;
   for (const bad of ["", undefined, "ses", null]) assert.equal(preconnect(bad, doc), "", "server yazılmayıbsa bağlantı açılmır: " + bad);
   assert.equal(made.length, 0);
-  assert.equal(preconnect("https://dinle.8ulduz-az.workers.dev/ses", undefined), "", "sənədsiz mühitdə sınmır");
+  assert.equal(preconnect("https://dinle.v-z-muradov.workers.dev/ses", undefined), "", "sənədsiz mühitdə sınmır");
   const src = fs.readFileSync(path.join(root, "assets/dinle.js"), "utf8");
   assert.ok(/\npreconnect\(\);\n/.test(src), "modul yüklənən kimi (toxunuş anı)");
   const cfg = fs.readFileSync(path.join(root, "assets/config.js"), "utf8"), host = new URL(cfg.match(/sesServer: "([^"]+)"/)[1]).hostname;
@@ -351,15 +358,21 @@ test("dinlə audit 2026-11-29: on an iPhone or iPad the device voice is primed i
     const r = start(nav);
     assert.deepEqual(r.atTap, [[" ", 0]], "toxunuş anında (heç bir gözləmədən əvvəl) səssiz boş cümlə");
     await r.pending; await flush(30);
-    assert.ok(r.env.spoken.length >= 2 && r.env.spoken.slice(1).every(u => u.text.trim()), "sonra xəbərin özü oxunur");
+    assert.equal(r.env.spoken.length, 1, "türk səsi Azərbaycan xəbərini oxumur");
+    r.env.synth.getVoices = () => [{ name: "Microsoft Babek Online (Natural) - Azerbaijani (Azerbaijan)", lang: "az-AZ", localService: false }];
+    await r.p.play(story); await flush(30);
+    assert.ok(r.env.spoken.length >= 2 && r.env.spoken.slice(1).every(u => u.text.trim()), "sonra xəbərin özü Azərbaycan səsi ilə oxunur");
     const n = r.env.spoken.filter(u => u.text === " ").length;
     await r.p.play(story); await flush(30);
     assert.equal(r.env.spoken.filter(u => u.text === " ").length, n, "hazırlıq bir dəfədir");
+    r.p.stop();
   }
   for (const nav of [{}, { userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) Chrome/130.0 Mobile Safari/537.36", maxTouchPoints: 5 }, { userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", platform: "MacIntel", maxTouchPoints: 0 }]) {
     const r = start(nav);
     assert.deepEqual(r.atTap, [], "Android və kompüterdə hazırlıq yoxdur");
     await r.pending; await flush(30);
     assert.ok(r.env.spoken.every(u => u.text !== " "));
+    assert.equal(r.env.spoken.length, 0, "Android və kompüterdə türk səsi Azərbaycan xəbərini oxumur");
+    r.p.stop();
   }
 });

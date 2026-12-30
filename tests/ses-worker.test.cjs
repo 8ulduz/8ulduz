@@ -84,7 +84,7 @@ test("ses-worker /ses: not prepared yet → the full source text in Microsoft's 
     assert.equal(r.status, 200); assert.equal((await r.arrayBuffer()).byteLength, 16000, "mənbə + mətn bir axında");
     const az = env.calls.filter(c => /tts\.speech\.microsoft\.com/.test(c.u));
     assert.equal(az[0].o.headers["Ocp-Apim-Subscription-Key"], "k");
-    assert.ok(az[0].o.body.includes("az-AZ-BabekNeural") && az[0].o.body.includes(">Sportinfo xəbər verir.</voice>"), "əvvəl yalnız mənbə — dərhal");
+    assert.ok(az[0].o.body.includes("az-AZ-BabekNeural") && az[0].o.body.includes("rate=\"+15%\"") && az[0].o.body.includes(">Sportinfo xəbər verir.</prosody>"), "əvvəl yalnız mənbə — dərhal, +15%");
     assert.ok(az[1].o.body.includes(">Napoli klubunun"), "mətn arxasınca");
     assert.ok(!az.some(c => c.o.body.includes("Klub prezidenti")), "başlıq oxunmur (sahib, 2026-11-24)");
     await env.done();
@@ -103,7 +103,33 @@ test("ses-worker /ses: not prepared yet → the full source text in Microsoft's 
   } finally { env.restore(); }
 });
 
-test("ses-worker /ses: without the Azure key (or when the free limit is used up) it answers 503 and the site waits for the prepared voice", async () => {
+function edgeFrame(n) {
+  const header = new TextEncoder().encode("Path:audio\r\nContent-Type:audio/mpeg\r\n");
+  const out = new Uint8Array(2 + header.length + n);
+  out[0] = header.length >> 8; out[1] = header.length & 255; out.set(header, 2); out.fill(7, 2 + header.length);
+  return out;
+}
+function edgeOk(bytes = 8000) {
+  return () => {
+    const listeners = { message: [], close: [], error: [] };
+    const ws = {
+      accept() {},
+      send(msg) {
+        if (!String(msg).includes("Path:ssml")) return;
+        queueMicrotask(() => {
+          for (const fn of listeners.message) fn({ data: edgeFrame(bytes) });
+          for (const fn of listeners.message) fn({ data: "Path:turn.end\r\n\r\n" });
+        });
+      },
+      close() { for (const fn of [...listeners.close]) fn(); },
+      addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
+      removeEventListener(type, fn) { listeners[type] = (listeners[type] || []).filter(x => x !== fn); },
+    };
+    return { status: 101, webSocket: ws };
+  };
+}
+
+test("ses-worker /ses: without the Azure key (or when the free limit is used up) Edge Babək speaks; if Edge also fails it answers 503", async () => {
   const { default: w } = await load();
   const env = cfEnv([[/westeurope\.tts/, () => new Response("quota", { status: 429 })], [/apa\.az/, () => new Response(page, { headers: { "content-type": "text/html" } })]]);
   try {
@@ -111,6 +137,36 @@ test("ses-worker /ses: without the Azure key (or when the free limit is used up)
     assert.equal((await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/2")), { AZURE_KEY: "k" }, env.ctx)).status, 503);
     assert.equal((await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/2"), "https://evil.example/"), { AZURE_KEY: "k" }, env.ctx)).status, 403);
   } finally { env.restore(); }
+  const live = cfEnv([[/apa\.az/, () => new Response(page, { headers: { "content-type": "text/html" } })], [/speech\.platform\.bing\.com/, edgeOk(9000)]]);
+  try {
+    const r = await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/edge") + "&s=APA"), {}, live.ctx);
+    assert.equal(r.status, 200); assert.equal(r.headers.get("Content-Type"), "audio/mpeg");
+    assert.ok((await r.arrayBuffer()).byteLength >= 9000, "açar yoxdursa Edge Babək");
+    assert.ok(live.calls.some(c => /speech\.platform\.bing\.com/.test(c.u) && /az-AZ|TrustedClientToken/.test(c.u)));
+  } finally { live.restore(); }
+});
+
+test("ses-worker /ses: Azure 401 is skipped immediately and Edge Babək synthesizes the same Azerbaijani voice", async () => {
+  const { default: w } = await load();
+  const env = cfEnv([
+    [/westeurope\.tts\.speech\.microsoft\.com/, () => new Response("denied", { status: 401 })],
+    [/apa\.az/, () => new Response(page, { headers: { "content-type": "text/html" } })],
+    [/speech\.platform\.bing\.com/, edgeOk(8500)],
+  ]);
+  try {
+    const t0 = Date.now();
+    const r = await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/401") + "&s=APA"), { AZURE_KEY: "bad" }, env.ctx);
+    assert.equal(r.status, 200);
+    assert.ok((await r.arrayBuffer()).byteLength >= 8500);
+    assert.ok(Date.now() - t0 < 1500, "401-dən sonra Edge gözləmir");
+    assert.ok(env.calls.some(c => /tts\.speech\.microsoft\.com/.test(c.u)), "Azure bir dəfə yoxlanır");
+    assert.ok(env.calls.some(c => /speech\.platform\.bing\.com/.test(c.u)), "sonra Edge");
+  } finally { env.restore(); }
+});
+
+test("ses-worker: Edge Sec-MS-GEC v2 token matches edge-tts", async () => {
+  const { generateSecMsGec } = await import(pathToFileURL(path.join(__dirname, "..", ".github/ses-worker/edge-tts.js")).href);
+  assert.equal(await generateSecMsGec(1791888000), "492D7694A183A45E-56E821F95D4579C5B7C7E33DC7303FF379EC36D510213555BBBB9EB17EF15876");
 });
 
 // Sahib, 2026-11-12: «dinləməni tam düzəlt hər bir saytda» — reader_content.py-nin DenseTextTest sınaqlarının eynisi:
@@ -226,7 +282,7 @@ test("ses-worker /ses: a story whose prepared voice has no body text (index «q�
   env = mk([[/report\.example/, () => new Response(page, { headers: { "content-type": "text/html" } })], [/tts\.speech/, () => new Response("quota", { status: 429 })]]);
   try { assert.equal((await (await call(env)).arrayBuffer()).byteLength, 5000, "Azure limiti dolub → hazır səs"); } finally { env.restore(); }
   env = mk([[/report\.example/, () => new Response(page, { headers: { "content-type": "text/html" } })]]);
-  try { assert.equal((await (await call(env, "")).arrayBuffer()).byteLength, 5000, "Azure açarı yoxdursa siyahı soruşulmur"); assert.ok(!env.calls.some(c => /index\.json/.test(c.u))); } finally { env.restore(); }
+  try { assert.equal((await (await call(env, "")).arrayBuffer()).byteLength, 5000, "Azure açarı yoxdursa da hazır səs verilir"); } finally { env.restore(); }
 });
 
 test("ses-worker /ses: when the source text cannot be fetched the title-only audio is not cached (the prepared full voice must be served a minute later)", async () => {
@@ -238,7 +294,7 @@ test("ses-worker /ses: when the source text cannot be fetched the title-only aud
     // Mətn alınmayıb: mənbə və (yalnız belə halda) başlıq oxunur — iki hissə bir axında
     assert.equal(first.status, 200); assert.equal((await first.arrayBuffer()).byteLength, 16000, "mənbə + başlıq oxunur");
     const bodies = env.calls.filter(c => /tts.speech/.test(c.u)).map(c => c.o.body);
-    assert.ok(bodies[0].includes(">Report xəbər verir.</voice>") && bodies[1].includes(">Həqiqi başlıq.</voice>"), bodies.join(" | "));
+    assert.ok(bodies[0].includes(">Report xəbər verir.</prosody>") && bodies[1].includes(">Həqiqi başlıq.</prosody>"), bodies.join(" | "));
     await env.done();
     const before = env.calls.length;
     const second = await w.fetch(ses(q), { AZURE_KEY: "k" }, env.ctx);
@@ -280,7 +336,7 @@ test("ses-worker /ses: the live Babək voice gets the human reading (acronyms, n
     const r = await w.fetch(ses("u=" + encodeURIComponent("https://sportinfo.az/9") + "&id=bbbbbbbbbbbbbbbb&t=BMT-nin%20hesabat%C4%B1&s=8ULDUZ"), { AZURE_KEY: "k" }, env.ctx);
     assert.equal(r.status, 200); await r.arrayBuffer(); await env.done();
     const said = env.calls.filter(c => /tts\.speech/.test(c.u)).map(c => c.o.body);
-    assert.ok(said[0].includes(">səkkiz ulduz xəbər verir.</voice>"), said[0]);
+    assert.ok(said[0].includes(">səkkiz ulduz xəbər verir.</prosody>") && said[0].includes("rate=\"+15%\""), said[0]);
     assert.ok(said[1].includes(">a be şedə on doqquzda Napoli klubunun"), said[1].slice(0, 200));
   } finally { env.restore(); }
 });
@@ -413,7 +469,7 @@ test("ses-worker: the ready list is fetched and parsed once a minute per isolate
 
 test("ses-worker: every outside request has a time limit — the source page (body included), the prepared file, the list and Azure (headers only, the voice streams)", async () => {
   const mod = await load(), code = fs.readFileSync(path.join(__dirname, "..", ".github/ses-worker/worker.js"), "utf8");
-  assert.ok(mod.SRC_MS <= 7000 && mod.READY_MS <= 5000 && mod.AZURE_MS <= 8000, "saytın mətn sorğusu 7 s gözləyir");
+  assert.ok(mod.SRC_MS <= 7000 && mod.READY_MS <= 5000 && mod.AZURE_MS <= 8000 && mod.EDGE_MS <= 10000, "saytın mətn sorğusu 7 s gözləyir");
   assert.ok(code.includes('redirect: "follow", signal: AbortSignal.timeout(SRC_MS)'), "mənbə səhifəsi");
   assert.ok(code.includes("const azure = (env, text) => headersWithin(") && code.includes("}, AZURE_MS).catch(() => null);"), "Azure");
   assert.ok(code.includes("}, READY_MS).catch(() => null);"), "hazır fayl");
