@@ -44,7 +44,8 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
     const t = p.t * 1000;
     // Köhnə rezervlər bütün hesablara açılıb. Yeni rezerv yalnız seçilmiş
     // hədəfləri tutur. Qəti uğursuzluq başqa videonun yerini bağlamır.
-    const gedir = p.proses && (!p.hedefler || p.hedefler.includes(net)) && now-t < 900e3;
+    const prosesHedd = p.pay === "sahib" || p.nov === "sahib" ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS;
+    const gedir = p.proses && (!p.hedefler || p.hedefler.includes(net)) && now-t < prosesHedd;
     // Qaralama növbəsinə baxmaq yükləmə deyil. TikTok-da naməlum
     // yükləmənin yerini ayrıca şifrəli publish_id jurnalı qoruyur.
     const cehd = net === "tiktok" || bosaldi(p,net) ? 0 : p.cehdVaxt?.[net] || 0;
@@ -60,7 +61,9 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
       if (catdi) say++;
       else rezerv++;
       vaxtlar.push(vaxt);
-      if (ayrica) (pay==="az" ? xeberler : digerler).push(vaxt);
+      // Saatlıq xəbər hədəfi yalnız qəbzə baxır. Qəbzsiz rezerv sərt
+      // saat həddində qalır, amma üçüncü xəbər yerini tutub paylaşımı dayandırmır.
+      if (ayrica && catdi) (pay==="az" ? xeberler : digerler).push(vaxt);
     }
     if ((catdi && vaxt >= gun) || (gedir && !catdi)) {
       // Gecə yarısını keçən montaj hələ yoldadırsa, yeni günün yerini də tut.

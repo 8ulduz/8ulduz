@@ -91,6 +91,32 @@ function kinoQebzi(state,x,now,nets) {
 function qeydOnceden(state, x, now) {
   qeydPost(state, x, now, []);
 }
+// Göndəriş bitmədən asılı qalan rezerv qəbz yazmır və növbəti xəbəri
+// saatlarla gözlədir. Müddət bitəndə proses bağlanır. Cavabı bilinməyən
+// hesab yenidən göndərilmir.
+function kohneProses(state, now = Date.now()) {
+  const Q = require("./qayda.cjs");
+  const baglanan = [];
+  for (const p of state.posted || []) {
+    if (!p?.proses) continue;
+    const hedd = p.pay === "sahib" || p.nov === "sahib" ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS;
+    if (now - Number(p.t) * 1000 < hedd) continue;
+    p.proses = false;
+    p.bitdi = p.bitdi || now;
+    for (const n of p.hedefler || []) {
+      if ((p.nets || []).includes(n) || p.derceCatmadi?.[n]) continue;
+      (p.cehdVaxt ||= {})[n] = p.cehdVaxt?.[n] || p.bitdi;
+    }
+    baglanan.push(String(p.id));
+  }
+  return baglanan;
+}
+async function prosesBagla(state, env, f, now = Date.now()) {
+  const baglanan = kohneProses(state, now);
+  if (baglanan.length && env?.GITHUB_ACTIONS === "true")
+    await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
+  return baglanan;
+}
 function birlesdir(local, remote) {
   if (!remote || typeof remote !== "object") return local;
   const goren = new Map(local.posted.map(p => [p.id + "|" + p.t, p]));
@@ -432,4 +458,4 @@ function qeydEmn(state, id, sebeb, red, now) {
       ["ai","qan","siyasi"].includes(kohne.red)))) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { qebz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
+module.exports = { qebz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, kohneProses, prosesBagla, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };

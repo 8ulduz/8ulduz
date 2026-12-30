@@ -7,6 +7,8 @@ const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 4, SAHIB_TEZE_DEQ = 120, TEKRAR_DEQ = 45, K
 // Saatlıq hədd hər hesaba ayrılıqda tətbiq edilir.
 const HEDD = Object.freeze({ facebook:4, instagram:4, youtube:5, tiktok:5, telegram:5 });
 const TEZE_MIN_SAN = 60, TEZE_MAX_SAN = 6 * 60, TEZE_PAY = 0.6;
+// Qəbz gəlməyən rezerv bu müddətdən sonra açıq göndəriş sayılmır. Eyni video təkrar getmir.
+const PROSES_XEBER_MS = 10 * 60 * 1000, PROSES_SAHIB_MS = 12 * 60 * 1000;
 // Avtomatik onluqda ən azı 6 təzə yerli xəbər. Hər iki növ şəxsi tapşırıq ayrıdır.
 const AZ_ONLUQ = 10, AZ_SAY = 6, TESDIQ_XEBER_SAN = 30 * 60, TESDIQ_UZUN_SAN = 6 * 3600;
 const ISTISNA = "İstisna istəsəniz, bildirin.";
@@ -729,5 +731,5 @@ module.exports = {
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, sahibXeber, berpaMesaji, paketHesab, FASILEDE, redmi,
-  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
+  bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, PROSES_XEBER_MS, PROSES_SAHIB_MS, azPay, pilleOf, siraQur,
 };

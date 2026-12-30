@@ -275,3 +275,16 @@ test("demon gün ərzində təsdiq gözləmədən altıncı, yeddinci və sonrak
   assert.equal(R.plan(state,t,env,x).az.includes("instagram"),false,"üç xəbərdən sonra növbəti xəbər gözləyir");
   assert.deepEqual(R.plan(state,t+15*DEQ,env,{...x,m:"hava",publishedAt:new Date(t+15*DEQ).toISOString()}).az.slice(0,2),nets);
 });
+
+test("qəbzsiz xəbər rezervi saatlıq xəbər hədəfini doldurmur, sərt hədd yerini saxlayır", () => {
+  const s=H.bos(), nets=["facebook","instagram"], t=now;
+  H.qeydPost(s,video(1),t-20*DEQ,nets);
+  H.qeydPost(s,video(2),t-10*DEQ,nets);
+  s.posted.push({id:"asili",pay:"az",az:true,nov:"ig",t:Math.floor((t-2*DEQ)/1000),nets:[],proses:true,hedefler:nets,title:"Bakıda yol qəzası"});
+  const fb=R.hesab(s,"facebook",t,false,true);
+  assert.equal(fb.xeberSay,2);
+  assert.equal(fb.say,2);
+  assert.equal(fb.rezerv,1);
+  assert.equal(fb.xeberAciq,true);
+  assert.ok(R.plan(s,t,{VIDEO_META_REDAKSIYA:"1"},video(3)).az.includes("facebook"));
+});
