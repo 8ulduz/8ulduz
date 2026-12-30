@@ -23,7 +23,6 @@ v2 mərhələ: sahib yoxlama +902 ms, cəm 2670 ms · 13:11:34
 v2 mərhələ: sahib nitq +35 ms, cəm 2705 ms · 13:11:34
 v2 mərhələ: sahib basliq +416 ms, cəm 3121 ms · 13:11:35
 v2 montaj: sahib basliq fakt cəhd 193 · 13:12:11
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10076dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6626dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6673dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7116dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2623dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 32, emalda 1, son saatda 2
 v2 post: tg-cbctvaz/76254 — qalan instagram getmədi: eyni hadisə 10 dəq əvvəl
@@ -93,3 +92,4 @@ v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 16 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10081dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6630dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6678dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7121dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2628dəq sahibin videosu artıq paylaşılıb | rss-61edc7bb7cc81c23 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
