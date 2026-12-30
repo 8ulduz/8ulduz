@@ -23,7 +23,6 @@ v2 montaj: baxis cəhd 4 · 19:11:50
 v2 montaj: baxis 2138333729055793262 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 19:12:02
 v2 montaj: baxis basliq fakt cəhd 4 · 19:12:02
 v2 montaj: baxis cəhd 3 · 19:12:19
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10437dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6986dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7034dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7477dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2984dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 10439dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 14583 ms — gələn 198, blok 24, köhnə 18, təkrar 94, sahib 0, təcili 0, az 1, dünya 31, geniş 0, 6dəq-az 1, kvota-az 0
 v2 tesdiq: 2138345865064697892 — Kremlin sözçüsü Dmitri Peskov Rusiyanın Şimali Koreya ilə əlaqələrin inkişafını davam etdirəcəyini bildirib. — mesaj 5214
+v2 hava: göndəriş jurnalı oxunmadı
