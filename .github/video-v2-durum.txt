@@ -33,8 +33,6 @@ v2 mərhələ: sahib yoxlama +682 ms, cəm 1660 ms · 10:16:14
 v2 mərhələ: sahib nitq +20 ms, cəm 1680 ms · 10:16:14
 v2 mərhələ: sahib basliq +42321 ms, cəm 44001 ms · 10:16:56
 v2 mərhələ: sahib ffmpeg +8736 ms, cəm 52737 ms · 10:17:05
-v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6450dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6498dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6941dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 121dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 1 növbədə, təzə 1: 2138153119112442260
 v2 mərhələ: sahib son-kadr +45468 ms, cəm 98205 ms · 10:17:51
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 9 digər 1 təsdiq 9 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 9 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 9 şəxsi 2
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6450dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6498dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6941dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 121dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -74,9 +72,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 9 şəxsi 7, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 9 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 1 təsdiq 9 şəxsi 2
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9903dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6452dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6499dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6943dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 122dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-mediaaznews/219659 — təhlükəsizlik rəddi yapışıqdır (qan: Qəbələ şəhərində dörd avtomobilin toqquşması nəticəsində yol qəzası baş vermişdir.)
-v2 skip: 2138213524702711878 — mövzu seçimi bağlıdır
 v2 skip: 2138213511230820525 — mövzu seçimi bağlıdır
 v2 skip: tg-ikisahil/51365 — təhlükəsizlik rəddi yapışıqdır (usaq: Nəqliyyat vasitəsində həddindən artıq uşaq daşındığı üçün polis maşını saxlayıb.)
 v2 skip: 2138198426701746320 — mövzu seçimi bağlıdır
@@ -93,3 +88,8 @@ v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9903dəq s
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 5861 ms — gələn 174, blok 13, köhnə 1, təkrar 85, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
+v2 post: facebook — https://www.facebook.com/reel/1677600220502537
+v2 fetch: TG axtarışı 35779 ms, cavab 79/79, müddət 15488 ms, yeni video yoxdur
+v2 fetch: AnewZ RSS 3/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 tesdiq: ig-17886058335546178 — Almaniyanın AFD partiyasının siyasi şousunun pərdə arxasında nə dayanır? — mesaj 5144
