@@ -36,11 +36,6 @@ v2 mərhələ: sahib yoxlama +510 ms, cəm 1267 ms · 11:07:44
 v2 mərhələ: sahib nitq +16 ms, cəm 1283 ms · 11:07:44
 v2 mərhələ: sahib basliq +158 ms, cəm 1441 ms · 11:07:44
 v2 montaj: sahib basliq fakt cəhd 94 · 11:07:48
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9953dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6502dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6549dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6993dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2499dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175594 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 33, emalda 1, son saatda 5
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9953dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6502dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6550dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6993dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2500dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175594 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 11:09:43
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
@@ -74,6 +69,14 @@ v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9954dəq sahibin vid
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 33, emalda 1, son saatda 5
 v2 ölçü: baxis axtaris 3 s, boya 37 s (103), qelem 0 s (0), cem 74 s, video 47 s, 854x480, yuk 3.2 · 11:11:09
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9954dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6504dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6551dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6994dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2501dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175594 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-orduaz/87318 — Türkiyənin milli və yerli istehsalı olan MIZRAK səmada: “Baykar” yeni sınaq görüntülərini yayıb — mesaj 5165
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9955dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6504dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6551dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6994dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2501dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175594 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2137601975009370413 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137601309196902638 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137901448553808204 — sahibin videosu artıq paylaşılıb
@@ -89,7 +92,4 @@ v2 skip: 2138198426701746320 — mövzu seçimi bağlıdır
 v2 skip: tg-Axaraz/144918 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219649 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9954dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6504dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6551dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6994dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2501dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175594 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2610 ms — gələn 145, blok 8, köhnə 4, təkrar 87, sahib 0, təcili 1, az 0, dünya 9, geniş 0, 6dəq-az 1, kvota-az 0
-v2 tesdiq: tg-orduaz/87318 — Türkiyənin milli və yerli istehsalı olan MIZRAK səmada: “Baykar” yeni sınaq görüntülərini yayıb — mesaj 5165
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9955dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6504dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6552dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6995dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2502dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175594 5dəq keçdi
