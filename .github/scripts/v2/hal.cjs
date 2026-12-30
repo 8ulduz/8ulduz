@@ -105,15 +105,32 @@ function kohneProses(state, now = Date.now()) {
     p.bitdi = p.bitdi || now;
     for (const n of p.hedefler || []) {
       if ((p.nets || []).includes(n) || p.derceCatmadi?.[n]) continue;
-      (p.cehdVaxt ||= {})[n] = p.cehdVaxt?.[n] || p.bitdi;
+      // Saatlıq yer cəhdin öz vaxtıdır. Bağlanma anı köhnə rezervi
+      // cari saata daşıyıb təzə xəbəri saxlamasın.
+      (p.cehdVaxt ||= {})[n] = p.cehdVaxt?.[n] || Number(p.t) * 1000;
     }
     baglanan.push(String(p.id));
   }
   return baglanan;
 }
+function kohneCehd(state, now = Date.now()) {
+  const Q = require("./qayda.cjs");
+  let deyisen = false;
+  for (const p of [...(state.posted || []), ...(state.evvel || [])]) {
+    if (!p || p.proses || p.nets?.length || !p.cehdVaxt) continue;
+    const hedd = p.pay === "sahib" || p.nov === "sahib" ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS;
+    const esas = Number(p.t) * 1000;
+    if (!Number.isFinite(esas)) continue;
+    for (const [n, t] of Object.entries(p.cehdVaxt)) {
+      if (Number(t) - esas > hedd) { p.cehdVaxt[n] = esas; deyisen = true; }
+    }
+  }
+  return deyisen;
+}
 async function prosesBagla(state, env, f, now = Date.now()) {
   const baglanan = kohneProses(state, now);
-  if (baglanan.length && env?.GITHUB_ACTIONS === "true")
+  const duzelis = kohneCehd(state, now);
+  if ((baglanan.length || duzelis) && env?.GITHUB_ACTIONS === "true")
     await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   return baglanan;
 }
@@ -458,4 +475,4 @@ function qeydEmn(state, id, sebeb, red, now) {
       ["ai","qan","siyasi"].includes(kohne.red)))) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { qebz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, kohneProses, prosesBagla, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
+module.exports = { qebz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, kohneProses, kohneCehd, prosesBagla, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };

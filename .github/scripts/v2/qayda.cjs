@@ -672,7 +672,7 @@ function pilleOf(x) {
   if (x?.sahib) return "sahib";
   if (x?._tecili && azHadise(x) === true) return "tecili";
   if (havadir(x)) return "hava";
-  if (azHadise(x) === true && xeberdir(x)) return "az";
+  if (azSayilir(x)) return "az";
   if (xeberdir(x) || ["x", "tg", "ig"].includes(x?.nov)) return "dunya";
   return "genis";
 }
