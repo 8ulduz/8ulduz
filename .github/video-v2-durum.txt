@@ -37,8 +37,6 @@ v2 ölçü: xeber2 başlayır, video 80 s, nişan 2, başlıq 4, qalan 253 s · 
 v2 montaj: baxis 2138264274245919011 — yoxlama xidməti cavab vermədi · 15:44:32
 v2 montaj: baxis yoxlama xidmet cəhd 1 · 15:44:32
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 post: tg-cbctvaz/76254 — yerli fayl var
-v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 27, emalda 1, son saatda 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10229dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6778dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6826dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7269dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2776dəq sahibin videosu artıq paylaşılıb
@@ -78,18 +76,20 @@ v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
-v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138299823459893280 — mövzu seçimi bağlıdır
-v2 skip: tg-flash1news/116546 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138295759309340699 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175614 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138293170417139856 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138290261163938103 — mövzu seçimi bağlıdır
-v2 skip: tg-cbctvaz/76270 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-aztv_resmi/50683 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138285681331814723 — mövzu seçimi bağlıdır
-v2 skip: tg-vesti_az/103019 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-cbctvaz/76268 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17971784364249971 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-17998689078113862 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138277143641718921 — mövzu seçimi bağlıdır
+v2 skip: 2138274154965356663 — mövzu seçimi bağlıdır
+v2 skip: tg-cbctvaz/76261 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-apa_tv/42246 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-mediaaznews/219676 — mövzu seçimi bağlıdır
+v2 skip: tg-aztv_resmi/50682 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138266497063551322 — mövzu seçimi bağlıdır
+v2 skip: 2138266356693017041 — mövzu seçimi bağlıdır
+v2 skip: tg-demokrataz/22625 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138264339614433758 — mövzu seçimi bağlıdır
+v2 skip: ig-18382606864211830 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-oxuaze/204830 — mövzu seçimi bağlıdır
+v2 skip: ig-18121797470598706 — mövzu seçimi bağlıdır
+v2 skip: 2138255783183921253 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10230dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6779dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6827dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7270dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2777dəq sahibin videosu artıq paylaşılıb
