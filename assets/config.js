@@ -7,10 +7,10 @@
 // assistant: mikrofonlu «Köməkçi» düyməsi; driver: «Sürücü rejimi». Hələlik söndürülüb, true yazanda geri qayıdır
 // (onda mexfilik/index.html-ə mikrofon və sürücü rejimi mətnini də qaytarın).
 // follow: yalnız 8ULDUZ-un öz rəsmi hesab/kanal ünvanları. Boş sətir paneldə göstərilmir.
-// sesServer: «Dinlə» Babək səs serveri (.github/ses-worker, Cloudflare): hazır tam səs, yoxdursa Azure və ya Edge Babək; boş olanda köhnə yol.
+// sesServer: «Dinlə» Babək səs serveri (.github/ses-worker, Cloudflare, dinle.v-z-muradov.workers.dev): hazır tam səs, yoxdursa Edge Babək; boş olanda köhnə yol.
 // sesWorker: «Dinlə» mətn serveri (.github/ses-worker/worker.js, Cloudflare Workers); boş olanda hazır səsi olmayan xəbər qısa oxunur.
 // tgBot: «Telegram-da izlə» botu (.github/scripts/izle.cjs); boş olanda düymə gizlidir.
 // WhatsApp üçün /channel/ keçidi, Google News üçün izlənə bilən /publications/ səhifəsi yazılır.
-window.SITE_CONFIG = { sesServer: "https://dinle.8ulduz-az.workers.dev/ses", sesWorker: "https://dinle.8ulduz-az.workers.dev/", tgBot: "sekkizulduz_xeber_bot", goatcounter: "8ulduz", ga4: "G-NHSDLY61CD", telegram: "https://t.me/sekkizulduz_az", contact: "info@8ulduz.az", assistant: false, driver: false,
+window.SITE_CONFIG = { sesServer: "https://dinle.v-z-muradov.workers.dev/ses", sesWorker: "https://dinle.v-z-muradov.workers.dev/", tgBot: "sekkizulduz_xeber_bot", goatcounter: "8ulduz", ga4: "G-NHSDLY61CD", telegram: "https://t.me/sekkizulduz_az", contact: "info@8ulduz.az", assistant: false, driver: false,
   follow: { whatsapp: "", facebook: "https://www.facebook.com/8ulduz.az", instagram: "https://www.instagram.com/8ulduz.az/", linkedin: "https://www.linkedin.com/in/s%C9%99kkiz-ulduz-605537449/", googleNews: "", x: "", tiktok: "https://www.tiktok.com/@8ulduz.az", youtube: "https://www.youtube.com/@8ULDUZ" }
 };

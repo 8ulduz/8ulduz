@@ -98,6 +98,12 @@ class SesTest(unittest.TestCase):
         wf = (ROOT / ".github" / "ses-reposu" / "ses.yml").read_text(encoding="utf-8")
         self.assertIn("GEMINI_API_KEY", wf)
         self.assertIn("secrets.GEMINI_API_KEY_2", wf)
+        main = (ROOT / ".github" / "workflows" / "ses-gemini.yml").read_text(encoding="utf-8")
+        self.assertIn("secrets.GEMINI_API_KEY", main)
+        self.assertIn("secrets.GEMINI_API_KEY_3", main)
+        self.assertIn("SES_GEMINI_ONLY=1", main)
+        self.assertIn("8ulduz/ses.git", main)
+        self.assertIn("def gemini_only", src)
 
     def test_small_batches_so_a_new_story_is_voiced_within_a_minute(self):
         # Sahib, 2026-11-08: «bizim hədəf anında dinləyə bilməkdir». 40-lıq dəstədə təzə xəbər ~5 dəqiqə gözləyirdi.

@@ -329,12 +329,12 @@ test("dinlə audit 2026-11-29: «next» after a story has ended continues from t
 test("dinlə 2026-11-29: the module preconnects to the voice server when it loads (the finger touches «Dinlə»), never at startup", async () => {
   const { preconnect } = await load();
   const made = [], doc = { createElement: tag => ({ tag }), head: { append: l => made.push(l) } };
-  assert.equal(preconnect("https://dinle.8ulduz-az.workers.dev/ses", doc), "https://dinle.8ulduz-az.workers.dev");
-  assert.deepEqual(made, [{ tag: "link", rel: "preconnect", href: "https://dinle.8ulduz-az.workers.dev" }], "yalnız mənşə (yol yox)");
+  assert.equal(preconnect("https://dinle.v-z-muradov.workers.dev/ses", doc), "https://dinle.v-z-muradov.workers.dev");
+  assert.deepEqual(made, [{ tag: "link", rel: "preconnect", href: "https://dinle.v-z-muradov.workers.dev" }], "yalnız mənşə (yol yox)");
   made.length = 0;
   for (const bad of ["", undefined, "ses", null]) assert.equal(preconnect(bad, doc), "", "server yazılmayıbsa bağlantı açılmır: " + bad);
   assert.equal(made.length, 0);
-  assert.equal(preconnect("https://dinle.8ulduz-az.workers.dev/ses", undefined), "", "sənədsiz mühitdə sınmır");
+  assert.equal(preconnect("https://dinle.v-z-muradov.workers.dev/ses", undefined), "", "sənədsiz mühitdə sınmır");
   const src = fs.readFileSync(path.join(root, "assets/dinle.js"), "utf8");
   assert.ok(/\npreconnect\(\);\n/.test(src), "modul yüklənən kimi (toxunuş anı)");
   const cfg = fs.readFileSync(path.join(root, "assets/config.js"), "utf8"), host = new URL(cfg.match(/sesServer: "([^"]+)"/)[1]).hostname;

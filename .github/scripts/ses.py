@@ -404,7 +404,82 @@ async def speak(text, path):
         raise RuntimeError("boş səs")
 
 
+def publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now):
+    born = {i: t for i, t in born.items() if i in have}
+    idx = json.dumps({"at": int(now.timestamp()), "ids": sorted(have), "t": born, "q": sorted(short & set(have)), "o": sorted(read & set(have)),
+                      "ov": VOICE_RULES, "br": RATE, "g": sorted(gemini_ids & set(have)), "gd": day, "gn": gemini_n}, separators=(",", ":")).encode()
+    rows = other + [f"100644 blob {sha}\t{i}.mp3" for i, sha in sorted(have.items())]
+    rows.append(f"100644 blob {git(d, 'hash-object', '-w', '--stdin', data=idx)}\tindex.json")
+    tree = git(d, "mktree", "--missing", data=("\n".join(rows) + "\n").encode())
+    commit = git(d, "-c", "user.name=8ulduz-bot", "-c", "user.email=bot@8ulduz.az", "commit-tree", tree, "-m", "Xəbər səsləri")
+    if os.environ.get("SES_NO_PUSH") == "1":
+        print("ses: yazılıb, itələmə iş axınındadır")
+        return
+    git(d, "push", "-q", "--force", "origin", f"{commit}:refs/heads/main")
+
+
+def gemini_only(d):
+    """Əsas xəbəri Gemini Algieba ilə yeniləyir. Babək fayllarına və silinmələrə toxunmur: 8ulduz/ses işi onları yazır."""
+    if not gemini_keys():
+        print("ses: gemini açarı yoxdur")
+        return
+    now = datetime.datetime.now(datetime.timezone.utc)
+    feed = json.loads(fetch(f"{SITE}data/news.json?t={int(now.timestamp())}", 30)).get("articles") or []
+    if len(feed) < 50:
+        print(f"ses: lent alınmadı ({len(feed)})")
+        return
+    feed = merged(feed, live_rows(now))
+    have, other, index = {}, [], {}
+    for line in git(d, "ls-tree", "HEAD").splitlines():
+        meta, name = line.split("\t", 1)
+        m = re.fullmatch(r"([0-9a-f]{16})\.mp3", name)
+        if m:
+            have[m.group(1)] = meta.split()[2]
+        elif name == "index.json":
+            index = json.loads(git(d, "cat-file", "blob", meta.split()[2]))
+        else:
+            other.append(line)
+    born = dict(index.get("t") or {})
+    short = set(index.get("q") or [])
+    read = set(index.get("o") or []) if index.get("ov") == VOICE_RULES else set()
+    gemini_ids = set(index.get("g") or [])
+    day = baku_day(now)
+    gemini_n = int(index.get("gn") or 0) if index.get("gd") == day else 0
+    if gemini_n >= GEMINI_DAY:
+        print("ses: gemini günlük hədd")
+        return
+    hero = hero_ids(feed, now)
+    feeds, made = {}, 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for a in feed:
+            if made >= GEMINI_PER_RUN or gemini_n >= GEMINI_DAY:
+                break
+            if a.get("id") not in have or a["id"] in gemini_ids or not is_main(a, hero, now):
+                continue
+            body = source_text(a, feeds)
+            path = os.path.join(tmp, a["id"] + ".mp3")
+            try:
+                raw, mime = gemini_tts(spoken(a, body))
+                gemini_mp3(raw, mime, path)
+            except Exception as e:
+                print("ses: gemini", a["id"], type(e).__name__, str(e)[:80], "→ babək qalır")
+                continue
+            have[a["id"]] = git(d, "hash-object", "-w", path)
+            born[a["id"]] = int(now.timestamp())
+            gemini_ids.add(a["id"])
+            gemini_n += 1
+            made += 1
+            print("ses: gemini", a["id"])
+    if not made:
+        print("ses: yeni gemini səsi yoxdur")
+        return
+    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now)
+    print(f"ses: {made} gemini səsi")
+
+
 def main(d):
+    if os.environ.get("SES_GEMINI_ONLY") == "1":
+        return gemini_only(d)
     now = datetime.datetime.now(datetime.timezone.utc)
     feed = json.loads(fetch(f"{SITE}data/news.json?t={int(now.timestamp())}", 30)).get("articles") or []
     if len(feed) < 50:
@@ -511,14 +586,7 @@ def main(d):
     if not made and not dropped:
         print("ses: yeni səs yoxdur")
         return
-    born = {i: t for i, t in born.items() if i in have}
-    idx = json.dumps({"at": int(now.timestamp()), "ids": sorted(have), "t": born, "q": sorted(short & set(have)), "o": sorted(read & set(have)),
-                      "ov": VOICE_RULES, "br": RATE, "g": sorted(gemini_ids & set(have)), "gd": day, "gn": gemini_n}, separators=(",", ":")).encode()
-    rows = other + [f"100644 blob {sha}\t{i}.mp3" for i, sha in sorted(have.items())]
-    rows.append(f"100644 blob {git(d, 'hash-object', '-w', '--stdin', data=idx)}\tindex.json")
-    tree = git(d, "mktree", "--missing", data=("\n".join(rows) + "\n").encode())
-    commit = git(d, "-c", "user.name=8ulduz-bot", "-c", "user.email=bot@8ulduz.az", "commit-tree", tree, "-m", "Xəbər səsləri")
-    git(d, "push", "-q", "--force", "origin", f"{commit}:refs/heads/main")
+    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now)
     print(f"ses: {made} yeni səs, {dropped} köhnə silindi, cəmi {len(have)}")
 
 
