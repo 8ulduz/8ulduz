@@ -44,7 +44,8 @@ async function r2Al(id, { env = process.env, f = globalThis.fetch, log = () => {
   const buf = Buffer.from(await r.arrayBuffer());
   return buf.length > 1000 ? buf : null;
 }
-async function fbAl(p, { env = process.env, f = globalThis.fetch, log = () => {} } = {}) {
+async function fbAl(p, opts = {}) {
+  const { env = process.env, f = globalThis.fetch, log = () => {} } = opts;
   const id = p?.metaId?.facebook;
   let token = String(env.FB_PAGE_TOKEN || "").trim();
   if (!id || !token || !(p.nets || []).includes("facebook")) { log(p?.id + " — Facebook nömrəsi və ya açar yoxdur"); return null; }
@@ -59,7 +60,9 @@ async function fbAl(p, { env = process.env, f = globalThis.fetch, log = () => {}
     { signal: AbortSignal.timeout(20000) }).catch(() => null);
   const j = r ? await r.json().catch(() => null) : null;
   if (!j?.source || !/^https:\/\//.test(j.source)) {
-    log(p.id + " — Facebook source yoxdur" + (j?.error?.message ? ": " + String(j.error.message).slice(0, 80) : " HTTP " + (r?.status || 0)));
+    const mesaj = j?.error?.message ? String(j.error.message).slice(0, 80) : "HTTP " + (r?.status || 0);
+    log(p.id + " — Facebook source yoxdur: " + mesaj);
+    if (/request limit|#4\b/i.test(mesaj)) opts.fbDayan = true;
     return null;
   }
   log(p.id + " — Facebook source alındı");
@@ -87,7 +90,7 @@ async function berpa(dir, p, opts = {}) {
   if (!dir || !p?.id) return false;
   const file = yol(dir, p.id);
   if (fs.existsSync(file) && fs.statSync(file).size > 0) { opts.log?.(p.id + " — yerli fayl var"); return true; }
-  const buf = await r2Al(p.id, opts) || await fbAl(p, opts) || await tgAl(p, opts);
+  const buf = await r2Al(p.id, opts) || (opts.fbDayan ? null : await fbAl(p, opts)) || await tgAl(p, opts);
   if (!buf) return false;
   fs.mkdirSync(path.join(dir, "capraz"), { recursive: true });
   fs.writeFileSync(file, buf);
@@ -100,8 +103,10 @@ async function silUzaq(id, { env = process.env, f = globalThis.fetch } = {}) {
   const d = await VV.s3(cfg, "DELETE", acar(id), { f }).catch(() => null);
   return Boolean(d?.ok || d?.status === 404);
 }
-function qalan(p) {
-  if (!p || p.pay !== "az" || !p.nets?.length) return [];
+function qalan(p, now = Date.now()) {
+  if (!p || p.pay !== "az" || p.proqnoz || !p.nets?.length) return [];
+  // Köhnə təkhesablı qəbzlərin hamısını hər dövrədə soruşmaq Facebook həddini doldurur.
+  if (!ADLAR.includes(p.id) && now - Number(p.t) * 1000 > 3 * 3600e3) return [];
   return ["facebook", "instagram"].filter(n => !p.nets.includes(n) && !p.cehdVaxt?.[n]);
 }
 function isaretle(state) {
