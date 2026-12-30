@@ -498,7 +498,12 @@ function yig(o,alt,run) {
   const axin = o.birbasa && (o.ortuk?.length || o.sil?.length);
   const fps = o.birbasa && o.fps===25 ? 25 : 30;
   const uzun = o.sahib && o.duration >= 60;
-  if (uzun || o.teze) args[args.indexOf("-preset")+1] = "superfast";
+  if (uzun || o.teze) {
+    args[args.indexOf("-preset")+1] = "superfast";
+    // Superfast susmaya görə veryfastdan böyük fayl yazır və Meta emalı uzanır.
+    // CRF 28 eyni sınaq kadrında veryfast keyfiyyətini saxlayır, faylı kiçildir.
+    if (o.teze && !args.includes("-crf")) args.splice(args.indexOf("-pix_fmt"), 0, "-crf", "28");
+  }
   args[args.indexOf("-r")+1] = String(fps);
   const giris = axin ? "[2:v]format=yuv420p," : "[0:v]fps="+fps+":eof_action=pass,";
   const graph = chain.replace(/^\[0:v\]/, giris) +

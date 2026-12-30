@@ -32,7 +32,9 @@ test("Təzə xəbər montajında yalnız başlıq fonu yığcamlaşır, şəffaf
     assert.ok(Math.abs(a.isiq-b.isiq)<1/255);
     assert.equal(a.args[a.args.indexOf("-preset")+1],"veryfast");
     assert.equal(b.args[b.args.indexOf("-preset")+1],"superfast");
-    assert.deepEqual(a.args.map((v,i)=>a.args[i-1]==="-preset"?"preset":v), b.args.map((v,i)=>b.args[i-1]==="-preset"?"preset":v));
+    assert.equal(b.args[b.args.indexOf("-crf")+1],"28");
+    const temiz = args => args.filter((v,i)=>args[i-1]!=="-crf" && v!=="-crf").map((v,i,all)=>all[i-1]==="-preset"?"preset":v);
+    assert.deepEqual(temiz(a.args), temiz(b.args));
     assert.deepEqual(a.qalan,b.qalan);
   }
 });

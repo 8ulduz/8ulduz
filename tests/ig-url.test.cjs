@@ -128,7 +128,7 @@ test("Emal gecikəndə, növbədə vaxt keçəndə və son yer tutulanda yeni ko
       return m.f(url,o);
     };
     const r=await ig.post(x,Buffer.alloc(80),f,()=>{},async()=>{derc++;return "";},{
-      sonVaxt:30000,dercSira:async fn=>{if(hal==="sira")await m.saat.gozle(25000);return fn();}
+      sonVaxt:30000,dercSira:async fn=>{if(hal==="sira")await m.saat.gozle(30000);return fn();}
     });
     assert.match(r.skip,hal==="hedd"?/hədd dolub/:/6 dəqiqə/);
     assert.deepEqual([derc,silindi],[0,1]);

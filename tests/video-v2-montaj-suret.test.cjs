@@ -9,6 +9,7 @@ test("montaj kodlaması maşının sap sayını işlədir, təzə xəbər superf
   assert.equal(args[args.indexOf("-threads:v") + 1], String(MD.sap()));
   const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/media.cjs"), "utf8");
   assert.match(src, /o\.teze \|\|/);
+  assert.match(src, /"-crf", "28"/);
   const berpa = fs.readFileSync(path.join(__dirname, "../.github/scripts/video-berpa.py"), "utf8");
   assert.match(berpa, /os\.cpu_count\(\)/);
   assert.doesNotMatch(berpa, /-threads','1'/);

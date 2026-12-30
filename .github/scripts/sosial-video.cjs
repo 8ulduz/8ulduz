@@ -1464,7 +1464,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
   };
   const fbSonra = async (self, x, id, f, log) => {
     let st = "", hazir = false;
-    const ara = Math.max(1, num(env.VIDEO_POLL_MS, 10000)), son = Date.now() + num(env.VIDEO_FB_WAIT_S, 180) * 1000;
+    const ara = Math.max(1, num(env.VIDEO_POLL_MS, 2000)), son = Date.now() + num(env.VIDEO_FB_WAIT_S, 180) * 1000;
     while (Date.now() < son) {
       const s = await f(`${root}${encodeURIComponent(id)}?fields=status&access_token=${encodeURIComponent(self.token)}`, { signal: AbortSignal.timeout(15000) }).then(json).catch(() => ({}));
       st = s?.status?.video_status || "";
@@ -1575,7 +1575,7 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       // Emal (qısa video adətən 20–60 s): status VIDEO_IG_POLL_MS (5 000) ms-dən bir soruşulur. 2026-11-30 ölçüsü (104 video): 15 s-lik
       // addımla hazır video ortalama ~7 s gözləyirdi; 5 s ilə ~2,5 s.
       const cehd = Math.max(1, Math.floor(num(env.VIDEO_IG_CEHD, 4))), dur = Number(x.duration) || 0;
-      const emalS = num(env.VIDEO_IG_WAIT_S, Math.max(300, Math.ceil(3 * dur))), igPoll = num(env.VIDEO_IG_POLL_MS, num(env.VIDEO_POLL_MS, 5000));
+      const emalS = num(env.VIDEO_IG_WAIT_S, Math.max(300, Math.ceil(3 * dur))), igPoll = num(env.VIDEO_IG_POLL_MS, num(env.VIDEO_POLL_MS, 2000));
       const budce = num(env.VIDEO_IG_BUDCE_S, 600) * 1000, bas = indi(), xetaOf = (up, upj) => `HTTP ${up.status} ${JSON.stringify(upj?.error || upj).slice(0, 200)}`;
       // Emal: FINISHED → { ok }; ERROR/EXPIRED → { xeta }; vaxt bitdi → { vaxt: son status }; yükləmə xətası → { yukXeta }.
       // Tez aşkar (koordinator, 2026-12-06; dovşan, iş 47679203521: bayt 0 olan konteynerdə 300 s gözlənildi, büdcə ehtiyata çatmadı):
@@ -1585,7 +1585,9 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const tezS = num(env.VIDEO_IG_BAYT0_S, 40) * 1000;
       // Hazır konteyneri son 5 saniyədə yoxlamadan atma. Qalan vaxtın
       // 1,5 saniyəsini kvota, hesab növbəsi və dərc sorğusuna saxla.
+      let ilkStatus = true;
       const statusVaxti = async () => {
+        if (ilkStatus) { ilkStatus = false; return !bitdi(); }
         const ara = Math.min(igPoll, sonVaxt-indi()-1500);
         if (ara < Math.min(1000,igPoll)) return false;
         await gozle(ara);

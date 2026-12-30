@@ -376,6 +376,7 @@ async function boru(opts = {}) {
     }
     const r = await catdir(hazir,{env,log,now,f,state,dir,opts,canli,hesabat,rss});
     if (!r.ok) {
+      setir(log,"post",x.id + " — hazır video getmədi: " + r.sebeb,env);
       setir(log,"skip",x.id + " — " + r.sebeb,env);
       // Rədd olunan şəxsi video dərhal yenidən hazırlanıb o birilərin yerini tutmasın.
       if (canli && x.sahib && emrQalir(x,sonDovr.get(state)?.emrler || list)) {
@@ -782,6 +783,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   setir(log, "basliq", `${sec.id} — ${secilmis ? "sahib" : title === hokm.basliq || sec.kino ? "uyğun" : "düzəliş"}: ${title}`, env);
   if (!sec.sahib && require("../video-tekrar.cjs").texnologiya({ ...sec,title })) return {ok:false,sebeb:"texnologiya seçimi bağlıdır"};
   if (!sec.sahib) sec.text ||= sec.title;
+  if (!sec.sahib) sec._menbeBasliq ||= sec.title;
   if (ozBasliq) sec.text="";
   sec.title = title;
   sec.tesvir = !ozBasliq && title === hokm.basliq && !forma.sual && Y.neticeEsasli(hokm.tesvir,menbe) ? hokm.tesvir || "" : "";
@@ -927,13 +929,27 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   // Montajda dəqiqləşən başlığı və bu arada gələn xəbərləri də tutuşdur.
   // Vaxt yalnız əvvələ çəkilə bilər. Şəxsi əmr və hava ayrıca işləyir.
   if (rss?.length && Q.azSayilir(sec) && !Q.havadir(sec)) {
-    const evvel = Q.ilkVaxt(sec,now,ilk,rss);
+    const derc = Q.ilkDerc(sec,now,ilk,rss), evvel = derc.vaxt;
     if (evvel < ilk) {
-      setir(log,"sec",sec.id+" — son başlıqla ilk dərc "+Math.round((saat()-evvel)/60000)+" dəq əvvəl: "+title,env);
-      sec._derc = ilk = evvel;
-      if (!Q.tezePenceresinde(gec())) {
-        if (canli) (state.baxildi ||= {})[sec.id] = saat()+300000;
-        return {ok:false,sebeb:"son başlığa görə ilk dərc 6 dəqiqədən köhnədir"};
+      const menbe = String(derc.menbe?.title || "").replace(/\s+/g," ").slice(0,120);
+      setir(log,"sec",sec.id+" — son başlıqla ilk dərc "+Math.round((saat()-evvel)/60000)+" dəq əvvəl: "+title+(menbe ? " | "+menbe : ""),env);
+      // Hazır videonun öz dərc vaxtı hələ 6 dəqiqədirsə və mənbə mətni
+      // köhnə xəbəri təsdiqləmirsə, yenilənmiş başlıq onu dayandırmır.
+      const oz = Date.parse(sec.publishedAt || "");
+      const tesdiq = Boolean(derc.menbe && (
+        Q.eyniBasliq(sec._menbeBasliq || "", derc.menbe.title) ||
+        Q.eyniBasliq(sec.text || "", derc.menbe.title)));
+      const ozTeze = Number.isFinite(oz) && Q.tezePenceresinde(saat() - oz);
+      if (ozTeze && !tesdiq) {
+        setir(log,"post",sec.id+" — hazır video gedir, mənbə mətni köhnə dərci təsdiqləmədi",env);
+      } else {
+        sec._derc = ilk = evvel;
+        if (!Q.tezePenceresinde(gec())) {
+          if (canli) (state.baxildi ||= {})[sec.id] = saat()+300000;
+          const sebeb = "son başlığa görə ilk dərc 6 dəqiqədən köhnədir";
+          setir(log,"post",sec.id+" — hazır video getmədi: "+sebeb,env);
+          return {ok:false,sebeb};
+        }
       }
     }
   }
