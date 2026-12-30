@@ -38,7 +38,6 @@ v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 13:43:51
 v2 montaj: sahib endirme alinmadi cəhd 31 · 13:43:51
 v2 montaj: sahib cəhd 1 · 13:44:55
 v2 mərhələ: sahib endirme +0 ms, cəm 154 ms · 13:44:55
-v2 post: rss-f1d43bb61ca860f25907 — R2 oxu capraz/rss-f1d43bb61ca860f25907.mp4 404
 v2 post: rss-f1d43bb61ca860f25907 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-18132424438924558 — R2 oxu capraz/ig-18132424438924558.mp4 404
 v2 post: ig-18132424438924558 — Facebook source yoxdur: (#4) Application request limit reached
@@ -93,3 +92,4 @@ v2 skip: 2138237844388991117 — mövzu seçimi bağlıdır
 v2 skip: 2138234643895705661 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10113dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6663dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6710dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7153dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2660dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
