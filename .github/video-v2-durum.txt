@@ -38,7 +38,6 @@ v2 montaj: sahib endirme alinmadi cəhd 11 · 08:26:32
 v2 montaj: sahib cəhd 11 · 08:26:41
 v2 montaj: sahib endirme alinmadi cəhd 11 · 08:26:50
 v2 ölçü: baxis axtaris 28 s, boya 0 s (0), qelem 82 s (332), cem 189 s, video 84 s, 1024x576, yuk 5.1 · 08:27:14
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 7 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 3 digər 1 təsdiq 8 şəxsi 1
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9792dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6341dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6388dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6831dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 11dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 27, emalda 0, son saatda 3
@@ -93,3 +92,4 @@ v2 skip: 2138153115144618284 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2138149426560741597 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 7 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9794dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6343dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6390dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6833dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 13dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
