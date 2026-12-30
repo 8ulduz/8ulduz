@@ -29,7 +29,6 @@ v2 mərhələ: xeber yoxlama +703 ms, cəm 2988 ms · 09:24:15
 v2 montaj: xeber yoxlama redd cəhd 1 · 09:24:21
 v2 montaj: baxis nitq replika cəhd 1 · 09:25:02
 v2 montaj: baxis cəhd 1 · 09:25:09
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 4/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9849dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6399dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6446dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6889dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 4/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: 2138160820341108773 — mövzu seçimi bağlıdır
 v2 skip: 2138160658269049303 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 4/6 digər 1/4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 9851dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6400dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6447dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6891dəq sahibin videosu artıq paylaşılıb | ig-18456060079179325 7dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 1 növbədə, təzə 1: rss-077a73732551bf15
