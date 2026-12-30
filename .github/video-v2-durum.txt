@@ -21,7 +21,6 @@ v2 mərhələ: sahib basliq +250 ms, cəm 1689 ms · 18:01:36
 v2 mərhələ: sahib ffmpeg +176 ms, cəm 1865 ms · 18:01:36
 v2 ölçü: sahib axtaris 9 s, boya 0 s (0), qelem 110 s (1060), cem 235 s, video 121 s, 640x360, yuk 7.3 · 18:05:40
 v2 mərhələ: sahib son-kadr +244047 ms, cəm 245911 ms · 18:05:40
-v2 sahib: 3 növbədə, təzə 1: 2138305212645585249
 v2 sec: true
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 12, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10370dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6919dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6967dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7410dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2917dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 122dəq keçdi
@@ -93,3 +92,4 @@ v2 skip: tg-minval_az/175614 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-minval_az/175613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 12, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 12, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10372dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6921dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6968dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7411dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2918dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
