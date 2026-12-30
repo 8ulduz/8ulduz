@@ -52,7 +52,6 @@ v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #37, Facebook limit (2
 v2 fetch: yerli dövrə 30001 ms, müddət 16761 ms, sayt fasilə 5, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 post: tg-oxuaze/204452 — R2 oxu capraz/tg-oxuaze_204452.mp4 404
 v2 post: tg-oxuaze/204452 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: tg-sumqayit24_az/25077 — R2 oxu capraz/tg-sumqayit24_az_25077.mp4 404
 v2 post: tg-sumqayit24_az/25077 — Facebook nömrəsi və ya açar yoxdur
@@ -93,3 +92,4 @@ v2 fetch: AnewZ RSS 7/7, TikTok fasilə
 v2 post: ig-18244780513320142 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-18038189186905622 — R2 oxu capraz/ig-18038189186905622.mp4 404
 v2 post: ig-18038189186905622 — Facebook source yoxdur: (#4) Application request limit reached
+v2 sec: demon başladı
