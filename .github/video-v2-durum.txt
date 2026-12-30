@@ -33,7 +33,6 @@ v2 mərhələ: sahib nitq +1498 ms · 08:23:49
 v2 mərhələ: sahib basliq +1740 ms · 08:23:49
 v2 montaj: sahib basliq fakt cəhd 167 · 08:24:06
 v2 gecikme: ig-18657505153059942 — Maaş, pensiya və müavinətlər nə qədər artdı? — aşkar 233 s, endirmə 1 s, tərcümə 27 s, montaj 62 s, yükləmə 62 s, cəmi 394 s, təzə deyil facebook=https://www.facebook.com/reel/1643697217563389
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 7 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9789dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6338dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6386dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6829dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 8dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 7 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 AZ 3/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: 2138153115144618284 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2138149426560741597 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 7 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 6 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 3 digər 1 təsdiq 8 şəxsi 1
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9790dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6340dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6387dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6830dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 10dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
