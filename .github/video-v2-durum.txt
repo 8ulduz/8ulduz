@@ -31,7 +31,6 @@ v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı 
 v2 montaj: sahib endirme alinmadi cəhd 41 · 17:42:30
 v2 montaj: sahib cəhd 4 · 17:42:50
 v2 mərhələ: sahib endirme +0 ms, cəm 1025 ms · 17:42:51
-v2 sahib: 1 növbədə, təzə 1: 2138305212645585249
 v2 mərhələ: sahib kadr +29467 ms, cəm 30492 ms · 17:43:20
 v2 mərhələ: sahib yoxlama +0 ms, cəm 30492 ms · 17:43:20
 v2 mərhələ: sahib nitq +0 ms, cəm 30492 ms · 17:43:20
@@ -93,3 +92,4 @@ v2 skip: tg-aztv_resmi/50683 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: 2138285681331814723 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 19 digər 1 təsdiq 16 şəxsi 11, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 0 təsdiq 16 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10349dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6899dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6946dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7389dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2896dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 102dəq keçdi
+v2 sahib: 3 növbədə, təzə 1: 2138305212645585249
