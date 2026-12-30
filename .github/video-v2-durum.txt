@@ -29,7 +29,6 @@ v2 montaj: sahib cəhd 32 · 13:58:15
 v2 mərhələ: sahib endirme +0 ms, cəm 5596 ms · 13:58:21
 v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 13:58:26
 v2 montaj: sahib endirme alinmadi cəhd 32 · 13:58:26
-v2 mix: Instagram Reels baxışları 1122, mövzular 17
 v2 post: tg-modern_azz/97297 — R2 oxu capraz/tg-modern_azz_97297.mp4 404
 v2 post: tg-modern_azz/97297 — qalan hesab üçün hazır fayl tapılmadı
 v2 post: tg-cbctvaz/76254 — R2 oxu capraz/tg-cbctvaz_76254.mp4 404
@@ -93,3 +92,4 @@ v2 post: youtube — FUTGQqVMaLc
 v2 post: sahib 2138145560473522418 — tam, qəbz telegram, facebook, instagram, tiktok, youtube
 v2 sahib: 2138145560473522418 tam, paylaşıldı mesajı göndərilmir
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
