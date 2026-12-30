@@ -38,7 +38,6 @@ v2 mərhələ: xeber yoxlama +6903 ms · 08:45:37
 v2 gecikme: tg-aztv_resmi/50679 — Qax turistləri qarşılamağa hazırdır - MARAQLI GÖRÜNTÜLƏR — aşkar 40 s (ilk oxunuş 28 s, növbə 12 s), endirmə 3 s, tərcümə 51 s, montaj 189 s, yükləmə 79 s, cəmi 372 s, təzə deyil instagram=https://www.instagram.com/reel/DhkQPQ0tHjm/
 v2 ölçü: baxis axtaris 27 s, boya 0 s (0), qelem 278 s (329), cem 391 s, video 84 s, 1024x576, yuk 5.0 · 08:46:38
 v2 montaj: xeber yoxlama redd cəhd 1 · 08:46:45
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 1
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9811dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6360dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6407dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6850dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 30dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 1
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels v
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9812dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6361dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6409dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6852dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 32dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
