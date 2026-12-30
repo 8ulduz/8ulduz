@@ -28,12 +28,8 @@ v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 19:05:13
 v2 montaj: sahib endirme alinmadi cəhd 47 · 19:05:13
 v2 montaj: sahib cəhd 46 · 19:05:24
 v2 ölçü: baxis axtaris 5 s, boya 24 s (10), qelem 0 s (0), cem 89 s, video 31 s, 540x540, yuk 5.1 · 19:05:43
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10429dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6979dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7026dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7469dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2976dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 19:05:59
 v2 montaj: sahib endirme alinmadi cəhd 46 · 19:05:59
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 1, son saatda 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10429dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6979dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7026dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7469dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2976dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +70,10 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 10431dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 1, son saatda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10431dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6980dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7027dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7471dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2977dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2138326754880291245 — mövzu seçimi bağlıdır
 v2 skip: 2138324317985292628 — mövzu seçimi bağlıdır
 v2 skip: 2138324234132734199 — mövzu seçimi bağlıdır
@@ -89,7 +89,7 @@ v2 skip: 2138310162305744938 — mövzu seçimi bağlıdır
 v2 skip: 2138309559462859147 — təhlükəsizlik rəddi yapışıqdır (qan: Hokli yaxınlığında yanacaqdoldurma məntəqəsində atışma baş verib.)
 v2 skip: 2138307194487550015 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10431dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6980dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7027dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7471dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2977dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10431dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6980dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7028dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7471dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2978dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 7824 ms — gələn 208, blok 25, köhnə 18, təkrar 95, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 8241 ms — gələn 208, blok 25, köhnə 18, təkrar 95, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 6dəq-az 0, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
