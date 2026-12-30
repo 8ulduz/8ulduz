@@ -1,18 +1,3 @@
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 31 s · 15:14:43
-v2 mərhələ: xeber endirme +0 ms, cəm 904 ms · 15:14:44
-v2 mərhələ: xeber kadr +10169 ms, cəm 11073 ms · 15:14:54
-v2 mərhələ: xeber yoxlama +0 ms, cəm 11073 ms · 15:14:54
-v2 mərhələ: xeber nitq +0 ms, cəm 11074 ms · 15:14:54
-v2 mərhələ: xeber basliq +61407 ms, cəm 72480 ms · 15:15:56
-v2 montaj: önbaxış xəbərə yol verir · 15:16:09
-v2 mərhələ: xeber ffmpeg +13646 ms, cəm 86126 ms · 15:16:09
-v2 ölçü: xeber başlayır, video 29 s, nişan 4, başlıq 2, qalan 231 s · 15:16:09
-v2 montaj: sahib cəhd 198 · 15:19:11
-v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 34 s · 15:19:11
-v2 mərhələ: sahib endirme +0 ms, cəm 1438 ms · 15:19:12
-v2 mərhələ: xeber2 endirme +0 ms, cəm 1465 ms · 15:19:12
-v2 mərhələ: xeber2 kadr +1729 ms, cəm 3194 ms · 15:19:14
-v2 mərhələ: sahib kadr +13083 ms, cəm 14520 ms · 15:19:25
 v2 mərhələ: sahib yoxlama +0 ms, cəm 14520 ms · 15:19:25
 v2 mərhələ: sahib nitq +0 ms, cəm 14521 ms · 15:19:25
 v2 mərhələ: sahib basliq +0 ms, cəm 14521 ms · 15:19:25
@@ -24,16 +9,9 @@ v2 ölçü: xeber axtaris 21 s, boya 0 s (0), qelem 101 s (68), cem 168 s, video
 v2 mərhələ: xeber son-kadr +229410 ms, cəm 315535 ms · 15:19:59
 v2 montaj: xeber tg-minval_az/175613 — 6 dəqiqə həddi · 15:20:03
 v2 montaj: xeber son-kadr kohne cəhd 1 · 15:20:03
-v2 post: ig-18114191024537492 — yerli fayl var
-v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
-v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 38 s · 15:20:20
 v2 mərhələ: xeber2 basliq +39362 ms, cəm 70053 ms · 15:20:21
 v2 mərhələ: xeber endirme +0 ms, cəm 1266 ms · 15:20:21
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6800dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2750dəq sahibin videosu artıq paylaşılıb | tg-orduaz/87334 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
 v2 mərhələ: xeber kadr +15701 ms, cəm 16967 ms · 15:20:37
 v2 mərhələ: xeber yoxlama +0 ms, cəm 16968 ms · 15:20:37
 v2 mərhələ: xeber nitq +0 ms, cəm 16968 ms · 15:20:37
@@ -41,23 +19,29 @@ v2 mərhələ: xeber basliq +0 ms, cəm 16968 ms · 15:20:37
 v2 montaj: önbaxış xəbərə yol verir · 15:20:37
 v2 mərhələ: xeber ffmpeg +1 ms, cəm 16969 ms · 15:20:37
 v2 ölçü: xeber başlayır, video 34 s, nişan 4, başlıq 2, qalan 291 s · 15:20:37
-v2 post: ig-18114191024537492 — yerli fayl var
-v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
-v2 post: tg-modern_azz/97297 — yerli fayl var
-v2 post: tg-modern_azz/97297 — R2 yazı capraz/tg-modern_azz_97297.mp4 200
-v2 post: tg-cbctvaz/76254 — yerli fayl var
-v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 post: tg-vesti_az/103013 — yerli fayl var
-v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
-v2 post: tg-vesti_az/103013 — yerli fayl var
+v2 montaj: xeber2 tg-minval_az/175614 — başlıqdakı ölkə yerli xəbərlə uyğun gəlmir · 15:20:42
+v2 montaj: xeber2 basliq olke cəhd 1 · 15:20:42
+v2 montaj: sahib cəhd 108 · 15:20:56
+v2 mərhələ: sahib endirme +0 ms, cəm 376 ms · 15:20:56
+v2 mərhələ: sahib kadr +9635 ms, cəm 10012 ms · 15:21:06
+v2 mərhələ: sahib yoxlama +0 ms, cəm 10012 ms · 15:21:06
+v2 mərhələ: sahib nitq +0 ms, cəm 10012 ms · 15:21:06
+v2 mərhələ: sahib basliq +0 ms, cəm 10012 ms · 15:21:06
+v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 15:21:10
+v2 montaj: sahib basliq fakt cəhd 108 · 15:21:10
+v2 montaj: sahib cəhd 34 · 15:21:26
+v2 montaj: xeber tg-orduaz/87334 — iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir · 15:21:26
+v2 montaj: xeber ffmpeg yazi cəhd 1 · 15:21:26
+v2 mərhələ: sahib endirme +0 ms, cəm 260 ms · 15:21:27
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 29, emalda 1, son saatda 0
 v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
 v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
-v2 montaj: xeber2 tg-minval_az/175614 — başlıqdakı ölkə yerli xəbərlə uyğun gəlmir · 15:20:42
-v2 montaj: xeber2 basliq olke cəhd 1 · 15:20:42
+v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 15:21:46
+v2 montaj: sahib endirme alinmadi cəhd 34 · 15:21:46
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2751dəq sahibin videosu artıq paylaşılıb | tg-orduaz/87334 1dəq keçdi
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6754dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2752dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
@@ -72,8 +56,27 @@ v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
 v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
-v2 montaj: sahib cəhd 108 · 15:20:56
-v2 mərhələ: sahib endirme +0 ms, cəm 376 ms · 15:20:56
+v2 montaj: sahib cəhd 33 · 15:22:01
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6755dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2752dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 post: ig-18114191024537492 — yerli fayl var
+v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
+v2 post: tg-modern_azz/97297 — yerli fayl var
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 28, emalda 1, son saatda 0
+v2 post: tg-modern_azz/97297 — R2 yazı capraz/tg-modern_azz_97297.mp4 200
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
+v2 post: tg-vesti_az/103013 — yerli fayl var
+v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
+v2 post: tg-vesti_az/103013 — yerli fayl var
+v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
+v2 post: ig-18114191024537492 — yerli fayl var
+v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
+v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
+v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 15:22:16
+v2 montaj: sahib endirme alinmadi cəhd 33 · 15:22:16
+v2 skip: tg-mediaaznews/219676 — mövzu seçimi bağlıdır
 v2 skip: tg-aztv_resmi/50682 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138266497063551322 — mövzu seçimi bağlıdır
 v2 skip: 2138266356693017041 — mövzu seçimi bağlıdır
@@ -89,7 +92,4 @@ v2 skip: tg-yenisabah/33213 — 6 dəqiqə həddi və ya dərc vaxtı məlum dey
 v2 skip: ig-17916270630310016 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bakivaxti_media/62861 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6754dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2751dəq sahibin videosu artıq paylaşılıb | tg-orduaz/87334 2dəq keçdi
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 9768 ms — gələn 193, blok 17, köhnə 15, təkrar 94, sahib 2, təcili 1, az 0, dünya 42, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: ig-18114191024537492 — yerli fayl var
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10206dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6755dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2752dəq sahibin videosu artıq paylaşılıb
