@@ -30,8 +30,6 @@ v2 montaj: sahib basliq fakt cəhd 171 · 08:59:39
 v2 montaj: baxis cəhd 1 · 09:05:49
 v2 montaj: baxis yoxlama redd cəhd 1 · 09:06:09
 v2 montaj: baxis cəhd 1 · 09:06:21
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9831dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6380dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6427dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6870dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9831dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6380dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6427dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6871dəq sahibin videosu artıq paylaşılıb
@@ -74,6 +72,11 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9832dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6381dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6429dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6872dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 30, emalda 0, son saatda 5
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9832dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6381dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6429dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6872dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: tg-minval_az/175569 — NATO Hərbi Komitəsinin rəhbəri Ukrayna hərbçilərinə dəstək ifadə edərək, onların döyüş şəraitində artıq beşinci qışı qarşıladığını qeyd edib. — mesaj 5127
+v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
@@ -90,6 +93,3 @@ v2 skip: 2138156096883655163 — mövzu seçimi bağlıdır
 v2 skip: 2138155971008729396 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 13:15:10 gün AZ 8 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9832dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6381dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6429dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6872dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2297 ms — gələn 163, blok 12, köhnə 0, təkrar 84, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: tg-minval_az/175569 — NATO Hərbi Komitəsinin rəhbəri Ukrayna hərbçilərinə dəstək ifadə edərək, onların döyüş şəraitində artıq beşinci qışı qarşıladığını qeyd edib. — mesaj 5127
