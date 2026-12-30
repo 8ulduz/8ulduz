@@ -21,7 +21,6 @@ v2 ölçü: xeber axtaris 3 s, boya 26 s (20), qelem 0 s (0), cem 61 s, video 21
 v2 mərhələ: xeber son-kadr +62266 ms, cəm 97997 ms · 13:02:48
 v2 montaj: baxis cəhd 2 · 13:03:04
 v2 montaj: xeber2 ffmpeg yazi cəhd 1 · 13:03:04
-v2 post: instagram — son 24 saatda API ilə 79/100
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 33, emalda 1, son saatda 2
 v2 post: facebook — https://www.facebook.com/reel/4592998181018715
 v2 post: tg-cbctvaz/76254 — qalan hesab üçün hazır fayl tapılmadı
@@ -93,3 +92,4 @@ v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 16 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10071dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6620dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6668dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7111dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2618dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
