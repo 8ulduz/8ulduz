@@ -59,3 +59,6 @@ class SesIsitTest(unittest.TestCase):
     def test_pipeline_starts_the_warm_up_without_waiting(self):
         sh = (ROOT / ".github" / "scripts" / "pipeline.sh").read_text(encoding="utf-8")
         self.assertIn('ses_isit.py" "$WORK/data/latest.json" "$STATE/ses-isit.json" >/dev/null 2>&1 &', sh)
+        # CUR boş qovluqdur; copy_code yalnız CODE_FILES-i köçürür. Siyahıda yoxdursa isidici heç vaxt işləmir.
+        listed = " ".join(line for line in sh.splitlines() if line.startswith("CODE_FILES="))
+        self.assertIn(".github/scripts/ses_isit.py", listed)

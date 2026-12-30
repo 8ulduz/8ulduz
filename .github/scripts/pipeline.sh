@@ -70,6 +70,8 @@ CODE_FILES="updater.py reader_content.py content_policy.py movzu.py assets/conte
 # yavaş addımı (update_own_news) onları oradan import edə bilsin; addım yalnız yuxarıdakı açarla işləyir.
 # Köhnə .lkg nüsxəsində bu fayllar olmaya bilər: copy_code olmayan faylı buraxır, same_code «fərqli» deyir.
 CODE_FILES="$CODE_FILES oz_derc.py oz_xeber.py oz_bazar.py oz_futbol_az.py oz_futbol_dunya.py oz_gundelik.py oz_hava.py oz_icmal.py oz_idman2.py oz_maliyye.py oz_medeniyyet.py oz_sema.py oz_teqvim.py oz_yer_kosmos.py oz_tixac.py oz_dunya.py oz_dunya.json oz_x.py oz_x.json"
+# Dinlə isidicisi CUR-dan çağırılır. copy_code yalnız bu siyahını köçürür: fayl yoxdursa səs isinmir.
+CODE_FILES="$CODE_FILES .github/scripts/ses_isit.py"
 SLOW_PID=""
 PUBLISH_PID=""
 WATCH_PID=""
