@@ -32,7 +32,6 @@ v2 mərhələ: xeber kadr +4285 ms, cəm 10658 ms · 15:26:22
 v2 mərhələ: xeber yoxlama +6870 ms, cəm 17528 ms · 15:26:29
 v2 mərhələ: xeber nitq +3123 ms, cəm 20651 ms · 15:26:32
 v2 montaj: baxis cəhd 1 · 15:26:50
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2758dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
@@ -93,3 +92,4 @@ v2 skip: 2138255783183921253 — mövzu seçimi bağlıdır
 v2 skip: 2138255358598500688 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10218dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6767dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6815dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7258dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2765dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
