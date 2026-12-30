@@ -35,7 +35,6 @@ v2 mərhələ: sahib endirme +0 ms, cəm 133 ms · 15:05:51
 v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 15:06:01
 v2 montaj: sahib endirme alinmadi cəhd 33 · 15:06:01
 v2 montaj: sahib cəhd 32 · 15:06:13
-v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
 v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 15:06:24
 v2 montaj: sahib endirme alinmadi cəhd 32 · 15:06:24
@@ -93,3 +92,4 @@ v2 skip: 2138246223433982169 — mövzu seçimi bağlıdır
 v2 skip: 2138246173362405798 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10190dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6740dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6787dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7230dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2737dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
