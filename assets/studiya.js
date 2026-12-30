@@ -23,6 +23,17 @@ const style = `
 .efir-set .brand:after{transform:scaleX(-1)}
 .efir-set .shadow{position:absolute;left:8.75%;top:91.9%;width:20%;height:4.8%;background:radial-gradient(ellipse,#050915bf,transparent 70%)}
 .efir-set canvas{inset:20.4% auto auto 8.55%;height:75%;width:25.78%;filter:drop-shadow(.08cqw .13cqw .14cqw #00152c70);-webkit-box-reflect:below -.95cqw linear-gradient(transparent 91%,#0004)}
+
+/* Masa arxası çəkilişdə kadrın aşağı kənarı ön panelin altında qalır. */
+.efir-set.desk canvas{inset:6.8% auto auto 2.1%;width:32.9%;height:auto;filter:drop-shadow(.1cqw .2cqw .24cqw #001d31a6);-webkit-box-reflect:none}
+.efir-set.desk .shadow{display:none}
+.efir-set .lectern{display:none}
+.efir-set.desk .lectern{display:flex;position:absolute;inset:76.2% auto 0 -1%;width:39%;justify-content:center;align-items:center;background:linear-gradient(90deg,#304968,#09172b 8%,#0c2b4c 32%,#051325 70%,#102035 95%,#637889 96%,#092134 99%);border-right:1px solid #53b6cd;box-shadow:.55cqw .8cqw 1.5cqw #05111cb3}
+.efir-set.desk .lectern:before{content:"";position:absolute;bottom:100%;left:0;width:104%;height:18%;transform:skewX(14deg);border-radius:0 1.1cqw .3cqw 0;background:linear-gradient(to bottom,#728595,#e4f2f6 9%,#93a8bf 13%,#d3dce4 21%,#eef3f7 27%,#364153 34%,#72869c 45%,#a9bcc8 60%,#33465a 85%,#10293b 89%);box-shadow:0 .22cqw 0 #61faff,0 .36cqw 1.15cqw #02ddff}
+.efir-set.desk .lectern:after{content:"";position:absolute;top:0;left:0;height:100%;width:100%;background:linear-gradient(115deg,#fff0 31%,#d8ffff10 31.5%,#fff0 58%),linear-gradient(165deg,#fff0 57%,#61b1dd12 57.3%,#fff0)}
+.efir-set.desk .lectern svg{width:18%;margin-right:4%}
+.efir-set.desk .lectern b{font:700 2.15cqw/1.3 Arial,sans-serif;letter-spacing:.14cqw}
+.efir-set.desk .lectern small{display:block;color:#b7e9f8;font:500 1.24cqw/1.5 Arial,sans-serif;letter-spacing:.02cqw}
 .efir-set:fullscreen{margin:auto;max-height:100dvh;max-width:177.78dvh}
 `;
 
@@ -153,6 +164,12 @@ export async function openStudio(a, packet, pictures, offline=false, take=useRec
     actor=take ? await model.recorded(canvas,audio,timing,motion,signal,offline)
                : model.presenter(canvas,texture,timing,motion);
     if(signal.aborted) return;
+    if(stage.classList.contains("desk")){
+      const desk=document.createElement("div");
+      desk.className="lectern";
+      desk.innerHTML=compass()+'<b>XƏBƏRLƏR<small>Süni səsləndirmə · Sınaq</small></b>';
+      stage.append(desk);
+    }
     const draw=()=>actor.draw(Math.max(0,audio.currentTime-delay));
     const tick=()=>{
       draw();

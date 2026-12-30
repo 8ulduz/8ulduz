@@ -2,7 +2,7 @@
 // sahəsinə eyni çəkilişdən seçilən kiçik kadrlar tətbiq edilir.
 import {delay, articulation} from "./nitq.js";
 
-const fps=25, w=366, h=600;
+const fps=25;
 
 export function section(plan,motion,duration) {
   const room=plan.frames.length/fps-duration;
@@ -63,7 +63,12 @@ export async function recorded(canvas,audio,timing,motion,signal,offline) {
       .then(r=>{if(!r.ok) throw Error("Çəkiliş planı");return r.json();}),
     load(),atlas.decode(),audio.readyState>=1 || ready(audio,"loadedmetadata",signal)
   ]);
-  if(clip.videoWidth!==2*w || clip.videoHeight!==h || atlas.width!==480 || atlas.height!==192 ||
+  const w=plan.desk?550:366, h=plan.desk?620:600;
+  if(plan.desk){
+    canvas.height=620;
+    canvas.closest(".efir-set").classList.add("desk");
+  }
+  if(clip.videoWidth!==2*w || clip.videoHeight!==h || atlas.width!==480 || atlas.height!==(plan.split?384:192) ||
      !Array.isArray(plan.frames) || Math.abs(clip.duration-plan.frames.length/fps)>.05)
     throw Error("Çəkiliş formatı");
   const start=section(plan,motion,audio.duration);
@@ -87,13 +92,13 @@ export async function recorded(canvas,audio,timing,motion,signal,offline) {
       source.putImageData(pixels,0,0);
       previous=index;
     }
-    ctx.clearRect(0,0,550,900);
-    ctx.drawImage(source.canvas,0,0,w,h,0,0,550,900);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(source.canvas,0,0,w,h,0,0,canvas.width,canvas.height);
     const face=plan.frames[index];
     if(!face) return;
     const [x,y,scale,roll,yaw]=face;
     const [gap,round]=articulation((time-delay)*1000,timing.lips);
-    const row=yaw<-.1?0:yaw>.1?2:1;
+    const row=(yaw<-.095?0:yaw>.095?2:1)+(plan.split && scale>=plan.split?3:0);
     const opening=gap*3, col=Math.floor(opening);
     patch.clearRect(0,0,96,64);
     const stamp=(k,a)=>{

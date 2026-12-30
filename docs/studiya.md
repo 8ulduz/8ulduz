@@ -29,6 +29,18 @@ Yaşıl fonda `--plain` parametrini çıxarın. `--point` işarə anını saniy�
 
 Yalnız sayt üçün təsdiqlənmiş hazırlıqların `kadr.mp4`, `ses.webp` və `plan.json` fayllarını `assets/aparici/` altına yerləşdirin. Bu üç fayl saytda hamıya açıq olacaq. Xam videonu və virtual mühiti repoya əlavə etməyin. `assets/studiya.js` faylında `useRecording=true` seçin və `node .github/kicilt/kicilt.cjs` işlədin. Həmin rejimdə WebGL modeli yüklənmir. Pleyer səssiz videonun sol yarısından rəngi, sağ yarısından şəffaflığı alır. Gözlər, saçlar, duruş və jestlər çəkilişdən gəlir. Səsin vaxtlarına görə dodaq sahəsi eyni şəxsin çəkilişindən götürülən ağız formaları ilə uyğunlaşdırılır. Üz izlənməyən kadrlarda ilkin görüntü qalır. Çəkilişin başlanğıcı ilk ekran işarəsinə uyğun seçilir. Sonrakı jestlərin xəbərin hər sözünə uyğun gəlməsinə zəmanət yoxdur.
 
+## Masa arxasında çəkiliş
+
+Kadr beldə bitirsə, `--desk` seçimi aparıcını ön masanın arxasına yerləşdirir. Çəkilişi əvvəlcədən elə seçin ki, kadrın ortasında yalnız bir aparıcı görünsün. Kənar süjetləri və keçid effektlərini çıxarın. Sistem mərkəzdən 550 × 620 ölçüsündə kadr götürür. İki fərqli plan aşkar olunarsa hər biri üçün ayrıca dodaq kadrları seçilir. Üzün görünmədiyi və ya qismən örtüldüyü kadrlarda dodaqların uyğunluğu zəifləyə bilər.
+
+```sh
+../ap-env/bin/python .github/scripts/cekilis.py secilmis.mp4 ../masa --desk --plain
+../ap-env/bin/python tests/test_cekilis.py
+CHROME=/usr/bin/chromium node .github/scripts/studiya-mp4.cjs .metn 63949fdb38168772 xeber.jpg sinaq.mp4 ../masa
+```
+
+Masa rejimində pleyer və MP4 üzərində süni səsləndirmə və sınaq qeydi görünür. Bu nümunə üçün `useRecording` parametrini dəyişmək lazım deyil. Test materialını repoya əlavə etməyin.
+
 ## Yerli MP4
 
 FFmpeg, Node 22+, Playwright və Chromium ilə hazır oxunuşu çıxarmaq olur. Müvafiq xəbərin öz şəklini və ya MP4 faylını verin. Yerli `.metn` nüsxəsi `metn` budağının köküdür. Bir xəbər üçün iki fayl kifayətdir — `<id-nin ilk iki simvolu>.json` və onun `efir` sahəsinin göstərdiyi `studiya/<fayl>`.
