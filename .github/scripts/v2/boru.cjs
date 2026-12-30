@@ -974,7 +974,9 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   const tgVaxt = sec.nov==="tg" && !sec.sahib && sec._tgOxundu>=ilk && sec._tgOxundu<=tEnd ?
     ` (ilk oxunuş ${Math.round((sec._tgOxundu-ilk)/1000)} s, növbə ${Math.round((tEnd-sec._tgOxundu)/1000)} s)` : "";
   const merhele = () => `aşkar ${Math.round(askar / 1000)} s${tgVaxt}, endirmə ${Math.round(endirme / 1000)} s, tərcümə ${Math.round(tercume / 1000)} s, montaj ${Math.round(montaj / 1000)} s`;
-  if (canli && Q.azSayilir(sec) && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 6 dəqiqə həddi` };
+  const artiqCatib = (state.posted || []).some(p => p.id === String(sec.id) && p.nets?.length);
+  if (artiqCatib) sec.davam = true;
+  if (canli && Q.azSayilir(sec) && !artiqCatib && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 6 dəqiqə həddi` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];
     setir(log, "merhele", `${sec.id} — ${merhele()}, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
@@ -991,10 +993,10 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     }
   }
   const rezervVaxt = saat();
-  if (Q.azSayilir(sec)) {
+  if (Q.azSayilir(sec) && !sec.davam) {
     sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
     if (rezervVaxt >= sec.xeberSon) return {ok:false,sebeb:"6 dəqiqə həddi"};
-  }
+  } else if (sec.davam) sec.xeberSon = undefined;
   // Başlıq yoxlaması və ya əvvəlki qəbz uzanarsa, növbəti dövrədəki
   // geri götürülmüş əmr və ümumi fasilə köhnə qərardan üstündür.
   const yoxla = () => {

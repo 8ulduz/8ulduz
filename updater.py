@@ -57,7 +57,7 @@ AZ_FEEDS = [
     ("Anews.az",     "https://anews.az/az/rss/"),  # /rss → /rss/ → /az/rss/: iki 308, hər sorğuya ~0.9 s
     ("Aznews.az",    "https://aznews.az/rss/"),
     ("Zim.az",       "https://zim.az/rss.xml"),
-    ("Konkret.az",   "https://konkret.az/rss"),
+    ("Konkret.az",   "https://konkret.az/feed/"),
     ("525.az",       "https://525.az/rss_goster.php", "Mədəniyyət?"),
     ("İki Sahil",    "https://ikisahil.az/rss"),
     ("Femida.az",    "https://femida.az/rss.xml"),

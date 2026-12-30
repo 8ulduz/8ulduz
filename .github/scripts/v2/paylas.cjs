@@ -38,7 +38,16 @@ function metaOf(x, { metaKredit = false } = {}) {
   };
 }
 const { hedefler, fbSehife, qaralamaYeri } = require("./ritm.cjs");
-const vaxtBitdi = x => Boolean(x.xeberSon && Date.now() >= x.xeberSon);
+// Hazır video bir şəbəkəyə çıxıbsa və ya 6 dəqiqə içində göndəriş
+// başlayıbsa, qalan hesablar gecikməyə görə kəsilmir. Təkrar və təhlükəsizlik qalır.
+const vaxtBitdi = x => Boolean(x.xeberSon && !x.davam && Date.now() >= x.xeberSon);
+function davamEt(x, state) {
+  if (!x || x.sahib) return;
+  const p = [...(state?.posted || []), ...(state?.evvel || [])].findLast(p => p.id === String(x.id));
+  // Qəbz varsa qalan hesablar gedir. Pəncərə açıqkən başlamış göndəriş
+  // də eyni hazır faylı o biri hesaba çatdırır.
+  if (p?.nets?.length || (x.xeberSon && Date.now() < x.xeberSon)) x.davam = true;
+}
 function fbLimit(e) {
   const msg = e?.message || "";
   return [4,17,32,613].includes(Number(e?.code)) ||
@@ -93,6 +102,7 @@ async function igHazirla(file,x,{env,fetch:f,log}) {
 }
 async function fbIg(file, x, deps) {
   if (!temizMontaj(file,x,deps)) return [];
+  davamEt(x, deps.state);
   const { env, fetch: f, log, qebz, yalniz, derc, state } = deps;
   const buf = fs.readFileSync(file), meta = metaOf(x,{metaKredit:true}), posted = [];
   const envIg = metaEnv(env,x);
@@ -113,7 +123,7 @@ async function fbIg(file, x, deps) {
     const dercSira=tez ? fn=>{
       const hazir=Date.now();
       return C.hesab(n.name,x,async()=>{
-        if (vaxtBitdi(x) || state?.fasileSon?.instagram>Date.now()) return {skip:"dərc vaxtı bağlıdır"};
+        if ((vaxtBitdi(x) && !x.davam) || state?.fasileSon?.instagram>Date.now()) return {skip:"dərc vaxtı bağlıdır"};
         if (!temizMontaj(file,x,deps)) return {skip:"montaj dəyişib"};
         log(`v2 merhele: instagram hazırlıq ${Math.round((hazir-bas)/1000)} s, növbə ${Math.round((Date.now()-hazir)/1000)} s, qalıb ${Math.floor((x.xeberSon-Date.now())/1000)} s`);
         return fn();
@@ -124,7 +134,8 @@ async function fbIg(file, x, deps) {
     const igSorqu=async (url,opt={})=>{
       if (dercBasladi || opt.method==="DELETE") return f(url,opt);
       const qalan=x.xeberSon-Date.now();
-      if (qalan<=0) throw Error("6 dəqiqə həddi");
+      if (qalan<=0 && !x.davam) throw Error("6 dəqiqə həddi");
+      if (x.davam) return f(url,opt);
       const son=AbortSignal.timeout(Math.ceil(qalan));
       return f(url,{...opt,signal:opt.signal ? AbortSignal.any([son,opt.signal]) : son});
     };
@@ -227,6 +238,7 @@ async function paylas(file, x, deps) {
     deps.log("v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır");
     return [];
   }
+  davamEt(x, deps.state);
   if (vaxtBitdi(x)) return [];
   const yalniz = hedefler(deps.env, x).filter(n => !deps.yalniz || deps.yalniz.includes(n));
   // Dərc sorğusunun cavabı itəndə ikinci ictimai paylaşım təhlükəlidir.
