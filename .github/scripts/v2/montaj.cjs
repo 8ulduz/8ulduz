@@ -349,6 +349,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       const kodVar = k === "sahib" && job.msg.kod==="oz_basliq" ||
         k === "kino" && ["nitq_yox","dil","xidmet"].includes(job.msg.kod);
       iz.xeta = red || emn ? "redd" : kodVar ? job.msg.kod : xetaKodu(sebeb);
+      if (sebeb) log("v2 montaj: " + k + " " + job.id + " — " + String(sebeb).slice(0, 160));
       if (job.msg.sorgular) iz.sorgular = job.msg.sorgular;
       // Xidmət yüklənəndə qeyri-təcili önbaxışları seyrəlt. Sahib və
       // təzə xəbərlər başqa montaj yerində gözləmədən davam edir.

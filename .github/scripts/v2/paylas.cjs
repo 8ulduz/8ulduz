@@ -164,7 +164,29 @@ async function fbIg(file, x, deps) {
           qebzler.push(qebziYaz(n.name, r.id));
           log(`v2 post: ${n.name} — ${r.link || r.id}`);
         }
-        else log(`v2 post: ${n.name} — ${gizle(r?.skip || r?.error || (vaxtBitdi(x)?"6 dəqiqə həddi":"alınmadı"), env).slice(0, 180)}`);
+        else {
+          const sebeb = String(r?.skip || r?.error || (vaxtBitdi(x)?"6 dəqiqə həddi":"alınmadı"));
+          log(`v2 post: ${n.name} — ${gizle(sebeb, env).slice(0, 180)}`);
+          if (n.name === "instagram" && /ProcessingFailedError/.test(sebeb) && !x._igYeniden) {
+            x._igYeniden = true;
+            const olcu = require("./media.cjs").probe(file);
+            const kod = await require("../sosial-video.cjs").igKodla(buf, Math.min(buf.length, 12e6), olcu?.duration || Number(x.duration) || 30, log);
+            if (kod) {
+              log("v2 post: instagram — fayl IG formatına yenidən kodlandı, bir dəfə təkrar");
+              const r2 = await n.post({ ...meta }, kod, sor, log, async () => {
+                if (vaxtBitdi(x)) return "6 dəqiqə həddi";
+                dercBasladi = true;
+                derc?.(n.name);
+                return "";
+              });
+              if (r2?.ok && (r2.id || r2.link)) {
+                posted.push({ net: n.name, id: r2.id || "", link: r2.link || "" });
+                qebzler.push(qebziYaz(n.name, r2.id));
+                log(`v2 post: ${n.name} — ${r2.link || r2.id}`);
+              } else log(`v2 post: ${n.name} — təkrar alınmadı: ${gizle(r2?.skip || r2?.error || "alınmadı", env).slice(0, 140)}`);
+            }
+          }
+        }
       } catch (e) { log(`v2 post: ${n.name} — ${gizle(e.message || e, env).slice(0, 160)}`); }
     });
   }));

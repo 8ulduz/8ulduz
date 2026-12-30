@@ -59,6 +59,7 @@ test("demon dəyişəndə hazır fayl R2-dən qayıdır, Facebook dərci ehtiyat
       const b = anbar.get(u.split("/capraz/")[1].split("?")[0]);
       return b ? { ok: true, status: 200, arrayBuffer: async () => b } : { ok: false, status: 404, arrayBuffer: async () => Buffer.alloc(0) };
     }
+    if (u.includes("fields=access_token")) return { ok: true, json: async () => ({ access_token: "sehife" }) };
     if (u.includes("fields=source")) return { ok: true, json: async () => ({ source: "https://video.xx.fbcdn.net/v.mp4" }) };
     if (u.startsWith("https://video.xx.fbcdn.net/")) return { ok: true, arrayBuffer: async () => govde };
     return { ok: false, status: 404, json: async () => ({}), arrayBuffer: async () => Buffer.alloc(0), text: async () => "" };
@@ -66,7 +67,7 @@ test("demon dəyişəndə hazır fayl R2-dən qayıdır, Facebook dərci ehtiyat
   const id = "tg-modern_azz/97297";
   const file = path.join(dir, "hazir.mp4");
   fs.writeFileSync(file, govde);
-  assert.equal(await C.saxlaUzaq(id, file, { env, f }), true);
+  assert.equal((await C.saxlaUzaq(id, file, { env, f })).ok, true);
   const p = { id, pay: "az", nets: ["facebook"], metaId: { facebook: "1709396727306414" } };
   assert.equal(await C.berpa(dir, p, { env, f }), true);
   assert.equal(fs.statSync(C.yol(dir, id)).size, 2000);
@@ -75,6 +76,20 @@ test("demon dəyişəndə hazır fayl R2-dən qayıdır, Facebook dərci ehtiyat
   assert.equal(await C.berpa(dir, p, { env, f }), true);
   assert.equal(fs.readFileSync(C.yol(dir, id)).equals(govde), true);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("eyni kadrlar real videonu şəkil saymır, kadr izi fərqlidirsə hərəkət var", () => {
+  const MD = require("../.github/scripts/v2/media.cjs");
+  const run = () => ({ status: 0, stdout: "#hash\n0, 0, 0, 1, 10, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n0, 1, 1, 1, 10, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n" });
+  assert.equal(MD.hereketVar("x.mp4", run), true);
+  const eyni = () => ({ status: 0, stdout: "0, 0, 0, 1, 10, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n0, 1, 1, 1, 10, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n" });
+  assert.equal(MD.hereketVar("x.mp4", eyni), false);
+});
+
+test("qalan hesab faylı montaj qovluğunda yox, kökdə saxlanır", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/boru.cjs"), "utf8");
+  assert.match(src, /opts\.filmDir \|\| path\.dirname\(dir\)/);
+  assert.match(src, /globalThis\.fetch/);
 });
 
 test("təzə xəbərdə kənar nişan silinməyəndə kəsim bir dəfə yenidən yığılır", () => {
