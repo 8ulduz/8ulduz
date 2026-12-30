@@ -15,7 +15,6 @@ v2 montaj: xeber2 yoxlama sekil cəhd 1 · 20:16:35
 v2 montaj: xeber tg-mediaaznews/219718 — montaj yarımçıq qaldı · 20:16:53
 v2 montaj: xeber ffmpeg vaxt cəhd 1 · 20:16:53
 v2 montaj: xeber cəhd 2 yerli, ilk dərcdən 187 s · 20:17:14
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10501dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7050dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7097dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7540dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3047dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 5 · 20:17:22
 v2 mərhələ: xeber endirme +0 ms, cəm 8547 ms · 20:17:22
@@ -93,3 +92,4 @@ v2 skip: 2138326751180923004 — mövzu seçimi bağlıdır
 v2 skip: 2138325112256712847 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10504dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7053dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7101dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7544dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3051dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204856 3dəq keçdi
+v2 sahib: 1 növbədə, təzə 0
