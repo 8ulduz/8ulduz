@@ -58,7 +58,9 @@ jobs:
           ok=0
           for n in 1 2 3 4 5; do
             git -C .ses remote set-url origin "https://x-access-token:${SES_TOKEN}@github.com/8ulduz/ses.git"
-            if git -C .ses push --force origin HEAD:refs/heads/main; then ok=1; break; fi
+            if git -C .ses push --force origin HEAD:refs/heads/main 2>/tmp/ses-push.err; then ok=1; break; fi
+            cat /tmp/ses-push.err
+            grep -q "Permission to 8ulduz/ses.git denied" /tmp/ses-push.err && break
             echo "ses: yazı alınmadı, yenidən ($n)"
             sleep 8
             git -C .ses fetch -q --depth 1 origin main

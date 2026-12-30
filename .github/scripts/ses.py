@@ -350,10 +350,10 @@ def gemini_mp3(raw, mime, path):
 def gemini_tts(text, opener=None):
     """Pulsuz Gemini TTS, Algieba. 429/kota və model xətasında növbəti açar/model; hamısı alınmasa istisna."""
     import base64
-    prompt = ("Azərbaycan dilində, xəbər aparıcısı kimi təbii və aydın oxu. Türkcə oxuma. "
-              "Sürəti və tonu dəyişmə. Mətni olduğu kimi oxu, əlavə söz demə.\n\n" + text)
+    # TTS modeli mətni olduğu kimi oxuyur. Göstəriş mətnə yazılsa səslənir (2026-12-30: «Azərbaycan dilində…»).
+    # Üslub speechMetadata-dadır, dil və səs speechConfig-dədir.
     payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [{"parts": [{"text": text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"languageCode": "az-AZ",
