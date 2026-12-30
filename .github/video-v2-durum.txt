@@ -25,7 +25,6 @@ v2 gecikme: 1562483689120202752 — Serxio Leone ibtidai sinif yoldaşı Ennio M
 v2 mərhələ: xeber yoxlama +701 ms, cəm 7135 ms · 10:56:06
 v2 mərhələ: xeber2 yoxlama +1007 ms, cəm 7219 ms · 10:56:06
 v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 10:56:14
-v2 az: 8 namizəd (başqa 5, keçdi 1, eyni 1, təhlükəsizlik 1): 2135726299671142863 9940dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6489dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6536dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6979dəq sahibin videosu artıq paylaşılıb | tg-azerbaycandemiryollari/3807 1dəq keçdi | rss-e518f02812e51c64 4dəq eyni video | tg-telegrafmedia/42665 8dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2138187637215408181 159dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: rss-e518f02812e51c64 — Bakıda bu yol qaranlığa qərq oldu - Sürücülər üçün təhlükəli vəziyyət — instagram
@@ -93,3 +92,4 @@ v2 skip: tg-xqazeti/43795 — mövzu seçimi bağlıdır
 v2 skip: 2138183317174247533 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
 v2 az: 7 namizəd (başqa 4, keçdi 2, təhlükəsizlik 1): 2135726299671142863 9941dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6490dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6538dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6981dəq sahibin videosu artıq paylaşılıb | tg-xezerxeberresmi/21833 2dəq keçdi | tg-azerbaycandemiryollari/3807 2dəq keçdi | 2138187637215408181 160dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
