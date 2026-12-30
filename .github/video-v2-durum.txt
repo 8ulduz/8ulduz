@@ -28,12 +28,8 @@ v2 montaj: baxis son-kadr xidmet cəhd 2 · 19:01:50
 v2 mərhələ: xeber ffmpeg +10911 ms, cəm 67959 ms · 19:01:51
 v2 ölçü: xeber başlayır, video 56 s, nişan 1, başlıq 0, qalan 256 s · 19:01:51
 v2 montaj: baxis cəhd 1 · 19:03:06
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-xeberleroxu/182461 — Bərpa və montaj vaxtı bitdi (timeout) · 19:03:58
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 19:03:58
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10427dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6977dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7024dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7467dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2974dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: göndəriş jurnalı oxunmadı
 v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
@@ -74,6 +70,10 @@ v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 19:05:59
 v2 montaj: sahib endirme alinmadi cəhd 46 · 19:05:59
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 1, son saatda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10429dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6979dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7026dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7469dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2976dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2138324234132734199 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20330 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138321681835831369 — mövzu seçimi bağlıdır
@@ -89,7 +89,7 @@ v2 skip: 2138309559462859147 — təhlükəsizlik rəddi yapışıqdır (qan: Ho
 v2 skip: 2138307194487550015 — mövzu seçimi bağlıdır
 v2 skip: ig-18666446851007818 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10429dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6979dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7026dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7469dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2976dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10430dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6979dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7026dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7469dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2976dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8254 ms — gələn 212, blok 25, köhnə 21, təkrar 95, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 secim: 8247 ms — gələn 212, blok 25, köhnə 21, təkrar 95, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: 2138345480644100481 — İstanbulda Sarıyer sahilini dəniz anaları basdı. — mesaj 5213
