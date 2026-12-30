@@ -23,7 +23,6 @@ v2 mərhələ: xeber2 nitq +15473 ms · 06:08:03
 v2 mərhələ: xeber2 basliq +16527 ms · 06:08:04
 v2 mərhələ: xeber2 ffmpeg +17635 ms · 06:08:05
 v2 ölçü: xeber2 başlayır, video 17 s, nişan 2, başlıq 1, qalan 286 s · 06:08:05
-v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 9651dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6201dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6248dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6691dəq sahibin videosu artıq paylaşılıb | rss-e1cb1d4f08a822c3dda8 1dəq keçdi | tg-bizimmedia/133337 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: true
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 1
@@ -93,3 +92,4 @@ v2 skip: 2138116711010210122 — mövzu seçimi bağlıdır
 v2 skip: 2138115104432677273 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 1
 v2 az: 6 namizəd (başqa 4, keçdi 2): 2135726299671142863 9654dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6203dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6251dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6694dəq sahibin videosu artıq paylaşılıb | rss-e1cb1d4f08a822c3dda8 4dəq keçdi | tg-bizimmedia/133337 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
