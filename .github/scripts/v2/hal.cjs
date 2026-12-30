@@ -463,14 +463,6 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
         if (p) w = { ok: true, status: w?.status || 0 };
       }
     }
-    if (!w?.ok) {
-      versiya = {};
-      if (await uzaqAl(namized, env, f, versiya)) {
-        if (!namized.posted.some(p => p.id === String(x.id) && p.proses))
-          qeydPost(namized, { ...x, _rezerv: yalniz }, now, [], hava);
-        w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
-      }
-    }
     if (!w?.ok) return { ok: false, sebeb: `vəziyyət yazılmadı (${w?.status || "?"}), paylaşılmır` };
   }
   // Gözləyərkən başqa videoya gəlmiş qəbzlər və növbədəki dəyişikliklər qalır.
