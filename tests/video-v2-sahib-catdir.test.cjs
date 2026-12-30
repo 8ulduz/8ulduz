@@ -379,10 +379,11 @@ test("İmzalı montaj dörd xəbər yerinin dolmasını gözləmir və yalnız �
   assert.deepEqual(geden,[["instagram"]]);
 });
 
-test("Instagram hesabın son boş yerini bota açır, Meta-nın faktiki həddində yükləmə dayandırılır",async t=>{
+test("Instagram-da şəkilli postlar üçün yer saxlanılmır: avtomatik video da son boş yerə gedir, Meta-nın faktiki həddində yükləmə dayandırılır",async t=>{
   const {file}=is(t);
   const e={...env,VIDEO_META_REDAKSIYA:"1",FB_PAGE_TOKEN:"test_token_private",FB_PAGE_ID:"1470",IG_USER_ID:"1784"};
-  for(const [sexsi,used,yukle] of [[false,36,false],[true,36,true],[true,37,false]]) {
+  // 2026-12-28: avtomatik video da 36/37-də yüklənir; 37/37-də həm avtomatik, həm sahib videosu dayanır.
+  for(const [sexsi,used,yukle] of [[false,36,true],[true,36,true],[false,37,false],[true,37,false]]) {
     const calls=[],logs=[];
     const f=async u=>{
       const p=new URL(u).pathname;

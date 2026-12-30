@@ -1145,7 +1145,7 @@ jobs:
           HESAB_FACEBOOK: ${{ vars.HESAB_FACEBOOK }}
           HESAB_INSTAGRAM: ${{ vars.HESAB_INSTAGRAM }}
           # Tezlik (2026-11-29): Facebook 24 saatda FB_GUNDE (30), güclü video FB_ARA_MIN (25), zəif FB_ZEIF_ARA_MIN (40) dəqiqə sonra;
-          # Instagram kvotasının son IG_KVOTA_PAY (10) yeri şəkilli postlara; məhdudiyyət cavabında GERI_SAAT (24) saat köhnə tezlik.
+          # Instagram kvotasında şəkilli postlara yer saxlanılmır (IG_KVOTA_PAY, susqunluqda 0; 2026-12-28-dək 10); məhdudiyyət cavabında GERI_SAAT (24) saat köhnə tezlik.
           VIDEO_TEZLIK: ${{ vars.VIDEO_TEZLIK }}
           FB_GUNDE: ${{ vars.FB_GUNDE }}
           FB_ARA_MIN: ${{ vars.FB_ARA_MIN }}
