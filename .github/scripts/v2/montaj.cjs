@@ -179,7 +179,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       xeberler.some(ad=>!isler.has(ad) && !sec.has(ad)) && namelum(x,now);
     if (yoxla) k="xeber";
     if (k === "xeber") {
-      if (!pay.xeberYer) continue;
+      // saxla: yer bağlıdır, montaj yenə başlayır və hazır fayl saxlanır.
+      if (!pay.xeberYer && !saxla) continue;
       k = xeberler.find(ad => !sec.has(ad) && !isler.has(ad));
       if (!k) continue;
     }

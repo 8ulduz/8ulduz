@@ -70,23 +70,23 @@ test("Yeni cavab köhnə nəticəni əvəzləyir, no-store və yanlış kanal ke
 test("Kanal, yükləmə lenti və başqa kanal bir-birinin ETag nişanını almır",async()=>{
   const calls=[];
   const f=async (url,o)=>{
-    calls.push([new URL(url).search,o.headers["if-none-match"]]);
+    calls.push([new URL(url).pathname+new URL(url).search,o.headers["if-none-match"]]);
     switch (calls.length) {
       case 1: return fresh(-10000,{etag:'"feed"'});
       case 2: return new Response(xml(-20000,other.kanal),{headers:{etag:'"other"'}});
       case 3: return new Response("",{status:503});
-      case 4: return fresh(0,{etag:'"uploads"'});
+      case 4: return new Response(JSON.stringify({lockupViewModel:{
+        lockupMetadataViewModel:{title:{content:title}},accessibilityLabel:"2 minutes ago",
+        contentId:vid,contentType:"LOCKUP_CONTENT_TYPE_VIDEO"}}),{headers:{date:date(60000),etag:'"kart"'}});
       default: return same();
     }
   };
   await oxu(f,0);
   await oxu(f,0,other);
   assert.deepEqual(await oxu(f,30000),[]);
-  await oxu(f,60000);
-  const [x]=await oxu(f,90000);
-  assert.equal(x.publishedAt,at(0));
-  assert.deepEqual(calls.map(c=>c[1]),[undefined,undefined,'"feed"',undefined,'"uploads"']);
-  assert.match(calls[3][0],/^\?playlist_id=UU/);
+  const [x]=await oxu(f,60000);
+  assert.equal(x.id,"yt-"+vid);
+  assert.equal(calls[3][0],"/channel/"+report.kanal+"/videos");
 });
 
 test("TV kartı 304 verəndə nisbi dərc vaxtı yenidən hesablanmır",async()=>{
