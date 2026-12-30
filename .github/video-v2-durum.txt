@@ -26,7 +26,6 @@ v2 mərhələ: sahib nitq +26 ms, cəm 3039 ms · 11:45:55
 v2 mərhələ: sahib basliq +304 ms, cəm 3343 ms · 11:45:55
 v2 montaj: sahib basliq fakt cəhd 186 · 11:46:12
 v2 gecikme: tg-modern_azz/97297 — Bakıda köhnə svetoforlar yeniləri ilə əvəz olundu — aşkar 75 s (ilk oxunuş 63 s, növbə 11 s), endirmə 1 s, tərcümə 8 s, montaj 149 s, yükləmə 76 s, cəmi 320 s, təzə facebook=https://www.facebook.com/reel/1709396727306414
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 9990dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6540dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6587dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7030dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2537dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 15:49:06 gün AZ 13 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 12 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 9990dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6540dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6587dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7030dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2537dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-ikisahil/51365 — təhlükəsizlik rəddi yapışıqdır (usaq: Nə
 v2 skip: 2138198426701746320 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 15:49:06 gün AZ 13 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 12 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 9992dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6541dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6589dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7032dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2539dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
