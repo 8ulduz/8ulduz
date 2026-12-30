@@ -38,8 +38,6 @@ v2 mərhələ: sahib yoxlama +3865 ms · 07:15:09
 v2 mərhələ: sahib nitq +15067 ms · 07:15:20
 v2 mərhələ: sahib basliq +15265 ms · 07:15:20
 v2 montaj: sahib basliq fakt cəhd 76 · 07:15:25
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 12:05:40 gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 11:49:31 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 1/4
 v2 az: 7 namizəd (başqa 4, keçdi 3): 2135726299671142863 9721dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6270dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6318dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6761dəq sahibin videosu artıq paylaşılıb | ig-18108543782464901 2dəq keçdi | tg-shimalnews/27443 6dəq keçdi | tg-sumqayit24_az/25199 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 12:05:40 gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 11:49:31 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 1/4
@@ -75,6 +73,14 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 12:05:40 gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 11:49:31 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 1/4
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 9722dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6271dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6319dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6762dəq sahibin videosu artıq paylaşılıb | ig-18108543782464901 3dəq keçdi | tg-shimalnews/27443 7dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25199 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 12:05:40 gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 11:49:31 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 1/4
+v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 9722dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6272dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6319dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6762dəq sahibin videosu artıq paylaşılıb | ig-18108543782464901 3dəq keçdi | tg-shimalnews/27443 7dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25199 6dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: tg-mediaaznews/219640 — mövzu seçimi bağlıdır
+v2 skip: tg-oxuaze/204804 — təhlükəsizlik rəddi yapışıqdır (qan: Şiddətli qar və uçqunlar baş verib.)
+v2 skip: 2138167346812576100 — mövzu seçimi bağlıdır
+v2 skip: 2138163665845227985 — mövzu seçimi bağlıdır
+v2 skip: 2138160820341108773 — mövzu seçimi bağlıdır
 v2 skip: tg-Axaraz/144887 — mövzu seçimi bağlıdır
 v2 skip: 2138155971008729396 — mövzu seçimi bağlıdır
 v2 skip: 2138154312328945737 — mövzu seçimi bağlıdır
@@ -87,9 +93,3 @@ v2 skip: 2138134215518507066 — mövzu seçimi bağlıdır
 v2 skip: 2138131703323615499 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 12:05:40 gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 3) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər növbə 11:49:31 gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 1/6 digər 1/4
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 9722dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6272dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6319dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6762dəq sahibin videosu artıq paylaşılıb | ig-18108543782464901 3dəq keçdi | tg-shimalnews/27443 7dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-sumqayit24_az/25199 6dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3224 ms — gələn 179, blok 16, köhnə 2, təkrar 83, sahib 0, təcili 1, az 0, dünya 46, geniş 0, 6dəq-az 2, kvota-az 0
-v2 fetch: IG sıra kes/274/8/7/0,kes/184/8/6/0,kes/61/8/8/0,kes/91/8/6/6,kes/214/8/4/0,vaxt/304/8/4/4,ok/1/8/4/2,-,vaxt/-/0/0/0,-,-,-,-,-,-,-,-,-, sorğu 1, saat 11/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: sahib növbəsi 158
