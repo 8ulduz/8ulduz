@@ -37,7 +37,6 @@ v2 montaj: sahib cəhd 32 · 13:58:15
 v2 mərhələ: sahib endirme +0 ms, cəm 5596 ms · 13:58:21
 v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 13:58:26
 v2 montaj: sahib endirme alinmadi cəhd 32 · 13:58:26
-v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10122dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6671dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6719dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7162dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2669dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 post: tg-vesti_az/103013 — qalan hesab getmədi
 v2 montaj: baxis cəhd 1 · 14:25:12
 v2 post: sahib 2138173519460511923 — natamam, qəbz tiktok, facebook, instagram, telegram
 v2 tesdiq: 2138237673491849368 — təsdiq müddəti bitdi
+v2 sahib: 2138173519460511923 natamam, nəticə çatdı
