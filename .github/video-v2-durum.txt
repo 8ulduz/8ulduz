@@ -35,7 +35,6 @@ v2 mərhələ: sahib basliq +545 ms, cəm 11947 ms · 13:56:08
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 13:56:21
 v2 montaj: sahib basliq fakt cəhd 106 · 13:56:21
 v2 montaj: sahib cəhd 32 · 13:58:15
-v2 sahib: 1 növbədə, təzə 0
 v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
 v2 mərhələ: sahib endirme +0 ms, cəm 5596 ms · 13:58:21
 v2 post: ig-18114191024537492 — Facebook source yoxdur: (#4) Application request limit reached
@@ -93,3 +92,4 @@ v2 skip: 2138237844388991117 — mövzu seçimi bağlıdır
 v2 skip: 2138234643895705661 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10126dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6675dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6723dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7166dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2673dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
