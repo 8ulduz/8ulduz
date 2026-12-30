@@ -38,22 +38,6 @@ v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 13:43:51
 v2 montaj: sahib endirme alinmadi cəhd 31 · 13:43:51
 v2 montaj: sahib cəhd 1 · 13:44:55
 v2 mərhələ: sahib endirme +0 ms, cəm 154 ms · 13:44:55
-v2 skip: tg-mediaaznews/219667 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138234643895705661 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175595 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 secim: 2442 ms — gələn 152, blok 10, köhnə 13, təkrar 90, sahib 1, təcili 0, az 0, dünya 7, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2334 ms, yeni video var
-v2 fetch: əlavə lent 41/66, fasilə 5, müddət 16761 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #37, Facebook limit (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 10/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30001 ms, müddət 16761 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 post: tg-sumqayit24_az/25077 — R2 oxu capraz/tg-sumqayit24_az_25077.mp4 404
-v2 post: tg-sumqayit24_az/25077 — Facebook nömrəsi və ya açar yoxdur
 v2 post: rss-f1d43bb61ca860f25907 — R2 oxu capraz/rss-f1d43bb61ca860f25907.mp4 404
 v2 post: rss-f1d43bb61ca860f25907 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-18132424438924558 — R2 oxu capraz/ig-18132424438924558.mp4 404
@@ -87,9 +71,25 @@ v2 post: ig-18029403593930607 — Facebook source yoxdur: (#4) Application reque
 v2 post: ig-18113034119196056 — R2 oxu capraz/ig-18113034119196056.mp4 404
 v2 post: ig-18113034119196056 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-18244780513320142 — R2 oxu capraz/ig-18244780513320142.mp4 404
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
 v2 post: ig-18244780513320142 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-18038189186905622 — R2 oxu capraz/ig-18038189186905622.mp4 404
 v2 post: ig-18038189186905622 — Facebook source yoxdur: (#4) Application request limit reached
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2137141644705062991 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2137601975009370413 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137601309196902638 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137602286415196577 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137430775930728532 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137484712797237629 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137516842851750174 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137901448553808204 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
+v2 skip: 2138246173362405798 — mövzu seçimi bağlıdır
+v2 skip: 2138243955942936798 — mövzu seçimi bağlıdır
+v2 skip: 2138240515489566762 — mövzu seçimi bağlıdır
+v2 skip: 2138237844388991117 — mövzu seçimi bağlıdır
+v2 skip: 2138234643895705661 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10113dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6663dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6710dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7153dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2660dəq sahibin videosu artıq paylaşılıb
