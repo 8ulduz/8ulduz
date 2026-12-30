@@ -121,6 +121,26 @@ function isaretle(state) {
     }
   }
 }
+async function menbe(p, f = globalThis.fetch) {
+  const id = String(p?.id || "");
+  const tg = /^tg-([^/]+)\/(\d+)$/.exec(id);
+  if (tg) {
+    const r = await f(`https://t.me/${tg[1]}/${tg[2]}?embed=1&userpic=false`, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) }).catch(() => null);
+    const html = r?.ok ? await r.text() : "";
+    const src = /<video[^>]+src="(https:[^"]+)"/.exec(html)?.[1]?.replace(/&amp;/g, "&");
+    if (src) return { url: src, link: `https://t.me/${tg[1]}/${tg[2]}`, nov: "tg" };
+    return null;
+  }
+  const ig = /^ig-(\d+)$/.exec(id);
+  const token = String(process.env.FB_PAGE_TOKEN || "").trim();
+  if (ig && token) {
+    const ver = process.env.FB_GRAPH_VERSION || "v27.0";
+    const r = await f(`https://graph.facebook.com/${ver}/${ig[1]}?fields=media_url,permalink&access_token=${encodeURIComponent(token)}`, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+    const j = r?.ok ? await r.json().catch(() => null) : null;
+    if (j?.media_url && /^https:\/\//.test(j.media_url)) return { url: j.media_url, link: j.permalink || "", nov: "ig" };
+  }
+  return null;
+}
 function novbeti(state, dir) {
   isaretle(state);
   for (const p of state.posted || []) {
@@ -131,4 +151,4 @@ function novbeti(state, dir) {
   }
   return null;
 }
-module.exports = { yol, acar, saxla, saxlaUzaq, berpa, silUzaq, qalan, isaretle, novbeti, birDefe, ADLAR };
+module.exports = { yol, acar, saxla, saxlaUzaq, berpa, silUzaq, qalan, isaretle, novbeti, menbe, birDefe, ADLAR };
