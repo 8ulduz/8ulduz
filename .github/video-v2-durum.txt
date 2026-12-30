@@ -33,7 +33,6 @@ v2 mərhələ: sahib basliq +375 ms, cəm 1553 ms · 13:37:40
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 342 s · 13:38:42
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 13:38:42
 v2 montaj: sahib basliq fakt cəhd 195 · 13:38:42
-v2 post: ig-18102832202120212 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: ig-18158737936545820 — R2 oxu capraz/ig-18158737936545820.mp4 404
 v2 post: ig-18158737936545820 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: tg-flash1news/116473 — R2 oxu capraz/tg-flash1news_116473.mp4 404
@@ -93,3 +92,4 @@ v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 16 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10103dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6652dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6700dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7143dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2650dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
