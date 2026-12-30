@@ -33,7 +33,6 @@ v2 mərhələ: xeber nitq +5451 ms, cəm 13741 ms · 16:32:00
 v2 mərhələ: xeber basliq +11306 ms, cəm 25047 ms · 16:32:11
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 25047 ms · 16:32:11
 v2 ölçü: xeber başlayır, video 69 s, nişan 1, başlıq 0, qalan 316 s · 16:32:11
-v2 sahib: 0 növbədə, təzə 0
 v2 post: facebook — https://www.facebook.com/reel/1195585159617057
 v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 25, emalda 1, son saatda 1
@@ -93,3 +92,4 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-orduaz/87341 — 🇦🇿Baş Qərargah rəisi Quru Qoşunlarının bir neçə hərbi hissəsində olub — facebook, instagram
 v2 merhele: tg-orduaz/87341 — aşkar 33 s (ilk oxunuş 24 s, növbə 9 s), endirmə 2 s, tərcümə 8 s, montaj 94 s, yükləmə 160 s, cəmi 307 s
 v2 gecikme: tg-orduaz/87341 — 🇦🇿Baş Qərargah rəisi Quru Qoşunlarının bir neçə hərbi hissəsində olub — aşkar 33 s (ilk oxunuş 24 s, növbə 9 s), endirmə 2 s, tərcümə 8 s, montaj 94 s, yükləmə 160 s, cəmi 307 s, təzə facebook=https://www.facebook.com/reel/1517198597026887 instagram=https://www.instagram.com/reel/DhlF9AJFe2D/
+v2 sec: demon başladı
