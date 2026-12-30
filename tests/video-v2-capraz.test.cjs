@@ -43,6 +43,12 @@ test("Facebook-a çıxmış xəbər Instagram üçün gözləyir, eyni fayl saxl
   state.posted[0].hash = davam.hash;
   state.hash = [davam.hash];
   assert.equal(Q.tekrar(davam, state, Date.now()), "");
+  state.posted[0].t = Math.floor(Date.now()/1000) - 11*60;
+  state.posted[0].title = "ABŞ-nin hücumundan sonra Kubada bir milyon sakin mitinqə çıxıb";
+  davam.title = state.posted[0].title;
+  davam.m = "xeber";
+  davam._az = true;
+  assert.equal(Q.tekrar(davam, state, Date.now()), "");
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

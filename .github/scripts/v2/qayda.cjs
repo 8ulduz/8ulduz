@@ -504,7 +504,8 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
         return "eyni video";
       }
   }
-  const eyni = bagliXeberler(x,state,now);
+  // Qalan hesab eyni dərcin davamıdır. Öz qəbzi eyni hadisə sayılmır.
+  const eyni = bagliXeberler(x,state,now).filter(p => !(x?._capraz && p.id === x.id));
   const p = eyni[0];
   if (eyni.length > 1 || p?.ikinci) return "eyni hadisə barədə artıq iki xəbər var";
   if (p) {
