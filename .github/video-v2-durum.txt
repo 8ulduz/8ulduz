@@ -23,7 +23,6 @@ v2 mərhələ: sahib yoxlama +902 ms, cəm 2670 ms · 13:11:34
 v2 mərhələ: sahib nitq +35 ms, cəm 2705 ms · 13:11:34
 v2 mərhələ: sahib basliq +416 ms, cəm 3121 ms · 13:11:35
 v2 montaj: sahib basliq fakt cəhd 193 · 13:12:11
-v2 post: tg-cbctvaz/76254 — qalan instagram getmədi: eyni hadisə 10 dəq əvvəl
 v2 kvota: kvota günü 2026-12-30, gemini-3.5-flash-lite 365, gemini-3.1-flash-lite 89, gemini-3.6-flash 2, bitən gemini-3.8-flash, gemini-3.7-flash, cavabsız 8
 v2 kino: yoxlamaya göndərilir tg-kulis_az/10473 — Tualinqo əfsanəsi
 v2 kino: səhnə hazırdır
@@ -93,3 +92,4 @@ v2 fetch: AnewZ RSS 6/6, TikTok fasilə
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 3572 ms, yeni video var
 v2 post: tg-cbctvaz/76254 — qalan instagram getmədi: eyni hadisə 14 dəq əvvəl
+v2 sec: demon başladı
