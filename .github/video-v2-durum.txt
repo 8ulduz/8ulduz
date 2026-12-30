@@ -31,7 +31,6 @@ v2 montaj: xeber tg-flash1news/116546 — 6 dəqiqə həddi · 15:36:52
 v2 montaj: xeber yoxlama kohne cəhd 1 · 15:36:52
 v2 mərhələ: sahib endirme +0 ms, cəm 3242 ms · 15:36:55
 v2 mərhələ: sahib kadr +648 ms, cəm 3891 ms · 15:36:55
-v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 mərhələ: sahib yoxlama +598 ms, cəm 4489 ms · 15:36:56
 v2 mərhələ: sahib nitq +16 ms, cəm 4506 ms · 15:36:56
 v2 mərhələ: sahib basliq +197 ms, cəm 4703 ms · 15:36:56
@@ -93,3 +92,4 @@ v2 skip: 2138255358598500688 — mövzu seçimi bağlıdır
 v2 skip: tg-metbuat/36317 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10221dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6770dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6818dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7261dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2768dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 2 növbədə, təzə 0
