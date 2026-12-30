@@ -236,7 +236,7 @@ test("təkrar uğurlu olanda kanal nömrəsi saxlanır, hər iki hesabın nətic
   assert.equal(state.sq[sid].nets, "facebook+instagram");
   let n = 0;
   for (let i = 0; i < 5; i++) await SV.tekrarBildir(state, { SAHIB_TELEGRAM: "1111", TELEGRAM_BOT_TOKEN: "test" }, async () => { n++; return { ok: true, json: async () => ({ ok: true }) }; });
-  assert.equal(n, 1);
+  assert.equal(n, 0, "paylaşıldı mesajı sahibə getmir");
 });
 test("60 dəqiqə üzrə say hər hesabda ayrı aparılır, eyni FB videosu bir dəfə sayılır", () => {
   const posts = [1,2,3,4].map(id => ({ id, t: NOW - 5000, tip: "video" }));

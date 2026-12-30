@@ -57,7 +57,8 @@ test("imzalı birbaşa əmr redaksiya seçimindən üstündür, avtomatik və sa
     await c.run(x);
     await c.run(x);
     assert.equal(c.posts.length,imza?1:0,c.log.join("\n"));
-    assert.equal(c.mesaj.length,1);
+    assert.equal(c.mesaj.length,imza?0:1);
+    if (!imza) assert.match(c.mesaj[0], /İstisna istəsəniz, bildirin\./);
     assert.equal(S.birbasa({...x,sahib:false},c.env),false);
   }
   const c=hazir(t);

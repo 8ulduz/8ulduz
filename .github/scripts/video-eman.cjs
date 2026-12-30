@@ -11,9 +11,21 @@ const TEHLUKESIZ = /kadrda (?:azyaşlı|çılpaqlıq|ölüm anı)|çılpaq|qan q
 // Yalnız generatorun dəqiq xəta sətri tanınır, kadr və mənbə rədləri qüvvədə qalır.
 const metnXetasi = s => /^(?:X videosu: ötürülür \()?əlavə mətn yoxlamadan keçmədi: qan və ya meyit sözü(?: \(ikinci cavabda\))?(?:; danışıq yoxdur(?: \([^)]*\))?)?\)?$/.test(String(s || "").split(" — @")[0].trim());
 const tehlukesizSebeb = s => !metnXetasi(s) && TEHLUKESIZ.test(String(s || "").replace(/«[^»]*»/g, "«»").replace(/ — @[\w.]+:.*$/s, ""));
+function budaqIstisna(env = process.env) {
+  if (env.VIDEO_TEHLUKESIZLIK || env.VIDEO_ISTISNA_BUDAQ === "0") return [];
+  try {
+    const { execFileSync } = require("child_process");
+    const raw = execFileSync("git", ["show", "refs/remotes/origin/sahib-novbe:video-sahib.json"], { encoding: "utf8", timeout: 4000 });
+    const j = JSON.parse(raw);
+    return Array.isArray(j?.istisna) ? j.istisna : [];
+  } catch { return []; }
+}
 function oxu(env = process.env) {
-  try { const j = JSON.parse(fs.readFileSync(env.VIDEO_TEHLUKESIZLIK || FAYL, "utf8")); return { items: Array.isArray(j.items) ? j.items : [], istisna: Array.isArray(j.istisna) ? j.istisna : [] }; }
-  catch { return { items: [], istisna: [] }; }
+  try {
+    const j = JSON.parse(fs.readFileSync(env.VIDEO_TEHLUKESIZLIK || FAYL, "utf8"));
+    const istisna = [...(Array.isArray(j.istisna) ? j.istisna : []), ...budaqIstisna(env)];
+    return { items: Array.isArray(j.items) ? j.items : [], istisna };
+  } catch { return { items: [], istisna: budaqIstisna(env) }; }
 }
 const statusId = s => String(s || "").match(/status\/(\d{5,25})/)?.[1] || "";
 // Elementin bütün nömrələri/ünvanları: id, sahibId, sahib (sətir), X status nömrəsi, mənbə ünvanı.
@@ -42,4 +54,10 @@ function blokSebebi(x, { env = process.env, state = null, dir = "", fayl = "" } 
 const stateId = (state, id, env) => { const e = state?.emn?.[String(id)]; return e && !istisnaVar({ id }, env) ? e : null; };
 // Vəziyyətə qalıcı qeyd: səbəb təhlükəsizlikdirsə (tehlukesizSebeb) state.emn[id].
 function qeyd(state, id, sebeb, now = Date.now()) { if (!state || !id) return false; (state.emn ||= {})[String(id)] ||= { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200) }; return true; }
-module.exports = { metnXetasi, FAYL, oxu, blokSebebi, istisnaVar, tehlukesizSebeb, stateId, qeyd, adlar, sha };
+function istisnaTemiz(l) {
+  return (Array.isArray(l) ? l : []).filter(o => o && (o.id || o.link) && Number.isFinite(Date.parse(o.tarix || ""))).map(o => ({
+    id: String(o.id || "").slice(0, 80), link: String(o.link || "").replace(/[?#].*$/, "").slice(0, 240),
+    qeyd: String(o.qeyd || "sahib istisnası").slice(0, 200), tarix: new Date(Date.parse(o.tarix)).toISOString()
+  })).filter(o => o.id || o.link).slice(-80);
+}
+module.exports = { metnXetasi, FAYL, oxu, blokSebebi, istisnaVar, tehlukesizSebeb, stateId, qeyd, adlar, sha, istisnaTemiz, budaqIstisna };

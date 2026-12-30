@@ -751,7 +751,8 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
           try {
             const posts = await tgOxu(m,f,stop,log);
             if (stop.aborted || !kanallar.has(ad)) return;
-            if (!posts) { kes.delete(ad); return; }
+            // Uğursuz sorğu son sağlam kanal nüsxəsini silmir. Hovuz boş qalmasın.
+            if (!posts) return;
             const evvel=kes.get(ad)||[];
             const indiMs=indi();
             for (const p of posts) if (p.video)
@@ -775,6 +776,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       }));
       if (dayandi) return;
       const now = indi();
+      for (const [ad, posts] of kes) if (!yeni.has(ad) && posts?.length) yeni.set(ad, posts);
       kes = yeni;
       const eksik=list.filter(([ad])=>!yeni.get(ad)?.length).map(([ad])=>ad);
       log(`v2 fetch: TG axtarışı ${ara}, cavab ${list.length-eksik.length}/${list.length}, müddət ${now-bas} ms, yeni video ${teze ? "var" : "yoxdur"}${eksik.length?", əskik "+eksik.join(","):""}`);

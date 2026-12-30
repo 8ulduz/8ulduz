@@ -494,7 +494,8 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
     if (x?.nitqIzi && p.nitqIzi && MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
     if (x?.goruntuIzi && p.goruntuIzi && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)) return "eyni video kadrları";
     if (x?.id && (String(p.id) === String(x.id) || (x._avtoId && x._avtoId === p.id) || p._avtoId === x.id) &&
-        (p.nets?.length || sec - Number(p.t) <= TEKRAR_DEQ * 60)) return "eyni video";
+        (p.nets?.length || p.cehdVaxt && Object.keys(p.cehdVaxt).length || p.derceCatmadi && Object.keys(p.derceCatmadi).length ||
+          p.proses || sec - Number(p.t) <= TEKRAR_DEQ * 60)) return "eyni video";
   }
   const eyni = bagliXeberler(x,state,now);
   const p = eyni[0];
@@ -553,6 +554,12 @@ function siyasiHucum(s) {
   return /hücum|təbliğ|müxalifət|təhqir|qırmızı xətt|dövlətə qarşı|devirmə/.test(t);
 }
 const sahibMesaji = red => RED_METN[red] || "";
+// Rədd cavabına sahib «İstisna» yaza bilsin deyə mənbə ünvanı əlavə olunur. İctimai yazıya keçid düşmür.
+function sahibXeber(red, x) {
+  const metn = sahibMesaji(red);
+  const link = String(x?.link || x?.sourceUrl || "").replace(/[?#].*$/, "");
+  return metn && /^https:\/\//.test(link) ? metn + "\n" + link : metn;
+}
 // Sahibin «yenidən paylaş» əmri 3 dəqiqə sonra da saxlanırsa, səbəbi ona yazılır.
 // Əmr 24 saata bitir, əvvəl heç bir xəbər getmirdi. Bitmiş əmrə mesaj yoxdur.
 const BERPA_XEBER_MS = 180000;
@@ -721,6 +728,6 @@ module.exports = {
   kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, berpaMesaji, paketHesab, FASILEDE, redmi,
+  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, sahibXeber, berpaMesaji, paketHesab, FASILEDE, redmi,
   bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, azPay, pilleOf, siraQur,
 };

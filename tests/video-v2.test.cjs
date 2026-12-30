@@ -57,6 +57,10 @@ test("təkrar: 45 dəqiqədə eyni başlıq və həmişə eyni hash", () => {
   assert.match(Q.tekrar(xeber({ id: "b" }), state, NOW), /eyni hadisə/);
   assert.match(Q.tekrar(xeber({ id: "c", title: "tam başqa mövzu burada yazıldı", text: "tam başqa mövzu burada yazıldı", hash: "abc" }), state, NOW + 2 * 86400e3), /eyni media hash/);
   assert.equal(Q.tekrar(xeber({ id: "d", title: "Gəncədə yeni park açıldı bu gün", text: "Gəncədə yeni park açıldı bu gün" }), state, NOW + 50 * 60e3), "");
+  const gozle = H.bos();
+  H.qeydPost(gozle, { id: "e", title: "Bakıda yol çökdü və maşın batdı", hash: "def", nov: "x" }, NOW - 50 * 60e3, []);
+  gozle.posted[0].cehdVaxt = { facebook: NOW - 50 * 60e3 };
+  assert.equal(Q.tekrar(xeber({ id: "e" }), gozle, NOW), "eyni video");
 });
 
 test("Facebook sayğacı saat başında sıfırlanmır, Instagram son 60 dəqiqəni ayrıca sayır", () => {
@@ -923,10 +927,7 @@ test("sahib növbəsi sahib-novbe/video-sahib.json-dandır və köhnə tapşır�
   });
   assert.equal(tesdiq.length, 0);
   assert.deepEqual(h.post, ["facebook", "youtube"]);
-  assert.match(bildir[0], /Paylaşıldı: G20 liderləri ticarət qaydaları barədə razılığa gəldi/);
-  assert.match(bildir[0], /https:\/\/www\.facebook\.com\/reel\/1/);
-  assert.match(bildir[0], /https:\/\/youtu\.be\/abc/);
-  assert.ok(bildir[0].includes("https://studio.youtube.com/video/abc123_X-89/edit"));
+  assert.ok(!bildir.some(m => /Paylaşıldı/.test(m)), "uğurlu paylaşımda sahibə paylaşıldı mesajı getmir");
   const iki = await boru({
     state, dir: out, now: NOW + 2 * 86400e3, env: { VIDEO_V2_CANLI: "1" }, log() {},
     topla: async () => ({ namized: [t.namized[0]], rss: [], say: { sahib: 1, x: 0, tg: 0, ig: 0, rss: 0 } }),

@@ -15,7 +15,7 @@ on:
       tur:
         description: 'novbe (element budağa), tekrar (rədd olunmuş elementi yenidən aç) və ya issue (sahibin qeydi)'
         type: choice
-        options: [novbe, tekrar, issue]
+        options: [novbe, tekrar, istisna, issue]
         required: true
       element:
         description: 'tur: novbe — növbə elementi (JSON, sahib-bot.cjs SAHELER)'
@@ -33,8 +33,11 @@ on:
 permissions:
   contents: read
 
-# Ortaq concurrency qrupu yalnız son gözləyən işi saxlayır. Hər tapşırıq
-# öz işində yazılır. Eyni budağa yazılar git lease və təkrar oxu ilə qorunur.
+# Öz növbəsi: sahib-novbe. Xəbər yeniləməsi, video seçimi və paylaşım bu işi
+# gözlətmir. Eyni budağa yazılar git lease və təkrar oxu ilə qorunur.
+concurrency:
+  group: sahib-novbe
+  cancel-in-progress: false
 
 jobs:
   yaz:
@@ -53,7 +56,9 @@ jobs:
             .github/scripts/sahib-bot.cjs
             .github/scripts/v2/duyme.cjs
             .github/scripts/sahib-yeniden.cjs
+            .github/scripts/video-eman.cjs
             .github/video-sahib.json
+            .github/video-tehlukesizlik.json
           sparse-checkout-cone-mode: false
       - name: Növbəyə yaz
         if: inputs.tur == 'novbe'
@@ -67,6 +72,11 @@ jobs:
         env:
           SAHIB_ELEMENT: ${{ inputs.element }}
         run: node .github/scripts/sahib-bot.cjs tekrar
+      - name: İstisna
+        if: inputs.tur == 'istisna'
+        env:
+          SAHIB_ELEMENT: ${{ inputs.element }}
+        run: node .github/scripts/sahib-bot.cjs istisna
       - name: Issue
         if: inputs.tur == 'issue'
         env:

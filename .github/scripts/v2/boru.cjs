@@ -72,17 +72,19 @@ async function sahibNetice(x, r, nets, {state,env,f,opts,log}) {
   }
   const adlar = {instagram:"Instagram",facebook:"Facebook",youtube:"YouTube",telegram:"Telegram",tiktok:"TikTok (qaralama)"};
   const siyahi = list => list.map(n => adlar[n] || n).join(", ");
-  const derc = r.post.filter(n=>n!=="tiktok");
   const tik = require("./qaralama.cjs").bildiris(state,x,r,nets);
-  const yt = derc.includes("youtube") && nets.find(n=>n.net==="youtube" && /^[a-zA-Z0-9_-]{11}$/.test(n.id || ""));
+  // Sahib «paylaşıldı» bildirişi istəmir. Uğurlu dərc səssiz qalır.
+  // Çatmayan və ya təsdiqlənməyən hesabın səbəbi yazılır.
+  const problem = r.tekrar.length || r.qeyriMueyyen.length;
+  if (!problem) {
+    setir(log,"sahib",x.id + (r.tam ? " tam" : " natamam") + ", paylaşıldı mesajı göndərilmir",env);
+    return;
+  }
   const metn = [
-    (derc.length ? "Paylaşıldı: " : "Video: ") + (x.title || x.id),
-    derc.length ? siyahi(derc) : "",
+    "Video: " + (x.title || x.id),
     tik,
-    yt ? "YouTube Studio-da idarə edin https://studio.youtube.com/video/"+yt.id+"/edit" : "",
     r.tekrar.length ? (r.gozleyir ? "Yenidən yoxlanacaq: " : "Çatmadı: ") + siyahi(r.tekrar) : "",
     r.qeyriMueyyen.length ? "Qəbul təsdiqlənmədi: " + siyahi(r.qeyriMueyyen) : "",
-    ...nets.map(n=>n.link).filter(l=>/^https:\/\//.test(l || "") && !tik.includes(l))
   ].filter(Boolean).join("\n");
   const ok = await (opts.bildir || bildir)(env,metn,f).catch(()=>false);
   setir(log,"sahib",x.id + (r.tam ? " tam" : " natamam") + (ok ? ", nəticə çatdı" : ", nəticə çatmadı"),env);
@@ -186,6 +188,7 @@ async function boru(opts = {}) {
       N.sahibUstun(state, x, env, dir);
     }
     if (canli && x._berpa && state.gozle?.length) N.berpaUstun(state, x, env, dir, now);
+    if (canli && VE.istisnaVar(x, env) && state.emn?.[x.id] && state.baxildi?.[x.id] > now + 20 * 60e3) delete state.baxildi[x.id];
     if (canli && (state.baxildi?.[x.id] > now || T.gozleyen(state,now,x))) continue;
     const ilk = H.gor(state, x.id, now);
     if (Hava.proqnoz(x)) continue;
@@ -223,7 +226,7 @@ async function boru(opts = {}) {
     // Seçilmiş hesabların hamısı bağlıdırsa, montaj rezervdə atılacaq. Açılmasını gözlə.
     if (!s && canli && x._berpa && !R.plan(state,now,env,x).sahib.length) { s = Q.FASILEDE + ": " + x._berpa.nets.join(", "); nov = "tekrar"; }
     if (s && canli && x.sahib && nov === "blok" && emn[x.id]?.red) {
-      const melumat = Q.sahibMesaji(emn[x.id].red);
+      const melumat = Q.sahibXeber(emn[x.id].red, x);
       const acar = [x.gelib,x.id,emn[x.id].red].join("|");
       if (melumat && (state.sahibBildiris ||= {})[x.id] !== acar) {
         state.sahibBildiris[x.id] = acar;
@@ -515,7 +518,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     setir(log, "red", `${sec.id} — ${hokm.red}: ${hokm.sebeb}`, env);
     hesabat.red.push({ id: sec.id, red: hokm.red });
     if (sec.sahib) {
-      const ok = await (opts.bildir || bildir)(env, Q.sahibMesaji(hokm.red), f).catch(() => false);
+      const ok = await (opts.bildir || bildir)(env, Q.sahibXeber(hokm.red, sec), f).catch(() => false);
       setir(log, "sahib", ok ? "rədd səbəbi göndərildi" : "rədd səbəbi göndərilmədi", env);
     }
     // Qalıcı olmayan siyasi hökm jurnalda ümumi xəta kimi itməsin.
