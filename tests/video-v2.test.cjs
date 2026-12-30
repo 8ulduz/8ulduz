@@ -175,6 +175,7 @@ function boruOrtaq(dir, ust = {}) {
     render: ust.render || (({ out }) => { fs.writeFileSync(out, Buffer.alloc(64)); return { ok: true }; }),
     hash: () => ust.hash || "hash-1",
     yaz: ust.yaz || (() => ({ audio: true, dil: "az", dil_p: 0.9, soz: 2, metn: "", hisseler: [] })),
+    nitqNovu: ust.nitqNovu || (async () => null), replikaDinle: ust.replikaDinle,
     sorgu: async prompt => {
       sorguN++;
       if (String(prompt).startsWith("Sən")) return ust.hokm || { red: "", sebeb: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] };
@@ -1212,6 +1213,35 @@ test("Emoji və bayraq ekrandakı başlığa düşmür, söz və işarələr də
   assert.equal(yaz("Yanğın 👩‍🚒 söndürüldü 👍🏽, xəsarət alan yoxdur 🏴󠁧󠁢󠁥󠁮󠁧󠁿."),"Yanğın söndürüldü, xəsarət alan yoxdur.");
   for (const s of ["© 2026 ™ №5 – «söz» 20°C + ½ ₼","Hesab 5:3 oldu","Qarabağ* #1 @ad 24/7"]) assert.equal(yaz(s),s);
   assert.equal(yaz("🔥🔥"),null);
+});
+
+test("Sahibin çığırtılı videosu orijinal səslə gedir, həqiqi nitq təsdiqlənmədən altyazı uydurulmur",async()=>{
+  const qisqiriq=()=>({audio:true,dil:"en",dil_p:.41,soz:1,bos_xarici:1,
+    xarici_aralar:[[0.4,3.2],[3.6,4]],hisseler:[{b:1,s:1.4,m:"Ah"}]});
+  const subs=[];
+  const sahib=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},duration:4,
+    namized:[xeber({sahib:true,sahibBot:1,nov:"sahib",title:"Yelləncək və karusel bir yerdə",text:"Yelləncək və karusel bir yerdə"})],
+    yaz:qisqiriq, nitqNovu:async()=>"",
+    render:({out,subs:s})=>{ subs.push(s||""); fs.writeFileSync(out,Buffer.alloc(64)); return {ok:true}; }});
+  await sahib.hesabat;
+  assert.equal(sahib.posts.length,1,sahib.log.join("\n"));
+  assert.deepEqual(subs,[""]);
+  const yad=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},yaz:qisqiriq,nitqNovu:async()=>""});
+  await yad.hesabat;
+  assert.equal(yad.posts.length,0,yad.log.join("\n"));
+  const nitq=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},duration:4,
+    namized:[xeber({sahib:true,sahibBot:1,nov:"sahib"})],
+    yaz:qisqiriq, nitqNovu:async()=>"Hold the rope",
+    replikaDinle:async()=>({audio:true,dil:"en",soz:3,bos_xarici:0,xarici_aralar:[[0.4,3.2],[3.6,4]],
+      hisseler:[{b:0.4,s:3.2,m:"Hold the rope"},{b:3.6,s:4,m:"Now"}] }),
+    yoxla:()=>({uygun:true,altyazi:[{b:0.4,s:3.2,m:"İpi tutun."},{b:3.6,s:4,m:"İndi."}]})});
+  await nitq.hesabat;
+  assert.equal(nitq.posts.length,1,nitq.log.join("\n"));
+  const yarim=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1"},
+    namized:[xeber({sahib:true,sahibBot:1,nov:"sahib"})],
+    yaz:qisqiriq, nitqNovu:async()=>"Hold the rope", replikaDinle:async()=>null});
+  await yarim.hesabat;
+  assert.equal(yarim.posts.length,0,yarim.log.join("\n"));
 });
 
 test("Sahibin videosunda ikinci dinləmə xətası və itən son söz montaja keçmir",async()=>{

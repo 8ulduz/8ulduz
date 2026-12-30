@@ -16,6 +16,10 @@ test("repo list: starts without blocked items; the owner exception for the wheel
   assert.deepEqual(j.items, []);
   assert.ok(j.istisna.some(o => o.id === ISTISNA_ID && /x\.com\/Rainmaker1973\/status\/2129566527934370005/.test(o.link)));
   assert.equal(VE.blokSebebi({ id: ISTISNA_ID, sourceUrl: `https://x.com/Rainmaker1973/status/${ISTISNA_ID}` }, { env: {} }), "");
+  const ids = j.istisna.map(o => o.id);
+  assert.equal(new Set(ids).size, ids.length, "istisna siyahısında eyni video bir dəfədir");
+  assert.equal(ids.filter(id => id === "2137901448553808204").length, 1);
+  assert.equal(VE.istisnaVar({ id: "2137901448553808204", sourceUrl: "https://x.com/Rainmaker1973/status/2137901448553808204" }, {}), true);
 });
 
 test("file list: blocked by id, by status link, by video hash; the exception overrides all of them", () => {

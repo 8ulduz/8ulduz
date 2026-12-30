@@ -598,16 +598,22 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       const bos = y => y?.bos_xarici>0 || (y?.yalniz_dil && y.ikinci && y.dil && !require("../video-yazi.cjs").tercumesiz(y.dil));
       // Eyni dildə məcburi ikinci tanıma fərqli dildəki bütöv cavabı
       // qonşu natiqin son sözləri ilə əvəz edə bilər.
+      const RP=require("./replika.cjs");
+      const sahibBerpa=async ilkin=>{
+        if (!sec.sahib || !ilkin?.audio) return null;
+        const y=await RP.sahibNitq(is,ilkin,sonS,{env,fetch:f,log,qisa:opts.nitqNovu,dinle:opts.replikaDinle});
+        if (y && !(y.hisseler||[]).length) setir(log,"ses","mənalı nitq yoxdur, orijinal səs, altyazı yoxdur",env);
+        else if (y) setir(log,"ses","sahib nitqi bərpa olundu, dil "+(y.dil||"")+" "+(y.dil_p||""),env);
+        return y;
+      };
       if (sorgu===Y.sorgu && !opts.gemini && danisiq?.audio && !danisiq.yalniz_dil &&
           !require("../video-yazi.cjs").tercumesiz(danisiq.dil) && danisiq.xarici_aralar?.length &&
           (danisiq.replika_aralari?.length || danisiq.xarici_aralar.length>1 || danisiq.bos_xarici)) {
-        const RP=require("./replika.cjs"), ilkin=danisiq;
+        const ilkin=danisiq;
         try { danisiq=await RP.dinle(is,ilkin,sonS,{env,fetch:f,log}); }
         catch(e) { if (e?.code==="KADR_REDD") throw e; danisiq=null; }
-        if (!danisiq && sec.sahib) {
-          danisiq=RP.ehtiyat(ilkin,sonS);
-          if (danisiq) setir(log,"ses","ikinci dinləmə alınmadı, dəqiq modelin tam yazısı, dil "+danisiq.dil+" "+danisiq.dil_p,env);
-        } else if (RP.latinca(danisiq)) {
+        if (!danisiq && sec.sahib) danisiq=await sahibBerpa(ilkin);
+        else if (RP.latinca(danisiq)) {
           const duz=RP.berpa(ilkin,danisiq,sonS);
           setir(log,"ses","ikinci dinləmə nitqi latın hərfləri ilə yazıb, "+(duz ? "kiril yazısı dəqiq modeldən götürüldü" : "dəqiq modelin yazısı uyğun gəlmir"),env);
           if (duz) danisiq=duz;
@@ -615,15 +621,31 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
         if (!danisiq) return {ok:false,sebeb:"xarici replikalar səslə tutuşmadı"};
       } else if (bos(danisiq)) {
         const model=require("../video-yazi.cjs").IKINCI_REY.model;
-        const tekrar=dinle({...env,YAZI_IKINCI:"0",YAZI_YALNIZ_DIL:"0",YAZI_KES_FAYL:"",
-          ...(qovluq ? {YAZI_QOVLUQ:qovluq,YAZI_MODEL:model} : {})});
-        if (!tekrar || bos(tekrar) || !A.lazim(tekrar) || !A.ehate(danisiq.xarici_aralar,tekrar.hisseler)) return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
-        danisiq=tekrar;
+        const ilkin=danisiq;
+        let tekrar=null;
+        try {
+          tekrar=dinle({...env,YAZI_IKINCI:"0",YAZI_YALNIZ_DIL:"0",YAZI_KES_FAYL:"",
+            ...(qovluq ? {YAZI_QOVLUQ:qovluq,YAZI_MODEL:model} : {})});
+        } catch(e) { if (e?.code==="KADR_REDD") throw e; }
+        if (!tekrar || bos(tekrar) || !A.lazim(tekrar) || !A.ehate(ilkin.xarici_aralar,tekrar.hisseler)) {
+          danisiq=await sahibBerpa(tekrar || ilkin);
+          if (!danisiq) return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
+        } else danisiq=tekrar;
       }
     }
     catch (e) {
       if (e?.code==="KADR_REDD") return {ok:false,sebeb:Y.kadrXetasi(e),qati:true};
-      return { ok: false, sebeb: "danışıq yazılmadı və ya təkrar dinləmə alınmadı" };
+      if (sec.sahib && danisiq?.audio) {
+        try {
+          danisiq=await require("./replika.cjs").sahibNitq(is,danisiq,sonS,{env,fetch:f,log,qisa:opts.nitqNovu,dinle:opts.replikaDinle});
+        } catch(err) {
+          if (err?.code==="KADR_REDD") return {ok:false,sebeb:Y.kadrXetasi(err),qati:true};
+          danisiq=null;
+        }
+        if (danisiq) {
+          if (!(danisiq.hisseler||[]).length) setir(log,"ses","mənalı nitq yoxdur, orijinal səs, altyazı yoxdur",env);
+        } else return { ok: false, sebeb: "danışıq yazılmadı və ya təkrar dinləmə alınmadı" };
+      } else return { ok: false, sebeb: "danışıq yazılmadı və ya təkrar dinləmə alınmadı" };
     }
     if (danisiq == null) return { ok: false, sebeb: "danışıq yazılmadı, xarici nitq ola bilər" };
   }
@@ -652,10 +674,21 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     }
   }
   if (danisiq) sec.nitqIzi = MV.nitqIzi(danisiq.metn || A.hisseler(danisiq).map(h=>h.m).join(" "));
-  const hisseler = A.hisseler(danisiq,sonS);
-  const xarici = !idman && A.lazim(danisiq);
-  if (xarici && !A.ehate(danisiq.xarici_aralar,hisseler,sonS))
-    return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
+  let hisseler = A.hisseler(danisiq,sonS);
+  let xarici = !idman && A.lazim(danisiq);
+  if (xarici && !A.ehate(danisiq.xarici_aralar,hisseler,sonS)) {
+    if (sec.sahib) {
+      const berpa=await require("./replika.cjs").sahibNitq(is,danisiq,sonS,{env,fetch:f,log,qisa:opts.nitqNovu,dinle:opts.replikaDinle});
+      if (berpa && !(berpa.hisseler||[]).length) {
+        danisiq=berpa;
+        setir(log,"ses","mənalı nitq yoxdur, orijinal səs, altyazı yoxdur",env);
+      } else if (berpa && A.ehate(berpa.xarici_aralar,A.hisseler(berpa,sonS),sonS)) danisiq=berpa;
+      else return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
+      hisseler=A.hisseler(danisiq,sonS);
+      xarici=!idman && A.lazim(danisiq);
+      sec.nitqIzi=MV.nitqIzi(danisiq.metn || hisseler.map(h=>h.m).join(" "));
+    } else return {ok:false,sebeb:"xarici nitqin yazısı yarımçıqdır"};
+  }
   const hazirTercume = !!(xarici && setirler && danisiq.hisseler===setirler);
   setir(log, "ses", info.audio && idman ? "idman, orijinal səs" : info.audio ? `orijinal səs, dil ${danisiq?.dil || "nitq yox"}` : "səs axını yoxdur", env);
   const menbe = (Q.linksiz(sec.text) || Q.linksiz(sec.title)).slice(0,1500);

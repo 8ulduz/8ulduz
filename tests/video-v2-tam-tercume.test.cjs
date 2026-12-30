@@ -244,3 +244,21 @@ test("Sahibin videosunda dəqiq modelin bir dildə boşluqsuz yazısı ehtiyatd�
     assert.equal(ehtiyat({...y,...x},46),null,JSON.stringify(x));
   assert.equal(ehtiyat(null,46),null);
 });
+
+test("Sahibin çığırtı və mühit səsi mənalı nitq sayılmır, uydurma altyazı yaranmır",async()=>{
+  const R=require("../.github/scripts/v2/replika.cjs"), A=require("../.github/scripts/v2/altyazi.cjs");
+  const qisqiriq={audio:true,dil:"en",dil_p:.41,deqiq:true,bos_xarici:1,soz:1,
+    xarici_aralar:[[0.4,12.2],[14,28.5],[30,48.1]],hisseler:[{b:1.1,s:1.5,m:"Ah"}]};
+  const bos=await R.sahibNitq("yox.mp4",qisqiriq,50,{qisa:async()=>""});
+  assert.equal(bos.dil,"");
+  assert.deepEqual(bos.hisseler,[]);
+  assert.equal(A.lazim(bos),false);
+  assert.equal(await R.sahibNitq("yox.mp4",qisqiriq,50,{qisa:async()=>null}),null);
+  const nitq=await R.sahibNitq("yox.mp4",qisqiriq,50,{
+    qisa:async()=>"Hold the rope",
+    dinle:async()=>({audio:true,dil:"en",soz:3,bos_xarici:0,xarici_aralar:qisqiriq.xarici_aralar,
+      hisseler:[{b:0.4,s:12.2,m:"Hold the rope"},{b:14,s:28.5,m:"Come on"},{b:30,s:48.1,m:"Again please"}]})
+  });
+  assert.equal(nitq.hisseler.length,3);
+  assert.equal(await R.sahibNitq("yox.mp4",qisqiriq,50,{qisa:async()=>"Hold the rope",dinle:async()=>null}),null);
+});
