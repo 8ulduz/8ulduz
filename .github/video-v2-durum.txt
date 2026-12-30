@@ -29,8 +29,6 @@ v2 montaj: xeber yoxlama redd cəhd 1 · 07:00:08
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 328 s · 07:01:01
 v2 mərhələ: xeber endirme +564 ms · 07:01:02
 v2 mərhələ: xeber kadr +3340 ms · 07:01:05
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9704dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6254dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6301dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6744dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber yoxlama +11359 ms · 07:01:13
 v2 mərhələ: xeber nitq +11359 ms · 07:01:13
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 1
@@ -78,14 +76,6 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9706dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6256dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6303dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6746dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: Instagram baxışları alınmadı 
-v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137196919306760435 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132953509142446297 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
-v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
 v2 skip: 2138167346812576100 — mövzu seçimi bağlıdır
 v2 skip: 2138163665845227985 — mövzu seçimi bağlıdır
 v2 skip: 2138160820341108773 — mövzu seçimi bağlıdır
@@ -93,3 +83,13 @@ v2 skip: tg-Axaraz/144887 — mövzu seçimi bağlıdır
 v2 skip: 2138155971008729396 — mövzu seçimi bağlıdır
 v2 skip: 2138154312328945737 — mövzu seçimi bağlıdır
 v2 skip: 2138149426560741597 — mövzu seçimi bağlıdır
+v2 skip: 2138147807785816099 — köhnə xəbər: ilk dərc 200 dəq əvvəl (hədd 180 dəq)
+v2 skip: 2138142455426085314 — mövzu seçimi bağlıdır
+v2 skip: 2138137624774586665 — mövzu seçimi bağlıdır
+v2 skip: 2138135423579000999 — mövzu seçimi bağlıdır
+v2 skip: 2138134215518507066 — mövzu seçimi bağlıdır
+v2 skip: 2138131703323615499 — mövzu seçimi bağlıdır
+v2 skip: 2138125184833933657 — mövzu seçimi bağlıdır
+v2 skip: tg-orduaz/87274 — eyni hadisə 161 dəq əvvəl
+v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 7 şəxsi 1
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9706dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6256dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6303dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6746dəq sahibin videosu artıq paylaşılıb
