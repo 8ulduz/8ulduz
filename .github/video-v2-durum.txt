@@ -37,7 +37,6 @@ v2 ölçü: xeber axtaris 2 s, boya 8 s (1), qelem 0 s (0), cem 22 s, video 7 s,
 v2 mərhələ: xeber son-kadr +43449 ms · 05:31:09
 v2 ölçü: xeber2 axtaris 4 s, boya 0 s (0), qelem 32 s (50), cem 49 s, video 19 s, 406x720, yuk 4.4 · 05:32:13
 v2 mərhələ: xeber2 son-kadr +107415 ms · 05:32:13
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 3 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 0/4 (rezerv 2) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 6 namizəd (başqa 4, eyni 2): 2135726299671142863 9616dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6165dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6213dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6656dəq sahibin videosu artıq paylaşılıb | tg-bakivaxti_media/62838 2dəq eyni video | rss-c35410a13646d23a 3dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2138107825884979373 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2138102949834580254 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 4 digər 0 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 3 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 9617dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6166dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6214dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6657dəq sahibin videosu artıq paylaşılıb | rss-c35410a13646d23a 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
