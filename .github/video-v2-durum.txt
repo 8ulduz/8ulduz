@@ -26,8 +26,6 @@ v2 mərhələ: xeber son-kadr +51870 ms, cəm 68213 ms · 09:15:40
 v2 montaj: baxis cəhd 1 · 09:16:08
 v2 montaj: baxis yoxlama redd cəhd 1 · 09:16:20
 v2 montaj: baxis cəhd 1 · 09:16:32
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 13:24:41 gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 7 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
 v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 9840dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6389dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6437dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6880dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38905 3dəq eyni video
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 173 · 09:16:44
@@ -71,8 +69,16 @@ v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 9841dəq sahibin video
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 30, emalda 0, saatın son yeri sahib üçündür
 v2 post: instagram — https://www.instagram.com/reel/DhkTxA9zk0K/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 13:24:41 gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
+v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 9841dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6390dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6438dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6881dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38905 4dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-gencexeberaz/38905 — Gəncədə küçə kənarında partlayıcı və pirotexniki vasitələr satılır — facebook, instagram
+v2 merhele: tg-gencexeberaz/38905 — aşkar 30 s (ilk oxunuş 28 s, növbə 2 s), endirmə 1 s, tərcümə 14 s, montaj 58 s, yükləmə 124 s, cəmi 234 s
+v2 gecikme: tg-gencexeberaz/38905 — Gəncədə küçə kənarında partlayıcı və pirotexniki vasitələr satılır — aşkar 30 s (ilk oxunuş 28 s, növbə 2 s), endirmə 1 s, tərcümə 14 s, montaj 58 s, yükləmə 124 s, cəmi 234 s, təzə facebook=https://www.facebook.com/reel/1549794837023189 instagram=https://www.instagram.com/reel/DhkTxA9zk0K/
+v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
-v2 skip: tg-gencexeberaz/38905 — eyni video
 v2 skip: 2138198426701746320 — mövzu seçimi bağlıdır
 v2 skip: ig-18657505153059942 — eyni video
 v2 skip: tg-apa_tv/42239 — eyni video
@@ -86,10 +92,4 @@ v2 skip: tg-xeberleroxu/182419 — mövzu seçimi bağlıdır
 v2 skip: 2138160820341108773 — mövzu seçimi bağlıdır
 v2 skip: 2138160658269049303 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 13:24:41 gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
-v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 9841dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6390dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6438dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6881dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38905 4dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2766 ms — gələn 169, blok 12, köhnə 0, təkrar 86, sahib 0, təcili 0, az 0, dünya 31, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-gencexeberaz/38905 — Gəncədə küçə kənarında partlayıcı və pirotexniki vasitələr satılır — facebook, instagram
-v2 merhele: tg-gencexeberaz/38905 — aşkar 30 s (ilk oxunuş 28 s, növbə 2 s), endirmə 1 s, tərcümə 14 s, montaj 58 s, yükləmə 124 s, cəmi 234 s
-v2 gecikme: tg-gencexeberaz/38905 — Gəncədə küçə kənarında partlayıcı və pirotexniki vasitələr satılır — aşkar 30 s (ilk oxunuş 28 s, növbə 2 s), endirmə 1 s, tərcümə 14 s, montaj 58 s, yükləmə 124 s, cəmi 234 s, təzə facebook=https://www.facebook.com/reel/1549794837023189 instagram=https://www.instagram.com/reel/DhkTxA9zk0K/
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9841dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6391dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6438dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6881dəq sahibin videosu artıq paylaşılıb
