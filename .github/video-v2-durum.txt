@@ -38,7 +38,6 @@ v2 mərhələ: xeber kadr +1503 ms, cəm 8616 ms · 15:08:45
 v2 mərhələ: xeber yoxlama +649 ms, cəm 9265 ms · 15:08:46
 v2 mərhələ: xeber nitq +11663 ms, cəm 20929 ms · 15:08:57
 v2 montaj: baxis cəhd 1 · 15:09:02
-v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: tg-vesti_az/103013 — yerli fayl var
 v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: ig-18114191024537492 — yerli fayl var
@@ -93,3 +92,4 @@ v2 skip: 2138246543626953157 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-vesti_az/103008 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10193dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6743dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6790dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7233dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2740dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
