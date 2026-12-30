@@ -121,6 +121,24 @@ test("qalan hesab faylı montaj qovluğunda yox, kökdə saxlanır", () => {
   assert.match(pay, /x\?\._capraz && Son\.temiz\(x, file\)/);
 });
 
+test("Instagram emalı alınmayan fayl AAC səslə yenidən kodlanır, növbəti qalan hesab gözləmir", () => {
+  const pay = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/paylas.cjs"), "utf8");
+  assert.match(pay, /"aac"/);
+  const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/boru.cjs"), "utf8");
+  assert.match(src, /kec\.push\(is\.p\.id\)/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "8u-kec-"));
+  const file = path.join(dir, "hazir.mp4");
+  fs.writeFileSync(file, "montaj");
+  const state = H.bos();
+  const now = Math.floor(Date.now() / 1000);
+  state.posted.push({ id: "tg-vesti_az/103013", t: now, pay: "az", nets: ["facebook"], title: "vesti" });
+  state.posted.push({ id: "tg-cbctvaz/76254", t: now, pay: "az", nets: ["facebook"], title: "kuba" });
+  C.isaretle(state);
+  assert.equal(C.saxla(dir, "tg-vesti_az/103013", file), true);
+  assert.equal(C.novbeti(state, dir).p.id, "tg-vesti_az/103013");
+  assert.equal(C.novbeti(state, dir, ["tg-vesti_az/103013"]), null);
+});
+
 test("təzə xəbərdə kənar nişan silinməyəndə kəsim bir dəfə yenidən yığılır", () => {
   const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/media.cjs"), "utf8");
   assert.match(src, /o\.sahib \|\| o\.teze/);

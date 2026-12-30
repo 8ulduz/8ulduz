@@ -141,9 +141,10 @@ async function menbe(p, f = globalThis.fetch) {
   }
   return null;
 }
-function novbeti(state, dir) {
+function novbeti(state, dir, kec = []) {
   isaretle(state);
   for (const p of state.posted || []) {
+    if (kec.includes(p.id)) continue;
     const q = qalan(p);
     if (!q.length) continue;
     const file = yol(dir, p.id);

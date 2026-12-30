@@ -1111,39 +1111,44 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
     const varMi = await Cpr.berpa(dir, p, berpaOpts).catch(e => { setir(log, "post", p.id + " — bərpa xətası " + String(e.message||e).slice(0,80), env); return false; });
     if (!varMi && Cpr.birDefe(p.id)) setir(log, "post", p.id + " — qalan hesab üçün hazır fayl tapılmadı", env);
   }
-  let is = Cpr.novbeti(state, dir);
-  if (!is) {
-    Cpr.isaretle(state);
-    const p = (state.posted || []).find(p => Cpr.qalan(p).length);
-    if (!p) return;
-    const src = await Cpr.menbe(p, globalThis.fetch).catch(() => null);
-    if (!src?.url) { setir(log, "post", p.id + " — mənbə videosu yenidən alınmadı", env); return; }
-    setir(log, "post", p.id + " — hazır fayl yoxdur, mənbədən eyni montaj yenidən hazırlanır", env);
-    const sec = { id: p.id, title: p.title, text: p.title, url: src.url, link: src.link, nov: src.nov, m: "xeber",
-      _az: true, _capraz: true, _caprazNet: Cpr.qalan(p), _catib: [...(p.nets || [])], davam: true, hash: p.hash,
-      publishedAt: new Date((p.t || 0) * 1000).toISOString() };
-    await emal(sec, { env, log, now, f, state, dir: path.join(dir, "capraz-is"), run: env.GITHUB_RUN_ID || "yerli",
-      VE: require("../video-eman.cjs"), opts: { ...(opts || {}), filmDir: dir }, canli: true, hesabat: { post: [], links: [], red: [] }, rss: [] }).catch(e =>
-      setir(log, "post", p.id + " — yenidən montaj alınmadı: " + String(e.message || e).slice(0, 100), env));
-    return;
+  const kec = [];
+  for (let addim = 0; addim < 4; addim++) {
+    let is = Cpr.novbeti(state, dir, kec);
+    if (!is) {
+      Cpr.isaretle(state);
+      const p = (state.posted || []).find(p => !kec.includes(p.id) && Cpr.qalan(p).length);
+      if (!p) return;
+      const src = await Cpr.menbe(p, globalThis.fetch).catch(() => null);
+      if (!src?.url) { setir(log, "post", p.id + " — mənbə videosu yenidən alınmadı", env); kec.push(p.id); continue; }
+      setir(log, "post", p.id + " — hazır fayl yoxdur, mənbədən eyni montaj yenidən hazırlanır", env);
+      const sec = { id: p.id, title: p.title, text: p.title, url: src.url, link: src.link, nov: src.nov, m: "xeber",
+        _az: true, _capraz: true, _caprazNet: Cpr.qalan(p), _catib: [...(p.nets || [])], davam: true, hash: p.hash,
+        publishedAt: new Date((p.t || 0) * 1000).toISOString() };
+      await emal(sec, { env, log, now, f, state, dir: path.join(dir, "capraz-is"), run: env.GITHUB_RUN_ID || "yerli",
+        VE: require("../video-eman.cjs"), opts: { ...(opts || {}), filmDir: dir }, canli: true, hesabat: { post: [], links: [], red: [] }, rss: [] }).catch(e =>
+        setir(log, "post", p.id + " — yenidən montaj alınmadı: " + String(e.message || e).slice(0, 100), env));
+      return;
+    }
+    const pay = R.plan(state, now, env, { id: is.p.id, pay: "az", az: true });
+    const net = is.qalan.find(n => (pay.az || []).includes(n));
+    if (!net) return;
+    const iz = require("./media.cjs").hash(is.file);
+    if (is.p.caprazIz && is.p.caprazIz !== iz) { setir(log, "post", is.p.id + " — qalan hesab faylı dəyişib", env); kec.push(is.p.id); continue; }
+    is.p.caprazIz = iz;
+    // İlk dərcdən əvvəl son kadr yoxlaması keçib. Qalan hesab eyni baytları alır.
+    const x = { id: is.p.id, title: is.p.title, hash: is.p.hash, nov: is.p.nov, m: "xeber",
+      pay: "az", _az: true, davam: true, _capraz: true, _caprazNet: [net], _catib: [...(is.p.nets || [])],
+      ortukYoxlanib: true, blokYoxlanib: true, yoxlamaVersiyasi: require("./son-kadr.cjs").VERSIYA, temizIz: iz,
+      publishedAt: new Date((is.p.t || 0) * 1000).toISOString() };
+    const rez = await H.rezerv(state, x, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
+    if (!rez.ok) { setir(log, "post", is.p.id + " — qalan " + net + " getmədi: " + rez.sebeb, env); kec.push(is.p.id); continue; }
+    const nets = await (opts.paylas || P.paylas)(is.file, x, { env, fetch: f, log, state, yalniz: rez.yalniz, qebz: H.qebz(state, x, env, f) });
+    await H.bitir(state, x, now, (nets || []).map(n => n.net), env, f, nets?.qeyriMueyyen, nets?.tekrar);
+    const sonra = (state.posted || []).findLast(p => p.id === String(is.p.id));
+    if (sonra && !Cpr.qalan(sonra).length) await Cpr.silUzaq(is.p.id, { env, f }).catch(() => false);
+    setir(log, "post", is.p.id + " — qalan hesab " + ((nets || []).map(n => n.net).join(", ") || "getmədi"), env);
+    if ((nets || []).some(n => n.net === net)) return;
+    kec.push(is.p.id);
   }
-  const pay = R.plan(state, now, env, { id: is.p.id, pay: "az", az: true });
-  const net = is.qalan.find(n => (pay.az || []).includes(n));
-  if (!net) return;
-  const iz = require("./media.cjs").hash(is.file);
-  if (is.p.caprazIz && is.p.caprazIz !== iz) { setir(log, "post", is.p.id + " — qalan hesab faylı dəyişib", env); return; }
-  is.p.caprazIz = iz;
-  // İlk dərcdən əvvəl son kadr yoxlaması keçib. Qalan hesab eyni baytları alır.
-  const x = { id: is.p.id, title: is.p.title, hash: is.p.hash, nov: is.p.nov, m: "xeber",
-    pay: "az", _az: true, davam: true, _capraz: true, _caprazNet: [net], _catib: [...(is.p.nets || [])],
-    ortukYoxlanib: true, blokYoxlanib: true, yoxlamaVersiyasi: require("./son-kadr.cjs").VERSIYA, temizIz: iz,
-    publishedAt: new Date((is.p.t || 0) * 1000).toISOString() };
-  const rez = await H.rezerv(state, x, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
-  if (!rez.ok) { setir(log, "post", is.p.id + " — qalan " + net + " getmədi: " + rez.sebeb, env); return; }
-  const nets = await (opts.paylas || P.paylas)(is.file, x, { env, fetch: f, log, state, yalniz: rez.yalniz, qebz: H.qebz(state, x, env, f) });
-  await H.bitir(state, x, now, (nets || []).map(n => n.net), env, f, nets?.qeyriMueyyen, nets?.tekrar);
-  const sonra = (state.posted || []).findLast(p => p.id === String(is.p.id));
-  if (sonra && !Cpr.qalan(sonra).length) await Cpr.silUzaq(is.p.id, { env, f }).catch(() => false);
-  setir(log, "post", is.p.id + " — qalan hesab " + ((nets || []).map(n => n.net).join(", ") || "getmədi"), env);
 }
 module.exports = { sigmir, silVaxti, boru, emal, siyasetVarsayilan, yerliKanal, caprazGonder };
