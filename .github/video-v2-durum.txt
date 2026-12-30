@@ -29,8 +29,6 @@ v2 mərhələ: sahib yoxlama +402 ms, cəm 1018 ms · 10:59:45
 v2 mərhələ: sahib nitq +16 ms, cəm 1034 ms · 10:59:45
 v2 mərhələ: sahib basliq +195 ms, cəm 1230 ms · 10:59:45
 v2 montaj: sahib basliq fakt cəhd 183 · 10:59:57
-v2 az: 8 namizəd (başqa 5, keçdi 2, təhlükəsizlik 1): 2135726299671142863 9943dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6493dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6540dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6983dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2490dəq sahibin videosu artıq paylaşılıb | tg-xezerxeberresmi/21833 4dəq keçdi | tg-azerbaycandemiryollari/3807 5dəq keçdi | 2138187637215408181 163dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 249 s · 11:00:12
 v2 mərhələ: xeber2 endirme +0 ms, cəm 542 ms · 11:00:13
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
@@ -72,24 +70,26 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
 v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 9945dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6494dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6541dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6985dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2491dəq sahibin videosu artıq paylaşılıb | tg-xezerxeberresmi/21833 5dəq keçdi | 2138187637215408181 164dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138211994444673473 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-ikisahil/51365 — təhlükəsizlik rəddi yapışıqdır (usaq: Nəqliyyat vasitəsində həddindən artıq uşaq daşındığı üçün polis maşını saxlayıb.)
-v2 skip: 2138198426701746320 — mövzu seçimi bağlıdır
-v2 skip: 2138194630785351716 — təhlükəsizlik rəddi yapışıqdır (qan: Futbol oynayarkən ürəktutan keçirən şəxs həyatını itirib.)
-v2 skip: 2138190958592242165 — təhlükəsizlik rəddi yapışıqdır (qan: Kirayə haqqının artırılması ilə bağlı mübahisə.)
-v2 skip: 2138187637215408181 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: tg-apa_tv/42239 — eyni video
-v2 skip: tg-xqazeti/43795 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
 v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 9945dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6494dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6542dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6985dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2492dəq sahibin videosu artıq paylaşılıb | tg-xezerxeberresmi/21833 6dəq keçdi | 2138187637215408181 164dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3643 ms — gələn 168, blok 13, köhnə 0, təkrar 87, sahib 0, təcili 1, az 0, dünya 23, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 41/67, fasilə 4, müddət 17249 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad Rİ
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 16/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 17357 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 17666 ms, yeni video yoxdur
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 33, emalda 1, son saatda 5
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132953509142446297 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137611207704265161 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137141644705062991 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2137601975009370413 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137601309196902638 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137901448553808204 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
+v2 skip: 2138213524702711878 — mövzu seçimi bağlıdır
+v2 skip: 2138213524333871554 — mövzu seçimi bağlıdır
+v2 skip: 2138211994444673473 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2138198426701746320 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 11 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 11 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 9949dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6498dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6545dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6988dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2495dəq sahibin videosu artıq paylaşılıb
