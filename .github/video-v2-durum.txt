@@ -38,8 +38,6 @@ v2 mərhələ: sahib kadr +6657 ms · 04:46:48
 v2 mərhələ: sahib yoxlama +6657 ms · 04:46:48
 v2 mərhələ: sahib nitq +6657 ms · 04:46:48
 v2 montaj: sahib nitq replika cəhd 3 · 04:48:12
-v2 sahib: 0 növbədə, təzə 0
-v2 kino: yoxlanılır – Qaraca qız
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9572dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6121dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6168dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6611dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -78,18 +76,20 @@ v2 kino: növbəti cəhd gözlənilir 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9573dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6122dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6170dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6613dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2137206848956596370 — sahibin videosu artıq paylaşılıb
-v2 skip: 2136918146670121153 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137238419407581248 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137375482471731442 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137068957861347416 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137292443309535492 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137409970606080275 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137196919306760435 — sahibin videosu artıq paylaşılıb
-v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
-v2 skip: 2132953509142446297 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
 v2 skip: 2138134215518507066 — mövzu seçimi bağlıdır
+v2 skip: 2138131703323615499 — mövzu seçimi bağlıdır
+v2 skip: 2138126532640199030 — mövzu seçimi bağlıdır
+v2 skip: 2138125184833933657 — mövzu seçimi bağlıdır
+v2 skip: 2138121780896100402 — mövzu seçimi bağlıdır
+v2 skip: 2138120017799770368 — mövzu seçimi bağlıdır
+v2 skip: 2138118584966778929 — mövzu seçimi bağlıdır
+v2 skip: 2138116711010210122 — mövzu seçimi bağlıdır
+v2 skip: 2138115329167614036 — mövzu seçimi bağlıdır
+v2 skip: 2138115104432677273 — mövzu seçimi bağlıdır
+v2 skip: 2138112703789187305 — mövzu seçimi bağlıdır
+v2 skip: 2138102949834580254 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 3, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9573dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6123dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6170dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6613dəq sahibin videosu artıq paylaşılıb
