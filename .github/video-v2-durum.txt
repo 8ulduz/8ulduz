@@ -22,7 +22,6 @@ v2 mərhələ: xeber2 nitq +0 ms, cəm 12081 ms · 19:17:44
 v2 mərhələ: xeber2 basliq +0 ms, cəm 12081 ms · 19:17:44
 v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 12081 ms · 19:17:44
 v2 ölçü: xeber2 başlayır, video 32 s, nişan 0, başlıq 1, qalan 242 s · 19:17:44
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10442dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6991dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7038dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7482dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2988dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77508 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2138310162305744938 — mövzu seçimi bağlıdır
 v2 skip: 2138309559462859147 — təhlükəsizlik rəddi yapışıqdır (qan: Hokli yaxınlığında yanacaqdoldurma məntəqəsində atışma baş verib.)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 20 digər 1 təsdiq 16 şəxsi 14, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 0 təsdiq 16 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10444dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6993dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7041dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7484dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2991dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
