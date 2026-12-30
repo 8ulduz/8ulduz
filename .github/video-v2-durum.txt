@@ -37,8 +37,6 @@ v2 mərhələ: sahib nitq +17 ms, cəm 5113 ms · 11:30:23
 v2 mərhələ: sahib basliq +202 ms, cəm 5315 ms · 11:30:23
 v2 montaj: sahib basliq fakt cəhd 185 · 11:30:43
 v2 montaj: baxis cəhd 1 · 11:31:22
-v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 9975dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6524dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6572dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7015dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2522dəq sahibin videosu artıq paylaşılıb | rss-34d1926d4947f50656b1 3dəq keçdi | tg-minval_az/175596 3dəq keçdi | tg-oxu24/9861 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
 v2 post: facebook — fetch failed
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 12 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 3 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 11 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 2) gün AZ 4 digər 1 təsdiq 11 şəxsi 3
 v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 9975dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6524dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6572dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7015dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2522dəq sahibin videosu artıq paylaşılıb | rss-34d1926d4947f50656b1 3dəq keçdi | tg-minval_az/175596 3dəq keçdi | tg-oxu24/9861 10dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -73,6 +71,17 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels v
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 9976dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6526dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6573dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7016dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2523dəq sahibin videosu artıq paylaşılıb | rss-34d1926d4947f50656b1 4dəq keçdi | tg-minval_az/175596 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 33, emalda 2, saatın son yeri sahib üçündür
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 13 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 12 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 4 digər 1 təsdiq 11 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 9976dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6526dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6573dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7016dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2523dəq sahibin videosu artıq paylaşılıb | rss-34d1926d4947f50656b1 4dəq keçdi | tg-minval_az/175596 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
+v2 tesdiq: 2138223754941440239 — Hindistanda dondurma satan qadının əlindən tutan şəxs növbədəki kişilər tərəfindən döyülüb. — mesaj 5170
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
+v2 skip: 2138232602767290780 — eyni video
+v2 skip: tg-minval_az/175595 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-orduaz/87318 — eyni video
+v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219659 — təhlükəsizlik rəddi yapışıqdır (qan: Qəbələ şəhərində dörd avtomobilin toqquşması nəticəsində yol qəzası baş vermişdir.)
 v2 skip: 2138213524702711878 — mövzu seçimi bağlıdır
 v2 skip: 2138213524333871554 — mövzu seçimi bağlıdır
@@ -84,12 +93,3 @@ v2 skip: 2138194630785351716 — təhlükəsizlik rəddi yapışıqdır (qan: Fu
 v2 skip: tg-Axaraz/144918 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 13 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 4 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 12 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 4 digər 1 təsdiq 11 şəxsi 3
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 9976dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6526dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6573dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7016dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2523dəq sahibin videosu artıq paylaşılıb | rss-34d1926d4947f50656b1 4dəq keçdi | tg-minval_az/175596 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5736 ms — gələn 159, blok 9, köhnə 4, təkrar 90, sahib 0, təcili 2, az 1, dünya 19, geniş 0, 6dəq-az 3, kvota-az 0
-v2 fetch: əlavə lent 46/65, fasilə 6, müddət 17322 ms, Qarabağ Media xeta, Femida.az vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, DSMF vaxt, Beyləqan RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, Daşkəsən RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, İmişli RİH vaxt, Babək RİH vaxt, Qəbələ RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 20/20, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 24/1/0, lent_404 2, kanal_404 3
-v2 fetch: yerli dövrə 31833 ms, müddət 17323 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
-v2 tesdiq: 2138223754941440239 — Hindistanda dondurma satan qadının əlindən tutan şəxs növbədəki kişilər tərəfindən döyülüb. — mesaj 5170
