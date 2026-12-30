@@ -1,4 +1,3 @@
-v2 montaj: xeber2 endirme tekrar cəhd 1 · 12:17:56
 v2 montaj: sahib cəhd 26 · 12:18:01
 v2 montaj: xeber2 cəhd 2 yerli, ilk dərcdən 55 s · 12:18:01
 v2 mərhələ: xeber kadr +12438 ms, cəm 12925 ms · 12:18:02
@@ -30,8 +29,6 @@ v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 17610 ms · 12:18:40
 v2 ölçü: xeber2 başlayır, video 21 s, nişan 1, başlıq 0, qalan 150 s · 12:18:40
 v2 mərhələ: xeber endirme +0 ms, cəm 13449 ms · 12:18:53
 v2 montaj: xeber endirme tekrar cəhd 1 · 12:19:00
-v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 33, emalda 1, son saatda 2
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 33, emalda 1, son saatda 2
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 14 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 1/3, əlavə qəbz 4 xəbər açıq gün AZ 12 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10022dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6572dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6619dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7062dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2569dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +90,6 @@ v2 mərhələ: sahib basliq +0 ms, cəm 6109 ms · 12:20:18
 v2 post: instagram — https://www.instagram.com/reel/DhkoxrThqI7/
 v2 fetch: TG axtarışı 32842 ms, cavab 79/79, müddət 5947 ms, yeni video yoxdur
 v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-cbctvaz/76252 — KİV-lərin məlumatına görə, Yeni Hutada Rusiya ilə Ukrayna arasında hərbi əsirlərin mübadiləsi başlayıb. — facebook, instagram
+v2 merhele: tg-cbctvaz/76252 — aşkar 201 s (ilk oxunuş 139 s, növbə 62 s), endirmə 1 s, tərcümə 6 s, montaj 46 s, yükləmə 50 s, cəmi 318 s
+v2 gecikme: tg-cbctvaz/76252 — KİV-lərin məlumatına görə, Yeni Hutada Rusiya ilə Ukrayna arasında hərbi əsirlərin mübadiləsi başlayıb. — aşkar 201 s (ilk oxunuş 139 s, növbə 62 s), endirmə 1 s, tərcümə 6 s, montaj 46 s, yükləmə 50 s, cəmi 318 s, təzə facebook=https://www.facebook.com/reel/1862714288188322 instagram=https://www.instagram.com/reel/DhkoxrThqI7/
