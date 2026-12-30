@@ -31,7 +31,6 @@ v2 mərhələ: xeber nitq +12769 ms, cəm 19522 ms · 10:10:37
 v2 mərhələ: xeber basliq +0 ms, cəm 19522 ms · 10:10:37
 v2 mərhələ: xeber ffmpeg +4375 ms, cəm 23897 ms · 10:10:41
 v2 ölçü: xeber başlayır, video 310 s, nişan 1, başlıq 2, qalan 279 s · 10:10:41
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 4/6 digər 1/4
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9896dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6445dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6493dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6936dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 115dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: 2138171980935241908 — təsdiq müddəti bitdi
@@ -93,3 +92,4 @@ v2 skip: 2138183317174247533 — mövzu seçimi bağlıdır
 v2 skip: 2138179531894653081 — təhlükəsizlik rəddi yapışıqdır (usaq: Valideynin uşağı qoşqu vasitəsilə qeyri-adi şəkildə saxlamaq cəhdi)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
 v2 az: 5 namizəd (başqa 4, təhlükəsizlik 1): 2135726299671142863 9898dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6447dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6495dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6938dəq sahibin videosu artıq paylaşılıb | 2138187637215408181 117dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
