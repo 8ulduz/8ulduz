@@ -1,9 +1,3 @@
-v2 mərhələ: xeber basliq +0 ms, cəm 16968 ms · 15:20:37
-v2 montaj: önbaxış xəbərə yol verir · 15:20:37
-v2 mərhələ: xeber ffmpeg +1 ms, cəm 16969 ms · 15:20:37
-v2 ölçü: xeber başlayır, video 34 s, nişan 4, başlıq 2, qalan 291 s · 15:20:37
-v2 montaj: xeber2 tg-minval_az/175614 — başlıqdakı ölkə yerli xəbərlə uyğun gəlmir · 15:20:42
-v2 montaj: xeber2 basliq olke cəhd 1 · 15:20:42
 v2 montaj: sahib cəhd 108 · 15:20:56
 v2 mərhələ: sahib endirme +0 ms, cəm 376 ms · 15:20:56
 v2 mərhələ: sahib kadr +9635 ms, cəm 10012 ms · 15:21:06
@@ -36,22 +30,13 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 118 s · 15:26:11
 v2 mərhələ: xeber endirme +0 ms, cəm 6374 ms · 15:26:18
 v2 mərhələ: xeber kadr +4285 ms, cəm 10658 ms · 15:26:22
 v2 mərhələ: xeber yoxlama +6870 ms, cəm 17528 ms · 15:26:29
-v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
-v2 post: tg-modern_azz/97297 — yerli fayl var
-v2 post: tg-modern_azz/97297 — R2 yazı capraz/tg-modern_azz_97297.mp4 200
-v2 post: tg-cbctvaz/76254 — yerli fayl var
-v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 post: tg-vesti_az/103013 — yerli fayl var
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 28, emalda 1, son saatda 0
 v2 mərhələ: xeber nitq +3123 ms, cəm 20651 ms · 15:26:32
-v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
-v2 post: tg-vesti_az/103013 — yerli fayl var
-v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
+v2 montaj: baxis cəhd 1 · 15:26:50
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
 v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2757dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2758dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
@@ -66,30 +51,45 @@ v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: ig-18114191024537492 — yerli fayl var
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
 v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
-v2 montaj: baxis cəhd 1 · 15:26:50
-v2 skip: tg-demokrataz/22625 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138264339614433758 — mövzu seçimi bağlıdır
-v2 skip: ig-18382606864211830 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-oxuaze/204830 — mövzu seçimi bağlıdır
-v2 skip: ig-18121797470598706 — mövzu seçimi bağlıdır
-v2 skip: 2138255783183921253 — mövzu seçimi bağlıdır
 v2 skip: 2138255358598500688 — mövzu seçimi bağlıdır
 v2 skip: 2138255029266006090 — mövzu seçimi bağlıdır
 v2 skip: tg-yenisabah/33213 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17916270630310016 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 15 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2757dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6761dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2758dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 13451 ms — gələn 194, blok 17, köhnə 19, təkrar 94, sahib 0, təcili 0, az 1, dünya 39, geniş 0, 6dəq-az 1, kvota-az 0
+v2 secim: 17220 ms — gələn 194, blok 17, köhnə 19, təkrar 94, sahib 0, təcili 0, az 1, dünya 39, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 62/65, fasilə 6, müddət 24542 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 post: ig-18114191024537492 — yerli fayl var
-v2 fetch: IG sıra kes/165/8/5/0,kes/135/8/6/0,kes/101/8/7/0,kes/71/8/1/1,kes/597/8/3/0,kes/38/8/1/1,ok/0/8/3/0,kes/560/8/4/2,kes/525/8/0/0,kes/201/8/3/3,kes/495/8/1/0,kes/461/8/2/2,kes/428/8/2/2,kes/390/8/1/1,kes/360/8/6/2,kes/326/8/8/8,kes/295/8/5/5,vaxt/-/0/0/0, sorğu 1, saat 27/100
+v2 mərhələ: xeber basliq +103113 ms, cəm 123765 ms · 15:28:15
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 20/20, YouTube 54/59 (59), YT API format, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 7/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 44443 ms, müddət 24837 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
 v2 post: tg-modern_azz/97297 — yerli fayl var
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 post: tg-modern_azz/97297 — R2 yazı capraz/tg-modern_azz_97297.mp4 200
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tg-vesti_az/103013 — yerli fayl var
-v2 fetch: TG axtarışı 37016 ms, cavab 79/79, müddət 2373 ms, yeni video yoxdur
+v2 montaj: önbaxış xəbərə yol verir · 15:28:17
+v2 mərhələ: xeber ffmpeg +2284 ms, cəm 126049 ms · 15:28:17
+v2 ölçü: xeber başlayır, video 320 s, nişan 3, başlıq 1, qalan 103 s · 15:28:17
 v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
+v2 post: tg-vesti_az/103013 — yerli fayl var
+v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
+v2 post: ig-18114191024537492 — yerli fayl var
+v2 post: ig-18114191024537492 — R2 yazı capraz/ig-18114191024537492.mp4 200
+v2 post: ig-18114191024537492 — qalan instagram getmədi: eyni video
+v2 montaj: xeber rss-047adb5d4f8c3462a638 — 6 dəqiqə həddi · 15:28:20
+v2 montaj: xeber ffmpeg kohne cəhd 1 · 15:28:20
+v2 fetch: IG sıra kes/240/8/5/0,kes/210/8/6/0,kes/177/8/7/0,kes/147/8/1/1,kes/32/8/2/0,kes/113/8/1/1,kes/76/8/3/0,ok/1/8/4/2,kes/600/8/0/0,kes/276/8/3/3,kes/570/8/1/0,kes/537/8/2/2,kes/503/8/2/2,kes/465/8/1/1,kes/435/8/6/2,kes/402/8/8/8,kes/371/8/5/5,vaxt/-/0/0/0, sorğu 1, saat 29/100
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: əlavə lent 4/4, fasilə 6, müddət 1540 ms, natamam
+v2 fetch: AnewZ TV RSS 10/11, TikTok fasilə
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: yoxlanılır – Sehrli xalat
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: yoxlanılır – Ögey ana
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
