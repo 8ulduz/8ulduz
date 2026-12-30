@@ -35,7 +35,6 @@ v2 montaj: sahib cəhd 32 · 13:58:15
 v2 mərhələ: sahib endirme +0 ms, cəm 5596 ms · 13:58:21
 v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 13:58:26
 v2 montaj: sahib endirme alinmadi cəhd 32 · 13:58:26
-v2 canli: başlanğıc rejimi canli
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10126dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6675dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6723dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7166dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2673dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -78,18 +77,19 @@ v2 ölçü: baxis axtaris 4 s, boya 42 s (76), qelem 41 s (96), cem 119 s, video
 v2 post: instagram — yükləmə (1 cəhd): HTTP 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}; konteyner: ?
 v2 post: instagram — fayl IG formatına yenidən kodlandı, bir dəfə təkrar
 v2 post: instagram — son 24 saatda API ilə 72/100
-v2 fetch: əlavə lent 63/66, fasilə 5, müddət 11329 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 2182 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 5, müddət 11356 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #37, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30001 ms, müddət 11537 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/1/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30000 ms, müddət 11532 ms, sayt fasilə 4, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 2240 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 5, müddət 11352 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #37, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/1/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30000 ms, müddət 11353 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2306 ms, yeni video yoxdur
+v2 fetch: əlavə lent 62/66, fasilə 5, müddət 11456 ms, Ağdaş RİH xeta, Qarabağ Media xeta, APA Sport vaxt, Femida.az vaxt
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/1/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30001 ms, müddət 11457 ms, sayt fasilə 4, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 post: instagram — təkrar alınmadı: yükləmə (1 cəhd): HTTP 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}; konteyne
