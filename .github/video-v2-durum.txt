@@ -26,7 +26,6 @@ v2 mərhələ: xeber son-kadr +51870 ms, cəm 68213 ms · 09:15:40
 v2 montaj: baxis cəhd 1 · 09:16:08
 v2 montaj: baxis yoxlama redd cəhd 1 · 09:16:20
 v2 montaj: baxis cəhd 1 · 09:16:32
-v2 az: 5 namizəd (başqa 4, eyni 1): 2135726299671142863 9840dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6389dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6437dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6880dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38905 3dəq eyni video
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 173 · 09:16:44
 v2 mərhələ: sahib endirme +0 ms, cəm 527 ms · 09:16:44
@@ -93,3 +92,4 @@ v2 skip: 2138160820341108773 — mövzu seçimi bağlıdır
 v2 skip: 2138160658269049303 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 13:24:41 gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 8 şəxsi 2
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9841dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6391dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6438dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6881dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
