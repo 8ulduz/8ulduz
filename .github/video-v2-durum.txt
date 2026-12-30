@@ -33,7 +33,6 @@ v2 montaj: baxis nitq replika cəhd 2 · 10:27:48
 v2 montaj: baxis cəhd 2 · 10:27:54
 v2 montaj: sahib cəhd 19 · 10:28:15
 v2 mərhələ: sahib endirme +0 ms, cəm 147 ms · 10:28:16
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 9 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 8 digər 0 təsdiq 9 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 9 şəxsi 2
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 9912dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6461dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6508dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6951dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204819 29dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2138187637215408181 131dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib endirme alinmadi cəhd 19 · 10:28:24
@@ -93,3 +92,4 @@ v2 skip: 2138183317174247533 — mövzu seçimi bağlıdır
 v2 skip: 2138179531894653081 — təhlükəsizlik rəddi yapışıqdır (usaq: Valideynin uşağı qoşqu vasitəsilə qeyri-adi şəkildə saxlamaq cəhdi)
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 9 digər 1 təsdiq 9 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 8 digər 0 təsdiq 9 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 9 şəxsi 2
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 9913dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6463dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6510dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6953dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204819 31dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2138187637215408181 133dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
