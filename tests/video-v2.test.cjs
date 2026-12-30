@@ -48,7 +48,7 @@ test("təzəlik: 180 dəqiqədən köhnə xəbər getmir, vaxtı bilinməyən il
   assert.equal(Q.teze(xeber({ publishedAt: "" }), NOW, NOW), "");
   assert.match(Q.teze(xeber({ publishedAt: "" }), NOW, NOW - 200 * 60e3), /köhnə xəbər/);
   const kohne = { title: "Bakıda yol çökdü və maşın batdı", publishedAt: new Date(NOW - 200 * 60e3).toISOString() };
-  assert.match(Q.teze(xeber(), NOW, NOW, [kohne]), /köhnə xəbər/);
+  assert.equal(Q.teze(xeber(), NOW, NOW, [kohne]), "");
 });
 
 test("təkrar: 45 dəqiqədə eyni başlıq və həmişə eyni hash", () => {

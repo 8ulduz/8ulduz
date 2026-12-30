@@ -488,16 +488,21 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
       hash:[...kec].some(p=>p.hash===x.hash) ? (state.hash || []).filter(h=>h!==x.hash) : state.hash};
   }
   const kec = p => x?.sahib && x._yeniden && kohneRezerv(p,x,x._yeniden);
+  const caprazOz = p => x?._capraz && p && String(p.id) === String(x.id);
   if (x?.hash && (state.hash || []).includes(String(x.hash)) &&
-      !state.posted?.some(p => kec(p) && p.hash === x.hash)) return "eyni media hash";
+      !state.posted?.some(p => (kec(p) || caprazOz(p)) && p.hash === x.hash)) return "eyni media hash";
   for (const p of state.posted || []) {
     if (!p || kec(p)) continue;
-    if (x?.hash && p.hash && p.hash === x.hash) return "eyni media hash";
+    if (x?.hash && p.hash && p.hash === x.hash && !caprazOz(p)) return "eyni media hash";
     if (x?.nitqIzi && p.nitqIzi && MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
-    if (x?.goruntuIzi && p.goruntuIzi && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)) return "eyni video kadrları";
+    if (x?.goruntuIzi && p.goruntuIzi && !caprazOz(p) && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)) return "eyni video kadrları";
     if (x?.id && (String(p.id) === String(x.id) || (x._avtoId && x._avtoId === p.id) || p._avtoId === x.id) &&
         (p.nets?.length || p.cehdVaxt && Object.keys(p.cehdVaxt).length || p.derceCatmadi && Object.keys(p.derceCatmadi).length ||
-          p.proses || sec - Number(p.t) <= TEKRAR_DEQ * 60)) return "eyni video";
+          p.proses || sec - Number(p.t) <= TEKRAR_DEQ * 60)) {
+        // Artıq bir hesaba çıxmış video qalan hesaba eyni faylla gedir.
+        if (x._capraz && String(p.id) === String(x.id) && (x._caprazNet || []).every(n => !(p.nets || []).includes(n) && !p.cehdVaxt?.[n])) continue;
+        return "eyni video";
+      }
   }
   const eyni = bagliXeberler(x,state,now);
   const p = eyni[0];
@@ -709,15 +714,12 @@ const yalnizAd = s => { const w = sozler(s); return w.length >= 3 && w.every(t =
 const ilkVaxt = (x, now, goren, articles) => ilkDerc(x,now,goren,articles).vaxt;
 // Vaxtı dəyişən məqalə də qaytarılır ki, jurnalda səbəb görünsün.
 function ilkDerc(x, now, goren, articles = []) {
+  // İlk görünmə bu medianın öz dərc və ya aşkar vaxtıdır.
+  // Başqa məqalənin oxşar başlığı bu vaxtı köhnəltmir. Eyni hadisə
+  // 45 dəqiqəlik təkrar yoxlamasında ayrıca dayanır.
   let pub = Date.parse(x?.publishedAt || ""), menbe = null;
   if (!Number.isFinite(pub)) pub = Number(goren);
   if (!Number.isFinite(pub)) return {vaxt:now,menbe};
-  const ad = x?.title || x?.text, adAd = yalnizAd(ad);
-  for (const a of articles) {
-    const at = Date.parse(a?.publishedAt || "");
-    if (!Number.isFinite(at) || at >= pub) continue;
-    if (eyniBasliq(ad, a.title) && !yeniInkisaf(ad, a.title) && adAd === yalnizAd(a.title)) { pub = at; menbe = a; }
-  }
   return {vaxt:pub,menbe};
 }
 function pencereKenar(x, now, goren, articles) {

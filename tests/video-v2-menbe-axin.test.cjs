@@ -60,7 +60,9 @@ test("Telegram-da 5 dəqiqəlik xəbər başqa kanalda yenidən çıxanda təzə
   };
   const s = await M.topla({root,env,fetch:f,now});
   assert.equal(s.say.tg,2);
-  assert.deepEqual(s.namized,[]);
+  assert.equal(s.namized.length,1);
+  assert.equal(s.namized[0].id,"tg-reportnewsaz/12");
+  assert.equal(s.namized[0].publishedAt,iso(-30000));
 });
 test("Montaj gedərkən cavab verən kanalın köhnə videosu son vaxt yoxlamasına da çatır", async t=>{
   const root=lent(t), telegram=[{kanal:"oxuaze"},{kanal:"reportnewsaz"}];
@@ -73,9 +75,9 @@ test("Montaj gedərkən cavab verən kanalın köhnə videosu son vaxt yoxlamas�
   assert.equal(x.id,"tg-oxuaze/9");
   elave(telegram[1],-420000);
   const ikinci=await run();
-  assert.deepEqual(ikinci.namized,[]);
+  assert.equal(ikinci.namized.some(v=>v.id===x.id),true);
   const Q=require("../.github/scripts/v2/qayda.cjs");
-  assert.equal(Q.ilkVaxt(x,now,now,ikinci.rss),now-420000);
+  assert.equal(Q.ilkVaxt(x,now,now,ikinci.rss),Date.parse(x.publishedAt));
 });
 test("Redaktə edilmiş yerli postun ilk vaxtı lentdən çıxsa da saat yenidən başlamır",async t=>{
   const dir=lent(t), state=require("../.github/scripts/v2/hal.cjs").bos();

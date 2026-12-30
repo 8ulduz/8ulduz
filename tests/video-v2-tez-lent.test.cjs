@@ -47,8 +47,7 @@ test("Nocomment və News24 təkrar xəbəri doqquz və on beş dəqiqə sonra t�
     assert.equal(b.video,true);
     assert.equal(b.url,undefined);
     const at = Q.ilkVaxt(b,now,now,[a,b]);
-    assert.equal(at,ilk);
-    assert.equal(Q.tezePenceresinde(now-at),false);
+    assert.equal(at,Date.parse(b.publishedAt));
   }
 });
 

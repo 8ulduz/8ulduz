@@ -101,7 +101,7 @@ test("YouTube və Facebook elanı fayla çevrilmir, eyni xəbərin ilk vaxtını
     const gec=ax.oxu(now+361000,[]);
     assert.deepEqual(gec.siqnallar,[]);
     assert.deepEqual(gec.tarix,tarix);
-    assert.equal(Q.ilkVaxt({title},now+361000,now+361000,gec.tarix),now);
+    assert.equal(Q.ilkVaxt({title},now+361000,now+361000,gec.tarix),now+361000);
   }
 });
 
@@ -121,7 +121,7 @@ test("Qafqazinfo-nun vaxtı seçimdən sonra da qalır, eyni xəbərin sonrakı 
   assert.deepEqual(meqaleler,[]);
   assert.equal(tarix.length,1);
   assert.equal(tarix[0].id,undefined);
-  assert.equal(Q.ilkVaxt({title:title+" - VİDEO"},vaxt,vaxt,tarix),now);
+  assert.equal(Q.ilkVaxt({title:title+" - VİDEO"},vaxt,vaxt,tarix),vaxt);
   assert.equal(oyandi,1);
   assert.deepEqual(ax.oxu(now+7200001,[]).tarix,[]);
 });

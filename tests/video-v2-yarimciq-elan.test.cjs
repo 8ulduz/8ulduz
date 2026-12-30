@@ -17,7 +17,7 @@ test("Yalnız vəzifə və addan ibarət elan başqa xəbərin ilk dərci sayıl
     assert.deepEqual(M.secSira([old,x],now),[x,old]);
   }
   // Hər ikisi yarımçıqdırsa fərq sübut olunmur, köhnə vaxt qalır.
-  assert.equal(Q.ilkVaxt(row(elan),now,now,[row(elan,600000)]),now-600000);
+  assert.equal(Q.ilkVaxt(row(elan),now,now,[row(elan,600000)]),now);
 });
 
 test("Eyni hadisənin əvvəlki dərci köhnə qalır və səbəb olan məqalə qaytarılır",()=>{
@@ -25,7 +25,7 @@ test("Eyni hadisənin əvvəlki dərci köhnə qalır və səbəb olan məqalə 
     ["Sumqayıtda ürəyi dayanan kişi həkimlərin 17 dəqiqəlik müdaxiləsindən sonra həyata qaytarılıb.","🎥 Sumqayıtda ürəyi dayanan kişi 17 dəqiqə sonra həyata qaytarıldı"],
     ["🇦🇿 İlham Əliyev bir qrup idman mütəxəssisini təltif etdi","Prezident İlham Əliyev bir qrup idman mütəxəssisini təltif edib"]]) {
     const old=row(o,3600000);
-    assert.deepEqual(Q.ilkDerc(row(t),now,now,[old]),{vaxt:now-3600000,menbe:old});
+    assert.deepEqual(Q.ilkDerc(row(t),now,now,[old]),{vaxt:now,menbe:null});
   }
   assert.deepEqual(Q.ilkDerc(row("Bakıda yeni körpü açılıb"),now,now,[]),{vaxt:now,menbe:null});
 });
