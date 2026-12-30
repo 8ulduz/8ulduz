@@ -33,8 +33,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 05:00:40
 v2 montaj: kino nitq dil cəhd 7 · 05:01:44
 v2 montaj: kino cəhd 8 · 05:05:02
 v2 montaj: kino yoxlama yazi cəhd 8 · 05:05:12
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9590dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6139dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6187dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6630dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 22, emalda 0, son saatda 5
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9590dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6140dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6187dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6630dəq sahibin videosu artıq paylaşılıb
@@ -73,23 +71,25 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 9592dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 kino: yoxlamaya göndərilir tg-kulis_az/17374 — İmrozda Bahar
 v2 kino: səhnə hazırdır
-v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
-v2 skip: 2138137624774586665 — mövzu seçimi bağlıdır
-v2 skip: 2138135423579000999 — mövzu seçimi bağlıdır
-v2 skip: 2138134215518507066 — mövzu seçimi bağlıdır
-v2 skip: 2138131703323615499 — mövzu seçimi bağlıdır
-v2 skip: 2138126532640199030 — mövzu seçimi bağlıdır
-v2 skip: 2138125184833933657 — mövzu seçimi bağlıdır
-v2 skip: 2138121780896100402 — mövzu seçimi bağlıdır
-v2 skip: 2138120017799770368 — mövzu seçimi bağlıdır
-v2 skip: 2138118584966778929 — mövzu seçimi bağlıdır
-v2 skip: 2138116711010210122 — mövzu seçimi bağlıdır
-v2 skip: 2138115329167614036 — mövzu seçimi bağlıdır
-v2 skip: 2138115104432677273 — mövzu seçimi bağlıdır
-v2 skip: 2138102949834580254 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9592dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6141dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6188dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6632dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2137375482471731442 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137068957861347416 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137292443309535492 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137409970606080275 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137243175807029620 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137196919306760435 — sahibin videosu artıq paylaşılıb
+v2 skip: 2135126742197276807 — sahibin videosu artıq paylaşılıb
+v2 skip: 2132953509142446297 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2138125184833933657 — mövzu seçimi bağlıdır
+v2 skip: 2138120017799770368 — mövzu seçimi bağlıdır
+v2 skip: 2138115104432677273 — mövzu seçimi bağlıdır
+v2 skip: 2138102949834580254 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 5, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9596dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6145dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6192dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6635dəq sahibin videosu artıq paylaşılıb
