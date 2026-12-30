@@ -13,7 +13,6 @@ v2 montaj: xeber endirme kohne cəhd 1 · 12:30:00
 v2 mərhələ: sahib ffmpeg +47665 ms, cəm 54110 ms · 12:30:18
 v2 ölçü: baxis axtaris 20 s, boya 0 s (0), qelem 177 s (162), cem 274 s, video 62 s, 480x852, yuk 5.7 · 12:31:04
 v2 mərhələ: sahib son-kadr +104238 ms, cəm 158349 ms · 12:32:03
-v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 16:46:12 gün AZ 15 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 3 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10036dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6585dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6632dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7076dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2582dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 1: 2138183310354334063
 v2 post: instagram — son 24 saatda API ilə 87/100
@@ -75,12 +74,6 @@ v2 mərhələ: sahib nitq +0 ms, cəm 3810 ms · 12:36:56
 v2 mərhələ: sahib basliq +0 ms, cəm 3810 ms · 12:36:56
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 33, emalda 1, son saatda 2
 v2 montaj: sahib basliq fakt cəhd 190 · 12:37:24
-v2 skip: tg-telegrafmedia/42666 — mövzu seçimi bağlıdır
-v2 skip: tg-apa_tv/42243 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138237844388991117 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219667 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-minval_az/175595 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138228625753456870 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-caliber_az_official/72651 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +86,10 @@ v2 skip: 2138211994444673473 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər növbə 16:46:12 gün AZ 15 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10041dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6590dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6637dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7081dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2587dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
+v2 secim: 4131 ms — gələn 163, blok 14, köhnə 8, təkrar 90, sahib 1, təcili 0, az 0, dünya 16, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/66, fasilə 5, müddət 12478 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 16/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 12545 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 33, emalda 1, son saatda 2
