@@ -541,9 +541,41 @@ function yig(o,alt,run) {
     sahe:[m.dx,m.dy,m.dx+m.sx,m.dy+m.sy]} : m;
   return {ok:true,args,subAlt:1920-alt.subMargin,cevirme:xerite,ic:ic || null,silinen:o.silinen || [],...(o.anlar?.length && {anlar:o.anlar})};
 }
+// Uzun xəbəri ağır montajdan əvvəl ən səsli 59 saniyəyə endir.
+function xeberKes(file, duration, maxS = 59, run = spawnSync) {
+  const uzun = Number(duration) || 0, hedef = Math.min(maxS, uzun);
+  if (!(uzun > maxS)) return { ok: true, bas: 0, evvel: uzun };
+  let bas = 0;
+  if (uzun > maxS) {
+    const pcm = run("ffmpeg", ["-nostdin", "-v", "error", "-i", file, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+      { encoding: "buffer", timeout: 20000, maxBuffer: 20_000_000, killSignal: "SIGKILL" });
+    const buf = pcm.status === 0 && pcm.stdout ? pcm.stdout : null;
+    if (buf?.length >= 16000) {
+      const saniye = Math.floor(buf.length / 16000), enerji = [];
+      for (let s = 0; s < saniye; s++) {
+        let cem = 0;
+        for (let i = 0; i < 8000; i++) cem += Math.abs(buf.readInt16LE((s * 8000 + i) * 2));
+        enerji.push(cem);
+      }
+      let en = -1;
+      for (let s = 0; s + hedef <= enerji.length; s++) {
+        let cem = 0;
+        for (let i = 0; i < hedef; i++) cem += enerji[s + i];
+        if (cem > en) { en = cem; bas = s; }
+      }
+    }
+  }
+  const tmp = file + ".kes.mp4";
+  const r = run("ffmpeg", ["-nostdin", "-v", "error", "-y", "-ss", String(bas), "-t", String(hedef), "-i", file,
+    "-c:v", "libx264", "-preset", "superfast", "-crf", "23", "-c:a", "aac", "-movflags", "+faststart", tmp],
+    { timeout: 60000, killSignal: "SIGKILL" });
+  if (r.status !== 0 || !fs.existsSync(tmp) || !fs.statSync(tmp).size) return { ok: false, sebeb: "uzun xəbər kəsilmədi" };
+  fs.renameSync(tmp, file);
+  return { ok: true, bas, evvel: uzun };
+}
 function hereketYoxdur(yollar) {
   if (!Array.isArray(yollar) || yollar.length < 2) return false;
   const h = yollar.map(p => { try { return crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex"); } catch { return ""; } }).filter(Boolean);
   return new Set(h).size < 2;
 }
-module.exports = { sahibMs, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, sap, MAX_BAYT };
+module.exports = { sahibMs, probe, hash, endir, anlar, kadrlar, fontTap, assYaz, assVaxt, menbePikseli, renderArgs, render, hereketYoxdur, xeberKes, sap, MAX_BAYT };

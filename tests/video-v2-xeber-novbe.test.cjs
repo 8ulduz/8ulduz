@@ -325,12 +325,18 @@ test("Yüklənməyən ilk fayl başqa redaksiyanın eyni hadisədən təzə vide
 test("Yeri yalnız kadrda təsdiqlənmiş xəbər nişan qaldıqda başqa redaksiyaya keçir",t=>{
   for (const yerli of [true,false]) {
     const {poll,jobs,state}=sinaq(t);
-    poll([{...namelum,source:"APA"}]);
+    poll([{...namelum,source:"naməlum"}]);
     jobs[0].mesaj({addim:"son-kadr"});
     jobs[0].mesaj({sebeb:"mənbənin loqosu və ya yazısı montajda qalıb",yerli,menbeHash:"a".repeat(64)});
     poll([],30000);
     assert.equal(state.menbeQaliq?.length||0,Number(yerli));
   }
+  const {poll,jobs,state}=sinaq(t);
+  poll([{...namelum,source:"APA"}]);
+  jobs[0].mesaj({addim:"son-kadr"});
+  jobs[0].mesaj({sebeb:"mənbənin loqosu və ya yazısı montajda qalıb",yerli:false,menbeHash:"a".repeat(64)});
+  poll([],30000);
+  assert.equal(state.menbeQaliq?.length||0,1);
 });
 
 test("Nişan yazıya toxunanda və ya iri yazı silinməyəndə eyni xəbərin fərqli faylı ilk tarixlə seçilir",t=>{

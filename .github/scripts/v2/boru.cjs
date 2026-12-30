@@ -439,6 +439,15 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   sec.duration = info.duration; sec.audio = info.audio; sec.hash = (opts.hash || MD.hash)(is);
   if (sec._ehtiyat && sec.hash && sec._evvelkiHash === sec.hash)
     return {ok:false,sebeb:"eyni video başqa kanalda təkrar edilib"};
+  // Uzun xəbər kadr, nitq, yazı silmə və kodlamadan əvvəl 59 saniyəyə düşür.
+  if (!opts.probe && !sec.sahib && !sec.kino && !sec._berpa && info.duration > Q.KINO_MAX_S) {
+    const kes = (opts.xeberKes || MD.xeberKes)(is, info.duration, Q.KINO_MAX_S);
+    if (!kes?.ok) return { ok: false, sebeb: kes?.sebeb || "uzun xəbər kəsilmədi" };
+    info = (opts.probe || MD.probe)(is);
+    if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
+    sec.duration = info.duration;
+    setir(log, "render", `${sec.id} — uzun mənbə ${Math.round(kes.evvel)} s, ${Math.round(kes.bas)} saniyədən ${Math.round(info.duration)} s kəsildi`, env);
+  }
   if (!opts.probe || opts.goruntuIzi) sec.goruntuIzi = (opts.goruntuIzi || require("./goruntu-izi.cjs").iz)(is);
   const icra = sec._berpa?.operator ? env : undefined;
   const hs = Q.tekrar(sec, state, now, {ilkin:true,env:icra});
@@ -554,7 +563,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     sec.yeniFakt = hokm.yeniFakt;
     const yerli = Q.azHadise(sec) !== false;
     if (hokm.hava || Hava.proqnoz(sec)) return {ok:false,qati:true,sebeb:"kənar hava proqnozu"};
-    sec._az = yerli && hokm.azXeber;
+    // Etibarlı mənbədə yer adı olmasa da Gemini-nin təsdiqi gözlənmir.
+    // Xarici hadisə və təhlükəsizlik rəddi ayrıca qalır.
+    sec._az = yerli && (hokm.azXeber || (Q.etibarliAz(sec) && Q.azHadise(sec) !== false));
   }
   if (!sec.sahib && sec.m === "kino" && (!sec._kataloq || sec._tgSahne) &&
       (!hokm.kino || (sec._tgSahne && require("../video-kino.cjs").normal(hokm.film) !== require("../video-kino.cjs").normal(sec.film))))
@@ -573,6 +584,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       !sec.sahib && !sec.kino && !Q.azSayilir(sec)) return {ok:false,kod:"baxis"};
   const trim = sec.kino && !sec.sahib && info.duration > Q.KINO_MAX_S ? Q.KINO_MAX_S :
     sec.sahib && info.duration > 180 ? 90 : 0;
+  if (!opts.probe && !sec.sahib && !sec.kino && info.duration > Q.KINO_MAX_S)
+    return { ok: false, sebeb: "uzun xəbər kəsilmədi" };
   const sonS = trim || info.duration;
   let danisiq = null;
   if (canli && Q.azSayilir(sec) && Q.montajQal(gec()) <= 0) return { ok: false, sebeb: `gecikmə ${Math.round(gec() / 1000)} s, yükləməyə vaxt qalmayıb` };

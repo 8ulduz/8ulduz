@@ -15,6 +15,28 @@ test("montaj kodlaması maşının sap sayını işlədir, təzə xəbər superf
   assert.doesNotMatch(berpa, /-threads','1'/);
 });
 
+test("uzun xəbər kadr və nitqdən əvvəl kəsilir", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/boru.cjs"), "utf8");
+  const kes = src.indexOf("MD.xeberKes");
+  const kadr = src.indexOf("opts.kadrlar || MD.kadrlar");
+  const nitq = src.indexOf("A.yazAsync");
+  assert.ok(kes > 0 && kes < kadr && kes < nitq);
+});
+
+test("uzun xəbər ağır montajdan əvvəl 59 saniyəyə kəsilir", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "8u-kes-"));
+  const file = path.join(dir, "in.mp4");
+  const r = require("node:child_process").spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y",
+    "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=10:duration=70",
+    "-f", "lavfi", "-i", "sine=frequency=440:duration=70", "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", file], { timeout: 30000 });
+  assert.equal(r.status, 0);
+  const kes = MD.xeberKes(file, 70, 59);
+  assert.equal(kes.ok, true);
+  const info = MD.probe(file);
+  assert.ok(info.duration <= 59.5, String(info.duration));
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test("nitq yazısı ayrıca prosesdə eyni nəticəni qaytarır", async () => {
   const A = require("../.github/scripts/v2/altyazi.cjs");
   const y = await A.yazAsync("yoxdur.mp4", { env: { VIDEO_YAZI: "0" } });
