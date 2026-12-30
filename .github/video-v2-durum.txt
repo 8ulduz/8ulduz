@@ -32,7 +32,6 @@ v2 ölçü: baxis axtaris 2 s, boya 13 s (1), qelem 0 s (0), cem 46 s, video 16 
 v2 montaj: kino cəhd 9 · 13:51:22
 v2 montaj: kino tg-kulis_az/17364 — səhnədə danışıq yoxdur · 13:51:51
 v2 montaj: kino nitq nitq_yox cəhd 9 · 13:51:51
-v2 sahib: 0 növbədə, təzə 0
 v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
 v2 post: ig-18114191024537492 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: rss-e518f02812e51c64 — R2 oxu capraz/rss-e518f02812e51c64.mp4 404
@@ -93,3 +92,4 @@ v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6666dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6713dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2663dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
