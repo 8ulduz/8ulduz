@@ -429,7 +429,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const ilk = sec._derc || Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
   const gec = () => Math.max(0, saat() - ilk);
   // Yer boş olsa da 6 dəqiqəni keçmiş xəbəri buraxma.
-  if (canli && Q.azSayilir(sec) && !Q.tezePenceresinde(gec())) return { ok: false, sebeb: "6 dəqiqə həddi" };
+  if (canli && !sec._capraz && Q.azSayilir(sec) && !Q.tezePenceresinde(gec())) return { ok: false, sebeb: "6 dəqiqə həddi" };
 
   const tEnd = saat();
   opts.merhele?.("endirme");
@@ -1037,6 +1037,14 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     return {ok:false,sebeb:"6 dəqiqə həddi"};
   }
   async function gonder(fayl) {
+    // İlk şəbəkə dərcindən əvvəl hazır fayl R2-də qalır. Sonrakı demon onu tapa bilsin.
+    if (!sec.sahib && Q.azSayilir(sec)) {
+      const Cpr = require("./capraz.cjs");
+      const kok = opts.filmDir || path.dirname(dir);
+      Cpr.saxla(kok, sec.id, fayl);
+      const uzaq = await Cpr.saxlaUzaq(sec.id, fayl, { env, f: globalThis.fetch, log: s => setir(log, "post", s, env) }).catch(e => ({ ok:false, sebeb:String(e.message||e).slice(0,80) }));
+      setir(log, "post", `${sec.id} — dərcdən əvvəl R2 ${uzaq?.ok ? "yazıldı" : "yazılmadı"}${uzaq?.sebeb ? " ("+uzaq.sebeb+")" : ""}`, env);
+    }
     let nets = [];
     const hedd = sec.sahib ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS;
     let saatci;
@@ -1103,8 +1111,22 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
     const varMi = await Cpr.berpa(dir, p, berpaOpts).catch(e => { setir(log, "post", p.id + " — bərpa xətası " + String(e.message||e).slice(0,80), env); return false; });
     if (!varMi && Cpr.birDefe(p.id)) setir(log, "post", p.id + " — qalan hesab üçün hazır fayl tapılmadı", env);
   }
-  const is = Cpr.novbeti(state, dir);
-  if (!is) return;
+  let is = Cpr.novbeti(state, dir);
+  if (!is) {
+    Cpr.isaretle(state);
+    const p = (state.posted || []).find(p => Cpr.qalan(p).length);
+    if (!p) return;
+    const src = await Cpr.menbe(p, globalThis.fetch).catch(() => null);
+    if (!src?.url) { setir(log, "post", p.id + " — mənbə videosu yenidən alınmadı", env); return; }
+    setir(log, "post", p.id + " — hazır fayl yoxdur, mənbədən eyni montaj yenidən hazırlanır", env);
+    const sec = { id: p.id, title: p.title, text: p.title, url: src.url, link: src.link, nov: src.nov, m: "xeber",
+      _az: true, _capraz: true, _caprazNet: Cpr.qalan(p), _catib: [...(p.nets || [])], davam: true, hash: p.hash,
+      publishedAt: new Date((p.t || 0) * 1000).toISOString() };
+    await emal(sec, { env, log, now, f, state, dir: path.join(dir, "capraz-is"), run: env.GITHUB_RUN_ID || "yerli",
+      VE: require("../video-eman.cjs"), opts: { ...(opts || {}), filmDir: dir }, canli: true, hesabat: { post: [], links: [], red: [] }, rss: [] }).catch(e =>
+      setir(log, "post", p.id + " — yenidən montaj alınmadı: " + String(e.message || e).slice(0, 100), env));
+    return;
+  }
   const pay = R.plan(state, now, env, { id: is.p.id, pay: "az", az: true });
   const net = is.qalan.find(n => (pay.az || []).includes(n));
   if (!net) return;

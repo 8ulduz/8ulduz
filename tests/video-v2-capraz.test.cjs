@@ -100,6 +100,19 @@ test("üç saatdan köhnə təkhesablı qəbz hər dövrədə Facebook-dan soru�
   assert.deepEqual(C.qalan({ ...kohne, id: "tg-modern_azz/97297" }), ["instagram"]);
 });
 
+test("Telegram mənbə videosu açıq paylaşım səhifəsindən alınır", async () => {
+  const f = async () => ({ ok: true, text: async () => '<video src="https://cdn4.telesco.pe/file/a.mp4?token=1"></video>' });
+  const src = await C.menbe({ id: "tg-modern_azz/97297" }, f);
+  assert.equal(src.url, "https://cdn4.telesco.pe/file/a.mp4?token=1");
+  assert.equal(src.link, "https://t.me/modern_azz/97297");
+});
+
+test("hazır fayl ilk dərcdən əvvəl saxlanır", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/boru.cjs"), "utf8");
+  assert.match(src, /dərcdən əvvəl R2/);
+  assert.match(src, /mənbədən eyni montaj yenidən hazırlanır/);
+});
+
 test("qalan hesab faylı montaj qovluğunda yox, kökdə saxlanır", () => {
   const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/boru.cjs"), "utf8");
   assert.match(src, /opts\.filmDir \|\| path\.dirname\(dir\)/);
