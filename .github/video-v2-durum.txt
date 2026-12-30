@@ -33,9 +33,6 @@ v2 mərhələ: sahib yoxlama +1159 ms · 04:10:26
 v2 mərhələ: sahib nitq +1167 ms · 04:10:26
 v2 mərhələ: sahib basliq +1346 ms · 04:10:26
 v2 montaj: sahib basliq fakt cəhd 65 · 04:10:27
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 2 digər 0 təsdiq 1 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 1 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9547dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6097dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6144dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6587dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 post: facebook — https://www.facebook.com/reel/4106171556345762
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 2 digər 0 təsdiq 2 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 2 digər 0 təsdiq 1 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9548dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6097dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6144dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6587dəq sahibin videosu artıq paylaşılıb
@@ -72,6 +69,14 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels v
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9548dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6145dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6588dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 2 digər 0 təsdiq 3 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 0 təsdiq 2 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9548dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6145dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6588dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 post: instagram — https://www.instagram.com/reel/DhjyYieSVcj/
+v2 post: instagram — son 24 saatda API ilə 89/100
+v2 sahib: tg-vesti_az/102962 natamam, nəticə çatdı
+v2 post: düymə əmri — facebook, instagram, telegram
+v2 skip: 2132953509142446297 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137532427866169486 — sahibin videosu artıq paylaşılıb
 v2 skip: 2136047781168955690 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
@@ -86,10 +91,5 @@ v2 skip: 2138093087083855916 — mövzu seçimi bağlıdır
 v2 skip: 2138091150292734009 — mövzu seçimi bağlıdır
 v2 skip: 2138088727033356327 — mövzu seçimi bağlıdır
 v2 skip: 2138084508260065386 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 2 digər 0 təsdiq 3 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 2 digər 0 təsdiq 2 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9548dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6145dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6588dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 secim: 438 ms — gələn 142, blok 13, köhnə 0, təkrar 82, sahib 1, təcili 0, az 0, dünya 24, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: instagram — https://www.instagram.com/reel/DhjyYieSVcj/
-v2 post: instagram — son 24 saatda API ilə 89/100
-v2 sahib: tg-vesti_az/102962 natamam, nəticə çatdı
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 2 digər 0 təsdiq 3 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 xəbər açıq gün AZ 2 digər 0 təsdiq 3 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 4 namizəd (başqa 4): 2135726299671142863 9549dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6145dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6588dəq sahibin videosu artıq paylaşılıb
