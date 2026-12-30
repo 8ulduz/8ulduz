@@ -32,7 +32,6 @@ v2 mərhələ: xeber nitq +5451 ms, cəm 13741 ms · 16:32:00
 v2 mərhələ: xeber basliq +11306 ms, cəm 25047 ms · 16:32:11
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 25047 ms · 16:32:11
 v2 ölçü: xeber başlayır, video 69 s, nişan 1, başlıq 0, qalan 316 s · 16:32:11
-v2 mix: facebook son 60 dəq 0/4 (rezerv 2) redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 11, instagram son 60 dəq 1/4 (rezerv 2) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 5
 v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 10277dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6826dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6873dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7317dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2823dəq sahibin videosu artıq paylaşılıb | tg-azxeber1/67063 3dəq eyni hadisə 13 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 (rezerv 2) redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 11, instagram son 60 dəq 1/4 (rezerv 2) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 5
@@ -69,7 +68,6 @@ v2 merhele: tg-orduaz/87341 — aşkar 33 s (ilk oxunuş 24 s, növbə 9 s), end
 v2 gecikme: tg-orduaz/87341 — 🇦🇿Baş Qərargah rəisi Quru Qoşunlarının bir neçə hərbi hissəsində olub — aşkar 33 s (ilk oxunuş 24 s, növbə 9 s), endirmə 2 s, tərcümə 8 s, montaj 94 s, yükləmə 160 s, cəmi 307 s, təzə facebook=https://www.facebook.com/reel/1517198597026887 instagram=https://www.instagram.com/reel/DhlF9AJFe2D/
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
-v2 skip: 2137430775930728532 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137484712797237629 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137516842851750174 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137649573187477876 — sahibin videosu artıq paylaşılıb
@@ -93,3 +91,5 @@ v2 mix: Instagram Reels baxışları 1122, mövzular 17
 v2 fetch: AnewZ RSS 7/7, TikTok bağlı
 v2 fetch: AnewZ TV RSS 11/11, TikTok bağlı
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 25, emalda 1, son saatda 1
+v2 fetch: əlavə lent 28/31, fasilə 0, müddət 6216 ms, natamam, Ordu.az icaze, Report icaze, News.az icaze
+v2 hava: hazırdır, proqnoz 2026-12-31
