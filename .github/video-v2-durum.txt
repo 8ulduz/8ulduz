@@ -20,7 +20,6 @@ v2 montaj: xeber2 tg-oxuaze/204856 — xarici replikalar səslə tutuşmadı · 
 v2 montaj: xeber2 nitq replika cəhd 1 · 20:21:10
 v2 montaj: xeber tg-cenublu_az/32906 — real görüntü deyil: kart, şəkil, slayd və ya stok · 20:21:10
 v2 montaj: xeber yoxlama sekil cəhd 1 · 20:21:10
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10505dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7054dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7102dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7545dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3052dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 52 · 20:21:52
@@ -93,3 +92,4 @@ v2 skip: tg-apa_tv/42251 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138326751180923004 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10507dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7056dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7104dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7547dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3054dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
