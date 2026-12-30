@@ -1107,7 +1107,7 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
   Cpr.isaretle(state);
   const berpaOpts = { env, f: globalThis.fetch, log: s => setir(log, "post", s, env) };
   for (const p of state.posted || []) {
-    if (!Cpr.qalan(p).length) continue;
+    if (!Cpr.qalan(p, Date.now(), state).length) continue;
     const varMi = await Cpr.berpa(dir, p, berpaOpts).catch(e => { setir(log, "post", p.id + " — bərpa xətası " + String(e.message||e).slice(0,80), env); return false; });
     if (!varMi && Cpr.birDefe(p.id)) setir(log, "post", p.id + " — qalan hesab üçün hazır fayl tapılmadı", env);
   }
@@ -1116,13 +1116,13 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
     let is = Cpr.novbeti(state, dir, kec);
     if (!is) {
       Cpr.isaretle(state);
-      const p = (state.posted || []).find(p => !kec.includes(p.id) && Cpr.qalan(p).length);
+      const p = (state.posted || []).find(p => !kec.includes(p.id) && Cpr.qalan(p, Date.now(), state).length);
       if (!p) return;
       const src = await Cpr.menbe(p, globalThis.fetch).catch(() => null);
       if (!src?.url) { setir(log, "post", p.id + " — mənbə videosu yenidən alınmadı", env); kec.push(p.id); continue; }
       setir(log, "post", p.id + " — hazır fayl yoxdur, mənbədən eyni montaj yenidən hazırlanır", env);
       const sec = { id: p.id, title: p.title, text: p.title, url: src.url, link: src.link, nov: src.nov, m: "xeber",
-        _az: true, _capraz: true, _caprazNet: Cpr.qalan(p), _catib: [...(p.nets || [])], davam: true, hash: p.hash,
+        _az: true, _capraz: true, _caprazNet: Cpr.qalan(p, Date.now(), state), _catib: [...new Set((state.posted || []).filter(r => r.id === p.id).flatMap(r => r.nets || []))], davam: true, hash: p.hash,
         publishedAt: new Date((p.t || 0) * 1000).toISOString() };
       await emal(sec, { env, log, now, f, state, dir: path.join(dir, "capraz-is"), run: env.GITHUB_RUN_ID || "yerli",
         VE: require("../video-eman.cjs"), opts: { ...(opts || {}), filmDir: dir }, canli: true, hesabat: { post: [], links: [], red: [] }, rss: [] }).catch(e =>
@@ -1145,7 +1145,7 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
     const nets = await (opts.paylas || P.paylas)(is.file, x, { env, fetch: f, log, state, yalniz: rez.yalniz, qebz: H.qebz(state, x, env, f) });
     await H.bitir(state, x, now, (nets || []).map(n => n.net), env, f, nets?.qeyriMueyyen, nets?.tekrar);
     const sonra = (state.posted || []).findLast(p => p.id === String(is.p.id));
-    if (sonra && !Cpr.qalan(sonra).length) await Cpr.silUzaq(is.p.id, { env, f }).catch(() => false);
+    if (sonra && !Cpr.qalan(sonra, Date.now(), state).length) await Cpr.silUzaq(is.p.id, { env, f }).catch(() => false);
     setir(log, "post", is.p.id + " — qalan hesab " + ((nets || []).map(n => n.net).join(", ") || "getmədi"), env);
     if ((nets || []).some(n => n.net === net)) return;
     kec.push(is.p.id);

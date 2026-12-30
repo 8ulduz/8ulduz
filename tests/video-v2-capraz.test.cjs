@@ -139,6 +139,19 @@ test("Instagram emalı alınmayan fayl AAC səslə yenidən kodlanır, növbəti
   assert.equal(C.novbeti(state, dir, ["tg-vesti_az/103013"]), null);
 });
 
+test("Instagram qəbzi ayrı sətirə yazılanda Facebook sətri yenidən Instagram gözləmir", () => {
+  const now = Date.now();
+  const state = H.bos();
+  state.posted.push({ id: "ig-18114191024537492", t: Math.floor(now / 1000) - 60, pay: "az", nets: ["facebook"], title: "təhsil" });
+  state.posted.push({ id: "ig-18114191024537492", t: Math.floor(now / 1000), pay: "az", nets: ["instagram"], title: "təhsil" });
+  state.posted.push({ id: "tg-cbctvaz/76254", t: Math.floor(now / 1000) - 30, pay: "az", nets: ["facebook"], title: "kuba" });
+  C.isaretle(state);
+  assert.equal(state.posted[0].qalan, undefined);
+  assert.equal(state.posted[1].qalan, undefined);
+  assert.deepEqual(state.posted[2].qalan, ["instagram"]);
+  assert.deepEqual(C.qalan(state.posted[0], now, state), []);
+});
+
 test("təzə xəbərdə kənar nişan silinməyəndə kəsim bir dəfə yenidən yığılır", () => {
   const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/media.cjs"), "utf8");
   assert.match(src, /o\.sahib \|\| o\.teze/);
