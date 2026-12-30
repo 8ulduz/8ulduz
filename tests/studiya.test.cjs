@@ -86,3 +86,46 @@ test("studiya: poza səs vaxtına bağlıdır, fasilədə ağız bağlanır, gö
   assert.ok(pose(1.12,t)[0][0] > pose(1.4,t)[0][0]);
   assert.ok(pose(1.12,t)[2][0] < pose(1.12,{...t,cues:[[0,"Qəza olub."]]})[2][0]);
 });
+
+test("studiya: hər iki qol işləyir, sümük uzunluğu sabitdir, əl ekrana girmir", async () => {
+  const {pose}=await import("../assets/aparici.js");
+  const {arms,joints}=await import("../assets/jest.js");
+  const t={lips:[[6700,"a"]],cues:[[0,summary],[3676,"Bu barədə məlumat verilib."]]};
+  const build=arms(), length=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+  const xs=[],ys=[];
+  let previous;
+  for(let i=0;i<180;i++){
+    const frame=pose(i/25,t);
+    for(const side of [-1,1]){
+      const {shoulder,elbow,wrist}=joints(side,frame);
+      assert.ok(Math.abs(length(shoulder,elbow)-268)<1e-6);
+      assert.ok(Math.abs(length(elbow,wrist)-210)<1e-6);
+      if(side>0) xs.push(wrist[0]);
+      else ys.push(wrist[1]);
+    }
+    const {vertices,indices}=build(frame);
+    if(!i) assert.ok(Math.max(...indices)<vertices.length/7);
+    for(let j=0;j<vertices.length;j+=7){
+      const x=(vertices[j]+90)/1100;
+      assert.ok(x>=0 && x<=1 && .0855+x*.2578<.3442);
+    }
+    const hand=joints(1,frame).wrist;
+    if(previous) assert.ok(length(hand,previous)<55);
+    previous=hand;
+  }
+  assert.ok(Math.max(...xs)-Math.min(...xs)>350);
+  assert.ok(Math.max(...ys)-Math.min(...ys)>140);
+  assert.ok(pose(1.6,t)[0][3]>.25 && pose(1.6,t)[4][0]>.19);
+  assert.ok(Math.abs(pose(3.6,t)[0][3])<.03);
+});
+
+test("studiya: uzun oxunuşda jest davam edir, faciə xəbərində təmkinlidir", async () => {
+  const {pose}=await import("../assets/aparici.js");
+  const {joints}=await import("../assets/jest.js");
+  const t={lips:[[12800,"a"]],cues:[[0,summary]]};
+  const calm={...t,cues:[[0,"Ağır qəza olub."]]};
+  const wrist=(sec,side,news)=>joints(side,pose(sec,news)).wrist;
+  assert.ok(wrist(1.7,1,t)[0]-wrist(1.7,1,calm)[0]>260);
+  assert.ok(wrist(6.94,-1,calm)[1]-wrist(6.94,-1,t)[1]>60);
+  assert.ok(wrist(9.44,1,t)[0]-wrist(8.1,1,t)[0]>60);
+});

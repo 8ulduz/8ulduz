@@ -19,8 +19,8 @@ const style = `
 .efir-set .brand svg{height:90%;width:auto;filter:drop-shadow(0 .1cqw .2cqw #0008)}
 .efir-set .brand:before,.efir-set .brand:after{content:"";width:10cqw;height:1px;background:linear-gradient(90deg,transparent,#71eaf5)}
 .efir-set .brand:after{transform:scaleX(-1)}
-.efir-set .shadow{position:absolute;left:11%;top:91.9%;width:20%;height:4.8%;background:radial-gradient(ellipse,#050915bf,transparent 70%)}
-.efir-set canvas{inset:20.4% auto auto 10.8%;height:75%;width:25.78%;filter:drop-shadow(.08cqw .13cqw .14cqw #00152c70);-webkit-box-reflect:below -.95cqw linear-gradient(transparent 91%,#0004)}
+.efir-set .shadow{position:absolute;left:8.75%;top:91.9%;width:20%;height:4.8%;background:radial-gradient(ellipse,#050915bf,transparent 70%)}
+.efir-set canvas{inset:20.4% auto auto 8.55%;height:75%;width:25.78%;filter:drop-shadow(.08cqw .13cqw .14cqw #00152c70);-webkit-box-reflect:below -.95cqw linear-gradient(transparent 91%,#0004)}
 .efir-set:fullscreen{margin:auto;max-height:100dvh;max-width:177.78dvh}
 `;
 

@@ -27,7 +27,7 @@ async function main(folder, id, media, out) {
     await page.route("**/*", route => {
       const url = new URL(route.request().url());
       if (url.pathname === "/") return route.fulfill({contentType:"text/html", body:"<!doctype html><body></body>"});
-      if (/^\/assets\/(aparici|studiya)\.(js|webp)$/.test(url.pathname)) return route.fulfill({path:path.join(root,url.pathname)});
+      if (/^\/assets\/(aparici|studiya|jest)\.(js|webp)$/.test(url.pathname)) return route.fulfill({path:path.join(root,url.pathname)});
       if (url.pathname === "/packet") return route.fulfill({json:timing});
       if (url.pathname === "/photo") return route.fulfill({path:media});
       return route.abort();
