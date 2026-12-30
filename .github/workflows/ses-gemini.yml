@@ -40,35 +40,48 @@ jobs:
           SES_TOKEN: ${{ secrets.SES_TOKEN || secrets.GITHUB_TOKEN || github.token }}
         run: |
           set -euo pipefail
-          ok=0
-          for n in 1 2 3 4 5; do
-            rm -rf .ses
-            git clone -q --depth 1 https://github.com/8ulduz/ses.git .ses
-            git -C .ses remote set-url origin "https://x-access-token:${SES_TOKEN}@github.com/8ulduz/ses.git"
-            SES_GEMINI_ONLY=1 python .github/scripts/ses.py .ses && ok=1 && break
-            echo "ses: yazı alınmadı, yenidən ($n)"
-            sleep 8
-          done
-          test "$ok" = 1
-      - name: Gemini faylı
-        if: always()
-        run: |
+          rm -rf .ses
+          git clone -q --depth 1 https://github.com/8ulduz/ses.git .ses
+          SES_GEMINI_ONLY=1 SES_NO_PUSH=1 python .github/scripts/ses.py .ses
+          mkdir -p /tmp/gemini-ses
           python3 - <<'PY'
-          import json, os
-          p = ".ses/index.json"
-          if not os.path.exists(p):
-              raise SystemExit(0)
-          idx = json.load(open(p))
+          import json, os, shutil
+          idx = json.load(open(".ses/index.json"))
           ids = idx.get("g") or []
           print("gemini", len(ids), "gn", idx.get("gn"), "gd", idx.get("gd"))
-          open("/tmp/gemini-ids.txt", "w").write("\n".join(ids))
+          for i in ids:
+              src = f".ses/{i}.mp3"
+              if os.path.exists(src):
+                  shutil.copy(src, f"/tmp/gemini-ses/{i}.mp3")
+          shutil.copy(".ses/index.json", "/tmp/gemini-ses/index.json")
           PY
-          mkdir -p /tmp/gemini-ses
-          if [ -f /tmp/gemini-ids.txt ]; then
-            while read -r id; do
-              [ -n "$id" ] && [ -f ".ses/${id}.mp3" ] && cp ".ses/${id}.mp3" /tmp/gemini-ses/
-            done < /tmp/gemini-ids.txt
-          fi
+          ok=0
+          for n in 1 2 3 4 5; do
+            git -C .ses remote set-url origin "https://x-access-token:${SES_TOKEN}@github.com/8ulduz/ses.git"
+            if git -C .ses push --force origin HEAD:refs/heads/main; then ok=1; break; fi
+            echo "ses: yazı alınmadı, yenidən ($n)"
+            sleep 8
+            git -C .ses fetch -q --depth 1 origin main
+            # Yeni Babək faylları qalsın: yalnız bu dövrənin Gemini faylı və siyahısı yenidən qoyulur.
+            git -C .ses reset -q --hard FETCH_HEAD
+            for f in /tmp/gemini-ses/*.mp3; do
+              [ -f "$f" ] || continue
+              cp "$f" ".ses/$(basename "$f")"
+            done
+            python3 - <<'PY'
+          import json
+          cur = json.load(open(".ses/index.json"))
+          new = json.load(open("/tmp/gemini-ses/index.json"))
+          ids = set(cur.get("ids") or []) | set(new.get("g") or [])
+          cur["ids"] = sorted(ids)
+          cur["g"] = sorted(set(cur.get("g") or []) | set(new.get("g") or []))
+          cur["gd"], cur["gn"] = new.get("gd"), new.get("gn")
+          json.dump(cur, open(".ses/index.json", "w"), separators=(",", ":"))
+          PY
+            git -C .ses add -A
+            git -C .ses -c user.name=8ulduz-bot -c user.email=bot@8ulduz.az commit -q -m "Xəbər səsləri" || true
+          done
+          test "$ok" = 1
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
         with:

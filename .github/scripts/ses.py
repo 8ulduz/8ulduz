@@ -413,6 +413,7 @@ def publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now):
     tree = git(d, "mktree", "--missing", data=("\n".join(rows) + "\n").encode())
     commit = git(d, "-c", "user.name=8ulduz-bot", "-c", "user.email=bot@8ulduz.az", "commit-tree", tree, "-m", "Xəbər səsləri")
     if os.environ.get("SES_NO_PUSH") == "1":
+        git(d, "reset", "-q", "--hard", commit)
         print("ses: yazılıb, itələmə iş axınındadır")
         return
     git(d, "push", "-q", "--force", "origin", f"{commit}:refs/heads/main")
