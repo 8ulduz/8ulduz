@@ -36,7 +36,6 @@ v2 montaj: xeber ffmpeg berpa cəhd 1 · 20:31:40
 v2 montaj: baxis 2138361821459587471 — İsrailin Qəzzanın Burayc qaçqın düşərgəsindəki evi bombalaması. · 20:32:01
 v2 montaj: baxis yoxlama redd cəhd 1 · 20:32:01
 v2 montaj: baxis cəhd 1 · 20:32:13
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 10517dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7067dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7114dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7557dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3064dəq sahibin videosu artıq paylaşılıb | 2138369137378255234 16dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2138330777238806759 — mövzu seçimi bağlıdır
 v2 skip: 2138330062663372971 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 10520dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7069dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7116dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7559dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3066dəq sahibin videosu artıq paylaşılıb | 2138369137378255234 18dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
