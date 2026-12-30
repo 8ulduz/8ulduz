@@ -152,6 +152,14 @@ test("Instagram qəbzi ayrı sətirə yazılanda Facebook sətri yenidən Instag
   assert.deepEqual(C.qalan(state.posted[0], now, state), []);
 });
 
+test("mahnı videosu təzə xəbər sayılmır, dərcə çatmayan rezerv saatlıq yeri tutmur", () => {
+  assert.equal(Q.mahni({ title: "“Can Azərbaycan” mahnısı bəstəkar Emin Sabitoğlunun sözlərinə yazılıb" }), true);
+  assert.equal(Q.azSayilir({ nov: "tg", m: "xeber", title: "“Can Azərbaycan” mahnısı", text: "bəstəkar Emin Sabitoğlu", _az: true }), false);
+  assert.equal(Q.mahni({ title: "Bakıda qəza olub", text: "mahnı səslənən kafedə" }), false);
+  const media = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/media.cjs"), "utf8");
+  assert.match(media, /qalanMs/);
+});
+
 test("təzə xəbərdə kənar nişan silinməyəndə kəsim bir dəfə yenidən yığılır", () => {
   const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/media.cjs"), "utf8");
   assert.match(src, /o\.sahib \|\| o\.teze/);

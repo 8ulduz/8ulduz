@@ -653,8 +653,13 @@ function etibarliAz(x) {
   }
   return [x.source, x.kanal, x.hesab].some(v => v && azAdlar.has(String(v).toLocaleLowerCase("az")));
 }
+function mahni(x) {
+  const t = `${x?.title || ""} ${x?.text || ""}`;
+  return /(?<!\p{L})(?:mahnı(?:sı|nın|ya|dan)?|mahnisi|bəstələ|bestele|klipi təqdim)(?!\p{L})/iu.test(t) &&
+    !/(?<!\p{L})(?:qəza|partlayış|yanğın|həlak|yaralan|saxlanıl|məhkəmə|prezident|nazir)(?!\p{L})/iu.test(t);
+}
 function azSayilir(x) {
-  if (!x || x.sahib || x.kino || x.m === "kino" || x.m === "tamaşa" || x.m === "maraqli") return false;
+  if (!x || x.sahib || x.kino || x.m === "kino" || x.m === "tamaşa" || x.m === "maraqli" || mahni(x)) return false;
   if (x._az === false && !(etibarliAz(x) && azHadise(x) !== false)) return false;
   if (havadir(x)) return azHadise(x) !== false;
   if (!xeberdir(x) && x.nov !== "ig") return false;
@@ -755,6 +760,6 @@ module.exports = {
   kinoAcar,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
-  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, sahibXeber, berpaMesaji, paketHesab, FASILEDE, redmi,
+  ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, mahni, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, sahibXeber, berpaMesaji, paketHesab, FASILEDE, redmi,
   bolgu, ortaqSozler, ferqliHadise, yeniInkisaf, evvelkiBasliq, beynelxalqVideo, azMenbe, etibarliAz, azHadise, azSayilir, siyasiHucum, havadir, proqnoz, havaKohne, avtomatik, tesdiqSan, qaralamaSon, QARALAMA_MS, QUTU_LIMIT_MS, PROSES_XEBER_MS, PROSES_SAHIB_MS, azPay, pilleOf, siraQur,
 };

@@ -519,7 +519,7 @@ function yig(o,alt,run) {
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
       input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,pencere:o.ic ? [o.ic.x,o.ic.y,o.ic.w,o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt,...(o.kesile && {kesile:true})}),
-      encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? 305000 : DUNYA_MS,killSignal:"SIGKILL"
+      encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? Math.max(20000, Math.min(120000, (Number(o.qalanMs) || 305000) - 45000)) : DUNYA_MS,killSignal:"SIGKILL"
     });
     // Montajın hansı addımda ləngidiyi jurnalda görünsün.
     const olcu=/^OLCU ([\w .,()]{1,160})$/m.exec(r.stderr || "")?.[1];

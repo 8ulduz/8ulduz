@@ -205,6 +205,7 @@ async function boru(opts = {}) {
     if (!x.sahib && Q.azSayilir(x) && !Q.havadir(x) && x._derc <= now)
       state.goren[x.id] = x._derc = Math.min(ilk,x._derc);
     if (!x.sahib && /(?:tamaşasından|filmindən|teletamaşa|kinofilmdən)/iu.test(x.text || x.title)) x.m = "kino";
+    if (!x.sahib && Q.mahni(x)) x.m = "maraqli";
     let s = "", nov = "";
     if (x.sahib && Q.yeniden(x,state,env)) x._yeniden = Date.parse(env.VIDEO_SAHIB_BASLA);
     if (x.sahib && !x._yeniden && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = state.posted.some(p=>p.id===x.id && p.nets?.length) ? "sahibin videosu artıq paylaşılıb" : "əvvəlki göndəriş bağlanıb və ya cavab gözlənilir"; nov = "tekrar"; }
@@ -846,6 +847,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
     // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
     const qalan = Q.montajQal(gec())/1000;
+    montajOpts.qalanMs = Math.max(0, Q.montajQal(gec()));
     if (montajOpts.teze) MD.olcu?.("başlayır, video "+Math.round(montajOpts.duration)+" s, nişan "+montajOpts.ortuk.length+", başlıq "+montajOpts.zolaqlar.length+", qalan "+Math.round(qalan)+" s");
     if (sigmir(montajOpts,qalan)) return {ok:false,sebeb:"6 dəqiqə həddi"};
     montajOpts.silVaxt = silVaxti(montajOpts,qalan);
