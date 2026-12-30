@@ -114,3 +114,17 @@ test("eyni anda iki rezervdən yalnız biri sonuncu yeri götürür", async () =
   assert.deepEqual(netice.find(r=>r.ok).yalniz,["facebook"]);
   assert.equal(state.posted.length,32);
 });
+
+test("müddəti bitən qəbzsiz rezerv bağlanır, eyni video təkrar getmir", () => {
+  const Q=require("../.github/scripts/v2/qayda.cjs");
+  const state=H.bos(), now=Date.now();
+  const x={id:"xeber-1",hash:"h1",title:"Sumqayıtda görünməmiş izdiham",nov:"tg",_az:true};
+  state.posted.push({id:x.id,hash:x.hash,title:x.title,pay:"az",az:true,t:Math.floor((now-Q.PROSES_XEBER_MS-1000)/1000),
+    nets:[],proses:true,hedefler:["facebook","instagram"]});
+  state.hash=[x.hash];
+  assert.deepEqual(H.kohneProses(state,now),[x.id]);
+  assert.equal(state.posted[0].proses,false);
+  assert.ok(state.posted[0].cehdVaxt.facebook);
+  assert.match(Q.tekrar(x,state,now),/eyni/);
+  assert.deepEqual(H.kohneProses(state,now+1000),[]);
+});

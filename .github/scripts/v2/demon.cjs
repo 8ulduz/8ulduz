@@ -36,6 +36,8 @@ async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K
     const haz = await H.hazir(state, env, f || globalThis.fetch, indi);
     if (!haz.ok) { setir(log, "kilid", haz.sebeb, env); return { quru: false, secimMs: 0 }; }
   } else await H.uzaqAl(state, env, f || globalThis.fetch);
+  const baglanan = await H.prosesBagla(state, env, f || globalThis.fetch, indi);
+  if (baglanan.length) setir(log, "post", "qəbzsiz rezerv bağlandı, təkrar göndərilmir: " + baglanan.join(", "), env);
   const canli = state.rejim === "canli";
   // Təsdiqlər bölgüyə daxil deyil. Altıncı xəbərdən sonra dörd təsdiq gözləmə.
   const mühit = { ...env, VIDEO_AZ_BOLGU: "minimum", VIDEO_META_REDAKSIYA:"1", VIDEO_V2_CANLI: canli ? "1" : "0" };

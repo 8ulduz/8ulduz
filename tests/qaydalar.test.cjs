@@ -11,6 +11,8 @@ const oxu = f => fs.readFileSync(path.join(root, f), "utf8");
 test("sahibin rəqəm hədləri kodda sabitdir", () => {
   assert.equal(Q.TEZE_MIN_SAN, 60);
   assert.equal(Q.TEZE_MAX_SAN, 6 * 60);
+  assert.equal(Q.PROSES_XEBER_MS, 10 * 60 * 1000);
+  assert.equal(Q.PROSES_SAHIB_MS, 12 * 60 * 1000);
   assert.equal(Q.AZ_KVOTA_DEQ, 4);
   assert.equal(Q.SAHIB_TEZE_DEQ, 120);
   assert.equal(Q.HEDD.facebook, 4);

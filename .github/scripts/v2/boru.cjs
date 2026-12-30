@@ -1013,8 +1013,18 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   }
   async function gonder(fayl) {
     let nets = [];
-    try { nets = await (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, state, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }) || []; }
-    catch (e) { return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true }; }
+    const hedd = sec.sahib ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS;
+    let saatci;
+    try {
+      nets = await Promise.race([
+        (opts.paylas || P.paylas)(fayl, sec, { env, fetch: f, log, state, yalniz:rez.yalniz, qebz:H.qebz(state,sec,env,f) }),
+        new Promise((_, rej) => { saatci = setTimeout(() => rej(Error("göndəriş vaxtı bitdi")), hedd); }),
+      ]) || [];
+    } catch (e) {
+      // Rezerv açıq qalmasın. Başlamış sorğunun cavabı bilinmirsə, eyni video təkrar getmir.
+      await H.bitir(state, sec, rezervVaxt, [], env, f, rez.yalniz || []);
+      return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true };
+    } finally { clearTimeout(saatci); }
     await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen, nets.tekrar);
     if (!sec.sahib && nets.length && !nets.some(n=>n.net==="tiktok")) {
       try {
