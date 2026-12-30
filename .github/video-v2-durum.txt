@@ -32,7 +32,6 @@ v2 mərhələ: sahib nitq +4269 ms, cəm 6109 ms · 12:20:18
 v2 mərhələ: sahib basliq +0 ms, cəm 6109 ms · 12:20:18
 v2 gecikme: tg-cbctvaz/76252 — KİV-lərin məlumatına görə, Yeni Hutada Rusiya ilə Ukrayna arasında hərbi əsirlərin mübadiləsi başlayıb. — aşkar 201 s (ilk oxunuş 139 s, növbə 62 s), endirmə 1 s, tərcümə 6 s, montaj 46 s, yükləmə 50 s, cəmi 318 s, təzə facebook=https://www.facebook.com/reel/1862714288188322 instagram=https://www.instagram.com/reel/DhkoxrThqI7/
 v2 montaj: sahib basliq fakt cəhd 189 · 12:20:33
-v2 post: tg-demokrataz/22608 — qalan hesab üçün hazır fayl tapılmadı
 v2 post: tg-xeberleroxu/182306 — qalan hesab üçün hazır fayl tapılmadı
 v2 post: ig-18102832202120212 — qalan hesab üçün hazır fayl tapılmadı
 v2 post: ig-18158737936545820 — qalan hesab üçün hazır fayl tapılmadı
@@ -75,12 +74,6 @@ v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəb
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10031dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6580dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6627dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7070dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2577dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 33, emalda 1, son saatda 2
-v2 skip: 2138237844388991117 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219667 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-minval_az/175595 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219659 — təhlükəsizlik rəddi yapışıqdır (qan: Qəbələ şəhərində dörd avtomobilin toqquşması nəticəsində yol qəzası baş vermişdir.)
 v2 skip: 2138213524702711878 — mövzu seçimi bağlıdır
 v2 skip: 2138213524333871554 — mövzu seçimi bağlıdır
 v2 skip: 2138213511230820525 — mövzu seçimi bağlıdır
@@ -93,3 +86,10 @@ v2 skip: 2138205749272531357 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 16:46:12 gün AZ 15 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10031dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6581dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6628dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7071dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2578dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 secim: 5358 ms — gələn 162, blok 14, köhnə 8, təkrar 88, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 63/67, fasilə 4, müddət 11711 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 11/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 11712 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 33, emalda 1, son saatda 2
