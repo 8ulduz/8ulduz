@@ -456,10 +456,12 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   if (env.GITHUB_ACTIONS === "true") {
     let w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
     if (!w?.ok) {
-      // Cavab gecikəndə yazı düşmüş ola bilər. Yenidən oxu, rezerv görünürsə paylaş.
-      const yox = bos();
-      if (await uzaqAl(yox, env, f)) {
-        const p = (yox.posted || []).findLast(p => p.id === String(x.id) && p.proses && yalniz.every(n => p.hedefler?.includes(n)));
+      // Cavab gecikəndə yazı düşmüş ola bilər. Jurnal bir az sonra görünə bilər.
+      for (let oxu = 0; oxu < 3 && !w?.ok; oxu++) {
+        if (oxu) await new Promise(r => setTimeout(r, 400));
+        const yox = bos();
+        if (!await uzaqAl(yox, env, f)) continue;
+        const p = (yox.posted || []).findLast(p => p.id === String(x.id) && p.proses && yalniz.every(n => !p.hedefler || p.hedefler.includes(n)));
         if (p) w = { ok: true, status: w?.status || 0 };
       }
     }
