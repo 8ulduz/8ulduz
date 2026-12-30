@@ -541,7 +541,25 @@ function yig(o,alt,run) {
     sahe:[m.dx,m.dy,m.dx+m.sx,m.dy+m.sy]} : m;
   return {ok:true,args,subAlt:1920-alt.subMargin,cevirme:xerite,ic:ic || null,silinen:o.silinen || [],...(o.anlar?.length && {anlar:o.anlar})};
 }
-// Uzun xəbəri ağır montajdan əvvəl ən səsli 59 saniyəyə endir.
+// Bir saniyənin nitqə oxşarlığı. Sabit uğultu, siqnal və zərbə yüksək olsa da
+// heca kimi dəyişmir. Xəbərin danışığı 20 ms çərçivələrdə enib-qalxır.
+function saniyeNitq(buf, s) {
+  const ener = [];
+  for (let k = 0; k < 50; k++) {
+    let cem = 0;
+    for (let i = 0; i < 160; i++) cem += Math.abs(buf.readInt16LE((s * 8000 + k * 160 + i) * 2));
+    ener.push(cem / 160);
+  }
+  const orta = ener.reduce((a, e) => a + e, 0) / ener.length;
+  if (orta < 180) return 0;
+  const sapma = Math.sqrt(ener.reduce((a, e) => a + (e - orta) ** 2, 0) / ener.length);
+  const deyisme = sapma / orta;
+  if (deyisme < 0.18) return 0;
+  return deyisme;
+}
+// Uzun xəbəri ağır montajdan əvvəl 59 saniyəyə endir.
+// Başlanğıcda danışıq varsa xəbərin girişi saxlanır. Yoxdursa ən çox
+// danışıq dəyişməsi olan pəncərə götürülür, ən uca səs yox.
 function xeberKes(file, duration, maxS = 59, run = spawnSync) {
   const uzun = Number(duration) || 0, hedef = Math.min(maxS, uzun);
   if (!(uzun > maxS)) return { ok: true, bas: 0, evvel: uzun };
@@ -551,18 +569,19 @@ function xeberKes(file, duration, maxS = 59, run = spawnSync) {
       { encoding: "buffer", timeout: 20000, maxBuffer: 20_000_000, killSignal: "SIGKILL" });
     const buf = pcm.status === 0 && pcm.stdout ? pcm.stdout : null;
     if (buf?.length >= 16000) {
-      const saniye = Math.floor(buf.length / 16000), enerji = [];
-      for (let s = 0; s < saniye; s++) {
-        let cem = 0;
-        for (let i = 0; i < 8000; i++) cem += Math.abs(buf.readInt16LE((s * 8000 + i) * 2));
-        enerji.push(cem);
-      }
-      let en = -1;
-      for (let s = 0; s + hedef <= enerji.length; s++) {
-        let cem = 0;
-        for (let i = 0; i < hedef; i++) cem += enerji[s + i];
+      const saniye = Math.floor(buf.length / 16000), bal = [];
+      for (let s = 0; s < saniye; s++) bal.push(saniyeNitq(buf, s));
+      const pencere = s => { let cem = 0; for (let i = 0; i < hedef; i++) cem += bal[s + i] || 0; return cem; };
+      let en = pencere(0);
+      for (let s = 1; s + hedef <= bal.length; s++) {
+        const cem = pencere(s);
         if (cem > en) { en = cem; bas = s; }
       }
+      // Danışıq ilk saniyələrdə başlayırsa xəbərin girişi saxlanır.
+      // Başdakı sükut və ya sabit səs sonrakı danışığı kənarda qoymur.
+      const giris = bal.slice(0, 3).some(v => v > 0);
+      if (giris && pencere(0) >= en * 0.7) bas = 0;
+      if (!(en > 0)) bas = 0;
     }
   }
   const tmp = file + ".kes.mp4";
