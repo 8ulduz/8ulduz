@@ -1,5 +1,3 @@
-v2 mərhələ: sahib yoxlama +949 ms, cəm 2469 ms · 13:28:59
-v2 mərhələ: sahib nitq +35 ms, cəm 2504 ms · 13:28:59
 v2 mərhələ: sahib basliq +393 ms, cəm 2897 ms · 13:28:59
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 13:30:09
 v2 montaj: sahib basliq fakt cəhd 194 · 13:30:09
@@ -38,58 +36,60 @@ v2 mərhələ: sahib basliq +0 ms, cəm 2687 ms · 13:40:43
 v2 ölçü: baxis axtaris 1 s, boya 4 s (1), qelem 0 s (0), cem 65 s, video 16 s, 528x360, yuk 1.9 · 13:40:54
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 13:41:42
 v2 montaj: sahib basliq fakt cəhd 105 · 13:41:42
-v2 secim: 2477 ms — gələn 152, blok 10, köhnə 12, təkrar 92, sahib 1, təcili 0, az 0, dünya 6, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 41/66, fasilə 5, müddət 16750 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Gəncə ŞİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 12/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30000 ms, müddət 16750 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2271 ms, yeni video yoxdur
-v2 fetch: əlavə lent 41/66, fasilə 5, müddət 16969 ms, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 10/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30001 ms, müddət 16970 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 post: tg-mediaaznews/219336 — R2 oxu capraz/tg-mediaaznews_219336.mp4 404
-v2 post: tg-mediaaznews/219336 — Facebook nömrəsi və ya açar yoxdur
-v2 post: tg-aztv_resmi/50633 — R2 oxu capraz/tg-aztv_resmi_50633.mp4 404
-v2 post: tg-aztv_resmi/50633 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: ig-17896825749455414 — R2 oxu capraz/ig-17896825749455414.mp4 404
-v2 post: ig-17896825749455414 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-oxuaze/204630 — R2 oxu capraz/tg-oxuaze_204630.mp4 404
-v2 post: tg-oxuaze/204630 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-azxeber1/66950 — R2 oxu capraz/tg-azxeber1_66950.mp4 404
-v2 post: tg-azxeber1/66950 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-xeberleroxu/182253 — R2 oxu capraz/tg-xeberleroxu_182253.mp4 404
-v2 post: tg-xeberleroxu/182253 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: ig-18450304732182901 — R2 oxu capraz/ig-18450304732182901.mp4 404
-v2 post: ig-18450304732182901 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-idmanbiz/67986 — R2 oxu capraz/tg-idmanbiz_67986.mp4 404
-v2 post: tg-idmanbiz/67986 — Facebook nömrəsi və ya açar yoxdur
-v2 post: ig-17921915916519506 — R2 oxu capraz/ig-17921915916519506.mp4 404
-v2 post: ig-17921915916519506 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-bakivaxti_media/62732 — R2 oxu capraz/tg-bakivaxti_media_62732.mp4 404
-v2 post: tg-bakivaxti_media/62732 — Facebook nömrəsi və ya açar yoxdur
-v2 post: tg-oxuaze/204638 — R2 oxu capraz/tg-oxuaze_204638.mp4 404
-v2 post: tg-oxuaze/204638 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-aztv_resmi/50639 — R2 oxu capraz/tg-aztv_resmi_50639.mp4 404
-v2 post: tg-aztv_resmi/50639 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-unikal_az/102945 — R2 oxu capraz/tg-unikal_az_102945.mp4 404
-v2 post: tg-unikal_az/102945 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-telegrafmedia/42596 — R2 oxu capraz/tg-telegrafmedia_42596.mp4 404
-v2 post: tg-telegrafmedia/42596 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-telegrafmedia/42600 — R2 oxu capraz/tg-telegrafmedia_42600.mp4 404
-v2 post: tg-telegrafmedia/42600 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-cenublu_az/32805 — R2 oxu capraz/tg-cenublu_az_32805.mp4 404
-v2 post: tg-cenublu_az/32805 — Facebook nömrəsi və ya açar yoxdur
-v2 post: ig-18040329572857084 — R2 oxu capraz/ig-18040329572857084.mp4 404
-v2 post: ig-18040329572857084 — Facebook nömrəsi və ya açar yoxdur
-v2 post: tg-xeberleroxu/182289 — R2 oxu capraz/tg-xeberleroxu_182289.mp4 404
-v2 post: tg-xeberleroxu/182289 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-demokrataz/22608 — R2 oxu capraz/tg-demokrataz_22608.mp4 404
-v2 post: tg-demokrataz/22608 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-xeberleroxu/182306 — R2 oxu capraz/tg-xeberleroxu_182306.mp4 404
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 post: tg-xeberleroxu/182306 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-flash1news/116473 — R2 oxu capraz/tg-flash1news_116473.mp4 404
+v2 post: tg-flash1news/116473 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-oxuaze/204695 — R2 oxu capraz/tg-oxuaze_204695.mp4 404
+v2 post: tg-oxuaze/204695 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-lent_az/85267 — R2 oxu capraz/tg-lent_az_85267.mp4 404
+v2 post: tg-lent_az/85267 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-aztv_resmi/50655 — R2 oxu capraz/tg-aztv_resmi_50655.mp4 404
+v2 post: tg-aztv_resmi/50655 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: ig-18133201831852221 — R2 oxu capraz/ig-18133201831852221.mp4 404
+v2 post: ig-18133201831852221 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-gencexeberaz/38863 — R2 oxu capraz/tg-gencexeberaz_38863.mp4 404
+v2 post: tg-gencexeberaz/38863 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-demokrataz/22617 — R2 oxu capraz/tg-demokrataz_22617.mp4 404
+v2 post: tg-demokrataz/22617 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-telegrafmedia/42640 — R2 oxu capraz/tg-telegrafmedia_42640.mp4 404
+v2 post: tg-telegrafmedia/42640 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-telegrafmedia/42642 — R2 oxu capraz/tg-telegrafmedia_42642.mp4 404
+v2 post: tg-telegrafmedia/42642 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-lent_az/85343 — R2 oxu capraz/tg-lent_az_85343.mp4 404
+v2 post: tg-lent_az/85343 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: ig-18657505153059942 — R2 oxu capraz/ig-18657505153059942.mp4 404
+v2 post: ig-18657505153059942 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-modern_azz/97288 — R2 oxu capraz/tg-modern_azz_97288.mp4 404
+v2 post: tg-modern_azz/97288 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-aztv_resmi/50679 — R2 oxu capraz/tg-aztv_resmi_50679.mp4 404
+v2 post: tg-aztv_resmi/50679 — Facebook nömrəsi və ya açar yoxdur
+v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
+v2 post: ig-18114191024537492 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: rss-e518f02812e51c64 — R2 oxu capraz/rss-e518f02812e51c64.mp4 404
+v2 post: rss-e518f02812e51c64 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-modern_azz/97297 — R2 oxu capraz/tg-modern_azz_97297.mp4 404
+v2 post: tg-modern_azz/97297 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-vesti_az/103013 — R2 oxu capraz/tg-vesti_az_103013.mp4 404
+v2 post: tg-vesti_az/103013 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-vesti_az/103013 — qalan hesab üçün hazır fayl tapılmadı
+v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır
+v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
+v2 montaj: sahib cəhd 31 · 13:42:46
+v2 mərhələ: sahib endirme +0 ms, cəm 118 ms · 13:42:46
+v2 skip: tg-bakivaxti_media/62861 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-cbctvaz/76252 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138246173362405798 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/219671 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138243955942936798 — mövzu seçimi bağlıdır
+v2 skip: 2138240515489566762 — mövzu seçimi bağlıdır
+v2 skip: tg-oxuaze/204824 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-telegrafmedia/42666 — mövzu seçimi bağlıdır
+v2 skip: tg-apa_tv/42243 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138237844388991117 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/219667 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138234643895705661 — mövzu seçimi bağlıdır
+v2 skip: tg-minval_az/175595 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10106dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6655dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6703dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7146dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2653dəq sahibin videosu artıq paylaşılıb
