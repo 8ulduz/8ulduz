@@ -219,9 +219,9 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && !p.havaQalan && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,qalan,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
-      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,hedefler:proses || havaQalan ? hedefler : undefined}));
+      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,hedefler:proses || havaQalan ? hedefler : undefined}));
   return { v: 1, evvel, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
@@ -383,6 +383,12 @@ async function bitir(state, x, now, nets, env, f, qeyriMueyyen = [], tekrar = []
       p.havaQalan = R.hedefler(env,x).filter(n=>!p.nets.includes(n) && !Object.hasOwn(p.cehdVaxt||{},n) &&
         (!p.hedefler.includes(n) || tekrar.includes(n)));
     }
+    // Bir Meta hesabına çıxan xəbər o birinə də getməlidir. Yer dolu
+    // olsa və ya 6 dəqiqə keçsə də qalan hesab gözləyir.
+    if (p.pay === "az" && p.nets?.some(n => n === "facebook" || n === "instagram")) {
+      p.qalan = ["facebook","instagram"].filter(n => !p.nets.includes(n) && !p.cehdVaxt?.[n]);
+      if (!p.qalan.length) delete p.qalan;
+    }
   }
   if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
 }
@@ -438,6 +444,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   const te = Q.tekrar(x, tarixce, now, {env});
   if (te) return { ok: false, sebeb: te };
   if (x._catib?.length) yalniz = yalniz.filter(n=>!x._catib.includes(n));
+  if (x._capraz) yalniz = yalniz.filter(n => (x._caprazNet || []).includes(n));
   if (!yalniz.length) return { ok:false, sebeb:"eyni video həmin hesaba yenidən verilib" };
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };

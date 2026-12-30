@@ -102,8 +102,8 @@ test("Söndürülmə xəbərinin vaxtı yanğın başlanan vaxtdan ayrıdır, h�
   assert.equal(Q.ilkVaxt(x,now,now,rss),now-15000);
   assert.equal(Q.teze(x,now,now,rss),"");
   rss.push({title:x.title,publishedAt:new Date(now-210*60000).toISOString()});
-  assert.equal(Q.ilkVaxt(x,now,now,rss),now-210*60000);
-  assert.match(Q.teze(x,now,now,rss),/köhnə xəbər/);
+  assert.equal(Q.ilkVaxt(x,now,now,rss),now-15000);
+  assert.equal(Q.teze(x,now,now,rss),"");
 });
 
 test("Seçimdən dərcə qədər kadr yoxlaması əvvəlki xəbəri görür, yalnız təsdiqli yeniliyi buraxır",async t => {

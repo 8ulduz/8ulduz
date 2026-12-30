@@ -280,6 +280,7 @@ async function boru(opts = {}) {
       setir(log, "sec", net + " — nəzarətçinin fasiləsi " + Math.ceil((son-now)/60000) + " dəq, digər hesablar davam edir", env);
     }
     if (ayriFasile.length) pay = R.plan(state, now, env);
+    if (!fasilə) await caprazGonder({ state, dir, env, log, now, f, opts }).catch(e => setir(log, "post", "qalan hesab — " + String(e.message || e).slice(0, 120), env));
     // Növbə müvəqqəti dolsa da arxivi axtar, növbəti səhnəni hazır saxla.
     if (!fasilə && !sahibGozleyir && !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now))) {
       try { film = require("./sahne.cjs").namized(state,now,dir,env,log); }
@@ -947,26 +948,8 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   if (rss?.length && Q.azSayilir(sec) && !Q.havadir(sec)) {
     const derc = Q.ilkDerc(sec,now,ilk,rss), evvel = derc.vaxt;
     if (evvel < ilk) {
-      const menbe = String(derc.menbe?.title || "").replace(/\s+/g," ").slice(0,120);
-      setir(log,"sec",sec.id+" — son başlıqla ilk dərc "+Math.round((saat()-evvel)/60000)+" dəq əvvəl: "+title+(menbe ? " | "+menbe : ""),env);
-      // Hazır videonun öz dərc vaxtı hələ 6 dəqiqədirsə və mənbə mətni
-      // köhnə xəbəri təsdiqləmirsə, yenilənmiş başlıq onu dayandırmır.
-      const oz = Date.parse(sec.publishedAt || "");
-      const tesdiq = Boolean(derc.menbe && (
-        Q.eyniBasliq(sec._menbeBasliq || "", derc.menbe.title) ||
-        Q.eyniBasliq(sec.text || "", derc.menbe.title)));
-      const ozTeze = Number.isFinite(oz) && Q.tezePenceresinde(saat() - oz);
-      if (ozTeze && !tesdiq) {
-        setir(log,"post",sec.id+" — hazır video gedir, mənbə mətni köhnə dərci təsdiqləmədi",env);
-      } else {
-        sec._derc = ilk = evvel;
-        if (!Q.tezePenceresinde(gec())) {
-          if (canli) (state.baxildi ||= {})[sec.id] = saat()+300000;
-          const sebeb = "son başlığa görə ilk dərc 6 dəqiqədən köhnədir";
-          setir(log,"post",sec.id+" — hazır video getmədi: "+sebeb,env);
-          return {ok:false,sebeb};
-        }
-      }
+      // Başlıq uyğunluğu bu medianın öz vaxtını dəyişmir.
+      setir(log,"sec",sec.id+" — başlıq uyğunluğu ilk dərci dəyişmir",env);
     }
   }
   if (canli) {
@@ -1068,6 +1051,8 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
       return { ok: false, sebeb: `paylaşım: ${String(e.message || e).slice(0, 160)}`, geriye: true };
     } finally { clearTimeout(saatci); }
     await H.bitir(state, sec, rezervVaxt, nets.map(n => n.net), env, f, nets.qeyriMueyyen, nets.tekrar);
+    const qalanPost = (state.posted || []).findLast(p => p.id === String(sec.id));
+    if (qalanPost?.qalan?.length) require("./capraz.cjs").saxla(dir, sec.id, fayl);
     if (!sec.sahib && nets.length && !nets.some(n=>n.net==="tiktok")) {
       try {
         if (N.avtoPaket(state,env,dir,fayl,sec,saat()))
@@ -1100,4 +1085,21 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   },log);
   return {ok:true};
 }
-module.exports = { sigmir, silVaxti, boru, emal, siyasetVarsayilan, yerliKanal };
+async function caprazGonder({ state, dir, env, log, now, f, opts }) {
+  const Cpr = require("./capraz.cjs");
+  Cpr.isaretle(state);
+  const is = Cpr.novbeti(state, dir);
+  if (!is) return;
+  const pay = R.plan(state, now, env, { id: is.p.id, pay: "az", az: true });
+  const net = is.qalan.find(n => (pay.az || []).includes(n));
+  if (!net) return;
+  const x = { id: is.p.id, title: is.p.title, hash: is.p.hash, nov: is.p.nov, m: "xeber",
+    pay: "az", _az: true, davam: true, _capraz: true, _caprazNet: [net], _catib: [...(is.p.nets || [])],
+    publishedAt: new Date((is.p.t || 0) * 1000).toISOString() };
+  const rez = await H.rezerv(state, x, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
+  if (!rez.ok) { setir(log, "post", is.p.id + " — qalan " + net + " getmədi: " + rez.sebeb, env); return; }
+  const nets = await (opts.paylas || P.paylas)(is.file, x, { env, fetch: f, log, state, yalniz: rez.yalniz, qebz: H.qebz(state, x, env, f) });
+  await H.bitir(state, x, now, (nets || []).map(n => n.net), env, f, nets?.qeyriMueyyen, nets?.tekrar);
+  setir(log, "post", is.p.id + " — qalan hesab " + ((nets || []).map(n => n.net).join(", ") || "getmədi"), env);
+}
+module.exports = { sigmir, silVaxti, boru, emal, siyasetVarsayilan, yerliKanal, caprazGonder };

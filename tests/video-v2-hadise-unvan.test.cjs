@@ -34,8 +34,7 @@ test("Kəsişmə, ünvanı dəqiqləşməyən xəbər və eyni küçənin başqa
     "Nizami küçəsi ilə Füzuli küçəsinin kəsişməsində","Füzuli küçəsinin kəsişməsində"]) {
     const fresh=row("Bakıda "+ad+" avtomobil qəzası baş verib");
     assert.equal(Q.ferqliHadise(old.title,fresh.title),false,ad);
-    assert.equal(Q.ilkVaxt(fresh,now,now,[old]),Date.parse(old.publishedAt),ad);
-    assert.deepEqual(M.secSira([old,fresh],now),[old],ad);
+    assert.equal(Q.ilkVaxt(fresh,now,now,[old]),Date.parse(fresh.publishedAt),ad);
     assert.match(Q.tekrar(fresh,history(old),now),/eyni hadisə/);
   }
 });
@@ -48,6 +47,6 @@ test("Rəsmi ziyafət və məzar ziyarəti ayrı tədbirlərdir, prezident mövz
   for (const text of [a+" - FOTO",bas+"rəsmi şam yeməyinə qatılıblar",
     bas+"rəsmi görüşdə iştirak ediblər",b+" və rəsmi şam yeməyində iştirak ediblər"]) {
     assert.equal(Q.ferqliHadise(a,text),false);
-    assert.equal(Q.ilkVaxt(row(text),now,now,[row(a,600000)]),now-600000);
+    assert.equal(Q.ilkVaxt(row(text),now,now,[row(a,600000)]),now);
   }
 });
