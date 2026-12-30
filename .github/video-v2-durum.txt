@@ -27,7 +27,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 325 ms · 09:37:43
 v2 mərhələ: xeber kadr +8218 ms, cəm 8542 ms · 09:37:52
 v2 mərhələ: xeber yoxlama +3514 ms, cəm 12056 ms · 09:37:55
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 09:38:07
-v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9861dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6411dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6458dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6901dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
@@ -93,3 +92,4 @@ v2 skip: tg-oxuaze/204804 — təhlükəsizlik rəddi yapışıqdır (qan: Şidd
 v2 skip: tg-globalinfo_az/52834 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9863dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6412dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6460dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6903dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
