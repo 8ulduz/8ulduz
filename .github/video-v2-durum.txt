@@ -31,7 +31,6 @@ v2 mərhələ: sahib ffmpeg +132784 ms · 04:55:45
 v2 ölçü: sahib axtaris 6 s, boya 0 s (0), qelem 0 s (0), cem 53 s, video 50 s, 480x852, yuk 4.2 · 04:56:37
 v2 mərhələ: sahib son-kadr +184624 ms · 04:56:37
 v2 mərhələ: sahib ffmpeg +188277 ms · 04:56:40
-v2 sahib: 1 növbədə, təzə 1: 2137901448553808204
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 22, emalda 0, son saatda 5
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9581dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6130dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6177dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6621dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: 2138112703789187305 — mövzu seçimi bağlıdır
 v2 skip: 2138102949834580254 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9582dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6132dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6179dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6622dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 3 növbədə, təzə 0
