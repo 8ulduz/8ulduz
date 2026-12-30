@@ -1097,9 +1097,10 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
 async function caprazGonder({ state, dir, env, log, now, f, opts }) {
   const Cpr = require("./capraz.cjs");
   Cpr.isaretle(state);
+  const berpaOpts = { env, f: globalThis.fetch, log: s => setir(log, "post", s, env) };
   for (const p of state.posted || []) {
     if (!Cpr.qalan(p).length) continue;
-    const varMi = await Cpr.berpa(dir, p, { env, f: globalThis.fetch, log: s => setir(log, "post", s, env) }).catch(e => { setir(log, "post", p.id + " — bərpa xətası " + String(e.message||e).slice(0,80), env); return false; });
+    const varMi = await Cpr.berpa(dir, p, berpaOpts).catch(e => { setir(log, "post", p.id + " — bərpa xətası " + String(e.message||e).slice(0,80), env); return false; });
     if (!varMi && Cpr.birDefe(p.id)) setir(log, "post", p.id + " — qalan hesab üçün hazır fayl tapılmadı", env);
   }
   const is = Cpr.novbeti(state, dir);

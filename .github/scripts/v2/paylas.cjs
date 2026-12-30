@@ -256,7 +256,7 @@ async function paylas(file, x, deps) {
       deps.log("v2 post: yalnız 8ulduz.az-ın yoxlanmış hava buraxılışı paylaşılır");
       return [];
     }
-  } else if (!require("./sahib.cjs").fayldir(x) && !(x?._kataloq && x.kino && x.dil === "az" && x.film) && !require("./menbe.cjs").urlOlur(x?.url || "",x)) {
+  } else if (!x?._capraz && !require("./sahib.cjs").fayldir(x) && !(x?._kataloq && x.kino && x.dil === "az" && x.film) && !require("./menbe.cjs").urlOlur(x?.url || "",x)) {
     deps.log("v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır");
     return [];
   }
