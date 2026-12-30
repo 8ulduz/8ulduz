@@ -276,6 +276,11 @@ test("demon gün ərzində təsdiq gözləmədən altıncı, yeddinci və sonrak
   assert.deepEqual(R.plan(state,t+15*DEQ,env,{...x,m:"hava",publishedAt:new Date(t+15*DEQ).toISOString()}).az.slice(0,2),nets);
 });
 
+test("Instagramdakı Azərbaycan xəbəri dünya videosu pilləsinə düşmür", () => {
+  const Q=require("../.github/scripts/v2/qayda.cjs");
+  assert.equal(Q.pilleOf({nov:"ig", title:"Bakıda yol qəzası baş verib", _az:true}), "az");
+});
+
 test("qəbzsiz xəbər rezervi saatlıq xəbər hədəfini doldurmur, sərt hədd yerini saxlayır", () => {
   const s=H.bos(), nets=["facebook","instagram"], t=now;
   H.qeydPost(s,video(1),t-20*DEQ,nets);

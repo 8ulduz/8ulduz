@@ -140,7 +140,7 @@ async function boru(opts = {}) {
   if (acilan.length) setir(log, "az", `yapışıq siyasi açıldı (${acilan.length}): ${acilan.join(" | ")}`, env);
   // Gətirmədən sonra da vaxt lazımdır. İlk dərc, hadisə və hesab
   // yoxlamaları da həmin 10 saniyəlik seçimə daxildir.
-  const budceMs = Math.min(Q.SECIM_MS - 1500, Number(opts.budceMs) > 0 ? Number(opts.budceMs) : Q.SECIM_MS);
+  const budceMs = Math.min(Q.SECIM_MS - 2500, Number(opts.budceMs) > 0 ? Number(opts.budceMs) : Q.SECIM_MS);
   const basSec = Date.now();
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), budceMs);

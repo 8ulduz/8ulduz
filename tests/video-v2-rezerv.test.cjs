@@ -124,7 +124,18 @@ test("müddəti bitən qəbzsiz rezerv bağlanır, eyni video təkrar getmir", (
   state.hash=[x.hash];
   assert.deepEqual(H.kohneProses(state,now),[x.id]);
   assert.equal(state.posted[0].proses,false);
-  assert.ok(state.posted[0].cehdVaxt.facebook);
+  assert.equal(state.posted[0].cehdVaxt.facebook, state.posted[0].t * 1000);
   assert.match(Q.tekrar(x,state,now),/eyni/);
   assert.deepEqual(H.kohneProses(state,now+1000),[]);
+});
+
+test("gec bağlanan köhnə rezerv cari saatın yerini tutmur", () => {
+  const R=require("../.github/scripts/v2/ritm.cjs");
+  const state=H.bos(), now=Date.now();
+  state.posted.push({id:"kohne",pay:"az",az:true,t:Math.floor((now-16*3600e3)/1000),nets:[],proses:false,
+    hedefler:["facebook"],cehdVaxt:{facebook:now-60000}});
+  assert.equal(R.hesab(state,"facebook",now).rezerv,1);
+  assert.equal(H.kohneCehd(state,now),true);
+  assert.equal(state.posted[0].cehdVaxt.facebook, state.posted[0].t*1000);
+  assert.equal(R.hesab(state,"facebook",now).rezerv,0);
 });
