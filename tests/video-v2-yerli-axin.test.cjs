@@ -225,6 +225,35 @@ test("Mənbə mətni köhnə xəbəri təsdiqləməyəndə hazır təzə video r
   assert.ok(log.some(s=>s.includes("mənbə mətni köhnə dərci təsdiqləmədi")),log.join("\n"));
 });
 
+test("Eyni hadisə 45 dəqiqə içində yenidən getmir, mənbə mətni fərqli olsa da",async t=>{
+  const fs=require("node:fs"), path=require("node:path");
+  const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"8u-tekrar-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const out=path.join(dir,"video.mp4");
+  fs.writeFileSync(out,"montaj");
+  const state=require("../.github/scripts/v2/hal.cjs").bos();
+  const ilk=now-90000;
+  const postedTitle="Metroda 40 il çalışan maşinist təqaüdə yola salındı";
+  state.posted=[{id:"tg-old/1",t:Math.floor(now/1000)-25*60,title:postedTitle,nets:["facebook","instagram"],hash:"abc123",pay:"az"}];
+  state.hash=["abc123"];
+  const x={...row,id:"tg-oxuaze/204816",nov:"tg",m:"xeber",_az:true,
+    title:"Ömrünün 40 ilini metroya həsr edən maşinist təqaüdə yola salınıb",
+    text:"Ömrünün 40 ilini metroya həsr edən maşinist təqaüdə yola salınıb",publishedAt:iso(ilk)};
+  assert.equal(Q.eyniBasliq(x.text,postedTitle),false);
+  const hazir={sec:{...x,title:postedTitle,_menbeBasliq:x.title},
+    ilk,out,iz:require("../.github/scripts/v2/qaralama.cjs").iz(out),tEnd:now-30000};
+  t.mock.method(require("../.github/scripts/v2/montaj.cjs"),"hazirla",()=>hazir);
+  let rezerv=0;
+  const log=[];
+  await require("../.github/scripts/v2/boru.cjs").boru({dir,state,now,log:s=>log.push(s),
+    env:{VIDEO_V2_CANLI:"1",VIDEO_V2_MONTAJ:"1",VIDEO_SAHIB_BASLA:"2026-12-01T00:00:00Z"},
+    topla:async()=>({namized:[],rss:[]}),siyaset:()=>"",fetch:async()=>{throw Error("şəbəkə bağlıdır");},
+    eman:{blokSebebi:()=>"",istisnaVar:()=>false},tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""},
+    rezerv:async()=>{rezerv++;return {ok:false};}});
+  assert.equal(rezerv,0);
+  assert.ok(log.some(s=>s.includes("hazır video getmədi") && s.includes("eyni hadisə")),log.join("\n"));
+});
+
 test("Mənbə mətni köhnə xəbəri təsdiqləyəndə hazır video getmir və səbəb yazılır",async t=>{
   const fs=require("node:fs"), path=require("node:path");
   const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"8u-ilk-"));
