@@ -156,7 +156,7 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
     if (az && server && tries >= 0 && String(a?.sourceUrl).startsWith("https://")) {
       // Brauzerin yazdığı şəkildə (URL.href): başlıqdakı «'» currentSrc-də %27 olur, bərabərlik pozulanda səs bitəndə düymə dayanmır, 503-də ehtiyat səs işə düşmürdü.
       const e = encodeURIComponent, src = new URL(`${server}?u=${e(a.sourceUrl)}&id=${e(a.id || "")}&t=${e(decode(a.title || ""))}&s=${e(a.source || "")}`, globalThis.location?.href).href;
-      mode = "file"; aud.src = src; media(a);
+      mode = "file"; aud.preload = "auto"; aud.src = src; media(a);
       const mine = () => id === gen && aud.currentSrc === src;
       aud.onended = () => { if (mine()) stop(); };   // xəbər bitdi: dayanır, növbətiyə keçmir
       aud.onerror = () => {

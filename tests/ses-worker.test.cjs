@@ -81,15 +81,16 @@ test("ses-worker /ses: not prepared yet → the full source text in Microsoft's 
     [/westeurope\.tts\.speech\.microsoft\.com/, () => new Response(new Uint8Array(8000), { status: 200, headers: { "content-type": "audio/mpeg" } })]]);
   try {
     const r = await w.fetch(ses("u=" + encodeURIComponent("https://sportinfo.az/1") + "&id=aaaaaaaaaaaaaaaa&t=Klub%20prezidenti&s=Sportinfo"), { AZURE_KEY: "k" }, env.ctx);
-    assert.equal(r.status, 200); assert.equal((await r.arrayBuffer()).byteLength, 16000, "mənbə + mətn bir axında");
+    assert.equal(r.status, 200); assert.equal((await r.arrayBuffer()).byteLength, 24000, "mənbə + ilk cümlə + qalan mətn bir axında");
     const az = env.calls.filter(c => /tts\.speech\.microsoft\.com/.test(c.u));
     assert.equal(az[0].o.headers["Ocp-Apim-Subscription-Key"], "k");
     assert.ok(az[0].o.body.includes("az-AZ-BabekNeural") && az[0].o.body.includes("rate=\"+15%\"") && az[0].o.body.includes(">Sportinfo xəbər verir.</prosody>"), "əvvəl yalnız mənbə — dərhal, +15%");
-    assert.ok(az[1].o.body.includes(">Napoli klubunun"), "mətn arxasınca");
+    assert.ok(az[1].o.body.includes(">Napoli klubunun") && !az[1].o.body.includes("görüşüb və vəziyyəti müzakirə edib. Napoli"), "ilk cümlə ayrıca, dərhal");
+    assert.ok(az[2].o.body.includes("Napoli klubunun"), "qalan mətn ardınca");
     assert.ok(!az.some(c => c.o.body.includes("Klub prezidenti")), "başlıq oxunmur (sahib, 2026-11-24)");
     await env.done();
     const again = await w.fetch(ses("u=" + encodeURIComponent("https://sportinfo.az/1") + "&id=aaaaaaaaaaaaaaaa&t=Klub%20prezidenti&s=Sportinfo"), { AZURE_KEY: "k" }, env.ctx);
-    assert.equal(again.status, 200); assert.equal(env.calls.filter(c => /tts\.speech/.test(c.u)).length, 2, "ikinci dinləyici keşdən alır");
+    assert.equal(again.status, 200); assert.equal(env.calls.filter(c => /tts\.speech/.test(c.u)).length, 3, "ikinci dinləyici keşdən alır");
     // Keş açarı başlığı, mənbəni və id-ni də əhatə edir: başqa başlıqla (saxta Referer ilə) gələn sorğu bu dinləyicinin keşinə düşmür
     await env.done();
     const forged = await w.fetch(ses("u=" + encodeURIComponent("https://sportinfo.az/1") + "&id=aaaaaaaaaaaaaaaa&t=SAXTA%20BA%C5%9ELIQ&s=Sportinfo"), { AZURE_KEY: "k" }, env.ctx);
@@ -433,7 +434,7 @@ test("ses-worker /ses: a story not yet in the ready list goes straight to the li
     const r = await w.fetch(ses("u=" + encodeURIComponent("https://apa.az/yeni") + "&id=" + id + "&s=APA"), { AZURE_KEY: "k" }, env.ctx);
     assert.equal(r.status, 200);
     assert.ok(Date.now() - t0 < 700, "faylın gec 404-ü gözlənilmir");
-    assert.equal((await r.arrayBuffer()).byteLength, 16000, "mənbə + mətn");
+    assert.equal((await r.arrayBuffer()).byteLength, 24000, "mənbə + ilk cümlə + qalan mətn");
   } finally { env.restore(); }
   // Siyahı alınmasa (GitHub cavab vermir) fayl əvvəlki kimi birbaşa yoxlanır.
   const env2 = cfEnv([[/main\/index\.json/, () => new Response("", { status: 503 })], [/main\/dddddddddddddddd\.mp3/, () => new Response(new Uint8Array(5000), { status: 200 })]]);
