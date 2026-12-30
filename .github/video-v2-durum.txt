@@ -1,4 +1,3 @@
-v2 mərhələ: sahib basliq +393 ms, cəm 2897 ms · 13:28:59
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 13:30:09
 v2 montaj: sahib basliq fakt cəhd 194 · 13:30:09
 v2 montaj: xeber2 tg-demokrataz/22625 — 6 dəqiqə həddi · 13:30:09
@@ -36,29 +35,6 @@ v2 mərhələ: sahib basliq +0 ms, cəm 2687 ms · 13:40:43
 v2 ölçü: baxis axtaris 1 s, boya 4 s (1), qelem 0 s (0), cem 65 s, video 16 s, 528x360, yuk 1.9 · 13:40:54
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 13:41:42
 v2 montaj: sahib basliq fakt cəhd 105 · 13:41:42
-v2 post: tg-flash1news/116473 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-oxuaze/204695 — R2 oxu capraz/tg-oxuaze_204695.mp4 404
-v2 post: tg-oxuaze/204695 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-lent_az/85267 — R2 oxu capraz/tg-lent_az_85267.mp4 404
-v2 post: tg-lent_az/85267 — Facebook nömrəsi və ya açar yoxdur
-v2 post: tg-aztv_resmi/50655 — R2 oxu capraz/tg-aztv_resmi_50655.mp4 404
-v2 post: tg-aztv_resmi/50655 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: ig-18133201831852221 — R2 oxu capraz/ig-18133201831852221.mp4 404
-v2 post: ig-18133201831852221 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-gencexeberaz/38863 — R2 oxu capraz/tg-gencexeberaz_38863.mp4 404
-v2 post: tg-gencexeberaz/38863 — Facebook nömrəsi və ya açar yoxdur
-v2 post: tg-demokrataz/22617 — R2 oxu capraz/tg-demokrataz_22617.mp4 404
-v2 post: tg-demokrataz/22617 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-telegrafmedia/42640 — R2 oxu capraz/tg-telegrafmedia_42640.mp4 404
-v2 post: tg-telegrafmedia/42640 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-telegrafmedia/42642 — R2 oxu capraz/tg-telegrafmedia_42642.mp4 404
-v2 post: tg-telegrafmedia/42642 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-lent_az/85343 — R2 oxu capraz/tg-lent_az_85343.mp4 404
-v2 post: tg-lent_az/85343 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: ig-18657505153059942 — R2 oxu capraz/ig-18657505153059942.mp4 404
-v2 post: ig-18657505153059942 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-modern_azz/97288 — R2 oxu capraz/tg-modern_azz_97288.mp4 404
-v2 post: tg-modern_azz/97288 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: tg-aztv_resmi/50679 — R2 oxu capraz/tg-aztv_resmi_50679.mp4 404
 v2 post: tg-aztv_resmi/50679 — Facebook nömrəsi və ya açar yoxdur
 v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
@@ -75,7 +51,6 @@ v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşı
 v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
 v2 montaj: sahib cəhd 31 · 13:42:46
 v2 mərhələ: sahib endirme +0 ms, cəm 118 ms · 13:42:46
-v2 skip: tg-bakivaxti_media/62861 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-cbctvaz/76252 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138246173362405798 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219671 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +68,28 @@ v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10106dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6655dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6703dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7146dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2653dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
+v2 secim: 2532 ms — gələn 151, blok 10, köhnə 12, təkrar 92, sahib 1, təcili 0, az 0, dünya 5, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: instagram — 6 dəqiqə həddi
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 31, emalda 1, son saatda 0
+v2 post: ig-18160041418527649 — R2 oxu capraz/ig-18160041418527649.mp4 404
+v2 post: ig-18160041418527649 — Facebook nömrəsi və ya açar yoxdur
+v2 post: rss-a3630d57ca86cf337038 — R2 oxu capraz/rss-a3630d57ca86cf337038.mp4 404
+v2 post: rss-a3630d57ca86cf337038 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-baku_es/77260 — R2 oxu capraz/tg-baku_es_77260.mp4 404
+v2 post: tg-baku_es/77260 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-mediaaznews/218287 — R2 oxu capraz/tg-mediaaznews_218287.mp4 404
+v2 post: tg-mediaaznews/218287 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-oxuaze/203750 — R2 oxu capraz/tg-oxuaze_203750.mp4 404
+v2 post: tg-oxuaze/203750 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: ig-17951767944365325 — R2 oxu capraz/ig-17951767944365325.mp4 404
+v2 post: ig-17951767944365325 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-aztv_resmi/50474 — R2 oxu capraz/tg-aztv_resmi_50474.mp4 404
+v2 post: tg-aztv_resmi/50474 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: ig-18028593368952139 — R2 oxu capraz/ig-18028593368952139.mp4 404
+v2 post: ig-18028593368952139 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
+v2 post: tg-vesti_az/103013 — qalan hesab faylı yerli yazıldı, R2 yazıldı
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-vesti_az/103013 — Rusiya və Ukrayna müharibənin əvvəlindən bəri ən irimiqyaslı hərbi əsir mübadiləsinin növbəti mərhələsini «350-nin 350-yə» formulu üzrə həyata keçirdilər. — facebook
+v2 merhele: tg-vesti_az/103013 — aşkar 171 s (ilk oxunuş 73 s, növbə 98 s), endirmə 2 s, tərcümə 17 s, montaj 47 s, yükləmə 70 s, cəmi 363 s
+v2 gecikme: tg-vesti_az/103013 — Rusiya və Ukrayna müharibənin əvvəlindən bəri ən irimiqyaslı hərbi əsir mübadiləsinin növbəti mərhələsini «350-nin 350-yə» formulu üzrə həyata keçirdilər. — aşkar 171 s (ilk oxunuş 73 s, növbə 98 s), endirmə 2 s, tərcümə 17 s, montaj 47 s, yükləmə 70 s, cəmi 363 s, təzə deyil facebook=https://www.facebook.com/reel/1056101210880014
