@@ -37,7 +37,6 @@ v2 montaj: səhnə saxlanıldı, növbədə instagram · 07:06:31
 v2 gecikme: tg-kulis_az/17458 — Qaynana — aşkar 4020714 s, endirmə 0 s, tərcümə 25 s, montaj 137 s, yükləmə 120 s, cəmi 4021434 s, təzə deyil facebook=https://www.facebook.com/reel/1355350696722343 tiktok=v_inbox_file~v2.7724989208934434836
 v2 mərhələ: xeber2 ffmpeg +15650 ms · 07:06:31
 v2 ölçü: xeber2 başlayır, video 16 s, nişan 1, başlıq 1, qalan 219 s · 07:06:31
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 son-kadr +55972 ms · 07:07:11
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 5 digər 1 təsdiq 7 şəxsi 6, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 7 şəxsi 6, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 1 təsdiq 7 şəxsi 1
 v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 9710dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6260dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6307dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6750dəq sahibin videosu artıq paylaşılıb | ig-18113676446529983 3dəq eyni video | tg-lent_az/85356 12dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | tg-Axaraz/144893 67dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +92,4 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 9713dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 post: qəbzsiz rezerv bağlandı, təkrar göndərilmir: tg-mediaaznews/219573, 2138015695908778369, ig-18668007442043277
