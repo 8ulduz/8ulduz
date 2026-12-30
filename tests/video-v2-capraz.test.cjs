@@ -32,6 +32,8 @@ test("Facebook-a çıxmış xəbər Instagram üçün gözləyir, eyni fayl saxl
   const state = H.bos();
   state.posted.push({ id: "tg-modern_azz/97297", t: 1, pay: "az", nets: ["facebook"], title: "svetofor" });
   state.posted.push({ id: "ig-18114191024537492", t: 1, pay: "az", nets: ["facebook"], hedefler: ["facebook", "instagram"] });
+  state.posted[0].t = Math.floor(Date.now()/1000);
+  state.posted[1].t = Math.floor(Date.now()/1000);
   C.isaretle(state);
   assert.deepEqual(state.posted[0].qalan, ["instagram"]);
   assert.deepEqual(state.posted[1].qalan, ["instagram"]);
@@ -90,6 +92,12 @@ test("eyni kadrlar real videonu şəkil saymır, kadr izi fərqlidirsə hərək�
   assert.equal(MD.hereketVar("x.mp4", run), true);
   const eyni = () => ({ status: 0, stdout: "0, 0, 0, 1, 10, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n0, 1, 1, 1, 10, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n" });
   assert.equal(MD.hereketVar("x.mp4", eyni), false);
+});
+
+test("üç saatdan köhnə təkhesablı qəbz hər dövrədə Facebook-dan soruşulmur", () => {
+  const kohne = { id: "tg-kohne/1", t: Math.floor(Date.now()/1000) - 4*3600, pay: "az", nets: ["facebook"] };
+  assert.deepEqual(C.qalan(kohne), []);
+  assert.deepEqual(C.qalan({ ...kohne, id: "tg-modern_azz/97297" }), ["instagram"]);
 });
 
 test("qalan hesab faylı montaj qovluğunda yox, kökdə saxlanır", () => {

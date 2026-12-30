@@ -1058,6 +1058,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
       // R2 yazısı 6 dəqiqə büdcəsinin fetch-indən asılı deyil: 76254 361 saniyədə bitmişdi.
       const kok = opts.filmDir || path.dirname(dir);
       const yerli = Cpr.saxla(kok, sec.id, fayl);
+      if (yerli) qalanPost.caprazIz = require("./media.cjs").hash(fayl);
       const uzaq = await Cpr.saxlaUzaq(sec.id, fayl, { env, f: globalThis.fetch, log: s => setir(log, "post", s, env) }).catch(e => ({ ok:false, sebeb:String(e.message||e).slice(0,80) }));
       setir(log, "post", `${sec.id} — qalan hesab faylı yerli ${yerli ? "yazıldı" : "yazılmadı"}, R2 ${uzaq?.ok ? "yazıldı" : "yazılmadı"}${uzaq?.sebeb ? " ("+uzaq.sebeb+")" : ""}`, env);
     }
@@ -1106,8 +1107,13 @@ async function caprazGonder({ state, dir, env, log, now, f, opts }) {
   const pay = R.plan(state, now, env, { id: is.p.id, pay: "az", az: true });
   const net = is.qalan.find(n => (pay.az || []).includes(n));
   if (!net) return;
+  const iz = require("./media.cjs").hash(is.file);
+  if (is.p.caprazIz && is.p.caprazIz !== iz) { setir(log, "post", is.p.id + " — qalan hesab faylı dəyişib", env); return; }
+  is.p.caprazIz = iz;
+  // İlk dərcdən əvvəl son kadr yoxlaması keçib. Qalan hesab eyni baytları alır.
   const x = { id: is.p.id, title: is.p.title, hash: is.p.hash, nov: is.p.nov, m: "xeber",
     pay: "az", _az: true, davam: true, _capraz: true, _caprazNet: [net], _catib: [...(is.p.nets || [])],
+    ortukYoxlanib: true, blokYoxlanib: true, yoxlamaVersiyasi: require("./son-kadr.cjs").VERSIYA, temizIz: iz,
     publishedAt: new Date((is.p.t || 0) * 1000).toISOString() };
   const rez = await H.rezerv(state, x, { env, fetch: f, now, run: env.GITHUB_RUN_ID || "yerli" });
   if (!rez.ok) { setir(log, "post", is.p.id + " — qalan " + net + " getmədi: " + rez.sebeb, env); return; }
