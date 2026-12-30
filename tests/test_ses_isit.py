@@ -12,10 +12,15 @@ spec.loader.exec_module(isit)
 
 
 class _Resp:
+    def __init__(self):
+        self._left = [b"ID3"]
+
     def read(self, n):
-        return b"ID3"
+        return self._left.pop(0) if self._left else b""
+
     def __enter__(self):
         return self
+
     def __exit__(self, *a):
         return False
 
@@ -25,7 +30,7 @@ class SesIsitTest(unittest.TestCase):
         calls = []
 
         def opener(req, timeout=0):
-            calls.append((req.full_url, req.get_header("Origin"), timeout))
+            calls.append((req.full_url, req.get_header("Origin"), req.get_header("User-agent"), timeout))
             if "pis" in req.full_url:
                 raise TimeoutError("yavaş")
             return _Resp()
@@ -38,11 +43,18 @@ class SesIsitTest(unittest.TestCase):
                 {"id": "b" * 16, "lang": "tr", "sourceUrl": "https://example.com/2", "title": "İki", "source": "TR"},
                 {"id": "c" * 16, "lang": "az", "sourceUrl": "https://apa.az/pis", "title": "Üç", "source": "APA"},
             ]}), encoding="utf-8")
-            self.assertEqual(isit.warm(str(latest), str(seen), opener), 2)
+            self.assertEqual(isit.warm(str(latest), str(seen), opener), 1)
             self.assertEqual(len(calls), 2)
-            self.assertTrue(all(origin == "https://8ulduz.az" and timeout == isit.TIMEOUT for _, origin, timeout in calls))
+            self.assertTrue(all(
+                origin == "https://8ulduz.az" and ua == isit.UA and timeout == isit.TIMEOUT
+                for _, origin, ua, timeout in calls
+            ))
             self.assertIn("dinle.v-z-muradov.workers.dev/ses?", calls[0][0])
-            self.assertEqual(isit.warm(str(latest), str(seen), opener), 0, "eyni xəbər ikinci dəfə isidilmir")
+            self.assertNotIn("Python-urllib", isit.UA)
+            # Uğursuz sorğu növbəti dövrədə yenidən gedir; uğurlu xəbər təkrarlanmır.
+            self.assertEqual(isit.warm(str(latest), str(seen), opener), 0)
+            self.assertEqual(len(calls), 3)
+            self.assertIn("pis", calls[2][0])
 
     def test_pipeline_starts_the_warm_up_without_waiting(self):
         sh = (ROOT / ".github" / "scripts" / "pipeline.sh").read_text(encoding="utf-8")
