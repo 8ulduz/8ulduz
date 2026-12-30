@@ -38,7 +38,6 @@ v2 mərhələ: sahib yoxlama +522 ms, cəm 1326 ms · 09:34:22
 v2 mərhələ: sahib nitq +19 ms, cəm 1345 ms · 09:34:22
 v2 mərhələ: sahib basliq +222 ms, cəm 1567 ms · 09:34:22
 v2 montaj: sahib basliq fakt cəhd 175 · 09:34:35
-v2 az: 4 namizəd (başqa 4): 2135726299671142863 9858dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6408dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6455dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6898dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 4/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9858dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6408dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6455dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6898dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 skip: tg-oxuaze/204804 — təhlükəsizlik rəddi yapışıqdır (qan: Şidd
 v2 skip: tg-xeberleroxu/182419 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 9 digər 1 təsdiq 8 şəxsi 7, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 8 digər 0 təsdiq 8 şəxsi 7, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 AZ 4/6 digər 1/4
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9860dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6409dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6457dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6900dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
