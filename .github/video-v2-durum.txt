@@ -29,7 +29,6 @@ v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 17610 ms · 12:18:40
 v2 ölçü: xeber2 başlayır, video 21 s, nişan 1, başlıq 0, qalan 150 s · 12:18:40
 v2 mərhələ: xeber endirme +0 ms, cəm 13449 ms · 12:18:53
 v2 montaj: xeber endirme tekrar cəhd 1 · 12:19:00
-v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: xeber2 axtaris 2 s, boya 21 s (100), qelem 0 s (0), cem 41 s, video 21 s, 1280x848, yuk 4.2 · 12:19:17
 v2 mərhələ: xeber2 son-kadr +36675 ms, cəm 54285 ms · 12:19:17
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 34, emalda 1, son saatda 2
@@ -93,3 +92,4 @@ v2 skip: 2138205749272531357 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-ikisahil/51365 — təhlükəsizlik rəddi yapışıqdır (usaq: Nəqliyyat vasitəsində həddindən artıq uşaq daşındığı üçün polis maşını saxlayıb.)
 v2 mix: facebook son 60 dəq 3/4 (rezerv 1) redaksiya, xəbər 3/3, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 16:46:12 gün AZ 15 digər 1 təsdiq 15 şəxsi 9, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 4 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10024dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6573dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6620dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7064dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2570dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
