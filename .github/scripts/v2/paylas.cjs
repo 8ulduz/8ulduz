@@ -170,7 +170,9 @@ async function fbIg(file, x, deps) {
           if (n.name === "instagram" && /ProcessingFailedError/.test(sebeb) && !x._igYeniden) {
             x._igYeniden = true;
             const olcu = require("./media.cjs").probe(file);
-            const kod = await require("../sosial-video.cjs").igKodla(buf, Math.min(buf.length, 12e6), olcu?.duration || Number(x.duration) || 30, log);
+            const kod = await require("../sosial-video.cjs").igKodla(buf, Math.min(buf.length, 12e6), olcu?.duration || Number(x.duration) || 30, log, {
+              argsOf: (inp, out, hedefB, dur) => require("../sosial-video.cjs").igKodlaArgs(inp, out, hedefB, dur).flatMap(a => a === "copy" ? ["aac", "-b:a", "128k"] : [a]),
+            });
             if (kod) {
               log("v2 post: instagram — fayl IG formatına yenidən kodlandı, bir dəfə təkrar");
               const r2 = await n.post({ ...meta }, kod, sor, log, async () => {

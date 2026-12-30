@@ -107,16 +107,22 @@ async function silUzaq(id, { env = process.env, f = globalThis.fetch } = {}) {
   const d = await VV.s3(cfg, "DELETE", acar(id), { f }).catch(() => null);
   return Boolean(d?.ok || d?.status === 404);
 }
-function qalan(p, now = Date.now()) {
-  if (!p || p.pay !== "az" || p.proqnoz || !p.nets?.length) return [];
+function qalan(p, now = Date.now(), state) {
+  if (!p || p.pay !== "az" || p.proqnoz) return [];
+  // Eyni videonun Facebook və Instagram qəbzləri ayrı sətirlərdədir. Bir sətrin
+  // hesabına baxmaq o biri hesabı yenidən açıq sayır.
+  const rows = state ? (state.posted || []).filter(x => x && x.id === p.id) : [p];
+  const nets = new Set(rows.flatMap(x => x.nets || []));
+  if (!nets.size) return [];
   // Köhnə təkhesablı qəbzlərin hamısını hər dövrədə soruşmaq Facebook həddini doldurur.
-  if (!ADLAR.includes(p.id) && now - Number(p.t) * 1000 > 3 * 3600e3) return [];
-  return ["facebook", "instagram"].filter(n => !p.nets.includes(n) && !p.cehdVaxt?.[n]);
+  const ilk = Math.min(...rows.map(x => Number(x.t) || now / 1000));
+  if (!ADLAR.includes(p.id) && now - ilk * 1000 > 3 * 3600e3) return [];
+  return ["facebook", "instagram"].filter(n => !nets.has(n) && !rows.some(x => x.cehdVaxt?.[n]));
 }
 function isaretle(state) {
   for (const p of state.posted || []) {
-    if (ADLAR.includes(p.id) || qalan(p).length) {
-      const q = qalan(p);
+    if (ADLAR.includes(p.id) || qalan(p, Date.now(), state).length) {
+      const q = qalan(p, Date.now(), state);
       if (q.length) p.qalan = q; else delete p.qalan;
     }
   }
@@ -141,10 +147,11 @@ async function menbe(p, f = globalThis.fetch) {
   }
   return null;
 }
-function novbeti(state, dir) {
+function novbeti(state, dir, kec = []) {
   isaretle(state);
   for (const p of state.posted || []) {
-    const q = qalan(p);
+    if (kec.includes(p.id)) continue;
+    const q = qalan(p, Date.now(), state);
     if (!q.length) continue;
     const file = yol(dir, p.id);
     if (fs.existsSync(file) && fs.statSync(file).size > 0) return { p, file, qalan: q };
