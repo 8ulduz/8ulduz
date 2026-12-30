@@ -1,30 +1,3 @@
-v2 montaj: baxis yoxlama xidmet cəhd 1 · 15:23:37
-v2 montaj: baxis cəhd 1 · 15:24:38
-v2 montaj: baxis tg-anewzazerbaijani/4765 — yoxlama xidməti cavab vermədi · 15:25:43
-v2 montaj: baxis yoxlama xidmet cəhd 1 · 15:25:43
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 118 s · 15:26:11
-v2 mərhələ: xeber endirme +0 ms, cəm 6374 ms · 15:26:18
-v2 mərhələ: xeber kadr +4285 ms, cəm 10658 ms · 15:26:22
-v2 mərhələ: xeber yoxlama +6870 ms, cəm 17528 ms · 15:26:29
-v2 mərhələ: xeber nitq +3123 ms, cəm 20651 ms · 15:26:32
-v2 montaj: baxis cəhd 1 · 15:26:50
-v2 mərhələ: xeber basliq +103113 ms, cəm 123765 ms · 15:28:15
-v2 montaj: önbaxış xəbərə yol verir · 15:28:17
-v2 mərhələ: xeber ffmpeg +2284 ms, cəm 126049 ms · 15:28:17
-v2 ölçü: xeber başlayır, video 320 s, nişan 3, başlıq 1, qalan 103 s · 15:28:17
-v2 montaj: xeber rss-047adb5d4f8c3462a638 — 6 dəqiqə həddi · 15:28:20
-v2 montaj: xeber ffmpeg kohne cəhd 1 · 15:28:20
-v2 montaj: sahib cəhd 199 · 15:36:10
-v2 mərhələ: sahib endirme +0 ms, cəm 1060 ms · 15:36:11
-v2 mərhələ: sahib kadr +704 ms, cəm 1764 ms · 15:36:12
-v2 mərhələ: sahib yoxlama +565 ms, cəm 2329 ms · 15:36:12
-v2 mərhələ: sahib nitq +24 ms, cəm 2353 ms · 15:36:12
-v2 mərhələ: sahib basliq +306 ms, cəm 2658 ms · 15:36:13
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 328 s · 15:36:20
-v2 mərhələ: xeber endirme +0 ms, cəm 3051 ms · 15:36:23
-v2 mərhələ: xeber kadr +1356 ms, cəm 4406 ms · 15:36:25
-v2 mərhələ: xeber yoxlama +665 ms, cəm 5071 ms · 15:36:25
-v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 15:36:46
 v2 montaj: sahib basliq fakt cəhd 199 · 15:36:46
 v2 montaj: sahib cəhd 109 · 15:36:52
 v2 montaj: xeber tg-flash1news/116546 — 6 dəqiqə həddi · 15:36:52
@@ -34,47 +7,70 @@ v2 mərhələ: sahib kadr +648 ms, cəm 3891 ms · 15:36:55
 v2 mərhələ: sahib yoxlama +598 ms, cəm 4489 ms · 15:36:56
 v2 mərhələ: sahib nitq +16 ms, cəm 4506 ms · 15:36:56
 v2 mərhələ: sahib basliq +197 ms, cəm 4703 ms · 15:36:56
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10220dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6770dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6817dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7260dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2767dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 0
+v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 15:37:28
+v2 montaj: sahib basliq fakt cəhd 109 · 15:37:28
+v2 montaj: sahib cəhd 35 · 15:37:33
+v2 mərhələ: sahib endirme +0 ms, cəm 141 ms · 15:37:33
+v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 15:37:38
+v2 montaj: sahib endirme alinmadi cəhd 35 · 15:37:38
+v2 montaj: sahib cəhd 34 · 15:37:42
+v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 15:37:48
+v2 montaj: sahib endirme alinmadi cəhd 34 · 15:37:48
+v2 montaj: baxis cəhd 1 · 15:37:53
+v2 montaj: baxis 2138263047982760109 — mənbə örtüyü yoxlanmadı · 15:38:30
+v2 montaj: baxis son-kadr xidmet cəhd 1 · 15:38:30
+v2 montaj: sahib cəhd 200 · 15:38:47
+v2 mərhələ: sahib endirme +0 ms, cəm 420 ms · 15:38:48
+v2 mərhələ: sahib kadr +601 ms, cəm 1021 ms · 15:38:48
+v2 mərhələ: sahib yoxlama +518 ms, cəm 1539 ms · 15:38:49
+v2 mərhələ: sahib nitq +18 ms, cəm 1557 ms · 15:38:49
+v2 mərhələ: sahib basliq +215 ms, cəm 1772 ms · 15:38:49
+v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 15:39:07
+v2 montaj: sahib basliq fakt cəhd 200 · 15:39:07
+v2 montaj: sahib cəhd 110 · 15:39:31
+v2 mərhələ: sahib endirme +0 ms, cəm 271 ms · 15:39:31
+v2 mərhələ: sahib kadr +3478 ms, cəm 3749 ms · 15:39:35
+v2 mərhələ: sahib yoxlama +0 ms, cəm 3749 ms · 15:39:35
+v2 mərhələ: sahib nitq +0 ms, cəm 3749 ms · 15:39:35
+v2 mərhələ: sahib basliq +0 ms, cəm 3749 ms · 15:39:35
+v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 15:39:36
+v2 montaj: sahib basliq fakt cəhd 110 · 15:39:36
+v2 montaj: baxis cəhd 2 · 15:39:41
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10220dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6770dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6817dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7260dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2767dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10223dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6772dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6820dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7263dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2770dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10221dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6770dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6817dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7260dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2767dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10223dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6773dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6820dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7263dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2770dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
+v2 montaj: baxis tg-anewzazerbaijani/4765 — yoxlama xidməti cavab vermədi · 15:40:03
+v2 montaj: baxis yoxlama xidmet cəhd 2 · 15:40:03
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10223dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6773dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6820dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7263dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2770dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 28, emalda 1, son saatda 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10221dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6770dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6817dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7261dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2767dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10224dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6773dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6820dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7264dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2770dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 15:37:28
-v2 montaj: sahib basliq fakt cəhd 109 · 15:37:28
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10221dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6770dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6817dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7261dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2767dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 0
-v2 post: tg-cbctvaz/76254 — yerli fayl var
-v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 post: tg-cbctvaz/76254 — yerli fayl var
-v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 montaj: sahib cəhd 35 · 15:37:33
-v2 mərhələ: sahib endirme +0 ms, cəm 141 ms · 15:37:33
-v2 skip: ig-18024046877967593 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17998689078113862 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138274154965356663 — mövzu seçimi bağlıdır
 v2 skip: tg-cbctvaz/76261 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -84,12 +80,16 @@ v2 skip: tg-aztv_resmi/50682 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: 2138266497063551322 — mövzu seçimi bağlıdır
 v2 skip: tg-demokrataz/22625 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138264339614433758 — mövzu seçimi bağlıdır
+v2 skip: ig-18382606864211830 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-oxuaze/204830 — mövzu seçimi bağlıdır
 v2 skip: 2138255783183921253 — mövzu seçimi bağlıdır
 v2 skip: 2138255358598500688 — mövzu seçimi bağlıdır
-v2 skip: tg-metbuat/36317 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10221dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6770dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6818dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7261dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2768dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 3062 ms — gələn 159, blok 10, köhnə 14, təkrar 94, sahib 2, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 0, kvota-az 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10224dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6773dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6820dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7264dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2770dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3007 ms — gələn 159, blok 10, köhnə 14, təkrar 94, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
