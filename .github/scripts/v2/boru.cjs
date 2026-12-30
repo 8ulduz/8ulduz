@@ -370,6 +370,7 @@ async function boru(opts = {}) {
     if (red || !fs.existsSync(hazir.out) || require("./qaralama.cjs").iz(hazir.out) !== hazir.iz) {
       if (x._kataloq) require("./sahne.cjs").yeniden(state,now,x.id);
       (state.baxildi ||= {})[x.id] = now + (red ? 300000 : 30000);
+      setir(log,"post",x.id + " — hazır video getmədi: " + (red || "montaj dəyişib"),env);
       setir(log,"skip",x.id + " — " + (red || "montaj dəyişib"),env);
       if (red && canli) berpaXeber(x,red,state,now,env,f,opts);
       return hesabat;
