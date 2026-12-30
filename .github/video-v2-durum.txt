@@ -29,7 +29,6 @@ v2 montaj: sahib cəhd 32 · 13:58:15
 v2 mərhələ: sahib endirme +0 ms, cəm 5596 ms · 13:58:21
 v2 montaj: sahib rss-077a73732551bf15 — video ünvanı tanınmır · 13:58:26
 v2 montaj: sahib endirme alinmadi cəhd 32 · 13:58:26
-v2 post: tg-cbctvaz/76254 — qalan hesab üçün hazır fayl tapılmadı
 v2 post: tg-vesti_az/103013 — R2 oxu capraz/tg-vesti_az_103013.mp4 200
 v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 31, emalda 1, son saatda 0
@@ -75,9 +74,6 @@ v2 post: sahib 2138145560473522418 — tam, qəbz telegram, facebook, instagram,
 v2 sahib: 2138145560473522418 tam, paylaşıldı mesajı göndərilmir
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
-v2 skip: 2137484712797237629 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137516842851750174 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137649573187477876 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137348505115013476 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137632304486830466 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137901448553808204 — sahibin videosu artıq paylaşılıb
@@ -93,3 +89,7 @@ v2 skip: 2138243709041070269 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 1, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10175dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6724dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6771dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7215dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2721dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 4 növbədə, təzə 0
+v2 secim: 1576 ms — gələn 128, blok 10, köhnə 0, təkrar 93, sahib 4, təcili 0, az 0, dünya 6, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 30-ci saniyədə hazırdır
+v2 fetch: IG sıra -,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 0, saat 0/100, limit
+v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
