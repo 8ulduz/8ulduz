@@ -140,21 +140,53 @@ async function audio(req, env, ctx, src, q, cors) {
   if (!head) {
     const { body, tail } = await tailP;
     if (!tail) return new Response("mətn yoxdur", { status: 422, headers: cors });
-    const r = await tts(env, tail);
-    return r?.ok ? keep(r, body) : new Response("səs yox", { status: 503, headers: cors });
+    const [first, rest] = firstSentence(tail);
+    const r = await tts(env, first);
+    if (!r?.ok) return new Response("səs yox", { status: 503, headers: cors });
+    if (!rest) return keep(r, body);
+    return keep(concatSpeech(r, () => tts(env, rest)), body);
   }
   const r1 = await tts(env, head);
   if (!r1?.ok) return new Response("səs yox", { status: 503, headers: cors });
-  const r2P = tailP.then(async x => ({ body: x.body, r: x.tail ? await tts(env, x.tail) : null }));
+  // İlk cümlə ayrıca: mənbə səslənərkən mətnin əvvəli hazırlanır, qalanı onun ardınca. Dinləyici tam faylı gözləmir.
+  const r2P = tailP.then(async x => {
+    if (!x.tail) return { body: x.body, first: null, rest: "" };
+    const [first, rest] = firstSentence(x.tail);
+    return { body: x.body, first: await tts(env, first), rest };
+  });
   const { readable, writable } = new TransformStream();
   const okP = (async () => {
     await r1.body.pipeTo(writable, { preventClose: true });
-    const { body, r: r2 } = await r2P;
-    if (r2?.ok) await r2.body.pipeTo(writable, { preventClose: true });
+    const { body, first, rest } = await r2P;
+    if (first?.ok) await first.body.pipeTo(writable, { preventClose: true });
+    let restOk = !rest;
+    if (rest) {
+      const r3 = await tts(env, rest);
+      if (r3?.ok) { await r3.body.pipeTo(writable, { preventClose: true }); restOk = true; }
+    }
     await writable.close();
-    return !!r2?.ok && body;   // mətn alınmayıbsa (yalnız başlıq oxunub) keşə yazılmır: 1-2 dəqiqə sonra hazır olan tam səs 24 saat gecikməsin
+    return !!first?.ok && restOk && body;   // mətn alınmayıbsa (yalnız başlıq oxunub) keşə yazılmır: 1-2 dəqiqə sonra hazır olan tam səs 24 saat gecikməsin
   })().catch(async () => { try { await writable.abort(); } catch {} return false; });
   return keep(new Response(readable), okP);
+}
+
+// İlk cümlə və ya qısa abzas: nöqtədən sonra kəsilir. Qalanı ayrıca səslənir ki, ilk səs tez başlasın.
+export function firstSentence(text) {
+  const s = String(text || "").trim();
+  const m = s.match(/^[\s\S]{12,}?[.!?…](?=\s|$)/);
+  if (!m || m[0].length >= s.length) return [s, ""];
+  return [m[0].trim(), s.slice(m[0].length).trim()];
+}
+
+function concatSpeech(first, next) {
+  const { readable, writable } = new TransformStream();
+  (async () => {
+    await first.body.pipeTo(writable, { preventClose: true });
+    const r = await next();
+    if (r?.ok) await r.body.pipeTo(writable, { preventClose: true });
+    await writable.close();
+  })().catch(async () => { try { await writable.abort(); } catch {} });
+  return new Response(readable, { status: 200, headers: { "Content-Type": "audio/mpeg" } });
 }
 
 // Oxunuş lüğəti (Saranın: .github/ses-server/ses-lugat.json + həftəlik əlavələr ses-lugat budağında): işçi açılanda bir dəfə

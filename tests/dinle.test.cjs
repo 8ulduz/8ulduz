@@ -197,7 +197,8 @@ test("dinlə: with the «dinle» server the story streams at once (prepared voic
   await p.play(story);
   const src = "https://dinle.example/ses?u=" + encodeURIComponent(story.sourceUrl) + "&id=" + story.id + "&t=" + encodeURIComponent("Klub prezidenti") + "&s=Sportinfo";
   assert.ok(env.played.includes(src), env.played.join(" | "));
-  assert.equal(env.fetched.length, 0, "əlavə sorğu yoxdur: səs dərhal serverdən");
+  assert.equal(env.els[0].preload, "auto", "axın tam faylı gözləmədən başlayır");
+  assert.equal(env.fetched.length, 0, "əlavə sorğu yoxdur: səs dərhal serverdən, 7 s mətn sorğusu yoxdur");
   assert.equal(p.mode, "file");
   env.els[0].onerror(); await flush();   // server: hələ hazır deyil (503)
   assert.equal(states.at(-1).msg, "Səs hazırlanır…");

@@ -849,6 +849,8 @@ while :; do
   fi
   if [ -e "$STATE/novbe.yeni" ]; then rm -f "$STATE/novbe.yeni"; apply_queue; fi   # xyazici_loop: Videolentin təzə videoları (yerli fayl)
   run_py --fast "$FAST_LIMIT" || echo "sürətli dövrə xəta verdi"
+  # Yeni AZ xəbərin səsi: dövrəni gözlətmir, xəta udulur (sahib, 2026-12-30: xəbər düşən kimi 2–3 saniyə).
+  "$PY" "$CUR/.github/scripts/ses_isit.py" "$WORK/data/latest.json" "$STATE/ses-isit.json" >/dev/null 2>&1 &
   touch "$STATE/heartbeat"
   guard_outputs
   promote_code
