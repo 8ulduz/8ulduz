@@ -46,6 +46,37 @@ test("Facebook-a çıxmış xəbər Instagram üçün gözləyir, eyni fayl saxl
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test("demon dəyişəndə hazır fayl R2-dən qayıdır, Facebook dərci ehtiyatdır", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "8u-capraz-"));
+  const env = { R2_ACCESS_KEY_ID: "k", R2_SECRET_ACCESS_KEY: "s", R2_ENDPOINT: "https://abc.r2.cloudflarestorage.com", R2_BUCKET: "videolar",
+    FB_PAGE_TOKEN: "token" };
+  const govde = Buffer.alloc(2000, 7);
+  const anbar = new Map();
+  const f = async (url, opt = {}) => {
+    const u = String(url);
+    if (u.includes("/capraz/") && (opt.method || "GET") === "PUT") { anbar.set(u.split("/capraz/")[1], Buffer.from(opt.body)); return { ok: true, status: 200, text: async () => "" }; }
+    if (u.includes("/capraz/") && (opt.method || "GET") === "GET") {
+      const b = anbar.get(u.split("/capraz/")[1].split("?")[0]);
+      return b ? { ok: true, status: 200, arrayBuffer: async () => b } : { ok: false, status: 404, arrayBuffer: async () => Buffer.alloc(0) };
+    }
+    if (u.includes("fields=source")) return { ok: true, json: async () => ({ source: "https://video.xx.fbcdn.net/v.mp4" }) };
+    if (u.startsWith("https://video.xx.fbcdn.net/")) return { ok: true, arrayBuffer: async () => govde };
+    return { ok: false, status: 404, json: async () => ({}), arrayBuffer: async () => Buffer.alloc(0), text: async () => "" };
+  };
+  const id = "tg-modern_azz/97297";
+  const file = path.join(dir, "hazir.mp4");
+  fs.writeFileSync(file, govde);
+  assert.equal(await C.saxlaUzaq(id, file, { env, f }), true);
+  const p = { id, pay: "az", nets: ["facebook"], metaId: { facebook: "1709396727306414" } };
+  assert.equal(await C.berpa(dir, p, { env, f }), true);
+  assert.equal(fs.statSync(C.yol(dir, id)).size, 2000);
+  fs.rmSync(C.yol(dir, id));
+  anbar.clear();
+  assert.equal(await C.berpa(dir, p, { env, f }), true);
+  assert.equal(fs.readFileSync(C.yol(dir, id)).equals(govde), true);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test("təzə xəbərdə kənar nişan silinməyəndə kəsim bir dəfə yenidən yığılır", () => {
   const src = fs.readFileSync(path.join(__dirname, "../.github/scripts/v2/media.cjs"), "utf8");
   assert.match(src, /o\.sahib \|\| o\.teze/);
