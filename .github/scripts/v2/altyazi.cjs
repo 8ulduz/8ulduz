@@ -12,6 +12,23 @@ function yaz(file, { env = process.env, log = () => {}, fn = null } = {}) {
   const f = fn || (p => require("../video-yazi.cjs").yaz(p, { env, log }));
   return f(file) || null;
 }
+const nitqUsaqlari = new Set();
+process.once("exit", () => { for (const c of nitqUsaqlari) try { c.kill("SIGKILL"); } catch { /* artıq çıxıb */ } });
+// Təhlükəsizlik baxışı gözlənilərkən nitq ayrıca prosesdə yazılır.
+function yazAsync(file, { env = process.env } = {}) {
+  if (env.VIDEO_YAZI === "0") return Promise.resolve({ audio: false, soz: 0, dil: "", metn: "", hisseler: [] });
+  return new Promise(resolve => {
+    const child = require("node:child_process").fork(require("node:path").join(__dirname, "../video-yazi.cjs"), [], {
+      env, execArgv: [], stdio: ["ignore", "ignore", "ignore", "ipc"]
+    });
+    nitqUsaqlari.add(child);
+    const bitir = y => { nitqUsaqlari.delete(child); resolve(y || null); };
+    child.once("message", bitir);
+    child.once("error", () => bitir(null));
+    child.once("exit", code => { if (code) bitir(null); });
+    child.send({ file, env });
+  });
+}
 // İkinci dinləmədə birinci modelin aşkar etdiyi nitq itməməlidir.
 // video_yazi.py natamam() ilə eyni VAD sərhədi.
 function ehate(aralar=[],his=[],son=180) {
@@ -122,4 +139,4 @@ function sesHissesi(file, rows, run=require("node:child_process").spawnSync, vax
   if(r.status!==0 || !r.stdout?.length) return null;
   return {mime_type:"audio/mpeg",data:r.stdout.toString("base64")};
 }
-module.exports = { sesHissesi, lazim, yaz, hisseler, metn, tamamla, ehate };
+module.exports = { sesHissesi, lazim, yaz, yazAsync, hisseler, metn, tamamla, ehate };
