@@ -78,18 +78,18 @@ v2 post: tg-vesti_az/103013 — R2 oxu capraz/tg-vesti_az_103013.mp4 200
 v2 post: tg-vesti_az/103013 — R2 yazı capraz/tg-vesti_az_103013.mp4 200
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 29, emalda 1, son saatda 0
 v2 post: instagram — son 24 saatda API ilə 73/100
-v2 fetch: yerli dövrə 29999 ms, müddət 11372 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 fetch: AnewZ RSS 6/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 2206 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 5, müddət 11420 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/0/0, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 30000 ms, müddət 11420 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: əlavə lent 63/66, fasilə 5, müddət 11369 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 3/0/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30000 ms, müddət 11369 ms, sayt fasilə 4, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
 v2 fetch: AnewZ RSS 7/7, TikTok fasilə
 v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30002 ms, cavab 79/79, müddət 2166 ms, yeni video yoxdur
-v2 fetch: əlavə lent 63/66, fasilə 5, müddət 11433 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: ilk mənbə Bizim.Media, video 151 s
+v2 fetch: TG axtarışı 30002 ms, cavab 79/79, müddət 2161 ms, yeni video yoxdur
+v2 fetch: əlavə lent 63/66, fasilə 5, müddət 11419 ms, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook limit (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 6/0/0, kanal_404 3, lent_404 2
+v2 fetch: yerli dövrə 30001 ms, müddət 11420 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
