@@ -38,7 +38,6 @@ v2 mərhələ: sahib basliq +202 ms, cəm 5315 ms · 11:30:23
 v2 montaj: sahib basliq fakt cəhd 185 · 11:30:43
 v2 montaj: baxis cəhd 1 · 11:31:22
 v2 ölçü: baxis axtaris 4 s, boya 16 s (25), qelem 0 s (0), cem 80 s, video 53 s, 480x852, yuk 3.7 · 11:32:46
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 14 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 5 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 13 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 12 şəxsi 3
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 9978dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6527dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6575dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7018dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2525dəq sahibin videosu artıq paylaşılıb | rss-34d1926d4947f50656b1 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 skip: 2138194630785351716 — təhlükəsizlik rəddi yapışıqdır (qan: Fu
 v2 skip: tg-Axaraz/144918 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər növbə 15:38:08 gün AZ 12 digər 1 təsdiq 14 şəxsi 9, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 6 xəbər növbə 15:49:24 gün AZ 11 digər 0 təsdiq 14 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 4 digər 1 təsdiq 12 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 9980dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6529dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6576dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7019dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2526dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
