@@ -1,5 +1,3 @@
-v2 mərhələ: sahib basliq +298 ms, cəm 2825 ms · 15:54:15
-v2 mərhələ: xeber yoxlama +1367 ms, cəm 3723 ms · 15:54:16
 v2 mərhələ: xeber nitq +6821 ms, cəm 10544 ms · 15:54:23
 v2 mərhələ: xeber basliq +0 ms, cəm 10544 ms · 15:54:23
 v2 montaj: önbaxış xəbərə yol verir · 15:54:23
@@ -28,11 +26,6 @@ v2 ölçü: baxis axtaris 17 s, boya 0 s (0), qelem 91 s (186), cem 203 s, video
 v2 montaj: baxis 2138298810388316389 — mənbə örtüyü yoxlanmadı · 15:59:02
 v2 montaj: baxis son-kadr xidmet cəhd 1 · 15:59:02
 v2 montaj: baxis cəhd 3 · 15:59:59
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10245dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6794dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6841dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7284dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2791dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182452 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tg-cbctvaz/76254 — yerli fayl var
-v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
-v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 6 s · 16:01:29
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 26, emalda 1, son saatda 0
@@ -74,6 +67,16 @@ v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 26, emalda 1, son saatda 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10245dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6795dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6842dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7285dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2792dəq sahibin videosu artıq paylaşılıb | tg-kulis_az/17982 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 mərhələ: xeber nitq +17261 ms, cəm 19765 ms · 16:02:17
+v2 mərhələ: xeber basliq +589 ms, cəm 20354 ms · 16:02:18
+v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-cbctvaz/76254 — R2 yazı capraz/tg-cbctvaz_76254.mp4 200
+v2 skip: ig-18024046877967593 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17998689078113862 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18104388686657347 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138277143641718921 — mövzu seçimi bağlıdır
@@ -89,7 +92,4 @@ v2 skip: 2138264339614433758 — mövzu seçimi bağlıdır
 v2 skip: ig-18382606864211830 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-oxuaze/204830 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 xəbər növbə 20:03:40 gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 2, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10245dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6795dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6842dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7285dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2792dəq sahibin videosu artıq paylaşılıb | tg-kulis_az/17982 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6094 ms — gələn 197, blok 18, köhnə 21, təkrar 94, sahib 0, təcili 1, az 0, dünya 39, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10246dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6795dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6842dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7285dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2792dəq sahibin videosu artıq paylaşılıb | tg-kulis_az/17982 1dəq keçdi
