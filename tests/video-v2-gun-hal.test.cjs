@@ -108,3 +108,22 @@ test("Facebook fasiləsi və uzun videonun növü bərpa olunur, Instagram və s
   const r=await H.sahibCehd(yeni,g,x,{env,f,now:now+180000});
   assert.deepEqual(r.yalniz,["facebook"]);
 });
+
+test("rezerv yazısının cavabı gecikəndə jurnalda rezerv görünürsə paylaşım davam edir", async () => {
+  const state = H.bos(), now = Date.parse("2026-12-30T16:04:00Z");
+  let content = Buffer.from(JSON.stringify(H.bos())).toString("base64");
+  let put = 0;
+  const f = async (url, opt = {}) => {
+    if (opt.method === "PUT") {
+      put++;
+      content = JSON.parse(opt.body).content;
+      throw new Error("cavab gecikdi");
+    }
+    return { ok:true, status:200, json:async () => ({ sha:"s"+put, content }) };
+  };
+  const r = await H.rezerv(state, { id:"tg-kulis_az/17982", pay:"az", az:true, m:"xeber", _az:true, title:"mahnı" },
+    { env:{ ...env, VIDEO_META_REDAKSIYA:"1", VIDEO_AZ_BOLGU:"minimum" }, fetch:f, now, run:"22" });
+  assert.equal(r.ok, true);
+  assert.ok(r.yalniz.length);
+  assert.equal(put, 1);
+});

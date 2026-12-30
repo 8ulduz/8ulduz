@@ -261,8 +261,9 @@ async function uzaqYaz(env, f = globalThis.fetch, state, versiya) {
   for (let cehd = 0; cehd < 3; cehd++) {
     const r = await f(`https://api.github.com/repos/${repo}/contents/${HAL_YOL}`, {
       method: "PUT", headers: { authorization: `Bearer ${token}`, "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
-      signal: AbortSignal.timeout(8000), body,
-    });
+      signal: AbortSignal.timeout(20000), body,
+    }).catch(() => null);
+    if (!r) return { ok: false, status: 0 };
     if (r.status !== 409 || cehd === 2) return { ok: r.status === 200 || r.status === 201, status: r.status };
   }
 }
@@ -453,7 +454,23 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   kilidTut(namized, is, now);
   if (!kinoQalan) qeydPost(namized, { ...x, _rezerv:yalniz }, now, [], hava);
   if (env.GITHUB_ACTIONS === "true") {
-    const w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
+    let w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
+    if (!w?.ok) {
+      // Cavab gecikəndə yazı düşmüş ola bilər. Yenidən oxu, rezerv görünürsə paylaş.
+      const yox = bos();
+      if (await uzaqAl(yox, env, f)) {
+        const p = (yox.posted || []).findLast(p => p.id === String(x.id) && p.proses && yalniz.every(n => p.hedefler?.includes(n)));
+        if (p) w = { ok: true, status: w?.status || 0 };
+      }
+    }
+    if (!w?.ok) {
+      versiya = {};
+      if (await uzaqAl(namized, env, f, versiya)) {
+        if (!namized.posted.some(p => p.id === String(x.id) && p.proses))
+          qeydPost(namized, { ...x, _rezerv: yalniz }, now, [], hava);
+        w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
+      }
+    }
     if (!w?.ok) return { ok: false, sebeb: `vəziyyət yazılmadı (${w?.status || "?"}), paylaşılmır` };
   }
   // Gözləyərkən başqa videoya gəlmiş qəbzlər və növbədəki dəyişikliklər qalır.
