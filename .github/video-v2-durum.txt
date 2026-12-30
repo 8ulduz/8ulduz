@@ -1,5 +1,3 @@
-v2 montaj: xeber endirme kohne cəhd 1 · 13:39:42
-v2 mərhələ: xeber2 endirme +0 ms, cəm 405 ms · 13:39:42
 v2 mərhələ: xeber2 kadr +2854 ms, cəm 3259 ms · 13:39:45
 v2 mərhələ: xeber2 yoxlama +651 ms, cəm 3910 ms · 13:39:46
 v2 mərhələ: xeber2 nitq +3701 ms, cəm 7611 ms · 13:39:49
@@ -36,9 +34,25 @@ v2 montaj: baxis cəhd 1 · 13:50:23
 v2 mərhələ: xeber nitq +6997 ms, cəm 14286 ms · 13:50:29
 v2 montaj: xeber tg-apa_tv/42246 — 6 dəqiqə həddi · 13:50:48
 v2 montaj: xeber nitq kohne cəhd 1 · 13:50:48
+v2 ölçü: baxis axtaris 2 s, boya 13 s (1), qelem 0 s (0), cem 46 s, video 16 s, 528x360, yuk 2.6 · 13:51:17
+v2 montaj: kino cəhd 9 · 13:51:22
+v2 montaj: kino tg-kulis_az/17364 — səhnədə danışıq yoxdur · 13:51:51
+v2 montaj: kino nitq nitq_yox cəhd 9 · 13:51:51
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2662dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
+v2 post: ig-18114191024537492 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: rss-e518f02812e51c64 — R2 oxu capraz/rss-e518f02812e51c64.mp4 404
+v2 post: rss-e518f02812e51c64 — Facebook nömrəsi və ya açar yoxdur
+v2 post: tg-modern_azz/97297 — R2 oxu capraz/tg-modern_azz_97297.mp4 404
+v2 post: tg-modern_azz/97297 — Facebook source yoxdur: (#4) Application request limit reached
+v2 post: tg-cbctvaz/76254 — yerli fayl var
+v2 post: tg-vesti_az/103013 — yerli fayl var
+v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır
 v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10114dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6711dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7154dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2661dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6713dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2663dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
 v2 post: ig-18114191024537492 — Facebook source yoxdur: (#4) Application request limit reached
@@ -51,21 +65,8 @@ v2 post: tg-vesti_az/103013 — yerli fayl var
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 31, emalda 1, son saatda 0
 v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır
 v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10114dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6711dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7154dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2661dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 ölçü: baxis axtaris 2 s, boya 13 s (1), qelem 0 s (0), cem 46 s, video 16 s, 528x360, yuk 2.6 · 13:51:17
-v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
-v2 post: ig-18114191024537492 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: rss-e518f02812e51c64 — R2 oxu capraz/rss-e518f02812e51c64.mp4 404
-v2 post: rss-e518f02812e51c64 — Facebook nömrəsi və ya açar yoxdur
-v2 post: tg-modern_azz/97297 — R2 oxu capraz/tg-modern_azz_97297.mp4 404
-v2 post: tg-modern_azz/97297 — Facebook source yoxdur: (#4) Application request limit reached
-v2 post: tg-cbctvaz/76254 — yerli fayl var
-v2 post: tg-vesti_az/103013 — yerli fayl var
-v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır
-v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
-v2 montaj: kino cəhd 9 · 13:51:22
+v2 skip: tg-cbctvaz/76252 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138246173362405798 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219671 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138243955942936798 — mövzu seçimi bağlıdır
 v2 skip: 2138240515489566762 — mövzu seçimi bağlıdır
@@ -79,9 +80,9 @@ v2 skip: tg-minval_az/175595 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: tg-qaynarinfo/20323 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-cenublu_az/32893 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 10, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 13 digər 0 təsdiq 15 şəxsi 9, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 4
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10115dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6711dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7155dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2661dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3104 ms — gələn 158, blok 10, köhnə 13, təkrar 90, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 6dəq-az 0, kvota-az 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6713dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2663dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 4248 ms — gələn 158, blok 10, köhnə 13, təkrar 90, sahib 1, təcili 0, az 0, dünya 12, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: ig-18114191024537492 — R2 oxu capraz/ig-18114191024537492.mp4 404
 v2 post: ig-18114191024537492 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: rss-e518f02812e51c64 — R2 oxu capraz/rss-e518f02812e51c64.mp4 404
@@ -90,6 +91,5 @@ v2 post: tg-modern_azz/97297 — R2 oxu capraz/tg-modern_azz_97297.mp4 404
 v2 post: tg-modern_azz/97297 — Facebook source yoxdur: (#4) Application request limit reached
 v2 post: tg-cbctvaz/76254 — yerli fayl var
 v2 post: tg-vesti_az/103013 — yerli fayl var
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: 2138237673491849368 — BƏƏ-nin Füceyrə sahili yaxınlığında ticarət gəmisinə hücum edilib. — mesaj 5185
+v2 post: real görüntü deyil — şəkil, kart, slayd, stok və bank paylaşılmır
+v2 post: tg-cbctvaz/76254 — qalan hesab getmədi
