@@ -1,14 +1,3 @@
-v2 montaj: xeber2 ffmpeg vaxt cəhd 1 · 19:45:12
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 37 s · 19:46:40
-v2 mərhələ: xeber endirme +0 ms, cəm 1535 ms · 19:46:41
-v2 mərhələ: xeber kadr +2715 ms, cəm 4251 ms · 19:46:44
-v2 mərhələ: xeber yoxlama +17043 ms, cəm 21294 ms · 19:47:01
-v2 mərhələ: xeber nitq +0 ms, cəm 21294 ms · 19:47:01
-v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 243 s · 19:47:55
-v2 mərhələ: xeber2 endirme +0 ms, cəm 1930 ms · 19:47:57
-v2 mərhələ: xeber2 kadr +22951 ms, cəm 24882 ms · 19:48:20
-v2 mərhələ: xeber2 yoxlama +0 ms, cəm 24882 ms · 19:48:20
-v2 mərhələ: xeber basliq +78702 ms, cəm 99996 ms · 19:48:20
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 99996 ms · 19:48:20
 v2 ölçü: xeber başlayır, video 217 s, nişan 1, başlıq 0, qalan 221 s · 19:48:20
 v2 montaj: xeber2 rss-276abe9a312ccf8db933 — real görüntü deyil: kart, şəkil, slayd və ya stok · 19:48:37
@@ -34,28 +23,6 @@ v2 montaj: sahib endirme alinmadi cəhd 50 · 19:51:34
 v2 montaj: sahib cəhd 49 · 19:51:54
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 19:52:03
 v2 montaj: sahib endirme alinmadi cəhd 49 · 19:52:03
-v2 sahib: 0 növbədə, təzə 0
-v2 sec: true
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 1, son saatda 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10476dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7025dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7073dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7516dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3023dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 sec: true
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10476dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7026dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7073dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7516dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3023dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 sec: true
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10476dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7026dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7073dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7516dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3023dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 kino: yoxlanılır – Şir evdən getdi
-v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 kino: fayl ünvanı alınmadı
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10477dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7026dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7073dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7517dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3023dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: yoxlanılır – Qaraca qız
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 1, son saatda 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
@@ -70,7 +37,37 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 10477dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
-v2 skip: 2138330062663372971 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10478dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7027dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7074dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7517dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3024dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182465 0dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 27 s · 19:54:32
+v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 37 s · 19:54:32
+v2 mərhələ: xeber endirme +0 ms, cəm 1526 ms · 19:54:34
+v2 mərhələ: xeber2 endirme +0 ms, cəm 1523 ms · 19:54:34
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 mərhələ: xeber kadr +3620 ms, cəm 5146 ms · 19:54:37
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10478dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7027dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7075dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7518dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3025dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182465 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 19:54:54
+v2 montaj: xeber2 tg-mediaaznews/219716 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 19:54:54
+v2 montaj: xeber2 endirme tekrar cəhd 1 · 19:54:54
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10478dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7028dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7075dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7518dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3025dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182465 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: göndəriş jurnalı oxunmadı
+v2 mərhələ: xeber yoxlama +34441 ms, cəm 39587 ms · 19:55:12
+v2 mərhələ: xeber nitq +3 ms, cəm 39590 ms · 19:55:12
+v2 mərhələ: xeber basliq +0 ms, cəm 39590 ms · 19:55:12
+v2 mərhələ: xeber ffmpeg +0 ms, cəm 39590 ms · 19:55:12
+v2 ölçü: xeber başlayır, video 33 s, nişan 1, başlıq 0, qalan 302 s · 19:55:12
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10478dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7028dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7075dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7518dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3025dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182465 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber tg-xeberleroxu/182465 — iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir · 19:55:26
+v2 montaj: xeber ffmpeg yazi cəhd 1 · 19:55:26
+v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
+v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
 v2 skip: 2138328305774239823 — mövzu seçimi bağlıdır
 v2 skip: 2138328076735983648 — mövzu seçimi bağlıdır
 v2 skip: ig-17968741110269562 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -83,13 +80,16 @@ v2 skip: tg-qaynarinfo/20330 — 6 dəqiqə həddi və ya dərc vaxtı məlum de
 v2 skip: 2138321681835831369 — mövzu seçimi bağlıdır
 v2 skip: ig-18113830934213825 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 22 digər 1 təsdiq 17 şəxsi 14, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 2 xəbər açıq gün AZ 21 digər 0 təsdiq 18 şəxsi 13, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 4 digər 1 təsdiq 15 şəxsi 5
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 10478dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7027dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7074dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7517dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3024dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182465 0dəq keçdi
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10479dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7028dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7075dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7519dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3025dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 14459 ms — gələn 206, blok 22, köhnə 23, təkrar 94, sahib 0, təcili 1, az 1, dünya 35, geniş 0, 6dəq-az 2, kvota-az 0
-v2 fetch: AnewZ RSS 5/7, TikTok fasilə
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 27 s · 19:54:32
-v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 37 s · 19:54:32
-v2 fetch: TG axtarışı 43506 ms, cavab 79/79, müddət 16057 ms, yeni video var
-v2 mərhələ: xeber endirme +0 ms, cəm 1526 ms · 19:54:34
-v2 mərhələ: xeber2 endirme +0 ms, cəm 1523 ms · 19:54:34
+v2 secim: 10333 ms — gələn 204, blok 22, köhnə 23, təkrar 94, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 2/6, TikTok fasilə
+v2 fetch: TG axtarışı 54173 ms, cavab 79/79, müddət 26062 ms, yeni video yoxdur
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: yoxlanılır – O qızı tapın
+v2 kino: fayl ünvanı alınmadı
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: digər mənbələr 10 dəqiqə sonra yoxlanacaq
+v2 kino: növbəti cəhd gözlənilir 0
+v2 fetch: əlavə lent 47/67, fasilə 4, müddət 26077 ms, APA Sport xeta, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Beyləqan RİH vaxt, Ağdaş RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Culfa RİH vaxt, Babək RİH vaxt, Sədərək RİH vaxt, Ordubad RİH vaxt
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
