@@ -88,6 +88,28 @@ test("Telegram diaqnostikası yalnız kanal icazəsini oxuyur",async()=>{
   };
   a.equal(await E.kanal({TELEGRAM_BOT_TOKEN:"test"},mock),true);
 });
+test("Yer bağlı olanda təzə xəbər montaja girir, hazır fayl yer açılana qədər qalır",t=>{
+  const dir=qovluq(t),s=H.bos(),M=v("montaj"),now=Date.now();
+  for (let i=0;i<5;i++) s.posted.push({id:"az"+i,pay:"az",az:true,t:Math.floor((now-300000*i)/1000),
+    nets:["facebook","instagram","youtube","tiktok"],
+    vaxt:{facebook:now-1000,instagram:now-1000,youtube:now-1000,tiktok:now-1000}});
+  const xeber={id:"tg-yeni/1",nov:"tg",m:"xeber",sahib:false,source:"APA",lang:"az",
+    title:"Bakıda yeni metro stansiyası istifadəyə verildi",text:"Bakıda yeni metro stansiyası istifadəyə verildi",
+    publishedAt:new Date(now-90000).toISOString(),url:"https://cdn.example/a.mp4"};
+  a.equal(require("../.github/scripts/v2/ritm.cjs").plan(s,now,{VIDEO_META_REDAKSIYA:"1"}).xeberYer,false);
+  let say=0;
+  const baslat=()=>{
+    const child=new (require("node:events").EventEmitter)();
+    child.send=({x})=>{say++;child.emit("message",{hazir:{sec:x,iz:"b"}})};
+    return child;
+  };
+  const opt={state:s,dir,env:{VIDEO_META_REDAKSIYA:"1"},log(){},now,saxla:true,baslat};
+  a.equal(M.hazirla([xeber],opt),null);
+  a.equal(say,1);
+  a.equal(M.hazirla([xeber],opt),null);
+  a.equal(say,1);
+  M.isler.clear();
+});
 test("Saat limiti videonu hazırlamağa mane olmur, hazır surət yer açılana qədər qalır",t=>{
   const dir=qovluq(t),s=H.bos(),M=v("montaj");
   let say=0;

@@ -229,11 +229,20 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
         ({s})=>atom(s,m,id,now,playlist));
     } catch(e) {
       if (playlist) { kecid.delete(id); throw e; }
-      if (e.message==="503" || (!m.tv && e.message==="404")) kecid.add(id);
-      if (!m.tv || e.message!=="404") throw e;
-      merhele="kart";
-      list = await lent(state,"kart",HOST+"/channel/"+id+"/videos",f,stop,3200000,now,
-        data=>kartlar(data,m,id,now));
+      // Atom lent GitHub runner-dən 503 verir, yükləmə siyahısı da eyni
+      // cavabı alır. Kanalın açıq video səhifəsi işləyir. Yalnız dəqiqəsi
+      // bilinən və 6 dəqiqəlik pəncərədə olan kart götürülür.
+      if (e.message==="503") {
+        merhele="kart";
+        list = await lent(state,"kart",HOST+"/channel/"+id+"/videos",f,stop,3200000,now,
+          data=>kartlar(data,m,id,now));
+      } else {
+        if (!m.tv && e.message==="404") kecid.add(id);
+        if (!m.tv || e.message!=="404") throw e;
+        merhele="kart";
+        list = await lent(state,"kart",HOST+"/channel/"+id+"/videos",f,stop,3200000,now,
+          data=>kartlar(data,m,id,now));
+      }
     }
     const unique = new Map();
     for (const x of list) if (!unique.has(x.id) || unique.get(x.id).publishedAt>x.publishedAt) unique.set(x.id,x);

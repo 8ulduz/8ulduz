@@ -218,17 +218,20 @@ test("404-dən sonra eyni kanalın yükləmələr siyahısı yoxlanır, yad kana
     assert.equal(new URL(urls[1]).searchParams.get("playlist_id"),pid);
   }
 });
-test("503-dən sonra növbəti dövrə həmin kanalın yükləmələrini soruşur, sorğu sayı artmır",async()=>{
+test("503 olanda eyni dövrə kanalın açıq video səhifəsindən dəqiqəsi bilinən təzə kartı götürür",async()=>{
+  const card = rel=>JSON.stringify({lockupViewModel:{
+    lockupMetadataViewModel:{title:{content:title}},accessibilityLabel:rel,contentId:vid,contentType:"LOCKUP_CONTENT_TYPE_VIDEO"
+  }});
   const urls=[];
   const f=async u=>{
     urls.push(u);
-    return urls.length===1 ? new Response("",{status:503}) : new Response(atom(entry()));
+    if (String(u).includes("/feeds/")) return new Response("",{status:503});
+    return new Response(page+card("2 minutes ago"),{headers:{date:new Date(now-5000).toUTCString()}});
   };
-  assert.deepEqual(await Y.oxu(report,{now,f}),[]);
-  assert.equal(urls.length,1);
-  assert.equal((await Y.oxu(report,{now:now+120000,f})).length,1);
+  const [x]=await Y.oxu(report,{now,f});
   assert.equal(urls.length,2);
-  assert.equal(new URL(urls[1]).searchParams.get("playlist_id"),"UU"+id.slice(2));
+  assert.match(urls[1],/\/channel\/UCPSpgPJwGhr5uB0Uui8Lj8g\/videos$/);
+  assert.equal(x.publishedAt,iso(185000));
   const codes=[];
   await Y.oxu(report,{now,f:async()=>new Response("",{status:503,headers:{"retry-after":"300"}}),hal:k=>codes.push(k)});
   assert.deepEqual(codes,["limit"]);

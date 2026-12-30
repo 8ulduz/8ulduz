@@ -138,4 +138,9 @@ test("gec bağlanan köhnə rezerv cari saatın yerini tutmur", () => {
   assert.equal(H.kohneCehd(state,now),true);
   assert.equal(state.posted[0].cehdVaxt.facebook, state.posted[0].t*1000);
   assert.equal(R.hesab(state,"facebook",now).rezerv,0);
+  const uzaq=structuredClone(state);
+  uzaq.posted[0].cehdVaxt.facebook=now-60000;
+  H.birlesdir(state,uzaq);
+  assert.equal(state.posted[0].cehdVaxt.facebook, state.posted[0].t*1000);
+  assert.equal(R.hesab(state,"facebook",now).rezerv,0);
 });

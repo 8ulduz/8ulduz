@@ -156,6 +156,8 @@ function birlesdir(local, remote) {
       if (Object.keys(vaxt).length) old.vaxt = vaxt;
       if (Object.keys(metaId).length) old.metaId = metaId;
       if (Object.keys(cehdVaxt).length) old.cehdVaxt = cehdVaxt;
+      // Uzaq nüsxədəki gec bağlanma vaxtı düzəlişi geri qaytarmasın.
+      kohneCehd({ posted: [old] });
       if (Object.keys(derceCatmadi).length) old.derceCatmadi = derceCatmadi;
       old.nets = nets;
       continue;

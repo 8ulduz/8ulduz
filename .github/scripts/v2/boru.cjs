@@ -263,8 +263,10 @@ async function boru(opts = {}) {
   // Növbə müvəqqəti oxunmasa belə gedən şəxsi montaj öz yerini saxlayır.
   const sahibGozleyir = sira.some(x => x.sahib) ||
     (canli && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").sahibGedir());
+  // Yer bağlı olanda da təzə xəbər hazırlanır. Hazır fayl yer açılanda
+  // gözləyir; 6 dəqiqə keçibsə paylaşılmır.
   const sexsiNovbe = () => [...sira.filter(x=>x.sahib), ...kecen.filter(x=>!x.sahib &&
-    pay.xeberYer && (Q.azSayilir(x) || require("./montaj.cjs").namelum(x,now)))];
+    (Q.azSayilir(x) || (pay.xeberYer && require("./montaj.cjs").namelum(x,now))))];
   if (canli) {
     const VB = require("../video-blok.cjs");
     blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now }) : VB.bos();

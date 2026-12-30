@@ -46,7 +46,7 @@ test("49 nasaz kanal bir sorğuda, 50-dən artıq kanal iki qrupda yoxlanır",as
     ids.push(id);
     const codes=[];
     await Y.oxu(row,{f,now,hal:(k,s)=>codes.push([k,s])});
-    assert.deepEqual(codes,[["xeta","lent_503"]]);
+    assert.deepEqual(codes,[["xeta","kart_503"]]);
   }
   await read(0,group.slice(0,49));
   await read(29,group);
@@ -65,7 +65,7 @@ test("503-dən sonra kanallar birlikdə yoxlanır, sayı artan digər kanal 30 s
   for (const row of failed) {
     const result=[];
     await Y.oxu(row,{now,f,hal:(k,s)=>result.push([k,s])});
-    assert.deepEqual(result,[["xeta","lent_503"]]);
+    assert.deepEqual(result,[["xeta","kart_503"]]);
   }
   assert.deepEqual(await read(0),[]);
   assert.equal(requests("channels").length,1);
@@ -95,7 +95,8 @@ test("503-dən sonra kanallar birlikdə yoxlanır, sayı artan digər kanal 30 s
     assert.deepEqual(q.get("id").split(",").sort(),failed.map(x=>x.kanal).sort());
   }
   assert.equal(calls.filter(c=>c.url.href===oauth).length,1);
-  assert.equal(calls.length,2+1+6+3);
+  // Hər nasaz kanal Atom 503-dən sonra bir dəfə video səhifəsini də soruşur.
+  assert.equal(calls.length,2+2+1+6+3);
   for (const {url,opts} of [...requests("channels"),...requests("playlistItems")]) {
     assert.equal(opts.redirect,"error");
     assert.equal(opts.headers.authorization,"Bearer test-token");
