@@ -23,7 +23,6 @@ v2 montaj: xeber endirme tekrar cəhd 1 · 18:56:23
 v2 montaj: baxis 2138315557518586225 — iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir · 18:56:23
 v2 montaj: baxis ffmpeg yazi cəhd 2 · 18:56:23
 v2 montaj: baxis cəhd 2 · 18:56:34
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 10420dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6969dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2967dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
@@ -74,9 +73,6 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels v
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 10422dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6972dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7019dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7462dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2969dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: göndəriş jurnalı oxunmadı
-v2 skip: tg-qaynarinfo/20330 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138321681835831369 — mövzu seçimi bağlıdır
-v2 skip: ig-18113830934213825 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138319213257494901 — mövzu seçimi bağlıdır
 v2 skip: 2138317138314035364 — mövzu seçimi bağlıdır
 v2 skip: ig-18175221859479190 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +89,7 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 10422dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 7749 ms — gələn 210, blok 25, köhnə 20, təkrar 94, sahib 0, təcili 0, az 1, dünya 40, geniş 0, 6dəq-az 1, kvota-az 0
 v2 hava: sabahın hava proqnozu üçün açıq hesab yoxdur
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2279 ms, yeni video var
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 21, emalda 1, son saatda 0
