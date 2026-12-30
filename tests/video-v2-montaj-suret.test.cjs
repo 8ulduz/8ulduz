@@ -23,7 +23,27 @@ test("uzun xəbər kadr və nitqdən əvvəl kəsilir", () => {
   assert.ok(kes > 0 && kes < kadr && kes < nitq);
 });
 
-test("uzun xəbər ağır montajdan əvvəl 59 saniyəyə kəsilir", () => {
+test("uzun xəbər kəsimi 59 saniyə həddini və səs pəncərəsini işlədir", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "8u-kes-"));
+  const file = path.join(dir, "in.mp4");
+  fs.writeFileSync(file, "mənbə");
+  const cagri = [];
+  const pcm = Buffer.alloc(70 * 16000);
+  for (let s = 11; s < 70; s++) pcm.writeInt16LE(2000, s * 16000);
+  const kes = MD.xeberKes(file, 70, 59, (cmd, args) => {
+    cagri.push(args);
+    if (args.includes("s16le")) return { status: 0, stdout: pcm };
+    fs.writeFileSync(file + ".kes.mp4", "kəsik");
+    return { status: 0 };
+  });
+  assert.equal(kes.ok, true);
+  assert.equal(kes.bas, 11);
+  assert.ok(cagri[1].includes("-t") && cagri[1][cagri[1].indexOf("-t") + 1] === "59");
+  assert.equal(fs.readFileSync(file, "utf8"), "kəsik");
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("uzun xəbər ağır montajdan əvvəl 59 saniyəyə kəsilir", { skip: require("node:child_process").spawnSync("ffmpeg", ["-version"]).status !== 0 }, () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "8u-kes-"));
   const file = path.join(dir, "in.mp4");
   const r = require("node:child_process").spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-y",
