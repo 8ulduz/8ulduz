@@ -33,8 +33,6 @@ v2 mərhələ: xeber nitq +5451 ms, cəm 13741 ms · 16:32:00
 v2 mərhələ: xeber basliq +11306 ms, cəm 25047 ms · 16:32:11
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 25047 ms · 16:32:11
 v2 ölçü: xeber başlayır, video 69 s, nişan 1, başlıq 0, qalan 316 s · 16:32:11
-v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 25, emalda 1, son saatda 1
 v2 mix: facebook son 60 dəq 0/4 (rezerv 2) redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 17 digər 1 təsdiq 15 şəxsi 11, instagram son 60 dəq 1/4 (rezerv 2) redaksiya, xəbər 1/3, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 0 təsdiq 15 şəxsi 10, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 5
 v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 10276dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6826dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6873dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7316dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2823dəq sahibin videosu artıq paylaşılıb | tg-azxeber1/67063 3dəq eyni hadisə 13 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
@@ -68,24 +66,9 @@ v2 post: 2138282614351913270 — Hakim və oyunçu qarşıdurmaları — faceboo
 v2 merhele: 2138282614351913270 — aşkar 6873 s, endirmə 1 s, tərcümə 5 s, montaj 150 s, yükləmə 121 s, cəmi 7161 s
 v2 gecikme: 2138282614351913270 — Hakim və oyunçu qarşıdurmaları — aşkar 6873 s, endirmə 1 s, tərcümə 5 s, montaj 150 s, yükləmə 121 s, cəmi 7161 s, təzə deyil facebook=https://www.facebook.com/reel/1195585159617057 instagram=https://www.instagram.com/reel/DhlFtIzNuHq/ telegram=https://t.me/sekkizulduz_az/2298
 v2 post: facebook — https://www.facebook.com/reel/1517198597026887
-v2 fetch: yerli dövrə 30001 ms, müddət 16866 ms, sayt fasilə 7, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,icaze,icaze,ok,icaze,ok,icaze FB sıra vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: IG sıra kes/577/8/6/0,vaxt/-/0/0/0,kes/425/8/6/0,kes/395/8/3/3,kes/518/8/3/0,kes/334/8/1/1,kes/244/8/3/1,kes/211/8/4/2,ok/1/8/2/0,kes/91/8/3/3,kes/304/8/1/0,kes/61/8/2/2,kes/31/8/2/2,-,-,kes/274/8/8/8,kes/121/8/5/5,-, sorğu 1, saat 17/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2332 ms, yeni video yoxdur
 v2 ölçü: baxis axtaris 8 s, boya 40 s (99), qelem 0 s (0), cem 108 s, video 52 s, 480x852, yuk 3.0 · 16:35:49
-v2 fetch: əlavə lent 38/64, fasilə 7, müddət 16862 ms, APA Sport xeta, Konkret.az format, İnterPress format, Tia.az format, Yeni Azərbaycan format, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt, DSMF vaxt, DOST Agentliyi vaxt, Məşğulluq Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sə
-v2 fetch: yerli sayt 17/18, YouTube 54/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30000 ms, müddət 16862 ms, sayt fasilə 7, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,icaze,icaze,ok,icaze,ok,icaze FB sıra vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 merhele: instagram hazırlıq 140 s, növbə 0 s, qalıb 67 s
 v2 post: instagram — son 24 saatda API ilə 73/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2284 ms, yeni video var
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
 v2 post: instagram — https://www.instagram.com/reel/DhlF9AJFe2D/
 v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-orduaz/87341 — 🇦🇿Baş Qərargah rəisi Quru Qoşunlarının bir neçə hərbi hissəsində olub — facebook, instagram
@@ -93,3 +76,20 @@ v2 merhele: tg-orduaz/87341 — aşkar 33 s (ilk oxunuş 24 s, növbə 9 s), end
 v2 gecikme: tg-orduaz/87341 — 🇦🇿Baş Qərargah rəisi Quru Qoşunlarının bir neçə hərbi hissəsində olub — aşkar 33 s (ilk oxunuş 24 s, növbə 9 s), endirmə 2 s, tərcümə 8 s, montaj 94 s, yükləmə 160 s, cəmi 307 s, təzə facebook=https://www.facebook.com/reel/1517198597026887 instagram=https://www.instagram.com/reel/DhlF9AJFe2D/
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2137141644705062991 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137082804160877011 — təhlükəsizlik rəddi yapışıqdır (usaq: Qızın əyləncə attraksionunda keçirdiyi emosional anlar görüntülənib.)
+v2 skip: 2137601975009370413 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137601309196902638 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137602286415196577 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137430775930728532 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137484712797237629 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137516842851750174 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137649573187477876 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137348505115013476 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137632304486830466 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137901448553808204 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
+v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138274154965356663 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 (rezerv 2) redaksiya, xəbər 1/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 56 xəbər açıq gün AZ 18 digər 1 təsdiq 15 şəxsi 11, instagram son 60 dəq 1/4 (rezerv 2) redaksiya, xəbər 1/3, əlavə qəbz 1 xəbər açıq gün AZ 17 digər 0 təsdiq 15 şəxsi 11, youtube son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 5
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 10283dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6833dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6880dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7323dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2830dəq sahibin videosu artıq paylaşılıb
