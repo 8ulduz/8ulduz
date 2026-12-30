@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>8ulduz.az • Aparıcı çəkilişi</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;color:#f0f7ff;background:#091627;margin:0}main{max-width:940px;padding:16px;margin:auto}header,.buttons{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:14px}header b{font-size:24px;letter-spacing:-1px}b span{color:#ffad19}small{color:#a9c1da}#clock{font:600 16px monospace;color:#93f4e6}section{display:grid;grid-template-columns:45% 1fr;gap:26px;align-items:center}h1{letter-spacing:-1px;font-size:clamp(21px,3.5vw,34px);line-height:1.22;margin:16px 0}p{color:#bdd4eb}video{display:block;width:100%;height:100%;object-fit:cover}figure{position:relative;margin:0;aspect-ratio:9/16;overflow:hidden;border-radius:18px;background:#040e19;max-height:75vh;justify-self:center;width:auto;max-width:100%}#guide{position:absolute;inset:3% 8%;border:1px dashed #b4f8e3bb;border-radius:16%;display:grid;place-content:center;pointer-events:none}#guide::before,#guide::after{content:"";position:absolute;width:50%;height:1px;background:#7ef7d9;left:25%;top:0}#guide::after{top:auto;bottom:0}#count{font:bold 66px system-ui;filter:drop-shadow(0 2px 10px black)}button,a{font:inherit;font-weight:650;border:0;background:#5dedcf;border-radius:12px;cursor:pointer;color:#041a27;text-decoration:none;padding:12px 16px}#switch,#again{background:#213852;color:#ecf5ff}#finish{background:#fbbea7}progress{display:block;width:100%;height:7px;accent-color:#69ecd7;margin:18px 0}#note{font-weight:600;color:#ffbe58;min-height:25px}[hidden]{display:none!important}button:disabled{opacity:.5}footer{margin-top:20px;font-size:14px;color:#b0bfd0}body.live footer{display:none}@media(max-width:640px){section{display:flex;flex-direction:column;gap:8px}figure{height:36vh;width:auto;order:2}article{width:100%}header{margin:0}h1{margin:7px 0}p{font-size:14px;margin:5px 0}progress{margin:10px 0}.buttons{margin:10px 0}button,a{font-size:14px}}
+</style>
+<main><header><b>8<span>ulduz</span>.az</b><small>Aparıcı çəkilişi</small><div id="clock">00 / 50 san</div></header>
+<section><figure><video playsinline muted autoplay></video><div id="guide"><span id="count"></span></div></figure>
+<article><div id="note">Kamera hələ bağlıdır</div>
+<h1 id="line">Aparıcının tam boy çəkilişi</h1>
+<p id="hint">Telefonu şaquli və sabit yerləşdirin. Sadə və ya yaşıl fon seçin. Üzünüzə qabaqdan işıq düşsün. Başınız və ayaqqabılarınız kadrda qalsın.</p>
+<progress max="50" value="0"></progress>
+<div class="buttons"><button id="open">Kameranı aç</button><button id="switch" hidden>Kameranı dəyiş</button><button id="start" hidden>Çəkilişə başla</button><button id="finish" hidden>Dayandır</button><a id="save" hidden>Videonu saxla</a><button id="again" hidden>Yenidən çək</button></div>
+</article></section>
+<footer>Yalnız özünüzü və ya istifadəyə razılıq verən aparıcını çəkin. Mikrofon tələb olunmur. Nümunə mətni həqiqətən səsləndirin. Mətn, taymer və çərçivə videoya düşmür. Fayl yalnız cihazda saxlanılır. Kamera açılmırsa, telefonun kamera tətbiqi ilə 50 saniyə tam boy çəkin. Dördüncü saniyədə aparıcı öz sol əli ilə yana işarə etsin, sonra kameraya baxaraq təbii danışsın.</footer></main>
+<script>
+const get=id=>document.getElementById(id),video=document.querySelector("video"),bar=document.querySelector("progress");
+const script=[
+[0,"Kameraya baxın","Salam, hörmətli izləyicilər. Bu gün Bakıdayıq."],
+[2.8,"Öz sol əlinizlə yana işarə edin","Ekranda şəhərin səhər görüntülərini görürsünüz."],
+[6.2,"Kameraya qayıdın","Günün ilk saatlarında sahil boyunca gəzənlərin sayı artır."],
+[11,"Təbii danışın","Dənizdən əsən yüngül külək ağacların yarpaqlarını tərpədir."],
+[16,"Əllərinizi sərbəst saxlayın","Velosiped sürənlər öz zolaqları ilə hərəkət edir. Bəziləri isə qaçışa çıxıb."],
+[22,"Kameraya baxın","Bir qədər aralıda, köhnə şəhərin dar küçələrində kiçik mağazalar açılır."],
+[28,"Söhbət edirmiş kimi davam edin","Burada çalışan sənətkarlar əl işlərini vitrinlərə düzürlər."],
+[33,"Təbii fasilə verin","Bəs qonaqların diqqətini ən çox nə çəkir?"],
+[37,"Yüngül jest edə bilərsiniz","Rəngarəng xalçalar, mis qablar və əl ilə çəkilmiş kiçik rəsmlər."],
+[43,"Xəbəri yekunlaşdırın","Şəhərdən bu dəfəlik bu qədər. Diqqətinizə görə təşəkkür edirik."],
+[48,"Sakit dayanın","Kameraya baxın və dodaqlarınızı bağlayın."]];
+let stream,rec,front=true,timer,url;
+const show=(...ids)=>{for(const el of document.querySelectorAll('.buttons>*'))el.hidden=!ids.includes(el.id)};
+function closeCam(){stream?.getTracks().forEach(t=>t.stop());stream=null}
+async function camera(){
+ closeCam();show();video.controls=false;video.removeAttribute("src");if(url){URL.revokeObjectURL(url);url=null}
+ try{
+ if(!window.MediaRecorder)throw Error();
+ stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:front?"user":"environment",width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30}}});
+ video.srcObject=stream;await video.play();
+ video.style.transform=front?"scaleX(-1)":"none";
+ get("guide").hidden=false;get("note").textContent="Kadrı yoxlayın";get("line").textContent="Baş və ayaqlar çərçivədə qalsın.";
+ get("hint").textContent="Başlatdıqdan sonra 5 saniyə vaxtınız olacaq. Görünən cümlələri ucadan oxuyun.";
+ show("start","switch");
+ }catch{closeCam();get("note").textContent="Kamera açılmadı";get("line").textContent="Faylı Chrome və ya Safari-də açın və kameraya icazə verin.";show("open")}
+}
+get("open").onclick=camera;get("again").onclick=camera;get("switch").onclick=()=>{front=!front;camera()};
+get("start").onclick=()=>{
+ const chunks=[];const mimeType=["video/mp4","video/webm;codecs=vp8","video/webm"].find(s=>MediaRecorder.isTypeSupported(s));
+ try{rec=new MediaRecorder(stream,{...(mimeType?{mimeType}:{}),videoBitsPerSecond:5000000})}catch{get("note").textContent="Brauzer video qeydini dəstəkləmir.";return}
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{
+ clearInterval(timer);closeCam();document.body.className="";
+ const file=new Blob(chunks,{type:rec.mimeType});url=URL.createObjectURL(file);
+ video.srcObject=null;video.autoplay=false;video.controls=true;video.style.transform="";video.src=url;get("guide").hidden=true;
+ get("save").href=url;get("save").download="8ulduz-aparici."+(rec.mimeType.includes("mp4")?"mp4":"webm");
+ get("note").textContent=bar.value<49?"Çəkiliş erkən dayandı":"Çəkiliş hazırdır";
+ get("line").textContent="Videonu yoxlayıb cihazda saxlayın.";get("hint").textContent="Heç yerə göndərilməyib.";show("save","again")};
+ show("finish");bar.value=0;get("clock").textContent="00 / 50 san";document.body.className="live";
+ get("hint").textContent="";get("line").textContent=script[0][2];get("note").textContent="Hazır olun";
+ let start=performance.now()+5000;
+ timer=setInterval(()=>{
+ const now=performance.now();if(now<start){get("count").textContent=Math.ceil((start-now)/1000);return}
+ if(rec.state==="inactive"){rec.start(1000);start=now;get("count").textContent=""}
+ const t=(now-start)/1000;bar.value=t;get("clock").textContent=String(Math.floor(t)).padStart(2,"0")+" / 50 san";
+ const row=script.filter(r=>r[0]<=t).pop();get("note").textContent=row[1];get("line").textContent=row[2];
+ if(t>=50)get("finish").click()
+ },100);
+};
+get("finish").onclick=()=>{clearInterval(timer);get("count").textContent="";if(rec.state==="recording")rec.stop();else{document.body.className="";show("start","switch")}};
+window.addEventListener("pagehide",closeCam);
+</script></html>

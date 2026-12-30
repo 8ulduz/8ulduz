@@ -98,3 +98,28 @@ export function score({lips,cues},levels=[]) {
   }
   return {phrases,beats,blinks};
 }
+
+const pulse=(d,width)=>Math.exp(-(d*d)/(width*width));
+export const clamp=x=>Math.min(1,Math.max(0,x));
+// Minimum jerk — həm sürət, həm də təcil hər iki ucdan sıfıra yaxınlaşır.
+export function ease(q) {
+  const x=clamp(q);
+  return x*x*x*(10+x*(-15+6*x));
+}
+export const arc=(d,rise,fall)=>pulse(d,rise+(fall-rise)*ease(.5+d/(rise+fall)));
+
+export function articulation(ms,lips) {
+  let open=0,round=0,closed=0;
+  for(const [at,ch] of lips) {
+    const d=ms-at;
+    if(d < -240) break;
+    if(d > 240) continue;
+    if("mbp".includes(ch)) closed=Math.max(closed,arc(d,52,39));
+    else {
+      const o="aeə".includes(ch) ? 1 : "ouöü".includes(ch) ? .77 : .48;
+      open+=(1-open)*arc(d,79,68)*o;
+      if ("ouöüşç".includes(ch)) round+=(1-round)*arc(d,98,73);
+    }
+  }
+  return [open*(1-closed),round];
+}

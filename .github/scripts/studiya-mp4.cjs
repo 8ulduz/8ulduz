@@ -6,9 +6,9 @@ const { execFileSync } = require("node:child_process");
 const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "../..");
 
-async function main(folder, id, media, out) {
+async function main(folder, id, media, out, recording) {
   if (!/^[a-f0-9]{16}$/.test(id) || !/\.(?:mp4|webp|png|jpe?g)$/i.test(media) || !/\.mp4$/i.test(out))
-    throw Error("Giriş: .metn xəbər_id şəkil_və_ya_mp4 çıxış.mp4");
+    throw Error("Giriş: .metn xəbər_id şəkil_və_ya_mp4 çıxış.mp4 [çəkiliş_qovluğu]");
   const read = f => JSON.parse(fs.readFileSync(path.join(folder, f), "utf8"));
   const row = read(id.slice(0, 2) + ".json")[id];
   if (!/^\w{16}-\d{13}\.json$/.test(row?.efir) || !row.efir.startsWith(id + "-")) throw Error("Hazır oxunuş yoxdur");
@@ -27,20 +27,24 @@ async function main(folder, id, media, out) {
     await page.route("**/*", route => {
       const url = new URL(route.request().url());
       if (url.pathname === "/") return route.fulfill({contentType:"text/html", body:"<!doctype html><body></body>"});
-      if (/^\/assets\/(aparici|studiya|jest|nitq)\.(js|webp)$/.test(url.pathname)) return route.fulfill({path:path.join(root,url.pathname)});
+      if (/^\/assets\/(aparici|studiya|jest|nitq|cekilis)\.(js|webp)$/.test(url.pathname)) return route.fulfill({path:path.join(root,url.pathname)});
+      if (/^\/assets\/aparici\/(kadr\.mp4|ses\.webp|plan\.json)$/.test(url.pathname)) {
+        const dir=recording || path.join(root,"assets/aparici");
+        return route.fulfill({path:path.join(dir,path.basename(url.pathname))});
+      }
       if (url.pathname === "/packet") return route.fulfill({json:timing});
       if (url.pathname === "/photo") return route.fulfill({path:media});
       return route.abort();
     });
     await page.goto("https://8ulduz.az/");
     await page.addStyleTag({content:".efir{width:1280px!important;border-radius:0!important}.efir .control,.efir audio{display:none!important}"});
-    const duration = await page.evaluate(async ({a,video}) => {
+    const duration = await page.evaluate(async ({a,video,take}) => {
 
-      window.studio = await (await import("/assets/studiya.js")).openStudio(a,"/packet",video ? [] : ["/photo"],true);
+      window.studio = await (await import("/assets/studiya.js")).openStudio(a,"/packet",video ? [] : ["/photo"],true,take);
       if (!window.studio) throw Error(document.querySelector("[role=status]").textContent);
       if (!video) await document.querySelector(".wall img").decode();
       return window.studio.duration;
-    }, {a,video});
+    }, {a,video,take:recording?true:undefined});
     const clip = await page.locator(".efir-set").boundingBox();
     const wall = await page.locator(".wall").boundingBox();
     for (let i=0; i<Math.ceil(duration*25); i++) {

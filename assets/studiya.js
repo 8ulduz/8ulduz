@@ -1,6 +1,7 @@
 // Yalnız «Videoxəbərə bax» basılanda. Səs saatdır — pauza və axtarışda da eyni poza.
 import { analyse, delay, score } from "./nitq.js";
-import { presenter } from "./aparici.js";
+// Hazırlanmış çəkiliş assets/aparici/ qovluğunda olanda aktivləşdirilir.
+const useRecording=false;
 
 const style = `
 .efir{box-sizing:border-box;width:min(100vw,1480px,calc((100dvh - 116px)*16/9));max-width:100vw;min-width:min(320px,100vw);max-height:100dvh;padding:0;border:0;border-radius:12px;background:#0b1426;color:white;overflow:auto;margin:auto;color-scheme:dark}
@@ -96,7 +97,7 @@ function film(wall, src, audio) {
   wall.append(frame);
 }
 
-export async function openStudio(a, packet, pictures, offline=false) {
+export async function openStudio(a, packet, pictures, offline=false, take=useRecording) {
   const box=document.createElement("dialog"), ctrl=new AbortController();
   const { signal }=ctrl;
   box.className="efir";
@@ -122,7 +123,7 @@ export async function openStudio(a, packet, pictures, offline=false) {
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
-    actor?.stop();
+    actor?.stop?.();
     box.remove();
   };
   for(const event of ["hashchange","popstate","pagehide"]) window.addEventListener(event,()=>box.close(),{signal});
@@ -132,41 +133,45 @@ export async function openStudio(a, packet, pictures, offline=false) {
   photo(wall,pictures);
   const clip=clipUrl(a);
   if(clip) film(wall,clip,audio);
-  const texture=new Image();
-  texture.src="/assets/aparici.webp";
+  const texture=take ? null : new Image();
+  if(texture) texture.src="/assets/aparici.webp";
   try {
-    const [timing]=await Promise.all([
+    const [timing,model]=await Promise.all([
       fetch(packet,{signal:AbortSignal.any([signal,AbortSignal.timeout(12000)])}).then(r=>{
         if(!r.ok) throw Error("Səs");
         return r.json();
       }),
-      texture.decode(),stage.querySelector("img").decode()
+      take?import("./cekilis.js"):import("./aparici.js"),
+      texture?.decode(),stage.querySelector("img").decode()
     ]);
     if(signal.aborted) return;
-    const motion=score(timing,await analyse(timing));
+    audio.onerror=()=>{ status.textContent="Səsi açmaq mümkün olmadı."; };
+    audio.src="data:audio/mpeg;base64,"+timing.audio;
+    const motion=score(timing,take ? [] : await analyse(timing));
     if(signal.aborted) return;
-    actor=presenter(stage.querySelector("canvas"),texture,timing,motion);
+    const canvas=stage.querySelector("canvas");
+    actor=take ? await model.recorded(canvas,audio,timing,motion,signal,offline)
+               : model.presenter(canvas,texture,timing,motion);
+    if(signal.aborted) return;
     const draw=()=>actor.draw(Math.max(0,audio.currentTime-delay));
     const tick=()=>{
       draw();
       if(!audio.paused) raf=requestAnimationFrame(tick);
     };
-    draw();
+    if(!offline) draw();
     audio.onplay=()=>{ cancelAnimationFrame(raf);tick(); };
     audio.onseeked=draw;
-    audio.onerror=()=>{ status.textContent="Səsi açmaq mümkün olmadı."; };
-    audio.src="data:audio/mpeg;base64,"+timing.audio;
     status.textContent="";
     if(offline) {
       if(audio.readyState<1) await new Promise((resolve,reject)=>{
         audio.onloadedmetadata=resolve;
         audio.onerror=reject;
       });
-      return { duration:audio.duration, frame:t=>actor.draw(Math.max(0,t-delay)) };
+      return { duration:audio.duration, frame:take ? actor.frame : t=>actor.draw(Math.max(0,t-delay)) };
     }
     await audio.play().catch(()=>{ if(!signal.aborted) status.textContent="Başlamaq üçün ▶ düyməsinə basın."; });
     audio.onplaying=()=>{status.textContent="";};
   } catch(e) {
-    if(!signal.aborted) status.textContent=e.message==="WebGL"?"Bu cihazda WebGL aktiv deyil.":"Video hazırda açılmır. Bir az sonra yenidən sınayın.";
+    if(!signal.aborted) status.textContent=take?"Aparıcı çəkilişi açılmadı. "+e.message:e.message==="WebGL"?"Bu cihazda WebGL aktiv deyil.":"Video hazırda açılmır. Bir az sonra yenidən sınayın.";
   }
 }

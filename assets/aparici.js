@@ -1,4 +1,4 @@
-import { score } from "./nitq.js";
+import { score, articulation, clamp, ease, arc } from "./nitq.js";
 import { arms, joints } from "./jest.js";
 
 // İstinad pozasında paltarın qollarının sonu (186,551) və (568,565).
@@ -115,30 +115,11 @@ void main() {
   gl_FragColor=vec4(color*value,1.);
 }`;
 
-const pulse=(d,width)=>Math.exp(-(d*d)/(width*width));
-const clamp=x=>Math.min(1,Math.max(0,x));
-// Minimum jerk — həm sürət, həm də təcil hər iki ucdan sıfıra yaxınlaşır.
-function ease(q) {
-  const x=clamp(q);
-  return x*x*x*(10+x*(-15+6*x));
-}
-const arc=(d,rise,fall)=>pulse(d,rise+(fall-rise)*ease(.5+d/(rise+fall)));
 const hold=(d,rise,end,fall)=>ease(d/rise)*ease((end+fall-d)/fall);
 
 export function pose(t,timing,motion=score(timing)) {
   const ms=t*1000, {sin}=Math;
-  let open=0,round=0,closed=0;
-  for(const [at,ch] of timing.lips) {
-    const d=ms-at;
-    if(d < -240) break;
-    if(d > 240) continue;
-    if("mbp".includes(ch)) closed=Math.max(closed,arc(d,52,39));
-    else {
-      const o="aeə".includes(ch) ? 1 : "ouöü".includes(ch) ? .77 : .48;
-      open+=(1-open)*arc(d,79,68)*o;
-      if ("ouöüşç".includes(ch)) round+=(1-round)*arc(d,98,73);
-    }
-  }
+  const [open,round]=articulation(ms,timing.lips);
   let blink=0,glance=0,inhale=0,attention=0,head=0,turn=0,shift=0,nod=0,brow=0;
   let reach=0,lift=0,sweep=0,twist=0,spread=0,extend=0;
   for(const at of motion.blinks) blink=Math.max(blink,arc(ms-at,53,82));
@@ -191,7 +172,7 @@ export function pose(t,timing,motion=score(timing)) {
   const yaw=.214*turn+.034*shift-.051*la+.038*ra;
   const roll=.026*turn+.039*la-.029*ra-.014*shift;
   return [
-    [-10.7+17.7*open*(1-closed),round,blink,.287*head-.035*turn+.014*breath+.025*(rb-lb)],
+    [-10.7+17.7*open,round,blink,.287*head-.035*turn+.014*breath+.025*(rb-lb)],
     [weight,5.3*breath+5*la+3*ra+6*turn,nod-.039*head+.013*breath,brow],
     // azimut, yüksəklik, çiyin, ovuc, barmaq, biləyin iki oxu
     [.74-1.765*reach-.565*ra, -.056+.452*lift+.158*sweep+.432*rb+.018*breath,

@@ -167,3 +167,23 @@ test("studiya: baxış, baş, dirsək və bilək jestə eyni anda çatmır", asy
   const veryShort={lips:[[30,"i"]],cues:[[0,"İki."]]};
   assert.equal(score(veryShort).phrases[0].point,false);
 });
+
+test("çəkiliş: ekrana işarə səsə düşür, neytral hissə seçilir, qısa video təkrarlanmır", async () => {
+  const {section}=await import("../assets/cekilis.js");
+  const plan={frames:new Array(1250),point:4};
+  const motion={phrases:[{point:true,pivot:1200}]};
+  assert.equal(section(plan,motion,7),2);
+  assert.equal(section(plan,{phrases:[]},40),5.7);
+  assert.equal(section({...plan,point:0},motion,39),0);
+  assert.equal(section(plan,motion,50),0);
+  assert.throws(()=>section(plan,motion,51),/Qısa/);
+});
+
+test("çəkiliş: sükut, qapalı dodaq, geniş və yuvarlaq saitlər", async () => {
+  const {articulation}=await import("../assets/nitq.js");
+  assert.deepEqual(articulation(0,[]),[0,0]);
+  assert.equal(articulation(0,[[0,"m"],[30,"a"]])[0],0);
+  assert.equal(articulation(0,[[0,"a"]])[0],1);
+  assert.equal(articulation(0,[[0,"ü"]])[1],1);
+  assert.deepEqual(articulation(300,[[0,"ü"]]),[0,0]);
+});

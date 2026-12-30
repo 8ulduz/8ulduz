@@ -1,6 +1,6 @@
 # 8ulduz.az studiyası
 
-Azərbaycan dilində xəbərin səhifəsində **Videoxəbərə bax** düyməsi oxunuş hazır olanda görünür. Səhifə həmin xəbərin mətnini gətirən JSON cavabından səsin hazır olduğunu öyrənir. Oxucu düyməni basanda studiya açılır. Animasiya üçün brauzerdə WebGL lazımdır. Virtual aparıcı real insan çəkilişi deyil.
+Azərbaycan dilində xəbərin səhifəsində **Videoxəbərə bax** düyməsi oxunuş hazır olanda görünür. Səhifə həmin xəbərin mətnini gətirən JSON cavabından səsin hazır olduğunu öyrənir. Oxucu düyməni basanda studiya açılır. İlkin rejimdə WebGL ilə virtual aparıcı işləyir. İcazəli çəkiliş qoşulanda aparıcı videodan göstərilir və xəbər üçün sintetik səslə uyğunlaşdırılır.
 
 ## Xərc və iş prinsipi
 
@@ -11,6 +11,23 @@ Azərbaycan dilində xəbərin səhifəsində **Videoxəbərə bax** düyməsi o
 - `assets/studiya.js`, `assets/aparici.js`, `assets/jest.js` və `assets/nitq.js` yalnız baxışda yüklənir. Səhnənin vaxtı səsdən gəlir. Brauzer oxunuş başlamazdan əvvəl saitlərdə səsin gücünü və əvvəlki hissəyə görə artımını ölçür. Bu ölçülər, fasilələr, rəqəmlər və görüntüyə istinadlar jestin vaxtını müəyyənləşdirir. Cihaz MP3-ü Web Audio ilə aça bilmirsə, hərəkət üçün SARA-nın vaxt işarələri kifayət edir. Baxış, baş, çiyin və bilək müxtəlif anlarda hərəkətə başlayır. Çiyin, dirsək, bilək və barmaqlar üçölçülü modeldə hərəkət edir. Aparıcı ekrana baxıb əli ilə görüntüyə işarə edir, sonra kameraya dönür. Qəza və itki ilə bağlı açar sözlər jestləri zəiflədir. Fon və aparıcı bu layihə üçün yaradılmış təsvirlərdir. Kompasın ölçüləri `video-xeber.cjs` ilə eynidir.
 - Böyük ekran xəbərin `xv.u` sahəsindəki X videosunu səssiz göstərir. Video qısa olanda son kadr qalır. Video açılmırsa xəbərin şəkli, şəkil də açılmırsa başlıq göstərilir. Xəbərdəki `video: true` təkbaşına fayl ünvanı vermir.
 - Sayt səhnəni cihazda oynadır. Hər xəbər üçün MP4 saxlanmır. Sosial şəbəkələrə avtomatik paylaşım yoxdur.
+
+## Aparıcının çəkilişini qoşmaq
+
+Aparıcının görüntüsündən xəbərlərdə sintetik səslə istifadəyə razılığı olmalıdır. Bir dəfə 50 saniyəlik şaquli video çəkin. `.github/scripts/cekilis.html` yerli qeyd üçün mətn və taymer verir. Brauzerdə yerli fayldan kamera açılmırsa telefonun kamera tətbiqindən istifadə edin. Tam boy kadrın ortasında dayanın. Kamera sabit, fon yaşıl və ya birrəngli olsun. Dördüncü saniyədə kadrın sağına işarə edin. Altıncı saniyədən sonra kameraya baxaraq təbii danışın. Sözlər arasında dodaqların bağlanması, açıq və yuvarlaq saitlər aydın görünsün. Mikrofon lazım deyil. Əllər və ayaqlar kadrda qalsın.
+
+Python 3.12 və FFmpeg olan kompüterdə hazırlayın. Kitabxanaların quraşdırılması internet tələb edir. Çəkiliş yerli kompüterdə işlənir.
+
+```sh
+python3.12 -m venv ../ap-env
+../ap-env/bin/python -m pip install mediapipe==0.10.21 jax==0.7.1 jaxlib==0.7.1 opencv-contrib-python==4.11.0.86
+../ap-env/bin/python .github/scripts/cekilis.py aparici.mp4 ../cekilis --point 4 --plain
+CHROME=/usr/bin/chromium node .github/scripts/studiya-mp4.cjs .metn 63949fdb38168772 xeber.jpg yoxlama.mp4 ../cekilis
+```
+
+Yaşıl fonda `--plain` parametrini çıxarın. `--point` işarə anını saniyə ilə göstərir. İşarə yoxdursa bu parametri çıxarın. Hazırlayıcı ilk 65 saniyəni oxuyur. Qısa çəkiliş təkrarlanmır. Çəkiliş xəbərdən qısadırsa pleyer xəta göstərir. İlk və son saniyələri, ayaqları, barmaqları və dodaq uyğunluğunu yerli MP4-də yoxlayın. Sadə fonun kənarları yaşıl fon qədər dəqiq ayrılmaya bilər.
+
+Yalnız sayt üçün təsdiqlənmiş hazırlıqların `kadr.mp4`, `ses.webp` və `plan.json` fayllarını `assets/aparici/` altına yerləşdirin. Bu üç fayl saytda hamıya açıq olacaq. Xam videonu və virtual mühiti repoya əlavə etməyin. `assets/studiya.js` faylında `useRecording=true` seçin və `node .github/kicilt/kicilt.cjs` işlədin. Həmin rejimdə WebGL modeli yüklənmir. Pleyer səssiz videonun sol yarısından rəngi, sağ yarısından şəffaflığı alır. Gözlər, saçlar, duruş və jestlər çəkilişdən gəlir. Səsin vaxtlarına görə dodaq sahəsi eyni şəxsin çəkilişindən götürülən ağız formaları ilə uyğunlaşdırılır. Üz izlənməyən kadrlarda ilkin görüntü qalır. Çəkilişin başlanğıcı ilk ekran işarəsinə uyğun seçilir. Sonrakı jestlərin xəbərin hər sözünə uyğun gəlməsinə zəmanət yoxdur.
 
 ## Yerli MP4
 
