@@ -38,7 +38,6 @@ v2 mərhələ: sahib yoxlama +1694 ms · 04:26:08
 v2 mərhələ: sahib nitq +1702 ms · 04:26:08
 v2 mərhələ: sahib basliq +1894 ms · 04:26:09
 v2 montaj: sahib basliq fakt cəhd 66 · 04:26:56
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 2 digər 0 təsdiq 6 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 4 namizəd (başqa 4): 2135726299671142863 9554dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6103dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6150dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 6594dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 2 digər 0 təsdiq 7 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 6 xəbər açıq gün AZ 2 digər 0 təsdiq 6 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -93,3 +92,4 @@ v2 az: 4 namizəd (başqa 4): 2135726299671142863 9555dəq sahibin videosu artı
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 422 ms — gələn 139, blok 12, köhnə 0, təkrar 82, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 15, emalda 0, TikTok pending_share fasiləsi
+v2 sec: demon başladı
