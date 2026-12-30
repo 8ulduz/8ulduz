@@ -21,7 +21,6 @@ v2 mərhələ: xeber nitq +0 ms, cəm 39796 ms · 17:22:21
 v2 mərhələ: xeber2 nitq +71625 ms, cəm 81435 ms · 17:22:41
 v2 montaj: xeber2 rss-b95b2a8ff6c5faa4 — xarici replikalar səslə tutuşmadı · 17:22:58
 v2 montaj: xeber2 nitq replika cəhd 1 · 17:22:58
-v2 sahib: 1 növbədə, təzə 1: 2138305212645585249
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 19 digər 1 təsdiq 15 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 0 təsdiq 15 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 5
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 10327dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6876dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6924dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7367dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2874dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 79dəq keçdi | rss-999e5da2e7c6e8ae 3dəq keçdi
 v2 sahib: 1 növbədə, təzə 1: 2138305212645585249
@@ -93,3 +92,4 @@ v2 skip: tg-mediaaznews/219687 — 6 dəqiqə həddi və ya dərc vaxtı məlum 
 v2 skip: tg-xqazeti/43822 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 19 digər 1 təsdiq 15 şəxsi 11, instagram son 60 dəq 1/4 redaksiya, xəbər 1/3, əlavə qəbz 2 xəbər açıq gün AZ 18 digər 0 təsdiq 15 şəxsi 11, youtube son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 7 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 4 digər 1 təsdiq 13 şəxsi 5
 v2 az: 8 namizəd (başqa 5, keçdi 3): 2135726299671142863 10330dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 6880dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 6927dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 7370dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 2877dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 83dəq keçdi | tg-lent_az/85400 1dəq keçdi | tg-Axaraz/144949 4dəq keçdi
+v2 sahib: 2 növbədə, təzə 1: 2138305212645585249
