@@ -38,7 +38,6 @@ v2 montaj: baxis 2138375008988869077 — real görüntü deyil: kart, şəkil, s
 v2 montaj: baxis yoxlama sekil cəhd 2 · 20:59:53
 v2 montaj: baxis cəhd 2 · 20:59:59
 v2 ölçü: baxis axtaris 5 s, boya 15 s (6), qelem 0 s (0), cem 69 s, video 22 s, 480x852, yuk 4.6 · 21:01:14
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11148dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7698dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7745dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8188dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3695dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54920 2dəq keçdi | tg-lent_az/85416 4dəq keçdi
 v2 sahib: 4 növbədə, təzə 0
 v2 sec: true
@@ -93,3 +92,4 @@ v2 skip: 2138491709038235816 — mövzu seçimi bağlıdır
 v2 skip: 2138489828643676446 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 35 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11150dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7699dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7746dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8189dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3696dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54920 3dəq keçdi | tg-lent_az/85416 6dəq keçdi
+v2 sahib: 4 növbədə, təzə 0
