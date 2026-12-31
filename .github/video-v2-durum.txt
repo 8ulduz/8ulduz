@@ -26,10 +26,6 @@ v2 mərhələ: xeber son-kadr +82730 ms, cəm 128097 ms · 19:13:14
 v2 montaj: baxis 2138696705189290335 — xarici danışıq üçün altyazı alınmadı · 19:13:40
 v2 montaj: baxis basliq tercume cəhd 2 · 19:13:40
 v2 montaj: baxis cəhd 1 · 19:13:52
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:25:21 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 xəbər növbə 23:23:45 gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11878dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8427dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8474dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8917dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4424dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204911 4dəq keçdi | tg-ikisahil/51417 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:25:21 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 xəbər növbə 23:23:45 gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11878dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8427dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8474dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8918dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4424dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204911 4dəq keçdi | tg-ikisahil/51417 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:25:21 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 xəbər növbə 23:23:45 gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
@@ -69,6 +65,16 @@ v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11878dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 tg-ikisahil/51417 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 19:15:02
 v2 montaj: xeber2 endirme tekrar cəhd 1 · 19:15:02
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:25:21 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 xəbər növbə 23:23:45 gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11878dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8428dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8475dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8918dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4425dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204911 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
+v2 post: instagram — https://www.instagram.com/reel/Dhn85k6Bbzd/
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-mediaaznews/219830 — Çində minlərlə insan 2027-ci ili qarşılamaq üçün küçələrə çıxdı. — facebook, instagram
+v2 merhele: tg-mediaaznews/219830 — aşkar 32 s (ilk oxunuş 21 s, növbə 12 s), endirmə 1 s, tərcümə 47 s, montaj 103 s, yükləmə 385 s, cəmi 577 s
+v2 gecikme: tg-mediaaznews/219830 — Çində minlərlə insan 2027-ci ili qarşılamaq üçün küçələrə çıxdı. — aşkar 32 s (ilk oxunuş 21 s, növbə 12 s), endirmə 1 s, tərcümə 47 s, montaj 103 s, yükləmə 385 s, cəmi 577 s, təzə deyil facebook=https://www.facebook.com/reel/1772589864501685 instagram=https://www.instagram.com/reel/Dhn85k6Bbzd/
+v2 skip: ig-18141134332821613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138690288814043328 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusun qəza əvvəli görüntüləri yayımlanıb.)
 v2 skip: 2138689142376554876 — mövzu seçimi bağlıdır
 v2 skip: 2138685363849945485 — mövzu seçimi bağlıdır
@@ -82,14 +88,8 @@ v2 skip: 2138673423278813280 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204899 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138671523338781013 — mövzu seçimi bağlıdır
 v2 skip: 2138670491720200444 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:25:21 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 xəbər növbə 23:23:45 gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11878dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8428dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8475dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8918dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4425dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204911 5dəq keçdi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:25:21 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11879dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8428dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8475dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8918dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4425dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204911 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4128 ms — gələn 224, blok 19, köhnə 20, təkrar 99, sahib 0, təcili 1, az 0, dünya 47, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
-v2 post: instagram — https://www.instagram.com/reel/Dhn85k6Bbzd/
-v2 fetch: IG sıra kes/429/8/7/0,kes/259/8/7/0,kes/31/8/8/0,kes/325/8/2/2,ok/1/8/6/5,kes/399/8/2/2,kes/1943/8/2/0,kes/1973/8/5/3,kes/199/8/2/1,kes/169/8/4/4,kes/1905/8/0/0,vaxt/2507/8/6/6,kes/557/8/3/3,kes/61/8/5/4,kes/593/8/3/0,kes/527/8/8/8,kes/466/8/7/7,kes/96/8/8/7, sorğu 1, saat 41/100
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-mediaaznews/219830 — Çində minlərlə insan 2027-ci ili qarşılamaq üçün küçələrə çıxdı. — facebook, instagram
-v2 merhele: tg-mediaaznews/219830 — aşkar 32 s (ilk oxunuş 21 s, növbə 12 s), endirmə 1 s, tərcümə 47 s, montaj 103 s, yükləmə 385 s, cəmi 577 s
-v2 gecikme: tg-mediaaznews/219830 — Çində minlərlə insan 2027-ci ili qarşılamaq üçün küçələrə çıxdı. — aşkar 32 s (ilk oxunuş 21 s, növbə 12 s), endirmə 1 s, tərcümə 47 s, montaj 103 s, yükləmə 385 s, cəmi 577 s, təzə deyil facebook=https://www.facebook.com/reel/1772589864501685 instagram=https://www.instagram.com/reel/Dhn85k6Bbzd/
+v2 secim: 4263 ms — gələn 223, blok 19, köhnə 19, təkrar 99, sahib 0, təcili 1, az 0, dünya 47, geniş 0, 6dəq-az 1, kvota-az 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
