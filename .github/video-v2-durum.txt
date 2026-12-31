@@ -1,4 +1,3 @@
-v2 montaj: baxis cəhd 1 · 18:27:37
 v2 montaj: sahib cəhd 94 · 18:29:02
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 18:29:13
 v2 montaj: sahib endirme alinmadi cəhd 94 · 18:29:13
@@ -26,19 +25,6 @@ v2 montaj: baxis cəhd 1 · 18:37:23
 v2 montaj: baxis 2138691863037296709 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 18:37:35
 v2 montaj: baxis endirme tekrar cəhd 1 · 18:37:35
 v2 montaj: baxis cəhd 1 · 18:37:38
-v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — https://www.instagram.com/reel/Dhn5BXVoP4r/
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
-v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 26 digər 1 təsdiq 17 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər açıq gün AZ 25 digər 1 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11843dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8393dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8440dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8883dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4390dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: instagram — son 24 saatda API ilə 74/100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
-v2 sahib: 2138678894094159931 natamam, nəticə çatdı
-v2 post: düymə əmri — facebook, instagram, telegram
-v2 post: facebook — https://www.facebook.com/reel/1461035772685188
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 26 digər 1 təsdiq 18 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər açıq gün AZ 25 digər 1 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11843dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8393dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8440dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8883dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4390dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 51 xəbər açıq gün AZ 26 digər 1 təsdiq 18 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər açıq gün AZ 25 digər 1 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
@@ -74,7 +60,20 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 11844dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-apa_tv/42273 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 18:40:52
 v2 montaj: xeber endirme tekrar cəhd 1 · 18:40:52
-v2 skip: 2138677955488539098 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 19 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər açıq gün AZ 25 digər 1 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11844dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8394dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8441dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8884dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4391dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 19 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər açıq gün AZ 25 digər 1 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11844dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8394dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8441dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8884dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4391dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 18:41:08
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 19 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər açıq gün AZ 25 digər 1 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11844dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8394dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8441dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8884dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4391dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: facebook — https://www.facebook.com/reel/1665646024740469
+v2 post: instagram — https://www.instagram.com/reel/Dhn5GOGBj5p/
 v2 skip: 2138675549149004150 — mövzu seçimi bağlıdır
 v2 skip: 2138673423278813280 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204899 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -88,8 +87,9 @@ v2 skip: tg-oxuaze/204897 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138666498839449821 — mövzu seçimi bağlıdır
 v2 skip: 2138665688294457585 — mövzu seçimi bağlıdır
 v2 skip: 2138663185423142940 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 19 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər açıq gün AZ 25 digər 1 təsdiq 17 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 6 xəbər açıq gün AZ 25 digər 1 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11844dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8394dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8441dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8884dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4391dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3670 ms — gələn 225, blok 22, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 6dəq-az 0, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 secim: 3822 ms — gələn 225, blok 22, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/128/8/6/0,kes/190/8/8/0,kes/222/8/8/0,kes/66/8/4/3,kes/321/8/6/4,kes/351/8/3/3,kes/536/8/2/0,kes/566/8/5/3,kes/158/8/2/1,kes/36/8/4/4,kes/503/8/0/0,kes/473/8/6/6,kes/441/8/3/3,vaxt/2984/8/4/3,kes/287/8/3/1,kes/1772/8/8/8,kes/411/8/6/6,kes/255/8/8/7, sorğu 1, saat 36/100
+v2 post: instagram — son 24 saatda API ilə 75/100
