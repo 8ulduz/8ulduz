@@ -27,7 +27,6 @@ v2 montaj: baxis 2138696705189290335 — xarici danışıq üçün altyazı alı
 v2 montaj: baxis basliq tercume cəhd 2 · 19:13:40
 v2 montaj: baxis cəhd 1 · 19:13:52
 v2 montaj: sahib cəhd 97 · 19:14:31
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 19:14:39
 v2 montaj: sahib endirme alinmadi cəhd 97 · 19:14:39
 v2 post: tg-orduaz/87418 — hazır video getmədi: 6 dəqiqə həddi
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11879dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8428dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8476dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8919dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4426dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204911 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4217 ms — gələn 223, blok 19, köhnə 19, təkrar 99, sahib 0, təcili 1, az 0, dünya 47, geniş 0, 6dəq-az 1, kvota-az 0
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
