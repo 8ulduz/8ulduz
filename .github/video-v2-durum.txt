@@ -33,10 +33,6 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 32 s · 12:00:16
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 12:00:16
 v2 montaj: sahib endirme alinmadi cəhd 69 · 12:00:16
 v2 mərhələ: xeber endirme +0 ms, cəm 11492 ms · 12:00:27
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11444dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7993dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8040dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8484dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3990dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11444dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7993dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8041dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8484dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3991dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
@@ -72,6 +68,20 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels v
 v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 11445dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7994dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8042dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8485dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3992dəq sahibin videosu artıq paylaşılıb | rss-e39848d3d56d004a03b5 2dəq eyni hadisə 84 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
+v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 11445dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7995dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8042dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8485dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3992dəq sahibin videosu artıq paylaşılıb | rss-e39848d3d56d004a03b5 2dəq eyni hadisə 84 dəq əvvəl
+v2 sahib: 0 növbədə, təzə 0
+v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 tesdiq: 2138569239799689311 — Türkiyə ordusunun müasirləşdirilməsi və yeni hərbi aviasiya nümayiş olunur — mesaj 5266
+v2 skip: ig-18193119310421078 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138580621098439061 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: tg-bizimmedia/133366 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-futbolpressaz/58928 — mövzu seçimi bağlıdır
+v2 skip: 2138576023969268013 — mövzu seçimi bağlıdır
+v2 skip: 2138575922022212047 — mövzu seçimi bağlıdır
+v2 skip: 2138575892561674615 — mövzu seçimi bağlıdır
+v2 skip: 2138574382482034702 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18497318401112062 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
@@ -81,15 +91,5 @@ v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Ha
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
 v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 11445dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7995dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8042dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8485dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3992dəq sahibin videosu artıq paylaşılıb | rss-e39848d3d56d004a03b5 2dəq eyni hadisə 84 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 7523 ms — gələn 193, blok 15, köhnə 9, təkrar 104, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 9912 ms — gələn 193, blok 15, köhnə 9, təkrar 104, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
-v2 fetch: TG axtarışı 32115 ms, cavab 79/79, müddət 18502 ms, yeni video yoxdur
-v2 fetch: əlavə lent 61/66, fasilə 5, müddət 18579 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: AnewZ RSS 3/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
-v2 fetch: yerli sayt 14/21, YouTube 8/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 58, təzə sayt/yt/fb 3/0/0, oxu.az xeta, nocomment.az xeta, xezerxeber.az xeta, baku.tv xeta, www.bakupost.az xeta, gencexeber.az xeta, bax.tv xeta, lent_vaxt 48, kanal_vaxt 3, FB graph_100
-v2 fetch: yerli dövrə 32116 ms, müddət 19654 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,kvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,kvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,kvaxt,ok,ok,ok
-v2 fetch: TV sıra xeta,ok,xeta,ok,icaze,ok,ok,ok,xeta,xeta,ok,ok,icaze,ok,ok,xeta,xeta,ok,ok,ok,icaze,ok,icaze,ok,xeta FB sıra graph_100,graph_100,sebeke,vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: 2138569239799689311 — Türkiyə ordusunun müasirləşdirilməsi və yeni hərbi aviasiya nümayiş olunur — mesaj 5266
