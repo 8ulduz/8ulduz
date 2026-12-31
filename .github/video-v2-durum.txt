@@ -25,9 +25,6 @@ v2 ölçü: baxis axtaris 11 s, boya 0 s (0), qelem 153 s (255), cem 235 s, vide
 v2 gecikme: tg-unikal_az/103097 — 🇦🇿 Zakir Həsənov müalicə olunan bir qrup hərbi qulluqçu ilə görüşüb — aşkar 78 s (ilk oxunuş 64 s, növbə 14 s), endirmə 1 s, tərcümə 7 s, montaj 52 s, yükləmə 166 s, cəmi 320 s, təzə facebook=https://www.facebook.com/reel/1164564146382444 instagram=https://www.instagram.com/reel/DhngSZiHGNp/
 v2 montaj: baxis 2138625400859222430 — mənbə örtüyü yoxlanmadı · 15:06:17
 v2 montaj: baxis son-kadr xidmet cəhd 1 · 15:06:17
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 12, emalda 1, son saatda 0
-v2 post: facebook — qəbz yoxlaması 2, bərpa 0, siyahı alınmadı
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11631dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8180dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8227dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8670dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4177dəq sahibin videosu artıq paylaşılıb | 2138623876108001687 117dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 15:07:22
@@ -75,6 +72,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11632dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8181dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8229dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8672dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4179dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 2dəq keçdi | 2138623876108001687 118dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 12, emalda 1, son saatda 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11632dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8229dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8672dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4179dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 2dəq keçdi | 2138623876108001687 118dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2138627482555428962 — mövzu seçimi bağlıdır
 v2 skip: tg-aztv_resmi/50693 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138623876108001687 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2138621785461452881 — mövzu seçimi bağlıdır
@@ -91,5 +92,4 @@ v2 skip: 2138609701818617882 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11632dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8229dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8672dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4179dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 2dəq keçdi | 2138623876108001687 118dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8849 ms — gələn 193, blok 16, köhnə 16, təkrar 103, sahib 0, təcili 1, az 0, dünya 31, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 62/67, fasilə 4, müddət 12807 ms, Günün Səsi format, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 secim: 8487 ms — gələn 193, blok 16, köhnə 16, təkrar 103, sahib 0, təcili 1, az 0, dünya 31, geniş 0, 6dəq-az 1, kvota-az 0
