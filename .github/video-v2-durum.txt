@@ -34,11 +34,6 @@ v2 mərhələ: xeber son-kadr +77423 ms, cəm 97943 ms · 08:04:21
 v2 mərhələ: xeber ffmpeg +11647 ms, cəm 109591 ms · 08:04:32
 v2 ölçü: xeber başlayır, video 35 s, nişan 2, başlıq 1, qalan 246 s · 08:04:32
 v2 montaj: önbaxış xəbərə yol verir · 08:04:45
-v2 post: facebook — https://www.facebook.com/reel/2633092300505796
-v2 post: tiktok — status alınmadı, mövcud yükləmə yenidən yoxlanacaq, son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 14, emalda 2, son saatda 1
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11209dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7758dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7805dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8248dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3755dəq sahibin videosu artıq paylaşılıb | rss-c5079da64de1c222 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
 v2 post: instagram — https://www.instagram.com/reel/DhmwYd4z_wU/
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -74,7 +69,12 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3757dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-qaynarinfo/20336 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3757dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 14, emalda 1, son saatda 1
 v2 skip: tg-vesti_az/103051 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-orduaz/87384 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219756 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -89,7 +89,7 @@ v2 skip: 2138513049799553028 — mövzu seçimi bağlıdır
 v2 skip: 2138509591864353152 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219749 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 1 şəxsi 0
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3757dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3757dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8204 ms — gələn 186, blok 7, köhnə 17, təkrar 100, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 6dəq-az 0, kvota-az 0
-v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
+v2 secim: 8050 ms — gələn 186, blok 7, köhnə 17, təkrar 100, sahib 0, təcili 0, az 0, dünya 47, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/658/8/4/0,kes/538/8/3/0,kes/568/8/6/0,kes/210/8/4/4,kes/143/8/3/0,kes/347/8/4/4,vaxt/442/8/2/1,kes/244/8/4/2,kes/179/8/4/3,kes/507/8/3/3,ok/1/8/0/0,-,-,-,kes/600/8/3/1,kes/314/8/8/8,-,-, sorğu 1, saat 19/100
