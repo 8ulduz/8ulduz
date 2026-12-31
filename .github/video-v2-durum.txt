@@ -38,7 +38,6 @@ v2 mərhələ: xeber son-kadr +65134 ms, cəm 126808 ms · 11:35:34
 v2 montaj: baxis tg-globalinfo_az/52881 — siyasi hökm: Paşinyan Yeni il ərəfəsində zərb alətlərində ifa edib. · 11:35:57
 v2 montaj: baxis yoxlama siyasi cəhd 1 · 11:35:57
 v2 montaj: baxis cəhd 5 · 11:36:10
-v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 post: tg-unikal_az/103091 — R2 yazı capraz/tg-unikal_az_103091.mp4 200
 v2 post: tg-unikal_az/103091 — dərcdən əvvəl R2 yazıldı
 v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
@@ -75,16 +74,6 @@ v2 post: telegram — qəbz yoxlaması 4, bərpa 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər növbə 15:44:54 gün AZ 10 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:39:06 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3968dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 159dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138575892561674615 — mövzu seçimi bağlıdır
-v2 skip: 2138574382482034702 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: ig-18497318401112062 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisəyə səbəb buzlanma olub.)
-v2 skip: 2138560814223401011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2138560798209519892 — mövzu seçimi bağlıdır
 v2 skip: 2138560392255193455 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219766 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər növbə 15:44:54 gün AZ 10 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:39:06 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
@@ -93,3 +82,14 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 14951 ms — gələn 196, blok 15, köhnə 11, təkrar 105, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 6dəq-az 0, kvota-az 0
 v2 fetch: AnewZ RSS 3/7, TikTok fasilə
 v2 fetch: TG axtarışı 32741 ms, cavab 79/79, müddət 44429 ms, yeni video yoxdur
+v2 fetch: AnewZ TV RSS 3/9, TikTok fasilə
+v2 fetch: yerli sayt 17/21, YouTube 54/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 9, təzə sayt/yt/fb 6/0/0, oxu.az xeta, news24.az xeta, baku.ws xeta, azpolitika.info xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 32741 ms, müddət 44448 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra xeta,ok,ok,xeta,icaze,ok,ok,ok,ok,ok,xeta,ok,icaze,ok,ok,ok,ok,ok,ok,xeta,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra sebeke/984/8/4/0,vaxt/880/8/4/0,kes/815/8/6/0,kes/182/8/3/3,sebeke/417/8/3/0,kes/550/8/4/4,kes/617/8/3/1,vaxt/1346/8/5/3,kes/783/8/6/6,kes/375/8/2/2,kes/144/8/1/0,kes/482/8/7/7,sebeke/1215/8/2/2,kes/264/8/5/5,kes/586/8/3/0,kes/717/8/8/8,kes/747/8/5/5,kes/340/8/8/7, sorğu 1, saat 96/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: TG axtarışı 44464 ms, cavab 79/79, müddət 2292 ms, yeni video yoxdur
+v2 fetch: ilk mənbə News24.az, video 73 s
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 8, emalda 1, son saatda 0
