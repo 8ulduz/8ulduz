@@ -75,10 +75,6 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 11861dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 kino: arxivdə 0 yeni namizəd, cəmi 60
 v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
-v2 skip: 2138679072498802825 — mövzu seçimi bağlıdır
-v2 skip: 2138677955488539098 — mövzu seçimi bağlıdır
-v2 skip: 2138675549149004150 — mövzu seçimi bağlıdır
-v2 skip: 2138673423278813280 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204899 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138671523338781013 — mövzu seçimi bağlıdır
 v2 skip: 2138670491720200444 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 11861dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 5529 ms — gələn 228, blok 24, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 6dəq-az 0, kvota-az 0
 v2 fetch: əlavə lent 56/67, fasilə 4, müddət 20138 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
+v2 fetch: yerli sayt 19/20, YouTube 46/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 14, təzə sayt/yt/fb 5/1/0, gencexeber.az xeta, lent_404 2, kanal_404 3, lent_vaxt 8, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 20300 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,lvaxt,ok,ok,ok,lvaxt,ok,ok,ok,k404,ok,ok,ok,lvaxt,ok,ok,ok,l404,lvaxt,ok,ok,lvaxt,lvaxt,ok,ok,ok,lvaxt,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
