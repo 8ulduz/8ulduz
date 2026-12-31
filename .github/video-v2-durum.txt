@@ -30,7 +30,6 @@ v2 mərhələ: xeber yoxlama +0 ms, cəm 34070 ms · 12:00:50
 v2 montaj: xeber tg-globalinfo_az/52890 — real görüntü deyil: kart, şəkil, slayd və ya stok · 12:00:59
 v2 montaj: xeber yoxlama sekil cəhd 1 · 12:00:59
 v2 ölçü: baxis axtaris 5 s, boya 37 s (49), qelem 0 s (0), cem 89 s, video 27 s, 640x360, yuk 4.4 · 12:01:25
-v2 sahib: 0 növbədə, təzə 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
 v2 tesdiq: 2138569239799689311 — Türkiyə ordusunun müasirləşdirilməsi və yeni hərbi aviasiya nümayiş olunur — mesaj 5266
@@ -75,12 +74,6 @@ v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 12:03:27
 v2 montaj: sahib basliq fakt cəhd 151 · 12:03:27
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 skip: 2138580621098439061 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: tg-bizimmedia/133366 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-futbolpressaz/58928 — mövzu seçimi bağlıdır
-v2 skip: 2138576023969268013 — mövzu seçimi bağlıdır
-v2 skip: 2138575922022212047 — mövzu seçimi bağlıdır
-v2 skip: 2138575892561674615 — mövzu seçimi bağlıdır
 v2 skip: 2138574382482034702 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: ig-18497318401112062 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +86,10 @@ v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 11447dəq sahibin vide
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 5889 ms — gələn 195, blok 15, köhnə 9, təkrar 104, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 6dəq-az 0, kvota-az 0
 v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 15992 ms, yeni video yoxdur
+v2 fetch: əlavə lent 61/66, fasilə 5, müddət 16028 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/3/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 17047 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,sebeke,vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
