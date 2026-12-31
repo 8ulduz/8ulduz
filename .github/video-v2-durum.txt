@@ -1,6 +1,3 @@
-v2 mərhələ: sahib nitq +0 ms, cəm 7344 ms · 13:33:41
-v2 mərhələ: sahib ffmpeg +2441 ms, cəm 9785 ms · 13:33:43
-v2 ölçü: sahib axtaris 7 s, boya 0 s (0), qelem 101 s (235), cem 119 s, video 37 s, 480x360, yuk 4.7 · 13:36:06
 v2 mərhələ: sahib son-kadr +142305 ms, cəm 152090 ms · 13:36:06
 v2 montaj: sahib cəhd 249 · 13:36:32
 v2 mərhələ: sahib endirme +0 ms, cəm 121 ms · 13:36:32
@@ -33,13 +30,6 @@ v2 mərhələ: xeber nitq +10570 ms, cəm 15529 ms · 13:41:46
 v2 mərhələ: xeber basliq +0 ms, cəm 15529 ms · 13:41:46
 v2 montaj: xeber tg-vesti_az/103075 — başlıqdakı ölkə yerli xəbərlə uyğun gəlmir · 13:41:49
 v2 montaj: xeber basliq olke cəhd 1 · 13:41:49
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 15 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11547dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8097dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8144dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8587dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4094dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 10, emalda 1, son saatda 2
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 15 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11548dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8097dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8144dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8587dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4094dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 15 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11548dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8097dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8145dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8588dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4095dəq sahibin videosu artıq paylaşılıb
@@ -75,6 +65,14 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəb
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11549dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8146dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8589dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4096dəq sahibin videosu artıq paylaşılıb | rss-3986ff00047eedb5317e 1dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir | tg-qaynarinfo/20344 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 87 s · 13:45:45
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 15 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11549dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8146dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8589dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4096dəq sahibin videosu artıq paylaşılıb | rss-3986ff00047eedb5317e 1dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir | tg-qaynarinfo/20344 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber endirme +0 ms, cəm 7695 ms · 13:45:52
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 15 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11549dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8099dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8146dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8589dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4096dəq sahibin videosu artıq paylaşılıb | rss-3986ff00047eedb5317e 1dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir | tg-qaynarinfo/20344 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — qaralama vaxtı bitdi, gecikmiş göndəriş ləğv edildi
 v2 skip: tg-xqazeti/43879 — təhlükəsizlik rəddi yapışıqdır (usaq: İranın xarici işlər naziri ölkəyə qarşı yeni hücum dalğası təhlükəsi olduğunu bildirib.)
 v2 skip: 2138606345079206285 — mövzu seçimi bağlıdır
 v2 skip: tg-globalinfo_az/52890 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -90,6 +88,8 @@ v2 skip: 2138591017553084656 — mövzu seçimi bağlıdır
 v2 skip: 2138591002541633820 — mövzu seçimi bağlıdır
 v2 skip: ig-18193119310421078 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 15 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 xəbər açıq gün AZ 14 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11549dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8146dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8589dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4096dəq sahibin videosu artıq paylaşılıb | rss-3986ff00047eedb5317e 1dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir | tg-qaynarinfo/20344 2dəq keçdi
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11549dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8099dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8146dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8589dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4096dəq sahibin videosu artıq paylaşılıb | rss-3986ff00047eedb5317e 1dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir | tg-qaynarinfo/20344 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6410 ms — gələn 180, blok 14, köhnə 12, təkrar 103, sahib 0, təcili 1, az 0, dünya 22, geniş 0, 6dəq-az 1, kvota-az 0
+v2 secim: 5970 ms — gələn 181, blok 14, köhnə 11, təkrar 103, sahib 0, təcili 1, az 0, dünya 23, geniş 0, 6dəq-az 1, kvota-az 0
+v2 mərhələ: xeber kadr +14936 ms, cəm 22631 ms · 13:46:07
+v2 mərhələ: xeber yoxlama +0 ms, cəm 22631 ms · 13:46:07
