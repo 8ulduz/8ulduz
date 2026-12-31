@@ -38,7 +38,6 @@ v2 mərhələ: sahib nitq +16 ms, cəm 1765 ms · 17:29:58
 v2 mərhələ: sahib basliq +242 ms, cəm 2007 ms · 17:29:58
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 17:30:10
 v2 montaj: sahib basliq fakt cəhd 173 · 17:30:10
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 24 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər açıq gün AZ 23 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11775dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8324dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8371dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8814dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4321dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 142dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11776dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8325dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8372dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8816dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4322dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 143dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 3336 ms — gələn 190, blok 24, köhnə 5, təkrar 100, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 10, emalda 1, son saatda 0
