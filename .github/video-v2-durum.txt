@@ -32,10 +32,6 @@ v2 montaj: baxis cəhd 2 · 10:08:27
 v2 montaj: baxis 2138575908566941984 — mövzu seçimi bağlıdır · 10:08:37
 v2 montaj: baxis yoxlama movzu cəhd 2 · 10:08:37
 v2 montaj: baxis cəhd 1 · 10:08:49
-v2 kino: yoxlanılır – Romeo mənim qonşumdur
-v2 kino: fayl ünvanı alınmadı
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
-v2 kino: yoxlanılır – Səbuhi
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 13, emalda 2, son saatda 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:31:00 gün AZ 6 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11335dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7884dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7932dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8375dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3882dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 73dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -73,6 +69,21 @@ v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis 2138548317806030901 — xarici danışıq üçün altyazı alınmadı · 10:12:37
 v2 montaj: baxis basliq tercume cəhd 1 · 10:12:37
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:31:00 gün AZ 6 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 11336dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7885dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7933dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8376dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3883dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 74dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 3 · 10:12:41
+v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 skip: 2138554192067227882 — mövzu seçimi bağlıdır
+v2 skip: 2138553243101691910 — mövzu seçimi bağlıdır
+v2 skip: 2138549469331284049 — mövzu seçimi bağlıdır
+v2 skip: tg-publika_az1/54923 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-demokrataz/22637 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-telegrafmedia/42687 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-redaktoraaz/17865 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-mediaaznews/219760 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-apa_tv/42261 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138536762284888385 — təhlükəsizlik rəddi yapışıqdır (qan: Erzurumda faciəli qəzada 23 nəfərin həlak olması.)
 v2 skip: tg-Axaraz/144965 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17983441893170914 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-vesti_az/103052 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -80,16 +91,5 @@ v2 skip: ig-18122121881114432 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:31:00 gün AZ 6 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11336dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7885dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7933dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8376dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3883dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 74dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4613 ms — gələn 174, blok 12, köhnə 17, təkrar 100, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 3 · 10:12:41
+v2 secim: 6756 ms — gələn 174, blok 12, köhnə 17, təkrar 100, sahib 0, təcili 0, az 0, dünya 20, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 10366 ms, yeni video yoxdur
-v2 fetch: AnewZ RSS 5/7, TikTok fasilə
-v2 fetch: IG sıra kes/32/8/4/0,kes/825/8/4/0,vaxt/1729/8/5/0,kes/681/8/2/2,kes/233/8/2/0,kes/71/8/3/3,kes/577/8/3/1,kes/429/8/5/3,kes/539/8/6/6,kes/395/8/2/2,kes/362/8/1/0,kes/332/8/6/6,kes/203/8/2/2,kes/173/8/5/5,kes/138/8/3/0,kes/499/8/8/8,kes/651/8/5/5,ok/1/8/8/7, sorğu 1, saat 53/100
-v2 fetch: əlavə lent 62/66, fasilə 5, müddət 11434 ms, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: AnewZ TV RSS 8/11, TikTok fasilə
-v2 fetch: yerli sayt 14/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 12, təzə sayt/yt/fb 7/1/0, oxu.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, www.bakupost.az xeta, gencexeber.az xeta, bax.tv xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 29999 ms, müddət 11915 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,ok,xeta,xeta,ok,ok,ok,icaze,ok,icaze,ok,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: sahib növbəsi 156
