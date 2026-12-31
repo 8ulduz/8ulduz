@@ -37,14 +37,7 @@ v2 montaj: xeber2 tg-oxuaze/204897 — 6 dəqiqə həddi · 16:06:04
 v2 montaj: xeber2 ffmpeg kohne cəhd 1 · 16:06:04
 v2 mərhələ: xeber son-kadr +51284 ms, cəm 63294 ms · 16:06:07
 v2 gecikme: tg-globalinfo_az/52902 — Cənubi Koreyada 2027-ci ili qarşıladı — aşkar 29 s (ilk oxunuş 17 s, növbə 12 s), endirmə 1 s, tərcümə 9 s, montaj 51 s, yükləmə 119 s, cəmi 217 s, təzə facebook=https://www.facebook.com/reel/1947819699711421 instagram=https://www.instagram.com/reel/DhnnkO9sPny/
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:22:37 gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11692dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8241dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8289dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8732dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4239dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 35 s, boya 34 s (156), qelem 0 s (0), cem 185 s, video 113 s, 480x360, yuk 4.5 · 16:08:45
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:22:37 gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11692dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8241dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8289dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8732dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4239dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:22:37 gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11692dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8242dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8289dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8732dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4239dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 12, emalda 1, son saatda 1
@@ -75,12 +68,12 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 12
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:22:37 gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11694dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8243dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8290dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8733dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4240dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138645350793523373 — mövzu seçimi bağlıdır
-v2 skip: 2138643843960476095 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175658 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138640225144311961 — mövzu seçimi bağlıdır
-v2 skip: 2138640066998153552 — mövzu seçimi bağlıdır
-v2 skip: 2138636542998642869 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:22:37 gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11694dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8243dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8291dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8734dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4241dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:22:37 gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11694dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8243dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8291dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8734dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4241dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2138632517230191051 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32536 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-vesti_az/103075 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -92,4 +85,11 @@ v2 skip: 2138624967596269631 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:22:37 gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11694dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8243dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8291dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8734dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4241dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3229 ms — gələn 166, blok 16, köhnə 8, təkrar 101, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 3134 ms — gələn 166, blok 16, köhnə 8, təkrar 101, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 61/67, fasilə 4, müddət 12132 ms, Günün Səsi format, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 2/0/0, lent_404 2, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 12820 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 12, emalda 1, son saatda 1
