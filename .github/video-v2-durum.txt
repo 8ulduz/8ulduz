@@ -40,11 +40,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-baku_es/77533 — yerli fayl var
 v2 post: tg-baku_es/77533 — qalan instagram getmədi: Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 00:15:33 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11938dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8488dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8535dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8978dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4485dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tg-baku_es/77533 — yerli fayl var
-v2 post: tg-baku_es/77533 — qalan instagram getmədi: Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 00:15:33 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11939dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8488dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8535dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8978dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4485dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-baku_es/77533 — yerli fayl var
@@ -75,7 +70,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11939dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8488dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8536dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8979dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4486dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133183 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-baku_es/77533 — yerli fayl var
-v2 skip: ig-17881710555637885 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 11939dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8489dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8536dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8979dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4486dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133183 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tg-baku_es/77533 — qalan instagram getmədi: Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 skip: ig-18112415180150123 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138696697677336607 — mövzu seçimi bağlıdır
 v2 skip: tg-modern_azz/97342 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -92,4 +90,6 @@ v2 skip: 2138687909557313582 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11939dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8489dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8536dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8979dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4486dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133183 1dəq Prezident mövzusundan sonra 5 başqa Azərbaycan xəbəri gözlənilir
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3419 ms — gələn 217, blok 21, köhnə 22, təkrar 100, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 3486 ms — gələn 219, blok 23, köhnə 22, təkrar 100, sahib 0, təcili 0, az 0, dünya 41, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tg-baku_es/77533 — yerli fayl var
+v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 12086 ms, yeni video var
