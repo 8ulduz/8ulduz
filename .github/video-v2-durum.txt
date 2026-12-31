@@ -38,7 +38,6 @@ v2 mərhələ: sahib nitq +16 ms, cəm 1041 ms · 22:04:51
 v2 mərhələ: sahib basliq +200 ms, cəm 1241 ms · 22:04:51
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 22:04:56
 v2 montaj: sahib basliq fakt cəhd 289 · 22:04:56
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 02:16:33 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 11 namizəd (başqa 6, təhlükəsizlik 5): 2135726299671142863 12054dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8604dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8651dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9094dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4601dəq sahibin videosu artıq paylaşılıb | 2138747932413169838 47dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2138747020210844028 51dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138741999649915158 71dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138737600617976207 88dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138734440822059021 101dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138731351381778923 113dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 8 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 02:16:33 gün AZ 7 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -93,3 +92,4 @@ v2 az: 11 namizəd (başqa 6, təhlükəsizlik 5): 2135726299671142863 12056dəq
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2857 ms — gələn 186, blok 19, köhnə 12, təkrar 99, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 6dəq-az 0, kvota-az 0
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
