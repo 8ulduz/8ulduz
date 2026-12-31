@@ -28,7 +28,6 @@ v2 mərhələ: xeber nitq +10570 ms, cəm 15529 ms · 13:41:46
 v2 mərhələ: xeber basliq +0 ms, cəm 15529 ms · 13:41:46
 v2 montaj: xeber tg-vesti_az/103075 — başlıqdakı ölkə yerli xəbərlə uyğun gəlmir · 13:41:49
 v2 montaj: xeber basliq olke cəhd 1 · 13:41:49
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11548dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8098dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8145dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8588dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4095dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 13:44:58
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 10, emalda 1, son saatda 2
@@ -93,3 +92,4 @@ v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #37, Facebook icaze (2
 v2 fetch: yerli dövrə 30739 ms, müddət 24764 ms, sayt fasilə 4, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 10, emalda 1, son saatda 2
