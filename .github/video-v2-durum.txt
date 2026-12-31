@@ -30,10 +30,6 @@ v2 mərhələ: sahib nitq +15 ms, cəm 1366 ms · 18:46:05
 v2 mərhələ: sahib basliq +4167 ms, cəm 5534 ms · 18:46:10
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 18:46:13
 v2 montaj: sahib basliq fakt cəhd 178 · 18:46:13
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11850dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8399dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8446dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8889dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4396dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11850dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8399dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8446dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8889dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4396dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 135 s · 18:46:25
@@ -74,6 +70,17 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11850dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8400dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8447dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8890dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4397dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11850dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8400dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8447dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8890dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4397dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
+v2 skip: 2138677955488539098 — mövzu seçimi bağlıdır
+v2 skip: 2138675549149004150 — mövzu seçimi bağlıdır
+v2 skip: 2138673423278813280 — mövzu seçimi bağlıdır
+v2 skip: tg-oxuaze/204899 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138671523338781013 — mövzu seçimi bağlıdır
+v2 skip: 2138670491720200444 — mövzu seçimi bağlıdır
+v2 skip: 2138668978943750616 — mövzu seçimi bağlıdır
 v2 skip: 2138667269236355533 — mövzu seçimi bağlıdır
 v2 skip: 2138666994711056715 — mövzu seçimi bağlıdır
 v2 skip: 2138666743773995339 — mövzu seçimi bağlıdır
@@ -81,15 +88,8 @@ v2 skip: tg-oxuaze/204897 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138666498839449821 — mövzu seçimi bağlıdır
 v2 skip: 2138665688294457585 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11850dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8400dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8447dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8890dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4397dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11851dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8400dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8447dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8891dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4397dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3621 ms — gələn 234, blok 25, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 6dəq-az 0, kvota-az 0
-v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 8349 ms, yeni video var
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: əlavə lent 56/67, fasilə 4, müddət 11188 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 2/0/0, gencexeber.az xeta, lent_404 2, kanal_404 3, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11188 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
+v2 secim: 3577 ms — gələn 234, blok 25, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: dəqiqəlik lent 27-ci saniyədə hazırdır
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
