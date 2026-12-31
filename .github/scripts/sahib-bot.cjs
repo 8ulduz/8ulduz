@@ -393,7 +393,9 @@ function v2Qeyd(data, evvel, now, basla) {
     if (nets.length) {
       const all = [...new Set([...String(old.nets || "").split("+").filter(Boolean), ...nets])];
       const itib = Object.keys(p.cehdVaxt || {}).filter(n=>!nets.includes(n));
-      sq[p.id] = { s: 1, nets: all.join("+"), t:p.t, v2:true, son:Math.max(old.son || 0,p.bitdi || 0,...Object.values(p.vaxt || {})), ...(itib.length && {itib}) };
+      const tg=p.qebzYoxla?.telegram;
+      const kanaldaYox=!all.includes("telegram") && tg?.hal==="kanalda_yox" && tg.cehd>0 && tg.cehd===p.cehdVaxt?.telegram;
+      sq[p.id] = { s: 1, nets: all.join("+"), t:p.t, v2:true, son:Math.max(old.son || 0,p.bitdi || 0,...Object.values(p.vaxt || {})), ...(itib.length && {itib}), ...(kanaldaYox && {kanaldaYox}) };
     } else if (!old.s) {
       const canli = p.proses && now - Number(p.t)*1000 < 900000
         ? "Hesablara göndərilir. Hələ qəbul cavabı yoxdur."
@@ -407,7 +409,8 @@ function v2Qeyd(data, evvel, now, basla) {
   return sq;
 }
 const bitdiMetn = "Tapşırıq bağlanıb. Hesab cavabı jurnalda yoxdur.";
-const statusMetn = (e, ctx) => e?.v2 ? (e.s ? "Qəbul edən hesablar — " + netAd(e.nets) : e.canli) : novbeHal(e || {},ctx.now(),ctx.state.sahib?.icaze);
+const statusMetn = (e, ctx) => e?.v2 ? (e.s ? "Qəbul edən hesablar — " + netAd(e.nets) +
+  (e.kanaldaYox ? "\nTelegram kanalında iki yoxlamada da tapılmadı. Təkrar göndərilmədi." : "") : e.canli) : novbeHal(e || {},ctx.now(),ctx.state.sahib?.icaze);
 // Təcili əmr yalnız keçici rəddi və ya köhnə SI hökmünü açır. Paylaşım və sərt qadağa qorunur.
 function teciliTekrar(e, vaxt) {
   return Boolean(e && !e.s && !e.nets && !e.p && e.t > 0 && Math.floor(vaxt/1000) > e.t &&

@@ -222,6 +222,17 @@ test("X linkindən gələn başlıq növbədə sonrakı izahdan ayrı qalır",as
   assert.equal(require("../.github/scripts/v2/yoxla.cjs").menbeFormasi(r.item.src).ilkSetir,"İlk 3 cəhd uğursuz oldu.");
 });
 
+test("Bot yalnız cari Telegram cəhdinin iki yoxlama nəticəsini göstərir",async t=>{
+  const b=bot(t), text="Ən gözəl qol hansıdır? https://x.com/i/status/2132752262627721636";
+  await b.send({text});
+  const [first]=b.items();
+  const p={id:first.id,nets:["facebook"],cehdVaxt:{telegram:b.now},qebzYoxla:{telegram:{cehd:b.now,hal:"kanalda_yox"}}};
+  b.hal.posted=[p];
+  const hal=()=>b.send({text});
+  assert.match(await hal(),/Facebook.*\nTelegram kanalında iki yoxlamada da tapılmadı/);
+  p.cehdVaxt.telegram++;
+  assert.doesNotMatch(await hal(),/kanalında iki/);
+});
 test("«Sildim, yenidən paylaş» düyməsi videonu sahibin başlığı ilə əvvəlki hesablara qaytarır",async t=>{
   const b=bot(t), url="https://x.com/i/status/2132752262627721636", owner={id:123456,is_bot:false}, chat={type:"private",id:123456};
   await b.send({text:"Ən gözəl qol hansıdır? "+url});

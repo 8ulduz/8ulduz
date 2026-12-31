@@ -350,18 +350,24 @@ function fasileSec(y, dur, basdan = false) {
   const yox = {yox:"kəsim üçün təbii danışıq fasiləsi tapılmadı"};
   if (!Number.isFinite(son) || !Array.isArray(aralar) || !aralar.length) return yox;
   const baslar = [0];
-  let sec = null;
+  let sec = null, enCoxNitq = 0;
   for (const [i,ara] of aralar.entries()) {
     if (!Array.isArray(ara)) return yox;
     const [b,s] = ara, sonra = aralar[i+1]?.[0] ?? son;
     if (![b,s,sonra].every(Number.isFinite) || b<0 || s<=b || s>son+.01 || sonra<s-.01) return yox;
+    // Uzun sakit girişdən sonra ilk replikanı itirmə. Ən uzun boşluq
+    // əvəzinə ən çox nitq olan bütöv hissəni seç.
+    if (!basdan && !i && b>=.6) baslar.push(b-.4);
     if (sonra-s < 0.6) continue;
     const bitir = s + Math.min(0.4,(sonra-s)/2);
     for (const start of baslar) {
       const uzun = bitir-start;
-      if (uzun < MIN_S || uzun > KINO_KLIP_MAX_S || (sec && uzun <= sec.s-sec.b)) continue;
+      if (uzun < MIN_S || uzun > KINO_KLIP_MAX_S) continue;
       const nitq = aralar.slice(0,i+1).reduce((t,[a,z])=>t+Math.max(0,z-Math.max(a,start)),0);
-      if (nitq>=8) sec = {b:start, s:bitir, sebeb:"danışıq fasiləsi"};
+      if (nitq>=8 && (nitq>enCoxNitq || (nitq===enCoxNitq && uzun<sec.s-sec.b))) {
+        enCoxNitq=nitq;
+        sec = {b:start, s:bitir, sebeb:"danışıq fasiləsi"};
+      }
     }
     if (!basdan) baslar.push(sonra-Math.min(0.4,(sonra-s)/2));
   }

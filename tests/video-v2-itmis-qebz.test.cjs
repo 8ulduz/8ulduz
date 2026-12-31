@@ -86,6 +86,70 @@ test("Telegram-da böyük medianın ayrıca təsdiqi eyni post, vaxt və mətn �
     assert.equal(!!d.rows[0].namelum,id!=="22");
   }
 });
+function araliq(nov) {
+  const p=qeyd(),q=qeyd("telegram",2);
+  q.nets=["telegram"]; q.vaxt={telegram:now-260000};
+  const state={...H.bos(),posted:[p,q]}, yoxla=now+3600000;
+  const list=[
+    {id:"30",at:now-600000,title:"Əvvəlki elan"},
+    {id:"31",at:now-290000,title:q.title},
+    {id:"32",at:now-200000,title:"Başqa adi elan",sade:true},
+    {id:"33",at:now+1800000,title:"Sonrakı xəbər"}
+  ];
+  if(nov==="boşluq") list.splice(2,1);
+  if(nov==="mətnsiz") list[1].title="";
+  if(nov==="vaxt") list[1].at=now-150000;
+  if(nov==="təkrar") list[1].title=p.title;
+  if(nov==="forward") list[1].forward=true;
+  if(nov==="son yoxdur") list.pop();
+  if(nov==="qəbzsiz") state.posted=[p];
+  if(nov==="eyni fayl") q.hash=p.hash;
+  if(nov==="başqa nömrə") q.dercId={telegram:"90"};
+  const fetch=async()=>{
+    let html=await page(list).text();
+    if(nov==="gizli video") html=html.replace("Başqa adi elan",'<span class="tgme_widget_message_video_player"></span>Başqa adi elan');
+    if(nov==="düzəliş") html=html.replace("Başqa adi elan","Başqa adi elan <i>edited</i>");
+    return new Response(html);
+  };
+  return {p,q,state,yoxla,fetch};
+}
+test("İki ayrı tam taramada tapılmayan kanal videosu qəbzsiz bağlanır, yeni dərcə açılmır",async()=>{
+  const {p,state,yoxla,fetch}=araliq();
+  const cehd=p.cehdVaxt.telegram;
+  p.qebzYoxla={telegram:{hal:"tapilmadi",cehd,t:yoxla-200000,say:11}};
+  await run(state,fetch,yoxla);
+  assert.equal(p.qebzYoxla.telegram.hal,"tapilmadi");
+  assert.match(p.qebzYoxla.telegram.araliq,/^[0-9a-f]{64}$/);
+  assert.equal(M.vaxtidir(p,"telegram",yoxla+179999),false);
+  const s=H.birlesdir(H.bos(),structuredClone(state));
+  await run(s,fetch,yoxla+180000);
+  const yeni=s.posted.find(q=>q.id===p.id);
+  assert.equal(yeni.qebzYoxla.telegram.hal,"kanalda_yox");
+  assert.deepEqual(yeni.nets,[]);
+  assert.equal(yeni.cehdVaxt.telegram,cehd);
+  assert.equal(Q.dercsiz(yeni,"telegram"),false);
+  assert.equal(M.vaxtidir(yeni,"telegram",yoxla+3600000),false);
+  const g={id:p.id,rezT:t,tekrar:["telegram"],cehd:0};
+  assert.deepEqual((await H.sahibCehd(s,g,{...p,sahib:true},{env,now:yoxla+180000})).yalniz,[]);
+});
+test("Telegram tarixçəsində boşluq, dəyişmiş post və adsız media yekun mənfi nəticə vermir",async()=>{
+  for(const nov of ["boşluq","mətnsiz","vaxt","forward","son yoxdur","qəbzsiz","eyni fayl","başqa nömrə","gizli video","düzəliş"]){
+    const {p,state,yoxla,fetch}=araliq(nov);
+    await run(state,fetch,yoxla);
+    await run(state,fetch,yoxla+180000);
+    assert.equal(p.qebzYoxla.telegram.araliq,undefined,nov);
+    assert.notEqual(p.qebzYoxla.telegram.hal,"kanalda_yox",nov);
+    assert.deepEqual(p.nets,[],nov);
+  }
+});
+test("İkinci oxunuşda dəqiq video tapılarsa mənfi nəticə qəbzi əvəz etmir",async()=>{
+  const {p,state,yoxla,fetch}=araliq();
+  await run(state,fetch,yoxla);
+  assert.ok(p.qebzYoxla.telegram.araliq);
+  await run(state,araliq("təkrar").fetch,yoxla+180000);
+  assert.equal(p.qebzYoxla.telegram.hal,"tapildi");
+  assert.deepEqual(p.nets,["telegram"]);
+});
 test("Davam edən, imtina edilən, köhnə və təsdiqlənmiş göndərişlər oxunmur",async()=>{
   for(const z of [{proses:true},{nets:["telegram"]},{derceCatmadi:{telegram:now-60000}},{t:t-86400},{hash:""}])
     assert.equal(M.vaxtidir({...qeyd(),...z},"telegram",now),false);

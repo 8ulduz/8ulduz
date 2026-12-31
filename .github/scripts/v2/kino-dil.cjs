@@ -6,7 +6,7 @@ const VY = require("../video-yazi.cjs"), K = require("../video-kino.cjs");
 // qaytarır. Burada həmin xəta klipə qəti dil rəddi kimi yazılmamalıdır.
 function yaz(file, { env = process.env, log = () => {}, yaz: oxu = VY.yaz } = {}) {
   if (env.VIDEO_YAZI === "0") return null;
-  const ilk = { ...env, YAZI_IKINCI: "0", YAZI_YALNIZ_DIL: "1" };
+  const ilk = { ...env, YAZI_IKINCI: "0", YAZI_YALNIZ_DIL: "1", YAZI_YERLI_CEM:"0" };
   try {
     const y = oxu(file, { env: ilk, log });
     if (!y || y.xeta) return null;
@@ -17,8 +17,10 @@ function yaz(file, { env = process.env, log = () => {}, yaz: oxu = VY.yaz } = {}
     const dir = env.KINO_DINLE_QOVLUQ || env.VIDEO_DINLE_QOVLUQ || env.YAZI_QOVLUQ ||
       path.join(os.homedir(), ".cache", "huggingface", "hub");
     fs.mkdirSync(dir, { recursive: true });
-    if (!VY.ikinciLazim(y, { ...env, VIDEO_DINLE_QOVLUQ: dir })) return y;
-    const env2 = { ...ilk, YAZI_MODEL: VY.IKINCI_REY.model, YAZI_QOVLUQ: dir };
+    // Xəbərdə az və tr cəmi yetərli ola bilər. Kino üçün dili ayır:
+    // qısa replikaları yazıya çevirmədən dolu nitq pəncərələrində dinlə.
+    if (!VY.ikinciLazim(y, { ...env, YAZI_YERLI_CEM:"0", VIDEO_DINLE_QOVLUQ: dir })) return y;
+    const env2 = { ...ilk, YAZI_MODEL: VY.IKINCI_REY.model, YAZI_QOVLUQ: dir, YAZI_PENCERE:"1" };
     const ik = oxu(file, { env: env2, log });
     if (!ik || ik.xeta) return null;
     return { ...ik, ikinci: { dil: y.dil, dil_p: y.dil_p } };
@@ -53,7 +55,17 @@ function qeyriMueyyen(y) {
 // Kəsimdən əvvəl yalnız namizəd seçilir. Montajda məhz kəsilmiş
 // faylın bütün dialoqu yoxlanmadan dil qərarı verilmir.
 function namized(file, opts) {
-  const y = yaz(file,{...opts,env:{...opts.env,YAZI_IKINCI:"0"}});
+  const env={...opts.env,YAZI_IKINCI:"0",YAZI_PENCERE:"1"};
+  let y = yaz(file,{...opts,env});
+  // Arxivdə giriş, titrlər və musiqi ilk iki dəqiqəni tuta bilir.
+  // Yalnız nitqə və ya təbii kəsimə yer çatmayıbsa sona qədər ölç.
+  // Xidmət xətası və aydın yad dil ikinci cəhdə əsas vermir.
+  const son = opts.duration;
+  if (son>Number(env.YAZI_SANIYE) && son<=300 && y?.audio===true && y.yalniz_dil===true &&
+      ((!y.dil && y.nitq_s===0) || ((y.dil==="az" || qeyriMueyyen(y)) &&
+      (y.nitq_s<8 || K.fasileSec(y,son).yox)))) {
+    y=yaz(file,{...opts,env:{...env,YAZI_SANIYE:String(Math.ceil(son))}});
+  }
   // Xidmət nəticə qaytarmayıbsa klipi dilə görə rədd edilmiş sayma.
   if (!y && opts.env?.VIDEO_YAZI!=="0") return undefined;
   return netice(y).ok || qeyriMueyyen(y) ? y : null;
