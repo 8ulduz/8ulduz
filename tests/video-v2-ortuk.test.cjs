@@ -216,9 +216,10 @@ test("təzə xəbərdə adi və bərpalı montaj eyni real qalıqla işləyir, s
   let indi=1000000;
   t.mock.method(Date,"now",()=>indi);
   for (const ortuk of [[],[[.1,.1,.08,.06]]]) {
-    for (const [qalanMs,gozle] of [[0,0],[14000,0],[18000,0],[85000,64000],[300000,116000]]) {
+    for (const [qalanMs,gozle,tekrarTemizlik] of [[0,0],[14000,0],[18000,0],[85000,64000],[300000,116000],
+      [246000,176000,true],[85000,64000,true]]) {
       let kodlama=0;
-      const r=MD.render({file,out,title:"Bakıda körpü açıldı",teze:true,qalanMs,ortuk},(cmd,args,opts)=>{
+      const r=MD.render({file,out,title:"Bakıda körpü açıldı",teze:true,qalanMs,ortuk,tekrarTemizlik},(cmd,args,opts)=>{
         if (cmd==="ffprobe") {
           indi+=4000;
           return {status:0,stdout:JSON.stringify({streams:[{codec_type:"video",width:1080,height:1920}],format:{duration:54}})};

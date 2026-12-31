@@ -860,6 +860,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     // Son yoxlama və yükləmə üçün vaxtı media.render qalan müddətdən ayırır.
     const qalan = asli ? Q.TEZE_MAX_SAN : Q.montajQal(gec())/1000;
     montajOpts.qalanMs = Math.max(0, qalan*1000);
+    montajOpts.tekrarTemizlik = cehd>0;
     if (montajOpts.teze) MD.olcu?.("başlayır, video "+Math.round(montajOpts.duration)+" s, nişan "+montajOpts.ortuk.length+", başlıq "+montajOpts.zolaqlar.length+", qalan "+Math.round(qalan)+" s");
     if (sigmir(montajOpts,qalan)) return {ok:false,sebeb:"6 dəqiqə həddi"};
     montajOpts.silVaxt = silVaxti(montajOpts,qalan);

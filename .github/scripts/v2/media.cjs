@@ -380,7 +380,9 @@ function render(o, run = spawnSync) {
     // çəkilişin bərpasını erkən kəsirdi. Son yoxlama və ilk dərc üçün
     // qalan vaxtın beşdə birini (15–45 s) saxla. Əsas hədd dəyişmir.
     const ehtiyat = Math.max(15000, Math.min(45000, Math.ceil(o.qalanMs/5)));
-    const ms = Math.min(120000, Math.floor(o.qalanMs)-ehtiyat);
+    // Son yoxlamanın tapdığı əlavə nişanı silmək üçün 120 saniyə
+    // çatmaya bilər. Yalnız belə təmirdə qalan vaxtdan istifadə et.
+    const ms = Math.min(o.tekrarTemizlik ? 180000 : 120000, Math.floor(o.qalanMs)-ehtiyat);
     if (ms<=0) return {ok:false,sebeb:"6 dəqiqə həddi"};
     o = {...o, montajSon:Date.now()+ms};
   }
@@ -523,7 +525,7 @@ function yig(o,alt,run) {
     "[t][lg]overlay=" + alt.textX + ":" + alt.logoY + ":format=yuv420:eof_action=repeat:repeatlast=1[branded]";
   args.splice(vi >= 0 ? vi : fi, 2, "-filter_complex", graph);
   args[mi+1] = "[branded]";
-  const xeberMs = o.montajSon == null ? 120000 : Math.min(120000,o.montajSon-Date.now());
+  const xeberMs = o.montajSon == null ? 120000 : o.montajSon-Date.now();
   // Node üçün timeout=0 müddətsiz proses deməkdir.
   if (xeberMs<=0) return {ok:false,sebeb:"6 dəqiqə həddi"};
   let r;

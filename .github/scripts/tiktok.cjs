@@ -57,6 +57,9 @@ const RETRY = new Set(["upload_failed", "internal", "video_pull_failed"]);
 const PENDING = new Set(["init", "upload_unknown", "uploaded", "PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD"]);
 // Qaralama sahibin tətbiqdə dərc etməsini gözləyir: 24 saat ərzində yenə soruşulur (dərc olunubsa jurnalda görünür).
 const INBOX_WAIT = "SEND_TO_USER_INBOX";
+// TikTok-un cavabındakı vəziyyəti daxili init/upload_failed işarələri ilə
+// qarışdırma. Naməlum cavab yeni yükləməyə icazə vermir.
+const STATUS = new Set(["PROCESSING_UPLOAD", "PROCESSING_DOWNLOAD", INBOX_WAIT, "PUBLISH_COMPLETE", "FAILED"]);
 // Get Post Status «fail_reason»-ları (sahib üçün izah).
 const FAIL = { auth_removed: "hesab tətbiqin icazəsini geri götürüb — yenidən qoşulun", spam_risk_too_many_posts: "hesabın 24 saatlıq API həddi dolub",
   spam_risk_user_banned_from_posting: "TikTok bu hesaba API ilə paylaşmağı bağlayıb", spam_risk_text: "TikTok mətni spam sayıb", spam_risk: "TikTok spam riski görüb",
@@ -194,9 +197,9 @@ async function api(f, token, p, body, method = "POST", timeout = 30000) {
   const init = { method, headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8" }, signal: AbortSignal.timeout(timeout) };
   if (body !== undefined) init.body = JSON.stringify(body);
   // Şəbəkə xətası atılmır, kod kimi qayıdır: yenilənmiş token (state.auth) hər halda saxlanmalıdır.
-  const r = await f(`${API}${p}`, init).catch(e => ({ ok: false, status: 0, text: async () => "", err: e }));
-  if (r.err) return { status: 0, code: "network", message: clean(r.err?.cause?.code || r.err?.message).slice(0, 80), data: {}, raw: "" };
-  const raw = await r.text().catch(() => "");
+  let r, raw;
+  try { r = await f(`${API}${p}`, init); raw = await r.text(); }
+  catch (e) { return { status: 0, code: "network", message: clean(e?.cause?.code || e?.message).slice(0, 80), data: {}, raw: "" }; }
   let j = {};
   try { j = JSON.parse(raw) || {}; } catch {}
   const code = j?.error?.code || (r.ok ? "ok" : `http_${r.status}`);
@@ -362,17 +365,20 @@ async function checkStatus(f, token, key, entry, opt, ctx, wait) {
     if (i && Date.now() > until) break;
     if (i) await sleep(opt.pollMs);
     const r = await api(f, token, "post/publish/status/fetch/", { publish_id: entry.p }, "POST", opt.statusTimeout);
-    if (r.code !== "ok" || (opt.statusTimeout && (r.status < 200 || r.status >= 300 || !r.data.status))) {
-      if (opt.statusTimeout) entry.statusXeta=true;
+    if (r.code !== "ok" || !(r.status >= 200 && r.status < 300) || !STATUS.has(r.data.status) ||
+        (old === INBOX_WAIT && PENDING.has(r.data.status))) {
+      entry.statusXeta = true;
       ctx.statusXeta();
-      ctx.log(`tiktok: status alınmadı (${r.code}${r.message ? `: ${r.message}` : ""}) — ${entry.n}`);
+      ctx.log(`tiktok: status alınmadı (${r.code === "ok" ? "natamam cavab" : r.code}${r.message ? `: ${r.message}` : ""}) — ${entry.n}`);
       return entry.s;
     }
     delete entry.statusXeta;
     d = r.data; st = d.status || ""; raw = r.raw;
     if (st && !PENDING.has(st)) break;
+    // Növbəti sorğu alınmasa, son etibarlı emal mərhələsini itirmə.
+    entry.s = st;
   }
-  const reason = d.fail_reason || "";
+  const reason = typeof d.fail_reason === "string" ? d.fail_reason : "";
   // TikTok yalnız artıq ictimai dərc olunmuş videonun nömrəsini qaytarır.
   // Həmin publish_id üçün cari, uğurlu cavabın data hissəsini yoxla.
   // int64 nömrəni JS Number-a çevirmədən oxu.
@@ -468,8 +474,8 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
     list.push({ id, m: secim, buf, at, h, t, name, tikSon });
   }
   list.sort((x, y) => (y.m.sinaq ? 1 : 0) - (x.m.sinaq ? 1 : 0) || y.at - x.at);
-  // Emalda olanlar əvvəl, sonra dərc gözləyən ən təzə qaralamalar; dövrədə ən çox 5 status sorğusu (24 saatın bütün qaralamaları —
-  // dərc olunan qaralama sayğacdan çıxsın; əvvəl 3 idi).
+  // Əvvəl konkret göndəriş, sonra ən uzun müddət yoxlanmayan qəbzlər.
+  // Eyni 5 yükləmə emalda qalsa da digər qəbzlərin növbəsi çatır.
   // V2-nin ayrıca status dövrəsi var. Yükləməni köhnə beş qəbzə görə
   // gözlətmə. Qutu dolanda dərci yenilə, eyni dəqiqədə təkrar sorma.
   const qutuDurum = v2Inbox && inboxDurum(state,now,opt);
@@ -477,16 +483,21 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
   // Qutu üçün qoyulan fasilə yalnız yeni yükləməyə aiddir. Hesabın
   // digər qadağalarını və əvvəldən qalmış naməlum fasilələri saxla.
   const qutuFasilesi = v2Inbox && state.pause > sec && state.inboxPause === state.pause;
+  const cari = new Set(v2Inbox ? videos.map(a => a.meta.id) : []);
   const waiting = Object.entries(posted).filter(([k, v]) => {
-    if (/^[th]:/.test(k) || !v.p || !(PENDING.has(v.s) || v.s === INBOX_WAIT)) return false;
+    if (/^[th]:/.test(k) || !v.p || v.s === "PUBLISH_COMPLETE" || v.s === "upload_failed" || String(v.s).startsWith("FAILED")) return false;
+    // Köhnə jurnalda tanınmayan status saxlanmış qaralamanın da
+    // publish_id-si var. Eyni qəbzi yenidən soruş, faylı təkrar yükləmə.
+    if (v.v !== "inbox" && !PENDING.has(v.s) && v.s !== INBOX_WAIT) return false;
     if (!v2Inbox) return sec - v.t < 86400;
     if (v.v !== "inbox") return false;
     if (v.s === INBOX_WAIT) return sec - v.t < 86400 && (!videos.length || dolu || qutuFasilesi) &&
       (qutuFasilesi || sec >= (state.pause || 0)) && sec - (v.checked || 0) >= (opt.tezYoxla ? 30 : 60);
-    return sec - v.t < 25*3600 && (!videos.length || videos.some(a => a.meta.id === k)) &&
+    return sec - v.t < 25*3600 && (!videos.length || cari.has(k)) &&
       sec - (v.checked || 0) >= 30;
   })
-    .sort(([, x], [, y]) => (PENDING.has(y.s) - PENDING.has(x.s)) || (x.checked || 0) - (y.checked || 0) || y.t - x.t).slice(0, 5);
+    .sort(([a, x], [b, y]) => cari.has(b) - cari.has(a) || (x.checked || 0) - (y.checked || 0) ||
+      PENDING.has(y.s) - PENDING.has(x.s) || y.t - x.t).slice(0, 5);
   if (!list.length && !waiting.length) { ctx.log(`tiktok: paylaşılacaq yeni video yoxdur${videos.length ? ` (${videos.length} fayl baxıldı)` : ""}`); return res; }
 
   let auth;
@@ -495,17 +506,25 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
   if (!auth) { ctx.log(`tiktok: hesab hələ qoşulmayıb — docs/tiktok.md «Qoşulma» (iş axını «TikTok-da paylaş», «kod» girişi). Ötürülür.`); return res; }
   if (auth.refreshUntil - sec < 14 * 86400) ctx.log(`tiktok: DİQQƏT — token ${Math.max(0, Math.floor((auth.refreshUntil - sec) / 86400))} gün sonra bitir, yenidən qoşulun (docs/tiktok.md «Qoşulma»)`);
 
-  for (const [key, entry] of waiting) {
-    entry.checked = sec;
-    const qebzVar = entry.s === INBOX_WAIT;
-    const st = await checkStatus(f, auth.access, key, entry, opt, ctx, false);
-    if (qutuFasilesi && (st === "PUBLISH_COMPLETE" || (qebzVar && String(st).startsWith("FAILED:"))) &&
-        entry.v === "inbox" && sec-entry.t < 86400) {
-      if (state.inboxServer > sec) state.pause = state.inboxPause = state.inboxServer;
-      else qutuAc(state);
+  // Yalnız status oxunuşları cütlərlə gedir. Beş yavaş cavab üçün ən
+  // çox üç dəfə 6 saniyə gözlə, hesabın fasiləsini ardıcıllıqla yenilə.
+  const statusOpt = { ...opt, statusTimeout: 6000 };
+  for (let i = 0; i < waiting.length; i += 2) {
+    const neticeler = await Promise.all(waiting.slice(i, i + 2).map(async ([key, entry]) => {
+      entry.checked = sec;
+      const qebzVar = entry.s === INBOX_WAIT;
+      const st = await checkStatus(f, auth.access, key, entry, statusOpt, ctx, false);
+      return { key, entry, qebzVar, st };
+    }));
+    for (const { key, entry, qebzVar, st } of neticeler) {
+      if (qutuFasilesi && (st === "PUBLISH_COMPLETE" || (qebzVar && String(st).startsWith("FAILED:"))) &&
+          entry.v === "inbox" && sec-entry.t < 86400) {
+        if (state.inboxServer > sec) state.pause = state.inboxPause = state.inboxServer;
+        else qutuAc(state);
+      }
+      if (entry.run && (st === "PUBLISH_COMPLETE" || st === INBOX_WAIT)) VSN.bitdi(state, { run: entry.run, net: "tiktok", now });
+      if (String(st).startsWith("FAILED:")) res.failed.push([key, st.slice(7)]);
     }
-    if (entry.run && (st === "PUBLISH_COMPLETE" || st === INBOX_WAIT)) VSN.bitdi(state, { run: entry.run, net: "tiktok", now });
-    if (String(st).startsWith("FAILED:")) res.failed.push([key, st.slice(7)]);
   }
 
   if (!list.length) return res;
@@ -732,8 +751,13 @@ async function run({ videos = [], v2Icaze = null, v2Berpa = null, v2Aktual = nul
       finalPart = b === v.buf.length;
       const r = await f(init.data.upload_url, { method: "PUT", headers: { "content-type": "video/mp4", "content-range": `bytes ${a}-${b - 1}/${v.buf.length}` },
         body: v.buf.subarray(a, b), signal: AbortSignal.timeout(180000) });
+      if (![200, 201, 206].includes(r.status)) {
+        // Son hissə qəbul edildikdən sonra proksi də xəta qaytara
+        // bilər. Qaralamada yalnız aydın rədd yeni cəhdə əsas verir.
+        if (mode !== "inbox" || [400,401,403,404,410,413,415,422].includes(r.status)) finalPart = false;
+        throw new Error(`HTTP ${r.status}`);
+      }
       finalPart = false;
-      if (![200, 201, 206].includes(r.status)) throw new Error(`HTTP ${r.status}`);
     }
   } catch (e) {
     if (finalPart) {

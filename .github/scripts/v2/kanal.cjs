@@ -10,7 +10,7 @@ async function gonder(file, x, { env, fetch: f = globalThis.fetch, state, log })
       chat === String(env.SAHIB_TELEGRAM || "").trim() ||
       !(chat.toLowerCase() === KANAL || /^-100\d{6,}$/.test(chat))) return null;
   // Əvvəlki sorğu eyni hesabın növbəsində gözləyərkən də limit gələ bilər.
-  if (state?.fasileSon?.telegram > Date.now()) return null;
+  if (require("./ritm.cjs").gonderisBagli(state,"telegram",x)) return null;
   const n = fs.statSync(file).size;
   if (!n || n > 49e6) return null;
   const caption = Q.yazi({ title:x.title, tesvir:x.tesvir, kino:x.kino, film:x.film, dil:x.dil });
@@ -20,9 +20,23 @@ async function gonder(file, x, { env, fetch: f = globalThis.fetch, state, log })
   form.append("caption",caption.slice(0,900));
   form.append("supports_streaming","true");
   form.append("video",new Blob([fs.readFileSync(file)], { type:"video/mp4" }),"video.mp4");
-  const res = await f(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendVideo`,{
-    method:"POST",body:form,redirect:"error",signal:AbortSignal.timeout(90000)
-  });
+  let res;
+  try {
+    res = await f(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendVideo`,{
+      method:"POST",body:form,redirect:"error",signal:AbortSignal.timeout(90000)
+    });
+  } catch (e) {
+    // Yalnız bağlantının yaranmadığı məlum olduqda imzalı növbə
+    // yenidən cəhd edə bilər. Sorğu gedəndən sonra itən cavab rədd deyil.
+    const sebeb = e?.cause;
+    const xetalar = sebeb instanceof AggregateError ? sebeb.errors : [sebeb];
+    const evvel = new Set(["ENOTFOUND","EAI_AGAIN","ECONNREFUSED","ENETUNREACH","EHOSTUNREACH","UND_ERR_CONNECT_TIMEOUT"]);
+    if (xetalar.length && xetalar.every(err=>evvel.has(err?.code))) {
+      log?.("v2 post: telegram — bağlantı qurulmadı, göndəriş növbədə qalır");
+      return null;
+    }
+    throw e;
+  }
   const j = await res.json();
   if (state && (res.status === 429 || j?.error_code === 429)) {
     const s = Number(j?.parameters?.retry_after);

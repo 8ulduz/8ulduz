@@ -40,6 +40,10 @@ Kino məhdudiyyəti olan hesab seçim, rezerv və göndərişdən çıxarılır.
 
 Hər təzə xəbərin montajı ilk dərcin altı dəqiqəlik vaxtına tabedir. Montajçı son yoxlamaya və dərcə qalan vaxtın beşdə birini, ən azı 15 və ən çoxu 45 saniyə saxlayır. Adi kodlama və kadr bərpası eyni son həddi bölüşür. Bərpa vaxtında bitməsə, yerli xəbər üçün fərqli orijinal mənbə ilk vaxtla yenidən yoxlanır.
 
+YouTube-un giriş sorğusu müvəqqəti şəbəkə xətasında ən çox bir dəfə təkrarlanır. Dərc üçün açılmış sessiyanın cavabı itəndə başqa sessiya açılmır. Telegram-a bağlantı qurulmayıbsa imzalı tapşırıq növbədə qalır. Sorğu çatmış ola bilərsə, avtomatik təkrar yoxdur.
+
+TikTok-da şifrəli jurnalın yazı cavabı itəndə eyni nüsxə yenidən oxunaraq təsdiqlənir. Başqa nüsxənin üzərinə köhnə məlumat yazılmır. Qəbul qəbzi ilkin rezervlə tutuşdurulur. Naməlum nəticədə eyni yükləmənin statusu yoxlanır. Gələnlər qutusuna çatmaq ictimai dərc sayılmır.
+
 ## Yoxlama
 
 Layihənin kökündə Linux, Node.js, FFmpeg, FFprobe və Python üçün OpenCV ilə işlədin.
