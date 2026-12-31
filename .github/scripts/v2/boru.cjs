@@ -294,9 +294,13 @@ async function boru(opts = {}) {
       if (paralel) C.fon(state,"capraz",qalan,log);
       else await qalan().catch(()=>setir(log,"post","qalan hesab yoxlanmadı",env));
     }
-    // Növbə müvəqqəti dolsa da arxivi axtar, növbəti səhnəni hazır saxla.
-    if (!fasilə && !sahibGozleyir && !kinoBagli(blok,env,now)) {
-      try { film = require("./sahne.cjs").namized(state,now,dir,env,log); }
+    // Ayrı işçi arxivi şəxsi montaj zamanı da axtarır. Hazır səhnə
+    // şəxsi işin növbəsini tutmadan öz qovluğunda gözləyir.
+    if (!fasilə && (!sahibGozleyir || env.VIDEO_V2_MONTAJ === "1") && !kinoBagli(blok,env,now)) {
+      try {
+        const namized = require("./sahne.cjs").namized(state,now,dir,env,log);
+        if (!sahibGozleyir) film = namized;
+      }
       catch { setir(log,"kino","arxiv alınmadı, növbəti dövrədə yoxlanacaq",env); }
     }
     let hava;

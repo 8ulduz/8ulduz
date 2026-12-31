@@ -72,20 +72,38 @@ function namized(state, now, dir, env, log) {
   if (state.kinoEhtiyat && baglidir(state,state.kinoEhtiyat)) delete state.kinoEhtiyat;
   const ehtiyat = arxivId(state.kinoEhtiyat) || texnikiNovbe(state,now);
   const yeniRey = env.YAZI_KES_FAYL && state.sesSirasi!==2 && state.montaj?.arxiv?.uygun!=null;
-  const sec = (yer || qabaq) && !hazir && (ehtiyat || yeniRey || !(now < state.kinoSonra)) && !require("./montaj.cjs").kinoHazir();
+  const sec = (yer || qabaq) && !hazir && !(now < state.kinoBaslatSonra) &&
+    (ehtiyat || yeniRey || !(now < state.kinoSonra)) && !require("./montaj.cjs").kinoHazir();
   if (is || !(sec || yenile)) return null;
   const dinle = sec && env.YAZI_KES_FAYL ? dinlemeSirasi(state,now) : {};
+  const iz = (state.montaj ||= {}).arxiv = {t:now, addim:sec ? "axtaris" : "tarama"};
+  // Tarama nəticəsi gəlməyibsə, arxiv boş sayılmır. Tam filmin
+  // növbəsi və məhdudiyyətləri dəyişmədən tarama ayrıca bərpa olunur.
+  const yarimciq = () => {
+    if (yenile && !Number.isSafeInteger(iz.yeni)) state.arxivSonra=now+10*60e3;
+    if (sec) yeniden(state,Date.now());
+    iz.addim="yarimciq";
+    iz.novbeti=sec ? state.kinoSonra : state.arxivSonra;
+  };
+  if (sec) state.kinoSonra = now + (yer ? 30 : 5)*60e3;
+  if (yenile) state.arxivSonra = now + 60*60e3;
+  try {
+    is = require("node:child_process").fork(__filename, [dir,sec ? "sec" : "tara",yenile ? "yenile" : "",sec ? ehtiyat : ""], {
+      env: Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^TELEGRAM_API_|^R2_|^GH_|^FB_|^IG_|^TIKTOK_|^YOUTUBE_/.test(n))), execArgv: [], timeout: sec ? 320000 : 35000, stdio: ["ignore","ignore","ignore","ipc"]
+    });
+  } catch {
+    yarimciq();
+    // Ehtiyatın nömrəsi itməsin və nasaz işçi hər dövrədə çağırılmasın.
+    if (sec) state.kinoBaslatSonra=state.kinoSonra;
+    log("v2 kino: arxiv işçisi başlamadı");
+    return null;
+  }
   if (sec) {
+    delete state.kinoBaslatSonra;
     if (env.YAZI_KES_FAYL) state.sesSirasi=2;
-    state.kinoSonra = now + (yer ? 30 : 5)*60e3;
     delete state.kinoEhtiyat;
     if (ehtiyat && state.kinoTexniki) delete state.kinoTexniki[ehtiyat];
   }
-  if (yenile) state.arxivSonra = now + 60*60e3;
-  is = require("node:child_process").fork(__filename, [dir,sec ? "sec" : "tara",yenile ? "yenile" : "",sec ? ehtiyat : ""], {
-    env: Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^TELEGRAM_API_|^R2_|^GH_|^FB_|^IG_|^TIKTOK_|^YOUTUBE_/.test(n))), execArgv: [], timeout: sec ? 320000 : 35000, stdio: ["ignore","ignore","ignore","ipc"]
-  });
-  const iz = (state.montaj ||= {}).arxiv = {t:now, addim:sec ? "axtaris" : "tarama"};
   const cari = is;
   const kino = (state.kino || []).map(({id,film,t,tamasa}) => ({id,film,t,...(typeof tamasa === "boolean" ? {tamasa} : {})}));
   is.on("message", x => {
@@ -128,16 +146,17 @@ function namized(state, now, dir, env, log) {
   const bitdi = code => {
     if (is !== cari) return;
     is = null;
-    if (sec && code!==0 && !hazir) yeniden(state,Date.now());
-    if (sec && !hazir) {
-      iz.addim=code===0 ? "tapilmadi" : "yarimciq";
+    if ((!sec && !Number.isSafeInteger(iz.yeni)) || (sec && code!==0 && !hazir)) yarimciq();
+    else if (sec && !hazir) {
+      iz.addim="tapilmadi";
       iz.novbeti=state.kinoSonra;
     }
     if (sec) log("v2 kino: " + (hazir ? "səhnə hazırdır" : "növbəti cəhd gözlənilir " + code));
   };
   is.on("error", () => { log("v2 kino: səhnə axtarışı alınmadı"); bitdi(1); });
   is.on("exit", bitdi);
-  is.send(Object.keys(dinle).length ? {kino,dinle} : kino);
+  try { is.send(Object.keys(dinle).length ? {kino,dinle} : kino); }
+  catch { bitdi(1); }
   return null;
 }
 function goturuldu(x,state,now) {
