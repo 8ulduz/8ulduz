@@ -117,7 +117,7 @@ const muddet = s => { const p = String(s || "").trim().split(":").map(Number); r
 const tgMetn = raw => unent(String(raw || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")).replace(/[ \t ]+/g, " ").replace(/ *\n */g, "\n").trim();
 // Postlar (t.me/s/<kanal> və ya ?embed=1 səhifəsi): [{ post, kanal, id, ad, fwd, video, dur, text, links, at, baxis, link }].
 // Albomda birinci video götürülür. «Media is too big» postunda fayl yoxdur (video: "").
-function tgPostlar(html) {
+function tgPostlar(html, qebz = false) {
   const out = [];
   for (const b of String(html || "").split(/(?=<div class="tgme_widget_message\b[^"]*"[^>]*\bdata-post=")/).slice(1)) {
     const post = (b.match(/^<div[^>]*\bdata-post="([A-Za-z][A-Za-z0-9_]{3,31}\/\d{1,10})"/) || [])[1];
@@ -128,6 +128,8 @@ function tgPostlar(html) {
     const video = [...b.matchAll(/<video\b[^>]*\bsrc="([^"]+)"/g)].map(m => unent(m[1])).find(u => TG_FAYL.test(u)) || "";
     const raw = (b.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || "";
     out.push({ post, kanal, id, ad: tgMetn((b.match(/class="tgme_widget_message_owner_name"[^>]*>([\s\S]*?)<\/a>/) || [])[1]), fwd, video,
+      ...(qebz && {deyisib:/\bedited\b|message_edit/i.test(b),
+        media:/<video\b|tgme_widget_message_(?:video|document|grouped|media|round)|media is too big|not supported/i.test(b)}),
       dur: muddet((b.match(/class="message_video_duration[^"]*"[^>]*>([^<]*)</) || [])[1]), text: tgMetn(raw),
       links: [...raw.matchAll(/href="([^"]+)"/g)].map(m => unent(m[1])), at: Date.parse((b.match(/<time\b[^>]*\bdatetime="([^"]+)"/) || [])[1] || "") || 0,
       baxis: sayi((b.match(/class="tgme_widget_message_views"[^>]*>([^<]*)</) || [])[1]), link: `https://t.me/${post}` });
@@ -135,11 +137,11 @@ function tgPostlar(html) {
   return out;
 }
 // Kanalın başlığı, istifadəçi adı, təsviri və postları.
-function tgKanal(html) {
+function tgKanal(html, {qebz=false}={}) {
   const s = String(html || "");
   return { ad: tgMetn((s.match(/class="tgme_channel_info_header_title"[^>]*>([\s\S]*?)<\/div>/) || [])[1]),
     kanal: tgMetn((s.match(/class="tgme_channel_info_header_username"[^>]*>([\s\S]*?)<\/div>/) || [])[1]).replace(/^@/, ""),
-    tesvir: tgMetn((s.match(/class="tgme_channel_info_description"[^>]*>([\s\S]*?)<\/div>/) || [])[1]), postlar: tgPostlar(s) };
+    tesvir: tgMetn((s.match(/class="tgme_channel_info_description"[^>]*>([\s\S]*?)<\/div>/) || [])[1]), postlar: tgPostlar(s,qebz) };
 }
 // Kanal hələ də o saytındır: istifadəçi adı eynidir, başlıq və ya təsvir saytın adını və ya ünvanını yazır (kanal satılsa, adı dəyişsə — yox).
 function bizimdir(info, m) {
