@@ -6,15 +6,11 @@ v2 mərhələ: xeber son-kadr +44213 ms, cəm 73997 ms · 08:39:30
 v2 ölçü: xeber2 axtaris 4 s, boya 0 s (0), qelem 36 s (186), cem 69 s, video 38 s, 608x1080, yuk 8.1 · 08:39:30
 v2 mərhələ: xeber2 son-kadr +84070 ms, cəm 125115 ms · 08:39:30
 v2 mərhələ: sahib endirme +0 ms, cəm 14557 ms · 08:39:31
-v2 merhele: 2138217017480233392 — aşkar 80393 s, endirmə 0 s, tərcümə 57 s, montaj 45 s, yükləmə 227 s, cəmi 80734 s
 v2 gecikme: 2138217017480233392 — Əfqanıstanda Amerika əsgərlərinə qurulan pusqu — aşkar 80393 s, endirmə 0 s, tərcümə 57 s, montaj 45 s, yükləmə 227 s, cəmi 80734 s, təzə deyil facebook=https://www.facebook.com/reel/2268119947922404 instagram=https://www.instagram.com/reel/Dhmz949Brsl/ telegram=https://t.me/sekkizulduz_az/2319
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 13, emalda 2, son saatda 5
 v2 mərhələ: sahib kadr +914 ms, cəm 15470 ms · 08:39:31
 v2 mərhələ: sahib yoxlama +485 ms, cəm 15955 ms · 08:39:32
 v2 mərhələ: sahib nitq +15 ms, cəm 15970 ms · 08:39:32
 v2 mərhələ: sahib basliq +203 ms, cəm 16172 ms · 08:39:32
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 12:41:34 gün AZ 1 digər 0 təsdiq 9 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər növbə 12:41:34 gün AZ 1 digər 0 təsdiq 10 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11243dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7792dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7840dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8283dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3790dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38935 4dəq keçdi
 v2 sahib: 3 növbədə, təzə 0
 v2 mix: Instagram baxışları alınmadı 
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 08:39:48
@@ -68,6 +64,23 @@ v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı 
 v2 montaj: sahib endirme alinmadi cəhd 56 · 08:40:43
 v2 post: sahib 2138372095709172139 — natamam, qəbz telegram, facebook, instagram
 v2 mərhələ: xeber2 nitq +1519 ms, cəm 23801 ms · 08:40:44
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 11244dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7793dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7841dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8284dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3791dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38935 5dəq eyni video
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 08:40:59
+v2 sahib: 2138372095709172139 natamam, nəticə çatdı
+v2 mərhələ: xeber2 basliq +14964 ms, cəm 38765 ms · 08:40:59
+v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 38766 ms · 08:40:59
+v2 ölçü: xeber2 başlayır, video 36 s, nişan 2, başlıq 1, qalan 194 s · 08:40:59
+v2 kino: yoxlamaya göndərilir tg-kulis_az/1976 — Nu poqodi!
+v2 kino: səhnə hazırdır
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 13, emalda 2, son saatda 5
+v2 skip: tg-vesti_az/103051 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-orduaz/87384 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-mediaaznews/219756 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138523944806183085 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobus qəzası nəticəsində 23 nəfər həyatını itirib.)
+v2 skip: tg-xqazeti/43861 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138521280164889005 — mövzu seçimi bağlıdır
 v2 skip: 2138519775730881019 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219752 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-ikisahil/51396 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -77,19 +90,6 @@ v2 skip: 2138514211932148026 — mövzu seçimi bağlıdır
 v2 skip: 2138513049799553028 — mövzu seçimi bağlıdır
 v2 skip: tg-xeberleroxu/182492 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 11 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 9 şəxsi 2, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, xəbər 0/3, əlavə qəbz 11 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 11244dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7793dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7841dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8284dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3791dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38935 5dəq eyni video
+v2 az: 6 namizəd (başqa 5, eyni 1): 2135726299671142863 11244dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7794dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7841dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8284dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3791dəq sahibin videosu artıq paylaşılıb | tg-gencexeberaz/38935 5dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 15102 ms — gələn 199, blok 10, köhnə 17, təkrar 102, sahib 0, təcili 0, az 4, dünya 50, geniş 0, 6dəq-az 4, kvota-az 0
-v2 montaj: baxis cəhd 1 · 08:40:59
-v2 fetch: AnewZ TV RSS 8/11, TikTok fasilə
-v2 sahib: 2138372095709172139 natamam, nəticə çatdı
-v2 mərhələ: xeber2 basliq +14964 ms, cəm 38765 ms · 08:40:59
-v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 38766 ms · 08:40:59
-v2 ölçü: xeber2 başlayır, video 36 s, nişan 2, başlıq 1, qalan 194 s · 08:40:59
-v2 fetch: əlavə lent 63/67, fasilə 4, müddət 25291 ms, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 10/21, YouTube 54/59 (59), YT API xeta, Facebook limit (27), icazə 0, limit 0, xəta 16, təzə sayt/yt/fb 8/0/0, oxu.az xeta, nocomment.az xeta, lent.az xeta, apa.az xeta, baku.tv xeta, baku.ws xeta, modern.az xeta, olke.az xeta, gencexeber.az xeta, www.aznews.az xeta, azpolitika.info xeta, kanal_404 3, lent_404 2
-v2 fetch: yerli dövrə 33585 ms, müddət 25291 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra xeta,ok,xeta,ok,icaze,ok,xeta,xeta,ok,xeta,xeta,ok,icaze,xeta,xeta,ok,xeta,ok,xeta,xeta,icaze,ok,icaze,ok,ok FB sıra limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit,limit
-v2 kino: yoxlamaya göndərilir tg-kulis_az/1976 — Nu poqodi!
-v2 kino: səhnə hazırdır
+v2 secim: 13883 ms — gələn 199, blok 10, köhnə 17, təkrar 102, sahib 0, təcili 0, az 4, dünya 50, geniş 0, 6dəq-az 4, kvota-az 0
