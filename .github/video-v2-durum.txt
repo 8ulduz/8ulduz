@@ -31,10 +31,6 @@ v2 mərhələ: sahib basliq +0 ms, cəm 3122 ms · 16:46:13
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 16:46:19
 v2 montaj: sahib basliq fakt cəhd 263 · 16:46:19
 v2 montaj: baxis cəhd 1 · 16:52:29
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 12, emalda 1, son saatda 0
-v2 mix: facebook son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 21:10:05 gün AZ 24 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 xəbər növbə 21:11:59 gün AZ 23 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
-v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11741dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8290dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8338dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8781dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4288dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 21:10:05 gün AZ 24 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 xəbər növbə 21:11:59 gün AZ 23 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
@@ -74,8 +70,11 @@ v2 montaj: xeber tg-mediaaznews/219820 — Bu video artıq göndərilib və ya g
 v2 montaj: xeber endirme tekrar cəhd 1 · 16:58:43
 v2 post: youtube — qəbz yoxlaması 2, bərpa 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 12, emalda 1, son saatda 0
-v2 skip: tg-xqazeti/43888 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138647616493858835 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 21:10:05 gün AZ 24 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 xəbər növbə 21:11:59 gün AZ 23 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
+v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11742dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8292dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8339dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8782dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4289dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 110dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 skip: 2138646358022336558 — mövzu seçimi bağlıdır
 v2 skip: 2138645918110863692 — mövzu seçimi bağlıdır
 v2 skip: 2138645350793523373 — mövzu seçimi bağlıdır
@@ -91,5 +90,6 @@ v2 skip: 2138636542998642869 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 21:10:05 gün AZ 24 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 4/4 redaksiya, 15 dəq ara, xəbər 4, əlavə qəbz 0 xəbər növbə 21:11:59 gün AZ 23 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11742dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8292dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8339dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8782dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4289dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 110dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2636 ms — gələn 202, blok 22, köhnə 9, təkrar 102, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 secim: 2644 ms — gələn 202, blok 22, köhnə 9, təkrar 102, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/396/8/5/0,kes/366/8/7/0,kes/305/8/8/0,kes/272/8/4/3,kes/456/8/4/2,kes/242/8/3/3,ok/0/8/2/0,kes/212/8/5/3,kes/182/8/3/2,kes/152/8/3/3,kes/92/8/1/0,kes/62/8/6/6,kes/636/8/4/4,kes/486/8/5/4,kes/576/8/5/1,kes/32/8/8/8,kes/546/8/5/5,kes/426/8/8/7, sorğu 1, saat 53/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
