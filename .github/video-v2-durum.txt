@@ -1,4 +1,3 @@
-v2 mərhələ: xeber kadr +2783 ms, cəm 10808 ms · 19:26:59
 v2 mərhələ: xeber yoxlama +845 ms, cəm 11653 ms · 19:27:00
 v2 mərhələ: xeber nitq +8172 ms, cəm 19825 ms · 19:27:08
 v2 mərhələ: xeber basliq +0 ms, cəm 19825 ms · 19:27:08
@@ -24,7 +23,6 @@ v2 mərhələ: xeber2 basliq +201 ms, cəm 12735 ms · 19:30:34
 v2 mərhələ: xeber2 ffmpeg +142 ms, cəm 12878 ms · 19:30:34
 v2 ölçü: xeber2 başlayır, video 20 s, nişan 2, başlıq 0, qalan 100 s · 19:30:34
 v2 mərhələ: xeber nitq +2570 ms, cəm 15254 ms · 19:30:36
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11894dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8443dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8491dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8934dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4441dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:45:14 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11894dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8443dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8491dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8934dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4441dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 5dəq keçdi
@@ -74,12 +72,6 @@ v2 mərhələ: sahib kadr +2 ms, cəm 14390 ms · 19:32:15
 v2 mərhələ: sahib yoxlama +0 ms, cəm 14390 ms · 19:32:15
 v2 mərhələ: sahib nitq +0 ms, cəm 14390 ms · 19:32:15
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
-v2 skip: tg-vesti_az/103089 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219824 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18137691379749480 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138692914725163256 — mövzu seçimi bağlıdır
-v2 skip: ig-18141134332821613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138690288814043328 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusun qəza əvvəli görüntüləri yayımlanıb.)
 v2 skip: 2138689142376554876 — mövzu seçimi bağlıdır
 v2 skip: 2138687909557313582 — mövzu seçimi bağlıdır
 v2 skip: 2138685363849945485 — mövzu seçimi bağlıdır
@@ -93,3 +85,11 @@ v2 sahib: 1 növbədə, təzə 0
 v2 secim: 12430 ms — gələn 231, blok 21, köhnə 20, təkrar 99, sahib 1, təcili 1, az 2, dünya 54, geniş 0, 6dəq-az 3, kvota-az 0
 v2 post: tg-apa_az/133177 — hazır video getmədi: 6 dəqiqə həddi
 v2 fetch: AnewZ RSS 3/7, TikTok fasilə
+v2 mərhələ: sahib basliq +12625 ms, cəm 27015 ms · 19:32:28
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: YT say 1/3, artım 0, sıra 1
+v2 fetch: yerli sayt 6/20, YouTube 53/59 (59), YT API ok #1, Facebook icaze (27), icazə 0, limit 0, xəta 20, təzə sayt/yt/fb 1/0/0, oxu.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, baku.ws xeta, ntv.az xeta, www.bakupost.az xeta, gencexeber.az xeta, www.aznews.az xeta, azpolitika.info xeta, medianews.az xeta, lent_vaxt 1, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30612 ms, müddət 28397 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,xeta,xeta,xeta,xeta,xeta,icaze,ok,ok,xeta,xeta,ok,xeta,xeta,icaze,xeta,icaze,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
