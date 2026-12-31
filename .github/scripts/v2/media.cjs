@@ -3,6 +3,7 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const { spawnSync } = require("child_process");
 const { urlOlur } = require("./menbe.cjs");
+const Q = require("./qayda.cjs");
 const Tel = require("../video-telefon.cjs"), Z = require("./zolaq.cjs");
 const MAX_BAYT = 40_000_000;
 // Montaj maşınında 4 nüvə var. Kodlama 2 sapla qalanda xəbər 6 dəqiqəni keçirdi.
@@ -26,14 +27,42 @@ function hash(file) {
   h.update(fs.readFileSync(file));
   return h.digest("hex");
 }
+const sebekedeFasile = new Set(["ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_SOCKET",
+  "UND_ERR_CONNECT_TIMEOUT","UND_ERR_HEADERS_TIMEOUT","UND_ERR_BODY_TIMEOUT"]);
 async function endir(url, dest, f = globalThis.fetch, x, xeber = false) {
   if (!urlOlur(url,x)) return { ok: false, sebeb: "video ünvanı tanınmır" };
-  const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal: AbortSignal.timeout(40000), redirect: ["rss","fb"].includes(x?.nov) ? "error" : "follow" }).catch(e => ({ err: e }));
-  if (r?.err || !r?.ok) return { ok: false, sebeb: `fayl alınmadı (${r?.status || r?.err?.name || "şəbəkə"})` };
+  // Eyni xəbər faylını oxuyarkən qısa kəsinti üçün bir əlavə GET.
+  // İlkin 40 saniyə hər iki cəhdə birlikdə aiddir. Ehtiyat mənbəyə
+  // və montaja vaxt qalsın deyə ikinci oxunuş ən çox 6 saniyə çəkir.
+  const son = AbortSignal.timeout(40000);
+  for (let i=0;;i++) {
+    const signal = i ? AbortSignal.any([son,AbortSignal.timeout(6000)]) : son;
+    const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal, redirect: ["rss","fb"].includes(x?.nov) ? "error" : "follow" }).catch(e => ({ err: e }));
+    let err=r?.err, sebeb;
+    if (r?.ok) {
+      const axin = xeber && !x?.sahib && r.body?.[Symbol.asyncIterator];
+      try { return await fayliYaz(r,dest,axin); }
+      catch (e) {
+        if (!axin) throw e;
+        err=e;
+        sebeb="fayl alınmadı (axın)";
+      }
+    } else {
+      r?.body?.cancel?.()?.catch(()=>{});
+      sebeb=`fayl alınmadı (${r?.status || err?.name || "şəbəkə"})`;
+    }
+    const yas=Date.now()-Math.min(Date.parse(x?.publishedAt),x?._derc ?? Infinity);
+    const kecici = err ? err.name!=="AbortError" && (err.name==="TimeoutError" || sebekedeFasile.has(err.cause?.code || err.code)) :
+      [408,500,502,503,504].includes(r?.status);
+    if (i || !kecici || son.aborted || !xeber || x?.sahib || x?._capraz || x?.tesdiqli || x?.proqnoz || Q.havadir(x) ||
+        !Q.azSayilir(x) || !Q.tezePenceresinde(yas) || Q.montajQal(yas)<90000 ||
+        r?.redirected || r?.headers?.get?.("retry-after")!=null) return {ok:false,sebeb};
+  }
+}
+async function fayliYaz(r,dest,axin) {
   const boyuk = {ok:false,sebeb:"fayl böyükdür"};
   // Orijinal yüksək bitreytli ola bilər. Yalnız vaxtı məhdud xəbər
   // işçisində, axınla diskə yazanda giriş büdcəsini genişləndir.
-  const axin = xeber && !x?.sahib && r.body?.[Symbol.asyncIterator];
   const limit = axin ? 96_000_000 : MAX_BAYT;
   if (Number(r.headers?.get?.("content-length")) > limit) {
     await r.body?.cancel?.();
@@ -54,8 +83,7 @@ async function endir(url, dest, f = globalThis.fetch, x, xeber = false) {
       if (!bayt) return {ok:false,sebeb:"fayl boşdur"};
       fs.renameSync(tmp,dest);
       return {ok:true,bayt};
-    } catch { return {ok:false,sebeb:"fayl alınmadı (axın)"}; }
-    finally { fs.rmSync(tmp,{force:true}); }
+    } finally { fs.rmSync(tmp,{force:true}); }
   }
   const hisseler = [];
   let bayt = 0;

@@ -4,6 +4,7 @@ const fs = require("node:fs"), path = require("node:path");
 const Q = require("./qayda.cjs");
 const T = require("./tesdiq.cjs");
 const R = require("./ritm.cjs");
+const MV = require("./movzu.cjs");
 const isler = new Map();
 // İki yerdən ən çox biri naməlum hadisəni kadrdan yoxlaya bilər.
 // Rezerv və paylaşım əsas prosesdə təkdir.
@@ -193,9 +194,18 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
   const ustun = [], diger = [];
   for (const x of list) (x.sahib || (nov(x)==="xeber" && !baxis[x.id]) ? ustun : diger).push(x);
   const sexsi = sahibGedir() || ustun.some(x=>x.sahib);
+  // İki montaj yeri eyni mövzu ilə dolmasın. Fərqli uyğun xəbər
+  // yoxdursa, ikinci yeri sırf mövzuya görə boş saxlamırıq.
+  const mesgul = new Set(xeberler.map(k=>isler.get(k)?.bolme).filter(Boolean));
+  const ferqli=[], oxsar=[];
+  for (const x of ustun) {
+    const q=x.sahib ? "" : MV.bolme(x);
+    (q && mesgul.has(q) ? oxsar : ferqli).push(x);
+    if (q && !(state.baxildi?.[x.id]>now)) mesgul.add(q);
+  }
   let yoxlanacaq;
   const yoxlanir = xeberler.some(k=>isler.get(k)?.yoxlanir);
-  for (const x of [...ustun,...diger]) {
+  for (const x of [...ferqli,...oxsar,...diger]) {
     if (state.baxildi?.[x.id] > now) continue;
     let k = nov(x);
     if (k === "xeber" && baxis[x.id]) k = "baxis";
@@ -225,6 +235,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     const yer = !xeber ? path.join(dir,k) : [k,ehtiyat,...xeberler].map(ad=>path.join(dir,ad))
       .find(yol=>![...isler.values()].some(v=>v.yer===yol));
     const job = { id:x.id, ilk:x._derc || Date.parse(x.publishedAt), ...T.izler(x), gelib:x.gelib, yer, kataloq:!!x._kataloq };
+    if (xeber) job.bolme=MV.bolme(x);
     // Növbədə gözləyən əvvəlki tapşırığın təkrar mesajı yeni göndərilən işlə
     // qarışmasın: mesajda tapşırığın qısa adı (başlıq, link və ya nömrə) olur.
     if (k === "sahib") { job.ad = tapshiriqAdi(x); job.link = x.link || x.sourceUrl || ""; }
@@ -328,7 +339,11 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
   }
   // İkisi də hazırdırsa, ilk dərc vaxtı daha erkən olanın vaxtı azdır.
   const hazirSira = [...xeberler].sort((a,b)=>(isler.get(a)?.ilk ?? Infinity)-(isler.get(b)?.ilk ?? Infinity));
-  for (const k of ["sahib",...hazirSira,"kino","baxis",ehtiyat]) {
+  // Hazır səhnə üçün gündə iki imkan var. Uyğun növbəni götürsün.
+  // Arxiv və ya dil yoxlanarkən xəbər heç vaxt səhnəni gözləmir.
+  const hazirKino=kinoHazir() && !blok && !Q.kinoYeri(state,now) && R.kinoYeri(kino,now);
+  const redaksiya=hazirKino ? ["kino",...hazirSira] : [...hazirSira,"kino"];
+  for (const k of ["sahib",...redaksiya,"baxis",ehtiyat]) {
     const job = isler.get(k);
     if (job?.catdirilir) continue;
     // Hazır redaksiya işi yüklənən şəxsi videonun son boş yerini tutmasın.
@@ -369,7 +384,6 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       continue;
     }
     if (!hazir || hazir.sec.id !== job.id) {
-      if (k === "kino" && job.kataloq) require("./sahne.cjs").yeniden(state,now,job.id);
       const say = (state.cehd ||= {})[job.id] = (state.cehd[job.id] || 0) + 1;
       const iz = state.montaj[k];
       const kodVar = k === "sahib" && job.msg.kod==="oz_basliq" ||
@@ -412,6 +426,10 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       if (k === "sahib" && !red && !job.msg.qati && say === 10)
         require("../sahib-bot.cjs").bildir(env,adla(job,"Göndərdiyin videonu 10 cəhddə hazırlaya bilmədim. İndi 15 dəqiqədən bir yoxlayacağam."),f).catch(()=>{});
       iz.novbeti = state.baxildi[job.id];
+      if (k === "kino" && job.kataloq) {
+        require("./sahne.cjs").yeniden(state,now,job.id,{xeta:iz.xeta,qati:!!(job.msg.qati || red || emn)});
+        if (state.kinoSonra<=now) oyat?.();
+      }
       log("v2 montaj: " + k + " " + iz.addim + " " + iz.xeta + " cəhd " + say);
       // Yeni tapşırıq seçiləndə bu yer hələ dolu idi. Digər yerli xəbər
       // varsa, boşalan yer üçün növbəti planlı dövrəni gözləmə.
@@ -496,7 +514,8 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "6 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
-    const menbeHash = xeber && xetaKodu(r.sebeb)==="menbe" ? x.hash : undefined;
+    // Ehtiyat mənbə də eyni yararsız faylı verirsə, ikinci dəfə emal etmə.
+    const menbeHash = xeber && !r.hazir ? x.hash : undefined;
     process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || r.kod==="oz_basliq" || (x.sahib && r.kod==="silinmir") || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
     if (vaxt.bitdi()) process.send({sebeb:"6 dəqiqə həddi"}, () => process.exit(0));

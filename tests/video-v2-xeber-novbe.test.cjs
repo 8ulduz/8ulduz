@@ -25,6 +25,21 @@ function sinaq(t) {
   return {M,state,jobs,poll:(list,ms=0,oyat)=>M.hazirla(list,{dir,state,baslat,oyat,env:{},now:now+ms,log(){}})};
 }
 
+test("İki boş montaj yeri fərqli mövzulara ayrılır, birinci faylın xətası ikinci xəbəri saxlamır",t=>{
+  const {jobs,poll}=sinaq(t);
+  const video=(id,title)=>({...yerli,id,title,_az:true});
+  const a=video("bir","Bakıda minik avtomobili aşıb");
+  const b=video("iki","Gəncədə sürücü saxlanılıb");
+  const c=video("üç","Şamaxıda yeni məktəb açıldı");
+  poll([a,b,c]);
+  assert.deepEqual(jobs.map(j=>j.x.id),[a.id,c.id]);
+  jobs[0].xeta("fayl alınmadı (503)");
+  jobs[1].bitir(true);
+  assert.equal(poll([b],60000).sec.id,c.id);
+  poll([b],61000);
+  assert.equal(jobs[2].x.id,b.id);
+});
+
 test("dolu təsdiq növbəsi xəbəri saxlamır, gözləyən iki montajın faylları ayrıdır",t=>{
   const {state,jobs,poll} = sinaq(t);
   const adi = {id:"maraq",m:"maraqli"};

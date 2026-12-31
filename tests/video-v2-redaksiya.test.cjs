@@ -8,6 +8,29 @@ const xeber=(id,t=now)=>({id,_az:true,nov:"tg",m:"xeber",publishedAt:new Date(t-
 const net=a=>a.filter(n=>meta.includes(n)).sort();
 const hava={id:"hava-2026-12-17",nov:"hava",proqnoz:"2026-12-17",m:"hava",_az:true};
 const sexsi={id:"gonder",sahib:true}, tesdiq={...sexsi,id:"tesdiq",botTesdiq:true,tesdiqli:true};
+test("Gecə yarısı və saat dəyişəndə hər hesabda öz qəbzindən 15 dəqiqə sayılır",()=>{
+  const t=Date.parse("2026-12-31T23:59:38+04:00"),s=H.bos();
+  s.posted=[{id:"evvel",pay:"az",t:t/1000-120,nets:meta,vaxt:{facebook:t,instagram:t+17000}}];
+  const aciq=ms=>net(R.plan(s,t+ms,env,xeber("yeni",t+ms)).az);
+  assert.deepEqual(aciq(15*M-1),[]);
+  assert.deepEqual(aciq(15*M),["facebook"]);
+  assert.deepEqual(aciq(15*M+16999),["facebook"]);
+  assert.deepEqual(aciq(15*M+17000),meta);
+  s.fasileSon={facebook:t+18*M};
+  assert.deepEqual(aciq(16*M),["instagram"]);
+  assert.deepEqual(aciq(18*M),meta);
+});
+test("İki paralel rezerv eyni Meta yerini almır, öz rezervi dərci saxlamır, gec qəbz isə saxlayır",async()=>{
+  const s=H.bos(),a=xeber("a"),b=xeber("b"),e={...env,TIKTOK:"0"};
+  const [bir,iki]=await Promise.all([H.rezerv(s,a,{env:e,now}),H.rezerv(s,b,{env:e,now})]);
+  assert.deepEqual(net(bir.yalniz),meta);
+  assert.deepEqual(net(iki.yalniz||[]),[]);
+  for (const n of meta) assert.equal(R.xeberHeddi(s,n,a,e,now),false);
+  s.posted.push({id:"gec",t:now/1000-1900,pay:"diger",kino:true,nets:["instagram"],vaxt:{instagram:now-1000}});
+  assert.equal(R.xeberHeddi(s,"instagram",a,e,now),true);
+  assert.equal(R.xeberHeddi(s,"facebook",a,e,now),false);
+  for (const x of [sexsi,tesdiq,hava]) assert.equal(R.xeberHeddi(s,"instagram",x,e,now),false);
+});
 test("Demon 20:46 hava və üç təsdiqdən sonra da hər iki hesabı təzə xəbərə açır",async()=>{
   const s=H.bos();
   H.qeydPost(s,hava,now-49*M,meta);
@@ -24,17 +47,17 @@ test("Demon 20:46 hava və üç təsdiqdən sonra da hər iki hesabı təzə xə
   }
   const r=await H.rezerv(s,xeber("az"),{env:e,now});
   assert.deepEqual(net(r.yalniz),meta);
-  assert.deepEqual(net(R.plan(s,now+1000,e,xeber("iki")).az),meta);
+  assert.deepEqual(net(R.plan(s,now+1000,e,xeber("iki")).az),[]);
   assert.equal(R.plan(s,now+1000,e).hesablar.instagram.yer,false);
   assert.deepEqual(net(R.plan(s,now+1000,e,sexsi).sahib),meta);
 });
-test("Üç xəbərdən sonra dördüncü redaksiya yeri ayrıdır, hava və sahibə saatlıq qadağa yoxdur",()=>{
+test("Üç xəbərdən sonra 15 dəqiqə keçibsə dördüncü yer xəbərə də açıqdır, hava və sahib ayrıdır",()=>{
   const s=H.bos();
   for (const i of [46,31,16]) H.qeydPost(s,xeber("az"+i),now-i*M,meta);
   let p=R.plan(s,now,env);
-  assert.deepEqual(net(p.az),[]);
+  assert.deepEqual(net(p.az),meta);
   assert.deepEqual(net(p.diger),meta);
-  assert.equal(p.metaVaxt[0],now+14*M);
+  assert.equal(p.metaVaxt[0],now);
   assert.deepEqual(net(R.plan(s,now+14*M,env).az),meta);
   H.qeydPost(s,{id:"kino",kino:true},now-M,meta);
   p=R.plan(s,now,env);
@@ -57,10 +80,10 @@ test("Gündəlik proqnozdan əvvəlki 15 dəqiqə və növbədəki təsdiq təz�
   H.qeydPost(s,xeber("son",t),t,meta);
   assert.deepEqual(net(R.plan(s,t+6*M,env,hava).az),meta);
   H.qeydPost(s,hava,t+6*M,meta);
-  // Təzə xəbər aranı gözləmir, qalan redaksiya materialı gözləyir.
+  // Sabit vaxtlı proqnoz əvvəlki xəbərin saatını dəyişmir.
   for (const [ara,yer] of [[15*M-1,false],[15*M,true]]) {
     const p=R.plan(s,t+ara,env);
-    assert.deepEqual(net(p.az),meta);
+    assert.deepEqual(net(p.az),yer ? meta : []);
     for (const n of meta) assert.equal(p.hesablar[n].yer,yer);
   }
 });
@@ -71,7 +94,7 @@ test("Naməlum cəhd, redaksiya rezervi və hesab fasiləsi qorunur, digər plat
   for(let i=0;i<5;i++)H.qeydPost(s,{id:"s"+i,sahib:true},now-(i+1)*M,["telegram","youtube","tiktok"]);
   const p=R.plan(s,now,{...env,TIKTOK:"1"},sexsi);
   assert.deepEqual(p.sahib,meta);
-  assert.deepEqual(p.az,meta);
+  assert.deepEqual(p.az,[]);
   assert.equal(p.hesablar.facebook.yer,false);
   assert.equal(p.hesablar.facebook.rezerv,1);
   assert.equal(p.hesablar.instagram.rezerv,1);

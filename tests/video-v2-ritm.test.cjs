@@ -265,8 +265,10 @@ test("demon gün ərzində təsdiq gözləmədən altıncı, yeddinci və sonrak
     assert.ok(r.ok,r.sebeb);
     assert.deepEqual(r.yalniz.slice(0,2),nets);
     await H.bitir(state,x,t,r.yalniz,env);
-    if (i>=2) for (const n of nets)
-      assert.equal(R.plan(state,t+20*DEQ-1,env).az.includes(n),false,"dördüncü xəbər son 60 dəqiqəyə düşmür");
+    for (const n of nets) {
+      assert.equal(R.plan(state,t+15*DEQ-1,env).az.includes(n),false,"15 dəqiqədən tez getmir");
+      assert.equal(R.plan(state,t+15*DEQ,env).az.includes(n),true,"saatın tamamlanmasını gözləmir");
+    }
   }
   for (const net of nets) assert.deepEqual(R.hesab(state,net,now+4*SAAT).gunluk,{az:12,diger:0,tesdiq:6,sahib:5});
   const t=gun+20*SAAT+30*DEQ;
@@ -281,7 +283,7 @@ test("Instagramdakı Azərbaycan xəbəri dünya videosu pilləsinə düşmür",
   assert.equal(Q.pilleOf({nov:"ig", title:"Bakıda yol qəzası baş verib", _az:true}), "az");
 });
 
-test("qəbzsiz xəbər rezervi saatlıq xəbər hədəfini doldurmur, sərt hədd yerini saxlayır", () => {
+test("qəbzsiz xəbər rezervi dərc sayılmır, paralel göndərişə yer vermir", () => {
   const s=H.bos(), nets=["facebook","instagram"], t=now;
   H.qeydPost(s,video(1),t-20*DEQ,nets);
   H.qeydPost(s,video(2),t-10*DEQ,nets);
@@ -290,6 +292,7 @@ test("qəbzsiz xəbər rezervi saatlıq xəbər hədəfini doldurmur, sərt həd
   assert.equal(fb.xeberSay,2);
   assert.equal(fb.say,2);
   assert.equal(fb.rezerv,1);
-  assert.equal(fb.xeberAciq,true);
-  assert.ok(R.plan(s,t,{VIDEO_META_REDAKSIYA:"1"},video(3)).az.includes("facebook"));
+  assert.equal(fb.xeberAciq,false);
+  assert.ok(!R.plan(s,t,{VIDEO_META_REDAKSIYA:"1"},video(3)).az.includes("facebook"));
+  assert.ok(R.plan(s,t+15*DEQ,{VIDEO_META_REDAKSIYA:"1"},video(3)).az.includes("facebook"));
 });

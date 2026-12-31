@@ -54,6 +54,8 @@ function qeyriMueyyen(y) {
 // faylın bütün dialoqu yoxlanmadan dil qərarı verilmir.
 function namized(file, opts) {
   const y = yaz(file,{...opts,env:{...opts.env,YAZI_IKINCI:"0"}});
+  // Xidmət nəticə qaytarmayıbsa klipi dilə görə rədd edilmiş sayma.
+  if (!y && opts.env?.VIDEO_YAZI!=="0") return undefined;
   return netice(y).ok || qeyriMueyyen(y) ? y : null;
 }
 

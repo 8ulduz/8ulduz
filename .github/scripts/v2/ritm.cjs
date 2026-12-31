@@ -5,13 +5,12 @@ const Q = require("./qayda.cjs");
 const VB = require("../video-blok.cjs");
 const Nezaret = require("./nezaret.cjs");
 const SAAT = 3600e3, GUN = 24 * SAAT;
-// Sahib, 2026-12-24: təzə yerli xəbər bu aranı gözləmir, altı dəqiqəyə
-// köhnəlir. Saatlıq hədd və hesab fasiləsi xəbərə də aiddir.
+// 31 dekabr: hər Meta hesabının öz son avtomatik dərci əsasdır.
+// Şəxsi tapşırıq, imzalı təsdiq və sabit vaxtlı proqnoz bu saatı dəyişmir.
 const META_ARA = 15 * 60000;
 // YouTube dərc vaxtını bizim qəbzdən bir neçə saniyə fərqli yazır. Dolu
 // saatın ilk yeri dərhal açılanda nəzarətçi 60 dəqiqədə altı video görürdü.
 const YT_PAY = 2 * 60000;
-const AZ_SAAT = 3;
 const metadir = n => n === "facebook" || n === "instagram";
 const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 // Yalnız dərc sorğusundan ƏVVƏL bitdiyi təsdiqlənmiş həmin cəhd.
@@ -93,8 +92,8 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
       if (catdi) say++;
       else rezerv++;
       vaxtlar.push(vaxt);
-      // Saatlıq xəbər hədəfi yalnız qəbzə baxır. Qəbzsiz rezerv sərt
-      // saat həddində qalır, amma üçüncü xəbər yerini tutub paylaşımı dayandırmır.
+      // Hesabatda ancaq qəbz sayılır. Aktiv rezerv və naməlum nəticə
+      // eyni hesaba paralel dərc göndərilməsinin qarşısını alır.
       if (ayrica && catdi) (pay==="az" ? xeberler : digerler).push(vaxt);
     }
     if ((catdi && vaxt >= gun) || (gedir && !catdi)) {
@@ -113,12 +112,12 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
   // redaksiyanın son qəbzini və sürüşən saatını irəli çəkmir.
   vaxtlar.sort((a,b) => b-a);
   const son = vaxtlar[0] || 0;
-  const saatYeri = Math.max(fasileSon, vaxtlar.length >= hedd ? vaxtlar[hedd-1]+pencere : 0);
+  const ardicil = meta && ayrica;
+  const saatYeri = Math.max(fasileSon, !ardicil && vaxtlar.length >= hedd ? vaxtlar[hedd-1]+pencere : 0);
   const novbeti = Math.max(saatYeri, meta && son ? son+META_ARA : 0);
   const yer = now >= novbeti;
-  xeberler.sort((a,b)=>b-a);
-  const xeberVaxt = Math.max(saatYeri,xeberler.length>=AZ_SAAT ? xeberler[AZ_SAAT-1]+SAAT : 0);
-  const digerVaxt = Math.max(novbeti,...digerler.map(t=>t+SAAT));
+  const xeberVaxt = ardicil ? novbeti : saatYeri;
+  const digerVaxt = ardicil ? novbeti : Math.max(novbeti,...digerler.map(t=>t+SAAT));
   const ara = SAAT / hedd, kecen = now - gun;
   // Pəncərənin əvvəlində 60/40 bölgüsündən geri qalan növü gözlə.
   // Vaxtın ikinci yarısında onluğun hər iki boş yeri istifadə oluna bilər.
@@ -131,11 +130,12 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
     xeberYer:pay.xeberYer && (!sec || azUstun),
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
 }
-// Paralel montajlar üçün yer ayrılanda başqa bir xəbər dərc olunmamış
-// ola bilər. Hesab növbəsində üçüncü qəbzdən sonra dördüncü xəbər getməsin.
+// Konteyner hazır olana qədər başqa dərcin gecikmiş qəbzi gələ bilər.
+// Öz rezervini çıxar, digər videoların faktiki vaxtını yenidən oxu.
 function xeberHeddi(state,net,x,env,now) {
-  return ayri(env,net) && !x.proqnoz && !x.botTesdiq && payOf(x)==="az" &&
-    hesab(state,net,now,true,true).xeberSay>=AZ_SAAT;
+  if (!ayri(env,net) || Q.elavePaylasim(x)) return false;
+  const posted=(state.posted||[]).filter(p=>!x.id || p.id!==String(x.id) || p.nets?.includes(net));
+  return now < hesab({...state,posted},net,now,true,true).novbeti;
 }
 // İmzalı paket ilk göndərişdə və bərpada eyni yer qaydasına tabedir.
 function sahibQutu(state,now,env) {
@@ -277,7 +277,7 @@ function teklifYeri(state, now, env, pay = plan(state,now,env)) {
 function hesabat(plan) {
   return Object.entries(plan.hesablar).filter(([ad]) => ad !== "telegram").map(([ad, h]) =>
     ad + " son 60 dəq " + h.say + "/" + h.hedd + (h.rezerv ? " (rezerv " + h.rezerv + ")" : "") +
-    (h.ayrica ? " redaksiya, xəbər " + h.xeberSay + "/" + AZ_SAAT + ", əlavə qəbz " + h.elave : "") +
+    (h.ayrica ? " redaksiya, 15 dəq ara, xəbər " + h.xeberSay + ", əlavə qəbz " + h.elave : "") +
     (ad === "facebook" ? " Reels və naməlum format (24 saat, rezerv daxil) " + h.reels : "") +
     (metadir(ad) ? (h.ayrica ? " xəbər" : "") +
       (h.xeberAciq ? " açıq" : " növbə " + new Date(h.xeberVaxt+4*SAAT).toISOString().slice(11,19)) : "") +
