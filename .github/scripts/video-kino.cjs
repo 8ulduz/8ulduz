@@ -186,40 +186,98 @@ async function oxuMetn(u, f, referer = "") {
   if (!r?.ok) throw new Error(`HTTP ${r?.status || "?"}`);
   return String(await r.text());
 }
-// HLS master-i: hündürlüyü ≤ KINO_HUNDURLUK (720) olan ən yaxşı variant (montaj 1080×1920 şaquli; 1080p yükləmək vaxt yeyir).
-async function hlsSec(u, f, referer, maxH = 720) {
+const RUTUBE_HLS = /^https:\/\/[\w.-]+\.rutube\.ru\//;
+const OK_HLS = /^https:\/\/[\w.-]+\.(?:okcdn|mycdn)\.ru\//;
+// 720p üstünlükdür. 360p və 1080p arasından minimuma çatanı götür.
+// Son qərar seçilmiş axının ffprobe ilə ölçülmüş hündürlüyünə görədir.
+async function hlsSec(u, f, referer, maxH = 720, minH = options().minH) {
   let t = "";
   try { t = await oxuMetn(u, f, referer); } catch { return u; }
   if (!/#EXT-X-STREAM-INF/.test(t)) return u;
-  const v = [], L = t.split(/\r?\n/);
+  const v = [], L = t.split(/\r?\n/), domen = [RUTUBE_HLS,OK_HLS].find(re=>re.test(u));
   for (let i = 0; i < L.length; i++) {
     if (!L[i].startsWith("#EXT-X-STREAM-INF")) continue;
-    const h = Number((L[i].match(/RESOLUTION=\d+x(\d+)/) || [])[1]) || 0, uri = (L.slice(i + 1).find(x => x && !x.startsWith("#")) || "").trim();
-    if (uri) v.push({ h, url: new URL(uri, u).href });
+    const h = Number((L[i].match(/RESOLUTION=\d+x(\d+)/) || [])[1]) || 0;
+    let uri="";
+    for (let j=i+1;j<L.length;j++) {
+      const line=L[j].trim();
+      if (line.startsWith("#EXT-X-STREAM-INF")) break;
+      if (line && !line.startsWith("#")) { uri=line; break; }
+    }
+    if (uri) {
+      let url;
+      try { url=new URL(uri,u).href; } catch { continue; }
+      if (domen && !domen.test(url)) continue;
+      v.push({h,url});
+    }
   }
-  const ok = v.filter(x => x.h && x.h <= maxH).sort((a, b) => b.h - a.h)[0] || v.filter(x => x.h).sort((a, b) => a.h - b.h)[0] || v[0];
-  return ok ? ok.url : u;
+  if (!v.length) throw new Error("HLS variantı tapılmadı");
+  const uygun = v.filter(x => x.h && x.h >= minH).sort((a,b) => a.h-b.h);
+  const ok = uygun.filter(x => x.h <= maxH).at(-1) || uygun[0] || v.find(x=>!x.h);
+  if (!ok) throw Object.assign(new Error("HLS keyfiyyəti minimuma çatmır"),
+    { code:"HLS_MIN_H", h:Math.max(...v.map(x=>x.h)) });
+  return ok.url;
+}
+function bagliPleyer(x) {
+  if (!x || typeof x!=="object") return false;
+  const varMi = v => !!v && !/^(?:0|false|none)$/i.test(String(v));
+  return ["error","errorCode","blocked","isBlocked","deleted","isDeleted","private","isPrivate",
+    "protected","isProtected","drm","isDrm","drmProtected","unavailable","loginRequired","requiresAuth",
+    "isUnavailable","restricted","isRestricted","geoBlocked","paid","isPaid","isDrmProtected"]
+    .some(k=>varMi(x[k])) || ["available","isAvailable","canPlay","playable"].some(k=>/^(?:0|false)$/i.test(String(x[k]))) ||
+    /blocked|unavailable|deleted|private|protected|denied|restricted|forbidden|login|error|drm/i.test(String(x.status || ""));
+}
+// data-options naviqasiya və digər vidcetlərdə də olur. Pleyer
+// naməlumdursa yalnız tək pleyerli səhifə qəbul edilir. Başqa film,
+// bağlı nüsxə və ya bir-birinə zidd ünvanlar əvəzləyici ola bilməz.
+function okManifest(html, id) {
+  const bagli = () => new Error("OK.ru pleyeri faylı vermədi (giriş və ya qoruma)");
+  const namized = new Set();
+  let say=0, idsiz="";
+  const sehife=html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,"");
+  for (const m of sehife.matchAll(/(?:^|\s)data-options\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    const raw=unesc(m[1] ?? m[2]);
+    let o,md;
+    try { o=JSON.parse(raw); } catch { if (/flashvars/i.test(raw)) throw bagli(); continue; }
+    const fv=o?.flashvars;
+    if (bagliPleyer(o)) throw bagli();
+    if (!fv) continue;
+    say++;
+    try { md=typeof fv.metadata==="string" ? JSON.parse(fv.metadata) : fv.metadata; }
+    catch { throw bagli(); }
+    const ids=[md?.id,md?.movie?.id,...[o,fv,md,md?.movie].flatMap(x=>[x?.videoId,x?.movieId,x?.video_id,x?.movie_id])]
+      .filter(x=>x!=null && x!=="").map(x=>typeof x==="string" || Number.isSafeInteger(x) ? String(x) : "");
+    if (ids.length && !ids.includes(String(id))) continue;
+    if (ids.some(x=>x!==String(id)) || [fv,md,md?.movie].some(bagliPleyer)) throw bagli();
+    const u=md?.hlsManifestUrl;
+    if (typeof u!=="string" || !OK_HLS.test(u)) {
+      if (ids.length) throw bagli();
+      continue;
+    }
+    if (ids.length) namized.add(u);
+    else idsiz=u;
+  }
+  if (!say) throw bagli();
+  if (namized.size===1) return [...namized][0];
+  if (say===1 && idsiz) return idsiz;
+  throw new Error("OK.ru-da açıq HLS yoxdur");
 }
 const SAYT = {
   rutube: {
     re: /^[0-9a-f]{32}$/, sehife: id => `https://rutube.ru/video/${id}/`,
-    async fayl(id, f) {
+    async fayl(id, f, minH) {
       const j = JSON.parse(await oxuMetn(`https://rutube.ru/api/play/options/${id}/?no_404=true`, f, "https://rutube.ru/"));
       const u = j?.video_balancer?.m3u8;
-      if (!/^https:\/\/[\w.-]+\.rutube\.ru\//.test(String(u || ""))) throw new Error("Rutube faylı vermədi (silinib, gizli və ya qorumalıdır)");
-      return { url: await hlsSec(u, f, "https://rutube.ru/"), referer: "https://rutube.ru/" };
+      if (bagliPleyer(j) || typeof u!=="string" || !RUTUBE_HLS.test(u)) throw new Error("Rutube faylı vermədi (silinib, gizli və ya qorumalıdır)");
+      return { url: await hlsSec(u, f, "https://rutube.ru/",720,minH), referer: "https://rutube.ru/" };
     },
   },
   ok: {
     re: /^\d{6,20}$/, sehife: id => `https://ok.ru/video/${id}`,
-    async fayl(id, f) {
+    async fayl(id, f, minH) {
       const html = await oxuMetn(`https://ok.ru/videoembed/${id}`, f, "https://ok.ru/");
-      const m = html.match(/data-options="([^"]+)"/);
-      if (!m) throw new Error("OK.ru pleyeri faylı vermədi (giriş və ya qoruma)");
-      const o = JSON.parse(unesc(m[1])), md = typeof o?.flashvars?.metadata === "string" ? JSON.parse(o.flashvars.metadata) : o?.flashvars?.metadata;
-      const u = md?.hlsManifestUrl || "";
-      if (!/^https:\/\/[\w.-]+\.(?:okcdn|mycdn)\.ru\//.test(u)) throw new Error("OK.ru-da açıq HLS yoxdur");
-      return { url: await hlsSec(u, f, "https://ok.ru/"), referer: "https://ok.ru/" };
+      const u = okManifest(html,id);
+      return { url: await hlsSec(u, f, "https://ok.ru/",720,minH), referer: "https://ok.ru/" };
     },
   },
   archive: {
@@ -269,7 +327,13 @@ function namizedler({ kat, state, now, o = options() }) {
 const nusxeAcar = z => `${z.sayt}:${z.id}`;
 function nusxeler(fayllar, kd = {}, o = options()) {
   const bil = z => ({ ...(kd[nusxeAcar(z)] || {}), ...Object.fromEntries(Object.entries(z).filter(([k]) => ["dil", "h", "loqo"].includes(k))) });
-  const yax = z => { const b = bil(z); return !(b.h && b.h < o.minH); };
+  const yax = z => {
+    const b = bil(z);
+    if (!(b.h && b.h < o.minH)) return true;
+    // Köhnə seçim 1080p olan pleyerdən 360p götürə bilirdi.
+    // Yalnız bu keş ölçüsünü bir dəfə yenilə. Kataloqun öz ölçüsü qalır.
+    return !z.h && (z.sayt==="ok" || z.sayt==="rutube") && b.hlsMinH!==o.minH;
+  };
   const ld = z => (bil(z).loqo === false ? 0 : bil(z).loqo === true ? 2 : 1), yad = z => (bil(z).dil === "az" ? -1 : bil(z).dil ? 1 : 0);
   return fayllar.filter(yax).map((z, i) => ({ z, i })).sort((a, b) => yad(a.z) - yad(b.z) || ld(a.z) - ld(b.z) || (bil(b.z).h || 0) - (bil(a.z).h || 0) || a.i - b.i).map(x => x.z);
 }
@@ -864,10 +928,19 @@ async function hazirlaIc({ now, state, env, f, policy, dir, log, zorla, file, de
     const yad = new Set();
     for (const z of fayllar) {
       const ak = nusxeAcar(z), nu = `${z.sayt}/${z.id}`;
-      try { fy = await (deps.fayl || ((m, ff) => SAYT[m.sayt].fayl(m.id, ff)))(z, f); } catch (e) { log(`kino: «${film.ad}» ${nu} — fayl ünvanı alınmadı: ${String(e?.message || e).slice(0, 120)}`); continue; }
+      const hls = z.sayt==="ok" || z.sayt==="rutube";
+      try { fy = await (deps.fayl || ((m, ff) => SAYT[m.sayt].fayl(m.id, ff, o.minH)))(z, f); }
+      catch (e) {
+        if (hls && e?.code==="HLS_MIN_H") {
+          kd[ak]={...kd[ak],h:e.h,hlsMinH:o.minH,t};
+          log(`kino: «${film.ad}» ${nu} — keyfiyyət ${e.h}p (ən az ${o.minH}p), nüsxə atılır`);
+        } else log(`kino: «${film.ad}» ${nu} — fayl ünvanı alınmadı: ${String(e?.message || e).slice(0, 120)}`);
+        continue;
+      }
       const u = (deps.uzunluq || uzunluq)(fy.url, fy.referer);
       if (!u?.dur) { log(`kino: «${film.ad}» ${nu} — filmin uzunluğu oxunmadı`); continue; }
-      if (u.h) kd[ak] = { ...kd[ak], h: u.h, t };
+      if (hls && !(u.h>0)) { log(`kino: «${film.ad}» ${nu} — hündürlük oxunmadı`); continue; }
+      if (u.h) kd[ak] = { ...kd[ak], h: u.h, t, ...(hls && u.h<o.minH ? {hlsMinH:o.minH} : {}) };
       if (u.h && u.h < o.minH) { log(`kino: «${film.ad}» ${nu} — keyfiyyət ${u.h}p (ən az ${o.minH}p), nüsxə atılır`); continue; }
       const isl = evvel(kp[c.acar]);
       const p0 = pencereAt(u.dur, vaxt0, isl) || pencereSec(c.acar, u.dur, isl, now, bol);

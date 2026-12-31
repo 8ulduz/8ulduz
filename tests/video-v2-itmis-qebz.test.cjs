@@ -132,6 +132,34 @@ test("İki ayrı tam taramada tapılmayan kanal videosu qəbzsiz bağlanır, yen
   const g={id:p.id,rezT:t,tekrar:["telegram"],cehd:0};
   assert.deepEqual((await H.sahibCehd(s,g,{...p,sahib:true},{env,now:yoxla+180000})).yalniz,[]);
 });
+test("YouTube limitdən sonra gec dərc ediləndə Telegramın öz cəhd aralığı qalır",async()=>{
+  for (const mode of ["köhnə", "iki baxış arası", "qəbzsiz"]) {
+    const {p,state,yoxla,fetch}=araliq();
+    if (mode==="iki baxış arası") await run(state,fetch,yoxla);
+    else p.qebzYoxla={telegram:{hal:"tapilmadi",cehd:p.cehdVaxt.telegram,say:13,t:yoxla,kanalBaxisi:true}};
+    p.bitdi=yoxla+1000;
+    p.cehdVaxt.youtube=yoxla+500;
+    if (mode!=="qəbzsiz") {
+      p.nets=["youtube"];
+      p.vaxt={youtube:p.bitdi};
+    }
+    assert.equal(M.vaxtidir(p,"telegram",yoxla+179999),false);
+    if (mode==="qəbzsiz") {
+      await run(state,fetch,yoxla+1800000);
+      assert.equal(p.qebzYoxla.telegram.araliq,undefined);
+      continue;
+    }
+    await run(state,fetch,yoxla+180000);
+    if (mode==="köhnə") {
+      assert.ok(p.qebzYoxla.telegram.araliq);
+      await run(state,fetch,yoxla+360000);
+    }
+    assert.equal(p.qebzYoxla.telegram.hal,"kanalda_yox");
+    assert.deepEqual(p.nets,["youtube"]);
+    assert.equal(p.vaxt.youtube,p.bitdi);
+    assert.equal(Q.dercsiz(p,"telegram"),false);
+  }
+});
 test("Telegram tarixçəsində boşluq, dəyişmiş post və adsız media yekun mənfi nəticə vermir",async()=>{
   for(const nov of ["boşluq","mətnsiz","vaxt","forward","son yoxdur","qəbzsiz","eyni fayl","başqa nömrə","gizli video","düzəliş"]){
     const {p,state,yoxla,fetch}=araliq(nov);
