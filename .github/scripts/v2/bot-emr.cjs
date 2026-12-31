@@ -9,6 +9,10 @@ const Son = require("./son-kadr.cjs");
 const iz = require("./qaralama.cjs").iz;
 const GUN = 86400e3;
 function yer(env,dir) { return env.GITHUB_ACTIONS === "true" ? ".video-v2" : dir; }
+function paketYolu(g,env,dir) {
+  if (!/^[a-f0-9]{64}$/.test(g.iz) || (g.nusxe!==undefined && !/^[a-f0-9]{16}$/.test(g.nusxe))) return null;
+  return path.join(yer(env,dir),g.iz+(g.nusxe ? "-"+g.nusxe : "")+".enc");
+}
 function kilid(q) { return "onbaxis-" + q.token + "-" + q.mesaj; }
 // Keşdən böyük fayl silinəndə də dəqiq mənbə, silinmə və təkrar yoxlamaları qalır.
 function yaddaSaxla(state,g,x,env) {
@@ -22,8 +26,8 @@ function fayliTap(q,g,{state,env,dir},file) {
   const qeyd = state.onbaxis?.[kilid(q)];
   const arxiv = qeyd && V.unseal(qeyd,key,kilid(q));
   if (g && /^[a-f0-9]{64}$/.test(g.iz)) {
-    const enc = path.join(yer(env,dir),g.iz+".enc");
-    if (fs.existsSync(enc)) {
+    const enc = paketYolu(g,env,dir);
+    if (enc && fs.existsSync(enc)) {
       const d = V.unseal(fs.readFileSync(enc,"utf8"),key,"montaj-"+g.iz);
       if (d.tesdiq?.mesaj !== q.mesaj || d.tesdiq.t !== g.t || d.sahib ||
           T.tokenOf(d.x.id) !== q.token || (arxiv && arxiv.iz !== g.iz)) throw Error();
@@ -37,8 +41,41 @@ function fayliTap(q,g,{state,env,dir},file) {
 function temizle(state,g,env,dir) {
   if (!g) return;
   state.gozle = state.gozle.filter(v=>v!==g);
-  if (/^[a-f0-9]{64}$/.test(g.iz) && !state.gozle.some(v=>v.iz===g.iz))
-    fs.rmSync(path.join(yer(env,dir),g.iz+".enc"),{force:true});
+  const enc=paketYolu(g,env,dir);
+  if (!enc || state.gozle.some(v=>v.iz===g.iz && v.nusxe===g.nusxe)) return;
+  fs.rmSync(enc,{force:true});
+  // Keşin əsas adını qalan ilk paket saxlayır. Köçürmə alınmasa
+  // paketin ayrıca adı qüvvədə qalır.
+  if (!g.nusxe) {
+    const qalan=state.gozle.find(v=>v.iz===g.iz && v.nusxe);
+    if (qalan) {
+      try {
+        fs.renameSync(paketYolu(qalan,env,dir),enc);
+        delete qalan.nusxe;
+      } catch { /* müvəqqəti fayl artıq ayrıca oxunur */ }
+    }
+  }
+}
+// Rədd və qəbul edilmiş başlıq dəyişikliyi köhnə mesaja verilmiş
+// icazəni bağlayır. Əmrlər eyni oxunuşda və ya tərs sıra ilə gələ bilər.
+function bagla(state,env,dir,list,now) {
+  const key=env.TELEGRAM_BOT_TOKEN;
+  if (!key) return;
+  for (const q of list) {
+    if (!q || !["redd","basliq"].includes(q.qerar) || !Number.isSafeInteger(q.t) ||
+        !Number.isSafeInteger(q.mesaj) || q.mesaj<=0 || !/^[a-f0-9]{12}$/.test(q.token) ||
+        q.t>now+30000 || now-q.t>2*GUN || q.imza!==D.imza(key,q)) continue;
+    const k=kilid(q), basliq=state.basliqEmr?.[k];
+    if (q.qerar==="basliq" && (!basliq || basliq.bitdi || basliq.q.imza!==q.imza)) continue;
+    const e=(state.botEmr ||= {})[k] ||= {t:q.t};
+    e.t=Math.max(e.t,q.t);
+    e.bitdi=true;
+    const g=state.gozle?.find(v=>v.token===q.token && v.mesaj===q.mesaj && !v.yalnizTikTok);
+    if (g) {
+      temizle(state,g,env,dir);
+      if (q.qerar==="redd") (state.baxildi ||= {})[g.id]=now+GUN;
+    }
+  }
 }
 function eyniId(id,token) {
   if (!id) return false;
@@ -118,13 +155,17 @@ async function isle(ctx, list) {
         gelib:new Date(q.t).toISOString()});
       if (Q.tekrar(x,state,now)) { await dayan("Bu video artıq göndərilib və ya göndərilir.",true); continue; }
       const saat=ctx.saat || (()=>env.GITHUB_ACTIONS==="true"?Date.now():now);
+      if (ctx.sonQerar && !await ctx.sonQerar()) continue;
       const t=saat();
       // Fayl alınarkən sahibin yeni əmri, fasilə və ya geri götürülmüş
       // paket əvvəlki plan üzrə dərcə çevrilməsin.
-      const plan=ctx.cari?.();
-      if (plan && (plan.fasilə || plan.sahibGozleyir || t-q.t>GUN || e.bitdi ||
-          (g && !state.gozle?.includes(g)))) return;
-      const rez=await (opts.rezerv || H.rezerv)(state,x,{env,fetch:f,now:t});
+      const yoxla=()=>{
+        const plan=ctx.cari?.();
+        if (plan?.fasilə || plan?.sahibGozleyir || saat()-q.t>GUN || e.bitdi ||
+            (g && !state.gozle?.includes(g))) return "düymə əmri artıq qüvvədə deyil";
+      };
+      if (yoxla()) continue;
+      const rez=await (opts.rezerv || H.rezerv)(state,x,{env,fetch:f,now:t,yoxla});
       if (!rez.ok) { e.sonra=now+12000; return {secildi:x.id}; }
       e.bitdi=true;
       temizle(state,g,env,dir);
@@ -146,4 +187,4 @@ async function isle(ctx, list) {
     } finally { fs.rmSync(file,{force:true}); fs.rmSync(temizFile,{force:true}); }
   }
 }
-module.exports={isle,yaddaSaxla};
+module.exports={isle,yaddaSaxla,bagla,paketYolu,temizle};

@@ -139,7 +139,7 @@ function izle(hal, {env, fetch:f, log, now=Date.now(), oyat}) {
     const d = yenile(hal,state,env,now,oyat);
     for (const [id,e] of Object.entries(state.posted || {})) {
       if (!catdi(e) || now - e.t*1000 >= 25*3600e3) continue;
-      const p = hal.posted.findLast(p => p.id===id);
+      const p = hal.posted.findLast(p => p.id===id && !p.capraz);
       if (!p || p.nets.includes("tiktok") || e.t < p.t || e.t*1000 > now ||
           (e.rezT != null ? e.rezT !== p.t : !p.hedefler?.includes("tiktok") && !p.cehdVaxt?.tiktok)) continue;
       await H.qebz(hal,p,env,f,{rezT:p.t,vaxt:e.t*1000})("tiktok");
@@ -161,7 +161,7 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   const razi = Boolean(tesdiq && tesdiq === iz(file));
   if (!razi && !Q.avtomatik(x)) return null;
   const meta = require("./paylas.cjs").metaOf(x);
-  meta.rezT = hal?.posted?.findLast(p => p.id === String(x.id))?.t;
+  meta.rezT = hal?.posted?.findLast(p => p.id === String(x.id) && !p.capraz)?.t;
   const saat = () => env.GITHUB_ACTIONS === "true" ? Date.now() : now;
   const son = x.sahib ? Q.qaralamaSon(x,meta.rezT ? meta.rezT*1000 : now,qutuLimit && Number.isFinite(tikSon)) : Infinity;
   const muddet = Math.min(son, tikSon ?? Infinity);

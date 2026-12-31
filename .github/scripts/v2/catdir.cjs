@@ -27,7 +27,11 @@ function hesab(ad, x, fn) {
 function basla(file, fn, log) {
   const dir = fs.mkdtempSync(path.join(path.dirname(file),"post-"));
   const kopya = path.join(dir,"video.mp4");
-  fs.copyFileSync(file,kopya);
+  try { fs.copyFileSync(file,kopya); }
+  catch (e) {
+    try { fs.rmSync(dir,{recursive:true,force:true}); } catch { /* müvəqqəti qovluq */ }
+    throw e;
+  }
   const is = Promise.resolve().then(() => fn(kopya))
     .catch(() => log("v2 post: cavab tamamlanmadı, rezerv saxlanıldı"))
     .finally(() => {
@@ -39,7 +43,10 @@ function basla(file, fn, log) {
 // Faylsız status sorğusu da işçi dəyişəndə son qəbzini yazıb bitsin.
 function izle(is) {
   isler.add(is);
-  return is.finally(() => isler.delete(is));
+  // Gözləməyən çağırış da rədd edilmiş ikinci Promise yaratmasın.
+  const sil = () => isler.delete(is);
+  is.then(sil,sil);
+  return is;
 }
 // Hər dövrədə eyni növbənin ikinci oxunuşunu açma. Ayrı işlər
 // bir-birini gözləmir, amma demon çıxanda hamısı bitir().
