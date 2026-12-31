@@ -74,10 +74,6 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11324dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
-v2 skip: 2138553243101691910 — mövzu seçimi bağlıdır
-v2 skip: 2138549469331284049 — mövzu seçimi bağlıdır
-v2 skip: tg-publika_az1/54923 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-demokrataz/22637 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-telegrafmedia/42687 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-redaktoraaz/17865 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219760 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +89,7 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11324dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 10543 ms — gələn 169, blok 9, köhnə 18, təkrar 100, sahib 0, təcili 1, az 0, dünya 20, geniş 0, 6dəq-az 1, kvota-az 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 fetch: IG sıra vaxt/1170/8/4/0,kes/112/8/4/0,vaxt/1016/8/5/0,vaxt/1112/8/3/3,ok/1/8/2/0,kes/260/8/3/3,kes/72/8/3/1,kes/761/8/5/3,kes/828/8/6/6,vaxt/-/0/0/0,vaxt/-/0/0/0,vaxt/-/0/0/0,kes/628/8/2/2,vaxt/-/0/0/0,vaxt/-/0/0/0,vaxt/-/0/0/0,kes/893/8/5/5,kes/152/8/8/7, sorğu 1, saat 33/100
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 34565 ms, cavab 79/79, müddət 2366 ms, yeni video yoxdur
