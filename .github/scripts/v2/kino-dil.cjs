@@ -105,4 +105,4 @@ function yenidenOlc(file,env=process.env) {
   if (son && K.dilHokmu(son).dil==="az") return false;
   return qeyriMueyyen(yaz(file,{env:{...env,YAZI_IKINCI:"0"}}));
 }
-module.exports = { yaz, yoxla, arxiv, namized, kohneRey, yenidenOlc };
+module.exports = { yaz, yoxla, netice, qeyriMueyyen, arxiv, namized, kohneRey, yenidenOlc };

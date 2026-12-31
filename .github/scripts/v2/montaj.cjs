@@ -52,6 +52,30 @@ function baxisaAyir(k, state, now) {
 // İctimai jurnala yalnız mərhələ və sabit xəta kodu gedir.
 // Şəxsi videonun mətni, keçidi və modelin cavabı burada saxlanmır.
 const addimlar = new Set(["endirme","kadr","yoxlama","nitq","basliq","ffmpeg","son-kadr"]);
+// Montaj və Meta növbəsi işçi ilə birlikdə itə bilər. Yalnız açıq
+// tamaşa postunun nömrəsini saxla. Yeni işçi faylı, dili və kadrları
+// başdan yoxlayır. Rədd, rezerv və göndəriş bu yolla bərpa olunmur.
+const tamasaId = id => typeof id === "string" && /^tg-[a-zA-Z0-9_]{1,64}\/[1-9]\d{0,9}$/.test(id);
+function kinoIziVar(state,id) {
+  const eyni = p => p?.id===id || p?._avtoId===id || p?.berpaAsli===id;
+  return !!(state.emn?.[id] || state.cehd?.[id] || state.baxildi?.[id] ||
+    state.posted?.some(eyni) || state.evvel?.some(eyni) || state.kino?.some(eyni));
+}
+function kinoQaytar(state,now) {
+  const g=state.kinoKecid;
+  if (!g || isler.has("kino")) return "";
+  const iz=state.montaj?.kino;
+  if (!tamasaId(g.id) || !Number.isSafeInteger(g.t) || g.t<=0 || now<g.t || now-g.t>=86400e3 ||
+      iz?.t!==g.t || iz.nov!=="tamasa" || iz.cehd!==1 || iz.xeta ||
+      !(addimlar.has(iz.addim) || iz.addim==="hazir") || kinoIziVar(state,g.id)) {
+    delete state.kinoKecid;
+    return "";
+  }
+  return g.qayitdi ? "" : g.id;
+}
+function kinoQayitdi(state,id,now) {
+  if (id && id===kinoQaytar(state,now)) state.kinoKecid.qayitdi=true;
+}
 // Tapşırığın sahibə görünən qısa adı: açılmış başlıq, yoxdursa link, o da yoxdursa nömrə.
 function tapshiriqAdi(x) {
   const ad = String(x?._tgBasliq || x?.title || x?.text || "").split("\n")[0].replace(/\s+/g," ").trim().slice(0,120).trim();
@@ -256,6 +280,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     const bitir = msg => {
       if (!aktiv()) return;
       job.msg = msg || {sebeb:"montaj yarımçıq qaldı"};
+      if (k==="kino" && (msg?.hazir?.sec?.id!==job.id || msg?.emn || msg?.red || msg?.qati))
+        delete state.kinoKecid;
       if (msg?.hazir) iz.addim = "hazir";
       if (!child || msg?.hazir || xeber || x.sahib) oyat?.();
     };
@@ -316,6 +342,14 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       if (x._kataloq) {
         iz.nov=x.tamasa ? "tamasa" : "film";
         iz.eser=Q.kinoBasliq(x.film);
+        if (k==="kino") {
+          const qayitdi=state.kinoKecid?.qayitdi && state.kinoKecid.id===x.id;
+          delete state.kinoKecid;
+          if (!qayitdi && x._tgSahne===true && x.kino===true && x.tamasa===true && x.nov==="tg" && iz.eser &&
+              !x.sahib && !x.tesdiqli && !x._berpa && /^[a-f0-9]{64}$/.test(x._kataloq) &&
+              tamasaId(x.id) && x.id.startsWith("tg-"+x.kanal+"/") && !kinoIziVar(state,x.id))
+            state.kinoKecid={id:x.id,t:now};
+        }
         require("./sahne.cjs").goturuldu(x,state,now);
       }
       if (x.sahib && (x._yeniBasliq || ["tgfile","kanal","aciq"].includes(x.tur))) {
@@ -373,6 +407,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     // Montaj gedərkən yer dolubsa eyni faylı yenidən hazırlama.
     if (hazir && k === "sahib" && !pay.sahib.length) continue;
     if (hazir && !Q.avtomatik(hazir.sec) && (!teklif || onbaxisGedir()) && !T.gozleyen(state,now,hazir.sec)) continue;
+    if (k==="kino") delete state.kinoKecid;
     isler.delete(k);
     if (emn) state.emn[job.id] = emn;
     const xeber = xeberler.includes(k);
@@ -540,4 +575,4 @@ function dayandir({ kill = process.kill, tap = ovladlar } = {}) {
   return say;
 }
 const sahibGedir = () => isler.has("sahib");
-module.exports = { yarimciq, dayandir, yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti, caprazMontaj };
+module.exports = { yarimciq, dayandir, yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, kinoQaytar, kinoQayitdi, xeberHazir, sahibGedir, xeberVaxti, caprazMontaj };

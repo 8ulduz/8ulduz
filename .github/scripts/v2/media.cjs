@@ -6,6 +6,7 @@ const { urlOlur } = require("./menbe.cjs");
 const Q = require("./qayda.cjs");
 const Tel = require("../video-telefon.cjs"), Z = require("./zolaq.cjs");
 const MAX_BAYT = 40_000_000;
+const TAMASA_BAYT = 96 * 1024 * 1024;
 // Montaj maşınında 4 nüvə var. Kodlama 2 sapla qalanda xəbər 6 dəqiqəni keçirdi.
 const sap = () => Math.max(2, Math.min(4, require("node:os").cpus().length || 2));
 function probe(file, run = spawnSync) {
@@ -29,20 +30,25 @@ function hash(file) {
 }
 const sebekedeFasile = new Set(["ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_SOCKET",
   "UND_ERR_CONNECT_TIMEOUT","UND_ERR_HEADERS_TIMEOUT","UND_ERR_BODY_TIMEOUT"]);
-async function endir(url, dest, f = globalThis.fetch, x, xeber = false) {
-  if (!urlOlur(url,x)) return { ok: false, sebeb: "video ünvanı tanınmır" };
+async function endir(url, dest, f = globalThis.fetch, x, xeber = false, {tamasaArxivi = false} = {}) {
+  // Bu seçim yalnız arxiv işçisinin yoxladığı Telegram səhnəsi üçündür.
+  // Mənbənin verdiyi məlumat və ya adi xəbər ona icazə verə bilməz.
+  const arxiv = tamasaArxivi === true;
+  if (!urlOlur(url,x) || (arxiv && (x || xeber || !require("../video-kanal.cjs").TG_FAYL.test(url))))
+    return { ok: false, sebeb: "video ünvanı tanınmır" };
   // Eyni xəbər faylını oxuyarkən qısa kəsinti üçün bir əlavə GET.
   // İlkin 40 saniyə hər iki cəhdə birlikdə aiddir. Ehtiyat mənbəyə
   // və montaja vaxt qalsın deyə ikinci oxunuş ən çox 6 saniyə çəkir.
   const son = AbortSignal.timeout(40000);
   for (let i=0;;i++) {
     const signal = i ? AbortSignal.any([son,AbortSignal.timeout(6000)]) : son;
-    const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal, redirect: ["rss","fb"].includes(x?.nov) ? "error" : "follow" }).catch(e => ({ err: e }));
+    const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal, redirect: arxiv || ["rss","fb"].includes(x?.nov) ? "error" : "follow" }).catch(e => ({ err: e }));
     let err=r?.err, sebeb;
     if (r?.ok) {
-      const axin = xeber && !x?.sahib && r.body?.[Symbol.asyncIterator];
-      try { return await fayliYaz(r,dest,axin); }
+      const axin = (arxiv || xeber && !x?.sahib) && r.body?.[Symbol.asyncIterator];
+      try { return await fayliYaz(r,dest,axin,arxiv ? signal : null); }
       catch (e) {
+        if (arxiv) return {ok:false,sebeb:"fayl alınmadı (axın)"};
         if (!axin) throw e;
         err=e;
         sebeb="fayl alınmadı (axın)";
@@ -59,28 +65,42 @@ async function endir(url, dest, f = globalThis.fetch, x, xeber = false) {
         r?.redirected || r?.headers?.get?.("retry-after")!=null) return {ok:false,sebeb};
   }
 }
-async function fayliYaz(r,dest,axin) {
+async function fayliYaz(r,dest,axin,arxivSignal) {
   const boyuk = {ok:false,sebeb:"fayl böyükdür"};
-  // Orijinal yüksək bitreytli ola bilər. Yalnız vaxtı məhdud xəbər
-  // işçisində, axınla diskə yazanda giriş büdcəsini genişləndir.
-  const limit = axin ? 96_000_000 : MAX_BAYT;
-  if (Number(r.headers?.get?.("content-length")) > limit) {
+  const natamam = {ok:false,sebeb:"fayl natamamdır"};
+  // Böyük orijinal yalnız axınla diskə yazılır. Yaddaşa alınan
+  // fayllar üçün əvvəlki hədd hər iki işçidə qalır.
+  const limit = !axin ? MAX_BAYT : arxivSignal ? TAMASA_BAYT : 96_000_000;
+  const uzunluq = r.headers?.get?.("content-length");
+  if (arxivSignal && (r.redirected || r.status === 206 || r.headers?.get?.("content-range"))) {
+    await r.body?.cancel?.();
+    return natamam;
+  }
+  if (Number(uzunluq) > limit) {
     await r.body?.cancel?.();
     return boyuk;
   }
-  if (axin) {
+  const yoxla = arxivSignal && uzunluq != null && (!r.headers?.get?.("content-encoding") ||
+    r.headers.get("content-encoding").toLowerCase()==="identity");
+  if (axin || arxivSignal) {
+    // Adi fetch cavabında axın var. Yalnız arrayBuffer verən kiçik
+    // mənbədə də əvvəlki faylı tam nəticə hazır olduqda əvəz et.
+    const hisseler = axin ? r.body : [Buffer.from(await r.arrayBuffer())];
     const tmp = dest + "." + crypto.randomUUID() + ".part";
     let bayt = 0;
+    const fd = fs.openSync(tmp,"wx",0o600);
     try {
-      const fd = fs.openSync(tmp,"wx",0o600);
       try {
-        for await (const hisse of r.body) {
+        for await (const hisse of hisseler) {
+          arxivSignal?.throwIfAborted();
           bayt += hisse.length;
           if (bayt > limit) return boyuk;
           fs.writeFileSync(fd,hisse);
         }
       } finally { fs.closeSync(fd); }
+      arxivSignal?.throwIfAborted();
       if (!bayt) return {ok:false,sebeb:"fayl boşdur"};
+      if (yoxla && Number(uzunluq)!==bayt) return natamam;
       fs.renameSync(tmp,dest);
       return {ok:true,bayt};
     } finally { fs.rmSync(tmp,{force:true}); }

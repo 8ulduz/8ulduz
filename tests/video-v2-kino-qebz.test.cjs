@@ -73,6 +73,77 @@ test("başqa mənbə və fərqli yazılış eyni əsəri ikinci dəfə keçirə 
   assert.equal(c.yalniz.includes("telegram"),false);
 });
 
+test("Cavabsız ictimai cəhd yalnız həmin əsəri və postu saxlayır, gündəlik yeri tutmur",async()=>{
+  const state=H.bos(), x=klip(900001,"Qaynana",true), vaxt=now+2*saat;
+  assert.ok((await H.rezerv(state,x,{env:{},now})).ok);
+  const gozleyen=[{id:x.id,film:x.film}];
+  assert.deepEqual(Q.kinoGozleyen(state),gozleyen);
+  await H.bitir(state,x,now,[],{},null,["instagram"]);
+  const sonra=y=>H.rezerv(structuredClone(state),y,{env:{},now:vaxt});
+  assert.deepEqual(Q.kinoGozleyen(state),gozleyen);
+  assert.deepEqual(state.kino,[]);
+  assert.equal(Q.kinoYeri(state,vaxt),"");
+  assert.match((await sonra(klip(900002,"Qayınana (film, 1978)"))).sebeb,/təsdiqlənməyib/);
+  assert.match((await sonra({...klip(900003,"Başqa ad"),id:x.id})).sebeb,/təsdiqlənməyib/);
+  assert.ok((await sonra(klip(900004,"Sevil"))).ok);
+  const p=state.posted[0];
+  p.derceCatmadi={instagram:now-1};
+  assert.deepEqual(Q.kinoGozleyen(state),gozleyen);
+  p.derceCatmadi.instagram=now;
+  assert.deepEqual(Q.kinoGozleyen(state),[]);
+  assert.ok((await sonra(klip(900002,"Qayınana"))).ok);
+  // Mövcud media izi və eyni post üçün təkrar qadağası saxlanır.
+  assert.equal((await sonra(x)).ok,false);
+  for (const elave of [{pay:"sahib"},{kino:false},{cehdVaxt:{tiktok:now}},{nets:["instagram"]}]) {
+    assert.deepEqual(Q.kinoGozleyen({posted:[{...p,derceCatmadi:{},...elave}]}),[]);
+  }
+});
+
+test("Yığcam jurnaldan sonra gec qəbz tamaşanın növünü və ilk dərc vaxtını saxlayır",async()=>{
+  const state=H.bos(), x=klip(900010,"Qatarda",true), ilk=now+20000;
+  const env={GITHUB_ACTIONS:"true",GITHUB_RUN_ID:"yerli",GITHUB_TOKEN:"test"};
+  let remote={posted:[]};
+  const f=async(_,opt)=>{
+    if (opt.method==="PUT") {
+      remote=JSON.parse(Buffer.from(JSON.parse(opt.body).content,"base64"));
+      return {status:200};
+    }
+    return {ok:true,json:async()=>({sha:"abc",content:Buffer.from(JSON.stringify(remote)).toString("base64")})};
+  };
+  assert.ok((await H.rezerv(state,x,{env,now,fetch:f})).ok);
+  assert.equal(remote.posted[0].tamasa,true);
+  await H.bitir(state,x,now,[],{},null,["instagram"]);
+  for(let i=1;i<=81;i++) state.posted.push({id:"other-"+i,t:now/1000+i,nets:["facebook"]});
+  assert.ok((await H.hazir(state,env,f,now+90000)).ok);
+  assert.equal(remote.evvel[0].tamasa,true);
+  const yeni=H.bos();
+  assert.ok(await H.uzaqAl(yeni,env,f));
+  assert.deepEqual(yeni.kino,[]);
+  assert.deepEqual(Q.kinoGozleyen(yeni),[{id:x.id,film:x.film}]);
+  const r=await H.qebzleriYaz(yeni,env,f,"instagram",(s,v,yaz)=>{
+    yaz(s.posted.find(p=>p.id===x.id),"123",ilk);
+    return {say:1};
+  });
+  assert.equal(r.say,1);
+  assert.deepEqual(yeni.kino,[{id:x.id,t:ilk/1000,film:x.film,tamasa:true}]);
+  assert.deepEqual(Q.kinoGozleyen(yeni),[]);
+  assert.equal(S.tamasaLazim({kino:yeni.kino,state:{},kat:K.siyahi(),now:ilk+saat}),false);
+  assert.match(Q.kinoYeri(yeni,ilk+6*saat-1),/6 saat/);
+  assert.equal(Q.kinoYeri(yeni,ilk+6*saat),"");
+});
+
+test("Kino siyahısı natamam olanda yalnız real ictimai qəbz bərpa olunur",()=>{
+  const s=H.bos(), x=klip(900020,"Sevil"), ilk=now+6000;
+  const p={...x,t:now/1000,pay:"diger",nets:["tiktok","facebook","instagram"],bitdi:now+saat,
+    vaxt:{tiktok:now,facebook:ilk,instagram:ilk+2000}};
+  const diger=[{pay:"sahib"},{nets:["tiktok"]},{nets:[],cehdVaxt:{facebook:now}},{kino:false}];
+  H.birlesdir(s,{posted:[{...p,tamasa:undefined},...diger.map((z,i)=>({...p,id:"diger"+i,...z}))]});
+  assert.deepEqual(s.kino,[{id:x.id,t:ilk/1000,film:x.film}]);
+  H.birlesdir(s,{posted:[p]});
+  H.birlesdir(s,{posted:[p]});
+  assert.deepEqual(s.kino,[{id:x.id,t:ilk/1000,film:x.film,tamasa:false}]);
+});
+
 test("nitq rəddi yalnız həmin səhnəni saxlayır, digər əsər 3 dəqiqəyə seçilir",async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"kino-qebz-"));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
