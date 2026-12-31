@@ -35,8 +35,6 @@ v2 mərhələ: xeber nitq +12217 ms, cəm 32822 ms · 08:18:31
 v2 montaj: baxis 2138507713080422761 — Qar uçqunu və ya sürüşmə nəticəsində tur avtobusu yoldan çıxaraq aşmışdır. · 08:18:31
 v2 montaj: baxis yoxlama redd cəhd 1 · 08:18:31
 v2 montaj: baxis cəhd 1 · 08:18:46
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11224dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7773dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7820dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8264dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3770dəq sahibin videosu artıq paylaşılıb | rss-1353a31a7078d42f41e8 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 post: facebook — dərc cavabı alınmadı — hesabda yoxlanmadan təkrarlanmır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11224dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7773dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7821dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8264dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3771dəq sahibin videosu artıq paylaşılıb | rss-1353a31a7078d42f41e8 5dəq keçdi
@@ -93,3 +91,5 @@ v2 fetch: yerli dövrə 30002 ms, müddət 11277 ms, sayt fasilə 4, YT fasilə 
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 post: instagram — https://www.instagram.com/reel/Dhmyy-fAT-f/
+v2 post: instagram — son 24 saatda API ilə 64/100
+v2 sahib: 2138205353439297650 natamam, nəticə çatdı
