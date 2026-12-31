@@ -31,7 +31,6 @@ v2 montaj: xeber tg-oxuaze/204887 — Avtomobilin idarəetmədən çıxaraq aşm
 v2 montaj: xeber yoxlama redd cəhd 1 · 13:07:11
 v2 mərhələ: sahib son-kadr +63723 ms, cəm 76269 ms · 13:07:31
 v2 montaj: baxis cəhd 1 · 13:07:54
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər növbə 17:10:58 gün AZ 14 digər 0 təsdiq 11 şəxsi 4, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 17:13:00 gün AZ 13 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 5 şəxsi 1
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11514dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8063dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8110dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8553dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4060dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 sahib: 2138379419378929780 natamam, nəticə çatdı
 v2 post: 2138379419378929780 — Adam özünə baxdırır — facebook, instagram, telegram
 v2 merhele: 2138379419378929780 — aşkar 58024 s, endirmə 1 s, tərcümə 5 s, montaj 65 s, yükləmə 249 s, cəmi 58360 s
 v2 gecikme: 2138379419378929780 — Adam özünə baxdırır — aşkar 58024 s, endirmə 1 s, tərcümə 5 s, montaj 65 s, yükləmə 249 s, cəmi 58360 s, təzə deyil facebook=https://www.facebook.com/reel/1078281918625552 instagram=https://www.instagram.com/reel/DhnTQ_ItMgr/ telegram=https://t.me/sekkizulduz_az/2328
+v2 sec: demon başladı
