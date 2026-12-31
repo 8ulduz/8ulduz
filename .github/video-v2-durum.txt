@@ -20,7 +20,6 @@ v2 montaj: kino nitq dil cəhd 8 · 08:16:18
 v2 mərhələ: xeber endirme +0 ms, cəm 8794 ms · 08:16:27
 v2 mərhələ: xeber kadr +2784 ms, cəm 11578 ms · 08:16:30
 v2 mərhələ: xeber yoxlama +576 ms, cəm 12154 ms · 08:16:31
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — göndəriş alınmadı (vaxt bitdi)
 v2 mərhələ: xeber nitq +32469 ms, cəm 44623 ms · 08:17:03
 v2 mərhələ: xeber basliq +0 ms, cəm 44623 ms · 08:17:03
@@ -75,13 +74,6 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 7 Reels v
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11222dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7771dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7819dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8262dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3769dəq sahibin videosu artıq paylaşılıb | rss-1353a31a7078d42f41e8 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 08:18:46
-v2 skip: 2138521280164889005 — mövzu seçimi bağlıdır
-v2 skip: 2138519775730881019 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219752 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-ikisahil/51396 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17964527148304038 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-qaynarinfo/20335 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138514211932148026 — mövzu seçimi bağlıdır
 v2 skip: 2138513049799553028 — mövzu seçimi bağlıdır
 v2 skip: 2138509591864353152 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219749 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +85,11 @@ v2 secim: 13021 ms — gələn 196, blok 7, köhnə 22, təkrar 101, sahib 0, t�
 v2 fetch: AnewZ RSS 3/7, TikTok fasilə
 v2 fetch: TG axtarışı 32633 ms, cavab 79/79, müddət 39899 ms, yeni video yoxdur
 v2 fetch: AnewZ TV RSS 3/9, TikTok fasilə
+v2 fetch: yerli sayt 20/21, YouTube 50/59 (59), YT API format, Facebook icaze (27), icazə 0, limit 0, xəta 10, təzə sayt/yt/fb 9/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, lent_vaxt 4, FB graph_100
+v2 fetch: yerli dövrə 32633 ms, müddət 39919 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,lvaxt,lvaxt,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
+v2 fetch: IG sıra kes/73/8/4/0,kes/1250/8/3/0,kes/1280/8/6/0,kes/177/8/4/4,kes/855/8/3/0,kes/478/8/4/4,kes/596/8/2/1,kes/395/8/4/2,ok/1/8/5/4,kes/218/8/3/3,kes/713/8/0/0,vaxt/-/0/0/0,kes/553/8/2/2,kes/438/8/6/6,kes/40/8/4/1,kes/1026/8/8/8,vaxt/-/0/0/0,kes/140/8/8/8, sorğu 1, saat 35/100
+v2 fetch: sahib növbəsi 154
+v2 fetch: TG axtarışı 39902 ms, cavab 79/79, müddət 2292 ms, yeni video yoxdur
