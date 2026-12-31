@@ -5,6 +5,7 @@
 const path = require("path");
 const Q = require("./qayda.cjs");
 const H = require("./hal.cjs");
+const C = require("./catdir.cjs");
 const { boru } = require("./boru.cjs");
 const K = require("./kecid.cjs");
 const { setir, gizle } = require("./log.cjs");
@@ -246,7 +247,8 @@ function jurnal(env, s) {
 }
 // 25 dekabrda yeni kod birləşəndə seçim dərhal dayandı, köhnə proses isə sahibin
 // montajını 11 dəqiqə gözləyib nəticəsini atdı. İndi gedən iş əvvəl çatdırılır,
-// xəbər seçimi davam edir. Növbə boşalmasa, keçid ən çox bu qədər gecikir.
+// xəbər seçimi davam edir. Bu müddətdən sonra yeni iş götürmürük,
+// başlamış göndərişlərin cavabını yenə də gözləyirik.
 const KECID_GOZLE = 20*60e3;
 async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan: dayandir = () => false, signal, bir = null, montaj = require("./montaj.cjs"), varis = novbeti, fetch: f } = {}) {
   const limit = omurMs(env);
@@ -273,6 +275,21 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     try { H.yaz(fayl, state); }
     catch { setir(log,"kilid","yerli jurnal yazılmadı, yaddaşdakı vəziyyət saxlanıldı",env); }
   }
+  async function kecidEt(dovrSonu) {
+    if (!limit || env.VIDEO_V2_VARIS === "0" || indi() < varisVaxt) return;
+    // Hər seçim yenidən fon sorğuları açır. İki dövrə arasında boşalan
+    // növbəni də tut. Hesab cavabını gözləyərkən xəbər seçimi dayanmır.
+    if ((!dovrSonu || indi()-kecid < KECID_GOZLE) && (montaj.yarimciq() || C.yarimciq())) return;
+    await C.bitir();
+    saxla();
+    if (dayan()) return;
+    const v = await cagir();
+    if (v.ok) {
+      setir(log,"varis","yeni video kodu üçün əsas budaqdan növbəti iş çağırıldı",env);
+      return v;
+    }
+    setir(log,"varis","növbəti iş təsdiqlənmədi, bu iş davam edir",env);
+  }
   if (state) {
     const rejim = baslangicRejimi(state,env);
     setir(log,"canli","başlanğıc rejimi " + rejim,env);
@@ -285,6 +302,11 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
   try {
     while (!dayan()) {
       if (limit && indi() - basla >= limit) break;
+      if (yenile) {
+        const v = await kecidEt(false);
+        if (v) return v;
+        if (dayan() || (limit && indi() - basla >= limit)) break;
+      }
       const bas = indi();
       try {
         if (!bir) lentYenile(env, bas, git, yeniKod);
@@ -298,16 +320,9 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
       } finally { saxla(); }
       if (dayan()) break;
       if (limit && indi() - basla >= limit) break;
-      if (yenile && limit && indi() >= varisVaxt && env.VIDEO_V2_VARIS !== "0" && !(montaj.yarimciq() && indi()-kecid < KECID_GOZLE)) {
-        await require("./catdir.cjs").bitir();
-        saxla();
-        if (dayan()) break;
-        const v = await cagir();
-        if (v?.ok) {
-          setir(log,"varis","yeni video kodu üçün əsas budaqdan növbəti iş çağırıldı",env);
-          return v;
-        }
-        setir(log,"varis","növbəti iş təsdiqlənmədi, bu iş davam edir",env);
+      if (yenile) {
+        const v = await kecidEt(true);
+        if (v) return v;
         if (dayan()) break;
       }
       const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
@@ -328,7 +343,7 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
     if (state) montaj.dayandir();
   }
   if (state) {
-    await require("./catdir.cjs").bitir();
+    await C.bitir();
     saxla();
   }
   if (limit && !dayan()) {

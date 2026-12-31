@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const D = require("../.github/scripts/v2/demon.cjs");
+const C = require("../.github/scripts/v2/catdir.cjs");
 
 function saat(omur = 1000) {
   let t = 0;
@@ -80,6 +81,58 @@ test("Yeni kodda naməlum POST cari dövrələri saxlamır, ömrün sonunda da t
     assert.equal(v.ok,false);
     assert.doesNotMatch(s.jurnal.join(" "),/məxfi/);
   }
+});
+test("Keçiddə gecikən hesab digər hesabı və xəbər seçimini saxlamır", async()=>{
+  const s = saat(90000), iz = [];
+  let ac, dovr = 0;
+  const cavab = new Promise(r=>{ac=r;});
+  const v = await D.dovrler({...s, bir:async yenile=>{
+    yenile();
+    iz.push(++dovr);
+    if (dovr===1) {
+      void C.hesab("instagram",{},async()=>{await cavab;iz.push("qəbz");});
+      void C.hesab("instagram",{},async()=>{iz.push("ikinci");});
+    }
+    if (dovr===2) await C.hesab("facebook",{},async()=>{iz.push("ayrı");});
+  },gozle:async ms=>{
+    await s.gozle(ms);
+    if (dovr===2) { ac(); await C.bitir(); }
+  },varis:async()=>{iz.push("keçid");return {ok:true};}});
+  assert.equal(v.ok,true);
+  assert.deepEqual(iz,[1,2,"ayrı","qəbz","ikinci","keçid"]);
+  assert.deepEqual(s.ara,[12000,12000]);
+});
+test("Hər seçimdə açılan fon sorğusu keçidi növbəti dövrəyə qədər gecikdirir", async()=>{
+  const s = saat(90000);
+  let ac, say = 0, varis = 0;
+  await D.dovrler({...s, bir:async yenile=>{
+    say++; yenile();
+    C.fon(s,"yoxla",()=>new Promise(r=>{ac=r;}),s.log);
+  },gozle:async ms=>{
+    await s.gozle(ms);
+    ac(); await C.bitir();
+  },varis:async()=>{varis++;return {ok:true};}});
+  assert.equal(say,1);
+  assert.equal(varis,1);
+  assert.deepEqual(s.ara,[12000]);
+});
+test("Keçid həddində də hesabın son cavabı yazılmadan varis başlamır", async()=>{
+  const s = saat(1800000), iz = [];
+  let ac, say = 0;
+  const cavab = new Promise(r=>{ac=r;});
+  const v = await D.dovrler({...s,bir:async yenile=>{
+    say++; yenile();
+    if (say===1) void C.hesab("telegram",{},async()=>{await cavab;iz.push("qəbz");});
+    if (say===21) setImmediate(ac);
+  },gozle:async()=>s.gozle(60000),varis:async()=>{iz.push("keçid");return {ok:true};}});
+  assert.equal(v.ok,true);
+  assert.equal(say,21);
+  assert.deepEqual(iz,["qəbz","keçid"]);
+  assert.equal(C.yarimciq(),false);
+});
+test("Hesab xətası bitən işi açıq saxlamır",async()=>{
+  await assert.rejects(C.hesab("facebook",{},async()=>{throw Error("test");}),/test/);
+  assert.equal(C.yarimciq(),false);
 });
 test("Məzmun qaydaları dəyişəndə yeni kod siqnalı verilir", async()=>{
   let yollar = [], siqnal = 0;

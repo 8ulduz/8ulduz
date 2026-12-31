@@ -20,9 +20,10 @@ function hesab(ad, x, fn) {
       siralar.delete(ad);
     });
   }
-  return new Promise((resolve, reject) => {
+  // Ümumi göndəriş vaxtı bitsə də hesabın sorğusu hələ qəbz ala bilər.
+  return izle(new Promise((resolve, reject) => {
     (x.sahib ? s.sahib : s.adi).push({fn,son:x.xeberSon,davam:!!x.davam,resolve,reject});
-  });
+  }));
 }
 function basla(file, fn, log) {
   const dir = fs.mkdtempSync(path.join(path.dirname(file),"post-"));
@@ -61,8 +62,9 @@ function fon(state, ad, fn, log) {
     .finally(()=>s.delete(ad));
   void izle(is);
 }
+function yarimciq() { return isler.size > 0; }
 async function bitir() {
   // Son göndəriş bitərkən müvəqqəti faylın silinməsi də başlaya bilər.
   while (isler.size) await Promise.allSettled([...isler]);
 }
-module.exports = { hesab, basla, bitir, izle, fon };
+module.exports = { hesab, basla, bitir, izle, fon, yarimciq };
