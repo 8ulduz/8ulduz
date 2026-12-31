@@ -30,9 +30,6 @@ v2 mərhələ: xeber basliq +27998 ms, cəm 41510 ms · 11:18:44
 v2 mərhələ: xeber ffmpeg +694 ms, cəm 42204 ms · 11:18:45
 v2 ölçü: xeber başlayır, video 20 s, nişan 1, başlıq 2, qalan 267 s · 11:18:45
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11402dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7952dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7999dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8442dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3949dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42692 2dəq keçdi | 2138560392255193455 141dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11403dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7952dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7999dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8443dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3949dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42692 2dəq keçdi | 2138560392255193455 141dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 272 s · 11:19:38
@@ -74,6 +71,14 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11404dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7954dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8001dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8444dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3951dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42692 4dəq keçdi | 2138560392255193455 143dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 9, emalda 1, son saatda 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11405dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7954dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8001dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8444dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3951dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42692 4dəq keçdi | 2138560392255193455 143dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 kino: yoxlanılır – Səbuhi
+v2 skip: 2138574382482034702 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: ig-18497318401112062 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
 v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisəyə səbəb buzlanma olub.)
@@ -85,11 +90,6 @@ v2 skip: tg-mediaaznews/219765 — 6 dəqiqə həddi və ya dərc vaxtı məlum 
 v2 skip: 2138554192067227882 — mövzu seçimi bağlıdır
 v2 skip: 2138553243101691910 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11405dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7954dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8001dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8444dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3951dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42692 4dəq keçdi | 2138560392255193455 143dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 11405dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7954dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8002dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8445dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3952dəq sahibin videosu artıq paylaşılıb | tg-telegrafmedia/42692 4dəq keçdi | 2138560392255193455 143dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8046 ms — gələn 201, blok 16, köhnə 11, təkrar 102, sahib 0, təcili 1, az 0, dünya 40, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/1243/8/4/0,kes/1070/8/4/0,vaxt/2041/8/6/0,kes/1103/8/4/4,vaxt/244/8/3/0,vaxt/606/8/4/4,kes/702/8/3/1,kes/341/8/5/3,vaxt/1475/8/6/6,kes/276/8/2/2,kes/1032/8/1/0,kes/307/8/7/7,kes/210/8/2/2,kes/85/8/5/5,kes/520/8/3/0,kes/807/8/8/8,kes/840/8/5/5,kes/122/8/8/7, sorğu 1, saat 92/100
-v2 kino: yoxlanılır – Səbuhi
-v2 fetch: TG axtarışı 37024 ms, cavab 79/79, müddət 9627 ms, yeni video yoxdur
-v2 fetch: AnewZ RSS 5/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
+v2 secim: 7070 ms — gələn 201, blok 16, köhnə 11, təkrar 102, sahib 0, təcili 1, az 0, dünya 40, geniş 0, 6dəq-az 1, kvota-az 0
