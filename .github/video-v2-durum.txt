@@ -24,10 +24,7 @@ v2 montaj: sahib basliq fakt cəhd 246 · 12:41:59
 v2 mərhələ: xeber basliq +7762 ms, cəm 78611 ms · 12:42:07
 v2 mərhələ: xeber ffmpeg +8630 ms, cəm 87242 ms · 12:42:15
 v2 ölçü: xeber başlayır, video 45 s, nişan 2, başlıq 1, qalan 237 s · 12:42:15
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11486dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8035dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8082dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8525dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4032dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27480 0dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 29 s · 12:42:24
-v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 12 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11486dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8035dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8082dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8526dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4032dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27480 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -75,6 +72,9 @@ v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-qaynarinfo/20341 — Bərpa və montaj vaxtı bitdi (timeout) · 12:44:17
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 12:44:17
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 6, emalda 1, son saatda 1
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 12 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11488dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8037dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8084dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8527dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4034dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27480 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-cbctvaz/76330 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116558 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-telegrafmedia/42691 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -90,6 +90,6 @@ v2 skip: 2138575922022212047 — mövzu seçimi bağlıdır
 v2 skip: 2138575892561674615 — mövzu seçimi bağlıdır
 v2 skip: 2138574382482034702 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 12 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11488dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8037dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8084dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8527dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4034dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27480 3dəq keçdi
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11488dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8037dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8085dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8528dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4035dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27480 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 10216 ms — gələn 177, blok 15, köhnə 9, təkrar 103, sahib 0, təcili 1, az 0, dünya 20, geniş 0, 6dəq-az 1, kvota-az 0
+v2 secim: 9319 ms — gələn 177, blok 15, köhnə 9, təkrar 103, sahib 0, təcili 1, az 0, dünya 20, geniş 0, 6dəq-az 1, kvota-az 0
