@@ -11,12 +11,12 @@ const KESIM = 2;
 const DEQ = 60000;
 // Altı saatlıq fasilə yalnız dərcə aiddir. Son günlər tamaşa çıxmayıbsa
 // mənbəni və nitqi ayrıca yoxla. Bu iş nə montaj, nə də rezerv yaradır.
-function tamasaSinaq(state,now,env) {
+function tamasaSinaq(state,now,env,vaxtiYoxla=true) {
   if (!env.YAZI_KES_FAYL || env.VIDEO_V2_MONTAJ!=="1" || env.VIDEO_YAZI==="0") return false;
   const son = state.kino?.reduce((a,b)=>!a || b.t>a.t ? b : a,null), t=state.montaj?.tamasa;
   if (!son || son.tamasa!==false || now<son.t*1000 || now-son.t*1000>=(Q.KINO_ARA_S-1800)*1000 ||
       state.kino.some(p=>p.tamasa && now-p.t*1000<86400e3)) return false;
-  return !(t?.sonra>now);
+  return !vaxtiYoxla || !(t?.sonra>now);
 }
 // Kataloq dəyişəndə demon işçini yeniləyir. Nişan kod versiyasından,
 // sətirlərin sırasından və işçinin nömrəsindən asılı deyil.
@@ -49,7 +49,7 @@ function yeniden(state,now,menbe,xeta) {
   state.kinoSonra = basqa ? now : Math.min(state.kinoSonra,now+Math.min(30,3*2**(say-1))*60e3);
 }
 function baglidir(state,id) {
-  return !!(state.emn?.[id] || state.posted?.some(p=>p.id===id) || state.evvel?.some(p=>p.id===id) || state.kino?.some(p=>p.id===id));
+  return !!(Object.hasOwn(state.sahneIz || {},id) || state.emn?.[id] || state.posted?.some(p=>p.id===id) || state.evvel?.some(p=>p.id===id) || state.kino?.some(p=>p.id===id));
 }
 function texnikiNovbe(state,now) {
   for (const [id,t] of Object.entries(state.kinoTexniki || {})) {
@@ -157,7 +157,10 @@ function namized(state, now, dir, env, log) {
         iz.addim="yoxlanildi";
         const id=arxivId(x.namized);
         if (id && !baglidir(state,id)) iz.namized=id;
+        const ehtiyat=arxivId(x.ehtiyat);
+        if (!iz.namized && ehtiyat && !baglidir(state,ehtiyat)) iz.ehtiyat=ehtiyat;
         iz.sonra=now+(iz.namized ? 360 : x.davam ? 10 : 60)*DEQ;
+        if (!iz.namized && !x.davam) state.arxivSonra=Math.min(state.arxivSonra,now+10*DEQ);
         log("v2 kino: ilkin tamaşa yoxlaması, namizəd "+(iz.namized ? "var" : "yoxdur"));
       }
       return;
@@ -173,6 +176,10 @@ function namized(state, now, dir, env, log) {
     }
     if (Number.isSafeInteger(x?.yeni)) {
       iz.yeni=x.yeni;
+      if (!sec && !hazir && !state.montaj.tamasa?.namized && tamasaSinaq(state,now,env,false)) {
+        if (x.tamasaTapildi && state.montaj.tamasa) state.montaj.tamasa.sonra=now;
+        else if (x.davamEt) state.arxivSonra=now+20*DEQ;
+      }
       if (!sec && x.yeni>0 && (yer || qabaq) && !hazir) state.kinoSonra=now;
       if (!sec && x.davamEt && (yer || qabaq) && !hazir) state.arxivSonra=now+10*60e3;
     }
@@ -223,8 +230,10 @@ function namized(state, now, dir, env, log) {
     .filter(s=>s.tamasa && s.uzun).map(id).filter(k=>!baglidir(state,k) &&
       !state.cehd?.[k] && !state.baxildi?.[k] && !state.evvel?.some(p=>p.id===k)) : [];
   const gozleyen = Q.kinoGozleyen(state);
-  const ustun=sec && now-state.montaj.tamasa?.t<86400e3 && arxivId(state.montaj.tamasa?.namized);
+  const ilkin=state.montaj.tamasa;
+  const ustun=sec && now-ilkin?.t<86400e3 && arxivId(ilkin.namized || ilkin.ehtiyat);
   const bagli=(sec || sinaq) ? [...new Set([
+    ...Object.keys(state.sahneIz || {}).filter(id=>!kino.some(k=>k.id===id)),
     ...Object.keys(state.emn || {}).filter(k=>state.emn[k]),
     ...[...(state.posted || []),...(state.evvel || [])].map(p=>p.id),
     ...Object.entries(state.baxildi || {}).filter(([k,t])=>t>now && !dinle[k]).map(([k])=>k)
@@ -278,6 +287,8 @@ function uygunAd(ad, kino, now, kat = require("../video-kino.cjs").siyahi()) {
 // Filmin adı ifaçının mahnısında, xəbərdə və ya səhnənin sonradan
 // canlandırılmasında da çəkilir. Bunlar əsərin öz dialoqu deyil.
 function kenarMetn(s) {
+  if (/(?:^|[^\p{L}])(?:[iİ]fa edir|[iİ]façı|bəstəkar)\s*[:–—-]/iu.test(s) &&
+      !/rollarda|quruluşçu rejissor/iu.test(s)) return true;
   return /treyler|anons|müsahibə|premyera|qala nümayiş|çəkiliş meydan|səhnəarxası|süni intellekt|yenidən canlandırıl|cizgi film|animasiya film|(?:^|[^\p{L}])(?:mahnı|nəğmə|soundtrack|saundtrek|videoklip|konsert)\p{L}*|(?:film|tamaşa)(?:inin|in|nın|sının)\s+musiqisi/iu.test(s);
 }
 // «Ad» filmindən, «Ad» – 1982-ci ildə ... tamaşası və ya
@@ -330,6 +341,18 @@ function kanallar(kat) {
   const etibarli = require("../video-kanal.cjs").menbeler().telegram;
   return [...adlar].map(ad=>etibarli.find(m=>m.kanal===ad)).filter(Boolean);
 }
+// Əsas arxiv tükənəndə yalnız saytın təsdiqlənmiş aktiv kanallarına
+// baxılır. Ad repertuardan, mətn tamaşanın özündən fraqment olmalıdır.
+function ehtiyatKanallar(kat,list) {
+  if (!kat.arxivKanallari?.length || !kat.eserler?.tamasalar?.length || !kat.sehneler.some(s=>s.tamasa)) return [];
+  const esas=new Set(list.map(m=>m.kanal));
+  return require("../video-kanal.cjs").menbeler().telegram.filter(m=>!esas.has(m.kanal));
+}
+function tamasaFraqmenti(x,p,kat) {
+  return x?.tamasa && kat.eserler.tamasalar.some(e=>Q.kinoAcar(e.ad)===Q.kinoAcar(x.ad)) &&
+    /(?:^|[^\p{L}])(?:tele[- ]?)?tamaşa(?:sından|dan)(?!\p{L})/iu.test(p.text) &&
+    !/xəbər|reportaj|mərasim|reklam|müsabiqə|biletlər|tamaşaçı|təqdimat|məşq|səhnələşdir|qastrol|konsert|musiqi/iu.test(p.text);
+}
 const vaxtli = (f,son,limit=15000) => (url,opts) => {
   const t=AbortSignal.timeout(Math.max(1,Math.min(limit,son-Date.now())));
   return f(url,{...opts,redirect:"error",signal:opts?.signal ? AbortSignal.any([t,opts.signal]) : t});
@@ -367,6 +390,7 @@ async function tara({state,kat,now=Date.now(),f=globalThis.fetch,saxla=()=>{}}) 
     for (const p of posts) {
       const x = eser(p.text,kat.eserler);
       if (!x || qadagan.has(Q.kinoAcar(x.ad)) || !postUygun(p,now)) continue;
+      if (!list.includes(kanal) && !tamasaFraqmenti(x,p,kat)) continue;
       const row = {kanal:kanal.kanal,post:p.id,...x,uzun:p.dur>Q.KINO_MAX_S};
       if (!tapilan[id(row)]) say++;
       tapilan[id(row)] = row;
@@ -411,6 +435,16 @@ async function tara({state,kat,now=Date.now(),f=globalThis.fetch,saxla=()=>{}}) 
     sehifeler.push(axtar(ad,ad,kanal));
   }
   const [yeni]=await Promise.all(sehifeler);
+  if (state.tamasaAxtar && Date.now()<son) {
+    // Eyni doqquz sorğu daxilində kanalları və ifadələri növbə ilə dəyiş.
+    const diger=ehtiyatKanallar(kat,list);
+    if (diger.length) {
+      const no=state.tamasaKanalNo || 0;
+      state.tamasaKanalNo=no+1;
+      const soz=["teletamaşasından","tamaşasından","tamaşadan","teletamaşadan"][Math.floor(no/diger.length)%4];
+      await axtar(soz,soz,diger[no%diger.length]);
+    }
+  }
   const i=n%MOVZULAR.length;
   await axtar("movzu"+i,MOVZULAR[i]);
   await adla("tamasalar");
@@ -457,9 +491,10 @@ function qisaSahne(dest,media) {
   return true;
 }
 async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla=()=>{},ehtiyat="",hesabat=()=>{},dinle={},kesim=[],
-  gozleyen=[],bagli=[],ustun="",netice=()=>{},yalnizTamasa=false,dinleIlkin}) {
+  gozleyen=[],bagli=[],ustun="",netice=()=>{},yalnizTamasa=false,dinleIlkin,ilkinCehd}) {
   const K = require("../video-kino.cjs"), MD = require("./media.cjs");
   const list = kanallar(kat), iz = (state.arxiv ||= {}), son = Date.now()+45000;
+  const diger=ehtiyatKanallar(kat,list);
   const endir = vaxtli(f,son), fasilə = (state.arxivFasile ||= {});
   for (const k of kino) if (/^tg-/.test(k.id)) iz[k.id] = -1;
   const qadagan = qadagalar(kat,kino,now), tamasa = tamasaLazim({state,kat,kino,now});
@@ -482,7 +517,7 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
       s.tamasa && s.uzun && kataloq.has(id(s)) && kesim.includes(id(s)) &&
       !(state.kesim?.[id(s)]>=KESIM);
     if (fasilə[id(s)]>now || iz[id(s)]===-1 || (!berpa && bagli && !sesRey && !yeniKesim) || qadagan.has(Q.kinoAcar(s.ad))) continue;
-    const m = list.find(x=>x.kanal===s.kanal);
+    const m = list.find(x=>x.kanal===s.kanal) || (s.tamasa && diger.find(x=>x.kanal===s.kanal));
     if (!m || !/^[1-9]\d{0,9}$/.test(s.post)) continue;
     // Dünən yoxlanmış tamaşa yüzlərlə yeni filmin arxasında qalmasın.
     // Eyni növdə hələ sınanmayan, sonra ən çox gözləyən gəlir.
@@ -502,6 +537,7 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
   for (const {s,m,sesRey,yeniKesim} of sira.slice(0,3)) {
     if (Date.now() >= son) break;
     cehd++;
+    ilkinCehd?.(id(s));
     if (yeniKesim) hesabat({yoxlama:"kesim"});
     // Müvəqqəti şəbəkə xətasında imzalı ünvanı 15 dəqiqədən
     // sonra yenilə. Hələ sınanmamış digər səhnələr öndə qalır.
@@ -515,7 +551,7 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
       continue;
     }
     const x = eser(p.text,kat.eserler);
-    if (kenarMetn(p.text) || (!x && !kataloq.has(id(s))) ||
+    if (kenarMetn(p.text) || (!list.includes(m) && !tamasaFraqmenti(x,p,kat)) || (!x && !kataloq.has(id(s))) ||
         (x && (K.normal(x.ad)!==K.normal(s.ad) || x.tamasa!==Boolean(s.tamasa)))) {
       // Yeni qaydaya uyğun olmayan köhnə keş hər 15 dəqiqə geri qayıtmasın.
       netice("uygunsuz");
@@ -587,44 +623,66 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
 function tamasaNovbesi({state,kino,kat,now}) {
   if (!tamasaLazim({state,kino,kat,now})) return false;
   const {day,min} = Q.baku(now);
-  if (state.tamasaPencere?.gun!==day) state.tamasaPencere={gun:day,bas:now};
+  // İlk yer filmə gedibsə, ikinci yer üçün də tamaşa axtar. Təkrar
+  // cəhd və işçi dəyişikliyi eyni dərc pəncərəsini uzatmır.
+  const son=Math.max(0,...kino.map(k=>k.t))*1000;
+  if (state.tamasaPencere?.gun!==day || state.tamasaPencere.bas<son) {
+    const seher=now-now%DEQ+(9*60-min)*DEQ;
+    const acilis=Math.max(seher,son+Q.KINO_ARA_S*1000);
+    state.tamasaPencere={gun:day,bas:Math.max(now,Math.min(acilis,now+20*DEQ))};
+  }
   const yas=now-state.tamasaPencere.bas;
-  return min<23*60+35 && yas>=0 && yas<20*DEQ;
+  return min<23*60+35 && yas>=-20*DEQ && yas<20*DEQ;
 }
 // Yalnız ilkin diaqnostika. Sınaq öz qovluğunda və tarixçənin surətində
 // işləyir. Nəticə dərc icazəsi vermir, seçimdə orijinal yenidən yoxlanır.
-async function ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,now=Date.now(),f,send}) {
+async function ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,now=Date.now(),f,send,saxla=()=>{}}) {
   const D = require("./kino-dil.cjs");
   fs.mkdirSync(dir,{recursive:true});
   const yer=fs.mkdtempSync(path.join(dir,"tamasa-"));
   try {
     const s=structuredClone(state);
     const info=state.tamasaBaxis ||= {};
+    const gozle=[];
     for (const [key,t] of Object.entries(info)) {
-      if (!arxivId(key) || !Number.isSafeInteger(t) || t<=now) delete info[key];
+      if (!arxivId(key) || !Number.isSafeInteger(t) || t<=now-86400e3) delete info[key];
+      else if (t>now) gozle.push(key);
+      else {
+        // Fasiləsi bitmiş mənbə yoxlanmamış namizədlərin arxasında qalır.
+        const fasile=s.arxivFasile ||= {};
+        fasile[key]=Math.max(fasile[key] || 0,t);
+      }
     }
+    const ilkinCehd=key=>{
+      // Post cavab verməsə və ya işçi dəyişsə eyni üçlük növbəni tutmasın.
+      info[key]=now+30*DEQ;
+      saxla();
+    };
     // Sonradan yeni qaydaya uyğun ola biləcək mənbə də yalnız diaqnostika
     // üçün ölçülür. Dərc edilmiş postun -1 nişanına toxunulmur.
     for (const [key,t] of Object.entries(s.arxiv || {})) if (t>0) delete s.arxiv[key];
     let davam=false, ehtiyat="";
+    const muveqqeti=new Set();
     const netice=sebeb=>send({sebeb});
     const dinleIlkin=(file,key)=>{
       const y=D.yaz(file,{env:{...process.env,YAZI_IKINCI:"0"}});
       const r=D.netice(y), qeyri=D.qeyriMueyyen(y);
       netice(r.ok ? "uygun" : qeyri ? "qeyriMueyyen" : r.kod);
       if (qeyri && !ehtiyat) ehtiyat=key;
-      if (!r.ok && !r.qati) info[key]=now+30*DEQ;
+      if (!r.ok && (!r.qati || qeyri)) muveqqeti.add(key);
       return r.ok;
     };
-    const x=await arxiv({state:s,kino,dir:yer,kat,now,f,gozleyen,bagli:[...bagli,...Object.keys(info)],
+    const x=await arxiv({state:s,kino,dir:yer,kat,now,f,gozleyen,bagli:[...bagli,...gozle],ilkinCehd,
       yalnizTamasa:true,netice,dinleIlkin,hesabat:r=>{
         if (Number.isSafeInteger(r.tamasa)) send({tamasa:r.tamasa});
         if (r.arxivQal) davam=true;
       }});
-    const namized=x?.id || ehtiyat;
+    const namized=x?.id;
     for (const [key,t] of Object.entries(s.arxiv || {}))
-      if (t===now && key!==namized) info[key] ??= now+6*3600e3;
-    return namized ? {bitdi:true,namized} : {bitdi:true,davam};
+      if (t===now && !muveqqeti.has(key)) info[key]=now+6*3600e3;
+    if (namized) delete info[namized];
+    if (namized || !davam) state.tamasaAxtar=!namized;
+    return namized ? {bitdi:true,namized} : {bitdi:true,davam,...(ehtiyat && {ehtiyat})};
   } finally { fs.rmSync(yer,{recursive:true,force:true}); }
 }
 async function hazirla(dir, mesaj, rejim, yenile, ehtiyat, yalnizKataloq) {
@@ -662,11 +720,13 @@ async function hazirla(dir, mesaj, rejim, yenile, ehtiyat, yalnizKataloq) {
   try {
     for (const k of kino) if (/^tg-/.test(k.id)) (state.arxiv ||= {})[k.id] = -1;
     if (yenile) {
+      const kohne=new Set(Object.keys(state.tapilan || {}));
       const say = await tara({state,kat,saxla});
-      process.send({yeni:say,davamEt:!!state.tamasaAxtar,jurnal:"arxivdə "+say+" yeni namizəd, cəmi "+Object.keys(state.tapilan || {}).length});
+      const tamasaTapildi=Object.entries(state.tapilan || {}).some(([id,x])=>x.tamasa && !kohne.has(id));
+      process.send({yeni:say,tamasaTapildi,davamEt:!!state.tamasaAxtar,jurnal:"arxivdə "+say+" yeni namizəd, cəmi "+Object.keys(state.tapilan || {}).length});
     }
     if (rejim==="sinaq") {
-      const r=await ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,send:x=>process.send(x)});
+      const r=await ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,saxla,send:x=>process.send(x)});
       saxla();
       process.send(r);
       return;
