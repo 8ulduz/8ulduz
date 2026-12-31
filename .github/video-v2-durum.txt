@@ -37,15 +37,6 @@ v2 montaj: baxis cəhd 1 · 12:05:15
 v2 montaj: baxis tg-xqazeti/43879 — İranın xarici işlər naziri ölkəyə qarşı yeni hücum dalğası təhlükəsi olduğunu bildirib. · 12:05:42
 v2 montaj: baxis yoxlama redd cəhd 1 · 12:05:42
 v2 montaj: baxis cəhd 1 · 12:05:50
-v2 post: instagram — qəbz yoxlaması 3, bərpa 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 8, emalda 1, son saatda 1
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11450dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7999dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8046dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8490dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3996dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11450dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7999dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8047dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8490dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3997dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11450dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7999dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8047dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8490dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3997dəq sahibin videosu artıq paylaşılıb
@@ -74,6 +65,15 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 11451dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 2 s, boya 24 s (13), qelem 0 s (0), cem 73 s, video 25 s, 720x900, yuk 2.8 · 12:07:56
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11451dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8001dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8048dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8491dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3998dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 tesdiq: ig-18108541670427498 — Ermənistanın Baş naziri Nikol Paşinyan sosial şəbəkə hesabında bayram münasibətilə video paylaşıb. — mesaj 5267
+v2 skip: 2138580621098439061 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 skip: tg-bizimmedia/133366 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: tg-futbolpressaz/58928 — mövzu seçimi bağlıdır
+v2 skip: 2138576023969268013 — mövzu seçimi bağlıdır
 v2 skip: 2138575922022212047 — mövzu seçimi bağlıdır
 v2 skip: 2138575892561674615 — mövzu seçimi bağlıdır
 v2 skip: 2138574382482034702 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -86,10 +86,10 @@ v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Ha
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 11 digər 0 təsdiq 11 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 1 xəbər açıq gün AZ 10 digər 0 təsdiq 11 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 1
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11451dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8001dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8048dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8491dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3998dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6376 ms — gələn 192, blok 15, köhnə 10, təkrar 103, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 8049 ms — gələn 191, blok 15, köhnə 10, təkrar 103, sahib 0, təcili 0, az 0, dünya 36, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 7/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 33176 ms, müddət 21194 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,sebeke,vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 8, emalda 1, son saatda 1
+v2 post: youtube — gündəlik yükləmə həddi, 24 saatda 10 video, 120 dəq fasilə
+v2 post: youtube — sessiya — uploadLimitExceeded: hədd
+v2 post: youtube — dərcə çatmayan yükləmə növbəni saxlamır
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
