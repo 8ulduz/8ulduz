@@ -20,10 +20,6 @@ v2 montaj: sahib basliq fakt cəhd 269 · 17:52:25
 v2 montaj: baxis cəhd 1 · 17:52:28
 v2 ölçü: baxis axtaris 2 s, boya 16 s (23), qelem 0 s (0), cem 48 s, video 29 s, 540x540, yuk 2.9 · 17:53:22
 v2 gecikme: tg-sosialgovaz/30534 — Azərbaycan Respublikasının Birinci vitse-prezidenti Mehriban Əliyeva qızları Leyla Əliyeva və Arzu Əliyeva ilə bayram günü qocalar evini ziyarət edib. — aşkar 52 s (ilk oxunuş 49 s, növbə 4 s), endirmə 1 s, tərcümə 8 s, montaj 34 s, yükləmə 300 s, cəmi 402 s, təzə deyil facebook=https://www.facebook.com/reel/1185399700854551 instagram=https://www.instagram.com/reel/DhnzQjuh00d/
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11797dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8347dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8394dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8837dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4344dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 165dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 post: tg-mediaaznews/219824 — hazır video getmədi: 6 dəqiqə həddi
 v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
@@ -74,6 +70,11 @@ v2 montaj: önbaxış xəbərə yol verir · 17:54:55
 v2 mərhələ: xeber ffmpeg +3 ms, cəm 26186 ms · 17:54:55
 v2 ölçü: xeber başlayır, video 55 s, nişan 1, başlıq 1, qalan 60 s · 17:54:55
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11798dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8348dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8395dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8838dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4345dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 166dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 skip: 2138668978943750616 — mövzu seçimi bağlıdır
 v2 skip: 2138667269236355533 — mövzu seçimi bağlıdır
 v2 skip: 2138666994711056715 — mövzu seçimi bağlıdır
@@ -88,8 +89,7 @@ v2 skip: ig-17952158466385517 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: tg-vesti_az/103081 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138653657545486338 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: ig-18106384895535013 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11798dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8348dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8395dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8838dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4345dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 166dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4007 ms — gələn 200, blok 22, köhnə 8, təkrar 99, sahib 0, təcili 0, az 1, dünya 35, geniş 0, 6dəq-az 1, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 secim: 4051 ms — gələn 200, blok 22, köhnə 8, təkrar 99, sahib 0, təcili 0, az 1, dünya 35, geniş 0, 6dəq-az 1, kvota-az 0
