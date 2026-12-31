@@ -1,11 +1,3 @@
-v2 mərhələ: xeber nitq +0 ms, cəm 14390 ms · 10:53:05
-v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 10:53:16
-v2 montaj: sahib basliq fakt cəhd 239 · 10:53:16
-v2 mərhələ: xeber basliq +26145 ms, cəm 40535 ms · 10:53:31
-v2 montaj: xeber tg-polisazerbaycan/7365 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 10:53:31
-v2 montaj: xeber basliq tekrar cəhd 1 · 10:53:31
-v2 montaj: baxis 2138552488160575659 — Bərpa və montaj vaxtı bitdi (timeout) · 10:53:31
-v2 montaj: baxis ffmpeg berpa cəhd 1 · 10:53:31
 v2 montaj: baxis cəhd 1 · 10:53:37
 v2 gecikme: tg-globalinfo_az/52888 — Bakıda çoxmərtəbəli binalardan birinin yeraltı qarajında divarın bir hissəsi uçub. — aşkar 138 s (ilk oxunuş 40 s, növbə 98 s), endirmə 2 s, tərcümə 2 s, montaj 36 s, yükləmə 144 s, cəmi 376 s, təzə deyil facebook=https://www.facebook.com/reel/2304498410467036 instagram=https://www.instagram.com/reel/DhnDf73AoCV/
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 67 s · 10:56:35
@@ -75,10 +67,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber endirme +0 ms, cəm 10656 ms · 11:02:50
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 9, emalda 1, son saatda 0
 v2 mərhələ: xeber2 endirme +0 ms, cəm 10673 ms · 11:02:50
-v2 skip: ig-18497318401112062 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisəyə səbəb buzlanma olub.)
 v2 skip: 2138560798209519892 — mövzu seçimi bağlıdır
@@ -93,3 +81,15 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11386dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7936dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7983dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8426dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3933dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 124dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 10877 ms — gələn 186, blok 14, köhnə 8, təkrar 102, sahib 0, təcili 0, az 2, dünya 30, geniş 0, 6dəq-az 2, kvota-az 0
+v2 mərhələ: xeber2 kadr +13214 ms, cəm 23887 ms · 11:03:04
+v2 mərhələ: xeber2 yoxlama +0 ms, cəm 23887 ms · 11:03:04
+v2 mərhələ: xeber2 nitq +0 ms, cəm 23887 ms · 11:03:04
+v2 mərhələ: xeber2 basliq +0 ms, cəm 23887 ms · 11:03:04
+v2 mərhələ: xeber2 ffmpeg +1 ms, cəm 23888 ms · 11:03:04
+v2 ölçü: xeber2 başlayır, video 9 s, nişan 1, başlıq 0, qalan 282 s · 11:03:04
+v2 mərhələ: xeber kadr +13288 ms, cəm 23944 ms · 11:03:04
+v2 mərhələ: xeber yoxlama +0 ms, cəm 23944 ms · 11:03:04
+v2 fetch: IG sıra kes/141/8/4/0,kes/973/8/4/0,kes/940/8/6/0,ok/1/8/4/4,kes/36/8/3/0,kes/677/8/3/3,kes/503/8/3/1,kes/743/8/5/3,kes/373/8/6/6,vaxt/2547/8/2/2,kes/534/8/1/0,vaxt/2476/8/6/6,sebeke/1204/8/2/2,vaxt/1137/8/6/6,kes/75/8/3/0,vaxt/2668/8/8/8,kes/869/8/5/5,kes/435/8/8/7, sorğu 1, saat 94/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: TG axtarışı 35095 ms, cavab 79/79, müddət 2255 ms, yeni video var
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
