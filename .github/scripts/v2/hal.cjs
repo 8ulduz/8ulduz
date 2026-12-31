@@ -124,6 +124,9 @@ function kohneCehd(state, now = Date.now()) {
   let deyisen = false;
   for (const p of [...(state.posted || []), ...(state.evvel || [])]) {
     if (!p || p.proses || p.nets?.length || !p.cehdVaxt) continue;
+    // İmzalı növbədə sonrakı cəhd ilk rezervdən saatlarla gec ola bilər.
+    // Həmin vaxtı dəyişmək dəqiq rəddi öz cəhdindən ayırar.
+    if (p.pay==="sahib" && Number.isSafeInteger(p.sahibCehd) && p.sahibCehd>0) continue;
     const hedd = p.pay === "sahib" || p.nov === "sahib" ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS;
     const esas = Number(p.t) * 1000;
     if (!Number.isFinite(esas)) continue;

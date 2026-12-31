@@ -72,6 +72,37 @@ test("sahibin sessiyası həddə düşür, imzalı montaj yer açılan ilk dövr
   assert.deepEqual(state.gozle,[]);
 });
 
+test("başqa qəbz olmadan gec açılan YouTube növbəsində ikinci limit də eyni paketi saxlayır",async t=>{
+  const {paket,yoxla,state}=axin(t);
+  const g=paket(), p=state.posted[0];
+  p.nets=[];
+  delete p.vaxt;
+  const ilk=now+60*M;
+  state.fasileSon={youtube:ilk};
+  let fayl=0, sessiyalar=0;
+  const f=async(url,opt)=>{
+    if (String(url).includes("oauth2")) return token();
+    if (opt.method!=="PUT") return ++sessiyalar===1 ? hedd("uploadLimitExceeded") : sessiya();
+    fayl++;
+    return Response.json({id:"a1234567890"});
+  };
+  await yoxla(ilk,f);
+  assert.equal(p.cehdVaxt.youtube,ilk);
+  assert.equal(Q.dercsiz(p,"youtube"),true);
+  assert.equal(H.kohneCehd(state,ilk+M),false);
+  assert.deepEqual(g.tekrar,["youtube"]);
+  const son=state.fasileSon.youtube;
+  assert.ok(son>ilk);
+  await yoxla(son-1,f);
+  assert.equal(sessiyalar,1);
+  await yoxla(son,f);
+  await yoxla(son+M,f);
+  assert.equal(sessiyalar,2);
+  assert.equal(fayl,1);
+  assert.deepEqual(p.nets,["youtube"]);
+  assert.deepEqual(state.gozle,[]);
+});
+
 test("müddəti keçmiş imzalı paket kvota açılanda dirilmir",async t=>{
   const {paket,yoxla,state}=axin(t);
   const g=paket();
