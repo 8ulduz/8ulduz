@@ -32,10 +32,6 @@ v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əs
 v2 montaj: sahib basliq fakt cəhd 271 · 18:10:08
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11814dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8364dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8411dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8854dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4361dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 merhele: instagram hazırlıq 105 s, növbə 0 s, qalıb 111 s
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 22:24:49 gün AZ 26 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 22:23:59 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11814dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8364dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8411dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8854dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4361dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 ölçü: xeber axtaris 5 s, boya 6 s (12), qelem 28 s (199), cem 61 s, video 18 s, 848x464, yuk 3.0 · 18:11:05
 v2 mərhələ: xeber son-kadr +61887 ms, cəm 79452 ms · 18:11:05
@@ -74,8 +70,11 @@ v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11815dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 nitq +6379 ms, cəm 8343 ms · 18:11:58
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
-v2 skip: 2138671523338781013 — mövzu seçimi bağlıdır
-v2 skip: 2138670491720200444 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 22:24:49 gün AZ 26 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:26:15 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11815dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8365dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8412dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8855dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4362dəq sahibin videosu artıq paylaşılıb | ig-18086132240384600 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 skip: 2138668978943750616 — mövzu seçimi bağlıdır
 v2 skip: 2138667269236355533 — mövzu seçimi bağlıdır
 v2 skip: 2138666994711056715 — mövzu seçimi bağlıdır
@@ -91,5 +90,6 @@ v2 skip: tg-vesti_az/103081 — 6 dəqiqə həddi və ya dərc vaxtı məlum dey
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 22:24:49 gün AZ 26 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:26:15 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11815dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8365dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8412dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8855dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4362dəq sahibin videosu artıq paylaşılıb | ig-18086132240384600 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4576 ms — gələn 213, blok 23, köhnə 14, təkrar 99, sahib 0, təcili 0, az 2, dünya 41, geniş 0, 6dəq-az 2, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 secim: 3711 ms — gələn 212, blok 23, köhnə 14, təkrar 99, sahib 0, təcili 0, az 2, dünya 40, geniş 0, 6dəq-az 2, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
