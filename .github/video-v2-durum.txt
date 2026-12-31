@@ -32,11 +32,6 @@ v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı 
 v2 montaj: sahib endirme alinmadi cəhd 96 · 18:59:29
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11864dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8413dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8461dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8904dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4411dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
-v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11864dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8413dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8461dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8904dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4411dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11864dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8413dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8461dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8904dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4411dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -71,6 +66,17 @@ v2 montaj: sahib basliq fakt cəhd 179 · 19:01:32
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8414dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8462dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8905dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4412dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8414dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8462dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8905dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4412dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
+v2 skip: 2138684509784801596 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2138683350567280860 — mövzu seçimi bağlıdır
+v2 skip: 2138680330655814025 — mövzu seçimi bağlıdır
 v2 skip: 2138679072498802825 — mövzu seçimi bağlıdır
 v2 skip: 2138677955488539098 — mövzu seçimi bağlıdır
 v2 skip: 2138675549149004150 — mövzu seçimi bağlıdır
@@ -85,11 +91,5 @@ v2 skip: 2138666994711056715 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11865dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8414dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8462dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8905dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4412dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3274 ms — gələn 224, blok 22, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 6dəq-az 0, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
-v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
-v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
-v2 fetch: TG axtarışı 31027 ms, cavab 79/79, müddət 2487 ms, yeni video var
+v2 secim: 3523 ms — gələn 224, blok 22, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 6dəq-az 0, kvota-az 0
+v2 tesdiq: 2138697732470583649 — təsdiq müddəti bitdi
