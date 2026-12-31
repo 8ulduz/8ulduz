@@ -26,9 +26,6 @@ v2 montaj: xeber2 rss-c5079da64de1c222 — Bərpa və montaj vaxtı bitdi (timeo
 v2 montaj: xeber2 ffmpeg berpa cəhd 1 · 08:06:03
 v2 montaj: xeber tg-demokrataz/22637 — Bərpa və montaj vaxtı bitdi (timeout) · 08:06:33
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 08:06:33
-v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 37 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 1 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7761dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3758dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
@@ -72,6 +69,13 @@ v2 az: 5 namizəd (başqa 5): 2135726299671142863 11213dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 14, emalda 1, son saatda 2
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 1 digər 0 təsdiq 2 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3760dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: kino tg-kulis_az/17339 — mənbənin qrafik montajıdır, yazısı təmiz silinmir · 08:10:10
+v2 montaj: kino yoxlama yazi cəhd 9 · 08:10:10
+v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
+v2 skip: tg-vesti_az/103051 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-orduaz/87384 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219756 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-xqazeti/43861 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -88,8 +92,4 @@ v2 skip: tg-oxuaze/204867 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 38 xəbər açıq gün AZ 1 digər 0 təsdiq 2 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3760dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 10597 ms — gələn 188, blok 7, köhnə 18, təkrar 100, sahib 0, təcili 0, az 1, dünya 47, geniş 0, 6dəq-az 1, kvota-az 0
-v2 montaj: kino tg-kulis_az/17339 — mənbənin qrafik montajıdır, yazısı təmiz silinmir · 08:10:10
-v2 montaj: kino yoxlama yazi cəhd 9 · 08:10:10
-v2 fetch: sahib növbəsi 154
-v2 tesdiq: yenidən yoxlanacaq — Telegram videosunu endirmək alınmadı.
+v2 secim: 11003 ms — gələn 188, blok 7, köhnə 18, təkrar 100, sahib 0, təcili 0, az 1, dünya 47, geniş 0, 6dəq-az 1, kvota-az 0
