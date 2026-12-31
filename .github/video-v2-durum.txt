@@ -22,7 +22,6 @@ v2 mərhələ: xeber nitq +2558 ms, cəm 5323 ms · 22:25:22
 v2 mərhələ: xeber basliq +1395 ms, cəm 6717 ms · 22:25:23
 v2 montaj: xeber tg-lent_az/85464 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 22:25:29
 v2 montaj: xeber basliq tekrar cəhd 1 · 22:25:29
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 13, emalda 1, son saatda 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 02:33:14 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 02:33:25 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 11 namizəd (başqa 6, təhlükəsizlik 5): 2135726299671142863 12074dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8623dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8670dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9113dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4620dəq sahibin videosu artıq paylaşılıb | 2138747932413169838 67dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2138747020210844028 70dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138741999649915158 90dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138737600617976207 108dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138734440822059021 120dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138731351381778923 133dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -75,8 +74,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər növbə 02:33:14 gün AZ 9 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 02:33:25 gün AZ 8 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 12 namizəd (başqa 6, keçdi 1, təhlükəsizlik 5): 2135726299671142863 12075dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8624dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8672dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9115dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4622dəq sahibin videosu artıq paylaşılıb | tg-mediaaznews/219868 2dəq keçdi | 2138747932413169838 68dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil | 2138747020210844028 72dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138741999649915158 92dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138737600617976207 109dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138734440822059021 122dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138731351381778923 134dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138731351381778923 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2138731018706399503 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2138730364180795841 — mövzu seçimi bağlıdır
 v2 skip: 2138727740715216933 — mövzu seçimi bağlıdır
 v2 skip: 2138727194658541790 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -93,3 +90,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 7778 ms — gələn 201, blok 26, köhnə 9, təkrar 99, sahib 0, təcili 1, az 0, dünya 41, geniş 0, 6dəq-az 1, kvota-az 0
 v2 fetch: IG sıra kes/199/8/8/0,kes/166/8/7/0,kes/136/8/8/0,vaxt/814/8/6/6,vaxt/784/8/7/0,kes/601/8/3/3,vaxt/691/8/5/0,kes/661/8/4/3,kes/631/8/3/3,kes/571/8/4/4,kes/539/8/1/1,kes/475/8/7/7,kes/445/8/3/3,vaxt/-/0/0/0,kes/293/8/2/0,kes/354/8/8/8,kes/263/8/2/2,kes/229/8/8/8, sorğu 1, saat 26/100
 v2 fetch: TG axtarışı 33992 ms, cavab 79/79, müddət 9146 ms, yeni video yoxdur
+v2 fetch: AnewZ RSS 5/7, TikTok bağlı
+v2 fetch: AnewZ TV RSS 9/11, TikTok bağlı
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 13, emalda 1, son saatda 0
