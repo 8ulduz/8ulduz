@@ -75,11 +75,6 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11893dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8442dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8489dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8932dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4439dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 3dəq keçdi | tg-globalinfo_az/52925 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
-v2 skip: ig-18137691379749480 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18141134332821613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138690288814043328 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusun qəza əvvəli görüntüləri yayımlanıb.)
-v2 skip: 2138689142376554876 — mövzu seçimi bağlıdır
-v2 skip: 2138687909557313582 — mövzu seçimi bağlıdır
 v2 skip: 2138685363849945485 — mövzu seçimi bağlıdır
 v2 skip: 2138684509784801596 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2138683350567280860 — mövzu seçimi bağlıdır
@@ -93,3 +88,8 @@ v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11893dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 3842 ms — gələn 228, blok 17, köhnə 20, təkrar 99, sahib 0, təcili 2, az 1, dünya 54, geniş 0, 6dəq-az 3, kvota-az 0
 v2 fetch: əlavə lent 54/68, fasilə 3, müddət 14633 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, APA Sport xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Naxçıvan Xəbərləri limit, Femida.az vaxt, Banker.az vaxt
+v2 fetch: YT say 0/2, artım 0, sıra 
+v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/1/0, gencexeber.az xeta, lent_404 2, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30000 ms, müddət 15025 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
