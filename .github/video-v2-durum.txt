@@ -75,12 +75,6 @@ v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:17:35 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər növbə 19:17:35 gün AZ 16 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 7 namizəd (başqa 5, eyni 1, təhlükəsizlik 1): 2135726299671142863 11627dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8176dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8223dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8667dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4173dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103097 3dəq eyni video | 2138623876108001687 113dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-aztv_resmi/50693 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138623876108001687 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2138621785461452881 — mövzu seçimi bağlıdır
-v2 skip: ig-18231713482339232 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-cbctvaz/76336 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138613893320892596 — mövzu seçimi bağlıdır
 v2 skip: 2138613646800326871 — mövzu seçimi bağlıdır
 v2 skip: 2138612131499036800 — mövzu seçimi bağlıdır
 v2 skip: ig-17973588714220502 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +87,9 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 7676 ms — gələn 196, blok 16, köhnə 14, təkrar 104, sahib 0, təcili 0, az 1, dünya 34, geniş 0, 6dəq-az 1, kvota-az 0
 v2 fetch: TG axtarışı 36704 ms, cavab 79/79, müddət 17089 ms, yeni video yoxdur
 v2 fetch: əlavə lent 61/66, fasilə 5, müddət 17156 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: AnewZ RSS 3/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: yerli sayt 10/20, YouTube 53/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 16, təzə sayt/yt/fb 7/1/0, oxu.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, baku.tv xeta, www.bakupost.az xeta, gencexeber.az xeta, azpolitika.info xeta, medianews.az xeta, bax.tv xeta, lent_vaxt 1, lent_404 2, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 36704 ms, müddət 18385 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,ok,ok,xeta,icaze,ok,icaze,ok,ok,xeta,xeta,ok,ok,xeta,icaze,xeta,icaze,ok,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
