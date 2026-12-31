@@ -2,7 +2,8 @@
 gündə 2–3 dəfə səkkiz əsas yol üzrə»).
 
 Məlumat: .github/scripts/tixac.cjs-in avtomatik ölçüsü (Mapbox tıxac məlumatı), «tixac» budağındakı tarix.json — hər ölçünün qısa
-nüsxəsi (30 saat): marşrutların vaxtı [id, dəqiqə, adi dəqiqə], tıxaclı küçələr [ad, istiqamət, dərəcə, km], səkkiz əsas yol
+nüsxəsi (30 saat): marşrutların vaxtı [id, dəqiqə, adi dəqiqə], yeni ölçüdə həm də istiqamət və saniyə ilə cari, tipik
+və sakit vaxtdakı gediş müddətləri, tıxaclı küçələr [ad, istiqamət, dərəcə, km], səkkiz əsas yol
 [ad, dərəcə, km] və həmin ölçüdə yeni yol hadisələri. Şablon xəbər, süni intellektsiz: hər rəqəm ölçüdəndir.
 
 İki bülleten:
@@ -24,6 +25,7 @@ Sınaq: python oz_tixac.py --sinaq [--now 2026-11-16T08:50+04:00]
 import datetime
 import hashlib
 import json
+import math
 import sys
 
 import oz_xeber as ox
@@ -79,28 +81,67 @@ def _kmt(x):
 
 
 def _min(n):
-    return f"{n} dəq"
+    return f"{n} dəq" if n else "1 dəqiqədən az"
+
+
+def _minutes(seconds):
+    return math.floor(seconds / 60 + 0.5)
+
+
+def _duration(v, unit=1):
+    return v * unit if type(v) in (int, float) and 0 < v < 86400 / unit else None
+
+
+def _direction(snap):
+    # Köhnə ölçüdə istiqamət saxlanmırdı. Ölçən işçi Bakı vaxtı
+    # ilə saat 14:00-da marşrutun nöqtələrini tərsinə çevirir.
+    if "dir" in snap:
+        return snap["dir"]
+    return "out" if _t(snap["t"]).hour >= 14 else "in"
+
+
+def _route_times(snap):
+    """Hər marşruta bir gediş vaxtı. Tipik və sakit vaxt eyni göstərici deyil."""
+    rows = {}
+    for row in snap.get("r") or ():
+        if not isinstance(row, (list, tuple)) or len(row) < 3:
+            continue
+        rid, m, typ = row[:3]
+        travel = _duration(m, 60)
+        if isinstance(rid, str) and rid and travel:
+            rows[rid] = (travel, _duration(typ, 60), None)
+    times = snap.get("times")
+    if isinstance(times, dict):
+        for rid, values in times.items():
+            if not isinstance(rid, str) or not rid:
+                continue
+            # Yeni ölçüdə boş olan vaxtı köhnə yuvarlaq rəqəmlə əvəz etmə.
+            rows.pop(rid, None)
+            if isinstance(values, (list, tuple)) and values and _duration(values[0]):
+                travel, normal, quiet = (list(values[:3]) + [None, None])[:3]
+                rows[rid] = (travel, _duration(normal), _duration(quiet))
+    return rows
 
 
 def _window(snaps, start, end):
     return [s for s in snaps if isinstance(s, dict) and isinstance(s.get("t"), (int, float)) and start <= _t(s["t"]) <= end]
 
 
-def _durations(snaps):
-    """Hər ölçünün «payı» dəqiqə ilə: sonrakı ölçüyədək olan vaxt (ən çoxu STEP_MAX), sonuncu üçün əvvəlkilərin ortası."""
+def _durations(snaps, end):
+    """Hər ölçünün payı sonrakı ölçüyə və ən geci bülletenin sərhədinə qədərdir."""
     out = []
     for i, s in enumerate(snaps):
         if i + 1 < len(snaps):
             gap = _t(snaps[i + 1]["t"]) - _t(s["t"])
         else:
             gap = (_t(s["t"]) - _t(snaps[0]["t"])) / max(1, len(snaps) - 1) if len(snaps) > 1 else datetime.timedelta(minutes=6)
-        out.append(min(gap, STEP_MAX).total_seconds() / 60)
+        out.append(max(0, min(gap, STEP_MAX, end - _t(s["t"])).total_seconds() / 60))
     return out
 
 
-def summarize(snaps):
+def summarize(snaps, end=None, current=None):
     """Pəncərənin ölçülərindən: yollar (indi, ən pis, tıxac dəqiqəsi, ən uzun tıxac km), marşrutlar və hadisələr."""
-    mins = _durations(snaps)
+    mins = _durations(snaps, end or _t(snaps[-1]["t"]))
     roads, routes, incidents = {}, {}, []
     streets, rayons = {}, {}
     for s, dur in zip(snaps, mins):
@@ -132,28 +173,56 @@ def summarize(snaps):
             if level in BAD:
                 r["jam_min"] += dur
                 r["max_km"] = max(r["max_km"], km)
-        for rid, m, typ in s.get("r") or []:
-            r = routes.setdefault(rid, {"id": rid, "max": 0, "max_at": None, "sum": 0, "n": 0, "typ": typ})
-            if m > r["max"]:
-                r["max"], r["max_at"] = m, _t(s["t"])
-            r["sum"] += m
-            r["n"] += 1
+        for rid, (travel, _, _) in _route_times(s).items():
+            r = routes.setdefault(rid, {"id": rid, "max": 0, "max_at": None})
+            if travel > r["max"]:
+                r["max"], r["max_at"] = travel, _t(s["t"])
         for text in s.get("i") or []:
             if text not in incidents:
                 incidents.append(text)
-    last = snaps[-1]
+    last = current or snaps[-1]
     for row in last.get("w") or []:
         if row[0] in roads:
             roads[row[0]]["now"], roads[row[0]]["now_km"] = row[1], _km(row[2])
-    for rid, m, typ in last.get("r") or []:
+    for rid, (travel, normal, quiet) in _route_times(last).items():
         if rid in routes:
-            routes[rid]["now"], routes[rid]["typ"] = m, typ
+            routes[rid].update(now=travel, typ=normal, quiet=quiet)
     return roads, routes, incidents, streets, rayons
 
 
-def _avg_extra(routes):
-    vals = [r["sum"] / r["n"] - r["typ"] for r in routes.values() if r["n"]]
-    return sum(vals) / len(vals) if vals else None
+def _compare_times(today, yesterday, direction):
+    """Yalnız eyni istiqamətdə eyni marşrut üzrə gediş vaxtlarını müqayisə et."""
+    def samples(snaps):
+        result = {}
+        for s in snaps:
+            if _direction(s) != direction:
+                continue
+            t = _t(s["t"])
+            sec = t.hour * 3600 + t.minute * 60 + t.second
+            for rid, (travel, _, _) in _route_times(s).items():
+                result.setdefault(rid, {})[sec] = travel
+        return result
+
+    a, b = samples(today), samples(yesterday)
+    diffs = []
+    for rid in sorted(a.keys() & b.keys()):
+        # Pik saatda 6 dəqiqəlik ölçüləri ən yaxın vaxtla cütləşdir.
+        # Boşluğu başqa saatın ölçüsü ilə doldurma, eyni ölçünü iki dəfə sayma.
+        pairs = sorted((abs(x - y), x, y) for x in a[rid] for y in b[rid] if abs(x - y) <= 180)
+        values = []
+        for _, x, y in pairs:
+            if x in a[rid] and y in b[rid]:
+                values.append(a[rid].pop(x) - b[rid].pop(y))
+        if len(values) >= MIN_SNAPS:
+            diffs.append(sum(values) / len(values))
+    if not diffs:
+        return None
+    diff = sum(diffs) / len(diffs)
+    minutes = _minutes(abs(diff))
+    result = (f"təxminən {minutes} dəqiqə {'çox' if diff > 0 else 'az'} vaxt aparıb."
+              if minutes else "təxminən eyni vaxt aparıb.")
+    return ("Dünənin eyni saatları ilə müqayisədə marşrutlar orta hesabla " + result +
+            f" Müqayisə eyni istiqamətdə ölçülən {len(diffs)} marşrutu əhatə edir.")
 
 
 def _district_lines(averages):
@@ -168,13 +237,17 @@ def _district_lines(averages):
 def bulletin(b, day, snaps, now):
     """Bir bülleten (xəbər lüğəti) və ya None (ölçü azdır)."""
     start, slot = _at(day, b["start"]), _at(day, b["slot"])
-    win = _window(snaps, start, now)
-    if len(win) < MIN_SNAPS or now - _t(win[-1]["t"]) > FRESH:
+    direction = "in" if b["id"] == "seher" else "out"
+    live = [s for s in _window(snaps, start, now) if _direction(s) == direction]
+    # Gec dərc ediləndə cari vaxt yenilənir. Pik müddətinə və dünənlə
+    # müqayisəyə isə 08:45/18:45-dən sonrakı ölçülər düşmür.
+    win = _window(live, start, slot)
+    if len(win) < MIN_SNAPS or slot - _t(win[-1]["t"]) > FRESH or now - _t(live[-1]["t"]) > FRESH:
         return None
-    roads, routes, incidents, streets, rayons = summarize(win)
+    roads, routes, incidents, streets, rayons = summarize(win, slot, live[-1])
     city = sorted(streets.values(), key=lambda r: (-r["jam_min"], -r["max_km"]))
     measured = max([(s.get("n") or [0])[0] for s in win] or [0])
-    order = [n for n in (win[-1].get("w") or [])]
+    order = live[-1].get("w") or []
     jams = sorted((r for r in roads.values() if r["jam_min"] > 0), key=lambda r: (-RANK[r["worst"]], -r["jam_min"], -r["max_km"]))
     key = f"tixac-{b['id']}-{day.isoformat()}"
     weekend = day.weekday() >= 5
@@ -197,7 +270,7 @@ def bulletin(b, day, snaps, now):
         title = f"{ad} pik saatı: Bakının səkkiz əsas yolunda ciddi tıxac yoxdur"
         lead = (f"8ulduz.az-ın ölçüsünə görə bu gün saat {b['start']}–{slot:%H:%M} arası {b['dir']} hərəkətdə ölçülən səkkiz "
                 f"əsas yolun heç birində ciddi tıxac olmayıb.")
-    body = []
+    body = [f"Cari vəziyyət Bakı vaxtı ilə saat {_t(live[-1]['t']):%H:%M} ölçüsünə əsaslanır."]
     lines = []
     for name, *_ in order:
         r = roads.get(name)
@@ -209,10 +282,11 @@ def bulletin(b, day, snaps, now):
         if r["jam_min"] > 0 and (r["worst"] != r["now"] or r["now"] not in BAD):
             line += f"; pik ərzində {LEVEL[r['worst']]}, təxminən {round(r['jam_min'])} dəq"
         elif r["jam_min"] > 0:
-            line += f"; tıxac təxminən {round(r['jam_min'])} dəq davam edir"
+            line += f"; pik ərzində ümumilikdə təxminən {round(r['jam_min'])} dəq tıxac qeydə alınıb"
         lines.append(line + ".")
     if lines:
         body.append("Səkkiz əsas yolun vəziyyəti (" + b["dir"] + "):")
+        body.append("Müddət tıxacın müşahidə olunduğu ümumi vaxtı göstərir.")
         body += lines
     if rayons:
         body.append("Pik saatlarda rayonlar üzrə orta vəziyyət")
@@ -225,23 +299,32 @@ def bulletin(b, day, snaps, now):
     for rid, r in routes.items():
         if rid not in names or not r.get("now"):
             continue
-        t = f"{names[rid][0].upper()}{names[rid][1:]}: indi {_min(r['now'])}, adi halda {_min(r['typ'])}"
-        if r["max"] > r["now"] and r["max_at"]:
-            t += f"; ən uzunu {_min(r['max'])} (saat {r['max_at']:%H:%M})"
+        t = f"{names[rid][0].upper()}{names[rid][1:]}: indi {_min(_minutes(r['now']))}"
+        if r["typ"]:
+            t += f", adi halda {_min(_minutes(r['typ']))}"
+        if r["quiet"]:
+            t += f", sakit vaxtda {_min(_minutes(r['quiet']))}"
+            delay = _minutes(r["now"] - r["quiet"])
+            if delay > 0:
+                t += f" (sakit vaxtla müqayisədə təxminən {delay} dəq çox)"
+        if _minutes(r["max"]) > _minutes(r["now"]) and r["max_at"]:
+            t += f"; ən uzunu {_min(_minutes(r['max']))} (saat {r['max_at']:%H:%M})"
         times.append(t + ".")
     if times:
         body.append("Marşrutlarda gediş vaxtı:")
+        if any(r.get("typ") for rid, r in routes.items() if rid in names):
+            body.append("Adi vaxt həmin saat üçün səciyyəvi gediş müddətidir və tıxacı da əhatə edə bilər.")
+        if any(r.get("quiet") for rid, r in routes.items() if rid in names):
+            body.append("Sakit vaxt üçün həftənin eyni gününə, Bakı vaxtı ilə saat 03:30-a aid Mapbox proqnozu götürülüb.")
+            body.append("Gediş vaxtı və fərq saniyələrlə hesablanıb, sonra dəqiqəyə yuvarlaqlaşdırılıb.")
         body += times
     if incidents:
         body.append("Pik ərzində qeydə alınan yol hadisələri: " + " ".join(incidents[:5]))
     y = _window(snaps, start - datetime.timedelta(days=1), slot - datetime.timedelta(days=1))
     if len(y) >= MIN_SNAPS:
-        y_routes = summarize(y)[1]
-        a, b2 = _avg_extra(routes), _avg_extra(y_routes)
-        if a is not None and b2 is not None:
-            diff = round(a - b2)
-            body.append("Dünənin eyni saatları ilə müqayisədə marşrutlar orta hesabla " +
-                        (f"{abs(diff)} dəqiqə {'çox' if diff > 0 else 'az'} vaxt aparıb." if diff else "eyni vaxt aparıb."))
+        comparison = _compare_times(win, y, direction)
+        if comparison:
+            body.append(comparison)
     body.append("Son ölçmələr 8ulduz.az-ın «Tıxac» bölməsindədir.")
     body.append("Ölçü Mapbox-un tıxac məlumatı əsasında aparılır, rəsmi məlumat deyil.")
     item = {"kind": f"tixac-{b['id']}", "key": key, "title": title, "lead": lead, "body": body, "credit": CREDIT, "link": PAGE,
@@ -374,7 +457,10 @@ def _slug(name):
 
 
 def _bad_rows(snap):
-    return {r[0]: r for r in snap.get("s") or [] if len(r) >= 4 and r[2] in BAD}
+    # Eyni küçənin qarşı zolağındakı tıxac əvvəlkinin davamı deyil.
+    direction = {"in": "şəhərə doğru", "out": "şəhərdən çıxış"}.get(snap.get("dir"))
+    return {(r[0], r[1]): r for r in snap.get("s") or [] if isinstance(r, (list, tuple)) and len(r) >= 4
+            and r[2] in BAD and r[1] and (not direction or r[1] == direction)}
 
 
 def alerts(snaps, now, done):
@@ -384,14 +470,17 @@ def alerts(snaps, now, done):
         return []
     last = snaps[-1]
     t_last = _t(last["t"])
-    if now - t_last > ALERT_FRESH:
+    if not datetime.timedelta(0) <= now - t_last <= ALERT_FRESH:
         return []
     prev = [s for s in snaps[:-1] if datetime.timedelta(minutes=5) <= t_last - _t(s["t"]) <= ALERT_GAP]
     if not prev:
         return []
+    direction = _direction(last)
+    if direction not in ("in", "out") or _direction(prev[-1]) != direction:
+        return []
     before = _bad_rows(prev[-1])
     t_y = t_last - datetime.timedelta(days=1)
-    yday = [s for s in snaps if abs(_t(s["t"]) - t_y) <= ALERT_GAP]
+    yday = [s for s in snaps if abs(_t(s["t"]) - t_y) <= ALERT_GAP and _direction(s) == direction]
     if not yday:
         return []   # dünənlə müqayisə edə bilmirik: «gözlənilməz» demirik
     y_bad = set()
@@ -399,9 +488,10 @@ def alerts(snaps, now, done):
         y_bad |= set(_bad_rows(s))
     now_bad = _bad_rows(last)
     cands = []
-    for name, row in now_bad.items():
+    for key, row in now_bad.items():
+        name = row[0]
         km = _km(row[3])
-        if km < ALERT_KM.get(row[2], 99) or name not in before or name in y_bad:
+        if km < ALERT_KM.get(row[2], 99) or key not in before or key in y_bad:
             continue
         if f"tixac-ani-{day}-x{_slug(name)}" in done:
             continue
@@ -411,19 +501,23 @@ def alerts(snaps, now, done):
     km, name, row = max(cands)
     start = t_last
     for s in reversed(snaps[:-1]):     # tıxac nə vaxtdan davam edir (ardıcıl ölçülər)
-        if name in _bad_rows(s) and start - _t(s["t"]) <= ALERT_GAP:
+        if _direction(s) == direction and (name, row[1]) in _bad_rows(s) and start - _t(s["t"]) <= ALERT_GAP:
             start = _t(s["t"])
         else:
             break
     since = round((t_last - start).total_seconds() / 60)
     title = f"Bakıda gözlənilməz tıxac: {name}, {_kmt(km)} km"
     lead = (f"8ulduz.az-ın ölçüsünə görə saat {t_last:%H:%M} ölçüsündə {name} üzərində ({row[1]}) təxminən {_kmt(km)} km "
-            f"hissədə {LEVEL[row[2]]} var. Dünən bu saatlarda burada tıxac olmayıb.")
+            f"hissədə {LEVEL[row[2]]} var. Dünən bu saatlarda həmin istiqamətdə tıxac qeydə alınmayıb.")
     body = [f"Tıxac ən azı {since} dəqiqədir davam edir (saat {start:%H:%M} ölçüsündən bəri)."]
     inc = [x for s in snaps[-3:] for x in (s.get("i") or []) if name in x]
     if inc:
         body.append("Bu yolda qeydə alınan hadisə: " + " ".join(dict.fromkeys(inc)))
-    others = sorted(((_km(r[3]), n) for n, r in now_bad.items() if n != name), reverse=True)[:3]
+    other_lengths = {}
+    for (n, _), r in now_bad.items():
+        if n != name:
+            other_lengths[n] = max(other_lengths.get(n, 0), _km(r[3]))
+    others = sorted(((length, n) for n, length in other_lengths.items()), reverse=True)[:3]
     if others:
         body.append("Hazırda tıxac olan digər küçələr: " + ", ".join(f"{n} (təxminən {_kmt(k)} km)" for k, n in others) + ".")
     body.append("Canlı vəziyyət 8ulduz.az-ın «Tıxac» bölməsindədir.")

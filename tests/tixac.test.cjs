@@ -92,7 +92,12 @@ test("tixac: route, street and watched-road delays use seconds before rounding a
   assert.equal(byId.aeroport, undefined);
   assert.equal(d.errors, 1, "bir marşrutun ölçüsü səhv olanda digər nəticələr saxlanır");
   assert.equal(d.streets.find(s => s.name === street).extra, 1);
-  assert.deepEqual(d.watchTravel[street], {dir: "şəhərə doğru", extra: 1});
+  const watched=d.watchTravel[street];
+  assert.equal(watched.dir, "şəhərə doğru");
+  assert.equal(watched.extra, 1);
+  assert.equal(watched.travelSec,180.2);
+  assert.equal(watched.normalSec,120.4);
+  assert.equal(watched.delayMin,null);
   assert.equal(d.watchTravel[partial].extra, null, "küçənin tək addımının fərqi hamısına aid edilmir");
   assert.equal(d.watchTravel[T.WATCH[2]], null);
   const now = Date.parse(d.updatedAt);
@@ -190,7 +195,7 @@ test("tixac: a run makes one request per route (35 routes, all districts), keeps
   assert.deepEqual(Array.from(d.watch[2]), ["Ziya Bünyadov prospekti", "sixtixac", "0,9"], "səkkiz yoldan biri"); assert.equal(d.watch.length, 8); assert.equal(d.watch[0][1], "?", "ölçülməyən yol «?»");
   const h = T.history([{ t: now - 31 * 3600e3 }, { t: now - 3600e3, r: [] }], d, now);
   assert.equal(h.length, 2, "30 saatdan köhnə nüsxə düşür"); assert.deepEqual(h[1].w, d.watch); assert.deepEqual(h[1].i, ["Qəza: Ziya Bünyadov prospekti. Təsiri böyükdür."]); assert.deepEqual(h[1].r[0], ["simal", 15, 10]);
-  assert.ok(d.events.some(e => e.text.startsWith("Qəza: Ziya Bünyadov")) && d.events.some(e => e.text.startsWith("Ziya Bünyadov prospekti (şəhərə doğru): sıx tıxac")) && d.events.some(e => e.text === "təzə") && !d.events.some(e => e.text === "köhnə"), "12 saatdan köhnə xəbər çıxır");
+  assert.ok(d.events.some(e => e.text.startsWith("Qəza: Ziya Bünyadov")) && d.events.some(e => e.text.startsWith("Ziya Bünyadov prospekti ("+d.streets[0].way+"): sıx tıxac")) && d.events.some(e => e.text === "təzə") && !d.events.some(e => e.text === "köhnə"), "12 saatdan köhnə xəbər çıxır");
   // ikinci dövrə: dəyişiklik yoxdur → yeni xəbər yoxdur, eyni hadisə təkrarlanmır
   const again = await T.run({ token, prev: d, now: now + 300e3, fetchFn, log: () => {} });
   assert.equal(again.events.length, d.events.length); assert.equal(again.used, 70);

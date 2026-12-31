@@ -138,7 +138,13 @@ function uzunluq(m, km) {
   if (Number.isInteger(m) && m >= 0) return m === 0 ? "tıxac yoxdur" : m < 1000 ? m + " m" : String(m / 1000).replace(".", ",") + " km";
   return m === undefined && kmNum(km) > 0 ? "təxminən " + String(km).replace(".", ",") + " km" : "ölçülməyib";
 }
-const cumle = r => `${r.name} (${r.dir}) — ${LEVEL[r.level]}. Tıxacın uzunluğu ${uzunluq(r.jamM, r.jamKm)}${r.extra >= 2 ? `, yol adi haldan təxminən ${r.extra} dəq çox çəkir` : ""}.`;
+function gecikme(r) {
+  if (!(Number.isFinite(r.travelSec) && r.travelSec>0 && Number.isFinite(r.quietSec) && r.quietSec>0)) return 0;
+  const n = Math.round((r.travelSec-r.quietSec)/60);
+  return n>0 && n===r.delayMin ? n : 0;
+}
+const cumle = r => `${r.name} (${r.way || r.dir}) — ${LEVEL[r.level]}. Tıxacın uzunluğu ${uzunluq(r.jamM,r.jamKm)}.` +
+  (gecikme(r) ? ` Ölçülən hissədə gediş saat 03:30 üçün proqnozdan təxminən ${r.delayMin} dəq çox çəkir.` : "");
 // Paylaşım mətni. net: telegram (HTML), facebook, lent (Instagram: keçid basılmır).
 function metn(post, net) {
   const { main, others, t } = post, ic = main.level === "sixtixac" ? "🔴" : "🟠";
@@ -201,7 +207,7 @@ h2{font-size:${px(36)};color:#94a3b8;font-weight:700;margin-top:${px(story ? 56 
 <h1>Canlı tıxac</h1>
 <div class="when">${bakuClock(t)} · ${html(bakuDate(t))}</div>
 <div class="main"><div class="lvl">${html(LEVEL[main.level])}</div><div class="road">${html(main.name)}</div><div class="dir">${html(main.dir)}</div>
-<div class="stats"><div class="stat"><b>${html(uzunluq(main.jamM, main.jamKm))}</b><span>tıxaclı hissə</span></div>${main.extra >= 1 ? `<div class="stat"><b>+${main.extra | 0} dəq</b><span>adi haldan çox</span></div>` : ""}</div></div>
+<div class="stats"><div class="stat"><b>${html(uzunluq(main.jamM, main.jamKm))}</b><span>tıxaclı hissə</span></div>${gecikme(main) ? `<div class="stat"><b>+${main.delayMin} dəq</b><span>03:30-a görə</span></div>` : ""}</div></div>
 ${diger ? `<div class="others">${diger}</div>` : ""}
 ${watch ? `<h2>8 əsas yol indi</h2>${watch}` : ""}</div></div>
 <div class="foot"><div class="cta">8ulduz.az → Tıxac<small>yollarda son vəziyyət</small></div><div class="src">Ölçü: 8ulduz.az<br>Mapbox məlumatı</div></div>

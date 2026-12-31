@@ -81,6 +81,69 @@ class BulletinTest(unittest.TestCase):
         self.assertEqual(b["link"], ot.PAGE); self.assertEqual(oz_derc.BOLME_NOV[b["kind"]], "cemiyyet")
         self.assertFalse(ox.needs_owner("\n".join([b["title"], b["lead"], *b["body"]])), "«Heydər Əliyev prospekti» küçə adıdır, rəhbərlik qaydasına düşmür")
 
+    def test_busy_hour_time_is_not_the_quiet_time_or_the_duration_of_a_jam(self):
+        today = snaps_for(self.MON, 7, 9, jam=("Moskva prospekti", 0, 120, "2,4"))
+        for snap in today:
+            snap["dir"] = "in"
+            snap["r"] = [["simal", 41, 39]]
+            snap["times"] = {"simal": [2431, 2311, 1109]}
+        body = "\n".join(ot.items(None, at(self.MON, 8, 50), fetch=Fetch(today))[0]["body"])
+        self.assertIn("indi 41 dəq, adi halda 39 dəq, sakit vaxtda 18 dəq", body)
+        self.assertIn("sakit vaxtla müqayisədə təxminən 22 dəq çox", body, "fərq saniyələrdən hesablanır")
+        self.assertIn("pik ərzində ümumilikdə təxminən 105 dəq tıxac qeydə alınıb", body)
+        self.assertIn("saat 03:30-a aid Mapbox proqnozu", body)
+        self.assertNotIn("2 dəq gecikmə", body)
+        self.assertNotIn("Dünənin", body)
+
+    def test_only_paired_route_times_in_matching_directions_and_clock_windows_are_compared(self):
+        yesterday = snaps_for(self.MON - datetime.timedelta(days=1), 7, 9)
+        today = snaps_for(self.MON, 7, 9)
+        for i, (a, b) in enumerate(zip(today, yesterday)):
+            a["r"] = [["simal", 41, 39], ["aeroport", 85, 30]]
+            b["r"] = [["simal", 30, 11], ["qerb", 6, 5]]
+            a["times"] = {"simal": [2431, 2311, 1109]}
+            b["times"] = {"simal": [1829, 665, None]}
+            if i < 4:
+                b["dir"] = "out"
+                b["times"]["simal"][0] = 3600
+            if i >= 18:
+                a["times"]["simal"][0] = 5700
+        body = "\n".join(ot.items(None, at(self.MON, 9, 5), fetch=Fetch(yesterday + today))[0]["body"])
+        self.assertIn("saat 09:00 ölçüsünə əsaslanır", body)
+        self.assertIn("indi 95 dəq", body)
+        self.assertIn("marşrutlar orta hesabla təxminən 10 dəqiqə çox vaxt aparıb", body)
+        self.assertIn("eyni istiqamətdə ölçülən 1 marşrutu", body)
+        self.assertNotIn("11 dəqiqə çox", body)
+
+    def test_legacy_minutes_are_matched_by_route_without_subtracting_last_typical_time(self):
+        yesterday = snaps_for(self.MON - datetime.timedelta(days=1), 7, 9)
+        today = snaps_for(self.MON, 7, 9)
+        for i, (a, b) in enumerate(zip(today, yesterday)):
+            a["r"] = [["simal", 35, 50 - i], ["qerb", 80, 10]]
+            b["r"] = [["simal", 40, 20 + i], ["cenub", 10, 9]]
+        diff = ot._compare_times(today, yesterday, "in")
+        self.assertIn("təxminən 5 dəqiqə az vaxt aparıb", diff)
+        self.assertIn("1 marşrutu", diff)
+        self.assertIsNone(ot._compare_times(today, yesterday, "out"))
+        self.assertIsNone(ot._compare_times(today[:6], yesterday[6:], "in"))
+        self.assertIsNone(ot._compare_times(today[:5] * 3, yesterday, "in"))
+        for snap in yesterday:
+            snap["r"] = [["cenub", 40, 16]]
+        self.assertIsNone(ot._compare_times(today, yesterday, "in"))
+
+    def test_missing_or_invalid_values_do_not_invent_an_estimate_or_hide_other_routes(self):
+        today = snaps_for(self.MON, 7, 9)
+        for snap in today:
+            snap["r"] = [["simal", 82, 44], ["qerb", 34, 32], ["cenub", True, 7], None, ["aeroport"]]
+            snap["times"] = {"simal": [None, 2800, 1000], "qerb": [1530, None, None],
+                             "aeroport": [False, 7, 1], "cenub": ["səhv"]}
+        body = "\n".join(ot.items(None, at(self.MON, 8, 50), fetch=Fetch(today))[0]["body"])
+        self.assertIn("Binəqədidən Moskva prospekti ilə Ziya Bünyadov prospektinə: indi 26 dəq.", body)
+        self.assertNotIn("82 dəq", body)
+        self.assertNotIn("adi halda", body)
+        self.assertNotIn("sakit vaxtda", body)
+        self.assertNotRegex(body, r"None|nan|0 dəq gecikmə")
+
     def test_no_request_outside_the_window_or_after_publishing(self):
         f = Fetch(self.data())
         self.assertEqual(ot.items(None, at(self.MON, 8, 30), fetch=f), [])
@@ -122,7 +185,7 @@ class BulletinTest(unittest.TestCase):
         self.assertIn("Pik saatlarda rayonlar üzrə orta vəziyyət\nNərimanov rayonunda ölçülən yollarda sıx tıxac olub.\n"
                       "Xəzər rayonunda ölçülən yollarda hərəkət ləng olub.", body)
         self.assertNotRegex(body, r"balı|0[–-]10|/10")
-        self.assertIn("Ən uzun tıxaclar:\nTəbriz küçəsi: təxminən 3,2 km, təxminən 114 dəq.", body, "iki istiqamət bir dəfə sayılır: 19 ölçü × 6 dəq")
+        self.assertIn("Ən uzun tıxaclar:\nTəbriz küçəsi: təxminən 3,2 km, təxminən 105 dəq.", body, "iki istiqamət bir dəfə sayılır, 07:00–08:45 aralığı aşılmır")
         self.assertIn("Mətbuat prospekti: təxminən 1,4 km, təxminən 30 dəq.", body)
         self.assertNotIn("Füzuli küçəsi", body, "ləng küçə tıxac sayılmır")
         self.assertIn("Səkkiz əsas yolun vəziyyəti", body, "səkkiz yol da qalır")
@@ -233,7 +296,7 @@ class AlertTest(unittest.TestCase):
         self.assertEqual(len(a), 1)
         a = a[0]
         self.assertEqual(a["title"], "Bakıda gözlənilməz tıxac: Babək prospekti, 2,6 km")
-        self.assertIn("saat 12:30 ölçüsündə Babək prospekti üzərində (şəhərdən çıxış) təxminən 2,6 km hissədə sıx tıxac var. Dünən bu saatlarda burada tıxac olmayıb.", a["lead"])
+        self.assertIn("saat 12:30 ölçüsündə Babək prospekti üzərində (şəhərdən çıxış) təxminən 2,6 km hissədə sıx tıxac var. Dünən bu saatlarda həmin istiqamətdə tıxac qeydə alınmayıb.", a["lead"])
         body = "\n".join(a["body"])
         self.assertIn("Tıxac ən azı 30 dəqiqədir davam edir (saat 12:00 ölçüsündən bəri).", body)
         self.assertIn("Bu yolda qeydə alınan hadisə: Qəza: Babək prospekti.", body)
@@ -250,6 +313,16 @@ class AlertTest(unittest.TestCase):
         self.assertEqual(self.run_at(self.base(), 12, 35), [], "ölçüdən 8 dəqiqə keçməyib: sorğu yoxdur")
         self.assertEqual(self.run_at(self.base(), 12, 40, done={"tixac-ani-sorgu-2026-11-17-1230"}), [], "yarım saatda bir sorğu")
         self.assertFalse(self.run_at(self.snaps([(12, 0, [self.BIG]), (12, 30, [self.BIG])]), 12, 40)[1:], "dünənin ölçüsü yoxdur: «gözlənilməz» demirik")
+
+    def test_alert_never_joins_opposite_directions_or_an_unmeasured_period(self):
+        snapshots = self.base()
+        snapshots[-2]["s"] = [[self.BIG[0], "şəhərə doğru", "sixtixac", "3,1"]]
+        self.assertEqual(ot.alerts(snapshots, at(self.TUE, 12, 40), set()), [])
+        snapshots = self.base()
+        for snap in snapshots:
+            snap["dir"] = "out" if ot._t(snap["t"]).date() == self.TUE else "in"
+        self.assertEqual(ot.alerts(snapshots, at(self.TUE, 12, 40), set()), [])
+        self.assertEqual(ot.alerts(self.base(), at(self.TUE, 12, 29), set()), [])
 
     def test_daily_limit_and_once_per_street(self):
         day = "tixac-ani-2026-11-17-x"
