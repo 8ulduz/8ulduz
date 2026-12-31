@@ -27,8 +27,6 @@ v2 mərhələ: xeber basliq +0 ms, cəm 19631 ms · 15:01:32
 v2 montaj: önbaxış xəbərə yol verir · 15:01:32
 v2 mərhələ: xeber ffmpeg +6 ms, cəm 19637 ms · 15:01:32
 v2 ölçü: xeber başlayır, video 40 s, nişan 1, başlıq 0, qalan 273 s · 15:01:32
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 17 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 16 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11625dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8175dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8222dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8665dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4172dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103097 2dəq keçdi | 2138623876108001687 111dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 12, emalda 1, son saatda 0
@@ -93,3 +91,5 @@ v2 fetch: yerli sayt 10/20, YouTube 53/59 (59), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 36704 ms, müddət 18385 ms, sayt fasilə 5, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,ok,ok,xeta,icaze,ok,icaze,ok,ok,xeta,xeta,ok,ok,xeta,icaze,xeta,icaze,ok,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 merhele: instagram hazırlıq 65 s, növbə 0 s, qalıb 140 s
+v2 post: instagram — son 24 saatda API ilə 74/100
