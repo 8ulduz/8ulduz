@@ -65,9 +65,6 @@ v2 sahib: 1 növbədə, təzə 0
 v2 montaj: xeber tg-globalinfo_az/52887 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 10:42:51
 v2 montaj: xeber basliq tekrar cəhd 1 · 10:42:51
 v2 kino: növbəti cəhd gözlənilir 0
-v2 skip: tg-mediaaznews/219765 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138554192067227882 — mövzu seçimi bağlıdır
-v2 skip: 2138553243101691910 — mövzu seçimi bağlıdır
 v2 skip: 2138549469331284049 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54923 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-demokrataz/22637 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +90,6 @@ v2 fetch: yerli sayt 0/21, YouTube 0/59 (59), YT API format, Facebook vaxt (27),
 v2 fetch: yerli dövrə 39068 ms, müddət 35000 ms, sayt fasilə 4, YT fasilə 0
 v2 fetch: YT sıra lvaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt
 v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta FB sıra vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt
+v2 fetch: IG sıra sebeke/1852/8/4/0,kes/838/8/4/0,kes/806/8/6/0,kes/772/8/2/2,kes/346/8/2/0,kes/299/8/3/3,kes/452/8/3/1,sebeke/1404/8/5/3,kes/75/8/6/6,vaxt/1344/8/2/2,kes/261/8/1/0,vaxt/1274/8/6/6,ok/1/8/2/2,sebeke/1992/8/5/5,kes/999/8/3/0,vaxt/1465/8/8/8,kes/605/8/5/5,kes/224/8/8/7, sorğu 1, saat 95/100
+v2 fetch: TG axtarışı 35009 ms, cavab 79/79, müddət 2310 ms, yeni video var
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
