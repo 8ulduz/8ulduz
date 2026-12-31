@@ -47,16 +47,19 @@ const HAL_YOL = ".github/video-v2-hal.json";
 function qebzVaxtiniSaxla(p) {
   for (const net of p.nets || []) (p.vaxt ||= {})[net] ??= p.bitdi || p.t * 1000;
 }
-function qeydPost(state, x, now, nets, yeniHava = false) {
+function qeydPost(state, x, now, nets, yeniRezerv = false) {
   const t = Math.floor(now / 1000);
   const id = String(x.id);
   const Q = require("./qayda.cjs");
-  const varOlan = !yeniHava && (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
+  const varOlan = !yeniRezerv && (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
   if (["ses","yazi"].includes(x.tercumeNovu)) xususiyyet.tercumeNovu=x.tercumeNovu;
   if (x.tercumeNovu==="yazi" && ["vaxt","səs","söz","son","sintez"].includes(x.sesSebeb)) xususiyyet.sesSebeb=x.sesSebeb;
   if (x._rezerv && x.kino && !x.sahib && x.temizIz) xususiyyet.kinoIz=x.temizIz;
+  if (x._rezerv && !x.sahib && !x.proqnoz && R.payOf(x)==="az" && x.temizIz) xususiyyet.caprazIz=x.temizIz;
+  if (x._rezerv && x._capraz) xususiyyet.capraz=true;
+  if (x._rezerv && x._rezIz) xususiyyet.rezIz=x._rezIz;
   if (x.proqnoz && Q.azSayilir(x)) xususiyyet.proqnoz = x.proqnoz;
   if (R.fbSehife(x)) xususiyyet.fbSehife = true;
   if (x._berpa) {
@@ -136,6 +139,8 @@ async function prosesBagla(state, env, f, now = Date.now()) {
 }
 function birlesdir(local, remote) {
   if (!remote || typeof remote !== "object") return local;
+  // Tam sətirlərdən daha uzun yaşayan media tarixçəsi demon dəyişəndə də qalır.
+  if (Array.isArray(remote.hash)) local.hash = [...new Set([...remote.hash.filter(h=>typeof h==="string" && h), ...(local.hash || [])])].slice(-5000);
   const goren = new Map(local.posted.map(p => [p.id + "|" + p.t, p]));
   for (const p of [...(remote.evvel || []), ...(remote.posted || [])]) {
     if (!p?.id) continue;
@@ -151,6 +156,7 @@ function birlesdir(local, remote) {
       const cehd = Math.max(old.sahibCehd || 0, p.sahibCehd || 0);
       if (p.bitdi > (old.bitdi || 0) || (p.havaQalan && p.bitdi === old.bitdi && old.proses && !p.proses)) Object.assign(old, p);
       if (p.proqnoz) old.proqnoz ||= p.proqnoz;
+      if (p.caprazIz) old.caprazIz ||= p.caprazIz;
       if (p.botTesdiq) old.botTesdiq = true;
       if (cehd) old.sahibCehd = cehd;
       if (Object.keys(vaxt).length) old.vaxt = vaxt;
@@ -181,7 +187,7 @@ function birlesdir(local, remote) {
   // Yalnız başqa iş və ya başqa vaxt yerli təsdiqi qüvvədən salır.
   if (remote.kilid && (remote.kilid.run !== local.kilid?.run || remote.kilid.t !== local.kilid?.t))
     local.kilid = remote.kilid;
-  for (const net of ["facebook","telegram","youtube"]) {
+  for (const net of ["facebook","instagram","telegram","youtube"]) {
     const son = remote.fasileSon?.[net];
     if (Number.isSafeInteger(son) && son > (local.fasileSon?.[net] || 0))
       (local.fasileSon ||= {})[net] = son;
@@ -195,7 +201,6 @@ function kilidYoxla(state, run, now) {
   if (now - Number(k.t) < KILID_MS) return `başqa demon işləyir (${k.run})`;
   return "";
 }
-const RUN_CANLI = new Set(["in_progress", "queued", "pending", "waiting", "requested", "action_required"]);
 async function runBitib(env, f, runId) {
   const token = tokenOf(env);
   if (!token || !runId || runId === "yerli" || typeof f !== "function") return false;
@@ -206,7 +211,8 @@ async function runBitib(env, f, runId) {
   }).catch(() => null);
   if (!r?.ok || !r.json) return false;
   const j = await r.json().catch(() => null);
-  return Boolean(j?.status) && !RUN_CANLI.has(j.status);
+  // Naməlum cavab əvvəlki işçinin dayandığını sübut etmir.
+  return j?.status === "completed" && (j.id == null || String(j.id) === String(runId));
 }
 function kilidTut(state, run, now) {
   state.kilid = { run: String(run || "yerli"), t: now };
@@ -219,9 +225,9 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && !p.havaQalan && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,qalan,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,qalan,capraz,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
-      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,caprazIz,hedefler:proses || havaQalan ? hedefler : undefined}));
+      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,capraz,caprazIz,hedefler:proses || havaQalan ? hedefler : undefined}));
   return { v: 1, evvel, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
@@ -239,13 +245,15 @@ async function uzaqOxu(env, f = globalThis.fetch) {
   try {
     const hal = JSON.parse(Buffer.from(String(j?.content || "").replace(/\n/g, ""), "base64").toString("utf8"));
     if (!Array.isArray(hal?.posted) || !hal.posted.every(p => p?.id && Number.isFinite(Number(p.t)))) return null;
+    if (hal.posted.some(p => (p.nets != null && !Array.isArray(p.nets)) ||
+        (p.hedefler != null && !Array.isArray(p.hedefler)))) return null;
     if (hal.evvel != null && (!Array.isArray(hal.evvel) || !hal.evvel.every(p => p?.id && Number.isFinite(p.t) && Array.isArray(p.nets)))) return null;
     if (hal.kilid && (!hal.kilid.run || !Number.isFinite(Number(hal.kilid.t)))) return null;
     if (["kino","sahibBitdi"].some(k => hal[k] != null && !Array.isArray(hal[k]))) return null;
     return { hal, sha: j.sha };
   } catch { return null; }
 }
-async function uzaqYaz(env, f = globalThis.fetch, state, versiya) {
+async function uzaqYaz(env, f = globalThis.fetch, state, versiya, yoxla) {
   const token = tokenOf(env);
   if (!token) return { ok: false, status: 0, sebeb: "açar yoxdur" };
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
@@ -259,10 +267,15 @@ async function uzaqYaz(env, f = globalThis.fetch, state, versiya) {
   const body = JSON.stringify({ branch: "video-v2-durum", message: "Video v2 halı",
     sha: versiya.sha, content: Buffer.from(JSON.stringify(slim(state))).toString("base64") });
   for (let cehd = 0; cehd < 3; cehd++) {
-    const r = await f(`https://api.github.com/repos/${repo}/contents/${HAL_YOL}`, {
-      method: "PUT", headers: { authorization: `Bearer ${token}`, "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
-      signal: AbortSignal.timeout(20000), body,
+    const r = await require("./kecid.cjs").budaqYaz(repo, () => {
+      const sebeb = yoxla?.();
+      if (sebeb) return {dayan:true,sebeb};
+      return f(`https://api.github.com/repos/${repo}/contents/${HAL_YOL}`, {
+        method: "PUT", headers: { authorization: `Bearer ${token}`, "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
+        signal: AbortSignal.timeout(20000), body,
+      });
     }).catch(() => null);
+    if (r?.dayan) return r;
     if (!r) return { ok: false, status: 0 };
     if (r.status !== 409 || cehd === 2) return { ok: r.status === 200 || r.status === 201, status: r.status };
   }
@@ -325,7 +338,8 @@ async function kilidHazir(state, env, f, now) {
 function qebz(state, x, env, f, qaralama) {
   return async (net, mediaId) => {
     if (!["instagram","facebook","youtube","tiktok"].includes(net) && !(x.sahib && net === "telegram")) return;
-    const p = [...state.posted].reverse().find(p => p.id === String(x.id));
+    // Meta üçün əlavə rezerv ilkin TikTok qaralamasının ünvanını dəyişmir.
+    const p = state.posted.findLast(p => p.id === String(x.id) && (net!=="tiktok" || !p.capraz));
     if (!p || p.nets.includes(net) || (qaralama && (net !== "tiktok" || p.t !== qaralama.rezT))) return;
     qebzVaxtiniSaxla(p);
     p.nets.push(net);
@@ -340,7 +354,7 @@ function qebz(state, x, env, f, qaralama) {
 }
 // Növbədə köhnə keş bərpa olunsa belə, hər ictimai cəhd yalnız bir dəfə başlayır.
 // Cavab itəndə cəhdi geri açmırıq. Qaralamada bunun əvəzinə TikTok-un publish_id-si var.
-function sahibCehd(state, g, x, { env, f, now }) {
+function sahibCehd(state, g, x, { env, f, now, yoxla }) {
   return ardicil(state, async () => {
     const yer = structuredClone(state), v = {}, run = env.GITHUB_RUN_ID || "yerli";
     if (!await uzaqAl(yer, env, f, v)) return null;
@@ -360,11 +374,12 @@ function sahibCehd(state, g, x, { env, f, now }) {
     const yalniz = qalan.filter(n => plan.sahib.includes(n));
     if (!yalniz.length) return null;
     if (await kilidCanli(yer, env, f, now, run)) return null;
+    if (yoxla?.()) return null;
     for (const n of yalniz) if (n !== "tiktok") (p.cehdVaxt ||= {})[n] = now;
     kilidTut(yer, run, now);
     p.sahibCehd = g.cehd + 1;
     if (env.GITHUB_ACTIONS === "true") {
-      if (!v.sha || !(await uzaqYaz(env, f, yer, v).catch(() => null))?.ok) return null;
+      if (!v.sha || !(await uzaqYaz(env, f, yer, v, yoxla).catch(() => null))?.ok) return null;
     }
     birlesdir(state, yer);
     return { yalniz, saxla:qalan.filter(n => !yalniz.includes(n)) };
@@ -445,23 +460,41 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   const te = Q.tekrar(x, tarixce, now, {env});
   if (te) return { ok: false, sebeb: te };
   if (x._catib?.length) yalniz = yalniz.filter(n=>!x._catib.includes(n));
-  if (x._capraz) yalniz = yalniz.filter(n => (x._caprazNet || []).includes(n));
+  if (x._capraz) {
+    // Təkcə seçimin köhnə siyahısına etibar etmə. Birinci göndəriş
+    // hələ cavab gözləyə və ya qəbz uzaq jurnalda görünə bilər.
+    const Cpr = require("./capraz.cjs");
+    const rows = namized.posted.filter(p=>p.id===String(x.id));
+    const ilk = rows.find(p=>p.pay==="az" && p.nets?.some(n=>["facebook","instagram","youtube"].includes(n)));
+    if (!ilk || x.sahib || x.proqnoz || R.payOf(x)!=="az" ||
+        rows.some(p=>p.t>=Math.floor(now/1000) || (p.hash && p.hash!==x.hash) || (p.caprazIz && p.caprazIz!==x.temizIz)))
+      return {ok:false,sebeb:"qalan hesabın əvvəlki dərci və ya faylı təsdiqlənmədi"};
+    const qalan = Cpr.qalan(ilk,now,namized);
+    yalniz = yalniz.filter(n => qalan.includes(n) && x._caprazNet?.includes(n));
+  }
   if (!yalniz.length) return { ok:false, sebeb:"eyni video həmin hesaba yenidən verilib" };
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
   const sebeb = yoxla?.();
   if (sebeb) return {ok:false,sebeb};
   kilidTut(namized, is, now);
-  if (!kinoQalan) qeydPost(namized, { ...x, _rezerv:yalniz }, now, [], hava);
+  // Qalan hesabın öz rezervi olmalıdır. Əks halda əvvəlki 45 dəqiqənin
+  // qəbzinə birləşir, həm təkrar sorğu, həm də boş görünən yer yaranır.
+  const rezIz = !kinoQalan && env.GITHUB_ACTIONS==="true" ? require("node:crypto").randomUUID() : "";
+  if (!kinoQalan) qeydPost(namized, { ...x, _rezerv:yalniz, _rezIz:rezIz }, now, [], hava || x._capraz);
   if (env.GITHUB_ACTIONS === "true") {
-    let w = await uzaqYaz(env, f, namized, versiya).catch(() => null);
-    if (!w?.ok) {
+    let w = await uzaqYaz(env, f, namized, versiya, yoxla).catch(() => null);
+    if (w?.dayan) return {ok:false,sebeb:w.sebeb};
+    if (!w?.ok && rezIz && w?.status!==409) {
       // Cavab gecikəndə yazı düşmüş ola bilər. Jurnal bir az sonra görünə bilər.
       for (let oxu = 0; oxu < 3 && !w?.ok; oxu++) {
         if (oxu) await new Promise(r => setTimeout(r, 400));
         const yox = bos();
         if (!await uzaqAl(yox, env, f)) continue;
-        const p = (yox.posted || []).findLast(p => p.id === String(x.id) && p.proses && yalniz.every(n => !p.hedefler || p.hedefler.includes(n)));
+        if (String(yox.kilid?.run)!==String(is) || yox.kilid?.t!==now) continue;
+        const p = yox.posted.findLast(p => p.rezIz===rezIz && p.id===String(x.id) && p.t===Math.floor(now/1000) &&
+          p.proses && !p.nets?.length && p.hedefler?.length===yalniz.length &&
+          yalniz.every(n => p.hedefler.includes(n) && !p.cehdVaxt?.[n]));
         if (p) w = { ok: true, status: w?.status || 0 };
       }
     }

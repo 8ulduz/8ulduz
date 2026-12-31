@@ -89,16 +89,26 @@ async function tgAl(p, { env = process.env, f = globalThis.fetch, log = () => {}
 async function berpa(dir, p, opts = {}) {
   if (!dir || !p?.id) return false;
   const file = yol(dir, p.id);
-  if (fs.existsSync(file) && fs.statSync(file).size > 0) {
+  // Canlıda köhnə qəbzin izi yoxdursa yerli və R2 faylını həmin video
+  // sayma. İzi yalnız öz hesabımızdakı təsdiqli dərcdən bərpa etmək olar.
+  const env = opts.env || process.env;
+  const kes = p.caprazIz || (env.GITHUB_ACTIONS!=="true" && env.VIDEO_V2_CANLI!=="1");
+  const uyqun = buf => buf?.length && (!p.caprazIz || sha(buf)===p.caprazIz);
+  if (kes && fs.existsSync(file) && uyqun(fs.readFileSync(file))) {
     opts.log?.(p.id + " — yerli fayl var");
-    await saxlaUzaq(p.id, file, opts).catch(() => null);
     return true;
   }
-  const buf = await r2Al(p.id, opts) || (opts.fbDayan ? null : await fbAl(p, opts)) || await tgAl(p, opts);
-  if (!buf) return false;
+  let buf = kes && await r2Al(p.id,opts).catch(()=>null);
+  const anbardan = uyqun(buf);
+  if (!anbardan) {
+    buf = !opts.fbDayan && await fbAl(p,opts).catch(()=>null);
+    if (!uyqun(buf)) buf = await tgAl(p,opts).catch(()=>null);
+    if (!uyqun(buf)) return false;
+  }
   fs.mkdirSync(path.join(dir, "capraz"), { recursive: true });
   fs.writeFileSync(file, buf);
-  await saxlaUzaq(p.id, file, opts).catch(() => null);
+  p.caprazIz ||= sha(buf);
+  if (!anbardan) await saxlaUzaq(p.id, file, opts).catch(() => null);
   return true;
 }
 async function silUzaq(id, { env = process.env, f = globalThis.fetch } = {}) {
@@ -108,12 +118,14 @@ async function silUzaq(id, { env = process.env, f = globalThis.fetch } = {}) {
   return Boolean(d?.ok || d?.status === 404);
 }
 function qalan(p, now = Date.now(), state) {
-  if (!p || p.pay !== "az" || p.proqnoz) return [];
+  if (!p || p.pay !== "az" || p.proqnoz || p.botTesdiq) return [];
   // Eyni videonun Facebook və Instagram qəbzləri ayrı sətirlərdədir. Bir sətrin
   // hesabına baxmaq o biri hesabı yenidən açıq sayır.
   const rows = state ? (state.posted || []).filter(x => x && x.id === p.id) : [p];
   const nets = new Set(rows.flatMap(x => x.nets || []));
-  if (!nets.size) return [];
+  // Qaralama hələ ictimai dərc deyil. İlk qəbz digər hesablardakı
+  // aktiv cəhdlərin bitdiyi mənasına gəlmir.
+  if (!["facebook","instagram","youtube"].some(n=>nets.has(n)) || rows.some(x=>x.proses)) return [];
   // Köhnə təkhesablı qəbzlərin hamısını hər dövrədə soruşmaq Facebook həddini doldurur.
   const ilk = Math.min(...rows.map(x => Number(x.t) || now / 1000));
   if (!ADLAR.includes(p.id) && now - ilk * 1000 > 3 * 3600e3) return [];
@@ -121,10 +133,8 @@ function qalan(p, now = Date.now(), state) {
 }
 function isaretle(state) {
   for (const p of state.posted || []) {
-    if (ADLAR.includes(p.id) || qalan(p, Date.now(), state).length) {
-      const q = qalan(p, Date.now(), state);
-      if (q.length) p.qalan = q; else delete p.qalan;
-    }
+    const q = qalan(p, Date.now(), state);
+    if (q.length) p.qalan = q; else delete p.qalan;
   }
 }
 async function menbe(p, f = globalThis.fetch) {

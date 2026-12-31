@@ -36,8 +36,14 @@ async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K
     const haz = await H.hazir(state, env, f || globalThis.fetch, indi);
     if (!haz.ok) { setir(log, "kilid", haz.sebeb, env); return { quru: false, secimMs: 0 }; }
   } else await H.uzaqAl(state, env, f || globalThis.fetch);
-  const baglanan = await H.prosesBagla(state, env, f || globalThis.fetch, indi);
-  if (baglanan.length) setir(log, "post", "qəbzsiz rezerv bağlandı, təkrar göndərilmir: " + baglanan.join(", "), env);
+  // Köhnə cəhd yerli halda dərhal bağlanır. Uzaq qeyd eyni ardıcıl
+  // jurnaldadır, ona görə növbəti rezerv ondan qabağa keçmir.
+  const bagla = H.prosesBagla(state, env, f || globalThis.fetch, indi).then(ids=>{
+    if (ids.length) setir(log, "post", "qəbzsiz rezerv bağlandı, təkrar göndərilmir: " + ids.join(", "), env);
+  });
+  if (env.VIDEO_V2_MONTAJ === "1" && oyat)
+    require("./catdir.cjs").izle(bagla.catch(()=>setir(log,"kilid","köhnə cəhdlərin yazısı tamamlanmadı",env)));
+  else await bagla;
   const canli = state.rejim === "canli";
   // Təsdiqlər bölgüyə daxil deyil. Altıncı xəbərdən sonra dörd təsdiq gözləmə.
   const mühit = { ...env, VIDEO_AZ_BOLGU: "minimum", VIDEO_META_REDAKSIYA:"1", VIDEO_V2_CANLI: canli ? "1" : "0" };
@@ -89,7 +95,7 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
   if (!token) return { ok: false, sebeb: "açar yoxdur" };
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
   const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/video-v2-demon.yml/dispatches`, {
-    method: "POST",
+    method: "POST", signal: AbortSignal.timeout(15000),
     headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
     body: JSON.stringify({ ref: "main" }),
   });
@@ -98,7 +104,7 @@ async function novbeti(env = process.env, f = globalThis.fetch) {
 const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
 const LENT_ARA = 30000;
-let sonDurum = 0, sonLent = 0, sonSahib = 0, durumMetn = "", durumYuklendi = false;
+let sonLent = 0, sonSahib = 0;
 function gorunen(s) { return /v2 (hava|canli|post|gecikme|geri|seri|fetch|kilid|merhele|tesdiq|mix|sahib|montaj|kino|kvota|ölçü|mərhələ):/.test(s); }
 function vacibDurum(s) { return /v2 (hava|post|gecikme|canli|geri|tesdiq|kilid|az|sahib):/.test(s); }
 function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync(path.join(__dirname, "../../video-v2-rejim"), "utf8")) {
@@ -112,7 +118,7 @@ function baslangicRejimi(state, env, oxu = () => require("node:fs").readFileSync
   if (state.rejim !== "canli") state.seri = 0;
   return state.rejim;
 }
-const sonQrup = new Map();
+const jurnallar = new Map();
 const git = require("node:util").promisify(require("node:child_process").execFile);
 let yenilenir;
 function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
@@ -163,29 +169,55 @@ async function durumYaz(env, s, f = globalThis.fetch) {
   const gozle = Number.isFinite(ara) && ara >= 0 ? ara : DURUM_ARA;
   const setr = String(s).replace(/\s+/g, " ").slice(0, /v2 az:/.test(s) ? 1500 : 500) +
     (/^v2 (ölçü|mərhələ|montaj):/.test(s) ? " · " + new Date().toISOString().slice(11,19) : "");
-  durumMetn = durumKes(`${durumMetn}${setr}\n`);
+  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  const ad = repo + "/" + (env.GITHUB_RUN_ID || "yerli");
+  let j = jurnallar.get(ad);
+  if (!j) {
+    j = { metn:"", son:0, qrup:new Map(), yuklendi:false, yazilir:null, yenile:false };
+    jurnallar.set(ad,j);
+  }
+  j.metn = durumKes(`${j.metn}${setr}\n`);
   const qrup = /^v2 (az|sahib|kilid|post):/.exec(setr)?.[1];
   const indi = Date.now();
-  if ((!vacib && sonDurum && indi - sonDurum < gozle) ||
-      (qrup && sonQrup.has(qrup) && indi - sonQrup.get(qrup) < gozle)) return { ok:true, cached:true };
-  if (qrup) sonQrup.set(qrup,indi);
-  sonDurum = indi;
+  if ((!vacib && j.son && indi - j.son < gozle) ||
+      (qrup && j.qrup.has(qrup) && indi - j.qrup.get(qrup) < gozle)) return { ok:true, cached:true };
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!token) {
     if (env.GITHUB_ACTIONS === "true") console.log("::notice::v2 durum: GitHub açarı yoxdur");
     return { ok: false, sebeb: "açar yoxdur" };
   }
-  const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  if (qrup) j.qrup.set(qrup,indi);
+  j.son = indi;
+  // Eyni anda gələn təsdiqlər bir nüsxəyə yığılır. Yazı gedərkən
+  // vacib hadisə baş verərsə, yalnız son nüsxə növbəti sorğuya keçir.
+  j.yenile = true;
+  if (!j.yazilir) j.yazilir = Promise.resolve().then(async () => {
+    try {
+      let r;
+      do {
+        j.yenile = false;
+        r = await durumGonder(j,repo,token,env,f);
+        if (!r.ok) { j.son = 0; j.qrup.clear(); }
+      } while (j.yenile);
+      return r;
+    } finally { j.yazilir = null; }
+  });
+  return j.yazilir;
+}
+async function durumGonder(j,repo,token,env,f) {
   try {
-    if (!durumYuklendi) {
+    if (!j.yuklendi) {
       const varOlan = await f(`https://api.github.com/repos/${repo}/contents/${DURUM}?ref=video-v2-durum`, { headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" }, signal: AbortSignal.timeout(8000) });
-      const evvel = varOlan.ok ? await varOlan.json().catch(() => ({})) : {};
+      if (!varOlan.ok && varOlan.status !== 404) throw Error("əvvəlki vəziyyət oxunmadı");
+      const evvel = varOlan.ok ? await varOlan.json() : {};
+      if (evvel.sha && !evvel.content && evvel.size !== 0) throw Error("əvvəlki vəziyyət natamamdır");
       let kohne = "";
       if (evvel.content) { try { kohne = Buffer.from(String(evvel.content).replace(/\n/g, ""), "base64").toString("utf8"); } catch { kohne = ""; } }
-      if (kohne) durumMetn = durumKes(`${kohne}${durumMetn}`);
-      durumYuklendi = true;
+      if (kohne) j.metn = durumKes(`${kohne}${j.metn}`);
+      j.yuklendi = true;
     }
-    const r = await K.metnYaz(f, token, repo, DURUM, durumMetn, "Video v2 vəziyyəti", { yalnizBudaq: true });
+    j.yenile = false;
+    const r = await K.metnYaz(f, token, repo, DURUM, j.metn, "Video v2 vəziyyəti", { yalnizBudaq: true });
     if (!r?.ok && env.GITHUB_ACTIONS === "true") console.log(`::notice::v2 durum: yazılmadı HTTP ${r?.status || "?"} ${gizle(r?.sebeb || "", env).slice(0, 140)}`);
     return r || { ok: false };
   } catch (e) {

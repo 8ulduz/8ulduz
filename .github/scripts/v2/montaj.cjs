@@ -12,6 +12,29 @@ const sira = ["sahib", ...xeberler, "kino", "baxis"];
 // Xəbər kimi yoxlanıb təsdiq tələb edən nəticə ayrıca gözləyir.
 // Faylı yerində saxlayırıq. Növbəti xəbər yalnız boş qovluğa yazılır.
 const ehtiyat = "xeber-baxis";
+function isciMuhiti(env) {
+  return Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^TELEGRAM_API_|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_|^R2_/.test(n)));
+}
+// Birinci hesabın qəbzi var, amma arxivdə video yoxdur. Mənbədən bərpa
+// əsas prosesdə FFmpeg və OpenCV işlətməsin. Bütün yoxlamalar işçidə qalır.
+function caprazMontaj(x,{env,dir,state}) {
+  return new Promise(resolve=>{
+    const child = require("node:child_process").fork(__filename,[],{
+      env:{...isciMuhiti(env),GEMINI_QEYRI_VACIB:"1"}, timeout:360000,killSignal:"SIGKILL",
+      execArgv:[],stdio:["ignore","ignore","ignore","ipc"]
+    });
+    let hazir;
+    const dayan=()=>{ try { child.kill("SIGKILL"); } catch {} resolve(null); };
+    child.on("error",dayan);
+    child.on("message",msg=>{ if (msg?.hazir) hazir=msg.hazir; });
+    child.once("exit",code=>resolve(code===0 && hazir?.sec?.hash===x.hash && hazir.sec.id===x.id ? hazir : null));
+    if (process.platform==="linux" && child.pid>1) try { require("node:os").setPriority(child.pid,prioritet("baxis")); } catch {}
+    try {
+      const {posted,hash,kino,basketbolSon,emn}=state;
+      child.send({x,dir,xeber:false,state:{posted,hash,kino,basketbolSon,emn}},err=>{if(err) dayan();});
+    } catch { dayan(); }
+  });
+}
 function baxisaAyir(k, state, now) {
   const job = isler.get(k), x = job?.msg?.hazir?.sec;
   if (!x || x.id !== job.id || Q.avtomatik(x)) return;
@@ -237,7 +260,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
         // Sahibin videosunda silmə 15 dəqiqəyə qədər çəkə bilər.
         k === "baxis" ? 600000 : k === "sahib" ? 1200000 : 420000;
       if (timeout <= 0) return bitir({sebeb:"6 dəqiqə həddi"});
-      const e = Object.fromEntries(Object.entries(env).filter(([n]) => !/TOKEN|SECRET|PASSWORD|^OPEN_METEO_API_KEY$|^TELEGRAM_API_|^GH_|^FB_|^IG_|^YOUTUBE_|^TIKTOK_/.test(n)));
+      const e = isciMuhiti(env);
       // Önbaxış kvotanın yalnız qeyri-vacib payını işlədir (gemini-say.cjs).
       if (k === "baxis") e.GEMINI_QEYRI_VACIB = "1";
       // Asılı qalan bir model təzə xəbərin 30–60 saniyəsini aparmasın.
@@ -318,7 +341,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       isler.delete(k);
       continue;
     }
-    if (saxla && job.msg.hazir) continue;
+    // Təkcə xəbər həddi dolanda hazır şəxsi tapşırıq və önbaxış açıq qalır.
+    if (job.msg.hazir && (saxla === true || (saxla === "xeber" && xeberler.includes(k)))) continue;
     if (k === ehtiyat && T.gozleyen(state,now,job.msg.hazir.sec)) { isler.delete(k); continue; }
     if (k === ehtiyat && !pay.tesdiqYer) continue;
     if (k === "kino" && job.msg.hazir && (blok || !R.kinoYeri(pay,now) || Q.kinoYeri(state,now))) continue;
@@ -421,7 +445,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
 // xəbərin yerini tutmasın. Dərc, sahib və kino bu həddə daxil deyil.
 function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("node:child_process").spawnSync, xeber = false) {
   const ilk = x._derc || Date.parse(x.publishedAt);
-  const qal = () => Number.isFinite(ilk) && (xeber || Q.azSayilir(x)) ? Q.montajQal(saat()-ilk) : Infinity;
+  const qal = () => Number.isFinite(ilk) && (xeber || Q.azSayilir(x)) && !(x._capraz && x.davam) ? Q.montajQal(saat()-ilk) : Infinity;
   const bitdi = () => qal() <= 0;
   const vaxt = () => {
     const ms = qal();
@@ -494,4 +518,4 @@ function dayandir({ kill = process.kill, tap = ovladlar } = {}) {
   return say;
 }
 const sahibGedir = () => isler.has("sahib");
-module.exports = { yarimciq, dayandir, yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti };
+module.exports = { yarimciq, dayandir, yolVer, ovladlar, isler, hazirla, prioritet, baxisAra, nov, namelum, kinoHazir, xeberHazir, sahibGedir, xeberVaxti, caprazMontaj };

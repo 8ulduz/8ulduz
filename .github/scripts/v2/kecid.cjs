@@ -21,6 +21,18 @@ async function deyisen(f, token, repo, deyer) {
 }
 
 function vaxt() { return AbortSignal.timeout(8000); }
+// GitHub bir budaqdakı fərqli faylları da eyni ref üzərindən yeniləyir.
+// Yalnız PUT sorğularını sıralayırıq. Oxu, hazırlıq və təkrar yoxlamalar
+// növbədən kənardır. Başqa proseslə yarışda SHA yoxlaması qüvvədə qalır.
+const yazilar = new Map();
+function budaqYaz(repo, emel) {
+  const once = yazilar.get(repo) || Promise.resolve();
+  const is = once.then(emel);
+  const son = is.then(bitdi, bitdi);
+  yazilar.set(repo, son);
+  function bitdi() { if (yazilar.get(repo) === son) yazilar.delete(repo); }
+  return is;
+}
 async function faylPut(f, token, repo, yol, metn, branch, mesaj) {
   const url = `https://api.github.com/repos/${repo}/contents/${yol}`;
   let son = { ok: false, status: 0, sebeb: "" };
@@ -29,7 +41,8 @@ async function faylPut(f, token, repo, yol, metn, branch, mesaj) {
     const evvel = varOlan.ok ? await oxuJSON(varOlan) : {};
     const body = { message: mesaj, content: Buffer.from(metn).toString("base64"), branch };
     if (evvel.sha) body.sha = evvel.sha;
-    const put = await f(url, { method: "PUT", headers: basliq(token), body: JSON.stringify(body), signal: vaxt() });
+    const yaz = () => f(url, { method: "PUT", headers: basliq(token), body: JSON.stringify(body), signal: vaxt() });
+    const put = await (branch === "video-v2-durum" ? budaqYaz(repo,yaz) : yaz());
     const j = await oxuJSON(put);
     son = { ok: put.status === 200 || put.status === 201, status: put.status, sebeb: String(j.message || "").slice(0, 140) };
     if (son.ok || put.status !== 409) return son;
@@ -104,4 +117,4 @@ async function yaz(rejim, { env = process.env, fetch: f = globalThis.fetch, log 
   if (log) log(`v2 kecid: ${ok ? metn : sebeb}`);
   return { ok, sebeb, deyisen: dey.status, fayl: fayl.status };
 }
-module.exports = { yaz, deyisen, faylYaz, metnYaz, kohneIsiLegv };
+module.exports = { yaz, deyisen, faylYaz, metnYaz, budaqYaz, kohneIsiLegv };

@@ -14,7 +14,7 @@ const metadir = n => n === "facebook" || n === "instagram";
 const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 // Yalnız dərc sorğusundan ƏVVƏL bitdiyi təsdiqlənmiş həmin cəhd.
 // Sonrakı yükləmə, cavabsız dərc və qəbz öz yerini saxlayır.
-const bosaldi = (p,n) => p.pay==="sahib" && metadir(n) && !!p.cehdVaxt?.[n] &&
+const bosaldi = (p,n) => p.pay==="sahib" && !!p.cehdVaxt?.[n] &&
   p.derceCatmadi?.[n]===p.cehdVaxt[n];
 function hedefler(env, x) {
   const adlar = [];
@@ -99,6 +99,12 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
     xeberYer:pay.xeberYer && (!sec || azUstun),
     tesdiqYer:pay.tesdiqYer && (!sec || !azUstun) };
 }
+// Paralel montajlar üçün yer ayrılanda başqa bir xəbər dərc olunmamış
+// ola bilər. Hesab növbəsində üçüncü qəbzdən sonra dördüncü xəbər getməsin.
+function xeberHeddi(state,net,x,env,now) {
+  return ayri(env,net) && !x.proqnoz && !x.botTesdiq && payOf(x)==="az" &&
+    hesab(state,net,now,true,true).xeberSay>=AZ_SAAT;
+}
 // İmzalı paket ilk göndərişdə və bərpada eyni yer qaydasına tabedir.
 function sahibQutu(state,now,env) {
   const d = state.tiktok;
@@ -127,7 +133,7 @@ function avtoQutuYeri(state,now,env) {
   return h.yer && h.say + h.rezerv < h.hedd-1;
 }
 function qaralamaYeri(state, now, env, x) {
-  const hazir = state.posted?.findLast(p=>p.id===String(x?.id));
+  const hazir = state.posted?.findLast(p=>p.id===String(x?.id) && !p.capraz);
   const avto = x && Q.avtomatik(x) && hazir?.hash && hazir.hash===x.hash &&
     !hazir.nets.includes("tiktok") && hazir.nets.some(n=>["instagram","facebook","youtube"].includes(n));
   if (x?.tesdiqli || x?.sahib) return env.TIKTOK !== "0" && sahibQutu(state,now,env).yer;
@@ -244,4 +250,4 @@ function hesabat(plan) {
       " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY))
   ).join(", ");
 }
-module.exports = { avtoQutuYeri, hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin };
+module.exports = { avtoQutuYeri, hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin, xeberHeddi };

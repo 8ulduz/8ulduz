@@ -41,12 +41,16 @@ const { hedefler, fbSehife, qaralamaYeri } = require("./ritm.cjs");
 // Hazır video bir şəbəkəyə çıxıbsa və ya 6 dəqiqə içində göndəriş
 // başlayıbsa, qalan hesablar gecikməyə görə kəsilmir. Təkrar və təhlükəsizlik qalır.
 const vaxtBitdi = x => Boolean(x.xeberSon && !x.davam && Date.now() >= x.xeberSon);
+function qebzVar(x,state,net) {
+  const uygun = p => p.id===String(x.id) && (!p.hash || !x.hash || p.hash===x.hash) &&
+    p.nets?.some(n=>net ? n===net : ["instagram","facebook","youtube"].includes(n));
+  return state?.posted?.some(uygun) || state?.evvel?.some(uygun);
+}
 function davamEt(x, state) {
   if (!x || x.sahib) return;
-  const p = [...(state?.posted || []), ...(state?.evvel || [])].findLast(p => p.id === String(x.id));
-  // Qəbz varsa qalan hesablar gedir. Pəncərə açıqkən başlamış göndəriş
-  // də eyni hazır faylı o biri hesaba çatdırır.
-  if (p?.nets?.length || (x.xeberSon && Date.now() < x.xeberSon)) x.davam = true;
+  // Vaxtında başlamış yükləmə tamamlanır. Faktiki ilk dərcdən
+  // dərhal əvvəl vaxt və həmin vaxtadək gələn qəbzlər yenidən yoxlanır.
+  if (qebzVar(x,state) || (x.xeberSon && Date.now() < x.xeberSon)) x.davam = true;
 }
 function fbLimit(e) {
   const msg = e?.message || "";
@@ -84,7 +88,7 @@ function metaEnv(env,x) {
   // Şəxsi əmrlər və imzalı təsdiqlər son boş API yerlərindən də
   // istifadə edir. Hesabın öz 24 saatlıq həddi dərcdən qabaq yoxlanır.
   if (env.VIDEO_META_REDAKSIYA==="1" && (x.sahib || x.botTesdiq)) e.IG_KVOTA_PAY="0";
-  if (x.xeberSon && !e.VIDEO_IG_WAIT_S)
+  if (x.xeberSon && (!x.davam || x.xeberSon>Date.now()) && !e.VIDEO_IG_WAIT_S)
     e.VIDEO_IG_WAIT_S=String(Math.max(1,Math.ceil((x.xeberSon-Date.now())/1000)));
   return e;
 }
@@ -146,19 +150,29 @@ async function fbIg(file, x, deps) {
         const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : tez ? igSorqu : f;
         if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
         if (vaxtBitdi(x)) return;
-        // Uzun Facebook videosu birbaşa dərc olunur. Reels və Instagram isə
-        // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
-        if (n.name === "facebook" && fbSehife(x)) derc?.(n.name);
-        const on = n.name==="instagram" && x.sahib && deps.igOn ? await deps.igOn : null;
-        const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
-          Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
-        const r = await n.post({ ...meta }, buf, sor, log, async () => {
-          if (vaxtBitdi(x)) return "6 dəqiqə həddi";
+        const qadağa = () => {
+          if (x.xeberSon && Date.now()>=x.xeberSon && !posted.length && !qebzVar(x,state)) return "6 dəqiqə həddi";
+          if (!x.sahib && !x._berpa && qebzVar(x,state,n.name)) return "hesabın qəbzi artıq var";
           if (state?.fasileSon?.[n.name] > Date.now()) return "hesab fasiləsi";
+          if (!temizMontaj(file,x,deps)) return "montaj dəyişib";
+          if (state && require("./ritm.cjs").xeberHeddi(state,n.name,x,env,Date.now())) return "saatlıq xəbər həddi";
+          return "";
+        };
+        const dercOnu = async () => {
+          const sebeb = qadağa();
+          if (sebeb) return sebeb;
           dercBasladi=true;
           derc?.(n.name);
           return "";
-        }, {onKonteyner, ...(tez && {dercSira,sonVaxt:x.xeberSon,fon:C.izle})});
+        };
+        const dercOpts = tez ? {dercSira,sonVaxt:x.davam ? undefined : x.xeberSon,fon:C.izle} : {};
+        // Uzun Facebook videosu birbaşa dərc olunur. Reels və Instagram isə
+        // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
+        if (n.name === "facebook" && fbSehife(x) && await dercOnu()) return;
+        const on = n.name==="instagram" && x.sahib && deps.igOn ? await deps.igOn : null;
+        const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
+          Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
+        const r = await n.post({ ...meta }, buf, sor, log, dercOnu, {onKonteyner,...dercOpts});
         if (r?.ok && (r.id || r.link)) {
           posted.push({ net: n.name, id: r.id || "", link: r.link || "" });
           qebzler.push(qebziYaz(n.name, r.id));
@@ -167,20 +181,15 @@ async function fbIg(file, x, deps) {
         else {
           const sebeb = String(r?.skip || r?.error || (vaxtBitdi(x)?"6 dəqiqə həddi":"alınmadı"));
           log(`v2 post: ${n.name} — ${gizle(sebeb, env).slice(0, 180)}`);
-          if (n.name === "instagram" && /ProcessingFailedError/.test(sebeb) && !x._igYeniden) {
+          if (n.name === "instagram" && /ProcessingFailedError/.test(sebeb) && !dercBasladi && !x._igYeniden && !qadağa()) {
             x._igYeniden = true;
             const olcu = require("./media.cjs").probe(file);
             const kod = await require("../sosial-video.cjs").igKodla(buf, Math.min(buf.length, 12e6), olcu?.duration || Number(x.duration) || 30, log, {
               argsOf: (inp, out, hedefB, dur) => require("../sosial-video.cjs").igKodlaArgs(inp, out, hedefB, dur).flatMap(a => a === "copy" ? ["aac", "-b:a", "128k"] : [a]),
             });
-            if (kod) {
+            if (kod && !qadağa()) {
               log("v2 post: instagram — fayl IG formatına yenidən kodlandı, bir dəfə təkrar");
-              const r2 = await n.post({ ...meta }, kod, sor, log, async () => {
-                if (vaxtBitdi(x)) return "6 dəqiqə həddi";
-                dercBasladi = true;
-                derc?.(n.name);
-                return "";
-              });
+              const r2 = await n.post({ ...meta }, kod, sor, log, dercOnu, dercOpts);
               if (r2?.ok && (r2.id || r2.link)) {
                 posted.push({ net: n.name, id: r2.id || "", link: r2.link || "" });
                 qebzler.push(qebziYaz(n.name, r2.id));

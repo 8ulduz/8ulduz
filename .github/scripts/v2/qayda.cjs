@@ -396,13 +396,26 @@ function eyniXeber(a,b) {
 }
 const redaksiyaXeberi = x => !x?.sahib && !x?.kino && !["kino","maraqli","hesab"].includes(x?.m) &&
   (xeberdir(x) || x?.nov === "ig");
+// Eyni xəbərin sonrakı Meta qəbzi ayrıca hesab tarixçəsinə düşür,
+// ümumi bölgü və hadisə müqayisəsində isə yalnız ilk xəbər sayılır.
+// Hər hesabın ayrıca ritmində yalnız həmin hesaba aid sətirlər var.
+function ilkDercler(rows=[]) {
+  if (!rows.some(p=>p?.capraz)) return rows;
+  const varOlan=new Set(rows.filter(p=>p && !p.capraz && p.nets?.length).map(p=>p.id));
+  return rows.filter(p=>{
+    if (!p?.capraz) return true;
+    if (varOlan.has(p.id) || !p.nets?.length) return false;
+    varOlan.add(p.id);
+    return true;
+  });
+}
 function bagliXeberler(x,state,now) {
   if (!x) return [];
   const ad = x.title || x.text, hadise = hadisə(x), sec = Math.floor(now/1000);
   const iz = redaksiyaXeberi(x) && hadiseIzi({title:ad,hadise});
   const guclu = iz && ferqlendirici(iz.metn);
   const eyni = [];
-  for (const p of state.posted || []) {
+  for (const p of ilkDercler(state.posted || [])) {
     if (!p || (x.sahib && x._yeniden && kohneRezerv(p,x,x._yeniden))) continue;
     // Başlığı eyni qalsa da ayrı tarixlərin proqnozu ayrı xəbərdir.
     // Fayl, kadr, nitq və ID təkrarı bundan əvvəl ayrıca yoxlanılır.
@@ -494,7 +507,8 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
   for (const p of state.posted || []) {
     if (!p || kec(p)) continue;
     if (x?.hash && p.hash && p.hash === x.hash && !caprazOz(p)) return "eyni media hash";
-    if (x?.nitqIzi && p.nitqIzi && MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
+    if (x?.nitqIzi && p.nitqIzi && !(caprazOz(p) && x.hash && p.hash===x.hash) &&
+        MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
     if (x?.goruntuIzi && p.goruntuIzi && !caprazOz(p) && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)) return "eyni video kadrları";
     if (x?.id && (String(p.id) === String(x.id) || (x._avtoId && x._avtoId === p.id) || p._avtoId === x.id) &&
         (p.nets?.length || p.cehdVaxt && Object.keys(p.cehdVaxt).length || p.derceCatmadi && Object.keys(p.derceCatmadi).length ||
@@ -677,7 +691,7 @@ function elavePaylasim(p, pay = payNovu(p)) {
 const redaksiya = p => p && ["az","diger"].includes(payNovu(p));
 function bolgu(state, now, minimum = false) {
   const gun = baku(now).day;
-  const s = (state.posted || []).filter(p => redaksiya(p) && (p.nets?.length || (p.proses && now/1000 - p.t < 900)) && baku(p.t * 1000).day === gun);
+  const s = ilkDercler(state.posted || []).filter(p => redaksiya(p) && (p.nets?.length || (p.proses && now/1000 - p.t < 900)) && baku(p.t * 1000).day === gun);
   const blok = s.slice(s.length - s.length % AZ_ONLUQ);
   const az = blok.filter(p => payNovu(p) === "az").length, tesdiq = blok.length - az;
   return { az, tesdiq, xeberYer: minimum || az < AZ_SAY, tesdiqYer: tesdiq < AZ_ONLUQ - AZ_SAY };

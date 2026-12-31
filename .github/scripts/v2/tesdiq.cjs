@@ -108,11 +108,13 @@ async function jurnal(repo, token, f) {
     return Array.isArray(list) && j.sha ? { list, sha: j.sha } : null;
   } catch { return null; }
 }
-async function qerarAl(env, f = globalThis.fetch) {
+async function qerarAl(env, f = globalThis.fetch, { deqiq = false } = {}) {
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || env.GH_TOKEN || "").trim();
-  if (!token || typeof f !== "function") return [];
+  if (!token || typeof f !== "function") return deqiq ? null : [];
   const repo = env.VIDEO_V2_REPO || env.GITHUB_REPOSITORY || "8ulduz/8ulduz";
-  return (await jurnal(repo, token, f))?.list || [];
+  const hal=await jurnal(repo,token,f);
+  if (deqiq && !hal?.sha) return null;
+  return hal?.list || [];
 }
 async function qerarYaz(env, qerar, f = globalThis.fetch) {
   const token = String(env.GH_TOKEN || env.GITHUB_TOKEN || "").trim();
@@ -125,11 +127,11 @@ async function qerarYaz(env, qerar, f = globalThis.fetch) {
     if (!hal) return false;
     if (hal.list.some(q => q?.imza === qerar.imza)) return true;
     const list = [...hal.list, qerar].slice(-40);
-    const r = await f(unvan(repo), {
+    const r = await require("./kecid.cjs").budaqYaz(repo, () => f(unvan(repo), {
       method: "PUT", headers: { ...basliqlar(token), "content-type":"application/json" }, signal: AbortSignal.timeout(8000),
       body: JSON.stringify({ branch:"video-v2-durum", message:"Video v2 təsdiq", sha:hal.sha,
         content:Buffer.from(JSON.stringify(list)).toString("base64") }),
-    });
+    }));
     if (r.status !== 409 && r.status !== 422) return r.ok;
   }
   return false;
