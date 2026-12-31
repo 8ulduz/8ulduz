@@ -36,6 +36,10 @@ Instagram-da yeni kadr təkrarı yalnız həmin hesaba fasilə qoyur. İlk hadis
 
 Hər dərcdən əvvəl son məlum nəzarətçi qaydaları yoxlanır. Oxuma alınmayanda yeni dərc gözləyir və 10 saniyədən sonra oxuma yenidən mümkündür. Platforma limitləri ayrıca saxlanır. Nəzarətçinin cavabı və ya TikTok qutusunun açılması başqa hesabın məhdudiyyətini götürmür. Qəbzi itmiş göndəriş avtomatik təkrarlanmır.
 
+Kino məhdudiyyəti olan hesab seçim, rezerv və göndərişdən çıxarılır. Hesab göstərilməyibsə və ya adı tanınmırsa, kino bütün hesablarda bağlı qalır.
+
+Hər təzə xəbərin montajı ilk dərcin altı dəqiqəlik vaxtına tabedir. Montajçı son yoxlamaya və dərcə qalan vaxtın beşdə birini, ən azı 15 və ən çoxu 45 saniyə saxlayır. Adi kodlama və kadr bərpası eyni son həddi bölüşür. Bərpa vaxtında bitməsə, yerli xəbər üçün fərqli orijinal mənbə ilk vaxtla yenidən yoxlanır.
+
 ## Yoxlama
 
 Layihənin kökündə Linux, Node.js, FFmpeg, FFprobe və Python üçün OpenCV ilə işlədin.

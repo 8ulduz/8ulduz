@@ -32,7 +32,7 @@ async function isle({state,env,dir,log,now,f,opts,blokla,gozle}) {
   const p=state.posted.findLast(p=>p.id===g.id);
   if (!p || p.t!==g.rezT || now-p.t*1000>=1800000 || Q.gunBasi(now)!==Q.gunBasi(p.t*1000) ||
       p.kinoIz!==g.iz || p.nets.includes(g.net) || p.cehdVaxt?.[g.net] || p.hedefler?.includes(g.net)) return sil();
-  if (gozle || g.sonra>now || !R.plan(state,now,env).diger.includes(g.net)) return;
+  if (gozle || g.sonra>now || !R.plan(state,now,env,{kino:true}).diger.includes(g.net)) return;
   // Hər dövrədə böyük faylı açma. Eyni işçinin ikinci cəhdini də saxla.
   g.sonra=now+30000;
   const file=path.join(dir,ad(g)+".mp4");
@@ -45,6 +45,7 @@ async function isle({state,env,dir,log,now,f,opts,blokla,gozle}) {
     const r=await H.rezerv(state,x,{env,fetch:f,now,kinoQalan:g});
     if (!r.ok) return;
     C.basla(file,async copy=>{
+      if (R.gonderisBagli(state,g.net,x,Math.max(now,state.nezaretFasile?.t || 0))) return;
       const nets=await (opts.paylas || require("./paylas.cjs").paylas)(copy,x,{
         env,fetch:f,log,state,yalniz:r.yalniz,qebz:H.qebz(state,x,env,f)});
       const catdi=nets?.some(n=>n.net===g.net);

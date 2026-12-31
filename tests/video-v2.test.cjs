@@ -386,7 +386,11 @@ test("ingilis başlıq və real olmayan görüntü paylaşılmır", async () => 
   assert.ok(tabi.log.some(s => /Nico Paz-dan növbəti ustalıq nümayişi/.test(s)));
 });
 
-test("paylaşmadan əvvəl id, hash və hadisə yazılır", async () => {
+test("paylaşmadan əvvəl id, hash və hadisə yazılır", async t => {
+  const VB = require("../.github/scripts/video-blok.cjs");
+  VB._sifirla();
+  t.after(VB._sifirla);
+  let oxunur = false;
   const dir = tmp();
   const mp4 = path.join(dir, "src.mp4");
   fs.writeFileSync(mp4, Buffer.alloc(32));
@@ -394,6 +398,8 @@ test("paylaşmadan əvvəl id, hash və hadisə yazılır", async () => {
   const f = async (url, opt = {}) => {
     const method = opt.method || "GET";
     if (String(url).includes("/git/ref/heads/video-v2-durum")) return { ok: true, status: 200, json: async () => ({}) };
+    if (String(url).includes("/contents/dayan.json?") && oxunur)
+      return {ok:true,status:200,json:async()=>({sha:"test",content:Buffer.from(JSON.stringify(VB.bos())).toString("base64")})};
     if (method === "PUT") {
       saxlan = JSON.parse(Buffer.from(JSON.parse(opt.body).content, "base64").toString());
       return { ok: true, status: 201, json: async () => ({}) };
@@ -416,6 +422,11 @@ test("paylaşmadan əvvəl id, hash və hadisə yazılır", async () => {
     sorgu: async prompt => String(prompt).startsWith("Sən") ? { red: "", azXeber:true, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", basliq: "Bakıda yol çöküb, maşın çuxurda qalıb", kino: false, film: "", ortuk: [] } : { uygun: true, eded: false, tesvir: "Bakıda yol çöküb, maşın çuxurda qalıb.", altyazi: [] },
     paylas: async () => { posted++; return [{ net: "facebook", link: "https://www.facebook.com/reel/1" }]; },
   });
+  await ortaq(H.bos(), "11");
+  assert.equal(posted,0,"nəzarətçi 404 qaytardı, oxunmayan siyahı boş sayılmır");
+  assert.equal(saxlan,null);
+  oxunur = true;
+  VB._sifirla();
   const bir = await ortaq(H.bos(), "11");
   assert.equal(posted, 1);
   assert.equal(bir.post.includes("facebook"), true);

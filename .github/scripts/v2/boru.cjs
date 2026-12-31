@@ -23,6 +23,11 @@ const kohneYazildi = new Set();
 const sonDovr = new WeakMap();
 const Nezaret = require("./nezaret.cjs");
 
+// TikTok qaralaması təkbaşına gündəlik kino yerini tutmur.
+function kinoBagli(blok,env,now) {
+  return !blok || !R.hedefler(env,{}).some(n=>n!=="tiktok" && !Nezaret.kinoBagli(null,n,now,blok));
+}
+
 function yerliKanal(x) { return (x?.nov === "fb" && M.urlOlur(x.url,x)) || M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab") || (x?.nov === "rss" && M.saytTesdiqli(x)); }
 function siyasetVarsayilan() {
   let app, VK, xeta = "";
@@ -289,7 +294,7 @@ async function boru(opts = {}) {
       else await qalan().catch(()=>setir(log,"post","qalan hesab yoxlanmadı",env));
     }
     // Növbə müvəqqəti dolsa da arxivi axtar, növbəti səhnəni hazır saxla.
-    if (!fasilə && !sahibGozleyir && !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now))) {
+    if (!fasilə && !sahibGozleyir && !kinoBagli(blok,env,now)) {
       try { film = require("./sahne.cjs").namized(state,now,dir,env,log); }
       catch { setir(log,"kino","arxiv alınmadı, növbəti dövrədə yoxlanacaq",env); }
     }
@@ -299,8 +304,8 @@ async function boru(opts = {}) {
       catch { setir(log,"hava","buraxılış hazırlanmadı, növbəti dövrədə yoxlanacaq",env); }
     }
     const kinoHazir = !fasilə && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").kinoHazir() &&
-      !Q.kinoYeri(state,now) && R.kinoYeri(pay,now) &&
-      !["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
+      !Q.kinoYeri(state,now) && R.kinoYeri(R.plan(state,now,env,{kino:true}),now) &&
+      !kinoBagli(blok,env,now);
     const xeberHazir = env.VIDEO_V2_MONTAJ === "1" && pay.xeberYer && require("./montaj.cjs").xeberHazir();
     const ustun = sahibGozleyir || xeberHazir || kinoHazir || (sira.some(Q.azSayilir) && pay.ustun);
     // Təkrar montajın öz yeri qalır. İlk cəhd gözləmirsə, imzalı
@@ -337,8 +342,7 @@ async function boru(opts = {}) {
   }
   if (film) sira.splice(sira.some(Q.azSayilir) ? 1 : 0, 0, film);
   if (canli && env.VIDEO_V2_MONTAJ === "1") {
-    const VB = require("../video-blok.cjs");
-    const kinoBlok = ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(blok,net,now));
+    const kinoBlok = kinoBagli(blok,env,now);
     // Şəxsi video daima birinci çatdırılır. Onun montajı gedərkən
     // ayrıca xəbər işçisinin 6 dəqiqəlik pəncərəsi boş keçməsin.
     const namizedler = sahibGozleyir ? sexsiNovbe() :
@@ -375,7 +379,7 @@ async function boru(opts = {}) {
       (x._berpa && (VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
        VE.blokSebebi(Q.menbe(x),{env,state:{emn},fayl:hazir.out}))) ||
       VE.blokSebebi(x,{env,state:{emn},fayl:hazir.out}) || (!icaze && !VE.istisnaVar(x,env) && siyaset(x)) ||
-      (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !R.plan(state,now,env).tesdiqYer)) ||
+      (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !R.plan(state,now,env,{kino:true}).tesdiqYer)) ||
       Nezaret.sebeb(state,x,now);
     if (red || !fs.existsSync(hazir.out) || require("./qaralama.cjs").iz(hazir.out) !== hazir.iz) {
       if (x._kataloq) require("./sahne.cjs").yeniden(state,now,x.id);
@@ -686,10 +690,10 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   }
   if (sec.kino && !sec.sahib) {
     sec.dil = "az";
-    if (!R.plan(state,now,env).tesdiqYer) return { ok:false, sebeb:"kino üçün yer yoxdur" };
+    if (!R.plan(state,now,env,{kino:true}).tesdiqYer) return { ok:false, sebeb:"kino üçün yer yoxdur" };
     if (!opts.hazirla && env.GITHUB_ACTIONS === "true") {
       const VB = require("../video-blok.cjs"), d = await VB.oxuTez(env, {f, log, now});
-      if (!d || ["facebook","instagram","youtube","tiktok"].some(net => VB.kinoBlok(d,net,now))) return {ok:false,sebeb:"kino üzrə aktiv blok"};
+      if (kinoBagli(d,env,now)) return {ok:false,sebeb:"kino üzrə aktiv blok"};
     }
   }
   danisiq = require("../video-yazi.cjs").yazisiz(danisiq);
@@ -853,7 +857,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const fonlu = cedvel.qalan.filter((_,i)=>cedvel.olculer?.[i]?.fon!==false || cedvel.olculer[i].lovhe===true);
   for (let cehd=0; ; cehd++) {
     // Yazının arxası nə qədər çox kadrda çəkilsə, nəticə o qədər təmizdir.
-    // Təzə xəbərdə son yoxlamaya və yükləməyə 95 saniyə saxlanır.
+    // Son yoxlama və yükləmə üçün vaxtı media.render qalan müddətdən ayırır.
     const qalan = asli ? Q.TEZE_MAX_SAN : Q.montajQal(gec())/1000;
     montajOpts.qalanMs = Math.max(0, qalan*1000);
     if (montajOpts.teze) MD.olcu?.("başlayır, video "+Math.round(montajOpts.duration)+" s, nişan "+montajOpts.ortuk.length+", başlıq "+montajOpts.zolaqlar.length+", qalan "+Math.round(qalan)+" s");

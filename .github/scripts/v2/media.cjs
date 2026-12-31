@@ -374,6 +374,16 @@ function altBlok(title, duration, dest, { width, height, yazilar, obyektler = []
 // Yazı görüntüdən təmiz silinmirsə, video itmir: lövhənin olduğu hissə
 // kəsilir, əsl görüntünün qalanı göstərilir.
 function render(o, run = spawnSync) {
+  if (o.teze && !o.sahib && Number.isFinite(o.qalanMs)) {
+    // İkinci kəsim və FFprobe birinci cəhdlə eyni müddəti bölüşür.
+    // 85 saniyə qalanda sabit 45 saniyəlik ehtiyat 54 saniyəlik
+    // çəkilişin bərpasını erkən kəsirdi. Son yoxlama və ilk dərc üçün
+    // qalan vaxtın beşdə birini (15–45 s) saxla. Əsas hədd dəyişmir.
+    const ehtiyat = Math.max(15000, Math.min(45000, Math.ceil(o.qalanMs/5)));
+    const ms = Math.min(120000, Math.floor(o.qalanMs)-ehtiyat);
+    if (ms<=0) return {ok:false,sebeb:"6 dəqiqə həddi"};
+    o = {...o, montajSon:Date.now()+ms};
+  }
   const r = cek(o,run);
   if (r.ok) return r;
   if (r.kesile && r.sebeb === require("../video-berpa.cjs").AGIR) return cek({...o,kesik:true},run);
@@ -396,6 +406,7 @@ function kenarKesilir(o, run) {
   } catch { return false; }
 }
 function cek(o, run) {
+  if (o.montajSon!=null && Date.now()>=o.montajSon) return {ok:false,sebeb:"6 dəqiqə həddi"};
   if (!String(o.title || "").trim()) return { ok:false, sebeb:"8ulduz.az başlığı yoxdur" };
   const xeta = {ok:false,sebeb:"orijinal video oxunmadı"};
   const stat = () => o.file && fs.statSync(o.file,{throwIfNoEntry:false});
@@ -512,6 +523,9 @@ function yig(o,alt,run) {
     "[t][lg]overlay=" + alt.textX + ":" + alt.logoY + ":format=yuv420:eof_action=repeat:repeatlast=1[branded]";
   args.splice(vi >= 0 ? vi : fi, 2, "-filter_complex", graph);
   args[mi+1] = "[branded]";
+  const xeberMs = o.montajSon == null ? 120000 : Math.min(120000,o.montajSon-Date.now());
+  // Node üçün timeout=0 müddətsiz proses deməkdir.
+  if (xeberMs<=0) return {ok:false,sebeb:"6 dəqiqə həddi"};
   let r;
   if (axin) {
     // -t çıxış seçimidir, son -i parametrindən sonra qalmalıdır.
@@ -519,7 +533,7 @@ function yig(o,alt,run) {
       "-s",width+"x"+height,"-r",String(fps),"-threads:v","1","-i","pipe:0");
     r = run("python3", [path.join(__dirname,"../video-berpa.py"),path.resolve(o.file),o.out,...args], {
       input:JSON.stringify({ortuk:o.ortuk || [],zolaqlar:o.sil,guc:o.guc,setirler:o.ic ? [o.ic.y,o.ic.y+o.ic.h] : null,pencere:o.ic ? [o.ic.x,o.ic.y,o.ic.w,o.ic.h] : null,duration:o.duration,yazilar:o.yazilar,ortukSon:o.ortukSon,trim:o.trim,fps,width,height,teze:!!o.teze,sahib:!!o.sahib,vaxt:o.silVaxt,...(o.kesile && {kesile:true})}),
-      encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? Math.max(20000, Math.min(120000, (Number(o.qalanMs) || 305000) - 45000)) : DUNYA_MS,killSignal:"SIGKILL"
+      encoding:"utf8",timeout:o.sahib ? sahibMs(o.duration) : o.teze ? xeberMs : DUNYA_MS,killSignal:"SIGKILL"
     });
     // Montajın hansı addımda ləngidiyi jurnalda görünsün.
     const olcu=/^OLCU ([\w .,()]{1,160})$/m.exec(r.stderr || "")?.[1];
@@ -528,7 +542,7 @@ function yig(o,alt,run) {
     if (/^AGIR/.test(r.stdout || "")) return {ok:false,sebeb:require("../video-berpa.cjs").AGIR};
     if (!/^OK [1-9]\d*/.test(r.stdout || "")) return {ok:false,sebeb:"mənbə nişanının kadrlar üzrə bərpası alınmadı"};
     o.anlar = (/ ANLAR ([\d. ]+)/.exec(r.stdout)?.[1] || "").split(" ").map(Number).filter(t=>t>0);
-  } else r = run("ffmpeg", args, { timeout: uzun ? 210000 : o.teze || o.sahib ? 120000 : 240000, killSignal: "SIGKILL" });
+  } else r = run("ffmpeg", args, { timeout: uzun ? 210000 : o.teze ? xeberMs : o.sahib ? 120000 : 240000, killSignal: "SIGKILL" });
   if (r.error?.code==="ETIMEDOUT") return {ok:false,sebeb:"FFmpeg vaxtı bitdi (timeout)"};
   const hazir = r.status === 0 && fs.existsSync(o.out) && fs.statSync(o.out).size > 0;
   if (!hazir) {

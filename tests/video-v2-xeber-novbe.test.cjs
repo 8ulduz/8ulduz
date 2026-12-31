@@ -344,9 +344,10 @@ test("Yeri yalnız kadrda təsdiqlənmiş xəbər nişan qaldıqda başqa redaks
   assert.equal(state.menbeQaliq?.length||0,1);
 });
 
-test("Nişan yazıya toxunanda və ya iri yazı silinməyəndə eyni xəbərin fərqli faylı ilk tarixlə seçilir",t=>{
+test("Nişan yazıya toxunanda, silinməyəndə və ya bərpa vaxtı bitəndə fərqli fayl ilk tarixlə seçilir",t=>{
   const M=require("../.github/scripts/v2/menbe.cjs");
   for (const [addim,sebeb] of [["yoxlama","mənbə örtüyü qorunan yazı ilə kəsişir"],
+    ["ffmpeg","Bərpa və montaj vaxtı bitdi (timeout)"],
     ["ffmpeg","iri mənbə yazısı hərəkətli çəkilişdə təmiz silinmir"]]) {
     const {state,poll,jobs}=sinaq(t);
     const bir={...yerli,source:"Oxu.az",url:"https://cdn4.telesco.pe/a",_derc:now-20000};

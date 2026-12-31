@@ -30,7 +30,8 @@ function nezaretYenile(state, blok, now) {
   }
   const sonlar = VB.fasileler(blok,now);
   const daimi = VB.aktiv(blok,now).filter(b=>b.tip==="fasile" && b.sebeke && b.bitir==null).map(b=>b.sebeke);
-  state.nezaretFasile = {t:now, sonlar, daimi, bagli:!!VB.umumiBlok(blok,now,true)};
+  const kino = VB.aktiv(blok,now).filter(b=>b.tip==="kino").map(({tip,sebeke,bitir})=>({tip,sebeke,bitir}));
+  state.nezaretFasile = {t:now, sonlar, daimi, kino, bagli:!!VB.umumiBlok(blok,now,true)};
   return Object.entries(sonlar).filter(([n,t]) => evvel?.sonlar?.[n] !== t);
 }
 function nezaretSonu(state,n,now) {
@@ -45,7 +46,7 @@ function fasileSonu(state,n,now) {
 function gonderisBagli(state,n,x,now=Date.now()) {
   // Qaralama qutusunun yerli gözləməsini TikTok özü yenidən yoxlayır.
   const son = n==="tiktok" ? nezaretSonu(state,n,now) : fasileSonu(state,n,now);
-  return son>now || !!Nezaret.sebeb(state,x,now);
+  return son>now || !!(x?.kino && Nezaret.kinoBagli(state,n,now)) || !!Nezaret.sebeb(state,x,now);
 }
 function hedefler(env, x) {
   const adlar = [];
@@ -164,6 +165,7 @@ function avtoQutuYeri(state,now,env) {
   return h.yer && h.say + h.rezerv < h.hedd-1;
 }
 function qaralamaYeri(state, now, env, x) {
+  if (x?.kino && Nezaret.kinoBagli(state,"tiktok",now)) return false;
   const hazir = state.posted?.findLast(p=>p.id===String(x?.id) && !p.capraz);
   const avto = x && Q.avtomatik(x) && hazir?.hash && hazir.hash===x.hash &&
     !hazir.nets.includes("tiktok") && hazir.nets.some(n=>["instagram","facebook","youtube"].includes(n));
@@ -171,7 +173,8 @@ function qaralamaYeri(state, now, env, x) {
   return Boolean(avto && avtoQutuYeri(state,now,env));
 }
 function plan(state, now, env, x = {}) {
-  const adlar = hedefler(env, x._berpa ? x : {sahib:true, duration:x?.duration});
+  const adlar = hedefler(env, x._berpa ? x : {sahib:true, duration:x?.duration})
+    .filter(n=>!x.kino || !Nezaret.kinoBagli(state,n,now));
   const minimum = env.VIDEO_AZ_BOLGU === "minimum";
   const hesablar = Object.fromEntries(adlar.map(n => [n, hesab(state, n, now, minimum,ayri(env,n))]));
   if (hesablar.tiktok && avtoQutuYeri(state,now,env)) hesablar.tiktok=sahibQutu(state,now,env);

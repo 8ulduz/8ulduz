@@ -210,6 +210,31 @@ test("ləkəli silinmə qoruması heç bir video üçün söndürülmür",()=>{
   assert.doesNotMatch(s,/None if config\.get\('sahib'\)/);
 });
 
+test("təzə xəbərdə adi və bərpalı montaj eyni real qalıqla işləyir, son dərc üçün vaxt qalır",t=>{
+  const dir=qovluq(t),file=path.join(dir,"in.mp4"),out=path.join(dir,"out.mp4");
+  fs.writeFileSync(file,"test");
+  let indi=1000000;
+  t.mock.method(Date,"now",()=>indi);
+  for (const ortuk of [[],[[.1,.1,.08,.06]]]) {
+    for (const [qalanMs,gozle] of [[0,0],[14000,0],[18000,0],[85000,64000],[300000,116000]]) {
+      let kodlama=0;
+      const r=MD.render({file,out,title:"Bakıda körpü açıldı",teze:true,qalanMs,ortuk},(cmd,args,opts)=>{
+        if (cmd==="ffprobe") {
+          indi+=4000;
+          return {status:0,stdout:JSON.stringify({streams:[{codec_type:"video",width:1080,height:1920}],format:{duration:54}})};
+        }
+        assert.equal(cmd,ortuk.length?"python3":"ffmpeg");
+        kodlama++;
+        assert.equal(opts.timeout,gozle);
+        return {status:null,error:{code:"ETIMEDOUT"}};
+      });
+      assert.equal(kodlama,Number(gozle>0));
+      assert.equal(r.ok,false);
+      assert.match(r.sebeb,gozle?/timeout/:/6 dəqiqə/);
+    }
+  }
+});
+
 test("uzun şəxsi video üçün 25 kadr/s və sürətli kodlama, yarımçıq fayl üçün ayrıca vaxt xətası",t=>{
   const dir=qovluq(t),file=path.join(dir,"in.mp4"),out=path.join(dir,"out.mp4");
   fs.writeFileSync(file,"test");

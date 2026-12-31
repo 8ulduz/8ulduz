@@ -170,6 +170,7 @@ yolVer.basla = log => {
 function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
+  const kino = state.nezaretFasile?.kino?.length ? R.plan(state,now,env,{kino:true}) : pay;
   const onbaxisGedir = () => [...isler.values()].some(j=>j.catdirilir && !Q.avtomatik(j.msg.hazir.sec));
   const teklif = !onbaxisGedir() && T.yerVar(state,now) && R.teklifYeri(state,now,env,pay);
   for (const k of xeberler) baxisaAyir(k,state,now);
@@ -208,7 +209,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       if (!k) continue;
     }
     if (sec.has(k) || isler.has(k)) continue;
-    if (k === "kino" && (!pay.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
+    if (k === "kino" && (!kino.tesdiqYer || Q.kinoYeri(state, now) || blok)) continue;
     if (k === "baxis" && (sexsi || !pay.tesdiqYer || !teklif || kvotaDolu || state.baxisSonra > now)) continue;
     if (T.gozleyen(state,now,x) || [...isler.values(), ...sec.values()].some(v => T.eyni(v,x))) continue;
     if (yoxla) yoxlanacaq=x;
@@ -295,6 +296,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       child.once("exit", () => bitir({ sebeb:"montaj yarımçıq qaldı" }));
       const yalnizXeber = xeber && (sexsi || !teklif || !pay.tesdiqYer || isler.has(ehtiyat) || isler.has("baxis") || sec.has("baxis"));
       child.send({ x:item, xeber, yalnizXeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, basketbolSon:state.basketbolSon, emn:state.emn,
+        nezaretFasile:state.nezaretFasile,
         gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g),
           ...(item._berpa && {sahib:g.sahib,yalnizTikTok:g.yalnizTikTok,tekrar:g.tekrar})})) } }, err => { if (err) xeta(); });
     };
@@ -345,7 +347,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     if (job.msg.hazir && (saxla === true || (saxla === "xeber" && xeberler.includes(k)))) continue;
     if (k === ehtiyat && T.gozleyen(state,now,job.msg.hazir.sec)) { isler.delete(k); continue; }
     if (k === ehtiyat && !pay.tesdiqYer) continue;
-    if (k === "kino" && job.msg.hazir && (blok || !R.kinoYeri(pay,now) || Q.kinoYeri(state,now))) continue;
+    if (k === "kino" && job.msg.hazir && (blok || !R.kinoYeri(kino,now) || Q.kinoYeri(state,now))) continue;
     const { hazir, sebeb, emn, red } = job.msg;
     if (hazir && xeberler.includes(k) && Q.azSayilir(hazir.sec)) {
       // İki mənbənin eyni fayl olması bəzən yalnız montajdan sonra bilinir.
@@ -396,7 +398,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       // Qorunan altyazını kəsmə. Təkrar ölçü də yararsızdırsa, başqa
       // redaksiyanın fərqli orijinalı bütün yoxlamalardan yenidən keçir.
       const saheYox = iz.addim==="yoxlama" && ["sahe_kesisme","sahe_menbe","sahe_yazi","sahe_say","sahe_olcu"].includes(iz.xeta);
-      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || iz.xeta === "yazi" || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
+      const berpaBitdi = iz.addim==="ffmpeg" && iz.xeta==="berpa" && /^Bərpa və montaj vaxtı bitdi/.test(sebeb);
+      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || berpaBitdi || iz.xeta === "yazi" || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati || say === (job.msg.link ? 1 : 3))) {
