@@ -32,7 +32,6 @@ v2 mərhələ: xeber2 son-kadr +24576 ms, cəm 41347 ms · 16:39:32
 v2 gecikme: tg-modern_azz/97338 — Yaponiya 2027-ci ilə qədəm qoydu — aşkar 51 s (ilk oxunuş 49 s, növbə 2 s), endirmə 1 s, tərcümə 5 s, montaj 48 s, yükləmə 42 s, cəmi 383 s, təzə deyil facebook=https://www.facebook.com/reel/2254372638451705
 v2 gecikme: tg-cbctvaz/76349 — 🇳🇿 Oklend dünyanın iri şəhərləri arasında 2027-ci ili ilk qarşılayan oldu — aşkar 47 s (ilk oxunuş 44 s, növbə 2 s), endirmə 1 s, tərcümə 13 s, montaj 30 s, yükləmə 47 s, cəmi 148 s, təzə instagram=https://www.instagram.com/reel/DhnrWyIqhiY/
 v2 montaj: sahib cəhd 87 · 16:42:47
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 16:42:52
 v2 montaj: sahib endirme alinmadi cəhd 87 · 16:42:52
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 20:54:34 gün AZ 23 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 20:55:29 gün AZ 22 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
@@ -93,3 +92,4 @@ v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11727dəq 
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2233 ms — gələn 193, blok 21, köhnə 8, təkrar 102, sahib 0, təcili 0, az 0, dünya 30, geniş 0, 6dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 4 · 16:44:06
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 11, emalda 1, son saatda 0
