@@ -37,7 +37,6 @@ v2 ölçü: xeber2 başlayır, video 13 s, nişan 0, başlıq 0, qalan 212 s · 
 v2 montaj: xeber tg-xeberleroxu/182537 — FFmpeg vaxtı bitdi (timeout) · 19:37:37
 v2 montaj: xeber ffmpeg vaxt cəhd 1 · 19:37:37
 v2 mərhələ: xeber2 son-kadr +15782 ms, cəm 28063 ms · 19:37:41
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8451dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8498dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8941dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4448dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77526 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:52:13 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
@@ -93,3 +92,4 @@ v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 30401 ms, müddət 19127 ms, sayt fasilə 5, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 tesdiq: 2138711801135026219 — Ardaxanda 2026-cı il 600 ildən çox tarixi olan yerli "Dəvə Oyunu" ənənəsi ilə yola salındı. — mesaj 5329
