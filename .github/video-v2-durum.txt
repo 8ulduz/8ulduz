@@ -38,9 +38,6 @@ v2 ölçü: xeber başlayır, video 21 s, nişan 0, başlıq 1, qalan 272 s · 1
 v2 ölçü: xeber axtaris 3 s, boya 24 s (65), qelem 0 s (0), cem 48 s, video 21 s, 720x1280, yuk 3.9 · 13:58:31
 v2 mərhələ: xeber son-kadr +51925 ms, cəm 89711 ms · 13:58:31
 v2 gecikme: tg-globalinfo_az/52893 — Avstraliya 2027-ci ili qarşıladı — aşkar 54 s (ilk oxunuş 44 s, növbə 10 s), endirmə 2 s, tərcümə 31 s, montaj 53 s, yükləmə 73 s, cəmi 221 s, təzə facebook=https://www.facebook.com/reel/1144993895221202 instagram=https://www.instagram.com/reel/DhnY6ujBj1M/
-v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11563dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8113dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8160dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8603dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4110dəq sahibin videosu artıq paylaşılıb | 2138623876108001687 49dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
-v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
 v2 kino: yoxlanılır – Ögey ana
 v2 kino: fayl ünvanı alınmadı
 v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
@@ -73,23 +70,26 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəb
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11565dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8114dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8161dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8605dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4111dəq sahibin videosu artıq paylaşılıb | 2138623876108001687 51dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 10, emalda 1, son saatda 2
-v2 skip: tg-flash1news/116560 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138609866339918166 — mövzu seçimi bağlıdır
-v2 skip: 2138609701818617882 — mövzu seçimi bağlıdır
-v2 skip: tg-xqazeti/43879 — təhlükəsizlik rəddi yapışıqdır (usaq: İranın xarici işlər naziri ölkəyə qarşı yeni hücum dalğası təhlükəsi olduğunu bildirib.)
-v2 skip: 2138606345079206285 — mövzu seçimi bağlıdır
-v2 skip: tg-globalinfo_az/52890 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138602317272461590 — mövzu seçimi bağlıdır
-v2 skip: tg-yenisabah/33215 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-vesti_az/103064 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138594767311126937 — mövzu seçimi bağlıdır
-v2 skip: tg-cbctvaz/76330 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-flash1news/116558 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-telegrafmedia/42691 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219775 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 18:14:25 gün AZ 16 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 2 xəbər növbə 18:14:48 gün AZ 15 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11565dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8114dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8162dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8605dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4112dəq sahibin videosu artıq paylaşılıb | 2138623876108001687 51dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6031 ms — gələn 182, blok 15, köhnə 11, təkrar 103, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2136107688870203840 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137584359532016120 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136956134959337795 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133452331018576045 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138009664679772304 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137798272811246044 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
+v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138612131499036800 — mövzu seçimi bağlıdır
+v2 skip: 2138609866339918166 — mövzu seçimi bağlıdır
+v2 skip: 2138609701818617882 — mövzu seçimi bağlıdır
+v2 skip: 2138606345079206285 — mövzu seçimi bağlıdır
+v2 skip: 2138602317272461590 — mövzu seçimi bağlıdır
+v2 skip: 2138594767311126937 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 18:14:25 gün AZ 16 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 18:14:48 gün AZ 15 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11570dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8119dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8167dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8610dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4117dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2148 ms — gələn 142, blok 8, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 13, geniş 0, 6dəq-az 0, kvota-az 0
