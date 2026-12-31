@@ -32,7 +32,6 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 75 s · 19:52:50
 v2 mərhələ: xeber endirme +0 ms, cəm 167 ms · 19:52:51
 v2 mərhələ: xeber kadr +2193 ms, cəm 2360 ms · 19:52:53
 v2 mərhələ: xeber yoxlama +432 ms, cəm 2792 ms · 19:52:53
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11916dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8466dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8513dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8956dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4463dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəb
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11917dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8467dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8514dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8957dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4464dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4161 ms — gələn 227, blok 23, köhnə 20, təkrar 99, sahib 0, təcili 0, az 1, dünya 49, geniş 0, 6dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
