@@ -27,21 +27,8 @@ v2 montaj: baxis cəhd 1 · 15:07:22
 v2 montaj: baxis 2138642581898809594 — mövzu seçimi bağlıdır · 15:07:35
 v2 montaj: baxis yoxlama movzu cəhd 1 · 15:07:35
 v2 montaj: baxis cəhd 1 · 15:07:41
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 12, emalda 1, son saatda 0
-v2 post: instagram — qəbz yoxlaması 2, bərpa 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11631dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8181dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8228dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8671dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4178dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 1dəq keçdi | 2138623876108001687 117dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 55 s · 15:08:03
-v2 post: tg-mediaaznews/219798 — hazır video getmədi: 6 dəqiqə həddi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11631dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8181dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8228dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8671dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4178dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 1dəq keçdi | 2138623876108001687 117dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 endirme +0 ms, cəm 6817 ms · 15:08:09
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11631dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8181dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8228dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8671dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4178dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 1dəq keçdi | 2138623876108001687 118dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 kadr +9732 ms, cəm 16549 ms · 15:08:19
 v2 mərhələ: xeber2 yoxlama +0 ms, cəm 16549 ms · 15:08:19
 v2 mərhələ: xeber2 nitq +0 ms, cəm 16549 ms · 15:08:19
@@ -74,6 +61,20 @@ v2 mərhələ: xeber2 son-kadr +51070 ms, cəm 79572 ms · 15:09:22
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8229dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8673dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4179dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 2dəq keçdi | 2138623876108001687 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8229dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8673dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4179dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 2dəq keçdi | 2138623876108001687 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8230dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8673dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4180dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 3dəq keçdi | 2138623876108001687 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8230dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8673dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4180dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 3dəq keçdi | 2138623876108001687 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8183dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8230dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8673dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4180dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 3dəq keçdi | 2138623876108001687 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2138623876108001687 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2138621785461452881 — mövzu seçimi bağlıdır
 v2 skip: ig-18231713482339232 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-cbctvaz/76336 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -86,10 +87,9 @@ v2 skip: tg-flash1news/116560 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: 2138609866339918166 — mövzu seçimi bağlıdır
 v2 skip: 2138609701818617882 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 19:18:59 gün AZ 18 digər 1 təsdiq 11 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 19:19:49 gün AZ 17 digər 1 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8182dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8229dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8673dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4179dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 2dəq keçdi | 2138623876108001687 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 az: 7 namizəd (başqa 5, keçdi 1, təhlükəsizlik 1): 2135726299671142863 11633dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8183dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8230dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8673dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4180dəq sahibin videosu artıq paylaşılıb | tg-baku_es/77518 3dəq keçdi | 2138623876108001687 119dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5730 ms — gələn 193, blok 16, köhnə 16, təkrar 103, sahib 0, təcili 1, az 0, dünya 31, geniş 0, 6dəq-az 1, kvota-az 0
-v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
-v2 fetch: IG sıra kes/222/8/4/0,kes/192/8/7/0,kes/162/8/7/0,kes/285/8/3/3,kes/408/8/4/0,kes/132/8/4/4,kes/252/8/2/0,kes/442/8/5/3,kes/545/8/5/4,vaxt/1014/8/2/2,kes/102/8/1/0,kes/40/8/7/7,vaxt/678/8/3/3,kes/614/8/4/4,kes/578/8/5/1,kes/510/8/8/8,kes/480/8/5/5,kes/335/8/8/7, sorğu 1, saat 75/100
-v2 fetch: AnewZ RSS 5/7, TikTok bağlı
-v2 fetch: AnewZ TV RSS 9/11, TikTok bağlı
+v2 secim: 4246 ms — gələn 193, blok 16, köhnə 16, təkrar 103, sahib 0, təcili 1, az 0, dünya 31, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 29999 ms, cavab 79/79, müddət 6577 ms, yeni video yoxdur
+v2 tesdiq: 2138642522557780294 — Bir istifadəçi, Astra 6.3 istifadə edərək zamanın yalnız əl fənərinin tutulduğu yerlərdə irəlilədiyi bir oyun hazırladı. — mesaj 5292
