@@ -1,4 +1,3 @@
-v2 mərhələ: xeber kadr +930 ms, cəm 1268 ms · 19:21:25
 v2 mərhələ: xeber yoxlama +1301 ms, cəm 2569 ms · 19:21:26
 v2 mərhələ: xeber nitq +4466 ms, cəm 7035 ms · 19:21:30
 v2 mərhələ: xeber basliq +5754 ms, cəm 12788 ms · 19:21:36
@@ -31,24 +30,11 @@ v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 28 s · 19:26:48
 v2 mərhələ: xeber endirme +0 ms, cəm 8025 ms · 19:26:56
 v2 mərhələ: xeber kadr +2783 ms, cəm 10808 ms · 19:26:59
 v2 mərhələ: xeber yoxlama +845 ms, cəm 11653 ms · 19:27:00
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11890dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8440dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8487dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8930dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4437dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 1dəq keçdi | tg-globalinfo_az/52925 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber nitq +8172 ms, cəm 19825 ms · 19:27:08
 v2 mərhələ: xeber basliq +0 ms, cəm 19825 ms · 19:27:08
 v2 montaj: önbaxış xəbərə yol verir · 19:27:08
 v2 mərhələ: xeber ffmpeg +1 ms, cəm 19826 ms · 19:27:08
 v2 ölçü: xeber başlayır, video 20 s, nişan 2, başlıq 0, qalan 306 s · 19:27:08
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
-v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11890dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8440dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8487dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8930dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4437dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 1dəq keçdi | tg-globalinfo_az/52925 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11891dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8440dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8487dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8930dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4437dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 1dəq keçdi | tg-globalinfo_az/52925 3dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11891dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8440dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8487dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8931dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4437dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 1dəq keçdi | tg-globalinfo_az/52925 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
 v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
@@ -75,6 +61,25 @@ v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11891dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11892dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8441dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8488dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8931dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4438dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 2dəq keçdi | tg-globalinfo_az/52925 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 ölçü: baxis axtaris 19 s, boya 0 s (0), qelem 92 s (139), cem 222 s, video 48 s, 480x852, yuk 4.7 · 19:28:31
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11892dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8441dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8489dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8932dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4439dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 2dəq keçdi | tg-globalinfo_az/52925 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11892dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8441dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8489dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8932dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4439dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 2dəq keçdi | tg-globalinfo_az/52925 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11892dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8441dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8489dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8932dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4439dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 2dəq keçdi | tg-globalinfo_az/52925 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: tg-mediaaznews/219824 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18137691379749480 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18141134332821613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138690288814043328 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusun qəza əvvəli görüntüləri yayımlanıb.)
+v2 skip: 2138689142376554876 — mövzu seçimi bağlıdır
+v2 skip: 2138687909557313582 — mövzu seçimi bağlıdır
 v2 skip: 2138685363849945485 — mövzu seçimi bağlıdır
 v2 skip: 2138684509784801596 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2138683350567280860 — mövzu seçimi bağlıdır
@@ -84,12 +89,7 @@ v2 skip: 2138677955488539098 — mövzu seçimi bağlıdır
 v2 skip: 2138675549149004150 — mövzu seçimi bağlıdır
 v2 skip: ig-18229558945349348 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:41:24 gün AZ 28 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:30:07 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11892dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8441dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8488dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8931dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4438dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 2dəq keçdi | tg-globalinfo_az/52925 4dəq keçdi
+v2 az: 7 namizəd (başqa 5, keçdi 2): 2135726299671142863 11892dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8441dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8489dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8932dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4439dəq sahibin videosu artıq paylaşılıb | tg-apa_az/133177 3dəq keçdi | tg-globalinfo_az/52925 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6109 ms — gələn 227, blok 17, köhnə 20, təkrar 99, sahib 0, təcili 2, az 0, dünya 55, geniş 0, 6dəq-az 2, kvota-az 0
-v2 fetch: əlavə lent 55/67, fasilə 4, müddət 14789 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, APA Sport vaxt, Femida.az vaxt
-v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 14822 ms, yeni video yoxdur
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 3/0/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 14936 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 4132 ms — gələn 227, blok 17, köhnə 20, təkrar 99, sahib 0, təcili 2, az 0, dünya 55, geniş 0, 6dəq-az 2, kvota-az 0
+v2 tesdiq: 2138691663602065427 — təsdiq müddəti bitdi
