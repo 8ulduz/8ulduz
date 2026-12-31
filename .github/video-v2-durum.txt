@@ -1,5 +1,3 @@
-v2 montaj: sahib cəhd 247 · 12:57:03
-v2 mərhələ: sahib endirme +0 ms, cəm 754 ms · 12:57:03
 v2 mərhələ: sahib kadr +880 ms, cəm 1634 ms · 12:57:04
 v2 mərhələ: sahib yoxlama +683 ms, cəm 2317 ms · 12:57:05
 v2 mərhələ: sahib nitq +26 ms, cəm 2344 ms · 12:57:05
@@ -75,11 +73,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11509dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8058dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8106dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8549dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4056dəq sahibin videosu artıq paylaşılıb | tg-bakivaxti_media/62899 0dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 27 s · 13:05:48
-v2 skip: 2138606113650254002 — mövzu seçimi bağlıdır
-v2 skip: tg-globalinfo_az/52890 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138605472597049479 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: tg-yenisabah/33215 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-vesti_az/103064 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-cbctvaz/76330 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116558 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-telegrafmedia/42691 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +86,10 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11509dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8058dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8106dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8549dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4056dəq sahibin videosu artıq paylaşılıb | tg-bakivaxti_media/62899 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 7236 ms — gələn 187, blok 11, köhnə 10, təkrar 104, sahib 0, təcili 1, az 0, dünya 37, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: əlavə lent 62/67, fasilə 4, müddət 25501 ms, Günün Səsi format, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 3/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 23, təzə sayt/yt/fb 5/0/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, baku.ws xeta, ntv.az xeta, modern.az xeta, olke.az xeta, www.bakupost.az xeta, gencexeber.az xeta, axar.az xeta, www.aznews.az xeta, azpolitika.info xeta, medianews.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 32713 ms, müddət 25502 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,ok,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 mərhələ: xeber endirme +0 ms, cəm 7896 ms · 13:05:56
+v2 mərhələ: xeber kadr +1452 ms, cəm 9348 ms · 13:05:57
