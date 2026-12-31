@@ -137,6 +137,82 @@ test("İşçi dəyişəndə köhnə boş arxiv 10 dəqiqədən sonra oyanır, n�
   assert.equal(state.arxivSonra,now+20*min);
   assert.equal(state.kinoSonra,now+30*min);
 });
+test("İşçi başlamadıqda ehtiyat itmir və hər dövrədə yenidən çağırılmır",t=>{
+  const state={...H.bos(),kinoEhtiyat:id}, d=dir(t);
+  t.mock.method(Date,"now",()=>now);
+  const c=new EventEmitter();
+  c.send=()=>{};
+  let say=0;
+  t.mock.method(require("node:child_process"),"fork",(_file,args)=>{
+    assert.equal(args[3],id);
+    if (++say===1) throw Error("işçi açılmadı");
+    return c;
+  });
+  const sec=vaxt=>S.namized(state,vaxt,d,env,()=>{});
+  try {
+    sec(now);
+    assert.equal(state.kinoEhtiyat,id);
+    assert.equal(state.kinoSonra,now+3*min);
+    sec(now+min);
+    assert.equal(say,1);
+    sec(now+3*min);
+    assert.equal(say,2);
+    assert.equal(state.kinoEhtiyat,undefined);
+  } finally { c.emit("exit",0); }
+});
+function yarimciqTarama(t,hal) {
+  const vaxt=now+10*min, novbeti=vaxt+10*min, filmVaxti=now+30*min;
+  const state={...H.bos(),kinoSonra:filmVaxti,arxivSonra:vaxt,montaj:{arxiv:{uygun:0,t:now}}};
+  let saat=vaxt-1;
+  const isler=[], rejimler=[];
+  const clock=t.mock.method(Date,"now",()=>saat);
+  const fork=t.mock.method(require("node:child_process"),"fork",(_file,args)=>{
+    rejimler.push(args[1]);
+    if (rejimler.length===1 && hal==="fork") throw Error("işçi açılmadı");
+    const c=new EventEmitter();
+    c.send=()=>{};
+    isler.push(c);
+    return c;
+  });
+  const tara=indi=>{
+    saat=indi;
+    assert.doesNotThrow(()=>S.namized(state,indi,".",env,()=>{}));
+  };
+  try {
+    tara(vaxt-1);
+    assert.deepEqual(rejimler,[]);
+    tara(vaxt);
+    assert.deepEqual(rejimler,["tara"]);
+    const kohne=isler[0];
+    if (hal==="error") kohne.emit("error",Error("işçi dayanıb"));
+    if (hal==="exit") kohne.emit("exit",0);
+    assert.equal(state.montaj.arxiv.addim,"yarimciq");
+    assert.equal(state.arxivSonra,novbeti);
+    assert.equal(state.kinoSonra,filmVaxti);
+    tara(novbeti-1);
+    assert.deepEqual(rejimler,["tara"]);
+    tara(novbeti);
+    assert.deepEqual(rejimler,["tara","tara"]);
+    if (hal==="error") kohne.emit("exit",1);
+    const yeni=isler.at(-1);
+    yeni.emit("message",{yeni:0,davamEt:true});
+    yeni.emit("exit",0);
+    assert.equal(state.montaj.arxiv.yeni,0);
+    assert.equal(state.arxivSonra,novbeti+10*min);
+    assert.equal(state.kinoSonra,filmVaxti);
+  } finally {
+    for (const c of isler) { c.emit("exit",1); c.removeAllListeners(); }
+    fork.mock.restore();
+    clock.mock.restore();
+  }
+}
+test("Arxiv taramasında fork işə düşməsə tam film vaxtı dəyişmədən 10 dəqiqə sonra tarama yenidən açılır",t=>{
+  yarimciqTarama(t,"fork");
+});
+test("Xəta və ya cavabsız çıxışdan sonra arxiv 10 dəqiqəyə oyanır, gecikmiş çıxış yeni taramaya toxunmur",t=>{
+  yarimciqTarama(t,"error");
+  yarimciqTarama(t,"exit");
+});
 test("Dil rəddi, sonradan gələn blok, daha yeni qərar və dərc cəhdi təkrar iş açmır",t=>{
   const d=dir(t), isler=isci(t);
   for (const hal of ["dil","redd","qebz","blok","yeni"]) {

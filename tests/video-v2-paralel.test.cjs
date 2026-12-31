@@ -117,6 +117,24 @@ test("şəxsi hesabların boş yeri olmayanda onun montajı saxlanır, xəbər a
   assert.equal(M.isler.get("sahib").id,b.id);
 });
 
+test("şəxsi montaj arxiv axtarışını saxlamır, hazır səhnə şəxsi işi qabaqlamır",async t=>{
+  const {opts,geden,hazir,dovr}=qur(t);
+  opts.env.KINO_VIDEO="1";
+  const plan=R.plan;
+  t.mock.method(R,"plan",(...args)=>({...plan(...args),sahib:[]}));
+  const axtar=t.mock.method(v("sahne"),"namized",()=>({id:"film-1",kino:true,film:"Qatarda",m:"kino"}));
+  const montaj=t.mock.method(M,"hazirla");
+  hazir("sahib",{...b,sahib:true,nov:"sahib"});
+  hazir("xeber",a);
+  await dovr();
+  await C.bitir();
+  assert.equal(axtar.mock.callCount(),1);
+  assert.ok(montaj.mock.callCount()>0);
+  assert.ok(montaj.mock.calls.every(c=>!c.arguments[0].some(x=>x.kino)));
+  assert.equal(M.isler.get("sahib").id,b.id);
+  assert.deepEqual(geden,[[a.id,a.id]]);
+});
+
 test("paralel nəticələrin eyni faylı iki dəfə dərc edilmir, uğursuz rezerv digərini saxlamır",async t=>{
   for (const eyni of [true,false]) {
     const {opts,state,geden,hazir,dovr}=qur(t);
