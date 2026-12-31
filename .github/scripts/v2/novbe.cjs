@@ -316,11 +316,11 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
       if (p && qalan.includes("instagram") && !p.cehdVaxt?.instagram && !igOn.has(g) &&
           env.VIDEO_V2_CANLI==="1" && env.VIDEO_V2_MONTAJ==="1" && env.VIDEO_INSTAGRAM!=="0" && env.INSTAGRAM!=="0") {
         const t=R.sahibVaxti(state,"instagram",now,env);
-        qabaqcadan=!(state.fasileSon?.instagram>now) && t-now>=60000 && t-now<=900000;
+        qabaqcadan=R.fasileSonu(state,"instagram",now)<=now && t-now>=60000 && t-now<=900000;
       }
       // Kanalın dəqiq icazəsi imzalı paket açıldıqdan sonra sahibCehd-də yoxlanır.
       gozle=p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] ||
-        (n==="telegram" ? !(state.fasileSon?.telegram>now) : R.sahibVaxti(state,n,now,env)<=now));
+        (n==="telegram" ? R.fasileSonu(state,n,now)<=now : R.sahibVaxti(state,n,now,env)<=now));
       if (gozle && !qabaqcadan) continue;
     }
     const file = path.join(dir, (hazir ? "hazir-" : "") + g.iz + ".mp4");
@@ -382,6 +382,8 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
       }
       if (!g.yalnizTikTok && tezele && !await tezele()) continue;
       const icazeniYoxla=()=>{
+        const blok = require("./nezaret.cjs").sebeb(state,x,saat ? saat() : now);
+        if (blok) return blok;
         if (!cari) return;
         const plan = cari();
         const t=saat();

@@ -2,6 +2,7 @@
 // V2-nin öz vəziyyəti. Köhnə .sosial-video/state.json-a toxunmur.
 const fs = require("fs"), path = require("path");
 const R = require("./ritm.cjs");
+const Nezaret = require("./nezaret.cjs");
 const SAXLA_SAN = 14 * 86400;
 function bos() { return { v: 1, goren: {}, posted: [], hash: [], emn: {}, kino: [], tutulub: null, kilid: null, seri: 0, rejim: "quru", sahibBitdi: [] }; }
 function oxu(file) {
@@ -13,7 +14,8 @@ function oxu(file) {
 function yaz(file, state) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(state));
+  // Nəzarətçinin son cavabı yalnız cari işçiyə aiddir.
+  fs.writeFileSync(tmp, JSON.stringify({...state,nezaretFasile:undefined}));
   fs.renameSync(tmp, file);
 }
 function gor(state, id, now) {
@@ -352,6 +354,16 @@ function qebz(state, x, env, f, qaralama) {
     if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
 }
+// Uzaq jurnalı oxuyanda və ya PUT növbəsində gözləyəndə yeni hüquq
+// siqnalı gələ bilər. Kilid altında yoxlanmayan hesaba cəhd yazmırıq.
+function kinoYoxla(state,x,hesablar,now,yoxla) {
+  if (!x.kino) return yoxla;
+  return () => {
+    const t = Math.max(now,state.nezaretFasile?.t || 0);
+    return yoxla?.() || Nezaret.sebeb(state,x,t) ||
+      (hesablar.some(n=>Nezaret.kinoBagli(state,n,t)) ? "kino üzrə aktiv blok" : "");
+  };
+}
 // Növbədə köhnə keş bərpa olunsa belə, hər ictimai cəhd yalnız bir dəfə başlayır.
 // Cavab itəndə cəhdi geri açmırıq. Qaralamada bunun əvəzinə TikTok-un publish_id-si var.
 function sahibCehd(state, g, x, { env, f, now, yoxla }) {
@@ -370,9 +382,10 @@ function sahibCehd(state, g, x, { env, f, now, yoxla }) {
     if (!qalan.length) { birlesdir(state,yer); return { yalniz:[] }; }
     // Təkrar yalnız dərc sorğusu getməyən hesablar üçündür. Eyni yerin
     // əvvəlki rezervini iki dəfə sayma, digər qəbzləri isə olduğu kimi saxla.
-    const plan = R.plan({...yer,posted:yer.posted.map(q => q === p ? {...q,cehdVaxt:{}} : q)},now,env,x);
+    const plan = R.plan({...yer,nezaretFasile:state.nezaretFasile,posted:yer.posted.map(q => q === p ? {...q,cehdVaxt:{}} : q)},now,env,x);
     const yalniz = qalan.filter(n => plan.sahib.includes(n));
     if (!yalniz.length) return null;
+    yoxla = kinoYoxla(state,x,yalniz,now,yoxla);
     if (await kilidCanli(yer, env, f, now, run)) return null;
     if (yoxla?.()) return null;
     for (const n of yalniz) if (n !== "tiktok") (p.cehdVaxt ||= {})[n] = now;
@@ -416,6 +429,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
   // birləşdirdikdən sonra, eyni kilid altında hədəfləri yenidən hesabla.
+  namized.nezaretFasile = state.nezaretFasile;
   const pay = R.plan(namized,now,env,x);
   let yalniz = pay[R.payOf(x)];
   if (!yalniz.length) return { ok:false, sebeb:"paylaşım həddi və ya 60/40 bölgüsündə uyğun yer yoxdur" };
@@ -473,6 +487,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
     yalniz = yalniz.filter(n => qalan.includes(n) && x._caprazNet?.includes(n));
   }
   if (!yalniz.length) return { ok:false, sebeb:"eyni video həmin hesaba yenidən verilib" };
+  yoxla = kinoYoxla(state,x,yalniz,now,yoxla);
   const k = await kilidCanli(namized, env, f, now, is);
   if (k) return { ok: false, sebeb: k };
   const sebeb = yoxla?.();

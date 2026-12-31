@@ -26,6 +26,24 @@ Ortaq jurnalın dəyişiklikləri ardıcıldır. `hal.cjs` hər yeni rezervdə t
 
 Montajçı nəticəni təhvil verəndə faylın yeri müvəqqəti tutulur. Hesablara göndəriş ayrıca nüsxədən gedir. `catdir.bitir()` xidmət dəyişəndə həm aktiv yoxlamaların, həm də onların yaratdığı göndərişlərin bitməsini gözləyir.
 
+## Avtomatik bərpa
+
+Seçimdə xəta yarananda işçi 1, 2, 4, 8, sonra ən çox 12 saniyə gözləyir. Növbəti dövrə işçi kilidini yenidən yoxlayır. İş təhvil veriləndə cavabı itən başlanğıc sorğusu təkrarlanmır. Yalnız platformanın açıq sürət məhdudiyyətində gözləməklə ən çox üç cəhd edilir.
+
+İşçi quraşdırmada dayanarsa, yeniləmə nəzarətçisi əsas budaqdakı işləri yoxlayır. Aktiv və ya gözləyən iş yoxdursa, canlı rejimi və növbəni yenidən oxuyur. Yalnız bundan sonra yeni iş istəyir. Növbəti yoxlamada işin başladığı təsdiqlənir. Ardıcıl uğursuzluqlarda gözləmə ən çox 15 dəqiqəyə yüksəlir. GitHub Actions özü dayanarsa, yoxlama xidmət qayıdandan sonra işləyə bilər.
+
+Instagram-da yeni kadr təkrarı yalnız həmin hesaba fasilə qoyur. İlk hadisədə ən azı 15, son 24 saatda ikinci hadisədə 60, sonrakılarda 180 dəqiqə gözlənilir. Eyni cüt müddəti uzatmır. Fasilənin açılması üçün həmin hesabın tam siyahısı və uyğun videoların kadr izləri yoxlanmalı, yeni cüt olmamalıdır. Təkrarlanan material 24 saat ayrıca bağlı qalır. Əvvəlki ümumi, əl ilə qoyulan və kino hüququ blokları avtomatik açılmır.
+
+Hər dərcdən əvvəl son məlum nəzarətçi qaydaları yoxlanır. Oxuma alınmayanda yeni dərc gözləyir və 10 saniyədən sonra oxuma yenidən mümkündür. Platforma limitləri ayrıca saxlanır. Nəzarətçinin cavabı və ya TikTok qutusunun açılması başqa hesabın məhdudiyyətini götürmür. Qəbzi itmiş göndəriş avtomatik təkrarlanmır.
+
+Kino məhdudiyyəti olan hesab seçim, rezerv və göndərişdən çıxarılır. Hesab göstərilməyibsə və ya adı tanınmırsa, kino bütün hesablarda bağlı qalır.
+
+Hər təzə xəbərin montajı ilk dərcin altı dəqiqəlik vaxtına tabedir. Montajçı son yoxlamaya və dərcə qalan vaxtın beşdə birini, ən azı 15 və ən çoxu 45 saniyə saxlayır. Adi kodlama və kadr bərpası eyni son həddi bölüşür. Bərpa vaxtında bitməsə, yerli xəbər üçün fərqli orijinal mənbə ilk vaxtla yenidən yoxlanır.
+
+YouTube-un giriş sorğusu müvəqqəti şəbəkə xətasında ən çox bir dəfə təkrarlanır. Dərc üçün açılmış sessiyanın cavabı itəndə başqa sessiya açılmır. Telegram-a bağlantı qurulmayıbsa imzalı tapşırıq növbədə qalır. Sorğu çatmış ola bilərsə, avtomatik təkrar yoxdur.
+
+TikTok-da şifrəli jurnalın yazı cavabı itəndə eyni nüsxə yenidən oxunaraq təsdiqlənir. Başqa nüsxənin üzərinə köhnə məlumat yazılmır. Qəbul qəbzi ilkin rezervlə tutuşdurulur. Naməlum nəticədə eyni yükləmənin statusu yoxlanır. Gələnlər qutusuna çatmaq ictimai dərc sayılmır.
+
 ## Yoxlama
 
 Layihənin kökündə Linux, Node.js, FFmpeg, FFprobe və Python üçün OpenCV ilə işlədin.

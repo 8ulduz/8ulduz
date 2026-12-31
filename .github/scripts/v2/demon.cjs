@@ -13,7 +13,14 @@ const SERI = 3;
 function yaxsiQuru(h) {
   return Boolean(h && h.quru && h.secimMs <= Q.SECIM_MS + 500 && (h.teze || h.ehtiyat));
 }
-function gozle(ms) { return new Promise(r => setTimeout(r, Math.max(0, ms))); }
+async function gozle(ms, signal) {
+  try { await require("node:timers/promises").setTimeout(Math.max(0,ms), undefined, {signal}); }
+  catch (e) { if (!signal?.aborted) throw e; }
+}
+function vaxtHeddi(ms, signal) {
+  const vaxt = AbortSignal.timeout(ms);
+  return signal ? AbortSignal.any([signal, vaxt]) : vaxt;
+}
 
 // Siqnallar birləşir. Eyni jurnal üçün ikinci paralel dövrə açılmır.
 function bildiris() {
@@ -34,7 +41,7 @@ async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K
   const indi = now || Date.now();
   if (env.GITHUB_ACTIONS === "true") {
     const haz = await H.hazir(state, env, f || globalThis.fetch, indi);
-    if (!haz.ok) { setir(log, "kilid", haz.sebeb, env); return { quru: false, secimMs: 0 }; }
+    if (!haz.ok) { setir(log, "kilid", haz.sebeb, env); return { quru: false, secimMs: 0, kilidsiz:true }; }
   } else await H.uzaqAl(state, env, f || globalThis.fetch);
   // Köhnə cəhd yerli halda dərhal bağlanır. Uzaq qeyd eyni ardıcıl
   // jurnaldadır, ona görə növbəti rezerv ondan qabağa keçmir.
@@ -89,17 +96,23 @@ function omurMs(env = process.env) {
   if (env.GITHUB_ACTIONS === "true") return OMUR_MS;
   return 0;
 }
-async function novbeti(env = process.env, f = globalThis.fetch) {
+async function novbeti(env = process.env, f = globalThis.fetch, signal) {
   if (env.VIDEO_V2_VARIS === "0") return { ok: false, sebeb: "varis bağlıdır" };
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!token) return { ok: false, sebeb: "açar yoxdur" };
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
-  const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/video-v2-demon.yml/dispatches`, {
-    method: "POST", signal: AbortSignal.timeout(15000),
-    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
-    body: JSON.stringify({ ref: "main" }),
-  });
-  return { ok: r.status === 204 || r.ok === true, status: r.status };
+  if (signal?.aborted) return { ok:false, sebeb:"dayandı" };
+  try {
+    const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/video-v2-demon.yml/dispatches`, {
+      method: "POST", signal: vaxtHeddi(15000, signal),
+      headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "8ulduz-video-v2" },
+      body: JSON.stringify({ ref: "main" }),
+    });
+    const v = { ok: r.status === 204 || r.ok === true, status: r.status };
+    const ara = r.headers?.get?.("retry-after");
+    if (ara) v.ara = /^\d+$/.test(ara) ? Number(ara)*1000 : Math.max(0,Date.parse(ara)-Date.now());
+    return v;
+  } catch { return {ok:false, sebeb:"varisin cavabı alınmadı"}; }
 }
 const DURUM = ".github/video-v2-durum.txt";
 const DURUM_ARA = 3 * 60 * 1000;
@@ -141,6 +154,7 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
       if (yeniKod && env.GITHUB_REF === "refs/heads/main" && env.GITHUB_REPOSITORY === "8ulduz/8ulduz") {
         const diff = await repo("diff","--name-only","HEAD","refs/remotes/origin/main","--",
           ".github/scripts/v2/",".github/scripts/sahib-bot.cjs",".github/scripts/sahib-yeniden.cjs",".github/scripts/tiktok.cjs",
+          ".github/scripts/video-blok.cjs",".github/scripts/video-turkiye.cjs",".github/scripts/video-tekrar.cjs",
           ".github/scripts/video-ssenari.cjs",".github/workflows/video-v2-demon.yml",
           ".github/scripts/video-berpa.cjs",".github/scripts/video-berpa.py",".github/scripts/video_sil.py",".github/scripts/video-xeber.cjs",
           ".github/scripts/video-hava.cjs",".github/scripts/video-kino.cjs",".github/scripts/video-yazi.cjs",".github/scripts/video_yazi.py",
@@ -234,12 +248,31 @@ function jurnal(env, s) {
 // montajını 11 dəqiqə gözləyib nəticəsini atdı. İndi gedən iş əvvəl çatdırılır,
 // xəbər seçimi davam edir. Növbə boşalmasa, keçid ən çox bu qədər gecikir.
 const KECID_GOZLE = 20*60e3;
-async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan = () => false, bir = null, montaj = require("./montaj.cjs"), varis = novbeti, fetch: f } = {}) {
+async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s), indi = Date.now, gozle: gozleFn = gozle, dayan: dayandir = () => false, signal, bir = null, montaj = require("./montaj.cjs"), varis = novbeti, fetch: f } = {}) {
   const limit = omurMs(env);
   const basla = indi();
-  let yenile = false, kecid = 0;
-  const yeniKod = () => { yenile = true; kecid ||= indi(); };
+  const dayan = () => signal?.aborted || dayandir();
+  if (dayan()) return {ok:false, sebeb:"dayandı"};
+  let yenile = false, kecid = 0, xetalar = 0;
+  const yeniKod = () => { if (!yenile) kecid = indi(); yenile = true; };
+  // Kod dəyişikliyi ilə ömrün sonu eyni POST cəhdlərini bölüşür.
+  // Vaxt aşımı, əlaqə qırılması və 5xx artıq növbəyə yazılmış iş ola bilər.
+  // Yalnız açıq sürət məhdudiyyətindən sonra təkrar sorğu təhlükəsizdir.
+  let sonVaris, varisVaxt = 0, cehd = 0;
+  async function cagir() {
+    try { sonVaris = await varis(env, f, signal); } catch { sonVaris = null; }
+    sonVaris ||= {ok:false, sebeb:"varisin cavabı alınmadı"};
+    const mehdud = !sonVaris.ok && (sonVaris.status === 429 || (sonVaris.status === 403 && sonVaris.ara > 0));
+    cehd++;
+    varisVaxt = mehdud && cehd < 3 ? indi() + Math.max(2000 * 2**(cehd-1), sonVaris.ara || 0) : Infinity;
+    return sonVaris;
+  }
   const state = bir ? null : H.oxu(fayl);
+  function saxla() {
+    if (!state) return;
+    try { H.yaz(fayl, state); }
+    catch { setir(log,"kilid","yerli jurnal yazılmadı, yaddaşdakı vəziyyət saxlanıldı",env); }
+  }
   if (state) {
     const rejim = baslangicRejimi(state,env);
     setir(log,"canli","başlanğıc rejimi " + rejim,env);
@@ -248,77 +281,118 @@ async function dovrler({ env = process.env, fayl, dir, log = s => jurnal(env, s)
   const yerli = siqnal && env.VIDEO_YERLI_AXIN==="1" && env.MENBE_VIDEO!=="0" ?
     require("./yerli-axin.cjs").izle({f,env,log,indi,oyat:siqnal.oyat}) : null;
   const tgLent = siqnal && require("./menbe.cjs").tgIzle({ yerli, env, f, log, indi, oyat:siqnal.oyat });
+  if (siqnal) signal?.addEventListener("abort", siqnal.oyat, {once:true});
   try {
     while (!dayan()) {
       if (limit && indi() - basla >= limit) break;
       const bas = indi();
-      if (bir) await bir(yeniKod);
-      else {
-        lentYenile(env, bas, git, yeniKod);
-        try { await birDovr({ state, env, log, dir, fetch: f, tgLent, oyat:siqnal?.oyat }); }
-        finally { try { H.yaz(fayl, state); } catch (e) { console.error(`v2 hal: ${String(e.message || e).slice(0, 120)}`); } }
-      }
+      try {
+        if (!bir) lentYenile(env, bas, git, yeniKod);
+        const h = bir ? await bir(yeniKod) : await birDovr({ state, env, log, dir, fetch: f, tgLent, oyat:siqnal?.oyat });
+        xetalar = h?.xeta || h?.kilidsiz ? xetalar + 1 : 0;
+        if (state?.rejim === "quru" && h?.kilidsiz) state.seri = 0;
+      } catch {
+        xetalar++;
+        if (state?.rejim === "quru") state.seri = 0;
+        setir(log,"geri","dövrə yarımçıq qaldı, növbəti yoxlama kiliddən başlayacaq",env);
+      } finally { saxla(); }
       if (dayan()) break;
       if (limit && indi() - basla >= limit) break;
-      if (yenile && limit && env.VIDEO_V2_VARIS !== "0" && !(montaj.yarimciq() && indi()-kecid < KECID_GOZLE)) {
-        yenile = false; kecid = 0;
+      if (yenile && limit && indi() >= varisVaxt && env.VIDEO_V2_VARIS !== "0" && !(montaj.yarimciq() && indi()-kecid < KECID_GOZLE)) {
         await require("./catdir.cjs").bitir();
-        if (state) H.yaz(fayl, state);
-        const v = await varis(env,f).catch(() => null);
+        saxla();
+        if (dayan()) break;
+        const v = await cagir();
         if (v?.ok) {
           setir(log,"varis","yeni video kodu üçün əsas budaqdan növbəti iş çağırıldı",env);
           return v;
         }
-        setir(log,"varis","növbəti iş açılmadı, bu iş davam edir",env);
+        setir(log,"varis","növbəti iş təsdiqlənmədi, bu iş davam edir",env);
+        if (dayan()) break;
       }
       const qalan = limit ? Math.max(0, limit - (indi() - basla)) : Q.POLL_MS;
+      if (xetalar) {
+        // Mənbə siqnalları uğursuz dövrəni fasiləsiz təkrarlatmasın.
+        await gozleFn(Math.min(qalan,Q.POLL_MS,1000 * 2**Math.min(xetalar-1,4)),signal);
+        continue;
+      }
       const lentQal = siqnal && env.GITHUB_ACTIONS === "true" && !yenilenir ? sonLent + LENT_ARA - indi() : Infinity;
       const buraxilis = env.HAVA_VIDEO === "1" ? require("./hava.cjs").basla(env,bas) : 0;
       const havaQal = bas < buraxilis ? buraxilis - indi() : Infinity;
       const fasilə = Math.max(0, Math.min(Q.POLL_MS - (indi() - bas), qalan, lentQal, havaQal));
-      await (siqnal?.gozle || gozleFn)(fasilə);
+      await (siqnal?.gozle || gozleFn)(fasilə,signal);
     }
-  } finally { tgLent?.dayan(); if (state) montaj.dayandir(); }
+  } finally {
+    if (siqnal) signal?.removeEventListener("abort", siqnal.oyat);
+    tgLent?.dayan();
+    if (state) montaj.dayandir();
+  }
   if (state) {
     await require("./catdir.cjs").bitir();
-    H.yaz(fayl, state);
+    saxla();
   }
   if (limit && !dayan()) {
-    const v = await varis(env, f);
-    setir(log, "varis", v.ok ? "növbəti iş çağırıldı" : (v.sebeb || `HTTP ${v.status || "?"}`), env);
-    return v;
+    if (env.VIDEO_V2_VARIS === "0") return {ok:false,sebeb:"varis bağlıdır"};
+    while (!dayan() && varisVaxt - indi() <= 15000) {
+      if (varisVaxt > indi()) await gozleFn(varisVaxt - indi(),signal);
+      if (dayan()) break;
+      if ((await cagir()).ok) break;
+    }
+    if (!dayan()) {
+      setir(log, "varis", sonVaris.ok ? "növbəti iş çağırıldı" : "keçid təsdiqlənmədi, planlı başlanğıc gözlənilir", env);
+      return sonVaris;
+    }
   }
   return { ok: false, sebeb: dayan() ? "dayandı" : "ömür yoxdur" };
 }
-async function kohneBitene(env = process.env, f = globalThis.fetch) {
+async function kohneBitene(env = process.env, f = globalThis.fetch, {signal, gozle: fasilə = gozle} = {}) {
   if (env.GITHUB_ACTIONS !== "true" || env.VIDEO_V2_GOZLE === "0") return;
   const token = String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim();
   const run = String(env.GITHUB_RUN_ID || "");
-  if (!token || !run) return;
+  if (!token || !run) return false;
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
+  let xetalar = 0;
   for (let i = 0; i < 40; i++) {
-    const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/video-v2-demon.yml/runs?status=in_progress&per_page=10`, {
-      headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" },
-      signal: AbortSignal.timeout(8000),
-    }).catch(() => null);
-    const j = r?.ok && r.json ? await r.json().catch(() => ({})) : {};
-    const basqa = (Array.isArray(j.workflow_runs) ? j.workflow_runs : []).filter(w => String(w.id) !== run);
-    if (!basqa.length) { await gozle(4000); return; }
-    console.log(`::notice::v2 kilid: köhnə demon bitənə qədər gözlənilir ${basqa[0].id}`);
-    await gozle(5000);
+    if (signal?.aborted) return false;
+    let isler;
+    try {
+      const r = await f(`https://api.github.com/repos/${repo}/actions/workflows/video-v2-demon.yml/runs?status=in_progress&per_page=10`, {
+        headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" },
+        signal: vaxtHeddi(8000,signal),
+      });
+      if (r.ok) {
+        const j = await r.json();
+        if (Array.isArray(j.workflow_runs) && !(j.total_count > j.workflow_runs.length) &&
+            j.workflow_runs.every(w=>w?.id)) isler = j.workflow_runs;
+      }
+    } catch { /* naməlum cavab kilidi açmır */ }
+    if (signal?.aborted) return false;
+    if (!isler) {
+      if (++xetalar >= 4) {
+        console.log("::notice::v2 kilid: əvvəlki işin vəziyyəti təsdiqlənmədi, planlı başlanğıc gözlənilir");
+        return false;
+      }
+      await fasilə(1000 * 2**(xetalar-1),signal);
+      continue;
+    }
+    xetalar = 0;
+    const basqa = isler.find(w => String(w.id) !== run);
+    if (!basqa) { await fasilə(4000,signal); return signal?.aborted ? false : undefined; }
+    console.log(`::notice::v2 kilid: köhnə demon bitənə qədər gözlənilir ${basqa.id}`);
+    await fasilə(5000,signal);
   }
   console.log("::notice::v2 kilid: başqa demon işləyir, bu iş çıxır");
   return false;
 }
 async function main() {
+  const stop = new AbortController();
+  process.on("SIGTERM", () => stop.abort());
+  process.on("SIGINT", () => stop.abort());
   void jurnal(process.env, "v2 sec: demon başladı");
-  if (await kohneBitene(process.env) === false) return;
+  if (await kohneBitene(process.env, globalThis.fetch, {signal:stop.signal}) === false || stop.signal.aborted) return;
   const fayl = process.env.VIDEO_V2_HAL || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), ".video-v2/state.json") : "/var/lib/8ulduz-video/state.json");
   const dir = process.env.VIDEO_V2_DIR || (process.env.GITHUB_ACTIONS === "true" ? path.join(process.cwd(), "video-v2-out") : path.join(process.cwd(), "video-v2-out"));
-  let dayanBay = false;
-  process.on("SIGTERM", () => { dayanBay = true; });
-  process.on("SIGINT", () => { dayanBay = true; });
-  await dovrler({ env: process.env, fayl, dir, dayan: () => dayanBay });
+  await dovrler({ env: process.env, fayl, dir, signal: stop.signal });
 }
 if (require.main === module) main().catch(e => { console.error(`v2: ${String(e.message || e).slice(0, 300)}`); process.exitCode = 1; });
 module.exports = { bildiris, baslangicRejimi, lentYenile, birDovr, yaxsiQuru, gozle, dovrler, omurMs, novbeti, durumYaz, durumKes, kohneBitene, SERI, OMUR_MS };

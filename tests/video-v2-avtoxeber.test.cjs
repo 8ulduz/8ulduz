@@ -130,7 +130,8 @@ test("nəzarətçi YouTube-u dayandıranda xəbər Facebook və Instagram-a gedi
   const {state,log} = await kec();
   assert.equal(netler.length,1,log.join("\n"));
   assert.ok(netler[0].includes("facebook") && netler[0].includes("instagram") && !netler[0].includes("youtube"),String(netler[0]));
-  assert.equal(state.fasileSon.youtube,(Math.floor(indi/1000)+1800)*1000);
+  assert.equal(R.fasileSonu(state,"youtube",indi),(Math.floor(indi/1000)+1800)*1000);
+  assert.equal(state.fasileSon?.youtube,undefined);
   bloklar = [fasile(undefined,Math.floor(indi/1000)+1800)];
   await kec();
   assert.equal(netler.length,1);

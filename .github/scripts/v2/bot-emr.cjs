@@ -163,6 +163,7 @@ async function isle(ctx, list) {
       const yoxla=()=>{
         const plan=ctx.cari?.();
         if (plan?.fasilə || plan?.sahibGozleyir || legv()) return "düymə əmri artıq qüvvədə deyil";
+        return require("./nezaret.cjs").sebeb(state,x,saat());
       };
       if (yoxla()) continue;
       const rez=await (opts.rezerv || H.rezerv)(state,x,{env,fetch:f,now:t,yoxla});

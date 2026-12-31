@@ -270,6 +270,52 @@ jobs:
           [ $(( was / ZUGULBA_EVERY )) -ge $(( $(date -u +%s) / ZUGULBA_EVERY )) ] && exit 0
           gh workflow run zugulba-yoxla.yml --ref main || echo "::warning::Zuğulba gözətçisi başladılmadı (növbəti yoxlamada yenə cəhd olunur)."
 
+      # Proses quraşdırma zamanı dayansa, öz varisini çağıra bilmir.
+      # Aktiv və gözləyən işi ləğv etmirik. Son qərarı həmişə demonun
+      # öz rejim, kilid və paylaşım qaydaları verir.
+      - name: Video v2 dayanıbsa yenidən başlat
+        if: ${{ !cancelled() && github.repository == '8ulduz/8ulduz' && github.ref == 'refs/heads/main' && (vars.VIDEO_V2_CANLI || '1') != '0' && (vars.VIDEO_V2_VARIS || '1') != '0' && steps.github.outputs.insident != '1' && steps.budce.outputs.sinif1 == '1' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          // Kod yüklənmədən yalnız main-dəki hazır iş axınının vəziyyətini oxu.
+          async function yoxla(f, token, now) {
+            const api = "https://api.github.com/repos/8ulduz/8ulduz";
+            const is = api + "/actions/workflows/video-v2-demon.yml";
+            const headers = {authorization:"Bearer " + token, accept:"application/vnd.github+json"};
+            const oxu = async url => {
+              const r = await f(url,{headers,signal:AbortSignal.timeout(9000)});
+              if (!r.ok) throw Error();
+              return r.json();
+            };
+            const bos = async () => {
+              const {workflow_runs:a} = await oxu(is + "/runs?branch=main&per_page=50");
+              if (!Array.isArray(a) || !a.length ||
+                  a.some(r=>r.status!=="completed" || r.head_branch!=="main")) return false;
+              // GitHub-un işə saldığı varisin görünməsi üçün vaxt ver. Ardıcıl
+              // başlanğıc xətalarında gözləmə artır, ən çox 15 dəqiqə.
+              const ilk = a.findIndex(r=>r.conclusion==="success");
+              const xeta = ilk<0 ? a.length : ilk;
+              const gozle = Math.min(900,60 * 2**xeta);
+              return now-Date.parse(a[0].updated_at) >= gozle*1000;
+            };
+            if (!await bos()) return;
+            const m = await oxu(api + "/contents/.github/video-v2-rejim?ref=main");
+            if (m.encoding!=="base64" || Buffer.from(m.content,"base64").toString().trim()!=="canli") return;
+            if (!await bos()) return;
+            const r = await f(is + "/dispatches",{method:"POST",headers:{...headers,"content-type":"application/json"},
+              body:JSON.stringify({ref:"main"}),signal:AbortSignal.timeout(9000)});
+            if (!r.ok) throw Error();
+            console.log("Video v2 dayanmışdı. Başlanğıc sorğusu qəbul edildi.");
+          }
+          yoxla(fetch,process.env.GH_TOKEN,Date.now()).catch(()=>{
+            console.warn("::warning::Video v2 yoxlaması və ya başlanğıcı təsdiqlənmədi, növbəti yoxlama vəziyyəti yenidən oxuyacaq.");
+          });
+          NODE
+
       # Paylaşım nəzarətçisi (paylasim-nezaret.yml; koordinator, 2026-12-02) 15 dəqiqədən bir: hesablara çıxan videoları platformadan yoxlayır.
       # Son işi 14 dəqiqədən təzədirsə və ya növbədədirsə başladılmır (sosial-video da hər paylaşımdan sonra çağırır).
       - name: Paylaşım nəzarətçisini başlat (15 dəqiqədə bir)
@@ -281,7 +327,7 @@ jobs:
         run: |
           set -uo pipefail
           son="$(gh run list --workflow paylasim-nezaret.yml --branch main --limit 5 --json createdAt,status \
-            --jq '[.[] | select(.status != "completed")] | length as $n | if $n > 0 then "isleyir" else (.[0].createdAt // "yox") end' 2>/dev/null)" || exit 0
+            --jq 'if any(.[]; .status != "completed") then "isleyir" else (.[0].createdAt // "yox") end' 2>/dev/null)" || exit 0
           [ "$son" = isleyir ] && exit 0
           if [ "$son" != yox ]; then
             was="$(date -u -d "$son" +%s 2>/dev/null)" || exit 0

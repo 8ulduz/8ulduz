@@ -37,7 +37,7 @@ function metaOf(x, { metaKredit = false } = {}) {
     sahib: x.sahib ? 1 : 0, sahibBot: x.sahib ? 1 : 0,
   };
 }
-const { hedefler, fbSehife, qaralamaYeri } = require("./ritm.cjs");
+const { hedefler, fbSehife, qaralamaYeri, gonderisBagli } = require("./ritm.cjs");
 // Hazır video bir şəbəkəyə çıxıbsa və ya 6 dəqiqə içində göndəriş
 // başlayıbsa, qalan hesablar gecikməyə görə kəsilmir. Təkrar və təhlükəsizlik qalır.
 const vaxtBitdi = x => Boolean(x.xeberSon && !x.davam && Date.now() >= x.xeberSon);
@@ -59,10 +59,13 @@ function fbLimit(e) {
     /\b(?:request|publishing|publication|reels?) limit (?:reached|exceeded)\b/i.test(msg) ||
     /\b(?:reached|exceeded) (?:(?:the|your|its|a|daily|hourly|page|content) ){0,4}(?:request|publishing|publication|reels?) limit\b/i.test(msg);
 }
-function fbFasile(state, r, log) {
-  const now = Date.now(), s = String(r.headers?.get?.("retry-after") || "").trim();
+function retrySon(r, now) {
+  const s = String(r.headers?.get?.("retry-after") || "").trim();
   const vaxt = /^\d+$/.test(s) ? now + Number(s)*1000 : /^[a-z]{3}, /i.test(s) ? Date.parse(s) : NaN;
-  const son = vaxt > now && Number.isFinite(new Date(vaxt).getTime()) ? vaxt : now + 3600e3;
+  return vaxt > now && Number.isFinite(new Date(vaxt).getTime()) ? vaxt : 0;
+}
+function fbFasile(state, r, log) {
+  const now = Date.now(), son = retrySon(r,now) || now + 3600e3;
   const fasilə = state.fasileSon ||= {};
   fasilə.facebook = Math.max(fasilə.facebook || 0, son);
   log(`v2 post: facebook — sorğu həddi, ${Math.ceil((fasilə.facebook-now)/60000)} dəq fasilə`);
@@ -94,11 +97,11 @@ function metaEnv(env,x) {
 }
 // Yalnız Meta-da dərc edilməmiş konteyner hazırla. Növbə və qəbz
 // dəyişmir. Əsl dərc yenə sahibCehd rezervindən sonra gedir.
-async function igHazirla(file,x,{env,fetch:f,log}) {
-  if (!x.sahib || !Son.temiz(x,file) || !require("../ig-url.cjs").cfgOf(env)) return null;
+async function igHazirla(file,x,{env,fetch:f,log,state}) {
+  if (!x.sahib || gonderisBagli(state,"instagram",x) || !Son.temiz(x,file) || !require("../ig-url.cjs").cfgOf(env)) return null;
   const buf=fs.readFileSync(file), iz=x.temizIz;
   const n=require("../sosial-video.cjs").networks(metaEnv(env,x)).find(n=>n.name==="instagram");
-  if (!n || await n.prepare(f,log)===false) return null;
+  if (!n || await n.prepare(f,log)===false || gonderisBagli(state,"instagram",x)) return null;
   const r=await n.post(metaOf(x,{metaKredit:true}),buf,f,log,async()=>"yalnız hazırlıq",{konteynerYalniz:true});
   if (!r?.ok || !r.konteyner || !r.cap) return null;
   log("v2 post: instagram — növbə üçün konteyner hazırdır");
@@ -127,7 +130,7 @@ async function fbIg(file, x, deps) {
     const dercSira=tez ? fn=>{
       const hazir=Date.now();
       return C.hesab(n.name,x,async()=>{
-        if ((vaxtBitdi(x) && !x.davam) || state?.fasileSon?.instagram>Date.now()) return {skip:"dərc vaxtı bağlıdır"};
+        if ((vaxtBitdi(x) && !x.davam) || gonderisBagli(state,n.name,x)) return {skip:"dərc vaxtı bağlıdır"};
         if (!temizMontaj(file,x,deps)) return {skip:"montaj dəyişib"};
         log(`v2 merhele: instagram hazırlıq ${Math.round((hazir-bas)/1000)} s, növbə ${Math.round((Date.now()-hazir)/1000)} s, qalıb ${Math.floor((x.xeberSon-Date.now())/1000)} s`);
         return fn();
@@ -146,14 +149,14 @@ async function fbIg(file, x, deps) {
     return C.hesab(tez ? "instagram-hazirliq" : n.name,x,async () => {
       try {
         // Rezervdən bəri əvvəlki göndəriş bu hesabı fasiləyə sala bilər.
-        if (state?.fasileSon?.[n.name] > Date.now()) return;
+        if (gonderisBagli(state,n.name,x)) return;
         const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : tez ? igSorqu : f;
         if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
-        if (vaxtBitdi(x)) return;
+        if (vaxtBitdi(x) || gonderisBagli(state,n.name,x)) return;
         const qadağa = () => {
           if (x.xeberSon && Date.now()>=x.xeberSon && !posted.length && !qebzVar(x,state)) return "6 dəqiqə həddi";
           if (!x.sahib && !x._berpa && qebzVar(x,state,n.name)) return "hesabın qəbzi artıq var";
-          if (state?.fasileSon?.[n.name] > Date.now()) return "hesab fasiləsi";
+          if (gonderisBagli(state,n.name,x)) return "hesab fasiləsi";
           if (!temizMontaj(file,x,deps)) return "montaj dəyişib";
           if (state && require("./ritm.cjs").xeberHeddi(state,n.name,x,env,Date.now())) return "saatlıq xəbər həddi";
           return "";
@@ -170,6 +173,7 @@ async function fbIg(file, x, deps) {
         // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
         if (n.name === "facebook" && fbSehife(x) && await dercOnu()) return;
         const on = n.name==="instagram" && x.sahib && deps.igOn ? await deps.igOn : null;
+        if (deps.igOn && n.name==="instagram" && gonderisBagli(state,n.name,x)) return;
         const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
           Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
         const r = await n.post({ ...meta }, buf, sor, log, dercOnu, {onKonteyner,...dercOpts});
@@ -216,38 +220,101 @@ function ytFasile(state, sebeb, YT, log, now = Date.now()) {
   (state.fasileSon ||= {}).youtube = Math.max(state.fasileSon.youtube || 0, son);
   log(`v2 post: youtube — gündəlik yükləmə həddi, 24 saatda ${vaxtlar.length} video, ${Math.ceil((state.fasileSon.youtube-now)/60000)} dəq fasilə`);
 }
+// OAuth və yükləmə cavabında məxfi məlumat ola bilər. Yalnız tanınan
+// kodları qeyd et, xəta mətnini və sessiya ünvanını jurnala çıxarma.
+const ytMuveqqeti = new Set(["network","TimeoutError","ETIMEDOUT","ECONNRESET","EAI_AGAIN","EPIPE",
+  "UND_ERR_CONNECT_TIMEOUT","UND_ERR_HEADERS_TIMEOUT","UND_ERR_BODY_TIMEOUT","UND_ERR_SOCKET",
+  "temporarily_unavailable","server_error","http_500","http_502","http_503","http_504"]);
+function ytKod(e) {
+  if (e?.name==="AbortError" || e?.name==="TimeoutError") return e.name;
+  const k = e?.cause?.code || e?.code || e?.reason;
+  if (ytMuveqqeti.has(k) || ["invalid_grant","invalid_client","unauthorized_client","invalid_request",
+      "access_denied","invalid_scope","insufficientPermissions","forbidden","invalidMetadata","quotaExceeded",
+      "uploadLimitExceeded","rateLimitExceeded","userRateLimitExceeded","sessiya_yoxdur","sessiya_köhnəlib",
+      "range","upload","vaxt","ENOENT","EACCES"].includes(k) || (typeof k==="string" && /^http_[1-5]\d\d$/.test(k))) return k;
+  return e instanceof SyntaxError ? "cavab oxunmadı" : e instanceof TypeError ? "sorğu alınmadı" : "tanınmayan cavab";
+}
 async function youtube(file, x, deps) {
-  if (!temizMontaj(file,x,deps)) return null;
   const { env, fetch: f, log, derc, state } = deps;
-  if (state?.fasileSon?.youtube > Date.now()) return null;
+  const bagli = (ara=0) => (x.xeberSon && Date.now()+ara >= x.xeberSon) || gonderisBagli(state,"youtube",x);
+  if (bagli() || !temizMontaj(file,x,deps)) return null;
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) { log("v2 post: youtube — açar yoxdur"); return null; }
-  const YT = require("../youtube.cjs"), buf = fs.readFileSync(file);
-  const opt = { ...YT.options(env), xeberSon: x.xeberSon || null, retryMs: 1000, notify: false };
-  const tok = await YT.token(f, env);
-  if (x.xeberSon && Date.now() >= x.xeberSon) return null;
-  const session = await YT.startUpload(f, tok.access, YT.resourceOf(metaOf(x), opt), buf.length, opt);
-  if (!session?.session) { ytFasile(state,session?.reason,YT,log); log(`v2 post: youtube — sessiya yoxdur (${session?.reason || "?"})`); return null; }
-  if (vaxtBitdi(x)) return null;
-  derc?.("youtube");
-  const sent = await YT.sendFile(f, session.session, buf, opt);
-  if (!sent?.ok) {
-    // Hədd rəddi qətidir, video dərc olunmayıb və sonra yenidən gedə bilər.
-    if (["uploadLimitExceeded","quotaExceeded"].includes(sent?.reason)) deps.dercYox?.("youtube");
-    ytFasile(state,sent?.reason,YT,log);
-    log(`v2 post: youtube — ${gizle([sent?.reason || "yüklənmədi",sent?.message].filter(Boolean).join(": "),env).slice(0,180)}`);
+  let merhele="hazırlıq", sebeb="", gozle=false;
+  const xeta = (kod,tekrar=false) => log(`v2 post: youtube — ${merhele} — ${kod}` +
+    (["uploadLimitExceeded","quotaExceeded"].includes(kod) ? ": hədd" : "") + (tekrar ? ", bir dəfə təkrar" : ""));
+  // token() şəbəkə xətalarını birləşdirir. Əsl növü burada ayır ki,
+  // ləğv edilmiş sorğu və ya sertifikat xətası avtomatik təkrarlanmasın.
+  const sor = async (...args) => {
+    if (gozle || bagli()) {
+      sebeb ||= "fasilə";
+      throw Error("bağlıdır");
+    }
+    sebeb="";
+    try {
+      const r = await f(...args);
+      if (r.status>=400) {
+        const now=Date.now(), son=retrySon(r,now) || (r.status===429 ? now+60000 : 0);
+        gozle = r.status<500 || !!son;
+        // Eyni hesabda növbəti tapşırıq da Retry-After müddətini gözləsin.
+        if (son && state) {
+          const fasilə=state.fasileSon ||= {};
+          fasilə.youtube=Math.max(fasilə.youtube || 0,son);
+        }
+      }
+      return r;
+    } catch (e) {
+      sebeb=ytKod(e);
+      gozle=!ytMuveqqeti.has(sebeb);
+      throw e;
+    }
+  };
+  try {
+    const YT = require("../youtube.cjs"), buf = fs.readFileSync(file);
+    const opt = { ...YT.options(env), xeberSon: x.xeberSon || null, retryMs: 1000, notify: false };
+    merhele="token";
+    let tok;
+    try { tok=await YT.token(sor,env); }
+    catch (e) {
+      const kod=sebeb || ytKod(e);
+      if (gozle || !ytMuveqqeti.has(kod) || bagli(opt.retryMs)) throw e;
+      xeta(kod,true);
+      await new Promise(r=>setTimeout(r,opt.retryMs));
+      if (bagli()) return null;
+      tok=await YT.token(sor,env);
+    }
+    if (bagli()) return null;
+    // startUpload özü bir dəfə təkrarlayır. Hər iki sorğunun qabağında
+    // vaxt və fasilə sor() daxilində yenidən yoxlanır.
+    merhele="sessiya";
+    const session = await YT.startUpload(sor, tok.access, YT.resourceOf(metaOf(x), opt), buf.length, opt);
+    if (!session?.session) { ytFasile(state,session?.reason,YT,log); xeta(sebeb || ytKod(session)); return null; }
+    if (bagli()) return null;
+    // Yalnız bu sessiyada qalan baytları sendFile özü yoxlayır. Cavab
+    // itəndə yeni sessiya və ya yeni ictimai göndəriş açılmır.
+    merhele="fayl";
+    derc?.("youtube");
+    const sent = await YT.sendFile(f, session.session, buf, opt);
+    if (!sent?.ok) {
+      if (["uploadLimitExceeded","quotaExceeded"].includes(sent?.reason)) deps.dercYox?.("youtube");
+      ytFasile(state,sent?.reason,YT,log);
+      xeta(ytKod(sent));
+      return null;
+    }
+    const id = sent.video?.id || "", status = sent.video?.status || {};
+    if (!id || ["rejected","failed","deleted"].includes(status.uploadStatus) ||
+        (status.privacyStatus && status.privacyStatus !== "public")) {
+      log("v2 post: youtube — açıq dərc təsdiqlənmədi");
+      return null;
+    }
+    log(`v2 post: youtube — ${id}`);
+    return { net: "youtube", id, link: `https://youtu.be/${id}` };
+  } catch (e) {
+    xeta(sebeb || ytKod(e));
     return null;
   }
-  const id = sent.video?.id || "", status = sent.video?.status || {};
-  if (!id || ["rejected","failed","deleted"].includes(status.uploadStatus) ||
-      (status.privacyStatus && status.privacyStatus !== "public")) {
-    log("v2 post: youtube — açıq dərc təsdiqlənmədi");
-    return null;
-  }
-  log(`v2 post: youtube — ${id}`);
-  return { net: "youtube", id, link: `https://youtu.be/${id}` };
 }
 const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => {
-  if (!temizMontaj(file,x,deps)) return null;
+  if (gonderisBagli(deps.state,"tiktok",x) || !temizMontaj(file,x,deps)) return null;
   // Əvvəlki yükləmə gözləyərkən son yer dolmuş ola bilər. Yalnız
   // ayrıca gələn təsdiqli qaralamanın öz rezervi yoxdur.
   if (deps.qaralamaSon) {
@@ -291,7 +358,7 @@ async function paylas(file, x, deps) {
   if (yalniz.includes("tiktok")) isler.push(["tiktok", tiktok(file,x,d).then(catdi)]);
   if (x.sahib && yalniz.includes("telegram")) isler.push(["telegram", C.hesab("telegram",x,async () => {
     if (!d.env.TELEGRAM_BOT_TOKEN || !d.env.TELEGRAM_CHAT) return null;
-    if (!temizMontaj(file,x,d)) return null;
+    if (gonderisBagli(d.state,"telegram",x) || !temizMontaj(file,x,d)) return null;
     d.derc("telegram");
     const r = await require("./kanal.cjs").gonder(file,x,d);
     if (!r) sorusuldu.delete("telegram"); // API açıq şəkildə qəbul etmədi

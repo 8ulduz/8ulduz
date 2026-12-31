@@ -7,6 +7,7 @@
 //         iz      — bu hadisə izinə (iz: { ad, b }, sosial-video hadiseIzi) və ya başlığa (soz — söz kökləri) uyğun video 24 saat getmir
 //         fasile  — heç bir video getmir (60 dəqiqə). sebeke varsa yalnız o hesabda: AGENTS.md qayda 3, «Bir hesabın məhdudiyyəti
 //                   digərlərini saxlamır». Hesabları ayırmayan köhnə sosial-video belə blokda əvvəlki kimi tam gözləyir.
+//                   berpa=video-v1 olan hesab fasiləsi yalnız eyni hesabın təkrar yoxlamasından sonra götürülür.
 //         tam     — heç bir video getmir; bitir: null — yalnız əl ilə açılır (paylasim-nezaret.yml, ac=true)
 //         kino    — kino videosu (video-kino.cjs) bu şəbəkədə (sebeke: facebook, instagram, youtube, tiktok) getmir — hüquq xəbərdarlığı
 //                   (koordinator, 2026-12-06); bitir: null — yalnız sahibin qərarı ilə açılır
@@ -26,6 +27,8 @@ function normal(d) {
     gorulen: o.gorulen && typeof o.gorulen === "object" ? o.gorulen : {} };
 }
 const aktiv = (d, now = Date.now()) => (d?.bloklar || []).filter(b => b.bitir == null || Number(b.bitir) > now / 1000);
+const videoFasilesi = b => b?.tip === "fasile" && b.berpa === "video-v1" && b.sebeke === "instagram" && b.bitir === null;
+const basliqAcar = s => String(s || "").normalize("NFC").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 // Eyni hadisə — video-tekrar.cjs eyniIz (sosial-video hadiseTekrar ilə eyni qayda): ortaq adlar və ya null.
 const izEyni = (kohne, yeni) => require("./video-tekrar.cjs").eyniIz(kohne, yeni)?.ortaq || null;
@@ -43,14 +46,18 @@ function jaccard(a, b) {
 function umumiBlok(d, now = Date.now(), ayri = false) {
   const b = aktiv(d, now).find(x => x.tip === "tam") || aktiv(d, now).find(x => x.tip === "fasile" && !(ayri && x.sebeke));
   if (!b) return "";
-  const nece = b.bitir == null ? "əl ilə açılana qədər" : `${Math.max(1, Math.ceil((Number(b.bitir) - now / 1000) / 60))} dəqiqə`;
+  const nece = videoFasilesi(b) ? "yenidən yoxlanana qədər" : b.bitir == null ? "əl ilə açılana qədər" : `${Math.max(1, Math.ceil((Number(b.bitir) - now / 1000) / 60))} dəqiqə`;
   return `nəzarətçi paylaşımı dayandırıb (${b.tip === "tam" ? "tam" : "fasilə"}, ${nece}): ${String(b.sebeb || "").slice(0, 200)}`;
 }
 // Hesabların ayrıca fasilələri → { youtube: bitmə vaxtı (ms) }.
 function fasileler(d, now = Date.now()) {
   const out = {};
-  for (const b of aktiv(d, now)) if (b.tip === "fasile" && b.sebeke && Number(b.bitir) > 0)
-    out[b.sebeke] = Math.max(out[b.sebeke] || 0, Number(b.bitir) * 1000);
+  for (const b of aktiv(d, now)) if (b.tip === "fasile" && b.sebeke) {
+    // Gözləmə vaxtı icazə deyil. Uğurlu yoxlama bloku silənədək bir
+    // dəqiqəlik oxuma keşindən uzun fasiləni hər dövrədə yenilə.
+    const son = b.bitir == null ? Math.max(now + 120000, (videoFasilesi(b) ? b.yoxlaSonra || 0 : 0)*1000) : Number(b.bitir)*1000;
+    if (son > 0) out[b.sebeke] = Math.max(out[b.sebeke] || 0, son);
+  }
   return out;
 }
 // Kino bu şəbəkədə dayandırılıbmı → səbəb və ya "" (video-kino.cjs; paylaşımda hər şəbəkə üçün ayrıca).
@@ -68,6 +75,8 @@ function blokSebebi(x, d, now = Date.now(), { tr = false, iz = null, basliqJ = 0
     if (b.tip === "hava" && x.tur === "hava" && b.gun === gun) return `nəzarətçi: bu gün hava videosu bağlanıb — ${String(b.sebeb || "").slice(0, 160)}`;
     if (b.tip === "turkiye" && tr && x.tur !== "hava" && b.gun === gun) return `nəzarətçi: bu gün Türkiyə videosu bağlanıb — ${String(b.sebeb || "").slice(0, 160)}`;
     if (b.tip !== "iz" || x.tur === "hava") continue;
+    if (b.video && (b.video.id?.includes(String(x.id)) || b.video.iz?.some(h => h===x.hash || h===x.temizIz) ||
+        b.video.basliq?.includes(basliqAcar(x.title)))) return "nəzarətçi: təkrar video bağlıdır";
     const ortaq = b.iz && iz ? izEyni(b.iz, iz) : null;
     if (ortaq) return `nəzarətçi: bu hadisə 24 saat bağlanıb (ortaq adlar: ${ortaq.slice(0, 5).join(", ")}) — ${String(b.sebeb || "").slice(0, 160)}`;
     if (Array.isArray(b.soz) && b.soz.length && jaccard(sozler(x.title), b.soz) >= basliqJ) return `nəzarətçi: bu başlıq 24 saat bağlanıb — ${String(b.sebeb || "").slice(0, 160)}`;
@@ -80,24 +89,45 @@ const apiOf = env => `${env.GITHUB_API_URL || "https://api.github.com"}/repos/${
 const basliqlar = (env, extra = {}) => ({ "user-agent": "8ulduz-video", accept: "application/vnd.github+json",
   ...((env.GH_TOKEN || env.GITHUB_TOKEN) ? { authorization: `Bearer ${env.GH_TOKEN || env.GITHUB_TOKEN}` } : {}), ...extra });
 // → { d, sha } (fayl yoxdursa d boş, sha ""); oxunmasa xəta atır.
-async function oxuXam(env = process.env, f = globalThis.fetch) {
+async function oxuXam(env = process.env, f = globalThis.fetch, ilk = true) {
   const r = await f(`${apiOf(env)}/contents/${FAYL}?ref=${BUDAQ}`, { headers: basliqlar(env), signal: AbortSignal.timeout(15000) });
-  if (r.status === 404) return { d: bos(), sha: "" };
+  if (r.status === 404 && ilk) {
+    // Yalnız ilkin quraşdırmada budaq da yoxdur. Mövcud budaqdakı itmiş
+    // faylı sıfırlamaq həm əl bloklarını, həm də pozuntu tarixini itirər.
+    const ref = await f(`${apiOf(env)}/git/ref/heads/${BUDAQ}`, { headers: basliqlar(env), signal: AbortSignal.timeout(15000) });
+    if (ref.status === 404) return { d: bos(), sha: "" };
+  }
   if (!r.ok) throw new Error(`GitHub ${r.status}`);
   const j = await r.json();
-  return { d: normal(JSON.parse(Buffer.from(String(j.content || ""), "base64").toString("utf8") || "{}")), sha: String(j.sha || "") };
+  if (typeof j?.content !== "string" || !j.content.trim() || typeof j.sha !== "string" || !j.sha.trim() ||
+      (j.encoding && j.encoding !== "base64")) throw new Error("GitHub: dayan.json cavabı natamamdır");
+  const d = JSON.parse(Buffer.from(j.content, "base64").toString("utf8"));
+  if ((d?.v !== undefined && d.v !== 1) || !Array.isArray(d?.bloklar) || !d.gorulen || typeof d.gorulen !== "object" ||
+      Array.isArray(d.gorulen) || Object.values(d.gorulen).some(t => !Number.isFinite(t)) ||
+      d.bloklar.some(b => !["hava","turkiye","iz","fasile","tam","kino"].includes(b?.tip) ||
+        !(b.bitir === null || Number.isFinite(b.bitir)) ||
+        (b.berpa && !(videoFasilesi(b) && Number.isFinite(b.t) && Number.isFinite(b.yoxlaSonra) && /^[0-9a-f]{64}$/.test(b.hesab) &&
+          b.gozlenen && !Array.isArray(b.gozlenen) && Object.keys(b.gozlenen).length>=2 && Object.values(b.gozlenen).every(Number.isFinite)))))
+    throw new Error("GitHub: dayan.json quruluşu yanlışdır");
+  return { d: normal(d), sha: j.sha };
 }
 // Sosial-video üçün: oxunmasa null (bloksuz davam), jurnala xəbərdarlıq.
 async function oxu(env = process.env, { f = globalThis.fetch, log = console.log } = {}) {
-  try { return (await oxuXam(env, f)).d; }
-  catch (e) { log(`::warning::video: nəzarətçinin blokları oxunmadı (${String(e?.message || e).slice(0, 120)}) — bloksuz davam edilir`); return null; }
+  try { return (await oxuXam(env, f, false)).d; }
+  catch (e) { log(`::warning::video: nəzarətçinin blokları oxunmadı (${String(e?.message || e).slice(0, 120)})`); return null; }
 }
 // Bir dəqiqəlik yaddaş (isti işdə seçim 30 s-dən bir təkrarlanır).
-let yaddas = null;
+let yaddas = null, sira = 0;
 async function oxuTez(env = process.env, { f = globalThis.fetch, log = console.log, now = Date.now(), ms = 60000 } = {}) {
-  if (yaddas && now - yaddas.t < ms) return yaddas.d;
+  const api = apiOf(env);
+  // Uğursuz cavabı bütöv dəqiqə saxlama. Yavaş köhnə cavab sonradan
+  // gəlsə, yeni qadağanı nə cari montajdan, nə də keşdən silə bilər.
+  const muddet = yaddas?.d ? ms : Math.min(10000,ms);
+  if (yaddas?.api === api && now >= yaddas.t && now - yaddas.t < muddet) return yaddas.d;
+  const no = ++sira;
   const d = await oxu(env, { f, log });
-  yaddas = { t: now, d };
+  if (yaddas?.api === api && yaddas.no > no) return yaddas.d;
+  yaddas = { api, t: now, no, d };
   return d;
 }
 // Yazmaq (nəzarətçi): budaq yoxdursa tarixçəsiz yaranır.
@@ -115,5 +145,5 @@ async function yaz(env, d, sha, mesaj, f = globalThis.fetch) {
   await req(`/contents/${FAYL}`, "PUT", { message: mesaj, content, branch: BUDAQ, ...(sha ? { sha } : {}) });
 }
 
-module.exports = { BUDAQ, FAYL, bakuGun, bakuGunSonu, bos, normal, aktiv, izEyni, sozler, jaccard, umumiBlok, fasileler, blokSebebi, kinoBlok, oxuXam, oxu, oxuTez, yaz,
+module.exports = { BUDAQ, FAYL, bakuGun, bakuGunSonu, bos, normal, aktiv, izEyni, sozler, jaccard, umumiBlok, fasileler, blokSebebi, kinoBlok, oxuXam, oxu, oxuTez, yaz, videoFasilesi, basliqAcar,
   _sifirla: () => { yaddas = null; } };

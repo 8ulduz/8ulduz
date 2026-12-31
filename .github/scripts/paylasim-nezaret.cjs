@@ -9,7 +9,8 @@
 //   basliq  — eyni və ya çox oxşar başlıq 24 saatda             → o başlığın izi 24 saat bağlanır
 //   turkiye — Bakı günündə ikidən çox Türkiyə videosu           → həmin gün yalnız Türkiyə bağlanır
 //   tezlik  — 60 dəqiqəlik aşım → Facebook-da yalnız xəbərdarlıq, qalan şəbəkələrdə 60 dəqiqəlik fasilə
-//   video   — eyni videonun təkrarı (mənbə sahəsinin 3 kadrının dHash-ı, 25/50/75%) → tam dayanma, yalnız əl ilə açılır (ac=true)
+//   video   — eyni videonun təkrarı (3 kadr, 25/50/75%) → həmin material bağlanır, hesab yenidən yoxlanır.
+//             Əvvəlki tam və əl ilə qoyulmuş bloklar avtomatik açılmır.
 // Bloklar video-dayan budağındakı dayan.json-a yazılır (video-blok.cjs), sosial-video seçimdə və paylaşmadan əvvəl oxuyur. Post silinmir —
 // silmək sahibin qərarıdır. Xəbərdarlıq: GitHub issue («[nəzarətçi] …»), hesabat yalnız daxili jurnala və issue-ya gedir.
 // TikTok oxunmur: onun refresh tokeni hər yenilənmədə dəyişir, nəzarətçi yeniləsə yükləyicinin (tiktok.yml) tokeni pozula bilər; TikTok-a
@@ -60,10 +61,13 @@ async function graphSiyahi(f, url, tarix, since, max = 20) {
   for (let i = 0, u = url; u && i < max; i++) {
     const j = await oxuJSON(f, u, { siyahi: "data", timeout: 15000 });
     if (j?.error) throw new Error(`Graph: ${clean(j.error.message).slice(0, 160)}`);
-    const d = Array.isArray(j?.data) ? j.data : [];
+    if (!Array.isArray(j?.data)) throw new Error("Graph siyahısı yarımçıqdır");
+    const d = j.data;
     out.push(...d);
+    if (!d.length && j?.paging?.next) throw new Error("Graph siyahısı yarımçıqdır");
     if (!d.length || Date.parse(tarix(d[d.length - 1])) / 1000 < since) break;
     u = j?.paging?.next || "";
+    if (u && i+1===max) throw new Error("Graph səhifə həddi, siyahı yarımçıqdır");
   }
   return out;
 }
@@ -77,7 +81,10 @@ const basliqOf = metn => hisseler(metn).basliq;
 async function instagram(env, f, since, acar) {
   if (!acar.ig) throw new Error("Instagram hesabının nömrəsi tapılmadı (IG_USER_ID)");
   const u = `${graphRoot(env)}${acar.ig}/media?fields=id,caption,timestamp,permalink,media_type,media_product_type,media_url&limit=50&access_token=${encodeURIComponent(acar.token)}`;
-  return (await graphSiyahi(f, u, m => m.timestamp, since)).filter(m => Date.parse(m.timestamp) / 1000 >= since)
+  const rows = await graphSiyahi(f, u, m => m.timestamp, since);
+  if (rows.some(m=>!m.id || !m.media_type || !Number.isFinite(Date.parse(m.timestamp))))
+    throw new Error("Instagram siyahısı natamamdır");
+  return rows.filter(m => Date.parse(m.timestamp) / 1000 >= since)
     .map(m => ({ net: "instagram", id: String(m.id), t: Math.floor(Date.parse(m.timestamp) / 1000), metn: String(m.caption || ""), basliq: basliqOf(m.caption), link: m.permalink || "",
       tip: m.media_type === "VIDEO" ? "video" : "sekil", video: m.media_type === "VIDEO" ? m.media_url || "" : "" }));
 }
@@ -148,7 +155,8 @@ async function oxu(env, { f = globalThis.fetch, now = Date.now(), pencereS = HED
     catch (e) { xetalar.push(`${ad}: ${clean(e.message).slice(0, 200)}`); }
   }
   for (const x of xetalar) log(`::warning::nəzarətçi: ${x}`);
-  return { postlar: postlar.sort((a, b) => a.t - b.t), xetalar, saylar };
+  const igHesab = acar?.ig && saylar.instagram ? require("node:crypto").createHash("sha256").update(String(acar.ig)).digest("hex") : "";
+  return { postlar: postlar.sort((a, b) => a.t - b.t), xetalar, saylar, igHesab };
 }
 
 // Bütün yolların birgə siyahısı (social.cjs, son-deqiqe.cjs; koordinator, 2026-12-02 — Paşinyan video + iki şəkilli post): Facebook (videolar
@@ -207,6 +215,10 @@ function kadrIzi(url, { spawn = cp.spawnSync, hedd = HEDD } = {}) {
 }
 // Keşdə olmayan Instagram videolarının izi (keş: media nömrəsi → iz). Ən çox `max` yeni video bir işdə.
 // ffmpeg yoxdursa (quraşdırma alınmadı) izlər bu işdə ölçülmür — mətn qaydaları işləyir, izlər növbəti işdə.
+function izTam(iz) {
+  return Array.isArray(iz?.h) && iz.h.length===HEDD.hashKadr && iz.h.every(h=>typeof h==="string" && /^[a-f0-9]{16}$/i.test(h)) &&
+    (iz.boz==null || (Array.isArray(iz.boz) && iz.boz.length===HEDD.hashKadr && iz.boz.every(b=>typeof b==="string" && Buffer.from(b,"base64").length===72)));
+}
 function izleriTap(postlar, kes = {}, { max = 40, log = console.log, iz = kadrIzi, ffmpeg = () => cp.spawnSync("ffmpeg", ["-version"]).status === 0 } = {}) {
   const ig = postlar.filter(p => p.net === "instagram");
   let n = 0, hazir;
@@ -218,12 +230,13 @@ function izleriTap(postlar, kes = {}, { max = 40, log = console.log, iz = kadrIz
     }
     if (!hazir) return;
     n++;
-    const r = iz(p.video);
-    if (r) { kes[p.id] = r; p.iz = r; } else log(`nəzarətçi: ${p.link} — kadr izi alınmadı`);
+    let r;
+    try { r = iz(p.video); } catch {}
+    if (izTam(r)) { kes[p.id] = r; p.iz = r; } else log(`nəzarətçi: ${p.link} — kadr izi alınmadı`);
   }
   const kohne = [];
   for (const p of ig) {
-    if (!kes[p.id]) { olc(p); continue; }
+    if (!izTam(kes[p.id])) { delete kes[p.id]; delete p.iz; olc(p); continue; }
     p.iz = kes[p.id];
     if (!p.iz.boz) kohne.push(p);
   }
@@ -317,7 +330,7 @@ function pozuntular(postlar, now = Date.now(), hedd = HEDD, qebzler = []) {
   const sec = Math.floor(now / 1000), out = [], qr = {};
   for (const p of postlar) (qr[p.net] ||= []).push(p);
   for (const [net, list0] of Object.entries(qr)) {
-    const list = [...list0].sort((a, b) => a.t - b.t);
+    const list = [...list0].sort((a, b) => a.t - b.t || String(a.id).localeCompare(String(b.id)));
     const gunluk = (sert, qayda, hedd2, tip, ad) => {
       const g = {};
       for (const p of list.filter(sert)) (g[gunOf(p.t)] ||= []).push(p);
@@ -382,9 +395,16 @@ function bloklaraYaz(d, yeni, now = Date.now()) {
     d.gorulen[p.acar] = sec;
     if (!p.blok) continue;
     const b = { acar: p.acar, ...p.blok, sebeb: `${p.net}: ${p.sebeb}`, postlar: p.postlar.map(x => x.link).filter(Boolean).slice(0, 10), t: sec };
-    const eyni = d.bloklar.find(x => x.tip === b.tip && (b.tip === "tam" || (b.tip === "fasile" && x.sebeke === b.sebeke) || (b.gun && x.gun === b.gun) || x.acar === b.acar));
+    const eyni = d.bloklar.find(x => x.tip === b.tip && (b.tip === "tam" ||
+      (b.tip === "fasile" && x.sebeke === b.sebeke && x.berpa === b.berpa && x.hesab === b.hesab) ||
+      (b.gun && x.gun === b.gun) || x.acar === b.acar));
     if (eyni) {
-      if (b.tip === "fasile") eyni.bitir = Math.max(Number(eyni.bitir) || 0, b.bitir);
+      if (VB.videoFasilesi(eyni) && VB.videoFasilesi(b)) {
+        eyni.yoxlaSonra = Math.max(eyni.yoxlaSonra,b.yoxlaSonra);
+        eyni.t = Math.max(eyni.t,b.t);
+        eyni.gozlenen = {...eyni.gozlenen,...b.gozlenen};
+      }
+      else if (b.tip === "fasile" && eyni.bitir != null) eyni.bitir = Math.max(eyni.bitir, b.bitir);
       if (["hava", "turkiye"].includes(b.tip) || b.tip === "tam") eyni.sebeb = `${eyni.sebeb}; ${b.sebeb}`.slice(0, 600);
       continue;
     }
@@ -402,7 +422,7 @@ const QAYDA_AD = { hava: "hava gündə birdən çox", turkiye: "Türkiyə günd�
 function xeberdarliq(yeni) {
   const basliq = `[nəzarətçi] ${yeni.length} pozuntu: ${[...new Set(yeni.map(p => QAYDA_AD[p.qayda] || p.qayda))].join(", ")}`;
   const setir = yeni.map((p, i) => [`${i + 1}) ${QAYDA_AD[p.qayda] || p.qayda} — ${p.net}: ${p.sebeb}`,
-    `   Blok: ${p.blok ? BLOK_AD[p.blok.tip] : p.net === "facebook" && p.qayda === "tezlik" ? "ümumi fasilə yoxdur" : "yoxdur (vaxtı keçib, yalnız xəbər)"}`,
+    `   Blok: ${VB.videoFasilesi(p.blok) ? "təkrar material bağlıdır, yalnız həmin hesab növbəti tam yoxlamanı gözləyir" : p.blok ? BLOK_AD[p.blok.tip] : p.net === "facebook" && p.qayda === "tezlik" ? "ümumi fasilə yoxdur" : "yoxdur (vaxtı keçib, yalnız xəbər)"}`,
     ...p.postlar.map(x => `   - ${SAAT(x.t)} «${x.basliq}» ${x.link}`)].join("\n"));
   return { basliq, metn: `${setir.join("\n\n")}\n\nPostlar silinmir — silmək sahibin qərarıdır. Bloklar: video-dayan budağında dayan.json.` };
 }
@@ -526,20 +546,64 @@ const BILINEN = {
 // pəncərədə olan pozuntuları «görülmüş» yazır və bloklarını saxlayır, amma issue açmır: qayda olmayanda edilmiş köhnə təkrar üçün sahibə
 // e-poçt getmir (koordinator, 2026-12-02).
 const QAYDA_V = 2;
+
+// Kadr müqayisəsi hazırda yalnız Instagram-da aparılır. Xam hökmü saxla,
+// yalnız mənbə hesabı müəyyən olan yeni cüt üçün hesab fasiləsi yarat.
+// Eyni cüt yenidən görünəndə vaxtı sıfırlama. Yeni cüt gözləməni uzadır.
+function videoTedbiri(d, poz, { postlar, saylar, igHesab, qebzler, now, log }) {
+  const sec = Math.floor(now/1000), gun = HEDD.pencereS;
+  const cutler = poz.filter(p=>p.qayda==="video" && p.net==="instagram" && !d.gorulen[p.acar]);
+  if (!igHesab || !saylar.instagram) return poz;
+  const list = postlar.filter(p=>p.net==="instagram" && !p.sekil);
+  const gozlenen = Object.fromEntries(list.map(p=>[p.id,p.t]));
+  const tam = saylar.instagram.video===list.length && list.every(p=>p.t<=sec &&
+    (p.hava || p.icmal || izTam(p.iz)));
+  if (!cutler.length) {
+    d.bloklar = d.bloklar.filter(b=>{
+      if (!VB.videoFasilesi(b) || b.hesab!==igHesab || !(sec>=b.yoxlaSonra && sec>b.t)) return true;
+      // Yeni boş və ya natamam cavab aktiv pəncərədəki videolar üçün sübut deyil.
+      if (!tam || (!list.length && sec-b.t<gun)) return true;
+      // Bir səhifə əskik gəlsə, cavabın özünün sayını tutuşdurmaq kifayət
+      // etmir. Hadisə vaxtı görünən və hələ 24 saatı dolmayan hər video
+      // (o cümlədən əvvəlki cütlər) yenidən eyni vaxtla görünməlidir.
+      if (Object.entries(b.gozlenen || {}).some(([id,t])=>t>=sec-gun && gozlenen[id]!==t)) return true;
+      log("nəzarətçi: Instagram yenidən yoxlanıldı, yeni təkrar yoxdur, hesabın video fasiləsi bitdi");
+      return false;
+    });
+    return poz;
+  }
+  const once = Object.entries(d.gorulen).filter(([k,t])=>k.startsWith("video:instagram:") && t>sec-gun).length;
+  const deq = [15,60,180][Math.min(2,once+cutler.length-1)];
+  const qadağa = (p) => {
+    const ids = p.postlar.map(x=>x.id);
+    const qebz = qebzler.filter(q=>q.nets?.includes(p.net) && ids.includes(q.metaId?.[p.net]));
+    const video = {
+      id:[...new Set([...ids,...ids.map(id=>"ig-"+id),...qebz.map(q=>String(q.id))])],
+      iz:[...new Set(qebz.flatMap(q=>[q.hash,q.caprazIz]).filter(h=>/^[a-f0-9]{64}$/i.test(h)))],
+      basliq:[...new Set([...postlar.filter(q=>q.net===p.net && ids.includes(q.id)),...qebz].map(q=>VB.basliqAcar(q.basliq || q.title)).filter(Boolean))]
+    };
+    // Hesab bərpa olunsa da materialın qadağası ayrıca qüvvədə qalır.
+    d.bloklar.push({tip:"iz",acar:"iz-"+p.acar,t:sec,bitir:sec+gun,video,sebeb:p.sebeb});
+    return {...p,blok:{tip:"fasile",sebeke:p.net,berpa:"video-v1",hesab:igHesab,gozlenen,bitir:null,yoxlaSonra:sec+deq*60}};
+  };
+  return poz.map(p=>cutler.includes(p) ? qadağa(p) : p);
+}
 // ac: əl ilə açma — bütün aktiv bloklar silinir, indiki pozuntular «görülən» olur (yenidən bloklamır).
 // NEZARET_QURU=1: yalnız oxu və yoxla — dayan.json, issue və Telegram yazılmır (önizləmə).
 async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(), log = console.log, kes = {}, iz = kadrIzi, izOf, trOf, bilinen = BILINEN, kinoApi } = {}) {
-  const { postlar, xetalar, saylar } = await oxu(env, { f, now, log });
+  const { postlar, xetalar, saylar, igHesab } = await oxu(env, { f, now, log });
   for (const line of videoSaylari(postlar, saylar, now)) log("::notice::Videolar — " + line);
   izleriTap(postlar, kes, { log, iz });
   novler(postlar, { izOf, trOf });
   const { d, sha } = await VB.oxuXam(env, f);
   const lazim = META.some(n => postlar.filter(p => p.net === n && !p.sekil).length > HEDD.saatda[n]);
-  const qebzler = lazim ? await metaQebzleri(env, f, log) : [];
-  const poz = [...pozuntular(postlar, now, HEDD, qebzler), ...(env.NEZARET_KINO === "0" ? [] : await kinoPozuntular(env, postlar, d, { f, now, log, oxuApi: kinoApi }).catch(e => { log(`::warning::nəzarətçi: kino yoxlanmadı — ${clean(e?.message).slice(0, 160)}`); return []; }))];
+  let qebzler = lazim ? await metaQebzleri(env, f, log) : [];
+  let poz = [...pozuntular(postlar, now, HEDD, qebzler), ...(env.NEZARET_KINO === "0" ? [] : await kinoPozuntular(env, postlar, d, { f, now, log, oxuApi: kinoApi }).catch(e => { log(`::warning::nəzarətçi: kino yoxlanmadı — ${clean(e?.message).slice(0, 160)}`); return []; }))];
   const ac = env.NEZARET_AC === "1", quru = env.NEZARET_QURU === "1";
+  if (!ac && !lazim && poz.some(p=>p.qayda==="video" && !d.gorulen[p.acar])) qebzler = await metaQebzleri(env,f,log);
   if (ac) d.bloklar = [];
   const evvel = JSON.stringify(VB.aktiv(normalKopya(d), now));
+  if (!ac) poz = videoTedbiri(d,poz,{postlar,saylar,igHesab,qebzler,now,log});
   const ilk = (Number(d.qv) || 1) < QAYDA_V, saxla = p => (p.acar in bilinen ? bilinen[p.acar] : true);
   const bil = poz.filter(p => !d.gorulen[p.acar] && (p.acar in bilinen || ilk));
   bloklaraYaz(d, bil.map(p => (saxla(p) && !ac ? p : { ...p, blok: null })), now);
@@ -560,7 +624,7 @@ async function isle({ env = process.env, f = globalThis.fetch, now = Date.now(),
     }
   }
   if (quru) log(`nəzarətçi: quru rejim — dayan.json yazılmadı${deyisdi ? " (yazılacaqdı)" : ""}`);
-  for (const b of VB.aktiv(d, now)) log(`nəzarətçi: aktiv blok — ${b.tip}${b.gun ? ` ${b.gun}` : ""}${b.bitir ? ` (bitir ${SAAT(b.bitir)} Bakı)` : " (əl ilə açılır)"}: ${String(b.sebeb).slice(0, 160)}`);
+  for (const b of VB.aktiv(d, now)) log(`nəzarətçi: aktiv blok — ${b.tip}${b.gun ? ` ${b.gun}` : ""}${VB.videoFasilesi(b) ? ` (təkrar yoxlama ${SAAT(b.yoxlaSonra)} Bakı vaxtından sonra)` : b.bitir ? ` (bitir ${SAAT(b.bitir)} Bakı)` : " (əl ilə açılır)"}: ${String(b.sebeb).slice(0, 160)}`);
   const saatH = saylar.instagram ? saatHesabati(postlar, now, { tam: true }) : null;
   const facebookH = saylar.facebook ? facebookHesabati(postlar, now) : null;
   const bosluq = bosluqHesabati(postlar, now, { oxundu: saylar });
