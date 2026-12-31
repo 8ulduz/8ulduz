@@ -1,7 +1,3 @@
-v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 27109 ms · 08:03:54
-v2 ölçü: xeber2 başlayır, video 54 s, nişan 2, başlıq 0, qalan 158 s · 08:03:54
-v2 ölçü: xeber axtaris 4 s, boya 0 s (0), qelem 46 s (119), cem 77 s, video 35 s, 720x1280, yuk 8.1 · 08:04:21
-v2 mərhələ: xeber son-kadr +77423 ms, cəm 97943 ms · 08:04:21
 v2 mərhələ: xeber ffmpeg +11647 ms, cəm 109591 ms · 08:04:32
 v2 ölçü: xeber başlayır, video 35 s, nişan 2, başlıq 1, qalan 246 s · 08:04:32
 v2 montaj: önbaxış xəbərə yol verir · 08:04:45
@@ -75,14 +71,6 @@ v2 mərhələ: sahib endirme +0 ms, cəm 12571 ms · 08:13:34
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 1 digər 0 təsdiq 3 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 1 xəbər açıq gün AZ 1 digər 0 təsdiq 1 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 2) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11217dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7766dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7814dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8257dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3764dəq sahibin videosu artıq paylaşılıb | rss-2a82c26cdb7299b9 4dəq keçdi
 v2 sahib: 2 növbədə, təzə 0
-v2 skip: ig-18216978622371268 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219756 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/43861 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138521280164889005 — mövzu seçimi bağlıdır
-v2 skip: 2138519775730881019 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219752 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-ikisahil/51396 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-17964527148304038 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-qaynarinfo/20335 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138514211932148026 — mövzu seçimi bağlıdır
 v2 skip: 2138513049799553028 — mövzu seçimi bağlıdır
@@ -93,3 +81,15 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 3 Reels v
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11217dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7766dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7814dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8257dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3764dəq sahibin videosu artıq paylaşılıb | rss-2a82c26cdb7299b9 4dəq keçdi
 v2 sahib: 3 növbədə, təzə 0
 v2 secim: 11602 ms — gələn 192, blok 7, köhnə 22, təkrar 100, sahib 3, təcili 1, az 0, dünya 46, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 32624 ms, cavab 79/79, müddət 24272 ms, yeni video yoxdur
+v2 mərhələ: sahib kadr +23527 ms, cəm 36098 ms · 08:13:58
+v2 mərhələ: sahib yoxlama +0 ms, cəm 36098 ms · 08:13:58
+v2 mərhələ: sahib nitq +0 ms, cəm 36098 ms · 08:13:58
+v2 mərhələ: sahib basliq +0 ms, cəm 36098 ms · 08:13:58
+v2 fetch: əlavə lent 62/66, fasilə 5, müddət 24304 ms, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: AnewZ RSS 5/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 11/0/0, news24.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 32624 ms, müddət 25461 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,xeta,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
