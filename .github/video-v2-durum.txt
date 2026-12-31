@@ -75,11 +75,6 @@ v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiri�
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 11391dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7940dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7987dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8431dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3937dəq sahibin videosu artıq paylaşılıb | tg-yenisabah/33214 5dəq eyni hadisə barədə artıq iki xəbər var | ig-18083204999742033 6dəq keçdi | 2138560392255193455 129dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138575892561674615 — mövzu seçimi bağlıdır
-v2 skip: ig-18497318401112062 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138560814223401011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2138560798209519892 — mövzu seçimi bağlıdır
@@ -93,3 +88,8 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 11391dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7940dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7988dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8431dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3938dəq sahibin videosu artıq paylaşılıb | tg-yenisabah/33214 5dəq eyni hadisə barədə artıq iki xəbər var | ig-18083204999742033 6dəq keçdi | 2138560392255193455 129dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 6236 ms — gələn 190, blok 14, köhnə 7, təkrar 103, sahib 0, təcili 0, az 7, dünya 30, geniş 0, 6dəq-az 7, kvota-az 0
+v2 fetch: əlavə lent 62/66, fasilə 5, müddət 14972 ms, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 12/0/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 36213 ms, müddət 15051 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
