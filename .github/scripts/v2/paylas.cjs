@@ -208,11 +208,26 @@ async function fbIg(file, x, deps) {
   await Promise.all(qebzler);
   return posted;
 }
+// API-nin error.errors və error.details sahələri eyni hədd üçün fərqli
+// kodlar qaytara bilər. Cavabın sərbəst mətnindən rədd qərarı çıxarma.
+function ytHedd(r) {
+  const kod = typeof r?.reason==="string" ? r.reason.replaceAll("_","").toLowerCase() : "";
+  if (kod==="uploadlimitexceeded") return "uploadLimitExceeded";
+  if (kod==="quotaexceeded" || kod==="dailylimitexceeded") return "quotaExceeded";
+  if (kod==="ratelimitexceeded" || kod==="userratelimitexceeded" || r?.status===429) return "rateLimitExceeded";
+  return "";
+}
 // Kanalın gündəlik yükləmə həddi 24 saatlıq pəncərədir, ən köhnə yükləmə
 // çıxanda yer açılır (docs/youtube.md). Həddin dəqiq vaxtı məlum olmadığı
 // üçün ən gec iki saatdan bir yoxlanır. Digər hesablar gözləmir.
 function ytFasile(state, sebeb, YT, log, now = Date.now()) {
-  if (!state || !["uploadLimitExceeded","quotaExceeded"].includes(sebeb)) return;
+  if (!state || !sebeb) return;
+  if (sebeb==="rateLimitExceeded") {
+    const fasilə=state.fasileSon ||= {};
+    if (!(fasilə.youtube>now)) fasilə.youtube=now+60000;
+    log(`v2 post: youtube — sorğu həddi, ${Math.ceil((fasilə.youtube-now)/60000)} dəq fasilə`);
+    return;
+  }
   const gun = 86400e3, vaxtlar = [...(state.evvel || []),...(state.posted || [])]
     .map(p => p.nets?.includes("youtube") ? p.vaxt?.youtube || 0 : 0).filter(t => t > now-gun);
   const son = sebeb === "quotaExceeded" ? YT.quotaReset(now)
@@ -231,7 +246,7 @@ function ytKod(e) {
   if (ytMuveqqeti.has(k) || ["invalid_grant","invalid_client","unauthorized_client","invalid_request",
       "access_denied","invalid_scope","insufficientPermissions","forbidden","invalidMetadata","quotaExceeded",
       "uploadLimitExceeded","rateLimitExceeded","userRateLimitExceeded","sessiya_yoxdur","sessiya_köhnəlib",
-      "range","upload","vaxt","ENOENT","EACCES"].includes(k) || (typeof k==="string" && /^http_[1-5]\d\d$/.test(k))) return k;
+      "range","upload","vaxt","fasilə","ENOENT","EACCES"].includes(k) || (typeof k==="string" && /^http_[1-5]\d\d$/.test(k))) return k;
   return e instanceof SyntaxError ? "cavab oxunmadı" : e instanceof TypeError ? "sorğu alınmadı" : "tanınmayan cavab";
 }
 async function youtube(file, x, deps) {
@@ -242,6 +257,16 @@ async function youtube(file, x, deps) {
   let merhele="hazırlıq", sebeb="", gozle=false;
   const xeta = (kod,tekrar=false) => log(`v2 post: youtube — ${merhele} — ${kod}` +
     (["uploadLimitExceeded","quotaExceeded"].includes(kod) ? ": hədd" : "") + (tekrar ? ", bir dəfə təkrar" : ""));
+  // Eyni hesabda növbəti tapşırıq da Retry-After müddətini gözləsin.
+  const vaxtVer = r => {
+    if (!(r.status>=400)) return false;
+    const now=Date.now(), son=retrySon(r,now) || (r.status===429 ? now+60000 : 0);
+    if (son && state) {
+      const fasilə=state.fasileSon ||= {};
+      fasilə.youtube=Math.max(fasilə.youtube || 0,son);
+    }
+    return !!son;
+  };
   // token() şəbəkə xətalarını birləşdirir. Əsl növü burada ayır ki,
   // ləğv edilmiş sorğu və ya sertifikat xətası avtomatik təkrarlanmasın.
   const sor = async (...args) => {
@@ -252,15 +277,7 @@ async function youtube(file, x, deps) {
     sebeb="";
     try {
       const r = await f(...args);
-      if (r.status>=400) {
-        const now=Date.now(), son=retrySon(r,now) || (r.status===429 ? now+60000 : 0);
-        gozle = r.status<500 || !!son;
-        // Eyni hesabda növbəti tapşırıq da Retry-After müddətini gözləsin.
-        if (son && state) {
-          const fasilə=state.fasileSon ||= {};
-          fasilə.youtube=Math.max(fasilə.youtube || 0,son);
-        }
-      }
+      gozle = vaxtVer(r) || (r.status>=400 && r.status<500);
       return r;
     } catch (e) {
       sebeb=ytKod(e);
@@ -287,17 +304,29 @@ async function youtube(file, x, deps) {
     // vaxt və fasilə sor() daxilində yenidən yoxlanır.
     merhele="sessiya";
     const session = await YT.startUpload(sor, tok.access, YT.resourceOf(metaOf(x), opt), buf.length, opt);
-    if (!session?.session) { ytFasile(state,session?.reason,YT,log); xeta(sebeb || ytKod(session)); return null; }
+    if (!session?.session) {
+      const hedd = ytHedd(session);
+      ytFasile(state,hedd,YT,log);
+      xeta(hedd || sebeb || ytKod(session));
+      return null;
+    }
     if (bagli()) return null;
     // Yalnız bu sessiyada qalan baytları sendFile özü yoxlayır. Cavab
     // itəndə yeni sessiya və ya yeni ictimai göndəriş açılmır.
     merhele="fayl";
     derc?.("youtube");
-    const sent = await YT.sendFile(f, session.session, buf, opt);
+    const faylSor = async (...args) => {
+      const r=await f(...args);
+      gozle=vaxtVer(r);
+      return r;
+    };
+    const sent = await YT.sendFile(faylSor, session.session, buf, {...opt,v2Fasile:probe=>gozle || (!probe && bagli())});
     if (!sent?.ok) {
-      if (["uploadLimitExceeded","quotaExceeded"].includes(sent?.reason)) deps.dercYox?.("youtube");
-      ytFasile(state,sent?.reason,YT,log);
-      xeta(ytKod(sent));
+      const hedd = ytHedd(sent);
+      if (hedd && !sent.probe && (sent.status==null || (sent.status>=400 && sent.status<500)))
+        deps.dercYox?.("youtube");
+      ytFasile(state,hedd,YT,log);
+      xeta(hedd || ytKod(sent));
       return null;
     }
     const id = sent.video?.id || "", status = sent.video?.status || {};
@@ -347,7 +376,7 @@ async function paylas(file, x, deps) {
   const d = { ...deps, yalniz, derc: n => sorusuldu.add(n), dercYox: n => sorusuldu.delete(n) };
   const catdi = async r => {
     if (r?.net) {
-      try { await deps.qebz?.(r.net); }
+      try { await deps.qebz?.(r.net,r.net==="youtube" || r.net==="telegram" ? r.id : undefined); }
       catch { deps.log("v2 post: " + r.net + " — qəbz saxlanılmadı"); }
     }
     return r;

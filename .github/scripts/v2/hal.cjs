@@ -62,6 +62,7 @@ function qeydPost(state, x, now, nets, yeniRezerv = false) {
   if (x._rezerv && !x.sahib && !x.proqnoz && R.payOf(x)==="az" && x.temizIz) xususiyyet.caprazIz=x.temizIz;
   if (x._rezerv && x._capraz) xususiyyet.capraz=true;
   if (x._rezerv && x._rezIz) xususiyyet.rezIz=x._rezIz;
+  if (x._rezerv && x.title) xususiyyet.qebzIz=require("./qebz-izle.cjs").izler(x);
   if (x.proqnoz && Q.azSayilir(x)) xususiyyet.proqnoz = x.proqnoz;
   if (R.fbSehife(x)) xususiyyet.fbSehife = true;
   if (x._berpa) {
@@ -123,6 +124,9 @@ function kohneCehd(state, now = Date.now()) {
   let deyisen = false;
   for (const p of [...(state.posted || []), ...(state.evvel || [])]) {
     if (!p || p.proses || p.nets?.length || !p.cehdVaxt) continue;
+    // İmzalı növbədə sonrakı cəhd ilk rezervdən saatlarla gec ola bilər.
+    // Həmin vaxtı dəyişmək dəqiq rəddi öz cəhdindən ayırar.
+    if (p.pay==="sahib" && Number.isSafeInteger(p.sahibCehd) && p.sahibCehd>0) continue;
     const hedd = p.pay === "sahib" || p.nov === "sahib" ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS;
     const esas = Number(p.t) * 1000;
     if (!Number.isFinite(esas)) continue;
@@ -151,6 +155,10 @@ function birlesdir(local, remote) {
       const nets = [...new Set([...(old.nets || []), ...(p.nets || [])])];
       const vaxt = { ...p.vaxt, ...old.vaxt };
       const metaId = { ...p.metaId, ...old.metaId };
+      const dercId = { ...p.dercId, ...old.dercId };
+      const yoxlama = { ...old.qebzYoxla };
+      for (const [net, qeyd] of Object.entries(p.qebzYoxla || {}))
+        if (qeyd?.t > (yoxlama[net]?.t || 0)) yoxlama[net] = qeyd;
       const cehdVaxt = { ...old.cehdVaxt };
       for (const [net, t] of Object.entries(p.cehdVaxt || {})) cehdVaxt[net] = Math.max(cehdVaxt[net] || 0,t);
       const derceCatmadi = { ...old.derceCatmadi };
@@ -163,6 +171,9 @@ function birlesdir(local, remote) {
       if (cehd) old.sahibCehd = cehd;
       if (Object.keys(vaxt).length) old.vaxt = vaxt;
       if (Object.keys(metaId).length) old.metaId = metaId;
+      if (Object.keys(dercId).length) old.dercId = dercId;
+      if (Object.keys(yoxlama).length) old.qebzYoxla = yoxlama;
+      if (p.qebzIz) old.qebzIz ||= p.qebzIz;
       if (Object.keys(cehdVaxt).length) old.cehdVaxt = cehdVaxt;
       // Uzaq nüsxədəki gec bağlanma vaxtı düzəlişi geri qaytarmasın.
       kohneCehd({ posted: [old] });
@@ -227,9 +238,9 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && !p.havaQalan && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,qalan,capraz,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler}) =>
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,qalan,capraz,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler,qebzIz,qebzYoxla,dercId,rezIz}) =>
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
-      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,capraz,caprazIz,hedefler:proses || havaQalan ? hedefler : undefined}));
+      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,capraz,caprazIz,qebzIz,qebzYoxla,dercId,rezIz,hedefler:proses || havaQalan ? hedefler : undefined}));
   return { v: 1, evvel, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
@@ -337,6 +348,14 @@ async function kilidHazir(state, env, f, now) {
   tesdiqliKilid.set(state, state.kilid);
   return { ok: true };
 }
+function dercNomresi(p,net,id) {
+  if (typeof id!=="string") return;
+  if ((net==="instagram" || net==="facebook") && /^[1-9]\d{0,24}$/.test(id))
+    (p.metaId ||= {})[net]=id;
+  // metaId.telegram başqa məqsədlə, ilkin faylı oxumaq üçün istifadə olunur.
+  if ((net==="telegram" && /^[1-9]\d{0,9}$/.test(id)) || (net==="youtube" && /^[\w-]{11}$/.test(id)))
+    (p.dercId ||= {})[net]=id;
+}
 function qebz(state, x, env, f, qaralama) {
   return async (net, mediaId) => {
     if (!["instagram","facebook","youtube","tiktok"].includes(net) && !(x.sahib && net === "telegram")) return;
@@ -348,11 +367,32 @@ function qebz(state, x, env, f, qaralama) {
     p.bitdi = Date.now();
     (p.vaxt ||= {})[net] = qaralama?.vaxt || p.bitdi;
     // Yalnız platformanın açıq dərc nömrəsi. Keçid və yükləmə açarı saxlanmır.
-    if ((net === "instagram" || net === "facebook") && typeof mediaId === "string" && /^[1-9]\d{0,24}$/.test(mediaId))
-      (p.metaId ||= {})[net] = mediaId;
+    dercNomresi(p,net,mediaId);
     kinoQebzi(state,x,p.bitdi,[net]);
     if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
   };
+}
+// Siyahılar arxa planda oxunur. Yalnız nəticə yazılan vaxt jurnalın
+// növbəsinə gir. Başqa rezervə, köhnə işçiyə və ya iki hesaba qəbz köçürmə.
+function qebzleriYaz(state, env, f, net, yoxla) {
+  return ardicil(state,async()=>{
+    const yer=structuredClone(state), v={};
+    if (env.GITHUB_ACTIONS==="true") {
+      if (!await uzaqAl(yer,env,f,v) || !v.sha ||
+          String(v.hal?.kilid?.run)!==String(env.GITHUB_RUN_ID) || !env.GITHUB_RUN_ID) return null;
+    }
+    const cavab=yoxla(yer,v.hal,(p,id,vaxt)=>{
+      qebzVaxtiniSaxla(p);
+      p.nets.push(net);
+      (p.vaxt ||= {})[net]=vaxt;
+      dercNomresi(p,net,id);
+      if (p.kino && p.pay!=="sahib") kinoQebzi(yer,p,vaxt,[net]);
+    });
+    if (!cavab.say) return cavab;
+    if (env.GITHUB_ACTIONS==="true" && !(await uzaqYaz(env,f,yer,v))?.ok) return null;
+    birlesdir(state,yer);
+    return cavab;
+  });
 }
 // Uzaq jurnalı oxuyanda və ya PUT növbəsində gözləyəndə yeni hüquq
 // siqnalı gələ bilər. Kilid altında yoxlanmayan hesaba cəhd yazmırıq.
@@ -378,7 +418,18 @@ function sahibCehd(state, g, x, { env, f, now, yoxla }) {
       birlesdir(state, yer);
       return { dayan:true };
     }
-    const qalan = g.tekrar.filter(n => !p.nets.includes(n));
+    const Q = require("./qayda.cjs");
+    // Yerli dəqiq rədd cavabı hələ uzağa yazılmamış ola bilər. Ən son
+    // birləşmiş cəhdin vaxtı rədd qeydi ilə eyni deyilsə bu hesabı açma.
+    // Köhnə yığcam formatda rezervin izi saxlanmırdı. Orada yer
+    // tutan cəhdin davamını yalnız eyni nəsil imzalı növbə təsdiqləyir.
+    // Yeni rezerv, nəticəsi araşdırılan cəhd və ya başqa nəslin rəddi
+    // bu uyğunluqdan istifadə edə bilməz.
+    const yigcam = g.cehd>0 && !p.rezIz && !p.qebzIz && !p.hedefler &&
+      v.hal?.evvel?.some(q=>q.id===p.id && q.t===p.t && q.sahibCehd===g.cehd);
+    const qalan = g.tekrar.filter(n => !p.nets.includes(n) &&
+      (n==="tiktok" || !p.cehdVaxt?.[n] || Q.dercsiz(p,n) ||
+       (yigcam && !p.qebzYoxla?.[n] && !p.derceCatmadi?.[n] && son.cehdVaxt?.[n]===p.cehdVaxt[n])));
     if (!qalan.length) { birlesdir(state,yer); return { yalniz:[] }; }
     // Təkrar yalnız dərc sorğusu getməyən hesablar üçündür. Eyni yerin
     // əvvəlki rezervini iki dəfə sayma, digər qəbzləri isə olduğu kimi saxla.
@@ -543,4 +594,4 @@ function qeydEmn(state, id, sebeb, red, now) {
       ["ai","qan","siyasi"].includes(kohne.red)))) return;
   state.emn[k] = { t: Math.floor(now / 1000), sebeb: String(sebeb || "").slice(0, 200), red: String(red || "") };
 }
-module.exports = { qebz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, kohneProses, kohneCehd, prosesBagla, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
+module.exports = { qebz, qebzleriYaz, sahibCehd, bitir, bos, oxu, yaz, gor, temize, tut, burax, qeydPost, qeydOnceden, kohneProses, kohneCehd, prosesBagla, qeydEmn, azadSiyasi, birlesdir, kilidYoxla, kilidTut, hazir, rezerv, uzaqAl, runBitib, KILID_MS, HAL_YOL };
