@@ -13,6 +13,41 @@ const y = {...x,_capraz:true,_caprazNet:["instagram"],_catib:["facebook"]};
 const env = {VIDEO_META_REDAKSIYA:"1",VIDEO_AZ_BOLGU:"minimum",TIKTOK:"0"};
 const off = async()=>{ throw Error("şəbəkəsiz"); };
 
+test("Yenidən hazırlanan eyni mənbənin nitqi yalnız öz dərcinə uyğun gələ bilər",()=>{
+  const Q=require("../.github/scripts/v2/qayda.cjs"), MV=require("../.github/scripts/v2/movzu.cjs");
+  const nitqIzi=MV.nitqIzi("A new bridge has opened for traffic in the capital after several months of construction work");
+  assert.ok(nitqIzi);
+  const s=H.bos();
+  H.qeydPost(s,{...x,nitqIzi},now-600000,["facebook"]);
+  assert.equal(Q.tekrar({...y,nitqIzi},s,now),"");
+  assert.match(Q.tekrar({...y,nitqIzi,hash:"c".repeat(64)},s,now),/danışıq/);
+  assert.match(Q.tekrar({...y,nitqIzi,id:"başqa",hash:"d".repeat(64)},s,now),/danışıq/);
+});
+
+test("Instagram emalı vaxtı hədd keçirsə yalnız başqa ictimai hesabın qəbzi ilə dərc açılır",async t=>{
+  let vaxt=now;
+  t.mock.method(Date,"now",()=>vaxt);
+  const s=H.bos(),v={...x,url:"https://video.twimg.com/video.mp4"};
+  Son.qeyd(v,__filename);
+  const p={id:x.id,hash:x.hash,nets:[],t:Math.floor(now/1000),proses:true};
+  s.posted.push(p);
+  let derc=0;
+  t.mock.method(V,"networks",()=>[{name:"instagram",prepare:async()=>true,post:async(m,b,f,l,son)=>{
+    vaxt+=2000;
+    const sebeb=await son();
+    if (sebeb) return {skip:sebeb};
+    derc++;return {ok:true,id:"99"};
+  }}]);
+  const gonder=()=>P.paylas(__filename,{...v,xeberSon:vaxt+1000},{env,state:s,fetch:off,log(){},yalniz:["instagram"]});
+  for(const nets of [[],["tiktok"],["instagram"]]) {
+    p.nets=nets;
+    assert.equal((await gonder()).length,0);
+  }
+  p.nets=["facebook"];
+  assert.equal((await gonder()).length,1);
+  assert.equal(derc,1);
+});
+
 test("İlk qəbz aktiv ikinci hesaba təkrar göndəriş açmır, qaralama ictimai dərc deyil", async()=>{
   const s=H.bos();
   assert.ok((await H.rezerv(s,x,{env,now})).ok);

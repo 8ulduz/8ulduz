@@ -507,7 +507,8 @@ function tekrar(x, state, now, { ilkin = false, env } = {}) {
   for (const p of state.posted || []) {
     if (!p || kec(p)) continue;
     if (x?.hash && p.hash && p.hash === x.hash && !caprazOz(p)) return "eyni media hash";
-    if (x?.nitqIzi && p.nitqIzi && MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
+    if (x?.nitqIzi && p.nitqIzi && !(caprazOz(p) && x.hash && p.hash===x.hash) &&
+        MV.eyniNitq(x.nitqIzi,p.nitqIzi)) return "eyni danışıq hissəsi";
     if (x?.goruntuIzi && p.goruntuIzi && !caprazOz(p) && require("./goruntu-izi.cjs").eyni(x.goruntuIzi,p.goruntuIzi)) return "eyni video kadrları";
     if (x?.id && (String(p.id) === String(x.id) || (x._avtoId && x._avtoId === p.id) || p._avtoId === x.id) &&
         (p.nets?.length || p.cehdVaxt && Object.keys(p.cehdVaxt).length || p.derceCatmadi && Object.keys(p.derceCatmadi).length ||

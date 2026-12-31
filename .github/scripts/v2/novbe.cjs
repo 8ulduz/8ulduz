@@ -407,6 +407,12 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
         if (Q.tekrar(x, state, now)) { sil(); continue; }
         const rez = await (opts.rezerv || H.rezerv)(state, x, { env, fetch: f, now, yoxla:icazeniYoxla });
         if (!rez.ok) continue;
+        // Rezervin cavabı geciksə, köhnə icazəni qaralamaya çevirmə.
+        if (icazeniYoxla()) {
+          await H.bitir(state,x,now,[],env,f);
+          if (state.gozle.includes(g)) sil();
+          continue;
+        }
         deps.yalniz = rez.yalniz;
         g.yalnizTikTok = true;
         g.rezT = Math.floor(now/1000);
@@ -428,6 +434,18 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
               r.saxla.push(...g.tekrar.filter(n=>n!=="tiktok"));
             }
             if (r.dayan || !r.yalniz.length) { await yekun(x,[],[]); return; }
+            if (icazeniYoxla()) {
+              // Jurnal cəhd nömrəsini artıq artırıb, amma dərc başlamayıb.
+              // Qəbzləri saxla, yalnız həmin rezervin yerini boşalt.
+              const p=state.posted.findLast(p=>p.id===g.id && p.t===g.rezT);
+              for (const n of r.yalniz) if (p?.cehdVaxt?.[n]===now && !p.nets.includes(n))
+                (p.derceCatmadi ||= {})[n]=now;
+              if (state.gozle.includes(g) && ilkinIcaze===g.icaze && p?.sahibCehd===g.cehd+1) {
+                g.cehd=p.sahibCehd;
+                g.icaze=sahibImza(g,env);
+              }
+              return;
+            }
             let nets = [];
             try {
               const on = r.yalniz.includes("instagram") && igOn.get(g);

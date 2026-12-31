@@ -41,12 +41,16 @@ const { hedefler, fbSehife, qaralamaYeri } = require("./ritm.cjs");
 // Hazır video bir şəbəkəyə çıxıbsa və ya 6 dəqiqə içində göndəriş
 // başlayıbsa, qalan hesablar gecikməyə görə kəsilmir. Təkrar və təhlükəsizlik qalır.
 const vaxtBitdi = x => Boolean(x.xeberSon && !x.davam && Date.now() >= x.xeberSon);
+function qebzVar(x,state,net) {
+  const uygun = p => p.id===String(x.id) && (!p.hash || !x.hash || p.hash===x.hash) &&
+    p.nets?.some(n=>net ? n===net : ["instagram","facebook","youtube"].includes(n));
+  return state?.posted?.some(uygun) || state?.evvel?.some(uygun);
+}
 function davamEt(x, state) {
   if (!x || x.sahib) return;
-  const p = [...(state?.posted || []), ...(state?.evvel || [])].findLast(p => p.id === String(x.id));
-  // Qəbz varsa qalan hesablar gedir. Pəncərə açıqkən başlamış göndəriş
-  // də eyni hazır faylı o biri hesaba çatdırır.
-  if (p?.nets?.some(n=>["instagram","facebook","youtube"].includes(n)) || (x.xeberSon && Date.now() < x.xeberSon)) x.davam = true;
+  // Vaxtında başlamış yükləmə tamamlanır. Faktiki ilk dərcdən
+  // dərhal əvvəl vaxt və həmin vaxtadək gələn qəbzlər yenidən yoxlanır.
+  if (qebzVar(x,state) || (x.xeberSon && Date.now() < x.xeberSon)) x.davam = true;
 }
 function fbLimit(e) {
   const msg = e?.message || "";
@@ -147,7 +151,8 @@ async function fbIg(file, x, deps) {
         if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
         if (vaxtBitdi(x)) return;
         const qadağa = () => {
-          if (vaxtBitdi(x)) return "6 dəqiqə həddi";
+          if (x.xeberSon && Date.now()>=x.xeberSon && !posted.length && !qebzVar(x,state)) return "6 dəqiqə həddi";
+          if (!x.sahib && !x._berpa && qebzVar(x,state,n.name)) return "hesabın qəbzi artıq var";
           if (state?.fasileSon?.[n.name] > Date.now()) return "hesab fasiləsi";
           if (!temizMontaj(file,x,deps)) return "montaj dəyişib";
           if (state && require("./ritm.cjs").xeberHeddi(state,n.name,x,env,Date.now())) return "saatlıq xəbər həddi";

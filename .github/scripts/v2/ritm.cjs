@@ -14,7 +14,7 @@ const metadir = n => n === "facebook" || n === "instagram";
 const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 // Yalnız dərc sorğusundan ƏVVƏL bitdiyi təsdiqlənmiş həmin cəhd.
 // Sonrakı yükləmə, cavabsız dərc və qəbz öz yerini saxlayır.
-const bosaldi = (p,n) => p.pay==="sahib" && metadir(n) && !!p.cehdVaxt?.[n] &&
+const bosaldi = (p,n) => p.pay==="sahib" && !!p.cehdVaxt?.[n] &&
   p.derceCatmadi?.[n]===p.cehdVaxt[n];
 function hedefler(env, x) {
   const adlar = [];

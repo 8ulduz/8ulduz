@@ -146,3 +146,62 @@ test("əlavə Meta rezervi TikTok-un ilkin icazəsini itirmir",async t=>{
   assert.deepEqual(p.nets,["facebook","tiktok"]);
   assert.deepEqual(state.posted[1].nets,["instagram"]);
 });
+test("rezerv yazılarkən yaranan fasilə və ya vaxt həddi ilk dərcə yol vermir",async t=>{
+  for (const imzali of [true,false]) for (const hal of ["fasilə","vaxt","silinmə"]) {
+    const {ctx,list,now,state,posts,qerar,emr}=hazir(t);
+    if (imzali) await emr(); else list.push(qerar("tesdiq"));
+    let fasilə=false, vaxt=now;
+    ctx.opts.rezerv=async(s,x,opt)=>{
+      const r=await H.rezerv(s,x,opt);
+      if (hal==="fasilə") fasilə=true;
+      if (hal==="vaxt") vaxt+=86401e3;
+      if (hal==="silinmə") state.gozle=[];
+      return r;
+    };
+    await N.isle({...ctx,cari:()=>({fasilə}),saat:()=>vaxt});
+    assert.equal(state.posted.length,1);
+    assert.deepEqual(posts,[],hal);
+    assert.deepEqual(state.posted[0].nets,[]);
+    assert.equal(state.posted[0].proses,false);
+    assert.equal(state.gozle.length,imzali && hal==="fasilə" ? 1 : 0);
+    if (state.gozle.length) {
+      assert.ok(state.gozle[0].sahib);
+      await N.isle({...ctx,now:now+61000});
+      assert.equal(posts.length,1);
+      assert.equal(state.gozle.length,0);
+    }
+  }
+});
+test("şəxsi təkrar rezervin cavabı gələnədək fasilə yaranarsa imzalı növbə qorunur",async t=>{
+  const {ctx,now,state,posts,emr}=hazir(t);
+  await emr();
+  state.fasileSon={facebook:now+60000,youtube:now+60000};
+  await N.isle(ctx);
+  const g=state.gozle[0];
+  assert.deepEqual(g.tekrar,["facebook","youtube"]);
+  const cehd=H.sahibCehd;
+  const plan={...ctx,now:now+61000,opts:{...ctx.opts,saat:()=>now+61000}};
+  const mock=t.mock.method(H,"sahibCehd",async(...args)=>{
+    const r=await cehd(...args);
+    N.izle({...plan,fasilə:true});
+    return r;
+  });
+  N.izle(plan);
+  await v("catdir").bitir();
+  assert.equal(mock.mock.callCount(),1);
+  mock.mock.restore();
+  assert.equal(posts.length,1);
+  assert.deepEqual(state.gozle,[g]);
+  assert.deepEqual(g.tekrar,["facebook","youtube"]);
+  assert.equal(g.cehd,1);
+  assert.equal(g.icaze,N.sahibImza(g,env));
+  const p=state.posted[0];
+  for (const n of g.tekrar) {
+    assert.equal(p.cehdVaxt[n],now+61000);
+    assert.equal(p.derceCatmadi[n],p.cehdVaxt[n]);
+  }
+  await N.isle({...ctx,now:now+122000});
+  assert.equal(posts.length,2);
+  assert.equal(state.gozle.length,0);
+  assert.deepEqual([...p.nets].sort(),["facebook","instagram","telegram","tiktok","youtube"]);
+});

@@ -159,14 +159,24 @@ async function isle(ctx, list) {
       const t=saat();
       // Fayl alınarkən sahibin yeni əmri, fasilə və ya geri götürülmüş
       // paket əvvəlki plan üzrə dərcə çevrilməsin.
+      const legv=()=>saat()-q.t>GUN || e.bitdi || (g && !state.gozle?.includes(g));
       const yoxla=()=>{
         const plan=ctx.cari?.();
-        if (plan?.fasilə || plan?.sahibGozleyir || saat()-q.t>GUN || e.bitdi ||
-            (g && !state.gozle?.includes(g))) return "düymə əmri artıq qüvvədə deyil";
+        if (plan?.fasilə || plan?.sahibGozleyir || legv()) return "düymə əmri artıq qüvvədə deyil";
       };
       if (yoxla()) continue;
       const rez=await (opts.rezerv || H.rezerv)(state,x,{env,fetch:f,now:t,yoxla});
       if (!rez.ok) { e.sonra=now+12000; return {secildi:x.id}; }
+      // Uzaq yazı gedərkən qərar dəyişə bilər. Heç bir hesaba sorğu
+      // getməyib. Fasilə müvəqqətidirsə qüvvədəki imzalı əmri saxla.
+      if (yoxla()) {
+        await H.bitir(state,x,t,[],env,f);
+        const saxla=!legv();
+        e.bitdi=true;
+        temizle(state,g,env,dir);
+        if (saxla) sahibPaket(state,env,dir,hazir,x,saat(),[],[]);
+        return {secildi:x.id,post:[]};
+      }
       e.bitdi=true;
       temizle(state,g,env,dir);
       const gonder=async out=>{
