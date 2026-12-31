@@ -37,11 +37,6 @@ v2 montaj: baxis cəhd 2 · 19:49:58
 v2 montaj: baxis 2138700907026010253 — kino: sonuncu 335 dəq əvvəl (ara 6 saat) · 19:50:09
 v2 montaj: baxis yoxlama kino cəhd 2 · 19:50:09
 v2 montaj: baxis cəhd 1 · 19:50:15
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11914dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8463dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8511dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8954dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4461dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11914dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8463dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8511dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8954dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4461dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
@@ -74,6 +69,11 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11915dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8464dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8512dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8955dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4462dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11915dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8464dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8512dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8955dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4462dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 skip: ig-18137691379749480 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138692914725163256 — mövzu seçimi bağlıdır
 v2 skip: ig-18141134332821613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -89,7 +89,7 @@ v2 skip: 2138680322816643197 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2138680040317726938 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2138679720762093790 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11915dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8464dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8512dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8955dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4462dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11915dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8465dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8512dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8955dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4462dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4536 ms — gələn 228, blok 25, köhnə 20, təkrar 99, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 6dəq-az 0, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 secim: 4347 ms — gələn 228, blok 25, köhnə 20, təkrar 99, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
