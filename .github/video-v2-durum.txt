@@ -34,7 +34,6 @@ v2 montaj: sahib basliq vaxt cəhd 274 · 18:55:41
 v2 montaj: baxis cəhd 2 · 18:55:51
 v2 montaj: baxis 2138689686210073024 — xarici replikalar səslə tutuşmadı · 18:56:16
 v2 montaj: baxis nitq replika cəhd 2 · 18:56:16
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 montaj: baxis cəhd 1 · 18:56:27
 v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
@@ -93,3 +92,4 @@ v2 fetch: yerli sayt 19/20, YouTube 46/59 (59), YT API ok #37, Facebook icaze (2
 v2 fetch: yerli dövrə 30002 ms, müddət 20300 ms, sayt fasilə 5, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,lvaxt,ok,ok,ok,lvaxt,ok,ok,ok,k404,ok,ok,ok,lvaxt,ok,ok,ok,l404,lvaxt,ok,ok,lvaxt,lvaxt,ok,ok,ok,lvaxt,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
