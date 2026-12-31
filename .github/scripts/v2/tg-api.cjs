@@ -59,7 +59,9 @@ async function qebz(id,{env,icra=isle,now=Date.now}={}) {
   const saat=typeof now==="function" ? now : ()=>now;
   if (typeof id!=="string" && !Number.isSafeInteger(id)) return null;
   id=String(id);
-  const kanal=require("./kanal.cjs").KANAL;
+  // tg_fayl.py eyni açıq kanalı müstəqil yoxlayır. Köhnə yükləyici
+  // yalnız oxuma modulunu götürür, dərc modulunu tələb etmir.
+  const kanal="@sekkizulduz_az";
   const chat=String(env?.TELEGRAM_CHAT || kanal).trim().toLowerCase();
   if (!/^[1-9]\d{0,9}$/.test(id) || Number(id)>2147483647 || fayllar || sor || !hazir(env,saat()) ||
       (chat!==kanal && !/^-100\d{6,}$/.test(chat))) return null;

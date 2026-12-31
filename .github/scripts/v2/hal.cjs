@@ -418,8 +418,15 @@ function sahibCehd(state, g, x, { env, f, now, yoxla }) {
     const Q = require("./qayda.cjs");
     // Yerli dəqiq rədd cavabı hələ uzağa yazılmamış ola bilər. Ən son
     // birləşmiş cəhdin vaxtı rədd qeydi ilə eyni deyilsə bu hesabı açma.
+    // Köhnə yığcam formatda rezervin izi saxlanmırdı. Orada yer
+    // tutan cəhdin davamını yalnız eyni nəsil imzalı növbə təsdiqləyir.
+    // Yeni rezerv, nəticəsi araşdırılan cəhd və ya başqa nəslin rəddi
+    // bu uyğunluqdan istifadə edə bilməz.
+    const yigcam = g.cehd>0 && !p.rezIz && !p.qebzIz && !p.hedefler &&
+      v.hal?.evvel?.some(q=>q.id===p.id && q.t===p.t && q.sahibCehd===g.cehd);
     const qalan = g.tekrar.filter(n => !p.nets.includes(n) &&
-      (n==="tiktok" || !p.cehdVaxt?.[n] || Q.dercsiz(p,n)));
+      (n==="tiktok" || !p.cehdVaxt?.[n] || Q.dercsiz(p,n) ||
+       (yigcam && !p.qebzYoxla?.[n] && !p.derceCatmadi?.[n] && son.cehdVaxt?.[n]===p.cehdVaxt[n])));
     if (!qalan.length) { birlesdir(state,yer); return { yalniz:[] }; }
     // Təkrar yalnız dərc sorğusu getməyən hesablar üçündür. Eyni yerin
     // əvvəlki rezervini iki dəfə sayma, digər qəbzləri isə olduğu kimi saxla.

@@ -127,6 +127,28 @@ test("Eyni imzalı növbə belə naməlum cəhdi ikinci dəfə aça bilmir",asyn
     assert.equal(p.cehdVaxt[n],now-60000);
   }
 });
+test("80 qeyddən sonra da yeni rezervin cavabsız cəhdi və yoxlanılan köhnə cəhd açılmır",async()=>{
+  for (const n of ["telegram","facebook","instagram","youtube"]) {
+    for (const nov of ["rezerv","yoxlama","köhnə rədd"]) {
+      const p=qeyd(n);
+      delete p.hedefler;
+      p.sahibCehd=1;
+      if (nov!=="rezerv") delete p.rezIz;
+      if (nov==="yoxlama") p.qebzYoxla={[n]:{t:now,hal:"tapilmadi"}};
+      if (nov==="köhnə rədd") p.derceCatmadi={[n]:now-90000};
+      const state={...H.bos(),posted:[p]},remote={posted:[],evvel:[p]};
+      let yaz=0;
+      const f=async(u,o)=>{
+        if(o.method==="PUT") yaz++;
+        return Response.json({sha:"s",content:Buffer.from(JSON.stringify(remote)).toString("base64")});
+      };
+      const g={id:p.id,rezT:t,tekrar:[n],cehd:1};
+      const r=await H.sahibCehd(state,g,{...p,sahib:true},{env:{...env,GITHUB_ACTIONS:"true",GITHUB_TOKEN:"test"},now,f});
+      assert.deepEqual(r.yalniz,[]);
+      assert.equal(yaz,0);
+    }
+  }
+});
 test("YouTube qəbzi yalnız öz kanalının ictimai, hazır videosu ilə bərpa olunur",async()=>{
   for (const status of ["public","unlisted","foreign","dur"]) {
     const p=qeyd("youtube"),s={...H.bos(),posted:[p]},calls=[];
