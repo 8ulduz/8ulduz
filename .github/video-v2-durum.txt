@@ -33,16 +33,8 @@ v2 montaj: baxis yoxlama redd cəhd 1 · 18:41:30
 v2 montaj: baxis cəhd 1 · 18:41:34
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 84 s · 18:41:48
 v2 mərhələ: xeber endirme +0 ms, cəm 341 ms · 18:41:48
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 6 xəbər açıq gün AZ 25 digər 1 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11845dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8394dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8442dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8885dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4392dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-apa_az/133175 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 18:41:55
 v2 montaj: xeber endirme tekrar cəhd 1 · 18:41:55
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 6 xəbər açıq gün AZ 25 digər 1 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11845dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8395dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8442dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8885dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4392dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 6 xəbər açıq gün AZ 25 digər 1 təsdiq 18 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11845dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8395dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8442dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8885dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4392dəq sahibin videosu artıq paylaşılıb
@@ -75,9 +67,14 @@ v2 montaj: baxis cəhd 1 · 18:43:02
 v2 post: instagram — son 24 saatda API ilə 76/100
 v2 sahib: 2138656424683094209 natamam, nəticə çatdı
 v2 post: düymə əmri — facebook, instagram, telegram
-v2 skip: 2138677955488539098 — mövzu seçimi bağlıdır
-v2 skip: 2138675549149004150 — mövzu seçimi bağlıdır
-v2 skip: 2138673423278813280 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 7 xəbər açıq gün AZ 25 digər 1 təsdiq 19 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11846dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8396dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8443dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8886dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4393dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 7 xəbər açıq gün AZ 25 digər 1 təsdiq 19 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11847dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8396dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8443dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8886dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4393dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 skip: tg-oxuaze/204899 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138671523338781013 — mövzu seçimi bağlıdır
 v2 skip: 2138670491720200444 — mövzu seçimi bağlıdır
@@ -90,6 +87,9 @@ v2 skip: 2138666498839449821 — mövzu seçimi bağlıdır
 v2 skip: 2138665688294457585 — mövzu seçimi bağlıdır
 v2 skip: 2138663185423142940 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 52 xəbər açıq gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 7 xəbər açıq gün AZ 25 digər 1 təsdiq 19 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11846dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8396dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8443dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8886dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4393dəq sahibin videosu artıq paylaşılıb
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11847dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8396dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8443dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8886dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4393dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4744 ms — gələn 225, blok 22, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 4662 ms — gələn 225, blok 22, köhnə 15, təkrar 99, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/256/8/6/0,kes/319/8/8/0,kes/351/8/8/0,kes/195/8/4/3,kes/450/8/6/4,kes/480/8/3/3,kes/38/8/2/0,kes/68/8/5/3,kes/286/8/2/1,kes/165/8/4/4,ok/0/8/0/0,kes/602/8/6/6,kes/570/8/3/3,vaxt/3113/8/4/3,kes/416/8/3/1,vaxt/1900/8/8/8,kes/540/8/6/6,kes/384/8/8/7, sorğu 1, saat 36/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
