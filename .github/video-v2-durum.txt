@@ -35,10 +35,6 @@ v2 mərhələ: xeber nitq +12217 ms, cəm 32822 ms · 08:18:31
 v2 montaj: baxis 2138507713080422761 — Qar uçqunu və ya sürüşmə nəticəsində tur avtobusu yoldan çıxaraq aşmışdır. · 08:18:31
 v2 montaj: baxis yoxlama redd cəhd 1 · 08:18:31
 v2 montaj: baxis cəhd 1 · 08:18:46
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11224dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7774dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7821dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8264dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3771dəq sahibin videosu artıq paylaşılıb | rss-1353a31a7078d42f41e8 6dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — qəbz jurnalı yenilənmədi, yenidən yoxlanacaq
-v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11225dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7774dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7821dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8264dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3771dəq sahibin videosu artıq paylaşılıb | rss-1353a31a7078d42f41e8 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 8 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 8 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 4 xəbər açıq gün AZ 1 digər 0 təsdiq 4 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 (rezerv 3) gün AZ 0 digər 0 təsdiq 2 şəxsi 0
@@ -74,22 +70,26 @@ v2 post: instagram — https://www.instagram.com/reel/Dhmyy-fAT-f/
 v2 post: instagram — son 24 saatda API ilə 64/100
 v2 sahib: 2138205353439297650 natamam, nəticə çatdı
 v2 post: düymə əmri — instagram, telegram
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2330 ms, yeni video yoxdur
-v2 fetch: əlavə lent 62/66, fasilə 5, müddət 11290 ms, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11290 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30001 ms, cavab 79/79, müddət 2258 ms, yeni video yoxdur
 v2 post: instagram — https://www.instagram.com/reel/Dhmy98PKgwV/
-v2 fetch: əlavə lent 62/66, fasilə 5, müddət 11289 ms, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 4/0/0, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30001 ms, müddət 11290 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 sahib: 2138183313370272095 natamam, nəticə çatdı
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
+v2 skip: 2137348505115013476 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137632304486830466 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137901448553808204 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136107688870203840 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137584359532016120 — sahibin videosu artıq paylaşılıb
+v2 skip: 2136956134959337795 — sahibin videosu artıq paylaşılıb
+v2 skip: 2133452331018576045 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
+v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138530604052607390 — mövzu seçimi bağlıdır
+v2 skip: 2138523944806183085 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobus qəzası nəticəsində 23 nəfər həyatını itirib.)
+v2 skip: 2138514211932148026 — mövzu seçimi bağlıdır
+v2 skip: 2138513049799553028 — mövzu seçimi bağlıdır
+v2 skip: 2138509591864353152 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 9 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 1 digər 0 təsdiq 9 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, xəbər 0/3, əlavə qəbz 10 xəbər açıq gün AZ 1 digər 0 təsdiq 10 şəxsi 0, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 0 digər 0 təsdiq 3 şəxsi 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11237dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7786dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7834dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8277dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3784dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 5 növbədə, təzə 2: 2138217017480233392 2138412470670651419
+v2 secim: 2626 ms — gələn 140, blok 7, köhnə 0, təkrar 100, sahib 5, təcili 0, az 0, dünya 17, geniş 0, 6dəq-az 0, kvota-az 0
