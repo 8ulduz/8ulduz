@@ -30,8 +30,6 @@ v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əs
 v2 montaj: sahib basliq fakt cəhd 271 · 18:10:08
 v2 ölçü: xeber axtaris 5 s, boya 6 s (12), qelem 28 s (199), cem 61 s, video 18 s, 848x464, yuk 3.0 · 18:11:05
 v2 mərhələ: xeber son-kadr +61887 ms, cəm 79452 ms · 18:11:05
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-Axaraz/144988 — Prezident ailəsi Qocalar evində — facebook, instagram
 v2 merhele: tg-Axaraz/144988 — aşkar 80 s (ilk oxunuş 76 s, növbə 4 s), endirmə 1 s, tərcümə 2 s, montaj 25 s, yükləmə 124 s, cəmi 267 s
 v2 gecikme: tg-Axaraz/144988 — Prezident ailəsi Qocalar evində — aşkar 80 s (ilk oxunuş 76 s, növbə 4 s), endirmə 1 s, tərcümə 2 s, montaj 25 s, yükləmə 124 s, cəmi 267 s, təzə facebook=https://www.facebook.com/reel/1036394225728399 instagram=https://www.instagram.com/reel/Dhn1rquoZvQ/
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər növbə 22:24:49 gün AZ 26 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:26:15 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
@@ -93,3 +91,5 @@ v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 31126 ms, müddət 17962 ms, sayt fasilə 5, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 mix: Instagram Reels baxışları 1172, mövzular 17
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
