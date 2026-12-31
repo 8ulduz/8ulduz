@@ -56,6 +56,41 @@ function cfEnv(routes) {
   return { calls, ctx: { waitUntil: p => waits.push(p) }, done: () => Promise.all(waits), restore: () => { globalThis.fetch = real; } };
 }
 const ses = (q, ref = "https://8ulduz.az/") => new Request(`https://dinle.x/ses?${q}`, { headers: { Referer: ref } });
+
+test("Dinlə canlı tempi bildirir, yalnız köhnə Babək səsinin keş müddəti qısalır", async () => {
+  const {default: w}=await load();
+  const health=await w.fetch(new Request("https://dinle.x/saglam"),{}, {});
+  assert.equal(health.headers.get("X-Babek-Rate"),"+12%");
+  assert.equal(health.headers.get("Access-Control-Expose-Headers"),"X-Babek-Rate");
+  const ids=["a","b","c"].map(x=>x.repeat(16));
+  const env=cfEnv([[/main\/index\.json/,()=>Response.json({ids,br:"+12%",brPrev:{[ids[0]]:"+15%"},g:[ids[2]]})],
+    [/\.mp3/,()=>new Response(new Uint8Array(5000))]]);
+  try {
+    for(const id of ids){
+      const r=await w.fetch(ses("u=https://apa.az/x&id="+id),{},env.ctx);
+      assert.equal(r.headers.get("cache-control"),"public, max-age="+(id===ids[0]?60:3600));
+      await r.arrayBuffer();
+    }
+    await env.done();
+  } finally {env.restore();}
+});
+
+test("Dinlə ilk cümlədən sonra dayanan axını tam xəbər kimi saxlamır",async()=>{
+  const {default: w}=await load();
+  let calls=0;
+  const env=cfEnv([[/apa\.az/,()=>new Response(page,{headers:{"content-type":"text/html"}})],
+    [/tts\.speech/,()=>++calls===2?new Response("quota",{status:429}):new Response(new Uint8Array(6000))]]);
+  try {
+    const play=()=>w.fetch(ses("u=https://apa.az/yarim"),{AZURE_KEY:"test"},env.ctx);
+    const first=await play();
+    assert.equal(first.headers.get("cache-control"),"no-store");
+    assert.equal((await first.arrayBuffer()).byteLength,6000);
+    await env.done();
+    assert.equal((await (await play()).arrayBuffer()).byteLength,12000);
+    await env.done();
+    assert.equal(calls,4);
+  } finally {env.restore();}
+});
 const page = `<script type="application/ld+json">{"@type":"NewsArticle","articleBody":"${"Napoli klubunun prezidenti baş məşqçi ilə görüşüb və vəziyyəti müzakirə edib. ".repeat(4)}"}</script>`;
 
 test("ses-worker /ses: «not ready yet» is never cached, so a voice is served the minute it is ready (owner: «anında»)", () => {
@@ -84,7 +119,7 @@ test("ses-worker /ses: not prepared yet → the full source text in Microsoft's 
     assert.equal(r.status, 200); assert.equal((await r.arrayBuffer()).byteLength, 24000, "mənbə + ilk cümlə + qalan mətn bir axında");
     const az = env.calls.filter(c => /tts\.speech\.microsoft\.com/.test(c.u));
     assert.equal(az[0].o.headers["Ocp-Apim-Subscription-Key"], "k");
-    assert.ok(az[0].o.body.includes("az-AZ-BabekNeural") && az[0].o.body.includes("rate=\"+15%\"") && az[0].o.body.includes(">Sportinfo xəbər verir.</prosody>"), "əvvəl yalnız mənbə — dərhal, +15%");
+    assert.ok(az[0].o.body.includes("az-AZ-BabekNeural") && az[0].o.body.includes("rate=\"+12%\"") && az[0].o.body.includes(">Sportinfo xəbər verir.</prosody>"), "əvvəl yalnız mənbə — dərhal, +12%");
     assert.ok(az[1].o.body.includes(">Napoli klubunun") && !az[1].o.body.includes("görüşüb və vəziyyəti müzakirə edib. Napoli"), "ilk cümlə ayrıca, dərhal");
     assert.ok(az[2].o.body.includes("Napoli klubunun"), "qalan mətn ardınca");
     assert.ok(!az.some(c => c.o.body.includes("Klub prezidenti")), "başlıq oxunmur (sahib, 2026-11-24)");
@@ -337,7 +372,7 @@ test("ses-worker /ses: the live Babək voice gets the human reading (acronyms, n
     const r = await w.fetch(ses("u=" + encodeURIComponent("https://sportinfo.az/9") + "&id=bbbbbbbbbbbbbbbb&t=BMT-nin%20hesabat%C4%B1&s=8ULDUZ"), { AZURE_KEY: "k" }, env.ctx);
     assert.equal(r.status, 200); await r.arrayBuffer(); await env.done();
     const said = env.calls.filter(c => /tts\.speech/.test(c.u)).map(c => c.o.body);
-    assert.ok(said[0].includes(">səkkiz ulduz xəbər verir.</prosody>") && said[0].includes("rate=\"+15%\""), said[0]);
+    assert.ok(said[0].includes(">səkkiz ulduz xəbər verir.</prosody>") && said[0].includes("rate=\"+12%\""), said[0]);
     assert.ok(said[1].includes(">a be şedə on doqquzda Napoli klubunun"), said[1].slice(0, 200));
   } finally { env.restore(); }
 });

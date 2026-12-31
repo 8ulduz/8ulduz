@@ -6,10 +6,9 @@ const PREFIX = new TextEncoder().encode("Copyright (C) Microsoft Corporation. Al
 const WIN_EPOCH = 11644473600;
 const CHROMIUM = "143.0.3650.75";
 const GEC_VERSION = `2-${CHROMIUM}`;
-const VOICE = "az-AZ-BabekNeural";
-// Sahib, 2026-12-30: Babək xəbər aparıcısı kimi bir az tez oxusun. Ölçü (APA mətni, 90 söz): +0% 117 söz/dəq, +12% 131, +15% 134.
-// İcazəli aralığın yuxarısı; ton dəyişmir.
-export const RATE = "+15%";
+// Hər iki canlı səs yolu və hazır MP3-lər (ses.py) eyni aparıcı tempindədir.
+export const VOICE = "az-AZ-BabekNeural";
+export const RATE = "+12%";
 const MAX_BYTES = 4096;
 const WSS = "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1";
 const UA = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0`;
