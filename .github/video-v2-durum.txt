@@ -75,12 +75,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels v
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11395dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7944dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7991dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8434dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3941dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 133dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 9, emalda 1, son saatda 0
-v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisəyə səbəb buzlanma olub.)
-v2 skip: 2138560814223401011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2138560798209519892 — mövzu seçimi bağlıdır
 v2 skip: 2138560392255193455 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219766 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +87,9 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 11395dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 10926 ms — gələn 191, blok 15, köhnə 10, təkrar 102, sahib 0, təcili 0, az 2, dünya 31, geniş 0, 6dəq-az 2, kvota-az 0
 v2 fetch: AnewZ RSS 2/6, TikTok fasilə
+v2 fetch: TG axtarışı 33199 ms, cavab 79/79, müddət 23532 ms, yeni video var
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 10/0/0, kanal_404 3, lent_404 1, lent_vaxt 1, FB graph_100
+v2 fetch: yerli dövrə 33195 ms, müddət 24959 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
