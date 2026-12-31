@@ -34,18 +34,8 @@ v2 mərhələ: sahib basliq +0 ms, cəm 2818 ms · 08:55:30
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 08:55:36
 v2 montaj: sahib basliq fakt cəhd 138 · 08:55:36
 v2 montaj: sahib cəhd 57 · 08:55:38
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 08:55:43
 v2 montaj: sahib endirme alinmadi cəhd 57 · 08:55:43
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11259dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7808dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7856dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8299dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3806dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 14, emalda 2, son saatda 5
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11259dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7809dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7856dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8299dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3806dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11259dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7809dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7856dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8299dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3806dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11260dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7809dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7856dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8299dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3806dəq sahibin videosu artıq paylaşılıb
@@ -73,6 +63,18 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 13
 v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11260dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7810dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7857dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8300dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3807dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11261dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7810dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7857dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8300dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3807dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: kino cəhd 18 · 08:57:24
+v2 tesdiq: tg-azxeber1/67079 — Paşinyan Şaxta baba papağı taxaraq zərb alətlərində ifa etdiyi görüntüləri paylaşıb. — mesaj 5253
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11261dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7810dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7857dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8301dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3807dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11261dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7810dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7857dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8301dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3807dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 2, dərc edilib 13, emalda 2, son saatda 5
 v2 skip: tg-mediaaznews/219758 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-qaynarinfo/20336 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138530604052607390 — mövzu seçimi bağlıdır
@@ -87,9 +89,7 @@ v2 skip: tg-xqazeti/43859 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-ikisahil/51396 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138515499990282385 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-qaynarinfo/20335 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11261dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7810dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7857dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8300dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3807dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3084 ms — gələn 165, blok 7, köhnə 18, təkrar 100, sahib 0, təcili 0, az 0, dünya 22, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: kino cəhd 18 · 08:57:24
-v2 tesdiq: tg-azxeber1/67079 — Paşinyan Şaxta baba papağı taxaraq zərb alətlərində ifa etdiyi görüntüləri paylaşıb. — mesaj 5253
+v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 3 digər 0 təsdiq 10 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 12 xəbər açıq gün AZ 3 digər 0 təsdiq 11 şəxsi 1, youtube son 60 dəq 0/5 (rezerv 1) gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11261dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7810dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7858dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8301dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3808dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 1932 ms — gələn 164, blok 7, köhnə 18, təkrar 100, sahib 1, təcili 0, az 0, dünya 20, geniş 0, 6dəq-az 0, kvota-az 0
