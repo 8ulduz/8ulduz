@@ -441,9 +441,16 @@ function novbeReason(v, state, sec, env = {}) {
 
 // Kvota Sakit okean vaxtı ilə gecə yarısı yenilənir (Bakı vaxtı ilə 11:00–12:00): fasilə ondan 1 dəqiqə sonrayadək.
 function quotaReset(now) {
-  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(now));
-  const g = t => Number(p.find(x => x.type === t)?.value || 0);
-  return now - (g("hour") * 3600 + g("minute") * 60 + g("second")) * 1000 + 86400e3 + 60e3;
+  // Saat dəyişən gündə iki yerli gecə yarısı arasında 23 və ya 25 saat olur.
+  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23",
+    year:"numeric", month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit" });
+  const yerli = ms => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(ms)).map(x=>[x.type,Number(x.value)]));
+    return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);
+  };
+  const gun = 86400e3, sabah = (Math.floor(yerli(now)/gun)+1)*gun + 60000;
+  const texmin = sabah+8*3600e3;
+  return texmin + (sabah-yerli(texmin));
 }
 
 const reasonOf = (j, status) => j?.error?.errors?.[0]?.reason || j?.error?.details?.find?.(d => d?.reason)?.reason || j?.error?.status || `http_${status}`;
@@ -517,6 +524,7 @@ async function sendFile(f, session, buf, opt) {
   // Naməlum nəticədən sonra yalnız serverin təsdiq etdiyi mövqedən davam et.
   for (let i = 0; i < 8; i++) {
     if (!probe && uploads) await sleep(opt.retryMs * 2 ** (uploads - 1));
+    if (i && opt.v2Fasile?.(probe)) return { ok:false, reason:"fasilə" };
     if (!probe && VTK.vaxtRedd(opt.xeberSon)) return { reason: "vaxt", message: VTK.vaxtRedd(opt.xeberSon) };
     if (!probe) uploads++;
     const headers = probe ? { "content-range": "bytes */" + size } : { "content-type": "video/mp4" };
@@ -536,7 +544,8 @@ async function sendFile(f, session, buf, opt) {
       last = "server bütün baytları aldı, nəticə gözlənilir";
     } else if (!r.err && r.status !== 308 && !RETRY_HTTP.has(r.status)) {
       const j = await r.json().catch(() => ({}));
-      return { ok: false, reason: r.status === 404 ? "sessiya_köhnəlib" : reasonOf(j, r.status), message: clean(j?.error?.message).slice(0, 200) };
+      // Status sorğusunun rəddi əvvəlki faylın rədd edildiyini sübut etmir.
+      return { ok: false, status:r.status, probe, reason: r.status === 404 ? "sessiya_köhnəlib" : reasonOf(j, r.status), message: clean(j?.error?.message).slice(0, 200) };
     } else last = r.err ? "şəbəkə xətası" : "HTTP " + r.status;
     if (probe && i < 7) await sleep(opt.retryMs);
     probe = true;

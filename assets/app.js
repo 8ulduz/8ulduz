@@ -1509,10 +1509,11 @@ function renderTopbar() {
   const w = S.wx, upd = S.status?.checkedAt || (S.partial ? null : S.data?.updatedAt);
   // 11: status təzə olsa da bu ekrana yeni məlumat çatmayıbsa «indicə» yazılmasın.
   const applied = Math.max(S.newsCheckedAt || 0, S.latestAt || 0);
-  // Qayıdışdan sonrakı 20 s yoxlama gedir: «köhnəlib» sətri çıxıb yeni məlumatla dərhal itirdi, səhifə 22 px aşağı-yuxarı atılırdı.
+  // İlk açılış və qayıdışdan sonrakı 20 s yoxlama gedir. Keşdəki köhnə
+  // vaxt canlı cavab gələnədək başlıqda müvəqqəti 22 px sətir açmamalıdır.
   // «Yeniləndi» yazısının yeri vaxt bilinməmiş də ayrılır (görünməz): 721–800 px enində o sonradan çıxanda düymələr ikinci sətrə düşür, səhifə 36 px atılırdı.
   const now = Date.now(), old = t => t && now - t > 5 * 60e3; // tarix yoxdursa NaN/0: köhnə sayılmır
-  const stale = now - (S.lastResumeAt || 0) > 2e4 && (old(+new Date(upd)) || old(applied));
+  const stale = (S.lastResumeAt ? now - S.lastResumeAt : nowMs()) > 2e4 && (old(+new Date(upd)) || old(applied));
   const syncBad = S.error || S.offline || S.status?.ok === false || stale;
   const syncText = S.offline ? "Oflayn — saxlanmış xəbərlər" : S.error ? "Xəbərlər yenilənmədi" : S.status?.ok === false ? "Mənbələr yoxlanmadı" : stale ? "Xəbər lenti köhnəlib" : S.status?.degraded ? "Bəzi mənbələr açılmır" : "";
   let pop = "";
@@ -3996,6 +3997,8 @@ document.addEventListener("keydown", (e) => {
   star.click();
 });
 setInterval(loadWeather, 30 * 60e3);
+// Canlı cavab gəlməsə, köhnə vaxtı yeni hadisə gözləmədən göstər.
+setTimeout(renderTopbar, 20001 - nowMs());
 setInterval(() => { if (S.data) renderTopbar(); }, 30e3);
 let rushWas = bakuRush();
 setInterval(() => {

@@ -128,7 +128,7 @@ const tikHedd = g => tikVaxt(g)+(g.qutuLimit && !g.avto ? Q.QUTU_LIMIT_MS : Q.QA
 // Vaxtı çatmayan hesab uğursuz cəhd deyil. Yalnız həmin hesab üçün
 // cəhdlərarası fasiləni növbənin açıldığı vaxta qədər qısalt.
 function metaVaxti(state, saxla, now, sonra, env) {
-  for (const n of saxla) if (n==="instagram" || n==="facebook") {
+  for (const n of saxla) if (n==="instagram" || n==="facebook" || n==="youtube") {
     const t = R.sahibVaxti(state,n,now,env);
     if (t>now) sonra = Math.min(sonra,t);
   }
@@ -310,7 +310,7 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
     // Hazır şəxsi videonu hər dəqiqə diskdən açıb yenidən yoxlama.
     // Yeri açılan hesab ilk dövrədə imzalı növbədən eyni montajı alır.
     let qabaqcadan=false, gozle=false;
-    if (g.sahib && !tikErken && g.tekrar.some(n=>n==="facebook" || n==="instagram")) {
+    if (g.sahib && !tikErken && g.tekrar.some(n=>n!=="tiktok")) {
       const p = state.posted.findLast(p=>p.id===g.id && p.t===g.rezT);
       const qalan = g.tekrar.filter(n=>!p?.nets.includes(n));
       if (p && qalan.includes("instagram") && !p.cehdVaxt?.instagram && !igOn.has(g) &&
@@ -319,7 +319,7 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
         qabaqcadan=R.fasileSonu(state,"instagram",now)<=now && t-now>=60000 && t-now<=900000;
       }
       // Kanalın dəqiq icazəsi imzalı paket açıldıqdan sonra sahibCehd-də yoxlanır.
-      gozle=p && qalan.length && !qalan.some(n=>p.cehdVaxt?.[n] ||
+      gozle=p && qalan.length && !qalan.some(n=>(p.cehdVaxt?.[n] && !Q.dercsiz(p,n)) ||
         (n==="telegram" ? R.fasileSonu(state,n,now)<=now : R.sahibVaxti(state,n,now,env)<=now));
       if (gozle && !qabaqcadan) continue;
     }
@@ -459,7 +459,7 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
             // Əvvəlki rezervin vaxtını silmə. Dərcə çatmayan məhz bu
             // yükləmə yenidən sınanana qədər hazır video irəli keçə bilər.
             const p = state.posted.findLast(p => p.id===g.id && p.t===g.rezT);
-            const bos = r.yalniz.filter(n => (n==="instagram" || n==="facebook") &&
+            const bos = r.yalniz.filter(n => n!=="tiktok" &&
               nets.tekrar?.includes(n) && !nets.qeyriMueyyen?.includes(n) &&
               qalan.tekrar.includes(n) && p?.cehdVaxt?.[n]===now);
             for (const n of bos) {
@@ -474,7 +474,7 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
             g.icaze = sahibImza(g,env);
             g.sonra = now + (g.tekrar.length === 1 && g.tekrar[0] === "tiktok" ?
               60000 : Math.min(300000, 60000 * 2 ** g.cehd));
-            g.sonra = metaVaxti(state,r.saxla,now,g.sonra,env);
+            g.sonra = metaVaxti(state,[...r.saxla,...bos.filter(n=>n==="youtube")],now,g.sonra,env);
             if (tikErken) g.sonra = evvelkiVaxt;
             if (bos.length) g.sonra = Math.max(g.sonra, (env.GITHUB_ACTIONS==="true" ? Date.now() : now) + 60000);
             if (!g.tekrar.length) await yekun(x,nets);

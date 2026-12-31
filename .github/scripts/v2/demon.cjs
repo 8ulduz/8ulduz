@@ -57,6 +57,8 @@ async function birDovr({ state, env, log, tgLent, oyat, boruFn = boru, kecid = K
   const mühit = { ...env, VIDEO_AZ_BOLGU: "minimum", VIDEO_META_REDAKSIYA:"1", VIDEO_V2_CANLI: canli ? "1" : "0" };
   if (canli && env.GITHUB_ACTIONS==="true") void require("./ig-baxis.cjs").yenile(state,{env,fetch:f||globalThis.fetch,now:indi,log});
   if (canli) require("./qaralama.cjs").izle(state, {env:mühit, fetch:f || globalThis.fetch, log, now:indi, oyat});
+  if (canli && env.GITHUB_ACTIONS==="true")
+    require("./qebz-izle.cjs").izle(state,{env:mühit,fetch:f || globalThis.fetch,log,now:indi});
   let hesabat;
   try { hesabat = await boruFn({ state, env: mühit, log, dir, now, tgLent, oyat, fetch:f }); }
   catch (e) { hesabat = { xeta: String(e.message || e).slice(0, 200), canli, geriye: canli }; }
@@ -155,6 +157,7 @@ function lentYenile(env = process.env, indi = Date.now(), icra = git, yeniKod) {
       if (yeniKod && env.GITHUB_REF === "refs/heads/main" && env.GITHUB_REPOSITORY === "8ulduz/8ulduz") {
         const diff = await repo("diff","--name-only","HEAD","refs/remotes/origin/main","--",
           ".github/scripts/v2/",".github/scripts/sahib-bot.cjs",".github/scripts/sahib-yeniden.cjs",".github/scripts/tiktok.cjs",
+          ".github/scripts/youtube.cjs",
           ".github/scripts/video-blok.cjs",".github/scripts/video-turkiye.cjs",".github/scripts/video-tekrar.cjs",
           ".github/scripts/video-ssenari.cjs",".github/workflows/video-v2-demon.yml",
           ".github/scripts/video-berpa.cjs",".github/scripts/video-berpa.py",".github/scripts/video_sil.py",".github/scripts/video-xeber.cjs",

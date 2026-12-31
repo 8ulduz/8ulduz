@@ -6,7 +6,7 @@ const fs = require("node:fs"), os = require("node:os"), path = require("node:pat
 const LINK = /^https:\/\/t\.me\/([A-Za-z][A-Za-z0-9_]{3,31})\/([1-9]\d{0,9})$/;
 const MAX_SAN = 300, VAXT = 60000;
 const iz = file => require("node:crypto").createHash("sha256").update(fs.readFileSync(file)).digest("hex");
-let sus = 0, novbe = Promise.resolve();
+let sus = 0, novbe = Promise.resolve(), fayllar = 0, sor = null;
 const hazir = (env, now = Date.now()) => /^[1-9]\d{0,11}$/.test(env?.TELEGRAM_API_ID || "") &&
   /^[a-f0-9]{32}$/i.test(env?.TELEGRAM_API_HASH || "") && !!env.TELEGRAM_BOT_TOKEN && now >= sus;
 const uygun = p => !!p && !p.video && !p.fwd && p.dur > 0 && p.dur <= MAX_SAN && !!p.text && LINK.test(p.link || "");
@@ -14,16 +14,30 @@ function tesdiqli(u, x) {
   return x?._tgApi === true && x.nov === "tg" && !x.sahib && u === x.link && LINK.test(u) &&
     x.id === "tg-" + u.slice("https://t.me/".length);
 }
-function isle(arg, env, vaxt) {
-  return new Promise(son => require("node:child_process").execFile("python3", [path.join(__dirname,"tg_fayl.py"),...arg],
-    {env, timeout:vaxt, killSignal:"SIGKILL", encoding:"utf8"}, (e, out) => {
-      try { son(JSON.parse(String(out).trim().split("\n").pop())); }
-      catch { son({sebeb:e?.killed ? "Telegram: vaxt bitdi" : "Telegram: cavab yoxdur"}); }
-    }));
+function isle(arg, env, vaxt, signal) {
+  return new Promise(son => {
+    const proses = require("node:child_process").execFile("python3", [path.join(__dirname,"tg_fayl.py"),...arg],
+      {env, timeout:vaxt, killSignal:"SIGKILL", encoding:"utf8"}, (e, out) => {
+        signal?.removeEventListener("abort",dayan);
+        try { son(JSON.parse(String(out).trim().split("\n").pop())); }
+        catch { son({sebeb:e?.killed ? "Telegram: vaxt bitdi" : "Telegram: cavab yoxdur"}); }
+      });
+    // Sessiyanı yalnız proses tam bağlananda növbəti işə ver.
+    const dayan = () => proses.kill("SIGTERM");
+    signal?.addEventListener("abort",dayan,{once:true});
+  });
+}
+function muhit(env) {
+  return {PATH:env.PATH,HOME:env.HOME,LD_LIBRARY_PATH:env.LD_LIBRARY_PATH,
+    TELEGRAM_API_ID:env.TELEGRAM_API_ID,TELEGRAM_API_HASH:env.TELEGRAM_API_HASH,
+    TELEGRAM_BOT_TOKEN:env.TELEGRAM_BOT_TOKEN,
+    TELEGRAM_API_SESSIYA:path.join(env.RUNNER_TEMP || os.tmpdir(),"8u-tg-giris")};
 }
 // Bir giriş faylı var, ona görə yükləmələr növbə ilə gedir.
 function hazirla(x, opts) {
-  const is = novbe.then(() => al(x,opts));
+  fayllar++;
+  sor?.abort();
+  const is = novbe.then(() => al(x,opts)).finally(()=>{fayllar--;});
   novbe = is.catch(() => {});
   return is;
 }
@@ -34,13 +48,34 @@ async function al(x, { env, dir, qalan = () => VAXT, icra = isle, now = Date.now
   if (vaxt <= 0) return {ok:false,sebeb:"6 dəqiqə həddi"};
   const [,kanal,nomre] = x.link.match(LINK), file = path.join(dir,"tg-api.mp4");
   fs.rmSync(file,{force:true});
-  const r = await icra([kanal,nomre,file],{PATH:env.PATH,HOME:env.HOME,
-    LD_LIBRARY_PATH:env.LD_LIBRARY_PATH,TELEGRAM_API_ID:env.TELEGRAM_API_ID,
-    TELEGRAM_API_HASH:env.TELEGRAM_API_HASH,TELEGRAM_BOT_TOKEN:env.TELEGRAM_BOT_TOKEN,
-    TELEGRAM_API_SESSIYA:path.join(env.RUNNER_TEMP || os.tmpdir(),"8u-tg-giris")},vaxt);
+  const r = await icra([kanal,nomre,file],muhit(env),vaxt);
   if (r?.gozle > 0) sus = now() + Math.min(r.gozle,86400)*1000;
   if (!r?.ok || !fs.existsSync(file)) return {ok:false,sebeb:r?.sebeb || "Telegram faylı alınmadı"};
   return {ok:true,x:{...x,_tgApiHash:iz(file)}};
+}
+// Böyük fayl /s səhifəsində görünməyəndə yalnız öz kanalımızın konkret
+// postunu oxu. Montaj növbəsi varsa bu yoxlama başqa dövrəyə qalır.
+async function qebz(id,{env,icra=isle,now=Date.now}={}) {
+  const saat=typeof now==="function" ? now : ()=>now;
+  if (typeof id!=="string" && !Number.isSafeInteger(id)) return null;
+  id=String(id);
+  const kanal=require("./kanal.cjs").KANAL;
+  const chat=String(env?.TELEGRAM_CHAT || kanal).trim().toLowerCase();
+  if (!/^[1-9]\d{0,9}$/.test(id) || Number(id)>2147483647 || fayllar || sor || !hazir(env,saat()) ||
+      (chat!==kanal && !/^-100\d{6,}$/.test(chat))) return null;
+  const q=new AbortController();
+  sor=q;
+  const is=novbe.then(async()=>{
+    if (q.signal.aborted || fayllar) return null;
+    const r=await icra(["--qebz",id],muhit(env),5000,q.signal);
+    if (r?.gozle>0) sus=saat()+Math.min(r.gozle,86400)*1000;
+    if (q.signal.aborted || r?.ok!==true || r.kanal!==kanal || (chat!==kanal && chat!==r.chat) ||
+        r.id!==id || r.video!==true || r.fwd!==false || !Number.isSafeInteger(r.t) || !(r.t>0 && r.t<=saat()) ||
+        typeof r.text!=="string" || !r.text.trim() || r.text.length>4096) return null;
+    return {id,t:r.t,text:r.text};
+  }).catch(()=>null).finally(()=>{sor=null;});
+  novbe=is;
+  return is;
 }
 function gotur(x, dir, dest) {
   const file = path.join(dir,"tg-api.mp4");
@@ -49,4 +84,4 @@ function gotur(x, dir, dest) {
   fs.renameSync(file,dest);
   return {ok:true};
 }
-module.exports = { hazir, uygun, tesdiqli, hazirla, gotur, _sifirla:() => { sus = 0; } };
+module.exports = { hazir, uygun, tesdiqli, hazirla, gotur, qebz, _sifirla:() => { sus = 0; } };

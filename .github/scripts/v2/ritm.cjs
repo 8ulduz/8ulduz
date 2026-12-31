@@ -180,9 +180,11 @@ function plan(state, now, env, x = {}) {
   if (hesablar.tiktok && avtoQutuYeri(state,now,env)) hesablar.tiktok=sahibQutu(state,now,env);
   // Hazır şəxsi montajın növbəsini sonrakı rezerv tutmasın. Başqa
   // hesaba çatmış qəbz və tək TikTok qaralaması bu hesabı saxlamır.
-  const gozleyen = n => metadir(n) && state.gozle?.find(g => g.sahib &&
+  const gozleyen = n => (metadir(n) || n==="youtube") && state.gozle?.find(g => g.sahib &&
     g.until>now && g.t+6*SAAT>now && g.tekrar?.includes(n) &&
     state.posted?.some(p=>p.id===g.id && p.t===g.rezT && !p.nets?.includes(n) &&
+      (n!=="youtube" || ((g.sonra<=now || g.id===String(x.id)) &&
+        (p.sahibCehd || 0)===g.cehd && (!p.cehdVaxt?.[n] || bosaldi(p,n)))) &&
       !(bosaldi(p,n) && g.sonra>now)));
   const ilk = Object.fromEntries(adlar.map(n=>[n,gozleyen(n)]));
   const bos = adlar.filter(n => n !== "telegram" && (!ilk[n] || ayri(env,n)));

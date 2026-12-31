@@ -44,6 +44,16 @@ YouTube-un giriş sorğusu müvəqqəti şəbəkə xətasında ən çox bir dəf
 
 TikTok-da şifrəli jurnalın yazı cavabı itəndə eyni nüsxə yenidən oxunaraq təsdiqlənir. Başqa nüsxənin üzərinə köhnə məlumat yazılmır. Qəbul qəbzi ilkin rezervlə tutuşdurulur. Naməlum nəticədə eyni yükləmənin statusu yoxlanır. Gələnlər qutusuna çatmaq ictimai dərc sayılmır.
 
+## Dərc cavabı itəndə
+
+Canlı işçi son 24 saatda cavabı itmiş cəhdləri hər hesab üçün ayrıca yoxlayır. TikTok üçün şifrəli yükləmə qəbzi istifadə edilir. Digər hesablar üzrə `qebz-izle.cjs` yalnız artıq mövcud videoları oxuyur. Telegram-da böyük media görünmürsə, bot yalnız öz açıq kanalındakı uyğun postun növünü, mətnini və vaxtını soruşur. Fayl endirilmir. YouTube-da yükləmə fasiləsi qüvvədə olanda yoxlama da gözləyir.
+
+Təsdiq üçün eyni hesab, uyğun vaxt, yeganə dərc nömrəsi və eyni mətn tələb olunur. Yeni Meta və Telegram rezervlərində tam mətnin izi, köhnə qeydlərdə ayrıca sətirdəki tam, fərqləndirici başlıq yoxlanır. Qəbz yazılmamışdan əvvəl son jurnal, işçinin kilidi və cəhdin vaxtı yenidən tutuşdurulur. Bir nömrə iki cəhdi bağlamır.
+
+`qebzYoxla` sahəsində hər hesabın son yoxlama vaxtı, cəhd vaxtı, yoxlama sayı və nəticəsi saxlanır. `tapildi` təsdiqdir. `tapilmadi`, `ziddiyyet`, `natamam` və `oxunmadi` nəticələrində cəhd bağlı qalır. Yoxlama aralığı 3, 10 və sonra 30 dəqiqəyə artır. 24 saat keçməsi təkrar göndəriş icazəsi yaratmır.
+
+YouTube yükləməni açıq şəkildə rədd edibsə, eyni etibarlı imzalı paket hesabın fasiləsindən sonra ilk uyğun dövrədə işlənir. Platformanın gözləmə vaxtı, digər məhdudiyyətlər və paketin altı saatlıq müddəti qüvvədədir. Yükləmədən sonra status sorğusunun rəddi faylın çatmadığını sübut etmir. Bu halda yeni yükləmə açılmır.
+
 ## Yoxlama
 
 Layihənin kökündə Linux, Node.js, FFmpeg, FFprobe və Python üçün OpenCV ilə işlədin.
