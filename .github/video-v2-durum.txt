@@ -28,9 +28,6 @@ v2 montaj: sahib endirme alinmadi cəhd 77 · 14:07:31
 v2 montaj: kino tg-telegrafmedia/18521 — səhnədə Azərbaycan dilində danışıq təsdiqlənmədi · 14:07:31
 v2 montaj: kino nitq dil cəhd 1 · 14:07:31
 v2 montaj: kino cəhd 1 · 14:07:47
-v2 sahib: 0 növbədə, təzə 0
-v2 post: youtube — 53elHGJo3Cs
-v2 post: sahib 2138236037067690413 — natamam, qəbz telegram, facebook, instagram, youtube
 v2 sahib: 2138236037067690413 natamam, nəticə çatdı
 v2 ölçü: kino axtaris 2 s, boya 0 s (0), qelem 24 s (163), cem 46 s, video 20 s, 1024x1280, yuk 2.8 · 14:08:43
 v2 post: youtube — yjXq2xfylew
@@ -74,6 +71,15 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 1, dərc edilib 11
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 18:14:25 gün AZ 16 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 18:14:48 gün AZ 15 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11573dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8122dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8170dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8613dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4120dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 18:14:25 gün AZ 16 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 18:14:48 gün AZ 15 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
+v2 az: 5 namizəd (başqa 5): 2135726299671142863 11573dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8122dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8170dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8613dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4120dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: telegram — qəbz yoxlaması 4, bərpa 0, kanalda yoxdur 3
+v2 skip: tg-fanat_az/32536 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-vesti_az/103075 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: tg-aztv_resmi/50693 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138612131499036800 — mövzu seçimi bağlıdır
+v2 skip: tg-flash1news/116560 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138609866339918166 — mövzu seçimi bağlıdır
 v2 skip: 2138609701818617882 — mövzu seçimi bağlıdır
 v2 skip: tg-xqazeti/43879 — təhlükəsizlik rəddi yapışıqdır (usaq: İranın xarici işlər naziri ölkəyə qarşı yeni hücum dalğası təhlükəsi olduğunu bildirib.)
@@ -86,10 +92,4 @@ v2 skip: 2138594767311126937 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər növbə 18:14:25 gün AZ 16 digər 0 təsdiq 11 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 18:14:48 gün AZ 15 digər 0 təsdiq 11 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11573dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8122dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8170dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8613dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4120dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2433 ms — gələn 159, blok 10, köhnə 5, təkrar 103, sahib 0, təcili 0, az 1, dünya 13, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/91/8/4/0,ok/1/8/6/0,-,kes/31/8/1/1,kes/61/8/3/0,-,-,kes/180/8/5/3,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 6/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 post: telegram — qəbz yoxlaması 4, bərpa 0, kanalda yoxdur 3
-v2 fetch: TG axtarışı 30419 ms, cavab 79/79, müddət 4284 ms, yeni video yoxdur
-v2 fetch: sahib növbəsi 159
+v2 secim: 2538 ms — gələn 160, blok 10, köhnə 6, təkrar 103, sahib 0, təcili 0, az 1, dünya 13, geniş 0, 6dəq-az 1, kvota-az 0
