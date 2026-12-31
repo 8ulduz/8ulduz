@@ -18,7 +18,6 @@ v2 montaj: baxis nitq replika cəhd 1 · 15:57:49
 v2 mərhələ: xeber basliq +11761 ms, cəm 18366 ms · 15:57:49
 v2 mərhələ: xeber ffmpeg +288 ms, cəm 18654 ms · 15:57:49
 v2 ölçü: xeber başlayır, video 113 s, nişan 1, başlıq 4, qalan 276 s · 15:57:49
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 15:57:58
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 20 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər açıq gün AZ 19 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 5/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
 v2 az: 8 namizəd (başqa 5, keçdi 1, təhlükəsizlik 2): 2135726299671142863 11681dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8231dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8278dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8721dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4228dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50694 2dəq keçdi | 2138653657545486338 49dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138623876108001687 167dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəb
 v2 az: 8 namizəd (başqa 5, keçdi 1, təhlükəsizlik 2): 2135726299671142863 11683dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8233dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8280dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8723dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4230dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50694 4dəq keçdi | 2138653657545486338 51dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138623876108001687 169dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 7773 ms — gələn 201, blok 21, köhnə 15, təkrar 101, sahib 0, təcili 1, az 0, dünya 32, geniş 0, 6dəq-az 1, kvota-az 0
+v2 sec: demon başladı
