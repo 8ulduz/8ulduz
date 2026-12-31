@@ -1,43 +1,8 @@
 {
  "v": 1,
- "yenilendi": 1798664419,
+ "yenilendi": 1798699919,
  "qv": 2,
  "bloklar": [
-  {
-   "acar": "iz:facebook:1470250006171917_122122871379542134:1470250006171917_122122964433542134",
-   "tip": "iz",
-   "bitir": 1798694350,
-   "iz": {
-    "ad": [
-     "göyça",
-     "potu",
-     "kənan",
-     "abdur",
-     "hyund",
-     "rafiq",
-     "mahmu"
-    ],
-    "b": [
-     "göyça"
-    ],
-    "z": [
-     [
-      "kənan",
-      "abdur"
-     ],
-     [
-      "rafiq",
-      "mahmu"
-     ]
-    ]
-   },
-   "sebeb": "facebook: eyni hadisə 748 dəqiqə arayla (ortaq adlar: göyça, potu); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.facebook.com/122115190077542134/posts/122122871379542134",
-    "https://www.facebook.com/122115190077542134/posts/122122964433542134"
-   ],
-   "t": 1798608149
-  },
   {
    "acar": "video:instagram:17998828911096098:17920868865503189",
    "tip": "tam",
@@ -48,6 +13,25 @@
     "https://www.instagram.com/reel/DhljvYGOr5m/"
    ],
    "t": 1798664419
+  },
+  {
+   "acar": "iz:facebook:1470250006171917_122123181837542134:1470250006171917_122123200605542134",
+   "tip": "iz",
+   "bitir": 1798786257,
+   "iz": {
+    "ad": [
+     "yava",
+     "tulun"
+    ],
+    "b": [],
+    "z": []
+   },
+   "sebeb": "facebook: eyni hadisə 162 dəqiqə arayla (ortaq adlar: yava, tulun); yeni inkişaf yoxdur",
+   "postlar": [
+    "https://www.facebook.com/122115190077542134/posts/122123181837542134",
+    "https://www.facebook.com/122115190077542134/posts/122123200605542134"
+   ],
+   "t": 1798699919
   }
  ],
  "gorulen": {
@@ -57,6 +41,7 @@
   "turkiye:facebook:2026-12-29": 1798551135,
   "turkiye:instagram:2026-12-29": 1798551135,
   "iz:facebook:1470250006171917_122122871379542134:1470250006171917_122122964433542134": 1798608149,
-  "video:instagram:17998828911096098:17920868865503189": 1798664419
+  "video:instagram:17998828911096098:17920868865503189": 1798664419,
+  "iz:facebook:1470250006171917_122123181837542134:1470250006171917_122123200605542134": 1798699919
  }
 }
