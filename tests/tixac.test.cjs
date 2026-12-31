@@ -18,14 +18,14 @@ function withDistances(sample, distances, coordinates) {
   return sample;
 }
 const pathOf = r => r.pts.map(p => p.join(",")).join(";");
-function morningRun(samples, fallback) {
+function morningRun(samples, fallback, log = () => {}) {
   const now = Date.parse("2026-11-16T05:00:00Z"); // Bakı 09:00
   const paths = new Map(T.ROUTES.map(r => [pathOf(T.directed(r, now)), r.id]));
   const fetchFn = async u => {
     const id = paths.get(new URL(u).pathname.split("/").pop());
     return {ok: true, json: async () => samples[id] || fallback};
   };
-  return T.run({ token: "pk.x", prev: {}, now, fetchFn, log() {} });
+  return T.run({ token: "pk.x", prev: {}, now, fetchFn, log });
 }
 
 test("tixac: segments are summed per street and graded by the share of heavy and severe traffic", () => {
@@ -59,6 +59,60 @@ test("tixac: exact heavy and severe metres survive the street, route, district a
   assert.ok(center.length > 1 && center.every(r => r.jamM === 2146 && r.min === 15 && r.typ === 10));
   assert.deepEqual(d.districts["Nəsimi"], {jam: center.length * 2146, mod: center.length * 530, known: center.length * 3571},
     "rayon məsafələri yuvarlaq kilometrlərdən deyil, ölçülmüş metrlərdən yığılır");
+});
+
+test("tixac: route, street and watched-road delays use seconds before rounding and only matched observations", async () => {
+  const [street, partial] = T.WATCH;
+  const sample = route([[street, ["heavy"], {duration: 90.1, duration_typical: 60.2}],
+    [street, ["heavy"], {duration: 90.1, duration_typical: 60.2}],
+    [partial, ["severe"], {duration: 325, duration_typical: 60}],
+    [partial, ["heavy"], {duration_typical: undefined}]]);
+  Object.assign(sample.routes[0], {duration: 631, duration_typical: 629});
+  const different = (duration, duration_typical) => {
+    const v = route([["Dalan", ["unknown"]]]);
+    Object.assign(v.routes[0], {duration, duration_typical});
+    return v;
+  };
+  const legs = different(740);
+  legs.routes[0].legs[0].duration_typical = 620;
+  const logs = [];
+  const d = await morningRun({simal: different(629, 571), qerb: different(740), merkez: legs,
+    fuzuli: different(590, 630), aeroport: different(null, 620)}, sample, line => logs.push(line));
+  assert.match(logs.join("\n"), /id=simal duration_s=629 typical_s=571 delay_min=1/);
+  assert.match(logs.join("\n"), /id=qerb duration_s=740 typical_s=null delay_min=null/);
+  assert.match(logs.join("\n"), /küçələr measured=2 missing=1 mismatch=0/);
+  const byId = Object.fromEntries(d.routes.map(r => [r.id, r]));
+  assert.equal(byId.simal.min, byId.simal.typ);
+  assert.equal(byId.simal.extra, 1, "58 saniyə gizlənmir");
+  assert.equal(byId.azadliq.extra, 0, "2 saniyə bir dəqiqə sayılmır");
+  assert.equal(byId.fuzuli.extra, 0, "adi vaxtdan tez çatmaq mənfi gecikmə deyil");
+  assert.equal(byId.merkez.extra, 2, "marşrut üzrə adi vaxt çatmırsa bütün hissələrin adi vaxtından hesablamaq olar");
+  assert.equal(byId.qerb.typ, null);
+  assert.equal(byId.qerb.extra, null, "adi vaxtı cari vaxtla doldurma");
+  assert.equal(byId.aeroport, undefined);
+  assert.equal(d.errors, 1, "bir marşrutun ölçüsü səhv olanda digər nəticələr saxlanır");
+  assert.equal(d.streets.find(s => s.name === street).extra, 1);
+  assert.deepEqual(d.watchTravel[street], {dir: "şəhərə doğru", extra: 1});
+  assert.equal(d.watchTravel[partial].extra, null, "küçənin tək addımının fərqi hamısına aid edilmir");
+  assert.equal(d.watchTravel[T.WATCH[2]], null);
+  const now = Date.parse(d.updatedAt);
+  d.streets.push({name: "Köhnə küçə", level: "sixtixac", at: now - 60e3});
+  const snap = T.snapshot(d, now);
+  assert.ok(!snap.r.some(([id]) => id === "qerb"), "bülletenə natamam vaxt cütü keçmir");
+  assert.ok(!snap.s.some(([name]) => name === "Köhnə küçə"));
+  assert.equal(T.week({}, d, now).days[d.day].s["Köhnə küçə"], undefined);
+});
+
+test("tixac: malformed legs cannot interrupt or contaminate measurements from other routes", async () => {
+  const broken = route([["Yanlış", ["heavy", "heavy"]]]);
+  broken.routes[0].legs.push(null);
+  const shifted = route([["Natamam", ["severe", "low"]]]);
+  shifted.routes[0].legs[0].annotation.distance.pop();
+  const d = await morningRun({simal: broken, qerb: shifted}, route([["Sağlam", ["heavy", "heavy"]]]));
+  assert.equal(d.errors, 2);
+  assert.equal(d.routes.length, T.ROUTES.length - 2);
+  assert.deepEqual(d.streets.map(s => s.name), ["Sağlam"]);
+  assert.equal(d.used, T.ROUTES.length);
 });
 
 test("tixac: a short jam below 50 m is not rounded down to clear traffic", async () => {
@@ -122,6 +176,8 @@ test("tixac: a run makes one request per route (35 routes, all districts), keeps
   const d = await T.run({ token, prev: { events: [{ t: now - 13 * 3600e3, text: "köhnə" }, { t: now - 3600e3, text: "təzə" }] }, now, fetchFn, log: s => logs.push(s) });
   assert.equal(urls.length, T.ROUTES.length); assert.equal(T.ROUTES.length, 35); assert.ok(urls.every(u => u.includes("/driving-traffic/") && u.includes("annotations=congestion,distance")));
   assert.ok(!logs.join("\n").includes(token), "açar jurnala düşmür");
+  assert.equal(logs.filter(s => s.includes("duration_s=900 typical_s=600 delay_min=5")).length, 35);
+  assert.match(logs.join("\n"), /küçələr measured=1 missing=0 mismatch=0/);
   assert.equal(d.used, 35); assert.ok(!("jam" in d.routes[0]), "ara ölçü sayları fayla düşmür"); assert.equal(d.routes[0].rayon, "Binəqədi"); assert.equal(d.routes[0].dir, "şəhərə doğru"); assert.equal(d.routes[0].typ, 10); assert.equal(d.routes[0].min, 15);
   assert.deepEqual(d.streets.map(s => s.level), ["sixtixac"], "eyni küçə 35 marşrutda: bir sətir");
   assert.equal(d.counted, 1); assert.equal(d.jammed, 1);

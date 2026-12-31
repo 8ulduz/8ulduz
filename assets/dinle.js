@@ -8,6 +8,7 @@
 // düymədə «Səs hazırlanır…» qalır və yenidən soruşulur.
 
 export const AUDIO = "https://raw.githubusercontent.com/8ulduz/ses/main/";
+const BABEK = 12;
 
 const cleanOf = decode => s => decode(String(s || "")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 // «- Video», «(FOTO)» kimi nişanlar oxunmur (sahib, 2026-11-10; ses.py spoken_title ilə eyni).
@@ -46,7 +47,8 @@ export function chunks(text, limit = 200) {
 const LOCALE = { en: "en-US", ru: "ru-RU", tr: "tr-TR" };
 export const langOf = a => a?.lang || "az";
 export function pickVoice(voices, want = "az") {
-  const score = v => (/natural|online|neural/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+  const score = v => (/natural|online|neural/i.test(v.name) ? 4 : 0) + (v.localService ? 0 : 1) +
+    (want === "az" && /bab[eə]k/i.test(v.name) ? 2 : 0);
   const best = re => voices.filter(v => re.test(v.lang || "")).sort((x, y) => score(y) - score(x) || String(x.name).localeCompare(String(y.name)))[0];
   if (want !== "az" && /^[a-z]{2,3}$/.test(want)) { const own = best(new RegExp(`^${want}(?:[-_]|$)`, "i")); return own ? { voice: own, lang: own.lang || LOCALE[want] || want, az: false, own: true } : null; }
   const az = best(/^az(?:[-_]|$)/i);
@@ -83,23 +85,58 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
     synth?.addEventListener?.("voiceschanged", end, { once: true }); setTimeout(end, 1500);
   });
   // Hazır səslərin siyahısı (index.json): bir sorğu, dəqiqədə bir təzələnir (yeni xəbərin səsi 1–2 dəqiqəyə hazır olur); siyahıda olmayan xəbər üçün sorğu getmir.
-  let voiced = null, voicedAt = 0;
+  let voiced = null, voicedAt = 0, index = null, serverRate;
   const loadVoiced = async () => {
     if (voiced && Date.now() - voicedAt < 6e4) return voiced;
-    try { const r = await fetchFn(`${AUDIO}index.json?t=${Math.floor(Date.now() / 6e4)}`, { signal: AbortSignal.timeout(8000) }); if (r.ok) { voiced = new Set((await r.json()).ids || []); voicedAt = Date.now(); } } catch {}
+    try {
+      const r = await fetchFn(`${AUDIO}index.json?t=${Math.floor(Date.now() / 6e4)}`, { signal: AbortSignal.timeout(8000) });
+      const j = r.ok && await r.json();
+      if (Array.isArray(j?.ids)) { index = j; voiced = new Set(j.ids); voicedAt = Date.now(); }
+    } catch {}
     return voiced || new Set();
   };
-  // Hazır səs faylı (yoxdursa ""): bir sorğu, zəif internetdə də 20 saniyə gözlənir; növbəti xəbərinki əvvəlcədən götürülür.
+  // Birinci səs gözləmir. Köhnə Babək faylı ilə yeni fayl eyni müddətdə
+  // dövriyyədə ola bilər. Algieba və yeni temp ikinci dəfə dəyişdirilmir.
+  const tempo = (a, mine, streamed) => {
+    aud.onplaying = async () => {
+      if (!mine() || !fetchFn) return;
+      aud.onplaying = null;
+      const ids = await loadVoiced();
+      if (!mine() || !index || index.g?.includes(a.id)) return;
+      let rate = index.brPrev?.[a.id] ?? index.br;
+      const short = index.q?.includes(a.id);
+      if (streamed && (!ids.has(a.id) || short)) {
+        // Köhnə canlı işçinin sağlamlıq cavabında temp başlığı yox idi.
+        if (!serverRate) try {
+          const r = await fetchFn(new URL("/saglam", server).href, { signal: AbortSignal.timeout(3000) });
+          if (r.ok && /^ok (?:azure )?edge$/.test((await r.text()).trim()))
+            serverRate = r.headers.get("X-Babek-Rate") || "+15%";
+        } catch {}
+        // «q» xülasəsi əvəzinə işçi tam mətn sintez edə bilər. Hər iki
+        // ehtimalda köhnə temp olduğuna əmin deyilsə, sürətə toxunmuruq.
+        if (short && serverRate !== rate) return;
+        rate = serverRate;
+      }
+      if (mine() && rate === "+15%") {
+        aud.preservesPitch = true;
+        aud.playbackRate = (100 + BABEK) / 115;
+      }
+    };
+  };
+  // Səs hazır olmayanda boş cavabı saxlamırıq. Növbəti dövrədə fayl gələ bilər.
   const audioFor = id => {
-    if (!files.has(id)) files.set(id, (async () => {
+    if (files.has(id)) return files.get(id);
+    const pending = (async () => {
       if (!fetchFn || !AudioCtor || !/^[0-9a-f]{16}$/.test(String(id || "")) || !(await loadVoiced()).has(id)) return "";
       try {
-        const r = await fetchFn(`${AUDIO}${id}.mp3`, { signal: AbortSignal.timeout(20000) });
+        const r = await fetchFn(`${AUDIO}${id}.mp3?m=${Math.floor(Date.now() / 6e4)}`, { signal: AbortSignal.timeout(20000) });
         if (!r.ok) return "";
         return URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "audio/mpeg" }));
       } catch { return ""; }
-    })());
-    return files.get(id);
+    })();
+    files.set(id, pending);
+    pending.then(u => { if (!u && files.get(id) === pending) files.delete(id); });
+    return pending;
   };
   // Hazır səs yoxdursa xəbərin TAM mətni mətn serverindən (.github/ses-worker/worker.js) — basılan anda, cihazın səsi ilə.
   // Azərbaycan xəbərində server mətni oxunuş qaydaları ilə də verir («say»: rəqəm, tarix, qısaltma sözlə, başlıqsız).
@@ -134,7 +171,7 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
       nav.mediaSession.setActionHandler("stop", stop);
     } catch {}
   }
-  function halt() { gen++; clearTimeout(waitTimer); waitTimer = 0; synth?.cancel?.(); if (aud) { aud.onended = aud.onerror = null; aud.pause(); } mode = mode === "file" ? "" : mode; }
+  function halt() { gen++; clearTimeout(waitTimer); waitTimer = 0; synth?.cancel?.(); if (aud) { aud.onplaying = aud.onended = aud.onerror = null; aud.pause(); aud.playbackRate = 1; } mode = mode === "file" ? "" : mode; }
   const later = fn => { clearTimeout(waitTimer); waitTimer = setTimeout(fn, 1e4); };
   // Telefon (xüsusən iPhone) səsi yalnız toxunuşla başladır: element toxunuş anında açılır və bütün xəbərlər üçün o işlədilir.
   const unlock = () => { if (aud || !AudioCtor) return; try { aud = new AudioCtor(); aud.src = SILENT; aud.play()?.catch?.(() => {}); } catch { aud = null; } };
@@ -153,11 +190,12 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
     // 10 saniyədən bir yenidən soruşur. Türk səsi işə düşmür. Ünvan toxunuş anında verilir (iPhone).
     // Babək serveri və hazır səslər yalnız Azərbaycan dilindədir: başqa dildə xəbəri cihazın o dildəki səsi oxuyur.
     const az = langOf(a) === "az";
-    if (az && server && tries >= 0 && String(a?.sourceUrl).startsWith("https://")) {
+    if (az && aud && server && tries >= 0 && String(a?.sourceUrl).startsWith("https://")) {
       // Brauzerin yazdığı şəkildə (URL.href): başlıqdakı «'» currentSrc-də %27 olur, bərabərlik pozulanda səs bitəndə düymə dayanmır, 503-də ehtiyat səs işə düşmürdü.
-      const e = encodeURIComponent, src = new URL(`${server}?u=${e(a.sourceUrl)}&id=${e(a.id || "")}&t=${e(decode(a.title || ""))}&s=${e(a.source || "")}`, globalThis.location?.href).href;
+      const e = encodeURIComponent, src = new URL(`${server}?u=${e(a.sourceUrl)}&id=${e(a.id || "")}&t=${e(decode(a.title || ""))}&s=${e(a.source || "")}&br=${BABEK}`, globalThis.location?.href).href;
       mode = "file"; aud.preload = "auto"; aud.src = src; media(a);
       const mine = () => id === gen && aud.currentSrc === src;
+      tempo(a, mine, true);
       aud.onended = () => { if (mine()) stop(); };   // xəbər bitdi: dayanır, növbətiyə keçmir
       aud.onerror = () => {
         if (!mine()) return;
@@ -170,20 +208,26 @@ export function createPlayer({ list, decode = s => s, onState = () => {}, synth 
           if (st === 200) play(a, tries + 1);
           else if (st !== 503 || pickVoice(vs)?.az) play(a, -1);
           else if (tries >= 24) { playing = false; emit(WAIT); }
-          else { emit(WAIT); later(() => { if (id === gen) play(a, tries + 1); }); }
+          else {
+            emit(WAIT);
+            later(() => { if (id === gen) play(a, tries + 1); });
+            // İşçi hələ 503 verərkən hazır fayl ayrıca yayımlana bilər.
+            if (tries > 0) audioFor(a.id).then(url => { if (url && mine()) play(a, -1); });
+          }
         });
       };
       aud.play()?.catch?.(() => { if (id === gen && aud.currentSrc === src && !aud.error) { playing = false; emit("Başlatmaq üçün yenidən basın"); } });
       return;
     }
-    const url = az ? await audioFor(a.id) : "";
+    const url = az && aud ? await audioFor(a.id) : "";
     if (id !== gen) return;
     if (url) {
       mode = "file"; aud.src = url;
       // Yalnız bu faylın hadisəsi sayılır: toxunuşdakı səssiz klipin gecikən «bitdi» siqnalı xəbəri bitmiş saymasın.
       const mine = () => id === gen && aud.currentSrc === url;
+      tempo(a, mine, false);
       aud.onended = () => { if (mine()) stop(); };
-      aud.onerror = () => { if (mine()) { files.set(a.id, Promise.resolve("")); play(a); } };  // fayl xarabdırsa cihazın səsi
+      aud.onerror = () => { if (mine()) { URL.revokeObjectURL(url); files.set(a.id, Promise.resolve("")); play(a, -1); } };  // fayl xarabdırsa cihazın səsi
       media(a);
       try { await aud.play(); } catch { if (id === gen) { playing = false; emit("Başlatmaq üçün yenidən basın"); } }
     } else {

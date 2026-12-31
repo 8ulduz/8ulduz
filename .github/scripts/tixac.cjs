@@ -100,11 +100,36 @@ async function directions(route, token, fetchFn) {
   const coords = route.pts.map(p => p.join(",")).join(";");
   const d = await getJson(`https://api.mapbox.com/directions/v5/mapbox/driving-traffic/${coords}?annotations=congestion,distance&overview=full&geometries=geojson&steps=true&language=en`, token, fetchFn);
   if (d.code !== "Ok" || !d.routes?.length) throw new Error("marşrut yoxdur: " + (d.code || "?"));
+  const r = d.routes[0];
+  // İlkin yoxlama bu marşrutun öz sorğusundadır. Bir pozulmuş cavab
+  // ümumi küçə və rayon hesabını yarıda saxlamasın.
+  if (!positive(r?.duration) || !positive(r.distance) || !Array.isArray(r.legs) || !r.legs.length) throw new Error("marşrut ölçüsü natamamdır");
+  for (const leg of r.legs) {
+    const a = leg?.annotation;
+    if (!Array.isArray(leg?.steps) || leg.steps.some(s => !s || typeof (s.name || s.ref || "") !== "string")
+      || !Array.isArray(a?.distance) || !Array.isArray(a.congestion) || a.distance.length !== a.congestion.length
+      || a.distance.some(m => !Number.isFinite(m) || m < 0)
+      || leg.incidents != null && (!Array.isArray(leg.incidents) || leg.incidents.some(i => !i)))
+      throw new Error("marşrut hissəsi natamamdır");
+  }
   // Nöqtə dənizə və ya yolsuz yerə düşəndə Mapbox çox uzaq yol tapır (2026-11-14 sınağı: Bayıl → bərə → İran, 1 830 km).
   // Düz xətdən 3 dəfədən çox uzun marşrut ölçülmür.
   const line = route.pts.slice(1).reduce((a, p, i) => a + meters(route.pts[i], p), 0);
-  if (d.routes[0].distance > line * 3 + 5000) throw new Error(`marşrut yolunu azıb: ${km(d.routes[0].distance)} km`);
-  return d.routes[0];
+  if (r.distance > line * 3 + 5000) throw new Error(`marşrut yolunu azıb: ${km(r.distance)} km`);
+  return r;
+}
+
+// Mapbox driving-traffic saniyə verir. Ayrı yuvarlaqlaşdırılmış dəqiqələrin
+// fərqi 1 dəqiqə yanıla bilər. Müqayisə vaxtı yoxdursa gecikmə də məlum deyil.
+const positive = s => Number.isFinite(s) && s > 0;
+const extraMinutes = (s, typ) => positive(s) && positive(typ) ? Math.max(0, Math.round((s - typ) / 60)) : null;
+function travelTime(r, id, log) {
+  const typical = positive(r.duration_typical) ? r.duration_typical :
+    r.legs.length && r.legs.every(l => positive(l.duration_typical)) ? r.legs.reduce((v, l) => v + l.duration_typical, 0) : null;
+  const extra = extraMinutes(r.duration, typical);
+  // Təkrar sorğu olmadan yoxlamaq üçün yalnız sabit marşrut kodu və saniyələr.
+  log?.(`  marşrut id=${id} duration_s=${r.duration} typical_s=${typical} delay_min=${extra}`);
+  return { min: Math.round(r.duration / 60), typ: typical ? Math.round(typical / 60) : null, extra };
 }
 
 // Marşrutun hissələrini küçə adlarına görə toplayır: məsafə, ağır/çox ağır tıxac məsafəsi, vaxt və adi vaxt.
@@ -123,7 +148,13 @@ function streets(route) {
         if (["low","moderate","heavy","severe"].includes(c)) row.known += m;
         if (c === "heavy") row.heavy += m; else if (c === "severe") row.severe += m; else if (c === "moderate") row.moderate += m;
       }
-      if (row) { row.dur += s.duration || 0; row.typ += s.duration_typical ?? s.duration ?? 0; }
+      // Sıfır uzunluqlu çatma addımının vaxtı olmaya bilər. Yolun hər
+      // hissəsi üçün isə hər iki vaxt lazımdır ki, cəm müqayisə olunsun.
+      if (row && n && row.typ !== null) {
+        if (positive(s.duration) && positive(s.duration_typical)) {
+          row.dur += s.duration; row.typ += s.duration_typical;
+        } else row.typ = null;
+      }
     }
   }
   return [...by.values()];
@@ -195,8 +226,7 @@ async function pool(items, n, fn) {
 function streetRow(st, dir, now) {
   const lvl = levelOf(st);
   if (!lvl) return null;
-  const extra = Math.round((st.dur - st.typ) / 60);
-  return { id: `${st.name}|${dir}`, name: st.name, dir, level: lvl.id, text: lvl.text, km: km(st.m), jamKm: km(st.heavy + st.severe), jamM: Math.round(st.heavy + st.severe), knownM: Math.round(st.known), extra: extra > 0 ? extra : 0, at: now };
+  return { id: `${st.name}|${dir}`, name: st.name, dir, level: lvl.id, text: lvl.text, km: km(st.m), jamKm: km(st.heavy + st.severe), jamM: Math.round(st.heavy + st.severe), knownM: Math.round(st.known), extra: extraMinutes(st.dur, st.typ), at: now };
 }
 
 function eventFor(row, was) {
@@ -227,7 +257,7 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
   // Dövrə bütöv gedir ya heç getmir: yarımçıq ölçü rayon balını və «açıldı» xəbərlərini korlayardı.
   if (used + ROUTES.length > DAILY_CAP) { log(`  ! gündəlik hədd: bu gün ${used} sorğu, dövrə buraxıldı`); return { capped: true, day, used }; }
   const old = new Map((prev.streets || []).map(r => [r.id, r])), seen = new Set(prev.incIds || []);
-  const rows = [], events = [], routes = [], errors = [], regionRows = [], edges = new Map();
+  const rows = [], events = [], routes = [], errors = [], regionRows = [], edges = new Map(), timings = new Map();
   used += ROUTES.length;
   const got = await pool(ROUTES, PARALLEL, async base => {
     const route = directed(base, now);
@@ -238,12 +268,13 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
     if (!edges.has(route.rayon)) edges.set(route.rayon, new Set());
     regionRows.push({ rayon: route.rayon, ...loadOf(r, edges.get(route.rayon)) });
     const load = loadOf(r);
-    routes.push({ id: route.id, name: route.name, rayon: route.rayon, dir: route.dir, min: Math.round(r.duration / 60), typ: Math.round((r.duration_typical ?? r.duration) / 60), km: km(r.distance), knownM: Math.round(load.known), jamM: load.known > 0 ? Math.round(load.jam) : null });
+    routes.push({ id: route.id, name: route.name, rayon: route.rayon, dir: route.dir, ...travelTime(r, route.id, log), km: km(r.distance), knownM: Math.round(load.known), jamM: load.known > 0 ? Math.round(load.jam) : null });
     for (const st of streets(r)) { // eyni küçə iki marşrutda: pis vəziyyət qalır
       const row = streetRow(st, route.dir, now), i = row ? rows.findIndex(x => x.id === row.id) : -1;
       if (!row || i >= 0 && worstFirst(rows[i], row) <= 0) continue;
       if (i >= 0) rows.splice(i, 1);
       rows.push(row);
+      timings.set(row.id, st);
     }
     events.push(...incidentEvents(r, seen, now));
   }
@@ -258,16 +289,29 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
   for (const e of events) log(`  + ${bakuClock(e.t)} ${e.text}`);
   if (errors.length) log("  ! " + errors.join("; "));
   const measured = rows.filter(r => r.at === now);
+  // Eyni küçənin bir neçə namizədi ola bilər. Yalnız bu dövrədə seçilmiş
+  // sətirləri ilkin saniyə cütləri ilə tutuşdur, naməlum vaxtları ayrı say.
+  let missing = 0, mismatch = 0;
+  for (const row of measured) {
+    const st = timings.get(row.id);
+    if (!positive(st?.dur) || !positive(st.typ)) {
+      missing++;
+      if (row.extra !== null) mismatch++;
+    } else if (row.extra !== Math.max(0, Math.floor((st.dur - st.typ + 30) / 60))) mismatch++;
+  }
+  log(`  küçələr measured=${measured.length} missing=${missing} mismatch=${mismatch}`);
   // Rayonun yollarında tıxac və ləng hərəkət ayrı ölçülərdir. Məsafə
   // metrlə verilir. Köhnə arxiv və bülletenlər üçün rayons dəyişmir.
   const loads = rayonLoads(regionRows);
   const districts = Object.fromEntries(loads.map(([name, z]) => [name, {
     jam: Math.round(z.jam), mod: Math.round(z.mod), known: Math.round(z.known)
   }]));
+  const watched = WATCH.map(name => [name, worst(measured, name)]);
   return { updatedAt: new Date(now).toISOString(), source: "Mapbox", day, used,
     routes, rayons: rayonScores(regionRows, loads), districts,
-    watchMetres: Object.fromEntries(WATCH.map(name => [name, worst(measured, name)?.jamM ?? null])),
-    watchKnownM: Object.fromEntries(WATCH.map(name => [name, worst(measured, name)?.knownM ?? null])),
+    watchMetres: Object.fromEntries(watched.map(([name, row]) => [name, row?.jamM ?? null])),
+    watchKnownM: Object.fromEntries(watched.map(([name, row]) => [name, row?.knownM ?? null])),
+    watchTravel: Object.fromEntries(watched.map(([name, row]) => [name, row ? {dir: row.dir, extra: row.extra} : null])),
     counted: new Set(measured.map(r => r.name)).size, jammed: new Set(measured.filter(r => bad(r.level)).map(r => r.name)).size,
     streets: rows.filter(r => r.level !== "serbest" || r.jamM > 0).sort(worstFirst),
     watch: watchOf(measured), events: all, incIds: [...seen].slice(-300), errors: errors.length };
@@ -293,7 +337,8 @@ async function probe(token) {
     if (err) { console.log(`${route.id}: ${err}`); continue; }
     const list = streets(r).filter(s => s.m >= MIN_M), l = loadOf(r);
     list.forEach(s => names.add(s.name));
-    console.log(`${route.id} [${route.rayon}] ${km(r.distance)} km, ${Math.round(r.duration / 60)} dəq (adi ${Math.round((r.duration_typical ?? r.duration) / 60)}), məlum ${Math.round(l.known / r.distance * 100)}%, ağır ${km(l.jam)} km: ${list.map(s => `${s.name} ${km(s.m)}${levelOf(s) ? "" : "?"}`).join("; ")}`);
+    const {min, typ} = travelTime(r);
+    console.log(`${route.id} [${route.rayon}] ${km(r.distance)} km, ${min} dəq (adi ${typ ?? "?"}), məlum ${Math.round(l.known / r.distance * 100)}%, ağır ${km(l.jam)} km: ${list.map(s => `${s.name} ${km(s.m)}${levelOf(s) ? "" : "?"}`).join("; ")}`);
   }
   console.log(`fərqli küçə (≥ ${MIN_M} m): ${names.size}; səkkiz yoldan tapılmayan: ${WATCH.filter(w => !names.has(w)).join(", ") || "yoxdur"}`);
   console.log("rayon balı: " + rayonScores(got.filter(g => g.r).map(g => ({ rayon: g.route.rayon, ...loadOf(g.r) }))).map(z => z.join(" ")).join(" | "));
@@ -303,7 +348,7 @@ async function probe(token) {
 // (marşrutun ən uzun vaxtı, tıxacın neçə dəqiqə sürdüyü, dünənlə müqayisə). Sayt bu faylı oxumur.
 const HIST_MS = 30 * 3600e3;
 function snapshot(d, now) {
-  return { t: now, r: d.routes.map(r => [r.id, r.min, r.typ]), z: d.rayons || [], n: [d.counted || 0, d.jammed || 0], s: d.streets.map(s => [s.name, s.dir, s.level, s.jamKm]), w: d.watch || [],
+  return { t: now, r: d.routes.filter(r => positive(r.typ)).map(r => [r.id, r.min, r.typ]), z: d.rayons || [], n: [d.counted || 0, d.jammed || 0], s: d.streets.filter(s => s.at == null || s.at === now).map(s => [s.name, s.dir, s.level, s.jamKm]), w: d.watch || [],
     i: d.events.filter(e => e.t === now && e.kind === "hadise").map(e => e.text) };
 }
 function history(prev, d, now) {
@@ -323,7 +368,7 @@ function week(prev, d, now = Date.parse(d.updatedAt)) {
   today.n++;
   const step = stepMin(now), seen = new Set();
   for (const st of d.streets) {
-    if (!bad(st.level)) continue;
+    if (!bad(st.level) || st.at != null && st.at !== now) continue;
     const kmv = parseFloat(String(st.jamKm).replace(",", ".")) || 0;
     today.k[st.name] = Math.max(today.k[st.name] || 0, kmv);
     if (seen.has(st.name)) continue;

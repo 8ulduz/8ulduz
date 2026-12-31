@@ -10,17 +10,18 @@
 // Yükləmə: .github/ses-worker qovluğunda «npx wrangler deploy».
 
 import { forVoice, setLexicon } from "./az-text.js";
-import { synthesize as edgeSpeak } from "./edge-tts.js";
+import { synthesize as edgeSpeak, VOICE, RATE } from "./edge-tts.js";
 
 const SITE =/^https:\/\/(?:www\.)?8ulduz\.az(?:\/|$)/;
 const UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 8ulduz-dinle";
-const MAX_CHARS = 6000, VOICE = "az-AZ-BabekNeural", RATE = "+15%", READY = "https://raw.githubusercontent.com/8ulduz/ses/main/";
+const MAX_CHARS = 6000, READY = "https://raw.githubusercontent.com/8ulduz/ses/main/";
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), cors = { "Access-Control-Allow-Origin": "https://8ulduz.az", "Vary": "Origin" };
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...cors, "Access-Control-Allow-Methods": "GET" } });
-    if (url.pathname === "/saglam") return new Response(env.AZURE_KEY ? "ok azure edge" : "ok edge", { headers: cors });
+    if (url.pathname === "/saglam") return new Response(env.AZURE_KEY ? "ok azure edge" : "ok edge",
+      { headers: { ...cors, "X-Babek-Rate": RATE, "Access-Control-Expose-Headers": "X-Babek-Rate" } });
     if (!SITE.test(req.headers.get("Origin") || req.headers.get("Referer") || "")) return new Response("forbidden", { status: 403 });
     let src;
     try { src = new URL(url.searchParams.get("u") || ""); } catch { return new Response("bad url", { status: 400 }); }
@@ -90,7 +91,8 @@ export function readyIndex(now = Date.now()) {
   if (idxMemo.m !== m || idxMemo.f !== f) {
     const memo = idxMemo = { m, f, p: null };
     memo.p = headersWithin(`${READY}index.json?m=${m}`, { cf: { cacheTtl: 60 } }, READY_MS, f).then(r => (r.ok ? r.json() : null))
-      .then(j => (j && Array.isArray(j.ids) ? { ids: new Set(j.ids), q: new Set(j.q || []) } : null)).catch(() => null)
+      .then(j => (j && Array.isArray(j.ids) ? { ids: new Set(j.ids), q: new Set(j.q || []),
+        old: id => !j.g?.includes(id) && (j.brPrev?.[id] ?? j.br) !== RATE } : null)).catch(() => null)
       .then(x => { if (!x && idxMemo === memo) idxMemo = { m: -1, f: null, p: null }; return x; });
   }
   return idxMemo.p;
@@ -101,7 +103,7 @@ export function readyIndex(now = Date.now()) {
 // a4 (2026-11-23): Babək Saranın oxunuş qaydaları ilə oxuyur (az-text.js) — köhnə oxunuşlu səslər keşdən verilmir.
 // a5 (2026-11-24): başlıq oxunmur, ayın günü, tarix, saat, ixtisar, mötərizə fasiləsi — köhnə səslər keşdən verilmir.
 async function audioKey(src, id, t, s) {
-  const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode([id, t, s].join("\n"))));
+  const sum = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode([VOICE, RATE, id, t, s].join("\n"))));
   return `https://dinle.cache/a5/${[...sum.slice(0, 8)].map(b => b.toString(16).padStart(2, "0")).join("")}/${encodeURIComponent(src.href)}`;
 }
 
@@ -112,7 +114,16 @@ async function audio(req, env, ctx, src, q, cors) {
   if (hit) return withHeaders(hit, cors);
   // Səs axınla verilir və eyni vaxtda keşə yazılır (yalnız tam alınıbsa: okP).
   // Hazır səs (8ulduz/ses) keşdə 1 saat qalır, 24 yox: səs işi xəbəri yenidən səsləndirəndə (oxunuş düzəlişi) yenisi tez çatsın.
-  const keep = (res, okP = true, ttl = 86400) => { const [a, b] = res.body.tee(); ctx.waitUntil(Promise.all([new Response(b).arrayBuffer(), okP]).then(([buf, ok]) => ok && buf.byteLength > 3000 && cache.put(new Request(key.url), new Response(buf, { headers: { ...AUDIO_HEADERS, "Cache-Control": `public, max-age=${ttl}` } }))).catch(() => {})); return new Response(a, { headers: { ...AUDIO_HEADERS, ...cors } }); };
+  const keep = (res, okP = true, ttl = 86400) => {
+    const [a, b] = res.body.tee();
+    const headers = { ...AUDIO_HEADERS, "Cache-Control": `public, max-age=${ttl}` };
+    ctx.waitUntil(Promise.all([new Response(b).arrayBuffer(), okP]).then(([buf, ok]) =>
+      ok && buf.byteLength > 3000 && cache.put(new Request(key.url), new Response(buf, { headers }))).catch(() => {}));
+    // Axın bitməyibsə brauzer yarımçıq mətni tam səs kimi yadda saxlamasın.
+    const responseHeaders = { ...headers, ...cors };
+    if (okP !== true) responseHeaders["Cache-Control"] = "no-store";
+    return new Response(a, { headers: responseHeaders });
+  };
   if (/^[0-9a-f]{16}$/.test(id)) {
     // Hazır səs faylı siyahı ilə PARALEL soruşulur (2026-11-29): əvvəl əvvəlcə siyahı, sonra fayl gəlirdi, ilk dinləyici ikisini
     // ardıcıl gözləyirdi (canlı ölçü: ilk səs 0,43–2,0 s, keşdən 30–80 ms).
@@ -130,7 +141,9 @@ async function audio(req, env, ctx, src, q, cors) {
     // Siyahıda yoxdursa səs hələ hazır deyil: faylın 404-ünü gözləmədən dərhal canlı səsə. Siyahı alınmayıbsa fayl yoxlanır.
     if (!idx || idx.ids.has(id)) {
       const r = await readyP;
-      if (r?.ok) return keep(r, true, 3600);
+      // Köhnə tempdəki səs yenilənir. O vaxta qədər çalınır, amma yeni
+      // faylı bir saatlıq keşin arxasında saxlamırıq.
+      if (r?.ok) return keep(r, true, idx?.old(id) ? 60 : 3600);
     } else drop();
   }
   // Basılan anda (sahib: «anında»): «<mənbə> xəbər verir.» dərhal səslənir (ilk səs ~0,5 s); mənbədən tam mətn paralel gəlir
@@ -144,7 +157,8 @@ async function audio(req, env, ctx, src, q, cors) {
     const r = await tts(env, first);
     if (!r?.ok) return new Response("səs yox", { status: 503, headers: cors });
     if (!rest) return keep(r, body);
-    return keep(concatSpeech(r, () => tts(env, rest)), body);
+    const { res, complete } = concatSpeech(r, () => tts(env, rest));
+    return keep(res, body && complete);
   }
   const r1 = await tts(env, head);
   if (!r1?.ok) return new Response("səs yox", { status: 503, headers: cors });
@@ -180,13 +194,14 @@ export function firstSentence(text) {
 
 function concatSpeech(first, next) {
   const { readable, writable } = new TransformStream();
-  (async () => {
+  const complete = (async () => {
     await first.body.pipeTo(writable, { preventClose: true });
     const r = await next();
     if (r?.ok) await r.body.pipeTo(writable, { preventClose: true });
     await writable.close();
-  })().catch(async () => { try { await writable.abort(); } catch {} });
-  return new Response(readable, { status: 200, headers: { "Content-Type": "audio/mpeg" } });
+    return !!r?.ok;
+  })().catch(async () => { try { await writable.abort(); } catch {} return false; });
+  return { res: new Response(readable), complete };
 }
 
 // Oxunuş lüğəti (Saranın: .github/ses-server/ses-lugat.json + həftəlik əlavələr ses-lugat budağında): işçi açılanda bir dəfə

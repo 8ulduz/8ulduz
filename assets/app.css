@@ -1151,6 +1151,7 @@ nav.main .nav-more>summary{padding:0 8px}
 @media (max-width:600px){.meta,.hero-main .meta,.card .meta,.bd,.source-count,.prez-h .source-count{font-size:max(11px,calc(var(--fs-meta) - 3px));line-height:max(15px,calc(var(--lh-meta) - 4px))}}
 /* Tıxac (sahib 11-16) */
 .r-tix :is(#ticker,#markets,#tix-ani){display:none}
+#tix-home{height:0;overflow:hidden;visibility:hidden;content-visibility:hidden}
 /* sahib 11-14: başlıq bir sətir */
 @media (max-width:600px){
 .page-h .sec-desc{display:none}

@@ -42,9 +42,9 @@ except ImportError:
 
 SITE = "https://8ulduz.az/"
 VOICE = "az-AZ-BabekNeural"
-# Sahib, 2026-12-30: Babək xəbər aparıcısı kimi bir az tez oxusun. APA mətnində (90 söz) +0% 117, +12% 131, +15% 134 söz/dəq.
-# İcazəli aralığın yuxarısı; ton dəyişmir. Gemini Algieba sürətinə toxunulmur.
-RATE = "+15%"
+# Babək üçün bir qədər aram aparıcı tempi (90 sözlük APA mətnində təxminən
+# 131 söz/dəq). Səsin tonu və Algieba-nın öz tempi saxlanır.
+RATE = "+12%"
 # Əsas xəbər: ana səhifə hero (son 18 saat, şəkilli, ən çox mənbə, 9 xəbər) və ya son 3 saatın mühüm Azərbaycan xəbəri
 # (prezident bölməsi və ya ən azı 2 mənbə). Gündəm bölməsinin hamısı əsas sayılmır. Gemini Algieba; kvota/xəta olsa Edge Babək.
 # Canlı worker Gemini çağırmır. Gündə ən çox GEMINI_DAY, dövrədə GEMINI_PER_RUN.
@@ -190,6 +190,22 @@ def voice_redo(have, read):
     ən yenisi birinci, köhnə fayl yenisi hazır olana qədər qalır. Vaxta yox, nişana baxılır: köhnə kodla işləyən iş (ses reposunda
     iş 50 dəqiqə eyni nüsxə ilə gedir) sonradan yazdığı səsi də buraxmasın. Qaydalar yüklənməyibsə heç nə yenidən yazılmır."""
     return set(have) - set(read) if az_text else set()
+
+
+def old_rates(index, have, gemini_ids):
+    """Keçid bir neçə dövrə çəkir. Hər köhnə Babək faylı yenisi hazır olana qədər öz tempini saxlayır."""
+    old = index.get("brPrev") or {}
+    rate = index.get("br") or ""
+    return {i: old.get(i, rate) for i in have if i not in gemini_ids and old.get(i, rate) != RATE}
+
+
+def renewals(rows, now):
+    """Yeniləmədə mənbələr cavab verməsə də bir dövrədə ən çox PER_RUN mətn soruşulsun.
+    Hər dəqiqə başlanğıcı dəyişirik ki, ilk mənbə cavabsız qalanda qalanları gözləməsin."""
+    if len(rows) <= PER_RUN:
+        return rows
+    start = int(now.timestamp() // 60) % len(rows)
+    return (rows[start:] + rows[:start])[:PER_RUN]
 
 
 def clip(text, limit=MAX_CHARS):
@@ -406,10 +422,11 @@ async def speak(text, path):
         raise RuntimeError("boş səs")
 
 
-def publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now, gemini_quota=""):
+def publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now, gemini_quota="", pending=None):
     born = {i: t for i, t in born.items() if i in have}
     idx = json.dumps({"at": int(now.timestamp()), "ids": sorted(have), "t": born, "q": sorted(short & set(have)), "o": sorted(read & set(have)),
                       "ov": VOICE_RULES, "br": RATE, "g": sorted(gemini_ids & set(have)), "gd": day, "gn": gemini_n,
+                      "brPrev": {i: r for i, r in (pending or {}).items() if i in have and i not in gemini_ids},
                       "gq": gemini_quota}, separators=(",", ":")).encode()
     rows = other + [f"100644 blob {sha}\t{i}.mp3" for i, sha in sorted(have.items())]
     rows.append(f"100644 blob {git(d, 'hash-object', '-w', '--stdin', data=idx)}\tindex.json")
@@ -449,35 +466,42 @@ def gemini_only(d):
     gemini_ids = set(index.get("g") or [])
     day = baku_day(now)
     gemini_n = int(index.get("gn") or 0) if index.get("gd") == day else 0
-    if gemini_n >= GEMINI_DAY:
+    if index.get("gq") == day or gemini_n >= GEMINI_DAY:
         print("ses: gemini günlük hədd")
         return
     hero = hero_ids(feed, now)
-    feeds, made = {}, 0
+    feeds, made, quota, attempts = {}, 0, "", 0
     with tempfile.TemporaryDirectory() as tmp:
-        for a in feed:
-            if made >= GEMINI_PER_RUN or gemini_n >= GEMINI_DAY:
+        upgrades = [a for a in feed if a.get("id") in have and a["id"] not in gemini_ids and is_main(a, hero, now)]
+        for a in renewals(upgrades, now):
+            if attempts >= GEMINI_PER_RUN or gemini_n >= GEMINI_DAY:
                 break
-            if a.get("id") not in have or a["id"] in gemini_ids or not is_main(a, hero, now):
-                continue
             body = source_text(a, feeds)
+            if not body and a["id"] not in short:
+                continue  # hazır tam mətnin yerini xülasə tutmasın
             path = os.path.join(tmp, a["id"] + ".mp3")
+            attempts += 1
             try:
                 raw, mime = gemini_tts(spoken(a, body))
                 gemini_mp3(raw, mime, path)
             except Exception as e:
                 print("ses: gemini", a["id"], type(e).__name__, str(e)[:80], "→ babək qalır")
+                if "429" in str(e):
+                    quota = day
+                    break
                 continue
             have[a["id"]] = git(d, "hash-object", "-w", path)
             born[a["id"]] = int(now.timestamp())
             gemini_ids.add(a["id"])
+            (short.discard if body else short.add)(a["id"])
+            (read.add if az_text else read.discard)(a["id"])
             gemini_n += 1
             made += 1
             print("ses: gemini", a["id"])
-    if not made:
+    if not made and not quota:
         print("ses: yeni gemini səsi yoxdur")
         return
-    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now)
+    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now, quota, old_rates(index, have, gemini_ids))
     print(f"ses: {made} gemini səsi")
 
 
@@ -522,23 +546,23 @@ def main(d):
     pub = {a.get("id"): (parse_time(a.get("publishedAt")) or now).timestamp() for a in feed}
     redo = (stale(have, born) | host_redo(have, born, feed) | marker_redo(have, born, feed) | say_redo(have, born, feed)
             | voice_redo(have, read))
-    if index.get("br") != RATE:  # Babək tempi dəyişibsə Edge səsləri yenidən; Gemini faylları sürəti saxlanır
-        redo |= {i for i in have if i not in gemini_ids}
+    pending = old_rates(index, have, gemini_ids)
+    redo.update(pending)
     hero = hero_ids(feed, now)
     gemini_used = 0
     feeds = {}
 
-    def voice_one(a, body, path):
+    def voice_one(a, body, path, upgrade=False):
         nonlocal gemini_n, gemini_used, gemini_quota, quota_hit
         text = spoken(a, body)
         want = (is_main(a, hero, now) and gemini_keys() and not gemini_quota
                 and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN)
         if want:
+            gemini_used += 1
             try:
                 raw, mime = gemini_tts(text)
                 gemini_mp3(raw, mime, path)
                 gemini_n += 1
-                gemini_used += 1
                 gemini_ids.add(a["id"])
                 print("ses: gemini", a["id"])
                 return
@@ -547,12 +571,17 @@ def main(d):
                 if "429" in str(e):
                     gemini_quota = day
                     quota_hit = True
+        if upgrade:
+            return  # hazır Babək səsini yenidən sintez etmə
         asyncio.run(speak(text, path))
         gemini_ids.discard(a["id"])
         print("ses: babek", a["id"])
 
     with tempfile.TemporaryDirectory() as tmp:
-        for a in pick(feed, {i: s for i, s in have.items() if i not in redo}, now):
+        rows = pick(feed, set(have) - redo, now)
+        fresh = [a for a in rows if a["id"] not in have]
+        renew = renewals([a for a in rows if a["id"] in have], now)
+        for a in fresh + renew:
             if made >= PER_RUN:
                 break
             full = a["id"] not in have and len(have) >= MAX_FILES
@@ -560,6 +589,8 @@ def main(d):
             if full and not old:
                 continue
             body = source_text(a, feeds)
+            if not body and a["id"] in pending and a["id"] not in short:
+                continue  # tempi dəyişmək üçün hazır tam mətni qısaltma
             path = os.path.join(tmp, a["id"] + ".mp3")
             try:
                 voice_one(a, body, path)
@@ -571,20 +602,22 @@ def main(d):
                 dropped += 1
             have[a["id"]] = git(d, "hash-object", "-w", path)
             born[a["id"]] = int(now.timestamp())
+            pending.pop(a["id"], None)
             (short.discard if body else short.add)(a["id"])
             (read.add if az_text else read.discard)(a["id"])
             made += 1
         # Əsas xəbərin köhnə Babək səsi Algieba-ya keçir: yeni xəbərlər birinci, gündəlik kvota qalır.
         if gemini_keys() and not gemini_quota and gemini_n < GEMINI_DAY and gemini_used < GEMINI_PER_RUN:
-            for a in feed:
-                if gemini_used >= GEMINI_PER_RUN or gemini_n >= GEMINI_DAY:
+            upgrades = [a for a in feed if a.get("id") in have and a["id"] not in gemini_ids and is_main(a, hero, now)]
+            for a in renewals(upgrades, now):
+                if gemini_quota or gemini_used >= GEMINI_PER_RUN or gemini_n >= GEMINI_DAY:
                     break
-                if a.get("id") not in have or a["id"] in gemini_ids or not is_main(a, hero, now):
-                    continue
                 body = source_text(a, feeds)
+                if not body and a["id"] not in short:
+                    continue
                 path = os.path.join(tmp, a["id"] + ".mp3")
                 try:
-                    voice_one(a, body, path)
+                    voice_one(a, body, path, upgrade=True)
                 except Exception as e:
                     print("ses:", a["id"], type(e).__name__, str(e)[:120])
                     break
@@ -592,11 +625,13 @@ def main(d):
                     continue  # Gemini alınmadı, köhnə Babək qalır
                 have[a["id"]] = git(d, "hash-object", "-w", path)
                 born[a["id"]] = int(now.timestamp())
+                (short.discard if body else short.add)(a["id"])
+                (read.add if az_text else read.discard)(a["id"])
                 made += 1
     if not made and not dropped and not quota_hit:
         print("ses: yeni səs yoxdur")
         return
-    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now, gemini_quota)
+    publish(d, have, other, born, short, read, gemini_ids, day, gemini_n, now, gemini_quota, pending)
     print(f"ses: {made} yeni səs, {dropped} köhnə silindi, cəmi {len(have)}")
 
 

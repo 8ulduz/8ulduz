@@ -59,6 +59,45 @@ test("tıxac → geri: the home page is kept on the first screen too, so going b
   assert.ok(APP.includes("S.viewHome = home;"), "ilk ekran da ana səhifə sayılır");
 });
 
+test("Tıxac keeps the home tree inert, restores it once and frees the traffic view on every exit", () => {
+  const ctx = app();
+  run(ctx, `
+    const homeBox = { id: "view", inert: false, firstChild: {}, childNodes: [{}], children: [],
+      cloneNode() { return { id: this.id, inert: this.inert, querySelector() {}, remove() { live = homeBox; removed++ } }; },
+      before(clone) { live = clone; }, querySelector() {},
+      replaceChildren() { restored++ } };
+    let live = homeBox, removed = 0, restored = 0, updated = 0;
+    Object.assign(S, {data: {articles: []}, viewHome: true, viewPage: "home", sy: 1600, lang: "az",
+      tixView: () => "traffic", lazyIO: {disconnect() {}}});
+    document.querySelector = s => s === "#view" ? live : null;
+    document.documentElement.classList = {toggle() {}};
+    syncQuery = pageMeta = countVisit = highlightSearch = wire = () => {};
+    viewWidth = () => 380;
+    patchView = (v, html) => { v.page = html; };
+    globalThis.requestIdleCallback = () => { updated++ };
+    homeView = () => "new home";
+    savedView = () => "saved";
+    location.hash = "#/tixac"; renderView();`);
+  assert.equal(run(ctx, 'live !== homeBox && live.page === "traffic" && live.id === "view"'), true);
+  assert.equal(run(ctx, 'S.park === homeBox && homeBox.id === "tix-home" && homeBox.inert && !live.inert'), true);
+  assert.equal(run(ctx, 'S.data = {articles: []}; S.tixView = () => "updated"; renderView(); live.page'), "updated");
+  run(ctx, 'location.hash = "#/"; renderView()');
+  assert.equal(run(ctx, 'live === homeBox && !live.inert && live.id === "view" && !S.park && !S.homeKeep'), true);
+  assert.equal(run(ctx, 'S.keptY'), 1600);
+  assert.equal(run(ctx, 'updated'), 1, "lent təzələnibsə saxlanan ekran boş vaxtda yenilənəcək");
+  assert.equal(run(ctx, 'restored'), 0, "eyni ağac yenidən qoşulmur");
+  run(ctx, 'location.hash = "#/tixac"; renderView(); location.hash = "#/secilmis"; renderView()');
+  assert.equal(run(ctx, 'live.page === "saved" && !live.inert && !!S.homeKeep.frag'), true);
+  run(ctx, 'location.hash = "#/"; renderView()');
+  assert.equal(run(ctx, 'restored'), 1, "başqa bölmədən qayıdanda adi fraqment bərpa olunur");
+  run(ctx, 'location.hash = "#/tixac"; renderView(); S.lang = "ru"; location.hash = "#/"; renderView()');
+  assert.equal(run(ctx, 'live.page === "new home" && !S.park && !S.homeKeep && !live.inert'), true);
+  assert.equal(run(ctx, 'removed'), 3);
+  run(ctx, 'location.hash = "#/tixac"; renderView(); S.homeKeep = null; location.hash = "#/secilmis"; renderView()');
+  assert.equal(run(ctx, 'live.page === "saved" && !live.inert && !S.park'), true);
+  assert.match(read("assets/app.css"), /#tix-home\{[^}]*height:0;[^}]*content-visibility:hidden/);
+});
+
 test("tıxac → geri: the Tıxac page filters the feed for road news once per feed, not on every render", async () => {
   const { view } = await import(url.pathToFileURL(path.join(root, "assets/tixac-sehife.js")).href);
   const ctx = app(), h = run(ctx, "tixHelpers")();
@@ -168,6 +207,26 @@ test("Tıxac: streets, actual route delays, districts, watched roads and officia
   assert.doesNotMatch(text, /köhnə yol|Tbilisi prospektində qəza/, "rəsmi elan 12 saat, yerli xəbər 2 saat qalır");
 });
 
+test("Tıxac uses measured delays for streets, routes, districts and watched roads, including zero and missing values", async () => {
+  const { S, draw } = await traffic();
+  S.tix = { updatedAt: new Date().toISOString(), routes: [
+    {name: "A marşrutu", rayon: "Nəsimi", min: 12, typ: 11, extra: 0},
+    {name: "B marşrutu", rayon: "Nəsimi", min: 10, typ: 10, extra: 1},
+    {name: "C marşrutu", rayon: "Nəsimi", min: 14, typ: null, extra: null}
+  ], rayons: [["Nəsimi", 1, "0,4"]], streets: [
+    {name: "Qısa", level: "tixac", jamM: 429, jamKm: "0,4", extra: null},
+    {name: "Uzun", level: "tixac", jamM: 445, jamKm: "0,4", extra: null}
+  ], watch: [["Şose", "tixac", "1,2"]], watchMetres: {"Şose": 1245},
+    watchTravel: {"Şose": {dir: "şəhərə doğru", extra: 3}} };
+  const text = visible(draw());
+  assert.match(text, /Uzun .*445 m tıxac · Gecikmə məlum deyil.*Qısa/);
+  assert.match(text, /Marşrutlar üzrə vaxt B marşrutu .*10 dəq 1 dəq gecikmə/);
+  assert.match(text, /Nəsimi rayonu .*B marşrutu .*1 dəq gecikmə/);
+  assert.match(text, /Şose şəhərə doğru · 1,245 km tıxac · 3 dəq gecikmə/);
+  assert.doesNotMatch(text.split("A marşrutu")[1].split("C marşrutu")[0], /dəq gecikmə/);
+  assert.doesNotMatch(text, /0 dəq gecikmə|null|NaN/);
+});
+
 test("Tıxac: partial or late measurements are labelled, and older street rows are not shown as current", async () => {
   const { S, draw } = await traffic();
   const t = Date.now() - 60 * 60e3;
@@ -225,6 +284,20 @@ test("Tıxac: parallel loads share one request, success refreshes after five min
   assert.ok(!S.tixError && !S.tixLoading);
   assert.equal(S.tix.updatedAt, data().updatedAt);
   assert.equal(run(ctx, "renders"), 3);
+});
+
+test("Tıxac preserves the latest snapshot if a cache responds out of order or with a future timestamp", async () => {
+  const ctx = app(), t = Date.now();
+  const state = run(ctx, 'location.hash = "#/tixac"; S');
+  state.tix = {updatedAt: new Date(t).toISOString(), streets: [], events: []};
+  const good = state.tix, load = run(ctx, "loadTixac");
+  for (const ms of [t - 10 * 60e3, t + 2 * 60e3]) {
+    state.tixRetryAt = 0;
+    ctx.fetch = async () => ({ok: true, json: async () => ({...good, updatedAt: new Date(ms).toISOString()})});
+    await load();
+    assert.equal(state.tix, good);
+    assert.ok(state.tixError && state.tixRetryAt > t);
+  }
 });
 
 test("tıxac → geri: the video strip checks its list in idle time, not in the frame the home page comes back", () => {

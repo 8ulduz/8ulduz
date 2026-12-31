@@ -3,6 +3,8 @@ import datetime
 import importlib.util
 import pathlib
 import unittest
+from unittest import mock
+import json
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("ses", ROOT / ".github" / "scripts" / "ses.py")
@@ -55,18 +57,67 @@ class SesTest(unittest.TestCase):
         live = [{"id": "b" * 16, "title": "Təzə"}, {"id": "a" * 16, "title": "Köhnə"}]
         self.assertEqual([a["title"] for a in ses.merged(feed, live)], ["Təzə", "Köhnə"])
 
-    def test_babek_reads_a_bit_faster_at_plus_15(self):
-        # Sahib, 2026-12-30: aparıcı tempi. APA ölçüsü: +0% 117, +12% 131, +15% 134 söz/dəq — aralığın yuxarısı.
-        self.assertEqual(ses.RATE, "+15%")
+    def test_babek_has_one_presenter_tempo(self):
+        self.assertEqual(ses.RATE, "+12%")
         src = (ROOT / ".github" / "scripts" / "ses.py").read_text(encoding="utf-8")
         self.assertIn('Communicate(text, VOICE, rate=RATE, pitch="+0Hz")', src)
         edge = (ROOT / ".github" / "ses-worker" / "edge-tts.js").read_text(encoding="utf-8")
         worker = (ROOT / ".github" / "ses-worker" / "worker.js").read_text(encoding="utf-8")
-        self.assertIn('export const RATE = "+15%"', edge)
+        self.assertIn(f'export const RATE = "{ses.RATE}"', edge)
         self.assertIn("rate='${RATE}'", edge)
-        self.assertIn('RATE = "+15%"', worker)
+        self.assertIn('VOICE, RATE } from "./edge-tts.js"', worker)
+        self.assertIn('rate="${RATE}"', worker)
+        client = (ROOT / "assets" / "dinle.js").read_text(encoding="utf-8")
+        self.assertIn('const BABEK = 12;', client)
         self.assertNotIn("gemini", worker.lower())
         self.assertNotIn("Algieba", worker)
+
+    def test_tempo_change_survives_several_small_batches(self):
+        # Birinci dövrədə yalnız bir səs hazırdır. İkinci dövrədə köhnələr
+        # ayrıca tanınır. Əvəzlənmiş, silinmiş və Algieba faylları siyahıdan çıxır.
+        now = datetime.datetime.now(datetime.timezone.utc)
+        a, b, c, d, e = (letter * 16 for letter in "abcde")
+        have = {i: "blob" for i in (a, b, c, d, e)}
+        pending = ses.old_rates({"br": "+15%"}, have, {c})
+        self.assertEqual(pending, {i: "+15%" for i in (a, b, d, e)})
+        pending.pop(a)
+        del have[d]
+        with mock.patch.object(ses, "git", return_value="hash") as git:
+            ses.publish("unused", have, [], {}, set(), set(), {c, e}, "2026-12-31", 1, now, pending=pending)
+        idx = json.loads(git.call_args_list[0].kwargs["data"])
+        self.assertEqual(idx["br"], "+12%")
+        self.assertEqual(idx["brPrev"], {b: "+15%"})
+        self.assertEqual(ses.old_rates(idx, have, {c, e}), {b: "+15%"})
+
+    def test_renewals_bound_source_attempts_and_rotate(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        rows = list(range(2 * ses.PER_RUN))
+        first = ses.renewals(rows, now)
+        later = ses.renewals(rows, now + datetime.timedelta(minutes=ses.PER_RUN))
+        self.assertEqual(len(first), ses.PER_RUN)
+        self.assertEqual(sorted(first + later), rows)
+
+    def test_gemini_only_preserves_existing_babek_and_stops_after_quota(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        i = "a" * 16
+        story = {"id": i, "title": "Xəbər", "category": "prezident", "publishedAt": now.isoformat()}
+        tree = f"100644 blob old\t{i}.mp3\n100644 blob index\tindex.json"
+        idx = {"br": "+15%"}
+        with mock.patch.multiple(ses, gemini_keys=lambda: ["mock"], live_rows=lambda _: [],
+                                 fetch=lambda *_: json.dumps({"articles": [story] * 50}),
+                                 git=lambda _, cmd, *_a: tree if cmd == "ls-tree" else json.dumps(idx),
+                                 source_text=lambda *_: "Xəbərin tam mətni."), \
+                mock.patch.object(ses, "gemini_tts", side_effect=RuntimeError("429")) as say, \
+                mock.patch.object(ses, "publish") as publish:
+            ses.gemini_only("unused")
+            args = publish.call_args.args
+            self.assertEqual(args[1], {i: "old"})
+            self.assertEqual(args[-1], {i: "+15%"})
+            self.assertEqual(args[-2], ses.baku_day(now))
+            idx["gq"] = args[-2]
+            ses.gemini_only("unused")
+            say.assert_called_once()
+            publish.assert_called_once()
 
     def test_main_stories_are_hero_or_fresh_important_news(self):
         now = datetime.datetime(2026, 12, 30, 12, tzinfo=datetime.timezone.utc)

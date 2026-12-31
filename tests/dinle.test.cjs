@@ -29,6 +29,7 @@ test("dinlə: the natural Azerbaijani voice (Edge) comes first, then any Azerbai
   const voices = [v("Microsoft Ahmet Online (Natural) - Turkish", "tr-TR", false), v("Some az", "az-AZ"), v("Microsoft Banu Online (Natural) - Azerbaijani (Azerbaijan)", "az-AZ", false), v("English", "en-US")];
   assert.equal(pickVoice(voices).voice.name, "Microsoft Banu Online (Natural) - Azerbaijani (Azerbaijan)");
   assert.equal(pickVoice(voices).lang, "az-AZ");
+  assert.equal(pickVoice([...voices, v("Microsoft Babek Online (Natural)", "az-AZ", false)]).voice.name, "Microsoft Babek Online (Natural)");
   assert.equal(pickVoice([v("English", "en-US"), v("Google Türkçe", "tr-TR")]), null, "türk səsi Azərbaycan xəbərini oxumur");
   assert.equal(pickVoice([v("English", "en-US")]), null);
 });
@@ -195,7 +196,7 @@ test("dinlə: with the «dinle» server the story streams at once (prepared voic
   const env = fakeEnv(true), states = [], story = { ...list[0], title: "Klub prezidenti", source: "Sportinfo", sourceUrl: "https://www.sportinfo.az/1.html" };
   const p = createPlayer({ list: () => list, ...env, server: "https://dinle.example/ses", onState: s => states.push({ ...s }) });
   await p.play(story);
-  const src = "https://dinle.example/ses?u=" + encodeURIComponent(story.sourceUrl) + "&id=" + story.id + "&t=" + encodeURIComponent("Klub prezidenti") + "&s=Sportinfo";
+  const src = "https://dinle.example/ses?u=" + encodeURIComponent(story.sourceUrl) + "&id=" + story.id + "&t=" + encodeURIComponent("Klub prezidenti") + "&s=Sportinfo&br=12";
   assert.ok(env.played.includes(src), env.played.join(" | "));
   assert.equal(env.els[0].preload, "auto", "axın tam faylı gözləmədən başlayır");
   assert.equal(env.fetched.length, 0, "əlavə sorğu yoxdur: səs dərhal serverdən, 7 s mətn sorğusu yoxdur");
@@ -203,6 +204,88 @@ test("dinlə: with the «dinle» server the story streams at once (prepared voic
   env.els[0].onerror(); await flush();   // server: hələ hazır deyil (503)
   assert.equal(states.at(-1).msg, "Səs hazırlanır…");
   assert.equal(p.playing, true, "gözləyir, ikinci basış bitirir");
+  p.stop();
+});
+
+test("Dinlə yalnız köhnə Babəkin tempini dəyişir, cari səs və Algieba eyni qalır",async()=>{
+  const {createPlayer}=await load();
+  const env=fakeEnv(true), ids=list.map(x=>x.id);
+  const idx={ids,br:"+12%",brPrev:{[ids[0]]:"+15%"},g:[ids[2]]};
+  const base=env.fetchFn;
+  env.fetchFn=(url,o)=>url.includes("index.json") ? Promise.resolve(Response.json(idx)) : base(url,o);
+  const p=createPlayer({list:()=>list,...env});
+  for(const x of list){
+    await p.play(x);
+    const el=env.els[0];
+    await el.onplaying();
+    assert.equal(el.playbackRate,x.id===ids[0]?112/115:1);
+    if(x.id===ids[0])assert.equal(el.preservesPitch,true);
+  }
+  p.stop();
+});
+
+test("Dinlə köhnə və yeni canlı səsi metadata ilə ayırır, işçinin cavabını gözləmədən çalır",async()=>{
+  const {createPlayer}=await load();
+  for(const old of [true,false]){
+    const env=fakeEnv(false),base=env.fetchFn;
+    let requests=0;
+    env.fetchFn=(url,o)=>{
+      if(!url.endsWith("/saglam"))return base(url,o);
+      requests++;
+      return Promise.resolve(new Response("ok edge",{headers:old ? {} : {"X-Babek-Rate":"+12%"}}));
+    };
+    const p=createPlayer({list:()=>list,...env,server:"https://dinle.example/ses"});
+    for(const x of list){
+      await p.play({...x,sourceUrl:"https://apa.az/1"});
+      const el=env.els[0];
+      assert.equal(el.playbackRate,1);
+      await el.onplaying();
+      assert.equal(el.playbackRate,old?112/115:1);
+    }
+    assert.equal(requests,1);
+    p.stop();
+  }
+});
+
+test("Dinlə gözləyən xəbərin sonradan hazır olan faylını özü tapır",async t=>{
+  const {createPlayer}=await load();
+  t.mock.timers.enable({apis:["setTimeout","Date"],now:1800000000000});
+  const env=fakeEnv(false),base=env.fetchFn;
+  const ready=fakeEnv(true);
+  env.fetchFn=(url,o)=>(Date.now()>=1800000060000?ready.fetchFn:base)(url,o);
+  const p=createPlayer({list:()=>list,...env});
+  await p.play(list[0]);
+  t.mock.timers.tick(60000); await flush(30);
+  assert.equal(p.mode,"file");
+  assert.ok(env.played.some(s=>s.startsWith("blob:")));
+  p.stop();
+});
+
+test("Dinlə 503 davam etsə də yeni hazır faylı götürür", async t => {
+  const { createPlayer } = await load();
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const env = fakeEnv(true);
+  const p = createPlayer({ list: () => list, ...env, server: "https://dinle.example/ses" });
+  await p.play({ ...list[0], sourceUrl: "https://apa.az/1" });
+  env.els[0].onerror();
+  await flush();
+  t.mock.timers.tick(10000);
+  await flush();
+  env.els[0].onerror();
+  await flush();
+  assert.ok(env.els[0].currentSrc.startsWith("blob:"));
+  p.stop();
+});
+
+test("Dinlə köhnə xülasə əvəzinə canlı oxunan yeni tam mətni ləngitmir", async () => {
+  const { createPlayer } = await load();
+  const env = fakeEnv(true), ids = [list[0].id];
+  env.fetchFn = async url => url.includes("index.json") ? Response.json({ ids, q: ids, br: "+15%" }) :
+    new Response("ok edge", { headers: { "X-Babek-Rate": "+12%" } });
+  const p = createPlayer({ list: () => list, ...env, server: "https://dinle.example/ses" });
+  await p.play({ ...list[0], sourceUrl: "https://apa.az/1" });
+  await env.els[0].onplaying();
+  assert.equal(env.els[0].playbackRate, 1);
   p.stop();
 });
 
@@ -337,7 +420,7 @@ test("dinlə 2026-11-29: the module preconnects to the voice server when it load
   assert.equal(made.length, 0);
   assert.equal(preconnect("https://dinle.v-z-muradov.workers.dev/ses", undefined), "", "sənədsiz mühitdə sınmır");
   const src = fs.readFileSync(path.join(root, "assets/dinle.js"), "utf8");
-  assert.ok(/\npreconnect\(\);\n/.test(src), "modul yüklənən kimi (toxunuş anı)");
+  assert.ok(/\npreconnect\(\);\r?\n/.test(src), "modul yüklənən kimi (toxunuş anı)");
   const cfg = fs.readFileSync(path.join(root, "assets/config.js"), "utf8"), host = new URL(cfg.match(/sesServer: "([^"]+)"/)[1]).hostname;
   const third = JSON.parse(fs.readFileSync(path.join(root, "tests/fixtures/ucuncu-terefler.json"), "utf8"));
   assert.equal(third[host]?.vaxt, "klik", host + " üçüncü tərəflər siyahısında «klik» kimi qeydlidir");

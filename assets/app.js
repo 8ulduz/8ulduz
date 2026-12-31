@@ -670,22 +670,17 @@ function localRoadItems(list) {
     return age >= 0 && age < 2 * HOUR && local.test(t) && !unrelated.test(t);
   });
 }
-function bakuClock(date = new Date()) {
-  const b = new Date(date.getTime() + 4 * HOUR);
-  return { wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][b.getUTCDay()], hour: b.getUTCHours() };
+function bakuRush(date = Date.now()) {
+  const b = new Date(+date + 4 * HOUR), day = b.getUTCDay(), h = b.getUTCHours();
+  return day > 0 && day < 6 && (h >= 8 && h < 10 || h >= 17 && h < 20);
 }
-function bakuRush(date = new Date()) {
-  const { wd, hour } = bakuClock(date);
-  return ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(wd) && ((hour >= 8 && hour < 10) || (hour >= 17 && hour < 20));
+function roadHot(list) {
+  const now = Date.now();
+  return bakuRush(now) || roadItems(list.filter(a => {
+    const age = now - atOf(a);
+    return age >= -5 * 60e3 && age < HOUR;
+  })).some(a => a.kind === "qeza" || a.kind === "bagli");
 }
-function roadFresh(a) {
-  if (a.kind !== "qeza" && a.kind !== "bagli") return false;
-  const t = atOf(a);
-  if (Number.isNaN(t)) return false;
-  const age = Date.now() - t;
-  return age >= -5 * 60e3 && age < HOUR;
-}
-function roadHot(list) { return bakuRush() || roadItems(list.filter(a => Date.now() - atOf(a) < HOUR)).some(roadFresh); }
 // Tam lent gələnədək (açılış, yeniləmə: ilk ekranın faylında yol xəbərləri yoxdur) nöqtə sönüb ~1,5 s sonra yenidən yanırdı (sahib 2026-11-13, video):
 // son vəziyyət yaddaşdan, ən çoxu bir saat (yol xəbərinin öz ömrü).
 const TIX_KEY = "8ulduz-tix";
@@ -696,8 +691,7 @@ function syncTixDot() {
   else if (hot !== S.tixHot) storage.setItem(TIX_KEY, (S.tixHot = hot) ? Date.now() : 0);
   document.querySelectorAll(".tix-btn").forEach(el => {
     el.classList.toggle("hot", hot);
-    el.setAttribute("aria-label", hot ? "Tıxac — pik saat və ya yol hadisəsi" : "Tıxac və yollar");
-    el.title = hot ? "Pik saat və ya təzə yol hadisəsi — yollarda vəziyyət" : "Tıxac və yollar";
+    el.setAttribute("aria-label", el.title = hot ? "Tıxac — pik saat və ya yol hadisəsi" : "Tıxac və yollar");
   });
 }
 // Ani tıxac zolağı (sahib 2026-11-14: «ani tıxac xəbəri axtarmadan görünsün»): oz_tixac.alerts xəbəri (mənbə 8ULDUZ, başlıq «Bakıda
@@ -713,13 +707,12 @@ function tixAlert(list = S.data?.articles || []) {
   if ((S.lang || "az") !== "az") return null;
   const off = aniOff(), now = Date.now();
   const a = byDate(list.filter(x => x.source === "8ULDUZ" && ANI_RE.test(decode(x.title || "")))).find(x => {
-    const age = now - Date.parse(x.publishedAt);
+    const age = now - atOf(x);
     return age >= -5 * 60e3 && age < 2 * HOUR && !off.includes(x.id);
   });
   if (!a) return null;
-  const [, street, km] = decode(a.title).match(ANI_RE), d = S.tix;
-  if (d && Date.parse(d.updatedAt) > Date.parse(a.publishedAt)) {
-    const at = Date.parse(d.updatedAt);
+  const [, street, km] = decode(a.title).match(ANI_RE), d = S.tix, at = Date.parse(d?.updatedAt);
+  if (at > atOf(a)) {
     const row = d.streets?.find(s => s.name === street && (s.level === "tixac" || s.level === "sixtixac") && (!s.at || s.at === at));
     if (!row) return null;
     if (row.jamM > 0) return { a, street, km: String(row.jamM / 1000).replace(".", ","), at };
@@ -730,7 +723,7 @@ function renderTixAlert(x) {
   if (route().name === "traffic") x = null;
   if (x) loadTixac(); // tıxacın açıldığını bilmək üçün: yalnız zolaq görünəndə, 5 dəqiqədən bir
   if (x && S.tixLoading && !S.tixAt) return; // ilk yoxlama gedir: zolaq çıxıb dərhal itməsin, cavabdan sonra loadTixac yenidən çağırır
-  const clock = x ? new Date((x.at || Date.parse(x.a.publishedAt)) + 144e5).toISOString().slice(11, 16) : "";
+  const clock = x ? new Date((x.at || atOf(x.a)) + 144e5).toISOString().slice(11, 16) : "";
   const html = x ? `<div class="wrap"><a href="#/tixac"><span aria-hidden="true">🚗</span> <b>Tıxac:</b> ${esc(x.street)} — ${x.at ? "" : "≈"}${esc(x.km)} km · ${clock} <u>Tıxac-İndi ›</u></a><button type="button" data-act="tix-ani-off" data-ani="${esc(x.a.id)}" aria-label="Zolağı bağla">✕</button></div>` : "";
   if (html === (S.aniHtml || "")) return;
   let box = $("#tix-ani");
@@ -2685,7 +2678,8 @@ async function loadTixac() {
   try {
     const r = await globalThis.fetch(`${TIX_URL}?t=${Date.now() / 3e5 | 0}`, { signal: controller?.signal });
     const d = r.ok && await r.json();
-    if (!Array.isArray(d?.events) || !Array.isArray(d.streets) || !Number.isFinite(Date.parse(d.updatedAt))) throw new Error("Tıxac ölçüsü alınmadı");
+    const at = Date.parse(d?.updatedAt);
+    if (!Array.isArray(d?.events) || !Array.isArray(d.streets) || !(at <= Date.now() + 60e3) || at < Date.parse(S.tix?.updatedAt)) throw Error();
     S.tix = d;
     S.tixAt = Date.now(); S.tixRetryAt = 0; S.tixError = false;
   } catch {
@@ -2777,6 +2771,7 @@ function moreLatest(was) {
 }
 function wire(changed, restored) {
   if (!changed.length) return;
+  if (S.park) return settle();
   const has = sel => changed.some(n => n.matches(sel) || n.querySelector(sel));
   if (has("[data-marquee]")) setupMarquees();
   if (!restored) setupStrips(new Set(changed.flatMap(n => [n.closest(".strip"), ...n.querySelectorAll(".strip")]).filter(n => n && !n.matches("#view>section>.strip")))); // içəridən yenilənən slayderin oxları da
@@ -2800,8 +2795,20 @@ const idle = (fn, ms = 200, max = 1500) => (globalThis.requestIdleCallback || (f
 const homeKey = () => [S.data, S.arxV, Date.now() / 6e4 | 0, S.og, S.video, S.football, S.sports, S.social, S.warn, S.ads, S.lang, S.latestCount, S.fbTab, S.fbLeague, S.dinOn, S.error, storage.getItem(SAVE_KEY), storage.getItem(SECT_KEY)];
 const keyDiff = (a, b) => a.reduce((d, x, i) => x === b[i] ? d : i < 10 ? d || 1 : 2, 0); // 0 eyni, 1 yumşaq, 2 atılır
 function homeFragment(v) {
-  const frag = document.createDocumentFragment();
-  frag.append(...v.childNodes);
+  // Tıxacdan qayıdanda uzun lentin hər kartını yenidən qoşmaq və
+  // ölçmək baha başa gəlir. Ana səhifəni eyni yerdə, toxunma və
+  // klaviaturaya bağlı saxla. inert olmayan brauzerdə əvvəlki yol.
+  let frag;
+  if (S.viewHome && v.inert === false && route().name === "traffic") {
+    v.before(v.cloneNode());
+    (S.park = v).id = "tix-home";
+    v.inert = true;
+    featureTimers.forEach(clearInterval);
+    S.lazyIO?.disconnect();
+  } else {
+    frag = document.createDocumentFragment();
+    frag.append(...v.childNodes);
+  }
   return { frag, key: homeKey(), at: Date.now(), y: S.sy };
 }
 function keepHome(v) {
@@ -2817,7 +2824,7 @@ function restoreHome(v) {
   const d = S.data && Date.now() - k.at < NEWS_FULL_MS ? keyDiff(homeKey(), k.key) : 2;
   if (d === 2) return false;
   if (!k.page && phoneHome?.matches) k.frag.querySelector(".top2 .prez")?.remove();
-  v.replaceChildren(k.frag);
+  if (k.frag) v.replaceChildren(k.frag);
   S.viewPage = k.page; S.keptY = k.y;
   if (!k.page) { idle(renderView); return true; }
   shut("details.altpop[open], details.social-details[open]" + (S.svcOpen ? "" : ", details.service-panel[open]")); // təzə qurulan səhifədəki kimi bağlı
@@ -2846,9 +2853,17 @@ function renderView() {
   if (S.pendingNew?.length && S.data) { S.pendingNew = 0; syncNewPill(); }
   sharedReel();
   try {
-    const v = $("#view");
+    let v = $("#view");
     const onlyFirst = S.partial && !partialOk();
     const r = route(), de = document.documentElement;
+    if (S.park && r.name !== "traffic") {
+      v.remove();
+      v = S.park; S.park = null;
+      v.id = "view"; v.inert = false;
+      // Tıxacdan birbaşa başqa bölməyə də getmək olar. Bu halda
+      // adi saxlanmış parçanı hazırla, lentin əvvəlki açarını qoru.
+      if (S.homeKeep && (r.name !== "home" || S.q)) S.homeKeep.frag = homeFragment(v).frag;
+    }
     // Bölmənin işarəsi məlumatı gözləmir (sahib 2026-12-10: bölmədə valyuta sətri örtülür; xəbərlər gələndə gizlənsəydi səhifə sıçrayardı — CLS);
     // rəng və alt bölmələr (bolme.js) xəbərlər gələndən sonra.
     if (r.name === "section") { de.dataset.bolme = r.slug; if (S.data) setTimeout(() => import("./bolme.js?v=1").then(m => m.add(r.slug, SUB_TABS, SPORT_BY_NAME) && (S.viewPage = null, renderView(), renderNav())).catch(() => {})); } else delete de.dataset.bolme;
@@ -2873,6 +2888,7 @@ function renderView() {
       S.homeKeep = homeFragment(v);
     }
     if (S.viewHome && !home) keepHome(v); // ana səhifənin DOM-u kənara çıxanda saxlanır (restoreHome)
+    if (S.park) v = $("#view");
     if (!home || !restoreHome(v)) {
       const body = r.name === "rates" ? ratesView() : r.name === "league" ? leagueView() : r.name === "article" ? articleView(r.id) : r.name === "sources" ? sourcesView() : r.name === "about" ? aboutView() : r.name === "notfound" ? lost("Səhifə", "Belə ünvan yoxdur.") : r.name === "saved" ? savedView() : r.name === "sections" ? sectionsView() : r.name === "videos" ? videosView() : r.name === "traffic" ? trafficView() : r.name === "team" ? teamView(r) : S.q ? searchView() : r.name === "section" ? sectionView(r.slug) : homeView();
       // Məzmun dəyişməyibsə DOM toxunulmur.

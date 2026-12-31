@@ -7,7 +7,11 @@ const arr = v => Array.isArray(v) ? v : [];
 const km = v => Number(String(v).replace(",", ".")) * 1000;
 const clock = t => new Date(t + 144e5).toISOString().slice(11, 16);
 const lengthText = m => m < 1000 ? Math.round(m) + " m" : String(m / 1000).replace(".", ",") + " km";
-const delay = r => r?.typ > 0 && Number.isFinite(r.typ) && Number.isFinite(r.min) ? r.min - r.typ : 0;
+// Yeni ölçüdə fərq saniyələrdən hesablanır. Yalnız köhnə JSON-da
+// dəqiqələrin fərqini göstəririk. null müqayisə üçün məlumatın olmamasıdır.
+const delay = r => r?.extra === undefined && r?.typ > 0 && Number.isFinite(r.typ) && Number.isFinite(r.min)
+  ? Math.max(0, r.min - r.typ) : Number.isInteger(r?.extra) && r.extra >= 0 ? r.extra : 0;
+const delayText = r => delay(r) > 0 ? delay(r) + " dəq gecikmə" : r?.extra === null ? "Gecikmə məlum deyil" : "";
 // 0,0 km əvvəlki formatda 50 metrdən qısa hissəni də ifadə edə bilər.
 function jamText(m, old) {
   if (Number.isInteger(m) && m >= 0) return m ? lengthText(m) + " tıxac" : "Tıxac yoxdur";
@@ -52,7 +56,7 @@ function routeTimes(data, esc) {
   if (!routes.length) return "";
   routes.sort((a, b) => delay(b) - delay(a));
   const row = r => `<li><div><b>${esc(r.name)}</b><small>${esc(r.dir)}${r.typ > 0 && Number.isFinite(r.typ) ? " · adətən " + r.typ + " dəq" : ""}</small><small>${jamText(r.jamM)}</small>${coverage(r.knownM)}</div>
-    <div class="tx-duration"><b>${r.min} dəq</b>${delay(r) > 0 ? `<small>${delay(r)} dəq gecikmə</small>` : ""}</div></li>`;
+    <div class="tx-duration"><b>${r.min} dəq</b>${delayText(r) ? `<small>${delayText(r)}</small>` : ""}</div></li>`;
   const head = routes.slice(0, 3).map(row).join("");
   const rest = routes.length > 3 ? `<details><summary>Digər marşrutlar (${routes.length - 3})</summary><ul>${routes.slice(3).map(row).join("")}</ul></details>` : "";
   return `<section class="tix-olcu tx-rows"><h2>Marşrutlar üzrə vaxt</h2><ul>${head}</ul>${rest}</section>`;
@@ -72,9 +76,9 @@ function measure(S, esc) {
   if (d.errors > 0) alerts.push("Bəzi marşrutlar üzrə məlumat alınmayıb.");
   const streets = arr(d.streets).filter(s => s?.name && (s.at == null || s.at === at) && (s.level !== "serbest" || s.jamM > 0));
   const rank = s => ORDER.includes(s.level) ? ORDER.indexOf(s.level) : ORDER.length;
-  streets.sort((a, b) => rank(a) - rank(b) || b.extra - a.extra || km(b.jamKm) - km(a.jamKm));
+  streets.sort((a, b) => rank(a) - rank(b) || delay(b) - delay(a) || (b.jamM ?? km(b.jamKm)) - (a.jamM ?? km(a.jamKm)));
   const street = s => {
-    const note = [esc(s.dir), jamText(s.jamM, s.jamKm), Number.isFinite(s.extra) && s.extra > 0 && s.extra + " dəq gecikmə"].filter(Boolean);
+    const note = [esc(s.dir), jamText(s.jamM, s.jamKm), delayText(s)].filter(Boolean);
     return `<li><div><b>${esc(s.name)}</b><small>${note.join(" · ")}</small>${coverage(s.knownM)}</div>${badge(s.level, s.jamM)}</li>`;
   };
   const more = streets.length > 3 ? `<details><summary>Digər küçələr (${streets.length - 3})</summary><ul>${streets.slice(3).map(street).join("")}</ul></details>` : "";
@@ -84,14 +88,17 @@ function measure(S, esc) {
   const ray = districts.length ? `<section class="tix-olcu tix-districts"><h2>Rayonlar üzrə vəziyyət</h2>
     <p>Yalnız ölçülən marşrutlar üzrə</p><ul>${districts.map(z => district(d, z, esc)).join("")}</ul></section>` : "";
   const watch = arr(d.watch).filter(Array.isArray);
-  const eight = watch.length ? `<section class="tix-olcu tx-rows"><h2>Səkkiz əsas yol</h2><ul>${watch.map(([name, level, k]) =>
-    `<li><div><b>${esc(name)}</b>${level === "?" ? "" : `<small>${jamText(d.watchMetres?.[name], k)}</small>${coverage(d.watchKnownM?.[name])}`}</div>${badge(level,d.watchMetres?.[name])}</li>`).join("")}</ul></section>` : "";
+  const eight = watch.length ? `<section class="tix-olcu tx-rows"><h2>Səkkiz əsas yol</h2><ul>${watch.map(([name, level, k]) => {
+    const travel = d.watchTravel?.[name], metres = d.watchMetres?.[name];
+    const note = [esc(travel?.dir || ""), jamText(metres, k), delayText(travel)].filter(Boolean);
+    return `<li><div><b>${esc(name)}</b>${level === "?" ? "" : `<small>${note.join(" · ")}</small>${coverage(d.watchKnownM?.[name])}`}</div>${badge(level, metres)}</li>`;
+  }).join("")}</ul></section>` : "";
   const events = arr(d.events).filter(e => Number.isFinite(e?.t) && e.t <= at && at - e.t < 43200e3).slice(0, 10);
   const feed = events.length ? `<section class="tix-olcu"><h2>Son dəyişikliklər</h2><ul class="tix-ev">${events.map(e => `<li><time>${clock(e.t)}</time> ${esc(e.text)}</li>`).join("")}</ul></section>` : "";
   return `<div class="tix-data"><div class="tx-stamp"><span>Ölçü vaxtı <b>${clock(at)}</b></span><span>Mapbox · 8ulduz.az</span></div>
     ${alerts.length ? `<div class="tx-alert" role="status">${alerts.join(" ")}</div>` : ""}
     <div class="tx-grid"><div><section class="tix-olcu tx-rows"><h2>Yolların vəziyyəti</h2>${list}</section>${routeTimes(d, esc)}${eight}</div><div>${ray}${feed}</div></div>
-    <p class="tix-src">Mapbox məlumatları əsasında 8ulduz.az hesablayır. Ölçmə Bakı vaxtı ilə 07:00–22:00 arasında aparılır.</p></div>`;
+    <p class="tix-src">8ulduz.az gecikməni Mapbox-un həmin istiqamət üzrə cari və adi yol vaxtı təxminlərinin fərqindən hesablayır. Vaxtlar dəqiqəyə yuvarlaqlaşdırılır. Ölçmə Bakı vaxtı ilə 07:00–22:00 arasında aparılır.</p></div>`;
 }
 
 // Yol xəbərlərini bir dəfə seç. Yaş və Bakı filtrini hər çəkilişdə yenilə.
