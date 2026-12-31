@@ -12,6 +12,18 @@ Canlı v2 xidmətində mənbələrdən və montajçılardan gələn siqnallar ey
 | Kino və önbaxış | Ortaq montaj gücünü, ayrıca fayl qovluqlarını | Hesab gözləyən hazır səhnə önbaxışın montaj yerini tutmur. |
 | Hava | Öz proqnozunu, vaxtını və sahibin üstünlüyünü | Hazırlıq xətası həmin buraxılışın jurnalına düşür. Xəbər seçimi davam edir. |
 
+## Instagram və Facebook üçün 15 dəqiqəlik ara
+
+Hər hesabın son avtomatik videosunun qəbzindən 15 dəqiqə keçəndə həmin hesabın növbəsi açılır. Məsələn, Facebook təsdiqi saat 12:58:14-də, Instagram təsdiqi 12:59:30-da gələrsə, növbəti imkanlar müvafiq olaraq 13:13:14 və 13:14:30-dur. Saatın və ya Bakı gününün dəyişməsi aranı qısaltmır. Aktiv rezerv və cavabı itən cəhd də öz hesabını qoruyur. Şəxsi tapşırıq, imzalı təsdiq və 20:45 hava buraxılışı bu aranı dəyişmir. Platforma məhdudiyyətləri hər zaman saxlanılır.
+
+İki montajçı imkan daxilində fərqli mövzulardan xəbər seçir. Son 60 dəqiqənin mövzu tarixçəsində eyni video bir dəfə sayılır. Avtomobil, sürücü, yol qəzası, tıxac və qaraj hadisələri birlikdə ən çox bir təzə avtomatik xəbər yeri tutur. Hazır videonun əvvəlcədən nəzərdə tutulmuş digər hesaba çatdırılması eyni xəbərin davamıdır. Mövzu başlıq hazır olduqdan sonra və rezerv zamanı da yoxlanır.
+
+## Ayrı material üzrə bərpa
+
+Təzə xəbər faylını oxuyarkən müvəqqəti bağlantı və ya server xətası olsa, vaxt imkan verirsə, 40 saniyəlik ümumi müddət daxilində ən çox bir əlavə oxunuş edilir. Eyni yararsız fayl başqa mənbədən gələndə ikinci dəfə montaj olunmur. Başqa uyğun xəbər dərhal öz növbəsinə keçə bilər.
+
+Kino və tamaşa axtarışında hər əsərin arxiv səhifəsi ayrıca yadda qalır. Material uyğun gəlməsə və başqa namizəd varsa, onun növbəsi açılır. Müəyyən texniki xətalar bir dəfə ayrıca yoxlanır. Təhlükəsizlik, əsərin adı, Azərbaycan dilində dialoq və dərc təsdiqi tələbləri saxlanılır. Gündə iki müxtəlif əsər arasında ən azı altı saat qalır.
+
 ## Dərc və bağlanma
 
 İlk xəbər üçün ayrılmış yerlər dolanda sahibin şəxsi videosu və uyğun önbaxış ayrıca yoxlanır. Əvvəlcə həmin xəbərin yayımlandığı hesablar müəyyən edilir. Bir hesaba çıxmış xəbər digər hesaba çatanda hər hesabın öz saatlıq sayına düşür. Ümumi bölgüdə isə bir xəbər olaraq qalır.

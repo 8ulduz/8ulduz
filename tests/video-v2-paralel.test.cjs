@@ -58,7 +58,9 @@ test("botun gecikən qərarı iki hazır xəbəri saxlamır, bir oyanışda əvv
   await ilk;
   await C.bitir();
   assert.equal(state.posted.length,2);
-  assert.ok(state.posted.every(p=>!p.proses && p.nets.includes("instagram")));
+  assert.ok(state.posted.every(p=>!p.proses && p.nets.includes("youtube")));
+  for (const n of ["instagram","facebook"])
+    assert.deepEqual(state.posted.filter(p=>p.nets.includes(n)).map(p=>p.id),[b.id]);
   assert.equal(M.isler.size,0);
 });
 

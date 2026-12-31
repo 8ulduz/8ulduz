@@ -158,7 +158,7 @@ async function fbIg(file, x, deps) {
           if (!x.sahib && !x._berpa && qebzVar(x,state,n.name)) return "hesabın qəbzi artıq var";
           if (gonderisBagli(state,n.name,x)) return "hesab fasiləsi";
           if (!temizMontaj(file,x,deps)) return "montaj dəyişib";
-          if (state && require("./ritm.cjs").xeberHeddi(state,n.name,x,env,Date.now())) return "saatlıq xəbər həddi";
+          if (state && require("./ritm.cjs").xeberHeddi(state,n.name,x,env,Date.now())) return "əvvəlki videodan 15 dəqiqə keçməyib";
           return "";
         };
         const dercOnu = async () => {

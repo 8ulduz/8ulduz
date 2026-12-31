@@ -29,11 +29,68 @@ function qrup(x) {
   ]) if (re.test(s)) return ad;
   return "";
 }
+// Xəbərin mövzusu mənbənin adına və ya baxış sayına görə dəyişmir.
+// Xüsusilə qəza, sürücü və qaraj xəbərləri ayrı bölmələrə dağılmasın.
+const neqliyyat = /\b(?:avtomobil|elektromobil|avto(?:qeza|servis|yuma|park|salon|xuliqan)|motosik|moped|masin(?!qayir)|surucu|sukan arxa|taksi(?!t)|(?:mikro)?avtobus|neqliyyat vasite|qaraj|parkinq|parkovka|parklanma)/;
+const marka = /\b(?:mercedes|bmw\b|toyota|hyundai|nissan|range rover|land rover|lada\b|vaz \d)/;
+const hereket = /\b(?:yol (?:neqliyyat|hereket|polisi|patrul|qaydalar|ayric)|b?dypi?\b|ypx\b|tixac|svetofor|piyada kecid|piyada(?:ni)? vur|qirmizi isiqda kec|qarsi zola[gq]|neqliyyatin hereket|videoregistrator|dashcam|road accident|car crash)/;
+const basqa = /\b(?:demir ?yol|qatar|metro|teyyare|helikopter|aviasiya|ucus|gemi|enerji|elektrik|qaz kemer|su xett|boru xett|aes\b|medende)/;
+const yol = /\b(?:yol(?:da|un|u|unda|lar\w*)?\b|prospekt|sose|magistral|tunel|dairesi|kuce|korpu)/;
+const hadise = /\b(?:qeza(?!li)|toqqus|cirpil|hereket\w* (?:mehdudlas|dayandir)|sixliq)/;
+function avtomobil(t) {
+  // Məişət texnikası, maşın tərcüməsi və maşın öyrənməsi ayrıca mövzudur.
+  const s=t.replace(/\b(?:(?:paltaryuyan|qabyuyan|tikis|hesablama) masin\w*|masin (?:oyren|tercume)\w*)/g," ");
+  if (neqliyyat.test(s) || marka.test(s) || hereket.test(s) ||
+      /(?:^| )(?:дтп(?: |$)|автомобил|автобус|водител|дорожно транспорт|пробк[аиу])/u.test(s)) return true;
+  // “Qəza” və “kamera” ayrılıqda avtomobilə dəlalət etmir.
+  return !basqa.test(s) && ((yol.test(s) && hadise.test(s)) ||
+    /\b(?:qeza toret|qeza(?:nin)? (?:ani|goruntuleri) kameraya|qezaya sebeb olan manevr|tehlukeli otme|yol(?:u|lar\w*)? (?:baglan|bagli))/.test(s));
+}
+function bolme(x) {
+  const q=x.bolme || qrup(x);
+  if (x.kino || x.proqnoz || x.nov==="hava" || q==="prezident") return q;
+  const s=duz([x.title,x.text,x.tesvir,x.summary].filter(Boolean).join(" ")
+    .replace(/(?:https?:\/\/|www\.|@)\S+/gi," "));
+  if (avtomobil(s)) return "avtomobil";
+  if (q) return q;
+  if (/\b(?:texnolog|robot|internet|kosmos|peyk|dron|suni intellekt|smartfon|komputer|kompyuter)/.test(s)) return "texnologiya";
+  if (/\b(?:tebiet|mese(?:de|ler|si)?\b|ceyran|heyvan|ekolog|milli park|qoruq|cayinda su)/.test(s)) return "tebiet";
+  if (/\b(?:polis|mehkeme|ogurluq|deleduz|saxlanil|qacaqmal|yanir|yanib|cirpil)/.test(s)) return "hadise";
+  if (/\b(?:xalq artisti|sair\b|kitab|muzey|ressam)/.test(s)) return "medeniyyet";
+  if (/\b(?:isegoturen|isci\b|emek muqavile|muavinet|sosial yardim)/.test(s)) return "sosial";
+  return ["idman","tehsil","sehiyye","siyaset","medeniyyet","iqtisadiyyat","sosial"].includes(x.category) ? x.category : "";
+}
+
+// İki hesabın qəbzi və başqa hesaba çatdırılan eyni montaj bir mövzudur.
+// Yalnız redaksiyanın öz xəbəri və hələ qüvvədə olan rezervi nəzərə alınır.
+const aciq = n=>n==="facebook" || n==="instagram" || n==="youtube";
+function tarix(state,now,ara=3600e3) {
+  const Q=require("./qayda.cjs");
+  const say=new Map(), adlar=new Set(), izler=new Set();
+  for (const p of [...(state.evvel||[]),...(state.posted||[])]) {
+    if (!p || Q.payNovu(p)!=="az" || p.kino || p.tesdiqli || p.proqnoz || p.nov==="hava") continue;
+    const t=p.t*1000;
+    const catdi=p.nets?.some(n=>{
+      const vaxt=p.vaxt?.[n] || p.bitdi || t;
+      return aciq(n) && vaxt>now-ara && vaxt<=now;
+    });
+    const gedir=p.proses && t<=now && now-t<Math.min(ara,Q.PROSES_XEBER_MS) &&
+      (!p.hedefler || p.hedefler.some(aciq));
+    if (!catdi && !gedir) continue;
+    if ((p.id && adlar.has(p.id)) || (p.hash && izler.has(p.hash))) continue;
+    const q=bolme(p);
+    if (!q) continue;
+    if (p.id) adlar.add(p.id);
+    if (p.hash) izler.add(p.hash);
+    say.set(q,(say.get(q)||0)+1);
+  }
+  return say;
+}
 function menbe(x) {
   return duz(x.hesab || x.kanal || /^(?:tg|ig)-([^/]+)\//.exec(x.id||"")?.[1] || x.source).slice(0,64);
 }
 function qeyd(x) {
-  const m = { bolme: qrup(x), menbe: menbe(x) };
+  const m = { bolme: bolme(x), menbe: menbe(x) };
   if (lider(x)) m.lider=true;
   if (x.coxMuhum === true) m.coxMuhum=true;
   if (x.hadiseId) m.hadiseId=String(x.hadiseId);
@@ -70,6 +127,13 @@ const xeber = p => p.pay==="az" || (p.pay==null && p.az) || lider(p);
 function sonXeberler(state,now) {
   return (state.posted||[]).filter(p=>redaksiya(p,now) && xeber(p)).sort((a,b)=>b.t-a.t);
 }
+function novbe(x,state,now) {
+  // Qalan hesaba eyni montajın çatdırılması yeni mövzu seçimi deyil.
+  if (!x.sahib && !x._capraz && !x.proqnoz && !x.tesdiqli && !x.botTesdiq &&
+      bolme(x)==="avtomobil" && require("./qayda.cjs").azSayilir(x) && tarix(state,now).has("avtomobil"))
+    return "avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir";
+  return "";
+}
 function limit(x,state,now) {
   if (!lider(x)) return "";
   if (sonXeberler(state,now).slice(0,5).some(lider))
@@ -104,7 +168,7 @@ function istiqamet(x) {
 function uygun(x,state,now,avto=false) {
   if(x.sahib || x.kino || x.m==="kino" || x.m==="tamaşa" || x.m==="hava")return true;
   const q=istiqamet(x);
-  if(q==="futbol" || q==="pisik") return false;
+  if(q==="futbol" || q==="pisik") return avto;
   return q!=="basketbol" || avto || !state.basketbolSon || now-state.basketbolSon>=7*86400000;
 }
 function teklifler(state,x,now) {
@@ -114,17 +178,18 @@ function teklifler(state,x,now) {
 }
 // Təzə və uyğun namizədlərə üstünlük. Başqa seçim yoxdursa xəbər axını bağlı qalmır.
 function sira(list,state,now,az) {
-  const tarix=sonXeberler(state,now).slice(0,5);
+  const say=tarix(state,now);
+  const evvelki=sonXeberler(state,now).slice(0,5);
   const son=(state.teklifler||[]).filter(x=>now-x.t<86400000).reverse();
-  const sonlar=tarix.map(p=>({menbe:p.menbe||menbe(p),bolme:p.bolme||qrup(p)}));
-  const ceza = x => {
-    const ad=menbe(x), bolme=qrup(x);
-    const evvel=az(x)?sonlar:son;
-    const bonus=!az(x) && !x.kino && state.igBaxis?.t>now-14*86400000 ? state.igBaxis.bal?.[istiqamet(x)]||0 : 0;
-    return evvel.reduce((n,p,i)=>n+((ad&&p.menbe===ad?3:0)+(bolme&&p.bolme===bolme?2:0))*
-      (i===0?4:i<3?2:1),0)-bonus;
-  };
-  return list.map((x,i)=>({x,i,c:x.sahib?0:ceza(x)})).sort((a,b)=>
-    Number(!!b.x.sahib)-Number(!!a.x.sahib) || Number(az(b.x))-Number(az(a.x)) || a.c-b.c || a.i-b.i).map(e=>e.x);
+  const sonlar=evvelki.map(p=>({menbe:p.menbe||menbe(p),bolme:bolme(p)}));
+  return list.map((x,i)=>{
+    if (x.sahib) return {x,i,nov:0,say:0,c:0};
+    const yerli=az(x), ad=menbe(x), q=yerli ? bolme(x) : qrup(x);
+    const evvel=yerli ? sonlar : son;
+    const bonus=!yerli && !x.kino && state.igBaxis?.t>now-14*86400000 ? state.igBaxis.bal?.[istiqamet(x)]||0 : 0;
+    const c=evvel.reduce((n,p,j)=>n+((ad&&p.menbe===ad?3:0)+(q&&p.bolme===q?2:0))*
+      (j===0?4:j<3?2:1),0)-bonus;
+    return {x,i,nov:yerli?1:2,say:yerli ? say.get(q)||0 : 0,c};
+  }).sort((a,b)=>a.nov-b.nov || a.say-b.say || a.c-b.c || a.i-b.i).map(e=>e.x);
 }
-module.exports={ istiqamet,uygun,lider,qrup,menbe,qeyd,nitqIzi,eyniNitq,limit,teklifler,sira };
+module.exports={ bolme,tarix,novbe,istiqamet,uygun,lider,qrup,menbe,qeyd,nitqIzi,eyniNitq,limit,teklifler,sira };

@@ -214,7 +214,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
     const at = Date.parse(a?.publishedAt);
     if (!a?.id || a.lang !== "az" || a.category === "dunya" || a.source === "8ULDUZ" ||
         !a.title || !Q.tezePenceresinde(now-at)) continue;
-    const x = {id:"rss-"+a.id,nov:"rss",m:"xeber",sahib:false,source:a.source,
+    const x = {id:"rss-"+a.id,nov:"rss",m:"xeber",sahib:false,source:a.source,category:a.category,
       title:a.title,text:[a.title,a.summary].filter(Boolean).join("\n\n").slice(0,900),
       sourceUrl:a.sourceUrl,link:a.sourceUrl,publishedAt:a.publishedAt};
     // Proqnozu yalnız 8ulduz özü hazırlayır. Başqa saytın proqnozu

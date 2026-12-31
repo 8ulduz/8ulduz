@@ -230,6 +230,7 @@ async function boru(opts = {}) {
     } else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) nov = "kohne";
     if (!s && canli && env.VIDEO_V2_MONTAJ === "1" && Q.azSayilir(x) && Q.montajQal(saatOf(opts,now)() - x._derc) <= 0) { s = "yükləməyə vaxt qalmayıb"; nov="kohne"; }
     if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now, {ilkin:true,env}))) nov = "tekrar";
+    if (!s && (s=MV.novbe(x,state,now))) nov = "movzu";
     // Seçilmiş hesabların hamısı bağlıdırsa, montaj rezervdə atılacaq. Açılmasını gözlə.
     if (!s && canli && x._berpa && !R.plan(state,now,env,x).sahib.length) { s = Q.FASILEDE + ": " + x._berpa.nets.join(", "); nov = "tekrar"; }
     if (s && canli && x.sahib && nov === "blok" && emn[x.id]?.red) {
@@ -272,8 +273,8 @@ async function boru(opts = {}) {
     (canli && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").sahibGedir());
   // Yer bağlı olanda da təzə xəbər hazırlanır. Hazır fayl yer açılanda
   // gözləyir; 6 dəqiqə keçibsə paylaşılmır.
-  const sexsiNovbe = () => [...sira.filter(x=>x.sahib), ...kecen.filter(x=>!x.sahib &&
-    (Q.azSayilir(x) || (pay.xeberYer && require("./montaj.cjs").namelum(x,now))))];
+  const sexsiNovbe = () => [...sira.filter(x=>x.sahib), ...MV.sira(kecen.filter(x=>!x.sahib &&
+    (Q.azSayilir(x) || (pay.xeberYer && require("./montaj.cjs").namelum(x,now)))),state,now,Q.azSayilir)];
   if (canli) {
     const VB = require("../video-blok.cjs");
     blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now }) : VB.bos();
@@ -375,7 +376,7 @@ async function boru(opts = {}) {
       setir(log,"sahib","montajın tapşırığı artıq növbədə yoxdur və ya dəyişib",env);
       return hesabat;
     }
-    const red = Q.tekrar(x, state, now,{env}) || VTK.silinibTekrar(x, silinib, now) ||
+    const red = Q.tekrar(x, state, now,{env}) || MV.novbe(x,state,now) || VTK.silinibTekrar(x, silinib, now) ||
       (x._berpa && (VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
        VE.blokSebebi(Q.menbe(x),{env,state:{emn},fayl:hazir.out}))) ||
       VE.blokSebebi(x,{env,state:{emn},fayl:hazir.out}) || (!icaze && !VE.istisnaVar(x,env) && siyaset(x)) ||
@@ -817,7 +818,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (ozBasliq) sec.text="";
   sec.title = title;
   sec.tesvir = !ozBasliq && title === hokm.basliq && !forma.sual && Y.neticeEsasli(hokm.tesvir,menbe) ? hokm.tesvir || "" : "";
-  const tt = Q.tekrar(sec, state, now,{env:icra});
+  const tt = Q.tekrar(sec, state, now,{env:icra}) || MV.novbe(sec,state,now);
   if (tt) return { ok: false, sebeb: tt };
   if (!sec.sahib && T.gozleyen(state,saat(),sec)) return {ok:false,sebeb:"eyni video təsdiq növbəsindədir"};
   // Xarici danışığın tərcüməsi yalnız yazı ilə verilir, səs orijinaldır.

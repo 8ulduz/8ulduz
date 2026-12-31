@@ -238,8 +238,8 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && !p.havaQalan && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,qalan,capraz,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler,qebzIz,qebzYoxla,dercId,rezIz}) =>
-    ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,bolme,menbe,hash,nov,pay,nets,az,kino,proqnoz,havaQalan,qalan,capraz,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler,qebzIz,qebzYoxla,dercId,rezIz}) =>
+    ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,bolme,menbe,hash,nov,pay,nets:nets || [],az,kino,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,capraz,caprazIz,qebzIz,qebzYoxla,dercId,rezIz,hedefler:proses || havaQalan ? hedefler : undefined}));
   return { v: 1, evvel, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
@@ -522,7 +522,7 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
     const sebeb = Q.kinoYeri(namized,now,x.film || x.title,require("../video-kino.cjs").options(env).filmGun);
     if (sebeb || !R.kinoYeri(pay,now)) return {ok:false,sebeb:sebeb || "kino üçün Meta növbəsi gözlənilir"};
   }
-  const te = Q.tekrar(x, tarixce, now, {env});
+  const te = Q.tekrar(x, tarixce, now, {env}) || require("./movzu.cjs").novbe(x,tarixce,now);
   if (te) return { ok: false, sebeb: te };
   if (x._catib?.length) yalniz = yalniz.filter(n=>!x._catib.includes(n));
   if (x._capraz) {
