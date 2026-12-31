@@ -142,3 +142,125 @@ test("Diaqnostika cavab verməyəndə onun vaxtı ayrıca bərpa edilir",t=>{
   assert.equal(jobs[1].args[1],"sinaq");
   assert.equal(state.kinoSonra,undefined);
 });
+test("Cavabsız üç mənbə işçi dəyişsə də dördüncü tamaşanın yolunu tutmur",async t=>{
+  const d=dir(t),posts=[],yaddas=[];
+  const k={...kat,sehneler:[10,11,12,13].map(n=>({...tamasa,post:String(n),uzun:n===13}))};
+  const f=async url=>{
+    if (!url.includes("?before=")) return cavab(tamasa);
+    const post=String(Number(new URL(url).searchParams.get("before"))-1);
+    posts.push(post);
+    return post==="13" ? cavab({...tamasa,post}) : {ok:false};
+  };
+  t.mock.method(MD,"probe",()=>({audio:true,width:1280,height:720,duration:30}));
+  t.mock.method(D,"yaz",()=>({audio:true,dil:"az",dil_p:.99,soz:0,yalniz_dil:true,nitq_s:18}));
+  const sina=(state,vaxt)=>S.ilkinBaxis({dir:d,state,kino,kat:k,now:vaxt,bagli:[],gozleyen:[],
+    send:()=>{},f,saxla:()=>yaddas.push(structuredClone(state))});
+  assert.deepEqual(await sina({},now),{bitdi:true,davam:true});
+  assert.equal(posts.length,3);
+  assert.equal(yaddas.length,3);
+  const son=yaddas.at(-1);
+  for (const n of [10,31]) {
+    const state=structuredClone(son);
+    assert.equal((await sina(state,now+n*min)).namized,"tg-kulis_az/13");
+    assert.equal(posts.at(-1),"13");
+    assert.equal(state.arxiv,undefined);
+    assert.equal(state.arxivFasile,undefined);
+    assert.equal(state.tamasaBaxis["tg-kulis_az/13"],undefined);
+  }
+  assert.equal(posts.length,5);
+});
+test("Qeyri-müəyyən dil altı saatlıq müsbət cavab sayılmır, boş arxiv tez yenilənir",async t=>{
+  const d=dir(t),jobs=isci(t),state={...H.bos(),kino,arxivSonra:now+60*min};
+  const k={...kat,sehneler:[10,11,12,13].map(n=>({...tamasa,post:String(n)}))};
+  const f=async url=>cavab({...tamasa,post:String(Number(new URL(url).searchParams.get("before"))-1)});
+  t.mock.method(MD,"probe",()=>({audio:true,width:1280,height:720,duration:30}));
+  t.mock.method(D,"yaz",()=>({audio:true,dil:"az",dil_p:.45,soz:0,yalniz_dil:true,nitq_s:18}));
+  const arxiv={},sec=n=>S.namized(state,n,d,env,()=>{});
+  for (let i=0;i<2;i++) {
+    const vaxt=now+i*10*min;
+    sec(vaxt);
+    const {child}=jobs[i];
+    const r=await S.ilkinBaxis({dir:d,state:arxiv,kino,kat:k,now:vaxt,bagli:[],gozleyen:[],f,
+      send:x=>child.emit("message",x)});
+    assert.equal(r.namized,undefined);
+    assert.ok(r.ehtiyat);
+    assert.equal(r.davam,!i);
+    child.emit("message",r);
+    child.emit("exit",0);
+    assert.equal(state.montaj.tamasa.namized,undefined);
+    assert.equal(state.montaj.tamasa.ehtiyat,r.ehtiyat);
+    assert.equal(state.montaj.tamasa.sonra,vaxt+(i ? 60 : 10)*min);
+  }
+  assert.ok(arxiv.tamasaAxtar);
+  assert.equal(state.arxivSonra,now+20*min);
+  assert.equal(state.kinoSonra,undefined);
+  assert.equal(state.kinoEhtiyat,undefined);
+  assert.deepEqual(state.posted,[]);
+});
+test("08:40 hazırlığı səhər tamaşaya ayrılmış 20 dəqiqəni sərf etmir",()=>{
+  const state={},saat=Date.parse("2027-01-01T05:00:00Z");
+  const s=n=>S.tamasaNovbesi({state,kino:[],kat,now:saat+n*min});
+  assert.equal(s(-20),true);
+  assert.equal(s(0),true);
+  assert.equal(s(19),true);
+  assert.equal(s(20),false);
+  assert.equal(s(45),false);
+  const ikinci=saat+7*60*min;
+  const yeni=[{...kino[0],t:(saat+60*min)/1000}];
+  const y=n=>S.tamasaNovbesi({state,kino:yeni,kat,now:ikinci+n*min});
+  assert.equal(y(-20),true);
+  assert.equal(y(19),true);
+  assert.equal(y(20),false);
+  assert.equal(y(30),false);
+});
+test("Boş arxiv təsdiqli kanalları növbə ilə axtarır, yalnız tanınmış tamaşanın fraqmentini götürür",async t=>{
+  const k=K.siyahi(),d=dir(t),urls=[];
+  k.eserler=S.repertuar(k);
+  const esas=new Set([...k.arxivKanallari,...k.sehneler.map(s=>s.kanal)]);
+  const ehtiyat=mod("video-kanal").menbeler().telegram.filter(m=>!esas.has(m.kanal));
+  const m=ehtiyat[0],state={tamasaAxtar:true};
+  let ad="Metronpaj",metn="tamaşasından səhnə",fayl=0;
+  const f=async url=>{
+    const u=new URL(url);
+    if (u.hostname!=="t.me") {fayl++;return cavab(tamasa);}
+    urls.push(u);
+    if (u.pathname!=="/s/"+m.kanal) return {ok:false};
+    const html=(await cavab({...tamasa,ad}).text()).replaceAll("kulis_az",m.kanal)
+      .replace("Kulis.az",m.domen).replace("tamaşasından səhnə",metn);
+    return {ok:true,text:async()=>html};
+  };
+  const tara=()=>S.tara({state,kat:k,now,f});
+  assert.equal(await tara(),1);
+  assert.ok(urls.length<=9);
+  const id="tg-"+m.kanal+"/12";
+  assert.equal(state.tapilan[id].ad,ad);
+  assert.equal(fayl,0);
+  urls.length=0;
+  await tara();
+  assert.ok(urls.some(u=>u.pathname==="/s/"+ehtiyat[1].kanal));
+  const sec=()=>S.arxiv({dir:d,state:{tapilan:state.tapilan},kino:[],kat:k,now,f,
+    bagli:k.sehneler.map(s=>"tg-"+s.kanal+"/"+s.post),yalnizTamasa:true});
+  t.mock.method(MD,"probe",()=>({audio:true,width:1280,height:720,duration:30}));
+  metn="tamaşasından reportaj";
+  assert.equal(await sec(),null);
+  assert.equal(fayl,0);
+  metn="teletamaşasından fraqment";
+  assert.equal((await sec()).id,id);
+  assert.equal(fayl,1);
+  ad="Repertuarda olmayan əsər";
+  assert.equal(await S.tara({state:{tamasaAxtar:true},kat:k,now,f}),0);
+  assert.equal(S.eser("“Qatarda” teletamaşasından fraqment. İfa edir - ifaçı",k.eserler),null);
+  assert.equal(S.eser("“Qatarda” teletamaşasından... Bəstəkar: müəllif",k.eserler),null);
+});
+test("Fasilə vaxtı tapılan yeni tamaşa saatlıq taymeri gözləmədən yalnız diaqnostikanı oyadır",t=>{
+  const d=dir(t),jobs=isci(t),state={...H.bos(),kino,montaj:{tamasa:{t:now-min,sonra:now+59*min}}};
+  const sec=n=>S.namized(state,n,d,env,()=>{});
+  sec(now);
+  assert.equal(jobs[0].args[1],"tara");
+  jobs[0].child.emit("message",{yeni:1,tamasaTapildi:true,davamEt:true});
+  jobs[0].child.emit("exit",0);
+  sec(now+min);
+  assert.equal(jobs[1].args[1],"sinaq");
+  assert.equal(state.kinoSonra,undefined);
+  assert.deepEqual(state.posted,[]);
+});

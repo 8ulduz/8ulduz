@@ -130,6 +130,26 @@ test("Yığcam jurnaldan sonra gec qəbz tamaşanın növünü və ilk dərc vax
   assert.equal(S.tamasaLazim({kino:yeni.kino,state:{},kat:K.siyahi(),now:ilk+saat}),false);
   assert.match(Q.kinoYeri(yeni,ilk+6*saat-1),/6 saat/);
   assert.equal(Q.kinoYeri(yeni,ilk+6*saat),"");
+  assert.deepEqual(remote.sahneIz,{[x.id]:""});
+});
+
+test("14 gündən və keş itkisindən sonra dərc edilmiş post və eyni fayl yenidən rezerv olunmur",async()=>{
+  const s=H.bos(), x={...klip(900021,"Qatarda",true),hash:"d".repeat(64)};
+  H.qeydPost(s,x,now,["tiktok"]);
+  assert.equal(s.sahneIz,undefined);
+  H.qeydPost(s,x,now,["facebook"]);
+  const vaxt=now+21*24*saat;
+  H.temize(s,vaxt);
+  assert.deepEqual(s.kino,[]);
+  assert.deepEqual(s.posted,[]);
+  const yeni=H.bos();
+  H.birlesdir(yeni,JSON.parse(JSON.stringify({sahneIz:s.sahneIz})));
+  H.birlesdir(yeni,{sahneIz:{[x.id]:"",url:"https://example.invalid"}});
+  assert.deepEqual(yeni.sahneIz,{[x.id]:x.hash});
+  const yoxla=y=>H.rezerv(structuredClone(yeni),y,{env:{},now:vaxt});
+  assert.match((await yoxla({...x,hash:"e".repeat(64)})).sebeb,/artıq dərc/);
+  assert.match((await yoxla({...klip(900022,"Başqa ad"),hash:x.hash})).sebeb,/artıq dərc/);
+  assert.ok((await yoxla(klip(900023,"Sevil"))).ok);
 });
 
 test("Kino siyahısı natamam olanda yalnız real ictimai qəbz bərpa olunur",()=>{
