@@ -16,9 +16,22 @@ function scenario(mode="normal") {
     } else live++;
     const pt=[[49.8,40.4],[49.81,40.4],[49.82,40.4]];
     if (mode==="shape" && depart) pt[1][1]+=.001;
-    const duration=depart ? 900 : mode==="quick" ? 885 : 4500;
+    const duration=depart ? 900 : mode==="quick" ? 885 : mode==="long" ? 5550 : 4500;
     const step={name,geometry:{coordinates:pt},duration:depart?600:1800,duration_typical:1680};
     const leg={steps:[step],annotation:{distance:[700,700],congestion:["heavy","severe"]}};
+    if (!depart && mode==="split") {
+      leg.steps=[pt.slice(0,2),pt.slice(1)].map(coordinates=>({...step,geometry:{coordinates},duration:900,duration_typical:840}));
+    }
+    if (depart && mode==="straight") {
+      step.geometry.coordinates=[pt[0],pt[2]];
+      leg.annotation={distance:[1400],congestion:["low"]};
+    }
+    if (depart && mode==="reverse") pt.reverse();
+    if (depart && mode==="parallel") for (const p of pt) p[1]+=.00004;
+    if (depart && mode==="length") leg.annotation.distance[0]+=8;
+    if (!depart && mode==="arrival") leg.steps.push({name,geometry:{coordinates:[pt[2],pt[2]]},
+      maneuver:{type:"arrive"},duration:0,distance:0});
+    if (!depart && mode==="missing") step.duration=0;
     const r={duration,duration_typical:4380,distance:1400,legs:[leg]};
     return {ok:true,json:async()=>({code:"Ok",waypoints:stops.map(location=>({location})),routes:[r]})};
   }
@@ -58,6 +71,41 @@ test("Küçə həndəsəsi, üç nöqtə və istiqamət düzgün tutuşdurulur",
   assert.equal(b.streets[0].quietSec,null);
   const c=await scenario("quick").run();
   assert.equal(c.routes[0].delayMin,0);
+  const d=await scenario("long").run();
+  assert.equal(d.routes[0].delayMin,78);
+});
+test("Əvvəlki addım izli proqnoz əlavə sorğusuz işləyir",async()=>{
+  const s=scenario(), d=await s.run();
+  const parts=[[[49.8,40.4],[49.81,40.4],[49.82,40.4]]];
+  const old=require("node:crypto").createHash("sha256").update(JSON.stringify([T.WATCH[0],parts])).digest("hex").slice(0,24);
+  for (const ref of Object.values(s.quietCache.records)) {
+    assert.equal(ref.parts[old],undefined);
+    ref.parts={[old]:[600,1400]};
+  }
+  const next=await s.run(now+6*min,d);
+  assert.equal(next.watchTravel[T.WATCH[0]].delayMin,20);
+  assert.deepEqual(s.stats(),{night:35,live:70});
+});
+test("Eyni küçənin fərqli addımlara bölünməsi, ara nöqtəsi və sıfır metrlik çatma vaxtı dəyişmir",async()=>{
+  for (const mode of ["split","straight","arrival"]) {
+    const s=scenario(mode),d=await s.run(),r=d.watchTravel[T.WATCH[0]];
+    assert.equal(r.travelSec,1800,mode);
+    assert.equal(r.normalSec,1680,mode);
+    assert.equal(r.quietSec,600,mode);
+    assert.equal(r.partM,1400,mode);
+    assert.equal(r.delayMin,20,mode);
+    const next=await s.run(now+6*min,d);
+    assert.equal(next.streets[0].delayMin,20,mode);
+    assert.deepEqual(s.stats(),{night:35,live:70});
+  }
+});
+test("Əks istiqamət, paralel yol, fərqli məsafə və çatışmayan vaxt müqayisədən çıxır",async()=>{
+  for (const mode of ["reverse","parallel","length","missing"]) {
+    const d=await scenario(mode).run();
+    assert.equal(d.watchTravel[T.WATCH[0]].delayMin,null,mode);
+    assert.equal(d.streets[0].delayMin,null,mode);
+    assert.equal(d.routes[0].delayMin,60,mode);
+  }
 });
 test("03:30 bazası eyni gündə yenidən alınmır, istiqamət və gün dəyişəndə yenilənir",async()=>{
   const s=scenario(),a=await s.run(),b=await s.run(now+6*min,a);
