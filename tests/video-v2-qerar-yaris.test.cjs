@@ -78,6 +78,41 @@ test("rezerv jurnalını gözləyərkən ümumi blok hər iki növ əmri saxlay�
     assert.equal(state.posted.length,0);
   }
 });
+test("nəzarətçi hazır videonu bağlasa, həm imzalı düymə, həm əvvəlki təsdiq rezervdən əvvəl yenidən yoxlanır",async t=>{
+  const B=v("nezaret");
+  for (const imzali of [true,false]) {
+    const {ctx,list,now,state,posts,qerar,emr}=hazir(t);
+    if (imzali) await emr(); else list.push(qerar("tesdiq"));
+    B.yenile(state,{bloklar:[]},now-1000);
+    let cəhd=0;
+    ctx.opts.rezerv=(s,sec,opt)=>{
+      cəhd++;
+      B.yenile(s,{bloklar:[{tip:"iz",bitir:now/1000+600,video:{id:[sec.id]}}]},now);
+      return H.rezerv(s,sec,opt);
+    };
+    await N.isle({...ctx,cari:()=>({}),saat:()=>now});
+    assert.equal(cəhd,1);
+    assert.deepEqual(posts,[]);
+    assert.equal(state.posted.length,0);
+  }
+});
+test("hadisə, ölkə və material qadağası eyni işçidə gecikmiş köhnə oxunuşla silinmir",()=>{
+  const B=v("nezaret"), VB=require("../.github/scripts/video-blok.cjs");
+  const state=H.bos(), now=Date.now(), bitir=now/1000+120;
+  const y={title:"Bu gün İstanbulda sərgi keçirilib"};
+  B.yenile(state,{bloklar:[{tip:"turkiye",gun:VB.bakuGun(now),bitir}]},now);
+  assert.match(B.sebeb(state,y,now),/Türkiyə/);
+  assert.equal(B.sebeb(state,x,now),"");
+  const xeber={title:"Bu gün Qubada və Xaçmazda yeni məktəblər açıldı"};
+  const iz=require("../.github/scripts/video-tekrar.cjs").hadiseIzi(xeber);
+  B.yenile(state,{bloklar:[{tip:"iz",iz,bitir}]},now+1);
+  assert.match(B.sebeb(state,xeber,now+1),/hadisə/);
+  B.yenile(state,null,now+10);
+  B.yenile(state,{bloklar:[]},now+5);
+  assert.ok(B.sebeb(state,x,now+20));
+  B.yenile(state,{bloklar:[]},now+30);
+  assert.equal(B.sebeb(state,x,now+30),"");
+});
 test("eyni video baytları iki mesajın imzalı paketini bir-birinin üzərinə yazmır",async t=>{
   const {ctx,g,list,now,state,posts,qerar}=hazir(t);
   const file=path.join(ctx.dir,"in.mp4");

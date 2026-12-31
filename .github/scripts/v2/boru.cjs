@@ -21,6 +21,7 @@ const { setir } = require("./log.cjs");
 const Z = require("./zolaq.cjs");
 const kohneYazildi = new Set();
 const sonDovr = new WeakMap();
+const Nezaret = require("./nezaret.cjs");
 
 function yerliKanal(x) { return (x?.nov === "fb" && M.urlOlur(x.url,x)) || M.reportajTesdiqli(x) || x?.nov === "tg" || (x?.nov === "ig" && x?.m !== "hesab") || (x?.nov === "rss" && M.saytTesdiqli(x)); }
 function siyasetVarsayilan() {
@@ -275,12 +276,12 @@ async function boru(opts = {}) {
     if (paralel) sonDovr.set(state,{fasilə,blok,emrler:list.filter(x=>x.sahib).map(({id,gelib,_budaq})=>({id,gelib,_budaq}))});
     // YouTube-un saatlıq fasiləsi Instagram və Facebook-un xəbərini
     // saxlamasın. Hər hesab öz fasiləsini gözləyir.
-    const ayriFasile = Object.entries(VB.fasileler(blok, now)).filter(([net,son]) => son > (state.fasileSon?.[net] || 0));
+    const ayriFasile = R.nezaretYenile(state,blok,now);
     for (const [net,son] of ayriFasile) {
-      (state.fasileSon ||= {})[net] = son;
       setir(log, "sec", net + " — nəzarətçinin fasiləsi " + Math.ceil((son-now)/60000) + " dəq, digər hesablar davam edir", env);
     }
-    if (ayriFasile.length) pay = R.plan(state, now, env);
+    // Boş cavab da dəyişiklikdir — əvvəlki fasilə götürülmüş ola bilər.
+    pay = R.plan(state, now, env);
     if (!fasilə) {
       // Digər hesabın arxiv sorğusu, montajı və yükləməsi bu dövrəni saxlamır.
       const qalan = () => caprazGonder({state,dir,env,log,now,f,opts,blok});
@@ -313,7 +314,7 @@ async function boru(opts = {}) {
       const hazir = await N.isle(novbe);
       if (hazir) return Object.assign(hesabat, hazir);
     }
-    if (hava && !sahibGozleyir && Hava.ozumuz(hava.sec) && !VB.blokSebebi(hava.sec,blok,now,{ayri:true}) &&
+    if (hava && !sahibGozleyir && Hava.ozumuz(hava.sec) && !Nezaret.sebeb(state,hava.sec,now) &&
         !siyaset(hava.sec) && !VTK.silinibTekrar(hava.sec,silinib,now)) {
       const burax = () => catdir(hava,{env,log,now,f,state,dir,opts,canli,hesabat:paralel ? bosHesabat(true) : hesabat});
       if (paralel) C.fon(state,"hava",async()=>{
@@ -344,7 +345,7 @@ async function boru(opts = {}) {
       MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
     const gonder = hazir => {
       hesabat.secildi ||= hazir.sec.id;
-      return montajCatdir(hazir,saatOf(opts,now)(),paralel ? bosHesabat(true) : hesabat,VB,kinoBlok);
+      return montajCatdir(hazir,saatOf(opts,now)(),paralel ? bosHesabat(true) : hesabat,kinoBlok);
     };
     // Xəbər həddi dolu, təsdiq yeri açıq olanda da təzə xəbər hazırlanır.
     // Hazır fayl yer açılana qədər saxlanır.
@@ -354,14 +355,14 @@ async function boru(opts = {}) {
     else if (state.kinoNovbe) {
       const kino = ()=>require("./kino-novbe.cjs").isle({state,env,dir,log,now:saatOf(opts,now)(),f,opts,
         gozle:sahibGozleyir || kinoBlok || !!hesabat.secildi || kecen.some(Q.azSayilir) || require("./montaj.cjs").xeberHazir(),
-        blokla:(x,file)=>VTK.silinibTekrar(x,silinib,now) || VB.blokSebebi(x,blok,now,{ayri:true}) ||
+        blokla:(x,file)=>VTK.silinibTekrar(x,silinib,now) || Nezaret.sebeb(state,x,now) ||
           VE.blokSebebi(x,{env,state,fayl:file}) || siyaset(x)});
       if (paralel) C.fon(state,"kino",kino,log);
       else hesabat.secildi = await kino() || "";
     }
     return hesabat;
   }
-  async function montajCatdir(hazir,now,hesabat,VB,kinoBlok) {
+  async function montajCatdir(hazir,now,hesabat,kinoBlok) {
     const x = hazir.sec;
     const {icaze,emn} = Sahib.yoxlama(x,state,env);
     // Montaj gedərkən növbədən geri götürülmüş və ya yenilənmiş
@@ -372,10 +373,10 @@ async function boru(opts = {}) {
     }
     const red = Q.tekrar(x, state, now,{env}) || VTK.silinibTekrar(x, silinib, now) ||
       (x._berpa && (VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
-       VE.blokSebebi(Q.menbe(x),{env,state:{emn},fayl:hazir.out}) || VB.blokSebebi(Q.menbe(x),blok,now,{ayri:true}))) ||
+       VE.blokSebebi(Q.menbe(x),{env,state:{emn},fayl:hazir.out}))) ||
       VE.blokSebebi(x,{env,state:{emn},fayl:hazir.out}) || (!icaze && !VE.istisnaVar(x,env) && siyaset(x)) ||
       (x.kino && !x.sahib && (kinoBlok || Q.kinoYeri(state,now) || !R.plan(state,now,env).tesdiqYer)) ||
-      VB.blokSebebi(x,blok,now,{ayri:true});
+      Nezaret.sebeb(state,x,now);
     if (red || !fs.existsSync(hazir.out) || require("./qaralama.cjs").iz(hazir.out) !== hazir.iz) {
       if (x._kataloq) require("./sahne.cjs").yeniden(state,now,x.id);
       (state.baxildi ||= {})[x.id] = now + (red ? 300000 : 30000);
@@ -1034,6 +1035,8 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
     if (sec.xeberSon && saat() >= sec.xeberSon) return "6 dəqiqə həddi";
     const son = sonDovr.get(state);
     if (son?.fasilə) return "ümumi fasilə";
+    const sebeb = Nezaret.sebeb(state,sec,saat());
+    if (sebeb) return sebeb;
     if (son && !emrQalir(sec,son.emrler)) return "tapşırıq artıq növbədə yoxdur və ya dəyişib";
     return "";
   };
@@ -1111,7 +1114,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   return {ok:true};
 }
 async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},blok}) {
-  const Cpr = require("./capraz.cjs"), VB = require("../video-blok.cjs");
+  const Cpr = require("./capraz.cjs");
   const VTK = opts.tekrar || require("../video-tekrar.cjs"), VE = opts.eman || require("../video-eman.cjs");
   const saat = saatOf(opts,now), siyaset = opts.siyaset || siyasetVarsayilan();
   const berpaOpts = { env,f,log:s=>setir(log,"post",s,env) };
@@ -1161,7 +1164,7 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
       yoxlamaVersiyasi:Son.VERSIYA,temizIz:iz,publishedAt:new Date(p.t*1000).toISOString()};
     const yoxla = () => {
       const son = sonDovr.get(state);
-      return son?.fasilə || VB.blokSebebi(x,son?.blok || blok || VB.bos(),saat(),{ayri:true}) ||
+      return son?.fasilə || Nezaret.sebeb(state,x,saat(),son?.blok || blok) ||
         VTK.silinibTekrar(x,VTK.silinibOxu(env),saat()) || VE.blokSebebi(x,{env,state,fayl:is.file}) || siyaset(x);
     };
     if (yoxla()) continue;

@@ -37,7 +37,7 @@ function metaOf(x, { metaKredit = false } = {}) {
     sahib: x.sahib ? 1 : 0, sahibBot: x.sahib ? 1 : 0,
   };
 }
-const { hedefler, fbSehife, qaralamaYeri } = require("./ritm.cjs");
+const { hedefler, fbSehife, qaralamaYeri, gonderisBagli } = require("./ritm.cjs");
 // Hazır video bir şəbəkəyə çıxıbsa və ya 6 dəqiqə içində göndəriş
 // başlayıbsa, qalan hesablar gecikməyə görə kəsilmir. Təkrar və təhlükəsizlik qalır.
 const vaxtBitdi = x => Boolean(x.xeberSon && !x.davam && Date.now() >= x.xeberSon);
@@ -94,11 +94,11 @@ function metaEnv(env,x) {
 }
 // Yalnız Meta-da dərc edilməmiş konteyner hazırla. Növbə və qəbz
 // dəyişmir. Əsl dərc yenə sahibCehd rezervindən sonra gedir.
-async function igHazirla(file,x,{env,fetch:f,log}) {
-  if (!x.sahib || !Son.temiz(x,file) || !require("../ig-url.cjs").cfgOf(env)) return null;
+async function igHazirla(file,x,{env,fetch:f,log,state}) {
+  if (!x.sahib || gonderisBagli(state,"instagram",x) || !Son.temiz(x,file) || !require("../ig-url.cjs").cfgOf(env)) return null;
   const buf=fs.readFileSync(file), iz=x.temizIz;
   const n=require("../sosial-video.cjs").networks(metaEnv(env,x)).find(n=>n.name==="instagram");
-  if (!n || await n.prepare(f,log)===false) return null;
+  if (!n || await n.prepare(f,log)===false || gonderisBagli(state,"instagram",x)) return null;
   const r=await n.post(metaOf(x,{metaKredit:true}),buf,f,log,async()=>"yalnız hazırlıq",{konteynerYalniz:true});
   if (!r?.ok || !r.konteyner || !r.cap) return null;
   log("v2 post: instagram — növbə üçün konteyner hazırdır");
@@ -127,7 +127,7 @@ async function fbIg(file, x, deps) {
     const dercSira=tez ? fn=>{
       const hazir=Date.now();
       return C.hesab(n.name,x,async()=>{
-        if ((vaxtBitdi(x) && !x.davam) || state?.fasileSon?.instagram>Date.now()) return {skip:"dərc vaxtı bağlıdır"};
+        if ((vaxtBitdi(x) && !x.davam) || gonderisBagli(state,n.name,x)) return {skip:"dərc vaxtı bağlıdır"};
         if (!temizMontaj(file,x,deps)) return {skip:"montaj dəyişib"};
         log(`v2 merhele: instagram hazırlıq ${Math.round((hazir-bas)/1000)} s, növbə ${Math.round((Date.now()-hazir)/1000)} s, qalıb ${Math.floor((x.xeberSon-Date.now())/1000)} s`);
         return fn();
@@ -146,14 +146,14 @@ async function fbIg(file, x, deps) {
     return C.hesab(tez ? "instagram-hazirliq" : n.name,x,async () => {
       try {
         // Rezervdən bəri əvvəlki göndəriş bu hesabı fasiləyə sala bilər.
-        if (state?.fasileSon?.[n.name] > Date.now()) return;
+        if (gonderisBagli(state,n.name,x)) return;
         const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : tez ? igSorqu : f;
         if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
-        if (vaxtBitdi(x)) return;
+        if (vaxtBitdi(x) || gonderisBagli(state,n.name,x)) return;
         const qadağa = () => {
           if (x.xeberSon && Date.now()>=x.xeberSon && !posted.length && !qebzVar(x,state)) return "6 dəqiqə həddi";
           if (!x.sahib && !x._berpa && qebzVar(x,state,n.name)) return "hesabın qəbzi artıq var";
-          if (state?.fasileSon?.[n.name] > Date.now()) return "hesab fasiləsi";
+          if (gonderisBagli(state,n.name,x)) return "hesab fasiləsi";
           if (!temizMontaj(file,x,deps)) return "montaj dəyişib";
           if (state && require("./ritm.cjs").xeberHeddi(state,n.name,x,env,Date.now())) return "saatlıq xəbər həddi";
           return "";
@@ -170,6 +170,7 @@ async function fbIg(file, x, deps) {
         // konteyneri hazırlayandan sonra, məhz dərc sorğusundan əvvəl yoxlanır.
         if (n.name === "facebook" && fbSehife(x) && await dercOnu()) return;
         const on = n.name==="instagram" && x.sahib && deps.igOn ? await deps.igOn : null;
+        if (deps.igOn && n.name==="instagram" && gonderisBagli(state,n.name,x)) return;
         const onKonteyner = on && on.ig===n.ig && on.iz===x.temizIz &&
           Date.now()-on.t<6*3600e3 && Son.temiz(x,file) ? on : null;
         const r = await n.post({ ...meta }, buf, sor, log, dercOnu, {onKonteyner,...dercOpts});
@@ -219,15 +220,15 @@ function ytFasile(state, sebeb, YT, log, now = Date.now()) {
 async function youtube(file, x, deps) {
   if (!temizMontaj(file,x,deps)) return null;
   const { env, fetch: f, log, derc, state } = deps;
-  if (state?.fasileSon?.youtube > Date.now()) return null;
+  if (gonderisBagli(state,"youtube",x)) return null;
   if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.YOUTUBE_REFRESH_TOKEN) { log("v2 post: youtube — açar yoxdur"); return null; }
   const YT = require("../youtube.cjs"), buf = fs.readFileSync(file);
   const opt = { ...YT.options(env), xeberSon: x.xeberSon || null, retryMs: 1000, notify: false };
   const tok = await YT.token(f, env);
-  if (x.xeberSon && Date.now() >= x.xeberSon) return null;
+  if ((x.xeberSon && Date.now() >= x.xeberSon) || gonderisBagli(state,"youtube",x)) return null;
   const session = await YT.startUpload(f, tok.access, YT.resourceOf(metaOf(x), opt), buf.length, opt);
   if (!session?.session) { ytFasile(state,session?.reason,YT,log); log(`v2 post: youtube — sessiya yoxdur (${session?.reason || "?"})`); return null; }
-  if (vaxtBitdi(x)) return null;
+  if (vaxtBitdi(x) || gonderisBagli(state,"youtube",x)) return null;
   derc?.("youtube");
   const sent = await YT.sendFile(f, session.session, buf, opt);
   if (!sent?.ok) {
@@ -247,7 +248,7 @@ async function youtube(file, x, deps) {
   return { net: "youtube", id, link: `https://youtu.be/${id}` };
 }
 const tiktok = (file,x,deps) => C.hesab("tiktok",x,() => {
-  if (!temizMontaj(file,x,deps)) return null;
+  if (gonderisBagli(deps.state,"tiktok",x) || !temizMontaj(file,x,deps)) return null;
   // Əvvəlki yükləmə gözləyərkən son yer dolmuş ola bilər. Yalnız
   // ayrıca gələn təsdiqli qaralamanın öz rezervi yoxdur.
   if (deps.qaralamaSon) {
@@ -291,7 +292,7 @@ async function paylas(file, x, deps) {
   if (yalniz.includes("tiktok")) isler.push(["tiktok", tiktok(file,x,d).then(catdi)]);
   if (x.sahib && yalniz.includes("telegram")) isler.push(["telegram", C.hesab("telegram",x,async () => {
     if (!d.env.TELEGRAM_BOT_TOKEN || !d.env.TELEGRAM_CHAT) return null;
-    if (!temizMontaj(file,x,d)) return null;
+    if (gonderisBagli(d.state,"telegram",x) || !temizMontaj(file,x,d)) return null;
     d.derc("telegram");
     const r = await require("./kanal.cjs").gonder(file,x,d);
     if (!r) sorusuldu.delete("telegram"); // API açıq şəkildə qəbul etmədi

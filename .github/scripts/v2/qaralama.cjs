@@ -2,6 +2,7 @@
 // Eyni hesabın bütün göndərişləri eyni şifrəli token zəncirini və publish_id jurnalını işlədir.
 const V = require("../veziyyet.cjs"), TT = require("../tiktok.cjs");
 const Q = require("./qayda.cjs");
+const { gonderisBagli } = require("./ritm.cjs");
 const fs = require("node:fs"), crypto = require("node:crypto");
 const iz = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
@@ -165,8 +166,11 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   const saat = () => env.GITHUB_ACTIONS === "true" ? Date.now() : now;
   const son = x.sahib ? Q.qaralamaSon(x,meta.rezT ? meta.rezT*1000 : now,qutuLimit && Number.isFinite(tikSon)) : Infinity;
   const muddet = Math.min(son, tikSon ?? Infinity);
-  const aktual = () => saat() < muddet;
-  if (!aktual()) { log("v2 post: tiktok — sahibin göndəriş müddəti keçib"); return null; }
+  const aktual = () => {
+    const vaxt = saat();
+    return vaxt < muddet && !gonderisBagli(hal,"tiktok",x,vaxt);
+  };
+  if (!aktual()) { log("v2 post: tiktok — göndəriş bağlanıb və ya müddəti keçib"); return null; }
   if (razi) meta.sahibBot = 1;
   const video = { meta, file };
   const v2Berpa = v => v === video && Q.berpa(x,env,false,now) && x._berpa.nets.includes("tiktok") &&
@@ -174,6 +178,7 @@ async function tiktok(file, x, { env, fetch: f, log, tesdiq, state:hal, tikSon, 
   // Eyni ID ilə saxlanan qəbzi də yalnız əsl əmrin özünə qaytar.
   if ((x._berpa || meta.id.startsWith("berpa-")) && !v2Berpa(video)) return null;
   const { state, save } = await anbar(env, f);
+  if (!aktual()) return null;
   const opt = ayar(env);
   if (hal?.gozle?.some(g=>gozleyir(g,now))) opt.TIKTOK_QUTU_TEZ="1";
   const once = state.posted?.[meta.id];

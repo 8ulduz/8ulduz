@@ -2,6 +2,8 @@
 // Hədd hər hesabın öz qəbzlərinə aiddir. Eyni montaj Facebook-da
 // paylaşıla bilər, Instagram-ın növbəti yeri üçün təzə xəbər seçiləcək.
 const Q = require("./qayda.cjs");
+const VB = require("../video-blok.cjs");
+const Nezaret = require("./nezaret.cjs");
 const SAAT = 3600e3, GUN = 24 * SAAT;
 // Sahib, 2026-12-24: təzə yerli xəbər bu aranı gözləmir, altı dəqiqəyə
 // köhnəlir. Saatlıq hədd və hesab fasiləsi xəbərə də aiddir.
@@ -16,6 +18,35 @@ const ayri = (env,n) => env.VIDEO_META_REDAKSIYA==="1" && metadir(n);
 // Sonrakı yükləmə, cavabsız dərc və qəbz öz yerini saxlayır.
 const bosaldi = (p,n) => p.pay==="sahib" && !!p.cehdVaxt?.[n] &&
   p.derceCatmadi?.[n]===p.cehdVaxt[n];
+// Nəzarətçi qaydanı erkən götürə və ya qısalda bilər. Hər uğurlu oxunuş
+// yalnız onun öz fasilələrini əvəz edir. Platformanın həddi jurnalda qalır.
+function nezaretYenile(state, blok, now) {
+  const evvel = state.nezaretFasile;
+  if (evvel?.t > now) return [];
+  Nezaret.yenile(state,blok,now);
+  if (!blok) {
+    state.nezaretFasile = {...evvel, t:now, bagli:true};
+    return [];
+  }
+  const sonlar = VB.fasileler(blok,now);
+  const daimi = VB.aktiv(blok,now).filter(b=>b.tip==="fasile" && b.sebeke && b.bitir==null).map(b=>b.sebeke);
+  state.nezaretFasile = {t:now, sonlar, daimi, bagli:!!VB.umumiBlok(blok,now,true)};
+  return Object.entries(sonlar).filter(([n,t]) => evvel?.sonlar?.[n] !== t);
+}
+function nezaretSonu(state,n,now) {
+  const b = state?.nezaretFasile;
+  // Təkrar yoxlama vaxtı icazə deyil. İşçi gecikəndə də daimi fasilə
+  // və ya oxunmayan nəzarətçi yalnız yeni düzgün cavabla açıla bilər.
+  return Math.max(b?.sonlar?.[n] || 0, b?.bagli || b?.daimi?.includes(n) ? now+120000 : 0);
+}
+function fasileSonu(state,n,now) {
+  return Math.max(state?.fasileSon?.[n] || 0, nezaretSonu(state,n,now));
+}
+function gonderisBagli(state,n,x,now=Date.now()) {
+  // Qaralama qutusunun yerli gözləməsini TikTok özü yenidən yoxlayır.
+  const son = n==="tiktok" ? nezaretSonu(state,n,now) : fasileSonu(state,n,now);
+  return son>now || !!Nezaret.sebeb(state,x,now);
+}
 function hedefler(env, x) {
   const adlar = [];
   if (env.VIDEO_FACEBOOK !== "0" && !(env.VIDEO_FB_UZUN === "0" && fbSehife(x))) adlar.push("facebook");
@@ -76,7 +107,7 @@ function hesab(state, net, now, minimum = false, ayrica = false) {
   // Hesabın günü gecə yarısından əvvəlki rezervlə deyil, qəbzlə başlayır.
   posted.sort((a,b) => a.t - b.t);
   const pay = Q.bolgu({posted}, now, minimum);
-  const fasileSon = state.fasileSon?.[net] || 0;
+  const fasileSon = fasileSonu(state,net,now);
   // Qəbzlər montaj sırasından fərqli gələ bilər. Əlavə göndərişlər
   // redaksiyanın son qəbzini və sürüşən saatını irəli çəkmir.
   vaxtlar.sort((a,b) => b-a);
@@ -118,7 +149,7 @@ function sahibQutu(state,now,env) {
 }
 function sahibVaxti(state,n,now,env) {
   if (n==="tiktok") return sahibQutu(state,now,env).novbeti;
-  return ayri(env,n) ? state.fasileSon?.[n] || 0 : hesab(state,n,now).novbeti;
+  return ayri(env,n) ? fasileSonu(state,n,now) : hesab(state,n,now).novbeti;
 }
 // TikTok-un gələnlər qutusundakı qaralama açıq paylaşım deyil.
 // Artıq təsdiq edilmiş montajı ayrıca çatdıranda ictimai 60/40
@@ -250,4 +281,4 @@ function hesabat(plan) {
       " AZ " + h.az + "/" + Q.AZ_SAY + " digər " + h.tesdiq + "/" + (Q.AZ_ONLUQ-Q.AZ_SAY))
   ).join(", ");
 }
-module.exports = { avtoQutuYeri, hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin, xeberHeddi };
+module.exports = { nezaretYenile, fasileSonu, gonderisBagli, avtoQutuYeri, hedefler, payOf, fbSehife, hesab, sahibVaxti, qaralamaYeri, plan, kinoYeri, teklifYeri, hesabat, xeberGozlesin, xeberHeddi };

@@ -13,7 +13,8 @@ function oxu(file) {
 function yaz(file, state) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(state));
+  // Nəzarətçinin son cavabı yalnız cari işçiyə aiddir.
+  fs.writeFileSync(tmp, JSON.stringify({...state,nezaretFasile:undefined}));
   fs.renameSync(tmp, file);
 }
 function gor(state, id, now) {
