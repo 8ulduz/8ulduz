@@ -15,10 +15,6 @@ v2 mərhələ: xeber kadr +1827 ms, cəm 2016 ms · 17:54:31
 v2 mərhələ: xeber yoxlama +1331 ms, cəm 3347 ms · 17:54:32
 v2 mərhələ: xeber nitq +2617 ms, cəm 5964 ms · 17:54:35
 v2 ölçü: baxis axtaris 4 s, boya 0 s (0), qelem 38 s (99), cem 66 s, video 29 s, 540x540, yuk 5.3 · 17:54:46
-v2 post: rss-7d7991e3419916113f9a — hazır video getmədi: 6 dəqiqə həddi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11798dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8347dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8395dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8838dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4345dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 166dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber basliq +20219 ms, cəm 26183 ms · 17:54:55
 v2 montaj: önbaxış xəbərə yol verir · 17:54:55
 v2 mərhələ: xeber ffmpeg +3 ms, cəm 26186 ms · 17:54:55
@@ -74,6 +70,11 @@ v2 mərhələ: xeber2 basliq +5509 ms, cəm 18094 ms · 17:55:59
 v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 18094 ms · 17:55:59
 v2 ölçü: xeber2 başlayır, video 32 s, nişan 0, başlıq 0, qalan 335 s · 17:55:59
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11799dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8349dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8396dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8839dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4346dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 167dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 skip: 2138668978943750616 — mövzu seçimi bağlıdır
 v2 skip: 2138667269236355533 — mövzu seçimi bağlıdır
 v2 skip: 2138666994711056715 — mövzu seçimi bağlıdır
@@ -91,5 +92,4 @@ v2 skip: ig-18106384895535013 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər növbə 22:06:09 gün AZ 25 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 22:08:48 gün AZ 24 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 6 namizəd (başqa 5, təhlükəsizlik 1): 2135726299671142863 11799dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8349dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8396dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8839dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4346dəq sahibin videosu artıq paylaşılıb | 2138653657545486338 167dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4537 ms — gələn 201, blok 22, köhnə 8, təkrar 99, sahib 0, təcili 0, az 2, dünya 35, geniş 0, 6dəq-az 2, kvota-az 0
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 secim: 4783 ms — gələn 201, blok 22, köhnə 8, təkrar 99, sahib 0, təcili 0, az 2, dünya 35, geniş 0, 6dəq-az 2, kvota-az 0
