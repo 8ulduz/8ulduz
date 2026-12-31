@@ -52,6 +52,76 @@ test("kino: the site gives the file itself — Rutube API m3u8 (≤ 720p variant
   assert.equal(await K.hlsSec("https://bl.rutube.ru/route/x.m3u8", fetchOf({ "https://bl.rutube.ru/route/x.m3u8": "#EXTM3U\n#EXTINF:10,\nseg1.ts\n" })), "https://bl.rutube.ru/route/x.m3u8", "variant yoxdur — ünvan özü");
 });
 
+test("kino: HLS 720p üstünlüyü minimumdan aşağı 360p variantına salmır",async()=>{
+  const id="a".repeat(32), master="https://bl.rutube.ru/video.m3u8";
+  const f=html=>fetchOf({"https://rutube.ru/api/play/options/":JSON.stringify({video_balancer:{m3u8:master}}),[master]:html});
+  const sec=(text,minH)=>K.SAYT.rutube.fayl(id,f(text),minH);
+  const iki=MASTER.replace(/#EXT-X-STREAM-INF:[^\n]*x720\n[^\n]*\n/,"");
+  assert.match((await sec(iki,480)).url,/1080\.m3u8$/);
+  assert.match((await sec(iki,300)).url,/360\.m3u8$/);
+  assert.match((await sec(MASTER,900)).url,/1080\.m3u8$/);
+  assert.match((await sec(MASTER,480)).url,/720\.m3u8$/);
+  const qiriq="#EXT-X-STREAM-INF:RESOLUTION=1280x720\nhttps://[\n#EXT-X-STREAM-INF:RESOLUTION=1280x720\n";
+  assert.match((await sec(qiriq+iki,480)).url,/1080\.m3u8$/);
+  await assert.rejects(sec(MASTER,1200),{code:"HLS_MIN_H",h:1080});
+  await assert.rejects(sec(MASTER.replaceAll("river.rutube.ru","example.invalid"),480),/HLS variantı/);
+  await assert.rejects(K.SAYT.rutube.fayl(id,fetchOf({"https://rutube.ru/api/play/options/":
+    JSON.stringify({isPrivate:true,video_balancer:{m3u8:master}})})),/Rutube faylı vermədi/);
+});
+
+test("kino: OK.ru pleyeri boş vidcetdən sonra tapılır, film nömrəsi və minimum keyfiyyət qorunur",async()=>{
+  const id="5810029988", u="https://vd403.okcdn.ru/film.m3u8";
+  const attr=o=>'<div data-options="'+JSON.stringify(o).replace(/"/g,"&quot;")+'"></div>';
+  const player=md=>attr({flashvars:{metadata:{hlsManifestUrl:u,...md}}});
+  const sec=html=>K.SAYT.ok.fayl(id,fetchOf({
+    ["https://ok.ru/videoembed/"+id]:html,[u]:MASTER.replaceAll("river.rutube.ru","vd403.okcdn.ru")
+  }),800);
+  assert.match((await sec(attr({})+player({}))).url,/1080\.m3u8$/);
+  const yad=player({movie:{id:"888888"},hlsManifestUrl:"https://vd403.okcdn.ru/basqa.m3u8"});
+  assert.match((await sec(yad+player({movie:{id}}))).url,/1080\.m3u8$/);
+  assert.match((await sec(player({videoId:Number(id)})+yad)).url,/1080\.m3u8$/);
+});
+
+test("kino: ziddiyyətli, başqa, bağlı və ya qorumalı pleyer üçün manifest sorğusu getmir",async()=>{
+  const id="5810029988", u="https://vd403.okcdn.ru/film.m3u8";
+  const player=(md,fv={})=>"<div data-options='"+JSON.stringify({flashvars:{metadata:JSON.stringify({hlsManifestUrl:u,...md}),...fv}})+"'></div>";
+  const yad=player({movie:{id:"888888"}}), ok=player({movie:{id}});
+  for(const html of [
+    yad, yad+player({}),player({})+player({}),player({movie:{id},videoId:"123456"}),
+    ok+player({movie:{id},hlsManifestUrl:"https://vd403.okcdn.ru/basqa.m3u8"}),
+    player({movie:{id,available:false}})+ok,player({movie:{id},status:"PRIVATE"})+ok,
+    player({movie:{id},drm:true}),player({movie:{id}},{blocked:true}),player({video_id:"123456"}),
+    player({movie:{id},hlsManifestUrl:"https://example.invalid/film.m3u8"}),
+    "<!--"+ok+"--><script>"+ok+"</script>"
+  ]) {
+    let say=0;
+    await assert.rejects(K.SAYT.ok.fayl(id,async()=>{say++;return {ok:true,text:async()=>html};}),/OK.ru/);
+    assert.equal(say,1);
+  }
+});
+
+test("kino: köhnə 360p HLS ölçüsü yenilənir, məlum zəif nüsxə və ölçülməyən axın keçmir",async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"kino-hls-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const id="a".repeat(32),ak="rutube:"+id,z={sayt:"rutube",id}, o=K.options({KINO_MIN_H:"800"});
+  const state={kd:{[ak]:{h:360}}};
+  const kat={...KAT,menbeler:[{...ULDUZ,fayllar:[z]}]};
+  const master="https://bl.rutube.ru/video.m3u8";
+  const f=fetchOf({"https://rutube.ru/api/play/options/":JSON.stringify({video_balancer:{m3u8:master}}),[master]:MASTER});
+  const prob=[],yuk=[];
+  const sec=h=>K.hazirla({now:NOW,state,env:{KINO_VIDEO:"1",KINO_MIN_H:"800"},dir,policy,fetch:f,log:()=>{},deps:{
+    siyahi:()=>kat,uzunluq:url=>{prob.push(url);return {dur:4500,h};},parcaYukle:()=>{yuk.push(1);return "dayan";}
+  }});
+  assert.equal(K.nusxeler([{...z,h:360}],state.kd,o).length,0);
+  assert.equal(K.nusxeler([{sayt:"archive",id}],{["archive:"+id]:{h:360}},o).length,0);
+  await sec(0);
+  await sec(360);
+  await sec(360);
+  assert.deepEqual(prob,Array(2).fill("https://river.rutube.ru/1080.m3u8"));
+  assert.equal(state.kd[ak].hlsMinH,800);
+  assert.equal(yuk.length,0);
+});
+
 test("kino: the scene window — credits skipped, each window once, order mixed by day; a film with all windows used drops out", () => {
   const p = K.pencereSec("ulduz|1964", 4500, [], NOW);
   assert.ok(p.bas >= K.BAS_ATLA && p.bas + K.PENCERE_S <= 4500 - K.SON_ATLA, JSON.stringify(p));

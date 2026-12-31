@@ -111,12 +111,21 @@ const son=(net,p)=>Math.max(basla(p),p.cehdVaxt?.[net]||0)+
   (p.pay==="sahib" ? Q.PROSES_SAHIB_MS : Q.PROSES_XEBER_MS);
 const vaxt=(net,p,r)=>Number.isSafeInteger(r.t) && basla(p)<=r.t && r.t<=son(net,p);
 const dercId=(p,n)=>p.metaId?.[n] || p.dercId?.[n];
+// Limit bitəndə başqa hesabın gecikmiş qəbzi ümumi bitdi vaxtını
+// dəyişir. Yalnız həmin qəbzlə sübut olunan uzanmanı kənarlaşdır.
+// Naməlum bağlanma vaxtında əvvəlki geniş aralıq qüvvədə qalır.
+function kanalSon(p) {
+  const vaxt=son("telegram",p);
+  if (p.bitdi>vaxt && p.nets?.some(n=>n!=="telegram" &&
+      p.cehdVaxt?.[n]>vaxt && p.vaxt?.[n]===p.bitdi)) return vaxt;
+  return Math.max(vaxt,p.bitdi||0);
+}
 // Kanalda görünməmək dərc sorğusunun getmədiyini sübut etmir.
 // Yalnız iki tam, eyni oxunuşdan sonra araşdırmanı bağla. Dərcə
 // icazə, derceCatmadi və qəbul edilmiş hesabların siyahısı dəyişmir.
 function kanalAraligi(p,sira,tarix,now) {
   if (!sira?.size || !Q.deqiqBasliq(p.title,p.title) || p.title.length>=180 || dercId(p,"telegram")) return "";
-  const ilk=basla(p), bitdi=Math.max(son("telegram",p),p.bitdi||0);
+  const ilk=basla(p), bitdi=kanalSon(p);
   if (now<bitdi+10*DEQ) return "";
   const posts=[...sira.values()].sort((a,b)=>Number(a.id)-Number(b.id));
   if (posts.some((r,i)=>!/^[1-9]\d{0,9}$/.test(r.id) || r.t>now || (i && r.t<posts[i-1].t))) return "";
@@ -144,7 +153,9 @@ function vaxtidir(p,n,now) {
   const a=p.qebzYoxla?.[n];
   if (!a || a.cehd!==p.cehdVaxt[n]) return true;
   if (n==="telegram" && a.hal==="kanalda_yox") return false;
-  if (n==="telegram" && (a.araliq || !a.kanalBaxisi || (a.hal==="oxunmadi" && a.oxuCehd<3))) return now-a.t>=3*DEQ;
+  if (n==="telegram" && (a.araliq || !a.kanalBaxisi ||
+      (a.kanalSon!==kanalSon(p) && kanalSon(p)<p.bitdi) ||
+      (a.hal==="oxunmadi" && a.oxuCehd<3))) return now-a.t>=3*DEQ;
   return now-a.t >= DEQ*(a.say<2 ? 3 : a.say<4 ? 10 : 30);
 }
 // Hər iki istiqamətdə tək uyğunluq lazımdır. Bir ictimai nömrə iki
@@ -185,7 +196,7 @@ function tutusdur(yer,remote,net,list,data,now,yaz) {
       }
     }
     (p.qebzYoxla ||= {})[net]={t:now,cehd:a.cehd,hal,say:evvel?.cehd===a.cehd ? evvel.say+1 : 1,
-      ...(net==="telegram" && {kanalBaxisi:true,oxuCehd:data ? 0 : (evvel?.oxuCehd||0)+1}),...(araliq && {araliq})};
+      ...(net==="telegram" && {kanalBaxisi:true,kanalSon:kanalSon(p),oxuCehd:data ? 0 : (evvel?.oxuCehd||0)+1}),...(araliq && {araliq})};
     say++;
   }
   return {say,tapildi,...(baglandi && {baglandi})};

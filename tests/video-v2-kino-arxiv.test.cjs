@@ -121,6 +121,35 @@ test("Konsert, mahnı, xarici tədbir, süni səhnə və serial xəbəri arxivə
   }
   assert.equal(say,1);
 });
+test("Köhnə üsulla kəsilməyən tamaşa bir dəfə yenidən ölçülür, qadağa və fasilə qalır",async t=>{
+  const dir=qovluq(t), isler=isci(t), id="tg-kulis_az/6937", diger="tg-kulis_az/9025";
+  const hal=kohnedir();
+  hal.emn={[diger]:now+min};
+  S.namized(hal,now,dir,{...env,YAZI_KES_FAYL:"kes.json"},()=>{});
+  const kesim=isler[0].c.mesaj.kesim;
+  assert.ok(kesim.includes(id));
+  assert.ok(!kesim.includes(diger));
+  isler[0].c.emit("exit",0);
+  const sehneler=kat.sehneler.filter(s=>s.post==="6937" && s.kanal==="kulis_az");
+  const state={arxiv:{[id]:now-min},arxivFasile:{[id]:now+min}}, iz=[];
+  t.mock.method(MD,"probe",()=>({width:720,height:576,audio:false,duration:250}));
+  let say=0;
+  const sec=(s,opts={})=>S.arxiv({state:s,kat:{...kat,sehneler},dir,kino:[],now,kesim,
+    hesabat:x=>{if(x.yoxlama) iz.push(x.yoxlama);},f:async url=>{
+      if (new URL(url).hostname==="t.me") say++;
+      return cavab(html("kulis_az",6937,"“Sən həmişə mənimləsən” teletamaşasından fraqment","4:10"));
+    },...opts});
+  await sec(state);
+  delete state.arxivFasile[id];
+  await sec(state,{kesim:[]});
+  await sec({arxiv:{[id]:-1}});
+  await sec(structuredClone(state),{kino:[{id:"başqa",film:sehneler[0].ad,t:now/1000}]});
+  assert.equal(say,0);
+  assert.equal(await sec(state),null);
+  assert.equal(await sec(structuredClone(state)),null);
+  assert.equal(say,1);
+  assert.deepEqual(iz,["kesim","post","fayl","media","sesYox"]);
+});
 test("Uzun tamaşada iki dəqiqəlik səssiz girişdən sonra ilk bütöv dialoq tapılır, eyni post təkrar getmir",async t=>{
   const dir=qovluq(t), state={}, olculer=[], id="tg-kulis_az/6937";
   const sehneler=kat.sehneler.filter(s=>s.post==="6937" && s.kanal==="kulis_az");
