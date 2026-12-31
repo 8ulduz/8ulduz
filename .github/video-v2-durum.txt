@@ -74,12 +74,6 @@ v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 mix: Instagram baxışları alınmadı 
 v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
 v2 kino: yoxlanılır – O qızı tapın
-v2 skip: tg-publika_az1/54923 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-demokrataz/22637 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-telegrafmedia/42687 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-redaktoraaz/17865 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219760 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-apa_tv/42261 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138536762284888385 — təhlükəsizlik rəddi yapışıqdır (qan: Erzurumda faciəli qəzada 23 nəfərin həlak olması.)
 v2 skip: tg-Axaraz/144965 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-vesti_az/103052 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +87,9 @@ v2 secim: 9297 ms — gələn 175, blok 10, köhnə 18, təkrar 100, sahib 0, t�
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 fetch: AnewZ RSS 4/7, TikTok fasilə
 v2 fetch: TG axtarışı 33007 ms, cavab 79/79, müddət 28685 ms, yeni video var
+v2 fetch: AnewZ TV RSS 6/11, TikTok fasilə
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 16/1/0, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 33007 ms, müddət 28716 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra vaxt/1233/8/4/0,kes/175/8/4/0,vaxt/1079/8/5/0,kes/31/8/2/2,kes/64/8/2/0,kes/322/8/3/3,kes/135/8/3/1,kes/823/8/5/3,kes/891/8/6/6,vaxt/-/0/0/0,vaxt/-/0/0/0,vaxt/-/0/0/0,kes/691/8/2/2,vaxt/-/0/0/0,vaxt/-/0/0/0,vaxt/-/0/0/0,ok/1/8/5/5,kes/215/8/8/7, sorğu 1, saat 35/100
