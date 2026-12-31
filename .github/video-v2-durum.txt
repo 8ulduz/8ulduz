@@ -25,8 +25,6 @@ v2 montaj: sahib endirme alinmadi cəhd 61 · 09:56:42
 v2 montaj: baxis 2138550563507757200 — xarici replikalar səslə tutuşmadı · 09:56:42
 v2 montaj: baxis nitq replika cəhd 1 · 09:56:42
 v2 montaj: baxis cəhd 2 · 09:56:47
-v2 sahib: 0 növbədə, təzə 0
-v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 14:31:00 gün AZ 6 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 11321dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7870dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7918dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8361dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3868dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 59dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
@@ -74,10 +72,6 @@ v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 09:59:24
 v2 montaj: sahib basliq fakt cəhd 143 · 09:59:24
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 skip: tg-apa_tv/42261 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138536762284888385 — təhlükəsizlik rəddi yapışıqdır (qan: Erzurumda faciəli qəzada 23 nəfərin həlak olması.)
-v2 skip: tg-Axaraz/144965 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-vesti_az/103052 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18122121881114432 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219758 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-qaynarinfo/20336 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +87,9 @@ v2 fetch: yerli sayt 20/21, YouTube 51/59 (59), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 40485 ms, müddət 39592 ms, sayt fasilə 4, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,k404,ok,ok,lvaxt,lvaxt,ok,k404,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,xeta,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 kino: arxivdə 0 yeni namizəd, cəmi 55
+v2 fetch: IG sıra vaxt/1099/8/4/0,kes/40/8/4/0,kes/945/8/5/0,vaxt/1040/8/3/3,kes/116/8/2/0,kes/188/8/3/3,ok/1/8/3/1,kes/689/8/5/3,kes/756/8/6/6,vaxt/-/0/0/0,vaxt/-/0/0/0,vaxt/-/0/0/0,kes/557/8/2/2,vaxt/-/0/0/0,vaxt/-/0/0/0,vaxt/-/0/0/0,kes/821/8/5/5,kes/81/8/8/7, sorğu 1, saat 31/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 39593 ms, cavab 79/79, müddət 2292 ms, yeni video yoxdur
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 13, emalda 2, son saatda 1
