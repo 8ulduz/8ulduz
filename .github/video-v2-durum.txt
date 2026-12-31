@@ -29,10 +29,7 @@ v2 mərhələ: xeber2 nitq +0 ms, cəm 13103 ms · 10:49:52
 v2 mərhələ: xeber2 basliq +0 ms, cəm 13103 ms · 10:49:52
 v2 mərhələ: xeber2 ffmpeg +0 ms, cəm 13103 ms · 10:49:52
 v2 ölçü: xeber2 başlayır, video 17 s, nişan 1, başlıq 1, qalan 215 s · 10:49:52
-v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 mərhələ: xeber2 son-kadr +49431 ms, cəm 62534 ms · 10:50:41
-v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
-v2 mix: facebook son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 8 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 2/4 redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
 v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 11374dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7923dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7971dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8414dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3921dəq sahibin videosu artıq paylaşılıb | tg-globalinfo_az/52888 3dəq keçdi | tg-mediaaznews/219774 5dəq keçdi | 2138560392255193455 112dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 sec: true
@@ -74,14 +71,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-unikal_az/103090 — Monteneqroda tikinti sahəsində bədbəxt hadisə baş verib. · 10:52:00
 v2 montaj: xeber yoxlama redd cəhd 1 · 10:52:00
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
-v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisəyə səbəb buzlanma olub.)
-v2 skip: 2138560798209519892 — mövzu seçimi bağlıdır
-v2 skip: 2138560392255193455 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219766 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219765 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138554192067227882 — mövzu seçimi bağlıdır
 v2 skip: 2138553243101691910 — mövzu seçimi bağlıdır
@@ -93,3 +82,14 @@ v2 az: 8 namizəd (başqa 6, eyni 2): 2135726299671142863 11375dəq sahibin vide
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 11036 ms — gələn 189, blok 14, köhnə 9, təkrar 103, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
+v2 fetch: TG axtarışı 35050 ms, cavab 79/79, müddət 25969 ms, yeni video var
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 kino: yoxlanılır – Səbuhi
+v2 fetch: əlavə lent 62/66, fasilə 5, müddət 26010 ms, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 post: facebook — https://www.facebook.com/reel/2304498410467036
+v2 fetch: AnewZ RSS 5/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 10/11, TikTok fasilə
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 7/0/0, news24.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 35048 ms, müddət 27708 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,xeta,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
