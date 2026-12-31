@@ -139,6 +139,50 @@ function travelTime(r, id, log) {
   return { min: Math.round(r.duration / 60), typ: typical ? Math.round(typical / 60) : null, extra, normalSec: typical };
 }
 
+const samePoint = (a,b) => a[0]===b[0] && a[1]===b[1];
+// Düz hissəyə sonradan salınan aralıq koordinatları çıxar. Altı onluq
+// işarəli koordinatlarda yuvarlaqlaşdırma payı 0,2 metrdən azdır.
+// Hər nöqtəni bütöv parçaya görə yoxla ki, əyridə xəta yığılmasın.
+function straightSections(line) {
+  if (line.length < 3) return line;
+  const keep = new Set([0,line.length-1]), pending = [[0,line.length-1]];
+  while (pending.length) {
+    const [a,b] = pending.pop(), [x,y] = line[a];
+    const scale = Math.cos(y*Math.PI/180), dx = (line[b][0]-x)*scale, dy = line[b][1]-y;
+    const square = dx*dx+dy*dy;
+    let max = (0.18/111320)**2, split = -1, previous = 0;
+    for (let i=a+1; i<b; i++) {
+      const px = (line[i][0]-x)*scale, py = line[i][1]-y;
+      const t = square ? Math.max(0,Math.min(1,(px*dx+py*dy)/square)) : 0;
+      if (t<previous) { split=i; break; } // geri dönüşü düz xəttə çevirmə
+      previous=t;
+      const d = (px-t*dx)**2+(py-t*dy)**2;
+      if (d>max) { max=d; split=i; }
+    }
+    if (split>=0) {
+      keep.add(split);
+      pending.push([a,split],[split,b]);
+    }
+  }
+  return line.filter((_,i)=>keep.has(i));
+}
+// Eyni istiqamətli yol manevrlərə fərqli bölünə bilər. Qonşu addımların
+// ortaq nöqtəsini bir dəfə saxla. Ayrı parçaları bir-birinə bağlama.
+function streetShape(name, parts) {
+  const lines = [];
+  for (const pts of parts) {
+    let line = lines.at(-1);
+    if (!line || !samePoint(line.at(-1),pts[0])) {
+      line = [pts[0]];
+      lines.push(line);
+    }
+    for (let i=1; i<pts.length; i++)
+      if (!samePoint(line.at(-1),pts[i])) line.push(pts[i]);
+  }
+  if (lines.some(line=>line.length<2)) return null;
+  return fingerprint([name,lines.map(straightSections)]);
+}
+
 // Marşrutun hissələrini küçə adlarına görə toplayır: məsafə, ağır/çox ağır tıxac məsafəsi, vaxt və adi vaxt.
 function streets(route) {
   const by = new Map(), segments = new Map();
@@ -147,6 +191,11 @@ function streets(route) {
     let i = 0;
     for (const s of leg.steps || []) {
       const n = Math.max(0, (s.geometry?.coordinates?.length || 1) - 1), name = (s.name || s.ref || "").trim();
+      // Çatma göstərişi xəritədə [son, son] kimi də verilir. Onun 0 saniyəsi
+      // keçilən küçənin vaxtını silməsin. Hərəkət və dayanma vaxtını saxla.
+      const pts = s.geometry?.coordinates;
+      if (s.maneuver?.type==="arrive" && s.distance===0 && (s.duration===0 || s.duration==null)
+          && Array.isArray(pts) && pts.every(p=>validPoint(p) && samePoint(p,pts[0]))) continue;
       const row = name && (by.get(name) || by.set(name, { name, m: 0, heavy: 0, severe: 0, moderate: 0, known: 0, dur: 0, typ: 0 }).get(name));
       for (let k = 0; k < n && i < cong.length; k++, i++) {
         if (!row) continue;
@@ -167,8 +216,11 @@ function streets(route) {
   }
   for (const row of by.values()) {
     const parts = segments.get(row.name);
-    if (parts?.length && parts.every(a => Array.isArray(a) && a.every(validPoint)))
-      row.shape = fingerprint([row.name, parts]);
+    if (parts?.length && parts.every(a => Array.isArray(a) && a.every(validPoint))) {
+      row.shape = streetShape(row.name,parts);
+      // Cari günün əvvəlki formatlı proqnozunu yenidən soruşmadan oxu.
+      if (row.shape) row.stepShape = fingerprint([row.name,parts]);
+    }
   }
   return [...by.values()];
 }
@@ -362,7 +414,7 @@ async function run({ token, prev = {}, now = Date.now(), fetchFn = fetch, log = 
     for (const st of streets(r)) { // eyni küçə iki marşrutda: pis vəziyyət qalır
       const row = streetRow(st, route.dir, now), i = row ? rows.findIndex(x => x.id === row.id) : -1;
       if (!row || i >= 0 && worstFirst(rows[i], row) <= 0) continue;
-      const part = ref?.parts?.[st.shape];
+      const part = st.shape && (ref?.parts?.[st.shape] ?? ref?.parts?.[st.stepShape]);
       const night = Array.isArray(part) && Math.abs(part[1]-st.m)<=2 ? part[0] : null;
       Object.assign(row,durations(route,now,st.dur,st.typ,st.m,night));
       if (i >= 0) rows.splice(i, 1);
