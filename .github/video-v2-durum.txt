@@ -21,8 +21,6 @@ v2 montaj: xeber tg-mediaaznews/219774 — Bərpa və montaj vaxtı bitdi (timeo
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 10:51:12
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 44 s · 10:51:24
 v2 mərhələ: xeber endirme +0 ms, cəm 10269 ms · 10:51:35
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 8 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, xəbər 2/3, əlavə qəbz 0 xəbər açıq gün AZ 7 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 9 namizəd (başqa 6, eyni 2, keçdi 1): 2135726299671142863 11375dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7924dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7972dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8415dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3922dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73526 1dəq eyni hadisə barədə artıq iki xəbər var | tg-unikal_az/103090 1dəq keçdi | tg-globalinfo_az/52888 4dəq eyni video | 2138560392255193455 113dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: rss-9055e36bbafc24dc — yerli fayl var
 v2 mərhələ: xeber kadr +12751 ms, cəm 23020 ms · 10:51:47
@@ -73,14 +71,6 @@ v2 mərhələ: xeber nitq +0 ms, cəm 14390 ms · 10:53:05
 v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
 v2 kino: yoxlanılır – Şir evdən getdi
 v2 kino: fayl ünvanı alınmadı
-v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisəyə səbəb buzlanma olub.)
-v2 skip: 2138560798209519892 — mövzu seçimi bağlıdır
-v2 skip: 2138560392255193455 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219766 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219765 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138554192067227882 — mövzu seçimi bağlıdır
 v2 skip: 2138553243101691910 — mövzu seçimi bağlıdır
 v2 skip: 2138549469331284049 — mövzu seçimi bağlıdır
@@ -93,3 +83,13 @@ v2 secim: 11770 ms — gələn 190, blok 14, köhnə 9, təkrar 103, sahib 1, t�
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 10:53:16
 v2 montaj: sahib basliq fakt cəhd 239 · 10:53:16
 v2 fetch: IG sıra kes/51/8/4/0,kes/385/8/4/0,kes/352/8/6/0,kes/217/8/2/2,vaxt/455/8/3/0,kes/90/8/3/3,kes/251/8/3/1,kes/155/8/5/3,kes/690/8/6/6,vaxt/1959/8/2/2,kes/876/8/1/0,vaxt/1889/8/6/6,kes/616/8/2/2,kes/549/8/6/6,kes/515/8/3/0,vaxt/2080/8/8/8,kes/281/8/5/5,kes/839/8/8/7, sorğu 1, saat 95/100
+v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
+v2 kino: yoxlanılır – Böyük dayaq
+v2 fetch: əlavə lent 62/66, fasilə 5, müddət 12514 ms, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: TG axtarışı 38193 ms, cavab 79/79, müddət 13520 ms, yeni video yoxdur
+v2 fetch: AnewZ RSS 5/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
+v2 fetch: yerli sayt 0/21, YouTube 52/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 28, təzə sayt/yt/fb 7/0/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, bizim.media xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, baku.ws xeta, ntv.az xeta, modern.az xeta, olke.az xeta, www.bakupost.az xeta, gencexeber.az xeta, axar.az xeta, www.aznews.az xeta, azpolitika.info xeta, medianews.az xeta, aktual.media xeta, bax.tv xeta, lent_vaxt 2,
+v2 fetch: yerli dövrə 38194 ms, müddət 14406 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra lvaxt,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
