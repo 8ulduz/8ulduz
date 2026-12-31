@@ -1,8 +1,3 @@
-v2 gecikme: tg-globalinfo_az/52888 — Bakıda çoxmərtəbəli binalardan birinin yeraltı qarajında divarın bir hissəsi uçub. — aşkar 138 s (ilk oxunuş 40 s, növbə 98 s), endirmə 2 s, tərcümə 2 s, montaj 36 s, yükləmə 144 s, cəmi 376 s, təzə deyil facebook=https://www.facebook.com/reel/2304498410467036 instagram=https://www.instagram.com/reel/DhnDf73AoCV/
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 67 s · 10:56:35
-v2 mərhələ: xeber endirme +0 ms, cəm 594 ms · 10:56:35
-v2 mərhələ: xeber kadr +2475 ms, cəm 3069 ms · 10:56:38
-v2 mərhələ: xeber yoxlama +5921 ms, cəm 8990 ms · 10:56:44
 v2 mərhələ: xeber nitq +0 ms, cəm 8990 ms · 10:56:44
 v2 mərhələ: xeber basliq +0 ms, cəm 8990 ms · 10:56:44
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 325 s · 10:56:44
@@ -25,13 +20,6 @@ v2 mərhələ: sahib nitq +0 ms, cəm 8856 ms · 11:00:52
 v2 mərhələ: sahib basliq +0 ms, cəm 8856 ms · 11:00:52
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 11:01:01
 v2 montaj: sahib basliq fakt cəhd 147 · 11:01:01
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 11384dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7934dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7981dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8424dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3931dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 123dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 11385dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7934dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7981dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8424dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3931dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 123dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 11385dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7934dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7981dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8425dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3931dəq sahibin videosu artıq paylaşılıb | 2138560392255193455 123dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 3, dərc edilib 9, emalda 1, son saatda 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
@@ -75,9 +63,18 @@ v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 11386dəq sa
 v2 sahib: 0 növbədə, təzə 0
 v2 kino: Azərbaycan dilində uyğun nüsxə təsdiqlənmədi
 v2 kino: yoxlanılır – Qaraca qız
-v2 skip: tg-bizimmedia/133364 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18135234373700816 — mövzu seçimi bağlıdır
-v2 skip: tg-minval_az/175648 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 11387dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7936dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7983dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3933dəq sahibin videosu artıq paylaşılıb | tg-yenisabah/33214 1dəq eyni hadisə barədə artıq iki xəbər var | ig-18083204999742033 2dəq keçdi | 2138560392255193455 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 ölçü: xeber2 axtaris 2 s, boya 10 s (1), qelem 0 s (0), cem 28 s, video 9 s, 704x1116, yuk 7.1 · 11:03:36
+v2 mərhələ: xeber2 son-kadr +32493 ms, cəm 56381 ms · 11:03:36
+v2 mərhələ: xeber basliq +29581 ms, cəm 56437 ms · 11:03:36
+v2 mərhələ: xeber ffmpeg +758 ms, cəm 57195 ms · 11:03:37
+v2 ölçü: xeber başlayır, video 69 s, nişan 1, başlıq 1, qalan 272 s · 11:03:37
+v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
+v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 11387dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7936dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7984dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3934dəq sahibin videosu artıq paylaşılıb | tg-yenisabah/33214 1dəq eyni hadisə barədə artıq iki xəbər var | ig-18083204999742033 2dəq keçdi | 2138560392255193455 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-mediaaznews/219768 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-minval_az/175647 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisəyə səbəb buzlanma olub.)
 v2 skip: 2138560814223401011 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -90,6 +87,9 @@ v2 skip: 2138553243101691910 — mövzu seçimi bağlıdır
 v2 skip: 2138549469331284049 — mövzu seçimi bağlıdır
 v2 skip: tg-publika_az1/54923 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 15:31:39 gün AZ 9 digər 0 təsdiq 11 şəxsi 2, instagram son 60 dəq 3/4 redaksiya, xəbər 3/3, əlavə qəbz 0 xəbər növbə 15:29:13 gün AZ 8 digər 0 təsdiq 11 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 5 şəxsi 0
-v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 11387dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7936dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7983dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3933dəq sahibin videosu artıq paylaşılıb | tg-yenisabah/33214 1dəq eyni hadisə barədə artıq iki xəbər var | ig-18083204999742033 2dəq keçdi | 2138560392255193455 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 11387dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 7936dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 7984dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8427dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 3934dəq sahibin videosu artıq paylaşılıb | tg-yenisabah/33214 2dəq eyni hadisə barədə artıq iki xəbər var | ig-18083204999742033 2dəq keçdi | 2138560392255193455 125dəq 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 12789 ms — gələn 190, blok 15, köhnə 8, təkrar 103, sahib 0, təcili 0, az 3, dünya 31, geniş 0, 6dəq-az 3, kvota-az 0
+v2 secim: 11196 ms — gələn 190, blok 15, köhnə 8, təkrar 103, sahib 0, təcili 0, az 3, dünya 31, geniş 0, 6dəq-az 3, kvota-az 0
+v2 fetch: sahib növbəsi 156
+v2 fetch: əlavə lent 62/66, fasilə 5, müddət 25178 ms, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: TG axtarışı 32390 ms, cavab 79/79, müddət 25238 ms, yeni video yoxdur
