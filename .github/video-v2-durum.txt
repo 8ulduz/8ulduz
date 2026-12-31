@@ -73,9 +73,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:23:45 gün AZ 26 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 4 xəbər növbə 23:23:45 gün AZ 25 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11873dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8422dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8469dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8913dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4419dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138679072498802825 — mövzu seçimi bağlıdır
-v2 skip: 2138677955488539098 — mövzu seçimi bağlıdır
-v2 skip: 2138675549149004150 — mövzu seçimi bağlıdır
 v2 skip: 2138673423278813280 — mövzu seçimi bağlıdır
 v2 skip: tg-oxuaze/204899 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138671523338781013 — mövzu seçimi bağlıdır
@@ -93,3 +90,6 @@ v2 fetch: yerli sayt 0/20, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27
 v2 fetch: yerli dövrə 30125 ms, müddət 43322 ms, sayt fasilə 5, YT fasilə 0
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
 v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,icaze FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra kes/104/8/7/0,kes/1899/8/8/0,kes/1931/8/8/0,ok/1/8/2/2,kes/171/8/6/5,kes/74/8/2/2,kes/1618/8/2/0,kes/1648/8/5/3,kes/1866/8/2/1,kes/1745/8/4/4,kes/1581/8/0/0,vaxt/2182/8/6/6,kes/232/8/3/3,vaxt/4693/8/4/3,kes/268/8/3/0,kes/202/8/8/8,kes/141/8/7/7,vaxt/1964/8/8/7, sorğu 1, saat 33/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
