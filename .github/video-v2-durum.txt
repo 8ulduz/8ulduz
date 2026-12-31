@@ -37,7 +37,6 @@ v2 montaj: baxis 2138652767765856317 — real görüntü deyil: kart, şəkil, s
 v2 montaj: baxis yoxlama sekil cəhd 2 · 16:20:35
 v2 montaj: baxis cəhd 1 · 16:20:39
 v2 ölçü: baxis axtaris 5 s, boya 0 s (0), qelem 28 s (71), cem 48 s, video 17 s, 480x852, yuk 3.6 · 16:22:04
-v2 az: 5 namizəd (başqa 5): 2135726299671142863 11706dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8255dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8303dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8746dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4253dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər açıq gün AZ 21 digər 1 təsdiq 12 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 20:23:06 gün AZ 20 digər 1 təsdiq 12 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 6 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11706dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8255dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8303dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8746dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4253dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-fanat_az/32538 — Arda Gülər sevgilisinə futbol bacarığını göstərdi! — facebook, instagram
 v2 merhele: tg-fanat_az/32538 — aşkar 43 s (ilk oxunuş 38 s, növbə 5 s), endirmə 2 s, tərcümə 6 s, montaj 35 s, yükləmə 48 s, cəmi 364 s
 v2 gecikme: tg-fanat_az/32538 — Arda Gülər sevgilisinə futbol bacarığını göstərdi! — aşkar 43 s (ilk oxunuş 38 s, növbə 5 s), endirmə 2 s, tərcümə 6 s, montaj 35 s, yükləmə 48 s, cəmi 364 s, təzə deyil facebook=https://www.facebook.com/reel/1895793091613334 instagram=https://www.instagram.com/reel/DhnpeuyJQtd/
+v2 sec: demon başladı
