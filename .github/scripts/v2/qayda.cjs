@@ -541,7 +541,22 @@ function kinoAcar(ad) {
   const acar = basliqMetni(String(ad || "").toLocaleLowerCase("az").replace(/\((?:film|kinofilm)[^)]*\)/gu," "));
   return acar === "qaynana" ? "qayınana" : acar;
 }
-function kinoYeri(state, now, film, gun = 3) {
+// Dərc cavabı gəlməyən səhnə gündəlik saya düşmür. Başqa kanalda eyni
+// əsəri yeni video kimi seçmə, amma başqa əsərlərin növbəsini də saxlama.
+function kinoGozleyen(state) {
+  const gozleyen = new Map();
+  for (const p of [...(state.posted || []), ...(state.evvel || [])]) {
+    if (!p?.kino || !p.id || p.sahib || p.pay==="sahib" || p.nov==="sahib" || p.botTesdiq) continue;
+    const aciq = ["facebook","instagram","youtube"].some(n =>
+      !p.nets?.includes(n) && !dercsiz(p,n) &&
+      (p.cehdVaxt?.[n]>0 || (p.proses && (!p.hedefler || p.hedefler.includes(n)))));
+    if (!aciq) continue;
+    const id = String(p.id);
+    if (!gozleyen.has(id)) gozleyen.set(id,{id,film:kinoBasliq(p.film || p.title)});
+  }
+  return [...gozleyen.values()];
+}
+function kinoYeri(state, now, film, gun = 3, id) {
   if (state.posted?.some(p => p.kino && p.pay !== "sahib" && p.proses && now/1000 - p.t < 900)) return "kino göndərilir";
   const day = baku(now).day;
   const bu = (state.kino || []).filter(k => baku(k.t * 1000).day === day).sort((a, b) => b.t - a.t);
@@ -550,8 +565,10 @@ function kinoYeri(state, now, film, gun = 3) {
   if (son && now / 1000 - son < KINO_ARA_S) return `kino: sonuncu ${Math.round((now / 1000 - son) / 60)} dəq əvvəl (ara 6 saat)`;
   // Montajdan sonra uzaq qəbzlər dəyişə bilər. Başqa mənbənin
   // eyni əsərini son rezerv zamanı da yoxla.
-  if (film) {
+  if (film || id) {
     const ad = kinoAcar(film);
+    if (kinoGozleyen(state).some(p => (id && p.id===String(id)) || (ad && kinoAcar(p.film)===ad)))
+      return "kino: eyni əsərin dərc cavabı təsdiqlənməyib";
     if (ad && state.kino?.some(k => kinoAcar(k.film) === ad && now/1000 - k.t < gun*86400))
       return `kino: eyni əsər son ${gun} gündə verilib`;
   }
@@ -771,7 +788,7 @@ module.exports = {
   dercsiz,
   payNovu, elavePaylasim,
   menbeSetri,
-  kinoAcar,
+  kinoAcar, kinoGozleyen,
   berpa, berpaVaxti, menbe,
   HEDD, TEZE_DEQ, AZ_KVOTA_DEQ, SAHIB_TEZE_DEQ, TEZE_MIN_SAN, TEZE_MAX_SAN, TEZE_PAY, AZ_ONLUQ, AZ_SAY, TESDIQ_XEBER_SAN, TESDIQ_UZUN_SAN, TEKRAR_DEQ, KINO_GUN, KINO_ARA_S, KINO_MAX_S, REELS_MAX_S, SECIM_MS, POLL_MS, ISTISNA, REDLER, PILLE,
   ilkDerc, yalnizAd, montajQal, yeniden, xeberdir, mahni, baku, gunBasi, deqiqBasliq, eyniBasliq, eyniMovzu, azBasliq, menaliBasliq, butovSetirler, linksiz, yazi, kalkadir, hadisə, teze, tezePenceresinde, ilkVaxt, pencereKenar, secimHovuzu, tecilidir, tekrar, kinoYeri, kinoBasliq, siyasiMetn, sahibMesaji, sahibXeber, berpaMesaji, paketHesab, FASILEDE, redmi,
