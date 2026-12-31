@@ -33,7 +33,6 @@ v2 mərhələ: sahib basliq +203 ms, cəm 1328 ms · 18:25:09
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 18:25:18
 v2 montaj: sahib basliq fakt cəhd 272 · 18:25:18
 v2 montaj: baxis cəhd 1 · 18:27:37
-v2 sahib: 0 növbədə, təzə 0
 v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 26 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11831dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8381dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8428dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8871dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4378dəq sahibin videosu artıq paylaşılıb
@@ -71,8 +70,6 @@ v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 26 digər 1 təsdiq 16 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər açıq gün AZ 25 digər 1 təsdiq 16 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 5 namizəd (başqa 5): 2135726299671142863 11832dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8382dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8429dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8872dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4379dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
-v2 skip: tg-oxuaze/204899 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138671523338781013 — mövzu seçimi bağlıdır
 v2 skip: 2138670491720200444 — mövzu seçimi bağlıdır
 v2 skip: 2138668978943750616 — mövzu seçimi bağlıdır
 v2 skip: 2138667269236355533 — mövzu seçimi bağlıdır
@@ -93,3 +90,6 @@ v2 montaj: sahib endirme alinmadi cəhd 94 · 18:29:13
 v2 montaj: baxis 2138700342217121819 — montaj yarımçıq qaldı · 18:29:13
 v2 montaj: baxis basliq vaxt cəhd 1 · 18:29:13
 v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, saatın son yeri sahib üçündür
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 2163 ms, yeni video yoxdur
