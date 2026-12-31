@@ -33,11 +33,7 @@ v2 montaj: önbaxış xəbərə yol verir · 19:44:46
 v2 mərhələ: xeber2 ffmpeg +3544 ms, cəm 14742 ms · 19:44:46
 v2 ölçü: xeber2 başlayır, video 20 s, nişan 1, başlıq 1, qalan 267 s · 19:44:46
 v2 montaj: sahib cəhd 99 · 19:45:06
-v2 merhele: tg-xqazeti/43912 — aşkar 37 s (ilk oxunuş 29 s, növbə 8 s), endirmə 1 s, tərcümə 5 s, montaj 23 s, yükləmə 52 s, cəmi 136 s
 v2 gecikme: tg-xqazeti/43912 — Masazırda yerləşən obyektlərdən birində yanğın olub — aşkar 37 s (ilk oxunuş 29 s, növbə 8 s), endirmə 1 s, tərcümə 5 s, montaj 23 s, yükləmə 52 s, cəmi 136 s, təzə facebook=https://www.facebook.com/reel/1743023103832694
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10, emalda 1, son saatda 0
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
-v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11908dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8458dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8505dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8948dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4455dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/199138 2dəq keçdi
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 19:45:18
 v2 montaj: sahib endirme alinmadi cəhd 99 · 19:45:18
@@ -74,7 +70,11 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 10
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11910dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8459dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8506dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8949dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4456dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/199138 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138692914725163256 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
+v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11910dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8459dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8507dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8950dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4457dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/199138 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 hava: proqnoz və ya montaj alınmadı, yenidən yoxlanacaq
 v2 skip: ig-18141134332821613 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138690288814043328 — təhlükəsizlik rəddi yapışıqdır (qan: Avtobusun qəza əvvəli görüntüləri yayımlanıb.)
 v2 skip: 2138689142376554876 — mövzu seçimi bağlıdır
@@ -90,6 +90,6 @@ v2 skip: tg-Axaraz/144987 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 23:59:47 gün AZ 29 digər 1 təsdiq 20 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:53:30 gün AZ 27 digər 1 təsdiq 20 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 6 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 10 şəxsi 3
 v2 az: 6 namizəd (başqa 5, keçdi 1): 2135726299671142863 11910dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8459dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8507dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 8950dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4457dəq sahibin videosu artıq paylaşılıb | tg-reportnewsaz/199138 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4371 ms — gələn 234, blok 25, köhnə 20, təkrar 99, sahib 0, təcili 1, az 3, dünya 52, geniş 0, 6dəq-az 4, kvota-az 0
-v2 fetch: TG axtarışı 30000 ms, cavab 79/79, müddət 6447 ms, yeni video yoxdur
-v2 hava: 8ulduz.az proqnozu hazırlanır, 2027-01-01
+v2 secim: 4458 ms — gələn 234, blok 25, köhnə 20, təkrar 99, sahib 0, təcili 1, az 3, dünya 52, geniş 0, 6dəq-az 4, kvota-az 0
+v2 fetch: sahib növbəsi 159
+v2 fetch: əlavə lent 57/68, fasilə 3, müddət 11313 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
