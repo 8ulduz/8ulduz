@@ -1,21 +1,3 @@
-v2 mərhələ: xeber2 son-kadr +12923 ms, cəm 25672 ms · 07:32:53
-v2 mərhələ: sahib endirme +0 ms, cəm 473 ms · 07:32:53
-v2 mərhələ: sahib kadr +1098 ms, cəm 1571 ms · 07:32:54
-v2 mərhələ: sahib yoxlama +3104 ms, cəm 4675 ms · 07:32:57
-v2 mərhələ: sahib nitq +0 ms, cəm 4675 ms · 07:32:57
-v2 mərhələ: sahib basliq +0 ms, cəm 4675 ms · 07:32:57
-v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 113 s · 07:33:00
-v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 07:33:00
-v2 montaj: sahib basliq fakt cəhd 230 · 07:33:00
-v2 mərhələ: xeber2 endirme +0 ms, cəm 2489 ms · 07:33:03
-v2 mərhələ: xeber2 kadr +2101 ms, cəm 4590 ms · 07:33:05
-v2 mərhələ: xeber2 yoxlama +480 ms, cəm 5071 ms · 07:33:05
-v2 mərhələ: xeber2 nitq +206 ms, cəm 5276 ms · 07:33:05
-v2 mərhələ: xeber2 basliq +58 ms, cəm 5335 ms · 07:33:05
-v2 mərhələ: xeber2 ffmpeg +203 ms, cəm 5538 ms · 07:33:06
-v2 ölçü: xeber2 başlayır, video 12 s, nişan 1, başlıq 0, qalan 239 s · 07:33:06
-v2 mərhələ: xeber son-kadr +31114 ms, cəm 40957 ms · 07:33:06
-v2 mərhələ: xeber2 son-kadr +10322 ms, cəm 15860 ms · 07:33:16
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 86 s · 07:35:02
 v2 mərhələ: xeber endirme +0 ms, cəm 489 ms · 07:35:02
 v2 montaj: xeber tg-xeberleroxu/182560 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 07:35:09
@@ -38,50 +20,67 @@ v2 ölçü: xeber başlayır, video 32 s, nişan 3, başlıq 1, qalan 241 s · 0
 v2 ölçü: xeber axtaris 4 s, boya 28 s (91), qelem 37 s (267), cem 105 s, video 32 s, 720x1280, yuk 3.1 · 07:42:22
 v2 mərhələ: xeber son-kadr +105968 ms, cəm 201136 ms · 07:42:22
 v2 gecikme: tg-globalinfo_az/52958 — Dünən Dənizkənarı Milli Parkda Dünya Azərbaycanlılarının Həmrəyliyi Günü və Yeni il münasibətilə möhtəşəm konsert proqramı keçirilib. — aşkar 24 s (ilk oxunuş 22 s, növbə 2 s), endirmə 2 s, tərcümə 9 s, montaj 194 s, yükləmə 28 s, cəmi 265 s, təzə facebook=https://www.facebook.com/reel/2565654393957344
-v2 post: instagram — 24 saatlıq hədd dolub: 91/100 (son 10 yer şəkilli postlarındır)
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 1, son saatda 0
+v2 montaj: kino cəhd 1 · 07:45:01
 v2 post: tg-mediaaznews/219885 — qalan hesab getmədi
 v2 post: tg-globalinfo_az/52958 — yerli fayl var
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12629dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9178dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9226dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5176dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2381dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54961 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 55 s · 07:45:35
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12629dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9178dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9226dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5176dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2381dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54961 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber endirme +0 ms, cəm 2525 ms · 07:45:37
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 12:00:31 gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12629dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9178dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9226dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5176dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2381dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54961 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 26 s · 07:45:40
 v2 post: instagram — son 24 saatda API ilə 91/100
 v2 post: instagram — 24 saatlıq hədd dolub: 91/100 (son 10 yer şəkilli postlarındır)
+v2 mərhələ: xeber2 endirme +0 ms, cəm 224 ms · 07:45:40
+v2 mərhələ: xeber kadr +3261 ms, cəm 5786 ms · 07:45:40
+v2 mərhələ: xeber yoxlama +421 ms, cəm 6207 ms · 07:45:41
 v2 post: tg-globalinfo_az/52958 — qalan hesab getmədi
+v2 mərhələ: xeber2 kadr +2512 ms, cəm 2736 ms · 07:45:43
+v2 mərhələ: xeber2 yoxlama +424 ms, cəm 3160 ms · 07:45:43
+v2 mərhələ: xeber nitq +2986 ms, cəm 9193 ms · 07:45:44
+v2 mərhələ: xeber2 nitq +2922 ms, cəm 6082 ms · 07:45:46
+v2 mərhələ: xeber basliq +2940 ms, cəm 12133 ms · 07:45:47
+v2 montaj: önbaxış xəbərə yol verir · 07:45:48
+v2 mərhələ: xeber ffmpeg +949 ms, cəm 13082 ms · 07:45:48
+v2 ölçü: xeber başlayır, video 35 s, nişan 2, başlıq 1, qalan 290 s · 07:45:48
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12627dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9176dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9224dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9667dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5174dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2379dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12629dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9178dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9226dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5176dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2381dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54961 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-minval_az/175685 — yerli fayl var
-v2 kino: yoxlanılır – Qəm pəncərəsi
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 1, son saatda 0
 v2 post: instagram — son 24 saatda API ilə 91/100
 v2 post: instagram — 24 saatlıq hədd dolub: 91/100 (son 10 yer şəkilli postlarındır)
 v2 post: tg-minval_az/175685 — qalan hesab getmədi
 v2 post: tg-mediaaznews/219885 — yerli fayl var
 v2 post: instagram — son 24 saatda API ilə 91/100
 v2 post: instagram — 24 saatlıq hədd dolub: 91/100 (son 10 yer şəkilli postlarındır)
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12629dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9179dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9226dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5176dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2382dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54961 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-mediaaznews/219885 — qalan hesab getmədi
 v2 post: tg-globalinfo_az/52958 — yerli fayl var
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12627dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9177dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9224dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9667dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5174dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2380dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12629dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9179dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9226dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5176dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2382dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54961 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber2 basliq +21213 ms, cəm 27295 ms · 07:46:07
 v2 post: instagram — son 24 saatda API ilə 91/100
 v2 post: instagram — 24 saatlıq hədd dolub: 91/100 (son 10 yer şəkilli postlarındır)
+v2 mərhələ: xeber2 ffmpeg +790 ms, cəm 28086 ms · 07:46:08
+v2 ölçü: xeber2 başlayır, video 115 s, nişan 2, başlıq 1, qalan 304 s · 07:46:08
 v2 post: tg-globalinfo_az/52958 — qalan hesab getmədi
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12627dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9177dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9224dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9667dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5174dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2380dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tg-minval_az/175685 — yerli fayl var
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 1, son saatda 0
-v2 post: instagram — son 24 saatda API ilə 91/100
-v2 post: instagram — 24 saatlıq hədd dolub: 91/100 (son 10 yer şəkilli postlarındır)
-v2 post: tg-minval_az/175685 — qalan hesab getmədi
-v2 post: tg-mediaaznews/219885 — yerli fayl var
-v2 post: instagram — son 24 saatda API ilə 91/100
-v2 post: instagram — 24 saatlıq hədd dolub: 91/100 (son 10 yer şəkilli postlarındır)
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-modern_azz/97378 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-minval_az/175687 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-modern_azz/97374 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138892984775008288 — mövzu seçimi bağlıdır
 v2 skip: tg-news24azz/10163 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18057694130602294 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-bizimmedia/133390 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -90,6 +89,7 @@ v2 skip: 2138877598889541645 — mövzu seçimi bağlıdır
 v2 skip: 2138870829974716886 — mövzu seçimi bağlıdır
 v2 skip: tg-cenublu_az/32945 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 74 xəbər növbə 11:57:54 gün AZ 19 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12628dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9177dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9224dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9667dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5174dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2380dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12630dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9179dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9226dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5176dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2382dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54961 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3933 ms — gələn 150, blok 3, köhnə 8, təkrar 103, sahib 0, təcili 0, az 0, dünya 19, geniş 0, 6dəq-az 0, kvota-az 0
+v2 secim: 4389 ms — gələn 151, blok 4, köhnə 8, təkrar 103, sahib 0, təcili 1, az 1, dünya 18, geniş 0, 6dəq-az 2, kvota-az 0
+v2 post: tg-minval_az/175685 — yerli fayl var
