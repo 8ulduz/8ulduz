@@ -75,12 +75,6 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 12797dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis 2138926547453317595 — montaj yarımçıq qaldı · 10:34:16
 v2 montaj: baxis ffmpeg vaxt cəhd 1 · 10:34:16
-v2 skip: tg-modern_azz/97387 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138923204966289760 — mövzu seçimi bağlıdır
-v2 skip: ig-18168714880566576 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-oxuaze/204949 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-baku_es/77544 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-kulis_az/18005 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-xqazeti/43955 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219891 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-lent_az/85472 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +87,9 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12798dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9347dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9394dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9837dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5344dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2550dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 7652 ms — gələn 185, blok 4, köhnə 19, təkrar 103, sahib 0, təcili 0, az 0, dünya 37, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 60/65, fasilə 6, müddət 25022 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 20/20, YouTube 53/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 9/2/0, lent_vaxt 1, lent_404 2, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 31923 ms, müddət 25022 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra vaxt/1312/8/6/0,kes/537/8/6/0,kes/764/8/8/0,kes/67/8/3/3,kes/37/8/3/0,kes/501/8/4/4,vaxt/1148/8/3/0,kes/365/8/5/5,kes/222/8/6/6,ok/0/8/3/3,vaxt/1377/8/3/1,kes/184/8/5/5,kes/139/8/3/3,kes/794/8/2/2,kes/732/8/3/0,vaxt/1411/8/7/7,vaxt/1346/8/4/4,kes/100/8/7/7, sorğu 1, saat 69/100
