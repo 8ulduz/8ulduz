@@ -36,9 +36,6 @@ v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 78 s · 16:48:33
 v2 mərhələ: xeber2 endirme +0 ms, cəm 12268 ms · 16:48:45
 v2 montaj: xeber2 tg-bakutvxeber/139021 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 16:49:10
 v2 montaj: xeber2 endirme tekrar cəhd 1 · 16:49:10
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13173dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9722dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9769dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10213dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5719dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2925dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73601 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, son saatda 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 20:54:31 gün AZ 36 digər 1 təsdiq 4 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər növbə 20:54:56 gün AZ 35 digər 1 təsdiq 4 şəxsi 9, youtube son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13173dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9722dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9770dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10213dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5720dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2925dəq sahibin videosu artıq paylaşılıb | tg-bakuplus/73601 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +71,10 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 20:54:31 gün AZ 36 digər 1 təsdiq 4 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər növbə 20:54:56 gün AZ 35 digər 1 təsdiq 4 şəxsi 9, youtube son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13175dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9724dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9772dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10215dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5722dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2927dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 20:54:31 gün AZ 36 digər 1 təsdiq 4 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər növbə 20:54:56 gün AZ 35 digər 1 təsdiq 4 şəxsi 9, youtube son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13175dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9725dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9772dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10215dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5722dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2928dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
 v2 skip: 2139023846975889702 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32547 — mövzu seçimi bağlıdır
 v2 skip: 2139018814960341081 — mövzu seçimi bağlıdır
@@ -89,7 +90,6 @@ v2 skip: 2139000905131335839 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-lent_az/85486 — təhlükəsizlik rəddi yapışıqdır (qan: Qar uçqunu nəticəsində 30 nəfər ölüb, 26 nəfər itkin düşüb.)
 v2 skip: tg-bakutvxeber/139013 — təhlükəsizlik rəddi yapışıqdır (qan: Qar uçqunu baş verib.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər növbə 20:54:31 gün AZ 36 digər 1 təsdiq 4 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər növbə 20:54:56 gün AZ 35 digər 1 təsdiq 4 şəxsi 9, youtube son 60 dəq 4/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13175dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9725dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9772dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10215dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5722dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2928dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13176dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9725dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9772dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10215dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5722dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2928dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 12014 ms — gələn 201, blok 18, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 10dəq-az 0, kvota-az 0
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 11349 ms — gələn 201, blok 18, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 55, geniş 0, 10dəq-az 0, kvota-az 0
