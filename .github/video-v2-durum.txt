@@ -1,5 +1,3 @@
-v2 mərhələ: xeber endirme +0 ms, cəm 8817 ms · 16:07:01
-v2 mərhələ: xeber kadr +2579 ms, cəm 11396 ms · 16:07:03
 v2 mərhələ: xeber yoxlama +9187 ms, cəm 20583 ms · 16:07:13
 v2 montaj: xeber tg-oxuaze/204988 — real görüntü deyil: kart, şəkil, slayd və ya stok · 16:07:23
 v2 montaj: xeber yoxlama sekil cəhd 2 · 16:07:23
@@ -29,14 +27,10 @@ v2 ölçü: baxis axtaris 15 s, boya 0 s (0), qelem 130 s (283), cem 261 s, vide
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 16:12:13
 v2 montaj: sahib endirme alinmadi cəhd 179 · 16:12:13
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 233 s · 16:14:16
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13138dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9687dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9734dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10177dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5684dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2890dəq sahibin videosu artıq paylaşılıb | ig-18193286842420883 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber endirme +0 ms, cəm 5404 ms · 16:14:21
 v2 mərhələ: xeber kadr +1185 ms, cəm 6589 ms · 16:14:22
 v2 mərhələ: xeber yoxlama +859 ms, cəm 7449 ms · 16:14:23
 v2 mərhələ: xeber nitq +2389 ms, cəm 9838 ms · 16:14:25
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13138dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9687dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9734dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10178dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5684dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2890dəq sahibin videosu artıq paylaşılıb | ig-18193286842420883 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
@@ -75,6 +69,10 @@ v2 sahib: 0 növbədə, təzə 0
 v2 montaj: önbaxış xəbərə yol verir · 16:16:28
 v2 post: tiktok — jurnalın yazılması alınmadı, yenidən yoxlanacaq
 v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13140dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9689dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9737dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10180dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5687dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2892dəq sahibin videosu artıq paylaşılıb | ig-18193286842420883 6dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
 v2 skip: tg-fanat_az/32547 — mövzu seçimi bağlıdır
 v2 skip: 2139018814960341081 — mövzu seçimi bağlıdır
 v2 skip: 2139013792629412288 — mövzu seçimi bağlıdır
@@ -90,6 +88,8 @@ v2 skip: 2138992390350196855 — mövzu seçimi bağlıdır
 v2 skip: tg-vesti_az/103139 — təhlükəsizlik rəddi yapışıqdır (qan: Polisin ilkin məlumatına görə, qumbara partlayıb.)
 v2 skip: 2138991130968494591 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 8, youtube son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13140dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9689dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9737dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10180dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5687dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2892dəq sahibin videosu artıq paylaşılıb | ig-18193286842420883 6dəq keçdi
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13140dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9689dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9737dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10180dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5687dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2892dəq sahibin videosu artıq paylaşılıb | ig-18193286842420883 7dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 12387 ms — gələn 200, blok 15, köhnə 0, təkrar 102, sahib 0, təcili 0, az 1, dünya 59, geniş 0, 10dəq-az 1, kvota-az 0
+v2 secim: 11480 ms — gələn 201, blok 16, köhnə 0, təkrar 102, sahib 0, təcili 0, az 1, dünya 59, geniş 0, 10dəq-az 1, kvota-az 0
+v2 montaj: xeber ig-18193286842420883 — Bərpa və montaj vaxtı bitdi (timeout) · 16:16:59
+v2 montaj: xeber ffmpeg berpa cəhd 1 · 16:16:59
