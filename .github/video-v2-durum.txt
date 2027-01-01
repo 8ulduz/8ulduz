@@ -36,7 +36,6 @@ v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əs
 v2 montaj: sahib basliq fakt cəhd 296 · 23:52:33
 v2 gecikme: ig-18142412140655261 — Sumqayıt əhlinə salam — aşkar 154 s, endirmə 1 s, tərcümə 24 s, montaj 121 s, yükləmə 422 s, cəmi 738 s, təzə deyil facebook=https://www.facebook.com/reel/1730082865184983
 v2 montaj: sahib cəhd 116 · 00:03:35
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 00:03:40
 v2 montaj: sahib endirme alinmadi cəhd 116 · 00:03:40
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 04:11:34 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -75,9 +74,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər açıq gün AZ 12 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 04:11:34 gün AZ 11 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 7 namizəd (başqa 5, təhlükəsizlik 2): 2135726299671142863 12169dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8718dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8766dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9209dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4716dəq sahibin videosu artıq paylaşılıb | 2138770388050207120 73dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138747020210844028 166dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-cbctvaz/76398 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138771725424934972 — mövzu seçimi bağlıdır
 v2 skip: 2138770388050207120 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 skip: 2138767729465462892 — mövzu seçimi bağlıdır
 v2 skip: 2138763203613958653 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 7 namizəd (başqa 5, təhlükəsizlik 2): 2135726299671142863 12169dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8718dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8766dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9209dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4716dəq sahibin videosu artıq paylaşılıb | 2138770388050207120 73dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik) | 2138747020210844028 166dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4300 ms — gələn 187, blok 10, köhnə 5, təkrar 100, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/430/8/8/0,kes/370/8/7/0,kes/400/8/8/0,kes/310/8/6/6,kes/249/8/6/0,sebeke/802/8/3/3,kes/340/8/5/0,vaxt/862/8/4/3,kes/184/8/4/4,kes/123/8/4/4,kes/93/8/1/1,ok/1/8/7/7,kes/619/8/3/3,kes/589/8/7/7,vaxt/1167/8/2/0,vaxt/1910/8/8/8,kes/33/8/3/3,kes/460/8/8/8, sorğu 1, saat 99/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 13, emalda 1, son saatda 0
