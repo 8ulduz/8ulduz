@@ -73,13 +73,6 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13488dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10037dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10084dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10528dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6034dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3240dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, son saatda 1
-v2 skip: 2139101252902682742 — mövzu seçimi bağlıdır
-v2 skip: 2139099919214358696 — təhlükəsizlik rəddi yapışıqdır (usaq: Qutan uşaq bağçasına gələrək uşaqlarla ünsiyyət qurur.)
-v2 skip: 2139098225235869842 — mövzu seçimi bağlıdır
-v2 skip: 2139097098549075996 — mövzu seçimi bağlıdır
-v2 skip: 2139095020611489927 — mövzu seçimi bağlıdır
-v2 skip: 2139091792087695639 — mövzu seçimi bağlıdır
-v2 skip: 2139088343954505919 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisə sürücünün elektrikli velosipedlə hündürlükdən yıxılması nəticəsində baş verib.)
 v2 skip: 2139085500195422301 — mövzu seçimi bağlıdır
 v2 skip: 2139083209229148643 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139081727352152420 — mövzu seçimi bağlıdır
@@ -93,3 +86,10 @@ v2 secim: 9146 ms — gələn 212, blok 23, köhnə 0, təkrar 101, sahib 1, tə
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 22:04:47
 v2 montaj: sahib endirme alinmadi cəhd 202 · 22:04:47
 v2 fetch: TG axtarışı 30583 ms, cavab 69/92, keş 22, müddət 19298 ms, yeni video var, əskik azernews
+v2 fetch: əlavə lent 57/62, fasilə 7, müddət 19301 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 14, YT fasilədə 5/72
+v2 fetch: yerli sayt 14/24, YouTube 67/67 (72), YT API ok #1, Facebook icaze (27), icazə 0, limit 0, xəta 10, təzə sayt/yt/fb 5/1/0, nocomment.az xeta, news24.az xeta, lent.az xeta, gencexeber.az xeta, azpolitika.info xeta, medianews.az xeta, interpress.az xeta, tribuna.az xeta, patrulaz.az xeta, publika.az xeta, FB public_content_access
+v2 fetch: yerli dövrə 30582 ms, müddət 19958 ms, sayt fasilə 5, YT fasilə 5
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra ok,ok,xeta,xeta,icaze,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,xeta,icaze,xeta,icaze,ok,ok,xeta,xeta,xeta,xeta FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
