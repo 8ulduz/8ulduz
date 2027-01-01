@@ -30,9 +30,6 @@ v2 mərhələ: xeber ffmpeg +0 ms, cəm 13857 ms · 20:54:54
 v2 ölçü: xeber başlayır, video 26 s, nişan 1, başlıq 1, qalan 51 s · 20:54:54
 v2 mərhələ: xeber son-kadr +20439 ms, cəm 34296 ms · 20:55:14
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13420dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9969dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5967dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3172dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: 2139093265509237012 — təsdiq müddəti bitdi
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13420dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9969dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5967dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3172dəq sahibin videosu artıq paylaşılıb
@@ -75,6 +72,14 @@ v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, �
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9971dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3174dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 20:58:01
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9971dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3174dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2139085500195422301 — mövzu seçimi bağlıdır
+v2 skip: 2139081727352152420 — mövzu seçimi bağlıdır
+v2 skip: 2139079972556071001 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistan ordusunun həyata keçirdiyi pilotsuz uçuş aparatı hücumu.)
+v2 skip: 2139076695105610212 — mövzu seçimi bağlıdır
+v2 skip: 2139074175730086175 — mövzu seçimi bağlıdır
 v2 skip: 2139071661450183145 — mövzu seçimi bağlıdır
 v2 skip: 2139070055497564311 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139063589155610919 — mövzu seçimi bağlıdır
@@ -87,9 +92,4 @@ v2 skip: 2139059076801728865 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9971dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3174dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4432 ms — gələn 196, blok 18, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: FB təzə cavab 0/27, redaksiya lenti 18, YT fasilədə 5/72
-v2 fetch: yerli sayt 24/24, YouTube 55/67 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 12, təzə sayt/yt/fb 2/0/0, lent_vaxt 12, FB public_content_access
-v2 fetch: yerli dövrə 34320 ms, müddət 26745 ms, sayt fasilə 5, YT fasilə 5
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,lvaxt,ok,lvaxt,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,lvaxt,ok,ok,ok,ok,k404,ok,ok,ok,lvaxt,ok,lvaxt,lvaxt,ok,lvaxt,lvaxt,lvaxt,ok,ok,lvaxt,lvaxt,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 4948 ms — gələn 197, blok 19, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 10dəq-az 0, kvota-az 0
