@@ -1,6 +1,6 @@
 "use strict";
 const { HADISE_H, INKISAF } = require("../video-tekrar.cjs");
-const { AZ_YER: yerAdi } = require("../az-movzu.cjs");
+const { AZ_YER: yerAdi, elaveYer } = require("../az-movzu.cjs");
 // V2 qaydaları. Rədd yalnız təhlükəsizlik üçündür; qalanı buraxma səbəbidir (növbəti dövrə yenə baxa bilər).
 const TEZE_DEQ = 180, AZ_KVOTA_DEQ = 4, SAHIB_TEZE_DEQ = 120, TEKRAR_DEQ = 45, KINO_GUN = 2, KINO_ARA_S = 6 * 3600, KINO_MAX_S = 59, REELS_MAX_S = 90, SECIM_MS = 10000, POLL_MS = 12000;
 // İlk görünmədən paylaşım: 1–10 dəqiqə. 10 dəqiqədən köhnə xəbər təzə sayılmır. Gündəlik videoların ən azı 60%-i təzə xəbər olmalıdır.
@@ -625,7 +625,9 @@ const azMenbe = x => Boolean(x?.az) || x?.nov === "fb" || x?.nov === "tg" || x?.
 const herf = s => String(s || "").toLocaleLowerCase("az").replace(/ə/g, "e").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c");
 const AZ_YER = "baki gence semkir sumqayit naxcivan sirvan mingecevir lenkeran quba samaxi agdam xankendi susa yevlax berde zaqatala qax sabirabad salyan masalli astara imisli kurdemir goycay agsu ismayilli qusar xacmaz siyezen qobustan xezer qebele oguz balaken tovuz agstafa goranboy terter agcabedi beyleqan fizuli cebrail zengilan qubadli lacin kelbecer neftcala bilasuvar saatli hacigabul azerbaycan azerbaycanli qarabag masazir absheron abseron yasamal suraxani zabrat bilgeh pirallahi xirdalan sabuncu goygol goytepe agdere xocali xocavend zerdab samux gedebey xizi lerik yardimli sabran".split(" ");
 const XARICI_YER = "qazaxistan qazaxstan praqa prague miami mayami israil israel alman germaniya pasinyan pashinyan turkiye istanbul ankara moskva moscow paris london tehran tbilisi erevan yerevan kiyev kyiv berlin madrid pekin tokyo tokiyo afina roma varshava".split(" ");
-const sozVar = (t, w) => new RegExp(`(^|[^a-z])${w}`).test(t);
+// Hər seçimdə yüzlərlə başlıq eyni söz siyahıları ilə tutuşdurulur.
+const yerSozleri = list => new RegExp("(^|[^a-z])(?:"+list.join("|")+")");
+const yerSozu=yerSozleri(AZ_YER), xariciSoz=yerSozleri(XARICI_YER);
 // true: hadisə Azərbaycandadır və ya azərbaycanlını birbaşa tutur. false: xarici hadisə (Azərbaycan kanalı paylaşsa da). null: bəlli deyil.
 function azHadise(x) {
   const t = herf(`${x?.title || ""} ${x?.text || ""}`);
@@ -635,11 +637,12 @@ function azHadise(x) {
   // Media.az kimi yerli redaksiyalar hadisənin yerini rusca da yazır.
   // Kanalın adı və ya abunə keçidi təkbaşına məkan sübutu deyil.
   const rusYer = azMenbe(x) && /(?<!\p{L})(?:в|под|из)\s+(?:баку|азербайджан[еа]|сумга(?:йы|и)т[еа]|гяндж[еи]|нахчыван[еиа]|абшерон[еа]|шуш[еи]|шеки|ханкенди)(?!\p{L})/iu.test(yer);
-  const az = rusYer || AZ_YER.some(w => sozVar(t, w)) || yerler(yer.toLocaleLowerCase("az")).length > 0 || MV.lider(x) ||
+  const az = rusYer || yerSozu.test(t) || yerler(yer.toLocaleLowerCase("az")).length > 0 || MV.lider(x) ||
     /(?:^|[^\p{L}])(?:Şəki(?:də|nin|dən|yə|ni|li)?|Kür çay[ı\p{L}]*|Şərqi Zəngəzur\p{L}*|Binə qəsəbə\p{L}*|Daşkəsən\p{L}*)(?!\p{L})/iu.test(yer);
-  const xar = XARICI_YER.some(w => sozVar(t, w));
+  const xar = xariciSoz.test(t);
   if (MV.lider(x) || az && !xar) return true;
   if (xar && !az) return false;
+  if (!xar && elaveYer(yer.replace(/(?:https?:\/\/|www\.|@|#)\S+/giu," ").toLocaleLowerCase("az"))) return true;
   if (/azerbaycan/.test(t)) return true;
   return null;
 }

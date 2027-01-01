@@ -49,4 +49,10 @@ function azMovzu(p = {}) {
   return AZ_KAT.has(String(p.category || ""));
 }
 
-module.exports = { AZ_YER, AZ_KAT, azYer, azMovzu, liderRe };
+// Hallanmış rayon, qəsəbə və turizm mərkəzi adları. Təkcə kanalın,
+// klubun, sakinlərin və ya müəssisənin adı hadisənin yerini göstərmir.
+const istiqamet=/(?<!\p{L})(?:(?:tufandağ|şahdağ|içərişəhər|böyükşor|qaraçuxur)(?:da|də|dakı|dəki|dan|dən|\s+(?:istiqamətində|yolunda|rayonunda|qəsəbəsində|ərazisində|kurortunda))|(?:səbail|binəqədi|nərimanov|suraxanı|pirallahı|sabunçu|yasamal|qaradağ|xətai)\s+rayonu(?:nda|nun|ndan)?|tufandağa|şahdağa)(?!\p{L})/u;
+const rayonRu=/(?<!\p{L})(?:(?:в|из|под|около|возле|вблизи|в направлении)\s+(?:(?:город[еа]|селе|посёлке|поселке|центре|районе)\s+)?(?:сабирабад[ае]?|туфандаг[ае]?|шахдаг[ае]?|хырдалан[ае]?|масазыр[ае]?|гедаб(?:ек|ей)[ае]?|шуш[аеуы]|закатал[аые]|шамах[ыие]|гяндж[аеуы]|баку|сумга(?:йы|и)т[ае]?|шек[ие]|ленкоран[ьи]|габал[аеуы]|гёйча[ея]|нахчыван[ьи]|минг[яе]чевир[ае]?|зангилан[ае]?|лахыдж[ае]?|гёйг[ёе]л[ьея]?)|в\s+(?:гедабей|гедабек|гядабей|шамхор|шамкир|абшерон|сабирабад|сабаил|бинагадин|хатаин|ясамаль|сурахан|сабунчин|нариманов|гарадаг|ленкоран|товуз|габалин|гусар|агдам|кельбаджар|джебраиль|зангилан|лахыдж|шамахин|загаталь|закаталь|исмаиллин|шушин|геранбой|нефтчалин|хаджигабуль|шабран)ском районе)(?!\p{L})/u;
+const elaveYer = temiz => istiqamet.test(temiz) || rayonRu.test(temiz);
+
+module.exports = { AZ_YER, elaveYer, AZ_KAT, azYer, azMovzu, liderRe };

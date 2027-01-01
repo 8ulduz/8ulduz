@@ -229,6 +229,16 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     (q && mesgul.has(q) ? oxsar : ferqli).push(x);
     if (q && !(state.baxildi?.[x.id]>now)) mesgul.add(q);
   }
+  // Açıq məkan adı olmayan təzə daxili xəbəri xarici və köhnə
+  // önbaxışlardan əvvəl kadr üzrə yoxla. Yalnız bir işçi ayrılır.
+  if (env.VIDEO_YERLI_XEBER==="1" && pay.xeberYer && diger.length>1) {
+    const Y=require("./yerli-xeber.cjs");
+    const ireli=diger.filter(x=>x._yerli===null && !baxis[x.id] && namelum(x,now) && Y.yoxlamaSirasi(x));
+    if (ireli.length) {
+      const secilmis=new Set(ireli);
+      diger.splice(0,diger.length,...ireli,...diger.filter(x=>!secilmis.has(x)));
+    }
+  }
   let yoxlanacaq;
   const yoxlanir = xeberler.some(k=>isler.get(k)?.yoxlanir);
   for (const x of [...ferqli,...oxsar,...diger]) {
@@ -370,6 +380,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
         },()=>bitir({sebeb:"Telegram faylı alınmadı"})).catch(xeta);
       } else basla(x);
     } catch { xeta(); }
+    if (xeber && env.VIDEO_YERLI_XEBER==="1" && /^(?:tg-[a-z0-9_]+\/\d+|ig-\d+|rss-[a-f0-9]+|fb-\d+)$/i.test(job.id))
+      log("v2 yoxlama: "+k+" "+job.id+" "+(job.yoxlanir?"məkan araşdırılır":"məkan tanındı"));
     log("v2 montaj: " + k + " cəhd " + iz.cehd +
       (xeber ? " " + (Q.azSayilir(x) ? "yerli" : "yoxlanır") + ", ilk dərcdən " + Math.round((now-job.ilk)/1000) + " s" : ""));
   }
