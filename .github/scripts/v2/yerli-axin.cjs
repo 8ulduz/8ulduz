@@ -36,6 +36,8 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   const anewz=tam && env.VIDEO_YERLI_AXIN==="1" && tv===TV ?
     require("./anewz.cjs").izle({f,indi,log,oyat}) : null;
   const saytlar=tv.kanallar(), kanallar=yt.kanallar(), sehifeler=fb.kanallar();
+  const fbEnv={FB_GRAPH_VERSION:env.FB_GRAPH_VERSION,...(env.FB_SOURCE_TOKEN ?
+    {FB_SOURCE_TOKEN:env.FB_SOURCE_TOKEN} : {FB_PAGE_TOKEN:env.FB_PAGE_TOKEN})};
   const fbRedaksiya=new Set(sehifeler.map(m=>m.ad).filter(Boolean));
   // Sosial elanın ünvanı və ya mətni fayl icazəsi vermir. Yalnız öz
   // siyahımızda təsdiqlənən redaksiyanın videosu növbəyə təsir edə bilər.
@@ -117,7 +119,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       try {
         const yerliEhtiyat=tam && nov==="tv" && m.nov==="rss" && fbRedaksiya.has(m.ad) &&
           ![...kes.fb.values()].some(x=>x.source===m.ad && x.url && teze(x,now));
-        const items=await mod.oxu(m,{f,now:tam?indi():now,indi,signal:ac.signal,yerliEhtiyat,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
+        const items=await mod.oxu(m,{f,now:tam?indi():now,indi,signal:ac.signal,yerliEhtiyat,env:nov==="fb"?fbEnv:{},
           hal:(k,s,t)=>{status=k; sebeb=s; bitir=t;}});
         if (dayandi || ac.signal.aborted) return;
         if (yerliEhtiyat && status==="ok") fbEhtiyat.add(m.ad);
@@ -167,11 +169,14 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       if(tam && sehifeler.length && fb.oxuHamisi) {
         isler.push(async()=>{
           const items=await fb.oxuHamisi(sehifeler,{f,now,signal:ac.signal,
-            env:{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION},
-            diaqnoz:s=>{fbSebeb=s;},
+            env:fbEnv,
+            diaqnoz:s=>{
+              if (fbSebeb!==s) log("v2 icaze: FB "+s);
+              fbSebeb=s;
+            },
             hal:(m,k)=>{if(k!=="gozle"){
               metaHal=k;netice.set(m,k);
-              if (k==="ok" || k==="meta") fbCavab.add(m.ad);
+              if (k==="ok" || k==="meta") { fbCavab.add(m.ad); fbSebeb=""; }
             }}
           }).catch(()=>{metaHal="xeta";return [];});
           if(!dayandi && !ac.signal.aborted) saxla("fb",items);

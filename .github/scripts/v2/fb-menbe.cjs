@@ -112,7 +112,7 @@ const kodOf = p => /^[1-9]\d{0,7}$/.test(p?.error?.code) ? Number(p.error.code) 
 function icazeYox(p) {
   const code=kodOf(p);
   return [10,190,200].includes(code) || (code===100 && (Number(p.error.error_subcode)===33 ||
-    /permission|access token|unsupported get request|not authorized/i.test(p.error.message)));
+    /permission|access token|unsupported get request|not authorized|page[ _]public[ _](?:content|metadata)[ _]access|pages_read_(?:engagement|user_content)/i.test(p.error.message)));
 }
 // Graph bir obyektin mövcud olmamasını da "missing permissions"
 // ehtimalı ilə birlikdə bildirir. Yalnız soruşulan ID açıq göstərilirsə
@@ -124,6 +124,19 @@ function tekObyekt(error,m) {
   if (id) return id.toLowerCase()===String(idOf(m)).toLowerCase();
   return !/permission/i.test(text) &&
     (Number(error?.error_subcode)===33 || /unsupported get request/i.test(text));
+}
+// Meta xətasında sorğunun mətni ola bilər. Yalnız əvvəlcədən məlum
+// kateqoriyanı qaytar. Konkret bir icazənin verildiyini təxmin etmə.
+function imtinaSebebi(imtina,status) {
+  const c=kodOf(imtina), e=imtina?.error, msg=String(e?.message||"");
+  if (c===190 || status===401) return "token";
+  if (/page public content access|page_public_content_access/i.test(msg)) return "public_content_access";
+  if (/page public metadata access|page_public_metadata_access/i.test(msg)) return "public_metadata_access";
+  if (/pages_read_engagement/i.test(msg)) return "pages_read_engagement";
+  if (/pages_read_user_content/i.test(msg)) return "pages_read_user_content";
+  if (c===100 && Number(e?.error_subcode)===33) return "obyekt_100_33";
+  if (c===100 && /unsupported get request/i.test(msg)) return "obyekt_100";
+  return [10,100,200].includes(c) ? "graph_"+c : "http_403";
 }
 function sehifeOxu(m,p,now,token,meta,hal) {
   if (p?.error || !Array.isArray(p?.videos?.data)) {
@@ -146,7 +159,9 @@ function cavab(m,j) {
 }
 async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.env,hal=()=>{},diaqnoz=()=>{}},birge) {
   const bos = kod => { for (const m of rows) hal(m,kod); return []; };
-  const token=env.FB_PAGE_TOKEN;
+  // Ayrıca oxu icazəsi varsa yalnız elanı və mənbəni soruş.
+  // İmtinadan sonra paylaşım açarı ilə yenidən cəhd edilməsin.
+  const token=env.FB_SOURCE_TOKEN || env.FB_PAGE_TOKEN;
   if (!token) return bos("acar");
   if (signal?.aborted || !Number.isFinite(now)) return [];
   const etibarli=new Map();
@@ -186,7 +201,8 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
   // Bir GET, əlavə batch alt-sorğuları, səhifələmə və dərhal təkrar yoxdur.
   if (birge) url.searchParams.set("ids",rows.map(idOf).join(","));
   const since = Math.floor(now/1000)-Q.TEZE_MAX_SAN;
-  const fields=rejim.meta ? "id,created_time,from{id},description" :
+  const meta=!!env.FB_SOURCE_TOKEN || rejim.meta;
+  const fields=meta ? "id,created_time,from{id},description" :
     "id,created_time,from{id},published,is_crosspost_video,title,description,source";
   url.searchParams.set("fields","id,name,username,website,videos.limit(5).since("+since+"){"+fields+"}");
   const deadline=AbortSignal.timeout(6500);
@@ -213,11 +229,7 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
     const imtina=kodlar.find(icazeYox);
     if (imtina || [401,403].includes(r.status)) {
       // Yalnız məhdud sayda məlum kod. Mətn, səhifə adı və açar yazılmır.
-      const c=kodOf(imtina);
-      const sebeb=c===190 || r.status===401 ? "token" :
-        c===100 && Number(imtina?.error?.error_subcode)===33 ? "obyekt_100_33" :
-        [10,100,200].includes(c) ? "graph_"+c : "http_403";
-      diaqnoz(sebeb);
+      diaqnoz(imtinaSebebi(imtina,r.status));
     }
     const headers=["x-app-usage","x-page-usage"].map(k=>r.headers?.get?.(k));
     const yuk=gosterici(r);
@@ -244,7 +256,7 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
       return dayan(ARALIQ,"graph_"+code);
     }
     // Sahə dəstəklənmirsə, növbəti dəqiqədə yalnız xəbərin izini axtar.
-    if (code===100 && !rejim.meta && (r.status===400 || r.ok)) {
+    if (code===100 && !meta && (r.status===400 || r.ok)) {
       rejim.meta=true;
       return dayan(ARALIQ,"graph_100");
     }
@@ -252,7 +264,7 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
     if (!r.ok && /^[45]\d\d$/.test(r.status)) return dayan(5*60e3,"http_"+r.status);
     if (!r.ok || !p || p.error || typeof p!=="object" || Array.isArray(p) || (!birge && !Array.isArray(p.videos?.data)))
       return dayan(5*60e3,"format");
-    if (!birge) return sehifeOxu(rows[0],p,now,token,rejim.meta,k=>hal(rows[0],k));
+    if (!birge) return sehifeOxu(rows[0],p,now,token,meta,k=>hal(rows[0],k));
     // Meta yüklənməni ayrıca hesablaya bilər. Ölçü yoxdursa və ya
     // bir dövrədə yük sürətlə artırsa, adi dəqiqəlik növbəni saxla.
     const cavablar=rows.map(m=>[m,cavab(m,p)]);
@@ -271,7 +283,7 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
     const items=new Map();
     for (const [m,data] of cavablar) {
       try {
-        for (const x of sehifeOxu(m,data,now,token,rejim.meta,k=>hal(m,k))) items.set(x.id,x);
+        for (const x of sehifeOxu(m,data,now,token,meta,k=>hal(m,k))) items.set(x.id,x);
       } catch { hal(m,"xeta"); }
     }
     return [...items.values()];

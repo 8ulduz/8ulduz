@@ -52,3 +52,18 @@ test("Telegram gözlə deyəndə yol bağlanır, vaxtı bitəndə açılır",asy
   vaxt+=121000;
   assert.equal(A.hazir(env,vaxt),true);
 });
+
+test("Telegram-dan alınan postun vaxtı tutuşdurulur, digər mənbənin erkən vaxtı saxlanır",async t=>{
+  A._sifirla();
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-tg-vaxt-"));
+  t.after(()=>{A._sifirla();fs.rmSync(dir,{recursive:true,force:true});});
+  const ilk=new Date(p.at-15000).toISOString(),x={...M.tgAday(p,m,env),publishedAt:ilk};
+  const yoxla=at=>A.hazirla(x,{env,dir,icra:async arg=>{fs.writeFileSync(arg[2],"video");return {ok:true,at};}});
+  const r=await yoxla(p.at);
+  assert.equal(r.ok,true);
+  assert.equal(r.x.publishedAt,ilk);
+  assert.equal((await yoxla(p.at+60000)).ok,false);
+  assert.equal(fs.existsSync(path.join(dir,"tg-api.mp4")),false);
+  const {gizle}=require("../.github/scripts/v2/log.cjs");
+  assert.equal(gizle(env.TELEGRAM_API_HASH,env),"***");
+});
