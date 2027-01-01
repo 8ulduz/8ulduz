@@ -20,10 +20,7 @@ v2 mərhələ: sahib son-kadr +88871 ms, cəm 108054 ms · 15:51:32
 v2 mərhələ: xeber kadr +3053 ms, cəm 3364 ms · 15:51:32
 v2 mərhələ: xeber yoxlama +1336 ms, cəm 4701 ms · 15:51:33
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 15:51:40
-v2 sahib: 2 növbədə, təzə 2: 2134562708930642006 2138256903075496297
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 354 s · 15:51:43
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13115dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10155dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2867dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 2: 2134562708930642006 2138256903075496297
 v2 kino: növbəti cəhd gözlənilir 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
@@ -72,6 +69,15 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13116dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber kadr +17917 ms, cəm 18352 ms · 15:52:48
 v2 mərhələ: xeber yoxlama +0 ms, cəm 18353 ms · 15:52:48
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9713dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5663dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2868dəq sahibin videosu artıq paylaşılıb | tg-operativmm/67301 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber tg-operativmm/67301 — Azyaşlı sürücünün motosikletlə təhlükəli hərəkətlər etməsi. · 15:52:57
+v2 montaj: xeber yoxlama redd cəhd 1 · 15:52:57
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
@@ -83,13 +89,7 @@ v2 skip: 2139000905131335839 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: tg-lent_az/85486 — təhlükəsizlik rəddi yapışıqdır (qan: Qar uçqunu nəticəsində 30 nəfər ölüb, 26 nəfər itkin düşüb.)
 v2 skip: 2138992390350196855 — mövzu seçimi bağlıdır
 v2 skip: tg-vesti_az/103139 — təhlükəsizlik rəddi yapışıqdır (qan: Polisin ilkin məlumatına görə, qumbara partlayıb.)
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9713dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5663dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2868dəq sahibin videosu artıq paylaşılıb | tg-operativmm/67301 2dəq keçdi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 4/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9666dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9713dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5663dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2869dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8798 ms — gələn 160, blok 8, köhnə 0, təkrar 103, sahib 0, təcili 1, az 0, dünya 28, geniş 0, 10dəq-az 1, kvota-az 0
-v2 montaj: xeber tg-operativmm/67301 — Azyaşlı sürücünün motosikletlə təhlükəli hərəkətlər etməsi. · 15:52:57
-v2 montaj: xeber yoxlama redd cəhd 1 · 15:52:57
-v2 fetch: TG axtarışı 30421 ms, cavab 92/92, müddət 9785 ms, yeni video yoxdur
-v2 fetch: AnewZ RSS 5/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 7658 ms — gələn 160, blok 8, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 28, geniş 0, 10dəq-az 0, kvota-az 0
