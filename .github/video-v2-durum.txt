@@ -30,7 +30,6 @@ v2 mərhələ: sahib nitq +0 ms, cəm 2564 ms · 03:58:31
 v2 mərhələ: sahib basliq +0 ms, cəm 2564 ms · 03:58:31
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 03:58:34
 v2 montaj: sahib basliq fakt cəhd 313 · 03:58:34
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 1, saatın son yeri sahib üçündür
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 68 xəbər açıq gün AZ 13 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 6 xəbər açıq gün AZ 12 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12402dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8952dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8999dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9442dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4949dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2155dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2027 ms — gələn 132, blok 11, köhnə 2, təkrar 103, sahib 0, təcili 0, az 0, dünya 6, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 1, saatın son yeri sahib üçündür
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
