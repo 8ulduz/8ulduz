@@ -131,3 +131,14 @@ test("Regional məkanlar iki dildə tanınır, təkcə hesabın adı kifayət et
     assert.ok(!Y.tesdiq({title},{azXeber:true}),title);
   }
 });
+
+test("Eyni videonu üç mənbə paralel gətirəndə yalnız bir dərc rezervi açılır",async()=>{
+  const s=H.bos();
+  const rows=[az,{...az,id:"ig-1234567",nov:"ig",title:"Gəncədə körpü istifadəyə verildi"},
+    {...az,id:"rss-korpu",nov:"rss",title:"Gəncədə nəqliyyat yeniləndi"}];
+  const res=await Promise.all(rows.map(x=>H.rezerv(s,x,{now,env})));
+  assert.equal(res.filter(a=>a.ok).length,1);
+  assert.equal(s.posted.length,1);
+  assert.equal(s.posted[0].hash,az.hash);
+  assert.equal((await H.rezerv(s,rows[2],{now:now+60000,env})).ok,false);
+});

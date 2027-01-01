@@ -55,9 +55,14 @@ class YerliLentTest(unittest.TestCase):
         self.assertEqual(set(items[0]), set("source id title summary lang category sourceUrl publishedAt video".split()))
 
     def test_time_window_and_original_date(self):
-        for pub in ("", "2025-12-16", "?", "2025-12-16T09:38:31+04:00", "2025-12-16T09:34:29+04:00"):
+        for pub in ("", "2025-12-16", "?", "2025-12-16T09:38:31+04:00", "2025-12-16T09:28:29+04:00"):
             self.assertEqual(worker.parse(ROW, feed(item(pub)), NOW), ("ok", []))
-        self.assertEqual(len(worker.parse(ROW, feed(item("2025-12-16T09:34:30+04:00")), NOW)[1]), 1)
+        for clock in ("09:34:30", "09:34:29", "09:30:00", "09:28:30"):
+            pub = f"2025-12-16T{clock}+04:00"
+            old = worker.parse(ROW, feed(item(pub)), NOW)[1]
+            self.assertEqual(len(old), 1)
+            self.assertEqual(dt.datetime.fromisoformat(old[0]["publishedAt"].replace("Z", "+00:00")),
+                             dt.datetime.fromisoformat(pub))
         self.assertEqual(worker.parse(ROW, feed(item(), item("2025-12-16T08:00:00+04:00",
                         LINK.replace("ramanada", "bakida"))), NOW), ("ok", []))
         modified = item().replace("pubDate", "updated")
@@ -130,12 +135,14 @@ class YerliLentTest(unittest.TestCase):
 
     def test_response_time_keeps_new_publication_without_refreshing_old(self):
         raw = feed(item("2025-12-16T09:38:31+04:00"),
-                   item("2025-12-16T09:34:31+04:00", LINK.replace("532149", "532148")))
+                   item("2025-12-16T09:34:31+04:00", LINK.replace("532149", "532148")),
+                   item("2025-12-16T09:28:31+04:00", LINK.replace("532149", "532147")))
         with patch.object(worker, "download", return_value=("ok", raw)), patch.object(worker, "START", 100), \
              patch.object(worker.time, "monotonic", side_effect=[100, 102, 102]):
             record = worker.scan(ROW, NOW, 104)
         self.assertEqual(record["ms"], 2000)
-        self.assertEqual([a["publishedAt"] for a in record["meqaleler"]], ["2025-12-16T05:38:31Z"])
+        self.assertEqual([a["publishedAt"] for a in record["meqaleler"]],
+                         ["2025-12-16T05:38:31Z", "2025-12-16T05:34:31Z"])
         with patch.object(worker, "download", return_value=("ok", raw)), patch.object(worker, "START", 100), \
              patch.object(worker.time, "monotonic", side_effect=[100, 105, 105]):
             late = worker.scan(ROW, NOW, 104)

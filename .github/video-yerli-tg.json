@@ -93,14 +93,17 @@
     {"ad": "İdman.biz", "sayt": "https://idman.biz/", "hesab": "idmanbiz", "fayl": null, "yoxlama": "idman.biz → instagram.com/idmanbiz"},
     {"ad": "Qol.az", "sayt": "https://qol.az/", "hesab": "qolaz", "fayl": null, "yoxlama": "qol.az → instagram.com/qolaz"},
     {"ad": "Futbolpress.az", "sayt": "https://futbolpress.az/", "hesab": "futbolpressaz", "fayl": null, "yoxlama": "futbolpress.az → instagram.com/futbolpressaz"},
-    {"ad": "APA Sport", "sayt": "https://apasport.az/", "hesab": "apasport_az", "fayl": null, "yoxlama": "apasport.az → instagram.com/apasport_az"},
+    {"ad": "APA Sport", "sayt": "https://apasport.az/", "hesab": "apasportofficial", "fayl": null, "yoxlama": "apasport.az → instagram.com/apasportofficial"},
     {"ad": "Media.az", "sayt": "https://media.az/", "hesab": "media.az_news", "fayl": null, "yoxlama": "media.az → instagram.com/media.az_news"},
     {"ad": "1news.az", "sayt": "https://1news.az/", "hesab": "1news.aze", "fayl": null, "yoxlama": "1news.az → instagram.com/1news.aze"},
     {"ad": "Medianews.az", "sayt": "https://medianews.az/", "hesab": "medianews.az1", "fayl": null, "yoxlama": "medianews.az → instagram.com/medianews.az1"},
     {"ad": "Pravda.az", "sayt": "https://pravda.az/", "hesab": "az_pravda", "fayl": null, "yoxlama": "pravda.az → instagram.com/az_pravda"},
     {"ad": "Xalq qəzeti", "sayt": "https://xalqqazeti.az/", "hesab": "xalqnews", "fayl": null, "yoxlama": "xalqqazeti.az → instagram.com/xalqnews"},
-    {"ad": "Lent.az", "sayt": "https://lent.az/", "hesab": "lent.az", "fayl": null, "yoxlama": "lent.az → instagram.com/lent.az"},
+    {"ad": "Lent.az", "sayt": "https://lent.az/", "hesab": "lent_az", "fayl": null, "yoxlama": "lent.az → instagram.com/lent_az"},
     {"ad": "Demokrat.az", "sayt": "https://demokrat.az/", "hesab": "demokrat.az", "fayl": null, "yoxlama": "demokrat.az → instagram.com/demokrat.az"},
-    {"ad": "Müdafiə Nazirliyi", "sayt": "https://mod.gov.az/", "hesab": "azerbaijan_mod", "fayl": null, "yoxlama": "mod.gov.az → instagram.com/azerbaijan_mod"}
+    {"ad": "Müdafiə Nazirliyi", "sayt": "https://mod.gov.az/", "hesab": "azerbaijan_mod", "fayl": null, "yoxlama": "mod.gov.az → instagram.com/azerbaijan_mod"},
+    {"ad":"İnterPress","sayt":"https://interpress.az/","hesab":"interpressaze","fayl":null,"yoxlama":"interpress.az → instagram.com/interpressaze"},
+    {"ad":"Tia.az","sayt":"https://tribuna.az/","hesab":"tribuna_az","fayl":null,"yoxlama":"tribuna.az → instagram.com/tribuna_az"},
+    {"ad":"Anews.az","sayt":"https://anews.az/","hesab":"anews.az","fayl":null,"yoxlama":"anews.az → instagram.com/anews.az"}
   ]
 }

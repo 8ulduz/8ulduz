@@ -113,7 +113,7 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       .filter(m=>!(kes(m)?.sonra>now))
       .sort((a,b)=>(kes(a)?.sorgu ?? -1)-(kes(b)?.sorgu ?? -1));
     const sira=[], say=Math.min(Math.floor(kredit+1e-9),limit-vaxt.length);
-    // Əlavə 49 hesabı sadəcə siyahının sonuna calasaq əsas mənbəyə
+    // Əlavə hesabları sadəcə siyahının sonuna calasaq əsas mənbəyə
     // növbə çatana qədər xəbər köhnələr. Təzə siqnala dərhal bax,
     // siqnalsız hesablar üçün altı sorğudan birini növbə ilə bölüşdür.
     // Məhdud büdcədə son lentində yalnız bağlı videolar olan hesabı
@@ -213,7 +213,10 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
             // Dəstəklənməyən sahəni burax, dərhal ikinci sorğu göndərmə.
             if (genis && kod===100) albomOlur=false;
             k.hal=kod===110?"hesab":"xeta";
-            k.sonra=now+(kod===110?FASILE:90000);
+            // Təkrar 110 yalnız bu hesaba aiddir. Bərpa olunanda
+            // uğurlu cavab fasiləni və sayğacı sıfırlayır.
+            k.ardicil=kod===110 ? Math.min(4,(evvel?.ardicil||0)+1) : 0;
+            k.sonra=now+(kod===110?Math.min(2*SAAT,FASILE*2**(k.ardicil-1)):90000);
           } else {
             // Lisenziyalı səs və ya yükləməyə bağlı Reels üçün Meta
             // media_url verməyə bilər. Başqa yoldan fayl axtarılmır.
@@ -221,13 +224,16 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
             k.albom=rows.some(x=>x.media_type==="CAROUSEL_ALBUM");
             const media=rows.map(albom).map(x=>fayl(x)?x:{...x,media_url:""});
             k.media=igYenile(media,evvel?.media);
-            k.hal="ok";k.alindi=start;
+            k.hal="ok";k.alindi=start;k.ardicil=0;
             igKec.set(m.hesab,k);
             if (k.media.some(x=>x.media_url && Q.tezePenceresinde(indi()-Date.parse(x.timestamp)) &&
                 !evvel?.media?.some(y=>y.id===x.id && y.media_url))) oyat();
             return;
           }
-        } catch { k.hal=signal.aborted?"vaxt":"sebeke"; }
+        } catch {
+          k.hal=signal.aborted?"vaxt":"sebeke";
+          k.sonra=now+90000;
+        }
         if (!bitdi) igKec.set(m.hesab,k);
       }
       // Birinci cavabın istifadə həddini görmədən qalan sorğuları açma.
@@ -286,7 +292,24 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       }
     }
   }
+  // Ünvansız Reel yalnız redaksiyanın öz lentindəki xəbərin vaxtını
+  // və yoxlama sırasını dəqiqləşdirir. Keçid, hesab və fayl ötürülmür.
+  function elanlar(now) {
+    const out=[];
+    if (!bitdi) for (const m of list) {
+      const k=kes(m);
+      if (!m.ad || k?.hal!=="ok" || !(k.alindi<=now)) continue;
+      for (const x of k.media||[]) {
+        if (x.media_type!=="VIDEO" || x.media_url || !x.caption ||
+            !Q.tezePenceresinde(now-Date.parse(x.timestamp)) || VK.muxalifetMetn(x.caption)) continue;
+        const title=Q.menbeSetri(x.caption).basliq.slice(0,300);
+        if (title.length>=12 && !Q.proqnoz({title}) && Q.azHadise({title})===true)
+          out.push({source:m.ad,title,publishedAt:x.timestamp});
+      }
+    }
+    return out;
+  }
   function dayan() {bitdi=true;clearTimeout(timer);gedir?.abort();}
-  return {oxu,yenile,dayan};
+  return {oxu,yenile,dayan,elanlar};
 }
 module.exports={izle,metaFasile,gosterici};

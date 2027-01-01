@@ -267,3 +267,33 @@ test("İşləməyən @ad yalnız 404 cavabından sonra rəsmi forHandle ilə yox
     } else assert.ok(!calls.some(s=>s.includes("playlistItems")));
   }
 });
+
+test("404 verən iki lent fasilədən sonra bərpa olunur, başqa kanalın növbəsi açıqdır",async()=>{
+  let n=0,sonra;
+  const f=async()=>++n<=2 ? new Response("",{status:404}) : new Response(atom(entry()));
+  const run=dt=>Y.oxu(report,{f,now:now+dt,hal:(code,s,t)=>{sonra=t;}});
+  await run(0);await run(30000);
+  assert.equal(sonra,now+330000);
+  await run(329999);
+  assert.equal(n,2);
+  await run(330000);
+  assert.equal(n,3);
+  assert.equal(sonra,undefined);
+  await run(360000);
+  assert.equal(n,4);
+});
+test("YouTube ehtiyat sorğusu 429 fasiləsinin sonunu gözləyir, 404 boş uğur sayılmır",async()=>{
+  let n=0;
+  const codes=[];
+  const back=Y.ehtiyat({env:apiEnv,f:async u=>{
+    if (u.includes("oauth2.")) return Response.json({access_token:"demo",scope});
+    n++;
+    if(n===1)return new Response("",{status:429,headers:{"retry-after":"1200"}});
+    if(n===2)return new Response("",{status:404});
+    return Response.json({items:[]});
+  }});
+  for(const ms of [0,900000,1199999,1200000,1320000])
+    await back([report],{now:now+ms,signal:new AbortController().signal,hal:k=>codes.push(k)});
+  assert.deepEqual(codes,["http_429","playlist_404","ok"]);
+  assert.equal(n,3);
+});

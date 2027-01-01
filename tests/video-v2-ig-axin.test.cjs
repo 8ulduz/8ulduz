@@ -320,3 +320,33 @@ test("İki hesabın fasiləsiz elanı əsas və əlavə mənbələrin növbəsin
   for(let i=2;i<18;i++) assert.ok(say("hesab"+i)>=2);
   assert.ok(new Set(q.calls.filter(x=>Number(x.ad.slice(5))>=18).map(x=>x.ad)).size>=16);
 });
+
+test("Ünvanı olmayan Reel yalnız uyğun redaksiya məqaləsinə işarədir, başqa hesaba keçmir",async t=>{
+  const q=qur(t,{say:1,al:ad=>cavab(ad,[{...media(now),media_url:""}])});
+  q.oxu();await bitir();
+  assert.deepEqual(q.oxu().out,[]);
+  assert.deepEqual(q.axin.elanlar(now),[{source:"ad0",title:media(now).caption,publishedAt:media(now).timestamp}]);
+  assert.deepEqual(q.axin.elanlar(now+600001),[]);
+  const {igIzleri}=require("../.github/scripts/v2/meqale-video.cjs");
+  const a={source:"ad0",lang:"az",id:"abc",sourceUrl:"https://apa.az/xeber",video:false,
+    title:media(now).caption,publishedAt:media(now+1000).timestamp};
+  const run=rows=>igIzleri(rows,q.axin.elanlar(now),now+2000,()=>true);
+  const [iz]=run([a]);
+  assert.equal(iz.publishedAt,media(now).timestamp);
+  assert.ok(iz.video && iz.igIz && !iz.url);
+  for(const row of [{source:"ad1"},{title:a.title+" 5"},{category:"dunya"}]){
+    assert.equal(run([{...a,...row}])[0].video,false);
+  }
+  assert.ok(run([a,{...a,sourceUrl:a.sourceUrl+"2"}]).every(x=>!x.video));
+});
+test("Hesab xətası təkcə həmin profilin yoxlama aralığını artırır, uğurlu cavabdan sonra bərpa olunur",async t=>{
+  const q=qur(t,{say:1,al:(ad,ms,i)=>i===3?cavab(ad,[media(ms)]):Response.json({error:{code:110}},{status:400})});
+  q.oxu();await bitir();
+  const k=()=>q.igKec.get("hesab0"),ara=k().sonra-now;
+  await q.addim(ara);
+  assert.equal(k().sonra,now+3*ara);
+  await q.addim(2*ara);assert.equal(q.calls.length,2);
+  await q.addim(3*ara);assert.equal(k().hal,"ok");
+  await q.addim(3*ara+60000);
+  assert.equal(k().ardicil,1);
+});

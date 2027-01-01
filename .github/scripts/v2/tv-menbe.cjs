@@ -154,7 +154,7 @@ function* siyahiOxu(s, r, now) {
   }
 }
 
-async function oxu(row,{f=fetch,now=Date.now(),indi,signal,hal=()=>{}}={}) {
+async function oxu(row,{f=fetch,now=Date.now(),indi,signal,hal=()=>{},yerliEhtiyat=false}={}) {
   const r = kanallar().find(k => k.kanal === row?.kanal && k.ad === row.ad && k.lent === row.lent);
   if (!r || signal?.aborted) { hal(r ? "xeta" : "icaze"); return []; }
   const limit = AbortSignal.timeout(7500);
@@ -168,7 +168,10 @@ async function oxu(row,{f=fetch,now=Date.now(),indi,signal,hal=()=>{}}={}) {
   if (stop.aborted || !format[r.nov]?.test(s)) { hal("xeta"); return []; }
   hal("ok");
   const xeberler = new Map();
-  for (const [link,title,vaxt,metn,isare=true,elave] of siyahiOxu(s,r,now)) {
+  // Facebook işləməyəndə həmin redaksiyanın RSS-dəki yerli xəbərləri
+  // də yoxlanır. Video işarəsi uydurulmur. Fayl məqalənin özündən gəlir.
+  const lent=yerliEhtiyat && r.nov==="rss" ? {...r,yerliMeqale:true} : r;
+  for (const [link,title,vaxt,metn,isare=true,elave] of siyahiOxu(s,lent,now)) {
     if (!link || !title || title.length > 500 || !/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/i.test(vaxt)) continue;
     const t = Date.parse(vaxt);
     if (!Number.isFinite(t) || t > now) continue;

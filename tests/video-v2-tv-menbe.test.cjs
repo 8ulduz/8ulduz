@@ -222,3 +222,19 @@ test("bax.tv lentindən yalnız tanınan redaksiyanın öz videosu, faylı ilə 
   assert.equal(saytTesdiqli({...a,nov:"rss",...a.bax,source:"APA"}),false);
   assert.equal(saytTesdiqli({...a,nov:"rss",...a.bax,url:"https://evil.test/790/1.mp4"}),false);
 });
+
+test("YouTube ünvanı itmiş redaksiyaların öz lenti vaxtı qoruyur, Facebook ehtiyatı saxta video yaratmır",async()=>{
+  for(const ad of ["İnterPress","Tia.az","Patrul.az","Publika.az","Aznews.az"]) {
+    const r=kanal(ad),url=r.sayt+"xeber-1234";
+    const [x]=await oxu(ad,rss(item(url)));
+    assert.equal(x.sourceUrl,url);
+    assert.equal(x.video,true);
+    assert.equal(x.url,undefined);
+    assert.equal(x.publishedAt,"2026-12-16T04:53:14.000Z");
+  }
+  const html=rss(item("https://lent.az/xeber-yeni-123",undefined,"Bakıda yeni metro stansiyası açıldı"));
+  assert.deepEqual(await oxu("Lent.az",html),[]);
+  const [x]=await oxu("Lent.az",html,{yerliEhtiyat:true});
+  assert.equal(x.video,false);
+  assert.equal(x.url,undefined);
+});
