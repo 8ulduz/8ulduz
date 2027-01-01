@@ -21,9 +21,6 @@ v2 mərhələ: xeber yoxlama +0 ms, cəm 15819 ms · 12:11:25
 v2 montaj: xeber tg-baku_es/77552 — real görüntü deyil: kart, şəkil, slayd və ya stok · 12:11:30
 v2 montaj: xeber yoxlama sekil cəhd 1 · 12:11:30
 v2 ölçü: baxis axtaris 5 s, boya 0 s (0), qelem 91 s (67), cem 119 s, video 24 s, 540x540, yuk 5.3 · 12:11:30
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12895dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9444dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9492dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9935dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5442dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2647dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 26 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 25 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12895dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9445dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9492dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9935dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5442dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2648dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 60 xəbər açıq gün AZ 26 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 25 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
@@ -73,6 +70,14 @@ v2 post: instagram — son 24 saatda API ilə 78/100
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 16:28:17 gün AZ 26 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 16:28:17 gün AZ 25 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12897dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9446dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9493dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9937dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5443dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2649dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 16:28:17 gün AZ 26 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 16:28:17 gün AZ 25 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 12897dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9446dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9494dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9937dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5444dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2649dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tg-cbctvaz/76407 — R2 yazı capraz/tg-cbctvaz_76407.mp4 200
+v2 post: tg-cbctvaz/76407 — dərcdən əvvəl R2 yazıldı
+v2 skip: tg-mediaaznews/219902 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18070562120537633 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18107754839649345 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17901993045619278 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219897 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-telegrafmedia/42741 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -87,9 +92,4 @@ v2 skip: 2138926991483314234 — texnologiya videosu sahibin qərarı ilə dayan
 v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 16:28:17 gün AZ 26 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 16:28:17 gün AZ 25 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12897dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9446dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9494dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9937dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5444dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2649dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6336 ms — gələn 168, blok 4, köhnə 13, təkrar 104, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
-v2 post: tg-cbctvaz/76407 — R2 yazı capraz/tg-cbctvaz_76407.mp4 200
-v2 post: tg-cbctvaz/76407 — dərcdən əvvəl R2 yazıldı
-v2 fetch: IG sıra kes/631/8/6/0,kes/691/8/6/0,kes/37/8/8/0,kes/193/8/0/0,kes/97/8/0/0,kes/130/8/0/0,vaxt/1279/8/2/0,vaxt/2240/8/5/5,ok/1/8/5/5,kes/228/8/2/2,vaxt/596/8/2/0,kes/563/8/1/1,vaxt/2179/8/2/2,vaxt/2114/8/1/1,kes/855/8/3/0,kes/816/8/7/7,vaxt/1950/8/5/5,vaxt/1343/8/7/7, sorğu 1, saat 99/100
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 secim: 7032 ms — gələn 168, blok 4, köhnə 13, təkrar 104, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
