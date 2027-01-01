@@ -1,17 +1,3 @@
-v2 mərhələ: xeber yoxlama +0 ms, cəm 13792 ms · 17:08:23
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:08:34
-v2 montaj: baxis cəhd 1 · 17:12:25
-v2 montaj: sahib cəhd 15 · 17:12:30
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 83 s · 17:12:30
-v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 120 s · 17:12:32
-v2 mərhələ: xeber2 endirme +0 ms, cəm 1848 ms · 17:12:34
-v2 mərhələ: xeber endirme +0 ms, cəm 3344 ms · 17:12:34
-v2 mərhələ: sahib endirme +0 ms, cəm 3393 ms · 17:12:34
-v2 mərhələ: sahib kadr +999 ms, cəm 4392 ms · 17:12:35
-v2 mərhələ: sahib yoxlama +1190 ms, cəm 5582 ms · 17:12:36
-v2 mərhələ: sahib nitq +74 ms, cəm 5656 ms · 17:12:36
-v2 mərhələ: xeber kadr +12512 ms, cəm 15856 ms · 17:12:46
-v2 montaj: sahib 2134562708930642006 — xarici replikalar səslə tutuşmadı · 17:12:48
 v2 montaj: sahib nitq replika cəhd 15 · 17:12:48
 v2 mərhələ: xeber2 kadr +16564 ms, cəm 18412 ms · 17:12:50
 v2 mərhələ: xeber2 yoxlama +0 ms, cəm 18412 ms · 17:12:50
@@ -32,48 +18,69 @@ v2 montaj: sahib cəhd 183 · 17:13:32
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 17:13:37
 v2 montaj: sahib endirme alinmadi cəhd 183 · 17:13:37
 v2 ölçü: baxis axtaris 5 s, boya 40 s (169), qelem 0 s (0), cem 101 s, video 49 s, 638x360, yuk 3.8 · 17:15:34
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9750dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9797dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10240dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5747dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2953dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9750dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9797dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10241dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5747dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2953dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9750dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9798dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10241dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5748dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2953dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: telegram — dərcə çatmayan yükləmə növbəni saxlamır
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9750dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9798dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10241dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5748dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2953dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9750dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9798dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10241dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5748dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2953dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9798dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10241dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5748dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 8dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13202dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9798dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10241dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5748dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 8dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13202dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9798dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10242dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5748dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 8dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13202dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9799dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10242dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5749dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 8dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13202dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9799dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10242dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5749dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 8dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 35 s · 17:18:39
 v2 mərhələ: xeber endirme +0 ms, cəm 217 ms · 17:18:39
 v2 mərhələ: xeber kadr +1497 ms, cəm 1715 ms · 17:18:41
 v2 mərhələ: xeber yoxlama +426 ms, cəm 2141 ms · 17:18:41
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13202dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9799dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10242dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5749dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 8dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 3 · 17:18:46
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:18:46
+v2 montaj: baxis tg-orduaz/87458 — xarici replikalar səslə tutuşmadı · 17:19:09
+v2 montaj: baxis nitq replika cəhd 3 · 17:19:09
+v2 montaj: baxis cəhd 2 · 17:19:19
+v2 montaj: baxis 2139038519427293626 — siyasi hökm: Binyamin Netanyahu İranın yaratdığı təhlükəni aradan qaldırmaq üçün ABŞ ilə birgə hərbi planın yenidən həyata keçiriləcəyini düşünür. · 17:19:31
+v2 montaj: baxis yoxlama siyasi cəhd 2 · 17:19:31
+v2 montaj: baxis cəhd 1 · 17:19:34
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 14 s · 17:19:40
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13203dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9752dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9800dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10243dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5750dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2955dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 9dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber endirme +0 ms, cəm 3938 ms · 17:19:44
+v2 mərhələ: xeber kadr +2675 ms, cəm 6613 ms · 17:19:46
+v2 mərhələ: xeber yoxlama +618 ms, cəm 7231 ms · 17:19:47
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13203dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9800dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10243dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5750dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2955dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 9dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:19:57
+v2 montaj: baxis 2139037861882044716 — xarici replikalar səslə tutuşmadı · 17:19:57
+v2 montaj: baxis nitq replika cəhd 1 · 17:19:57
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13203dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9800dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10243dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5750dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 9dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 2 · 17:20:00
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13203dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9800dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10243dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5750dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 10dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9800dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10243dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5750dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 10dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182594 9dəq təhlükəsizlik rəddi yapışıqdır (qan: Masallıda avtomobilin dərəyə aşması nəticəsində sürücü həyatını itirib.)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182594 9dəq təhlükəsizlik rəddi yapışıqdır (qan: Masallıda avtomobilin dərəyə aşması nəticəsində sürücü həyatını itirib.)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182594 10dəq təhlükəsizlik rəddi yapışıqdır (qan: Masallıda avtomobilin dərəyə aşması nəticəsində sürücü həyatını itirib.)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9754dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182594 10dəq təhlükəsizlik rəddi yapışıqdır (qan: Masallıda avtomobilin dərəyə aşması nəticəsində sürücü həyatını itirib.)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9754dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2957dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182594 10dəq təhlükəsizlik rəddi yapışıqdır (qan: Masallıda avtomobilin dərəyə aşması nəticəsində sürücü həyatını itirib.)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9754dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2957dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
+v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
+v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
+v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
+v2 skip: 2139031393753842045 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2139029901781205369 — mövzu seçimi bağlıdır
 v2 skip: 2139023846975889702 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32547 — mövzu seçimi bağlıdır
 v2 skip: 2139018814960341081 — mövzu seçimi bağlıdır
@@ -83,13 +90,6 @@ v2 skip: 2139010002794991790 — mövzu seçimi bağlıdır
 v2 skip: 2139006233072005491 — mövzu seçimi bağlıdır
 v2 skip: 2139005088018436459 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13202dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9799dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10242dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5749dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 8dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9754dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2957dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3198 ms — gələn 203, blok 15, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 63, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 54/66, fasilə 5, müddət 13766 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, APA Sport vaxt, Femida.az vaxt
-v2 fetch: YT say 0/2, artım 0, sıra 
-v2 fetch: yerli sayt 19/20, YouTube 54/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 5/1/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
-v2 fetch: yerli dövrə 30002 ms, müddət 13933 ms, sayt fasilə 5, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 4329 ms — gələn 204, blok 14, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 10dəq-az 0, kvota-az 0
