@@ -75,10 +75,6 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13283dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber ig-17971748312983224 — Bərpa və montaj vaxtı bitdi (timeout) · 18:39:52
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 18:39:52
-v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
-v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
-v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
-v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
 v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
 v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
 v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13283dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9833dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9880dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10323dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5830dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3035dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4015 ms — gələn 202, blok 15, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 58, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 skip: tg-AzerNews — kanal saytın adı deyil
+v2 fetch: TG axtarışı 30254 ms, cavab 91/92, keş 0, müddət 2555 ms, yeni video yoxdur, əskik azernews
