@@ -52,7 +52,7 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
   const limit=/^[1-9]\d{0,3}$/.test(env.IG_OXU_SAAT) ? Math.min(1800,Number(env.IG_OXU_SAAT)) : 100;
   const token=env.FB_PAGE_TOKEN;
   const ver=/^v\d{1,2}\.\d$/.test(env.FB_GRAPH_VERSION) ? env.FB_GRAPH_VERSION : "v27.0";
-  let list=[], axin={}, timer, gedir, bitdi=false, bas, son, kredit=0, ireli=0, fasile=0, hal="";
+  let list=[], axin={}, timer, gedir, bitdi=false, bas, son, kredit=0, ireli=0, novbeNo=0, fasile=0, hal="";
   const vaxt=[];
   let albomOlur=true;
   const kes=m=>igKec.get(m.hesab);
@@ -107,11 +107,24 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
     const qalan=list.filter(m=>!(kes(m)?.sonra>now))
       .sort((a,b)=>(kes(a)?.sorgu ?? -1)-(kes(b)?.sorgu ?? -1));
     const sira=[], say=Math.min(Math.floor(kredit+1e-9),limit-vaxt.length);
+    // Əlavə 49 hesabı sadəcə siyahının sonuna calasaq əsas mənbəyə
+    // növbə çatana qədər xəbər köhnələr. Təzə siqnala dərhal bax,
+    // siqnalsız hesablar üçün altı sorğudan birini növbə ilə bölüşdür.
+    const esas=m=>!m.elaveYerli;
     while (qalan.length && sira.length<say) {
-      let i=ireli<2 ? qalan.findIndex(aktiv(video)) : 0;
-      if (i<0) i=qalan.findIndex(ikinci);
-      if (i<0) i=qalan.findIndex(aktiv(yeni));
-      ireli=i>0?ireli+1:0;
+      let i=-1;
+      if (ireli<2) {
+        i=qalan.findIndex(aktiv(video));
+        if (i<0) i=qalan.findIndex(ikinci);
+        if (i<0) i=qalan.findIndex(aktiv(yeni));
+      }
+      if (i>=0) ireli++;
+      else {
+        ireli=0;
+        if (novbeNo%6===5) i=qalan.findIndex(m=>m.elaveYerli);
+        if (i<0) i=qalan.findIndex(esas);
+      }
+      novbeNo++;
       sira.push(qalan.splice(Math.max(0,i),1)[0]);
     }
     return sira;

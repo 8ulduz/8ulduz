@@ -30,3 +30,33 @@ test("Kataloqda yoxlama vaxtına yaxın hər kanalın öz MP4 nümunəsi göstə
     assert.ok(Number.isSafeInteger(m.bayt) && m.bayt > 10000 && m.bayt < 40000000, m.numune);
   }
 });
+
+test("Əlavə Telegram və Instagram kanalları saytın icazəli domeni ilə uyğun gəlir",()=>{
+  const A=require("../.github/scripts/v2/yerli-axin.cjs"), policy=VK.qayda();
+  assert.equal(A.telegram([]).length,yerli.telegram.length);
+  assert.equal(A.instagram([]).length,yerli.instagram.length);
+  for (const m of [...yerli.telegram,...yerli.instagram]) {
+    const host=new URL(m.sayt).hostname;
+    assert.ok(policy.azSources[m.ad]?.includes(host),m.ad);
+    assert.ok(!policy.blockedHosts.some(b=>host===b||host.endsWith("."+b)),m.ad);
+  }
+  const adlar=new Set(esas.instagram.map(m=>m.hesab.toLowerCase()));
+  for (const m of A.instagram([])) {
+    const k=m.hesab.toLowerCase();
+    assert.ok(!adlar.has(k),k);
+    adlar.add(k);
+    assert.ok(m.yoxlama.includes("instagram.com/"+m.hesab));
+    assert.equal(m.elaveYerli,true);
+    assert.equal(m.fayl,null);
+    const off={hesab:k.toUpperCase(),aktiv:false};
+    assert.deepEqual(A.instagram([off]).filter(a=>a.hesab.toLowerCase()===k),[off]);
+  }
+  for(const k of ["shimal.news","cenublu.az","sumqayit24.az","kanal_s_official","naxcivanxeberleri.az"])assert.ok(adlar.has(k),k);
+});
+test("Təsdiqli kanala başqa yerdən yönləndirilən fayl həmin kanalın orijinalı deyil",()=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const m=yerli.telegram.find(a=>a.kanal==="azerbaycanfhn");
+  const p={post:m.numune,at:Date.parse(m.sonVideo),link:"https://t.me/"+m.numune,video:"https://cdn4.telesco.pe/file/example",text:"Sumqayıtda xilasetmə təlimi keçirilib"};
+  assert.equal(M.tgAday(p,m,{}).source,m.ad);
+  assert.equal(M.tgAday({...p,fwd:{kanal:"başqası"}},m,{}),null);
+});
