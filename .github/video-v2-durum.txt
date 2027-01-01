@@ -1,4 +1,3 @@
-v2 mərhələ: xeber yoxlama +0 ms, cəm 2780 ms · 06:45:58
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 06:46:01
 v2 montaj: sahib basliq fakt cəhd 324 · 06:46:01
 v2 mərhələ: xeber nitq +3109 ms, cəm 5889 ms · 06:46:01
@@ -14,7 +13,6 @@ v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əs
 v2 montaj: sahib basliq fakt cəhd 227 · 06:47:24
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 59 s · 06:50:56
 v2 mərhələ: xeber endirme +0 ms, cəm 175 ms · 06:50:56
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 43 s · 06:50:58
 v2 mərhələ: xeber2 endirme +0 ms, cəm 172 ms · 06:50:59
 v2 mərhələ: xeber kadr +3233 ms, cəm 3408 ms · 06:50:59
@@ -24,9 +22,6 @@ v2 mərhələ: xeber2 yoxlama +313 ms, cəm 2178 ms · 06:51:01
 v2 mərhələ: xeber nitq +3262 ms, cəm 7245 ms · 06:51:03
 v2 mərhələ: xeber2 nitq +2976 ms, cəm 5154 ms · 06:51:04
 v2 mərhələ: xeber basliq +3444 ms, cəm 10689 ms · 06:51:06
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 16 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12574dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9124dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9171dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9614dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5121dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2327dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 71 xəbər açıq gün AZ 16 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12574dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9124dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9171dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9614dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5121dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2327dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +88,8 @@ v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, �
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12575dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9125dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9172dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9615dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5122dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2328dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204941 0dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2670 ms — gələn 144, blok 5, köhnə 2, təkrar 104, sahib 0, təcili 1, az 0, dünya 17, geniş 0, 6dəq-az 1, kvota-az 0
+v2 post: facebook — https://www.facebook.com/reel/4531520847111673
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-minval_az/175685 — Zelenski yeni il müraciətində Ukraynanı dəstəkləməyənlərin seçkilərdə uduzduğunu bildirib — facebook
+v2 merhele: tg-minval_az/175685 — aşkar 45 s (ilk oxunuş 42 s, növbə 3 s), endirmə 1 s, tərcümə 21 s, montaj 25 s, yükləmə 25 s, cəmi 123 s
+v2 gecikme: tg-minval_az/175685 — Zelenski yeni il müraciətində Ukraynanı dəstəkləməyənlərin seçkilərdə uduzduğunu bildirib — aşkar 45 s (ilk oxunuş 42 s, növbə 3 s), endirmə 1 s, tərcümə 21 s, montaj 25 s, yükləmə 25 s, cəmi 123 s, təzə facebook=https://www.facebook.com/reel/4531520847111673
