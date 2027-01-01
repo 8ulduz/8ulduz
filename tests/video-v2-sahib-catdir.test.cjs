@@ -146,7 +146,7 @@ test("Meta konteynerinin emalı vaxt həddini keçsə dərc başlamır", async t
   await P.paylas(file,y,{env,fetch:ctx.f,log:ctx.log,yalniz:["instagram"]});
   assert.deepEqual({sorqu,derc},{sorqu:0,derc:0});
 });
-test("Facebook qəbzi olan hazır xəbər 6 dəqiqə keçsə də Instagram-a gedir", async t => {
+test("Facebook qəbzi olan hazır xəbər 10 dəqiqə keçsə də Instagram-a gedir", async t => {
   const {ctx,file} = is(t);
   const y = {...x,id:"az-davam",sahib:false,xeberSon:now-1};
   let derc = 0;

@@ -96,7 +96,7 @@ test("şəxsi fayl və Telegram xəbərinin ayrı yükləmə xətaları dövrən
   assert.equal(M.yarimciq(),false);
 });
 
-test("Telegram növbəsi və yükləmə də 6 dəqiqəyə daxildir, vaxtı keçən iş başlamır",async t=>{
+test("Telegram növbəsi və yükləmə də 10 dəqiqəyə daxildir, vaxtı keçən iş başlamır",async t=>{
   const {poll,oyat,isler} = qur(t);
   let saat = now;
   const cavab = [];
@@ -106,8 +106,8 @@ test("Telegram növbəsi və yükləmə də 6 dəqiqəyə daxildir, vaxtı keç�
   saat += 40000;
   cavab[0]();
   await Promise.resolve();
-  assert.equal(isler[0].timeout,230000);
-  saat = now+330000;
+  assert.equal(isler[0].timeout,470000);
+  saat = now+570000;
   cavab[1]();
   await Promise.resolve();
   assert.equal(isler.length,1);

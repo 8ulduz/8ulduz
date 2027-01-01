@@ -78,9 +78,9 @@ test("naməlum xəbərin ilkin yoxlaması da ilk dərc vaxtına tabedir",t=>{
   const x = {...namelum,_derc:now-160000};
   poll([x]);
   assert.equal(jobs[0].xeber,true);
-  assert.equal(jobs[0].timeout,200000);
+  assert.equal(jobs[0].timeout,440000);
   assert.equal(M.xeberVaxti(x,()=>now+199999,undefined,undefined,true).bitdi(),false);
-  const vaxt = M.xeberVaxti(x,()=>now+200000,undefined,undefined,jobs[0].xeber);
+  const vaxt = M.xeberVaxti(x,()=>now+440000,undefined,undefined,jobs[0].xeber);
   assert.equal(vaxt.bitdi(),true);
   assert.equal(M.xeberVaxti(x,()=>now+80000).bitdi(),false);
 });
@@ -109,7 +109,7 @@ test("bir video yoxlanarkən yerli xəbər öz vaxtı ilə başlayır və hazır
   poll([ikinci,namelum],16000);
   assert.deepEqual(jobs.map(j=>j.x.id),[namelum.id,ikinci.id]);
   assert.notEqual(jobs[0].dir,jobs[1].dir);
-  assert.equal(jobs[1].timeout,305000);
+  assert.equal(jobs[1].timeout,545000);
   assert.equal(jobs[1].xeber,true);
   jobs[1].bitir(true);
   assert.equal(M.xeberHazir(),true);
@@ -247,8 +247,8 @@ test("Loqo təmirdən sonra qalıbsa başqa redaksiyanın videosu ilk dərcin qa
   assert.equal(oyandi,2);
   assert.deepEqual(sec([bir,{...iki,source:bir.source}]),[]);
   assert.deepEqual(sec([bir,{...iki,url:"https://example.org/video.mp4"}]),[]);
-  assert.deepEqual(sec([iki],320001),[]);
-  assert.deepEqual(sec([iki,{...uc,publishedAt:new Date(now-361000).toISOString()}]),[]);
+  assert.deepEqual(sec([iki],560001),[]);
+  assert.deepEqual(sec([iki,{...uc,publishedAt:new Date(now-601000).toISOString()}]),[]);
   const s=sec(list,80000);
   assert.deepEqual(sec([iki],80000),s);
   assert.equal(s.length,1);
@@ -257,7 +257,7 @@ test("Loqo təmirdən sonra qalıbsa başqa redaksiyanın videosu ilk dərcin qa
   assert.equal(s[0]._evvelkiHash,"a".repeat(64));
   assert.equal(Date.parse(s[0].publishedAt),bir._derc);
   poll(s,80000);
-  assert.equal(jobs[1].timeout,240000);
+  assert.equal(jobs[1].timeout,480000);
   assert.deepEqual(sec(list,81000),[]);
   jobs[1].bitir(true);
   assert.equal(poll([],120000).sec.id,iki.id);
@@ -272,7 +272,7 @@ test("Təhlükəsizlik rəddi, sahib əmri və gecikmə ehtiyat mənbə açmır"
     jobs[0].mesaj({addim:"son-kadr"});
     jobs[0].mesaj({sebeb:"mənbənin loqosu və ya yazısı montajda qalıb",
       ...(nov==="redd" ? {emn:{red:"qan"}} : {})});
-    poll([],nov==="kohne" ? 360000 : 2000);
+    poll([],nov==="kohne" ? 600000 : 2000);
     assert.equal(state.menbeQaliq,undefined);
   }
 });
@@ -313,7 +313,7 @@ test("Fasilədəki məqalə boş xəbər yerini bağlamır, iki təsdiqli yerli 
   const a=sinaq(t);
   a.state.baxildi={[yerli.id]:now+60000};
   a.state.teklifler=[{t:now}];
-  a.poll([yerli,{...namelum,id:"gec",_derc:now-361000},namelum]);
+  a.poll([yerli,{...namelum,id:"gec",_derc:now-601000},namelum]);
   assert.deepEqual(a.jobs.map(j=>[j.x.id,j.xeber]),[[namelum.id,true]]);
   const b=sinaq(t);
   b.state.teklifler=[{t:now}];
@@ -335,9 +335,9 @@ test("Yüklənməyən ilk fayl başqa redaksiyanın eyni hadisədən təzə vide
     assert.equal(alt.length,1);
     assert.equal(alt[0].id,b.id);
     assert.equal(Date.parse(alt[0].publishedAt),a._derc);
-    assert.deepEqual(sec(300001),[]);
+    assert.deepEqual(sec(540001),[]);
     poll(alt,10000);
-    assert.equal(jobs[1].timeout,290000);
+    assert.equal(jobs[1].timeout,530000);
     assert.deepEqual(sec(11000),[]);
   }
 });
@@ -375,7 +375,7 @@ test("Nişan yazıya toxunanda, silinməyəndə və ya bərpa vaxtı bitəndə f
     const alt=M.secSira([bir,iki],now+40000,4,state.menbeQaliq);
     assert.deepEqual(alt.map(x=>x.id),[iki.id]);
     assert.equal(Date.parse(alt[0].publishedAt),bir._derc);
-    assert.deepEqual(M.secSira([bir,iki],now+340001,4,state.menbeQaliq),[]);
+    assert.deepEqual(M.secSira([bir,iki],now+580001,4,state.menbeQaliq),[]);
   }
 });
 

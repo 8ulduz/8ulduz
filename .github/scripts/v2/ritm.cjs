@@ -213,7 +213,7 @@ function plan(state, now, env, x = {}) {
     // Sahibin təsdiq etdiyi montaj artıq seçilib. Hər iki hesabda
     // yumşaq üstünlük xəbərdə olsa belə təsdiq yalnız YouTube-a getməsin.
     const hazir = nov === "tesdiqYer" && x.tesdiqli === true && !x.kino;
-    // Xəbər və hava altı dəqiqəyə köhnəlir. Namizəd hələ seçilməmiş
+    // Xəbər və hava on dəqiqəyə köhnəlir. Namizəd hələ seçilməmiş
     // montaj planında da rezervdəki kimi bütün boş AZ yerlərini göstər.
     const teze = nov === "xeberYer";
     const secilib = hazir || teze || aciq.some(n => metadir(n) && hesablar[n][nov]);
@@ -235,28 +235,30 @@ function plan(state, now, env, x = {}) {
     !(metadir(n) && now < buraxilis && saxla(n,false)));
   const ustun = diger.length && diger.every(n => hesablar[n].azUstun);
   // Açılışa qədər montajı qabaqcadan başlat. Hazır fayl üçün rezerv
-  // yalnız növbə çatanda və ilk dərcin altı dəqiqəsi bitməyibsə açılır.
-  const vaxtlar = adlar.filter(n => metadir(n) && (!ilk[n] || ayri(env,n)) && !saxla(n,true) &&
-    hesablar[n].fasileSon<=now && (minimum || hesablar[n].az<Q.AZ_SAY))
-    .map(n => Math.max(now,hesablar[n].xeberVaxt)).sort((a,b)=>a-b);
-  // 40/12 hədəfindən geridə olanda açılışa beş dəqiqə qalmış
-  // montajı başlat. Hesabın dərc vaxtı həmişə son qəbzdən hesablanır.
-  const geride=env.VIDEO_YERLI_XEBER==="1" && x.id==null &&
-    require("./yerli-xeber.cjs").hesab(state.posted,now).qalan>0;
-  const hazirla = env.VIDEO_V2_MONTAJ==="1" && vaxtlar[0]-now <= (geride ? 5 : 3)*60000;
+  // yalnız növbə çatanda və ilk dərcin on dəqiqəsi bitməyibsə açılır.
+  const meta = adlar.filter(n => metadir(n) && (!ilk[n] || ayri(env,n)) && !saxla(n,true) &&
+    hesablar[n].fasileSon<=now && (minimum || hesablar[n].az<Q.AZ_SAY));
+  const vaxtlar = meta.map(n => Math.max(now,hesablar[n].xeberVaxt)).sort((a,b)=>a-b);
+  // Hər hesabın öz qəbzlərini və açılışını nəzərə al. Son dəqiqə yükləməyə qalır.
+  const hazirla = x.id==null && !az.length && env.VIDEO_V2_MONTAJ==="1" && meta.some(n=>{
+    const ara=hesablar[n].xeberVaxt-now;
+    return ara<=180000 || (env.VIDEO_YERLI_XEBER==="1" && ara<=Q.montajQal(60000) &&
+      require("./yerli-xeber.cjs").hesab(state.posted,now,n).qalan>0);
+  });
   const xeberYer = !!az.length || (x.id == null && hazirla);
   const tesdiqYer=!!diger.length || (x.id==null && elave.length>0);
   return { hesablar, az, diger, sahib, xeberYer, metaVaxt:vaxtlar, tesdiqYer, ustun };
 }
 // Instagram və Facebook qəbzləri bir neçə saniyə fərqlənə bilər.
-// Altı dəqiqənin son dəqiqəsini yükləməyə saxla. Vaxt azdırsa açıq
+// On dəqiqənin son dəqiqəsini yükləməyə saxla. Vaxt azdırsa açıq
 // hesabı o birinin növbəsinə görə gözlətmə.
 function xeberGozlesin(pay, now, ilk) {
   const [a,b] = pay.metaVaxt;
-  const vaxt = b-a <= 30000 ? b : a;
-  return vaxt>now && vaxt-ilk <= Q.TEZE_MAX_SAN*1000-60000;
+  const son = ilk + Q.montajQal(60000);
+  const vaxt = b-a <= 30000 && b<=son ? b : a;
+  return vaxt>now && vaxt<=son;
 }
-// Səhnə təzə xəbər kimi 6 dəqiqəyə köhnəlmir. Hazır faylı saxla ki,
+// Səhnə təzə xəbər kimi 10 dəqiqəyə köhnəlmir. Hazır faylı saxla ki,
 // günün iki yerindən biri sırf YouTube üçün sərf olunmasın. Meta
 // fasiləsi olan və ya bağlanmış hesab digər hesabları saxlamır.
 function kinoYeri(pay, now) {

@@ -281,7 +281,7 @@ function slim(state) {
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,bolme,menbe,hash,nov,pay,nets:nets || [],az,kino,tamasa,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
       bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,capraz,caprazIz,qebzIz,qebzYoxla,dercId,rezIz,yerliXeber,xeberSon,hedefler:proses || havaQalan || capraz ? hedefler : undefined}));
   const Y=require("./yerli-xeber.cjs");
-  const vaxt=Math.max(son,...state.posted.slice(-80).map(p=>p.vaxt?.instagram || 0));
+  const vaxt=state.posted.reduce((t,p)=>Math.max(t,p.vaxt?.instagram || 0,p.vaxt?.facebook || 0),son);
   const yerli12={t:vaxt,instagram:Y.hesab(state.posted,vaxt),facebook:Y.hesab(state.posted,vaxt,"facebook")};
   return { v: 1, evvel, yerli12, sahneIz:state.sahneIz, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
@@ -506,7 +506,7 @@ async function bitir(state, x, now, nets, env, f, qeyriMueyyen = [], tekrar = []
         (!p.hedefler.includes(n) || tekrar.includes(n)));
     }
     // Bir Meta hesabına çıxan xəbər o birinə də getməlidir. Yer dolu
-    // olsa və ya 6 dəqiqə keçsə də qalan hesab gözləyir.
+    // olsa və ya 10 dəqiqə keçsə də qalan hesab gözləyir.
     if (p.pay === "az" && p.nets?.some(n => n === "facebook" || n === "instagram")) {
       p.qalan = ["facebook","instagram"].filter(n => !p.nets.includes(n) && !p.cehdVaxt?.[n]);
       if (!p.qalan.length) delete p.qalan;

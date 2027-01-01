@@ -232,7 +232,7 @@ async function boru(opts = {}) {
     else if (!icaze && !VE.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
     else if (!x.sahib && (s = Q.havaKohne(x, now))) nov = "kohne";
     else if (!x.sahib && Q.azSayilir(x) && (!Number.isFinite(Date.parse(x.publishedAt)) || !Q.tezePenceresinde(saatOf(opts,now)() - x._derc))) {
-      s = "6 dəqiqə həddi və ya dərc vaxtı məlum deyil"; nov = "kohne";
+      s = "10 dəqiqə həddi və ya dərc vaxtı məlum deyil"; nov = "kohne";
     } else if (!x.sahib && (s = Q.teze(x, now, ilk, rss))) nov = "kohne";
     if (!s && canli && env.VIDEO_V2_MONTAJ === "1" && Q.azSayilir(x) && Q.montajQal(saatOf(opts,now)() - x._derc) <= 0) { s = "yükləməyə vaxt qalmayıb"; nov="kohne"; }
     if (!s && (s = Q.tekrar({ ...x, title: x.title || x.text }, state, now, {ilkin:true,env}))) nov = "tekrar";
@@ -272,13 +272,13 @@ async function boru(opts = {}) {
   const sahibSay = kecen.filter(x => x.sahib);
   const sahibTeze = sahibSay.filter(x => { const g = Date.parse(x.gelib || x.publishedAt || ""); return Number.isFinite(g) && now - g <= Q.SAHIB_TEZE_DEQ * 60e3 && now - g >= -60e3; });
   setir(log, "sahib", `${sahibSay.length} növbədə, təzə ${sahibTeze.length}${sahibTeze.length ? ": " + sahibTeze.map(x => x.id).join(" ") : ""}`, env);
-  setir(log, "secim", `${hesabat.secimMs} ms — gələn ${hovuz.gelen}, blok ${hovuz.blok}, köhnə ${hovuz.kohne}, təkrar ${hovuz.tekrar}, sahib ${hovuz.sahib}, təcili ${hovuz.tecili}, az ${hovuz.az}, dünya ${hovuz.dunya}, geniş ${hovuz.genis}, 6dəq-az ${hesabat.tezeAz}, kvota-az ${hesabat.kvotaAz}`, env);
+  setir(log, "secim", `${hesabat.secimMs} ms — gələn ${hovuz.gelen}, blok ${hovuz.blok}, köhnə ${hovuz.kohne}, təkrar ${hovuz.tekrar}, sahib ${hovuz.sahib}, təcili ${hovuz.tecili}, az ${hovuz.az}, dünya ${hovuz.dunya}, geniş ${hovuz.genis}, 10dəq-az ${hesabat.tezeAz}, kvota-az ${hesabat.kvotaAz}`, env);
   let blok, film;
   // Növbə müvəqqəti oxunmasa belə gedən şəxsi montaj öz yerini saxlayır.
   const sahibGozleyir = sira.some(x => x.sahib) ||
     (canli && env.VIDEO_V2_MONTAJ === "1" && require("./montaj.cjs").sahibGedir());
   // Yer bağlı olanda da təzə xəbər hazırlanır. Hazır fayl yer açılanda
-  // gözləyir; 6 dəqiqə keçibsə paylaşılmır.
+  // gözləyir; 10 dəqiqə keçibsə paylaşılmır.
   const sexsiNovbe = () => [...sira.filter(x=>x.sahib), ...MV.sira(kecen.filter(x=>!x.sahib &&
     (Q.azSayilir(x) || (pay.xeberYer && require("./montaj.cjs").namelum(x,now)))),state,now,Q.azSayilir)];
   if (canli) {
@@ -355,7 +355,7 @@ async function boru(opts = {}) {
   if (canli && env.VIDEO_V2_MONTAJ === "1") {
     const kinoBlok = kinoBagli(blok,env,now);
     // Şəxsi video daima birinci çatdırılır. Onun montajı gedərkən
-    // ayrıca xəbər işçisinin 6 dəqiqəlik pəncərəsi boş keçməsin.
+    // ayrıca xəbər işçisinin 10 dəqiqəlik pəncərəsi boş keçməsin.
     const namizedler = sahibGozleyir ? sexsiNovbe() :
       MV.sira([...new Set([...sira,...kecen])],state,now,Q.azSayilir);
     const gonder = hazir => {
@@ -450,8 +450,8 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   const saat = saatOf(opts, now);
   const ilk = sec._derc || Date.parse(sec.publishedAt || "") || Number(sec._ilk) || now;
   const gec = () => Math.max(0, saat() - ilk);
-  // Yer boş olsa da 6 dəqiqəni keçmiş xəbəri buraxma.
-  if (canli && !sec._capraz && Q.azSayilir(sec) && !Q.tezePenceresinde(gec())) return { ok: false, sebeb: "6 dəqiqə həddi" };
+  // Yer boş olsa da 10 dəqiqəni keçmiş xəbəri buraxma.
+  if (canli && !sec._capraz && Q.azSayilir(sec) && !Q.tezePenceresinde(gec())) return { ok: false, sebeb: "10 dəqiqə həddi" };
 
   const tEnd = saat();
   opts.merhele?.("endirme");
@@ -873,7 +873,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     montajOpts.qalanMs = Math.max(0, qalan*1000);
     montajOpts.tekrarTemizlik = cehd>0;
     if (montajOpts.teze) MD.olcu?.("başlayır, video "+Math.round(montajOpts.duration)+" s, nişan "+montajOpts.ortuk.length+", başlıq "+montajOpts.zolaqlar.length+", qalan "+Math.round(qalan)+" s");
-    if (sigmir(montajOpts,qalan)) return {ok:false,sebeb:"6 dəqiqə həddi"};
+    if (sigmir(montajOpts,qalan)) return {ok:false,sebeb:"10 dəqiqə həddi"};
     montajOpts.silVaxt = silVaxti(montajOpts,qalan);
     const rend = kes ? sahibMontaji(montajOpts,sec,cues,render,dir) : render(montajOpts);
     // 24 dekabrda sahibin iki videosu ləkəli çıxdı: onlarda bu qoruma sönük
@@ -1024,7 +1024,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   const artiqCatib = (state.posted || []).some(p => p.id === String(sec.id) &&
     p.nets?.some(n=>["facebook","instagram","youtube"].includes(n)));
   if (artiqCatib) sec.davam = true;
-  if (canli && Q.azSayilir(sec) && !artiqCatib && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 6 dəqiqə həddi` };
+  if (canli && Q.azSayilir(sec) && !artiqCatib && (!Q.tezePenceresinde(hesabat.gecikmeMs) || !Number.isFinite(Date.parse(sec.publishedAt)))) return { ok: false, sebeb: `gecikmə ${Math.round(hesabat.gecikmeMs / 1000)} s, 10 dəqiqə həddi` };
   if (!canli) {
     hesabat.quru = true; hesabat.post = ["quru"];
     setir(log, "merhele", `${sec.id} — ${merhele()}, cəmi ${Math.round(hesabat.gecikmeMs / 1000)} s`, env);
@@ -1043,12 +1043,12 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   const rezervVaxt = saat();
   if (Q.azSayilir(sec) && !sec.davam) {
     sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
-    if (rezervVaxt >= sec.xeberSon) return {ok:false,sebeb:"6 dəqiqə həddi"};
+    if (rezervVaxt >= sec.xeberSon) return {ok:false,sebeb:"10 dəqiqə həddi"};
   } else if (sec.davam) sec.xeberSon = undefined;
   // Başlıq yoxlaması və ya əvvəlki qəbz uzanarsa, növbəti dövrədəki
   // geri götürülmüş əmr və ümumi fasilə köhnə qərardan üstündür.
   const yoxla = () => {
-    if (sec.xeberSon && saat() >= sec.xeberSon) return "6 dəqiqə həddi";
+    if (sec.xeberSon && saat() >= sec.xeberSon) return "10 dəqiqə həddi";
     const son = sonDovr.get(state);
     if (son?.fasilə) return "ümumi fasilə";
     const sebeb = Nezaret.sebeb(state,sec,saat());
@@ -1067,7 +1067,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   }
   async function gonder(fayl) {
     // Demon artıq kök qovluğu ötürür. Ayrı montajçı isə alt qovluqda işləyir.
-    // Arxivə yazı dərcdən əvvəl başlayır, onun şəbəkə cavabı 6 dəqiqəni yemir.
+    // Arxivə yazı dərcdən əvvəl başlayır, onun şəbəkə cavabı 10 dəqiqəni yemir.
     if (!sec.sahib && !sec.proqnoz && Q.azSayilir(sec)) {
       const Cpr = require("./capraz.cjs");
       const kok = path.dirname(out) === dir && env.VIDEO_V2_MONTAJ === "1"
@@ -1139,13 +1139,8 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
   // Əvvəl artıq hazır və yeri açıq fayllar. Bağlı hesab üçün fayl
   // endirmə, ilk bağlı hesabdan sonra da qalan növbəyə bax.
   const aciq = p => {
-    const vaxt = saat(), qalan = Cpr.qalan(p,vaxt,state);
+    const vaxt = saat(), qalan = Cpr.aciqHesablar(p,vaxt,state,env);
     if (!qalan.length) return [];
-    if (env.VIDEO_YERLI_XEBER==="1") {
-      const rows=state.posted.filter(x=>x.id===p.id);
-      const Y=require("./yerli-xeber.cjs");
-      if (!p.yerliXeber || !qalan.some(n=>Y.catdirilaBiler(rows,n,vaxt))) return [];
-    }
     const pay = R.plan(state,vaxt,env,{id:p.id});
     return qalan.filter(n=>pay.az.includes(n));
   };

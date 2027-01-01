@@ -76,3 +76,44 @@ test("Hər iki hesab 12 saatda 40 ayrı yerli qəbz ala bilir, 15 dəqiqəlik ar
   }
   for(const n of ["instagram","facebook"]) assert.equal(Y.hesab(s.posted,now+12*3600e3,n).say,40);
 });
+
+test("YouTube qəbzindən sonra Facebook gözləyirsə, Instagram dərhal açıla bilər",()=>{
+  const C=v("capraz");
+  const ilk={...az,t:now/1000,pay:"az",nets:["youtube"]};
+  const fb={...ilk,nets:[],capraz:true,hedefler:["facebook"],bitdi:now};
+  const s={posted:[ilk,fb]};
+  assert.deepEqual(C.qalan(ilk,now,s),["facebook","instagram"]);
+  assert.deepEqual(C.aciqHesablar(ilk,now,s,env),["instagram"]);
+  assert.deepEqual(C.aciqHesablar(ilk,now+min,s,env),["facebook","instagram"]);
+  fb.cehdVaxt={facebook:now};
+  assert.deepEqual(C.aciqHesablar(ilk,now+min,s,env),["instagram"]);
+  assert.deepEqual(C.aciqHesablar(ilk,ilk.xeberSon,s,env),[]);
+});
+test("Hədəfdən geri qalan hər hesab üçün montaj 9 dəqiqə qabaq açılır",()=>{
+  for(const [a,b] of [["instagram","facebook"],["facebook","instagram"]]) {
+    const s=H.bos();
+    s.fasileSon={youtube:now+60*min};
+    for(let i=0;i<40;i++) {
+      const t=now-(6+18*i)*min;
+      const nets=i===0 ? [a,b] : [a];
+      H.qeydPost(s,{...az,id:"x"+i,hash:"h"+i},t,nets);
+      s.posted.at(-1).vaxt=Object.fromEntries(nets.map(n=>[n,t]));
+    }
+    assert.equal(Y.hesab(s.posted,now,a).say,40);
+    assert.equal(Y.hesab(s.posted,now,b).say,1);
+    assert.equal(R.plan(s,now-1,env).xeberYer,false);
+    assert.equal(R.plan(s,now,env).xeberYer,true);
+    assert.deepEqual(R.plan(s,now,env).az,[]);
+    s.fasileSon[b]=now+60*min;
+    assert.equal(R.plan(s,now,env).xeberYer,false);
+  }
+});
+test("İlk hesab vaxtında açılırsa, ikinci hesab yükləmə vaxtını əlindən almır",()=>{
+  const ilk=now-7*min, a=now+2*min, b=a+15000;
+  const pay={metaVaxt:[a,b]};
+  assert.equal(R.xeberGozlesin(pay,now,ilk),true);
+  assert.equal(R.xeberGozlesin(pay,a,ilk),false);
+  assert.equal(R.xeberGozlesin(pay,a,ilk+15000),true);
+  assert.equal(M.namelum({...az,_yerli:null,_derc:ilk},now),true);
+  assert.equal(M.namelum({...az,_yerli:null,_derc:ilk},ilk+10*min),false);
+});

@@ -197,7 +197,7 @@ test("rezervə çatmamış vaxtı bitən xəbəri jurnal qəbul etmir",async t=>
   hazir("xeber",a);
   await dovr();
   await tick();
-  vaxt+=330000;
+  vaxt+=570000;
   q.ac();
   await C.bitir();
   assert.deepEqual(geden,[]);

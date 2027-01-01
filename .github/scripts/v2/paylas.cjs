@@ -38,7 +38,7 @@ function metaOf(x, { metaKredit = false } = {}) {
   };
 }
 const { hedefler, fbSehife, qaralamaYeri, gonderisBagli } = require("./ritm.cjs");
-// Hazır video bir şəbəkəyə çıxıbsa və ya 6 dəqiqə içində göndəriş
+// Hazır video bir şəbəkəyə çıxıbsa və ya 10 dəqiqə içində göndəriş
 // başlayıbsa, qalan hesablar gecikməyə görə kəsilmir. Təkrar və təhlükəsizlik qalır.
 const vaxtBitdi = x => Boolean(x.xeberSon && !x.davam && Date.now() >= x.xeberSon);
 function qebzVar(x,state,net) {
@@ -136,12 +136,12 @@ async function fbIg(file, x, deps) {
         return fn();
       });
     } : undefined;
-    // Yükləmə altı dəqiqəni keçə bilməz. Başlamış dərcin cavabı,
+    // Yükləmə on dəqiqəni keçə bilməz. Başlamış dərcin cavabı,
     // görünmə yoxlaması və müvəqqəti faylın silinməsi isə tamamlanmalıdır.
     const igSorqu=async (url,opt={})=>{
       if (dercBasladi || opt.method==="DELETE") return f(url,opt);
       const qalan=x.xeberSon-Date.now();
-      if (qalan<=0 && !x.davam) throw Error("6 dəqiqə həddi");
+      if (qalan<=0 && !x.davam) throw Error("10 dəqiqə həddi");
       if (x.davam) return f(url,opt);
       const son=AbortSignal.timeout(Math.ceil(qalan));
       return f(url,{...opt,signal:opt.signal ? AbortSignal.any([son,opt.signal]) : son});
@@ -154,7 +154,7 @@ async function fbIg(file, x, deps) {
         if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
         if (vaxtBitdi(x) || gonderisBagli(state,n.name,x)) return;
         const qadağa = () => {
-          if (x.xeberSon && Date.now()>=x.xeberSon && !posted.length && !qebzVar(x,state)) return "6 dəqiqə həddi";
+          if (x.xeberSon && Date.now()>=x.xeberSon && !posted.length && !qebzVar(x,state)) return "10 dəqiqə həddi";
           if (!x.sahib && !x._berpa && qebzVar(x,state,n.name)) return "hesabın qəbzi artıq var";
           if (gonderisBagli(state,n.name,x)) return "hesab fasiləsi";
           if (!temizMontaj(file,x,deps)) return "montaj dəyişib";
@@ -183,7 +183,7 @@ async function fbIg(file, x, deps) {
           log(`v2 post: ${n.name} — ${r.link || r.id}`);
         }
         else {
-          const sebeb = String(r?.skip || r?.error || (vaxtBitdi(x)?"6 dəqiqə həddi":"alınmadı"));
+          const sebeb = String(r?.skip || r?.error || (vaxtBitdi(x)?"10 dəqiqə həddi":"alınmadı"));
           log(`v2 post: ${n.name} — ${gizle(sebeb, env).slice(0, 180)}`);
           if (n.name === "instagram" && /ProcessingFailedError/.test(sebeb) && !dercBasladi && !x._igYeniden && !qadağa()) {
             x._igYeniden = true;

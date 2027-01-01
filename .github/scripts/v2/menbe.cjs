@@ -26,7 +26,7 @@ function sahibFayl(file) {
 function rssOxu(file) {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return Array.isArray(j?.articles) ? j.articles : []; } catch { return []; }
 }
-// main-dəki news.json on dəqiqədən bir dəyişir. Altı dəqiqəlik pəncərə üçün
+// main-dəki news.json on dəqiqədən bir dəyişir. On dəqiqəlik pəncərə üçün
 // saytın dəqiqəlik lentini də oxu. 45-ci saniyədən əvvəl həmin yol hələ 404 verə bilər.
 const sonLent = new WeakMap();
 async function canliRss(f, now, signal, erkənToken) {
@@ -510,13 +510,13 @@ function tekrarSil(list) {
   }
   return qal;
 }
-// 6 dəqiqəlik video varsa o, yoxsa ən təzə. Sıra ən təzədən.
+// 10 dəqiqəlik video varsa o, yoxsa ən təzə. Sıra ən təzədən.
 function secSira(list, now = Date.now(), deq = 4, qaliq = []) {
   const hamisi = qaliq.length ? ehtiyatMenbe(list,now,qaliq) : list;
   const unik = tekrarSil(hamisi).map(a => {
     const t = Date.parse(a.publishedAt || "");
     if (t > 0 && now - t <= Q.TEZE_MAX_SAN * 1000) return a;
-    // Köhnə nüsxə 6 dəqiqədən çıxıbsa, eyni hadisənin təzə faylı qalır.
+    // Köhnə nüsxə 10 dəqiqədən çıxıbsa, eyni hadisənin təzə faylı qalır.
     const teze = (hamisi || []).filter(b => b !== a && eyniHadise(a, b) && !Q.yeniInkisaf(a.title, b.title))
       .sort((p, q) => Date.parse(q.publishedAt || 0) - Date.parse(p.publishedAt || 0))[0];
     const u = Date.parse(teze?.publishedAt || "");

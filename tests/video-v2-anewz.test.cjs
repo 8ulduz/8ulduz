@@ -42,7 +42,7 @@ test("AnewZ təkrar RSS məqaləsini bir dəfə oxuyur, ilk vaxtı saxlayır, el
   assert.deepEqual(A.rss(en,xml,now),[]);
   for(let i=1;i<10;i++){at+=30000;await z.yenile(signal);}
   assert.equal(seen.size-3,96);
-  assert.deepEqual(z.oxu(at),[]);
+  assert.deepEqual(z.oxu(at+240000),[]);
 });
 test("TikTok yalnız rəsmi müəllif, həqiqi video və ilk tarixlə siqnal verir",()=>{
   const t={author:az.tiktok,video:{},id:"1234567890123456789",desc:title,createTime:now/1000};

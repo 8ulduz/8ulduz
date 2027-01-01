@@ -45,7 +45,7 @@ async function al(x, { env, dir, qalan = () => VAXT, icra = isle, now = Date.now
   if (!tesdiqli(x.url,x)) return {ok:false,sebeb:"Telegram postu tanınmır"};
   if (!hazir(env,now())) return {ok:false,sebeb:"Telegram fasilədədir"};
   const vaxt = Math.min(VAXT,qalan());
-  if (vaxt <= 0) return {ok:false,sebeb:"6 dəqiqə həddi"};
+  if (vaxt <= 0) return {ok:false,sebeb:"10 dəqiqə həddi"};
   const [,kanal,nomre] = x.link.match(LINK), file = path.join(dir,"tg-api.mp4");
   fs.rmSync(file,{force:true});
   const r = await icra([kanal,nomre,file],muhit(env),vaxt);

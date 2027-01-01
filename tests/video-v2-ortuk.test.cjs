@@ -183,7 +183,7 @@ test("sahibin videosunda silmənin vaxtı uzunluqla artır, xəbərin həddi də
   assert.ok(MD.sahibMs(undefined)>210000);
 });
 
-test("silmənin büdcəsi videonun uzunluğuna uyğundur, xəbərin 6 dəqiqəlik həddi qorunur",()=>{
+test("silmənin büdcəsi videonun uzunluğuna uyğundur, xəbərin 10 dəqiqəlik həddi qorunur",()=>{
   const B=require("../.github/scripts/v2/boru.cjs").silVaxti;
   assert.equal(B({teze:true,duration:25},280),20);
   assert.equal(B({teze:true,duration:80},280),45);
@@ -231,7 +231,7 @@ test("təzə xəbərdə adi və bərpalı montaj eyni real qalıqla işləyir, s
       });
       assert.equal(kodlama,Number(gozle>0));
       assert.equal(r.ok,false);
-      assert.match(r.sebeb,gozle?/timeout/:/6 dəqiqə/);
+      assert.match(r.sebeb,gozle?/timeout/:/10 dəqiqə/);
     }
   }
 });

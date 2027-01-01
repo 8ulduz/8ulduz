@@ -122,7 +122,7 @@ function xetaKodu(s = "") {
   if (/əsas fakt təsdiqlənmədi/.test(s)) return "fakt";
   if (/bərpası/.test(s)) return "berpa";
   if (/başlıq|altyazı/.test(s)) return "metn";
-  if (/6 dəqiqə|gecikmə/.test(s)) return "kohne";
+  if (/10 dəqiqə|gecikmə/.test(s)) return "kohne";
   return "alinmadi";
 }
 // 23 dekabrda eyni rədd olunmuş videolar 5 dəqiqədən bir, 20 dəfəyə qədər
@@ -299,7 +299,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
         // Montajın öz həddi 440 saniyədir. Baxış və son yoxlama da sığmalıdır.
         // Sahibin videosunda silmə 15 dəqiqəyə qədər çəkə bilər.
         k === "baxis" ? 600000 : k === "sahib" ? 1200000 : 420000;
-      if (timeout <= 0) return bitir({sebeb:"6 dəqiqə həddi"});
+      if (timeout <= 0) return bitir({sebeb:"10 dəqiqə həddi"});
       const e = isciMuhiti(env);
       // Önbaxış kvotanın yalnız qeyri-vacib payını işlədir (gemini-say.cjs).
       if (k === "baxis") e.GEMINI_QEYRI_VACIB = "1";
@@ -383,14 +383,14 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     const job = isler.get(k);
     if (job?.catdirilir) continue;
     // Hazır redaksiya işi yüklənən şəxsi videonun son boş yerini tutmasın.
-    // Hazır təzə xəbəri isə gözlətmir: o, 6 dəqiqəyə köhnəlir və Meta-da yeri
+    // Hazır təzə xəbəri isə gözlətmir: o, 10 dəqiqəyə köhnəlir və Meta-da yeri
     // ayrıdır. 25 dekabrda hazır xəbər şəxsi montajı 142 saniyə gözlədi və
     // Instagram-a çatmadı. İkisi də hazırdırsa, şəxsi video birinci gedir.
     if (k !== "sahib" && sahibGedir() && !(xeberler.includes(k) && job?.msg &&
         (!job.msg.hazir || Q.azSayilir(job.msg.hazir.sec)))) continue;
     if (!job?.msg) continue;
     if (xeberler.includes(k) && job.msg.hazir && Q.montajQal(now-job.ilk) <= 0) {
-      log("v2 post: " + job.id + " — hazır video getmədi: 6 dəqiqə həddi");
+      log("v2 post: " + job.id + " — hazır video getmədi: 10 dəqiqə həddi");
       isler.delete(k);
       continue;
     }
@@ -507,7 +507,7 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
   const bitdi = () => qal() <= 0;
   const vaxt = () => {
     const ms = qal();
-    if (ms <= 0) throw Error("6 dəqiqə həddi");
+    if (ms <= 0) throw Error("10 dəqiqə həddi");
     return ms;
   };
   const sorgular = {limit:0,server:0,diger:0,cavab:0};
@@ -548,14 +548,14 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:vaxt.sor, state,
       dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, xeber, yalnizXeber, filmDir, bildir:async()=>false,
         merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
-    if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "6 dəqiqə həddi";
+    if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "10 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;
     // Ehtiyat mənbə də eyni yararsız faylı verirsə, ikinci dəfə emal etmə.
     const menbeHash = xeber && !r.hazir ? x.hash : undefined;
     process.send({ sorgular:vaxt.sorgular, hazir:r.hazir, kod:r.kod, menbeHash, yerli:x._az===true && Q.azSayilir(x), qati:eyni || r.kod==="oz_basliq" || (x.sahib && r.kod==="silinmir") || (!x.sahib && r.qati === true), sebeb:eyni ? "Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım." : r.sebeb, emn, red:emn?.red }, () => process.exit(0));
   } catch {
-    if (vaxt.bitdi()) process.send({sebeb:"6 dəqiqə həddi"}, () => process.exit(0));
+    if (vaxt.bitdi()) process.send({sebeb:"10 dəqiqə həddi"}, () => process.exit(0));
     else { process.exitCode = 1; process.disconnect(); }
   }
 });
