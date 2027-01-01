@@ -75,14 +75,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13487dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10036dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10083dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10527dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6033dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3239dəq sahibin videosu artıq paylaşılıb | ig-18483318010141540 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2139099919214358696 — təhlükəsizlik rəddi yapışıqdır (usaq: Qutan uşaq bağçasına gələrək uşaqlarla ünsiyyət qurur.)
-v2 skip: 2139098225235869842 — mövzu seçimi bağlıdır
-v2 skip: 2139097098549075996 — mövzu seçimi bağlıdır
-v2 skip: 2139095020611489927 — mövzu seçimi bağlıdır
-v2 skip: 2139091792087695639 — mövzu seçimi bağlıdır
-v2 skip: 2139088343954505919 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisə sürücünün elektrikli velosipedlə hündürlükdən yıxılması nəticəsində baş verib.)
-v2 skip: 2139085500195422301 — mövzu seçimi bağlıdır
-v2 skip: 2139083209229148643 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139081727352152420 — mövzu seçimi bağlıdır
 v2 skip: 2139079972556071001 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistan ordusunun həyata keçirdiyi pilotsuz uçuş aparatı hücumu.)
 v2 skip: 2139078976404328734 — mövzu seçimi bağlıdır
@@ -93,3 +85,11 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 9586 ms — gələn 212, blok 23, köhnə 0, təkrar 101, sahib 0, təcili 0, az 1, dünya 53, geniş 0, 10dəq-az 1, kvota-az 0
 v2 fetch: AnewZ RSS 3/7, TikTok bağlı
 v2 fetch: TG axtarışı 33762 ms, cavab 89/92, keş 2, müddət 19302 ms, yeni video yoxdur, əskik azernews
+v2 fetch: əlavə lent 57/62, fasilə 7, müddət 19601 ms, Günün Səsi format, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: AnewZ TV RSS 7/11, TikTok bağlı
+v2 fetch: YT say 1/1, artım 3, sıra 1
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 7, YT fasilədə 5/72
+v2 fetch: yerli sayt 0/24, YouTube 66/67 (72), YT API ok #1, Facebook icaze (27), icazə 0, limit 0, xəta 25, təzə sayt/yt/fb 5/2/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, bizim.media xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, ntv.az xeta, modern.az xeta, olke.az xeta, www.bakupost.az xeta, gencexeber.az xeta, axar.az xeta, www.aznews.az xeta, azpolitika.info xeta, medianews.az xeta, aktual.media xeta, bax.tv xeta, interpress.az xeta, tribu
+v2 fetch: yerli dövrə 33762 ms, müddət 20695 ms, sayt fasilə 5, YT fasilə 5
+v2 fetch: YT sıra lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
