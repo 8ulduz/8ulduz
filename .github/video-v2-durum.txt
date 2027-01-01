@@ -37,12 +37,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:52:33
 v2 montaj: baxis 2139038756506063330 — montaj yarımçıq qaldı · 17:52:50
 v2 montaj: baxis yoxlama vaxt cəhd 1 · 17:52:50
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 37 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13237dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9786dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9834dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10277dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5784dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2989dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 37 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13237dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9786dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9834dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10277dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5784dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2989dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 37 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 7 namizəd (başqa 7): 2135726299671142863 13237dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9786dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9834dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10277dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5784dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2989dəq sahibin videosu artıq paylaşılıb | ig-18083936045422709 2dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 17:53:51
@@ -73,7 +67,21 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 37 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 7 namizəd (başqa 7): 2135726299671142863 13238dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9788dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9835dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10278dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5785dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2991dəq sahibin videosu artıq paylaşılıb | ig-18083936045422709 3dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 37 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 az: 7 namizəd (başqa 7): 2135726299671142863 13238dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9788dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9835dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10278dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5785dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2991dəq sahibin videosu artıq paylaşılıb | ig-18083936045422709 3dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
+v2 tesdiq: tg-mediaaznews/219943 — İranın Yəzd vilayətinin Mehriz rayonunda ehtimal ki, əlçatmaz ərazidə qəzaya uğrayan helikopter itkin düşüb. — mesaj 5443
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 37 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 az: 7 namizəd (başqa 7): 2135726299671142863 13238dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9788dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9835dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10278dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5785dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2991dəq sahibin videosu artıq paylaşılıb | ig-18083936045422709 3dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
+v2 skip: ig-18083936045422709 — avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir
 v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
+v2 skip: ig-17973664920251583 — mövzu seçimi bağlıdır
 v2 skip: 2139031393753842045 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139029901781205369 — mövzu seçimi bağlıdır
 v2 skip: 2139023846975889702 — mövzu seçimi bağlıdır
@@ -82,14 +90,6 @@ v2 skip: 2139018814960341081 — mövzu seçimi bağlıdır
 v2 skip: 2139017869228900785 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139017846609019255 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər açıq gün AZ 37 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
-v2 az: 7 namizəd (başqa 7): 2135726299671142863 13238dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9788dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9835dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10278dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5785dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2991dəq sahibin videosu artıq paylaşılıb | ig-18083936045422709 3dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir
+v2 az: 7 namizəd (başqa 7): 2135726299671142863 13239dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9788dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9835dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10278dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5785dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2991dəq sahibin videosu artıq paylaşılıb | ig-18083936045422709 4dəq avtomobil mövzusu artıq seçilib, başqa xəbər gözlənilir
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3480 ms — gələn 174, blok 9, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 39, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 60/65, fasilə 4, müddət 19872 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: FB təzə cavab 0/27, redaksiya lenti 20, YT fasilədə 5/72
-v2 fetch: yerli sayt 25/25, YouTube 67/67 (72), YT API format, Facebook icaze (27), icazə 0, limit 0, xəta 0, təzə sayt/yt/fb 5/5/0, FB graph_100
-v2 fetch: yerli dövrə 33477 ms, müddət 20383 ms, sayt fasilə 4, YT fasilə 5
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 tesdiq: tg-mediaaznews/219943 — İranın Yəzd vilayətinin Mehriz rayonunda ehtimal ki, əlçatmaz ərazidə qəzaya uğrayan helikopter itkin düşüb. — mesaj 5443
+v2 secim: 2966 ms — gələn 175, blok 10, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 38, geniş 0, 10dəq-az 0, kvota-az 0
