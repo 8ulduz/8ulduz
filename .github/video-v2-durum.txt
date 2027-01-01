@@ -24,13 +24,7 @@ v2 mərhələ: sahib nitq +0 ms, cəm 2935 ms · 14:51:31
 v2 mərhələ: sahib basliq +0 ms, cəm 2935 ms · 14:51:31
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 14:51:33
 v2 montaj: sahib basliq fakt cəhd 260 · 14:51:33
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13055dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9604dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9652dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10095dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5602dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2807dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 174 · 14:51:36
-v2 post: instagram — son 24 saatda API ilə 82/100
-v2 post: youtube — 3Le0Qs3GRI0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 5, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13055dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9604dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9652dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10095dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5602dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2807dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 14:51:42
 v2 montaj: sahib endirme alinmadi cəhd 174 · 14:51:42
@@ -70,6 +64,17 @@ v2 montaj: baxis tg-oxuaze/204980 — kənar hava proqnozu · 14:52:49
 v2 montaj: baxis yoxlama hava cəhd 1 · 14:52:49
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, TikTok pending_share fasiləsi
 v2 post: instagram — https://www.instagram.com/reel/DhqDw2yQ3kX/
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13056dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9606dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9653dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10096dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5603dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2809dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 5 · 14:52:59
+v2 sahib: 2136162605819375706 natamam, nəticə çatdı
+v2 post: 2136162605819375706 — Donbas — facebook, instagram, youtube
+v2 merhele: 2136162605819375706 — aşkar 679026 s, endirmə 0 s, tərcümə 1 s, montaj 227 s, yükləmə 97 s, cəmi 679355 s
+v2 gecikme: 2136162605819375706 — Donbas — aşkar 679026 s, endirmə 0 s, tərcümə 1 s, montaj 227 s, yükləmə 97 s, cəmi 679355 s, təzə deyil facebook=https://www.facebook.com/reel/1430883458977808 instagram=https://www.instagram.com/reel/DhqDw2yQ3kX/ youtube=https://youtu.be/3Le0Qs3GRI0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13056dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9606dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9653dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10096dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5603dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2809dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2139006233072005491 — mövzu seçimi bağlıdır
 v2 skip: 2139005088018436459 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219917 — təhlükəsizlik rəddi yapışıqdır (qan: Yeni il şənlikləri zamanı baş verən kütləvi iğtişaşlar və pirotexnikadan istifadə.)
@@ -85,11 +90,6 @@ v2 skip: 2138978566067060877 — mövzu seçimi bağlıdır
 v2 skip: 2138968491713802526 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2138968488643268613 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13056dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9606dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9653dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10096dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5603dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2809dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13057dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9606dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9653dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10096dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5603dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2809dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2293 ms — gələn 187, blok 16, köhnə 0, təkrar 104, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 6dəq-az 0, kvota-az 0
-v2 montaj: baxis cəhd 5 · 14:52:59
-v2 sahib: 2136162605819375706 natamam, nəticə çatdı
-v2 post: 2136162605819375706 — Donbas — facebook, instagram, youtube
-v2 merhele: 2136162605819375706 — aşkar 679026 s, endirmə 0 s, tərcümə 1 s, montaj 227 s, yükləmə 97 s, cəmi 679355 s
-v2 gecikme: 2136162605819375706 — Donbas — aşkar 679026 s, endirmə 0 s, tərcümə 1 s, montaj 227 s, yükləmə 97 s, cəmi 679355 s, təzə deyil facebook=https://www.facebook.com/reel/1430883458977808 instagram=https://www.instagram.com/reel/DhqDw2yQ3kX/ youtube=https://youtu.be/3Le0Qs3GRI0
+v2 secim: 2767 ms — gələn 187, blok 16, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 6dəq-az 0, kvota-az 0
