@@ -34,10 +34,6 @@ v2 mərhələ: sahib yoxlama +469 ms, cəm 1133 ms · 22:14:16
 v2 mərhələ: sahib nitq +15 ms, cəm 1148 ms · 22:14:16
 v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı · 22:14:24
 v2 montaj: sahib nitq replika cəhd 27 · 22:14:24
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13503dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10052dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10100dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10543dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6050dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3255dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13503dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10052dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10100dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10543dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6050dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3255dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 203 · 22:19:48
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
@@ -75,9 +71,9 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13504dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10054dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10101dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10544dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6051dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3257dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 22:21:19
-v2 skip: 2139105094276632785 — mövzu seçimi bağlıdır
-v2 skip: tg-oxuaze/205002 — mövzu seçimi bağlıdır
-v2 skip: 2139101252902682742 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13505dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10054dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10101dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10545dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6051dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3257dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2139099919214358696 — təhlükəsizlik rəddi yapışıqdır (usaq: Qutan uşaq bağçasına gələrək uşaqlarla ünsiyyət qurur.)
 v2 skip: tg-fanat_az/32553 — mövzu seçimi bağlıdır
 v2 skip: 2139098225235869842 — mövzu seçimi bağlıdır
@@ -90,6 +86,10 @@ v2 skip: 2139083209229148643 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2139081727352152420 — mövzu seçimi bağlıdır
 v2 skip: 2139079972556071001 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistan ordusunun həyata keçirdiyi pilotsuz uçuş aparatı hücumu.)
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13505dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10054dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10101dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10545dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6051dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3257dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13505dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10054dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10102dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10545dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6052dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3257dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 7615 ms — gələn 196, blok 21, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 10dəq-az 0, kvota-az 0
+v2 secim: 8378 ms — gələn 196, blok 21, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 43, geniş 0, 10dəq-az 0, kvota-az 0
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 fetch: IG sıra kes/1006/8/8/0,kes/34/8/7/0,kes/403/8/8/0,kes/558/8/2/2,kes/778/8/6/0,kes/528/8/5/5,kes/964/8/1/0,kes/343/8/3/3,kes/283/8/3/3,kes/683/8/2/2,kes/250/8/3/1,kes/94/8/5/5,kes/187/8/4/4,kes/127/8/2/2,ok/1/8/1/0,kes/465/8/8/8,kes/618/8/4/4,kes/744/8/8/8,kes/1722/8/5/0,kes/2612/8/3/0,kes/1601/8/3/0,kes/1353/8/4/1,hesab/-/0/0/0,kes/1233/8/1/0,kes/3024/8/0/0,kes/934/8/3/2,kes/809/8/5/3,kes/588/8/0/0,kes/157/8/3/3,kes/64/8/2/1,kes/6114/8/3/1,kes/5884/8/6/6,kes/313/8/4/3,kes/5435/8/3/3,ke
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
