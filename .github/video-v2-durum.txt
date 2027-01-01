@@ -37,7 +37,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 8005 ms · 15:31:31
 v2 mərhələ: xeber kadr +8517 ms, cəm 16522 ms · 15:31:40
 v2 mərhələ: xeber yoxlama +0 ms, cəm 16522 ms · 15:31:40
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 15:32:06
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13096dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9645dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9693dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10136dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5643dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2848dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
@@ -75,10 +74,6 @@ v2 tesdiq: 2139013731317170620 — Bebək Sahilində dənizə atlayan yaxta kapi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13098dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9647dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9695dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10138dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5645dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2850dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2139002453211357315 — mövzu seçimi bağlıdır
-v2 skip: 2139001242030637056 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-lent_az/85486 — təhlükəsizlik rəddi yapışıqdır (qan: Qar uçqunu nəticəsində 30 nəfər ölüb, 26 nəfər itkin düşüb.)
-v2 skip: 2138992390350196855 — mövzu seçimi bağlıdır
 v2 skip: tg-vesti_az/103139 — təhlükəsizlik rəddi yapışıqdır (qan: Polisin ilkin məlumatına görə, qumbara partlayıb.)
 v2 skip: 2138991130968494591 — mövzu seçimi bağlıdır
 v2 skip: 2138984643621732364 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hücumu nəticəsində mülki şəxslər həlak olub.)
@@ -93,3 +88,8 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 13098dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 5566 ms — gələn 187, blok 21, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 10dəq-az 0, kvota-az 0
 v2 fetch: əlavə lent 56/67, fasilə 4, müddət 14553 ms, Konkret.az format, İnterPress format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
+v2 fetch: yerli sayt 20/21, YouTube 54/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 10/6/0, gencexeber.az xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 30002 ms, müddət 14870 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
