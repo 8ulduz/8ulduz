@@ -179,6 +179,12 @@ async function boru(opts = {}) {
   if (canli) berpaMuddeti(list,state,now,env,f,opts);
   for (const x of list) {
     if (!canli && env.GITHUB_ACTIONS === "true" && x.sahib) continue;
+    // Mənbənin ölkəsi yalnız axtarış üçündür. Yerli xəbər icazəsi
+    // həmin videonun kadrları yoxlanandan sonra verilir.
+    if (env.VIDEO_YERLI_XEBER==="1" && !x.sahib && !x.kino && !Q.havadir(x)) {
+      delete x.yerliXeber;
+      x._yerli=require("./yerli-xeber.cjs").mekan(x);
+    }
     const {icaze,emn} = Sahib.yoxlama(x,state,env,true);
     if (canli && icaze) {
       // Köhnə redaksiya rəddi yeni, birbaşa əmri bir sutka gözlətməsin.
@@ -584,9 +590,9 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     sec.yeniFakt = hokm.yeniFakt;
     const yerli = Q.azHadise(sec) !== false;
     if (hokm.hava || Hava.proqnoz(sec)) return {ok:false,qati:true,sebeb:"kənar hava proqnozu"};
-    // Etibarlı mənbədə yer adı olmasa da Gemini-nin təsdiqi gözlənmir.
-    // Xarici hadisə və təhlükəsizlik rəddi ayrıca qalır.
-    sec._az = yerli && (hokm.azXeber || (Q.etibarliAz(sec) && Q.azHadise(sec) !== false));
+    if (env.VIDEO_YERLI_XEBER==="1") {
+      sec._az=sec._yerli=sec.yerliXeber=require("./yerli-xeber.cjs").tesdiq(sec,hokm);
+    } else sec._az = yerli && (hokm.azXeber || (Q.etibarliAz(sec) && Q.azHadise(sec) !== false));
   }
   if (!sec.sahib && sec.m === "kino" && (!sec._kataloq || sec._tgSahne) &&
       (!hokm.kino || (sec._tgSahne && require("../video-kino.cjs").normal(hokm.film) !== require("../video-kino.cjs").normal(sec.film))))
@@ -812,7 +818,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (!cues.length) return { ok: false, sebeb: "xarici danışıq üçün altyazı alınmadı" };
     setir(log,"tercume",cues.length+"/"+hisseler.length+" hissə, son nitq "+cues.at(-1).s.toFixed(2)+" s",env);
   }
-  if (uyusmur())
+  if (uyusmur() || (sec.yerliXeber && require("./yerli-xeber.cjs").mekan({title})===false))
     return {ok:false,sebeb:"başlıqdakı ölkə yerli xəbərlə uyğun gəlmir"};
   const tercume = saat() - tTr;
   setir(log, "basliq", `${sec.id} — ${secilmis ? "sahib" : title === hokm.basliq || sec.kino ? "uyğun" : "düzəliş"}: ${title}`, env);
@@ -1135,6 +1141,11 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
   const aciq = p => {
     const vaxt = saat(), qalan = Cpr.qalan(p,vaxt,state);
     if (!qalan.length) return [];
+    if (env.VIDEO_YERLI_XEBER==="1") {
+      const rows=state.posted.filter(x=>x.id===p.id);
+      const Y=require("./yerli-xeber.cjs");
+      if (!p.yerliXeber || !qalan.some(n=>Y.catdirilaBiler(rows,n,vaxt))) return [];
+    }
     const pay = R.plan(state,vaxt,env,{id:p.id});
     return qalan.filter(n=>pay.az.includes(n));
   };
@@ -1170,6 +1181,7 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
     const iz = MD.hash(is.file);
     if (!iz || p.caprazIz!==iz) { setir(log,"post",p.id+" — qalan hesab faylı dəyişib",env); continue; }
     const x = {id:p.id,title:p.title,hash:p.hash,nov:p.nov,m:"xeber",pay:"az",_az:true,davam:true,
+      ...(p.yerliXeber && {_yerli:true,yerliXeber:true,xeberSon:p.xeberSon}),
       _capraz:true,_caprazNet:[net],_catib:[...(p.nets || [])],ortukYoxlanib:true,blokYoxlanib:true,
       yoxlamaVersiyasi:Son.VERSIYA,temizIz:iz,publishedAt:new Date(p.t*1000).toISOString()};
     const yoxla = () => {

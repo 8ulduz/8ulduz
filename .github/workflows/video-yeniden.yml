@@ -438,6 +438,7 @@ jobs:
             .github/scripts/sosial-video.cjs
             .github/video-v2-rejim
             .github/scripts/v2/menbe.cjs
+            .github/scripts/v2/yerli-xeber.cjs
             .github/scripts/v2/baku-tv.cjs
             .github/scripts/v2/tg-meqale.cjs
             .github/scripts/v2/meqale-video.cjs

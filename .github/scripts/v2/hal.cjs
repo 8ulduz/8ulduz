@@ -59,6 +59,10 @@ function qeydPost(state, x, now, nets, yeniRezerv = false) {
   const varOlan = !yeniRezerv && (state.posted || []).findLast(p => p && String(p.id) === id && t - Number(p.t) < Q.TEKRAR_DEQ * 60 &&
     !(x.sahib && x._yeniden && p.proses == null && p.t * 1000 < x._yeniden));
   const xususiyyet = require("./movzu.cjs").qeyd(x);
+  if (x.yerliXeber===true && require("./yerli-xeber.cjs").adi(x)) {
+    xususiyyet.yerliXeber=true;
+    if (Number.isSafeInteger(x.xeberSon)) xususiyyet.xeberSon=x.xeberSon;
+  }
   if (["ses","yazi"].includes(x.tercumeNovu)) xususiyyet.tercumeNovu=x.tercumeNovu;
   if (x.tercumeNovu==="yazi" && ["vaxt","səs","söz","son","sintez"].includes(x.sesSebeb)) xususiyyet.sesSebeb=x.sesSebeb;
   if (x._rezerv && x.kino && !x.sahib && x.temizIz) xususiyyet.kinoIz=x.temizIz;
@@ -196,6 +200,10 @@ function birlesdir(local, remote) {
       if (p.bitdi > (old.bitdi || 0) || (p.havaQalan && p.bitdi === old.bitdi && old.proses && !p.proses)) Object.assign(old, p);
       if (p.proqnoz) old.proqnoz ||= p.proqnoz;
       if (p.caprazIz) old.caprazIz ||= p.caprazIz;
+      if (p.yerliXeber===true) {
+        old.yerliXeber=true;
+        if (Number.isSafeInteger(p.xeberSon)) old.xeberSon=Math.min(old.xeberSon || Infinity,p.xeberSon);
+      }
       if (old.kino && old.tamasa==null && typeof p.tamasa==="boolean") old.tamasa=p.tamasa;
       if (p.botTesdiq) old.botTesdiq = true;
       if (cehd) old.sahibCehd = cehd;
@@ -269,10 +277,13 @@ function slim(state) {
     if (!p.nets?.length && !p.proses && !p.cehdVaxt && !p.havaQalan && p.pay !== "sahib") return false;
     const vaxt = Math.max(p.t * 1000, p.bitdi || 0, ...Object.values(p.vaxt || {}), ...Object.values(p.cehdVaxt || {}));
     return son - vaxt < 86400e3;
-  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,bolme,menbe,hash,nov,pay,nets,az,kino,tamasa,proqnoz,havaQalan,qalan,capraz,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler,qebzIz,qebzYoxla,dercId,rezIz}) =>
+  }).map(({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t,title,bolme,menbe,hash,nov,pay,nets,az,kino,tamasa,proqnoz,havaQalan,qalan,capraz,caprazIz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise,bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,hedefler,yerliXeber,xeberSon,qebzIz,qebzYoxla,dercId,rezIz}) =>
     ({id,_avtoId,berpaAsli,berpaNets,botTesdiq,t:Number(t),title,bolme,menbe,hash,nov,pay,nets:nets || [],az,kino,tamasa,proqnoz,fbSehife,hadiseId,coxMuhum,ikinci,vaxt,metaId,hadise:hadise?.slice(0,180),
-      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,capraz,caprazIz,qebzIz,qebzYoxla,dercId,rezIz,hedefler:proses || havaQalan ? hedefler : undefined}));
-  return { v: 1, evvel, sahneIz:state.sahneIz, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
+      bitdi,cehdVaxt,derceCatmadi,sahibCehd,proses,havaQalan,qalan,capraz,caprazIz,qebzIz,qebzYoxla,dercId,rezIz,yerliXeber,xeberSon,hedefler:proses || havaQalan || capraz ? hedefler : undefined}));
+  const Y=require("./yerli-xeber.cjs");
+  const vaxt=Math.max(son,...state.posted.slice(-80).map(p=>p.vaxt?.instagram || 0));
+  const yerli12={t:vaxt,instagram:Y.hesab(state.posted,vaxt),facebook:Y.hesab(state.posted,vaxt,"facebook")};
+  return { v: 1, evvel, yerli12, sahneIz:state.sahneIz, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
 async function uzaqOxu(env, f = globalThis.fetch) {
@@ -507,6 +518,10 @@ function rezerv(state, x, opts) {
   return ardicil(state, () => rezervYaz(state, x, opts));
 }
 async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run, kinoQalan, yoxla } = {}) {
+  const Y=require("./yerli-xeber.cjs");
+  if (env.VIDEO_YERLI_XEBER==="1" && Y.adi(x) && (!x.yerliXeber || x._yerli!==true ||
+      Y.mekan(x)===false || !Number.isSafeInteger(x.xeberSon) || now>=x.xeberSon))
+    return {ok:false,sebeb:"təzə yerli hadisə təsdiqlənmədi"};
   const namized = structuredClone(state), versiya = {};
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
@@ -569,7 +584,8 @@ async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fe
         rows.some(p=>p.t>=Math.floor(now/1000) || (p.hash && p.hash!==x.hash) || (p.caprazIz && p.caprazIz!==x.temizIz)))
       return {ok:false,sebeb:"qalan hesabın əvvəlki dərci və ya faylı təsdiqlənmədi"};
     const qalan = Cpr.qalan(ilk,now,namized);
-    yalniz = yalniz.filter(n => qalan.includes(n) && x._caprazNet?.includes(n));
+    yalniz = yalniz.filter(n => qalan.includes(n) && x._caprazNet?.includes(n) &&
+      (env.VIDEO_YERLI_XEBER!=="1" || Y.catdirilaBiler(rows,n,now)));
   }
   if (!yalniz.length) return { ok:false, sebeb:"eyni video həmin hesaba yenidən verilib" };
   yoxla = kinoYoxla(state,x,yalniz,now,yoxla);
