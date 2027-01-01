@@ -4,16 +4,20 @@ const HEDEF=40, PENCERE=12*3600e3;
 const {AZ_YER}=require("../az-movzu.cjs");
 const yer=new RegExp("(?<!\\p{L})(?:"+AZ_YER.source+"|şahbuz|şərur|ordubad|sədərək|kəngərli|culfa|babək(?=də|\\s+rayon)|şəki)(?:da|də|dan|dən|dakı|dəki|ya|yə|a|ə|n?[ıiuü]n|sında|sində)?(?!\\p{L})","u");
 const yerli=/dənizkənarı milli park|bakı metropoliteni|içərişəhər|bakı bulvarı|azərbaycan respublikasında|(?<!\p{L})(?:в|под|из)\s+(?:баку|азербайджан[еа]|сумга(?:йы|и)т[еа]|гяндж[еи]|нахчыван[еиа]|абшерон[еа]|шуш[еиа]|шеки|ханкенди)(?!\p{L})/u;
+// Yer adı yalnız yer bildirən ifadədədir. «В Сабаильском районе Баку»
+// kimi ifadələrdə şəhər önlükdən sonra bir neçə söz aralıdır.
+const bolge=/(?<!\p{L})(?:qobu(?:da|dan|dakı|\s+qəsəbəsi\p{L}*)|gəbədəy(?:də|dən|dəki)?|xocəsən(?:də|dən|dəki)?|sulutəpə(?:də|dən|dəki)?|abşeron rayonu\p{L}*|aşağı güzdək(?:də|dən|dəki)?|saray qəsəbəsi\p{L}*|yeni yasamal(?:da|dan|dakı)?|qaraçuxur qəsəbəsi\p{L}*)(?!\p{L})/u;
+const rusMekan=/(?<!\p{L})(?:(?:в|под)\s+(?:гобу|агджабеди|гедабеке|габале|ленкорани|мингячевире|мингечевире|шамахе|хырдалане|лахыдже|физули|агдаме|лачине|зангилане|газахе|товузе|загатале|ханкенди|гёйгёле|шамкире|сабирабаде)|(?:в|на)\s+(?:[а-яё-]+ском районе|[а-яё-]+ской улице|севере|юге|западе|востоке|центре)\s+(?:баку|азербайджана)|бакинск(?:ое|ом)\s+метро)(?!\p{L})/u;
 // Mətnin məkan bildirən hissəsi. "Türkiyənin Naxçıvandakı konsulluğu"
 // ilə "Türkiyədə Azərbaycan konsulluğu" ayrı hadisələrdir.
-const xaric=/(?<!\p{L})(?:(?:türkiyə|istanbul|ankara|antalya|gürcüstan|tbilisi|ermənistan|irəvan|rusiya|moskva|ukrayna|kiyev|iran|tehran|israil|fələstin|qəzza|suriya|abş|amerika|vaşinqton|nyu-york|los-anceles|fransa|paris|strasburq|almaniya|berlin|britaniya|london|italiya|ispaniya|çin|tibet|yaponiya|tokio|koreya|busan|hindistan|dubay|bƏƏ|qazaxıstan|özbəkistan|pakistan|əfqanıstan|avropa|xaric)(?:[-'’]?(?:da|də|dakı|dəki|dan|dən)|(?:n?[ıiuü]n\s+(?:cənub|şimal|qərb|şərq|paytaxt|ərazi)\p{L}*|n?[ıiuü]n\s+[^\n.]{1,45}?(?:şəhər|əyalət|bölgə|rayon)\p{L}*))|(?:в|под|из|на)\s+(?:москве|россии|турции|иране|иран[ае]|украине|сша|киеве|грузии|польше|германии|франции|китае|японии))(?!\p{L})/iu;
+const xaric=/(?<!\p{L})(?:(?:türkiyə|istanbul|ankara|antalya|gürcüstan|tbilisi|ermənistan|irəvan|rusiya|moskva|ukrayna|kiyev|iran|tehran|israil|fələstin|qəzza|suriya|abş|amerika|vaşinqton|nyu-york|los-anceles|fransa|paris|strasburq|almaniya|berlin|britaniya|london|italiya|ispaniya|çin|tibet|yaponiya|tokio|koreya|busan|hindistan|dubay|bƏƏ|qazaxıstan|özbəkistan|pakistan|əfqanıstan|avropa|xaric)(?:[-'’]?(?:da|də|dakı|dəki|dan|dən)|(?:n?[ıiuü]n\s+(?:cənub|şimal|qərb|şərq|paytaxt|ərazi)\p{L}*|n?[ıiuü]n\s+[^\n.]{1,45}?(?:şəhər|əyalət|bölgə|rayon)\p{L}*))|(?:во?|под|из|на)\s+(?:оаэ|ницце|индии|берлине|стамбуле|тбилиси|казахстане|израиле|италии|испании|москве|россии|турции|иране|иран[ае]|украине|сша|киеве|грузии|польше|германии|франции|китае|японии))(?!\p{L})/iu;
 const metn=x=>[x?.title,x?.text].filter(Boolean).join("\n").slice(0,2400).normalize("NFC")
   .replace(/(?:https?:\/\/|www\.|@|#)\S+|\b[a-z0-9-]+\.az\b/giu," ").toLocaleLowerCase("az");
 function mekan(x) {
   const t=metn(x);
   if (x?.category==="dunya" || xaric.test(t) || /iranın (?:astara|culfa)|birləşmiş ərəb əmirliklərində/u.test(t)) return false;
   const temiz=t.replace(/(?<!\p{L})(?:azərbaycan|azerbaycan|baku|bakı)\s+(?:televisiyası|televiziyası|tv|mediası|xəbərləri|agentliyi|kanalı|mətbuatı|səfirliyi|vətəndaşı|yığması|millisi|bayrağı|nümayəndə heyəti)/gu," ");
-  if (yerli.test(temiz) || yer.test(temiz)) return true;
+  if (yerli.test(temiz) || yer.test(temiz) || bolge.test(temiz) || rusMekan.test(temiz)) return true;
   return null;
 }
 function tesdiq(x,h) {

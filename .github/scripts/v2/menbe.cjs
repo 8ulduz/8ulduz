@@ -366,6 +366,7 @@ async function sahibBudaq(env, f, signal) {
 }
 // Açıq fayl yoxdursa və Telegram açarları qoyulubsa, faylı bot özü götürür.
 function tgAday(p, m, env) {
+  if (p?.fwd && m.basliq) return null;
   const api = !p?.video && TgApi.hazir(env) && TgApi.uygun(p);
   if (!api && (!p?.video || !urlOlur(p.video))) return null;
   return { id: `tg-${p.post}`, nov: "tg", m: "xeber", sahib: false, title: Q.menbeSetri(p.text).basliq.slice(0, 300), text: String(p.text || "").slice(0, 600),
@@ -649,7 +650,7 @@ async function tgOxu(m, f, signal, log) {
     log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`);
     return [];
   }
-  const posts = info.postlar.filter(p => p.kanal.toLowerCase() === ad && p.at);
+  const posts = info.postlar.filter(p => p.kanal.toLowerCase() === ad && p.at && (!m.basliq || !p.fwd));
   return posts;
 }
 // Yalnız açıq kanalın xam postlarını saxla. Əmr, seçim, hadisə və
@@ -752,8 +753,8 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       const sor=async ([ad,m],index)=>{
           if (tam && index) {
             // Növbəti kanalı yavaş cavab saxlamır. Telegram sorğularını
-            // on saniyəyə yay, hər dövrədə kanal eyni vaxtda başlasın.
-            await new Promise(r=>setTimeout(r,Math.floor(2000*index/list.length)).unref?.());
+            // mərhələli yay. Əlavə kanallar ilk 79 hesabı ləngitmir.
+            await new Promise(r=>setTimeout(r,Math.floor(2000*index/Math.min(79,list.length))).unref?.());
           }
           if (signal.aborted || dayandi) return;
           const vaxt=new AbortController();
@@ -914,7 +915,12 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
   igSay ??= tgLent?.tam ? Infinity : 15;
   const esas = telegramKanallar(root).filter(m=>!tgLent?.tam || m.aktiv!==false).sort(aktivIlk).slice(0, tgSay);
   const tgKanallar = tgLent?.yerli && tgSay>0 ? tgLent.yerli.telegram(esas) : esas;
-  const igKanallar = instagramKanallar(root).filter(m=>!tgLent?.tam || m.aktiv!==false).sort(aktivIlk).slice(0, igSay);
+  // Söndürülmüş hesabı əlavə siyahı yenidən aça bilməz. Yeni hesablar
+  // yalnız ümumi sorğu büdcəsi olan 30 saniyəlik oxuyucuya verilir.
+  const igEsas=instagramKanallar(root);
+  const igSira=tgLent?.tam && tgLent.instagram && tgLent.yerli?.instagram
+    ? tgLent.yerli.instagram(igEsas) : igEsas;
+  const igKanallar = igSira.filter(m=>!tgLent?.tam || m.aktiv!==false).sort(aktivIlk).slice(0, igSay);
   const xHesablar = xIstiler(root);
   say.tgKanal = tgKanallar.length; say.igHesab = igKanallar.length; say.xHesab = xHesablar.length;
   let tgKes;

@@ -4,16 +4,29 @@
 const Q = require("./qayda.cjs");
 const VK = require("../video-kanal.cjs");
 const TV = require("./tv-menbe.cjs"), YT = require("./yt-menbe.cjs"), FB = require("./fb-menbe.cjs");
-const TG = require("../../video-yerli-tg.json").telegram.filter(m => {
-  const p=VK.qayda();
-  return m.aktiv!==false && /^[a-z][a-z0-9_]{4,31}$/i.test(m.kanal) && !!m.basliq &&
-    p.azSources[m.ad]?.some(h=>m.sayt==="https://"+h+"/" && !p.blockedHosts.some(b=>h===b || h.endsWith("."+b))) &&
-    !VK.muxalifet([m.ad,m.kanal,m.basliq]);
-});
-function telegram(list) {
-  const varIdi = new Set(list.map(m=>m.kanal.toLowerCase()));
-  return [...list,...TG.filter(m=>!varIdi.has(m.kanal.toLowerCase()))];
+const kataloq=require("../../video-yerli-tg.json");
+const siyasət=VK.qayda();
+function icaze(m) {
+  return m.aktiv!==false && siyasət.azSources[m.ad]?.some(h=>m.sayt==="https://"+h+"/" &&
+    !siyasət.blockedHosts.some(b=>h===b || h.endsWith("."+b))) &&
+    !VK.muxalifet([m.ad,m.kanal || m.hesab,m.basliq || ""]);
 }
+const TG=kataloq.telegram.filter(m=>/^[a-z][a-z0-9_]{4,31}$/i.test(m.kanal) && m.basliq && icaze(m));
+const IG=(kataloq.instagram || []).filter(m=>m.hesab && /^[a-z0-9_][a-z0-9_.]{0,29}$/i.test(m.hesab) &&
+  m.fayl!==false && icaze(m)).map(m=>({...m,elaveYerli:true}));
+function birlesdir(list,elave,acar) {
+  const varIdi=new Set(list.map(m=>m[acar].toLowerCase()));
+  const out=[...list];
+  for(const m of elave) {
+    const k=m[acar].toLowerCase();
+    if(varIdi.has(k)) continue;
+    varIdi.add(k);
+    out.push(m);
+  }
+  return out;
+}
+const telegram=list=>birlesdir(list,TG,"kanal");
+const instagram=list=>birlesdir(list,IG,"hesab");
 const teze = (x,now) => x?.id && Q.tezePenceresinde(now-Date.parse(x.publishedAt));
 function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv=TV,yt=YT,fb=FB,
     lent=require("./yerli-lent.cjs"),gozle=ms=>new Promise(r=>setTimeout(r,ms))}) {
@@ -203,6 +216,6 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
     } finally { clearTimeout(timer); gedir=null; }
   }
   function dayan() { dayandi=true; gedir?.abort(); }
-  return {oxu,yenile,dayan,telegram};
+  return {oxu,yenile,dayan,telegram,instagram};
 }
-module.exports={telegram,izle};
+module.exports={telegram,instagram,izle};

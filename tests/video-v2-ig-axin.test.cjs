@@ -264,3 +264,25 @@ test("Albom sahəsi dəstəklənmirsə sonrakı oxunuş adi olur, əlavə sorğu
   assert.equal(q.calls.length,3);
   assert.doesNotMatch(new URL(q.calls[2].url).searchParams.get("fields"),/children/);
 });
+
+test("Əlavə regional hesablar ümumi həddi artırmır, siqnalsız əsas mənbələr də oxunur",async t=>{
+  const kanallar=Array.from({length:67},(_,i)=>({ad:"ad"+i,hesab:"hesab"+i,elaveYerli:i>=18}));
+  const q=qur(t,{extra:{kanallar}});
+  q.oxu();await bitir();
+  for(let dt=30000;dt<3600000;dt+=30000) await q.addim(dt);
+  assert.equal(q.calls.length,100);
+  for(let i=0;i<18;i++)assert.ok(q.calls.filter(x=>x.ad==="hesab"+i).length>=4);
+  assert.equal(q.calls.filter(x=>Number(x.ad.slice(5))>=18).length,16);
+});
+test("Əlavə mənbənin yeni video elanı uzun növbəni gözləmir, təkcə təsdiqli fayl qəbul edilir",async t=>{
+  const kanallar=Array.from({length:67},(_,i)=>({ad:"ad"+i,hesab:"hesab"+i,elaveYerli:i>=18}));
+  const extra={kanallar,tgKanallar:[{ad:"ad66",kanal:"seher"}],tg:()=>new Map([["seher",[{at:now,text:media(now).caption,dur:12}]]])};
+  const q=qur(t,{extra,al:ad=>cavab(ad,ad==="hesab66"?[media(now),{...media(now,"2"),media_url:"https://example.org/a.mp4"}]:[])});
+  q.oxu();await bitir();
+  assert.equal(q.calls[0].ad,"hesab66");
+  const {out}=q.oxu();
+  assert.deepEqual(out.map(x=>x.id),["ig-123"]);
+  assert.equal(out[0].yerliXeber,undefined);
+  await q.addim(60000);
+  assert.equal(q.calls[1].ad,"hesab0");
+});

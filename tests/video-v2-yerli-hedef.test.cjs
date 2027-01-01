@@ -117,3 +117,17 @@ test("İlk hesab vaxtında açılırsa, ikinci hesab yükləmə vaxtını əlind
   assert.equal(M.namelum({...az,_yerli:null,_derc:ilk},now),true);
   assert.equal(M.namelum({...az,_yerli:null,_derc:ilk},ilk+10*min),false);
 });
+
+test("Regional məkanlar iki dildə tanınır, təkcə hesabın adı kifayət etmir",()=>{
+  for (const title of ["Qobuda evdə çat yarandı","Qobu qəsəbəsində yol açıldı","Gəbədəy ağ örpəyə büründü",
+    "В Гобу произошел оползень","В Агджабеди прошёл концерт","В Сабаильском районе Баку закрыли дорогу",
+    "Бакинское метро в новогоднюю ночь","На севере Азербайджана выпал снег"]) {
+    assert.equal(Y.mekan({title}),true,title);
+    assert.ok(!Y.tesdiq({title},{azXeber:false}));
+  }
+  for(const title of ["В Ницце показали фильм о бакинском метро","Во Франции прошла выставка о Баку",
+    "Новый год @bakutvru","Произошло в ОАЭ, видео из Баку","Gəncənin sakini İstanbulda saxlanılıb",
+    "В Индии выпал снег","Sarayda qəbul keçirilib","Yeni yol #Qobuda"]) {
+    assert.ok(!Y.tesdiq({title},{azXeber:true}),title);
+  }
+});
