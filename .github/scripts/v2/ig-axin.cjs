@@ -104,16 +104,29 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
           now-x.t<90000 || now-k.alindi<60000 || Q.montajQal(now-x.t)<75000) return false;
       return !k.media?.some(v=>v.media_url && Q.eyniBasliq(x.title,v.caption));
     };
-    const qalan=list.filter(m=>!(kes(m)?.sonra>now))
+    // İşçi yenilənəndə ilk yoxlanacaq əlavə hesab da dəyişsin.
+    const elave=list.filter(m=>m.elaveYerli);
+    const basla=elave.length ? Math.floor(now*limit/(6*SAAT))%elave.length : 0;
+    const esas=m=>!m.elaveYerli;
+    const qalan=[...list.filter(esas),...elave.slice(basla),...elave.slice(0,basla)]
+      .filter(m=>!(kes(m)?.sonra>now))
       .sort((a,b)=>(kes(a)?.sorgu ?? -1)-(kes(b)?.sorgu ?? -1));
     const sira=[], say=Math.min(Math.floor(kredit+1e-9),limit-vaxt.length);
     // Əlavə 49 hesabı sadəcə siyahının sonuna calasaq əsas mənbəyə
     // növbə çatana qədər xəbər köhnələr. Təzə siqnala dərhal bax,
     // siqnalsız hesablar üçün altı sorğudan birini növbə ilə bölüşdür.
-    const esas=m=>!m.elaveYerli;
+    // Məhdud büdcədə son lentində yalnız bağlı videolar olan hesabı
+    // 20 dəqiqə seyrəlt. Yeni xəbər siqnalı bu fasiləni gözləmir.
+    const bagli=m=>{
+      const k=kes(m);
+      return elave.length>0 && limit<list.length*6 && k?.alindi!=null && now-k.alindi<1200000 &&
+        !k.albom && k.media?.some(v=>v.media_type==="VIDEO") && !k.media.some(v=>v.media_url);
+    };
+    const seyrek=qalan.some(m=>esas(m) && bagli(m));
     while (qalan.length && sira.length<say) {
       let i=-1;
-      if (ireli<2) {
+      const pay=novbeNo%6===5;
+      if (ireli<2 && !(pay && qalan.some(m=>m.elaveYerli))) {
         i=qalan.findIndex(aktiv(video));
         if (i<0) i=qalan.findIndex(ikinci);
         if (i<0) i=qalan.findIndex(aktiv(yeni));
@@ -121,7 +134,9 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       if (i>=0) ireli++;
       else {
         ireli=0;
-        if (novbeNo%6===5) i=qalan.findIndex(m=>m.elaveYerli);
+        if (pay || (seyrek && novbeNo%6===2)) i=qalan.findIndex(m=>m.elaveYerli && !bagli(m));
+        if (i<0) i=qalan.findIndex(m=>esas(m) && !bagli(m));
+        if (i<0) i=qalan.findIndex(m=>!bagli(m));
         if (i<0) i=qalan.findIndex(esas);
       }
       novbeNo++;
@@ -158,7 +173,7 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       }
       return r;
     };
-    const siqnal=()=>AbortSignal.any([bitir,AbortSignal.timeout(4500)]);
+    const siqnal=()=>AbortSignal.any([bitir,AbortSignal.timeout(sira.length<=2 ? 9000 : 4500)]);
     try {
       const nom=await igNomre({...env,FB_GRAPH_VERSION:ver},graph,siqnal(),now);
       if (nom.sus) saxla(indi()+FASILE,"limit");
@@ -220,7 +235,12 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
           return k?[k.hal==="ok" && k.alindi<now?"kes":k.hal,k.alindi==null?"-":Math.round((indi()-k.alindi)/1000),k.media?.length||0,
             video.length,video.filter(x=>x.media_url).length].join("/"):"-";
         });
-        log("v2 fetch: IG sıra "+sira.join(",")+", sorğu "+say+", saat "+vaxt.length+"/"+limit+(hal?", "+hal:""));
+        const elave=list.filter(m=>m.elaveYerli).map(kes);
+        const fayllar=elave.flatMap(k=>k?.media?.filter(x=>x.media_url)||[]);
+        const teze=fayllar.filter(x=>Q.tezePenceresinde(indi()-Date.parse(x.timestamp)));
+        const iz=elave.length ? ", əlavə "+elave.filter(k=>k?.sorgu!=null).length+"/"+elave.length+
+          ", cavab "+elave.filter(k=>k?.alindi!=null).length+", fayl "+fayllar.length+", təzə "+teze.length : "";
+        log("v2 fetch: IG sıra "+sira.join(",")+", sorğu "+say+", saat "+vaxt.length+"/"+limit+(hal?", "+hal:"")+iz);
       }
     }
   }

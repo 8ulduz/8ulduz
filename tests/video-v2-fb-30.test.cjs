@@ -159,3 +159,21 @@ test("Facebook icazə diaqnostikası yalnız məlum kodu saxlayır",async()=>{
     assert.deepEqual(d,[k]);
   }
 });
+
+test("Tək səhifə tapılmayanda həmin səhifə bir saat gözləyir, növbəti səhifə bir dəqiqə",async()=>{
+  const calls=[];
+  const f=async u=>{
+    calls.push(new URL(u).pathname);
+    if (calls.length===1) return Response.json({error:{code:803}},{status:400});
+    if (calls.length===2) return Response.json({error:{code:100,error_subcode:33}},{status:400});
+    return response(page(apa,1));
+  };
+  await run(f);
+  await run(f,60000);
+  await run(f,119999);
+  assert.equal((await run(f,120000))[0].source,apa.ad);
+  await FB.oxu(azertac,{env,f,now:now+180000});
+  assert.equal(calls.length,3);
+  await FB.oxu(azertac,{env,f,now:now+3660000});
+  assert.deepEqual(calls.slice(1),[azertac,apa,azertac].map(m=>"/v27.0/"+key(m)));
+});

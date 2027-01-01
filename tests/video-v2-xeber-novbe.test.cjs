@@ -443,3 +443,19 @@ test("proses bağlananda yalnız gedən montajçılar dayandırılır",()=>{
     assert.deepEqual(sig,["20 SIGKILL","21 SIGKILL"]);
   } finally { isler.clear(); for (const [k,v] of evvel) isler.set(k,v); }
 });
+
+test("Slayd ikinci dəfə montaj olunmur, başqa redaksiyanın videosu ilk tarixlə seçilir",t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const {state,poll,jobs}=sinaq(t);
+  const a={...yerli,source:"APA",url:"https://cdn4.telesco.pe/a",_derc:now-60000};
+  const b={...yerli,id:"tg-e/8",source:"Report",url:"https://cdn4.telesco.pe/b",publishedAt:new Date(now).toISOString()};
+  poll([a]);
+  jobs[0].mesaj({addim:"yoxlama"});
+  jobs[0].xeta("real görüntü deyil");
+  poll([],5000);
+  const alt=M.secSira([a,b],now+10000,4,state.menbeQaliq);
+  assert.deepEqual(alt.map(x=>x.id),[b.id]);
+  assert.equal(Date.parse(alt[0].publishedAt),a._derc);
+  poll([a],310000);
+  assert.equal(jobs.length,1);
+});

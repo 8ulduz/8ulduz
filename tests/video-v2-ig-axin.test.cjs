@@ -286,3 +286,20 @@ test("Əlavə mənbənin yeni video elanı uzun növbəni gözləmir, təkcə t�
   await q.addim(60000);
   assert.equal(q.calls[1].ad,"hesab0");
 });
+
+test("Bağlı video lentlərinin təkrarları əlavə mənbələri sıxışdırmır, siqnal fasiləni gözləmir",async t=>{
+  const kanallar=Array.from({length:67},(_,i)=>({ad:"ad"+i,hesab:"hesab"+i,elaveYerli:i>=18}));
+  const tg=new Map();
+  const q=qur(t,{extra:{kanallar,tg,tgKanallar:[{ad:"ad0",kanal:"seher"}]},
+    al:ad=>cavab(ad,[Number(ad.slice(5))<8 ? {...media(now),media_url:""} : media(now)])});
+  q.oxu();await bitir();
+  tg.set("seher",[{at:now+10000,text:media(now).caption,dur:14}]);
+  await q.addim(30000);await q.addim(60000);
+  assert.equal(q.calls[1].ad,"hesab0");
+  for(let dt=90000;dt<3600000;dt+=30000) await q.addim(dt);
+  assert.equal(q.calls.length,100);
+  const say=ad=>q.calls.filter(x=>x.ad===ad).length;
+  assert.ok(say("hesab2")<=3 && say("hesab8")>=4);
+  assert.ok(new Set(q.calls.filter(x=>Number(x.ad.slice(5))>=18).map(x=>x.ad)).size>=30);
+  assert.match(q.logs.at(-1),/əlavə \d+\/49, cavab \d+, fayl \d+, təzə 0/);
+});

@@ -12,7 +12,7 @@ function cavab(id, ad = kanal, post = kanal, vaxt = now) {
     <div class="tgme_widget_message_text">Bakıda 14 nömrəli avtobusun marşrutu dəyişib</div>
     <video src="https://cdn4.telesco.pe/file/demo"></video><time datetime="${new Date(vaxt).toISOString()}"></time></div>`);
 }
-function hazirla(t, f) {
+function hazirla(t, f, log) {
   t.mock.timers.enable({apis:["setInterval","setTimeout","Date"],now});
   const root = fs.mkdtempSync(path.join(os.tmpdir(),"8u-tg-"));
   fs.mkdirSync(path.join(root,".github"));
@@ -20,7 +20,7 @@ function hazirla(t, f) {
     JSON.stringify({telegram:[{kanal,aktiv},{kanal:"qapali",aktiv:false}]}));
   yaz(true);
   let say = 0;
-  const tgLent = M.tgIzle({ f, oyat: () => say++ });
+  const tgLent = M.tgIzle({ f, log, oyat: () => say++ });
   t.after(() => { tgLent.dayan(); fs.rmSync(root,{recursive:true,force:true}); });
   return { root, yaz, tgLent, say:() => say,
     oxu:async () => (await M.topla({root,env,tgLent,fetch:f})).namized,
@@ -127,4 +127,17 @@ test("HTTP 200 olan boş və başqa kanala aid səhifələr oxunmuş sayılmır,
   const r=await yoxla();
   assert.equal(r.say.tgCavab,1);
   assert.equal(r.namized[0].id,"tg-oxuaze/199");
+});
+
+test("Son sağlam nüsxə yeni Telegram cavabı kimi sayılmır",async t=>{
+  const logs=[];
+  let ilk=true;
+  const a=hazirla(t,async()=>ilk ? cavab(12) : new Response("",{status:503}),s=>logs.push(s));
+  await a.oxu();await gozle();
+  assert.match(logs.at(-1),/cavab 1\/1, keş 0/);
+  ilk=false;
+  await a.kec(30000);
+  assert.match(logs.at(-1),/cavab 0\/1, keş 1/);
+  assert.equal((await a.oxu())[0].id,"tg-oxuaze/12");
+  assert.equal(a.say(),1);
 });

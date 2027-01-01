@@ -149,13 +149,23 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
   // Eyni prosesdə adi və toplu sorğular ortaq fasiləyə tabedir.
   const rejim=fasile.get(f) || {sonra:0,meta:false,sira:0};
   if (now < rejim.sonra || rejim.gedir || metaFasile(f,now)) return bos("gozle");
+  const aciq=m=>!(rejim.bagli?.get(idOf(m))>now);
   const dayan = (ms,kod)=>{rejim.sonra=now+ms;return bos(kod);};
   const tekNovbe = () => { rejim.tekSonra=now+3600e3; delete rejim.yuk; };
   if (birge && now<rejim.tekSonra) {
-    const m=rows[rejim.sira++ % rows.length];
+    let m;
+    for (let i=0;i<rows.length;i++) {
+      const s=rows[rejim.sira++ % rows.length];
+      if (aciq(s)) {m=s;break;}
+    }
+    if (!m) return bos("gozle");
     for (const row of rows) if (row!==m) hal(row,"gozle");
     rows=[m];
     birge=false;
+  } else if (rejim.bagli) {
+    for (const row of rows) if (!aciq(row)) hal(row,"gozle");
+    rows=rows.filter(aciq);
+    if (!rows.length) return [];
   }
   rejim.gedir=true;
   rejim.sonra=now+(birge ? 30000 : ARALIQ);
@@ -168,7 +178,7 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
   const fields=rejim.meta ? "id,created_time,from{id},description" :
     "id,created_time,from{id},published,is_crosspost_video,title,description,source";
   url.searchParams.set("fields","id,name,username,website,videos.limit(5).since("+since+"){"+fields+"}");
-  const deadline=AbortSignal.timeout(3000);
+  const deadline=AbortSignal.timeout(6500);
   let alindi=false;
   try {
     const r=await f(url.href,{redirect:"error",headers:{Authorization:"Bearer "+token},
@@ -211,7 +221,15 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
       if ([401,403].includes(r.status) || kodlar.some(icazeYox)) return dayan(Math.max(3600e3,ara),"icaze");
       return dayan(ara,"limit");
     }
-    if ([401,403].includes(r.status) || kodlar.some(icazeYox)) return dayan(3600e3,"icaze");
+    // Tək səhifə tapılmayanda ona bir saat qayıtma. Ortaq icazə,
+    // istifadə həddi və toplu sorğudakı rədd bütün növbəyə aiddir.
+    if (!birge && r.status===400 && code===100 && imtina &&
+        (Number(p.error.error_subcode)===33 || /unsupported get request/i.test(p.error.message)) &&
+        !/permission|access token|not authorized/i.test(p.error.message)) {
+      (rejim.bagli ||= new Map()).set(idOf(rows[0]),now+3600e3);
+      return dayan(ARALIQ,"icaze");
+    }
+    if ([401,403].includes(r.status) || imtina) return dayan(3600e3,"icaze");
     if (birge && (code===803 || (code===100 && /\bids?\b|username|numeric/i.test(p.error.message)))) {
       tekNovbe();
       return dayan(ARALIQ,"graph_"+code);

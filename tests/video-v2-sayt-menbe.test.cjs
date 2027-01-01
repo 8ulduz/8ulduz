@@ -328,3 +328,20 @@ test("Telegram faylı olmayan video elanı yalnız öz saytının eyni vaxtlı m
   assert.equal(res.list[0].publishedAt,iso(-85000));
   assert.equal(res.calls.length,1);
 });
+
+test("Təsdiqli TV orijinalı diskə axınla gəlir, yarımçıq və həddi aşan cavab saxlanmır",async t=>{
+  const fs=require("node:fs"),path=require("node:path"),MD=require("../.github/scripts/v2/media.cjs");
+  const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"8u-tv-")),dest=path.join(dir,"test.mp4");
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const [x]=(await hazirla([baku],()=>bakuSehife()).run()).namized;
+  const chunk=Buffer.alloc(1000000,9),h=require("node:crypto").createHash("sha256");
+  const al=(n,len,status=200)=>MD.endir(fayl,dest,async()=>({ok:true,status,headers:new Headers({"content-length":String(len)}),
+    body:(async function*(){for(let i=0;i<n;i++){h.update(chunk);yield chunk;}})()}),x,true);
+  assert.deepEqual(await al(97,97000000),{ok:true,bayt:97000000});
+  assert.equal(MD.hash(dest),h.digest("hex"));
+  assert.equal((await al(0,192000001)).sebeb,"fayl böyükdür");
+  assert.equal((await al(0,10,206)).sebeb,"fayl natamamdır");
+  assert.equal((await al(0,1000)).ok,false);
+  assert.equal(fs.statSync(dest).size,97000000);
+  assert.deepEqual(fs.readdirSync(dir),["test.mp4"]);
+});
