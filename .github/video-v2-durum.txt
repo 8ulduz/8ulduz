@@ -69,10 +69,6 @@ v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 2, �
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13295dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9844dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9892dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10335dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5842dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3047dəq sahibin videosu artıq paylaşılıb | rss-47cf120464d4d3fa1817 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber endirme +0 ms, cəm 5026 ms · 18:51:39
-v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
-v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
-v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
-v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
 v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
 v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
 v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 mərhələ: xeber nitq +0 ms, cəm 20376 ms · 18:51:54
 v2 mərhələ: xeber basliq +0 ms, cəm 20376 ms · 18:51:54
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 20376 ms · 18:51:54
 v2 ölçü: xeber başlayır, video 59 s, nişan 1, başlıq 1, qalan 312 s · 18:51:54
+v2 fetch: IG sıra kes/1271/8/7/0,kes/73/8/8/0,kes/917/8/8/0,kes/341/8/3/3,kes/1302/8/6/0,kes/205/8/3/3,kes/782/8/2/0,kes/618/8/3/3,kes/463/8/4/4,kes/1106/8/3/3,kes/433/8/2/1,kes/1211/8/2/2,kes/139/8/4/4,kes/105/8/1/1,-,kes/588/8/7/7,kes/558/8/2/2,-,-,kes/680/8/3/0,-,-,hesab/-/0/0/0,-,kes/948/8/0/0,kes/844/8/3/2,kes/748/8/5/3,kes/528/8/0/0,kes/401/8/3/3,kes/311/8/2/1,kes/36/8/3/1,-,-,-,-,-,-,-,-,-,-,kes/978/8/0/0,kes/1356/8/2/2,hesab/-/0/0/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, so
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 skip: tg-AzerNews — kanal saytın adı deyil
