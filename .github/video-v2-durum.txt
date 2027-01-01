@@ -34,7 +34,6 @@ v2 mərhələ: xeber yoxlama +0 ms, cəm 4701 ms · 15:28:14
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 15:28:22
 v2 montaj: baxis cəhd 1 · 15:29:53
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 38 s · 15:31:23
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13095dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9644dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9691dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10135dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5641dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2847dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber endirme +0 ms, cəm 8005 ms · 15:31:31
@@ -75,10 +74,6 @@ v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6,
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 59 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 7, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 7, youtube son 60 dəq 3/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 4, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13096dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9646dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9693dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10136dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5643dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2849dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-mediaaznews/219917 — təhlükəsizlik rəddi yapışıqdır (qan: Yeni il şənlikləri zamanı baş verən kütləvi iğtişaşlar və pirotexnikadan istifadə.)
-v2 skip: 2139002453211357315 — mövzu seçimi bağlıdır
-v2 skip: 2139001242030637056 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-lent_az/85486 — təhlükəsizlik rəddi yapışıqdır (qan: Qar uçqunu nəticəsində 30 nəfər ölüb, 26 nəfər itkin düşüb.)
 v2 skip: 2138992390350196855 — mövzu seçimi bağlıdır
 v2 skip: tg-vesti_az/103139 — təhlükəsizlik rəddi yapışıqdır (qan: Polisin ilkin məlumatına görə, qumbara partlayıb.)
 v2 skip: 2138991130968494591 — mövzu seçimi bağlıdır
@@ -93,3 +88,8 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13097dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9646dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9693dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10136dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5643dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2849dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 8784 ms — gələn 188, blok 21, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/1284/8/7/0,ok/1/8/7/0,kes/69/8/8/0,kes/1706/8/2/2,kes/1384/8/1/0,kes/1771/8/0/0,kes/1676/8/2/0,kes/1863/8/3/3,kes/1741/8/4/4,kes/1640/8/2/2,kes/1604/8/2/0,kes/1574/8/1/1,kes/1541/8/2/2,kes/1511/8/1/1,kes/1451/8/2/0,kes/37/8/7/7,kes/1351/8/3/3,kes/1317/8/8/8, sorğu 1, saat 24/100
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: TG axtarışı 36120 ms, cavab 79/79, müddət 2281 ms, yeni video yoxdur
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
