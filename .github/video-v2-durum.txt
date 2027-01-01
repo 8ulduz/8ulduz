@@ -35,7 +35,6 @@ v2 mərhələ: xeber basliq +0 ms, cəm 11977 ms · 11:53:32
 v2 montaj: önbaxış xəbərə yol verir · 11:53:32
 v2 mərhələ: xeber ffmpeg +1 ms, cəm 11979 ms · 11:53:32
 v2 ölçü: xeber başlayır, video 34 s, nişan 1, başlıq 1, qalan 93 s · 11:53:32
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12877dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9426dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9474dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9917dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5424dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2629dəq sahibin videosu artıq paylaşılıb | tg-cenublu_az/32956 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər açıq gün AZ 26 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 25 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
@@ -72,12 +71,6 @@ v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, �
 v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 12878dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9427dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9475dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9918dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5425dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2630dəq sahibin videosu artıq paylaşılıb | tg-cenublu_az/32956 6dəq eyni video
 v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: 2138932044663234773 — İstanbula gələn turist yeni il atəşfəşanlığının gözləntiləri doğrultmamasını çəkib. — sahibə getmədi
-v2 skip: tg-mediaaznews/219897 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-telegrafmedia/42741 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138939634637840848 — mövzu seçimi bağlıdır
-v2 skip: tg-unikal_az/103137 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: ig-18133306114914095 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-mediaaznews/219895 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-xqazeti/43959 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-demokrataz/22645 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138926991483314234 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -93,3 +86,10 @@ v2 montaj: baxis cəhd 1 · 11:54:58
 v2 post: tg-cenublu_az/32956 — R2 yazı capraz/tg-cenublu_az_32956.mp4 200
 v2 post: tg-cenublu_az/32956 — dərcdən əvvəl R2 yazıldı
 v2 fetch: əlavə lent 61/70, fasilə 1, müddət 22359 ms, Ordu.az icaze, Report icaze, News.az icaze, Günün Səsi format, Xalq qəzeti icaze, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: AnewZ RSS 3/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: yerli sayt 14/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 12, təzə sayt/yt/fb 6/2/0, oxu.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, baku.ws xeta, www.bakupost.az xeta, azpolitika.info xeta, kanal_404 3, lent_404 2, FB graph_100
+v2 fetch: yerli dövrə 34242 ms, müddət 23335 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,ok,ok,ok,xeta,ok,icaze,ok,ok,xeta,ok,ok,ok,xeta,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: facebook — 6 dəqiqə həddi
