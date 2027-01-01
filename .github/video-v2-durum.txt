@@ -31,7 +31,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 5404 ms · 16:14:21
 v2 mərhələ: xeber kadr +1185 ms, cəm 6589 ms · 16:14:22
 v2 mərhələ: xeber yoxlama +859 ms, cəm 7449 ms · 16:14:23
 v2 mərhələ: xeber nitq +2389 ms, cəm 9838 ms · 16:14:25
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13138dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9687dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9735dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10178dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5685dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2890dəq sahibin videosu artıq paylaşılıb | ig-18193286842420883 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 58 xəbər açıq gün AZ 34 digər 1 təsdiq 4 şəxsi 8, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 8, youtube son 60 dəq 2/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 5, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13138dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9688dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9735dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10178dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5685dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2890dəq sahibin videosu artıq paylaşılıb | ig-18193286842420883 5dəq keçdi
@@ -75,9 +74,6 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13140dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber ig-18193286842420883 — Bərpa və montaj vaxtı bitdi (timeout) · 16:16:59
 v2 montaj: xeber ffmpeg berpa cəhd 1 · 16:16:59
-v2 skip: tg-fanat_az/32547 — mövzu seçimi bağlıdır
-v2 skip: 2139018814960341081 — mövzu seçimi bağlıdır
-v2 skip: 2139013792629412288 — mövzu seçimi bağlıdır
 v2 skip: 2139010002794991790 — mövzu seçimi bağlıdır
 v2 skip: 2139006233072005491 — mövzu seçimi bağlıdır
 v2 skip: 2139005088018436459 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13140dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9690dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9737dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10180dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5687dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2893dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 8803 ms — gələn 200, blok 16, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: AnewZ RSS 5/7, TikTok fasilə
+v2 fetch: TG axtarışı 30964 ms, cavab 92/92, müddət 10026 ms, yeni video yoxdur
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
+v2 kino: arxivdə 0 yeni namizəd, cəmi 60
