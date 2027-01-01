@@ -1,4 +1,3 @@
-v2 montaj: xeber rss-470913e225f0db0bc180 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 16:46:34
 v2 montaj: xeber endirme tekrar cəhd 1 · 16:46:34
 v2 gecikme: hava-2027-01-02 — Hava proqnozu, 2 yanvar: Bakıda buludlu hava, +4°…+8° — aşkar 0 s, endirmə 0 s, tərcümə 0 s, montaj 89 s, yükləmə 92 s, cəmi 103 s, təzə deyil facebook=https://www.facebook.com/reel/1169093819089563 instagram=https://www.instagram.com/reel/DhqQzqBpALD/ youtube=https://youtu.be/iex2K5eo5LQ
 v2 montaj: baxis 2139032146862035011 — xarici replikalar səslə tutuşmadı · 16:47:42
@@ -31,7 +30,6 @@ v2 mərhələ: sahib yoxlama +0 ms, cəm 12870 ms · 16:55:06
 v2 mərhələ: sahib nitq +0 ms, cəm 12870 ms · 16:55:06
 v2 montaj: sahib 2134562708930642006 — xarici replikalar səslə tutuşmadı · 16:55:17
 v2 montaj: sahib nitq replika cəhd 13 · 16:55:17
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 4 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 35 digər 1 təsdiq 4 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13179dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9728dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9775dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10218dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5725dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2931dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -74,9 +72,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 4 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 35 digər 1 təsdiq 4 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13180dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9730dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9777dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10220dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5727dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2933dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
-v2 skip: ig-18184401094447721 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq ağır genetik və qan xəstəliklərindən əziyyət çəkir.)
-v2 skip: 2139023846975889702 — mövzu seçimi bağlıdır
 v2 skip: tg-fanat_az/32547 — mövzu seçimi bağlıdır
 v2 skip: 2139018814960341081 — mövzu seçimi bağlıdır
 v2 skip: 2139018202785144981 — təhlükəsizlik rəddi yapışıqdır (qan: Yat kaptanının Bebek Sahili'nde denize atlarken başını kayalıklara çarpması.)
@@ -93,3 +88,8 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 13180dəq sahibin videosu art�
 v2 sahib: 1 növbədə, təzə 1: 2134562708930642006
 v2 secim: 8686 ms — gələn 200, blok 16, köhnə 0, təkrar 102, sahib 1, təcili 0, az 0, dünya 56, geniş 0, 10dəq-az 0, kvota-az 0
 v2 montaj: sahib cəhd 14 · 16:57:16
+v2 mərhələ: sahib endirme +0 ms, cəm 244 ms · 16:57:16
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 fetch: IG sıra kes/1236/8/7/0,kes/1129/8/7/0,vaxt/3254/8/8/0,vaxt/2295/8/4/4,vaxt/995/8/3/0,vaxt/2173/8/1/1,kes/708/8/2/0,vaxt/-/0/0/0,kes/429/8/4/4,kes/934/8/3/3,kes/290/8/2/0,kes/180/8/2/2,vaxt/1664/8/3/3,vaxt/1562/8/1/1,vaxt/1464/8/2/0,kes/538/8/7/7,kes/1364/8/3/3,kes/1026/8/8/8,kes/2846/8/5/0,kes/2141/8/3/0,kes/1921/8/3/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,kes/1494/8/8/0,kes/366/8/3/0,kes/471/8/4/0,kes/328/8/2/0,-,kes/253/8/2/2,kes/2449/8/0/0,kes/144/8/2/2,hesab/-/0/0/0,-,kes/219/8/3/2,-,kes/232
+v2 fetch: sahib növbəsi 158
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
