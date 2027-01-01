@@ -75,10 +75,6 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 13488dəq sahibin videosu art�
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 22:04:47
 v2 montaj: sahib endirme alinmadi cəhd 202 · 22:04:47
-v2 skip: tg-oxuaze/205002 — mövzu seçimi bağlıdır
-v2 skip: 2139101252902682742 — mövzu seçimi bağlıdır
-v2 skip: 2139099919214358696 — təhlükəsizlik rəddi yapışıqdır (usaq: Qutan uşaq bağçasına gələrək uşaqlarla ünsiyyət qurur.)
-v2 skip: 2139098225235869842 — mövzu seçimi bağlıdır
 v2 skip: 2139097098549075996 — mövzu seçimi bağlıdır
 v2 skip: 2139095020611489927 — mövzu seçimi bağlıdır
 v2 skip: 2139091792087695639 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13488dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10037dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10085dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10528dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6035dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3240dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 8151 ms — gələn 212, blok 23, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 54, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: IG sıra ok/0/8/8/0,kes/287/8/7/0,kes/317/8/8/0,kes/655/8/2/2,kes/162/8/6/0,kes/565/8/5/5,kes/1194/8/1/0,kes/411/8/3/3,kes/377/8/3/3,kes/775/8/2/2,kes/129/8/3/1,kes/969/8/5/5,vaxt/1227/8/4/4,kes/61/8/2/2,kes/904/8/1/0,kes/533/8/8/8,kes/685/8/3/3,kes/868/8/8/8,kes/715/8/5/0,kes/1606/8/3/0,kes/595/8/3/0,kes/347/8/4/1,hesab/-/0/0/0,kes/227/8/1/0,kes/2017/8/0/0,kes/5861/8/3/2,kes/5740/8/5/3,vaxt/12111/8/0/0,kes/5304/8/3/3,kes/5199/8/2/1,kes/5108/8/3/1,kes/4878/8/6/6,kes/2869/8/4/3,kes/4429/
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 skip: tg-AzerNews — kanal saytın adı deyil
