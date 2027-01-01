@@ -31,12 +31,8 @@ v2 montaj: önbaxış xəbərə yol verir · 21:40:50
 v2 mərhələ: xeber ffmpeg +1 ms, cəm 14684 ms · 21:40:50
 v2 ölçü: xeber başlayır, video 12 s, nişan 0, başlıq 1, qalan 375 s · 21:40:50
 v2 mərhələ: xeber son-kadr +7957 ms, cəm 22641 ms · 21:40:58
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 01:56:18 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:56:18 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 0/6 digər 0/4
-v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 13465dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10015dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10062dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10505dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6012dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3218dəq sahibin videosu artıq paylaşılıb | tg-apa_tv/42297 5dəq eyni video
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis ig-17966050077278743 — Bərpa və montaj vaxtı bitdi (timeout) · 21:42:16
 v2 montaj: baxis ffmpeg berpa cəhd 1 · 21:42:16
-v2 post: instagram — https://www.instagram.com/reel/Dhqysh2o2FT/
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 0
 v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-apa_tv/42297 — Bu gün Azərbaycanın Milli Qəhrəmanı, general-mayor Polad Həşimovun 52 yaşı tamam olacaqdı. — instagram
@@ -72,9 +68,12 @@ v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, son saatda 1
 v2 post: facebook — https://www.facebook.com/reel/1206732018492054
-v2 skip: 2139098225235869842 — mövzu seçimi bağlıdır
-v2 skip: 2139097098549075996 — mövzu seçimi bağlıdır
-v2 skip: 2139095020611489927 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 01:58:14 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər növbə 01:57:17 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13467dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10016dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10063dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10506dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6013dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3219dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tg-apa_tv/42297 — qalan hesab facebook
+v2 kvota: kvota günü 2027-01-01, gemini-3.5-flash-lite 458, gemini-3.5-flash-lite (açar 2) 289, gemini-3.5-flash-lite (açar 3) 76, gemini-3.1-flash-lite 60, gemini-3.1-flash-lite (açar 2) 18, gemini-3.1-flash-lite (açar 3) 2, bitən gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash-lite, gemini-3.8-flash (açar 2), gemini-3.7-flash (açar 2), cavabsız 3
+v2 tesdiq: tg-xeberleroxu/182597 — ABŞ Prezidenti Donald Tramp Yeni il gecəsi Floridada təşkil olunan ənənəvi balda milyarderləri və tanınmış siyasətçiləri bir araya gətirib. — mesaj 5465
 v2 skip: 2139091792087695639 — mövzu seçimi bağlıdır
 v2 skip: 2139088343954505919 — təhlükəsizlik rəddi yapışıqdır (qan: Hadisə sürücünün elektrikli velosipedlə hündürlükdən yıxılması nəticəsində baş verib.)
 v2 skip: 2139085500195422301 — mövzu seçimi bağlıdır
@@ -87,9 +86,10 @@ v2 skip: 2139074175730086175 — mövzu seçimi bağlıdır
 v2 skip: 2139071661450183145 — mövzu seçimi bağlıdır
 v2 skip: 2139070055497564311 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 47 xəbər növbə 01:58:14 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər növbə 01:57:17 gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13467dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10016dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10063dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10506dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6013dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3219dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 13467dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10016dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10063dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10507dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6013dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3219dəq sahibin videosu artıq paylaşılıb | tg-kulis_az/18008 1dəq eyni hadisə 2 dəq əvvəl
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4807 ms — gələn 213, blok 23, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 53, geniş 0, 10dəq-az 0, kvota-az 0
-v2 post: tg-apa_tv/42297 — qalan hesab facebook
-v2 kvota: kvota günü 2027-01-01, gemini-3.5-flash-lite 458, gemini-3.5-flash-lite (açar 2) 289, gemini-3.5-flash-lite (açar 3) 76, gemini-3.1-flash-lite 60, gemini-3.1-flash-lite (açar 2) 18, gemini-3.1-flash-lite (açar 3) 2, bitən gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash-lite, gemini-3.8-flash (açar 2), gemini-3.7-flash (açar 2), cavabsız 3
-v2 tesdiq: tg-xeberleroxu/182597 — ABŞ Prezidenti Donald Tramp Yeni il gecəsi Floridada təşkil olunan ənənəvi balda milyarderləri və tanınmış siyasətçiləri bir araya gətirib. — mesaj 5465
+v2 secim: 5657 ms — gələn 213, blok 23, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 52, geniş 0, 10dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, son saatda 1
+v2 fetch: IG sıra kes/983/8/8/0,kes/221/8/8/0,kes/253/8/8/0,kes/667/8/2/2,kes/352/8/6/0,kes/154/8/5/5,kes/1115/8/1/0,kes/479/8/3/3,kes/31/8/4/4,kes/761/8/2/2,ok/0/8/3/1,kes/446/8/4/4,kes/1014/8/4/4,kes/917/8/2/2,vaxt/1847/8/1/0,kes/123/8/8/8,kes/700/8/3/3,kes/792/8/8/8,kes/5202/8/5/0,kes/319/8/3/0,kes/5105/8/3/0,kes/4892/8/3/0,hesab/-/0/0/0,kes/4770/8/1/0,kes/730/8/0/0,kes/4575/8/3/2,kes/4453/8/5/3,vaxt/10825/8/0/0,kes/4017/8/3/3,kes/3913/8/2/1,kes/3821/8/3/1,kes/3591/8/6/6,kes/1582/8/4/3,kes/31
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
