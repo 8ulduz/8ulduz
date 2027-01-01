@@ -29,7 +29,6 @@ v2 mərhələ: xeber ffmpeg +1861 ms, cəm 20099 ms · 02:07:29
 v2 ölçü: xeber başlayır, video 45 s, nişan 0, başlıq 1, qalan 270 s · 02:07:29
 v2 ölçü: xeber axtaris 5 s, boya 0 s (0), qelem 40 s (331), cem 53 s, video 45 s, 406x720, yuk 3.8 · 02:08:41
 v2 mərhələ: xeber son-kadr +71731 ms, cəm 91831 ms · 02:08:41
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 13, emalda 1, son saatda 0
 v2 post: instagram — https://www.instagram.com/reel/Dhosk7AgFK0/
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 63 xəbər növbə 06:24:24 gün AZ 13 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər növbə 06:25:40 gün AZ 12 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 12294dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8843dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8891dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9334dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4841dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2046dəq sahibin videosu artıq paylaşılıb | rss-a954a067c8be658a 5dəq eyni video
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12295dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8845dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8892dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9335dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4842dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2048dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2131 ms — gələn 142, blok 8, köhnə 4, təkrar 103, sahib 0, təcili 0, az 0, dünya 15, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 0, dərc edilib 13, emalda 1, son saatda 0
