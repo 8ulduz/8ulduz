@@ -1,4 +1,3 @@
-v2 mərhələ: xeber endirme +0 ms, cəm 137 ms · 18:47:13
 v2 mərhələ: xeber kadr +8863 ms, cəm 9000 ms · 18:47:22
 v2 mərhələ: xeber yoxlama +848 ms, cəm 9848 ms · 18:47:22
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 18:47:28
@@ -24,7 +23,6 @@ v2 montaj: baxis cəhd 1 · 18:48:42
 v2 montaj: önbaxış xəbərə yol verir · 18:48:45
 v2 ölçü: xeber axtaris 12 s, boya 0 s (0), qelem 52 s (635), cem 86 s, video 59 s, 720x406, yuk 5.1 · 18:49:31
 v2 mərhələ: xeber son-kadr +80289 ms, cəm 118008 ms · 18:49:31
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 22:50:32 gün AZ 39 digər 1 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 22:50:52 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13294dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9843dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9890dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10334dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5840dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3046dəq sahibin videosu artıq paylaşılıb | rss-47cf120464d4d3fa1817 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 39 digər 1 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 22:50:52 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
@@ -74,11 +72,6 @@ v2 mərhələ: xeber nitq +0 ms, cəm 20376 ms · 18:51:54
 v2 mərhələ: xeber basliq +0 ms, cəm 20376 ms · 18:51:54
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 20376 ms · 18:51:54
 v2 ölçü: xeber başlayır, video 59 s, nişan 1, başlıq 1, qalan 312 s · 18:51:54
-v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
-v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
-v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
-v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
-v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
 v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
 v2 skip: 2139051527767515269 — mövzu seçimi bağlıdır
 v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
@@ -93,3 +86,10 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 8051 ms — gələn 197, blok 15, köhnə 0, təkrar 102, sahib 0, təcili 1, az 0, dünya 53, geniş 0, 10dəq-az 1, kvota-az 0
 v2 fetch: əlavə lent 59/64, fasilə 5, müddət 11815 ms, Günün Səsi format, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 tesdiq: 2139056201224860124 — Kibariye Köksal Babanı uşaq zənn etdi. — sahibə getmədi
+v2 montaj: baxis cəhd 2 · 18:52:06
+v2 post: facebook — https://www.facebook.com/reel/1029499829815014
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 20, YT fasilədə 5/72
+v2 fetch: yerli sayt 25/25, YouTube 67/67 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 0, təzə sayt/yt/fb 5/2/0, FB public_content_access
+v2 fetch: yerli dövrə 36237 ms, müddət 12959 ms, sayt fasilə 4, YT fasilə 5
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
