@@ -1,4 +1,3 @@
-v2 mərhələ: xeber kadr +15397 ms, cəm 15838 ms · 21:02:47
 v2 mərhələ: xeber yoxlama +0 ms, cəm 15838 ms · 21:02:47
 v2 mərhələ: xeber nitq +0 ms, cəm 15838 ms · 21:02:47
 v2 mərhələ: xeber basliq +0 ms, cəm 15838 ms · 21:02:47
@@ -31,9 +30,6 @@ v2 mərhələ: xeber ffmpeg +0 ms, cəm 24091 ms · 21:05:31
 v2 ölçü: xeber başlayır, video 59 s, nişan 1, başlıq 1, qalan 229 s · 21:05:31
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 21:05:31
 v2 montaj: sahib basliq fakt cəhd 285 · 21:05:31
-v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: ig-18015622223778381 — Atalarının silahdaşları şəhid övladlarını ziyarət etdilər. — sahibə getmədi
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13429dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9979dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10026dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10469dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5976dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3181dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 7dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 2 · 21:06:02
@@ -74,6 +70,13 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13431dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: tg-Axaraz/145040 — təsdiq müddəti bitdi
 v2 post: ig-17886417903632591 — hazır video getmədi: göndəriş jurnalı oxunmadı
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13431dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9980dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10028dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10471dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5978dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3183dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 8dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 503 s · 21:07:43
+v2 mərhələ: xeber endirme +0 ms, cəm 169 ms · 21:07:44
+v2 skip: 2139101252902682742 — mövzu seçimi bağlıdır
+v2 skip: tg-fanat_az/32553 — mövzu seçimi bağlıdır
 v2 skip: 2139095020611489927 — mövzu seçimi bağlıdır
 v2 skip: 2139091792087695639 — mövzu seçimi bağlıdır
 v2 skip: 2139085500195422301 — mövzu seçimi bağlıdır
@@ -87,9 +90,6 @@ v2 skip: 2139070055497564311 — texnologiya videosu sahibin qərarı ilə dayan
 v2 skip: 2139063589155610919 — mövzu seçimi bağlıdır
 v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13431dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9980dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10028dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10471dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5978dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3183dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 8dəq keçdi
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13431dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9980dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10028dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10471dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5978dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3183dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 9dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8693 ms — gələn 197, blok 16, köhnə 0, təkrar 102, sahib 0, təcili 0, az 1, dünya 48, geniş 0, 10dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 57/62, fasilə 7, müddət 27661 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: TG axtarışı 37786 ms, cavab 1/92, keş 90, müddət 27680 ms, yeni video yoxdur, əskik azernews
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 503 s · 21:07:43
+v2 secim: 12069 ms — gələn 197, blok 16, köhnə 0, təkrar 102, sahib 0, təcili 0, az 1, dünya 48, geniş 0, 10dəq-az 1, kvota-az 0
