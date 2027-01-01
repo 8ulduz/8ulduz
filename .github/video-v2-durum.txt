@@ -34,9 +34,6 @@ v2 mərhələ: sahib nitq +15 ms, cəm 1205 ms · 22:29:35
 v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı · 22:29:52
 v2 montaj: sahib nitq replika cəhd 28 · 22:29:52
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13517dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10066dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10113dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10557dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6063dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3269dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13517dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10066dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10114dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10557dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6064dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3269dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
@@ -74,6 +71,11 @@ v2 ölçü: baxis axtaris 2 s, boya 13 s (9), qelem 0 s (0), cem 43 s, video 20 
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13518dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10068dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10115dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10558dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6065dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3271dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13519dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10068dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10115dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10558dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6065dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3271dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2139112529762906284 — İraq və İordaniya səmasında gecə saatlarında uçan çoxsaylı hərbi qırıcı təyyarələrin görüntüsü. — mesaj 5472
+v2 skip: 2139104376694431777 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-oxuaze/205002 — mövzu seçimi bağlıdır
 v2 skip: 2139101252902682742 — mövzu seçimi bağlıdır
 v2 skip: 2139099919214358696 — təhlükəsizlik rəddi yapışıqdır (usaq: Qutan uşaq bağçasına gələrək uşaqlarla ünsiyyət qurur.)
@@ -86,10 +88,8 @@ v2 skip: 2139088343954505919 — təhlükəsizlik rəddi yapışıqdır (qan: Ha
 v2 skip: 2139085500195422301 — mövzu seçimi bağlıdır
 v2 skip: 2139083209229148643 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13519dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10068dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10115dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10558dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6065dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3271dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13519dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10068dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10115dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10559dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6065dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3271dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 6286 ms — gələn 199, blok 21, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/598/8/8/0,kes/855/8/7/0,kes/1224/8/8/0,kes/470/8/2/2,kes/370/8/6/0,kes/400/8/5/5,kes/505/8/1/0,kes/268/8/3/3,kes/200/8/3/3,vaxt/1503/8/2/2,kes/168/8/3/1,kes/915/8/5/5,kes/76/8/4/4,kes/38/8/2/2,kes/821/8/1/0,kes/302/8/8/8,kes/628/8/4/4,kes/721/8/8/8,kes/2542/8/5/0,kes/3432/8/3/0,kes/2422/8/3/0,kes/2173/8/4/1,hesab/-/0/0/0,kes/2053/8/1/0,kes/3844/8/0/0,kes/1755/8/3/2,kes/1629/8/5/3,kes/1408/8/0/0,kes/978/8/3/3,kes/885/8/2/1,kes/751/8/3/1,kes/568/8/6/6,kes/1133/8/4/3,ok/0/8/3/
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 tesdiq: 2139112529762906284 — İraq və İordaniya səmasında gecə saatlarında uçan çoxsaylı hərbi qırıcı təyyarələrin görüntüsü. — mesaj 5472
+v2 secim: 6560 ms — gələn 199, blok 21, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 45, geniş 0, 10dəq-az 0, kvota-az 0
+v2 skip: tg-AzerNews — kanal saytın adı deyil
+v2 fetch: TG axtarışı 38094 ms, cavab 90/92, keş 1, müddət 8915 ms, yeni video yoxdur, əskik azernews
