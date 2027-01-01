@@ -32,7 +32,6 @@ v2 gecikme: 2136162605819375706 — Donbas — aşkar 679026 s, endirmə 0 s, t�
 v2 montaj: baxis 2138974803365122424 — xarici replikalar səslə tutuşmadı · 14:53:18
 v2 montaj: baxis nitq replika cəhd 5 · 14:53:18
 v2 montaj: baxis cəhd 3 · 14:53:29
-v2 post: telegram — dərcə çatmayan yükləmə növbəni saxlamır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13058dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9607dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9654dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10098dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5604dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2810dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 13059dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2360 ms — gələn 188, blok 16, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 6dəq-az 0, kvota-az 0
 v2 tesdiq: 2138988579300995130 — Roma Papası Leo Yeni il müraciətində hakimiyyətpərəstliyə qarşı xəbərdarlıq edib. — sahibə getmədi
+v2 sec: demon başladı
