@@ -1,16 +1,3 @@
-v2 ölçü: baxis axtaris 5 s, boya 40 s (169), qelem 0 s (0), cem 101 s, video 49 s, 638x360, yuk 3.8 · 17:15:34
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 35 s · 17:18:39
-v2 mərhələ: xeber endirme +0 ms, cəm 217 ms · 17:18:39
-v2 mərhələ: xeber kadr +1497 ms, cəm 1715 ms · 17:18:41
-v2 mərhələ: xeber yoxlama +426 ms, cəm 2141 ms · 17:18:41
-v2 montaj: baxis cəhd 3 · 17:18:46
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:18:46
-v2 montaj: baxis tg-orduaz/87458 — xarici replikalar səslə tutuşmadı · 17:19:09
-v2 montaj: baxis nitq replika cəhd 3 · 17:19:09
-v2 montaj: baxis cəhd 2 · 17:19:19
-v2 montaj: baxis 2139038519427293626 — siyasi hökm: Binyamin Netanyahu İranın yaratdığı təhlükəni aradan qaldırmaq üçün ABŞ ilə birgə hərbi planın yenidən həyata keçiriləcəyini düşünür. · 17:19:31
-v2 montaj: baxis yoxlama siyasi cəhd 2 · 17:19:31
-v2 montaj: baxis cəhd 1 · 17:19:34
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 14 s · 17:19:40
 v2 mərhələ: xeber endirme +0 ms, cəm 3938 ms · 17:19:44
 v2 mərhələ: xeber kadr +2675 ms, cəm 6613 ms · 17:19:46
@@ -33,42 +20,62 @@ v2 mərhələ: xeber kadr +1189 ms, cəm 1384 ms · 17:23:17
 v2 mərhələ: xeber yoxlama +314 ms, cəm 1698 ms · 17:23:18
 v2 montaj: xeber tg-publika_az1/54979 — Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi · 17:23:23
 v2 montaj: xeber yoxlama redd cəhd 1 · 17:23:23
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9806dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10249dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5756dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2962dəq sahibin videosu artıq paylaşılıb
+v2 montaj: sahib cəhd 16 · 17:27:56
+v2 mərhələ: sahib endirme +0 ms, cəm 119 ms · 17:27:56
+v2 mərhələ: sahib kadr +541 ms, cəm 660 ms · 17:27:57
+v2 mərhələ: sahib yoxlama +458 ms, cəm 1119 ms · 17:27:57
+v2 mərhələ: sahib nitq +16 ms, cəm 1134 ms · 17:27:57
+v2 montaj: sahib 2134562708930642006 — xarici replikalar səslə tutuşmadı · 17:28:04
+v2 montaj: sahib nitq replika cəhd 16 · 17:28:04
+v2 montaj: sahib cəhd 270 · 17:28:19
+v2 mərhələ: sahib endirme +0 ms, cəm 143 ms · 17:28:19
+v2 mərhələ: sahib kadr +578 ms, cəm 721 ms · 17:28:20
+v2 mərhələ: sahib yoxlama +526 ms, cəm 1247 ms · 17:28:20
+v2 mərhələ: sahib nitq +15 ms, cəm 1261 ms · 17:28:20
+v2 mərhələ: sahib basliq +204 ms, cəm 1465 ms · 17:28:21
+v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 17:28:28
+v2 montaj: sahib basliq fakt cəhd 270 · 17:28:28
+v2 montaj: sahib cəhd 184 · 17:28:44
+v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 17:28:51
+v2 montaj: sahib endirme alinmadi cəhd 184 · 17:28:51
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13212dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9762dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9809dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10252dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5759dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2965dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 6dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9806dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10249dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5756dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2962dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9762dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9809dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10252dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5759dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2965dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9762dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9809dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5759dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2965dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5757dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2962dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9762dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5760dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2965dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9759dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5757dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2962dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9762dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5760dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2965dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5757dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2962dəq sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5760dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2965dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5760dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2966dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13210dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5757dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2963dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13213dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5760dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2966dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10250dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5757dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2963dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13214dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9810dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10253dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5760dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2966dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9807dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5757dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2963dəq sahibin videosu artıq paylaşılıb
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13214dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9811dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10254dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5761dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2966dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13214dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9811dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10254dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5761dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2966dəq sahibin videosu artıq paylaşılıb | tg-publika_az1/54979 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: telegram — qəbz yoxlaması 1, bərpa 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5758dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2963dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5758dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2963dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9760dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5758dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2963dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: telegram — dərcə çatmayan yükləmə növbəni saxlamır
+v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
 v2 skip: ig-17973664920251583 — mövzu seçimi bağlıdır
 v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
 v2 skip: ig-18184401094447721 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq ağır genetik və qan xəstəliklərindən əziyyət çəkir.)
@@ -82,14 +89,7 @@ v2 skip: 2139017846609019255 — mövzu seçimi bağlıdır
 v2 skip: ig-18097101608238667 — təhlükəsizlik rəddi yapışıqdır (usaq: Şəhidin məzarını ziyarət edən övladları)
 v2 skip: 2139013792629412288 — mövzu seçimi bağlıdır
 v2 skip: 2139010002794991790 — mövzu seçimi bağlıdır
-v2 skip: 2139006233072005491 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13211dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9761dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9808dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10251dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5758dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2963dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 1: 2134562708930642006
-v2 secim: 3699 ms — gələn 214, blok 17, köhnə 0, təkrar 102, sahib 1, təcili 0, az 0, dünya 67, geniş 0, 10dəq-az 0, kvota-az 0
-v2 montaj: sahib cəhd 16 · 17:27:56
-v2 mərhələ: sahib endirme +0 ms, cəm 119 ms · 17:27:56
-v2 mərhələ: sahib kadr +541 ms, cəm 660 ms · 17:27:57
-v2 mərhələ: sahib yoxlama +458 ms, cəm 1119 ms · 17:27:57
-v2 mərhələ: sahib nitq +16 ms, cəm 1134 ms · 17:27:57
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13214dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9763dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9811dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10254dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5761dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2966dəq sahibin videosu artıq paylaşılıb | tg-minval_az/175709 0dəq keçdi | tg-publika_az1/54979 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Azyaşlının motosikletlə şəhər yollarında təhlükəli hərəkətlər etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 3707 ms — gələn 214, blok 18, köhnə 0, təkrar 102, sahib 0, təcili 1, az 0, dünya 66, geniş 0, 10dəq-az 1, kvota-az 0
