@@ -31,9 +31,6 @@ v2 mərhələ: xeber son-kadr +28978 ms, cəm 55575 ms · 12:30:50
 v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər növbə 16:45:54 gün AZ 27 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər növbə 16:45:54 gün AZ 26 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12914dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9464dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9511dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9954dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5461dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2667dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər növbə 16:45:54 gün AZ 27 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 1/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər növbə 16:45:54 gün AZ 26 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12914dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9464dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9511dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9954dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5461dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2667dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tg-vesti_az/103137 — R2 yazı capraz/tg-vesti_az_103137.mp4 200
 v2 post: tg-vesti_az/103137 — dərcdən əvvəl R2 yazıldı
 v2 post: instagram — son 24 saatda API ilə 79/100
@@ -71,6 +68,18 @@ v2 mərhələ: xeber basliq +14811 ms, cəm 21818 ms · 12:31:58
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 21818 ms · 12:31:58
 v2 ölçü: xeber başlayır, video 31 s, nişan 1, başlıq 1, qalan 281 s · 12:31:58
 v2 post: instagram — https://www.instagram.com/reel/DhpzsEsB2P8/
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər növbə 16:46:31 gün AZ 28 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 16:46:58 gün AZ 27 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 12915dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9465dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9512dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9955dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5462dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2668dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-vesti_az/103137 — Telegram dairə, ürək, altbucaqlı və ya kvadrat formasında video mesajlar yazmağa imkan verən yeniləmə buraxdı. — facebook, instagram
+v2 merhele: tg-vesti_az/103137 — aşkar 60 s (ilk oxunuş 51 s, növbə 9 s), endirmə 1 s, tərcümə 8 s, montaj 38 s, yükləmə 74 s, cəmi 191 s
+v2 gecikme: tg-vesti_az/103137 — Telegram dairə, ürək, altbucaqlı və ya kvadrat formasında video mesajlar yazmağa imkan verən yeniləmə buraxdı. — aşkar 60 s (ilk oxunuş 51 s, növbə 9 s), endirmə 1 s, tərcümə 8 s, montaj 38 s, yükləmə 74 s, cəmi 191 s, təzə facebook=https://www.facebook.com/reel/1159148590327992 instagram=https://www.instagram.com/reel/DhpzsEsB2P8/
+v2 skip: tg-bakivaxti_media/62952 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: 2138968488643268613 — mövzu seçimi bağlıdır
+v2 skip: 2138953393582547449 — mövzu seçimi bağlıdır
+v2 skip: tg-mediaaznews/219902 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
+v2 skip: ig-18070562120537633 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18107754839649345 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-17901993045619278 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219897 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -82,14 +91,5 @@ v2 skip: ig-18133306114914095 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər növbə 16:46:31 gün AZ 28 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 16:46:58 gün AZ 27 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12915dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9465dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9512dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9955dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5462dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2668dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8004 ms — gələn 166, blok 4, köhnə 10, təkrar 104, sahib 0, təcili 0, az 1, dünya 26, geniş 0, 6dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 61/66, fasilə 5, müddət 11644 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 12/1/0, lent_404 2, kanal_404 3, FB graph_100
-v2 fetch: yerli dövrə 32993 ms, müddət 11644 ms, sayt fasilə 4, YT fasilə 0
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 10391 ms — gələn 166, blok 4, köhnə 10, təkrar 103, sahib 0, təcili 0, az 1, dünya 26, geniş 0, 6dəq-az 1, kvota-az 0
 v2 fetch: sahib növbəsi 157
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: tg-vesti_az/103137 — Telegram dairə, ürək, altbucaqlı və ya kvadrat formasında video mesajlar yazmağa imkan verən yeniləmə buraxdı. — facebook, instagram
-v2 merhele: tg-vesti_az/103137 — aşkar 60 s (ilk oxunuş 51 s, növbə 9 s), endirmə 1 s, tərcümə 8 s, montaj 38 s, yükləmə 74 s, cəmi 191 s
-v2 gecikme: tg-vesti_az/103137 — Telegram dairə, ürək, altbucaqlı və ya kvadrat formasında video mesajlar yazmağa imkan verən yeniləmə buraxdı. — aşkar 60 s (ilk oxunuş 51 s, növbə 9 s), endirmə 1 s, tərcümə 8 s, montaj 38 s, yükləmə 74 s, cəmi 191 s, təzə facebook=https://www.facebook.com/reel/1159148590327992 instagram=https://www.instagram.com/reel/DhpzsEsB2P8/
