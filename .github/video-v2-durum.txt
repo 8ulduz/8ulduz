@@ -75,12 +75,6 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 12840dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 ölçü: baxis axtaris 6 s, boya 0 s (0), qelem 80 s (83), cem 119 s, video 34 s, 540x540, yuk 4.8 · 11:16:40
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
-v2 skip: tg-mediaaznews/219895 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-xqazeti/43959 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-demokrataz/22645 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: tg-modern_azz/97387 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138923204966289760 — mövzu seçimi bağlıdır
-v2 skip: ig-18168714880566576 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-oxuaze/204949 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-baku_es/77544 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-kulis_az/18005 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +87,9 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 12840dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 8954 ms — gələn 191, blok 4, köhnə 18, təkrar 103, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 6dəq-az 0, kvota-az 0
 v2 fetch: AnewZ TV RSS 10/11, TikTok fasilə
+v2 fetch: TG axtarışı 30746 ms, cavab 79/79, müddət 10764 ms, yeni video yoxdur
+v2 fetch: əlavə lent 62/67, fasilə 4, müddət 11369 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 21/21, YouTube 54/59 (59), YT API ok #37, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 11/1/0, lent_404 2, kanal_404 3, FB graph_100
+v2 fetch: yerli dövrə 30745 ms, müddət 11370 ms, sayt fasilə 4, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
