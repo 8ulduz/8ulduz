@@ -28,10 +28,6 @@ v2 ölçü: baxis axtaris 9 s, boya 0 s (0), qelem 26 s (87), cem 72 s, video 30
 v2 montaj: baxis cəhd 1 · 20:40:32
 v2 montaj: baxis cəhd 2 · 20:41:54
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13405dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9955dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10002dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10445dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5952dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3157dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13405dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9955dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10002dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10445dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5952dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3158dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 21 · 20:42:13
@@ -75,8 +71,9 @@ v2 tesdiq: 2139087452585316770 — Meksikada nəhəng dalğa turist qayığını
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13407dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9956dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10003dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10447dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5953dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3159dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2139074175730086175 — mövzu seçimi bağlıdır
-v2 skip: 2139071661450183145 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13407dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9956dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10004dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10447dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5954dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3159dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2139070055497564311 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139063589155610919 — mövzu seçimi bağlıdır
 v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
@@ -91,5 +88,8 @@ v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13407dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9956dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10004dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10447dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5954dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3159dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4812 ms — gələn 205, blok 21, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: IG sıra kes/1117/8/8/0,kes/64/8/8/0,kes/530/8/8/0,kes/188/8/2/2,kes/1049/8/4/0,kes/30/8/4/4,kes/924/8/1/0,kes/892/8/3/3,kes/831/8/4/4,kes/292/8/2/2,kes/800/8/3/1,kes/158/8/3/3,vaxt/1643/8/4/4,kes/461/8/1/1,kes/396/8/1/0,kes/1017/8/8/8,kes/260/8/3/3,kes/357/8/8/8,kes/1611/8/5/0,vaxt/7385/8/3/0,kes/1514/8/3/0,kes/1301/8/3/0,hesab/-/0/0/0,kes/1179/8/1/0,kes/3335/8/0/0,kes/984/8/3/2,kes/862/8/5/3,vaxt/7234/8/0/0,kes/426/8/3/3,kes/322/8/2/1,kes/230/8/3/1,ok/0/8/6/6,kes/3977/8/4/3,kes/6325/8
+v2 secim: 4944 ms — gələn 205, blok 21, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 49, geniş 0, 10dəq-az 0, kvota-az 0
+v2 skip: tg-AzerNews — kanal saytın adı deyil
+v2 fetch: AnewZ RSS 5/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
+v2 mix: Instagram Reels baxışları 1205, mövzular 17
