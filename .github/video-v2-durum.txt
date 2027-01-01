@@ -75,9 +75,6 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 12803dəq sahibin videosu art�
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 10:40:06
 v2 montaj: sahib basliq fakt cəhd 242 · 10:40:06
-v2 skip: tg-modern_azz/97387 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138923204966289760 — mövzu seçimi bağlıdır
-v2 skip: ig-18168714880566576 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-oxuaze/204949 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-baku_es/77544 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-kulis_az/18005 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +90,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12803dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9353dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9400dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9843dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5350dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2556dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 6436 ms — gələn 189, blok 4, köhnə 19, təkrar 103, sahib 0, təcili 0, az 1, dünya 43, geniş 0, 6dəq-az 1, kvota-az 0
+v2 fetch: TG axtarışı 30529 ms, cavab 79/79, müddət 7739 ms, yeni video yoxdur
+v2 fetch: AnewZ RSS 5/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
