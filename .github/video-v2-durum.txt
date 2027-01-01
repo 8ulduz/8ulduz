@@ -20,7 +20,6 @@ v2 montaj: baxis yoxlama movzu cəhd 3 · 19:42:55
 v2 montaj: baxis cəhd 1 · 19:43:06
 v2 ölçü: baxis axtaris 2 s, boya 35 s (80), qelem 0 s (0), cem 64 s, video 31 s, 540x540, yuk 3.4 · 19:44:24
 v2 montaj: baxis cəhd 1 · 19:45:00
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 41 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 0 xəbər növbə 23:46:06 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13349dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9898dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9945dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10389dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5895dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3101dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -73,11 +72,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13350dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9899dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9947dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10390dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5897dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3102dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 193 · 19:46:42
-v2 skip: 2139071661450183145 — mövzu seçimi bağlıdır
-v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
-v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
-v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
-v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
 v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
 v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
 v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
@@ -93,3 +87,9 @@ v2 montaj: sahib endirme alinmadi cəhd 193 · 19:46:48
 v2 fetch: TG axtarışı 32295 ms, cavab 16/92, keş 75, müddət 17500 ms, yeni video yoxdur, əskik azernews
 v2 fetch: AnewZ TV RSS 5/11, TikTok fasilə
 v2 fetch: YT say 1/1, artım 0, sıra 5
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 19, YT fasilədə 5/72
+v2 fetch: yerli sayt 21/25, YouTube 66/67 (72), YT API ok #5, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 5/0/0, gencexeber.az xeta, axar.az xeta, interpress.az xeta, patrulaz.az xeta, lent_vaxt 1, FB public_content_access
+v2 fetch: yerli dövrə 32295 ms, müddət 20235 ms, sayt fasilə 4, YT fasilə 5
+v2 fetch: YT sıra ok,ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,xeta,ok,ok,icaze,ok,icaze,ok,ok,xeta,ok,xeta,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
