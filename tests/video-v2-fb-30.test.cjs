@@ -177,3 +177,16 @@ test("Tək səhifə tapılmayanda həmin səhifə bir saat gözləyir, növbəti
   await FB.oxu(azertac,{env,f,now:now+3660000});
   assert.deepEqual(calls.slice(1),[azertac,apa,azertac].map(m=>"/v27.0/"+key(m)));
 });
+
+test("Graph yalnız soruşulan obyekt üçün qeyri-müəyyən cavab verəndə digər səhifə oxunur",async()=>{
+  for(const [message,ok] of [
+    ["Unsupported get request. Object with ID '"+key(azertac)+"' does not exist, cannot be loaded due to missing permissions",true],
+    ["Unsupported get request. Object with ID 'other' does not exist, cannot be loaded due to missing permissions",false],
+    ["Missing permission",false],["This endpoint requires page permission",false]]){
+    let n=0;
+    const f=async()=>++n===1?Response.json({error:{code:100,message}},{status:400}):response(page(apa,1));
+    await FB.oxu(azertac,{env,f,now});
+    await FB.oxu(apa,{env,f,now:now+60000});
+    assert.equal(n,ok?2:1);
+  }
+});

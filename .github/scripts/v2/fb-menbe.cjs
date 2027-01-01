@@ -114,6 +114,17 @@ function icazeYox(p) {
   return [10,190,200].includes(code) || (code===100 && (Number(p.error.error_subcode)===33 ||
     /permission|access token|unsupported get request|not authorized/i.test(p.error.message)));
 }
+// Graph bir obyektin mövcud olmamasını da "missing permissions"
+// ehtimalı ilə birlikdə bildirir. Yalnız soruşulan ID açıq göstərilirsə
+// bu cavab həmin səhifəyə aiddir. Ümumi icazə xətası ayrıca qalır.
+function tekObyekt(error,m) {
+  const text=String(error?.message || "");
+  if (/access token|not authorized|requires? .*permission/i.test(text)) return false;
+  const id=text.match(/unsupported get request\.\s*object with id ['"]([a-z\d.]+)['"] does not exist\b/i)?.[1];
+  if (id) return id.toLowerCase()===String(idOf(m)).toLowerCase();
+  return !/permission/i.test(text) &&
+    (Number(error?.error_subcode)===33 || /unsupported get request/i.test(text));
+}
 function sehifeOxu(m,p,now,token,meta,hal) {
   if (p?.error || !Array.isArray(p?.videos?.data)) {
     hal(kodOf(p) ? "graph_"+kodOf(p) : "format");
@@ -223,9 +234,7 @@ async function sorgu(rows,{f=globalThis.fetch,now=Date.now(),signal,env=process.
     }
     // Tək səhifə tapılmayanda ona bir saat qayıtma. Ortaq icazə,
     // istifadə həddi və toplu sorğudakı rədd bütün növbəyə aiddir.
-    if (!birge && r.status===400 && code===100 && imtina &&
-        (Number(p.error.error_subcode)===33 || /unsupported get request/i.test(p.error.message)) &&
-        !/permission|access token|not authorized/i.test(p.error.message)) {
+    if (!birge && r.status===400 && code===100 && imtina && tekObyekt(p.error,rows[0])) {
       (rejim.bagli ||= new Map()).set(idOf(rows[0]),now+3600e3);
       return dayan(ARALIQ,"icaze");
     }

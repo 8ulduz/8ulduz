@@ -228,7 +228,11 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
       list = await lent(state,playlist?"playlist":"feed",HOST+"/feeds/videos.xml?"+q,f,stop,600000,now,
         ({s})=>atom(s,m,id,now,playlist));
     } catch(e) {
-      if (playlist) { kecid.delete(id); throw e; }
+      if (playlist) {
+        kecid.delete(id);
+        if (e.message==="404") state.ikiLentYox=true;
+        throw e;
+      }
       // Atom lent GitHub runner-dən 503 verir, yükləmə siyahısı da eyni
       // cavabı alır. Kanalın açıq video səhifəsi işləyir. Yalnız dəqiqəsi
       // bilinən və 10 dəqiqəlik pəncərədə olan kart götürülür.
@@ -247,12 +251,23 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
     const unique = new Map();
     for (const x of list) if (!unique.has(x.id) || unique.get(x.id).publishedAt>x.publishedAt) unique.set(x.id,x);
     state.say=0;
+    state.ikiLentYox=false;
+    state.itki=0;
     state.son=0;
     hal("ok");
     return [...unique.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
   } catch(e) {
     const kod=["icaze","limit"].includes(e?.message)?e.message:"xeta";
     if (state) state.ad404=merhele==="kanal" && e?.message==="404";
+    // Ad, yaxud kanal və yükləmələr birlikdə yoxdursa yarım dəqiqədən
+    // bir 404 sorğusu təkrarlama. Redaksiyanın saytı ayrıca oxunur.
+    if (state && (state.ad404 || (e?.message==="404" && state.ikiLentYox))) {
+      state.itki=Math.min(5,(state.itki||0)+1);
+      // İlk üç dövrədə fərqli @ad-lar üçün növbə ilə forHandle işləyə bilər.
+      if (!state.ad404 || state.itki>=3)
+        state.son=now+Math.min(3600000,300000*2**(state.itki-1));
+      state.ikiLentYox=false;
+    }
     const sebeb=/^[45]\d\d$/.test(e?.message)?e.message :
       e?.name==="TimeoutError" || e?.name==="AbortError" ? "vaxt" : e?.message==="xeta"?"format":"sebeke";
     if (state && kod==="limit") state.son=fasilə(e.wait,now,state.say++);
@@ -327,16 +342,23 @@ function ehtiyat({env,f=globalThis.fetch,izle=false}) {
         const r=await f("https://www.googleapis.com/youtube/v3/"+yol+"?"+q,{
           redirect:"error",signal:stop,headers:{authorization:"Bearer "+access}});
         if ([401,403,429].includes(r.status)) {
-          apiFasile=Infinity;
+          // İstifadə həddi açılanda ehtiyat növbəsi özü davam etsin.
+          // 401 zamanı köhnə giriş açarı növbəti dövrədə təzələnir.
+          const tarix=r.headers?.get?.("retry-after");
+          const gozle=r.status===429 && !tarix ? now+3600000 : fasilə(tarix,now,0);
+          apiFasile=r.status===403 ? Infinity : Math.max(now+15*60000,gozle);
+          if (r.status===401) access="";
           hal("http_"+r.status);
           return;
         }
         if (!r.ok || r.redirected || Number(r.headers?.get("content-length"))>600000) {
           // Bir kanalın yükləmə siyahısı 404 olsa da digər kanallar oxunur.
-          if (r.status===404 && yol==="playlistItems") { hal("playlist_404"); return []; }
+          if (r.status===404 && yol==="playlistItems") { hal("playlist_404"); return; }
           hal(r.status===404?"http_404":"xeta"); return;
         }
         const data=await r.json();
+        if (!stop.aborted && yol==="channels" && q.has("forHandle") && data &&
+            !Array.isArray(data) && typeof data==="object" && !Object.keys(data).length) return [];
         if (!Array.isArray(data?.items) || stop.aborted) {hal("format");return;}
         return data.items;
       };
@@ -350,6 +372,7 @@ function ehtiyat({env,f=globalThis.fetch,izle=false}) {
             row.snippet.customUrl.toLowerCase()===ad.kanal.toLowerCase()) {
           if (!kes.has(f)) kes.set(f,new Map());
           kes.get(f).set(ad,{id:row.id,son:now+12*3600e3});
+          sebeke.get(f).get(ad).son=0;
           hal("ad_ok",ad);
           uygun.unshift(ad);
         } else if (items) hal("ad_yox",ad);

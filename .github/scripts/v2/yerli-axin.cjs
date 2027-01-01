@@ -36,6 +36,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
   const anewz=tam && env.VIDEO_YERLI_AXIN==="1" && tv===TV ?
     require("./anewz.cjs").izle({f,indi,log,oyat}) : null;
   const saytlar=tv.kanallar(), kanallar=yt.kanallar(), sehifeler=fb.kanallar();
+  const fbRedaksiya=new Set(sehifeler.map(m=>m.ad).filter(Boolean));
   // Sosial elanın ünvanı və ya mətni fayl icazəsi vermir. Yalnız öz
   // siyahımızda təsdiqlənən redaksiyanın videosu növbəyə təsir edə bilər.
   const elan=x=>x?.sahib===false && (x.lang==="az" || (x.lang==="en" && x.source==="AnewZ TV")) && x.title &&
@@ -82,6 +83,7 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
     timer.unref?.();
     const say={tv:0,yt:0,icaze:0,limit:0,xeta:0};
     const alinmadi=[], saytXeta=[], ytXeta=new Map();
+    const fbEhtiyat=new Set(),fbCavab=new Set();
     let yeni=false,sonOyanis=0;
     temiz(now);
     function saxla(nov,items) {
@@ -113,9 +115,12 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       let status="xeta", sebeb="",bitir;
       if(tam) netice.set(m,"vaxt");
       try {
-        const items=await mod.oxu(m,{f,now:tam?indi():now,indi,signal:ac.signal,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
+        const yerliEhtiyat=tam && nov==="tv" && m.nov==="rss" && fbRedaksiya.has(m.ad) &&
+          ![...kes.fb.values()].some(x=>x.source===m.ad && x.url && teze(x,now));
+        const items=await mod.oxu(m,{f,now:tam?indi():now,indi,signal:ac.signal,yerliEhtiyat,env:nov==="fb"?{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION}:{},
           hal:(k,s,t)=>{status=k; sebeb=s; bitir=t;}});
         if (dayandi || ac.signal.aborted) return;
+        if (yerliEhtiyat && status==="ok") fbEhtiyat.add(m.ad);
         saxla(nov,items);
       } catch { status="xeta"; }
       if (status!=="gozle") {
@@ -144,7 +149,11 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
       }
       const bitdi=await lent.oxu({now,skip,signal:ac.signal,netice:(ad,hal,rows)=>{
         if(dayandi || ac.signal.aborted) return;
-        if(hal==="ok") { ok.push(ad); saxla("tv",rows); }
+        if(hal==="ok") {
+          ok.push(ad);
+          if (fbRedaksiya.has(ad)) fbEhtiyat.add(ad);
+          saxla("tv",rows);
+        }
         else {
           xeta.push(ad+" "+hal);
           if(hal==="icaze" || hal==="limit") fasilə.set(ad,now+(hal==="limit"?15:30)*60e3);
@@ -160,7 +169,10 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
           const items=await fb.oxuHamisi(sehifeler,{f,now,signal:ac.signal,
             env:{FB_PAGE_TOKEN:env.FB_PAGE_TOKEN,FB_GRAPH_VERSION:env.FB_GRAPH_VERSION},
             diaqnoz:s=>{fbSebeb=s;},
-            hal:(m,k)=>{if(k!=="gozle"){metaHal=k;netice.set(m,k);}}
+            hal:(m,k)=>{if(k!=="gozle"){
+              metaHal=k;netice.set(m,k);
+              if (k==="ok" || k==="meta") fbCavab.add(m.ad);
+            }}
           }).catch(()=>{metaHal="xeta";return [];});
           if(!dayandi && !ac.signal.aborted) saxla("fb",items);
         });
@@ -199,12 +211,17 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
             log(`v2 fetch: YT say ${oxundu.length}/${hamisi}, artım ${artim}, sıra ${idler.join(",")}`);
           },
           hal:(k,m)=>{ytHal=k+(m?" #"+(kanallar.indexOf(m)+1):"");
+            if (k==="ad_ok") sonra.delete(m);
             if (k==="ad_ok" || k==="ad_yox") log("v2 fetch: YouTube "+ytHal);
           }});
         if (dayandi) return;
         if (!ac.signal.aborted) saxla("yt",items);
       }
       const sebebler=[...saytXeta,...Array.from(ytXeta,([s,n])=>s+" "+n)];
+      if (tam && sehifeler.length) {
+        const gozle=kanallar.filter(m=>sonra.get(m)>now).length;
+        log(`v2 fetch: FB təzə cavab ${fbCavab.size}/${sehifeler.length}, redaksiya lenti ${fbEhtiyat.size}, YT fasilədə ${gozle}/${kanallar.length}`);
+      }
       if (metaHal==="icaze" && fbSebeb) sebebler.push("FB "+fbSebeb);
       log(`v2 fetch: yerli sayt ${say.tv}/${tvSay}, YouTube ${say.yt}/${isler.length-ytSay} (${kanallar.length}), YT API ${ytHal}, Facebook ${metaHal || "—"} (${sehifeler.length}), icazə ${say.icaze}, limit ${say.limit}, xəta ${say.xeta}, təzə sayt/yt/fb ${kes.tv.size}/${kes.yt.size}/${kes.fb.size}${sebebler.length?", "+sebebler.join(", "):""}`);
       const sira=arr=>arr.map(m=>netice.get(m)||"-").join(",");

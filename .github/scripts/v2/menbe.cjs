@@ -230,7 +230,7 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
     kes.set(x.sourceUrl,k);
     if (!Q.tezePenceresinde(now-k.ilk)) continue;
     x.publishedAt = new Date(k.ilk).toISOString();
-    if (isare || !siyahi.has(x.sourceUrl)) siyahi.set(x.sourceUrl,{x,k,isare,tgIz:a.tgIz===true,bax:a.bax});
+    if (isare || !siyahi.has(x.sourceUrl)) siyahi.set(x.sourceUrl,{x,k,isare,tgIz:a.tgIz===true || a.igIz===true,bax:a.bax});
   }
   // Ayrı oxunuşda əvvəl hər redaksiyanın ən yeni video xəbərinə
   // yer ayır. Eyni səhifənin ikinci sorğusu ilk sorğunu gözləyir.
@@ -979,8 +979,10 @@ async function topla({ root = path.resolve(__dirname, "../../.."), env = process
               say.fb=(say.fb||0)+1;
             }
           }
-          const izler=tgLent?.tam && env.VIDEO_YERLI_AXIN==="1"
+          const tgIzleri=tgLent?.tam && env.VIDEO_YERLI_AXIN==="1"
             ? Meqale.izler(rss,tgKanallar,tgLent.son?.() || tgKes,now,yerliSayt) : rss;
+          const igElan=tgLent?.tam && env.VIDEO_YERLI_AXIN==="1" ? tgLent.instagram?.elanlar?.(now) : [];
+          const izler=Meqale.igIzleri(tgIzleri,igElan,now,yerliSayt);
           return saytVideolari(izler,{now,f,signal,havaYoxla,say,kanallar:tgKanallar,
             yerliAxin:env.VIDEO_YERLI_AXIN==="1",tam:tgLent?.tam,elave:x=>{
             const varIdi=out.find(y=>x.id===y.id || y.url===x.url);

@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
 TV = ROOT / ".github/video-yerli-tv.json"
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ROWS = 6
+TEZE_MAX_SAN = 10 * 60
 CLOCK = re.compile(r"\d{1,2}:\d{2}")
 VIDEO = re.compile(r"(?:^|[-_./])video(?:[-_./]|$)", re.I)
 sys.path.insert(0, str(ROOT))
@@ -161,7 +162,7 @@ def parse(row, raw, now):
 
     articles = []
     for date, item in sorted(first.values(), key=lambda pair: (pair[1]["video"], pair[0]), reverse=True):
-        if (now - date).total_seconds() > 240 or U.is_negative_about_leadership(item["title"], item["description"], source):
+        if (now - date).total_seconds() > TEZE_MAX_SAN or U.is_negative_about_leadership(item["title"], item["description"], source):
             continue
         article = U.make_article(item, source, "az", *hint)
         if article["lang"] != "az" or article["category"] == "dunya" or not 8 <= len(article["title"]) <= 500:

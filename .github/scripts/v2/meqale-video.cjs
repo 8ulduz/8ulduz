@@ -17,6 +17,28 @@ function elan(p,m,now) {
       VK.muxalifet([m.ad,m.kanal]) || VK.muxalifetMetn([p.text,...(p.links||[])].join(" "))) return;
   return title;
 }
+// Sosial şəbəkənin ünvansız videosu təkbaşına nə URL yaradır, nə
+// də saytın məqaləsinə yerli status verir. Bir başlığa iki məqalə
+// düşürsə, onların hansının klipə aid olduğu bilinmir.
+function igIzleri(rss,elanlar,now,yerliSayt) {
+  if (!elanlar?.length) return rss;
+  const secim=new Map();
+  for (const e of elanlar) {
+    if (!e.title || !Q.tezePenceresinde(now-vaxt(e))) continue;
+    const rows=rss.filter(a=>a?.source===e.source && a.id && a.lang==="az" &&
+      a.category!=="dunya" && a.sourceUrl && yerliSayt(a.source,a.sourceUrl) &&
+      Number.isFinite(vaxt(a)) && vaxt(a)<=now && uygun(e.title,a.title));
+    if (new Set(rows.map(a=>a.sourceUrl)).size!==1) continue;
+    const ilk=Math.min(vaxt(e),...rows.map(vaxt));
+    for (const a of rows) secim.set(a,Math.min(secim.get(a)??Infinity,ilk));
+  }
+  if (!secim.size) return rss;
+  return rss.map(a=>{
+    const t=secim.get(a);
+    if (!t || !Q.tezePenceresinde(now-vaxt(a))) return a;
+    return {...a,video:true,...(!a.video && {igIz:true}),publishedAt:new Date(t).toISOString()};
+  });
+}
 function izler(rss,kanallar,kes,now,yerliSayt) {
   if (!kes) return rss;
   const elave=new Map();
@@ -116,4 +138,4 @@ async function newsTube(html,x,now,sehife) {
   }
   if (url) return {url,pleyer,publishedAt:info.publishedAt};
 }
-module.exports={elan,izler,meqale,newsTube,newsTubeSayt,variant};
+module.exports={elan,izler,igIzleri,meqale,newsTube,newsTubeSayt,variant};
