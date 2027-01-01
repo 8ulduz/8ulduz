@@ -30,7 +30,6 @@ v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 21:00:19
 v2 mərhələ: xeber basliq +32246 ms, cəm 55084 ms · 21:00:33
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 55084 ms · 21:00:33
 v2 ölçü: xeber başlayır, video 59 s, nişan 1, başlıq 1, qalan 540 s · 21:00:33
-v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: ig-18015622223778381 — Atalarının silahdaşları şəhid övladlarını ziyarət etdilər. — sahibə getmədi
 v2 montaj: baxis cəhd 1 · 21:00:55
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
@@ -93,3 +92,4 @@ v2 fetch: yerli sayt 18/24, YouTube 58/67 (72), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 32660 ms, müddət 18906 ms, sayt fasilə 5, YT fasilə 5
 v2 fetch: YT sıra ok,ok,ok,ok,lvaxt,ok,lvaxt,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,lvaxt,lvaxt,lvaxt,ok,ok,ok,lvaxt,ok,lvaxt,ok,ok,lvaxt,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
 v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,xeta,ok,ok,xeta,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
