@@ -190,3 +190,34 @@ test("Graph yalnız soruşulan obyekt üçün qeyri-müəyyən cavab verəndə d
     assert.equal(n,ok?2:1);
   }
 });
+
+test("Ayrı Facebook oxu açarı ilə yalnız elan soruşulur, paylaşım açarına keçid yoxdur",async()=>{
+  const cfg={...env,FB_SOURCE_TOKEN:"oxu-test-tokeni"}, calls=[];
+  const f=async(url,o)=>{
+    calls.push(o.headers.Authorization);
+    assert.doesNotMatch(url,/token|acar/);
+    assert.doesNotMatch(new URL(url).searchParams.get("fields"),/\bsource\b/);
+    return response(all());
+  };
+  const rows=await run(f,0,list,{env:cfg});
+  assert.equal(rows.length,list.length);
+  assert.ok(rows.every(x=>!x.url && !FB.tesdiqli(x)));
+  assert.deepEqual(calls,["Bearer "+cfg.FB_SOURCE_TOKEN]);
+  const d=[];
+  const deny=async(url,o)=>{
+    calls.push(o.headers.Authorization);
+    return Response.json({error:{code:100,message:"This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature "+cfg.FB_SOURCE_TOKEN}},{status:400});
+  };
+  for(const t of [0,30000,60000]) assert.deepEqual(await run(deny,t,list,{env:cfg,diaqnoz:s=>d.push(s)}),[]);
+  assert.deepEqual(d,["public_content_access"]);
+  assert.deepEqual(calls,Array(2).fill("Bearer "+cfg.FB_SOURCE_TOKEN));
+});
+test("İcazə məlumatında Meta cavabının açıq mətni və açar yoxdur",async()=>{
+  for(const [msg,tag] of [["pages_read_engagement","pages_read_engagement"],["pages_read_user_content","pages_read_user_content"],
+      ["Page Public Metadata Access","public_metadata_access"],["Unsupported get request","obyekt_100"]]){
+    let d=[];
+    const f=async()=>Response.json({error:{code:100,message:msg+" "+env.FB_PAGE_TOKEN}},{status:400});
+    await run(f,0,list,{diaqnoz:s=>d.push(s)});
+    assert.deepEqual(d,[tag]);
+  }
+});

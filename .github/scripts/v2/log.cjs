@@ -1,6 +1,6 @@
 "use strict";
 // Jurnal: hər mərhələ bir sətir. Sirr (açar, token) heç vaxt yazılmır.
-const GIZLI = /KEY|TOKEN|SECRET|PASSWORD/i;
+const GIZLI = /KEY|TOKEN|SECRET|PASSWORD|TELEGRAM_API_HASH/i;
 function gizle(s, env = process.env) {
   let o = String(s ?? "");
   for (const [k, v] of Object.entries(env)) {

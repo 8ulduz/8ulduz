@@ -74,5 +74,47 @@ class Qebz(unittest.TestCase):
                 self.assertEqual(self.isler[-1], "bağlandı")
 
 
+class TgMenbe(unittest.TestCase):
+    def test_only_download_the_original_public_channel_post(self):
+        import tempfile
+        import asyncio
+        bot = Obj(bot=True, id=456)
+        source = Obj(id=55, broadcast=True, username="oxuaze")
+        msg = Obj(id=123, post=True, fwd_from=None, peer_id=Obj(channel_id=55),
+                  video=True, date=datetime.now(timezone.utc), file=Obj(size=3))
+        calls = []
+
+        class Client:
+            async def start(self, bot_token):
+                pass
+
+            async def get_me(self):
+                return bot
+
+            async def get_entity(self, name):
+                return source
+
+            async def get_messages(self, channel, ids):
+                return msg
+
+            async def download_media(self, post, file):
+                calls.append(post.id)
+                Path(file).write_bytes(b"123")
+                return file
+
+            async def disconnect(self):
+                pass
+
+        with tempfile.TemporaryDirectory() as d, patch.object(tg, "giris", return_value=Client()), patch.dict(os.environ, env):
+            def read():
+                return asyncio.run(tg.al("oxuaze", "123", str(Path(d) / "video.mp4")))
+            self.assertTrue(read()["ok"])
+            for obj, name, val in [(bot, "id", 890), (source, "username", "yad"), (source, "broadcast", False),
+                                   (msg, "id", 124), (msg, "fwd_from", True), (msg.peer_id, "channel_id", 56)]:
+                with patch.object(obj, name, val):
+                    self.assertFalse(read().get("ok"))
+            self.assertEqual(calls, [123])
+
+
 if __name__ == "__main__":
     unittest.main()

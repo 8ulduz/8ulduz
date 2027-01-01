@@ -27,13 +27,21 @@ def giris(qebz=False):
 
 async def al(kanal, nomre, hedef):
     client = giris()
-    await client.start(bot_token=os.environ["TELEGRAM_BOT_TOKEN"])
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    await client.start(bot_token=token)
     try:
-        post = await client.get_messages(kanal, ids=int(nomre))
-        # Başqa kanaldan yönləndirilən video bu redaksiyanın deyil.
-        if not post or post.fwd_from or not post.video:
+        bot = await client.get_me()
+        if not bot or not bot.bot or str(bot.id) != token.partition(":")[0]:
+            return {"sebeb": "Telegram botu uyğun gəlmir"}
+        source = await client.get_entity(kanal)
+        if not source.broadcast or (source.username or "").lower() != kanal.lower():
+            return {"sebeb": "Telegram kanalı uyğun gəlmir"}
+        post = await client.get_messages(source, ids=int(nomre))
+        # İctimai elandakı kanal və post nömrəsi API nəticəsi ilə eyni olmalıdır.
+        if (not post or post.id != int(nomre) or not post.post or post.fwd_from or
+                getattr(post.peer_id, "channel_id", None) != source.id or not post.video or not post.date):
             return {"sebeb": "postda video yoxdur"}
-        if (post.file.size or 0) > LIMIT:
+        if not post.file.size or post.file.size > LIMIT:
             return {"sebeb": "fayl böyükdür"}
         yol = await client.download_media(post, file=hedef)
         if not yol or os.path.getsize(yol) != post.file.size:
