@@ -14,10 +14,6 @@ v2 mərhələ: xeber kadr +25313 ms, cəm 25990 ms · 19:06:06
 v2 mərhələ: xeber yoxlama +0 ms, cəm 25990 ms · 19:06:06
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 19:06:06
 v2 ölçü: baxis axtaris 7 s, boya 0 s (0), qelem 128 s (569), cem 285 s, video 136 s, 480x852, yuk 4.5 · 19:08:41
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər açıq gün AZ 38 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13314dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9863dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9910dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10354dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5860dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3066dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103164 1dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 30 s · 19:10:31
 v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
 v2 mərhələ: xeber endirme +0 ms, cəm 367 ms · 19:10:31
@@ -75,6 +71,9 @@ v2 ölçü: xeber2 başlayır, video 59 s, nişan 3, başlıq 2, qalan 408 s · 
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:26:29 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər növbə 23:26:29 gün AZ 38 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 13315dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9865dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9912dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10355dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5862dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3068dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103164 2dəq eyni video | ig-18117151085616469 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:26:29 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər növbə 23:26:29 gün AZ 38 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 13315dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9865dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9912dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10355dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5862dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3068dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103164 2dəq eyni video | ig-18117151085616469 3dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-unikal_az/103164 — eyni video
 v2 skip: 2139074175730086175 — mövzu seçimi bağlıdır
 v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
@@ -90,6 +89,7 @@ v2 skip: 2139042789774021065 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
 v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:26:29 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər növbə 23:26:29 gün AZ 38 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
-v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 13315dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9865dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9912dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10355dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5862dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3068dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103164 2dəq eyni video | ig-18117151085616469 3dəq keçdi
+v2 az: 8 namizəd (başqa 6, eyni 1, keçdi 1): 2135726299671142863 13316dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9865dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9912dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10356dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5862dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3068dəq sahibin videosu artıq paylaşılıb | tg-unikal_az/103164 2dəq eyni video | ig-18117151085616469 4dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 9706 ms — gələn 196, blok 14, köhnə 0, təkrar 103, sahib 0, təcili 0, az 1, dünya 50, geniş 0, 10dəq-az 1, kvota-az 0
+v2 secim: 7206 ms — gələn 196, blok 14, köhnə 0, təkrar 103, sahib 0, təcili 0, az 1, dünya 50, geniş 0, 10dəq-az 1, kvota-az 0
+v2 post: facebook — https://www.facebook.com/reel/1734622914986766
