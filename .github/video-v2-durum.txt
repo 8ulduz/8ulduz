@@ -26,7 +26,6 @@ v2 montaj: baxis ig-18036077801859916 — Bu video artıq göndərilib və ya g�
 v2 montaj: baxis endirme tekrar cəhd 1 · 18:36:45
 v2 montaj: baxis cəhd 1 · 18:36:54
 v2 montaj: önbaxış xəbərə yol verir · 18:37:16
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13281dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9830dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9878dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10321dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5828dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3033dəq sahibin videosu artıq paylaşılıb | ig-17971748312983224 8dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər növbə 22:50:32 gün AZ 39 digər 1 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 22:50:52 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13281dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9831dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9878dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10321dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5828dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3033dəq sahibin videosu artıq paylaşılıb | ig-17971748312983224 8dəq keçdi
@@ -74,11 +73,6 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13283dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9832dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9879dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10322dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5829dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3035dəq sahibin videosu artıq paylaşılıb | ig-17971748312983224 9dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 kino: yoxlanılır – Qəm pəncərəsi
-v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
-v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
-v2 skip: 2139051527767515269 — mövzu seçimi bağlıdır
-v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
-v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
 v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
 v2 skip: 2139031393753842045 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139029901781205369 — mövzu seçimi bağlıdır
@@ -93,3 +87,9 @@ v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
 v2 fetch: TG axtarışı 33123 ms, cavab 79/92, keş 12, müddət 10877 ms, yeni video yoxdur, əskik azernews
 v2 fetch: əlavə lent 60/65, fasilə 4, müddət 11785 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: YT say 1/1, artım 0, sıra 7
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 20, YT fasilədə 5/72
+v2 fetch: yerli sayt 24/25, YouTube 66/67 (72), YT API ok #7, Facebook icaze (27), icazə 0, limit 0, xəta 2, təzə sayt/yt/fb 7/1/0, gencexeber.az xeta, lent_vaxt 1, FB public_content_access
+v2 fetch: yerli dövrə 33126 ms, müddət 13466 ms, sayt fasilə 4, YT fasilə 5
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
