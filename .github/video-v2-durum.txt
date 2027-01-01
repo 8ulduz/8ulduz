@@ -35,9 +35,6 @@ v2 montaj: baxis cəhd 3 · 14:53:29
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13058dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9607dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9654dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10098dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5604dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2810dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13058dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9607dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9654dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10098dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5604dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2810dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13058dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9607dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9655dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10098dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5605dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2810dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 7, emalda 0, TikTok pending_share fasiləsi
@@ -72,24 +69,27 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13059dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9608dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9656dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10099dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5606dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2811dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 14:55:49
-v2 skip: 2139006233072005491 — mövzu seçimi bağlıdır
-v2 skip: 2139005088018436459 — mövzu seçimi bağlıdır
-v2 skip: tg-mediaaznews/219917 — təhlükəsizlik rəddi yapışıqdır (qan: Yeni il şənlikləri zamanı baş verən kütləvi iğtişaşlar və pirotexnikadan istifadə.)
-v2 skip: 2139002453211357315 — mövzu seçimi bağlıdır
-v2 skip: tg-lent_az/85486 — təhlükəsizlik rəddi yapışıqdır (qan: Qar uçqunu nəticəsində 30 nəfər ölüb, 26 nəfər itkin düşüb.)
-v2 skip: 2138992390350196855 — mövzu seçimi bağlıdır
-v2 skip: tg-vesti_az/103139 — təhlükəsizlik rəddi yapışıqdır (qan: Polisin ilkin məlumatına görə, qumbara partlayıb.)
-v2 skip: 2138991130968494591 — mövzu seçimi bağlıdır
-v2 skip: 2138984643621732364 — təhlükəsizlik rəddi yapışıqdır (qan: İsrailin hücumu nəticəsində mülki şəxslər həlak olub.)
-v2 skip: 2138981143496245508 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-flash1news/116596 — təhlükəsizlik rəddi yapışıqdır (qan: Yeni ilin qeyd olunması zamanı kütlənin polislərə hücum etməsi və avtomobilləri yandırması.)
-v2 skip: 2138978566067060877 — mövzu seçimi bağlıdır
-v2 skip: 2138968491713802526 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2138968488643268613 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13059dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9608dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9656dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10099dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5606dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2811dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2360 ms — gələn 188, blok 16, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 42, geniş 0, 6dəq-az 0, kvota-az 0
 v2 tesdiq: 2138988579300995130 — Roma Papası Leo Yeni il müraciətində hakimiyyətpərəstliyə qarşı xəbərdarlıq edib. — sahibə getmədi
 v2 sec: demon başladı
 v2 canli: başlanğıc rejimi canli
+v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
+v2 skip: 2139001242030637056 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2138992390350196855 — mövzu seçimi bağlıdır
+v2 skip: 2138981143496245508 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2138980716549743010 — mövzu seçimi bağlıdır
+v2 skip: 2138978656647315959 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2138978566067060877 — mövzu seçimi bağlıdır
+v2 skip: 2138977873721807303 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2138968491713802526 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər açıq gün AZ 33 digər 1 təsdiq 4 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 32 digər 1 təsdiq 4 şəxsi 6, youtube son 60 dəq 4/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 3, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13063dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9612dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9660dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10103dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5610dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2815dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 secim: 2526 ms — gələn 138, blok 9, köhnə 0, təkrar 103, sahib 0, təcili 0, az 0, dünya 12, geniş 0, 10dəq-az 0, kvota-az 0
