@@ -32,7 +32,6 @@ v2 montaj: xeber yoxlama redd cəhd 1 · 05:34:43
 v2 montaj: sahib cəhd 138 · 05:37:05
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 05:37:08
 v2 montaj: sahib endirme alinmadi cəhd 138 · 05:37:08
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12502dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9052dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9099dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9542dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5049dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2255dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 70 xəbər açıq gün AZ 15 digər 0 təsdiq 4 şəxsi 2, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 0 təsdiq 4 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12504dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9053dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9101dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9544dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5051dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2256dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1367 ms — gələn 133, blok 8, köhnə 1, təkrar 103, sahib 0, təcili 0, az 0, dünya 7, geniş 0, 6dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 13, emalda 1, son saatda 0
