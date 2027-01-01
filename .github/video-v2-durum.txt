@@ -21,14 +21,10 @@ v2 montaj: sahib cəhd 277 · 19:15:23
 v2 montaj: xeber2 ig-18117151085616469 — Bərpa və montaj vaxtı bitdi (timeout) · 19:15:23
 v2 montaj: xeber2 ffmpeg berpa cəhd 1 · 19:15:23
 v2 mərhələ: sahib endirme +0 ms, cəm 8059 ms · 19:15:31
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13319dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9868dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9916dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10359dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5866dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3071dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 3 növbədə, təzə 1: 2139033911581610182
 v2 mərhələ: sahib kadr +8455 ms, cəm 16514 ms · 19:15:39
 v2 mərhələ: sahib yoxlama +0 ms, cəm 16514 ms · 19:15:39
 v2 mərhələ: sahib nitq +0 ms, cəm 16514 ms · 19:15:39
 v2 mərhələ: sahib basliq +0 ms, cəm 16514 ms · 19:15:39
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13319dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9868dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9916dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10359dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5866dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3071dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 3 növbədə, təzə 1: 2139033911581610182
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 19:15:47
 v2 montaj: sahib basliq fakt cəhd 277 · 19:15:47
@@ -74,6 +70,18 @@ v2 ölçü: baxis axtaris 10 s, boya 58 s (150), qelem 0 s (0), cem 128 s, video
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13320dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9870dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9917dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10360dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5867dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3073dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13321dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9870dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9917dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10360dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5867dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3073dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 tesdiq: 2139056201224860124 — Kibariye Köksal Babanı uşaq zənn etdi. — mesaj 5452
+v2 skip: 2139074175730086175 — mövzu seçimi bağlıdır
+v2 skip: 2139071661450183145 — mövzu seçimi bağlıdır
+v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
+v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
+v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
+v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
+v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
+v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
 v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
 v2 skip: 2139051527767515269 — mövzu seçimi bağlıdır
 v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
@@ -81,15 +89,7 @@ v2 skip: 2139042789774021065 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
 v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13321dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9870dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9917dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10360dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5867dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3073dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13321dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9870dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9917dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10361dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5867dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3073dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5482 ms — gələn 202, blok 16, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 59/64, fasilə 5, müddət 11954 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
-v2 fetch: TG axtarışı 31472 ms, cavab 89/92, keş 2, müddət 12225 ms, yeni video yoxdur, əskik azernews
-v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
-v2 fetch: FB təzə cavab 0/27, redaksiya lenti 20, YT fasilədə 5/72
-v2 fetch: yerli sayt 25/25, YouTube 67/67 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 0, təzə sayt/yt/fb 9/0/0, FB public_content_access
-v2 fetch: yerli dövrə 31473 ms, müddət 12963 ms, sayt fasilə 4, YT fasilə 5
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 tesdiq: 2139056201224860124 — Kibariye Köksal Babanı uşaq zənn etdi. — mesaj 5452
+v2 secim: 6830 ms — gələn 202, blok 16, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 10dəq-az 0, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, son saatda 0
