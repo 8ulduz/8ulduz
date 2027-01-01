@@ -436,7 +436,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       // Başqa namizəd də seçilə bilər. Yalnız qısa texniki xətada bir dəfə qayıt.
       const tekrar = xeber && xidmet && say === 1 && Q.montajQal(now-job.ilk) >= 90000;
       const ara = k === "sahib" ? (say < 10 ? Math.min(30000 * say,300000) : job.msg.sorgular?.server ? 120000 : 900000) : tekrar ? Q.POLL_MS :
-        k === "baxis" ? baxisAra(iz.xeta,say) : 300000;
+        k === "baxis" ? baxisAra(iz.xeta,say) :
+        xeber && iz.xeta==="sekil" ? Q.TEZE_MAX_SAN*1000 : 300000;
       // Son rədd sahibə yazılır və bitir. Növbədəki sətir (14 gün) hər gün eyni montajı
       // və eyni mesajı təkrarlayırdı. Linkin yeni göndərişi bu qeydi silir.
       (state.baxildi ||= {})[job.id] = now + (job.msg.qati ? (k === "sahib" ? 15 : 1) * 86400e3 : ara);
@@ -450,7 +451,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       // redaksiyanın fərqli orijinalı bütün yoxlamalardan yenidən keçir.
       const saheYox = iz.addim==="yoxlama" && ["sahe_kesisme","sahe_menbe","sahe_yazi","sahe_say","sahe_olcu"].includes(iz.xeta);
       const berpaBitdi = iz.addim==="ffmpeg" && iz.xeta==="berpa" && /^Bərpa və montaj vaxtı bitdi/.test(sebeb);
-      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || berpaBitdi || iz.xeta === "yazi" || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
+      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || berpaBitdi || iz.xeta==="sekil" || iz.xeta === "yazi" || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati || say === (job.msg.link ? 1 : 3))) {
@@ -534,6 +535,7 @@ function xeberVaxti(x, saat = Date.now, f = globalThis.fetch, run = require("nod
   return {bitdi, sor, sorgular, opts:{
     endir:(url,dest,fetch,item) => MD.endir(url,dest,fetch,item,xeber),
     probe:file => MD.probe(file,icra),
+    ...(xeber && {xeberKes:(file,duration,maxS)=>MD.xeberKes(file,duration,maxS,icra)}),
     goruntuIzi:file => require("./goruntu-izi.cjs").iz(file,{run:icra}),
     kadrlar:(file,dir,_,montaj) => MD.kadrlar(file,dir,icra,montaj),
     yaz:(file,o) => require("../video-yazi.cjs").yaz(file,{...o,run:icra}),

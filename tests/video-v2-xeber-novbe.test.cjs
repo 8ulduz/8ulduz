@@ -443,3 +443,46 @@ test("proses bağlananda yalnız gedən montajçılar dayandırılır",()=>{
     assert.deepEqual(sig,["20 SIGKILL","21 SIGKILL"]);
   } finally { isler.clear(); for (const [k,v] of evvel) isler.set(k,v); }
 });
+
+test("Slayd ikinci dəfə montaj olunmur, başqa redaksiyanın videosu ilk tarixlə seçilir",t=>{
+  const M=require("../.github/scripts/v2/menbe.cjs");
+  const {state,poll,jobs}=sinaq(t);
+  const a={...yerli,source:"APA",url:"https://cdn4.telesco.pe/a",_derc:now-60000};
+  const b={...yerli,id:"tg-e/8",source:"Report",url:"https://cdn4.telesco.pe/b",publishedAt:new Date(now).toISOString()};
+  poll([a]);
+  jobs[0].mesaj({addim:"yoxlama"});
+  jobs[0].xeta("real görüntü deyil");
+  poll([],5000);
+  const alt=M.secSira([a,b],now+10000,4,state.menbeQaliq);
+  assert.deepEqual(alt.map(x=>x.id),[b.id]);
+  assert.equal(Date.parse(alt[0].publishedAt),a._derc);
+  poll([a],310000);
+  assert.equal(jobs.length,1);
+});
+
+test("Canlı işçinin vaxtlı probe funksiyası uzun xəbər kəsimini söndürmür",async t=>{
+  const {M,state}=sinaq(t), B=require("../.github/scripts/v2/boru.cjs");
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"8u-uzun-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const x={...yerli,_az:true},sira=[];
+  const vaxt=M.xeberVaxti(x,()=>now,undefined,(cmd,args,opt)=>{
+    assert.ok(opt.timeout>0 && opt.timeout<=60000);
+    if(cmd==="ffprobe"){
+      sira.push("probe");
+      return {status:0,stdout:JSON.stringify({streams:[{codec_type:"video",width:1920,height:1080}],
+        format:{duration:sira.length===1?134:58.92}})};
+    }
+    assert.equal(cmd,"ffmpeg");
+    if(args.includes("s16le")){sira.push("ses");return {status:0,stdout:Buffer.alloc(0)};}
+    sira.push("kes");
+    fs.writeFileSync(args.at(-1),"kesik");
+    return {status:0};
+  },true);
+  const opts={...vaxt.opts,now,endir:async(u,file)=>{fs.writeFileSync(file,"orijinal");return {ok:true};},
+    goruntuIzi:file=>{sira.push(fs.readFileSync(file,"utf8"));throw Error("kadr mərhələsi");}};
+  await assert.rejects(B.emal(x,{state,dir,env:{},now,log(){},opts,canli:true}),/kadr mərhələsi/);
+  assert.deepEqual(sira,["probe","ses","kes","probe","kesik"]);
+  assert.equal(x.duration,58.92);
+  assert.equal(x.hash,require("node:crypto").createHash("sha256").update("orijinal").digest("hex"));
+  assert.equal(M.xeberVaxti(x,()=>now).opts.xeberKes,undefined);
+});

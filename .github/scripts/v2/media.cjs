@@ -25,7 +25,13 @@ function probe(file, run = spawnSync) {
 }
 function hash(file) {
   const h = crypto.createHash("sha256");
-  h.update(fs.readFileSync(file));
+  // İri TV faylını ikinci dəfə bütöv yaddaşa köçürmə.
+  const fd=fs.openSync(file,"r");
+  try {
+    const buf=Buffer.allocUnsafe(1024*1024);
+    let n;
+    while ((n=fs.readSync(fd,buf,0,buf.length,null))>0) h.update(buf.subarray(0,n));
+  } finally { fs.closeSync(fd); }
   return h.digest("hex");
 }
 const sebekedeFasile = new Set(["ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_SOCKET",
@@ -37,16 +43,24 @@ async function endir(url, dest, f = globalThis.fetch, x, xeber = false, {tamasaA
   if (!urlOlur(url,x) || (arxiv && (x || xeber || !require("../video-kanal.cjs").TG_FAYL.test(url))))
     return { ok: false, sebeb: "video ünvanı tanınmır" };
   // Eyni xəbər faylını oxuyarkən qısa kəsinti üçün bir əlavə GET.
-  // İlkin 40 saniyə hər iki cəhdə birlikdə aiddir. Ehtiyat mənbəyə
+  // Ümumi hədd hər iki cəhdə birlikdə aiddir. Ehtiyat mənbəyə
   // və montaja vaxt qalsın deyə ikinci oxunuş ən çox 6 saniyə çəkir.
-  const son = AbortSignal.timeout(40000);
+  // Baku TV-nin 289 saniyəlik 1080p orijinalı 612 MB idi. Yalnız
+  // təsdiqli pleyerin əsas faylına, vaxt çatanda əlavə müddət verilir.
+  const yasMs=Date.now()-Math.min(Date.parse(x?.publishedAt),x?._derc ?? Infinity);
+  const boyukTv=xeber && x?.nov==="rss" && x.source==="Baku TV" && !x.sahib && !x._capraz &&
+    !x.kino && !x.tesdiqli && !x.proqnoz && x._yerli!==false && Q.tezePenceresinde(yasMs) &&
+    Q.montajQal(yasMs)>=240000 && /^https:\/\/cdn\.baku\.tv\/videos\/[a-f0-9]{32}\.mp4$/.test(url);
+  const son = AbortSignal.timeout(boyukTv ? 90000 : 40000);
   for (let i=0;;i++) {
     const signal = i ? AbortSignal.any([son,AbortSignal.timeout(6000)]) : son;
     const r = await f(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)" }, signal, redirect: arxiv || ["rss","fb"].includes(x?.nov) ? "error" : "follow" }).catch(e => ({ err: e }));
     let err=r?.err, sebeb;
     if (r?.ok) {
       const axin = (arxiv || xeber && !x?.sahib) && r.body?.[Symbol.asyncIterator];
-      try { return await fayliYaz(r,dest,axin,arxiv ? signal : null); }
+      // Yalnız təsdiqli xəbər saytının axını, yönləndirməsiz və eyni müddət daxilində.
+      const sayt=!!axin && xeber && !x?.sahib && x?.nov==="rss";
+      try { return await fayliYaz(r,dest,axin,arxiv || sayt ? signal : null,sayt,boyukTv); }
       catch (e) {
         if (arxiv) return {ok:false,sebeb:"fayl alınmadı (axın)"};
         if (!axin) throw e;
@@ -65,24 +79,33 @@ async function endir(url, dest, f = globalThis.fetch, x, xeber = false, {tamasaA
         r?.redirected || r?.headers?.get?.("retry-after")!=null) return {ok:false,sebeb};
   }
 }
-async function fayliYaz(r,dest,axin,arxivSignal) {
+async function fayliYaz(r,dest,axin,tamSignal,sayt,boyukTv) {
   const boyuk = {ok:false,sebeb:"fayl böyükdür"};
   const natamam = {ok:false,sebeb:"fayl natamamdır"};
   // Böyük orijinal yalnız axınla diskə yazılır. Yaddaşa alınan
   // fayllar üçün əvvəlki hədd hər iki işçidə qalır.
-  const limit = !axin ? MAX_BAYT : arxivSignal ? TAMASA_BAYT : 96_000_000;
+  let limit = !axin ? MAX_BAYT : sayt ? 192_000_000 : tamSignal ? TAMASA_BAYT : 96_000_000;
   const uzunluq = r.headers?.get?.("content-length");
-  if (arxivSignal && (r.redirected || r.status === 206 || r.headers?.get?.("content-range"))) {
+  if (tamSignal && (r.redirected || r.status === 206 || r.headers?.get?.("content-range"))) {
     await r.body?.cancel?.();
     return natamam;
+  }
+  if (sayt && boyukTv && Number(uzunluq)>limit && Number(uzunluq)<=640_000_000 &&
+      Number.isSafeInteger(Number(uzunluq)) && r.status===200 && !r.headers.get("content-encoding") &&
+      /^video\/mp4(?:;|$)/i.test(r.headers.get("content-type"))) {
+    // İki işçi yanaşı işləyə bilər. Diskin son iki GB-ı sərf olunmur.
+    try {
+      const disk=fs.statfsSync(path.dirname(dest));
+      if (disk.bavail*disk.bsize>=3_280_000_000) limit=Number(uzunluq);
+    } catch { /* Boş yer bilinmirsə adi hədd qalır. */ }
   }
   if (Number(uzunluq) > limit) {
     await r.body?.cancel?.();
     return boyuk;
   }
-  const yoxla = arxivSignal && uzunluq != null && (!r.headers?.get?.("content-encoding") ||
+  const yoxla = tamSignal && uzunluq != null && (!r.headers?.get?.("content-encoding") ||
     r.headers.get("content-encoding").toLowerCase()==="identity");
-  if (axin || arxivSignal) {
+  if (axin || tamSignal) {
     // Adi fetch cavabında axın var. Yalnız arrayBuffer verən kiçik
     // mənbədə də əvvəlki faylı tam nəticə hazır olduqda əvəz et.
     const hisseler = axin ? r.body : [Buffer.from(await r.arrayBuffer())];
@@ -92,13 +115,13 @@ async function fayliYaz(r,dest,axin,arxivSignal) {
     try {
       try {
         for await (const hisse of hisseler) {
-          arxivSignal?.throwIfAborted();
+          tamSignal?.throwIfAborted();
           bayt += hisse.length;
           if (bayt > limit) return boyuk;
           fs.writeFileSync(fd,hisse);
         }
       } finally { fs.closeSync(fd); }
-      arxivSignal?.throwIfAborted();
+      tamSignal?.throwIfAborted();
       if (!bayt) return {ok:false,sebeb:"fayl boşdur"};
       if (yoxla && Number(uzunluq)!==bayt) return natamam;
       fs.renameSync(tmp,dest);
@@ -428,9 +451,13 @@ function render(o, run = spawnSync) {
     // çəkilişin bərpasını erkən kəsirdi. Son yoxlama və ilk dərc üçün
     // qalan vaxtın beşdə birini (15–45 s) saxla. Əsas hədd dəyişmir.
     const ehtiyat = Math.max(15000, Math.min(45000, Math.ceil(o.qalanMs/5)));
-    // Son yoxlamanın tapdığı əlavə nişanı silmək üçün 120 saniyə
-    // çatmaya bilər. Yalnız belə təmirdə qalan vaxtdan istifadə et.
-    const ms = Math.min(o.tekrarTemizlik ? 180000 : 120000, Math.floor(o.qalanMs)-ehtiyat);
+    // 134 saniyəlik çəkilişdə 120 saniyəlik sabit hədd bərpanı yarıda
+    // saxlayırdı. Uzun klipin son yoxlaması və yüklənməsi də vaxt alır.
+    const san = Number.isFinite(o.duration) && o.duration>0 ? o.duration : 0;
+    const derc = san>=90 ? Math.max(ehtiyat,Math.min(90000,Math.ceil(o.qalanMs/4))) : ehtiyat;
+    const agir=san<=59 && (o.ortuk?.length || o.zolaqlar?.length);
+    const tutum = Math.min(360000,Math.max(o.tekrarTemizlik ? 180000 : 120000,Math.ceil((agir?3000:2000)*san+15000)));
+    const ms = Math.min(tutum, Math.floor(o.qalanMs)-derc);
     if (ms<=0) return {ok:false,sebeb:"10 dəqiqə həddi"};
     o = {...o, montajSon:Date.now()+ms};
   }
@@ -650,7 +677,8 @@ function xeberKes(file, duration, maxS = 59, run = spawnSync) {
   }
   const tmp = file + ".kes.mp4";
   const r = run("ffmpeg", ["-nostdin", "-v", "error", "-y", "-ss", String(bas), "-t", String(hedef), "-i", file,
-    "-c:v", "libx264", "-preset", "superfast", "-crf", "23", "-c:a", "aac", "-movflags", "+faststart", tmp],
+    // Son kadrın və AAC paketinin yuvarlaqlaşdırılması 59 s həddini aşmasın.
+    "-t", String(Math.max(0.1,hedef-0.1)), "-c:v", "libx264", "-threads:v", String(sap()), "-preset", "superfast", "-crf", "23", "-c:a", "aac", "-movflags", "+faststart", tmp],
     { timeout: 60000, killSignal: "SIGKILL" });
   if (r.status !== 0 || !fs.existsSync(tmp) || !fs.statSync(tmp).size) return { ok: false, sebeb: "uzun xəbər kəsilmədi" };
   fs.renameSync(tmp, file);

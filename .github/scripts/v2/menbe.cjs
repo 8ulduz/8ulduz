@@ -789,10 +789,11 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       }));
       if (dayandi) return;
       const now = indi();
+      const cavab=list.filter(([ad])=>yeni.get(ad)?.length).length;
       for (const [ad, posts] of kes) if (!yeni.has(ad) && posts?.length) yeni.set(ad, posts);
       kes = yeni;
       const eksik=list.filter(([ad])=>!yeni.get(ad)?.length).map(([ad])=>ad);
-      log(`v2 fetch: TG axtarışı ${ara}, cavab ${list.length-eksik.length}/${list.length}, müddət ${now-bas} ms, yeni video ${teze ? "var" : "yoxdur"}${eksik.length?", əskik "+eksik.join(","):""}`);
+      log(`v2 fetch: TG axtarışı ${ara}, cavab ${cavab}/${list.length}, keş ${list.length-eksik.length-cavab}, müddət ${now-bas} ms, yeni video ${teze ? "var" : "yoxdur"}${eksik.length?", əskik "+eksik.join(","):""}`);
     } finally {
       clearTimeout(son);
       gedir = null;
