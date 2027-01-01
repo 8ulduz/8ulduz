@@ -1,23 +1,3 @@
-v2 mərhələ: sahib yoxlama +619 ms, cəm 1452 ms · 20:47:39
-v2 mərhələ: sahib nitq +15 ms, cəm 1468 ms · 20:47:39
-v2 mərhələ: sahib basliq +203 ms, cəm 1670 ms · 20:47:39
-v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 20:47:53
-v2 montaj: sahib basliq fakt cəhd 283 · 20:47:53
-v2 montaj: sahib cəhd 197 · 20:47:58
-v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 20:48:03
-v2 montaj: sahib endirme alinmadi cəhd 197 · 20:48:03
-v2 montaj: sahib cəhd 284 · 20:49:55
-v2 mərhələ: sahib endirme +0 ms, cəm 152 ms · 20:49:55
-v2 mərhələ: sahib kadr +615 ms, cəm 766 ms · 20:49:56
-v2 mərhələ: sahib yoxlama +613 ms, cəm 1380 ms · 20:49:56
-v2 mərhələ: sahib nitq +17 ms, cəm 1397 ms · 20:49:56
-v2 mərhələ: sahib basliq +197 ms, cəm 1594 ms · 20:49:57
-v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 20:50:03
-v2 montaj: sahib basliq fakt cəhd 284 · 20:50:03
-v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 89 s · 20:53:56
-v2 mərhələ: xeber endirme +0 ms, cəm 6656 ms · 20:54:03
-v2 mərhələ: xeber kadr +2352 ms, cəm 9008 ms · 20:54:05
-v2 mərhələ: xeber yoxlama +2336 ms, cəm 11344 ms · 20:54:07
 v2 montaj: xeber tg-aznovost/188034 — Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi · 20:54:15
 v2 montaj: xeber yoxlama redd cəhd 1 · 20:54:15
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 530 s · 20:54:40
@@ -29,51 +9,78 @@ v2 mərhələ: xeber basliq +9393 ms, cəm 13856 ms · 20:54:54
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 13857 ms · 20:54:54
 v2 ölçü: xeber başlayır, video 26 s, nişan 1, başlıq 1, qalan 51 s · 20:54:54
 v2 mərhələ: xeber son-kadr +20439 ms, cəm 34296 ms · 20:55:14
-v2 tesdiq: 2139093265509237012 — təsdiq müddəti bitdi
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13420dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9969dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5967dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3172dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: baxis cəhd 1 · 20:56:52
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13420dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5967dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3172dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13420dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5967dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3173dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13420dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5967dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3173dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10017dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10460dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5967dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3173dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3173dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 22 · 20:57:39
 v2 mərhələ: sahib endirme +0 ms, cəm 245 ms · 20:57:39
 v2 mərhələ: sahib kadr +713 ms, cəm 958 ms · 20:57:40
 v2 mərhələ: sahib yoxlama +631 ms, cəm 1588 ms · 20:57:41
 v2 mərhələ: sahib nitq +19 ms, cəm 1608 ms · 20:57:41
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3173dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3173dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı · 20:57:51
 v2 montaj: sahib nitq replika cəhd 22 · 20:57:51
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9970dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3173dəq sahibin videosu artıq paylaşılıb
+v2 montaj: baxis cəhd 1 · 20:58:01
+v2 montaj: baxis 2139097910537081022 — mənbə örtüyü qorunan yazı ilə kəsişir · 20:58:25
+v2 montaj: baxis yoxlama sahe_kesisme cəhd 1 · 20:58:25
+v2 montaj: baxis cəhd 1 · 20:58:40
+v2 montaj: baxis tg-mediaaznews/219951 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 20:58:54
+v2 montaj: baxis basliq fakt cəhd 1 · 20:58:54
+v2 montaj: baxis cəhd 1 · 20:59:06
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13423dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9972dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10019dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10462dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5969dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3175dəq sahibin videosu artıq paylaşılıb | tg-aznovost/188034 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13423dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9972dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10019dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10463dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5969dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3175dəq sahibin videosu artıq paylaşılıb | tg-aznovost/188034 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13423dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9972dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10020dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10463dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5970dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3175dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 0dəq keçdi | tg-aznovost/188034 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 21 s · 20:59:38
+v2 mərhələ: xeber endirme +0 ms, cəm 194 ms · 20:59:38
+v2 post: telegram — qəbz yoxlaması 1, bərpa 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13423dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9972dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10020dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10463dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5970dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3175dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 1dəq keçdi | tg-aznovost/188034 7dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber kadr +15067 ms, cəm 15261 ms · 20:59:53
+v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 89 s · 20:59:53
+v2 mərhələ: xeber yoxlama +261 ms, cəm 15522 ms · 20:59:53
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13423dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9973dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10020dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10463dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5970dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3175dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 1dəq keçdi | tg-aznovost/188034 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber nitq +7315 ms, cəm 22837 ms · 21:00:01
+v2 mərhələ: xeber2 endirme +0 ms, cəm 7623 ms · 21:00:01
+v2 mərhələ: xeber2 kadr +3448 ms, cəm 11071 ms · 21:00:04
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13423dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9973dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10020dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10463dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5970dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3176dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 1dəq keçdi | tg-aznovost/188034 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber2 yoxlama +6654 ms, cəm 17725 ms · 21:00:11
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13423dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9973dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10020dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10463dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5970dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3176dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 1dəq keçdi | tg-aznovost/188034 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 21:00:19
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13424dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9973dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10020dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10463dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5970dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3176dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 1dəq keçdi | tg-aznovost/188034 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13424dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9973dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10020dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10464dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5970dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3176dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 1dəq keçdi | tg-aznovost/188034 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber basliq +32246 ms, cəm 55084 ms · 21:00:33
+v2 mərhələ: xeber ffmpeg +0 ms, cəm 55084 ms · 21:00:33
+v2 ölçü: xeber başlayır, video 59 s, nişan 1, başlıq 1, qalan 540 s · 21:00:33
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13424dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9973dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10021dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10464dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5971dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3176dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 1dəq keçdi | tg-aznovost/188034 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
+v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13424dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9973dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10021dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10464dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5971dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3176dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 2dəq keçdi | tg-aznovost/188034 8dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
 v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: ig-18015622223778381 — Atalarının silahdaşları şəhid övladlarını ziyarət etdilər. — sahibə getmədi
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9971dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3174dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 montaj: baxis cəhd 1 · 20:58:01
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9971dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3174dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
+v2 montaj: baxis cəhd 1 · 21:00:55
+v2 skip: 2139095020611489927 — mövzu seçimi bağlıdır
+v2 skip: 2139091792087695639 — mövzu seçimi bağlıdır
+v2 skip: 2139085500195422301 — mövzu seçimi bağlıdır
+v2 skip: 2139081727352152420 — mövzu seçimi bağlıdır
+v2 skip: 2139079972556071001 — təhlükəsizlik rəddi yapışıqdır (qan: Pakistan ordusunun həyata keçirdiyi pilotsuz uçuş aparatı hücumu.)
+v2 skip: 2139076695105610212 — mövzu seçimi bağlıdır
 v2 skip: 2139074175730086175 — mövzu seçimi bağlıdır
 v2 skip: 2139071661450183145 — mövzu seçimi bağlıdır
 v2 skip: 2139070055497564311 — texnologiya videosu sahibin qərarı ilə dayandırılıb
@@ -81,15 +88,8 @@ v2 skip: 2139063589155610919 — mövzu seçimi bağlıdır
 v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
 v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
 v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
-v2 skip: 2139059092169916672 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
-v2 skip: 2139059076801728865 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər növbə 01:10:21 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13421dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9971dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10018dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10461dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5968dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3174dəq sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 49 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 0 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0
+v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 13424dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9974dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10021dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10464dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5971dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3177dəq sahibin videosu artıq paylaşılıb | ig-17886417903632591 2dəq keçdi | tg-aznovost/188034 9dəq təhlükəsizlik rəddi yapışıqdır (usaq: Uşağın polis əməkdaşı ilə səmimi və mehriban söhbət etməsi)
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 4948 ms — gələn 197, blok 19, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 44, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: AnewZ RSS 6/7, TikTok fasilə
-v2 skip: tg-AzerNews — kanal saytın adı deyil
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 fetch: TG axtarışı 30000 ms, cavab 91/92, keş 0, müddət 7446 ms, yeni video var, əskik azernews
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 8312 ms — gələn 194, blok 18, köhnə 0, təkrar 102, sahib 0, təcili 0, az 1, dünya 40, geniş 0, 10dəq-az 1, kvota-az 0
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
