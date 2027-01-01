@@ -23,12 +23,8 @@ v2 montaj: baxis cəhd 1 · 18:48:42
 v2 montaj: önbaxış xəbərə yol verir · 18:48:45
 v2 ölçü: xeber axtaris 12 s, boya 0 s (0), qelem 52 s (635), cem 86 s, video 59 s, 720x406, yuk 5.1 · 18:49:31
 v2 mərhələ: xeber son-kadr +80289 ms, cəm 118008 ms · 18:49:31
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 10 s · 18:50:50
 v2 mərhələ: xeber2 endirme +0 ms, cəm 456 ms · 18:50:50
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 39 digər 1 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13294dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9844dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9891dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10334dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5841dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3047dəq sahibin videosu artıq paylaşılıb | rss-47cf120464d4d3fa1817 4dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber2 kadr +12617 ms, cəm 13073 ms · 18:51:03
 v2 mərhələ: xeber2 yoxlama +0 ms, cəm 13073 ms · 18:51:03
 v2 montaj: xeber2 yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 18:51:03
@@ -74,6 +70,11 @@ v2 post: facebook — https://www.facebook.com/reel/1029499829815014
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:07:06 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 23:06:03 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13295dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9845dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9892dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10335dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5842dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3048dəq sahibin videosu artıq paylaşılıb | rss-47cf120464d4d3fa1817 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:07:06 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 23:06:03 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13296dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9845dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9892dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10335dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5842dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3048dəq sahibin videosu artıq paylaşılıb | rss-47cf120464d4d3fa1817 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 kino: ilkin tamaşa yoxlaması, namizəd yoxdur
 v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
 v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
 v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
@@ -88,8 +89,7 @@ v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
 v2 skip: ig-18184401094447721 — təhlükəsizlik rəddi yapışıqdır (usaq: Uşaq ağır genetik və qan xəstəliklərindən əziyyət çəkir.)
 v2 skip: 2139031393753842045 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139029901781205369 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:07:06 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 23:06:03 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13296dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9845dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9892dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10335dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5842dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3048dəq sahibin videosu artıq paylaşılıb | rss-47cf120464d4d3fa1817 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 secim: 7744 ms — gələn 197, blok 15, köhnə 0, təkrar 102, sahib 0, təcili 1, az 0, dünya 52, geniş 0, 10dəq-az 1, kvota-az 0
-v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:07:06 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 23:06:03 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13296dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9845dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9893dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10336dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5843dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3048dəq sahibin videosu artıq paylaşılıb | rss-47cf120464d4d3fa1817 6dəq keçdi
+v2 sahib: 1 növbədə, təzə 1: 2139033911581610182
+v2 secim: 8179 ms — gələn 197, blok 15, köhnə 0, təkrar 102, sahib 1, təcili 1, az 0, dünya 52, geniş 0, 10dəq-az 1, kvota-az 0
