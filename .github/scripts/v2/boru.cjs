@@ -467,11 +467,15 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
   if (sec._ehtiyat && sec.hash && sec._evvelkiHash === sec.hash)
     return {ok:false,sebeb:"eyni video başqa kanalda təkrar edilib"};
   // Uzun xəbər kadr, nitq, yazı silmə və kodlamadan əvvəl 59 saniyəyə düşür.
-  if (!opts.probe && !sec.sahib && !sec.kino && !sec._berpa && info.duration > Q.KINO_MAX_S) {
+  // Canlı işçi vaxtla məhdudlaşdırılmış probe verir. Kəsimi həmin
+  // işçinin öz funksiyası ilə apar, orijinal faylın izi dəyişməsin.
+  const kesilen=(!opts.probe || opts.xeberKes) && !sec.sahib && !sec.kino && !sec._berpa;
+  if (kesilen && info.duration > Q.KINO_MAX_S) {
     const kes = (opts.xeberKes || MD.xeberKes)(is, info.duration, Q.KINO_MAX_S);
     if (!kes?.ok) return { ok: false, sebeb: kes?.sebeb || "uzun xəbər kəsilmədi" };
     info = (opts.probe || MD.probe)(is);
     if (!info?.duration) return { ok: false, sebeb: "video oxunmadı" };
+    if (info.duration>Q.KINO_MAX_S) return {ok:false,sebeb:"uzun xəbər kəsilmədi"};
     sec.duration = info.duration;
     setir(log, "render", `${sec.id} — uzun mənbə ${Math.round(kes.evvel)} s, ${Math.round(kes.bas)} saniyədən ${Math.round(info.duration)} s kəsildi`, env);
   }
@@ -611,7 +615,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
       !sec.sahib && !sec.kino && !Q.azSayilir(sec)) return {ok:false,kod:"baxis"};
   const trim = sec.kino && !sec.sahib && info.duration > Q.KINO_MAX_S ? Q.KINO_MAX_S :
     sec.sahib && info.duration > 180 ? 90 : 0;
-  if (!opts.probe && !sec.sahib && !sec.kino && info.duration > Q.KINO_MAX_S)
+  if (kesilen && info.duration > Q.KINO_MAX_S)
     return { ok: false, sebeb: "uzun xəbər kəsilmədi" };
   const sonS = trim || info.duration;
   let danisiq = null;

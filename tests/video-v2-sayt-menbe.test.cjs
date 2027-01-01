@@ -345,3 +345,32 @@ test("Təsdiqli TV orijinalı diskə axınla gəlir, yarımçıq və həddi aşa
   assert.equal(fs.statSync(dest).size,97000000);
   assert.deepEqual(fs.readdirSync(dir),["test.mp4"]);
 });
+
+test("612 MB yalnız vaxt və disk ehtiyatı olan təsdiqli Baku TV axınında işlənir",async t=>{
+  const fs=require("node:fs"),path=require("node:path"),MD=require("../.github/scripts/v2/media.cjs");
+  const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"8u-tv-")),dest=path.join(dir,"test.mp4");
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const [x]=(await hazirla([baku],()=>bakuSehife()).run()).namized;
+  t.mock.method(Date,"now",()=>now);
+  const size=611662936,chunk=Buffer.alloc(1000000);
+  let disk=4e9,written=0;
+  t.mock.method(fs,"statfsSync",()=>({bavail:disk,bsize:1}));
+  // Eyni ölçülü hissələrlə diskə yazı həddini yoxla, 612 MB ayırma.
+  const yaz=fs.writeFileSync;
+  t.mock.method(fs,"writeFileSync",(fd,b,...args)=>{
+    if(typeof fd==="number") {written+=b.length;return;}
+    return yaz(fd,b,...args);
+  });
+  const al=(item=x,n=size,type="video/mp4")=>MD.endir(fayl,dest,async()=>({ok:true,status:200,
+    headers:new Headers({"content-length":String(n),"content-type":type}),
+    body:(async function*(){for(let left=size;left>0;left-=chunk.length) yield chunk.subarray(0,left);})()}),item,true);
+  for(const r of [await al({...x,_derc:now-361000}),await al(x,640000001),await al(x,size,"text/html")])
+    assert.equal(r.sebeb,"fayl böyükdür");
+  disk=2e9;
+  assert.equal((await al()).sebeb,"fayl böyükdür");
+  assert.equal(written,0);
+  disk=4e9;
+  assert.deepEqual(await al(),{ok:true,bayt:size});
+  assert.equal(written,size);
+  assert.deepEqual(fs.readdirSync(dir),["test.mp4"]);
+});
