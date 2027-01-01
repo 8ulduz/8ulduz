@@ -25,8 +25,6 @@ v2 mərhələ: xeber kadr +2002 ms, cəm 2533 ms · 18:41:47
 v2 mərhələ: xeber yoxlama +768 ms, cəm 3301 ms · 18:41:48
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 18:42:00
 v2 ölçü: baxis axtaris 11 s, boya 0 s (0), qelem 73 s (218), cem 113 s, video 36 s, 480x852, yuk 6.2 · 18:42:06
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 22:50:32 gün AZ 39 digər 1 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 22:50:52 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13286dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9836dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9883dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10326dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5833dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3039dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -72,12 +70,6 @@ v2 mərhələ: sahib nitq +0 ms, cəm 10564 ms · 18:44:29
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər növbə 22:50:32 gün AZ 39 digər 1 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 22:50:52 gün AZ 38 digər 1 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 1/5 AZ 2/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13288dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9837dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9884dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10328dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5834dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3040dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2139033911581610182
-v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
-v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
-v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
-v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
-v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
-v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
 v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
 v2 skip: 2139051527767515269 — mövzu seçimi bağlıdır
 v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
@@ -93,3 +85,11 @@ v2 montaj: sahib 2139033911581610182 — montaj yarımçıq qaldı · 18:44:37
 v2 montaj: sahib nitq vaxt cəhd 7 · 18:44:37
 v2 fetch: TG axtarışı 35433 ms, cavab 18/92, keş 73, müddət 25273 ms, yeni video yoxdur, əskik azernews
 v2 post: cavab tamamlanmadı, rezerv saxlanıldı
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 19, YT fasilədə 5/72
+v2 fetch: yerli sayt 21/25, YouTube 65/67 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 6, təzə sayt/yt/fb 4/1/0, ntv.az xeta, axar.az xeta, interpress.az xeta, patrulaz.az xeta, lent_vaxt 2, FB public_content_access
+v2 fetch: yerli dövrə 35433 ms, müddət 25780 ms, sayt fasilə 4, YT fasilə 5
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt,lvaxt,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,xeta,icaze,ok,ok,ok,ok,xeta,ok,ok,icaze,ok,icaze,ok,ok,xeta,ok,xeta,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: telegram — dərcə çatmayan yükləmə növbəni saxlamır
+v2 tesdiq: 2139024857895780359 — Türkiyənin milli qırıcı təyyarəsi KAAN bir həftədə ikinci sınaq uçuşunu edib. — mesaj 5448
