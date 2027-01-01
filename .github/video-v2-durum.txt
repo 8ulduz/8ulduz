@@ -75,10 +75,6 @@ v2 tesdiq: 2139120692331262150 — Kərkük səmalarında çoxlu sayda helikopte
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 1/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13498dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10047dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10094dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10538dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6044dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3250dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: tg-oxuaze/205002 — mövzu seçimi bağlıdır
-v2 skip: 2139101252902682742 — mövzu seçimi bağlıdır
-v2 skip: 2139099919214358696 — təhlükəsizlik rəddi yapışıqdır (usaq: Qutan uşaq bağçasına gələrək uşaqlarla ünsiyyət qurur.)
-v2 skip: tg-fanat_az/32553 — mövzu seçimi bağlıdır
 v2 skip: 2139098225235869842 — mövzu seçimi bağlıdır
 v2 skip: 2139097098549075996 — mövzu seçimi bağlıdır
 v2 skip: 2139095020611489927 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13498dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10047dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10095dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10538dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6045dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3250dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4654 ms — gələn 203, blok 22, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 46, geniş 0, 10dəq-az 0, kvota-az 0
+v2 skip: tg-AzerNews — kanal saytın adı deyil
+v2 fetch: AnewZ RSS 4/6, TikTok fasilə
+v2 fetch: TG axtarışı 31164 ms, cavab 91/92, keş 0, müddət 6030 ms, yeni video yoxdur, əskik azernews
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
