@@ -37,9 +37,6 @@ v2 mərhələ: xeber2 endirme +0 ms, cəm 411 ms · 08:40:59
 v2 mərhələ: xeber2 kadr +3163 ms, cəm 3573 ms · 08:41:03
 v2 mərhələ: xeber2 yoxlama +735 ms, cəm 4308 ms · 08:41:03
 v2 mərhələ: xeber2 nitq +2789 ms, cəm 7097 ms · 08:41:06
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 12:54:50 gün AZ 20 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 12:49:13 gün AZ 18 digər 0 təsdiq 4 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12685dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9234dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9281dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9724dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5231dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2437dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 66 xəbər növbə 12:54:50 gün AZ 20 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 12:49:13 gün AZ 18 digər 0 təsdiq 4 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12685dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9234dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9282dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9725dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5232dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2437dəq sahibin videosu artıq paylaşılıb
@@ -75,6 +72,10 @@ v2 tesdiq: 2138901790058008932 — Türkiyənin Hatay şəhərində restoranda �
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:54:50 gün AZ 20 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 12:49:13 gün AZ 18 digər 0 təsdiq 4 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 0
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12686dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9235dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9283dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9726dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5233dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2438dəq sahibin videosu artıq paylaşılıb | tg-qaynarinfo/20356 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:54:50 gün AZ 20 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 12:49:13 gün AZ 18 digər 0 təsdiq 4 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 0
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12686dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9235dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9283dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9726dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5233dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2438dəq sahibin videosu artıq paylaşılıb | tg-qaynarinfo/20356 1dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: tg-mediaaznews/219891 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-lent_az/85472 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-mediaaznews/219890 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: ig-18128158021990026 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -89,7 +90,6 @@ v2 skip: tg-bizimmedia/133390 — 6 dəqiqə həddi və ya dərc vaxtı məlum d
 v2 skip: ig-18136383580883297 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138877895858647390 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 65 xəbər növbə 12:54:50 gün AZ 20 digər 0 təsdiq 4 şəxsi 3, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 1 xəbər növbə 12:49:13 gün AZ 18 digər 0 təsdiq 4 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 0
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12686dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9235dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9283dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9726dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5233dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2438dəq sahibin videosu artıq paylaşılıb | tg-qaynarinfo/20356 1dəq keçdi
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12686dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9236dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9283dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9726dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5233dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2438dəq sahibin videosu artıq paylaşılıb | tg-qaynarinfo/20356 1dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3386 ms — gələn 165, blok 3, köhnə 12, təkrar 103, sahib 0, təcili 1, az 3, dünya 21, geniş 0, 6dəq-az 4, kvota-az 0
-v2 fetch: sahib növbəsi 156
+v2 secim: 4113 ms — gələn 165, blok 3, köhnə 12, təkrar 103, sahib 0, təcili 1, az 3, dünya 21, geniş 0, 6dəq-az 4, kvota-az 0
