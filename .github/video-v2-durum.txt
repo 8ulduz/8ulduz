@@ -30,12 +30,9 @@ v2 mərhələ: xeber2 nitq +2214 ms, cəm 17002 ms · 19:11:46
 v2 mərhələ: xeber2 basliq +12164 ms, cəm 29165 ms · 19:11:58
 v2 mərhələ: xeber2 ffmpeg +2171 ms, cəm 31336 ms · 19:12:00
 v2 ölçü: xeber2 başlayır, video 59 s, nişan 3, başlıq 2, qalan 408 s · 19:12:00
-v2 kvota: kvota günü 2027-01-01, gemini-3.5-flash-lite 458, gemini-3.5-flash-lite (açar 2) 185, gemini-3.1-flash-lite 54, gemini-3.5-flash-lite (açar 3) 22, gemini-3.1-flash-lite (açar 2) 15, bitən gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash-lite, gemini-3.8-flash (açar 2), gemini-3.7-flash (açar 2), cavabsız 3
 v2 montaj: sahib cəhd 11 · 19:12:56
-v2 kino: arxivdə 0 yeni namizəd, cəmi 60
 v2 mərhələ: sahib endirme +0 ms, cəm 301 ms · 19:12:56
 v2 mərhələ: sahib kadr +690 ms, cəm 991 ms · 19:12:57
-v2 mix: Instagram Reels baxışları 1205, mövzular 17
 v2 mərhələ: sahib yoxlama +693 ms, cəm 1684 ms · 19:12:57
 v2 mərhələ: sahib nitq +21 ms, cəm 1705 ms · 19:12:57
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 2 xəbər növbə 23:26:29 gün AZ 38 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
@@ -75,21 +72,24 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13318dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9867dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9914dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10357dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5864dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3070dəq sahibin videosu artıq paylaşılıb | ig-18117151085616469 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13318dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9867dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9915dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10358dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5865dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3070dəq sahibin videosu artıq paylaşılıb | ig-18117151085616469 6dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
+v2 skip: 2139074175730086175 — mövzu seçimi bağlıdır
+v2 skip: 2139062851213910316 — mövzu seçimi bağlıdır
+v2 skip: 2139060641134465041 — mövzu seçimi bağlıdır
+v2 skip: tg-aznovost/188022 — təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobilinin hərəkətdə olarkən idarəetməni itirərək dərəyə aşması.)
+v2 skip: 2139059087359009117 — mövzu seçimi bağlıdır
+v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
+v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
+v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
 v2 skip: 2139051527767515269 — mövzu seçimi bağlıdır
 v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
 v2 skip: 2139042789774021065 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
 v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
-v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 54 xəbər növbə 23:27:30 gün AZ 40 digər 2 təsdiq 6 şəxsi 10, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 1 xəbər növbə 23:28:40 gün AZ 39 digər 2 təsdiq 6 şəxsi 10, youtube son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 5 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13318dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9867dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9915dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10358dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5865dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3070dəq sahibin videosu artıq paylaşılıb | ig-18117151085616469 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8685 ms — gələn 194, blok 14, köhnə 0, təkrar 102, sahib 0, təcili 0, az 1, dünya 49, geniş 0, 10dəq-az 1, kvota-az 0
-v2 fetch: əlavə lent 59/65, fasilə 4, müddət 18288 ms, Günün Səsi format, Ağdaş RİH xeta, Gəncə ŞİH xeta, Qarabağ Media xeta, Naxçıvan Xəbərləri limit, Femida.az vaxt
-v2 fetch: AnewZ RSS 3/7, TikTok fasilə
-v2 fetch: TG axtarışı 40805 ms, cavab 13/92, keş 78, müddət 18356 ms, yeni video yoxdur, əskik azernews
-v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
-v2 fetch: FB təzə cavab 0/27, redaksiya lenti 18, YT fasilədə 5/72
-v2 fetch: yerli sayt 20/25, YouTube 24/67 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 48, təzə sayt/yt/fb 7/1/0, ntv.az xeta, azpolitika.info xeta, interpress.az xeta, patrulaz.az xeta, publika.az xeta, lent_vaxt 43, FB public_content_access
-v2 fetch: yerli dövrə 40805 ms, müddət 19430 ms, sayt fasilə 4, YT fasilə 5
-v2 fetch: YT sıra ok,ok,ok,ok,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,l404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,l404,lvaxt,lvaxt,k404,lvaxt,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,xeta,icaze,ok,ok,ok,ok,ok,ok,xeta,icaze,ok,icaze,ok,ok,xeta,ok,xeta,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 secim: 9204 ms — gələn 194, blok 14, köhnə 0, təkrar 102, sahib 0, təcili 0, az 1, dünya 49, geniş 0, 10dəq-az 1, kvota-az 0
