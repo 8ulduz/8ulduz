@@ -37,10 +37,6 @@ v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 17:19:57
 v2 montaj: baxis 2139037861882044716 — xarici replikalar səslə tutuşmadı · 17:19:57
 v2 montaj: baxis nitq replika cəhd 1 · 17:19:57
 v2 montaj: baxis cəhd 2 · 17:20:00
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9800dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10243dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5750dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/204992 10dəq təhlükəsizlik rəddi yapışıqdır (qan: Minik avtomobili sürücünün idarəetməsindən çıxaraq dərəyə aşıb.)
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 13204dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9753dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9801dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10244dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5751dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2956dəq sahibin videosu artıq paylaşılıb | tg-xeberleroxu/182594 9dəq təhlükəsizlik rəddi yapışıqdır (qan: Masallıda avtomobilin dərəyə aşması nəticəsində sürücü həyatını itirib.)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
@@ -74,6 +70,12 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9754dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5752dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2957dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9755dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5752dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2957dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 tesdiq: 2139032146862035011 — Donald Trump dünyadaki çiplərin 50-60 faizinə sahib olacaqlarını bildirib. — mesaj 5440
+v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
 v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
 v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
@@ -88,8 +90,6 @@ v2 skip: 2139010002794991790 — mövzu seçimi bağlıdır
 v2 skip: 2139006233072005491 — mövzu seçimi bağlıdır
 v2 skip: 2139005088018436459 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 57 xəbər açıq gün AZ 36 digər 1 təsdiq 5 şəxsi 9, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 3 xəbər açıq gün AZ 35 digər 1 təsdiq 5 şəxsi 9, youtube son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 6, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 4 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9755dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5752dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2957dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13205dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9755dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9802dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10245dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5752dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2958dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3143 ms — gələn 204, blok 14, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 62, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 54/66, fasilə 5, müddət 15458 ms, Konkret.az format, İnterPress format, Günün Səsi format, Tia.az format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, APA Sport vaxt, Femida.az vaxt
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 6, emalda 0, TikTok pending_share fasiləsi
+v2 secim: 3246 ms — gələn 204, blok 14, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 61, geniş 0, 10dəq-az 0, kvota-az 0
