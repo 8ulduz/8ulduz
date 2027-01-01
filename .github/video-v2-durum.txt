@@ -1,7 +1,3 @@
-v2 mərhələ: xeber endirme +0 ms, cəm 7171 ms · 18:34:52
-v2 montaj: xeber rss-8bd56c414e3996aa413b — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 18:35:06
-v2 montaj: xeber endirme tekrar cəhd 1 · 18:35:06
-v2 montaj: sahib cəhd 4 · 18:35:21
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 312 s · 18:35:21
 v2 ölçü: baxis axtaris 4 s, boya 72 s (146), qelem 0 s (0), cem 140 s, video 49 s, 638x360, yuk 4.4 · 18:35:27
 v2 mərhələ: xeber endirme +0 ms, cəm 11070 ms · 18:35:32
@@ -75,10 +71,6 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13284dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9833dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9881dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10324dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5831dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3036dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2139033911581610182
 v2 montaj: sahib cəhd 6 · 18:40:56
-v2 skip: 2139058125093142811 — mövzu seçimi bağlıdır
-v2 skip: 2139057820561539318 — mövzu seçimi bağlıdır
-v2 skip: 2139056663030095900 — mövzu seçimi bağlıdır
-v2 skip: 2139051527767515269 — mövzu seçimi bağlıdır
 v2 skip: 2139043984785719314 — mövzu seçimi bağlıdır
 v2 skip: tg-qaynarinfo/20374 — mövzu seçimi bağlıdır
 v2 skip: 2139033913909481644 — mövzu seçimi bağlıdır
@@ -93,3 +85,11 @@ v2 fetch: yerli sayt 10/25, YouTube 66/67 (72), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 38571 ms, müddət 29958 ms, sayt fasilə 4, YT fasilə 5
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,lvaxt
 v2 fetch: TV sıra xeta,ok,xeta,xeta,icaze,ok,xeta,ok,ok,xeta,xeta,ok,icaze,ok,ok,xeta,xeta,xeta,ok,xeta,icaze,xeta,icaze,ok,ok,xeta,xeta,xeta,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 mərhələ: sahib endirme +0 ms, cəm 9080 ms · 18:41:05
+v2 fetch: IG sıra kes/622/8/7/0,kes/396/8/7/0,kes/268/8/8/0,kes/230/8/3/3,kes/653/8/6/0,kes/163/8/3/3,kes/132/8/2/0,-,-,kes/456/8/3/3,-,kes/562/8/2/2,-,-,-,kes/359/8/7/7,ok/1/8/2/2,-,-,kes/31/8/3/0,-,-,hesab/-/0/0/0,-,kes/299/8/0/0,kes/195/8/3/2,kes/99/8/5/3,-,-,-,-,-,-,-,-,-,-,-,-,-,-,kes/329/8/0/0,kes/707/8/2/2,hesab/-/0/0/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 20/100, əlavə 8/52, cavab 6, fayl 7, təzə 0
+v2 mərhələ: sahib kadr +914 ms, cəm 9994 ms · 18:41:06
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 mərhələ: sahib yoxlama +818 ms, cəm 10812 ms · 18:41:07
+v2 mərhələ: sahib nitq +22 ms, cəm 10834 ms · 18:41:07
+v2 skip: tg-AzerNews — kanal saytın adı deyil
