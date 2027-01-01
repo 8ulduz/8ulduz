@@ -25,9 +25,6 @@ v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı 
 v2 montaj: sahib endirme alinmadi cəhd 167 · 13:01:23
 v2 ölçü: xeber2 axtaris 4 s, boya 0 s (0), qelem 30 s (134), cem 59 s, video 38 s, 540x720, yuk 5.1 · 13:01:51
 v2 mərhələ: xeber2 son-kadr +64301 ms, cəm 80728 ms · 13:01:51
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12947dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9496dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9543dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9986dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5493dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2699dəq sahibin videosu artıq paylaşılıb | rss-9855894889c3085f849e 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 62 xəbər növbə 17:07:24 gün AZ 29 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 17:08:05 gün AZ 28 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12947dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9496dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9544dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9987dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5494dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2699dəq sahibin videosu artıq paylaşılıb | rss-9855894889c3085f849e 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -74,6 +71,10 @@ v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
 v2 montaj: xeber2 cəhd 1 yerli, ilk dərcdən 67 s · 13:05:11
 v2 montaj: baxis cəhd 2 · 13:05:11
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 17:07:24 gün AZ 29 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 17:08:05 gün AZ 28 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12948dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9498dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9545dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9988dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5495dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2701dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27516 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 mərhələ: xeber2 endirme +0 ms, cəm 8598 ms · 13:05:19
 v2 skip: tg-flash1news/116596 — təhlükəsizlik rəddi yapışıqdır (qan: Yeni ilin qeyd olunması zamanı kütlənin polislərə hücum etməsi və avtomobilləri yandırması.)
 v2 skip: tg-xqazeti/43969 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-apa_tv/42291 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -89,7 +90,6 @@ v2 skip: tg-mediaaznews/219897 — 6 dəqiqə həddi və ya dərc vaxtı məlum 
 v2 skip: tg-telegrafmedia/42741 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: 2138939634637840848 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 61 xəbər növbə 17:07:24 gün AZ 29 digər 1 təsdiq 4 şəxsi 4, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəbz 0 xəbər növbə 17:08:05 gün AZ 28 digər 1 təsdiq 4 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 4 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12948dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9498dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9545dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9988dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5495dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2701dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27516 2dəq keçdi
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 12949dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9498dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9545dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9989dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5495dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2701dəq sahibin videosu artıq paylaşılıb | tg-shimalnews/27516 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 8058 ms — gələn 165, blok 5, köhnə 11, təkrar 103, sahib 0, təcili 1, az 1, dünya 26, geniş 0, 6dəq-az 2, kvota-az 0
-v2 mərhələ: xeber2 endirme +0 ms, cəm 8598 ms · 13:05:19
+v2 secim: 9438 ms — gələn 165, blok 5, köhnə 11, təkrar 103, sahib 0, təcili 1, az 1, dünya 26, geniş 0, 6dəq-az 2, kvota-az 0
