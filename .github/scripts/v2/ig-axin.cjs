@@ -54,6 +54,7 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
   const ver=/^v\d{1,2}\.\d$/.test(env.FB_GRAPH_VERSION) ? env.FB_GRAPH_VERSION : "v27.0";
   let list=[], axin={}, timer, gedir, bitdi=false, bas, son, kredit=0, ireli=0, novbeNo=0, fasile=0, hal="";
   const vaxt=[];
+  const sonUstunluk=new Map();
   let albomOlur=true;
   const kes=m=>igKec.get(m.hesab);
   const gozle=now=>now < Math.max(fasile,igSus(),metaFasile(f,now));
@@ -123,18 +124,26 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
         !k.albom && k.media?.some(v=>v.media_type==="VIDEO") && !k.media.some(v=>v.media_url);
     };
     const seyrek=qalan.some(m=>esas(m) && bagli(m));
+    // Fayl verməyən eyni hesab fasiləsiz elanla hər yeri tutmasın.
+    // Üç dəqiqəlik ara yalnız onun növbədənkənar oxunuşuna aiddir.
+    const ustun=sec=>m=>sec(m) && (!bagli(m) || now-(sonUstunluk.get(m.hesab)??-Infinity)>=180000);
     while (qalan.length && sira.length<say) {
       let i=-1;
       const pay=novbeNo%6===5;
       if (ireli<2 && !(pay && qalan.some(m=>m.elaveYerli))) {
-        i=qalan.findIndex(aktiv(video));
-        if (i<0) i=qalan.findIndex(ikinci);
-        if (i<0) i=qalan.findIndex(aktiv(yeni));
+        i=qalan.findIndex(ustun(aktiv(video)));
+        if (i<0) i=qalan.findIndex(ustun(ikinci));
+        if (i<0) i=qalan.findIndex(ustun(aktiv(yeni)));
       }
-      if (i>=0) ireli++;
+      if (i>=0) {
+        ireli++;
+        sonUstunluk.set(qalan[i].hesab,now);
+      }
       else {
+        // İki siqnaldan sonra əsas və əlavə hesab növbə ilə yer alır.
+        const bosYer=ireli===0 && seyrek && novbeNo%6===2;
         ireli=0;
-        if (pay || (seyrek && novbeNo%6===2)) i=qalan.findIndex(m=>m.elaveYerli && !bagli(m));
+        if (pay || bosYer) i=qalan.findIndex(m=>m.elaveYerli && !bagli(m));
         if (i<0) i=qalan.findIndex(m=>esas(m) && !bagli(m));
         if (i<0) i=qalan.findIndex(m=>!bagli(m));
         if (i<0) i=qalan.findIndex(esas);

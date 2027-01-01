@@ -303,3 +303,20 @@ test("Bağlı video lentlərinin təkrarları əlavə mənbələri sıxışdırm
   assert.ok(new Set(q.calls.filter(x=>Number(x.ad.slice(5))>=18).map(x=>x.ad)).size>=30);
   assert.match(q.logs.at(-1),/əlavə \d+\/49, cavab \d+, fayl \d+, təzə 0/);
 });
+
+test("İki hesabın fasiləsiz elanı əsas və əlavə mənbələrin növbəsini kəsmir",async t=>{
+  const kanallar=Array.from({length:67},(_,i)=>({ad:"ad"+i,hesab:"hesab"+i,elaveYerli:i>=18}));
+  const tg=new Map();
+  const q=qur(t,{extra:{kanallar,tg,tgKanallar:[{ad:"ad0",kanal:"seher"},{ad:"ad1",kanal:"baki"}]},
+    al:ad=>cavab(ad,[{...media(now),media_url:""}])});
+  q.oxu();await bitir();
+  for(let dt=30000;dt<3600000;dt+=30000) {
+    for(const k of ["baki","seher"]) tg.set(k,[{at:now+dt,text:media(now).caption,dur:14}]);
+    await q.addim(dt);
+  }
+  const say=ad=>q.calls.filter(x=>x.ad===ad).length;
+  assert.equal(q.calls.length,100);
+  assert.ok(say("hesab0")<=20 && say("hesab1")<=20);
+  for(let i=2;i<18;i++) assert.ok(say("hesab"+i)>=2);
+  assert.ok(new Set(q.calls.filter(x=>Number(x.ad.slice(5))>=18).map(x=>x.ad)).size>=16);
+});
