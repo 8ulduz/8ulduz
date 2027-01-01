@@ -1,0 +1,52 @@
+"use strict";
+// Hesabın redaksiya arası ayrıca qorunur. Hədəf yalnız yerli xəbər qəbzləridir.
+const HEDEF=40, PENCERE=12*3600e3;
+const {AZ_YER}=require("../az-movzu.cjs");
+const yer=new RegExp("(?<!\\p{L})(?:"+AZ_YER.source+"|şahbuz|şərur|ordubad|sədərək|kəngərli|culfa|babək(?=də|\\s+rayon)|şəki)(?:da|də|dan|dən|dakı|dəki|ya|yə|a|ə|n?[ıiuü]n|sında|sində)?(?!\\p{L})","u");
+const yerli=/dənizkənarı milli park|bakı metropoliteni|içərişəhər|bakı bulvarı|azərbaycan respublikasında|(?<!\p{L})(?:в|под|из)\s+(?:баку|азербайджан[еа]|сумга(?:йы|и)т[еа]|гяндж[еи]|нахчыван[еиа]|абшерон[еа]|шуш[еиа]|шеки|ханкенди)(?!\p{L})/u;
+// Mətnin məkan bildirən hissəsi. "Türkiyənin Naxçıvandakı konsulluğu"
+// ilə "Türkiyədə Azərbaycan konsulluğu" ayrı hadisələrdir.
+const xaric=/(?<!\p{L})(?:(?:türkiyə|istanbul|ankara|antalya|gürcüstan|tbilisi|ermənistan|irəvan|rusiya|moskva|ukrayna|kiyev|iran|tehran|israil|fələstin|qəzza|suriya|abş|amerika|vaşinqton|nyu-york|los-anceles|fransa|paris|strasburq|almaniya|berlin|britaniya|london|italiya|ispaniya|çin|tibet|yaponiya|tokio|koreya|busan|hindistan|dubay|bƏƏ|qazaxıstan|özbəkistan|pakistan|əfqanıstan|avropa|xaric)(?:[-'’]?(?:da|də|dakı|dəki|dan|dən)|(?:n?[ıiuü]n\s+(?:cənub|şimal|qərb|şərq|paytaxt|ərazi)\p{L}*|n?[ıiuü]n\s+[^\n.]{1,45}?(?:şəhər|əyalət|bölgə|rayon)\p{L}*))|(?:в|под|из|на)\s+(?:москве|россии|турции|иране|иран[ае]|украине|сша|киеве|грузии|польше|германии|франции|китае|японии))(?!\p{L})/iu;
+const metn=x=>[x?.title,x?.text].filter(Boolean).join("\n").slice(0,2400).normalize("NFC")
+  .replace(/(?:https?:\/\/|www\.|@|#)\S+|\b[a-z0-9-]+\.az\b/giu," ").toLocaleLowerCase("az");
+function mekan(x) {
+  const t=metn(x);
+  if (x?.category==="dunya" || xaric.test(t) || /iranın (?:astara|culfa)|birləşmiş ərəb əmirliklərində/u.test(t)) return false;
+  const temiz=t.replace(/(?<!\p{L})(?:azərbaycan|azerbaycan|baku|bakı)\s+(?:televisiyası|televiziyası|tv|mediası|xəbərləri|agentliyi|kanalı|mətbuatı|səfirliyi|vətəndaşı|yığması|millisi|bayrağı|nümayəndə heyəti)/gu," ");
+  if (yerli.test(temiz) || yer.test(temiz)) return true;
+  return null;
+}
+function tesdiq(x,h) {
+  if (h?.azXeber!==true || h.menbeHal==="zidd" || h.kino || h.hava) return false;
+  const menbe=mekan(x), kadr=mekan({title:h.basliq,text:h.tesvir});
+  return menbe!==false && kadr!==false && (menbe===true || kadr===true);
+}
+function adi(x) {
+  return x && !x.sahib && !x.botTesdiq && !x.tesdiqli && !x.kino && !x.proqnoz;
+}
+function hesab(rows,now,net="instagram") {
+  const ids=new Set(), izler=new Set(), qebzler=new Set();
+  let son=0;
+  for(const p of rows || []) {
+    if (!adi(p) || p.pay!=="az" || !p.yerliXeber || !p.id || !p.nets?.includes(net)) continue;
+    const t=p.vaxt?.[net],q=p.metaId?.[net];
+    if (!Number.isSafeInteger(t) || t<=now-PENCERE || t>now || ids.has(p.id) ||
+        (q && qebzler.has(q)) || (p.hash && izler.has(p.hash))) continue;
+    ids.add(p.id);
+    if (q) qebzler.add(q);
+    if (p.hash) izler.add(p.hash);
+    son=Math.max(son,t);
+  }
+  return {saat:12,hedef:HEDEF,say:ids.size,qalan:Math.max(0,HEDEF-ids.size),son};
+}
+// İctimai cavabı itən hesabı açma. Dərcə çatmadan bağlanmış rezerv
+// bir dəfə, ən azı bir dəqiqə sonra və xəbər hələ təzədirsə yoxlanır.
+function catdirilaBiler(rows,net,now) {
+  const ilk=rows.find(p=>p.yerliXeber && p.pay==="az" && adi(p) &&
+    p.nets?.some(n=>["facebook","instagram","youtube"].includes(n)));
+  if (!ilk || !Number.isSafeInteger(ilk.xeberSon) || now>=ilk.xeberSon) return false;
+  if (rows.some(p=>p.proses || p.nets?.includes(net) || p.cehdVaxt?.[net])) return false;
+  const cehd=rows.filter(p=>p.capraz && p.hedefler?.includes(net));
+  return !cehd.length || (cehd.length===1 && cehd[0].bitdi>0 && now-cehd[0].bitdi>=60000);
+}
+module.exports={HEDEF,PENCERE,adi,mekan,tesdiq,hesab,catdirilaBiler};

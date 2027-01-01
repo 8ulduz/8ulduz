@@ -247,6 +247,7 @@ jobs:
             .github/scripts/video-kanal.cjs
             .github/video-kanal.json
             .github/scripts/v2/menbe.cjs
+            .github/scripts/v2/yerli-xeber.cjs
             .github/scripts/v2/baku-tv.cjs
             .github/scripts/v2/tg-meqale.cjs
             .github/scripts/v2/meqale-video.cjs

@@ -162,6 +162,7 @@ jobs:
         env:
           VIDEO_V2_MONTAJ: "1"
           VIDEO_YERLI_AXIN: "1"
+          VIDEO_YERLI_XEBER: "1"
           VIDEO_MENBE_30: "1"
           IG_OXU_SAAT: ${{ vars.IG_OXU_SAAT }}
           KINO_VIDEO: "1"

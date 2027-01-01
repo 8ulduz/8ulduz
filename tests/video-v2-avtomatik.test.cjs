@@ -19,12 +19,28 @@ async function dovr(t,list,opt={}) {
     siyaset:()=>"",eman:{istisnaVar:()=>false,blokSebebi:()=>""},tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""},
     endir:async()=>({ok:true}), probe:()=>({duration:20,audio:false}),hash:()=>"hash-"+list[0].id,
     kadrlar:()=>["a","b"],hereket:()=>false,render:({out})=>{fs.writeFileSync(out,"real");return {ok:true};},
-    sorgu:async prompt=>prompt.startsWith("Sən") ? {red:"",goruntu:opt.goruntu||"video",hava:opt.hava??W.proqnoz(list[0]),azXeber:true,basliq:opt.basliq||list[0].title} : {uygun:true},
+    sorgu:async prompt=>prompt.startsWith("Sən") ? {red:"",goruntu:opt.goruntu||"video",hava:opt.hava??W.proqnoz(list[0]),azXeber:opt.azXeber??true,basliq:opt.basliq||list[0].title} : {uygun:true},
     sonYoxla:async()=>"",tesdiq:async()=>{bot.push(true);return null;},
     paylas:async(file,sec,{yalniz})=>{pay.push({sec,yalniz});return yalniz.filter(n=>n!=="tiktok").map(net=>({net}));}
   });
   return {h,state,pay,bot};
 }
+test("Yerli rejimdə təsdiqlənmiş kanal xarici hadisəyə icazə vermir, yerli qəbz 12 saata daxil olur",async t=>{
+  const env={VIDEO_YERLI_XEBER:"1",VIDEO_META_REDAKSIYA:"1",VIDEO_AZ_BOLGU:"minimum"};
+  const yerli={...az,source:"APA",kanal:"apa_az"};
+  const Y=v("yerli-xeber");
+  for(const x of [{...yerli,title:"İranın cənubunda partlayış olub"},
+      {...yerli,title:"Telegram mobil tətbiqini yeniləyib"},yerli]) {
+    const r=await dovr(t,[x],{env,azXeber:x!==yerli});
+    assert.equal(r.pay.length,0);
+    assert.equal(Y.hesab(r.state.posted,now).say,0);
+  }
+  const r=await dovr(t,[yerli],{env});
+  assert.equal(r.pay.length,1);
+  assert.equal(r.pay[0].sec.yerliXeber,true);
+  assert.equal(Y.hesab(r.state.posted,now).say,1);
+  assert.equal(Y.hesab(r.state.posted,now,"facebook").say,1);
+});
 test("20:45-də başqa proqnoz önbaxışa belə getmir, təzə AZ xəbəri birbaşa gedir", async t=>{
   assert.equal(W.vaxt({},now-1),false);
   assert.equal(W.vaxt({},now),true);

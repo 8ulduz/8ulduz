@@ -691,6 +691,7 @@ function mahni(x) {
 }
 function azSayilir(x) {
   if (!x || x.sahib || x.kino || x.m === "kino" || x.m === "tamaşa" || x.m === "maraqli" || mahni(x)) return false;
+  if (x._yerli !== undefined && !havadir(x)) return x._yerli===true && (xeberdir(x) || x.nov==="ig");
   if (x._az === false && !(etibarliAz(x) && azHadise(x) !== false)) return false;
   if (havadir(x)) return azHadise(x) !== false;
   if (!xeberdir(x) && x.nov !== "ig") return false;

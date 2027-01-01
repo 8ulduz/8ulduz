@@ -239,7 +239,11 @@ function plan(state, now, env, x = {}) {
   const vaxtlar = adlar.filter(n => metadir(n) && (!ilk[n] || ayri(env,n)) && !saxla(n,true) &&
     hesablar[n].fasileSon<=now && (minimum || hesablar[n].az<Q.AZ_SAY))
     .map(n => Math.max(now,hesablar[n].xeberVaxt)).sort((a,b)=>a-b);
-  const hazirla = env.VIDEO_V2_MONTAJ==="1" && vaxtlar[0]-now <= 3*60000;
+  // 40/12 hədəfindən geridə olanda açılışa beş dəqiqə qalmış
+  // montajı başlat. Hesabın dərc vaxtı həmişə son qəbzdən hesablanır.
+  const geride=env.VIDEO_YERLI_XEBER==="1" && x.id==null &&
+    require("./yerli-xeber.cjs").hesab(state.posted,now).qalan>0;
+  const hazirla = env.VIDEO_V2_MONTAJ==="1" && vaxtlar[0]-now <= (geride ? 5 : 3)*60000;
   const xeberYer = !!az.length || (x.id == null && hazirla);
   const tesdiqYer=!!diger.length || (x.id==null && elave.length>0);
   return { hesablar, az, diger, sahib, xeberYer, metaVaxt:vaxtlar, tesdiqYer, ustun };

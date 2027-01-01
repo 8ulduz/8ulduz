@@ -139,8 +139,10 @@ function baxisAra(kod, say) {
 const nov = x => x.sahib ? "sahib" : x.kino || x.m === "kino" ? "kino" : Q.azSayilir(x) ? "xeber" : "baxis";
 function namelum(x,now) {
   const at=Date.parse(x.publishedAt);
+  if (x._yerli===false) return false;
   return !x.sahib && !x.kino && x._az == null && x.m==="xeber" && ["tg","ig","rss","fb"].includes(x.nov) &&
-    now>=at && Q.tezePenceresinde(now-(x._derc || at)) && Q.montajQal(now-(x._derc || at))>0 && Q.azHadise(x)===null;
+    now>=at && Q.tezePenceresinde(now-(x._derc || at)) && Q.montajQal(now-(x._derc || at))>0 &&
+    (x._yerli===null || Q.azHadise(x)===null);
 }
 const prioritet = k => k==="baxis" ? 19 : k==="kino" ? 15 : k==="sahib" ? 10 : 0;
 // Eyni maşında yanda önbaxış yığılanda xəbərin montajı 42 saniyə əvəzinə 64
