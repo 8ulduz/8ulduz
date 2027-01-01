@@ -1,4 +1,3 @@
-v2 mərhələ: sahib basliq +166 ms, cəm 1682 ms · 03:12:51
 v2 montaj: sahib 2135821069311451494 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 03:13:00
 v2 montaj: sahib basliq fakt cəhd 310 · 03:13:00
 v2 montaj: sahib cəhd 213 · 03:14:33
@@ -35,10 +34,7 @@ v2 mərhələ: sahib yoxlama +335 ms, cəm 1087 ms · 03:35:30
 v2 mərhələ: sahib nitq +4671 ms, cəm 5758 ms · 03:35:34
 v2 mərhələ: sahib ffmpeg +0 ms, cəm 5758 ms · 03:35:34
 v2 mərhələ: sahib son-kadr +24232 ms, cəm 29990 ms · 03:35:59
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12379dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8929dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8976dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9419dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4926dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2132dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 130 · 03:36:10
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 67 xəbər açıq gün AZ 13 digər 0 təsdiq 4 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 xəbər açıq gün AZ 12 digər 0 təsdiq 4 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12379dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8929dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8976dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9419dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4926dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2132dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 03:36:12
@@ -74,11 +70,6 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 67 xəbər açıq gün AZ 13 digər 0 təsdiq 4 şəxsi 1, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 4 xəbər açıq gün AZ 12 digər 0 təsdiq 4 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 4/5 gün AZ 0 digər 0 təsdiq 4 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12381dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 8930dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 8977dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9421dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 4927dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2133dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138730404781658550 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138822119488123009 — mövzu seçimi bağlıdır
@@ -93,3 +84,12 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 12381dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1809 ms — gələn 129, blok 6, köhnə 2, təkrar 104, sahib 0, təcili 0, az 0, dünya 9, geniş 0, 6dəq-az 0, kvota-az 0
 v2 post: instagram — https://www.instagram.com/reel/Dho2eZkAh5Q/
+v2 fetch: əlavə lent 59/64, fasilə 7, müddət 11191 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: yerli sayt 20/20, YouTube 54/59 (59), YT API ok #47, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 1/0/0, kanal_404 3, kart_format 1, lent_503 1, FB graph_100
+v2 fetch: yerli dövrə 30001 ms, müddət 11192 ms, sayt fasilə 5, YT fasilə 0
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,ok,ok,ok,ok,ok,ok,ok,l503,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok FB sıra graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 sahib: 2138730404781658550 natamam, nəticə çatdı
+v2 post: 2138730404781658550 — KAAN 2-ci uçuşda təkərləri bağladı, 15000 feet-ə yüksəldi — facebook, instagram, telegram
+v2 merhele: 2138730404781658550 — aşkar 26491 s, endirmə 0 s, tərcümə 3 s, montaj 30 s, yükləmə 86 s, cəmi 26616 s
+v2 gecikme: 2138730404781658550 — KAAN 2-ci uçuşda təkərləri bağladı, 15000 feet-ə yüksəldi — aşkar 26491 s, endirmə 0 s, tərcümə 3 s, montaj 30 s, yükləmə 86 s, cəmi 26616 s, təzə deyil facebook=https://www.facebook.com/reel/1534411315216535 instagram=https://www.instagram.com/reel/Dho2eZkAh5Q/ telegram=https://t.me/sekkizulduz_az/2348
