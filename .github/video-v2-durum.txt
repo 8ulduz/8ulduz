@@ -29,7 +29,6 @@ v2 mərhələ: xeber ffmpeg +176 ms, cəm 2971 ms · 10:45:03
 v2 ölçü: xeber başlayır, video 10 s, nişan 1, başlıq 1, qalan 222 s · 10:45:03
 v2 mərhələ: xeber son-kadr +11612 ms, cəm 14584 ms · 10:45:14
 v2 montaj: baxis cəhd 1 · 10:45:23
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 12809dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9358dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9406dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9849dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5356dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2561dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 221 s · 10:45:44
 v2 mərhələ: xeber endirme +0 ms, cəm 485 ms · 10:45:45
@@ -75,9 +74,6 @@ v2 post: tiktok — hazır montaj qaralama növbəsindədir
 v2 post: tg-globalinfo_az/52962 — Cənubi Koreyada maraqlı hadisə yaşanıb: Busan şəhərində polis əməkdaşı cinayətkarı saxladığı zaman başından pariki düşüb. — facebook, instagram
 v2 merhele: tg-globalinfo_az/52962 — aşkar 135 s (ilk oxunuş 82 s, növbə 54 s), endirmə 1 s, tərcümə 1 s, montaj 13 s, yükləmə 107 s, cəmi 268 s
 v2 gecikme: tg-globalinfo_az/52962 — Cənubi Koreyada maraqlı hadisə yaşanıb: Busan şəhərində polis əməkdaşı cinayətkarı saxladığı zaman başından pariki düşüb. — aşkar 135 s (ilk oxunuş 82 s, növbə 54 s), endirmə 1 s, tərcümə 1 s, montaj 13 s, yükləmə 107 s, cəmi 268 s, təzə facebook=https://www.facebook.com/reel/2638603126607786 instagram=https://www.instagram.com/reel/DhpnmeZB-i_/
-v2 skip: tg-modern_azz/97387 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
-v2 skip: 2138923204966289760 — mövzu seçimi bağlıdır
-v2 skip: ig-18168714880566576 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-oxuaze/204949 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-baku_es/77544 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-kulis_az/18005 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
@@ -93,3 +89,7 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12811dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9360dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9407dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9850dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5357dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2563dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 10338 ms — gələn 191, blok 4, köhnə 20, təkrar 103, sahib 0, təcili 0, az 1, dünya 41, geniş 0, 6dəq-az 1, kvota-az 0
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 9, emalda 0, TikTok pending_share fasiləsi
+v2 fetch: IG sıra kes/543/8/6/0,kes/505/8/6/0,kes/714/8/8/0,kes/847/8/3/3,kes/817/8/3/0,kes/327/8/4/4,kes/233/8/3/0,kes/200/8/5/5,kes/394/8/6/6,ok/0/8/3/3,kes/265/8/3/1,sebeke/964/8/5/5,kes/140/8/3/3,kes/748/8/2/2,kes/681/8/3/0,kes/649/8/7/7,kes/579/8/5/5,kes/73/8/7/7, sorğu 1, saat 89/100
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
