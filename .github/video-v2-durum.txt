@@ -75,7 +75,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 3, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12957dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9507dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9554dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9997dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5504dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2710dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-apa_az/133206 — 6 dəqiqə həddi və ya dərc vaxtı məlum deyil
 v2 skip: tg-flash1news/116596 — təhlükəsizlik rəddi yapışıqdır (qan: Yeni ilin qeyd olunması zamanı kütlənin polislərə hücum etməsi və avtomobilləri yandırması.)
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 12957dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 9507dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 9554dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 9997dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 5504dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 2710dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 7780 ms — gələn 161, blok 4, köhnə 9, təkrar 103, sahib 0, təcili 0, az 0, dünya 25, geniş 0, 6dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 157
