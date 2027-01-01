@@ -57,7 +57,7 @@ test("İcazə, limit, ləğv, səhv fayl və ya az qalan vaxt ikinci sorğu yara
     [()=>{throw new TypeError("tls",{cause:{code:"CERT_HAS_EXPIRED"}})}],
     [()=>{throw new DOMException("ləğv","AbortError")}],
     [()=>cavab(500),x,false],
-    ...[{_derc:Date.now()-271000},{sahib:true},{kino:true},{_capraz:true},
+    ...[{_derc:Date.now()-511000},{sahib:true},{kino:true},{_capraz:true},
       {tesdiqli:true},{m:"hava"},{title:"Londonda sərgi açıldı"},{publishedAt:""}]
       .map(o=>[()=>cavab(503),{...x,...o}])
   ]) {

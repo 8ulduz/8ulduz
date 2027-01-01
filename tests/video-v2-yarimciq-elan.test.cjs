@@ -39,7 +39,7 @@ test("Telegramın açıq fayl vermədiyi təzə yerli video bir dəfə jurnala y
   const post=(n,text,ms)=>({post:"shimalnews/"+n,kanal:"shimalnews",text,at:now-ms,video:"",dur:207});
   const posts=new Map([["shimalnews",[
     post(1,"Şəkinin Aşağı Göynük kəndində artezian quyusunun nasosu dəyişdirilib",60000),
-    post(2,"Bakıda yeni metro stansiyası açılıb",600000)]]]);
+    post(2,"Bakıda yeni metro stansiyası açılıb",600001)]]]);
   const jurnal=[];
   const run=()=>M.topla({root,now,log:s=>jurnal.push(s),env:{VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0"},tgLent:{tam:true,oxu:()=>posts}});
   assert.deepEqual((await run()).namized,[]);

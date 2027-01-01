@@ -131,6 +131,16 @@ function qalan(p, now = Date.now(), state) {
   if (!ADLAR.includes(p.id) && now - ilk * 1000 > 3 * 3600e3) return [];
   return ["facebook", "instagram"].filter(n => !nets.has(n) && !rows.some(x => x.cehdVaxt?.[n]));
 }
+// Müvəqqəti gözləyən hesab üçün arxiv faylı saxlanır. Bir hesabın
+// uğursuz rezervi digərindəki boş yeri bağlamasın.
+function aciqHesablar(p,now,state,env) {
+  const nets=qalan(p,now,state);
+  if (!nets.length || env.VIDEO_YERLI_XEBER!=="1") return nets;
+  if (!p.yerliXeber) return [];
+  const rows=state.posted.filter(x=>x.id===p.id);
+  const Y=require("./yerli-xeber.cjs");
+  return nets.filter(n=>Y.catdirilaBiler(rows,n,now));
+}
 function isaretle(state) {
   for (const p of state.posted || []) {
     const q = qalan(p, Date.now(), state);
@@ -168,4 +178,4 @@ function novbeti(state, dir, kec = []) {
   }
   return null;
 }
-module.exports = { yol, acar, saxla, saxlaUzaq, berpa, silUzaq, qalan, isaretle, novbeti, menbe, birDefe, ADLAR };
+module.exports = { yol, acar, saxla, saxlaUzaq, berpa, silUzaq, qalan, aciqHesablar, isaretle, novbeti, menbe, birDefe, ADLAR };

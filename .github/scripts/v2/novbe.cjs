@@ -482,7 +482,7 @@ async function paketler({ state, env, f, dir, now, log, opts, VE, VTK, silinib, 
           }
           if (tekrar) {
             if (g.q || g.avto) deps.qaralamaSon = deps.tikSon = Math.min(g.until,tikSon);
-            // Yalnız imzalı şəxsi qaralama mərhələsi. Altı dəqiqəlik
+            // Yalnız imzalı şəxsi qaralama mərhələsi. On dəqiqəlik
             // ictimai dərc artıq tamamlanıb və yenidən çağırılmır.
             const v = g.avto ? {...x,xeberSon:undefined} : x;
             const t = await (opts.tiktok || P.tiktok)(fayl, v, deps);

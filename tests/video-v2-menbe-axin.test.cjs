@@ -29,10 +29,10 @@ test("Reportaj dəqiqəlik lentlə dərhal təsdiqlənir, köhnə xəbərin vaxt
   assert.equal((await run()).namized[0].publishedAt, rss.publishedAt);
   assert.equal((await run(12000)).namized[0].sayt, rss.sourceUrl);
   assert.deepEqual(calls,[`https://raw.githubusercontent.com/8ulduz/8ulduz/live/m/${Math.floor(now/60000)}/latest.az.json`]);
-  fs.writeFileSync(path.join(root,"data/news.json"), JSON.stringify({articles:[{...rss,publishedAt:iso(-361000)}]}));
+  fs.writeFileSync(path.join(root,"data/news.json"), JSON.stringify({articles:[{...rss,publishedAt:iso(-601000)}]}));
   assert.deepEqual((await run(24000)).namized,[]);
   const qapali = await M.topla({root,env,now,fetch:async()=>{throw Error("şəbəkə");}});
-  assert.equal(qapali.rss[0].publishedAt, iso(-361000));
+  assert.equal(qapali.rss[0].publishedAt, iso(-601000));
   assert.deepEqual(qapali.namized,[]);
 });
 test("ilk mənbə saxlanır, ayrı marşrut və şəhərlər birləşmir", () => {
@@ -52,7 +52,7 @@ test("Telegram-da 5 dəqiqəlik xəbər başqa kanalda yenidən çıxanda təzə
   const env = {VIDEO_V2_SAHIB_BUDAQ:"0",X_ISTI:"0"};
   const f = async url => {
     const kanal = url.split("/").at(-1);
-    const at = iso(kanal === "oxuaze" ? -420000 : -30000);
+    const at = iso(kanal === "oxuaze" ? -660000 : -30000);
     return new Response(`<div class="tgme_channel_info_header_username">@${kanal}</div>
       <div class="tgme_widget_message" data-post="${kanal}/12">
       <div class="tgme_widget_message_text">${title}</div><video src="https://cdn4.telesco.pe/file/demo"></video>
@@ -73,7 +73,7 @@ test("Montaj gedərkən cavab verən kanalın köhnə videosu son vaxt yoxlamas�
   elave(telegram[0],-30000);
   const [x]=(await run()).namized;
   assert.equal(x.id,"tg-oxuaze/9");
-  elave(telegram[1],-420000);
+  elave(telegram[1],-660000);
   const ikinci=await run();
   assert.equal(ikinci.namized.some(v=>v.id===x.id),true);
   const Q=require("../.github/scripts/v2/qayda.cjs");
@@ -88,7 +88,7 @@ test("Redaktə edilmiş yerli postun ilk vaxtı lentdən çıxsa da saat yenidə
     endir:async()=>({ok:false,sebeb:"sınaq"})});
   assert.equal((await run(0,-60000)).secildi,id);
   assert.equal(state.goren[id],now-60000);
-  const r=await run(300001,300000);
+  const r=await run(540001,540000);
   assert.equal(r.hovuz.kohne,1);
   assert.equal(r.hovuz.qalan,0);
 });

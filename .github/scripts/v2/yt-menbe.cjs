@@ -231,7 +231,7 @@ async function oxu(row,{f=globalThis.fetch,now=Date.now(),signal,hal=()=>{}}={})
       if (playlist) { kecid.delete(id); throw e; }
       // Atom lent GitHub runner-dən 503 verir, yükləmə siyahısı da eyni
       // cavabı alır. Kanalın açıq video səhifəsi işləyir. Yalnız dəqiqəsi
-      // bilinən və 6 dəqiqəlik pəncərədə olan kart götürülür.
+      // bilinən və 10 dəqiqəlik pəncərədə olan kart götürülür.
       if (e.message==="503") {
         merhele="kart";
         list = await lent(state,"kart",HOST+"/channel/"+id+"/videos",f,stop,3200000,now,

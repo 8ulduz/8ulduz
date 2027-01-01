@@ -49,14 +49,14 @@ test("Yerli RSS yalnız uyğun hesabı irəli çəkir, xarici videonun mənbə v
   assert.equal(r.namized[0].publishedAt,iso(-420000));
   assert.equal(require("../.github/scripts/v2/qayda.cjs").avtomatik(r.namized[0]),false);
 });
-test("Fayl ünvanı dəyişəndə ilk dərc vaxtı qalır, 360 saniyədən sonra yerli video qayıtmır",async t=>{
+test("Fayl ünvanı dəyişəndə ilk dərc vaxtı qalır, 600 saniyədən sonra yerli video qayıtmır",async t=>{
   const {run}=lent(t,[{hesab:"oxuaz",fayl:true}]);
   const al=(_,ms)=>[media("ilk","Bakıda yeni metro stansiyası açıldı",ms-60000,"url"+ms)];
   await run(0,al);
   const [x]=(await run(180000,al)).namized;
   assert.equal(x.publishedAt,iso(-60000));
   assert.match(x.url,/url180000/);
-  assert.deepEqual((await run(300001,al)).namized,[]);
+  assert.deepEqual((await run(540001,al)).namized,[]);
 });
 test("Məhdud sorğuda aktiv kanal öndədir, sıfır seçim mənbəyə müraciət etmir",async t=>{
   const telegram=[{kanal:"kohne",aktiv:false},{kanal:"yerli"}], telegramCalls=[];

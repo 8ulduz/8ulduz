@@ -7,7 +7,7 @@ const Q = require("./qayda.cjs");
 const Tel = require("../video-telefon.cjs"), Z = require("./zolaq.cjs");
 const MAX_BAYT = 40_000_000;
 const TAMASA_BAYT = 96 * 1024 * 1024;
-// Montaj maşınında 4 nüvə var. Kodlama 2 sapla qalanda xəbər 6 dəqiqəni keçirdi.
+// Montaj maşınında 4 nüvə var. Kodlama 2 sapla qalanda xəbər vaxtında çatmırdı.
 const sap = () => Math.max(2, Math.min(4, require("node:os").cpus().length || 2));
 function probe(file, run = spawnSync) {
   const r = run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height,avg_frame_rate:stream_side_data=rotation:stream_tags=rotate", "-of", "json", file], { encoding: "utf8", timeout: 15000 });
@@ -431,7 +431,7 @@ function render(o, run = spawnSync) {
     // Son yoxlamanın tapdığı əlavə nişanı silmək üçün 120 saniyə
     // çatmaya bilər. Yalnız belə təmirdə qalan vaxtdan istifadə et.
     const ms = Math.min(o.tekrarTemizlik ? 180000 : 120000, Math.floor(o.qalanMs)-ehtiyat);
-    if (ms<=0) return {ok:false,sebeb:"6 dəqiqə həddi"};
+    if (ms<=0) return {ok:false,sebeb:"10 dəqiqə həddi"};
     o = {...o, montajSon:Date.now()+ms};
   }
   const r = cek(o,run);
@@ -456,7 +456,7 @@ function kenarKesilir(o, run) {
   } catch { return false; }
 }
 function cek(o, run) {
-  if (o.montajSon!=null && Date.now()>=o.montajSon) return {ok:false,sebeb:"6 dəqiqə həddi"};
+  if (o.montajSon!=null && Date.now()>=o.montajSon) return {ok:false,sebeb:"10 dəqiqə həddi"};
   if (!String(o.title || "").trim()) return { ok:false, sebeb:"8ulduz.az başlığı yoxdur" };
   const xeta = {ok:false,sebeb:"orijinal video oxunmadı"};
   const stat = () => o.file && fs.statSync(o.file,{throwIfNoEntry:false});
@@ -575,7 +575,7 @@ function yig(o,alt,run) {
   args[mi+1] = "[branded]";
   const xeberMs = o.montajSon == null ? 120000 : o.montajSon-Date.now();
   // Node üçün timeout=0 müddətsiz proses deməkdir.
-  if (xeberMs<=0) return {ok:false,sebeb:"6 dəqiqə həddi"};
+  if (xeberMs<=0) return {ok:false,sebeb:"10 dəqiqə həddi"};
   let r;
   if (axin) {
     // -t çıxış seçimidir, son -i parametrindən sonra qalmalıdır.

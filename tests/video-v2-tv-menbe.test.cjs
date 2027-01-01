@@ -26,7 +26,7 @@ test("Baku.ws ayrıca video bölməsindən yalnız bugünkü təzə video kartı
     '<span class="post-item-date-time">'+saat+'</span> <span class="post-item-date-day">'+gun+'</span>'+
     '<span class="post-item-icon" title="'+tip+'"></span><h3 class="post-item-title">'+
     '<a href="'+url+'" target="_blank"> Şahbuzda yol bağlanıb </a></h3></div>';
-  const list=await oxu("Baku.ws",kart("/social/a")+kart("/social/b","08:53","Dünən")+kart("/social/c","08:47")+
+  const list=await oxu("Baku.ws",kart("/social/a")+kart("/social/b","08:53","Dünən")+kart("/social/c","08:43")+
     kart("/social/d","08:53","Bu gün","FOTO")+kart("/dunya/e")+kart("https://example.org/f"));
   assert.equal(list.length,1);
   assert.equal(list[0].sourceUrl,"https://baku.ws/social/a");
@@ -54,12 +54,12 @@ test("Naxçıvan eyni keçidin saatını, Gəncə dəyişiklik vaxtını yox ilk
   assert.equal((await oxu("Naxçıvan TV",ntv+vaxt(link))).length,1);
   assert.equal((await oxu("Naxçıvan TV",ntv+vaxt("/news/diger/1"))).length,0);
   const gence = '<div class="post__item"><span class="post-item-icon" title="Video"></span>'+
-    '<time itemprop="datePublished" datetime="2026-12-16T08:47:00+04:00"></time>'+
+    '<time itemprop="datePublished" datetime="2026-12-16T08:43:00+04:00"></time>'+
     '<meta itemprop="dateModified" content="2026-12-16T08:53:00+04:00">'+
     '<h3 class="post__item__title"><a href="https://gencexeber.az/butun-xeberler/gencede-sergi">'+
     '<span itemprop="headline">Gəncədə sərgi açıldı</span></a></h3>';
   assert.equal((await oxu("Gəncəxəbər",gence)).length,0);
-  assert.equal((await oxu("Gəncəxəbər",gence.replace("08:47","08:52"))).length,1);
+  assert.equal((await oxu("Gəncəxəbər",gence.replace("08:43","08:52"))).length,1);
 });
 
 test("Baku TV-də yalnız Azərbaycan dilində ilk dərc vaxtı, Veb TV-də GMT",async()=>{
@@ -87,7 +87,7 @@ test("Sorğu gedərkən çıxan xəbərdə video işarəsi keçid və pleyerdən
 });
 test("RSS köhnə, gələcək, videosuz, başqa domen, xarici bölmə və təkrarı ayırır",async()=>{
   const u = "https://bizim.media/az/iqtisadiyyat/653292/yol/";
-  const s = item(u)+item(u+"2","Wed, 16 Dec 2026 08:47:59 +0400")+item(u+"3","Wed, 16 Dec 2026 08:54:01 +0400")+
+  const s = item(u)+item(u+"2","Wed, 16 Dec 2026 08:43:59 +0400")+item(u+"3","Wed, 16 Dec 2026 08:54:01 +0400")+
     item(u+"4",undefined,"Bakıda yeni yol açıldı")+item(u.replace("media/","media.example/"))+
     item(u.replace("iqtisadiyyat","dunya"))+item(u+"5","")+item(u+"6","Wed, 16 Dec 2026 08:48:00 +0400")+item(u+"6");
   const a = await oxu("Bizim.Media",rss(s));
@@ -163,7 +163,7 @@ test("Oxu.az öz lentində videosuz başlıq yerli məqalədir, video faylı say
     assert.equal(x.video,true);
     assert.equal(x.id,xs[0].id);
     assert.equal(x.publishedAt,xs[0].publishedAt);
-    assert.deepEqual(await oxu("Oxu.az",rss(s),{now:opts.now+360000}),[]);
+    assert.deepEqual(await oxu("Oxu.az",rss(s),{now:opts.now+600000}),[]);
   }
 });
 
@@ -189,7 +189,7 @@ test("Avtosfer.az siyahısından yalnız təzə video kartı Bakı vaxtı ilə o
     '<article class="news_list">\n<a href="'+yol+'"><div class="info"><div class="headline"><span>'+bas+
     '</span> </div>\n<div class="datetime">'+gun+' '+saat+'</div></div></a></article>';
   const list=await oxu("Avtosfer.az",kart("/az/hadise/bakida-avtomobil-yandi-video-358505","08:53")+
-    kart("/az/hadise/kohne-video-358504","08:47")+kart("/az/hadise/dunenki-video-358503","08:53",undefined,"15 Dekabr 2026")+
+    kart("/az/hadise/kohne-video-358504","08:43")+kart("/az/hadise/dunenki-video-358503","08:53",undefined,"15 Dekabr 2026")+
     kart("/az/gundem/bakida-yeni-yol-acildi-358506","08:53","Bakıda yeni yol açıldı")+
     kart("https://example.org/az/hadise/yad-video-358507","08:53"));
   assert.equal(list.length,1);
