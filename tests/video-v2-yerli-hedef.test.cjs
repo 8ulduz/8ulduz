@@ -142,3 +142,28 @@ test("Eyni videonu üç mənbə paralel gətirəndə yalnız bir dərc rezervi a
   assert.equal(s.posted[0].hash,az.hash);
   assert.equal((await H.rezerv(s,rows[2],{now:now+60000,env})).ok,false);
 });
+
+test("Tufandağ yolu və rusca rayon adları mənbə seçimindən kadr yoxlamasına çatır",()=>{
+  for (const title of ["Tufandağ istiqamətində uzun tıxac müşahidə olunur", "В Гедабейском районе идёт снег",
+    "В направлении Туфандага возник затор", "В городе Сабирабад горит магазин",
+    "Biləcəridə qatar dayanıb","Şüvəlan qəsəbəsində yeni yol açıldı"]) {
+    const x={title,nov:"tg",m:"xeber"};
+    assert.equal(Q.azHadise(x),true,title);
+    assert.equal(Y.mekan(x),true,title);
+    assert.equal(Y.tesdiq(x,{azXeber:true}),true,title);
+    for (const h of [{azXeber:false},{azXeber:true,menbeHal:"zidd"},{azXeber:true,tesvir:"В Москве прошла выставка"}])
+      assert.equal(Y.tesdiq(x,h),false,title);
+  }
+  for(const title of ["Şahdağ komandası qalib gəldi","Səbail futbolçusunun transferi","“Səbail”in hücumçusu hava limanında saxlanıldı",
+    "На Кубе рассказали о Баку","В Египте собрались жители Баку","В Москве показали фильм о Туфандаге",
+    "@gedebey #Tufandağ https://az.az/Biləcəridə"]) assert.notEqual(Y.mekan({title}),true,title);
+});
+test("Tarif və nəqliyyat siqnalı yalnız kadr yoxlamasını tezləşdirir",()=>{
+  const x={title:"İctimai nəqliyyatda aylıq abunəlik tətbiq ediləcək",nov:"tg",m:"xeber",_yerli:null};
+  assert.ok(Y.yoxlamaSirasi(x));
+  assert.equal(Y.mekan(x),null);
+  assert.ok(!Q.avtomatik(x));
+  assert.ok(!Y.tesdiq(x,{azXeber:true}));
+  assert.ok(Y.tesdiq(x,{azXeber:true,tesvir:"Bakı metrosunda yeni qayda tətbiq edilir"}));
+  assert.ok(!Y.yoxlamaSirasi({...x,title:"Moskvada ictimai nəqliyyatda yenilik"}));
+});
