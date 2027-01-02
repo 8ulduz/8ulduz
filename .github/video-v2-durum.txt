@@ -1,7 +1,3 @@
-v2 ölçü: sahib axtaris 6 s, boya 43 s (20), qelem 0 s (0), cem 83 s, video 27 s, 480x554, yuk 4.1 · 08:19:41
-v2 mərhələ: sahib son-kadr +82406 ms, cəm 218003 ms · 08:19:41
-v2 mərhələ: sahib ffmpeg +0 ms, cəm 218003 ms · 08:19:41
-v2 montaj: xeber cəhd 2 yoxlanır, ilk dərcdən 514 s · 08:19:41
 v2 mərhələ: xeber endirme +0 ms, cəm 719 ms · 08:19:42
 v2 mərhələ: xeber kadr +29305 ms, cəm 30024 ms · 08:20:11
 v2 mərhələ: xeber yoxlama +0 ms, cəm 30025 ms · 08:20:11
@@ -74,16 +70,6 @@ v2 mərhələ: sahib nitq +0 ms, cəm 16904 ms · 08:24:58
 v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı · 08:24:58
 v2 montaj: sahib nitq replika cəhd 70 · 08:24:58
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:24:58
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: 2139260395382620519 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-globalinfo_az/53017 — təhlükəsizlik rəddi yapışıqdır (qan: Hava hücumu)
-v2 skip: ig-18421621930095576 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: 2139262922576609758 — mövzu seçimi bağlıdır
 v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İranın Məşhəd şəhərinə ABŞ və İsrail tərəfindən zərbə endirilib.)
 v2 skip: 2139246857159077971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/55001 — eyni video
@@ -93,3 +79,17 @@ v2 sahib: 2 növbədə, təzə 1: 2139254873807831170
 v2 secim: 15597 ms — gələn 269, blok 6, köhnə 0, təkrar 102, sahib 2, təcili 0, az 0, dünya 133, geniş 0, 10dəq-az 0, kvota-az 0
 v2 montaj: sahib cəhd 14 · 08:25:14
 v2 fetch: TG axtarışı 34526 ms, cavab 1/92, keş 90, müddət 33023 ms, yeni video yoxdur, əskik azernews
+v2 fetch: AnewZ RSS 0/6, TikTok fasilə
+v2 fetch: AnewZ TV RSS 1/6, TikTok fasilə
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 11, YT fasilədə 3/72
+v2 fetch: yerli sayt 5/25, YouTube 7/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 82, təzə sayt/yt/fb 14/1/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, baku.ws xeta, ntv.az xeta, modern.az xeta, olke.az xeta, www.bakupost.az xeta, gencexeber.az xeta, azpolitika.info xeta, medianews.az xeta, bax.tv xeta, interpress.az xeta, tribuna.az xeta, patrulaz.az xeta, lent_404 2, lent_vaxt 60, FB
+v2 fetch: yerli dövrə 34525 ms, müddət 33032 ms, sayt fasilə 4, YT fasilə 3
+v2 fetch: YT sıra ok,ok,ok,ok,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,ok,lvaxt,ok,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,ok,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,l404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,l404,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt
+v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,ok,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,ok,ok,xeta,icaze,xeta,icaze,ok,xeta,xeta,xeta,xeta,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 mərhələ: sahib endirme +0 ms, cəm 874 ms · 08:25:15
+v2 fetch: IG sıra kes/1224/8/5/0,kes/855/8/6/0,kes/1504/8/6/0,kes/100/8/3/3,kes/585/8/2/1,kes/691/8/4/4,kes/1816/8/4/0,sebeke/3851/8/3/3,vaxt/1920/8/2/2,vaxt/2281/8/3/3,ok/1/8/3/1,vaxt/2837/8/5/5,kes/173/8/3/3,kes/417/8/5/5,sebeke/-/0/0/0,kes/1425/8/8/8,kes/1194/8/6/6,kes/1635/8/8/8,kes/1014/8/6/0,-,vaxt/1352/8/1/0,kes/239/8/2/0,-,kes/2174/8/1/0,kes/3945/8/1/0,-,kes/4191/8/5/3,kes/3979/8/0/0,-,kes/3743/8/2/1,vaxt/-/0/0/0,kes/3243/8/6/6,vaxt/-/0/0/0,kes/2693/8/3/3,kes/2579/8/3/0,kes/552/8/8/0,kes
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 mərhələ: sahib kadr +729 ms, cəm 1603 ms · 08:25:16
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 mərhələ: sahib yoxlama +605 ms, cəm 2208 ms · 08:25:16
+v2 mərhələ: sahib nitq +21 ms, cəm 2229 ms · 08:25:16
