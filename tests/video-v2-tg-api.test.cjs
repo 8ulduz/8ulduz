@@ -28,7 +28,7 @@ test("fayl alınır, dəyişdirilən fayl qəbul olunmur, başqa açarlar alt pr
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-tg-api-"));
   t.after(()=>{A._sifirla();fs.rmSync(dir,{recursive:true,force:true});});
   const x=M.tgAday(p,m,env);let gelen;
-  const icra=async(arg,e)=>{gelen={arg,e};fs.writeFileSync(arg[2],"video");return {ok:true};};
+  const icra=async(arg,e)=>{gelen={arg,e};fs.writeFileSync(arg[2],Buffer.alloc(1024*1024+7,42));return {ok:true};};
   const r=await A.hazirla(x,{env,dir,icra});
   assert.equal(r.ok,true);
   assert.deepEqual(gelen.arg.slice(0,2),["oxuaze","123"]);
@@ -83,4 +83,20 @@ test("Təzə xəbər arxiv yükləməsini dayandırır, eyni sessiya paralel aç
   assert.equal((await arxiv).ok,false);
   assert.equal((await xeber).ok,true);
   assert.deepEqual(s,["arxiv","bitdi","xəbər"]);
+});
+
+test("Telegramın iri giriş vaxtı montajı sıxışdırmır, yarımçıq fayl qalmır",async t=>{
+  A._sifirla();
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"v2-tg-iri-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const x=M.tgAday(p,m,env);
+  for(const [qal,gozle] of [[550000,120000],[255000,75000],[150000,60000],[35000,35000]]) {
+    const r=await A.hazirla(x,{env,dir,qalan:()=>qal,icra:async(arg,e,vaxt)=>{
+      assert.equal(vaxt,gozle);
+      fs.writeFileSync(arg[2],"yarımçıq");
+      return {sebeb:"vaxt bitdi"};
+    }});
+    assert.equal(r.ok,false);
+    assert.equal(fs.existsSync(path.join(dir,"tg-api.mp4")),false);
+  }
 });

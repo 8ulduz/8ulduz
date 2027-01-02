@@ -8,9 +8,11 @@ import asyncio
 import json
 import os
 import re
+import shutil
 import sys
 
 LIMIT = 96_000_000
+IRI_LIMIT = 320_000_000
 KANAL = "sekkizulduz_az"
 
 
@@ -23,6 +25,22 @@ def giris(qebz=False):
     return TelegramClient(os.environ["TELEGRAM_API_SESSIYA"], int(os.environ["TELEGRAM_API_ID"]),
                           os.environ["TELEGRAM_API_HASH"], receive_updates=False, flood_sleep_threshold=0,
                           connection_retries=0 if qebz else 1, request_retries=0 if qebz else 2)
+
+
+def fayl_yoxla(fayl, hedef):
+    # Qısa HD videonun 96 MB həddini keçməsi onu uzun film etmir.
+    # Montaj və paralel işlər üçün diskin ehtiyatını saxla.
+    n = fayl.size
+    if type(n) is not int or n <= 0:
+        return "fayl boşdur"
+    if n <= LIMIT:
+        return ""
+    san = getattr(fayl, "duration", None)
+    if n > IRI_LIMIT or type(san) not in (int, float) or not 0 < san <= 300:
+        return "fayl böyükdür"
+    if shutil.disk_usage(os.path.dirname(os.path.abspath(hedef))).free < 3_000_000_000 + n:
+        return "diskdə yer çatmır"
+    return ""
 
 
 async def al(kanal, nomre, hedef):
@@ -41,8 +59,9 @@ async def al(kanal, nomre, hedef):
         if (not post or post.id != int(nomre) or not post.post or post.fwd_from or
                 getattr(post.peer_id, "channel_id", None) != source.id or not post.video or not post.date):
             return {"sebeb": "postda video yoxdur"}
-        if not post.file.size or post.file.size > LIMIT:
-            return {"sebeb": "fayl böyükdür"}
+        sebeb = fayl_yoxla(post.file, hedef)
+        if sebeb:
+            return {"sebeb": sebeb}
         yol = await client.download_media(post, file=hedef)
         if not yol or os.path.getsize(yol) != post.file.size:
             return {"sebeb": "fayl yarımçıqdır"}

@@ -19,6 +19,20 @@ class TgFayl(unittest.TestCase):
         for argv in ([], ["oxuaze", "12"], ["../a", "12", "f"], ["oxuaze", "0", "f"], ["oxuaze", "12;ls", "f"], ["https://t.me/a", "1", "f"]):
             self.assertEqual(T.main(argv), {"sebeb": "post tanınmır"}, argv)
 
+    def test_large_short_clip_requires_disk_space_and_duration(self):
+        def yoxla(size, duration):
+            return T.fayl_yoxla(types.SimpleNamespace(size=size, duration=duration), "tg-api.mp4")
+
+        with mock.patch.object(T.shutil, "disk_usage", return_value=types.SimpleNamespace(free=3_320_000_000)) as disk:
+            self.assertEqual(yoxla(96_000_000, None), "")
+            for size, duration in [(0, 70), (320_000_001, 70), (101_000_000, 301), (110_000_000, None)]:
+                self.assertTrue(yoxla(size, duration))
+            disk.assert_not_called()
+            self.assertEqual(yoxla(180_000_000, 70), "")
+            self.assertEqual(yoxla(320_000_000, 300), "")
+            disk.return_value.free = 3_179_999_999
+            self.assertEqual(yoxla(180_000_000, 70), "diskdə yer çatmır")
+
     def test_an_error_names_only_its_kind_and_the_wait(self):
         class FloodWaitError(Exception):
             seconds = 90

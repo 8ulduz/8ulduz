@@ -5,7 +5,17 @@
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const LINK = /^https:\/\/t\.me\/([A-Za-z][A-Za-z0-9_]{3,31})\/([1-9]\d{0,9})$/;
 const MAX_SAN = 300, VAXT = 60000;
-const iz = file => require("node:crypto").createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+// Sosial video işində media.cjs yoxdur. Böyük videonu yaddaşa yığma.
+function iz(file) {
+  const h=require("node:crypto").createHash("sha256");
+  const fd=fs.openSync(file,"r");
+  try {
+    const buf=Buffer.allocUnsafe(1024*1024);
+    let n;
+    while ((n=fs.readSync(fd,buf,0,buf.length,null))>0) h.update(buf.subarray(0,n));
+  } finally { fs.closeSync(fd); }
+  return h.digest("hex");
+}
 let sus = 0, novbe = Promise.resolve(), fayllar = 0, sor = null;
 const hazir = (env, now = Date.now()) => /^[1-9]\d{0,11}$/.test(env?.TELEGRAM_API_ID || "") &&
   /^[a-f0-9]{32}$/i.test(env?.TELEGRAM_API_HASH || "") && !!env.TELEGRAM_BOT_TOKEN && now >= sus;
@@ -57,13 +67,19 @@ async function arxiv(x, opts) {
 async function al(x, { env, dir, qalan = () => VAXT, icra = isle, now = Date.now, signal }) {
   if (!tesdiqli(x.url,x)) return {ok:false,sebeb:"Telegram postu tanınmır"};
   if (!hazir(env,now())) return {ok:false,sebeb:"Telegram fasilədədir"};
-  const vaxt = Math.min(VAXT,qalan());
+  // Təzə xəbər üçün kifayət qədər vaxt varsa, iri girişə əlavə vaxt ver.
+  // Son üç dəqiqəni montaja saxla. Arxiv öz qısa həddində qalır.
+  const qal=qalan();
+  const vaxt=Math.min(qal,Math.max(VAXT,Math.min(120000,qal-180000)));
   if (vaxt <= 0) return {ok:false,sebeb:"10 dəqiqə həddi"};
   const [,kanal,nomre] = x.link.match(LINK), file = path.join(dir,"tg-api.mp4");
   fs.rmSync(file,{force:true});
   const r = await icra([kanal,nomre,file],muhit(env),vaxt,signal);
   if (r?.gozle > 0) sus = now() + Math.min(r.gozle,86400)*1000;
-  if (!r?.ok || !fs.existsSync(file)) return {ok:false,sebeb:r?.sebeb || "Telegram faylı alınmadı"};
+  if (!r?.ok || !fs.existsSync(file)) {
+    fs.rmSync(file,{force:true});
+    return {ok:false,sebeb:r?.sebeb || "Telegram faylı alınmadı"};
+  }
   // Elanın vaxtını sonrakı nüsxə və ya API cavabı ilə uzatma.
   if ((signal || r.at!=null) && (!Number.isSafeInteger(r.at) || r.at!==(x._tgApiAt ?? Date.parse(x.publishedAt)))) {
     fs.rmSync(file,{force:true});
