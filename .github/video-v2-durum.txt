@@ -1,14 +1,9 @@
-v2 montaj: xeber tg-modern_azz/97433 — siyasi hökm: ABŞ və İsrailin zərbələri nəticəsində rəsmilərin evləri hədəf alınmışdır. · 08:20:43
-v2 montaj: xeber yoxlama siyasi cəhd 2 · 08:20:43
-v2 ölçü: sahib axtaris 8 s, boya 48 s (11), qelem 0 s (0), cem 90 s, video 27 s, 480x554, yuk 5.1 · 08:21:16
-v2 mərhələ: sahib son-kadr +95422 ms, cəm 313425 ms · 08:21:16
 v2 montaj: sahib cəhd 328 · 08:22:42
 v2 mərhələ: sahib endirme +0 ms, cəm 16829 ms · 08:22:58
 v2 mərhələ: sahib kadr +957 ms, cəm 17786 ms · 08:22:59
 v2 mərhələ: sahib yoxlama +821 ms, cəm 18607 ms · 08:23:00
 v2 mərhələ: sahib nitq +27 ms, cəm 18634 ms · 08:23:00
 v2 mərhələ: sahib basliq +344 ms, cəm 18977 ms · 08:23:01
-v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) AZ 4/6 digər 0/4
 v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 14106dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10656dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10703dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11146dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6653dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3859dəq sahibin videosu artıq paylaşılıb | ig-18152709922575182 0dəq keçdi | ig-18212402866374808 7dəq keçdi
 v2 sahib: 5 növbədə, təzə 1: 2139254873807831170
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 8 s · 08:23:18
@@ -74,10 +69,6 @@ v2 sahib: 2 növbədə, təzə 1: 2139254873807831170
 v2 montaj: sahib 2139222296971612332 — xarici replikalar səslə tutuşmadı · 08:26:07
 v2 montaj: sahib nitq replika cəhd 14 · 08:26:07
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 1
-v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
@@ -93,3 +84,12 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14109dəq sahibin vi
 v2 sahib: 1 növbədə, təzə 1: 2139254873807831170
 v2 secim: 16017 ms — gələn 267, blok 6, köhnə 0, təkrar 102, sahib 1, təcili 0, az 0, dünya 133, geniş 0, 10dəq-az 0, kvota-az 0
 v2 montaj: sahib cəhd 12 · 08:26:23
+v2 mərhələ: sahib endirme +0 ms, cəm 564 ms · 08:26:23
+v2 fetch: IG sıra kes/1292/8/5/0,kes/923/8/6/0,kes/1572/8/6/0,kes/169/8/3/3,kes/654/8/2/1,kes/759/8/4/4,kes/1885/8/4/0,sebeke/3920/8/3/3,vaxt/1988/8/2/2,ok/1/8/3/3,kes/69/8/3/1,kes/39/8/7/7,kes/241/8/3/3,kes/486/8/5/5,sebeke/-/0/0/0,kes/1494/8/8/8,kes/1262/8/6/6,kes/1704/8/8/8,kes/1082/8/6/0,-,vaxt/1421/8/1/0,kes/307/8/2/0,-,kes/2242/8/1/0,kes/4014/8/1/0,-,kes/4260/8/5/3,kes/4048/8/0/0,-,kes/3812/8/2/1,vaxt/-/0/0/0,kes/3312/8/6/6,vaxt/-/0/0/0,kes/2762/8/3/3,kes/2648/8/3/0,kes/621/8/8/0,kes/2273/
+v2 mərhələ: sahib kadr +682 ms, cəm 1246 ms · 08:26:24
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 mərhələ: sahib yoxlama +655 ms, cəm 1901 ms · 08:26:25
+v2 mərhələ: sahib basliq +33 ms, cəm 1934 ms · 08:26:25
+v2 post: tiktok — göndəriş alınmadı (naməlum xəta)
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 38264 ms, cavab 91/92, keş 0, müddət 2610 ms, yeni video yoxdur, əskik azernews
