@@ -24,7 +24,6 @@ v2 montaj: xeber tg-sumqayit24_az/25305 — fayl böyükdür · 09:11:48
 v2 montaj: xeber endirme olcu cəhd 1 · 09:11:48
 v2 montaj: sahib 2139279395516997798 — xarici replikalar səslə tutuşmadı · 09:11:54
 v2 montaj: sahib nitq replika cəhd 1 · 09:11:54
-v2 sahib: 2 növbədə, təzə 1: 2139210077127295325
 v2 montaj: sahib cəhd 1 · 09:12:08
 v2 mərhələ: sahib endirme +0 ms, cəm 157 ms · 09:12:09
 v2 mərhələ: sahib kadr +408 ms, cəm 565 ms · 09:12:09
@@ -93,3 +92,4 @@ v2 sahib: 2139281813541659031 natamam, nəticə çatdı
 v2 post: 2139281813541659031 — ABŞ-ın İrandakı hədəflərə endirdiyi zərbələr — facebook, instagram, telegram
 v2 merhele: 2139281813541659031 — aşkar 1453 s, endirmə 0 s, tərcümə 6 s, montaj 94 s, yükləmə 183 s, cəmi 1741 s
 v2 gecikme: 2139281813541659031 — ABŞ-ın İrandakı hədəflərə endirdiyi zərbələr — aşkar 1453 s, endirmə 0 s, tərcümə 6 s, montaj 94 s, yükləmə 183 s, cəmi 1741 s, təzə deyil facebook=https://www.facebook.com/reel/2724094311422719 instagram=https://www.instagram.com/reel/DhsBlT_sWKp/ telegram=https://t.me/sekkizulduz_az/2387
+v2 sec: demon başladı
