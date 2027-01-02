@@ -81,3 +81,21 @@ test("tez-mode log label is «tez rejim» (the AI gate sets GEMINI_TEZ for its o
   const VS = require("../.github/scripts/video-ssenari.cjs");
   VS.tez(false); assert.equal(VS.tezMi({}), false);
 });
+
+test("Bir seçimdə sabit siyahı, hər namizəddə canlı rədd, növbəti seçim və dərcdə təzə qayda",t=>{
+  const x={id:UZAQ}, y={id:ISTISNA_ID}, state={emn:{}};
+  const file=fayl({items:[x],istisna:[x]}), env={VIDEO_TEHLUKESIZLIK:file};
+  t.after(()=>fs.rmSync(path.dirname(file),{recursive:true,force:true}));
+  const sec=VE.secimUcun(env);
+  assert.equal(sec.istisnaVar(x),true);
+  assert.equal(sec.blokSebebi(x,{state}),"");
+  assert.equal(sec.blokSebebi(y,{state}),"");
+  state.emn[y.id]={sebeb:"rədd"};
+  assert.match(sec.blokSebebi(y,{state}),/təhlükəsizlik rəddi/);
+  fs.writeFileSync(file,JSON.stringify({items:[x],istisna:[]}));
+  assert.equal(sec.istisnaVar(x),true);
+  assert.match(VE.blokSebebi(x,{env,state}),/təhlükəsizlik bloku/);
+  const yeni=VE.secimUcun(env);
+  assert.equal(yeni.istisnaVar(x),false);
+  assert.match(yeni.blokSebebi(x,{state}),/təhlükəsizlik bloku/);
+});

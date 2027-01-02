@@ -35,12 +35,25 @@ function adlar(x) {
   for (const v of [x?.sourceUrl, x?.link, x?.url, x?.mUrl]) if (v) urls.add(String(v).replace(/[?#].*$/, "").replace(/\/+$/, ""));
   return { ids, urls };
 }
-const istisnaVar = (x, env) => { const { ids, urls } = adlar(x); return oxu(env).istisna.some(o => (o.id && ids.has(String(o.id))) || (o.link && urls.has(String(o.link).replace(/[?#].*$/, "").replace(/\/+$/, "")))); };
+const istisnadir = (x, siyahi) => { const { ids, urls } = adlar(x); return siyahi.istisna.some(o => (o.id && ids.has(String(o.id))) || (o.link && urls.has(String(o.link).replace(/[?#].*$/, "").replace(/\/+$/, "")))); };
+const istisnaVar = (x, env) => istisnadir(x, oxu(env));
+// Yalnız sinxron seçim dövrəsi üçün. Vəziyyətdəki rədlər hər namizəddə
+// ayrıca yoxlanır. Fayl, montaj və paylaşım bu nüsxədən istifadə etmir.
+function secimUcun(env) {
+  const siyahi = oxu(env);
+  return {
+    istisnaVar: x => istisnadir(x, siyahi),
+    blokSebebi: (x, {state} = {}) => yoxla(x, siyahi, state)
+  };
+}
 const sha = fayl => { try { return crypto.createHash("sha256").update(fs.readFileSync(fayl)).digest("hex"); } catch { return ""; } };
 // → "" (keçir) və ya səbəb. x: xeber.json/video.json; opts.state — state.emn; opts.dir — video.mp4 qovluğu (hash üçün); opts.fayl — video faylı.
 function blokSebebi(x, { env = process.env, state = null, dir = "", fayl = "" } = {}) {
-  if (!x || istisnaVar(x, env)) return "";
-  const { ids, urls } = adlar(x), { items } = oxu(env);
+  return x ? yoxla(x, oxu(env), state, dir, fayl) : "";
+}
+function yoxla(x, siyahi, state, dir = "", fayl = "") {
+  if (!x || istisnadir(x, siyahi)) return "";
+  const { ids, urls } = adlar(x), { items } = siyahi;
   let h = null;
   for (const o of items) {
     const ad = o.link || o.id || "?", niye = o.sebeb ? `, ${String(o.sebeb).slice(0, 80)}` : "";
@@ -60,4 +73,4 @@ function istisnaTemiz(l) {
     qeyd: String(o.qeyd || "sahib istisnası").slice(0, 200), tarix: new Date(Date.parse(o.tarix)).toISOString()
   })).filter(o => o.id || o.link).slice(-80);
 }
-module.exports = { metnXetasi, FAYL, oxu, blokSebebi, istisnaVar, tehlukesizSebeb, stateId, qeyd, adlar, sha, istisnaTemiz, budaqIstisna };
+module.exports = { secimUcun, metnXetasi, FAYL, oxu, blokSebebi, istisnaVar, tehlukesizSebeb, stateId, qeyd, adlar, sha, istisnaTemiz, budaqIstisna };

@@ -177,6 +177,7 @@ async function boru(opts = {}) {
   const azYaz = (x, sebeb) => { if (Q.azHadise(x) === true) azJurnal.push(`${x.id} ${azDeq(x) == null ? "?" : azDeq(x) + "dəq"} ${sebeb}`.slice(0, 160)); };
   for (const [id, until] of Object.entries(state.baxildi || {})) if (until <= now) delete state.baxildi[id];
   if (canli) berpaMuddeti(list,state,now,env,f,opts);
+  const suzgec = list.length && VE.secimUcun ? VE.secimUcun(env) : VE;
   for (const x of list) {
     if (!canli && env.GITHUB_ACTIONS === "true" && x.sahib) continue;
     // Mənbənin ölkəsi yalnız axtarış üçündür. Yerli xəbər icazəsi
@@ -203,7 +204,7 @@ async function boru(opts = {}) {
       N.sahibUstun(state, x, env, dir);
     }
     if (canli && x._berpa && state.gozle?.length) N.berpaUstun(state, x, env, dir, now);
-    if (canli && VE.istisnaVar(x, env) && state.emn?.[x.id] && state.baxildi?.[x.id] > now + 20 * 60e3) delete state.baxildi[x.id];
+    if (canli && suzgec.istisnaVar(x, env) && state.emn?.[x.id] && state.baxildi?.[x.id] > now + 20 * 60e3) delete state.baxildi[x.id];
     if (canli && (state.baxildi?.[x.id] > now || T.gozleyen(state,now,x))) continue;
     const ilk = H.gor(state, x.id, now);
     if (Hava.proqnoz(x)) continue;
@@ -226,13 +227,13 @@ async function boru(opts = {}) {
     if (x.sahib && !x._yeniden && ((state.sahibBitdi || []).includes(String(x.id)) || (state.posted || []).some(p => p && String(p.id) === String(x.id)))) { s = state.posted.some(p=>p.id===x.id && p.nets?.length) ? "sahibin videosu artıq paylaşılıb" : "əvvəlki göndəriş bağlanıb və ya cavab gözlənilir"; nov = "tekrar"; }
     else if (x._berpa && !Q.berpa(x,env,true,now)) { s="təkrar əmri təsdiqlənmədi"; nov="blok"; }
     else if (x._berpa && (s=VTK.silinibTekrar(Q.menbe(x),silinib,now) ||
-        VE.blokSebebi(Q.menbe(x),{env,state:{emn}}))) nov="blok";
+        suzgec.blokSebebi(Q.menbe(x),{env,state:{emn}}))) nov="blok";
     else if (!MV.uygun(x,state,now,Q.avtomatik(x))) { s="mövzu seçimi bağlıdır"; nov="blok"; }
     else if (!x.sahib && (s = VTK.texnologiya?.(x))) nov = "blok";
-    else if (emn[x.id] && !VE.istisnaVar(x, env)) { const e = emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
+    else if (emn[x.id] && !suzgec.istisnaVar(x, env)) { const e = emn[x.id]; s = `təhlükəsizlik rəddi yapışıqdır (${e.red || "qapı"}: ${e.sebeb || ""})`; nov = "blok"; }
     else if ((s = VTK.silinibTekrar(x, silinib, now))) nov = "blok";
-    else if ((s = VE.blokSebebi(x, { env, state: { emn } }))) nov = "blok";
-    else if (!icaze && !VE.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
+    else if ((s = suzgec.blokSebebi(x, { env, state: { emn } }))) nov = "blok";
+    else if (!icaze && !suzgec.istisnaVar(x, env) && (s = siyaset(x))) { nov = "blok"; if (!/oxunmadı/.test(s)) H.qeydEmn(state, x.id, s, "siyasi", now); }
     else if (!x.sahib && (s = Q.havaKohne(x, now))) nov = "kohne";
     else if (!x.sahib && Q.azSayilir(x) && (!Number.isFinite(Date.parse(x.publishedAt)) || !Q.tezePenceresinde(saatOf(opts,now)() - x._derc))) {
       s = "10 dəqiqə həddi və ya dərc vaxtı məlum deyil"; nov = "kohne";
