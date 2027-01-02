@@ -30,9 +30,6 @@ v2 mərhələ: sahib nitq +0 ms, cəm 11002 ms · 07:20:11
 v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı · 07:20:44
 v2 montaj: sahib nitq replika cəhd 67 · 07:20:44
 v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 2 fasiləsiz yerli xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 1 fasiləsiz yerli xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10641dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11085dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6591dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3797dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2 fasiləsiz yerli xəbər 2, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 1 fasiləsiz yerli xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10642dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11085dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6592dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3797dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +90,6 @@ v2 fetch: yerli sayt 24/24, YouTube 14/69 (72), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 38324 ms, müddət 24458 ms, sayt fasilə 5, YT fasilə 3
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,ok,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,ok,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,ok,kvaxt,kvaxt,k404,kvaxt,kvaxt,ok,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, son saatda 0
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, son saatda 0
+v2 post: tiktok — yerli qaralama həddi dolub, video növbədədir, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, son saatda 0
