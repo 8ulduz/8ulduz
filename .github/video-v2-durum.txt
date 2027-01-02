@@ -35,7 +35,6 @@ v2 montaj: baxis cəhd 3 · 00:48:09
 v2 montaj: baxis ig-17879878206659446 — siyasi hökm: İsrailin İranın Ali rəhbərinə qarşı sui-qəsd cəhdi hərbi qarşıdurmanın kəskinləşməsi ilə əlaqədardır. · 00:48:18
 v2 montaj: baxis yoxlama siyasi cəhd 3 · 00:48:18
 v2 montaj: baxis cəhd 1 · 00:48:30
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13653dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10203dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10250dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10693dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6200dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3406dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -72,8 +71,6 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13655dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10204dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10252dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10695dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6202dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3407dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 213 · 00:51:53
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
 v2 skip: 2139154706521878917 — mövzu seçimi bağlıdır
@@ -93,3 +90,6 @@ v2 secim: 4117 ms — gələn 190, blok 11, köhnə 0, təkrar 101, sahib 1, tə
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 00:51:58
 v2 montaj: sahib endirme alinmadi cəhd 213 · 00:51:58
 v2 tesdiq: tg-mediaaznews/219969 — təsdiq müddəti bitdi
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 tesdiq: 2139155722541977832 — İran ordusu İsrailə qarşı raket hücumuna başladı — mesaj 5491
