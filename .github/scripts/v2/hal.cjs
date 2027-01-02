@@ -286,7 +286,7 @@ function slim(state) {
   return { v: 1, evvel, yerli12, sahneIz:state.sahneIz, basketbolSon:state.basketbolSon, igBaxis:state.igBaxis, igBaxisHal:state.igBaxisHal, montaj:state.montaj, tiktok:state.tiktok, fasileSon:state.fasileSon, kilid: state.kilid || null, kino: (state.kino || []).slice(-12), posted: (state.posted || []).slice(-80), hash: [...new Set(state.hash || [])].slice(-500), sahibBitdi: (state.sahibBitdi || []).slice(-200) };
 }
 function tokenOf(env) { return String(env.VIDEO_V2_GH_TOKEN || env.GITHUB_TOKEN || "").trim(); }
-async function uzaqOxu(env, f = globalThis.fetch) {
+async function uzaqOxu(env, f = globalThis.fetch, versiya = {}) {
   const token = tokenOf(env);
   if (!token || typeof f !== "function") return null;
   const repo = env.VIDEO_V2_REPO || "8ulduz/8ulduz";
@@ -294,6 +294,7 @@ async function uzaqOxu(env, f = globalThis.fetch) {
     headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json", "user-agent": "8ulduz-video-v2" },
     signal: AbortSignal.timeout(8000),
   }).catch(() => null);
+  if (!r || r.status===408 || (r.status>=500 && r.status<600)) versiya.oxuYeniden=true;
   if (r?.status === 404) return { yox: true };
   if (!r?.ok) return null;
   const j = await r.json().catch(() => null);
@@ -344,7 +345,7 @@ function ardicil(state, emel) {
   return is;
 }
 async function uzaqAl(state, env, f, versiya = {}) {
-  const remote = await uzaqOxu(env, f).catch(() => null);
+  const remote = await uzaqOxu(env, f, versiya).catch(() => null);
   if (remote?.yox) {
     const tarixce = state.kilid || ["posted","hash","kino","sahibBitdi","gozle"].some(k => state[k]?.length);
     if (tarixce && env.GITHUB_ACTIONS === "true") return null;
@@ -514,16 +515,32 @@ async function bitir(state, x, now, nets, env, f, qeyriMueyyen = [], tekrar = []
   }
   if (env.GITHUB_ACTIONS === "true") await ardicil(state, () => uzaqYaz(env, f, state)).catch(() => null);
 }
-function rezerv(state, x, opts) {
-  return ardicil(state, () => rezervYaz(state, x, opts));
+async function rezerv(state, x, opts) {
+  let r=await ardicil(state, () => rezervYaz(state, x, opts));
+  // Təkcə PUT-dan əvvəlki GET kəsiləndə montajı saxla. Fasilə yazı
+  // növbəsindən kənardadır. Hər oxunuşda son qəbzlər və kilid yoxlanır.
+  if (!r.oxuYeniden || !opts?.saat || !x.yerliXeber || !Number.isSafeInteger(x.xeberSon)) return r;
+  for (const ms of [1000,3000]) {
+    if (opts.saat()+ms>=x.xeberSon) break;
+    await new Promise(resolve=>setTimeout(resolve,ms));
+    const sebeb=opts.yoxla?.();
+    if (sebeb) return {ok:false,sebeb};
+    const now=opts.saat();
+    if (now>=x.xeberSon) return {ok:false,sebeb:"10 dəqiqə həddi"};
+    r=await ardicil(state, () => rezervYaz(state,x,{...opts,now}));
+    if (r.ok) return {...r,rezervVaxt:now};
+    if (!r.oxuYeniden) break;
+  }
+  return r;
 }
 async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run, kinoQalan, yoxla } = {}) {
   const Y=require("./yerli-xeber.cjs");
   if (env.VIDEO_YERLI_XEBER==="1" && Y.adi(x) && (!x.yerliXeber || x._yerli!==true ||
-      Y.mekan(x)===false || !Number.isSafeInteger(x.xeberSon) || now>=x.xeberSon))
+      Y.kohneMovzu(x) || Y.mekan(x)===false || !Number.isSafeInteger(x.xeberSon) || now>=x.xeberSon))
     return {ok:false,sebeb:"təzə yerli hadisə təsdiqlənmədi"};
   const namized = structuredClone(state), versiya = {};
-  if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
+  if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı",
+    ...(versiya.oxuYeniden ? {oxuYeniden:true} : {}) };
   // Seçimdən bəri başqa montaj son yeri tuta bilər. Uzaq jurnalı
   // birləşdirdikdən sonra, eyni kilid altında hədəfləri yenidən hesabla.
   namized.nezaretFasile = state.nezaretFasile;

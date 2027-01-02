@@ -21,7 +21,12 @@ async function dovr(t,list,opt={}) {
     kadrlar:()=>["a","b"],hereket:()=>false,render:({out})=>{fs.writeFileSync(out,"real");return {ok:true};},
     sorgu:async prompt=>prompt.startsWith("Sən") ? {red:"",goruntu:opt.goruntu||"video",hava:opt.hava??W.proqnoz(list[0]),azXeber:opt.azXeber??true,basliq:opt.basliq||list[0].title} : {uygun:true},
     sonYoxla:async()=>"",tesdiq:async()=>{bot.push(true);return null;},
-    paylas:async(file,sec,{yalniz})=>{pay.push({sec,yalniz});return yalniz.filter(n=>n!=="tiktok").map(net=>({net}));}
+    paylas:async(file,sec,{yalniz,qebz})=>{
+      pay.push({sec,yalniz});
+      const nets=yalniz.filter(n=>n!=="tiktok");
+      if (opt.qebz) for (const net of nets) await qebz(net,opt.qebz[net]);
+      return nets.map(net=>({net}));
+    }
   });
   return {h,state,pay,bot};
 }
@@ -35,7 +40,8 @@ test("Yerli rejimdə təsdiqlənmiş kanal xarici hadisəyə icazə vermir, yerl
     assert.equal(r.pay.length,0);
     assert.equal(Y.hesab(r.state.posted,now).say,0);
   }
-  const r=await dovr(t,[yerli],{env});
+  t.mock.timers.enable({apis:["Date"],now});
+  const r=await dovr(t,[yerli],{env,qebz:{instagram:"1234567",facebook:"9876543"}});
   assert.equal(r.pay.length,1);
   assert.equal(r.pay[0].sec.yerliXeber,true);
   assert.equal(Y.hesab(r.state.posted,now).say,1);

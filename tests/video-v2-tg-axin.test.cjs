@@ -141,3 +141,24 @@ test("Son sağlam nüsxə yeni Telegram cavabı kimi sayılmır",async t=>{
   assert.equal((await a.oxu())[0].id,"tg-oxuaze/12");
   assert.equal(a.say(),1);
 });
+
+test("Kanalın başlığı dəyişdikdə sağlam lent davam edir, əvvəlki ad bərpa ediləndə kanal qayıdır",async t=>{
+  t.mock.timers.enable({apis:["setInterval","setTimeout","Date"],now});
+  const count={oxuaze:0,apa_az:0};
+  const f=async u=>{
+    const name=u.split("/").pop();
+    const i=++count[name];
+    const basliq=name===kanal && i<=2?"Başqa kanal":name;
+    return new Response('<div class="tgme_channel_info_header_title">'+basliq+'</div>'+await cavab(i,name,name,Date.now()).text());
+  };
+  const a=M.tgIzle({f});
+  t.after(()=>a.dayan());
+  a.oxu(Object.keys(count).map(kanal=>({kanal,basliq:kanal})));
+  await gozle();
+  for (let i=1;i<=2;i++) {t.mock.timers.tick(30000);await gozle();}
+  assert.deepEqual(count,{oxuaze:2,apa_az:3});
+  assert.equal(a.son().get(kanal).length,0);
+  t.mock.timers.tick(30000);await gozle();
+  assert.equal(a.son().get(kanal)[0].post,"oxuaze/3");
+  assert.deepEqual(count,{oxuaze:3,apa_az:4});
+});
