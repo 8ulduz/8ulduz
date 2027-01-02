@@ -69,7 +69,7 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
     const {rss=[],tg,tgKanallar=[],yerli,havaYoxla=()=>false}=axin;
     // Video bəzən xəbər səhifəsindən sonra Instagram-a qoyulur.
     // Yalnız təsdiqli yerli video elanı ikinci baxış ala bilər.
-    const yeni=new Map(), video=new Map(), gec=new Map();
+    const yeni=new Map(), video=new Map(), gec=new Map(), yerliVideo=new Map();
     const qeyd=(ad,t,x,isare=false)=>{
       if (!(t<=now && Q.montajQal(now-t)>0) || havaYoxla(x) || Q.proqnoz(x)) return;
       const az=Q.azHadise(x);
@@ -79,6 +79,10 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       }
       // Beynəlxalq reportaj hesabın oxunuşunu tezləşdirir. Dərc qaydası ayrıca qalır.
       if ((az===false && !Q.beynelxalqVideo(ad)) || (!isare && az!==true)) return;
+      // Təsdiqli yerli video elanı xarici xəbərlərdən əvvəl oxunur.
+      // İlk seçim növbəsi dəyişir, sorğu büdcəsi və təsdiq şərtləri qalır.
+      if (isare && env.VIDEO_YERLI_XEBER==="1" && require("./yerli-xeber.cjs").mekan(x)===true)
+        yerliVideo.set(ad,Math.max(yerliVideo.get(ad)||0,t));
       const set=isare ? video : yeni;
       // Dəqiqə ilə göstərilən tarix oxunuşdan 59 saniyə geridə qala bilər.
       const son=t+(x.nov==="rss" && t%60000===0 ? 59999 : 0);
@@ -95,8 +99,11 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
         }
     const yerliLent=yerli?.oxu?.(now,[]);
     for (const x of [...rss,...(yerliLent?.meqaleler || [])]) {
-      if (x?.lang==="az" && x.category!=="dunya" && x.source && yerliSayt(x.source,x.sourceUrl))
-        qeyd(x.source,Date.parse(x.publishedAt),{...x,nov:"rss",m:"xeber",text:x.summary},x.video===true);
+      if (x?.lang==="az" && x.category!=="dunya" && x.source && yerliSayt(x.source,x.sourceUrl)) {
+        const isare=x.video===true || (env.VIDEO_YERLI_XEBER==="1" &&
+          (/v[iİ]deo|görüntü/iu.test(x.title) || /[-_]video(?:[-_.\/]|$)/i.test(x.sourceUrl.split(/[?#]/,1)[0])));
+        qeyd(x.source,Date.parse(x.publishedAt),{...x,nov:"rss",m:"xeber",text:x.summary},isare);
+      }
     }
     for (const x of yerliLent?.siqnallar || [])
       qeyd(x.source,Date.parse(x.publishedAt),{...x,nov:"elan",m:"xeber",lang:"az"},true);
@@ -135,7 +142,8 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       let i=-1;
       const pay=novbeNo%6===5;
       if (ireli<2 && !(pay && qalan.some(m=>m.elaveYerli))) {
-        i=qalan.findIndex(ustun(aktiv(video)));
+        i=qalan.findIndex(ustun(aktiv(yerliVideo)));
+        if (i<0) i=qalan.findIndex(ustun(aktiv(video)));
         if (i<0) i=qalan.findIndex(ustun(ikinci));
         if (i<0) i=qalan.findIndex(ustun(aktiv(yeni)));
       }
@@ -186,7 +194,8 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
       }
       return r;
     };
-    const siqnal=()=>AbortSignal.any([bitir,AbortSignal.timeout(sira.length<=2 ? 9000 : 4500)]);
+    // Az hesablı dövrədə gec cavabı da qəbul et. Ümumi 24 saniyəlik hədd qalır.
+    const siqnal=()=>AbortSignal.any([bitir,AbortSignal.timeout(sira.length<=2 ? 16000 : 4500)]);
     try {
       const nom=await igNomre({...env,FB_GRAPH_VERSION:ver},graph,siqnal(),now);
       if (nom.sus) saxla(indi()+FASILE,"limit");
@@ -302,7 +311,9 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
     const out=[];
     if (!bitdi) for (const m of list) {
       const k=kes(m);
-      if (!m.ad || k?.hal!=="ok" || !(k.alindi<=now)) continue;
+      // Müvəqqəti vaxt xətası əvvəlki uğurlu elanla eyni redaksiyanın
+      // açıq məqaləsini tutuşdurmağa mane olmasın.
+      if (!m.ad || !["ok","vaxt","sebeke"].includes(k?.hal) || !(k.alindi<=now)) continue;
       for (const x of k.media||[]) {
         if (x.media_type!=="VIDEO" || x.media_url || !x.caption ||
             !Q.tezePenceresinde(now-Date.parse(x.timestamp)) || VK.muxalifetMetn(x.caption)) continue;

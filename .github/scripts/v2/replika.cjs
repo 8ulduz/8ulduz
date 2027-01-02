@@ -95,7 +95,7 @@ function berpa(ilkin,y,son) {
 }
 async function dinle(file,y,son,{env,fetch,log,al}={}) {
   if (!al && !env?.GEMINI_API_KEY) return null;
-  const aralar=(y.replika_aralari || y.xarici_aralar).filter(([b])=>b<son).map(([b,s])=>[b,Math.min(s,son)]);
+  const aralar=(y.replika_aralari?.length ? y.replika_aralari : y.xarici_aralar).filter(([b])=>b<son).map(([b,s])=>[b,Math.min(s,son)]);
   const rows=[];
   for(let i=0;i<aralar.length;) {
     const qrup=i, ilk=aralar[i][0];
@@ -134,7 +134,7 @@ function nitqsiz(y) {
 }
 async function sesNovu(file,y,son,{env,fetch,log,qisa}={}) {
   if (qisa) return qisa(file,y,son);
-  const aralar=(y?.replika_aralari || y?.xarici_aralar || []).filter(([b])=>b<son).map(([b,s])=>[b,Math.min(s,son)]);
+  const aralar=(y?.replika_aralari?.length ? y.replika_aralari : y?.xarici_aralar || []).filter(([b])=>b<son).map(([b,s])=>[b,Math.min(s,son)]);
   if (!aralar.length) return "";
   let nitq="";
   for (let i=0;i<aralar.length;i+=12) {
@@ -146,7 +146,7 @@ async function sesNovu(file,y,son,{env,fetch,log,qisa}={}) {
   }
   return nitq;
 }
-// Sahib videosu keyfiyyətə görə dayanmır. Əvvəl tam yazı, sonra səsin növü.
+// Sahib və təsdiqlənmiş yerli xəbər üçün əvvəl tam yazı, sonra səsin növü.
 // Mənalı nitq yoxdursa orijinal səs qalır. Nitq varsa vaxtlı yazı yenidən alınır.
 async function sahibNitq(file,ilkin,son,o={}) {
   const hazir=ehtiyat(ilkin,son);

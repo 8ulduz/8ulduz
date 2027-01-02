@@ -1322,3 +1322,16 @@ test("Kadr fərziyyəsi mənbəni əvəz etmir, mənbə ziddiyyəti qüvvədədi
     assert.equal(r.onizle.length,0);
   }
 });
+
+test("Təsdiqli yerli xəbərdə mühit səsi yenidən dinlənir, qeyri-müəyyən səs buraxılmır",async()=>{
+  for(const cavab of ["",null,"Hold the rope"]){
+    let yoxla=0;
+    const r=boruOrtaq(tmp(),{env:{VIDEO_V2_CANLI:"1",VIDEO_YERLI_XEBER:"1"},duration:4,
+      yaz:()=>({audio:true,dil:"en",dil_p:.41,soz:1,bos_xarici:1,
+        xarici_aralar:[[0.4,3.2],[3.6,4]],hisseler:[{b:1,s:1.4,m:"Ah"}]}),
+      nitqNovu:async()=>{yoxla++;return cavab;},replikaDinle:async()=>null});
+    await r.hesabat;
+    assert.equal(yoxla,1,r.log.join("\n"));
+    assert.equal(r.posts.length,cavab===""?1:0,r.log.join("\n"));
+  }
+});
