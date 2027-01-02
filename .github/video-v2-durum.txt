@@ -26,7 +26,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 195 ms · 09:22:34
 v2 mərhələ: xeber kadr +2142 ms, cəm 2337 ms · 09:22:36
 v2 mərhələ: xeber yoxlama +532 ms, cəm 2869 ms · 09:22:37
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 09:22:39
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 1 fasiləsiz yerli xəbər 1, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 48 xəbər açıq gün AZ 7 digər 1 təsdiq 1 şəxsi 14, instagram son 60 dəq 1 fasiləsiz yerli xəbər 1, əlavə qəbz 8 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 14, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 1 şəxsi 2
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14166dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10716dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10763dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11206dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6713dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3919dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 secim: 302 ms — gələn 278, blok 10, köhnə 0, təkrar 104, sahib 0, təc
 v2 fetch: TG axtarışı 30000 ms, cavab 90/92, keş 1, müddət 2980 ms, yeni video yoxdur, əskik azernews
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
