@@ -37,8 +37,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 96 ms · 00:23:53
 v2 mərhələ: xeber kadr +1210 ms, cəm 1306 ms · 00:23:54
 v2 mərhələ: xeber yoxlama +356 ms, cəm 1662 ms · 00:23:54
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 00:24:02
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13628dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10178dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10225dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10668dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6175dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3381dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 1/6 digər 0/4
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13629dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10178dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10225dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10669dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6175dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3381dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +91,5 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 2848 ms — gələn 178, blok 10, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 34, geniş 0, 10dəq-az 0, kvota-az 0
 v2 montaj: baxis cəhd 1 · 00:27:16
 v2 tesdiq: tg-vesti_az/103169 — təsdiq müddəti bitdi
+v2 mix: Instagram Reels baxışları 1205, mövzular 17
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, son saatda 0
