@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs"), path = require("path");
 
 const root = path.join(__dirname, "..");
-const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const read = f => fs.readFileSync(path.join(root, f), "utf8").replace(/\r\n/g, "\n");
 
 // Bütün iş axınları, istisnasız (sahib 2026-12-10: «birdəki youtube yə video getmir»). 2026-12-09 #793 video-eman.cjs-i youtube.cjs və
 // tiktok.cjs-ə qoşdu; test yalnız sosial-video.yml və video-yeniden.yml-i yoxlayırdı — youtube.yml və tiktok.yml-in siyahısında
