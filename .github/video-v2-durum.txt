@@ -1,7 +1,3 @@
-v2 montaj: sahib nitq replika cəhd 9 · 07:00:33
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 367 s · 07:00:53
-v2 mərhələ: xeber endirme +0 ms, cəm 230 ms · 07:00:53
-v2 mərhələ: xeber kadr +6699 ms, cəm 6929 ms · 07:01:00
 v2 mərhələ: xeber yoxlama +0 ms, cəm 6929 ms · 07:01:00
 v2 montaj: xeber rss-4e192e0d7e7e4e26a913 — Mənbədə qeyd olunan hücum nəticəsində yaranan tüstü. · 07:01:13
 v2 montaj: xeber yoxlama redd cəhd 1 · 07:01:13
@@ -22,7 +18,6 @@ v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əs
 v2 montaj: sahib basliq fakt cəhd 324 · 07:02:50
 v2 montaj: sahib cəhd 2 · 07:02:59
 v2 mərhələ: sahib endirme +0 ms, cəm 8232 ms · 07:03:07
-v2 sahib: 1 növbədə, təzə 1: 2139254873807831170
 v2 mərhələ: sahib kadr +8029 ms, cəm 16261 ms · 07:03:15
 v2 mərhələ: sahib yoxlama +0 ms, cəm 16261 ms · 07:03:15
 v2 mərhələ: sahib basliq +0 ms, cəm 16261 ms · 07:03:15
@@ -75,13 +70,6 @@ v2 mix: facebook son 60 dəq 3 fasiləsiz yerli xəbər 2, əlavə qəbz 6 Reels
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14028dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10578dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10625dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11068dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6575dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3781dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2139254873807831170
 v2 montaj: sahib cəhd 3 · 07:05:03
-v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 skip: tg-mediaaznews/219992 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ və İsrailin İrana qarşı hərbi zərbələrini bərpa etməsi.)
 v2 skip: 2139217620826304589 — mövzu seçimi bağlıdır
@@ -93,3 +81,15 @@ v2 sahib: 2 növbədə, təzə 2: 2139222296971612332 2139254873807831170
 v2 secim: 8021 ms — gələn 228, blok 5, köhnə 0, təkrar 101, sahib 2, təcili 0, az 0, dünya 91, geniş 0, 10dəq-az 0, kvota-az 0
 v2 fetch: əlavə lent 59/64, fasilə 5, müddət 17366 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: TG axtarışı 30706 ms, cavab 0/92, keş 91, müddət 17389 ms, yeni video yoxdur, əskik azernews
+v2 mərhələ: sahib endirme +0 ms, cəm 8334 ms · 07:05:11
+v2 mərhələ: sahib kadr +478 ms, cəm 8813 ms · 07:05:12
+v2 mərhələ: sahib yoxlama +487 ms, cəm 9300 ms · 07:05:12
+v2 mərhələ: sahib basliq +19 ms, cəm 9319 ms · 07:05:12
+v2 fetch: AnewZ RSS 3/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 12, YT fasilədə 3/72
+v2 fetch: yerli sayt 8/24, YouTube 22/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 63, təzə sayt/yt/fb 7/4/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, xezerxeber.az xeta, baku.tv xeta, www.bakupost.az xeta, gencexeber.az xeta, www.aznews.az xeta, azpolitika.info xeta, medianews.az xeta, bax.tv xeta, interpress.az xeta, tribuna.az xeta, patrulaz.az xeta, kart_vaxt 44, lent_vaxt 3, FB public_content_access
+v2 fetch: yerli dövrə 30706 ms, müddət 19099 ms, sayt fasilə 5, YT fasilə 3
+v2 fetch: YT sıra ok,kvaxt,lvaxt,lvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,lvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,ok,xeta,ok,xeta,xeta,icaze,ok,icaze,ok,ok,xeta,xeta,ok,xeta,xeta,icaze,xeta,icaze,ok,xeta,xeta,xeta,xeta,ok FB sıra vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
