@@ -28,11 +28,8 @@ v2 mərhələ: xeber endirme +0 ms, cəm 497 ms · 08:28:51
 v2 mərhələ: xeber kadr +1170 ms, cəm 1667 ms · 08:28:52
 v2 mərhələ: xeber yoxlama +540 ms, cəm 2207 ms · 08:28:53
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:29:10
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 40 s · 08:29:44
-v2 post: sahib 2139260395382620519 — natamam, qəbz telegram, instagram
 v2 mərhələ: xeber endirme +0 ms, cəm 788 ms · 08:29:44
-v2 sahib: 2139260395382620519 natamam, nəticə çatdı
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 0/4
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14113dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10662dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10710dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11153dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6660dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3865dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -73,23 +70,26 @@ v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14115dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11155dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3868dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 1
+v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3868dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 6dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
+v2 skip: 2133452331018576045 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138009664679772304 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137798272811246044 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138015695908778369 — əvvəlki göndəriş bağlanıb və ya cavab gözlənilir
+v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-globalinfo_az/53017 — təhlükəsizlik rəddi yapışıqdır (qan: Hava hücumu)
-v2 skip: ig-18421621930095576 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139262922576609758 — mövzu seçimi bağlıdır
-v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İranın Məşhəd şəhərinə ABŞ və İsrail tərəfindən zərbə endirilib.)
 v2 skip: 2139246857159077971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
-v2 skip: tg-publika_az1/55001 — eyni video
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3868dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 6dəq keçdi
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 14119dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10668dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10716dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11159dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6666dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3871dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 15871 ms — gələn 266, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 1, az 0, dünya 130, geniş 0, 10dəq-az 1, kvota-az 0
-v2 fetch: IG sıra kes/1667/8/5/0,kes/1298/8/6/0,kes/1947/8/6/0,kes/544/8/3/3,kes/251/8/1/0,kes/1134/8/4/4,kes/175/8/4/0,kes/105/8/3/3,vaxt/2363/8/2/2,kes/375/8/3/3,kes/444/8/3/1,kes/414/8/7/7,kes/616/8/3/3,kes/860/8/5/5,sebeke/-/0/0/0,kes/1868/8/8/8,kes/1637/8/6/6,kes/138/8/8/8,kes/1457/8/6/0,-,kes/208/8/1/0,kes/682/8/2/0,-,kes/2617/8/1/0,kes/4389/8/1/0,-,kes/4634/8/5/3,kes/4423/8/0/0,-,kes/4187/8/2/1,vaxt/-/0/0/0,kes/3687/8/6/6,vaxt/-/0/0/0,kes/3137/8/3/3,kes/3023/8/3/0,kes/996/8/8/0,kes/2648/8
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 fetch: əlavə lent 3/3, fasilə 5, müddət 1333 ms, natamam
-v2 fetch: AnewZ TV RSS 7/9, TikTok fasilə
-v2 sec: demon başladı
-v2 canli: başlanğıc rejimi canli
+v2 secim: 353 ms — gələn 161, blok 3, köhnə 0, təkrar 100, sahib 0, təcili 0, az 0, dünya 32, geniş 0, 10dəq-az 0, kvota-az 0
