@@ -33,7 +33,6 @@ v2 mərhələ: sahib yoxlama +557 ms, cəm 12118 ms · 06:52:17
 v2 mərhələ: sahib nitq +97 ms, cəm 12215 ms · 06:52:18
 v2 montaj: sahib 2139222296971612332 — xarici replikalar səslə tutuşmadı · 06:52:50
 v2 montaj: sahib nitq replika cəhd 8 · 06:52:50
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 11:06:10 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 xəbər növbə 11:04:41 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14018dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10567dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10614dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11057dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6564dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3770dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 secim: 10725 ms — gələn 236, blok 9, köhnə 0, təkrar 101, sahib 0, tə
 v2 fetch: əlavə lent 4/4, fasilə 5, müddət 1475 ms, natamam
 v2 fetch: AnewZ RSS 6/7, TikTok fasilə
 v2 fetch: AnewZ TV RSS 8/10, TikTok fasilə
+v2 sec: demon başladı
