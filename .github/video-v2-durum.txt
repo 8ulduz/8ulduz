@@ -5,9 +5,6 @@ v2 montaj: xeber tg-modern_azz/97433 — siyasi hökm: ABŞ və İsrailin zərb�
 v2 montaj: xeber yoxlama siyasi cəhd 2 · 08:20:43
 v2 ölçü: sahib axtaris 8 s, boya 48 s (11), qelem 0 s (0), cem 90 s, video 27 s, 480x554, yuk 5.1 · 08:21:16
 v2 mərhələ: sahib son-kadr +95422 ms, cəm 313425 ms · 08:21:16
-v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14105dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10655dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10702dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11145dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6652dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3858dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 6 növbədə, təzə 2: 2139254873807831170 2139260395382620519
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 1
 v2 post: instagram — son 24 saatda API ilə 68/100
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 0 şəxsi 1
@@ -70,26 +67,29 @@ v2 mərhələ: sahib nitq +0 ms, cəm 16904 ms · 08:24:58
 v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı · 08:24:58
 v2 montaj: sahib nitq replika cəhd 70 · 08:24:58
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:24:58
+v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 0 şəxsi 1
+v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 14108dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10658dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10705dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11148dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6655dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3861dəq sahibin videosu artıq paylaşılıb | ig-18152709922575182 2dəq keçdi | ig-18212402866374808 9dəq keçdi
+v2 sahib: 2 növbədə, təzə 1: 2139254873807831170
+v2 montaj: sahib cəhd 14 · 08:25:14
+v2 mərhələ: sahib endirme +0 ms, cəm 874 ms · 08:25:15
+v2 mərhələ: sahib kadr +729 ms, cəm 1603 ms · 08:25:16
+v2 mərhələ: sahib yoxlama +605 ms, cəm 2208 ms · 08:25:16
+v2 mərhələ: sahib nitq +21 ms, cəm 2229 ms · 08:25:16
+v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
+v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
+v2 skip: 2139260395382620519 — sahibin videosu artıq paylaşılıb
+v2 skip: tg-globalinfo_az/53017 — təhlükəsizlik rəddi yapışıqdır (qan: Hava hücumu)
+v2 skip: ig-18421621930095576 — texnologiya videosu sahibin qərarı ilə dayandırılıb
+v2 skip: 2139262922576609758 — mövzu seçimi bağlıdır
 v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İranın Məşhəd şəhərinə ABŞ və İsrail tərəfindən zərbə endirilib.)
 v2 skip: 2139246857159077971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 7, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 0 şəxsi 1
-v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 14108dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10658dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10705dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11148dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6655dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3861dəq sahibin videosu artıq paylaşılıb | ig-18152709922575182 2dəq keçdi | ig-18212402866374808 9dəq keçdi
+v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 14109dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10658dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10705dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11148dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6655dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3861dəq sahibin videosu artıq paylaşılıb | ig-18152709922575182 2dəq keçdi | ig-18212402866374808 10dəq keçdi
 v2 sahib: 2 növbədə, təzə 1: 2139254873807831170
-v2 secim: 15597 ms — gələn 269, blok 6, köhnə 0, təkrar 102, sahib 2, təcili 0, az 0, dünya 133, geniş 0, 10dəq-az 0, kvota-az 0
-v2 montaj: sahib cəhd 14 · 08:25:14
-v2 fetch: TG axtarışı 34526 ms, cavab 1/92, keş 90, müddət 33023 ms, yeni video yoxdur, əskik azernews
-v2 fetch: AnewZ RSS 0/6, TikTok fasilə
-v2 fetch: AnewZ TV RSS 1/6, TikTok fasilə
-v2 fetch: FB təzə cavab 0/27, redaksiya lenti 11, YT fasilədə 3/72
-v2 fetch: yerli sayt 5/25, YouTube 7/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 82, təzə sayt/yt/fb 14/1/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, baku.ws xeta, ntv.az xeta, modern.az xeta, olke.az xeta, www.bakupost.az xeta, gencexeber.az xeta, azpolitika.info xeta, medianews.az xeta, bax.tv xeta, interpress.az xeta, tribuna.az xeta, patrulaz.az xeta, lent_404 2, lent_vaxt 60, FB
-v2 fetch: yerli dövrə 34525 ms, müddət 33032 ms, sayt fasilə 4, YT fasilə 3
-v2 fetch: YT sıra ok,ok,ok,ok,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,ok,lvaxt,ok,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,ok,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,l404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,l404,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt
-v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,ok,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,ok,ok,xeta,icaze,xeta,icaze,ok,xeta,xeta,xeta,xeta,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 mərhələ: sahib endirme +0 ms, cəm 874 ms · 08:25:15
-v2 fetch: IG sıra kes/1224/8/5/0,kes/855/8/6/0,kes/1504/8/6/0,kes/100/8/3/3,kes/585/8/2/1,kes/691/8/4/4,kes/1816/8/4/0,sebeke/3851/8/3/3,vaxt/1920/8/2/2,vaxt/2281/8/3/3,ok/1/8/3/1,vaxt/2837/8/5/5,kes/173/8/3/3,kes/417/8/5/5,sebeke/-/0/0/0,kes/1425/8/8/8,kes/1194/8/6/6,kes/1635/8/8/8,kes/1014/8/6/0,-,vaxt/1352/8/1/0,kes/239/8/2/0,-,kes/2174/8/1/0,kes/3945/8/1/0,-,kes/4191/8/5/3,kes/3979/8/0/0,-,kes/3743/8/2/1,vaxt/-/0/0/0,kes/3243/8/6/6,vaxt/-/0/0/0,kes/2693/8/3/3,kes/2579/8/3/0,kes/552/8/8/0,kes
-v2 fetch: AnewZ RSS 7/7, TikTok fasilə
-v2 mərhələ: sahib kadr +729 ms, cəm 1603 ms · 08:25:16
-v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
-v2 mərhələ: sahib yoxlama +605 ms, cəm 2208 ms · 08:25:16
-v2 mərhələ: sahib nitq +21 ms, cəm 2229 ms · 08:25:16
+v2 secim: 26692 ms — gələn 268, blok 6, köhnə 0, təkrar 102, sahib 2, təcili 0, az 0, dünya 133, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: sahib növbəsi 160
