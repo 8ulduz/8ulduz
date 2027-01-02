@@ -32,7 +32,6 @@ v2 montaj: sahib nitq replika cəhd 63 · 06:17:44
 v2 montaj: sahib cəhd 2 · 06:17:50
 v2 mərhələ: sahib endirme +0 ms, cəm 126 ms · 06:17:50
 v2 mərhələ: sahib kadr +445 ms, cəm 570 ms · 06:17:50
-v2 post: instagram — son 24 saatda API ilə 61/100
 v2 mərhələ: sahib yoxlama +414 ms, cəm 984 ms · 06:17:51
 v2 mərhələ: sahib nitq +15 ms, cəm 999 ms · 06:17:51
 v2 sahib: 2139236420363411790 natamam, nəticə çatdı
@@ -93,3 +92,4 @@ v2 fetch: yerli sayt 21/24, YouTube 64/68 (72), YT API xeta, Facebook icaze (27)
 v2 fetch: yerli dövrə 32360 ms, müddət 22716 ms, sayt fasilə 5, YT fasilə 4
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,kvaxt,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,kvaxt
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze,xeta,xeta,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
