@@ -21,7 +21,6 @@ v2 montaj: baxis 2139301544591831164 — danışıq yazılmadı, xarici nitq ola
 v2 montaj: baxis nitq nitq cəhd 1 · 12:04:49
 v2 montaj: baxis cəhd 4 · 12:04:57
 v2 gecikme: tg-azerbaycanfhn/17541 — FHN Mətbuat xidmətinin məlumatı — aşkar 144 s, endirmə 0 s, tərcümə 10 s, montaj 146 s, yükləmə 64 s, cəmi 370 s, təzə facebook=https://www.facebook.com/reel/3032342360493092 instagram=https://www.instagram.com/reel/DhsVcfGRcH8/
-v2 mix: facebook son 60 dəq 4 fasiləsiz yerli xəbər 4, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 55 xəbər açıq gün AZ 16 digər 1 təsdiq 1 şəxsi 16, instagram son 60 dəq 3 fasiləsiz yerli xəbər 3, əlavə qəbz 0 xəbər açıq gün AZ 14 digər 1 təsdiq 1 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 1 şəxsi 6
 v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 14329dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10879dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10926dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11369dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6876dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 4082dəq sahibin videosu artıq paylaşılıb | 2139320516968403165 47dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 84 · 12:06:04
@@ -75,15 +74,6 @@ v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 14330dəq 
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-anewzazerbaijani/4816 — İraqın Kərbəla şəhərinə hava zərbəsi endirilib. · 12:07:06
 v2 montaj: xeber yoxlama redd cəhd 1 · 12:07:06
-v2 skip: tg-fanat_az/32559 — mövzu seçimi bağlıdır
-v2 skip: 2139307464717668390 — mövzu seçimi bağlıdır
-v2 skip: 2139301179976777933 — təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
-v2 skip: 2139300668754034906 — mövzu seçimi bağlıdır
-v2 skip: tg-lent_az/85518 — təhlükəsizlik rəddi yapışıqdır (qan: Hava zərbələri nəticəsində dağıntılar baş verib.)
-v2 skip: tg-xqazeti/44022 — təhlükəsizlik rəddi yapışıqdır (qan: Kərbəla vilayətinə təkrar zərbə endirilib.)
-v2 skip: ig-18124436411617611 — mövzu seçimi bağlıdır
-v2 skip: 2139295638651015571 — mövzu seçimi bağlıdır
-v2 skip: 2139295278330958225 — mövzu seçimi bağlıdır
 v2 skip: 2139291609292325106 — mövzu seçimi bağlıdır
 v2 skip: 2139291608491192448 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-bakupost/29034 — eyni hadisə barədə artıq iki xəbər var
@@ -93,3 +83,13 @@ v2 mix: facebook son 60 dəq 4 fasiləsiz yerli xəbər 4, əlavə qəbz 0 Reels
 v2 az: 7 namizəd (başqa 6, təhlükəsizlik 1): 2135726299671142863 14331dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10880dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10927dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11370dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6877dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 4083dəq sahibin videosu artıq paylaşılıb | 2139320516968403165 48dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1143 ms — gələn 269, blok 24, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 91, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/241/8/5/0,kes/1893/8/6/0,kes/3847/8/8/0,ok/1/8/4/4,kes/1743/8/0/0,kes/271/8/2/2,kes/3546/8/2/0,kes/3607/8/3/3,kes/3787/8/1/1,kes/1773/8/2/2,kes/31/8/2/0,kes/211/8/3/3,kes/3365/8/2/2,kes/3335/8/1/1,kes/3245/8/2/1,kes/1833/8/8/8,kes/1532/8/6/6,kes/1652/8/8/8,kes/4117/8/5/0,kes/6880/8/3/0,kes/1984/8/2/0,kes/1863/8/3/0,-,kes/6970/8/1/0,kes/4087/8/1/0,kes/6519/8/3/2,kes/6309/8/4/3,kes/6219/8/0/0,kes/6099/8/3/3,kes/5979/8/2/1,kes/5889/8/3/1,kes/5679/8/6/6,kes/5439/8/4/3,kes/5228/
+v2 fetch: əlavə lent 43/63, fasilə 6, müddət 17004 ms, Günün Səsi format, Qarabağ Media xeta, Femida.az vaxt, DSMF vaxt, Məşğulluq Agentliyi vaxt, DOST Agentliyi vaxt, Gəncə ŞİH vaxt, Ağdaş RİH vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, Naftalan ŞİH vaxt, İmişli RİH vaxt, Oğuz RİH vaxt, Xocavənd RİH vaxt, Qəbələ RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 19, YT fasilədə 5/72
+v2 fetch: yerli sayt 25/25, YouTube 67/67 (72), YT API playlist_404, Facebook icaze (27), icazə 0, limit 0, xəta 0, təzə sayt/yt/fb 13/3/0, FB public_content_access
+v2 fetch: yerli dövrə 30001 ms, müddət 17004 ms, sayt fasilə 4, YT fasilə 5
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: sahib növbəsi 168
+v2 fetch: dəqiqəlik lent 31-ci saniyədə hazırdır
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
