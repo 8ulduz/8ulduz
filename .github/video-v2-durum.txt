@@ -75,12 +75,6 @@ v2 mix: facebook son 60 dəq 2 fasiləsiz yerli xəbər 2, əlavə qəbz 1 Reels
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10641dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11085dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6591dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3797dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 skip: 2139230552993448258 — mövzu seçimi bağlıdır
@@ -93,3 +87,9 @@ v2 mix: facebook son 60 dəq 2 fasiləsiz yerli xəbər 2, əlavə qəbz 1 Reels
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14045dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10594dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10642dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11085dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6592dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3797dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 9793 ms — gələn 238, blok 7, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 100, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 58/63, fasilə 6, müddət 12376 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 19, YT fasilədə 3/72
+v2 fetch: yerli sayt 24/24, YouTube 66/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 3, təzə sayt/yt/fb 15/0/0, kart_vaxt 1, kart_format 2, FB public_content_access
+v2 fetch: yerli dövrə 32919 ms, müddət 13273 ms, sayt fasilə 5, YT fasilə 3
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,kvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
