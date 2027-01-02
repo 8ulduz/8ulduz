@@ -331,3 +331,26 @@ test("RSS-də yenilənmiş tarix ilk vaxtı dəyişmir və xarici kateqoriya yen
   }
   assert.equal(say,1);
 });
+
+test("YouTube ehtiyatı gecikən TV-ni gözləmir, dayandırılandan sonra cavab saxlanmır",async t=>{
+  for (const dayan of [false,true]) {
+    let burax,bitir,say=0;
+    const tvGozle=new Promise(r=>burax=r), ytGozle=new Promise(r=>bitir=r);
+    const tv={kanallar:()=>[{}],oxu:async()=>{await tvGozle;return [];}};
+    const yt={kanallar:()=>[{}],meqaleler:a=>a,oxu:async()=>{throw Error("lent");},
+      ehtiyat:()=>async()=>{say++;await ytGozle;return [row];}};
+    const axin=A.izle({env:{...env,VIDEO_MENBE_30:"1"},indi:()=>now,
+      tv,yt,fb:bos,lent:{oxu:async()=>true}});
+    t.after(()=>{bitir();burax();axin.dayan();});
+    const is=axin.yenile();
+    await new Promise(r=>setImmediate(r));
+    assert.equal(say,1);
+    if (dayan) axin.dayan();
+    bitir();
+    await new Promise(r=>setImmediate(r));
+    assert.deepEqual(axin.oxu(now,[]).meqaleler,dayan?[]:[row]);
+    burax();
+    await is;
+    assert.equal(say,1);
+  }
+});

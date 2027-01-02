@@ -297,3 +297,18 @@ test("YouTube ehtiyat sorğusu 429 fasiləsinin sonunu gözləyir, 404 boş uğu
   assert.deepEqual(codes,["http_429","playlist_404","ok"]);
   assert.equal(n,3);
 });
+
+test("YouTube dövrəsinin bitməsi bütün kanallara 15 dəqiqəlik fasilə qoymur",async()=>{
+  const ac=new AbortController(), codes=[];
+  let ilk=true;
+  const back=Y.ehtiyat({izle:true,env:apiEnv,f:async u=>{
+    if (ilk) {ilk=false;ac.abort();throw ac.signal.reason;}
+    if (u.startsWith("https://oauth2.")) return Response.json({access_token:"demo",scope});
+    return Response.json({items:u.includes("playlistItems")?[sample]:[]});
+  }});
+  const run=(ms,signal)=>back([report],{now:now+ms,signal,hal:k=>codes.push(k)});
+  assert.deepEqual(await run(0,ac.signal),[]);
+  assert.deepEqual(await run(28000,new AbortController().signal),[]);
+  assert.equal((await run(30000,new AbortController().signal)).length,1);
+  assert.deepEqual(codes,["vaxt","ok"]);
+});
