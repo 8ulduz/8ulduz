@@ -30,13 +30,6 @@ v2 mərhələ: sahib basliq +55 ms, cəm 13604 ms · 06:14:22
 v2 gecikme: 2139226429183193158 — İranın hava hücumlarından sonra israillilər sığınacaqlara qaçdılar. — aşkar 3763 s, endirmə 0 s, tərcümə 4 s, montaj 303 s, yükləmə 82 s, cəmi 4163 s, təzə deyil facebook=https://www.facebook.com/reel/1214294397822673 instagram=https://www.instagram.com/reel/DhrtOs8AGez/ telegram=https://t.me/sekkizulduz_az/2375
 v2 mərhələ: sahib ffmpeg +7185 ms, cəm 20789 ms · 06:14:29
 v2 mərhələ: sahib son-kadr +1555 ms, cəm 22344 ms · 06:14:30
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13978dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10527dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10575dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11018dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6525dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3730dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 5 növbədə, təzə 3: 2139222296971612332 2139243141899169989 2139236420363411790
-v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13978dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10528dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10575dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11018dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6525dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3730dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 5 növbədə, təzə 3: 2139222296971612332 2139243141899169989 2139236420363411790
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 3 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 3, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 2 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 2, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13978dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10528dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10575dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11018dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6525dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3731dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 4 növbədə, təzə 2: 2139222296971612332 2139236420363411790
@@ -71,9 +64,19 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 13979dəq sahibin videosu art�
 v2 sahib: 4 növbədə, təzə 2: 2139222296971612332 2139236420363411790
 v2 post: telegram — göndəriş alınmadı (vaxt bitdi)
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 3 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13979dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10529dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10576dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11019dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6526dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3732dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 4 növbədə, təzə 2: 2139222296971612332 2139236420363411790
+v2 sahib: 2139179877450256423 natamam, nəticə çatdı
+v2 post: 2139179877450256423 — İranda hədəf alınan nöqtələr — facebook, instagram
+v2 merhele: 2139179877450256423 — aşkar 15186 s, endirmə 1 s, tərcümə 6 s, montaj 30 s, yükləmə 134 s, cəmi 15376 s
+v2 gecikme: 2139179877450256423 — İranda hədəf alınan nöqtələr — aşkar 15186 s, endirmə 1 s, tərcümə 6 s, montaj 30 s, yükləmə 134 s, cəmi 15376 s, təzə deyil facebook=https://www.facebook.com/reel/1723832742461823 instagram=https://www.instagram.com/reel/DhrtZW5uueK/
+v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 3 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13980dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10529dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10576dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11019dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6526dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3732dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 4 növbədə, təzə 2: 2139222296971612332 2139236420363411790
+v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: 2139179877450256423 — sahibin videosu artıq paylaşılıb
 v2 skip: 2139243141899169989 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 skip: ig-18167212447505849 — mövzu seçimi bağlıdır
@@ -85,11 +88,8 @@ v2 skip: 2139203907762974882 — mövzu seçimi bağlıdır
 v2 skip: 2139202521864577332 — mövzu seçimi bağlıdır
 v2 skip: 2139201567643312284 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 4, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 3 xəbər açıq gün AZ 4 digər 0 təsdiq 0 şəxsi 3, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13979dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10529dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10576dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11019dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6526dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3732dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13980dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10529dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10576dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11020dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6526dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3732dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 4 növbədə, təzə 2: 2139222296971612332 2139236420363411790
-v2 secim: 9503 ms — gələn 218, blok 9, köhnə 0, təkrar 103, sahib 4, təcili 0, az 0, dünya 78, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 155
-v2 sahib: 2139179877450256423 natamam, nəticə çatdı
-v2 post: 2139179877450256423 — İranda hədəf alınan nöqtələr — facebook, instagram
-v2 merhele: 2139179877450256423 — aşkar 15186 s, endirmə 1 s, tərcümə 6 s, montaj 30 s, yükləmə 134 s, cəmi 15376 s
-v2 gecikme: 2139179877450256423 — İranda hədəf alınan nöqtələr — aşkar 15186 s, endirmə 1 s, tərcümə 6 s, montaj 30 s, yükləmə 134 s, cəmi 15376 s, təzə deyil facebook=https://www.facebook.com/reel/1723832742461823 instagram=https://www.instagram.com/reel/DhrtZW5uueK/
+v2 secim: 7373 ms — gələn 218, blok 9, köhnə 0, təkrar 102, sahib 4, təcili 0, az 0, dünya 78, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: IG sıra kes/1259/8/5/0,kes/877/8/6/0,kes/564/8/6/0,kes/500/8/3/3,kes/1379/8/4/4,kes/914/8/4/4,kes/38/8/2/1,kes/1686/8/3/3,kes/1162/8/2/2,kes/173/8/2/2,kes/1564/8/4/1,kes/978/8/5/5,vaxt/2184/8/4/4,kes/625/8/5/5,kes/595/8/1/1,kes/433/8/8/8,kes/367/8/6/6,kes/240/8/8/8,kes/1041/8/5/0,kes/2395/8/3/0,kes/1469/8/3/0,kes/1192/8/3/0,hesab/-/0/0/0,kes/4145/8/1/0,kes/1499/8/0/0,kes/3810/8/3/2,kes/3596/8/5/3,vaxt/9979/8/0/0,kes/3375/8/3/3,kes/3162/8/2/1,kes/3068/8/3/1,kes/2945/8/6/6,kes/2850/8/4/3
+v2 post: instagram — https://www.instagram.com/reel/DhrthhkveKw/
