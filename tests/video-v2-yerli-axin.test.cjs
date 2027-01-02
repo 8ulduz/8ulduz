@@ -275,3 +275,59 @@ test("Mənbə mətni köhnə xəbəri təsdiqləyəndə hazır video getmir və 
     rezerv:async()=>{rezerv++;return {ok:false};}});
   assert.equal(rezerv,1);
 });
+
+test("Dəqiqəlik lentdə yalnız linkdə video yazılıbsa gecikən pleyer seçimdən ayrı hazırlanır",async t=>{
+  const cfg={...env,VIDEO_MENBE_30:"1",VIDEO_YERLI_XEBER:"1"};
+  const q={...row,source:"Qafqazinfo",title:"Paytaxt boşaldı, Qəbələyə axın başladı",
+    sourceUrl:"https://www.qafqazinfo.az/news/detail/qebeleye-axin-video-533961",video:false};
+  const frame="https://bax.tv/embed/230785.html",file="https://cdn2.bax.tv/5553/1798142283.mp4";
+  let indi=now,say=0,burax,player=0;
+  const wait=new Promise(r=>burax=r);
+  const f=async u=>{
+    if(u.startsWith("https://raw.githubusercontent.com/"))
+      return indi===now ? Response.json({articles:[q]}) : new Response("",{status:503});
+    if(u===q.sourceUrl) { say++;return new Response('<iframe src="'+frame+'"></iframe>'); }
+    if(u===frame) { player++;await wait;return new Response('<video src="'+file+'"></video>'); }
+    throw Error("ünvan");
+  };
+  const yerli={oxu:()=>({meqaleler:[],fayllar:[]}),dayan(){}};
+  const log=[],tgLent=M.tgIzle({env:cfg,indi:()=>indi,log:s=>log.push(s),yerli,f});
+  t.after(()=>{burax();tgLent.dayan();});
+  const tick=()=>new Promise(r=>setImmediate(r));
+  tgLent.rssKes(indi);
+  await tick();
+  assert.deepEqual([say,player],[1,1]);
+  indi+=125000;
+  assert.equal(tgLent.rssKes(indi)[0].id,q.id);
+  await tick();
+  burax();
+  await tick();
+  assert.ok(log.some(s=>s.includes("ilk mənbə Qafqazinfo")));
+  const r=await M.topla({root:__dirname,env:cfg,fetch:f,tgLent:{tam:true,rssKes:tgLent.rssKes,oxu:()=>new Map()},
+    now:indi,tgSay:0,igSay:0,budceMs:500});
+  assert.equal(r.namized.find(a=>a.url===file)?.publishedAt,q.publishedAt);
+  assert.deepEqual([say,player],[1,1]);
+  indi+=500000;
+  assert.equal(tgLent.rssKes(indi).length,0);
+});
+test("RSS-də yenilənmiş tarix ilk vaxtı dəyişmir və xarici kateqoriya yenidən yoxlanır",async t=>{
+  let indi=now,say=0;
+  const cfg={...env,VIDEO_MENBE_30:"1",VIDEO_YERLI_XEBER:"1"};
+  const f=async u=>{
+    if(u.startsWith("https://raw.githubusercontent.com/"))
+      return Response.json({articles:[{...row,publishedAt:iso(indi-20000),category:indi===now?"xeber":"dunya"}]});
+    say++;
+    return new Response("",{status:503});
+  };
+  const lent=M.tgIzle({env:cfg,indi:()=>indi,yerli:{oxu:()=>({meqaleler:[]}),dayan(){}},f});
+  t.after(()=>lent.dayan());
+  for(let i=0;i<2;i++){
+    indi=now+i*120000;
+    lent.rssKes(indi);
+    await new Promise(r=>setImmediate(r));
+    const [a]=lent.rssKes(indi);
+    assert.equal(a.publishedAt,row.publishedAt);
+    assert.equal(a.category,i?"dunya":"xeber");
+  }
+  assert.equal(say,1);
+});
