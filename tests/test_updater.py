@@ -2157,6 +2157,28 @@ class SectionPagesTest(unittest.TestCase):
         self.assertNotIn("ru", ids)  # başqa dil tam lenti gözləyir
         self.assertLess(len(ids), 100)
 
+    def test_large_first_screen_preserves_latest_president_and_full_source_groups(self):
+        now = datetime.datetime.now(datetime.timezone.utc)
+        rows = [{"id": str(i), "title": f"Hadisə nömrə {i}", "lang": "az", "category": "gundem",
+                 "publishedAt": (now - datetime.timedelta(minutes=i)).isoformat(),
+                 "sourceUrl": f"https://apa.az/{i}",
+                 "alts": [{"source": "APA", "sourceUrl": f"https://apa.az/{i}/{j}"} for j in range(i // 10)]}
+                for i in range(90)]
+        rows.append(dict(rows[0], id="prez", category="prezident", title="Rəsmi görüş"))
+        before = json.dumps(rows)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater, "FIRST_FILE", pathlib.Path(tmp) / "first.json"), \
+                patch.object(updater, "_read_json", return_value={}), patch.object(updater, "FIRST_GZ_MAX", 1):
+            updater.write_first(rows, now.isoformat())
+            out = json.loads(updater.FIRST_FILE.read_text(encoding="utf-8"))
+        self.assertEqual(json.dumps(rows), before)
+        ids = [a["id"] for a in out["articles"]]
+        self.assertEqual(ids[:30], [str(i) for i in range(30)])
+        self.assertEqual(ids[-1], "prez")
+        self.assertEqual(out["count"], len(ids))
+        self.assertEqual(len(ids), 30 + 24 + 1)
+        self.assertEqual(out["articles"][-2]["alts"], rows[89]["alts"])
+        self.assertEqual(len(updater.first_screen_rows(rows)), 30 + 40 + 1)
+
     def test_first_screen_keeps_a_twin_marked_as_another_language(self):
         now = datetime.datetime(2026, 11, 1, 12, 0, tzinfo=datetime.timezone.utc)
         row = {"title": "Bakıda yeni park açıldı bu gün", "category": "gundem", "publishedAt": now.isoformat()}
