@@ -350,3 +350,24 @@ test("Hesab xətası təkcə həmin profilin yoxlama aralığını artırır, u�
   await q.addim(3*ara+60000);
   assert.equal(k().ardicil,1);
 });
+
+test("Yerli video işarəsi ünvanda da olsa adi elanı qabaqlayır, sorğu sayı artmır",async t=>{
+  const a={lang:"az",sourceUrl:"https://apa.az/xeber",publishedAt:media(now).timestamp};
+  for(const title of ["Bakıda yeni metro stansiyası açıldı - VİDEO","Bakıda hadisə görüntüləri"]){
+    const q=qur(t,{say:6,env:{VIDEO_YERLI_XEBER:"1"},extra:{rss:[
+      {...a,title:"Yeni görüntülər",source:"ad1",video:true},{...a,title,source:"ad5"}
+    ]}});
+    q.oxu();await bitir();
+    assert.deepEqual(q.calls.map(c=>c.ad),["hesab5"]);
+  }
+});
+test("İcazəsiz Instagram faylı alınmır, müvəqqəti xətada açıq məqalə üçün təzə başlıq qalır",async t=>{
+  const q=qur(t,{say:1,env:{IG_OXU_SAAT:"120"},al:(ad,ms,i)=>{
+    if(i===2) throw Error("timeout");
+    return cavab(ad,[{...media(ms),media_url:""}]);
+  }});
+  q.oxu();await bitir();await q.addim(30000);
+  assert.equal(q.oxu().out.length,0);
+  assert.equal(q.axin.elanlar(now+30000).length,1);
+  assert.equal(q.axin.elanlar(now+601000).length,0);
+});

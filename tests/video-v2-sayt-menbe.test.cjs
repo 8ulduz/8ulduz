@@ -374,3 +374,35 @@ test("612 MB yalnız vaxt və disk ehtiyatı olan təsdiqli Baku TV axınında i
   assert.equal(written,size);
   assert.deepEqual(fs.readdirSync(dir),["test.mp4"]);
 });
+
+test("Dəqiqəlik lentdə alt redaksiyanın videosu öz ID və vaxtı ilə bir dəfə seçilir",async()=>{
+  const alt={...news,sourceUrl:news.sourceUrl+"-video",publishedAt:iso(-98000),id:"kənar",url:"https://example.org/saxta.mp4"};
+  const a={...news,sourceUrl:"https://apa.az/xeber/baki",source:"APA",video:false,alts:[alt,{...alt,publishedAt:iso(-20000)}]};
+  const items=M.altMenbeler([a],now);
+  assert.equal(items.length,2);
+  const id=require("node:crypto").createHash("sha1").update(alt.sourceUrl).digest("hex").slice(0,16);
+  assert.equal(items[1].id,id);
+  assert.equal(items[1].url,undefined);
+  assert.equal(items[1].publishedAt,alt.publishedAt);
+  const {calls,run}=hazirla([a],u=>u===alt.sourceUrl?'<article><video src="/ilk.mp4"></video></article>':"",
+    {env:{...env,VIDEO_YERLI_XEBER:"1",VIDEO_YERLI_AXIN:"1"}});
+  const r=await run();
+  assert.equal(r.say.altVideo,1);
+  assert.deepEqual(r.namized.map(x=>[x.id,x.sourceUrl,x.url,x.publishedAt]),
+    [["rss-"+id,alt.sourceUrl,"https://bizim.media/ilk.mp4",alt.publishedAt]]);
+  await run(5000);
+  assert.equal(calls.filter(([u])=>u===alt.sourceUrl).length,1);
+  assert.equal((await run(510000)).namized.length,0);
+});
+test("Alt keçid redaksiyanın öz xəbəri olmalıdır, köhnə tarix dəyişdirilmir",()=>{
+  const alt={...news,sourceUrl:news.sourceUrl+"-video"};
+  const yox=[{sourceUrl:"https://bizim.media.example.org/hadise"},{sourceUrl:"https://bizim.media/ru/xeber"},
+    {sourceUrl:"https://bizim.media/promo.mp4"},{publishedAt:iso(1)},{lang:"ru"},{title:null},{category:"dunya"},
+    {publishedAt:iso(-601000)},{}];
+  for(const alts of [yox.map(p=>({...alt,...p})),[alt,{...alt,publishedAt:iso(-601000)}],[news]]){
+    const a={...news,alts};
+    assert.deepEqual(M.altMenbeler([a],now),[a]);
+  }
+  assert.equal(M.altMenbeler([{...news,alts:[alt]},alt],now).length,2);
+  assert.equal(M.altMenbeler([{...news,category:"dunya",alts:[alt]}],now).length,1);
+});
