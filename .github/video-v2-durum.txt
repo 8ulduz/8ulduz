@@ -37,7 +37,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 244 ms · 09:55:55
 v2 mərhələ: xeber kadr +887 ms, cəm 1131 ms · 09:55:56
 v2 mərhələ: xeber yoxlama +1178 ms, cəm 2309 ms · 09:55:57
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 09:56:03
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14200dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10749dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10797dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11240dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6747dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3952dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 3 fasiləsiz yerli xəbər 3, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 50 xəbər açıq gün AZ 9 digər 1 təsdiq 1 şəxsi 16, instagram son 60 dəq 3 fasiləsiz yerli xəbər 3, əlavə qəbz 6 xəbər açıq gün AZ 8 digər 1 təsdiq 1 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 gün AZ 4 digər 0 təsdiq 1 şəxsi 5
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14200dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10749dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10797dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11240dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6747dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3952dəq sahibin videosu artıq paylaşılıb
@@ -93,3 +92,4 @@ v2 mix: facebook son 60 dəq 3 fasiləsiz yerli xəbər 3, əlavə qəbz 5 Reels
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14201dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10751dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10798dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11241dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6748dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3954dəq sahibin videosu artıq paylaşılıb | tg-oxuaze/205090 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 1522 ms — gələn 267, blok 10, köhnə 0, təkrar 107, sahib 0, təcili 1, az 0, dünya 113, geniş 0, 10dəq-az 1, kvota-az 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 8, emalda 0, TikTok pending_share fasiləsi
