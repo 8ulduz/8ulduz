@@ -75,10 +75,6 @@ v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 07:04:02
 v2 montaj: sahib endirme alinmadi cəhd 237 · 07:04:02
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
@@ -93,3 +89,7 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 14027dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 8606 ms — gələn 228, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 89, geniş 0, 10dəq-az 0, kvota-az 0
 v2 fetch: TG axtarışı 30000 ms, cavab 9/92, keş 82, müddət 18125 ms, yeni video yoxdur, əskik azernews
+v2 fetch: əlavə lent 59/64, fasilə 5, müddət 18148 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 fetch: AnewZ RSS 3/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: YT say 37/39, artım 1, sıra 1,2,3,4,5,9,11,12,13,14,15,16,17,18,19,21,22,24,25,28,30,31,33,34,35,36,38,39,40,41,42,43,45,46,48,51,52
