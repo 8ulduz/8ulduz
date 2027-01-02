@@ -75,17 +75,6 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13988dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10537dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10584dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11028dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6534dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3740dəq sahibin videosu artıq paylaşılıb | rss-e6234f05f370c66508c4 3dəq keçdi
 v2 sahib: 3 növbədə, təzə 2: 2139222296971612332 2139243918407487519
 v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/55001 — eyni video
-v2 skip: tg-mediaaznews/219992 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ və İsrailin İrana qarşı hərbi zərbələrini bərpa etməsi.)
-v2 skip: 2139217620826304589 — mövzu seçimi bağlıdır
-v2 skip: 2139212800459501724 — mövzu seçimi bağlıdır
-v2 skip: 2139208512475447756 — mövzu seçimi bağlıdır
-v2 skip: 2139203907762974882 — mövzu seçimi bağlıdır
 v2 skip: 2139202521864577332 — mövzu seçimi bağlıdır
 v2 skip: 2139201567643312284 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 10:33:21 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər növbə 10:33:35 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
@@ -93,3 +82,14 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13988dəq sahibin vi
 v2 sahib: 3 növbədə, təzə 2: 2139222296971612332 2139243918407487519
 v2 secim: 9737 ms — gələn 201, blok 8, köhnə 0, təkrar 101, sahib 3, təcili 1, az 0, dünya 62, geniş 0, 10dəq-az 1, kvota-az 0
 v2 fetch: TG axtarışı 36966 ms, cavab 9/92, keş 82, müddət 31439 ms, yeni video var, əskik azernews
+v2 fetch: AnewZ RSS 2/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 2/8, TikTok fasilə
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 8, YT fasilədə 3/72
+v2 fetch: yerli sayt 0/24, YouTube 1/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 26, təzə sayt/yt/fb 11/0/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, bizim.media xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, ntv.az xeta, modern.az xeta, olke.az xeta, www.bakupost.az xeta, gencexeber.az xeta, axar.az xeta, www.aznews.az xeta, azpolitika.info xeta, medianews.az xeta, aktual.media xeta, bax.tv xeta, interpress.az xeta, tribun
+v2 fetch: yerli dövrə 36965 ms, müddət 31468 ms, sayt fasilə 5, YT fasilə 3
+v2 fetch: YT sıra lvaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,k404,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,l503,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,k404,vaxt,vaxt,vaxt,vaxt,vaxt,k404,vaxt,ok,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt,vaxt
+v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 fetch: IG sıra kes/132/8/5/0,ok/1/8/6/0,-,-,-,kes/69/8/4/4,-,-,-,-,vaxt/-/0/0/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 4/100, əlavə 0/52, cavab 0, fayl 0, təzə 0
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 skip: tg-AzerNews — kanal saytın adı deyil
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
