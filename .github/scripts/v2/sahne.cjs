@@ -9,6 +9,18 @@ let is = null, hazir = null, nisan = "";
 // əvvəllər montaja çatmayan uzun tamaşalara bir dəfə tətbiq edilir.
 const KESIM = 2;
 const DEQ = 60000;
+// İlkin baxışın 180 saniyəsinə post, yükləmə, səs və kadr yoxlaması daxildir.
+const {TG_FAYL_MS}=require("./tg-api.cjs");
+const TG_BAXIS_MS=110000, TG_CAVAB_MS=2000;
+function tgNetice(sebeb) {
+  if (sebeb==="fayl böyükdür") return "boyuk";
+  if (sebeb==="Telegram: vaxt bitdi") return "vaxt";
+  if (sebeb==="diskdə yer çatmır") return "disk";
+  if (sebeb==="fayl yarımçıqdır") return "natamam";
+  if (sebeb==="Telegram postunun ilkin vaxtı uyğun gəlmir") return "tarix";
+  if (sebeb==="Telegram fasilədədir" || sebeb==="Telegram: FloodWaitError") return "fasile";
+  return "sebeke";
+}
 // Altı saatlıq fasilə yalnız dərcə aiddir. Son günlər tamaşa çıxmayıbsa
 // mənbəni və nitqi ayrıca yoxla. Bu iş nə montaj, nə də rezerv yaradır.
 function tamasaSinaq(state,now,env,vaxtiYoxla=true) {
@@ -149,7 +161,7 @@ function namized(state, now, dir, env, log) {
   // əsas proses öz kataloqundan seçir. Açarlar yalnız botda qalır.
   const gorulen = new Set();
   let gedir = false;
-  async function arxivFayli({tgPost:key,at}) {
+  async function arxivFayli({tgPost:key,at,son}) {
     if (!arxivId(key)) return;
     const cavab=data=>{
       if (is===cari && cari.connected) cari.send({tgCavab:key,...data},()=>{});
@@ -161,7 +173,7 @@ function namized(state, now, dir, env, log) {
     if (!s || !uygunAd(s.ad,state.kino || [],Date.now(),kat)) return cavab();
     gorulen.add(key);
     gedir=true;
-    let tmp, iz;
+    let tmp, iz, kod;
     const sil=()=>{
       try { if(tmp) fs.rmSync(tmp,{recursive:true,force:true}); }
       catch { log("v2 kino: müvəqqəti fayl təmizlənmədi"); }
@@ -169,22 +181,27 @@ function namized(state, now, dir, env, log) {
     try {
       tmp=fs.mkdtempSync(path.join(dir,"tg-tamasa-"));
       const link="https://t.me/"+s.kanal+"/"+s.post;
+      const bas=Date.now();
+      // İşçi artıq cavab gözləmirsə bot sessiyasını tutma. Gələn vaxt
+      // həddi yalnız yerli limiti qısalda bilər.
+      const bitir=Math.min(bas+TG_FAYL_MS,Number.isSafeInteger(son) ? son-TG_CAVAB_MS : Infinity);
       const r=await tg.arxiv({id:key,nov:"tg",_tgApi:true,_tgApiAt:at,link,url:link},
-        {env,dir:tmp,qalan:()=>35000});
+        {env,dir:tmp,qalan:()=>bitir-Date.now()});
       if (r.ok && is===cari && !baglidir(state,key)) iz=r.x._tgApiHash;
-      log("v2 kino: Telegram arxivi "+key+" — "+(iz?"alındı":"fayl hazır deyil"));
+      kod=iz ? "alındı" : tgNetice(r.sebeb);
+      log("v2 kino: Telegram arxivi "+key+" — "+kod+", "+(Date.now()-bas)+" ms");
       if (iz) cari.once("exit",sil);
     } finally {
       gedir=false;
       if (!iz) sil();
-      cavab(iz ? {iz,tmp} : {});
+      cavab(iz ? {iz,tmp} : {kod});
     }
   }
   const kino = (state.kino || []).map(({id,film,t,tamasa}) => ({id,film,t,...(typeof tamasa === "boolean" ? {tamasa} : {})}));
   is.on("message", x => {
     if (is!==cari) return;
     if (x?.tgPost) { void arxivFayli(x).catch(()=>log("v2 kino: arxiv faylı alınmadı")); return; }
-    if (x?.sebeb && ["postYox","uygunsuz","boyuk","natamam","sebeke","olcu","sesYox","dialoq","vaxt","texniki","dil","nitq_yox","xidmet","qeyriMueyyen","uygun"].includes(x.sebeb)) {
+    if (x?.sebeb && ["postYox","uygunsuz","boyuk","natamam","sebeke","disk","tarix","fasile","olcu","sesYox","dialoq","vaxt","texniki","dil","nitq_yox","xidmet","qeyriMueyyen","uygun"].includes(x.sebeb)) {
       const say = iz.netice ||= {};
       say[x.sebeb]=(say[x.sebeb] || 0)+1;
     }
@@ -539,24 +556,26 @@ function botFayli(p,dest,ms) {
     };
     function qebul(r) {
       if (r?.tgCavab!==key) return;
-      if (!r.tmp || !r.iz) return son(null);
+      if (!r.tmp || !r.iz) return son({ok:false,kod:r.kod});
       try {
         son(require("./tg-api.cjs").gotur({id:key,nov:"tg",_tgApi:true,_tgApiHash:r.iz,
           link:p.link,url:p.link},r.tmp,dest));
       } catch { son(null); }
     }
-    const timer=setTimeout(()=>son(null),Math.max(1,Math.min(ms,37000)));
+    const gozle=Math.max(1,Math.min(ms,TG_FAYL_MS+TG_CAVAB_MS));
+    const timer=setTimeout(()=>son({ok:false,kod:"vaxt"}),gozle);
     process.on("message",qebul);
-    try { process.send({tgPost:key,at:p.at},err=>{if(err) son(null);}); }
+    try { process.send({tgPost:key,at:p.at,son:Date.now()+gozle},err=>{if(err) son(null);}); }
     catch { son(null); }
   });
 }
 async function arxiv({state,kino,dir,tgAl,now=Date.now(),f=globalThis.fetch,kat,saxla=()=>{},ehtiyat="",hesabat=()=>{},dinle={},kesim=[],
   gozleyen=[],bagli=[],ustun="",netice=()=>{},yalnizTamasa=false,dinleIlkin,ilkinCehd}) {
   const K = require("../video-kino.cjs"), MD = require("./media.cjs");
-  const list = kanallar(kat), iz = (state.arxiv ||= {}), son = Date.now()+45000;
+  const list = kanallar(kat), iz = (state.arxiv ||= {}), bas=Date.now();
+  let son=bas+45000;
   const diger=ehtiyatKanallar(kat,list);
-  const endir = vaxtli(f,son), fasilə = (state.arxivFasile ||= {});
+  const endir = (...args)=>vaxtli(f,son)(...args), fasilə = (state.arxivFasile ||= {});
   for (const k of kino) if (/^tg-/.test(k.id)) iz[k.id] = -1;
   const qadagan = qadagalar(kat,kino,now), tamasa = tamasaLazim({state,kat,kino,now});
   const kecme=new Set([...bagli,...gozleyen.map(g=>g.id)]);
@@ -596,7 +615,7 @@ async function arxiv({state,kino,dir,tgAl,now=Date.now(),f=globalThis.fetch,kat,
   hesabat({uygun:sira.length,tamasa:tamasaSay});
   let cehd=0;
   for (const {s,m,sesRey,yeniKesim} of sira.slice(0,3)) {
-    if (Date.now() >= son) break;
+    if (Date.now() >= son || (son>bas+45000 && son-Date.now()<35000)) break;
     cehd++;
     ilkinCehd?.(id(s));
     if (yeniKesim) hesabat({yoxlama:"kesim"});
@@ -628,9 +647,12 @@ async function arxiv({state,kino,dir,tgAl,now=Date.now(),f=globalThis.fetch,kat,
     fs.mkdirSync(path.dirname(dest),{recursive:true});
     hesabat({yoxlama:"fayl"});
     const uzun=Boolean(s.tamasa && p.dur>Q.KINO_MAX_S);
+    // Botun birinci iri faylı bütün 45 saniyəni tuta bilər. Digər
+    // mənbələrin vaxtını yalnız təsdiqlənmiş arxiv faylı üçün genişləndir.
+    if (api) son=bas+TG_BAXIS_MS;
     const yuk=api ? await tgAl(p,dest,son-Date.now()) : await MD.endir(p.video,dest,uzun ? vaxtli(f,son,35000) : endir,undefined,false,{tamasaArxivi:uzun}).catch(()=>null);
     if (!yuk?.ok) {
-      netice(yuk?.sebeb==="fayl böyükdür" ? "boyuk" : /natamam|boşdur/.test(yuk?.sebeb) ? "natamam" : "sebeke");
+      netice(api && yuk?.kod ? yuk.kod : yuk?.sebeb==="fayl böyükdür" ? "boyuk" : /natamam|boşdur/.test(yuk?.sebeb) ? "natamam" : "sebeke");
       continue;
     }
     const baxilib = state.sesRey?.[id(s)] === true;
