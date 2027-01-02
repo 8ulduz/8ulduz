@@ -1,12 +1,8 @@
-v2 ölçü: sahib axtaris 3 s, boya 59 s (25), qelem 0 s (0), cem 93 s, video 27 s, 480x554, yuk 4.3 · 08:06:14
-v2 mərhələ: sahib son-kadr +82863 ms, cəm 156582 ms · 08:06:14
 v2 mərhələ: sahib ffmpeg +23766 ms, cəm 180348 ms · 08:06:38
 v2 ölçü: sahib axtaris 6 s, boya 30 s (13), qelem 0 s (0), cem 68 s, video 27 s, 480x554, yuk 4.9 · 08:07:33
 v2 mərhələ: sahib son-kadr +54505 ms, cəm 234854 ms · 08:07:33
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 93 s · 08:08:07
 v2 mərhələ: xeber endirme +0 ms, cəm 15256 ms · 08:08:22
-v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 41 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14092dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10641dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10688dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11132dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6638dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3844dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 6 növbədə, təzə 3: 2139254873807831170 2139259276774314203 2139260395382620519
 v2 mərhələ: xeber kadr +16239 ms, cəm 31495 ms · 08:08:38
 v2 mərhələ: xeber yoxlama +0 ms, cəm 31495 ms · 08:08:38
@@ -74,10 +70,6 @@ v2 mərhələ: sahib ffmpeg +0 ms, cəm 109285 ms · 08:11:56
 v2 montaj: xeber tg-globalinfo_az/53017 — Hava hücumu · 08:11:56
 v2 montaj: xeber yoxlama redd cəhd 1 · 08:11:56
 v2 post: instagram — https://www.instagram.com/reel/Dhr6qE1POgn/
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: 2139259276774314203 — sahibin videosu artıq paylaşılıb
 v2 skip: 2139262922576609758 — mövzu seçimi bağlıdır
 v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İranın Məşhəd şəhərinə ABŞ və İsrail tərəfindən zərbə endirilib.)
 v2 skip: tg-publika_az1/55001 — eyni video
@@ -93,3 +85,11 @@ v2 fetch: yerli sayt 18/24, YouTube 67/67 (72), YT API playlist_404, Facebook ic
 v2 fetch: yerli dövrə 31234 ms, müddət 51337 ms, sayt fasilə 5, YT fasilə 5
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,xeta,icaze,ok,ok,ok,ok,ok,ok,xeta,icaze,ok,icaze,ok,ok,xeta,xeta,xeta,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 mərhələ: xeber endirme +0 ms, cəm 1041 ms · 08:12:24
+v2 fetch: IG sıra kes/453/8/5/0,kes/84/8/6/0,kes/733/8/6/0,kes/928/8/3/3,sebeke/1075/8/3/2,kes/501/8/3/3,kes/1045/8/4/0,sebeke/3080/8/3/3,vaxt/1149/8/2/2,vaxt/1510/8/3/3,ok/1/8/3/1,vaxt/2066/8/5/5,sebeke/2782/8/4/4,kes/1106/8/5/5,sebeke/-/0/0/0,kes/654/8/8/8,kes/423/8/6/6,kes/864/8/8/8,kes/243/8/6/0,-,kes/581/8/1/0,vaxt/-/0/0/0,-,kes/1403/8/1/0,kes/3174/8/1/0,-,kes/3420/8/5/3,kes/3208/8/0/0,-,kes/2972/8/2/1,vaxt/-/0/0/0,kes/2472/8/6/6,vaxt/-/0/0/0,kes/1922/8/3/3,kes/1808/8/3/0,kes/1690/8/8/0,kes
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 post: tiktok — göndəriş alınmadı (vaxt bitdi)
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 fetch: TG axtarışı 51364 ms, cavab 91/92, keş 0, müddət 2591 ms, yeni video var, əskik azernews
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, son saatda 1
+v2 mərhələ: xeber kadr +3174 ms, cəm 4215 ms · 08:12:27
