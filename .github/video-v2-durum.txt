@@ -1,8 +1,3 @@
-v2 mərhələ: xeber endirme +0 ms, cəm 321 ms · 06:45:00
-v2 mərhələ: xeber kadr +13302 ms, cəm 13622 ms · 06:45:13
-v2 mərhələ: xeber yoxlama +0 ms, cəm 13623 ms · 06:45:13
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:45:13
-v2 ölçü: sahib axtaris 2 s, boya 0 s (0), qelem 75 s (377), cem 80 s, video 13 s, 540x540, yuk 4.0 · 06:45:36
 v2 mərhələ: sahib son-kadr +100855 ms, cəm 114988 ms · 06:45:36
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 116 s · 06:46:08
 v2 mərhələ: xeber endirme +0 ms, cəm 1033 ms · 06:46:09
@@ -14,15 +9,10 @@ v2 mərhələ: xeber ffmpeg +0 ms, cəm 13392 ms · 06:46:21
 v2 ölçü: xeber başlayır, video 30 s, nişan 1, başlıq 1, qalan 463 s · 06:46:21
 v2 montaj: sahib cəhd 323 · 06:46:21
 v2 mərhələ: sahib endirme +0 ms, cəm 18176 ms · 06:46:39
-v2 sahib: 2 növbədə, təzə 1: 2139222296971612332
 v2 mərhələ: sahib kadr +19216 ms, cəm 37392 ms · 06:46:59
 v2 mərhələ: sahib yoxlama +0 ms, cəm 37392 ms · 06:46:59
 v2 mərhələ: sahib nitq +0 ms, cəm 37392 ms · 06:46:59
 v2 mərhələ: sahib basliq +0 ms, cəm 37392 ms · 06:46:59
-v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 post: tiktok — TikTok fasiləsi 2027-01-02T06:50:22.000Z, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 post: tiktok — TikTok fasiləsi 2027-01-02T06:50:22.000Z, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14010dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10560dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10607dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11050dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6557dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3763dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 3dəq keçdi
 v2 sahib: 2 növbədə, təzə 1: 2139222296971612332
 v2 post: facebook — https://www.facebook.com/reel/1637008188447086
@@ -75,14 +65,6 @@ v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 14012dəq sahibin vide
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 65 · 06:49:01
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:49:01
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: 2139250552030519777 — sahibin videosu artıq paylaşılıb
-v2 skip: ig-18187470763429390 — eyni video
-v2 skip: tg-publika_az1/55001 — eyni video
-v2 skip: 2139230552993448258 — mövzu seçimi bağlıdır
-v2 skip: 2139228068325536205 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219992 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ və İsrailin İrana qarşı hərbi zərbələrini bərpa etməsi.)
 v2 skip: 2139221275683742116 — mövzu seçimi bağlıdır
 v2 skip: 2139220426626683024 — mövzu seçimi bağlıdır
@@ -93,3 +75,21 @@ v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, �
 v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 14012dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10562dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10609dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11052dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6559dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3765dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 5dəq eyni video
 v2 sahib: 1 növbədə, təzə 0
 v2 secim: 12667 ms — gələn 234, blok 9, köhnə 0, təkrar 103, sahib 1, təcili 0, az 0, dünya 92, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: TG axtarışı 36881 ms, cavab 35/92, keş 56, müddət 26041 ms, yeni video yoxdur, əskik azernews
+v2 fetch: əlavə lent 58/63, fasilə 6, müddət 26049 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
+v2 merhele: instagram hazırlıq 63 s, növbə 0 s, qalıb 287 s
+v2 mərhələ: sahib endirme +0 ms, cəm 13429 ms · 06:49:15
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
+v2 post: instagram — son 24 saatda API ilə 64/100
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 19, YT fasilədə 3/72
+v2 fetch: yerli sayt 22/24, YouTube 66/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 5, təzə sayt/yt/fb 7/0/0, ntv.az xeta, interpress.az xeta, kart_vaxt 1, kart_format 2, FB public_content_access
+v2 fetch: yerli dövrə 36881 ms, müddət 27210 ms, sayt fasilə 5, YT fasilə 3
+v2 fetch: YT sıra ok,ok,ok,ok,ok,kvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,xeta,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,xeta,ok,ok,ok FB sıra vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 mərhələ: sahib kadr +635 ms, cəm 14064 ms · 06:49:15
+v2 mərhələ: sahib yoxlama +489 ms, cəm 14553 ms · 06:49:16
+v2 mərhələ: sahib nitq +16 ms, cəm 14569 ms · 06:49:16
+v2 sahib: 2139250552030519777 natamam, nəticə çatdı
+v2 post: 2139250552030519777 — ABŞ və İsrailin İrana qarşı hücumlarında evi dağılan ata: — facebook, instagram, telegram
+v2 merhele: 2139250552030519777 — aşkar 171 s, endirmə 0 s, tərcümə 11 s, montaj 99 s, yükləmə 188 s, cəmi 506 s
+v2 gecikme: 2139250552030519777 — ABŞ və İsrailin İrana qarşı hücumlarında evi dağılan ata: — aşkar 171 s, endirmə 0 s, tərcümə 11 s, montaj 99 s, yükləmə 188 s, cəmi 506 s, təzə deyil facebook=https://www.facebook.com/reel/1637008188447086 instagram=https://www.instagram.com/reel/DhrxDs-QMTq/ telegram=https://t.me/sekkizulduz_az/2378
