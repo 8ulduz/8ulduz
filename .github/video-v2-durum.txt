@@ -27,16 +27,10 @@ v2 mərhələ: sahib endirme +0 ms, cəm 232 ms · 06:17:31
 v2 mərhələ: sahib kadr +484 ms, cəm 716 ms · 06:17:32
 v2 mərhələ: sahib yoxlama +436 ms, cəm 1152 ms · 06:17:32
 v2 mərhələ: sahib nitq +15 ms, cəm 1166 ms · 06:17:32
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13981dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10530dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10578dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11021dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6528dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3733dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 2 növbədə, təzə 1: 2139222296971612332
 v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı · 06:17:44
 v2 montaj: sahib nitq replika cəhd 63 · 06:17:44
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 10:32:26 gün AZ 4 digər 0 təsdiq 0 şəxsi 5, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 4 xəbər növbə 10:32:26 gün AZ 4 digər 0 təsdiq 0 şəxsi 4, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13981dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10530dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10578dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11021dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6528dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3733dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 1 növbədə, təzə 1: 2139222296971612332
 v2 montaj: sahib cəhd 2 · 06:17:50
 v2 mərhələ: sahib endirme +0 ms, cəm 126 ms · 06:17:50
-v2 post: instagram — https://www.instagram.com/reel/DhrtrzHqUcj/
 v2 mərhələ: sahib kadr +445 ms, cəm 570 ms · 06:17:50
 v2 post: instagram — son 24 saatda API ilə 61/100
 v2 mərhələ: sahib yoxlama +414 ms, cəm 984 ms · 06:17:51
@@ -71,9 +65,16 @@ v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13982dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10531dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10579dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11022dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6529dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3734dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 kino: ilkin tamaşa yoxlaması, namizəd yoxdur
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 10:33:21 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər növbə 10:33:35 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13982dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10531dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10579dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11022dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6529dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3734dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: 8a803bc0d5632dd2 — Ögey ana — facebook, instagram
+v2 merhele: 8a803bc0d5632dd2 — aşkar 119 s, endirmə 0 s, tərcümə 30 s, montaj 118 s, yükləmə 74 s, cəmi 1085 s
+v2 gecikme: 8a803bc0d5632dd2 — Ögey ana — aşkar 119 s, endirmə 0 s, tərcümə 30 s, montaj 118 s, yükləmə 74 s, cəmi 1085 s, təzə deyil facebook=https://www.facebook.com/reel/1246845601215570 instagram=https://www.instagram.com/reel/Dhrtw0Hheh6/
+v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 10:33:21 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər növbə 10:33:35 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13982dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10531dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10579dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11022dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6529dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3734dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 skip: ig-18167212447505849 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219992 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ və İsrailin İrana qarşı hərbi zərbələrini bərpa etməsi.)
@@ -84,12 +85,11 @@ v2 skip: 2139203907762974882 — mövzu seçimi bağlıdır
 v2 skip: 2139202521864577332 — mövzu seçimi bağlıdır
 v2 skip: 2139201567643312284 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 10:33:21 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 5 xəbər növbə 10:33:35 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13982dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10531dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10579dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11022dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6529dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3734dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13982dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10532dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10579dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11022dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6529dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3734dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 5349 ms — gələn 218, blok 9, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 78, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: sahib növbəsi 155
-v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
-v2 post: tiktok — hazır montaj qaralama növbəsindədir
-v2 post: 8a803bc0d5632dd2 — Ögey ana — facebook, instagram
-v2 merhele: 8a803bc0d5632dd2 — aşkar 119 s, endirmə 0 s, tərcümə 30 s, montaj 118 s, yükləmə 74 s, cəmi 1085 s
-v2 gecikme: 8a803bc0d5632dd2 — Ögey ana — aşkar 119 s, endirmə 0 s, tərcümə 30 s, montaj 118 s, yükləmə 74 s, cəmi 1085 s, təzə deyil facebook=https://www.facebook.com/reel/1246845601215570 instagram=https://www.instagram.com/reel/Dhrtw0Hheh6/
+v2 secim: 4772 ms — gələn 217, blok 9, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 77, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 21, YT fasilədə 4/72
+v2 fetch: yerli sayt 21/24, YouTube 64/68 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 7, təzə sayt/yt/fb 15/0/0, interpress.az xeta, gencexeber.az xeta, tribuna.az xeta, kart_format 1, kart_vaxt 2, lent_vaxt 1, FB public_content_access
+v2 fetch: yerli dövrə 32360 ms, müddət 22716 ms, sayt fasilə 5, YT fasilə 4
+v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,kvaxt,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,kvaxt
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze,xeta,xeta,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
