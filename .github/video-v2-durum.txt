@@ -21,9 +21,6 @@ v2 montaj: baxis cəhd 1 · 08:27:32
 v2 mərhələ: xeber endirme +0 ms, cəm 696 ms · 08:27:33
 v2 mərhələ: xeber kadr +1969 ms, cəm 2664 ms · 08:27:35
 v2 mərhələ: xeber yoxlama +706 ms, cəm 3370 ms · 08:27:36
-v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 14111dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10660dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10708dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11151dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6658dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3863dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 1dəq keçdi | ig-18152709922575182 5dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 0/4
 v2 az: 8 namizəd (başqa 6, keçdi 2): 2135726299671142863 14111dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10661dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10708dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11151dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6658dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3864dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 1dəq keçdi | ig-18152709922575182 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
@@ -74,7 +71,10 @@ v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14114dəq sahibin vi
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber kadr +16282 ms, cəm 16626 ms · 08:30:54
 v2 mərhələ: xeber yoxlama +0 ms, cəm 16626 ms · 08:30:54
-v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
+v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 0/4
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14114dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10711dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11154dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6661dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3867dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 4dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:31:11
 v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
@@ -89,7 +89,7 @@ v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İra
 v2 skip: 2139246857159077971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 0/4
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14114dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10711dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11154dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6661dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3867dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 4dəq keçdi
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14115dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10711dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11154dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6661dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3867dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 17173 ms — gələn 266, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 1, az 0, dünya 130, geniş 0, 10dəq-az 1, kvota-az 0
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:31:11
+v2 secim: 15647 ms — gələn 266, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 1, az 0, dünya 130, geniş 0, 10dəq-az 1, kvota-az 0
+v2 fetch: sahib növbəsi 160
