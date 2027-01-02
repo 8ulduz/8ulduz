@@ -2454,7 +2454,10 @@ FIRST_RANKED, FIRST_NEWEST, FIRST_HERO = 40, 30, 15  # slayder 15 xəbər götü
 _FIRST_APPOINTMENT = re.compile(r"təyin (?:edil|olun)|vəzifə(?:sin|y)[əd]|(?:vəzifə(?:sin)?|iş)d[əa]n azad|назначен|освобожд[её]н от должности|appointed|dismissed", re.I)
 
 
-def first_screen_rows(articles, now=None):
+FIRST_GZ_MAX = 78_000  # first.json.gz 80 000 bayt, sıxışdırıcılar arasındakı fərqə ehtiyat
+
+
+def first_screen_rows(articles, now=None, *, ranked=FIRST_RANKED):
     """Azərbaycanca baxışın ilk ekranı üçün sətirlər: ən çox mənbədə çıxan və ən yeni xəbərlər, bütün Zuğulba xronikası."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     key = lambda a: _norm_title(html.unescape(a.get("title") or ""))
@@ -2476,7 +2479,7 @@ def first_screen_rows(articles, now=None):
         if len(recent) >= FIRST_HERO:
             pool = recent
             break
-    keep = set(sorted(pool, key=lambda k: (weight[k], newest[k]), reverse=True)[:FIRST_RANKED])
+    keep = set(sorted(pool, key=lambda k: (weight[k], newest[k]), reverse=True)[:ranked])
     keep.update(sorted(groups, key=lambda k: newest[k], reverse=True)[:FIRST_NEWEST])
     return [a for a in articles if a.get("category") == "prezident" or key(a) in keep]
 
@@ -2506,9 +2509,8 @@ def first_alts(a):
     return out
 
 
-def write_first(articles, stamp):
+def _first_json(rows, stamp, og):
     """first.json: ilk ekranın sətirləri və onların og şəkilləri. Bütöv og.json ekran çəkiləndən sonra gəlir."""
-    rows, og = first_screen_rows(articles), _read_json(OG_FILE, {})
     # Xəritəyə yalnız şəkil qazandıran giriş düşür (sürət, 2026-11-09): apply_og_cache şəkli sətrin özünə yazıb — eyni ünvan və boş dəyər
     # 139 girişdən 120-si idi, 27 KB (6 KB gzip) ölü yük. Format dəyişmir (ünvan → şəkil); app.js imageCandidates eyni namizədləri alır.
     # Xəritə yığcamlaşdırmadan əvvəlki sətirlərdən: sayılan alt mənbənin şəkli düşür, og-dəki eyni şəkil xəritəyə keçməməlidir.
@@ -2519,7 +2521,22 @@ def write_first(articles, stamp):
             have[alt.get("sourceUrl")] = alt.get("imageUrl")
     images = {u: og[u] for u in have if u and og.get(u) and og[u] != have.get(u)}
     rows = [{**a, "alts": first_alts(a)} if a.get("alts") else a for a in rows]
-    _write_atomic(FIRST_FILE, json.dumps({"updatedAt": stamp, "count": len(rows), "articles": rows, "og": images, **({"sharePages": True} if os.environ.get("SHARE_PAGES") else {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return json.dumps({"updatedAt": stamp, "count": len(rows), "articles": rows, "og": images,
+                       **({"sharePages": True} if os.environ.get("SHARE_PAGES") else {})},
+                      ensure_ascii=False, separators=(",", ":"))
+
+
+def write_first(articles, stamp):
+    rows, og = first_screen_rows(articles), _read_json(OG_FILE, {})
+    data = _first_json(rows, stamp, og)
+    # Çoxmənbəli xəbərlər böyüyəndə yalnız slayderin ehtiyatını azalt.
+    # Son 30 başlıq, Prezident bölməsi və hər seçilmiş xəbərin bütün
+    # mənbələri qalır. Tam lent və videoxəbər seçimi dəyişmir.
+    for ranked in (32, 24):
+        if len(zlib.compress(data.encode("utf-8"), 9)) <= FIRST_GZ_MAX:
+            break
+        data = _first_json(first_screen_rows(articles, ranked=ranked), stamp, og)
+    _write_atomic(FIRST_FILE, data, encoding="utf-8")
 
 
 def refresh_slow_feeds(limit_s=150):
