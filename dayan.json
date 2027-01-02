@@ -1,191 +1,57 @@
 {
  "v": 1,
- "yenilendi": 1798786961,
+ "yenilendi": 1798884386,
  "qv": 2,
  "bloklar": [
   {
-   "acar": "iz:facebook:1164564146382444:1210823675003269",
+   "acar": "iz:instagram:18151484023600200:17902618257615521",
    "tip": "iz",
-   "bitir": 1798837603,
+   "bitir": 1798970158,
    "iz": {
     "ad": [
-     "həsən",
-     "zakir",
-     "dünya",
-     "həmrə",
-     "günü",
-     "yeni",
-     "klini",
-     "hospi"
+     "təl",
+     "əviv",
+     "hava",
+     "yolla"
     ],
     "b": [
-     "həsən",
-     "dünya",
-     "həmrə",
-     "günü",
-     "yeni"
+     "təl",
+     "əviv"
     ],
     "z": [
      [
-      "zakir",
-      "həsən"
+      "təl",
+      "əviv"
      ],
      [
-      "həmrə",
-      "günü"
+      "təl",
+      "əviv"
      ],
      [
-      "klini",
-      "hospi"
+      "hava",
+      "yolla"
      ],
      [
-      "həmrə",
-      "günü"
-     ],
-     [
-      "həmrə",
-      "günü"
+      "təl",
+      "əviv"
      ]
     ]
    },
-   "sebeb": "facebook: eyni hadisə 364 dəqiqə arayla (ortaq adlar: dünya, həmrə, günü, yeni); yeni inkişaf yoxdur",
+   "sebeb": "instagram: eyni hadisə 0 dəqiqə arayla (ortaq adlar: təl, əviv); yeni inkişaf yoxdur",
    "postlar": [
-    "https://www.facebook.com/reel/1164564146382444/",
-    "https://www.facebook.com/reel/1210823675003269/"
+    "https://www.instagram.com/reel/DhsGoMpnTjZ/",
+    "https://www.instagram.com/p/DhsGtOhF99H/"
    ],
-   "t": 1798751854
-  },
-  {
-   "acar": "iz:instagram:18104549645433191:18364412965174965",
-   "tip": "iz",
-   "bitir": 1798873236,
-   "iz": {
-    "ad": [
-     "həsən",
-     "dünya",
-     "həmrə",
-     "günü",
-     "yeni",
-     "klini",
-     "hospi",
-     "zakir"
-    ],
-    "b": [
-     "həsən"
-    ],
-    "z": [
-     [
-      "həmrə",
-      "günü"
-     ],
-     [
-      "klini",
-      "hospi"
-     ],
-     [
-      "zakir",
-      "həsən"
-     ],
-     [
-      "həmrə",
-      "günü"
-     ]
-    ]
-   },
-   "sebeb": "instagram: eyni hadisə 957 dəqiqə arayla (ortaq adlar: dünya, həmrə, günü, yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.instagram.com/reel/DhngSZiHGNp/",
-    "https://www.instagram.com/p/DhpN1khDfu-/"
-   ],
-   "t": 1798786961
-  },
-  {
-   "acar": "iz:instagram:18123545216104068:18364412965174965",
-   "tip": "iz",
-   "bitir": 1798873236,
-   "iz": {
-    "ad": [
-     "həsən",
-     "ordus",
-     "zakir",
-     "dekab",
-     "həmrə",
-     "günü",
-     "yeni",
-     "cənab",
-     "dünya"
-    ],
-    "b": [
-     "həsən",
-     "ordus"
-    ],
-    "z": [
-     [
-      "zakir",
-      "həsən"
-     ],
-     [
-      "həmrə",
-      "günü"
-     ],
-     [
-      "həmrə",
-      "günü"
-     ]
-    ]
-   },
-   "sebeb": "instagram: eyni hadisə 889 dəqiqə arayla (ortaq adlar: həmrə, günü, yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.instagram.com/p/DhnoGzlibWc/",
-    "https://www.instagram.com/p/DhpN1khDfu-/"
-   ],
-   "t": 1798786961
-  },
-  {
-   "acar": "iz:instagram:18207328576383672:18364412965174965",
-   "tip": "iz",
-   "bitir": 1798873236,
-   "iz": {
-    "ad": [
-     "birli",
-     "alyon",
-     "dünya",
-     "həmrə",
-     "günü",
-     "yeni",
-     "ınsta"
-    ],
-    "b": [
-     "birli"
-    ],
-    "z": [
-     [
-      "həmrə",
-      "günü"
-     ],
-     [
-      "həmrə",
-      "günü"
-     ]
-    ]
-   },
-   "sebeb": "instagram: eyni hadisə 808 dəqiqə arayla (ortaq adlar: dünya, həmrə, günü, yeni); yeni inkişaf yoxdur",
-   "postlar": [
-    "https://www.instagram.com/p/DhnxYhJjZDK/",
-    "https://www.instagram.com/p/DhpN1khDfu-/"
-   ],
-   "t": 1798786961
+   "t": 1798884386
   }
  ],
  "gorulen": {
-  "turkiye:facebook:2026-12-29": 1798551135,
-  "turkiye:instagram:2026-12-29": 1798551135,
-  "iz:facebook:1470250006171917_122122871379542134:1470250006171917_122122964433542134": 1798608149,
   "video:instagram:17998828911096098:17920868865503189": 1798664419,
   "iz:facebook:1470250006171917_122123181837542134:1470250006171917_122123200605542134": 1798699919,
   "iz:facebook:1164564146382444:1210823675003269": 1798751854,
   "iz:instagram:18104549645433191:18364412965174965": 1798786961,
   "iz:instagram:18123545216104068:18364412965174965": 1798786961,
-  "iz:instagram:18207328576383672:18364412965174965": 1798786961
+  "iz:instagram:18207328576383672:18364412965174965": 1798786961,
+  "iz:instagram:18151484023600200:17902618257615521": 1798884386
  }
 }
