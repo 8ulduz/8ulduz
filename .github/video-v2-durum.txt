@@ -1,6 +1,3 @@
-v2 montaj: sahib 2139222296971612332 — xarici replikalar səslə tutuşmadı · 06:31:48
-v2 montaj: sahib nitq replika cəhd 3 · 06:31:48
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:31:48
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 264 s · 06:31:57
 v2 mərhələ: xeber endirme +0 ms, cəm 9822 ms · 06:32:06
 v2 mərhələ: xeber kadr +0 ms, cəm 9822 ms · 06:32:06
@@ -11,8 +8,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 611 ms · 06:32:24
 v2 montaj: sahib cəhd 235 · 06:32:34
 v2 mərhələ: xeber kadr +18394 ms, cəm 19005 ms · 06:32:43
 v2 mərhələ: xeber yoxlama +0 ms, cəm 19005 ms · 06:32:43
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 13996dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10545dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10593dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11036dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6543dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3748dəq sahibin videosu artıq paylaşılıb | rss-326ffbe355568c02 8dəq keçdi
-v2 sahib: 2 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 06:32:53
 v2 montaj: sahib endirme alinmadi cəhd 235 · 06:32:53
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:32:53
@@ -74,10 +69,6 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 13998dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-orduaz/87498 — Bu video artıq göndərilib və ya göndərilir. Təkrarlamadım. · 06:34:46
 v2 montaj: xeber endirme tekrar cəhd 1 · 06:34:46
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/55001 — eyni video
-v2 skip: tg-mediaaznews/219992 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ və İsrailin İrana qarşı hərbi zərbələrini bərpa etməsi.)
-v2 skip: 2139217620826304589 — mövzu seçimi bağlıdır
 v2 skip: 2139212800459501724 — mövzu seçimi bağlıdır
 v2 skip: 2139208512475447756 — mövzu seçimi bağlıdır
 v2 skip: 2139203907762974882 — mövzu seçimi bağlıdır
@@ -93,3 +84,12 @@ v2 fetch: yerli sayt 0/24, YouTube 0/69 (72), YT API xeta, Facebook icaze (27), 
 v2 fetch: yerli dövrə 40319 ms, müddət 41491 ms, sayt fasilə 5, YT fasilə 3
 v2 fetch: YT sıra lvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,l503,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt
 v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 mərhələ: xeber endirme +0 ms, cəm 553 ms · 06:34:55
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 post: telegram — qəbz yoxlaması 1, bərpa 0, siyahı alınmadı
+v2 mərhələ: xeber kadr +1887 ms, cəm 2440 ms · 06:34:57
+v2 fetch: TG axtarışı 41498 ms, cavab 91/92, keş 0, müddət 2496 ms, yeni video var, əskik azernews
+v2 fetch: IG sıra kes/742/8/5/0,kes/610/8/6/0,kes/572/8/6/0,kes/427/8/4/4,vaxt/-/0/0/0,kes/679/8/4/4,kes/285/8/3/1,vaxt/-/0/0/0,sebeke/-/0/0/0,ok/1/8/3/3,kes/460/8/4/1,-,-,-,-,-,-,-,-,kes/70/8/2/0,vaxt/-/0/0/0,vaxt/-/0/0/0,-,-,kes/31/8/1/0,-,-,-,-,-,-,-,-,-,-,-,-,vaxt/-/0/0/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,hesab/-/0/0/0,-,-,-,vaxt/-/0/0/0,sebeke/-/0/0/0,sebeke/-/0/0/0,-,-, sorğu 1, saat 21/100, əlavə 9/52, cavab 2, fayl 0, təzə 0
+v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
+v2 mərhələ: xeber yoxlama +692 ms, cəm 3132 ms · 06:34:58
