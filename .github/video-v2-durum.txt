@@ -31,9 +31,6 @@ v2 mərhələ: xeber kadr +3184 ms, cəm 6618 ms · 04:48:55
 v2 mərhələ: xeber yoxlama +839 ms, cəm 7458 ms · 04:48:56
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 04:49:03
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13892dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10442dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10489dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10932dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6439dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3645dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13893dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10442dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10489dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10932dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6439dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3645dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib cəhd 316 · 04:49:18
@@ -75,6 +72,16 @@ v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13894dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10443dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10491dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10934dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6441dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3646dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13894dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10444dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10491dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10934dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6441dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3647dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 skip: 2139203907762974882 — mövzu seçimi bağlıdır
+v2 skip: 2139201567643312284 — mövzu seçimi bağlıdır
+v2 skip: 2139194752570462433 — mövzu seçimi bağlıdır
+v2 skip: 2139192744463802744 — mövzu seçimi bağlıdır
+v2 skip: 2139191551905423650 — mövzu seçimi bağlıdır
+v2 skip: 2139191288964464655 — mövzu seçimi bağlıdır
+v2 skip: 2139190653271564567 — mövzu seçimi bağlıdır
 v2 skip: 2139185484236480865 — mövzu seçimi bağlıdır
 v2 skip: 2139184251325259999 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: 2139183899116798082 — mövzu seçimi bağlıdır
@@ -85,11 +92,4 @@ v2 skip: 2139178097404461309 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 2 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13894dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10444dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10491dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10934dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6441dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3647dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3203 ms — gələn 207, blok 17, köhnə 0, təkrar 100, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 10dəq-az 0, kvota-az 0
-v2 fetch: əlavə lent 54/64, fasilə 5, müddət 13788 ms, Konkret.az format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
-v2 fetch: FB təzə cavab 0/27, redaksiya lenti 21, YT fasilədə 5/72
-v2 fetch: yerli sayt 21/24, YouTube 67/67 (72), YT API ad_yox #56, Facebook icaze (27), icazə 0, limit 0, xəta 3, təzə sayt/yt/fb 5/0/0, gencexeber.az xeta, tribuna.az xeta, interpress.az xeta, FB public_content_access
-v2 fetch: yerli dövrə 32039 ms, müddət 14565 ms, sayt fasilə 5, YT fasilə 5
-v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
-v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze,xeta,xeta,ok,ok FB sıra graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
-v2 fetch: IG sıra kes/63/8/5/0,kes/1053/8/7/0,kes/186/8/8/0,vaxt/341/8/2/2,ok/1/8/4/4,kes/401/8/5/5,kes/306/8/1/1,kes/156/8/3/3,kes/126/8/3/3,kes/991/8/2/2,kes/931/8/3/1,kes/871/8/5/5,kes/841/8/3/3,kes/746/8/6/6,kes/650/8/1/1,kes/584/8/8/8,kes/554/8/6/6,kes/524/8/8/8,kes/5825/8/5/0,kes/5704/8/3/0,kes/5610/8/3/0,kes/5488/8/3/0,hesab/-/0/0/0,kes/5278/8/1/0,kes/5184/8/0/0,kes/5064/8/3/2,kes/4940/8/5/3,kes/4849/8/0/0,kes/4639/8/3/3,kes/4517/8/2/1,kes/4424/8/3/1,kes/4303/8/6/6,kes/4210/8/4/3,kes/4090
+v2 secim: 4212 ms — gələn 207, blok 17, köhnə 0, təkrar 100, sahib 0, təcili 0, az 0, dünya 68, geniş 0, 10dəq-az 0, kvota-az 0
