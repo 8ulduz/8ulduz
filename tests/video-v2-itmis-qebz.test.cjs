@@ -260,3 +260,25 @@ test("YouTube qəbzi yalnız öz kanalının ictimai, hazır videosu ilə bərpa
     assert.ok(!calls.some(x=>x[0].includes("/upload/")));
   }
 });
+
+test("Sahibin qısa başlığının kanal yazısı və qəbz izi eynidir",()=>{
+  const x={sahib:true,title:"Bəhreyn",text:"Mənbənin xam mətni yazıya düşməməlidir"};
+  assert.equal(v("kanal").kanalYazisi(x),x.title);
+  assert.equal(M.izler(x).telegram,require("node:crypto").createHash("sha256").update(x.title).digest("hex"));
+  assert.equal(v("kanal").kanalYazisi({...x,sahib:false}),"");
+  assert.equal(v("kanal").kanalYazisi({...x,title:"Son dəqiqə"}),"");
+});
+test("Qısa başlıqda yalnız tam iki baxış və ayrı media nömrələri mənfi nəticə verir",async()=>{
+  for (const nov of ["tam","boşluq","mətnsiz","təxmin","eyni ad","gizli video"]) {
+    const {p,q,state,yoxla,fetch}=araliq(nov);
+    p.title="Bəhreyn";
+    if(nov!=="təxmin") q.dercId={telegram:"31"};
+    const oxu=async()=>new Response((await (await fetch()).text()).replace("Başqa adi elan",nov==="eyni ad"?"BƏHREYN!":"Başqa elan"));
+    await run(state,oxu,yoxla);
+    assert.equal(p.qebzYoxla.telegram.hal,"tapilmadi",nov);
+    await run(state,oxu,yoxla+180000);
+    assert.equal(p.qebzYoxla.telegram.hal==="kanalda_yox",nov==="tam",nov);
+    assert.deepEqual(p.nets,[]);
+    assert.equal(Q.dercsiz(p,"telegram"),false);
+  }
+});
