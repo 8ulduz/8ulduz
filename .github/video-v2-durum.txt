@@ -28,7 +28,6 @@ v2 montaj: sahib cəhd 1 · 09:12:08
 v2 mərhələ: sahib endirme +0 ms, cəm 157 ms · 09:12:09
 v2 mərhələ: sahib kadr +408 ms, cəm 565 ms · 09:12:09
 v2 mərhələ: sahib yoxlama +465 ms, cəm 1029 ms · 09:12:10
-v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 13, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 6 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 1 şəxsi 2
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14155dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10705dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10752dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11195dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6702dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3908dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 1: 2139210077127295325
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 7 Reels və naməlum format (24 saat, rezerv daxil) 46 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 13, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 6 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 12, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 2/5 gün AZ 4 digər 0 təsdiq 1 şəxsi 2
@@ -93,3 +92,4 @@ v2 post: 2139281813541659031 — ABŞ-ın İrandakı hədəflərə endirdiyi zə
 v2 merhele: 2139281813541659031 — aşkar 1453 s, endirmə 0 s, tərcümə 6 s, montaj 94 s, yükləmə 183 s, cəmi 1741 s
 v2 gecikme: 2139281813541659031 — ABŞ-ın İrandakı hədəflərə endirdiyi zərbələr — aşkar 1453 s, endirmə 0 s, tərcümə 6 s, montaj 94 s, yükləmə 183 s, cəmi 1741 s, təzə deyil facebook=https://www.facebook.com/reel/2724094311422719 instagram=https://www.instagram.com/reel/DhsBlT_sWKp/ telegram=https://t.me/sekkizulduz_az/2387
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
