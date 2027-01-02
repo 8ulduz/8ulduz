@@ -28,7 +28,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 497 ms · 08:28:51
 v2 mərhələ: xeber kadr +1170 ms, cəm 1667 ms · 08:28:52
 v2 mərhələ: xeber yoxlama +540 ms, cəm 2207 ms · 08:28:53
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:29:10
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14113dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10662dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10709dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11153dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6659dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3865dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 40 s · 08:29:44
 v2 post: sahib 2139260395382620519 — natamam, qəbz telegram, instagram
@@ -93,3 +92,4 @@ v2 fetch: AnewZ RSS 7/7, TikTok fasilə
 v2 fetch: əlavə lent 3/3, fasilə 5, müddət 1333 ms, natamam
 v2 fetch: AnewZ TV RSS 7/9, TikTok fasilə
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
