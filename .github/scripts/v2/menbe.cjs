@@ -270,7 +270,9 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
       k.sonra = now+30000;
       k.isare=isare;
       try {
-        const stop=AbortSignal.any([signal,AbortSignal.timeout(3500)]);
+        // Arxa planda məqalə və onun pleyeri iki ayrı şəbəkə cavabıdır.
+        // Seçim dövrəsinin vaxtını uzatmadan ikisinə də imkan ver.
+        const stop=AbortSignal.any([signal,AbortSignal.timeout(qabaq ? 10000 : 3500)]);
         const fayl=await saytFayli(x,f,stop,now,kanallar,isare,tgIz);
         if (!stop.aborted) k.fayl=fayl;
       } finally { k.gedir=false; }
@@ -696,6 +698,35 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
   // Dəqiqəlik lent yalnız tutuşdurma və əlavə mənbədir. Cari nüsxə
   // hazır olana qədər son sağlam nüsxə ilə işlə, eyni sorğunu təkrarlama.
   let lentGedir=false, erkənDeq=-1;
+  const canliVideolar=new Map();
+  const izlensin=tam && env.VIDEO_YERLI_XEBER==="1" && env.VIDEO_V2_MONTAJ==="1" &&
+    env.GITHUB_ACTIONS==="true" && env.MENBE_VIDEO!=="0" && env.QAYNAR_CANLI!=="0";
+  let qabaq={qalan:12}, islenen=-1;
+  // Dəqiqəlik lentin video işarəsi bəzən yalnız linkdədir. Ayrı
+  // redaksiya lenti işləməyəndə və ya tarix sonradan yenilənəndə belə
+  // ilk görünən vaxtı saxla. Bir keçid bir dəfə növbəyə düşür.
+  function lentVideolari(now) {
+    if (!izlensin) return [];
+    const son=sonLent.get(f);
+    if (son && son.deq>islenen) {
+      islenen=son.deq;
+      for (const a of son.articles) {
+        const b=canliVideolar.get(a.sourceUrl);
+        if (!b && !(a.video || videoUnvan(a.sourceUrl) || /v[iİ]deo|görüntü/iu.test(a.title))) continue;
+        const t=Date.parse(a.publishedAt);
+        if (!Number.isFinite(t) || t>now || !yerliSayt(a.source,a.sourceUrl)) continue;
+        // Son mətn və kateqoriya qüvvədədir. Redaktə saatı sıfırlamır.
+        canliVideolar.set(a.sourceUrl,b && Date.parse(b.publishedAt)<t ? {...a,publishedAt:b.publishedAt} : a);
+      }
+      for (const [u,a] of canliVideolar)
+        if (now-Date.parse(a.publishedAt)>3600e3) canliVideolar.delete(u);
+    }
+    return [...canliVideolar.values()].filter(a=>Q.tezePenceresinde(now-Date.parse(a.publishedAt)));
+  }
+  function lentHazir() {
+    if (izlensin && lentVideolari(indi()).length) ilkMenbe(qabaq);
+    oyat();
+  }
   function rssKes(now) {
     const deq=Math.floor((now-45000)/60000), son=sonLent.get(f);
     const cari=Math.floor(now/60000);
@@ -708,7 +739,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       void canliRss(f,now,stop,env.GITHUB_TOKEN).then(()=>{
         if (!dayandi && sonLent.get(f)?.deq===cari && indi() < cari*60000+45000) {
           log("v2 fetch: dəqiqəlik lent "+Math.floor((indi()-cari*60000)/1000)+"-ci saniyədə hazırdır");
-          oyat();
+          lentHazir();
         }
       });
     }
@@ -716,10 +747,14 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       lentGedir=true;
       const stop=AbortSignal.any([dayandir.signal,AbortSignal.timeout(7000)]);
       void canliRss(f,now,stop).then(()=>{
-        if (!dayandi && sonLent.get(f)?.deq===deq) oyat();
+        if (!dayandi && sonLent.get(f)?.deq===deq) lentHazir();
       }).finally(()=>{lentGedir=false;});
     }
-    return son && son.deq>=deq-1 && son.deq<=cari ? son.articles : [];
+    const list=son && son.deq>=deq-1 && son.deq<=cari ? son.articles : [];
+    const qal=lentVideolari(now);
+    if (!canliVideolar.size) return list;
+    const varIdi=new Set(list.map(x=>x.sourceUrl));
+    return [...list.map(x=>canliVideolar.get(x.sourceUrl) || x),...qal.filter(x=>!varIdi.has(x.sourceUrl))];
   }
   // Yalnız məqalə və pleyerin ünvanı qabaqcadan yoxlanır. Faylı endirən,
   // montaj edən və dərcə rezerv açan yenə əsas seçimdir. Eyni URL üçün
@@ -733,7 +768,7 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       if (dayandi) return;
       try {
         const now=indi(), {meqaleler,tarix=[]}=yerli.oxu(now,[]);
-        const rows=meqaleler.filter(x=>x.video);
+        const rows=[...meqaleler.filter(x=>x.video),...lentVideolari(now)];
         if (!rows.length) return;
         await saytVideolari([...rows,...tarix],{now,f,signal:dayandir.signal,kanallar:[...kanallar.values()],
           say:{},yerliAxin:true,tam:true,qabaq,havaYoxla:Q.proqnoz,elave:x=>{
@@ -824,8 +859,10 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
       const basla=()=>{
         if (reportaj) xBasla();
         void yenile().catch(()=>log("v2 fetch: Telegram oxunmadı"));
-        const qabaq={qalan:12};
-        void yerli?.yenile(()=>ilkMenbe(qabaq)).catch(()=>log("v2 fetch: yerli lent oxunmadı"));
+        const dovr={qalan:12};
+        qabaq=dovr;
+        if (lentVideolari(indi()).length) ilkMenbe(dovr);
+        void yerli?.yenile(()=>ilkMenbe(dovr)).catch(()=>log("v2 fetch: yerli lent oxunmadı"));
       };
       timer = setInterval(basla, 30000);
       timer.unref?.();
