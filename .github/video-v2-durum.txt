@@ -16,9 +16,6 @@ v2 mərhələ: sahib endirme +0 ms, cəm 874 ms · 08:25:15
 v2 mərhələ: sahib kadr +729 ms, cəm 1603 ms · 08:25:16
 v2 mərhələ: sahib yoxlama +605 ms, cəm 2208 ms · 08:25:16
 v2 mərhələ: sahib nitq +21 ms, cəm 2229 ms · 08:25:16
-v2 post: instagram — https://www.instagram.com/reel/Dhr8JDHhZ8l/
-v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 1
-v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 0 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14109dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10658dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10706dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11149dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6656dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3861dəq sahibin videosu artıq paylaşılıb | ig-18152709922575182 3dəq keçdi
 v2 sahib: 2 növbədə, təzə 1: 2139254873807831170
 v2 montaj: sahib 2139222296971612332 — xarici replikalar səslə tutuşmadı · 08:26:07
@@ -74,6 +71,12 @@ v2 ölçü: baxis axtaris 6 s, boya 15 s (7), qelem 0 s (0), cem 66 s, video 22 
 v2 mərhələ: xeber endirme +0 ms, cəm 497 ms · 08:28:51
 v2 mərhələ: xeber kadr +1170 ms, cəm 1667 ms · 08:28:52
 v2 mərhələ: xeber yoxlama +540 ms, cəm 2207 ms · 08:28:53
+v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14112dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10662dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10709dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11152dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6659dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3865dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 2dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:29:10
+v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
+v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
@@ -89,7 +92,4 @@ v2 skip: tg-publika_az1/55001 — eyni video
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14112dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10662dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10709dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11152dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6659dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3865dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 2dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 15977 ms — gələn 266, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 1, az 0, dünya 131, geniş 0, 10dəq-az 1, kvota-az 0
-v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:29:10
-v2 fetch: sahib növbəsi 160
-v2 fetch: IG sıra kes/1459/8/5/0,kes/1090/8/6/0,kes/1739/8/6/0,kes/336/8/3/3,kes/43/8/1/0,kes/926/8/4/4,kes/2052/8/4/0,sebeke/4087/8/3/3,vaxt/2155/8/2/2,kes/168/8/3/3,kes/236/8/3/1,kes/206/8/7/7,kes/408/8/3/3,kes/653/8/5/5,sebeke/-/0/0/0,kes/1661/8/8/8,kes/1429/8/6/6,kes/1871/8/8/8,kes/1249/8/6/0,-,ok/1/8/1/0,kes/474/8/2/0,-,kes/2409/8/1/0,kes/4181/8/1/0,-,kes/4427/8/5/3,kes/4215/8/0/0,-,kes/3979/8/2/1,vaxt/-/0/0/0,kes/3479/8/6/6,vaxt/-/0/0/0,kes/2929/8/3/3,kes/2815/8/3/0,kes/788/8/8/0,kes/2440/
+v2 secim: 17067 ms — gələn 266, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 1, az 0, dünya 131, geniş 0, 10dəq-az 1, kvota-az 0
