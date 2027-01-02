@@ -1,4 +1,3 @@
-v2 mərhələ: xeber son-kadr +23129 ms, cəm 34799 ms · 03:19:43
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 65 s · 03:19:51
 v2 mərhələ: xeber endirme +0 ms, cəm 218 ms · 03:19:52
 v2 mərhələ: xeber kadr +1465 ms, cəm 1683 ms · 03:19:53
@@ -27,10 +26,6 @@ v2 mərhələ: xeber nitq +2797 ms, cəm 6813 ms · 03:27:49
 v2 mərhələ: xeber basliq +1957 ms, cəm 8771 ms · 03:27:51
 v2 mərhələ: xeber ffmpeg +3381 ms, cəm 12152 ms · 03:27:54
 v2 mərhələ: xeber son-kadr +79346 ms, cəm 91498 ms · 03:29:14
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13814dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10363dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10411dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10854dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6361dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3566dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 40 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13814dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10363dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10411dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10854dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6361dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3566dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 237 s · 03:30:44
 v2 mərhələ: xeber endirme +0 ms, cəm 221 ms · 03:30:45
@@ -71,10 +66,13 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13815dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10365dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10412dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10855dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6362dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3568dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber son-kadr +80738 ms, cəm 84537 ms · 03:32:09
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: 2139194752570462433 — mövzu seçimi bağlıdır
-v2 skip: 2139192744463802744 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 0/4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13815dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10365dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10412dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10855dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6362dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3568dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 30 s · 03:32:12
+v2 mərhələ: xeber endirme +0 ms, cəm 269 ms · 03:32:13
+v2 mərhələ: xeber kadr +2615 ms, cəm 2884 ms · 03:32:15
+v2 tesdiq: tg-oxuaze/205024 — ABŞ və İsrail raketləri İraqın Kərbəla şəhərini hədəfə alıb — mesaj 5505
 v2 skip: 2139191551905423650 — mövzu seçimi bağlıdır
 v2 skip: 2139190653271564567 — mövzu seçimi bağlıdır
 v2 skip: 2139185484236480865 — mövzu seçimi bağlıdır
@@ -86,10 +84,12 @@ v2 skip: 2139178097404461309 — mövzu seçimi bağlıdır
 v2 skip: 2139171358781182036 — mövzu seçimi bağlıdır
 v2 skip: 2139158583312851162 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 39 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13815dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10365dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10412dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10855dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6362dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3568dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13816dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10365dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10412dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10855dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6362dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3568dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 2842 ms — gələn 200, blok 13, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 57, geniş 0, 10dəq-az 0, kvota-az 0
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 30 s · 03:32:12
-v2 mərhələ: xeber endirme +0 ms, cəm 269 ms · 03:32:13
-v2 mərhələ: xeber kadr +2615 ms, cəm 2884 ms · 03:32:15
-v2 tesdiq: tg-oxuaze/205024 — ABŞ və İsrail raketləri İraqın Kərbəla şəhərini hədəfə alıb — mesaj 5505
+v2 secim: 3634 ms — gələn 200, blok 13, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 56, geniş 0, 10dəq-az 0, kvota-az 0
+v2 tesdiq: tg-oxuaze/205013 — təsdiq müddəti bitdi
+v2 mərhələ: xeber yoxlama +4211 ms, cəm 7095 ms · 03:32:20
+v2 fetch: IG sıra kes/186/8/5/0,ok/5/8/7/0,kes/491/8/8/0,kes/705/8/2/2,kes/371/8/6/2,kes/614/8/5/5,kes/584/8/1/1,kes/521/8/3/3,kes/401/8/3/3,kes/311/8/2/2,kes/281/8/3/1,kes/95/8/5/5,kes/35/8/4/4,kes/949/8/5/5,kes/919/8/1/1,kes/857/8/8/8,kes/795/8/6/6,kes/735/8/8/8,kes/1102/8/5/0,kes/981/8/3/0,kes/887/8/3/0,kes/765/8/3/0,hesab/-/0/0/0,kes/554/8/1/0,kes/461/8/0/0,kes/341/8/3/2,kes/217/8/5/3,kes/126/8/0/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,kes/1804/8/8/8,-,-,-,-,-,-,-,kes/2604/8/2/2,kes/2512/8
+v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 fetch: TG axtarışı 30000 ms, cavab 90/92, keş 1, müddət 6469 ms, yeni video yoxdur, əskik azernews
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
