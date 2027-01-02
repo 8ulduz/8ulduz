@@ -183,7 +183,10 @@ async function boru(opts = {}) {
     // həmin videonun kadrları yoxlanandan sonra verilir.
     if (env.VIDEO_YERLI_XEBER==="1" && !x.sahib && !x.kino && !Q.havadir(x)) {
       delete x.yerliXeber;
-      x._yerli=require("./yerli-xeber.cjs").mekan(x);
+      const Y=require("./yerli-xeber.cjs");
+      // Xatirə materialı yalnız adi baxışa gedə bilər. Təzə hadisənin
+      // kadr yoxlaması və montajı üçün ayrılan yeri tutmasın.
+      x._yerli=Y.kohneMovzu(x) ? false : Y.mekan(x);
     }
     const {icaze,emn} = Sahib.yoxlama(x,state,env,true);
     if (canli && icaze) {

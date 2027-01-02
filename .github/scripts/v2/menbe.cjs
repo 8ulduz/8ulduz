@@ -635,7 +635,7 @@ function xSorular(hesablar, {env, now, f, qisa, say, elave, dovrSay=0}) {
   }
   return isler;
 }
-async function tgOxu(m, f, signal, log) {
+async function tgOxu(m, f, signal, log, adFerqli) {
   const r = await f(`https://t.me/s/${m.kanal}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; 8ulduz-bot; +https://8ulduz.az/)", referer: "https://t.me/" }, signal });
   if (!r?.ok || signal.aborted || typeof r.text !== "function") return null;
   if (m.aktiv === false) return [];
@@ -647,6 +647,7 @@ async function tgOxu(m, f, signal, log) {
   const info = require("../video-kanal.cjs").tgKanal(html);
   const ad = m.kanal.toLowerCase();
   if ((m.basliq && (!info.kanal || info.ad!==m.basliq)) || (info.kanal && info.kanal.toLowerCase() !== ad)) {
+    if (m.basliq && info.kanal && info.ad && info.postlar.length) adFerqli?.();
     log(`v2 skip: tg-${m.kanal} — kanal saytın adı deyil`);
     return [];
   }
@@ -660,6 +661,9 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
   const tam=!!yerli && env.VIDEO_MENBE_30==="1";
   const instagram=tam ? require("./ig-axin.cjs").izle({env,f,log,indi,oyat,igKec,igNomre,igAday,igYenile,
     yerliSayt,igSus:()=>igSusUntil,sus:t=>{igSusUntil=Math.max(igSusUntil,t);}}) : null;
+  // Başlığı dəyişmiş ictimai hesab avtomatik etibarlı sayılmır.
+  // Yalnız həmin kanalın sorğularını seyrəlt. Şəbəkə xətasına tətbiq etmə.
+  const uyusmayan=new Map();
   let profiller=[];
   const xTaymer=new Set();
   const dayandir = new AbortController();
@@ -751,6 +755,8 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
     try {
       const list=[...kanallar];
       const sor=async ([ad,m],index)=>{
+          const gozle=uyusmayan.get(ad);
+          if (gozle?.sonra>indi() && gozle.basliq===m.basliq) { yeni.set(ad,[]); return; }
           if (tam && index) {
             // Növbəti kanalı yavaş cavab saxlamır. Telegram sorğularını
             // mərhələli yay. Əlavə kanallar ilk 79 hesabı ləngitmir.
@@ -762,10 +768,15 @@ function tgIzle({ yerli, env = {}, f = globalThis.fetch, log = () => {}, indi = 
           const limit=setTimeout(()=>vaxt.abort(),7000);
           limit.unref?.();
           try {
-            const posts = await tgOxu(m,f,stop,log);
+            let ferqli=false;
+            const posts = await tgOxu(m,f,stop,log,()=>{ferqli=true;});
             if (stop.aborted || !kanallar.has(ad)) return;
             // Uğursuz sorğu son sağlam kanal nüsxəsini silmir. Hovuz boş qalmasın.
             if (!posts) return;
+            if (ferqli) {
+              const say=Math.min(7,(gozle?.say||0)+1);
+              uyusmayan.set(ad,{basliq:m.basliq,say,sonra:indi()+Math.min(1800000,30000*2**(say-1))});
+            } else if (posts.length) uyusmayan.delete(ad);
             const evvel=kes.get(ad)||[];
             const indiMs=indi();
             for (const p of posts) if (p.video)

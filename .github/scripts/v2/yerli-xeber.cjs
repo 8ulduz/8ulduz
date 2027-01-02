@@ -19,17 +19,31 @@ function yoxlamaSirasi(x) {
 }
 const metn=x=>[x?.title,x?.text].filter(Boolean).join("\n").slice(0,2400).normalize("NFC")
   .replace(/(?:https?:\/\/|www\.|@|#)\S+|\b[a-z0-9-]+\.az\b/giu," ").toLocaleLowerCase("az");
+// Bu gün lentə qoyulmuş köhnə kadr və ad günü xatırlatması yeni
+// hadisə deyil. Bu gün keçirilmiş tədbirin özü ayrıca xəbər ola bilər.
+const arxiv=/(?<!\p{L})(?:(?:\d+|on|iyirmi|otuz|qırx|əlli)\s+il\s+(?:əvvəlki|öncəki)\s+(?:görüntü|kadr|çəkiliş)\p{L}*|(?:arxiv|nostalji)\s+(?:görüntü|kadr|çəkiliş)\p{L}*|nostalji\s+yaşatdı|архивн\p{L}*\s+(?:кадр|видео|съ[её]мк)\p{L}*|\d+\s+лет\s+назад\s+(?:в кадре|на видео))(?!\p{L})/u;
+const xatire=/(?:\d+\s+yaşı\s+(?:tamam\s+)?olacaqdı|anadan olmasının\s+\d+(?:-ci|-cı|-cu|-cü)?\s+ildönümüdür|исполнилось бы\s+\d+\s+(?:год|лет))/u;
+const tedbir=/(?:mərasim|tədbir|turnir|anım yürüşü)\p{L}*\s+(?:başla|keçiril|təşkil olun)|(?:məzar|abidə)\p{L}*\s+ziyarət (?:edil|etdi)|состоял\p{L}*\s+(?:церемония|мероприятие)/u;
+function kohneMovzu(x) {
+  const t=metn(x);
+  return arxiv.test(t) || (xatire.test(t) && !tedbir.test(t));
+}
+// Xarici şəhərdəki hadisə və xarici qurumun öz əhalisinə müraciəti.
+const xaricde=/(?<!\p{L})(?:(?:t[əe]l[- ]?[əa]viv|bağdad|beyrut|dubay|əbu[- ]dabi|kərbəla|qətər|küveyt|oman|səudiyyə ərəbistanı|misir|tailand|tirana|hörmüz boğazı)(?:n?da|n?də|n?dakı|n?dəki)|(?:в|из|под)\s+(?:тель[- ]авиве|багдаде|бейруте|дубае|тегеране|абу[- ]даби|маскате|кувейте|дубая))(?!\p{L})/u;
+const xaricMuraciet=/(?<!\p{L})власти (?:оаэ|ирана|израиля|египта|турции) (?:призвали|предупредили) (?:жителей|граждан|туристов)(?!\p{L})/u;
 function mekan(x) {
   const t=metn(x);
-  if (x?.category==="dunya" || xaric.test(t) || /iranın (?:astara|culfa)|birləşmiş ərəb əmirliklərində/u.test(t)) return false;
+  if (x?.category==="dunya" || xaric.test(t) || xaricde.test(t) || /iranın (?:astara|culfa)|birləşmiş ərəb əmirliklərində/u.test(t)) return false;
   const temiz=t.replace(/(?<!\p{L})(?:səbail|sumqayıt|şamaxı|qəbələ|turan tovuz|kəpəz|zirə|şahdağ|qarabağ|bakı|naxçıvan)[”»"’']?(?:[ıiuü]n|n[ıiuü]n)?\s+(?=(?:futbolçu|oyunçu|klubu|komanda|hücumçu|müdafiəçi|qapıçı|məşqçi|pfk|fk|baş məşqçi))/gu," ")
     .replace(/(?<!\p{L})(?:azərbaycan|azerbaycan|baku|bakı)\s+(?:televisiyası|televiziyası|tv|mediası|xəbərləri|agentliyi|kanalı|mətbuatı|səfirliyi|vətəndaşı|yığması|millisi|bayrağı|nümayəndə heyəti)/gu," ");
   if (yerli.test(temiz) || yer.test(temiz) || bolge.test(temiz) || rusMekan.test(temiz) || elaveYer(temiz)) return true;
-  return null;
+  return xaricMuraciet.test(temiz) ? false : null;
 }
 function tesdiq(x,h) {
   if (h?.azXeber!==true || h.menbeHal==="zidd" || h.kino || h.hava) return false;
-  const menbe=mekan(x), kadr=mekan({title:h.basliq,text:h.tesvir});
+  const y={title:h.basliq,text:h.tesvir};
+  if (kohneMovzu(x) || kohneMovzu(y)) return false;
+  const menbe=mekan(x), kadr=mekan(y);
   return menbe!==false && kadr!==false && (menbe===true || kadr===true);
 }
 function adi(x) {
@@ -42,9 +56,10 @@ function hesab(rows,now,net="instagram") {
     if (!adi(p) || p.pay!=="az" || !p.yerliXeber || !p.id || !p.nets?.includes(net)) continue;
     const t=p.vaxt?.[net],q=p.metaId?.[net];
     if (!Number.isSafeInteger(t) || t<=now-PENCERE || t>now || ids.has(p.id) ||
-        (q && qebzler.has(q)) || (p.hash && izler.has(p.hash))) continue;
+        typeof q!=="string" || !q.trim() || qebzler.has(q) || (p.hash && izler.has(p.hash)) ||
+        kohneMovzu(p)) continue;
     ids.add(p.id);
-    if (q) qebzler.add(q);
+    qebzler.add(q);
     if (p.hash) izler.add(p.hash);
     son=Math.max(son,t);
   }
@@ -60,4 +75,4 @@ function catdirilaBiler(rows,net,now) {
   const cehd=rows.filter(p=>p.capraz && p.hedefler?.includes(net));
   return !cehd.length || (cehd.length===1 && cehd[0].bitdi>0 && now-cehd[0].bitdi>=60000);
 }
-module.exports={HEDEF,PENCERE,adi,mekan,yoxlamaSirasi,tesdiq,hesab,catdirilaBiler};
+module.exports={HEDEF,PENCERE,adi,mekan,kohneMovzu,yoxlamaSirasi,tesdiq,hesab,catdirilaBiler};

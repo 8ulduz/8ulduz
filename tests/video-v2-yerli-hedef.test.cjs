@@ -69,6 +69,7 @@ test("Hər iki hesab 12 saatda 40 ayrı yerli qəbz ala bilir, 15 dəqiqəlik ar
     assert.ok(pay.az.includes("instagram") && pay.az.includes("facebook"));
     H.qeydPost(s,x,t,["facebook","instagram"]);
     s.posted.at(-1).vaxt={instagram:t+60000,facebook:t+30000};
+    s.posted.at(-1).metaId={instagram:String(5000+i),facebook:String(9000+i)};
     const hazir=R.plan(s,t+11*min,env);
     assert.ok(hazir.xeberYer);
     assert.ok(!hazir.az.includes("instagram"));
@@ -98,6 +99,7 @@ test("Hədəfdən geri qalan hər hesab üçün montaj 9 dəqiqə qabaq açılı
       const nets=i===0 ? [a,b] : [a];
       H.qeydPost(s,{...az,id:"x"+i,hash:"h"+i},t,nets);
       s.posted.at(-1).vaxt=Object.fromEntries(nets.map(n=>[n,t]));
+      s.posted.at(-1).metaId=Object.fromEntries(nets.map(n=>[n,String((n===a?5000:9000)+i)]));
     }
     assert.equal(Y.hesab(s.posted,now,a).say,40);
     assert.equal(Y.hesab(s.posted,now,b).say,1);
@@ -166,4 +168,35 @@ test("Tarif və nəqliyyat siqnalı yalnız kadr yoxlamasını tezləşdirir",()
   assert.ok(!Y.tesdiq(x,{azXeber:true}));
   assert.ok(Y.tesdiq(x,{azXeber:true,tesvir:"Bakı metrosunda yeni qayda tətbiq edilir"}));
   assert.ok(!Y.yoxlamaSirasi({...x,title:"Moskvada ictimai nəqliyyatda yenilik"}));
+});
+
+test("Arxiv və xatırlatma yeni dərc vaxtı ilə yerli hadisəyə çevrilmir",async()=>{
+  for(const title of ["Bakının 20 il əvvəlki görüntüləri nostalji yaşatdı",
+    "Bu gün Azərbaycanın Milli Qəhrəmanının 52 yaşı tamam olacaqdı.",
+    "Gəncədə arxiv kadrları yayıldı","Архивные кадры из Баку"]){
+    const x={...az,title};
+    assert.ok(!Y.tesdiq(x,{azXeber:true,basliq:"Bakıda tədbir keçirilib"}));
+    assert.ok(!Y.tesdiq(az,{azXeber:true,tesvir:title}));
+    assert.match((await H.rezerv(H.bos(),x,{env,now})).sebeb,/yerli hadisə/);
+    assert.equal(Y.hesab([{...x,pay:"az",nets:["instagram"],vaxt:{instagram:now},metaId:{instagram:"787"}}],now).say,0);
+  }
+  for(const title of ["Bakıda anım mərasimi keçirildi. Bu gün onun 52 yaşı tamam olacaqdı.",
+    "Gəncədə 20 il əvvəl tikilmiş məktəb yenidən açılıb","Bakıda Dövlət Arxivinin yeni binası açılıb"])
+    assert.ok(Y.tesdiq({title},{azXeber:true}),title);
+});
+test("Yalnız həmin hesabın həqiqi qəbzi sayılır",()=>{
+  const x={...az,pay:"az",nets:["instagram","facebook"],vaxt:{instagram:now,facebook:now},metaId:{facebook:"1234"}};
+  for(const q of [undefined,null,"","   "]) assert.equal(Y.hesab([{...x,metaId:{instagram:q}}],now).say,0);
+  assert.equal(Y.hesab([x],now).say,0);
+  assert.equal(Y.hesab([x],now,"facebook").say,1);
+  assert.equal(Y.hesab([x,{...x,metaId:{instagram:"123"}}],now).say,1);
+});
+test("Açıq xarici məkan və xarici müraciət yerli yoxlama növbəsinə düşmür",()=>{
+  for(const title of ["Təl-Əvivdə partlayış baş verib","Bağdaddakı səfirlik","Əbu-Dabidə səfər",
+      "Власти ОАЭ призвали жителей укрыться","В Тель-Авиве слышны взрывы"]){
+    const x={...az,title,_yerli:Y.mekan({title})};
+    assert.equal(x._yerli,false,title);
+    assert.equal(M.namelum(x,now),false);
+  }
+  assert.ok(Y.tesdiq({title:"Bakıda Təl-Əviv reysinin sərnişinləri qarşılandı"},{azXeber:true}));
 });

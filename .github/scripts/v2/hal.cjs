@@ -520,7 +520,7 @@ function rezerv(state, x, opts) {
 async function rezervYaz(state, x, { env = process.env, fetch: f = globalThis.fetch, now = Date.now(), run, kinoQalan, yoxla } = {}) {
   const Y=require("./yerli-xeber.cjs");
   if (env.VIDEO_YERLI_XEBER==="1" && Y.adi(x) && (!x.yerliXeber || x._yerli!==true ||
-      Y.mekan(x)===false || !Number.isSafeInteger(x.xeberSon) || now>=x.xeberSon))
+      Y.kohneMovzu(x) || Y.mekan(x)===false || !Number.isSafeInteger(x.xeberSon) || now>=x.xeberSon))
     return {ok:false,sebeb:"təzə yerli hadisə təsdiqlənmədi"};
   const namized = structuredClone(state), versiya = {};
   if (!await uzaqAl(namized, env, f, versiya)) return { ok: false, sebeb: "göndəriş jurnalı oxunmadı" };
