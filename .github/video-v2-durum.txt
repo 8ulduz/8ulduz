@@ -1,23 +1,11 @@
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 586 s · 06:44:19
-v2 mərhələ: xeber endirme +0 ms, cəm 369 ms · 06:44:20
-v2 mərhələ: xeber kadr +1862 ms, cəm 2231 ms · 06:44:22
-v2 mərhələ: xeber yoxlama +12196 ms, cəm 14427 ms · 06:44:34
-v2 montaj: xeber tg-vesti_az/103183 — 10 dəqiqə həddi · 06:44:48
-v2 montaj: xeber yoxlama kohne cəhd 1 · 06:44:48
-v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 109 s · 06:44:59
 v2 mərhələ: xeber endirme +0 ms, cəm 321 ms · 06:45:00
 v2 mərhələ: xeber kadr +13302 ms, cəm 13622 ms · 06:45:13
 v2 mərhələ: xeber yoxlama +0 ms, cəm 13623 ms · 06:45:13
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:45:13
 v2 ölçü: sahib axtaris 2 s, boya 0 s (0), qelem 75 s (377), cem 80 s, video 13 s, 540x540, yuk 4.0 · 06:45:36
 v2 mərhələ: sahib son-kadr +100855 ms, cəm 114988 ms · 06:45:36
-v2 sahib: 2 növbədə, təzə 1: 2139250552030519777
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 116 s · 06:46:08
 v2 mərhələ: xeber endirme +0 ms, cəm 1033 ms · 06:46:09
-v2 post: instagram — son 24 saatda API ilə 63/100
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14009dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10559dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10606dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11049dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6556dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3762dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 2dəq keçdi
-v2 sahib: 1 növbədə, təzə 0
 v2 mərhələ: xeber kadr +12358 ms, cəm 13391 ms · 06:46:21
 v2 mərhələ: xeber yoxlama +0 ms, cəm 13391 ms · 06:46:21
 v2 mərhələ: xeber nitq +0 ms, cəm 13391 ms · 06:46:21
@@ -25,13 +13,7 @@ v2 mərhələ: xeber basliq +0 ms, cəm 13391 ms · 06:46:21
 v2 mərhələ: xeber ffmpeg +0 ms, cəm 13392 ms · 06:46:21
 v2 ölçü: xeber başlayır, video 30 s, nişan 1, başlıq 1, qalan 463 s · 06:46:21
 v2 montaj: sahib cəhd 323 · 06:46:21
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14010dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10559dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10606dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11050dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6556dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3762dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 2dəq keçdi
-v2 sahib: 1 növbədə, təzə 0
-v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
 v2 mərhələ: sahib endirme +0 ms, cəm 18176 ms · 06:46:39
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 5, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 5 xəbər açıq gün AZ 4 digər 1 təsdiq 0 şəxsi 5, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14010dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10559dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10607dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11050dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6557dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3762dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 3dəq keçdi
 v2 sahib: 2 növbədə, təzə 1: 2139222296971612332
 v2 mərhələ: sahib kadr +19216 ms, cəm 37392 ms · 06:46:59
 v2 mərhələ: sahib yoxlama +0 ms, cəm 37392 ms · 06:46:59
@@ -74,6 +56,26 @@ v2 post: ig-18187470763429390 — dərcdən əvvəl R2 yazıldı
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 32 s · 06:48:25
 v2 montaj: sahib 2139222296971612332 — xarici replikalar səslə tutuşmadı · 06:48:25
 v2 montaj: sahib nitq replika cəhd 7 · 06:48:25
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 xəbər növbə 11:03:10 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
+v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 14012dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10561dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10608dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11052dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6558dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3764dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 4dəq eyni video
+v2 sahib: 2 növbədə, təzə 0
+v2 montaj: sahib cəhd 236 · 06:48:36
+v2 mərhələ: xeber endirme +0 ms, cəm 11238 ms · 06:48:36
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 xəbər növbə 11:03:10 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
+v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 14012dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10561dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10609dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11052dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6559dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3764dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 5dəq eyni video
+v2 sahib: 2 növbədə, təzə 0
+v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 06:48:48
+v2 montaj: sahib endirme alinmadi cəhd 236 · 06:48:48
+v2 post: telegram — qəbz yoxlaması 1, bərpa 0
+v2 mərhələ: xeber kadr +12251 ms, cəm 23488 ms · 06:48:48
+v2 mərhələ: xeber yoxlama +0 ms, cəm 23489 ms · 06:48:48
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 xəbər növbə 11:03:10 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
+v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 14012dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10561dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10609dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11052dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6559dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3764dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 5dəq eyni video
+v2 sahib: 1 növbədə, təzə 0
+v2 montaj: sahib cəhd 65 · 06:49:01
+v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 06:49:01
+v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
 v2 skip: 2139250552030519777 — sahibin videosu artıq paylaşılıb
@@ -88,8 +90,6 @@ v2 skip: 2139217620826304589 — mövzu seçimi bağlıdır
 v2 skip: 2139212800459501724 — mövzu seçimi bağlıdır
 v2 skip: 2139208512475447756 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 10:49:27 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 xəbər növbə 11:03:10 gün AZ 4 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
-v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 14012dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10561dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10608dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11052dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6558dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3764dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 4dəq eyni video
-v2 sahib: 2 növbədə, təzə 0
-v2 secim: 10757 ms — gələn 234, blok 9, köhnə 0, təkrar 103, sahib 2, təcili 0, az 0, dünya 93, geniş 0, 10dəq-az 0, kvota-az 0
-v2 montaj: sahib cəhd 236 · 06:48:36
-v2 fetch: TG axtarışı 30000 ms, cavab 47/92, keş 44, müddət 24494 ms, yeni video var, əskik azernews
+v2 az: 7 namizəd (başqa 6, eyni 1): 2135726299671142863 14012dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10562dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10609dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11052dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6559dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3765dəq sahibin videosu artıq paylaşılıb | ig-18187470763429390 5dəq eyni video
+v2 sahib: 1 növbədə, təzə 0
+v2 secim: 12667 ms — gələn 234, blok 9, köhnə 0, təkrar 103, sahib 1, təcili 0, az 0, dünya 92, geniş 0, 10dəq-az 0, kvota-az 0
