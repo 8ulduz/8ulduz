@@ -28,10 +28,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 497 ms · 08:28:51
 v2 mərhələ: xeber kadr +1170 ms, cəm 1667 ms · 08:28:52
 v2 mərhələ: xeber yoxlama +540 ms, cəm 2207 ms · 08:28:53
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:29:10
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14112dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10662dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10709dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11152dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6659dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3865dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 2dəq keçdi
-v2 sahib: 0 növbədə, təzə 0
-v2 tesdiq: tg-xqazeti/44006 — 🇺🇸 Pentaqon İrana qarşı “bütün bombaların anası”ndan istifadə edildiyini təsdiqləyib — mesaj 5556
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 1
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 0/4
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14113dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10662dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10709dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11153dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6659dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3865dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 3dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
@@ -75,6 +71,10 @@ v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels
 v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14115dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10664dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11155dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3867dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 5dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 1
+v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14115dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11155dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3868dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 5dəq keçdi
+v2 sahib: 0 növbədə, təzə 0
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 4, emalda 0, son saatda 1
 v2 skip: 2138153119112442260 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
@@ -90,6 +90,6 @@ v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İra
 v2 skip: 2139246857159077971 — texnologiya videosu sahibin qərarı ilə dayandırılıb
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 1
-v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14115dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11155dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3868dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 5dəq keçdi
+v2 az: 7 namizəd (başqa 6, keçdi 1): 2135726299671142863 14116dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10665dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10712dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11156dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6662dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3868dəq sahibin videosu artıq paylaşılıb | tg-aztv_resmi/50715 6dəq keçdi
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 16716 ms — gələn 266, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 1, az 0, dünya 130, geniş 0, 10dəq-az 1, kvota-az 0
+v2 secim: 15871 ms — gələn 266, blok 6, köhnə 0, təkrar 101, sahib 0, təcili 1, az 0, dünya 130, geniş 0, 10dəq-az 1, kvota-az 0
