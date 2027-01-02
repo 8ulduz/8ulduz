@@ -31,7 +31,6 @@ v2 montaj: xeber nitq replika cəhd 2 · 02:34:03
 v2 montaj: sahib cəhd 220 · 02:37:54
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 02:38:06
 v2 montaj: sahib endirme alinmadi cəhd 220 · 02:38:06
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13764dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10314dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10361dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10804dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6311dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3516dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 sahib: 0 növbədə, təzə 0
 v2 secim: 5163 ms — gələn 208, blok 9, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 59, geniş 0, 10dəq-az 0, kvota-az 0
 v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, TikTok pending_share fasiləsi
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
