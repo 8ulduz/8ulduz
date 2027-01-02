@@ -286,7 +286,7 @@ async function boru(opts = {}) {
     (Q.azSayilir(x) || (pay.xeberYer && require("./montaj.cjs").namelum(x,now)))),state,now,Q.azSayilir)];
   if (canli) {
     const VB = require("../video-blok.cjs");
-    blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now }) : VB.bos();
+    blok = env.GITHUB_ACTIONS === "true" ? await VB.oxuTez(env, { f, log, now, tekrar:env.VIDEO_YERLI_XEBER==="1" }) : VB.bos();
     const fasilə = !blok || VB.umumiBlok(blok, now, true);
     if (paralel) sonDovr.set(state,{fasilə,blok,emrler:list.filter(x=>x.sahib).map(({id,gelib,_budaq})=>({id,gelib,_budaq}))});
     // YouTube-un saatlıq fasiləsi Instagram və Facebook-un xəbərini
@@ -599,6 +599,7 @@ async function emal(sec, { env, log, now, f, state, dir, VE, opts, canli, hesaba
     if (hokm.hava || Hava.proqnoz(sec)) return {ok:false,qati:true,sebeb:"kənar hava proqnozu"};
     if (env.VIDEO_YERLI_XEBER==="1") {
       sec._az=sec._yerli=sec.yerliXeber=require("./yerli-xeber.cjs").tesdiq(sec,hokm);
+      if (opts.xeber && sec.yerliXeber && Q.azSayilir(sec)) opts.mekanTesdiq?.();
     } else sec._az = yerli && (hokm.azXeber || (Q.etibarliAz(sec) && Q.azHadise(sec) !== false));
   }
   if (!sec.sahib && sec.m === "kino" && (!sec._kataloq || sec._tgSahne) &&
@@ -1179,13 +1180,15 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
         p.caprazIz = hazir.sec.temizIz;
       } finally { fs.rmSync(yer,{recursive:true,force:true}); }
     }
-    const net = aciq(p)[0];
-    if (!net) continue;
+    // YouTube ilk qəbzi veribsə, açıq Meta hesablarını eyni faylla
+    // paralel başlat. Son rezerv hər hesabın jurnalını yenidən yoxlayır.
+    const hedef = aciq(p);
+    if (!hedef.length) continue;
     const iz = MD.hash(is.file);
     if (!iz || p.caprazIz!==iz) { setir(log,"post",p.id+" — qalan hesab faylı dəyişib",env); continue; }
     const x = {id:p.id,title:p.title,hash:p.hash,nov:p.nov,m:"xeber",pay:"az",_az:true,davam:true,
       ...(p.yerliXeber && {_yerli:true,yerliXeber:true,xeberSon:p.xeberSon}),
-      _capraz:true,_caprazNet:[net],_catib:[...(p.nets || [])],ortukYoxlanib:true,blokYoxlanib:true,
+      _capraz:true,_caprazNet:hedef,_catib:[...(p.nets || [])],ortukYoxlanib:true,blokYoxlanib:true,
       yoxlamaVersiyasi:Son.VERSIYA,temizIz:iz,publishedAt:new Date(p.t*1000).toISOString()};
     const yoxla = () => {
       const son = sonDovr.get(state);
@@ -1193,9 +1196,10 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
         VTK.silinibTekrar(x,VTK.silinibOxu(env),saat()) || VE.blokSebebi(x,{env,state,fayl:is.file}) || siyaset(x);
     };
     if (yoxla()) continue;
-    const vaxt = saat();
-    const rez = await H.rezerv(state,x,{env,fetch:f,now:vaxt,run:env.GITHUB_RUN_ID || "yerli",yoxla});
-    if (!rez.ok) { setir(log,"post",p.id+" — qalan "+net+" getmədi: "+rez.sebeb,env); continue; }
+    let vaxt = saat();
+    const rez = await H.rezerv(state,x,{env,fetch:f,now:vaxt,run:env.GITHUB_RUN_ID || "yerli",yoxla,saat});
+    if (rez.ok && rez.rezervVaxt) vaxt=rez.rezervVaxt;
+    if (!rez.ok) { setir(log,"post",p.id+" — qalan "+hedef.join(", ")+" getmədi: "+rez.sebeb,env); continue; }
     let nets = [], saatci;
     try {
       if (!yoxla() && Son.temiz(x,is.file))
@@ -1208,7 +1212,7 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
     } finally { clearTimeout(saatci); }
     await H.bitir(state,x,vaxt,nets.map(n=>n.net),env,f,nets.qeyriMueyyen,nets.tekrar);
     setir(log,"post",p.id+" — qalan hesab "+(nets.map(n=>n.net).join(", ") || "getmədi"),env);
-    if (nets.some(n=>n.net===net)) {
+    if (nets.some(n=>hedef.includes(n.net))) {
       if (!Cpr.qalan(p,saat(),state).length) await Cpr.silUzaq(p.id,{env,f}).catch(()=>false);
       return;
     }

@@ -73,6 +73,10 @@ function izle({env={}, f=globalThis.fetch, log=()=>{}, indi=Date.now, oyat=()=>{
     const qeyd=(ad,t,x,isare=false)=>{
       if (!(t<=now && Q.montajQal(now-t)>0) || havaYoxla(x) || Q.proqnoz(x)) return;
       const az=Q.azHadise(x);
+      if (env.VIDEO_YERLI_XEBER==="1") {
+        const Y=require("./yerli-xeber.cjs");
+        if (Y.mekan(x)===false || Y.kohneMovzu(x)) return;
+      }
       // Beynəlxalq reportaj hesabın oxunuşunu tezləşdirir. Dərc qaydası ayrıca qalır.
       if ((az===false && !Q.beynelxalqVideo(ad)) || (!isare && az!==true)) return;
       const set=isare ? video : yeni;

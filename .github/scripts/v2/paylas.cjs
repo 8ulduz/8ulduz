@@ -154,7 +154,7 @@ async function fbIg(file, x, deps) {
         if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
         if (vaxtBitdi(x) || gonderisBagli(state,n.name,x)) return;
         const qadağa = () => {
-          if (x.xeberSon && Date.now()>=x.xeberSon && !posted.length && !qebzVar(x,state)) return "10 dəqiqə həddi";
+          if (x.xeberSon && Date.now()>=x.xeberSon && (x.yerliXeber || (!posted.length && !qebzVar(x,state)))) return "10 dəqiqə həddi";
           if (!x.sahib && !x._berpa && qebzVar(x,state,n.name)) return "hesabın qəbzi artıq var";
           if (gonderisBagli(state,n.name,x)) return "hesab fasiləsi";
           if (!temizMontaj(file,x,deps)) return "montaj dəyişib";

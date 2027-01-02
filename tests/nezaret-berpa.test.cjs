@@ -184,3 +184,24 @@ test("Vaxtı eyni olan cütün sırası dəyişəndə təkrar siqnal yaranmır",
   assert.equal(st.issues.length,1);
   assert.equal(fasile(st.d),undefined);
 });
+
+test("Meta seçimində nəzarətçi yalnız müvəqqəti oxu xətasında təkrar soruşulur",async()=>{
+  for(const status of [503,408,403,429,404,200,0]){
+    VB._sifirla();
+    let n=0;
+    const blok={...VB.bos(),bloklar:[{tip:"tam",bitir:null}]};
+    const f=async()=>{
+      n++;
+      if(n===1){
+        if(!status) throw new TypeError("offline");
+        return {ok:status===200,status,json:async()=>({})};
+      }
+      return {ok:true,json:async()=>({sha:"ok",content:Buffer.from(JSON.stringify(blok)).toString("base64")})};
+    };
+    const d=await VB.oxuTez({}, {now,f,log(){},tekrar:true});
+    const tekrar=[503,408,0].includes(status);
+    assert.equal(n,tekrar?2:1);
+    assert.deepEqual(d,tekrar?blok:null);
+  }
+  VB._sifirla();
+});

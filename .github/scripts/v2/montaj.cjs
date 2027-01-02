@@ -240,13 +240,19 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     }
   }
   let yoxlanacaq;
-  const yoxlanir = xeberler.some(k=>isler.get(k)?.yoxlanir);
+  const metaXeber=env.VIDEO_YERLI_XEBER==="1" && pay.metaVaxt.length>0 &&
+    pay.xeberYer && ["instagram","facebook"].some(n=>pay.hesablar[n]?.fasileSon<=now &&
+      require("./yerli-xeber.cjs").hesab(state.posted,now,n).qalan>0);
+  const yoxlanir = xeberler.some(k=>isler.get(k)?.yoxlanir && !isler.get(k).tesdiqlendi);
   for (const x of [...ferqli,...oxsar,...diger]) {
     if (state.baxildi?.[x.id] > now) continue;
     let k = nov(x);
     if (k === "xeber" && baxis[x.id]) k = "baxis";
     const yoxla = k==="baxis" && pay.xeberYer && !baxis[x.id] && !yoxlanir && !yoxlanacaq &&
       xeberler.some(ad=>!isler.has(ad) && !sec.has(ad)) && namelum(x,now);
+    // Növbəti araşdırılacaq videonu aşağı prioritetli önbaxışa
+    // vermə. Orada təsdiqlənənə qədər Meta üçün vaxt bitə bilər.
+    if (metaXeber && k==="baxis" && !yoxla && !baxis[x.id] && namelum(x,now)) continue;
     if (yoxla) k="xeber";
     if (k === "xeber") {
       // saxla: yer bağlıdır, montaj yenə başlayır və hazır fayl saxlanır.
@@ -329,6 +335,16 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       child.on("message", msg => {
         if (!aktiv()) return;
         if (typeof msg?.olcu === "string") { log("v2 ölçü: "+k+" "+msg.olcu.slice(0,160)); return; }
+        // Kadr artıq yerli hadisəni təsdiqləyib. Nitq, montaj və
+        // növbə davam edərkən boş işçi növbəti məkanı araşdıra bilər.
+        // Bu siqnal heç vaxt dərc icazəsi və ya hazır fayl sayılmır.
+        if (msg?.mekanTesdiq===true) {
+          if (metaXeber && job.yoxlanir && !job.tesdiqlendi) {
+            job.tesdiqlendi=true;
+            oyat?.();
+          }
+          return;
+        }
         if (addimlar.has(msg?.addim)) {
           iz.addim = job.addim = msg.addim;
           if (xeber && msg.addim === "ffmpeg") yolVer.basla(log);
@@ -343,7 +359,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       });
       child.on("error", xeta);
       child.once("exit", () => bitir({ sebeb:"montaj yarımçıq qaldı" }));
-      const yalnizXeber = xeber && (sexsi || !teklif || !pay.tesdiqYer || isler.has(ehtiyat) || isler.has("baxis") || sec.has("baxis"));
+      const yalnizXeber = xeber && (metaXeber || sexsi || !teklif || !pay.tesdiqYer || isler.has(ehtiyat) || isler.has("baxis") || sec.has("baxis"));
       child.send({ x:item, xeber, yalnizXeber, dir:yer, filmDir:dir, state:{ posted:state.posted, hash:state.hash, kino:state.kino, basketbolSon:state.basketbolSon, emn:state.emn,
         nezaretFasile:state.nezaretFasile,
         gozle:state.gozle?.map(g => ({id:g.id,until:g.until,...T.izler(g),
@@ -390,7 +406,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
   // Hazır səhnə üçün gündə iki imkan var. Uyğun növbəni götürsün.
   // Arxiv və ya dil yoxlanarkən xəbər heç vaxt səhnəni gözləmir.
   const hazirKino=kinoHazir() && !blok && !Q.kinoYeri(state,now) && R.kinoYeri(kino,now);
-  const redaksiya=hazirKino ? ["kino",...hazirSira] : [...hazirSira,"kino"];
+  const redaksiya=hazirKino && !metaXeber ? ["kino",...hazirSira] : [...hazirSira,"kino"];
   for (const k of ["sahib",...redaksiya,"baxis",ehtiyat]) {
     const job = isler.get(k);
     if (job?.catdirilir) continue;
@@ -463,7 +479,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       // redaksiyanın fərqli orijinalı bütün yoxlamalardan yenidən keçir.
       const saheYox = iz.addim==="yoxlama" && ["sahe_kesisme","sahe_menbe","sahe_yazi","sahe_say","sahe_olcu"].includes(iz.xeta);
       const berpaBitdi = iz.addim==="ffmpeg" && iz.xeta==="berpa" && /^Bərpa və montaj vaxtı bitdi/.test(sebeb);
-      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || berpaBitdi || iz.xeta==="sekil" || iz.xeta === "yazi" || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
+      const basqaMenbe = yerli && job.menbe && (faylYox || saheYox || berpaBitdi || iz.xeta==="replika" || iz.xeta==="sekil" || iz.xeta === "yazi" || iz.addim === "son-kadr" && iz.xeta === "menbe") &&
         !emn && !red && !job.msg.qati && Q.montajQal(now-job.ilk)>0;
       if (basqaMenbe) (state.menbeQaliq ||= []).push({...job.menbe,hash:job.msg.menbeHash});
       if (k === "sahib" && !red && (job.msg.qati || say === (job.msg.link ? 1 : 3))) {
@@ -561,7 +577,7 @@ if (require.main === module) process.once("message", async ({x,xeber,yalnizXeber
     require("./media.cjs").olcu = olcu => process.send({olcu});
     const r = await require("./boru.cjs").emal(x, { env:process.env, log:()=>{}, now:Date.now(), f:vaxt.sor, state,
       dir, VE:require("../video-eman.cjs"), opts:{ ...vaxt.opts, hazirla:true, xeber, yalnizXeber, filmDir, bildir:async()=>false,
-        merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
+        mekanTesdiq:()=>process.send({mekanTesdiq:true}), merhele:addim => process.send({addim}) }, canli:true, hesabat:{red:[]} });
     if (vaxt.bitdi() && !r.hazir && state.emn[x.id] === evvel) r.sebeb = "10 dəqiqə həddi";
     const eyni = /^eyni (media|video|danışıq|hadisə)/.test(r.sebeb || "");
     const emn = state.emn[x.id] !== evvel ? state.emn[x.id] : undefined;

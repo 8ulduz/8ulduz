@@ -8,7 +8,7 @@ const now = Date.parse("2026-12-15T16:09:00Z");
 const namelum = {id:"tg-a/10",nov:"tg",m:"xeber",title:"Yeni qərarla bağlı açıqlama verildi",
   publishedAt:new Date(now-20000).toISOString()};
 const yerli = {...namelum,id:"tg-b/11",title:"Bakıda metro stansiyası açılıb"};
-function sinaq(t) {
+function sinaq(t,env={}) {
   const file = require.resolve("../.github/scripts/v2/montaj.cjs");
   delete require.cache[file];
   const M = require(file), dir = fs.mkdtempSync(path.join(os.tmpdir(),"xeber-novbe-"));
@@ -22,7 +22,7 @@ function sinaq(t) {
     },xeta:sebeb=>child.emit("message",{sebeb}),mesaj:m=>child.emit("message",m)});
     return child;
   }
-  return {M,state,jobs,poll:(list,ms=0,oyat)=>M.hazirla(list,{dir,state,baslat,oyat,env:{},now:now+ms,log(){}})};
+  return {M,state,jobs,poll:(list,ms=0,oyat)=>M.hazirla(list,{dir,state,baslat,oyat,env,now:now+ms,log(){}})};
 }
 
 test("İki boş montaj yeri fərqli mövzulara ayrılır, birinci faylın xətası ikinci xəbəri saxlamır",t=>{
@@ -485,4 +485,23 @@ test("Canlı işçinin vaxtlı probe funksiyası uzun xəbər kəsimini söndür
   assert.equal(x.duration,58.92);
   assert.equal(x.hash,require("node:crypto").createHash("sha256").update("orijinal").digest("hex"));
   assert.equal(M.xeberVaxti(x,()=>now).opts.xeberKes,undefined);
+});
+
+test("Meta növbəsində məkan təsdiqlənən kimi növbəti kadrlar yoxlanır, siqnal özü paylaşım açmır",t=>{
+  const env={VIDEO_META_REDAKSIYA:"1",VIDEO_YERLI_XEBER:"1",VIDEO_V2_MONTAJ:"1",VIDEO_AZ_BOLGU:"minimum"};
+  const {jobs,poll,state}=sinaq(t,env);
+  const a={...namelum,_yerli:null}, b={...a,id:"tg-b/2",title:"Paytaxtda qar əyləncəsini metroda yaşadan uşaqlar"};
+  const list=[a,b];
+  let oyandi=0;
+  poll(list,0,()=>oyandi++);
+  assert.equal(jobs.filter(j=>j.xeber).length,1);
+  const ilk=jobs.find(j=>j.xeber);
+  assert.equal(ilk.x.id,b.id);
+  assert.equal(ilk.yalnizXeber,true);
+  ilk.mesaj({mekanTesdiq:true});
+  ilk.mesaj({mekanTesdiq:true});
+  assert.equal(oyandi,1);
+  assert.equal(poll(list,1200),null);
+  assert.equal(jobs.filter(j=>j.xeber).length,2);
+  assert.equal(state.posted.length,0);
 });

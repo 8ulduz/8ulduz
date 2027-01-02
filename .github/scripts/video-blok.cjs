@@ -118,14 +118,28 @@ async function oxu(env = process.env, { f = globalThis.fetch, log = console.log 
 }
 // Bir dəqiqəlik yaddaş (isti işdə seçim 30 s-dən bir təkrarlanır).
 let yaddas = null, sira = 0;
-async function oxuTez(env = process.env, { f = globalThis.fetch, log = console.log, now = Date.now(), ms = 60000 } = {}) {
+async function oxuTez(env = process.env, { f = globalThis.fetch, log = console.log, now = Date.now(), ms = 60000, tekrar = false } = {}) {
   const api = apiOf(env);
   // Uğursuz cavabı bütöv dəqiqə saxlama. Yavaş köhnə cavab sonradan
   // gəlsə, yeni qadağanı nə cari montajdan, nə də keşdən silə bilər.
   const muddet = yaddas?.d ? ms : Math.min(10000,ms);
   if (yaddas?.api === api && now >= yaddas.t && now - yaddas.t < muddet) return yaddas.d;
   const no = ++sira;
-  const d = await oxu(env, { f, log });
+  // Qısa şəbəkə xətası hazır Meta konteynerini itirməsin. Yalnız
+  // oxunuş təkrarlanır. İcazə, limit və yararsız blok cavabı açılmır.
+  const sor = async (u,o) => {
+    const get=()=>f(u,{...o,signal:AbortSignal.any([o.signal,AbortSignal.timeout(3500)])});
+    let r;
+    try { r=await get(); }
+    catch(e) {
+      if (o.signal.aborted || !(e instanceof TypeError || ["TimeoutError","AbortError"].includes(e?.name))) throw e;
+    }
+    if (r && (r.ok || r.status!==408 && !(r.status>=500 && r.status<600) || r.headers?.get?.("retry-after"))) return r;
+    if (yaddas?.api===api && yaddas.no>no) return r;
+    log("v2 durum: nəzarətçi oxunuşu bir dəfə yenilənir");
+    return get();
+  };
+  const d = await oxu(env, { f:tekrar ? sor : f, log });
   if (yaddas?.api === api && yaddas.no > no) return yaddas.d;
   yaddas = { api, t: now, no, d };
   return d;

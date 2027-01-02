@@ -247,8 +247,13 @@ async function saytVideolari(rss, { now, f, signal, havaYoxla, elave, say, kanal
       sira.set(x.source,row.sira+1);
     }
     const Y=require("./yerli-xeber.cjs");
-    for (const row of list) row.yerli=Y.mekan(row.x)===true;
-    list.sort((a,b)=>Number(b.yerli && b.isare)-Number(a.yerli && a.isare) ||
+    for (const row of list) {
+      const yer=Y.mekan(row.x);
+      row.yerli=yer===true;
+      row.son=yer===false || Y.kohneMovzu(row.x);
+    }
+    list.sort((a,b)=>Number(a.son)-Number(b.son) ||
+      Number(b.yerli && b.isare)-Number(a.yerli && a.isare) ||
       Number(b.isare)-Number(a.isare) || (a.sira||0)-(b.sira||0));
   }
   await Promise.allSettled(list.map(async ({x,k,isare,tgIz,bax}) => {

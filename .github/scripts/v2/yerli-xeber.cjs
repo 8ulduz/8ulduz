@@ -13,7 +13,7 @@ const rusMekan=/(?<!\p{L})(?:(?:в|под)\s+(?:гобу|агджабеди|ге
 const xaric=/(?<!\p{L})(?:(?:türkiyə|istanbul|ankara|antalya|gürcüstan|tbilisi|ermənistan|irəvan|rusiya|moskva|ukrayna|kiyev|iran|tehran|israil|fələstin|qəzza|suriya|abş|amerika|vaşinqton|nyu-york|los-anceles|fransa|paris|strasburq|almaniya|berlin|britaniya|london|italiya|ispaniya|çin|tibet|yaponiya|tokio|koreya|busan|hindistan|dubay|bƏƏ|qazaxıstan|özbəkistan|pakistan|əfqanıstan|avropa|xaric)(?:[-'’]?(?:da|də|dakı|dəki|dan|dən)|(?:n?[ıiuü]n\s+(?:cənub|şimal|qərb|şərq|paytaxt|ərazi)\p{L}*|n?[ıiuü]n\s+[^\n.]{1,45}?(?:şəhər|əyalət|bölgə|rayon)\p{L}*))|(?:во?|под|из|на)\s+(?:кубе|кубы|египте|оаэ|ницце|индии|берлине|стамбуле|тбилиси|казахстане|израиле|италии|испании|москве|россии|турции|иране|иран[ае]|украине|сша|киеве|грузии|польше|германии|франции|китае|японии))(?!\p{L})/iu;
 // Xidmət, tarif və digər mövzu ipucları yalnız kadr yoxlamasına
 // növbə verir. Bunlar heç vaxt ölkə sübutu və ya dərc icazəsi deyil.
-const ipucu=/(?<!\p{L})(?:tarif şurası\p{L}*|socar petroleum|ictimai nəqliyyat\p{L}*|asan xidmət|təbib|azərişıq|azərsu|azəriqaz|azərenerji|bakıkart|kür çayı\p{L}*|жител\p{L}* баку|бакинц\p{L}*|бакинск\p{L}*|каспийск\p{L}* мор\p{L}*)(?!\p{L})/u;
+const ipucu=/(?<!\p{L})(?:paytaxtda\p{L}*\s+[^.!?\n]{0,60}metro\p{L}*|metronun\s+[^.!?\n]{0,60}stansiyası\p{L}*|tarif şurası\p{L}*|socar petroleum|ictimai nəqliyyat\p{L}*|asan xidmət|təbib|azərişıq|azərsu|azəriqaz|azərenerji|bakıkart|kür çayı\p{L}*|жител\p{L}* баку|бакинц\p{L}*|бакинск\p{L}*|каспийск\p{L}* мор\p{L}*)(?!\p{L})/u;
 function yoxlamaSirasi(x) {
   return x?._yerli===null && ipucu.test(metn(x)) && mekan(x)!==false;
 }
@@ -30,6 +30,9 @@ function kohneMovzu(x) {
 }
 // Xarici şəhərdəki hadisə və xarici qurumun öz əhalisinə müraciəti.
 const xaricde=/(?<!\p{L})(?:(?:t[əe]l[- ]?[əa]viv|bağdad|beyrut|dubay|əbu[- ]dabi|kərbəla|qətər|küveyt|oman|səudiyyə ərəbistanı|misir|tailand|tirana|hörmüz boğazı)(?:n?da|n?də|n?dakı|n?dəki)|(?:в|из|под)\s+(?:тель[- ]авиве|багдаде|бейруте|дубае|тегеране|абу[- ]даби|маскате|кувейте|дубая))(?!\p{L})/u;
+// Xarici hədəf və məkan aydındırsa, təcili xəbər etiketi yerli
+// araşdırma yerini tutmasın. Yerli hadisəyə dair ayrıca sübut üstün qalır.
+const xaricHadise=/(?<!\p{L})(?:(?:irana|israilə|iranı|iranın hərbi obyektlərinə|yaxın şərqdəki|iraqın kərbəla şəhərini|iordaniyadakı)\s+[^.!?\n]{0,80}(?:zərbə|vur|hücum|raket|hərbi əməliyyat|hədəf|bombala|aviabaza)|(?:tehran|məşhəd)\s+(?:aeroportu|küçələri|bombalan|şəhəri vurul)|b[əe][əe] hakimiyyəti sakinlərə|(?:удар\p{L}*|атака)\s+по\s+(?:ирану|израилю)|иран атаковал израиль|(?:удар\p{L}* по (?:военным )?объектам ирана)|против ирана\s+[^.!?\n]{0,40}авиабомб)/u;
 const xaricMuraciet=/(?<!\p{L})власти (?:оаэ|ирана|израиля|египта|турции) (?:призвали|предупредили) (?:жителей|граждан|туристов)(?!\p{L})/u;
 function mekan(x) {
   const t=metn(x);
@@ -37,7 +40,7 @@ function mekan(x) {
   const temiz=t.replace(/(?<!\p{L})(?:səbail|sumqayıt|şamaxı|qəbələ|turan tovuz|kəpəz|zirə|şahdağ|qarabağ|bakı|naxçıvan)[”»"’']?(?:[ıiuü]n|n[ıiuü]n)?\s+(?=(?:futbolçu|oyunçu|klubu|komanda|hücumçu|müdafiəçi|qapıçı|məşqçi|pfk|fk|baş məşqçi))/gu," ")
     .replace(/(?<!\p{L})(?:azərbaycan|azerbaycan|baku|bakı)\s+(?:televisiyası|televiziyası|tv|mediası|xəbərləri|agentliyi|kanalı|mətbuatı|səfirliyi|vətəndaşı|yığması|millisi|bayrağı|nümayəndə heyəti)/gu," ");
   if (yerli.test(temiz) || yer.test(temiz) || bolge.test(temiz) || rusMekan.test(temiz) || elaveYer(temiz)) return true;
-  return xaricMuraciet.test(temiz) ? false : null;
+  return xaricMuraciet.test(temiz) || xaricHadise.test(temiz) ? false : null;
 }
 function tesdiq(x,h) {
   if (h?.azXeber!==true || h.menbeHal==="zidd" || h.kino || h.hava) return false;
