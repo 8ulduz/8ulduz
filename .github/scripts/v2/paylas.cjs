@@ -152,6 +152,7 @@ async function fbIg(file, x, deps) {
       try {
         // Rezervdən bəri əvvəlki göndəriş bu hesabı fasiləyə sala bilər.
         if (gonderisBagli(state,n.name,x)) return;
+        const basladi=Date.now();
         const sor = n.name === "facebook" && state ? fbSorqu(f,state,log) : tez ? igSorqu : f;
         if (await n.prepare(sor, log) === false) { log(`v2 post: ${n.name} — hazır deyil`); return; }
         if (vaxtBitdi(x) || gonderisBagli(state,n.name,x)) return;
@@ -166,6 +167,10 @@ async function fbIg(file, x, deps) {
         const dercOnu = async () => {
           const sebeb = qadağa();
           if (sebeb) return sebeb;
+          if (x.yerliXeber && x.xeberSon) {
+            const t=Date.now();
+            log("v2 merhele: "+n.name+" ilk növbə "+(basladi-bas)+" ms, dərcə hazırlıq "+(t-basladi)+" ms, qalıb "+Math.floor((x.xeberSon-t)/1000)+" s");
+          }
           dercBasladi=true;
           derc?.(n.name);
           return "";

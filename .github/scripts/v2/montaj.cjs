@@ -194,7 +194,7 @@ yolVer.basla = log => {
   yolVer.saat.unref();
   bax();
 };
-function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
+function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, yalnizHazir = false, saxla = false, f = globalThis.fetch, baslat = require("node:child_process").fork }) {
   const sec = new Map();
   const pay = R.plan(state,now,env);
   const kino = state.nezaretFasile?.kino?.length ? R.plan(state,now,env,{kino:true}) : pay;
@@ -300,7 +300,13 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
       job.msg = msg || {sebeb:"montaj yarımçıq qaldı"};
       if (k==="kino" && (msg?.hazir?.sec?.id!==job.id || msg?.emn || msg?.red || msg?.qati))
         delete state.kinoKecid;
-      if (msg?.hazir) iz.addim = "hazir";
+      if (msg?.hazir) {
+        iz.addim = "hazir";
+        if (xeber && msg.hazir.sec?.yerliXeber) {
+          job.hazirAt=Date.now();
+          log("v2 mərhələ: "+k+" hazır, ilk dərcdən "+Math.round((job.hazirAt-job.ilk)/1000)+" s");
+        }
+      }
       if (!child || msg?.hazir || xeber || x.sahib) oyat?.();
     };
     const xeta = () => {
@@ -410,6 +416,8 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
   for (const k of ["sahib",...redaksiya,"baxis",ehtiyat]) {
     const job = isler.get(k);
     if (job?.catdirilir) continue;
+    if (yalnizHazir && (!xeberler.includes(k) || !job?.msg?.hazir?.sec?.yerliXeber ||
+        !Q.avtomatik(job.msg.hazir.sec) || !Q.azSayilir(job.msg.hazir.sec))) continue;
     // Hazır redaksiya işi yüklənən şəxsi videonun son boş yerini tutmasın.
     // Hazır təzə xəbəri isə gözlətmir: o, 10 dəqiqəyə köhnəlir və Meta-da yeri
     // ayrıdır. 25 dekabrda hazır xəbər şəxsi montajı 142 saniyə gözlədi və
@@ -513,6 +521,7 @@ function hazirla(list, { state, dir, env, now, log, blok, oyat, catdir, saxla = 
     // İki hazır xəbər eyni oyanışda, vaxtı az olandan başlayaraq
     // rezervə keçir. Fayl kopyalanana qədər onun yerini təkrar vermə.
     job.catdirilir = true;
+    if (job.hazirAt) log("v2 mərhələ: "+k+" hazırdan rezervə "+Math.max(0,Date.now()-job.hazirAt)+" ms");
     Object.assign(job,T.izler(hazir.sec));
     isler.set(k,job);
     const is = Promise.resolve().then(()=>catdir(netice)).catch(()=>{

@@ -144,6 +144,30 @@ async function boru(opts = {}) {
   H.temize(state, now);
   const acilan = H.azadSiyasi(state);
   if (acilan.length) setir(log, "az", `yapışıq siyasi açıldı (${acilan.length}): ${acilan.join(" | ")}`, env);
+  const VE = opts.eman || require("../video-eman.cjs");
+  const VTK = opts.tekrar || require("../video-tekrar.cjs");
+  let silinib;
+  const siyaset = opts.siyaset || siyasetVarsayilan();
+  let list = [], rss = [];
+  // Yoxlanmış yerli fayl növbəti lent sorğularına görə gözləməsin.
+  // Şəxsi əmr hazırdırsa hər ikisini adi qaydada eyni dövrədə götür.
+  const montaj = require("./montaj.cjs");
+  if (paralel && !sonDovr.get(state)?.fasilə && R.serbestXeber(env,{}) && montaj.xeberHazir() &&
+      !montaj.isler.get("sahib")?.msg?.hazir) {
+    const VB = require("../video-blok.cjs");
+    const b = env.GITHUB_ACTIONS==="true" ? await VB.oxuTez(env,{f,log,now,tekrar:true}) : VB.bos();
+    const t = saatOf(opts,now)();
+    if (b && !VB.umumiBlok(b,t,true)) {
+      R.nezaretYenile(state,b,t);
+      // Yalnız işçinin hazır nəticəsini götür. Hesablar, fayl, təkrar,
+      // son vaxt və uzaq rezerv adi göndərişlə eyni yerdə yoxlanır.
+      if (R.plan(state,t,env).az.some(n=>n==="instagram" || n==="facebook")) {
+        silinib = VTK.silinibOxu(env);
+        montaj.hazirla([], { state,dir,env,now:t,log,f,oyat:opts.oyat,blok:true,yalnizHazir:true,
+          catdir:h=>montajCatdir(h,saatOf(opts,t)(),bosHesabat(true),true) });
+      }
+    }
+  }
   // Gətirmədən sonra da vaxt lazımdır. İlk dərc, hadisə və hesab
   // yoxlamaları da həmin 10 saniyəlik seçimə daxildir.
   const budceMs = Math.min(Q.SECIM_MS - 2500, Number(opts.budceMs) > 0 ? Number(opts.budceMs) : Q.SECIM_MS);
@@ -162,14 +186,11 @@ async function boru(opts = {}) {
     novbeBaglandi = true;
     M.novbeBitir(env, f, kohneSahib).catch(() => { novbeBaglandi = false; });
   }
-  const rss = paket.rss || [];
-  const list = canli ? YB.qat(state,paket.namized || [],{env,now}) : paket.namized || [];
+  rss = paket.rss || [];
+  list = canli ? YB.qat(state,paket.namized || [],{env,now}) : paket.namized || [];
   hesabat.namized = list.length; hesabat.say = paket.say || {};
   setir(log, "fetch", `${list.length} namizəd (sahib ${paket.say?.sahib || 0}, x ${paket.say?.x || 0}, tg ${paket.say?.tg || 0}, ig ${paket.say?.ig || 0}, rss ${paket.say?.rss || 0})`, env);
-  const VE = opts.eman || require("../video-eman.cjs");
-  const VTK = opts.tekrar || require("../video-tekrar.cjs");
-  const silinib = VTK.silinibOxu(env);
-  const siyaset = opts.siyaset || siyasetVarsayilan();
+  silinib = VTK.silinibOxu(env);
   const hovuz = { gelen: list.length, blok: 0, kohne: 0, tekrar: 0, sahib: 0, tecili: 0, az: 0, hava: 0, dunya: 0, genis: 0, qalan: 0 };
   const kecen = [];
   const azJurnal = [];
@@ -1053,7 +1074,8 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
       return { ok:false,sebeb:"əvvəlki paylaşımın başlığı tam eynidir" };
     }
   }
-  let rezervVaxt = saat();
+  const rezBas = saat();
+  let rezervVaxt = rezBas;
   if (Q.azSayilir(sec) && !sec.davam) {
     sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
     if (rezervVaxt >= sec.xeberSon) return {ok:false,sebeb:"10 dəqiqə həddi"};
@@ -1075,6 +1097,8 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   if (rez.ok && rez.rezervVaxt) rezervVaxt=rez.rezervVaxt;
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   const tYu = saat(), sonSebeb = yoxla();
+  if (sec.yerliXeber && sec.xeberSon) setir(log,"merhele",
+    "yerli rezerv "+(tYu-rezBas)+" ms, qalıb "+Math.floor((sec.xeberSon-tYu)/1000)+" s",env);
   if (sonSebeb) {
     await H.bitir(state,sec,rezervVaxt,[],env,f);
     return {ok:false,sebeb:sonSebeb};
