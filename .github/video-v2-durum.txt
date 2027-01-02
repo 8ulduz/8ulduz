@@ -20,7 +20,6 @@ v2 montaj: sahib nitq replika cəhd 68 · 07:36:47
 v2 montaj: sahib cəhd 12 · 07:39:23
 v2 mərhələ: sahib endirme +0 ms, cəm 13718 ms · 07:39:36
 v2 mərhələ: sahib kadr +776 ms, cəm 14495 ms · 07:39:37
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14063dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10612dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10660dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11103dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6610dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3815dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2139222296971612332
 v2 mərhələ: sahib yoxlama +21122 ms, cəm 35617 ms · 07:39:58
 v2 mərhələ: sahib nitq +0 ms, cəm 35617 ms · 07:39:58
@@ -73,12 +72,6 @@ v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiri�
 v2 mix: facebook son 60 dəq 1 fasiləsiz yerli xəbər 1, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 1 fasiləsiz yerli xəbər 1, əlavə qəbz 1 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14066dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10615dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10662dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11105dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6612dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3818dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: 2139262922576609758 — mövzu seçimi bağlıdır
 v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İranın Məşhəd şəhərinə ABŞ və İsrail tərəfindən zərbə endirilib.)
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 skip: 2139230552993448258 — mövzu seçimi bağlıdır
@@ -93,3 +86,10 @@ v2 mərhələ: xeber yoxlama +0 ms, cəm 40392 ms · 07:42:43
 v2 fetch: əlavə lent 58/67, fasilə 2, müddət 27268 ms, Ordu.az icaze, Report icaze, News.az icaze, Günün Səsi format, Xalq qəzeti icaze, Gəncə ŞİH xeta, Ağdaş RİH xeta, Qarabağ Media xeta, Femida.az vaxt
 v2 fetch: AnewZ RSS 3/7, TikTok bağlı
 v2 fetch: TG axtarışı 42765 ms, cavab 2/92, keş 89, müddət 27314 ms, yeni video yoxdur, əskik azernews
+v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 fetch: AnewZ TV RSS 6/11, TikTok bağlı
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 17, YT fasilədə 3/72
+v2 fetch: yerli sayt 17/28, YouTube 2/69 (72), YT API xeta, Facebook icaze (27), icazə 4, limit 0, xəta 74, təzə sayt/yt/fb 18/0/0, video.azertag.az icaze, azertag.az icaze, avtosfer.az icaze, pravda.az icaze, www.bakupost.az xeta, gencexeber.az xeta, azpolitika.info xeta, medianews.az xeta, interpress.az xeta, tribuna.az xeta, patrulaz.az xeta, kart_vaxt 3, lent_vaxt 64, FB public_content_access
+v2 fetch: yerli dövrə 42765 ms, müddət 28501 ms, sayt fasilə 1, YT fasilə 3
+v2 fetch: YT sıra kvaxt,ok,lvaxt,ok,kvaxt,lvaxt,lvaxt,kvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,xeta,xeta,ok,ok,xeta,icaze,xeta,icaze,ok,ok,xeta,xeta,xeta,ok FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
