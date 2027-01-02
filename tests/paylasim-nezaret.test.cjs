@@ -395,6 +395,11 @@ test("Meta tezliyi yalnız müvafiq şəbəkənin dəqiq dərc qəbzini ayırır
     const alti = ps.slice(0,6);
     assert.equal(tez(alti,[]).length,1);
     assert.equal(tez(alti,q).length,0);
+    const yerli=q.map(r=>({...r,pay:"az",botTesdiq:false,yerliXeber:true}));
+    assert.equal(tez(alti,yerli).length,0);
+    assert.ok(yox(alti,yerli).some(x=>x.qayda==="basliq" || x.qayda==="iz"));
+    for (const p of [{metaId:{}},{nets:[]},{vaxt:{}},{pay:"diger"},{yerliXeber:false}])
+      assert.equal(tez(alti,[{...yerli[0],...p}]).length,1);
     assert.ok(yox(alti,q).some(x=>x.qayda==="basliq" || x.qayda==="iz"));
     assert.equal(tez(alti,[{...q[0],nets:[]}]).length,1);
     assert.equal(tez(alti,[{...q[0],vaxt:{}}]).length,1);

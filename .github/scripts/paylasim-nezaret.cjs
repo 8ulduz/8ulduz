@@ -315,7 +315,10 @@ async function metaQebzleri(env, f, log) {
 function elaveNomreler(qebzler) {
   const ids = new Set();
   for (const p of qebzler) {
-    if (!Array.isArray(p.nets) || !elavePaylasim(p)) continue;
+    // Təzə yerli xəbər yalnız həmin hesabın dəqiq qəbzi ilə tezlikdən
+    // azaddır. Başlıq, hadisə və kadr təkrarı bütün videolarda yoxlanır.
+    const yerli = p.yerliXeber===true && p.pay==="az" && !p.kino && !p.proqnoz;
+    if (!Array.isArray(p.nets) || !(yerli || elavePaylasim(p))) continue;
     for (const net of META) {
       const id = p.metaId?.[net];
       if (p.nets.includes(net) && p.vaxt?.[net] > 0 && typeof id === "string" && /^[1-9]\d{0,24}$/.test(id))

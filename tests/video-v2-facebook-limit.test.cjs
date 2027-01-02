@@ -93,3 +93,59 @@ test("məzmun, giriş icazəsi və şəbəkə xətası Facebook sorğu həddi sa
     assert.deepEqual(r.tekrar,["facebook"]);
   }
 });
+
+const canli={...env,VIDEO_META_REDAKSIYA:"1",VIDEO_YERLI_XEBER:"1",VIDEO_META_SERBEST:"1",IG_USER_ID:"333"};
+const yerli=()=>({...x,id:"tg-apa_az/300",sahib:false,nov:"tg",m:"xeber",yerliXeber:true,xeberSon:Date.now()+5*60000});
+test("Facebook dərc cavabını itirdikdə yalnız həmin video nömrəsini oxuyur", async()=>{
+  const hazir={id:"222",permalink_url:"/reel/222",status:{video_status:"ready",publishing_phase:{status:"complete"}}};
+  for(const [fin,video,ok,oxu] of [[{},hazir,true,1],[null,hazir,true,1],[{},{...hazir,id:"333"},false,1],
+      [{},{...hazir,status:{video_status:"ready"}},false,1],[{},{...hazir,published:false},false,1],
+      [{error:{code:200}},hazir,false,0]]){
+    let finish=0,get=0;
+    const normal=graph(m=>{
+      if(m==="finish"){
+        finish++;
+        if(fin===null) throw Error("itdi");
+        return Response.json(fin);
+      }
+    });
+    const fetch=async(url,opt)=>{
+      if(!url.includes("/222?fields=id,status,permalink_url")) return normal(url,opt);
+      if(opt.method==="GET" && opt.redirect==="error") get++;
+      return Response.json(video);
+    };
+    const r=await P.paylas(__filename,yerli(),{env:canli,state:{},fetch,log(){},yalniz:["facebook"]});
+    assert.deepEqual([finish,get],[1,oxu]);
+    assert.deepEqual(r.map(p=>p.id),ok?["222"]:[]);
+    assert.deepEqual(r.tekrar,[]);
+    if(!ok) assert.deepEqual(r.qeyriMueyyen,["facebook"]);
+  }
+});
+test("Instagram həqiqi son yeri istifadə edir, dolanda yalnız öz kvotasını yenidən soruşur",async t=>{
+  let now=indi,istifade=100,sor=0;
+  t.mock.method(Date,"now",()=>now);
+  let derc=0;
+  const state={},fetch=async url=>{
+    if(url.includes("content_publishing_limit")){
+      sor++;
+      return Response.json({data:[{quota_usage:istifade,config:{quota_total:100}}]});
+    }
+    if(url.includes("/media_publish")){derc++;return Response.json({id:"555"});}
+    if(url.includes("/media?")) return Response.json({data:[{id:"555"}]});
+    if(url.includes("fields=status_code")) return Response.json({status_code:"FINISHED"});
+    if(url.includes("ig-api-upload")) return Response.json({success:true});
+    return Response.json({id:"111"});
+  };
+  const gonder=()=>P.paylas(__filename,yerli(),{env:canli,state,fetch,log(){},yalniz:["instagram"]});
+  const r=await gonder();
+  assert.deepEqual(r.tekrar,["instagram"]);
+  assert.deepEqual(state.fasileSon,{instagram:indi+60000});
+  await gonder();
+  assert.equal(sor,1);
+  now+=60000;
+  istifade=99;
+  assert.equal(derc,0);
+  assert.deepEqual((await gonder()).map(p=>p.id),["555"]);
+  assert.equal(derc,1);
+  assert.equal(sor,3);
+});

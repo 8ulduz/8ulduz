@@ -37,7 +37,7 @@ function metaOf(x, { metaKredit = false } = {}) {
     sahib: x.sahib ? 1 : 0, sahibBot: x.sahib ? 1 : 0,
   };
 }
-const { hedefler, fbSehife, qaralamaYeri, gonderisBagli } = require("./ritm.cjs");
+const { hedefler, fbSehife, qaralamaYeri, gonderisBagli, serbestXeber } = require("./ritm.cjs");
 // Hazır video bir şəbəkəyə çıxıbsa və ya 10 dəqiqə içində göndəriş
 // başlayıbsa, qalan hesablar gecikməyə görə kəsilmir. Təkrar və təhlükəsizlik qalır.
 const vaxtBitdi = x => Boolean(x.xeberSon && !x.davam && Date.now() >= x.xeberSon);
@@ -88,9 +88,11 @@ function fbSorqu(f, state, log) {
 // sıfırdan yükləmə. Son vaxt ilk mənbədən hesablanır.
 function metaEnv(env,x) {
   const e = { ...env, VIDEO_XEBER_CANLI:"1" };
-  // Şəxsi əmrlər və imzalı təsdiqlər son boş API yerlərindən də
+  // Yerli xəbərlər, şəxsi əmrlər və imzalı təsdiqlər son API yerlərindən də
   // istifadə edir. Hesabın öz 24 saatlıq həddi dərcdən qabaq yoxlanır.
-  if (env.VIDEO_META_REDAKSIYA==="1" && (x.sahib || x.botTesdiq)) e.IG_KVOTA_PAY="0";
+  const yerli = x.yerliXeber===true && serbestXeber(env,x);
+  if (yerli || (env.VIDEO_META_REDAKSIYA==="1" && (x.sahib || x.botTesdiq))) e.IG_KVOTA_PAY="0";
+  if (yerli) e.VIDEO_FB_QEBZ="1";
   if (x.xeberSon && (!x.davam || x.xeberSon>Date.now()) && !e.VIDEO_IG_WAIT_S)
     e.VIDEO_IG_WAIT_S=String(Math.max(1,Math.ceil((x.xeberSon-Date.now())/1000)));
   return e;
@@ -183,6 +185,11 @@ async function fbIg(file, x, deps) {
           log(`v2 post: ${n.name} — ${r.link || r.id}`);
         }
         else {
+          if (state && n.name==="instagram" && r?.igDolu) {
+            // Kvota sürüşəndir. Növbəti cəhddə yenə hesabın özündən soruş.
+            const son=state.fasileSon ||= {};
+            son.instagram=Math.max(son.instagram || 0,Date.now()+60000);
+          }
           const sebeb = String(r?.skip || r?.error || (vaxtBitdi(x)?"10 dəqiqə həddi":"alınmadı"));
           log(`v2 post: ${n.name} — ${gizle(sebeb, env).slice(0, 180)}`);
           if (n.name === "instagram" && /ProcessingFailedError/.test(sebeb) && !dercBasladi && !x._igYeniden && !qadağa()) {

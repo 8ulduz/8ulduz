@@ -1526,8 +1526,23 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
       const tk = await tekrar();
       if (tk) return { skip: tk };
       const fin = await dercCavab(form(f, `${root}${page}/video_reels`, { upload_phase: "finish", video_id: id, video_state: "PUBLISHED",
-        title: S.cut(x.title, 100), description: fbText(x) }, this.token).then(json));
-      if (!fin?.success) return { ok: false, error: `dərc: ${JSON.stringify(fin?.error || fin).slice(0, 300)}` };
+        title: S.cut(x.title, 100), description: fbText(x) }, this.token).then(json)).catch(()=>null);
+      if (!fin?.success) {
+        // Dərc cavabı itə bilər. Eyni yükləmə nömrəsinə yalnız GET.
+        // Sadəcə faylın hazır olması ictimai dərci sübut etmir.
+        if (env.VIDEO_FB_QEBZ==="1" && !fin?.error && fin?.success!==false && /^\d+$/.test(String(id))) {
+          const r=await f(`${root}${id}?fields=id,status,permalink_url`,
+            {method:"GET",redirect:"error",headers:{authorization:"Bearer "+this.token},signal:AbortSignal.timeout(10000)}).catch(()=>null);
+          const v=r?.ok && await json(r);
+          if (v && !v.error && v.id===String(id) && v.published!==false && v.permalink_url &&
+              v.status?.video_status==="ready" && v.status?.publishing_phase?.status==="complete") {
+            log("v2 post: facebook — itmiş cavab video nömrəsi üzrə təsdiqləndi");
+            return {ok:true,id,link:`https://www.facebook.com/reel/${id}`,status:"ready"};
+          }
+        }
+        if (!fin || (env.VIDEO_FB_QEBZ==="1" && !Object.keys(fin).length)) throw Error("dərc cavabı alınmadı — hesabda yoxlanmadan təkrarlanmır");
+        return {ok:false,error:"dərc: "+JSON.stringify(fin.error || fin).slice(0,300)};
+      }
       const z = await fbSonra(this, x, id, f, log);
       if (z.xeta) return { ok: false, error: z.xeta };
       return { ok: true, id, link: `https://www.facebook.com/reel/${id}`, status: z.st };
@@ -1557,7 +1572,8 @@ function networks(env = process.env, { gozle = wait, indi = Date.now, kodla = ig
         const kvota = Number(lim?.config?.quota_total) || 100, pay = kohne(env) ? 0 : num(env.IG_KVOTA_PAY, 10);
         if (env.VIDEO_META_REDAKSIYA==="1" && Number.isSafeInteger(Number(lim?.quota_usage)) && lim?.quota_usage!=null)
           log(`v2 post: instagram — son 24 saatda API ilə ${Number(lim.quota_usage)}/${kvota}${Number(lim?.config?.quota_total)>0?"":" (ehtiyat hədd)"}`);
-        if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return { skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };
+        if (lim?.quota_usage != null && Number(lim.quota_usage) >= kvota - pay) return {
+          ...(Number(lim.quota_usage)>=kvota && {igDolu:true}), skip: `24 saatlıq hədd dolub: ${lim.quota_usage}/${kvota}${pay ? ` (son ${pay} yer şəkilli postlarındır)` : ""}` };
       };
       if (bitdi()) return gec;
       const hedd = await igHedd();

@@ -1150,7 +1150,7 @@ async function caprazGonder({state,dir,env,log,now,f=globalThis.fetch,opts={},bl
   const aciq = p => {
     const vaxt = saat(), qalan = Cpr.aciqHesablar(p,vaxt,state,env);
     if (!qalan.length) return [];
-    const pay = R.plan(state,vaxt,env,{id:p.id});
+    const pay = R.plan(state,vaxt,env,{id:p.id,yerliXeber:p.yerliXeber});
     return qalan.filter(n=>pay.az.includes(n));
   };
   const namized = (state.posted || []).filter(p=>p.nets?.length && aciq(p).length);

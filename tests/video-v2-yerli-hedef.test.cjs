@@ -270,3 +270,36 @@ test("YouTube qəbzindən sonra iki Meta hesabı eyni montajdan paralel bərpa e
     assert.deepEqual(calls,[["facebook","instagram"].filter(n=>n!==bagli)],log.join(" / "));
   }
 });
+
+test("Demon altıncı və yeddinci yerli xəbəri də fasiləsiz hər iki hesaba buraxır",async()=>{
+  const s=H.bos(), nets=["facebook","instagram"];
+  let e;
+  await v("demon").birDovr({state:s,now,env,log(){},boruFn:async d=>{
+    e=d.env;
+    return {quru:true,secimMs:1};
+  }});
+  for(let i=0;i<7;i++){
+    const t=now+i*3*min;
+    const x={...az,id:"tg-apa_az/"+(3000+i),hash:"video-"+i,xeberSon:t+5*min};
+    const hazir=R.plan(s,t,e);
+    assert.equal(R.xeberGozlesin(hazir,t,t-min),false);
+    for(const n of nets) {
+      assert.ok(hazir.az.includes(n));
+      assert.ok(R.plan(s,t,e,x).az.includes(n));
+      assert.equal(R.xeberHeddi(s,n,x,e,t),false);
+    }
+    H.qeydPost(s,x,t,nets);
+    Object.assign(s.posted.at(-1),{vaxt:{instagram:t+30000,facebook:t+20000},
+      metaId:{instagram:String(6000+i),facebook:String(8000+i)}});
+  }
+  const t=now+20*min;
+  for(const n of nets) assert.equal(Y.hesab(s.posted,t,n).say,7);
+  assert.ok(!R.plan(s,t,e,{kino:true}).diger.includes("instagram"));
+  assert.ok(!R.plan(s,t,e,{id:"x"}).az.includes("instagram"));
+  s.fasileSon={instagram:t+min};
+  const q={...az,xeberSon:t+4*min,id:"tg-apa_az/9900",_capraz:true};
+  assert.deepEqual(R.plan(s,t,e,q).az.filter(n=>nets.includes(n)),["facebook"]);
+  assert.ok(R.xeberHeddi(s,"instagram",q,e,t));
+  assert.ok(R.plan(s,t+min,e,q).az.includes("instagram"));
+  assert.doesNotMatch(R.hesabat(R.plan(s,t+min,e)),/15 dəq ara|7[/]4/);
+});
