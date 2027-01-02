@@ -34,7 +34,6 @@ v2 mərhələ: sahib endirme +0 ms, cəm 126 ms · 06:17:50
 v2 mərhələ: sahib kadr +445 ms, cəm 570 ms · 06:17:50
 v2 mərhələ: sahib yoxlama +414 ms, cəm 984 ms · 06:17:51
 v2 mərhələ: sahib nitq +15 ms, cəm 999 ms · 06:17:51
-v2 sahib: 2139236420363411790 natamam, nəticə çatdı
 v2 post: 2139236420363411790 — İran İraqdakı Ərbil hava limanını vurdu — facebook, instagram, telegram
 v2 merhele: 2139236420363411790 — aşkar 1822 s, endirmə 0 s, tərcümə 6 s, montaj 90 s, yükləmə 46 s, cəmi 1993 s
 v2 gecikme: 2139236420363411790 — İran İraqdakı Ərbil hava limanını vurdu — aşkar 1822 s, endirmə 0 s, tərcümə 6 s, montaj 90 s, yükləmə 46 s, cəmi 1993 s, təzə deyil facebook=https://www.facebook.com/reel/1881425993991167 instagram=https://www.instagram.com/reel/DhrtrzHqUcj/ telegram=https://t.me/sekkizulduz_az/2377
@@ -93,3 +92,4 @@ v2 fetch: yerli dövrə 32360 ms, müddət 22716 ms, sayt fasilə 5, YT fasilə 
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,kformat,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,kvaxt,ok,ok,lvaxt,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,kvaxt
 v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,ok,ok,xeta,ok,ok,ok,icaze,ok,icaze,ok,icaze,xeta,xeta,ok,ok FB sıra graph_100,graph_100,graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
+v2 sec: demon başladı
