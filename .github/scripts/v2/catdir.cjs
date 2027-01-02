@@ -22,7 +22,17 @@ function hesab(ad, x, fn) {
   }
   // Ümumi göndəriş vaxtı bitsə də hesabın sorğusu hələ qəbz ala bilər.
   return izle(new Promise((resolve, reject) => {
-    (x.sahib ? s.sahib : s.adi).push({fn,son:x.xeberSon,davam:!!x.davam,resolve,reject});
+    const job = {fn,son:x.xeberSon,davam:!!x.davam,resolve,reject};
+    if (x.sahib) { s.sahib.push(job); return; }
+    // Eyni hesabın artıq başlamış sorğusuna toxunma. Gözləyən yerli
+    // xəbərlərdən vaxtı əvvəl bitən qabağa keçir. Bərabər vaxtda sıra qalır.
+    if (x.yerliXeber && !job.davam && Number.isFinite(job.son) &&
+        ["facebook","instagram","instagram-hazirliq"].includes(ad)) {
+      job.sonHedd=job.son;
+      const i=s.adi.findIndex(q=>(q.sonHedd ?? Infinity)>job.sonHedd);
+      if (i>=0) { s.adi.splice(i,0,job); return; }
+    }
+    s.adi.push(job);
   }));
 }
 function basla(file, fn, log) {

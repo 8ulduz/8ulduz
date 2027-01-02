@@ -303,3 +303,58 @@ test("Demon altıncı və yeddinci yerli xəbəri də fasiləsiz hər iki hesaba
   assert.ok(R.plan(s,t+min,e,q).az.includes("instagram"));
   assert.doesNotMatch(R.hesabat(R.plan(s,t+min,e)),/15 dəq ara|7[/]4/);
 });
+
+test("Hazır yerli xəbər ləng yeni lentdən əvvəl rezervə çatır və ikinci dəfə başlamır",async t=>{
+  const fs=require("node:fs"),path=require("node:path"),B=v("boru");
+  const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"teze-"));
+  const file=path.join(dir,"video.mp4");
+  fs.writeFileSync(file,"hazır görüntü");
+  const state=H.bos(),sec={...az},ilk=now-min,iz=v("qaralama").iz(file);
+  let burax;
+  const lent=new Promise(r=>burax=r),calls=[];
+  const hazir={id:sec.id,yer:dir,ilk,msg:{hazir:{sec,ilk,iz,tEnd:ilk+1000}}};
+  M.isler.set("xeber",hazir);
+  t.after(()=>{burax();M.isler.delete("xeber");fs.rmSync(dir,{recursive:true,force:true});});
+  const opts={state,dir,now,env:{...env,VIDEO_V2_CANLI:"1",VIDEO_META_SERBEST:"1"},log(){},oyat(){},
+    fetch:async()=>{throw Error("offline");},siyaset:()=>"",eman:{blokSebebi:()=>"",istisnaVar:()=>false},
+    tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""},
+    rezerv:async(s,x)=>{calls.push(x.id);return {ok:false,sebeb:"sınaq"};},
+    topla:async()=>{await lent;return {namized:[],rss:[]};}};
+  const run=B.boru(opts);
+  await new Promise(r=>setImmediate(r));
+  const evvel=calls.slice();
+  burax();
+  await run;
+  assert.deepEqual(evvel,[sec.id]);
+  assert.deepEqual(calls,[sec.id]);
+});
+test("Hər Meta növbəsi ayrıca işləyir, eyni hesabda başlayan iş və şəxsi əmr qorunur",async()=>{
+  const C=v("catdir"),s=[];
+  for(const net of ["instagram","facebook","instagram-hazirliq"]) {
+    s.length=0;
+    let burax;
+    const ilk=C.hesab(net,{},()=>new Promise(r=>burax=r));
+    await new Promise(r=>setImmediate(r));
+    const t=Date.now(), q=(ad,x)=>C.hesab(net,x,()=>s.push(ad));
+    const isler=[q("digər",{}),q("son",{...az,xeberSon:t+180000}),q("tez",{...az,xeberSon:t+50000}),
+      q("ikinci",{...az,xeberSon:t+50000}),q("şəxsi",{sahib:true}),q("keçib",{...az,xeberSon:t-1})];
+    await C.hesab(net==="facebook"?"instagram":"facebook",{},()=>s.push("ayrı"));
+    assert.deepEqual(s,["ayrı"]);
+    burax();
+    await Promise.all([ilk,...isler]);
+    assert.deepEqual(s,["ayrı","şəxsi","tez","ikinci","son","digər"]);
+  }
+});
+test("Bakı–Qazax vaxtları ilə köhnə ritm gözlədir, hazır yerli xəbər hər iki hesab üçün açıqdır",()=>{
+  const state=H.bos(),ilk=Date.parse("2027-01-02T10:24:33+04:00");
+  const t=ilk+280000, x={...az,xeberSon:ilk+600000,publishedAt:new Date(ilk).toISOString()};
+  const vaxt={facebook:ilk-372000,instagram:ilk-358000};
+  state.posted=[{id:"evvel",pay:"az",yerliXeber:true,t:Math.floor(vaxt.facebook/1000),nets:Object.keys(vaxt),vaxt}];
+  const e={...env,VIDEO_META_SERBEST:"1"};
+  for(const n of Object.keys(vaxt)){
+    assert.equal(R.plan(state,t,env,x).hesablar[n].xeberVaxt,vaxt[n]+15*min);
+    assert.ok(R.plan(state,t,e,x).az.includes(n));
+    assert.equal(R.xeberHeddi(state,n,x,e,t),false);
+  }
+  assert.equal(R.xeberGozlesin(R.plan(state,t,e),t,ilk),false);
+});
