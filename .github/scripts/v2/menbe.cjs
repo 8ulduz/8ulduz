@@ -538,32 +538,49 @@ function gozle(signal) {
 function sozAcar(s) {
   return String(s || "").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(w => w.length > 2).slice(0, 14);
 }
-function eyniHadise(a, b) {
-  const A = sozAcar(a?.title), B = sozAcar(b?.title);
-  if (A.length < 3 || B.length < 3) return false;
-  if (Q.yalnizAd(a.title) !== Q.yalnizAd(b.title)) return false;
-  return Q.ortaqSozler(A,B) && !Q.ferqliHadise(a.title,b.title);
+// Yalnız bir seçim ərzində saxla. Redaktə olunan başlıqlar növbəti
+// seçimdə yenidən hesablanır. Hər cüt üçün eyni mətni təkrar parçalama.
+function muqayiseHazirla() {
+  const kes = new Map();
+  function acar(title) {
+    if (!kes.has(title)) {
+      const soz = sozAcar(title);
+      kes.set(title, {soz, ad: soz.length >= 3 && Q.yalnizAd(title)});
+    }
+    return kes.get(title);
+  }
+  return (a,b) => {
+    const A = acar(a?.title), B = acar(b?.title);
+    return A.soz.length >= 3 && B.soz.length >= 3 && A.ad === B.ad &&
+      Q.ortaqSozler(A.soz,B.soz) && !Q.ferqliHadise(a.title,b.title);
+  };
+}
+function eyniHadise(a,b) {
+  return muqayiseHazirla()(a,b);
 }
 // Eyni xəbərin ən erkən mənbəsi qalır. Yeni məlumat ayrıca yoxlamaya keçir.
-function tekrarSil(list) {
+function tekrarSil(list, eyni = muqayiseHazirla()) {
   const qal = [];
   for (const a of [...(list || [])].sort((p, q) => Date.parse(p.publishedAt || 0) - Date.parse(q.publishedAt || 0))) {
-    if (qal.some(b => eyniHadise(a, b) && !Q.yeniInkisaf(a.title, b.title))) continue;
+    if (qal.some(b => eyni(a, b) && !Q.yeniInkisaf(a.title, b.title))) continue;
     qal.push(a);
   }
   return qal;
 }
 // 10 dəqiqəlik video varsa o, yoxsa ən təzə. Sıra ən təzədən.
 function secSira(list, now = Date.now(), deq = 4, qaliq = []) {
-  const hamisi = qaliq.length ? ehtiyatMenbe(list,now,qaliq) : list;
-  const unik = tekrarSil(hamisi).map(a => {
+  const eyni = muqayiseHazirla();
+  const hamisi = qaliq.length ? ehtiyatMenbe(list,now,qaliq,eyni) : list;
+  const by = (a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
+  const uygun = a => {
     const t = Date.parse(a.publishedAt || "");
-    if (t > 0 && now - t <= Q.TEZE_MAX_SAN * 1000) return a;
+    return t > 0 && now - t <= Q.TEZE_MAX_SAN * 1000;
+  };
+  const fayllar = (hamisi || []).filter(uygun).sort(by);
+  const unik = tekrarSil(hamisi,eyni).map(a => {
+    if (uygun(a)) return a;
     // Köhnə nüsxə 10 dəqiqədən çıxıbsa, eyni hadisənin təzə faylı qalır.
-    const teze = (hamisi || []).filter(b => b !== a && eyniHadise(a, b) && !Q.yeniInkisaf(a.title, b.title))
-      .sort((p, q) => Date.parse(q.publishedAt || 0) - Date.parse(p.publishedAt || 0))[0];
-    const u = Date.parse(teze?.publishedAt || "");
-    return teze && u > 0 && now - u <= Q.TEZE_MAX_SAN * 1000 ? teze : a;
+    return fayllar.find(b => eyni(a,b) && !Q.yeniInkisaf(a.title,b.title)) || a;
   });
   const qap = deq * 60e3, teze = [], qalan = [];
   for (const a of unik) {
@@ -571,16 +588,15 @@ function secSira(list, now = Date.now(), deq = 4, qaliq = []) {
     if (t > 0 && now >= t - 60e3 && now - t <= qap) teze.push(a);
     else qalan.push(a);
   }
-  const by = (a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
   return [...teze.sort(by), ...qalan.sort(by)];
 }
 
 // Faylı alınmayan və ya təmirdən sonra da nişan qalan orijinalı dəyiş. Bir hadisəyə
 // bir ehtiyat verilir. İlk kanal artıq lentdə olmasa da saat sıfırlanmır.
-function ehtiyatMenbe(list,now,qaliq) {
+function ehtiyatMenbe(list,now,qaliq,eyni) {
   const secim = [], qruplar = new Map();
   for (const x of list) {
-    const ilk = qaliq.find(a => a.id === x.id || (eyniHadise(x,a) && !Q.yeniInkisaf(x.title,a.title)));
+    const ilk = qaliq.find(a => a.id === x.id || (eyni(x,a) && !Q.yeniInkisaf(x.title,a.title)));
     if (!ilk) { secim.push(x); continue; }
     if (ilk.bagli) continue;
     if (!qruplar.has(ilk)) qruplar.set(ilk,{vaxt:ilk.vaxt,at:Infinity});

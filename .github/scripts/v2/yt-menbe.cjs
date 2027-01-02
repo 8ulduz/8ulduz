@@ -425,7 +425,17 @@ function ehtiyat({env,f=globalThis.fetch,izle=false}) {
       }
       hal("ok",m);
       return list;
-    } catch { hal("xeta");apiFasile=now+15*60000;return []; }
+    } catch (e) {
+      // Dövrənin bitməsi icazə və ya kvota rəddi deyil. Növbəti
+      // yoxlamanı saxlamadan mövcud sorğu hədlərini qoru.
+      if (stop.aborted || e?.name==="TimeoutError" || e?.name==="AbortError") {
+        hal("vaxt");
+      } else {
+        hal("xeta");
+        apiFasile=Math.max(apiFasile,now+15*60000);
+      }
+      return [];
+    }
   };
 }
 module.exports = {kanallar,oxu,meqaleler,ehtiyat};

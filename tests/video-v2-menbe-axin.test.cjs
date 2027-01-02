@@ -133,3 +133,14 @@ test("yük həddi və HTTP 429 axtarışı saxlayır, alınmış videonun ilk d�
     assert.equal(calls,3);
   }
 });
+
+test("Köhnə xəbərin yalnız ən təzə faylı seçilir, başlıq dəyişikliyi növbəti seçimdə görünür",()=>{
+  const kohne={...rss,id:"ilk",publishedAt:iso(-700000)};
+  const son={...rss,id:"son",publishedAt:iso(-10000)};
+  const list=[rss,son,kohne];
+  assert.deepEqual(M.secSira(list,now),[son]);
+  assert.deepEqual(M.secSira(list,now+700000),[kohne]);
+  son.title="Gəncədə sərgi salonu açıldı";
+  assert.deepEqual(M.secSira(list,now),[son,rss]);
+  assert.deepEqual(list.map(a=>a.id),["bir","son","ilk"]);
+});

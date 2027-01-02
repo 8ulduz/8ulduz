@@ -201,13 +201,8 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
           await sor("yt",yt,m);
         });
       }
-      let j=0;
-      if(tam) await Promise.all([digerLentler(),anewz?.yenile(ac.signal),...isler.map(is=>is())]);
-      else await Promise.all(Array.from({length:Math.min(10,isler.length)},async()=>{
-        while(j<isler.length && !ac.signal.aborted) await isler[j++]();
-      }));
-      if (dayandi) return;
-      if (ehtiyat && alinmadi.length && !ac.signal.aborted) {
+      async function ytEhtiyat() {
+        if (dayandi || ac.signal.aborted || !ehtiyat || !alinmadi.length) return;
         const cari=indi();
         for (const [ad,t] of tezeMenbe) if (!Q.tezePenceresinde(cari-t)) tezeMenbe.delete(ad);
         const items=await ehtiyat(alinmadi,{now,signal:ac.signal,teze:tezeMenbe,
@@ -222,6 +217,20 @@ function izle({f=globalThis.fetch,env={},indi=Date.now,oyat=()=>{},log=()=>{},tv
         if (dayandi) return;
         if (!ac.signal.aborted) saxla("yt",items);
       }
+      if(tam) {
+        // Digər lentlər gecikəndə YouTube-un ehtiyat sorğusuna ayrılan
+        // vaxt itməsin. Eyni dövrənin dayandırma siqnalı hamısına aiddir.
+        const youtube=Promise.all(isler.slice(ytSay).map(is=>is())).then(ytEhtiyat);
+        await Promise.all([youtube,digerLentler(),anewz?.yenile(ac.signal),
+          ...isler.slice(0,ytSay).map(is=>is())]);
+      } else {
+        let j=0;
+        await Promise.all(Array.from({length:Math.min(10,isler.length)},async()=>{
+          while(j<isler.length && !ac.signal.aborted) await isler[j++]();
+        }));
+        await ytEhtiyat();
+      }
+      if (dayandi) return;
       const sebebler=[...saytXeta,...Array.from(ytXeta,([s,n])=>s+" "+n)];
       if (tam && sehifeler.length) {
         const gozle=kanallar.filter(m=>sonra.get(m)>now).length;
