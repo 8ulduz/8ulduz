@@ -28,7 +28,6 @@ v2 montaj: sahib 2139033911581610182 — xarici replikalar səslə tutuşmadı �
 v2 montaj: sahib nitq replika cəhd 34 · 00:01:27
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 17 s · 00:02:47
 v2 montaj: baxis cəhd 1 · 00:02:53
-v2 sahib: 0 növbədə, təzə 0
 v2 tesdiq: tg-xqazeti/43992 — təsdiq müddəti bitdi
 v2 mərhələ: xeber endirme +0 ms, cəm 10092 ms · 00:02:57
 v2 mərhələ: xeber kadr +0 ms, cəm 10092 ms · 00:02:57
@@ -75,9 +74,6 @@ v2 tesdiq: tg-aznovost/188047 — Xameneiyə sui-qəsd cəhti zamanı vurulan M�
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 1 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13608dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10157dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10204dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10648dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6154dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3360dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2139150035040485567 — mövzu seçimi bağlıdır
-v2 skip: 2139147837954773257 — mövzu seçimi bağlıdır
-v2 skip: 2139129802619555841 — mövzu seçimi bağlıdır
 v2 skip: 2139123249178902770 — mövzu seçimi bağlıdır
 v2 skip: 2139120041354461597 — mövzu seçimi bağlıdır
 v2 skip: 2139119786789412917 — mövzu seçimi bağlıdır
@@ -93,3 +89,7 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 13608dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 4937 ms — gələn 198, blok 14, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 50, geniş 0, 10dəq-az 0, kvota-az 0
 v2 fetch: AnewZ RSS 6/6, TikTok fasilə
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, son saatda 0
+v2 fetch: AnewZ TV RSS 11/11, TikTok fasilə
+v2 skip: tg-AzerNews — kanal saytın adı deyil
+v2 fetch: TG axtarışı 30000 ms, cavab 91/92, keş 0, müddət 2618 ms, yeni video yoxdur, əskik azernews
