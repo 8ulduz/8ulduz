@@ -1,5 +1,3 @@
-v2 ölçü: xeber axtaris 1 s, boya 0 s (0), qelem 17 s (147), cem 21 s, video 5 s, 1280x720, yuk 1.3 · 04:45:44
-v2 mərhələ: xeber son-kadr +21005 ms, cəm 32998 ms · 04:45:44
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 137 s · 04:47:07
 v2 mərhələ: xeber endirme +0 ms, cəm 118 ms · 04:47:07
 v2 mərhələ: xeber kadr +1983 ms, cəm 2100 ms · 04:47:09
@@ -25,17 +23,10 @@ v2 montaj: sahib basliq fakt cəhd 316 · 04:49:24
 v2 montaj: sahib cəhd 229 · 04:54:28
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 04:54:38
 v2 montaj: sahib endirme alinmadi cəhd 229 · 04:54:38
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13899dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10448dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10495dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10939dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6445dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3651dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 39 s · 04:55:32
 v2 mərhələ: xeber endirme +0 ms, cəm 202 ms · 04:55:32
 v2 mərhələ: xeber kadr +2149 ms, cəm 2351 ms · 04:55:34
 v2 mərhələ: xeber yoxlama +547 ms, cəm 2898 ms · 04:55:34
-v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13899dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10448dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10496dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10939dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6446dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3651dəq sahibin videosu artıq paylaşılıb
-v2 sahib: 0 növbədə, təzə 0
 v2 montaj: xeber tg-xeberleroxu/182616 — siyasi hökm: Müctəba Xameneiyə qarşı sui-qəsd cəhdi edilib. · 04:55:40
 v2 montaj: xeber yoxlama siyasi cəhd 1 · 04:55:40
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
@@ -75,8 +66,14 @@ v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəb
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13900dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10450dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10497dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10940dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6447dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3653dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 mərhələ: xeber ffmpeg +3750 ms, cəm 12229 ms · 04:57:17
-v2 skip: 2139208512475447756 — mövzu seçimi bağlıdır
-v2 skip: 2139203907762974882 — mövzu seçimi bağlıdır
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10450dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10497dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10941dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6447dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3653dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
+v2 ölçü: xeber axtaris 0 s, boya 0 s (0), qelem 0 s (0), cem 14 s, video 9 s, 1200x1200, yuk 0.9 · 04:57:31
+v2 mərhələ: xeber son-kadr +14023 ms, cəm 26252 ms · 04:57:31
+v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10450dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10498dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10941dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6448dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3653dəq sahibin videosu artıq paylaşılıb
+v2 sahib: 0 növbədə, təzə 0
 v2 skip: 2139201567643312284 — mövzu seçimi bağlıdır
 v2 skip: 2139194752570462433 — mövzu seçimi bağlıdır
 v2 skip: 2139192744463802744 — mövzu seçimi bağlıdır
@@ -90,6 +87,9 @@ v2 skip: 2139182490304585924 — mövzu seçimi bağlıdır
 v2 skip: 2139181936664834365 — mövzu seçimi bağlıdır
 v2 skip: 2139181328419758389 — mövzu seçimi bağlıdır
 v2 mix: facebook son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 36 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 0/4 redaksiya, 15 dəq ara, xəbər 0, əlavə qəbz 0 xəbər açıq gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 AZ 2/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 13901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10450dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10497dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10941dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6447dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3653dəq sahibin videosu artıq paylaşılıb
+v2 az: 6 namizəd (başqa 6): 2135726299671142863 13901dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10450dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10498dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10941dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6448dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3653dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 secim: 3888 ms — gələn 206, blok 16, köhnə 0, təkrar 100, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 10dəq-az 0, kvota-az 0
+v2 secim: 3286 ms — gələn 206, blok 16, köhnə 0, təkrar 100, sahib 0, təcili 0, az 0, dünya 67, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 54/64, fasilə 5, müddət 11177 ms, Konkret.az format, Tia.az format, Günün Səsi format, Yeni Azərbaycan format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Cenub.az format, Qarabağ Media xeta, Aia.az format, Femida.az vaxt
+v2 fetch: IG sıra kes/460/8/5/0,kes/248/8/7/0,kes/583/8/8/0,vaxt/739/8/2/2,kes/398/8/4/4,kes/799/8/5/5,kes/703/8/1/1,kes/553/8/3/3,kes/523/8/3/3,kes/368/8/2/2,kes/308/8/3/1,sebeke/1268/8/5/5,kes/156/8/3/3,kes/93/8/6/6,ok/1/8/1/1,kes/981/8/8/8,kes/951/8/6/6,kes/921/8/8/8,kes/126/8/5/0,kes/6102/8/3/0,kes/6008/8/3/0,kes/5886/8/3/0,hesab/-/0/0/0,kes/5675/8/1/0,kes/5582/8/0/0,kes/5462/8/3/2,kes/5338/8/5/3,kes/5247/8/0/0,kes/5036/8/3/3,kes/4914/8/2/1,kes/4821/8/3/1,kes/4700/8/6/6,kes/4607/8/4/3,kes/44
+v2 tesdiq: tg-yenisabah/33227 — Tehrandan son görüntülər — mesaj 5511
