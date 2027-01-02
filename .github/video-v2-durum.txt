@@ -75,13 +75,6 @@ v2 mix: facebook son 60 dəq 1 fasiləsiz yerli xəbər 1, əlavə qəbz 1 Reels
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14061dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10610dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10657dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11101dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6607dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3813dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: 2139262922576609758 — mövzu seçimi bağlıdır
 v2 skip: tg-bakutvru/66933 — təhlükəsizlik rəddi yapışıqdır (qan: İranın Məşhəd şəhərinə ABŞ və İsrail tərəfindən zərbə endirilib.)
 v2 skip: tg-publika_az1/55001 — eyni video
 v2 skip: 2139230552993448258 — mövzu seçimi bağlıdır
@@ -93,3 +86,10 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 14061dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 13885 ms — gələn 248, blok 7, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 111, geniş 0, 10dəq-az 0, kvota-az 0
 v2 fetch: AnewZ RSS 2/6, TikTok fasilə
+v2 fetch: əlavə lent 38/63, fasilə 6, müddət 26747 ms, Günün Səsi format, Gəncə ŞİH xeta, Ağdaş RİH xeta, Femida.az vaxt, Beyləqan RİH vaxt, Daşkəsən RİH vaxt, Göygöl RİH vaxt, İmişli RİH vaxt, Naftalan ŞİH vaxt, Oğuz RİH vaxt, Qəbələ RİH vaxt, Xocavənd RİH vaxt, Babək RİH vaxt, Culfa RİH vaxt, Ordubad RİH vaxt, Sədərək RİH vaxt, Narnews.az vaxt, Cenub.az vaxt, Qarabağ Media vaxt, Yurd.Media vaxt, Region Plus vaxt, Gündəlik.az vaxt, Mia.az vaxt, Aia.az vaxt, Oxu24.com vaxt
+v2 fetch: AnewZ TV RSS 7/11, TikTok fasilə
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 7, YT fasilədə 3/72
+v2 fetch: yerli sayt 0/24, YouTube 1/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 92, təzə sayt/yt/fb 11/1/0, oxu.az xeta, www.qafqazinfo.az xeta, nocomment.az xeta, news24.az xeta, bizim.media xeta, lent.az xeta, apa.az xeta, xezerxeber.az xeta, baku.tv xeta, ntv.az xeta, modern.az xeta, olke.az xeta, www.bakupost.az xeta, gencexeber.az xeta, axar.az xeta, www.aznews.az xeta, azpolitika.info xeta, medianews.az xeta, aktual.media xeta, bax.tv xeta, interpress.az xeta, tribun
+v2 fetch: yerli dövrə 40391 ms, müddət 27641 ms, sayt fasilə 5, YT fasilə 3
+v2 fetch: YT sıra lvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,ok,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,k404,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt,kvaxt
+v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta FB sıra icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
