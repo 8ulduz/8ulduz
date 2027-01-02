@@ -239,3 +239,34 @@ test("Jurnal bərpa ediləndə təkrar, fasilə, vaxt və giriş məhdudiyyəti 
     if(hal!=="yazı")assert.equal(oxu,hal==="təkrar"?2:1,hal);
   }));
 });
+
+test("Xarici zərbə və sığınacaq xəbərləri Meta üçün yerli kadr sırasına girmir",()=>{
+  for(const title of ["İran İsrailə ballistik raketlə zərbə endirib","Tehran aeroportu vuruldu",
+    "ABŞ İranın hərbi obyektlərinə intensiv zərbələr endirdi","Иран атаковал Израиль баллистической ракетой",
+    "BƏƏ hakimiyyəti sakinlərə xəbərdarlıq etdi","İrana qarşı hərbi əməliyyat başladı"]) {
+    assert.equal(Y.mekan({title}),false,title);
+  }
+  assert.equal(Y.mekan({title:"Bakıda İrana qarşı hərbi əməliyyatla bağlı görüş keçirildi"}),true);
+  assert.equal(Y.mekan({title:"Paytaxtda qar əyləncəsini metroda yaşadan uşaqlar"}),null);
+});
+test("YouTube qəbzindən sonra iki Meta hesabı eyni montajdan paralel bərpa edilir",async t=>{
+  const fs=require("node:fs"),path=require("node:path"),C=v("capraz"),B=v("boru");
+  const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"meta-"));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const file=path.join(dir,"hazir.mp4");
+  fs.writeFileSync(file,"eyni montaj");
+  const caprazIz=v("media").hash(file);
+  const vaxt=Date.now();
+  const hazir={...az,xeberSon:vaxt+300000,t:Math.floor(vaxt/1000)-60,nets:["youtube"],pay:"az",caprazIz};
+  assert.ok(C.saxla(dir,hazir.id,file));
+  for(const bagli of ["","instagram","facebook"]){
+    const state=H.bos(), log=[], calls=[];
+    state.posted.push({...hazir,...(bagli && {cehdVaxt:{[bagli]:vaxt-20000}})});
+    const opts={now:vaxt,siyaset:()=>"",tekrar:{silinibOxu:()=>[],silinibTekrar:()=>""},eman:{blokSebebi:()=>""},
+      paylas:async(file,x,{yalniz})=>{calls.push(yalniz);return yalniz.map(net=>({net,id:"123456"}));}};
+    const run=()=>B.caprazGonder({state,dir,env,now:vaxt,log:s=>log.push(s),f:async()=>{throw Error("offline")},opts});
+    await run();
+    await run();
+    assert.deepEqual(calls,[["facebook","instagram"].filter(n=>n!==bagli)],log.join(" / "));
+  }
+});
