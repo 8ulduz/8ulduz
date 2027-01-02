@@ -4,7 +4,7 @@
 // Açarlar yoxdursa, bu yol bağlıdır və heç nə dəyişmir.
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const LINK = /^https:\/\/t\.me\/([A-Za-z][A-Za-z0-9_]{3,31})\/([1-9]\d{0,9})$/;
-const MAX_SAN = 300, VAXT = 60000;
+const MAX_SAN = 300, VAXT = 60000, TG_FAYL_MS = 95000;
 // Sosial video işində media.cjs yoxdur. Böyük videonu yaddaşa yığma.
 function iz(file) {
   const h=require("node:crypto").createHash("sha256");
@@ -68,9 +68,9 @@ async function al(x, { env, dir, qalan = () => VAXT, icra = isle, now = Date.now
   if (!tesdiqli(x.url,x)) return {ok:false,sebeb:"Telegram postu tanınmır"};
   if (!hazir(env,now())) return {ok:false,sebeb:"Telegram fasilədədir"};
   // Təzə xəbər üçün kifayət qədər vaxt varsa, iri girişə əlavə vaxt ver.
-  // Son üç dəqiqəni montaja saxla. Arxiv öz qısa həddində qalır.
+  // Arxiv üçün vaxtı ayrıca işçi məhdudlaşdırır, xəbər onu dayandıra bilir.
   const qal=qalan();
-  const vaxt=Math.min(qal,Math.max(VAXT,Math.min(120000,qal-180000)));
+  const vaxt=signal ? Math.min(qal,TG_FAYL_MS) : Math.min(qal,Math.max(VAXT,Math.min(120000,qal-180000)));
   if (vaxt <= 0) return {ok:false,sebeb:"10 dəqiqə həddi"};
   const [,kanal,nomre] = x.link.match(LINK), file = path.join(dir,"tg-api.mp4");
   fs.rmSync(file,{force:true});
@@ -120,4 +120,4 @@ function gotur(x, dir, dest) {
   fs.renameSync(file,dest);
   return {ok:true};
 }
-module.exports = { hazir, uygun, tesdiqli, arxiv, hazirla, gotur, qebz, _sifirla:() => { sus = 0; } };
+module.exports = { TG_FAYL_MS, hazir, uygun, tesdiqli, arxiv, hazirla, gotur, qebz, _sifirla:() => { sus = 0; } };

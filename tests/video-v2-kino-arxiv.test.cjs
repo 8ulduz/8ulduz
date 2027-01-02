@@ -240,3 +240,43 @@ test("Tamaşa işçisində bot açarları yoxdur, yalnız kataloqun icazəli pos
   }
   assert.deepEqual(al,["https://t.me/kulis_az/17144"]);
 });
+
+test("İri tamaşa yükləməsində qalan saniyələr növbəti əsərin cəhdini yandırmır",async t=>{
+  const dir=qovluq(t),sehneler=kat.sehneler.filter(s=>["17144","17604"].includes(s.post));
+  let saat=now;
+  t.mock.method(Date,"now",()=>saat);
+  const iz=[],net=[],hesab=[];
+  await S.arxiv({state:{},kat:{...kat,sehneler},dir,kino:[],now,ilkinCehd:key=>iz.push(key),
+    f:async u=>{
+      const n=Number(new URL(u).searchParams.get("before"))-1;
+      const s=sehneler.find(k=>k.post===String(n));
+      return cavab(html("kulis_az",n,"“"+s.ad+"” televiziya tamaşası","0:59").replace(/<video .*?<\/video>/,""));
+    },
+    tgAl:async(p,dest,ms)=>{
+      assert.equal(ms,110000);
+      saat+=95000;
+      return {ok:false,kod:"vaxt"};
+    },netice:k=>net.push(k),hesabat:x=>hesab.push(x)});
+  assert.equal(iz.length,1);
+  assert.deepEqual(net,["vaxt"]);
+  assert.ok(hesab.some(x=>x.arxivQal));
+});
+test("Arxiv sorğusu işçinin verdiyi son vaxtı keçmir və yalnız təhlükəsiz xətanı qaytarır",async t=>{
+  const dir=qovluq(t),jobs=isci(t),tg=script("v2/tg-api"),log=[],qal=[];
+  t.mock.method(Date,"now",()=>now);
+  t.mock.method(tg,"arxiv",async(x,d)=>{
+    qal.push(d.qalan());
+    return {ok:false,sebeb:qal.length===1?"Telegram: vaxt bitdi":"gizli ünvan"};
+  });
+  S.namized(kohnedir(),now,dir,{...env,YAZI_KES_FAYL:"sinaq",TELEGRAM_API_ID:"123",
+    TELEGRAM_API_HASH:"a".repeat(32),TELEGRAM_BOT_TOKEN:"sınaq"},s=>log.push(s));
+  const {c}=jobs[0];
+  c.connected=true;
+  for(const [n,ms,kod] of [[17144,59000,"vaxt"],[17604,600000,"sebeke"]]){
+    c.emit("message",{tgPost:"tg-kulis_az/"+n,at:now-86400000,son:now+ms});
+    await new Promise(r=>setImmediate(r));
+    assert.equal(c.mesaj.kod,kod);
+  }
+  assert.deepEqual(qal,[57000,95000]);
+  assert.doesNotMatch(log.join(" " ),/gizli/);
+});
