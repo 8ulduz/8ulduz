@@ -1,4 +1,3 @@
-v2 ölçü: xeber başlayır, video 59 s, nişan 1, başlıq 1, qalan 227 s · 11:28:35
 v2 montaj: xeber2 cəhd 1 yoxlanır, ilk dərcdən 43 s · 11:29:15
 v2 mərhələ: xeber2 endirme +0 ms, cəm 270 ms · 11:29:15
 v2 mərhələ: xeber2 kadr +1976 ms, cəm 2247 ms · 11:29:17
@@ -30,9 +29,6 @@ v2 mərhələ: xeber kadr +1783 ms, cəm 1961 ms · 11:32:21
 v2 mərhələ: xeber yoxlama +671 ms, cəm 2632 ms · 11:32:22
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 11:32:28
 v2 montaj: xeber cəhd 1 yerli, ilk dərcdən 73 s · 11:33:14
-v2 sahib: 0 növbədə, təzə 0
-v2 mix: facebook son 60 dəq 4 fasiləsiz yerli xəbər 4, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 14 digər 1 təsdiq 1 şəxsi 16, instagram son 60 dəq 3 (rezerv 1) fasiləsiz yerli xəbər 3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 1 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 1 şəxsi 6
-v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 14297dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10846dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10893dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11337dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6843dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 4049dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25309 1dəq keçdi | 2139320516968403165 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
 v2 sahib: 0 növbədə, təzə 0
 v2 mix: facebook son 60 dəq 4 fasiləsiz yerli xəbər 4, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 53 xəbər açıq gün AZ 14 digər 1 təsdiq 1 şəxsi 16, instagram son 60 dəq 3 (rezerv 1) fasiləsiz yerli xəbər 3, əlavə qəbz 0 xəbər açıq gün AZ 12 digər 1 təsdiq 1 şəxsi 16, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 1 şəxsi 6
 v2 az: 8 namizəd (başqa 6, keçdi 1, təhlükəsizlik 1): 2135726299671142863 14297dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10846dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10894dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11337dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6844dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 4049dəq sahibin videosu artıq paylaşılıb | tg-sumqayit24_az/25309 2dəq keçdi | 2139320516968403165 15dəq təhlükəsizlik rəddi yapışıqdır (siyasi: xarici mənbədən Azərbaycan və ya rəhbərlik)
@@ -93,3 +89,7 @@ v2 secim: 355 ms — gələn 258, blok 19, köhnə 0, təkrar 102, sahib 1, təc
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 11:34:32
 v2 montaj: sahib endirme alinmadi cəhd 253 · 11:34:32
 v2 post: instagram — yükləmə (2 cəhd): HTTP 400 {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}; server faylı almayıb (FILE_NOT_FOUND)
+v2 post: tiktok — hazır montaj qaralama növbəsindədir
+v2 post: tg-gencexeberaz/39026 — Gəncədə piyadaların yolunu bağlayan sürücülərə belə etiraz etdilər — facebook
+v2 merhele: tg-gencexeberaz/39026 — aşkar 365 s (ilk oxunuş 22 s, növbə 344 s), endirmə 2 s, tərcümə 2 s, montaj 201 s, yükləmə 157 s, cəmi 735 s
+v2 gecikme: tg-gencexeberaz/39026 — Gəncədə piyadaların yolunu bağlayan sürücülərə belə etiraz etdilər — aşkar 365 s (ilk oxunuş 22 s, növbə 344 s), endirmə 2 s, tərcümə 2 s, montaj 201 s, yükləmə 157 s, cəmi 735 s, təzə deyil facebook=https://www.facebook.com/reel/2814344495627944
