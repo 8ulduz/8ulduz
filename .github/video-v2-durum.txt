@@ -32,7 +32,6 @@ v2 montaj: xeber tg-apa_tv/42312 — mənbənin qrafik montajıdır, yazısı t�
 v2 montaj: xeber yoxlama yazi cəhd 1 · 08:46:34
 v2 ölçü: sahib axtaris 7 s, boya 0 s (0), qelem 91 s (270), cem 100 s, video 13 s, 480x544, yuk 2.9 · 08:46:49
 v2 mərhələ: sahib son-kadr +141157 ms, cəm 229317 ms · 08:46:49
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14130dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10680dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10727dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11170dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6677dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3883dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 post: tiktok — yükləmə açılmadı (spam_risk_too_many_pending_share), son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 5, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 4 Reels və naməlum format (24 saat, rezerv daxil) 45 xəbər açıq gün AZ 6 digər 1 təsdiq 1 şəxsi 9, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 4 xəbər açıq gün AZ 5 digər 1 təsdiq 1 şəxsi 9, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 3/5 (rezerv 1) gün AZ 4 digər 0 təsdiq 1 şəxsi 2
@@ -93,3 +92,4 @@ v2 post: 2139280472165273985 — Az öncə Qətər — facebook, instagram, tele
 v2 merhele: 2139280472165273985 — aşkar 195 s, endirmə 0 s, tərcümə 3 s, montaj 233 s, yükləmə 57 s, cəmi 492 s
 v2 gecikme: 2139280472165273985 — Az öncə Qətər — aşkar 195 s, endirmə 0 s, tərcümə 3 s, montaj 233 s, yükləmə 57 s, cəmi 492 s, təzə deyil facebook=https://www.facebook.com/reel/4116432305318893 instagram=https://www.instagram.com/reel/Dhr-1Sxwc6Z/ telegram=https://t.me/sekkizulduz_az/2384
 v2 sec: demon başladı
+v2 canli: başlanğıc rejimi canli
