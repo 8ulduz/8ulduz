@@ -24,7 +24,6 @@ v2 mərhələ: sahib endirme +0 ms, cəm 8334 ms · 07:05:11
 v2 mərhələ: sahib kadr +478 ms, cəm 8813 ms · 07:05:12
 v2 mərhələ: sahib yoxlama +487 ms, cəm 9300 ms · 07:05:12
 v2 mərhələ: sahib basliq +19 ms, cəm 9319 ms · 07:05:12
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14029dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10578dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10625dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11068dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6575dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3781dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 2 növbədə, təzə 2: 2139222296971612332 2139254873807831170
 v2 montaj: sahib 2139254873807831170 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 07:05:23
 v2 montaj: sahib basliq fakt cəhd 3 · 07:05:23
@@ -93,3 +92,4 @@ v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,o
 v2 mərhələ: sahib kadr +417 ms, cəm 11077 ms · 07:07:35
 v2 mərhələ: sahib yoxlama +419 ms, cəm 11495 ms · 07:07:35
 v2 mərhələ: sahib basliq +20 ms, cəm 11515 ms · 07:07:35
+v2 sec: demon başladı
