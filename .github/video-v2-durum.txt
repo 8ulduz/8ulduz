@@ -75,9 +75,6 @@ v2 post: tiktok — TikTok fasiləsi 2027-01-02T06:59:01.000Z, son 24 saatda də
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 11:06:10 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 xəbər növbə 11:04:41 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14019dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10569dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10616dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11059dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6566dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3772dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
 v2 skip: tg-publika_az1/55001 — eyni video
@@ -93,3 +90,6 @@ v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, �
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14020dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10569dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10616dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11060dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6566dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3772dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 10725 ms — gələn 236, blok 9, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 95, geniş 0, 10dəq-az 0, kvota-az 0
+v2 fetch: əlavə lent 4/4, fasilə 5, müddət 1475 ms, natamam
+v2 fetch: AnewZ RSS 6/7, TikTok fasilə
+v2 fetch: AnewZ TV RSS 8/10, TikTok fasilə
