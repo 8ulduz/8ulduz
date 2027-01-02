@@ -41,18 +41,31 @@ function hazirla(x, opts) {
   novbe = is.catch(() => {});
   return is;
 }
-async function al(x, { env, dir, qalan = () => VAXT, icra = isle, now = Date.now }) {
+// Arxiv sorğusu xəbərin və qəbz yoxlamasının arxasında işləyir.
+// Yeni xəbər gəldikdə eyni bot sessiyasını iki proses açmır.
+async function arxiv(x, opts) {
+  if (fayllar || sor || !hazir(opts.env)) return {ok:false};
+  const q = sor = new AbortController();
+  const is = novbe.then(async()=>{
+    if (q.signal.aborted || fayllar) return {ok:false};
+    const r=await al(x,{...opts,signal:q.signal});
+    return q.signal.aborted ? {ok:false} : r;
+  }).catch(()=>({ok:false})).finally(()=>{if (sor===q) sor=null;});
+  novbe=is;
+  return is;
+}
+async function al(x, { env, dir, qalan = () => VAXT, icra = isle, now = Date.now, signal }) {
   if (!tesdiqli(x.url,x)) return {ok:false,sebeb:"Telegram postu tanınmır"};
   if (!hazir(env,now())) return {ok:false,sebeb:"Telegram fasilədədir"};
   const vaxt = Math.min(VAXT,qalan());
   if (vaxt <= 0) return {ok:false,sebeb:"10 dəqiqə həddi"};
   const [,kanal,nomre] = x.link.match(LINK), file = path.join(dir,"tg-api.mp4");
   fs.rmSync(file,{force:true});
-  const r = await icra([kanal,nomre,file],muhit(env),vaxt);
+  const r = await icra([kanal,nomre,file],muhit(env),vaxt,signal);
   if (r?.gozle > 0) sus = now() + Math.min(r.gozle,86400)*1000;
   if (!r?.ok || !fs.existsSync(file)) return {ok:false,sebeb:r?.sebeb || "Telegram faylı alınmadı"};
   // Elanın vaxtını sonrakı nüsxə və ya API cavabı ilə uzatma.
-  if (r.at!=null && (!Number.isSafeInteger(r.at) || r.at!==(x._tgApiAt ?? Date.parse(x.publishedAt)))) {
+  if ((signal || r.at!=null) && (!Number.isSafeInteger(r.at) || r.at!==(x._tgApiAt ?? Date.parse(x.publishedAt)))) {
     fs.rmSync(file,{force:true});
     return {ok:false,sebeb:"Telegram postunun ilkin vaxtı uyğun gəlmir"};
   }
@@ -91,4 +104,4 @@ function gotur(x, dir, dest) {
   fs.renameSync(file,dest);
   return {ok:true};
 }
-module.exports = { hazir, uygun, tesdiqli, hazirla, gotur, qebz, _sifirla:() => { sus = 0; } };
+module.exports = { hazir, uygun, tesdiqli, arxiv, hazirla, gotur, qebz, _sifirla:() => { sus = 0; } };
