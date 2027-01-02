@@ -36,7 +36,6 @@ v2 mərhələ: sahib endirme +0 ms, cəm 11016 ms · 06:52:16
 v2 mərhələ: sahib kadr +545 ms, cəm 11561 ms · 06:52:17
 v2 mərhələ: sahib yoxlama +557 ms, cəm 12118 ms · 06:52:17
 v2 mərhələ: sahib nitq +97 ms, cəm 12215 ms · 06:52:18
-v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 11:06:10 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 3/4 redaksiya, 15 dəq ara, xəbər 2, əlavə qəbz 6 xəbər növbə 11:04:41 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14016dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10565dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10613dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11056dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6563dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3768dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2139222296971612332
 v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 3, emalda 0, TikTok pending_share fasiləsi
@@ -75,12 +74,6 @@ v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
 v2 mix: facebook son 60 dəq 2/4 (rezerv 1) redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 Reels və naməlum format (24 saat, rezerv daxil) 44 xəbər növbə 11:06:10 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, instagram son 60 dəq 2/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 6 xəbər növbə 11:04:41 gün AZ 5 digər 1 təsdiq 0 şəxsi 6, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 4 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14018dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10567dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10615dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11058dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6565dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3770dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
-v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
-v2 skip: tg-publika_az1/55001 — eyni video
-v2 skip: 2139230552993448258 — mövzu seçimi bağlıdır
 v2 skip: 2139228068325536205 — mövzu seçimi bağlıdır
 v2 skip: tg-mediaaznews/219992 — təhlükəsizlik rəddi yapışıqdır (qan: ABŞ və İsrailin İrana qarşı hərbi zərbələrini bərpa etməsi.)
 v2 skip: 2139221275683742116 — mövzu seçimi bağlıdır
@@ -93,3 +86,10 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 14018dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 12215 ms — gələn 236, blok 9, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 95, geniş 0, 10dəq-az 0, kvota-az 0
 v2 fetch: TG axtarışı 35968 ms, cavab 32/92, keş 59, müddət 25005 ms, yeni video yoxdur, əskik azernews
+v2 post: tiktok — göndəriş alınmadı (vaxt bitdi)
+v2 fetch: AnewZ TV RSS 9/11, TikTok fasilə
+v2 fetch: FB təzə cavab 0/27, redaksiya lenti 19, YT fasilədə 3/72
+v2 fetch: yerli sayt 24/24, YouTube 4/69 (72), YT API xeta, Facebook icaze (27), icazə 0, limit 0, xəta 65, təzə sayt/yt/fb 7/0/0, kart_vaxt 4, lent_vaxt 61, FB public_content_access
+v2 fetch: yerli dövrə 35969 ms, müddət 25564 ms, sayt fasilə 5, YT fasilə 3
+v2 fetch: YT sıra ok,ok,ok,ok,kvaxt,kvaxt,kvaxt,kvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,k404,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt,lvaxt
+v2 fetch: TV sıra ok,ok,ok,ok,icaze,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok,ok,icaze,ok,icaze,ok,ok,ok,ok,ok,ok FB sıra vaxt,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
