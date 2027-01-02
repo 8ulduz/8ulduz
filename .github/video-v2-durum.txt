@@ -36,7 +36,6 @@ v2 mərhələ: xeber endirme +0 ms, cəm 104 ms · 02:14:43
 v2 mərhələ: xeber kadr +1529 ms, cəm 1634 ms · 02:14:45
 v2 mərhələ: xeber yoxlama +419 ms, cəm 2053 ms · 02:14:45
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 02:14:53
-v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, TikTok pending_share fasiləsi
 v2 mix: facebook son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 Reels və naməlum format (24 saat, rezerv daxil) 42 xəbər növbə 06:23:17 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, instagram son 60 dəq 1/4 redaksiya, 15 dəq ara, xəbər 1, əlavə qəbz 0 xəbər növbə 06:24:11 gün AZ 2 digər 0 təsdiq 0 şəxsi 0, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 0/5 gün AZ 1 digər 0 təsdiq 0 şəxsi 0
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 13738dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10288dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10335dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 10778dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6285dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3491dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
@@ -93,3 +92,4 @@ v2 fetch: yerli sayt 1/25, YouTube 67/67 (72), YT API xeta, Facebook icaze (27),
 v2 fetch: yerli dövrə 33154 ms, müddət 22514 ms, sayt fasilə 4, YT fasilə 5
 v2 fetch: YT sıra ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,ok,ok,ok,ok,ok,ok,ok,l404,ok,ok,k404,ok,ok,ok,ok,ok,k404,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
 v2 fetch: TV sıra xeta,xeta,xeta,xeta,icaze,ok,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta,xeta,icaze,xeta,icaze,xeta,xeta,xeta,xeta,xeta,xeta FB sıra graph_100,icaze,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100,graph_100
+v2 post: tiktok — status natamamdır, son 24 saatda dərc gözləyən bildiriş 5, dərc edilib 4, emalda 0, TikTok pending_share fasiləsi
