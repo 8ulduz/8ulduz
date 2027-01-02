@@ -4,6 +4,12 @@
 const fs = require("node:fs");
 const Q = require("./qayda.cjs");
 const KANAL = "@sekkizulduz_az";
+// Kanal və qəbz eyni mətni işlətməlidir. Mənbənin xam mətnini əlavə etmə.
+function kanalYazisi(x) {
+  if (!x?.sahib) return "";
+  const {title,tesvir,kino,film,dil}=x;
+  return Q.yazi({title,tesvir,kino,film,dil,sahib:true}).slice(0,900);
+}
 async function gonder(file, x, { env, fetch: f = globalThis.fetch, state, log }) {
   const chat = String(env.TELEGRAM_CHAT || KANAL).trim();
   if (!x?.sahib || x.sinaq || x.dayan || !env.TELEGRAM_BOT_TOKEN || !x.id ||
@@ -13,11 +19,11 @@ async function gonder(file, x, { env, fetch: f = globalThis.fetch, state, log })
   if (require("./ritm.cjs").gonderisBagli(state,"telegram",x)) return null;
   const n = fs.statSync(file).size;
   if (!n || n > 49e6) return null;
-  const caption = Q.yazi({ title:x.title, tesvir:x.tesvir, kino:x.kino, film:x.film, dil:x.dil });
+  const caption = kanalYazisi(x);
   if (!caption) return null;
   const form = new FormData();
   form.append("chat_id", chat);
-  form.append("caption",caption.slice(0,900));
+  form.append("caption",caption);
   form.append("supports_streaming","true");
   form.append("video",new Blob([fs.readFileSync(file)], { type:"video/mp4" }),"video.mp4");
   let res;
@@ -53,4 +59,4 @@ async function gonder(file, x, { env, fetch: f = globalThis.fetch, state, log })
       !Number.isSafeInteger(r.message_id) || r.message_id <= 0) throw Error("Kanalın cavabı dəqiq deyil");
   return { net:"telegram", id:String(r.message_id), link:/^\w+$/.test(ad) ? `https://t.me/${ad}/${r.message_id}` : "" };
 }
-module.exports = { gonder, KANAL };
+module.exports = { gonder, KANAL, kanalYazisi };

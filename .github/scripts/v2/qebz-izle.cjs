@@ -16,8 +16,8 @@ function izler(x) {
     if (hash) value[net]=hash;
   }
   if (x.sahib) {
-    const cap=Q.yazi({title:x.title,tesvir:x.tesvir,kino:x.kino,film:x.film,dil:x.dil});
-    if (cap) value.telegram=iz(cap.slice(0,900));
+    const cap=require("./kanal.cjs").kanalYazisi(x);
+    if (cap) value.telegram=iz(cap);
   }
   return value;
 }
@@ -124,7 +124,12 @@ function kanalSon(p) {
 // Yalnız iki tam, eyni oxunuşdan sonra araşdırmanı bağla. Dərcə
 // icazə, derceCatmadi və qəbul edilmiş hesabların siyahısı dəyişmir.
 function kanalAraligi(p,sira,tarix,now) {
-  if (!sira?.size || !Q.deqiqBasliq(p.title,p.title) || p.title.length>=180 || dercId(p,"telegram")) return "";
+  if (!sira?.size || !p.title || p.title.length>=180 || dercId(p,"telegram")) return "";
+  // Qısa başlıq təkbaşına heç bir qəbzi sübut etmir. Bu halda aralıqdakı
+  // hər video başqa göndərişə məhz kanal nömrəsi ilə bağlı olmalıdır.
+  const qisa=!Q.deqiqBasliq(p.title,p.title);
+  const ad=s=>duz(Q.linksiz(s)).toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  if (qisa && !ad(p.title)) return "";
   const ilk=basla(p), bitdi=kanalSon(p);
   if (now<bitdi+10*DEQ) return "";
   const posts=[...sira.values()].sort((a,b)=>Number(a.id)-Number(b.id));
@@ -133,11 +138,12 @@ function kanalAraligi(p,sira,tarix,now) {
   if (a<0 || b<=a || Number(posts[b].id)-Number(posts[a].id)!==b-a) return "";
   for (const r of posts.slice(a+1,b)) {
     if (r.subhe || !r.title || Q.deqiqBasliq(p.title,r.title) || metnUygun("telegram",p,r)) return "";
+    if (qisa && ad(r.title)===ad(p.title)) return "";
     if (!r.media) continue;
     // Başqa videonu yalnız həmin hesabın ayrıca qəbzi tanıda bilər.
     const diger=tarix.filter(q=>q!==p && q.hash && q.hash!==p.hash && q.nets?.includes("telegram") &&
       (dercId(q,"telegram") ? dercId(q,"telegram")===r.id :
-        Math.abs(q.vaxt?.telegram-r.t)<=120000 && metnUygun("telegram",q,r)));
+        !qisa && Math.abs(q.vaxt?.telegram-r.t)<=120000 && metnUygun("telegram",q,r)));
     if (diger.length!==1) return "";
   }
   return iz(JSON.stringify(posts.slice(a,b+1).map(r=>[r.id,r.t,r.iz,r.media])));
