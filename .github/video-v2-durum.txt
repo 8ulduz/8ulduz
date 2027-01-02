@@ -74,8 +74,6 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 14042dəq sahibin videosu art�
 v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib tg-tass_agency-413492 — kanal videosunun ünvanı alınmadı · 07:19:20
 v2 montaj: sahib endirme alinmadi cəhd 238 · 07:19:20
-v2 skip: 2138183310354334063 — sahibin videosu artıq paylaşılıb
-v2 skip: 2138282614351913270 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138305212645585249 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
@@ -93,3 +91,5 @@ v2 az: 6 namizəd (başqa 6): 2135726299671142863 14043dəq sahibin videosu art�
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 9099 ms — gələn 238, blok 7, köhnə 0, təkrar 101, sahib 0, təcili 0, az 0, dünya 101, geniş 0, 10dəq-az 0, kvota-az 0
 v2 post: tiktok — jurnalın oxunması alınmadı, yenidən yoxlanacaq
+v2 fetch: IG sıra kes/448/8/4/0,kes/339/8/6/0,kes/147/8/5/0,kes/377/8/3/3,vaxt/-/0/0/0,kes/64/8/3/3,-,-,-,-,kes/407/8/3/1,vaxt/-/0/0/0,-,-,-,-,-,-,-,-,kes/181/8/2/0,-,-,-,ok/0/8/1/0,-,kes/246/8/5/3,kes/34/8/0/0,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-, sorğu 1, saat 13/100, əlavə 4/52, cavab 4, fayl 3, təzə 0
+v2 fetch: AnewZ RSS 7/7, TikTok fasilə
