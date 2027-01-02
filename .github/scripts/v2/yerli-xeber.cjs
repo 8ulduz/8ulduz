@@ -22,7 +22,7 @@ const metn=x=>[x?.title,x?.text].filter(Boolean).join("\n").slice(0,2400).normal
 // Bu gün lentə qoyulmuş köhnə kadr və ad günü xatırlatması yeni
 // hadisə deyil. Bu gün keçirilmiş tədbirin özü ayrıca xəbər ola bilər.
 const arxiv=/(?<!\p{L})(?:(?:\d+|on|iyirmi|otuz|qırx|əlli)\s+il\s+(?:əvvəlki|öncəki)\s+(?:görüntü|kadr|çəkiliş)\p{L}*|(?:arxiv|nostalji)\s+(?:görüntü|kadr|çəkiliş)\p{L}*|nostalji\s+yaşatdı|архивн\p{L}*\s+(?:кадр|видео|съ[её]мк)\p{L}*|\d+\s+лет\s+назад\s+(?:в кадре|на видео))(?!\p{L})/u;
-const xatire=/(?:\d+\s+yaşı\s+(?:tamam\s+)?olacaqdı|anadan olmasının\s+\d+(?:-ci|-cı|-cu|-cü)?\s+ildönümüdür|исполнилось бы\s+\d+\s+(?:год|лет))/u;
+const xatire=/(?:(?:milli qəhrəman|şəhid)\p{L}*[^.!?\n]{0,100}(?:19\d\d|20[01]\d)-c[ıiuü] il[^.!?\n]{0,100}anadan olub|\d+\s+yaşı\s+(?:tamam\s+)?olacaqdı|anadan olmasının\s+\d+(?:-ci|-cı|-cu|-cü)?\s+ildönümüdür|исполнилось бы\s+\d+\s+(?:год|лет))/u;
 const tedbir=/(?:mərasim|tədbir|turnir|anım yürüşü)\p{L}*\s+(?:başla|keçiril|təşkil olun)|(?:məzar|abidə)\p{L}*\s+ziyarət (?:edil|etdi)|состоял\p{L}*\s+(?:церемония|мероприятие)/u;
 function kohneMovzu(x) {
   const t=metn(x);

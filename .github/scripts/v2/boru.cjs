@@ -1047,7 +1047,7 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
       return { ok:false,sebeb:"əvvəlki paylaşımın başlığı tam eynidir" };
     }
   }
-  const rezervVaxt = saat();
+  let rezervVaxt = saat();
   if (Q.azSayilir(sec) && !sec.davam) {
     sec.xeberSon = ilk + Q.TEZE_MAX_SAN * 1000;
     if (rezervVaxt >= sec.xeberSon) return {ok:false,sebeb:"10 dəqiqə həddi"};
@@ -1065,7 +1065,8 @@ async function catdir({sec,out,ilk,tEnd,endirme,tercume,montaj},{env,log,now,f,s
   };
   const sebeb = yoxla();
   if (sebeb) return {ok:false,sebeb};
-  const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now:rezervVaxt, run: env.GITHUB_RUN_ID || "yerli", yoxla });
+  const rez = await (opts.rezerv || H.rezerv)(state, sec, { env, fetch: f, now:rezervVaxt, run: env.GITHUB_RUN_ID || "yerli", yoxla, saat });
+  if (rez.ok && rez.rezervVaxt) rezervVaxt=rez.rezervVaxt;
   if (!rez.ok) return { ok: false, sebeb: rez.sebeb };
   const tYu = saat(), sonSebeb = yoxla();
   if (sonSebeb) {

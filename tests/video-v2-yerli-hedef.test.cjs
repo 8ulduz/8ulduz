@@ -173,6 +173,7 @@ test("Tarif və nəqliyyat siqnalı yalnız kadr yoxlamasını tezləşdirir",()
 test("Arxiv və xatırlatma yeni dərc vaxtı ilə yerli hadisəyə çevrilmir",async()=>{
   for(const title of ["Bakının 20 il əvvəlki görüntüləri nostalji yaşatdı",
     "Bu gün Azərbaycanın Milli Qəhrəmanının 52 yaşı tamam olacaqdı.",
+    "Milli Qəhrəman 1975-ci il yanvarın 2-də Qəbələdə anadan olub.",
     "Gəncədə arxiv kadrları yayıldı","Архивные кадры из Баку"]){
     const x={...az,title};
     assert.ok(!Y.tesdiq(x,{azXeber:true,basliq:"Bakıda tədbir keçirilib"}));
@@ -199,4 +200,42 @@ test("Açıq xarici məkan və xarici müraciət yerli yoxlama növbəsinə dü�
     assert.equal(M.namelum(x,now),false);
   }
   assert.ok(Y.tesdiq({title:"Bakıda Təl-Əviv reysinin sərnişinləri qarşılandı"},{azXeber:true}));
+});
+
+test("Hazır yerli xəbər müvəqqəti GET xətasından sonra son jurnal ilə bir dəfə rezerv olunur",async()=>{
+  let oxu=0,yazi=0;
+  const state=H.bos(), vaxt=now+2000;
+  const fetch=async(u,o)=>{
+    if(o.method==="PUT"){
+      yazi++;
+      assert.equal(JSON.parse(o.body).sha,"yeni");
+      return {status:200};
+    }
+    if(!oxu++) return {status:503};
+    return {ok:true,json:async()=>({sha:"yeni",content:Buffer.from('{"posted":[]}').toString("base64")})};
+  };
+  const r=await H.rezerv(state,{...az},{env:{...env,GITHUB_ACTIONS:"true",GITHUB_TOKEN:"test"},
+    fetch,now,saat:()=>vaxt,yoxla:()=>""});
+  assert.equal(r.ok,true,r.sebeb);
+  assert.equal(r.rezervVaxt,vaxt);
+  assert.deepEqual([oxu,yazi,state.posted.length,state.posted[0].t],[2,1,1,vaxt/1000]);
+});
+test("Jurnal bərpa ediləndə təkrar, fasilə, vaxt və giriş məhdudiyyəti qorunur",async()=>{
+  await Promise.all(["təkrar","fasilə","vaxt","icazə","yazı"].map(async hal=>{
+    let oxu=0,yazi=0;
+    const state=H.bos();
+    const posted=hal==="təkrar"?[{...az,pay:"az",t:now/1000-5,nets:["instagram"]}]:[];
+    const fetch=async(u,o)=>{
+      if(o.method==="PUT"){yazi++;return {status:503};}
+      oxu++;
+      if(hal==="icazə")return {status:403};
+      if(oxu===1 && hal!=="yazı")throw Error("timeout");
+      return {ok:true,json:async()=>({sha:"son",content:Buffer.from(JSON.stringify({posted})).toString("base64")})};
+    };
+    const r=await H.rezerv(state,{...az},{env:{...env,GITHUB_ACTIONS:"true",GITHUB_TOKEN:"test"},
+      fetch,now,saat:()=>hal==="vaxt"?az.xeberSon-500:now+2000,yoxla:()=>hal==="fasilə"?"ümumi fasilə":""});
+    assert.equal(r.ok,false,hal);
+    assert.equal(yazi,hal==="yazı"?1:0,hal);
+    if(hal!=="yazı")assert.equal(oxu,hal==="təkrar"?2:1,hal);
+  }));
 });
