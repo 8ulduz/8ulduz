@@ -204,3 +204,39 @@ test("Kino üçün az/tr cəmi ikinci rəyi söndürmür, ikinci rəy də yalnı
     assert.equal(r.ok,dil==="az");
   }
 });
+
+test("Faylı görünməyən kataloq tamaşasını bot götürür, başqa ad və əvvəlki dərc keçmir",async t=>{
+  const dir=qovluq(t),sehneler=kat.sehneler.filter(s=>s.post==="17144");
+  let say=0;
+  t.mock.method(MD,"probe",()=>({width:720,height:576,audio:true,duration:59}));
+  const sec=(ad,kino=[],bot=true)=>S.arxiv({state:{},kat:{...kat,sehneler},dir,kino,now,
+    f:async()=>cavab(html("kulis_az",17144,"“"+ad+"” televiziya tamaşası","0:59").replace(/<video .*?<\/video>/,"")),
+    tgAl:bot ? async(p,dest)=>{
+      say++;
+      assert.equal(p.link,"https://t.me/kulis_az/17144");
+      fs.writeFileSync(dest,"sınaq");
+      return {ok:true};
+    } : undefined});
+  const ad="Bala başa bəla";
+  assert.equal(await sec("Kişilər"),null);
+  assert.equal(await sec(ad,[],false),null);
+  assert.equal(await sec(ad,[{id:"tg-kulis_az/17144",film:ad,t:now/1000-1}]),null);
+  const x=await sec(ad);
+  assert.equal(x?.tamasa,true);
+  assert.equal(x?.film,ad);
+  assert.equal(say,1);
+});
+test("Tamaşa işçisində bot açarları yoxdur, yalnız kataloqun icazəli postu soruşulur",async t=>{
+  const dir=qovluq(t), jobs=isci(t),tg=script("v2/tg-api"),state=kohnedir(),al=[];
+  t.mock.method(tg,"arxiv",async x=>{al.push(x.link);return {ok:false};});
+  S.namized(state,now,dir,{...env,YAZI_KES_FAYL:"sinaq",TELEGRAM_API_ID:"123",TELEGRAM_API_HASH:"a".repeat(32),
+    TELEGRAM_BOT_TOKEN:"sınaq"},()=>{});
+  const {c,opts}=jobs[0];
+  assert.equal(c.mesaj.bot,true);
+  assert.equal(Object.keys(opts.env).some(k=>k.startsWith("TELEGRAM_")),false);
+  for(const key of ["tg-kulis_az/99999","tg-other/17144","tg-kulis_az/17144","tg-kulis_az/17144"]){
+    c.emit("message",{tgPost:key,at:now-86400000,link:"https://example.org"});
+    await new Promise(r=>setImmediate(r));
+  }
+  assert.deepEqual(al,["https://t.me/kulis_az/17144"]);
+});

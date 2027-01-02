@@ -143,9 +143,47 @@ function namized(state, now, dir, env, log) {
     if (ehtiyat && state.kinoTexniki) delete state.kinoTexniki[ehtiyat];
   }
   const cari = is;
+  const tg = require("./tg-api.cjs");
+  const bot = !!(sec || sinaq) && tg.hazir(env);
+  // Uşaq prosesdən nə ünvan, nə də fayl yolu qəbul edilir. Postu
+  // əsas proses öz kataloqundan seçir. Açarlar yalnız botda qalır.
+  const gorulen = new Set();
+  let gedir = false;
+  async function arxivFayli({tgPost:key,at}) {
+    if (!arxivId(key)) return;
+    const cavab=data=>{
+      if (is===cari && cari.connected) cari.send({tgCavab:key,...data},()=>{});
+    };
+    if (!bot || gedir || gorulen.size>=3 || gorulen.has(key) ||
+        !Number.isSafeInteger(at) || at<=0 || at>Date.now() || baglidir(state,key)) return cavab();
+    const kat=require("../video-kino.cjs").siyahi();
+    const s=kat.sehneler.find(s=>s.tamasa && id(s)===key && kat.arxivKanallari.includes(s.kanal));
+    if (!s || !uygunAd(s.ad,state.kino || [],Date.now(),kat)) return cavab();
+    gorulen.add(key);
+    gedir=true;
+    let tmp, iz;
+    const sil=()=>{
+      try { if(tmp) fs.rmSync(tmp,{recursive:true,force:true}); }
+      catch { log("v2 kino: müvəqqəti fayl təmizlənmədi"); }
+    };
+    try {
+      tmp=fs.mkdtempSync(path.join(dir,"tg-tamasa-"));
+      const link="https://t.me/"+s.kanal+"/"+s.post;
+      const r=await tg.arxiv({id:key,nov:"tg",_tgApi:true,_tgApiAt:at,link,url:link},
+        {env,dir:tmp,qalan:()=>35000});
+      if (r.ok && is===cari && !baglidir(state,key)) iz=r.x._tgApiHash;
+      log("v2 kino: Telegram arxivi "+key+" — "+(iz?"alındı":"fayl hazır deyil"));
+      if (iz) cari.once("exit",sil);
+    } finally {
+      gedir=false;
+      if (!iz) sil();
+      cavab(iz ? {iz,tmp} : {});
+    }
+  }
   const kino = (state.kino || []).map(({id,film,t,tamasa}) => ({id,film,t,...(typeof tamasa === "boolean" ? {tamasa} : {})}));
   is.on("message", x => {
     if (is!==cari) return;
+    if (x?.tgPost) { void arxivFayli(x).catch(()=>log("v2 kino: arxiv faylı alınmadı")); return; }
     if (x?.sebeb && ["postYox","uygunsuz","boyuk","natamam","sebeke","olcu","sesYox","dialoq","vaxt","texniki","dil","nitq_yox","xidmet","qeyriMueyyen","uygun"].includes(x.sebeb)) {
       const say = iz.netice ||= {};
       say[x.sebeb]=(say[x.sebeb] || 0)+1;
@@ -238,8 +276,8 @@ function namized(state, now, dir, env, log) {
     ...[...(state.posted || []),...(state.evvel || [])].map(p=>p.id),
     ...Object.entries(state.baxildi || {}).filter(([k,t])=>t>now && !dinle[k]).map(([k])=>k)
   ].filter(arxivId))] : [];
-  try { is.send(sinaq || ustun || bagli.length || kesim.length || Object.keys(dinle).length || gozleyen.length ?
-    {kino,dinle,kesim,gozleyen,ustun,bagli} : kino); }
+  try { is.send(bot || sinaq || ustun || bagli.length || kesim.length || Object.keys(dinle).length || gozleyen.length ?
+    {kino,dinle,kesim,gozleyen,ustun,bagli,...(bot && {bot:true})} : kino); }
   catch { bitdi(1); }
   return null;
 }
@@ -362,8 +400,8 @@ async function sehife(m, endir, sorgu="") {
   const info = VK.tgKanal(await VK.oxu("https://t.me/s/"+m.kanal+sorgu,endir));
   return VK.bizimdir(info,m) ? info.postlar.filter(p=>p.kanal===m.kanal) : null;
 }
-function postUygun(p,now) {
-  return p?.video && !p.fwd && p.at && p.at <= now && p.dur >= require("../video-kino.cjs").MIN_S &&
+function postUygun(p,now,api=false) {
+  return (p?.video || api) && !p.fwd && p.at && p.at <= now && p.dur >= require("../video-kino.cjs").MIN_S &&
     p.dur <= MAX_MENBE_S && !require("../video-kanal.cjs").muxalifetMetn([p.text,...p.links].join(" "));
 }
 // Kanalın ilkin siyahıda səhnəsi olmasa da taranır. URL-lər və video
@@ -490,7 +528,30 @@ function qisaSahne(dest,media) {
   fs.renameSync(qisa,dest);
   return true;
 }
-async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla=()=>{},ehtiyat="",hesabat=()=>{},dinle={},kesim=[],
+// Təsdiqli kanalın səhifəsində iri videonun yalnız müddəti görünə bilər.
+function botFayli(p,dest,ms) {
+  return new Promise(resolve=>{
+    const key="tg-"+p.post;
+    const son=r=>{
+      clearTimeout(timer);
+      process.off("message",qebul);
+      resolve(r);
+    };
+    function qebul(r) {
+      if (r?.tgCavab!==key) return;
+      if (!r.tmp || !r.iz) return son(null);
+      try {
+        son(require("./tg-api.cjs").gotur({id:key,nov:"tg",_tgApi:true,_tgApiHash:r.iz,
+          link:p.link,url:p.link},r.tmp,dest));
+      } catch { son(null); }
+    }
+    const timer=setTimeout(()=>son(null),Math.max(1,Math.min(ms,37000)));
+    process.on("message",qebul);
+    try { process.send({tgPost:key,at:p.at},err=>{if(err) son(null);}); }
+    catch { son(null); }
+  });
+}
+async function arxiv({state,kino,dir,tgAl,now=Date.now(),f=globalThis.fetch,kat,saxla=()=>{},ehtiyat="",hesabat=()=>{},dinle={},kesim=[],
   gozleyen=[],bagli=[],ustun="",netice=()=>{},yalnizTamasa=false,dinleIlkin,ilkinCehd}) {
   const K = require("../video-kino.cjs"), MD = require("./media.cjs");
   const list = kanallar(kat), iz = (state.arxiv ||= {}), son = Date.now()+45000;
@@ -545,8 +606,10 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
     saxla();
     hesabat({yoxlama:"post"});
     const p = (await sehife(m,endir,"?before="+(Number(s.post)+1)))?.find(x=>x.id===String(s.post));
-    if (!p || !p.video) { netice("postYox"); continue; }
-    if (!postUygun(p,now) || !(" "+K.normal(p.text)+" ").includes(" "+K.normal(s.ad)+" ")) {
+    const api=!!(p && !p.video && tgAl && s.tamasa && kataloq.has(id(s)) &&
+      kat.arxivKanallari?.includes(m.kanal) && "tg-"+p.post===id(s) && require("./tg-api.cjs").uygun(p));
+    if (!p || (!p.video && !api)) { netice("postYox"); continue; }
+    if (!postUygun(p,now,api) || !(" "+K.normal(p.text)+" ").includes(" "+K.normal(s.ad)+" ")) {
       netice("uygunsuz");
       continue;
     }
@@ -565,7 +628,7 @@ async function arxiv({state,kino,dir,now=Date.now(),f=globalThis.fetch,kat,saxla
     fs.mkdirSync(path.dirname(dest),{recursive:true});
     hesabat({yoxlama:"fayl"});
     const uzun=Boolean(s.tamasa && p.dur>Q.KINO_MAX_S);
-    const yuk=await MD.endir(p.video,dest,uzun ? vaxtli(f,son,35000) : endir,undefined,false,{tamasaArxivi:uzun}).catch(()=>null);
+    const yuk=api ? await tgAl(p,dest,son-Date.now()) : await MD.endir(p.video,dest,uzun ? vaxtli(f,son,35000) : endir,undefined,false,{tamasaArxivi:uzun}).catch(()=>null);
     if (!yuk?.ok) {
       netice(yuk?.sebeb==="fayl böyükdür" ? "boyuk" : /natamam|boşdur/.test(yuk?.sebeb) ? "natamam" : "sebeke");
       continue;
@@ -636,7 +699,7 @@ function tamasaNovbesi({state,kino,kat,now}) {
 }
 // Yalnız ilkin diaqnostika. Sınaq öz qovluğunda və tarixçənin surətində
 // işləyir. Nəticə dərc icazəsi vermir, seçimdə orijinal yenidən yoxlanır.
-async function ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,now=Date.now(),f,send,saxla=()=>{}}) {
+async function ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,tgAl,now=Date.now(),f,send,saxla=()=>{}}) {
   const D = require("./kino-dil.cjs");
   fs.mkdirSync(dir,{recursive:true});
   const yer=fs.mkdtempSync(path.join(dir,"tamasa-"));
@@ -672,7 +735,7 @@ async function ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,now=Date.now(),f,se
       if (!r.ok && (!r.qati || qeyri)) muveqqeti.add(key);
       return r.ok;
     };
-    const x=await arxiv({state:s,kino,dir:yer,kat,now,f,gozleyen,bagli:[...bagli,...gozle],ilkinCehd,
+    const x=await arxiv({state:s,kino,dir:yer,kat,now,f,tgAl,gozleyen,bagli:[...bagli,...gozle],ilkinCehd,
       yalnizTamasa:true,netice,dinleIlkin,hesabat:r=>{
         if (Number.isSafeInteger(r.tamasa)) send({tamasa:r.tamasa});
         if (r.arxivQal) davam=true;
@@ -686,6 +749,7 @@ async function ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,now=Date.now(),f,se
   } finally { fs.rmSync(yer,{recursive:true,force:true}); }
 }
 async function hazirla(dir, mesaj, rejim, yenile, ehtiyat, yalnizKataloq) {
+  const tgAl = mesaj?.bot===true ? botFayli : null;
   const {kino,dinle,kesim,gozleyen=[],bagli=[],ustun} = Array.isArray(mesaj) ? {kino:mesaj} : mesaj;
   const K = require("../video-kino.cjs"), app = require("../topics.cjs").loadApp(process.cwd());
   const stateFile = path.join(".video-v2", "sahne.json");
@@ -706,7 +770,7 @@ async function hazirla(dir, mesaj, rejim, yenile, ehtiyat, yalnizKataloq) {
   kat.eserler = repertuar(kat);
   let arxivQal=false, yalnizTamasa=false;
   const kanal = async () => {
-    const x = await arxiv({state,kino,dir,kat,saxla,ehtiyat,dinle,kesim,gozleyen,bagli,ustun,yalnizTamasa,
+    const x = await arxiv({state,kino,dir,kat,tgAl,saxla,ehtiyat,dinle,kesim,gozleyen,bagli,ustun,yalnizTamasa,
       netice:sebeb=>process.send({sebeb}),hesabat:x=>{
       if (x.arxivQal) arxivQal=true;
       process.send(x);
@@ -726,7 +790,7 @@ async function hazirla(dir, mesaj, rejim, yenile, ehtiyat, yalnizKataloq) {
       process.send({yeni:say,tamasaTapildi,davamEt:!!state.tamasaAxtar,jurnal:"arxivdə "+say+" yeni namizəd, cəmi "+Object.keys(state.tapilan || {}).length});
     }
     if (rejim==="sinaq") {
-      const r=await ilkinBaxis({dir,state,kino,kat,gozleyen,bagli,saxla,send:x=>process.send(x)});
+      const r=await ilkinBaxis({dir,state,kino,kat,tgAl,gozleyen,bagli,saxla,send:x=>process.send(x)});
       saxla();
       process.send(r);
       return;

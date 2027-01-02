@@ -67,3 +67,20 @@ test("Telegram-dan alınan postun vaxtı tutuşdurulur, digər mənbənin erkən
   const {gizle}=require("../.github/scripts/v2/log.cjs");
   assert.equal(gizle(env.TELEGRAM_API_HASH,env),"***");
 });
+
+test("Təzə xəbər arxiv yükləməsini dayandırır, eyni sessiya paralel açılmır",async t=>{
+  A._sifirla();
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"tg-sira-")), x=M.tgAday(p,m,env),s=[];
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const arxiv=A.arxiv(x,{env,dir,icra:(_a,_e,_t,signal)=>new Promise(r=>{
+    s.push("arxiv");
+    signal.addEventListener("abort",()=>setImmediate(()=>{s.push("bitdi");r({ok:false});}));
+  })});
+  await new Promise(r=>setImmediate(r));
+  const xeber=A.hazirla(x,{env,dir,icra:async args=>{
+    s.push("xəbər");fs.writeFileSync(args[2],"sınaq");return {ok:true,at:p.at};
+  }});
+  assert.equal((await arxiv).ok,false);
+  assert.equal((await xeber).ok,true);
+  assert.deepEqual(s,["arxiv","bitdi","xəbər"]);
+});
