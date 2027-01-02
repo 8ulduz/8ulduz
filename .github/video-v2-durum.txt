@@ -28,8 +28,6 @@ v2 montaj: xeber cəhd 1 yoxlanır, ilk dərcdən 48 s · 08:37:55
 v2 mərhələ: xeber endirme +0 ms, cəm 878 ms · 08:37:56
 v2 mərhələ: xeber kadr +1792 ms, cəm 2670 ms · 08:37:57
 v2 mərhələ: xeber yoxlama +887 ms, cəm 3557 ms · 08:37:58
-v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 0/4
-v2 az: 6 namizəd (başqa 6): 2135726299671142863 14121dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10671dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10718dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11161dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6668dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3874dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 1 növbədə, təzə 1: 2139274971897606218
 v2 montaj: xeber yerli hadisə təsdiqlənmədi, baxışa ayrıldı · 08:38:02
 v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 1 Reels və naməlum format (24 saat, rezerv daxil) 43 xəbər açıq gün AZ 6 digər 1 təsdiq 0 şəxsi 7, instagram son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 xəbər açıq gün AZ 5 digər 1 təsdiq 0 şəxsi 8, youtube son 60 dəq 0/5 gün AZ 0 digər 0 təsdiq 0 şəxsi 0, tiktok son 60 dəq 1/5 AZ 4/6 digər 0/4
@@ -75,7 +73,6 @@ v2 sahib: 1 növbədə, təzə 0
 v2 montaj: sahib 2137622402628772001 — başlıq azərbaycanca deyil və ya əsas fakt təsdiqlənmədi · 08:38:41
 v2 montaj: sahib basliq fakt cəhd 329 · 08:38:41
 v2 post: facebook — https://www.facebook.com/reel/1081421791666505
-v2 skip: 2137526744676495787 — sahibin videosu artıq paylaşılıb
 v2 skip: 2137109418940527041 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138217017480233392 — sahibin videosu artıq paylaşılıb
 v2 skip: 2138412470670651419 — sahibin videosu artıq paylaşılıb
@@ -93,3 +90,6 @@ v2 mix: facebook son 60 dəq 0 fasiləsiz yerli xəbər 0, əlavə qəbz 2 Reels
 v2 az: 6 namizəd (başqa 6): 2135726299671142863 14122dəq sahibin videosu artıq paylaşılıb | 2136594679202271676 10672dəq sahibin videosu artıq paylaşılıb | 2136582759007334702 10719dəq sahibin videosu artıq paylaşılıb | 2136471241896923389 11162dəq sahibin videosu artıq paylaşılıb | 2137601975009370413 6669dəq sahibin videosu artıq paylaşılıb | 2138305212645585249 3874dəq sahibin videosu artıq paylaşılıb
 v2 sahib: 0 növbədə, təzə 0
 v2 secim: 816 ms — gələn 264, blok 9, köhnə 0, təkrar 102, sahib 0, təcili 0, az 0, dünya 122, geniş 0, 10dəq-az 0, kvota-az 0
+v2 post: tiktok — gecikmiş qəbz (SEND_TO_USER_INBOX)
+v2 post: tiktok — son 24 saatda dərc gözləyən bildiriş 4, dərc edilib 5, emalda 0, son saatda 2
+v2 fetch: sahib növbəsi 161
